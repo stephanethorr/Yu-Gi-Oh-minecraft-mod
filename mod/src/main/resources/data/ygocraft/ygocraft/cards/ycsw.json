@@ -1,0 +1,79 @@
+{
+  "format": 1,
+  "set": "YCSW",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-25",
+  "cards": [
+    {
+      "id": 85771019,
+      "set_number": "YCSW-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Darklord Asmodeus",
+        "fr": "Ange Déchu Asmodée"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fairy",
+      "level": 8,
+      "atk": 3000,
+      "def": 2500,
+      "text": {
+        "en": "Cannot be Special Summoned from the Deck or Graveyard. Once per turn: You can send 1 Fairy-Type monster from your Deck to the Graveyard. If this card you control is destroyed and sent to your Graveyard: Special Summon 1 \"Asmo Token\" (Fairy-Type/DARK/Level 5/ATK 1800/DEF 1300) and 1 \"Deus Token\" (Fairy-Type/DARK/Level 3/ATK 1200/DEF 1200). \"Asmo Token\" cannot be destroyed by card effects. \"Deus Token\" cannot be destroyed by battle.",
+        "fr": "Non Invocable Spécialement depuis le Deck ou Cimetière. Une fois par tour : vous pouvez envoyer 1 monstre de Type Elfe depuis votre Deck au Cimetière. Si cette carte que vous contrôlez est détruite et envoyée à votre Cimetière : Invoquez Spécialement 1 \"Jeton Asmo\" (Type Elfe/TÉNÈBRES/Niveau 5/ATK 1800/DEF 1300) et 1 \"Jeton Dée\" (Type Elfe/TÉNÈBRES/Niveau 3/ATK 1200/DEF 1200). \"Jeton Asmo\" ne peut pas être détruit par des effets de carte. \"Jeton Dée\" ne peut pas être détruit au combat."
+      },
+      "image": {
+        "id": 85771019
+      }
+    },
+    {
+      "id": 11260714,
+      "set_number": "YCSW-EN002",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Darklord Superbia",
+        "fr": "Ange Déchu Superbia"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fairy",
+      "level": 8,
+      "atk": 2900,
+      "def": 2400,
+      "text": {
+        "en": "When this card is Special Summoned from the Graveyard: You can target 1 Fairy-Type monster in your Graveyard, except \"Darklord Superbia\"; Special Summon that target.",
+        "fr": "Lorsque cette carte est Invoquée Spécialement depuis le Cimetière : vous pouvez cibler 1 monstre de Type Elfe (\"Ange Déchu Superbia\" exclu) dans votre Cimetière ; Invoquez Spécialement la cible."
+      },
+      "image": {
+        "id": 11260714
+      }
+    },
+    {
+      "id": 47664723,
+      "set_number": "YCSW-EN003",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Darklord Edeh Arae",
+        "fr": "Ange Déchu Edeh Ahraeh"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fairy",
+      "level": 5,
+      "atk": 2300,
+      "def": 2000,
+      "text": {
+        "en": "If this card is Special Summoned from the Graveyard, it gains this effect.\n● If this card attacks a Defense Position monster, inflict piercing battle damage to your opponent.",
+        "fr": "Si cette carte est Invoquée Spécialement depuis le Cimetière, elle gagne cet effet.\n●Si cette carte attaque un monstre en Position de Défense, infligez des dommages de combat perçants à votre adversaire."
+      },
+      "image": {
+        "id": 47664723
+      }
+    }
+  ]
+}

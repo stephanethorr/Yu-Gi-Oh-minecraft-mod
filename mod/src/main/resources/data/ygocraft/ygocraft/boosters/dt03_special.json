@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Duel Terminal 3"
+  },
+  "category": "special",
+  "price": 80,
+  "sets": [
+    "DT03"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 3,
+      "weights": {
+        "rare": 26,
+        "super_rare": 6,
+        "ultra_rare": 3
+      }
+    }
+  ],
+  "cover_card": 39477584,
+  "image_url": "https://images.ygoprodeck.com/images/sets/DT03.jpg"
+}

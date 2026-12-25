@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Starter Deck: Duelist Toolbox"
+  },
+  "category": "special",
+  "price": 1000,
+  "sets": [
+    "5DS3"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [],
+  "cover_card": 74860293,
+  "image_url": "https://images.ygoprodeck.com/images/sets/5DS3.jpg"
+}

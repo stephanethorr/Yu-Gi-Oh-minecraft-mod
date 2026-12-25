@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "J807",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-25",
+  "cards": [
+    {
+      "id": 9666558,
+      "set_number": "JUMP-EN040",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Golem Dragon",
+        "fr": "Dragon Golem"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "dragon",
+      "level": 4,
+      "atk": 200,
+      "def": 2000,
+      "text": {
+        "en": "Your opponent cannot target face-up Dragon-Type monsters for attacks, except this one.",
+        "fr": "Votre adversaire ne peut pas prendre pour cible d'attaque les monstres de Type Dragon face recto (celui-ci exclu)."
+      },
+      "image": {
+        "id": 9666558
+      }
+    }
+  ]
+}

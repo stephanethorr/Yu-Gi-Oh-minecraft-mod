@@ -1,0 +1,473 @@
+{
+  "format": 1,
+  "set": "WCPP",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-25",
+  "cards": [
+    {
+      "id": 97973387,
+      "set_number": "WCPP-EN001",
+      "rarity": "rare",
+      "name": {
+        "en": "Droll Bird"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 2,
+      "atk": 600,
+      "def": 500,
+      "text": {
+        "en": "This monster stuns its enemies with a massive beak and ear-piercing wails."
+      },
+      "image": {
+        "id": 97973387
+      }
+    },
+    {
+      "id": 1929294,
+      "set_number": "WCPP-EN002",
+      "rarity": "rare",
+      "name": {
+        "en": "Key Mace",
+        "fr": "Lutine à la Clé"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 1,
+      "atk": 400,
+      "def": 300,
+      "text": {
+        "en": "Enemies' hearts will melt at the sight of this small fairy's cuteness.",
+        "fr": "Le cœur des ennemis les plus féroces fond comme neige au soleil à la vue de cette adorable petite fée."
+      },
+      "image": {
+        "id": 1929294
+      }
+    },
+    {
+      "id": 56713552,
+      "set_number": "WCPP-EN003",
+      "rarity": "rare",
+      "name": {
+        "en": "Obese Marmot of Nefariousness"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 3,
+      "atk": 750,
+      "def": 800,
+      "text": {
+        "en": "An ill-mannered field varmint that will sink its teeth into anything."
+      },
+      "image": {
+        "id": 56713552
+      }
+    },
+    {
+      "id": 92391084,
+      "set_number": "WCPP-EN004",
+      "rarity": "rare",
+      "name": {
+        "en": "Wilmee"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 4,
+      "atk": 1000,
+      "def": 1200,
+      "text": {
+        "en": "A rabid rabbit that shears through opposition with its sharp skewers."
+      },
+      "image": {
+        "id": 92391084
+      }
+    },
+    {
+      "id": 20541432,
+      "set_number": "WCPP-EN005",
+      "rarity": "rare",
+      "name": {
+        "en": "Key Mace #2"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1050,
+      "def": 1200,
+      "text": {
+        "en": "This fiend brings out the worst in everyone."
+      },
+      "image": {
+        "id": 20541432
+      }
+    },
+    {
+      "id": 55691901,
+      "set_number": "WCPP-EN006",
+      "rarity": "rare",
+      "name": {
+        "en": "Great Bill"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 4,
+      "atk": 1250,
+      "def": 1300,
+      "text": {
+        "en": "Nothing escapes from this beast's massive mouth."
+      },
+      "image": {
+        "id": 55691901
+      }
+    },
+    {
+      "id": 64428736,
+      "set_number": "WCPP-EN007",
+      "rarity": "rare",
+      "name": {
+        "en": "Alligator's Sword",
+        "fr": "Glaive de l'Alligator"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 4,
+      "atk": 1500,
+      "def": 1200,
+      "text": {
+        "en": "ey, dis mighty lissard man can swing his sword so fast, dat it's more dan da speed a sound!",
+        "fr": "Ce puissant lézard peut faire virevolter son glaive à une vitesse dépassant celle du son !"
+      },
+      "image": {
+        "id": 64428736
+      }
+    },
+    {
+      "id": 84133008,
+      "set_number": "WCPP-EN008",
+      "rarity": "rare",
+      "name": {
+        "en": "Monster Eye",
+        "fr": "Œil de monstre"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 1,
+      "atk": 250,
+      "def": 350,
+      "text": {
+        "en": "You can pay 1000 Life Points; add 1 \"Polymerization\" from your Graveyard to your hand.",
+        "fr": "Vous pouvez payer 1000 Life Points ; ajoutez 1 \"Polymérisation\" depuis votre Cimetière à votre main.\n"
+      },
+      "image": {
+        "id": 84133008
+      }
+    },
+    {
+      "id": 96561011,
+      "set_number": "WCPP-EN009",
+      "rarity": "rare",
+      "name": {
+        "en": "Red-Eyes Darkness Dragon",
+        "fr": "Dragon des Ténèbres aux Yeux Rouges"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "level": 9,
+      "atk": 2400,
+      "def": 2000,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must be Special Summoned (from your hand) by Tributing 1 \"Red-Eyes B. Dragon\" and cannot be Special Summoned by other ways. This card gains 300 ATK for each Dragon-Type monster in your Graveyard.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Uniquement Invocable Spécialement (depuis votre main) en Sacrifiant 1 \"Dragon Noir aux Yeux Rouges\". Gagne 300 ATK pour chaque monstre Dragon dans votre Cimetière."
+      },
+      "image": {
+        "id": 96561011
+      }
+    },
+    {
+      "id": 22056710,
+      "set_number": "WCPP-EN010",
+      "rarity": "rare",
+      "name": {
+        "en": "Vampire Genesis",
+        "fr": "Vampire Genesis"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "zombie",
+      "level": 8,
+      "atk": 3000,
+      "def": 2100,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must be Special Summoned (from your hand) by banishing 1 \"Vampire Lord\" you control, and cannot be Special Summoned by other ways. Once per turn: You can discard 1 Zombie-Type monster to the Graveyard, then target 1 Zombie-Type monster in your Graveyard with a Level less than the discarded Zombie-Type monster's; Special Summon that target.",
+        "fr": "Ni Invocable Normalement ni Posable. Uniquement Invocable Spécialement (depuis votre main) en bannissant 1 \"Seigneur Vampire\" que vous contrôlez et non Invocable Spécialement autrement. Une fois par tour : vous pouvez défausser 1 monstre de Type Zombie au Cimetière, puis ciblez 1 monstre de Type Zombie dans votre Cimetière d'un Niveau inférieur à celui du monstre de Type Zombie défaussé ; Invoquez Spécialement la cible."
+      },
+      "image": {
+        "id": 22056710
+      }
+    },
+    {
+      "id": 19847532,
+      "set_number": "WCPP-EN011",
+      "rarity": "rare",
+      "name": {
+        "en": "Infernal Flame Emperor",
+        "fr": "Empereur De La Flamme Infernale"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "pyro",
+      "level": 9,
+      "atk": 2700,
+      "def": 1600,
+      "text": {
+        "en": "This card cannot be Special Summoned. When this card is Tribute Summoned, you can remove from play up to 5 FIRE monsters in your Graveyard. Destroy a number of Spell/Trap Cards on the field equal to the number of monsters removed from play for this effect.",
+        "fr": "Cette carte ne peut pas être Invoquée par Invocation Spéciale. Lorsque cette carte est Invoquée avec succès par Invocation Sacrifice, vous pouvez retiré du jeu jusqu'à 5 monstres FEU de votre Cimetière. Détruisez un nombre de Carte Magie et Piège égal au nombre de cartes qui vous avez retiré du jeu avec cet effet."
+      },
+      "image": {
+        "id": 19847532
+      }
+    },
+    {
+      "id": 10485110,
+      "set_number": "WCPP-EN012",
+      "rarity": "rare",
+      "name": {
+        "en": "Ocean Dragon Lord - Neo-Daedalus",
+        "fr": "Seigneur Dragon Océan - Néo-Dédale"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "sea_serpent",
+      "level": 8,
+      "atk": 2900,
+      "def": 1600,
+      "text": {
+        "en": "This card cannot be Normal Summoned or Set. This card cannot be Special Summoned except by Tributing 1 \"Levia-Dragon - Daedalus\". You can send \"Umi\" you control to the Graveyard to send all cards in both players' hands and on the field to the Graveyard, except this card.",
+        "fr": "Cette carte ne peut ni être Invoquée par Invocation Normale ni être Posée. Cette carte ne peut être Invoquée par Invocation Spéciale excépté en sacrifiant 1 \"Dragon-Levia - Dédale\" sur votre Terrain. Envoyez \"Umi\" de votre Terrain au Cimetière pour envoyer au Cimetière toutes les cartes dans la main des deux joueurs et sur le Terrain excepté cette carte."
+      },
+      "image": {
+        "id": 10485110
+      }
+    },
+    {
+      "id": 69933858,
+      "set_number": "WCPP-EN013",
+      "rarity": "rare",
+      "name": {
+        "en": "Gilford the Legend",
+        "fr": "Gilford, La Légende"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 8,
+      "atk": 2600,
+      "def": 2000,
+      "text": {
+        "en": "Cannot be Special Summoned. When this card is Normal Summoned: You can equip as many Equip Spell Cards from your Graveyard as possible to a Warrior-Type monster(s) you control.",
+        "fr": "Non Invocable Spécialement. Lorsque cette carte est Invoquée Normalement : vous pouvez équiper autant de Cartes Magie d'Équipement depuis votre Cimetière que possible à un ou plusieurs monstres de Type Guerrier que vous contrôlez."
+      },
+      "image": {
+        "id": 69933858
+      }
+    },
+    {
+      "id": 29436665,
+      "set_number": "WCPP-EN014",
+      "rarity": "rare",
+      "name": {
+        "en": "Dark Eradicator Warlock",
+        "fr": "Sorcier Eradicateur des Ténèbres"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 7,
+      "atk": 2500,
+      "def": 2100,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must be Special Summoned (from your hand) by Tributing 1 \"Dark Magician\", and cannot be Special Summoned by other ways. Each time a Normal Spell Card is activated, inflict 1000 damage to your opponent immediately after it resolves.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Uniquement Invocable Spécialement (depuis votre main) en Sacrifiant 1 \"Magicien Sombre\", et non Invocable Spécialement autrement. Chaque fois qu'une Carte Magie Normale est activée, infligez 1000 points de dommages à votre adversaire immédiatement après sa résolution."
+      },
+      "image": {
+        "id": 29436665
+      }
+    },
+    {
+      "id": 55737443,
+      "set_number": "WCPP-EN015",
+      "rarity": "rare",
+      "name": {
+        "en": "Exxod, Master of The Guard",
+        "fr": "Exxod, Maître de la Garde"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 8,
+      "atk": 0,
+      "def": 4000,
+      "text": {
+        "en": "This card cannot be Normal Summoned or Set. This card cannot be Special Summoned except by Tributing 1 \"sphinx\" monster. Each time an EARTH monster is Flip Summoned while this card remains face-up on the field, inflict 1000 damage to your opponent.",
+        "fr": "Cette carte ne peut ni être Invoquée par Invocation Normale ni être Posée. Cette carte ne peut être Invoquée par Invocation Spéciale excepté en sacrifiant 1 monstre sur votre Terrain qui inclut \"sphinx\" dans son nom de carte. Tant que cette carte est face recto sur le Terrain, à chaque fois qu'un monstre TERRE est Invoqué par Invocation Flip, infligez 1000 points de dommages aux Life Points de votre adversaire."
+      },
+      "image": {
+        "id": 55737443
+      }
+    },
+    {
+      "id": 14989021,
+      "set_number": "WCPP-EN016",
+      "rarity": "rare",
+      "name": {
+        "en": "Simorgh, Bird of Divinity",
+        "fr": "Simorgh, Oiseau de la Divinité"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 7,
+      "atk": 2700,
+      "def": 1000,
+      "text": {
+        "en": "This card cannot be Special Summoned. If you Tribute Summon this card, all Tributes must be WIND. Each player takes 1000 damage during each of their End Phases, while this card remains face-up on the field. This damage is decreased by 500 for each Spell/Trap Card the player controls.",
+        "fr": "Cette carte ne peut pas être Invoquée par Invocation Spéciale. Si vous faites l'Invocation Sacrifice de cette carte, le Sacrifice doit être de monstre VENT. Tant que cette carte est face recto sur le Terrain, les deux joueurs reçoivent 1000 points de dommages durant la End Phase de chaque joueur. Diminuez les dommages que chaque joueur reçoit quand cela arrive de 500 points pour chaque Carte Magie et Piège que ce joueur contrôle."
+      },
+      "image": {
+        "id": 14989021
+      }
+    },
+    {
+      "id": 85520851,
+      "set_number": "WCPP-EN017",
+      "rarity": "rare",
+      "name": {
+        "en": "Super Conductor Tyranno",
+        "fr": "Tyranno Super-Conducteur"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dinosaur",
+      "level": 8,
+      "atk": 3300,
+      "def": 1400,
+      "text": {
+        "en": "Once per turn: You can Tribute 1 monster; inflict 1000 damage to your opponent. This card cannot declare an attack the turn this effect is activated.",
+        "fr": "Une fois par tour : vous pouvez Sacrifier 1 monstre ; infligez 1000 points de dommages à votre adversaire. Cette carte ne peut pas déclarer d'attaque le tour où cet effet est activé."
+      },
+      "image": {
+        "id": 85520851
+      }
+    },
+    {
+      "id": 50933533,
+      "set_number": "WCPP-EN018",
+      "rarity": "rare",
+      "name": {
+        "en": "Ancient Gear Gadjiltron Dragon",
+        "fr": "Dragon Gadjiltron Rouages Ancients"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 8,
+      "atk": 3000,
+      "def": 2000,
+      "text": {
+        "en": "If this card attacks, your opponent cannot activate any Spell/Trap Cards until the end of the Damage Step. This card gains the appropriate effects if you Normal Summon it by Tributing these monsters.\n● Green Gadget: If this card attacks a Defense Position monster, inflict piercing battle damage to your opponent. \n● Red Gadget: If this card inflicts battle damage to your opponent: Inflict 400 damage to your opponent. \n● Yellow Gadget: If this card destroys an opponent's monster by battle: Inflict 600 damage to your opponent.",
+        "fr": "Si cette carte attaque, votre adversaire ne peut pas activer de Cartes Magie/Piège jusqu'à la fin de la Damage Step. Cette carte gagne les effets appropriés si vous l'Invoquez Normalement en Sacrifiant ces monstres.\n●Gadget Vert : Si cette carte attaque un monstre en Position de Défense, infligez des dommages de combat perçants à votre adversaire.\n●Gadget Rouge : Si cette carte inflige des dommages de combat à votre adversaire : infligez 400 points de dommages à votre adversaire.\n●Gadget Jaune : Si cette carte détruit un monstre de votre adversaire au combat : infligez 600 points de dommages à votre adversaire."
+      },
+      "image": {
+        "id": 50933533
+      }
+    },
+    {
+      "id": 3366982,
+      "set_number": "WCPP-EN019",
+      "rarity": "rare",
+      "name": {
+        "en": "Alligator's Sword Dragon",
+        "fr": "Dragon du Glaive de l'Alligator"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        88819587,
+        64428736
+      ],
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 5,
+      "atk": 1700,
+      "def": 1500,
+      "text": {
+        "en": "\"Baby Dragon\" + \"Alligator's Sword\"\nThis card can attack your opponent directly if the only face-up monsters they control are EARTH, WATER, or FIRE.",
+        "fr": "\"Bébé Dragon\" + \"Glaive de l'Alligator\"\nCette carte peut attaquer directement votre adversaire s'il contrôle uniquement des monstres TERRE, EAU ou FEU face recto."
+      },
+      "image": {
+        "id": 3366982
+      }
+    },
+    {
+      "id": 58074572,
+      "set_number": "WCPP-EN020",
+      "rarity": "rare",
+      "name": {
+        "en": "Mooyan Curry"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Choose 1 player; that player gains 200 Life Points."
+      },
+      "image": {
+        "id": 58074572
+      }
+    }
+  ]
+}

@@ -1,1 +1,237 @@
 # Cartes importées pas encore scriptées (travail à plusieurs) : tolérées par les tests. Vider à la fin.
+45815891 Scrap Archfiend
+61864793 Earthquake Giant
+97268402 Effect Veiler
+34257001 Dash Warrior
+60741115 Damage Eater
+96146814 A/D Changer
+23535429 Stronghold Guardian
+69529567 Playful Possum
+96914272 Egotistical Ape
+22318971 Uni-Horned Familiar
+58807980 Monoceros
+95291684 D.D. Unicorn Knight
+21296383 Unibird
+58685438 Bicorn Re'em
+94079037 Mine Mole
+20474741 Trident Warrior
+57568840 Delta Flyer
+83957459 Rhinotaurus
+20351153 Hypnocorn
+56746202 Scrap Chimera
+83135907 Scrap Goblin
+19139516 Scrap Beast
+55624610 Scrap Hunter
+82012319 Scrap Golem
+18407024 Wattbetta
+45801022 Wattlemur
+81896771 Wattpheasant
+17285476 Naturia Mosquito
+44789585 Naturia Beans
+20174189 Naturia Bamboo Shoot
+53162898 Amazoness Sage
+89567993 Amazoness Trainee
+15951532 Amazoness Queen
+52346240 Lock Cat
+88845345 Elephun
+15839054 Synchro Fusionist
+41224658 Ambitious Gofer
+87622767 Final Psychic Ogre
+14017402 Dragon Knight Draco-Equiste
+40101111 Ultimate Axon Kicker
+77506119 Thunder Unicorn
+13995824 Voltic Bicorn
+49389523 Lightning Tricorn
+76774528 Scrap Dragon
+2772236 Wattchimera
+49267971 Blind Spot Strike
+75652080 Double Cyclone
+1050684 Scrapyard
+48445393 Scrapstorm
+74439492 Scrap Sheen
+1834107 Wattcine
+37322745 Naturia Forest
+74717840 Landoise's Luminous Moss
+712559 Amazoness Village
+36100154 Amazoness Fighting Spirit
+63595262 Unicorn Beacon
+9999961 Beast Rage
+36484016 Miracle Synchro Fusion
+62472614 Pestilence
+98867329 Cursed Armaments
+35262428 Wiseman's Chalice
+61650133 Summoning Curse
+98645731 Pot of Duality
+34149830 Desperate Tag
+60534585 Battle Instinct
+97922283 Howl of the Wild
+23327298 Parallel Selection
+60312997 Reanimation Wave
+96700602 Barrier Wave
+22205600 Chain Whirlwind
+59699355 Scrap Rage
+95084054 Wattcannon
+22082163 Amazoness Willpower
+58477767 Queen's Pawn
+84962466 Beast Rising
+21350571 Horn of the Phantom Beast
+57355219 Paradox Fusion
+84749824 Solemn Warning
+20138923 Anti-Magic Prism
+56532632 Chivalry
+83027236 Light of Destruction
+71209500 Amazoness Scouts
+7304544 Naturia Pineapple
+44792253 D.D. Destroyer
+70187958 Dark Desertapir
+7582066 Psychic Nightmare
+33970665 Guts of Steel
+79965360 Amazoness Heirloom
+6459419 Amazoness Shamanism
+32854013 Super Rush Recklessly
+35563539 Mystical Refpanel
+47217354 Fabled Raven
+45586855 Ally of Justice Cyclone Creator
+21636650 Miracle's Wake
+13521194 Stygian Street Patrol
+85771019 Darklord Asmodeus
+11260714 Darklord Superbia
+47664723 Darklord Edeh Arae
+27762803 Naturia Beetle
+54161401 Naturia Rock
+80555116 Naturia Guardian
+16940215 Naturia Vein
+53944920 Genex Furnace
+89333528 Genex Gaia
+16828633 Genex Spare
+52222372 Genex Turbine
+89211486 Genex Doctor
+15605085 Genex Solar
+41090784 Dai-sojo of the Ice Barrier
+88494899 Medium of the Ice Barrier
+14983497 Mist Valley Baby Roc
+41978142 Mist Valley Executor
+77372241 Flamvell Grunika
+13761956 Flamvell Baby
+76650663 Ally of Justice Nullfier
+3648368 Ally of Justice Searcher
+45033006 Ally of Justice Enemy Catcher
+71438011 Ally of Justice Thunder Armor
+8822710 Ally of Justice Cosmic Gateway
+44811425 Worm Linx
+71315423 Worm Millidith
+7700132 Worm Noble
+33198837 Naturia Beast
+70583986 Dewloren, Tiger King of the Ice Barrier
+6588580 Thermal Genex
+33972299 Geo Genex
+69461394 Ally of Justice Field Marshal
+97651498 Fabled Lurrie
+24040093 Fabled Grimro
+60434101 Fabled Gallabas
+97439806 Fabled Kushano
+23927545 Jurrac Protops
+59312550 Jurrac Velo
+36717258 Jurrac Monoloph
+62701967 Jurrac Tyrannus
+99150062 Naturia Antjaw
+25654671 Naturia Spiderfang
+61049315 Naturia Rosewhip
+98437424 Naturia Cosmobeet
+24432029 Genex Blastfan
+51827737 Genex Recycled
+93211836 Genex Army
+20700531 Pilgrim of the Ice Barrier
+56704140 Geomancer of the Ice Barrier
+82199284 Mist Valley Falcon
+29587993 Mist Valley Apex Avian
+55982698 Ally of Justice Reverse Break
+82377606 Ally of Justice Unlimiter
+28465301 Worm Opera
+54860010 Worm Prince
+81254059 Worm Queen
+17649753 Worm Rakuyeh
+54048462 Fabled Valkyrus
+80032567 Jurrac Giganoto
+16527176 Naturia Leodrake
+43925870 Windmill Genex
+89310929 Mist Valley Thunder Lord
+255998 Rapid Warrior
+36643046 Synchron Explorer
+73048641 Half Shut
+47766694 Wild Tornado
+74860293 Junk Destroyer
+17573739 Alector, Sovereign of Birds
+9666558 Golem Dragon
+84133008 Monster Eye
+3366982 Alligator's Sword Dragon
+58074572 Mooyan Curry
+36521459 Malefic Stardust Dragon
+73040500 Fabled Urustos
+19439119 Fabled Krus
+46833854 Fabled Topi
+72328962 Fabled Soulkius
+8316661 Fabled Miztoji
+45711266 Jurrac Ptera
+71106375 Jurrac Iguanon
+8594079 Jurrac Brachis
+44689688 Jurrac Spinos
+70083723 Naturia Dragonfly
+7478431 Naturia Sunflower
+33866130 Naturia Cliff
+70261145 Naturia Tulip
+6256844 R-Genex Turbo
+32744558 R-Genex Overseer
+65149697 R-Genex Crusher
+1533292 R-Genex Magma
+38528901 Shock Troops of the Ice Barrier
+64926005 Samurai of the Ice Barrier
+90311614 Dewdark of the Ice Barrier
+37806313 Caravan of the Ice Barrier
+3204467 Worm Solid
+30299166 Worm Tentacles
+76683171 Worm Ugly
+2088870 Worm Victory
+39477584 Fabled Leviathan
+65961683 Jurrac Velphito
+2956282 Naturia Barkion
+38354937 Locomotion R-Genex
+65749035 Gungnir, Dragon of the Ice Barrier
+28183605 Dragunity Dux
+54578613 Dragunity Legionnaire
+81962318 Dragunity Tribus
+13361027 Dragunity Darkspear
+59755122 Dragunity Phalanx
+86840720 Fabled Dyf
+12235475 Fabled Ashenveil
+49633574 Fabled Oltro
+85028288 Jurrac Titano
+11012887 Jurrac Guaiba
+48411996 Jurrac Stauriko
+84905691 Naturia Horneedle
+11390349 Naturia Fruitfly
+47795344 Naturia Hydrangea
+73783043 R-Genex Accelerator
+10178757 R-Genex Oracle
+46572756 R-Genex Ultimum
+73061465 Spellbreaker of the Ice Barrier
+9056100 General Grunard of the Ice Barrier
+45450218 Ally of Justice Omni-Weapon
+72845813 Ally of Justice Quarantine
+8233522 Ally of Justice Cycle Reader
+35638627 Worm Warlord
+11722335 Worm Xex
+47111934 Worm Yagan
+74506079 Worm Zero
+900787 Dragunity Knight - Gae Bulg
+47395382 Fabled Ragin
+73483491 Vindikite R-Genex
+9888196 Ally of Justice Decisive Armor
+55690251 Darklord Desire
+89194033 Mystical Beast of Serket
+29762407 Temple of the Kings
+19642774 Fleur Synchron
+45037489 Chevalier de Fleur
+72022087 Liberty at Last!
+24696097 Shooting Star Dragon
+97489701 Red Nova Dragon

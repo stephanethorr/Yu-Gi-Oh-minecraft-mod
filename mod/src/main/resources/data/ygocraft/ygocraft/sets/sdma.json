@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "SDMA",
+  "name": {
+    "en": "Structure Deck: Marik (TCG)"
+  },
+  "release_date": "2010-10-15",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 38,
+  "cards": "ygocraft:cards/sdma.json",
+  "boosters": [
+    "ygocraft:sdma_special"
+  ],
+  "cover_card": 102380
+}

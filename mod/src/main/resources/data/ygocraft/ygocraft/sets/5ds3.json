@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "5DS3",
+  "name": {
+    "en": "Starter Deck: Duelist Toolbox"
+  },
+  "release_date": "2010-05-28",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 42,
+  "cards": "ygocraft:cards/5ds3.json",
+  "boosters": [
+    "ygocraft:5ds3_special"
+  ],
+  "cover_card": 74860293
+}
