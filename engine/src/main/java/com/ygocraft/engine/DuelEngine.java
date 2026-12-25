@@ -1658,6 +1658,9 @@ public final class DuelEngine {
                     || !pendingTriggers.isEmpty()) return false;
         } else if (speed == SpellSpeed.ONE && !(openState && state.phase().isMain())) return false;
         if (state.battleStep() == BattleStep.DAMAGE && !e.allowedInDamageStep()) return false;
+        if (!state.chain().isEmpty() && (c.data.isSpell() || c.data.isTrap()) && player != state.chain().top().controller()
+                && state.chain().top().effect().restriction() instanceof EffectParts.Restriction nst
+                && nst.kind() == EffectParts.RestrictionKind.NO_SPELL_TRAP_RESPONSE_TO_THIS_EFFECT) return false;   // Milla
         if (!state.chain().isEmpty() && state.chain().top().effect().restriction() instanceof EffectParts.Restriction rr
                 && rr.kind() == EffectParts.RestrictionKind.NO_RESPONSE_TO_THIS_EFFECT) return false;
 
@@ -2093,6 +2096,7 @@ public final class DuelEngine {
     private final List<Object[]> tempMods = new ArrayList<>();          // {carte, incarnation, atk (ou ATK d'origine remplacée), def, échéance, tour}
     private final boolean[] noBattleDamage = new boolean[2];
     private final boolean[] halvedBattleDamage = new boolean[2];
+    private final int[] halvedAllDamage = {-1, -1};                                  // tour (Damage Diet)
     private final int[] nextBattleDamageZero = new int[2];      // Mistral : tour où le prochain dommage de combat vaut 0
     private final int[] firstVictimSaved = new int[2];          // Silverwind : dernier tour où ce joueur a sauvé un monstre
     /** uid -> tour du dernier Sacrifice (tout / par un effet). */
@@ -3687,7 +3691,7 @@ public final class DuelEngine {
         if (ur != null && player != ur.controller() && restricted(ur, EffectParts.RestrictionKind.OPPONENT_TAKES_NO_DAMAGE_FROM)) return;
         if (damageBlocked(player, state.card(sourceUid), true)) return;                                          // Spirit Barrier
         if (damageToLp(player, false)) { if (amount > 0 && !noBattleDamage[player]) changeLp(player, amount); return; }   // Rainbow Life
-        if (halvedBattleDamage[player]) amount /= 2;
+        if (halvedBattleDamage[player] || halvedAllDamage[player] == state.turnNumber()) amount /= 2;
         if (amount <= 0 || noBattleDamage[player]) return;                 // ex. Kuriboh
         if (nextBattleDamageZero[player] == state.turnNumber()) { nextBattleDamageZero[player] = 0; return; }   // Mistral
         if (pendingAttack != null && sourceUid == pendingAttack[0]
@@ -5185,7 +5189,7 @@ public final class DuelEngine {
         for (int p = 0; p < 2; p++)
             if (battlerRule(p, EffectParts.RestrictionKind.REFLECT_BATTLE_DAMAGE) || reflecting(p)) { out[1 - p] += out[p]; out[p] = 0; }   // Swords Woman, Dimension Wall
         for (int p = 0; p < 2; p++) if (battlerRule(p, EffectParts.RestrictionKind.NO_BATTLE_DAMAGE_IN_ITS_BATTLES)) out[p] = 0;   // Fighter
-        for (int p = 0; p < 2; p++) if (halvedBattleDamage[p]) out[p] /= 2;
+        for (int p = 0; p < 2; p++) if (halvedBattleDamage[p] || halvedAllDamage[p] == state.turnNumber()) out[p] /= 2;
         for (int p = 0; p < 2; p++) if (noBattleDamage[p] || nextBattleDamageZero[p] == state.turnNumber()) out[p] = 0;   // Kuriboh…
         if (damageBlocked(defender, atk, true)) out[defender] = 0;                // Spirit Barrier, Hallowed Life Barrier
         if (def != null && damageBlocked(attacker, def, true)) out[attacker] = 0;
@@ -8016,9 +8020,9 @@ public final class DuelEngine {
         }
 
         @Override public boolean equipMonsterOnSide(CardInstance monster, CardInstance holder, int side) {
-            // depuis le Terrain (Relinquished), le Cimetière (Sword Hunter), la main ou le Deck (Dragunity)
+            // depuis le Terrain (Relinquished), le Cimetière (Sword Hunter), la main, le Deck (Dragunity) ou banni (Sea Lancer)
             if ((monster.zone() != ZoneType.MONSTER_ZONE && monster.zone() != ZoneType.GRAVEYARD && monster.zone() != ZoneType.HAND
-                    && monster.zone() != ZoneType.DECK) || holder.zone() != ZoneType.MONSTER_ZONE) return false;
+                    && monster.zone() != ZoneType.DECK && monster.zone() != ZoneType.BANISHED) || holder.zone() != ZoneType.MONSTER_ZONE) return false;
             int zone = state.player(side).freeSpellTrapZone();
             if (zone < 0 || monster.isToken()) return false;
             moveCard(monster, ZoneType.SPELL_TRAP_ZONE, zone, side);
@@ -8212,6 +8216,13 @@ public final class DuelEngine {
             silentMutation = true;
             negatedVictims.put(c.uid, c.incarnation());
         }
+
+        @Override public void halveDamageThisTurn(int player) {
+            halveEffectDamageThisTurn(player);
+            halvedAllDamage[player] = state.turnNumber();
+        }
+
+        @Override public void muteUntilOpenState(int player) { silentMutation = true; mutedPlayer = player; }
 
         @Override public void halveEffectDamageThisTurn(int player) { silentMutation = true; halvedEffectDamage[player] = state.turnNumber(); }
 

@@ -1353,6 +1353,12 @@ public interface EffectContext {
     /** « Halve all effect damage you take this turn ». */
     void halveEffectDamageThisTurn(int player);
 
+    /** « Halve all damage you take this turn » : combat et effets. */
+    void halveDamageThisTurn(int player);
+
+    /** Ce joueur n'active plus rien jusqu'au retour à l'état libre (Evo-Karma, après une Invocation). */
+    void muteUntilOpenState(int player);
+
     /** Nombre de fois que {@code player} a subi des dommages d'effet ce tour-ci. */
     int effectDamageCountThisTurn(int player);
 

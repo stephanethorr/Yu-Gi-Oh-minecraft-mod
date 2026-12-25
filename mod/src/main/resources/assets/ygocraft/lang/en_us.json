@@ -1560,5 +1560,8 @@
   "ygocraft.select.take_control": "Choose the monster to take control of",
   "ygocraft.ui.action.activate.mail": "Mail",
   "ygocraft.select.detach_from": "Choose the monster to detach materials from",
-  "ygocraft.select.send_to_gy": "Choose the card to send to the Graveyard"
+  "ygocraft.select.send_to_gy": "Choose the card to send to the Graveyard",
+  "ygocraft.ui.action.activate.choke": "Banish card",
+  "ygocraft.ui.action.activate.grave_diet": "Halve damage",
+  "ygocraft.ui.action.activate.summon": "Summon Fairy"
 }

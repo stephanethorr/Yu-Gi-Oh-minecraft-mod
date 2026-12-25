@@ -1044,7 +1044,8 @@ public final class EffectParts {
         /** règle de la carte : la procédure « by banishing … from your Extra Deck » (Malefic Stardust Dragon) */
         PROCEDURE_BANISHES_FROM_EXTRA,
         /** « You can Special Summon this card from your hand in face-up Defense Position » (Boost Warrior) */
-        PROCEDURE_IN_DEFENSE
+        PROCEDURE_IN_DEFENSE,
+        NO_SPELL_TRAP_RESPONSE_TO_THIS_EFFECT
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}
