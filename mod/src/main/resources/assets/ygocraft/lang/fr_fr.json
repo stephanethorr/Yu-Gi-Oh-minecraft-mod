@@ -1613,5 +1613,16 @@
   "ygocraft.ui.action.activate.bust": "Détruire",
   "ygocraft.ui.action.activate.veil": "Annuler attaque",
   "ygocraft.ui.action.activate.guard": "Annuler attaque",
-  "ygocraft.ui.action.activate.light_grepher": "Bannir LUMIÈRE"
+  "ygocraft.ui.action.activate.light_grepher": "Bannir LUMIÈRE",
+  "ygocraft.ui.action.activate.level_up": "Niveau +1",
+  "ygocraft.ui.action.activate.level_down": "Niveau -1",
+  "ygocraft.select.lose_atk": "Choisissez le monstre qui perd 1000 ATK",
+  "ygocraft.select.level_to_copy": "Choisissez le monstre dont le Niveau est copié",
+  "ygocraft.select.acid_golem": "Golem Acide : détacher un Matériel ou subir 2000 dommages ?",
+  "ygocraft.option.acid_detach": "Détacher 1 Matériel",
+  "ygocraft.option.acid_damage": "Subir 2000 dommages",
+  "ygocraft.select.lucky_straight": "Total de 7 : choisissez un effet",
+  "ygocraft.option.lucky_send": "Envoyer les autres cartes au Cimetière",
+  "ygocraft.option.lucky_summon": "Invoquer un monstre",
+  "ygocraft.option.lucky_draw": "Piocher 3, défausser 2"
 }

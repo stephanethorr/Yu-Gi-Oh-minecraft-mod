@@ -1613,5 +1613,16 @@
   "ygocraft.ui.action.activate.bust": "Destroy it",
   "ygocraft.ui.action.activate.veil": "Negate attack",
   "ygocraft.ui.action.activate.guard": "Negate attack",
-  "ygocraft.ui.action.activate.light_grepher": "Banish LIGHT"
+  "ygocraft.ui.action.activate.light_grepher": "Banish LIGHT",
+  "ygocraft.ui.action.activate.level_up": "Level +1",
+  "ygocraft.ui.action.activate.level_down": "Level -1",
+  "ygocraft.select.lose_atk": "Choose the monster that loses 1000 ATK",
+  "ygocraft.select.level_to_copy": "Choose the monster whose Level is copied",
+  "ygocraft.select.acid_golem": "Acid Golem: detach a material or take 2000 damage?",
+  "ygocraft.option.acid_detach": "Detach 1 material",
+  "ygocraft.option.acid_damage": "Take 2000 damage",
+  "ygocraft.select.lucky_straight": "Roll of 7: choose an effect",
+  "ygocraft.option.lucky_send": "Send all other cards to the GY",
+  "ygocraft.option.lucky_summon": "Special Summon a monster",
+  "ygocraft.option.lucky_draw": "Draw 3, discard 2"
 }

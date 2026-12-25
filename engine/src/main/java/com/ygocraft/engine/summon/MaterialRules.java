@@ -523,6 +523,15 @@ public final class MaterialRules {
         return m.monster().isTuner() && (m.name().equals(name) || name.contains("Synchron") && m.text().contains(SYNCHRON_WILD));
     }
 
+    private static final java.util.regex.Pattern XYZ_ON_TOP =
+            java.util.regex.Pattern.compile("You can also Xyz Summon this card by using a \"([^\"]+)\" you control as the Xyz Material");
+
+    /** Nom du monstre sur lequel ce Xyz peut aussi être Invoqué seul, ou null. */
+    public static String xyzOnTopOf(CardData xyz) {
+        var m = XYZ_ON_TOP.matcher(xyz.text());
+        return m.find() ? m.group(1) : null;
+    }
+
     /** « 2 Level 4 monsters », « 3+ Level 5 LIGHT monsters », « 2 or more Level 4 Dragon-Type monsters ». */
     private static final java.util.regex.Pattern XYZ_LINE = java.util.regex.Pattern.compile(
             "^(\\d+)(\\+| or more)? Level (\\d+) (?:([A-Za-z -]+?) )?[Mm]onsters(?=[ \\t]*(?:\\r|\\n|$)| /| \\()");

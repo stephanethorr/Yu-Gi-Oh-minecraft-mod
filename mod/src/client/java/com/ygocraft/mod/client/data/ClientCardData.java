@@ -179,6 +179,7 @@ public final class ClientCardData {
     /** « You can Special Summon this card (from your hand) » sans être « Cannot be Normal Summoned » (The Fiend Megacyber). */
     public static synchronized boolean selfSpecialFromHand(long id) {
         String en = englishText(id);
+        if (en.contains("Must first be Special Summoned (from your hand) while you control no monsters")) return true;   // Photon Thrasher
         return !cannotNormalSummon(id) && (en.contains("Special Summon this card (from your hand)")
                 || graveProcedure(id)
                 || en.contains("to Special Summon this card when")                    // Andro Sphinx, Sphinx Teleia
@@ -190,6 +191,9 @@ public final class ClientCardData {
                 || en.contains("to Special Summon this card from your hand.") && (en.contains("\"Eva Token\"") || removesACounters(id))
                 || en.contains("Special Summon it (from your hand)"));                // Guardian Grarl
     }
+
+    /** Xyz aussi Invocable avec 1 seul monstre nommé comme Matériel (Number C39: Utopia Ray). */
+    public static synchronized boolean xyzOnTop(long id) { return englishText(id).contains("You can also Xyz Summon this card by using"); }
 
     /** Endymion : la procédure de la main vaut aussi depuis le Cimetière. */
     public static synchronized boolean graveProcedure(long id) {
@@ -401,6 +405,7 @@ public final class ClientCardData {
         token(48115278L, "Block Token", "Jeton Bloc", "EARTH", "rock", 4, 1000, 1500);
         token(56597273L, "Cloudian Token", "Jeton Nubien", "WATER", "fairy", 1, 0, 0);
         token(44330099L, "Emissary of Darkness Token", "Jeton Émissaire des Ténèbres", "LIGHT", "fairy", 7, 0, 0);
+        token(17418745L, "Photon Token", "Jeton Photon", "LIGHT", "thunder", 4, 2000, 0);
         token(28355719L, "Double Dude Token", "Jeton Double Mec", "DARK", "warrior", 4, 1000, 1000);
         token(68815402L, "Wild Fire Token", "Jeton Feu Sauvage", "FIRE", "pyro", 3, 1000, 1000);
         token(16946850L, "Synthetic Seraphim Token", "Jeton Séraphin Synthétique", "LIGHT", "fairy", 1, 300, 300);
