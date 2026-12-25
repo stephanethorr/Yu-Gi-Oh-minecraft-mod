@@ -314,6 +314,8 @@ public final class EffectParts {
 
     /** Restriction continue (tant que la carte source est face recto sur le Terrain). */
     public enum RestrictionKind {
+        /** les monstres concernés ne peuvent pas être Invoqués par Flip (Photon Sanctuary) */
+        NO_FLIP_SUMMON,
         /** la source ne peut pas être choisie comme cible d'attaque par les attaquants concernés (Geomancer of the Ice Barrier) */
         CANNOT_BE_ATTACKED_BY,
         /** le joueur contrôlant les cartes concernées n'active qu'une carte Magie/Piège par tour (Medium of the Ice Barrier) */

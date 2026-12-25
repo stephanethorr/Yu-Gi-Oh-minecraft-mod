@@ -747,7 +747,7 @@ public final class DuelEngine {
                 || c.position() != BattlePosition.FACE_DOWN_DEFENSE
                 || c.turnPlaced() == state.turnNumber() || c.positionChangedThisTurn())
             return E_INVALID_CARD;
-        if (summonForbidden(false, player)) return E_SUMMON_FORBIDDEN;
+        if (summonForbidden(false, player) || restricted(c, EffectParts.RestrictionKind.NO_FLIP_SUMMON)) return E_SUMMON_FORBIDDEN;
         if (!summonConditionMet(c, player)) return E_SUMMON_FORBIDDEN;           // Guardians
         if (uniqueCopyControlled(c, player)) return E_INVALID_CARD;               // Gravekeeper's Chief
         if (warlordsForbid(c, player)) return E_SUMMON_FORBIDDEN;                 // Rivalry of Warlords
@@ -899,7 +899,7 @@ public final class DuelEngine {
         List<CardData> data = mats.stream().map(c -> c.data).toList();
         boolean ok = switch (frame) {
             case SYNCHRO -> !ruleActive(EffectParts.RestrictionKind.NO_SYNCHRO_SUMMONS) && synchroFits(m, mats);   // Discord
-            case XYZ -> xyzFits(m, mats);
+            case XYZ -> xyzFits(m, mats) || xyzOnTop(m, mats);
             default -> com.ygocraft.engine.summon.MaterialRules.link(m.data, data);
         };
         if (!ok) return E_MATERIALS;
@@ -914,11 +914,15 @@ public final class DuelEngine {
         };
         if (type == SummonType.XYZ) {
             // les matériels quittent le terrain AVANT l'arrivée du Xyz, puis lui sont attachés
+            List<CardInstance> held = new ArrayList<>();
+            boolean onTop = xyzOnTop(m, mats);                          // Utopia Ray : les matériels du monstre remplacé suivent
             for (CardInstance c : mats) {
-                for (CardInstance u : c.overlayUnits()) moveCard(u, ZoneType.GRAVEYARD, -1);   // matériels d'un Xyz utilisé
+                for (CardInstance u : List.copyOf(c.overlayUnits())) {
+                    if (!onTop) moveCard(u, ZoneType.GRAVEYARD, -1);    // matériels d'un Xyz utilisé
+                    else { state.moveCard(u, ZoneType.GRAVEYARD, u.owner, -1); held.add(u); }
+                }
                 onLeaveField(c);
             }
-            List<CardInstance> held = new ArrayList<>();
             for (CardInstance c : mats) { state.moveCard(c, ZoneType.GRAVEYARD, c.owner, -1); held.add(c); }
             placeProcedureMonster(m, zone, player, type);
             for (CardInstance c : held) {
@@ -1097,13 +1101,19 @@ public final class DuelEngine {
             for (int mask = 1; mask < 1 << pool.size(); mask++) {
                 List<CardInstance> mats = new ArrayList<>();
                 for (int i = 0; i < pool.size(); i++) if ((mask & 1 << i) != 0) mats.add(pool.get(i));
-                if (!xyzFits(m, mats)) continue;
+                if (!xyzFits(m, mats) && !xyzOnTop(m, mats)) continue;
                 Set<Integer> uids = mats.stream().map(c -> c.uid).collect(java.util.stream.Collectors.toSet());
                 if (!com.ygocraft.engine.summon.ExtraDeckZones.allowed(state, player, m.data, m.isFaceUp(), uids).isEmpty())
                     out.add(new Action.ProcedureSummon(m.uid, mats.stream().map(c -> c.uid).toList(), Action.ANY_ZONE));
             }
         }
         return out;
+    }
+
+    /** « You can also Xyz Summon this card by using a "X" you control as the Xyz Material » (Number C39: Utopia Ray). */
+    private boolean xyzOnTop(CardInstance m, List<CardInstance> mats) {
+        String name = com.ygocraft.engine.summon.MaterialRules.xyzOnTopOf(m.data);
+        return name != null && mats.size() == 1 && mats.getFirst().data.name().equals(name);
     }
 
     private boolean xyzFits(CardInstance m, List<CardInstance> mats) {
@@ -1467,7 +1477,9 @@ public final class DuelEngine {
                     && (resolving == null || resolving.source() != f[3])) return true;     // « other monsters » : pas l'effet de la carte elle-même (Gateway)
         for (CardInstance src : state.allCards())
             if (src != consideredGone && src.controller() == player && src.zone().isOnField() && src.isFaceUp()
-                    && hasOwnRule(src, EffectParts.RestrictionKind.CONTROLLER_CANNOT_SUMMON) && !effectsNegated(src)) return true;
+                    && (hasOwnRule(src, EffectParts.RestrictionKind.CONTROLLER_CANNOT_SUMMON)
+                    || special && hasOwnRule(src, EffectParts.RestrictionKind.CONTROLLER_CANNOT_SPECIAL_SUMMON))   // Acid Golem
+                    && !effectsNegated(src)) return true;
         if (special) for (CardInstance m : state.monstersOnField()) {             // Djinn Releaser of Rituals
             int[] lock = cardCounters.get(m.uid + ":djinn_lock");
             if (lock != null && lock[0] == m.incarnation() && m.isFaceUp() && lock[1] - 1 != player) return true;
@@ -6760,7 +6772,7 @@ public final class DuelEngine {
 
         @Override public boolean specialSummonToken(CardData token, int player, BattlePosition position) {
             int zone = state.player(player).freeMonsterZone();
-            if (zone < 0 || summonsStopped(true) || summonBlocked(state.detached(token, player), player)) return false;
+            if (zone < 0 || summonForbidden(true, player) || summonBlocked(state.detached(token, player), player)) return false;
             CardInstance c = state.createToken(token, player, zone);
             c.setPosition(position);
             c.setTurnPlaced(state.turnNumber());
@@ -8843,7 +8855,7 @@ public final class DuelEngine {
         }
 
         @Override public void negateEffects(CardInstance c) {
-            if (c.zone() != ZoneType.MONSTER_ZONE) return;
+            if (!c.zone().isOnField()) return;
             silentMutation = true;
             negatedVictims.put(c.uid, c.incarnation());
         }
