@@ -1517,5 +1517,10 @@
   "ygocraft.select.banish_hand_card": "Also banish 1 random card from your opponent's hand?",
   "ygocraft.select.vylon_matter": "Vylon Matter: choose an effect",
   "ygocraft.option.draw": "Draw 1",
-  "ygocraft.ui.action.activate.grave_yokai": "Level -1 (GY)"
+  "ygocraft.ui.action.activate.grave_yokai": "Level -1 (GY)",
+  "ygocraft.ui.action.activate.absorb_synchro": "Equip Synchro",
+  "ygocraft.ui.action.activate.release": "Summon equipped",
+  "ygocraft.ui.action.activate.dive": "Direct attack",
+  "ygocraft.select.gain_atk": "Choose the monster that gains ATK",
+  "ygocraft.ui.action.activate.deploy": "Summon Army"
 }

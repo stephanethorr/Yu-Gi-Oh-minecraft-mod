@@ -1005,6 +1005,8 @@ public final class EffectParts {
         SENT_INSTEAD_OF_LONE_MONSTER,
         /** les monstres concernés ne peuvent pas être ciblés par des effets de Piège (Jurrac Titano) */
         CANNOT_BE_TARGETED_BY_TRAPS,
+        /** … ne peuvent pas être ciblés par les effets des monstres Synchro (Meklord Fortress) */
+        CANNOT_BE_TARGETED_BY_SYNCHRO,
         /** face recto en Attaque : l'adversaire subit les dommages d'effet de SES cartes que le contrôleur aurait subis (Draco-Equiste) */
         REFLECTS_EFFECT_DAMAGE,
         /** les monstres détruits au combat PAR un monstre concerné vont au-dessous du Deck de leur propriétaire (Amazoness Trainee) */
