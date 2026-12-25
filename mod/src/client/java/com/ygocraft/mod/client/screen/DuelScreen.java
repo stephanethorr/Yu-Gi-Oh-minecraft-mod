@@ -348,7 +348,6 @@ public final class DuelScreen extends Screen {
         if (v == null) return;
         int y = r.y() + 1;
         for (DuelView.Marker m : v.markersOf(c.uid())) {
-            if (m.key().equals(DuelView.Marker.HAND_PROCEDURE)) continue;
             String s = shortMarker(m);
             float scale = Math.min(1f, (r.w() - 4) / (float) (font.width(s) + 6));
             int w = Math.round((font.width(s) + 6) * scale), h = Math.round(11 * scale);
@@ -401,8 +400,7 @@ public final class DuelScreen extends Screen {
     private List<Component> markerLines(int uid) {
         DuelView v = duel.view();
         if (v == null) return List.of();
-        return v.markersOf(uid).stream().filter(m -> !m.key().equals(DuelView.Marker.HAND_PROCEDURE))
-                .map(m -> (Component) Component.translatable("ygocraft.ui.marker." + m.key(), markerValue(m))).toList();
+        return v.markersOf(uid).stream().map(m -> (Component) Component.translatable("ygocraft.ui.marker." + m.key(), markerValue(m))).toList();
     }
 
     /** Valeur affichée : le nom du Type déclaré (The Regulation of Tribe…), sinon le nombre. */
@@ -1032,11 +1030,11 @@ public final class DuelScreen extends Screen {
             acts.add(action("ygocraft.ui.action.synchro", this::openExtraDeck));
         if (myOpenTurn && phase.startsWith("MAIN") && mayXyz(v, me))
             acts.add(action("ygocraft.ui.action.xyz", this::openExtraDeck));
-        if (myOpenTurn && phase.startsWith("MAIN")) for (CardView gy : v.cards()) {      // Endymion, Grapha depuis le Cimetière
+        if (myOpenTurn && phase.startsWith("MAIN")) for (CardView gy : v.cards()) {      // Endymion depuis le Cimetière
             CardInfo known = gy.hidden() || gy.zone() != ZoneType.GRAVEYARD || gy.controller() != me ? null : info(gy.cardId());
-            if (known != null && (ClientCardData.graveProcedure(gy.cardId()) || hasProcedure(v, gy.uid()))) acts.add(new UiButton(new Rect(0, 0, 0, 0),
+            if (known != null && ClientCardData.graveProcedure(gy.cardId())) acts.add(new UiButton(new Rect(0, 0, 0, 0),
                     Component.translatable("ygocraft.ui.action.summon_from_gy", known.name()),
-                    () -> beginHandProcedure(gy.uid(), v, me)));
+                    () -> send(new Action.ProcedureSummon(gy.uid(), List.of(), Action.ANY_ZONE))));
         }
         if (myOpenTurn) for (ActivatableEffect e : prompt.activatable()) {        // Magie utilisable depuis le Cimetière (Diamond Dude)
             CardView spell = duel.card(e.uid());
@@ -1058,7 +1056,7 @@ public final class DuelScreen extends Screen {
             boolean main = phase.startsWith("MAIN");
             boolean nomi = ClientCardData.cannotNormalSummon(c.cardId());
             if (c.zone() == ZoneType.HAND && main && info.isMonster()
-                    && (hasProcedure(v, c.uid()) || (nomi && ClientCardData.tributeProcedure(c.cardId())) || ClientCardData.selfSpecialFromHand(c.cardId())))
+                    && ((nomi && ClientCardData.tributeProcedure(c.cardId())) || ClientCardData.selfSpecialFromHand(c.cardId())))
                 acts.add(action("ygocraft.ui.action.special_summon", () -> beginHandProcedure(c.uid(), v, me)));
             if (c.zone() == ZoneType.HAND && main && info.isMonster() && !info.needsSpecialProcedure() && !nomi) {
                 int tributes = tributesFor(c, info);
@@ -1513,11 +1511,6 @@ public final class DuelScreen extends Screen {
                 Mode.MATERIALS);
     }
 
-
-    /** Le serveur signale que ce monstre a une procédure d'Invocation Spéciale (le texte ne suffit pas à le deviner). */
-    private static boolean hasProcedure(DuelView v, int uid) {
-        return v.markersOf(uid).stream().anyMatch(m -> m.key().equals(DuelView.Marker.HAND_PROCEDURE));
-    }
 
     /** Invocation Spéciale depuis la main par sacrifice (Gate Guardian, Larvae Moth…) : le serveur vérifie les matériels. */
     private void beginHandProcedure(int handUid, DuelView v, int me) {
