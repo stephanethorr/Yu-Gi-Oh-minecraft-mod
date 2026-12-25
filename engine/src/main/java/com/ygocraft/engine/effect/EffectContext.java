@@ -198,6 +198,12 @@ public interface EffectContext {
     com.ygocraft.engine.card.Attribute attribute(CardInstance c);
     /** « Also treated as … » compris (Elemental Mistress Doriado) : à utiliser pour tout test d'Attribut, jamais {@code attribute(c) ==}. */
     boolean hasAttribute(CardInstance c, com.ygocraft.engine.card.Attribute a);
+    /** « becomes that Attribute » : cette carte seulement, jusqu'à la fin du tour ou tant qu'elle reste face recto. */
+    void changeAttribute(CardInstance c, com.ygocraft.engine.card.Attribute a, boolean thisTurnOnly);
+    /** Un Matériel non-Syntoniseur de l'Invocation Synchro de ce monstre avait cet Attribut (Genex Ally Triarm). */
+    boolean synchroUsedAttribute(CardInstance synchro, com.ygocraft.engine.card.Attribute a);
+    /** Cartes bannies par la procédure d'Invocation de ce monstre, encore bannies, avec leur position d'avant (D.D. Sprite). */
+    java.util.Map<CardInstance, BattlePosition> banishedCardsForSummon(CardInstance c);
     /** La carte source retient cet Attribut, visible par les deux joueurs (voir BECOMES_DECLARED_ATTRIBUTE). */
     void declareAttribute(com.ygocraft.engine.card.Attribute attribute);
     /** Lance un dé à 6 faces (résultat montré aux deux joueurs). Aucun choix ne doit suivre. */

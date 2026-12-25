@@ -1309,5 +1309,8 @@
   "ygocraft.ui.action.activate.formula": "Synchro Summon",
   "ygocraft.ui.action.activate.enishi": "Return monster",
   "ygocraft.ui.action.activate.daredevil": "Move counter",
-  "ygocraft.ui.action.activate.grave_guard": "Protect Dragon"
+  "ygocraft.ui.action.activate.grave_guard": "Protect Dragon",
+  "ygocraft.ui.action.activate.wind": "Wind: hand",
+  "ygocraft.ui.action.activate.water": "Water: S/T",
+  "ygocraft.ui.action.activate.dark": "Dark: destroy"
 }

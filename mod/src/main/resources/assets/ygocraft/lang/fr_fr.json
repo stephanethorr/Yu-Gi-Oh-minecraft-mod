@@ -1309,5 +1309,8 @@
   "ygocraft.ui.action.activate.formula": "Synchro",
   "ygocraft.ui.action.activate.enishi": "Renvoyer",
   "ygocraft.ui.action.activate.daredevil": "Compteur",
-  "ygocraft.ui.action.activate.grave_guard": "Protéger Dragon"
+  "ygocraft.ui.action.activate.grave_guard": "Protéger Dragon",
+  "ygocraft.ui.action.activate.wind": "Vent : main",
+  "ygocraft.ui.action.activate.water": "Eau : M/P",
+  "ygocraft.ui.action.activate.dark": "Ténèbres"
 }
