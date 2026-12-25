@@ -1529,5 +1529,10 @@
   "ygocraft.ui.action.activate.blade_negate": "Annuler",
   "ygocraft.ui.action.activate.taming_turn": "Changer position",
   "ygocraft.ui.action.activate.taming_take": "Contrôler",
-  "ygocraft.ui.action.activate.dojo": "Invoquer (Dojo)"
+  "ygocraft.ui.action.activate.dojo": "Invoquer (Dojo)",
+  "ygocraft.select.aqua_effect": "Aquamiroir : quel effet ?",
+  "ygocraft.select.aqua_deck": "Regarder quel Deck ?",
+  "ygocraft.option.aqua_set": "Cartes Posées",
+  "ygocraft.option.aqua_deck": "2 du dessus",
+  "ygocraft.option.aqua_both": "Les deux"
 }
