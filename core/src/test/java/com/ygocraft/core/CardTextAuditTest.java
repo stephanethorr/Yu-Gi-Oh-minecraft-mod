@@ -103,6 +103,7 @@ class CardTextAuditTest {
             Map.entry("98719226:300", "Compteurs A : perte appliquée par le moteur (aCounterLoss)"),
             Map.entry("51192573:300", "Compteurs A : perte appliquée par le moteur (aCounterLoss)"),
             Map.entry("74367458:special summon", "condition « Normal or Special Summoned », pas une Invocation"),
+            Map.entry("96930127:and if you do, banish", "Chain Dog : « banish it when it leaves the field » (banishWhenItLeaves), pas un envoi immédiat"),
             Map.entry("3429238:and if you do, banish", "« discard, and if you do, banish this card » : rien n'est détruit"),
             Map.entry("16825874:negate", "règle SYNCHRO_HAND_PARTNER : le moteur annule le Synchro (applySynchroGrants)"),
             Map.entry("87319876:400", "règle SYNCHRO_GUARD : -400 appliqués par le moteur (backToBattleStep)"));
