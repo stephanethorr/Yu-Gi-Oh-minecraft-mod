@@ -1037,6 +1037,60 @@
         "Grenosaurus": 2
       }
     },
-    {"name": "Test 19 - Generation Force et Photon Shockwave", "try": ["Mask Change : cible un HERO, choisis le Masked HERO de l'Extra Deck.", "Gishki Diviner : déclare un nom de carte ; la carte du dessus du Deck est montrée.", "Star Changer : deux boutons, Niveau +1 ou -1.", "Galaxy-Eyes Photon Dragon : au combat contre un Xyz, bannis les deux ; ils reviennent en fin de Battle Phase (+500 ATK par Matériel).", "Xyz Territory : quand un Xyz serait détruit, le jeu propose de détacher à la place.", "Grapha : renvoie un Dark World pour le ramener du Cimetière."], "cards": {"Mask Change": 3, "Elemental HERO Sparkman": 3, "Gishki Diviner": 2, "Star Changer": 3, "Galaxy-Eyes Photon Dragon": 2, "Xyz Territory": 2, "Grapha, Dragon Lord of Dark World": 2, "Snoww, Unlight of Dark World": 3, "The Gates of Dark World": 2, "Gagaga Magician": 3, "Gogogo Golem": 3, "Pot of Greed": 3, "Graceful Charity": 3, "Upstart Goblin": 3, "Harpie's Feather Duster": 1, "Gene-Warped Warwolf": 2, "Number 39: Utopia": 2, "Masked HERO Goka": 1, "Masked HERO Vapor": 1}}
+    {"name": "Test 19 - Generation Force et Photon Shockwave", "try": ["Mask Change : cible un HERO, choisis le Masked HERO de l'Extra Deck.", "Gishki Diviner : déclare un nom de carte ; la carte du dessus du Deck est montrée.", "Star Changer : deux boutons, Niveau +1 ou -1.", "Galaxy-Eyes Photon Dragon : au combat contre un Xyz, bannis les deux ; ils reviennent en fin de Battle Phase (+500 ATK par Matériel).", "Xyz Territory : quand un Xyz serait détruit, le jeu propose de détacher à la place.", "Grapha : renvoie un Dark World pour le ramener du Cimetière."], "cards": {"Mask Change": 3, "Elemental HERO Sparkman": 3, "Gishki Diviner": 2, "Star Changer": 3, "Galaxy-Eyes Photon Dragon": 2, "Xyz Territory": 2, "Grapha, Dragon Lord of Dark World": 2, "Snoww, Unlight of Dark World": 3, "The Gates of Dark World": 2, "Gagaga Magician": 3, "Gogogo Golem": 3, "Pot of Greed": 3, "Graceful Charity": 3, "Upstart Goblin": 3, "Harpie's Feather Duster": 1, "Gene-Warped Warwolf": 2, "Number 39: Utopia": 2, "Masked HERO Goka": 1, "Masked HERO Vapor": 1}},
+    {
+      "name": "Test 20 - Inzektors, Ninjas et Xyz",
+      "try": [
+        "Photon Thrasher : avec aucun monstre, bouton d'Invocation Spéciale depuis la main.",
+        "Inzektors : équipe puis retire l'équipement ; l'effet et ses cibles doivent être proposés.",
+        "Overlay Eater : depuis le Cimetière, clique la carte dans la pile ; le bouton « Activer » est dessous (et en bas à gauche).",
+        "Upstart Golden Ninja : choisis un Ninja à Invoquer, recto ou verso.",
+        "Ninjitsu Art of Duplication : choix de plusieurs Ninjas et de leur position."
+      ],
+      "cards": {
+        "Photon Thrasher": 3,
+        "Inzektor Dragonfly": 3,
+        "Inzektor Hornet": 3,
+        "Inzektor Ladybug": 3,
+        "Inzektor Centipede": 3,
+        "Overlay Eater": 3,
+        "Upstart Golden Ninja": 3,
+        "Ninjitsu Art of Duplication": 3,
+        "Armed Ninja": 3,
+        "Masked Ninja Ebisu": 3,
+        "Pot of Greed": 1,
+        "Upstart Goblin": 3,
+        "Trade-In": 3,
+        "Luster Dragon": 3
+      }
+    },
+    {
+      "name": "Test 21 - Cimetière et nouvelles Invocations",
+      "try": [
+        "Dharc : boutons d'Invocation depuis la main et depuis le Deck.",
+        "Lightpulsar Dragon : Invoque-le depuis la main ET depuis le Cimetière.",
+        "Gaia Dragon : Invocation Xyz sur un seul Xyz de Rang 5 ou 6.",
+        "Utopia Ray : Invocation Xyz sur Utopia seule.",
+        "Nebthet : l'Invocation depuis la main doit te laisser choisir le Sacrifice.",
+        "Fallen Angel of Roses : bouton d'Invocation depuis la main."
+      ],
+      "cards": {
+        "Familiar-Possessed - Dharc": 3,
+        "Lightpulsar Dragon": 3,
+        "Gaia Dragon, the Thunder Charger": 3,
+        "Number 39: Utopia": 3,
+        "Number C39: Utopia Ray": 3,
+        "Hieratic Dragon of Nebthet": 3,
+        "Hieratic Dragon of Su": 3,
+        "Fallen Angel of Roses": 3,
+        "Cyber Dragon": 3,
+        "Vorse Raider": 3,
+        "Pot of Greed": 1,
+        "Upstart Goblin": 3,
+        "Monster Reborn": 1,
+        "Luster Dragon": 3,
+        "Gene-Warped Warwolf": 2
+      }
+    }
   ]
 }
