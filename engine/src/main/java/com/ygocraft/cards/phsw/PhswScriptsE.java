@@ -268,7 +268,8 @@ final class PhswScriptsE {
         // Evolzar Laggia
         r.register(SimpleScript.of(74294676L, on("roar", EffectType.QUICK).allowedInDamageStep()
                 .threatensMonsters(MonsterThreat.NEGATED_MONSTER)
-                .condition(ctx -> up(ctx.source()) && (!MrdScripts.summonToNegate(ctx).isEmpty() || MrdScripts.cardActivationBelow(ctx, true, true)))
+                .condition(ctx -> up(ctx.source()) && (MrdScripts.cardActivationBelow(ctx, true, true)
+                        || MrdScripts.summonToNegate(ctx).stream().anyMatch(c -> !flipped(ctx, c))))
                 .cost(Cost.detach(2))
                 .resolve(ctx -> {
                     if (ctx.respondingTo() != null) ctx.negateActivation(ctx.respondingTo());
@@ -325,6 +326,11 @@ final class PhswScriptsE {
     private static boolean sea(EffectContext ctx, CardInstance c) {
         MonsterRace race = ctx.race(c);
         return race == MonsterRace.FISH || race == MonsterRace.SEA_SERPENT || race == MonsterRace.AQUA;
+    }
+
+    /** Laggia annule une Invocation Normale ou Spéciale, pas une Invocation par retournement. */
+    private static boolean flipped(EffectContext ctx, CardInstance c) {
+        return ctx.recentEvents().stream().anyMatch(e -> e instanceof DuelEvent.Summoned s && s.uid() == c.uid && s.type() == SummonType.FLIP);
     }
 
     private static boolean special(SummonType type) {

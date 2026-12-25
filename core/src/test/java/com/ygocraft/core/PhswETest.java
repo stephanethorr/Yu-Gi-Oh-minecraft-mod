@@ -415,4 +415,16 @@ class PhswETest {
         d.monster("Mad Lobster", 0);
         assertFalse(d.e.synchroOptions(0).isEmpty(), "même Niveau, autre monstre : possible");
     }
+
+    @Test
+    void laggiaCannotNegateAFlipSummon() {
+        RealDuel d = turn(1);
+        CardInstance x = extra(d, "Evolzar Laggia", 0);
+        procedure(d, 0, x, d.monster("Evolsaur Diplo", 0), d.monster("Evolsaur Cerato", 0));
+        d.settle();
+        d.endTurn();
+        CardInstance set = d.monster("Mad Lobster", 1, BattlePosition.FACE_DOWN_DEFENSE);
+        d.ok(1, new Action.FlipSummon(set.uid));
+        assertTrue(d.offer(0, now(d, x)).isEmpty());
+    }
 }
