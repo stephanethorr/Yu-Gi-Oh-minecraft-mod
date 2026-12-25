@@ -374,6 +374,8 @@ public final class EffectParts {
         CANNOT_BE_DESTROYED_BY_BATTLE,
         /** … ne sont pas détruites au combat une fois par tour (Gyroid) */
         ONCE_PER_TURN_BATTLE_INDESTRUCTIBLE,
+        /** … une seule fois par tour, au combat OU par un effet de carte (Clock Resonator) */
+        ONCE_PER_TURN_INDESTRUCTIBLE,
         /** son contrôleur peut activer des Pièges de sa main quand le monstre concerné (face recto) est la cible d'une attaque adverse, dans la chaîne qui y répond (Jetroid) */
         TRAPS_FROM_HAND_WHEN_ATTACKED,
         /** les cartes concernées (monstres en main ou sur le Terrain) gagnent 1 Niveau (Synchro Boost) */
@@ -981,6 +983,8 @@ public final class EffectParts {
         SYNCHRO_GUARD,
         /** règle du Matériel : l'autre Matériel est 1 monstre de la main ; le Synchro est annulé et banni en partant (Eccentric Boy) */
         SYNCHRO_HAND_PARTNER,
+        /** règle du Matériel : à l'Invocation du Synchro, l'adversaire n'active ni carte ni effet (Kogarashi) */
+        SYNCHRO_SILENCES,
         // ---- TSHD / 2010, lot F ----
         /** règle de la carte elle-même : deux fois par tour non détruite au combat (Shield Wing) */
         TWICE_PER_TURN_BATTLE_INDESTRUCTIBLE,

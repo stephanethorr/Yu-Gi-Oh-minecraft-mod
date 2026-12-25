@@ -18,7 +18,9 @@ import java.util.Map;
 public final class MaterialRules {
     private MaterialRules() {}
 
-    private static boolean neverFusionMaterial(CardData m) { return m.text().contains("Cannot be used as Fusion Material"); }
+    public static boolean neverFusionMaterial(CardData m) {
+        return m.text().contains("Cannot be used as Fusion Material") || m.text().contains("cannot be used as a Fusion Material");
+    }
 
     /** « Must be Special Summoned with "Dark Fusion" » : ni Polymerization ni autre carte Fusion ({@code darkFusionSummon} seulement). */
     public static boolean darkOnly(CardData fusion) {

@@ -109,6 +109,8 @@ public final class DuelEngine {
     private final Map<Integer, Integer> banishOnLeave = new HashMap<>();            // uid → incarnation
     private final Map<Integer, Integer> banishOnDestroy = new HashMap<>();
     private final Map<Integer, Integer> noSynchroMaterial = new HashMap<>();
+    private final Map<Integer, int[]> targetingLocks = new HashMap<>();             // uid attaquant → {incarnation, tour} (Force Resonator)
+    private int mutedPlayer = -1;                                                  // n'active rien jusqu'à l'état libre (Kogarashi)
     /** Dernier ajout du Deck à la main par un effet : uid → {incarnation, carte de l'effet}. */
     private final Map<Integer, Object[]> addedFromDeck = new HashMap<>();
     private final Map<Integer, Integer> synchroPiercing = new HashMap<>();           // uid → incarnation (Needle Soldier)
@@ -404,6 +406,7 @@ public final class DuelEngine {
             dropImpossibleTriggers();
         }
         if (state.isOver()) events.add(new DuelEvent.DuelEnded(state.winner(), state.endReason()));
+        if (mutedPlayer >= 0 && pendingDecision() instanceof PendingDecision.OpenGameState) mutedPlayer = -1;
         return new SubmitResult(true, null, flush(), pendingDecision());
     }
 
@@ -969,6 +972,15 @@ public final class DuelEngine {
                 && mats.stream().allMatch(h -> h.zone() != ZoneType.HAND || handPartnerOf(partner, h));
     }
 
+    /** L'attaquant désigné par Force Resonator attaque : son adversaire ne cible aucun monstre. */
+    private boolean targetingLocked(int player) {
+        if (pendingAttack == null || targetingLocks.isEmpty()) return false;
+        CardInstance a = state.card(pendingAttack[0]);
+        if (a == null || a.controller() == player) return false;
+        int[] lock = targetingLocks.get(a.uid);
+        return lock != null && lock[0] == a.incarnation() && lock[1] == state.turnNumber();
+    }
+
     private boolean needsHandPartner(CardInstance c) {
         return hasOwnRule(c, EffectParts.RestrictionKind.SYNCHRO_HAND_PARTNER) || hasOwnRule(c, EffectParts.RestrictionKind.SYNCHRO_PARTNER_FROM_HAND);
     }
@@ -984,7 +996,7 @@ public final class DuelEngine {
         for (CardInstance c : mats)
             for (EffectParts.RestrictionKind k : List.of(EffectParts.RestrictionKind.SYNCHRO_BONUS_ATK_300,
                     EffectParts.RestrictionKind.SYNCHRO_GUARD, EffectParts.RestrictionKind.SYNCHRO_HAND_PARTNER,
-                    EffectParts.RestrictionKind.SYNCHRO_PIERCING))
+                    EffectParts.RestrictionKind.SYNCHRO_PIERCING, EffectParts.RestrictionKind.SYNCHRO_SILENCES))
                 if (c.zone() == ZoneType.MONSTER_ZONE && !effectsNegated(c) && hasOwnRule(c, k)) out.add(k);
         return out;
     }
@@ -995,6 +1007,7 @@ public final class DuelEngine {
             case SYNCHRO_BONUS_ATK_300 -> new Ctx(m, player, List.of()).modifyStats(m, 300, 0);
             case SYNCHRO_GUARD -> synchroGuards.put(m.uid, new int[]{m.incarnation(), -1, 400});
             case SYNCHRO_PIERCING -> synchroPiercing.put(m.uid, m.incarnation());
+            case SYNCHRO_SILENCES -> mutedPlayer = DuelState.opponentOf(player);
             default -> {
                 negatedVictims.put(m.uid, m.incarnation());
                 banishOnLeave.put(m.uid, m.incarnation());
@@ -1110,6 +1123,7 @@ public final class DuelEngine {
             // « cards you control » : aussi une Union équipée (W-Wing Catapult sur V-Tiger Jet) ; « either field » : adverses face recto
             if (c == null || c.zone() != ZoneType.MONSTER_ZONE && !ctx.isUnionEquipped(c)
                     || c.controller() != player && !(either && c.isFaceUp())) return E_MATERIALS;
+            if (com.ygocraft.engine.summon.MaterialRules.neverFusionMaterial(c.data)) return E_MATERIALS;   // Tygerius
             mats.add(c);
         }
         if (!proc.materials().test(ctx, mats)) return E_MATERIALS;
@@ -1556,6 +1570,7 @@ public final class DuelEngine {
 
     private boolean canActivate(int player, CardInstance c, EffectDefinition e) {
         if (!e.type().isActivated() || e.type().isTriggerLike()) return false; // déclencheurs : via pendingTriggers
+        if (player == mutedPlayer) return false;   // Kogarashi
         // déclencheurs retenus : seule une annulation d'Invocation passe avant eux
         if (!heldTriggers.isEmpty() && state.chain().isEmpty() && e.monsterThreat() != EffectParts.MonsterThreat.NEGATED_MONSTER) return false;
         if ((c.controller() != player && !(e.eitherPlayer() && c.zone().isOnField())) || prohibited(c)) return false;
@@ -3743,6 +3758,7 @@ public final class DuelEngine {
                             && s.type() != SummonType.TRIBUTE && s.type() != SummonType.FLIP) specialSummonTriggers.add(c.uid + ":" + e.key());
                 }
                 if (who != c.controller()) ctx = new Ctx(c, who, List.of());
+                if (who == mutedPlayer) continue;   // Kogarashi
                 if (!fired || !e.condition().test(ctx) || !e.targeting().isSatisfiable(ctx) || !payable(e, ctx)) continue;   // coût impayable : pas d'activation
                 PendingTrigger pt = new PendingTrigger(c.uid, e.key(), who);
                 pendingTriggers.add(pt);
@@ -4739,10 +4755,20 @@ public final class DuelEngine {
             if (t == null || t[0] != c.incarnation() || t[1] != state.turnNumber()) t = new int[]{c.incarnation(), state.turnNumber(), 0};
             if (t[2] < 2) { t[2]++; twiceShieldUsed.put(c.uid, t); return true; }
         }
+        if (spendsOncePerTurnShield(c)) return true;
         if (!restricted(c, EffectParts.RestrictionKind.ONCE_PER_TURN_BATTLE_INDESTRUCTIBLE)) return equipShield(c);
         int[] u = battleShieldUsed.get(c.uid);
         if (u != null && u[0] == c.incarnation() && u[1] == state.turnNumber()) return false;
         battleShieldUsed.put(c.uid, new int[]{c.incarnation(), state.turnNumber()});
+        return true;
+    }
+
+    /** Clock Resonator : le même bouclier sert au combat ou contre un effet, une fois par tour. */
+    private boolean spendsOncePerTurnShield(CardInstance c) {
+        if (!restricted(c, EffectParts.RestrictionKind.ONCE_PER_TURN_INDESTRUCTIBLE)) return false;
+        int[] u = effectShieldUsed.get(c.uid);
+        if (u != null && u[0] == c.incarnation() && u[1] == state.turnNumber()) return false;
+        effectShieldUsed.put(c.uid, new int[]{c.incarnation(), state.turnNumber()});
         return true;
     }
 
@@ -5937,6 +5963,7 @@ public final class DuelEngine {
                     return false;
                 }
             }
+            if (spendsOncePerTurnShield(c)) return false;                // Clock Resonator
             if (spendsGuardCounter(c)) return false;                     // Card Guard
             if (cardCounter(c, DESTRUCTION_SHIELD) > 0) {                // Magic Reflector : le compteur est retiré à la place
                 setCardCounter(c, DESTRUCTION_SHIELD, cardCounter(c, DESTRUCTION_SHIELD) - 1);
@@ -6051,6 +6078,7 @@ public final class DuelEngine {
         @Override public boolean canBeTargeted(CardInstance c) {
             if (c.zone() == ZoneType.GRAVEYARD && necrovalleyAppliesTo(c) && !necroImmune()) return false;
             if (shieldedFromOpponentOfSource(c, controller)) return false;                // Metalsilver Armor
+            if (c.data.isMonster() && targetingLocked(controller)) return false;          // Force Resonator
             if (!c.zone().isOnField()) return true;
             return !restricted(c, EffectParts.RestrictionKind.CANNOT_BE_TARGETED)
                     && !(source.data.isMonster() && source.data.monster().hasLevel() && effectiveLevel(source) <= 6
@@ -6670,6 +6698,11 @@ public final class DuelEngine {
         @Override public void redirectDoubleDamage(ChainLink link, int player) {
             redirectDamage(link, player);
             doubledDamageLinks.add(link.number());
+        }
+
+        @Override public void lockMonsterTargetingWhileAttacking(CardInstance attacker) {
+            silentMutation = true;
+            targetingLocks.put(attacker.uid, new int[]{attacker.incarnation(), state.turnNumber()});
         }
 
         @Override public void protectBattlersThisBattle() { silentMutation = true; protectedBattle = attackSerial; }
