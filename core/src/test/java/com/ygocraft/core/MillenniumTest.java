@@ -150,10 +150,26 @@ class MillenniumTest {
     }
 
     @Test
+    void anyItemGoesInAnySlot() {
+        int order = Millennium.DEFAULT_ORDER;
+        for (Millennium.Item item : Millennium.Item.values())
+            for (int slot = 0; slot < Millennium.COUNT; slot++) {
+                var displaced = Millennium.itemAt(order, slot);
+                int from = Millennium.slotOf(order, item);
+                order = Millennium.move(order, item, slot);
+                assertEquals(item, Millennium.itemAt(order, slot));
+                assertEquals(displaced, Millennium.itemAt(order, from), "l'ancien prend la place libérée");
+                assertEquals(order, Millennium.checkedOrder(order), "toujours une permutation");
+            }
+        assertEquals(Millennium.DEFAULT_ORDER, Millennium.checkedOrder(0), "7 fois le même objet : refusé");
+        assertEquals(Millennium.DEFAULT_ORDER, Millennium.checkedOrder(-1));
+    }
+
+    @Test
     void protocolRoundTrip() {
         var a = new Message.MillenniumAction(Message.MillenniumOp.SLOT_CLICK, 3);
         assertEquals(a, ProtocolCodec.decodeFromClient(ProtocolCodec.encode(a)));
-        var st = new Message.MillenniumState(List.of(1L, 2_000_000L, 3L, 4L, 5L, 6L, 7L), 5, 4, 1, 4);
+        var st = new Message.MillenniumState(List.of(1L, 2_000_000L, 3L, 4L, 5L, 6L, 7L), 5, 4, 1, 4, Millennium.move(Millennium.DEFAULT_ORDER, Millennium.Item.EYE, 6));
         assertEquals(st, ProtocolCodec.decode(ProtocolCodec.encode(st)));
         var w = new Message.MillenniumWearers(List.of(new Message.MillenniumWearer(UUID.randomUUID().toString(), 0x7F)));
         assertEquals(w, ProtocolCodec.decode(ProtocolCodec.encode(w)));

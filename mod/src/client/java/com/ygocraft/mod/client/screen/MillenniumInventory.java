@@ -42,6 +42,7 @@ public final class MillenniumInventory {
             placeQuestBox(screen);
             ScreenEvents.afterExtract(screen).register(MillenniumInventory::draw);
             ScreenMouseEvents.allowMouseClick(screen).register(MillenniumInventory::allowClick);
+            ScreenMouseEvents.allowMouseRelease(screen).register((s, e) -> !ours(s, e.x(), e.y()));
         });
     }
 
@@ -130,6 +131,17 @@ public final class MillenniumInventory {
 
     // ------------------------------------------------------------------ clics
 
+    /** Nos zones, hors du panneau de Minecraft : un relâchement laissé à l'inventaire y jetterait la pile tenue. */
+    private static boolean ours(Screen screen, double x, double y) {
+        if (in(eyeButton(screen), x, y) || (tabShown() && in(tab(screen), x, y))) return true;
+        List<Item> revealed = ClientMillennium.revealed();
+        if (revealed.isEmpty()) return false;
+        if (in(questBox(), x, y)) return true;
+        if (!questsOpen) return false;
+        int[] last = questRow(revealed.size() - 1);
+        return x >= last[0] && x < last[0] + last[2] && y >= questBox()[1] && y < last[1] + last[3];
+    }
+
     private static boolean allowClick(Screen screen, MouseButtonEvent event) {
         double x = event.x(), y = event.y();
         if (in(eyeButton(screen), x, y)) {
@@ -153,19 +165,20 @@ public final class MillenniumInventory {
             int[] r = questRow(revealed.size() - 1);
             if (x < r[0] + r[2] && y < r[1] + r[3]) return false;      // clic dans la liste : rien derrière
         }
-        for (Item item : tabShown() ? Item.values() : new Item[0]) {
+        for (int slot = 0; tabShown() && slot < Millennium.COUNT; slot++) {
+            Item item = ClientMillennium.itemAt(slot);
             boolean secret = !ClientMillennium.unlocked(item) && !ClientMillennium.equipped(item);
-            if (!secret && in(toggle(screen, item.ordinal()), x, y)) {
+            if (!secret && in(toggle(screen, slot), x, y)) {
                 YgoClientNetworking.send(new Message.MillenniumAction(Message.MillenniumOp.TOGGLE_VISIBLE, item.ordinal()));
                 ClientFx.click();
                 return false;
             }
-            if (inSlot(screen, item.ordinal(), x, y)) {
-                YgoClientNetworking.send(new Message.MillenniumAction(Message.MillenniumOp.SLOT_CLICK, item.ordinal()));
-                return false;                                           // sinon l'objet tenu tomberait hors du panneau
+            if (inSlot(screen, slot, x, y)) {
+                YgoClientNetworking.send(new Message.MillenniumAction(Message.MillenniumOp.SLOT_CLICK, slot));
+                return false;
             }
         }
-        return true;
+        return !(tabShown() && in(tab(screen), x, y));              // bord de l'onglet : rien ne tombe non plus
     }
 
     // ------------------------------------------------------------------ dessin
@@ -177,7 +190,7 @@ public final class MillenniumInventory {
         drawEye(g, screen, in(eyeButton(screen), mx, my));
         if (tabShown()) {
             drawTab(g, screen);
-            for (Item item : Item.values()) drawSlot(g, screen, item);
+            for (int slot = 0; slot < Millennium.COUNT; slot++) drawSlot(g, screen, slot);
         }
         List<Item> revealed = ClientMillennium.revealed();
         if (!revealed.isEmpty()) {                                     // quêtes secrètes : rien avant la première réussite
@@ -189,14 +202,15 @@ public final class MillenniumInventory {
             tooltip(g, screen, font, mx, my, List.of(Component.translatable(tabShown() ? "ygocraft.millennium.tab_hide" : "ygocraft.millennium.tab_show")));
             return;
         }
-        for (Item item : tabShown() ? Item.values() : new Item[0]) {
+        for (int slot = 0; tabShown() && slot < Millennium.COUNT; slot++) {
+            Item item = ClientMillennium.itemAt(slot);
             boolean secret = !ClientMillennium.unlocked(item) && !ClientMillennium.equipped(item);
-            if (!secret && in(toggle(screen, item.ordinal()), mx, my)) {
+            if (!secret && in(toggle(screen, slot), mx, my)) {
                 tooltip(g, screen, font, mx, my, List.of(Component.translatable(ClientMillennium.shownBehind(item)
                         ? "ygocraft.millennium.show" : "ygocraft.millennium.hide")));
                 return;
             }
-            if (inSlot(screen, item.ordinal(), mx, my)) {
+            if (inSlot(screen, slot, mx, my)) {
                 tooltip(g, screen, font, mx, my, describe(item));
                 return;
             }
@@ -264,8 +278,9 @@ public final class MillenniumInventory {
         g.fill(x + w - 3, y + 3, x + w - 1, y + h - 1, 0xFF555555);
     }
 
-    private static void drawSlot(GuiGraphicsExtractor g, Screen screen, Item item) {
-        int[] c = slot(screen, item.ordinal());
+    private static void drawSlot(GuiGraphicsExtractor g, Screen screen, int slot) {
+        Item item = ClientMillennium.itemAt(slot);
+        int[] c = slot(screen, slot);
         int x = c[0], y = c[1], n = c[2];
         g.fill(x, y, x + n, y + n, 0xFF8B8B8B);                      // emplacement creusé, comme l'armure
         g.fill(x, y, x + n - 1, y + 1, 0xFF373737);
@@ -282,7 +297,7 @@ public final class MillenniumInventory {
             g.fill(x + 2, y + n - 5, x + 5, y + n - 2, 0xFFE86EB4);
             g.fill(x + 2, y + n - 5, x + 3, y + n - 4, 0xFFFFF0FA);
         }
-        int[] t = toggle(screen, item.ordinal());
+        int[] t = toggle(screen, slot);
         g.fill(t[0] - 1, t[1] - 1, t[0] + t[2] + 1, t[1] + t[2] + 1, 0xFF202020);
         g.fill(t[0], t[1], t[0] + t[2], t[1] + t[2], ClientMillennium.shownBehind(item) ? 0xFF3FCF55 : 0xFF7A7A7A);
         g.fill(t[0], t[1], t[0] + t[2], t[1] + 1, ClientMillennium.shownBehind(item) ? 0xFF9BF0A8 : 0xFFB0B0B0);

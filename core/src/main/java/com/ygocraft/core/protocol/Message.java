@@ -290,7 +290,7 @@ public sealed interface Message {
     record MillenniumAction(MillenniumOp op, int index) implements C2S {}
 
     /** Progression et emplacements du joueur (compteurs dans l'ordre de {@code Millennium.Stat}). */
-    record MillenniumState(List<Long> stats, int claimed, int equipped, int hidden, int charged) implements S2C {
+    record MillenniumState(List<Long> stats, int claimed, int equipped, int hidden, int charged, int order) implements S2C {
         public MillenniumState { stats = List.copyOf(stats); }
     }
 

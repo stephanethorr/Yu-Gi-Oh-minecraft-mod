@@ -51,6 +51,36 @@ public final class Millennium {
     public static final int COUNT = Item.values().length;
     public static final int ALL = (1 << COUNT) - 1;
 
+    // Disposition des 7 emplacements, libre : 3 bits par emplacement = l'objet qui s'y range (toujours une permutation).
+    public static final int DEFAULT_ORDER = identityOrder();
+
+    private static int identityOrder() {
+        int order = 0;
+        for (int s = 0; s < Item.values().length; s++) order |= s << 3 * s;
+        return order;
+    }
+
+    public static Item itemAt(int order, int slot) { return Item.of(order >> 3 * slot & 7); }
+
+    public static int slotOf(int order, Item item) {
+        for (int s = 0; s < COUNT; s++) if (itemAt(order, s) == item) return s;
+        return item.ordinal();
+    }
+
+    /** Range {@code item} à l'emplacement {@code slot} ; celui qui y était prend son ancienne place. */
+    public static int move(int order, Item item, int slot) {
+        int from = slotOf(order, item), other = itemAt(order, slot).ordinal();
+        order &= ~(7 << 3 * slot | 7 << 3 * from);
+        return order | item.ordinal() << 3 * slot | other << 3 * from;
+    }
+
+    /** Disposition lue d'un fichier : remise à l'ordre d'origine si ce n'est pas une permutation. */
+    public static int checkedOrder(int order) {
+        int seen = 0;
+        for (int s = 0; s < COUNT; s++) if (itemAt(order, s) != null) seen |= itemAt(order, s).bit();
+        return seen == ALL && order >>> 3 * COUNT == 0 ? order : DEFAULT_ORDER;
+    }
+
     /**
      * Bonus de chance avec les 7 objets équipés : dans chaque emplacement à plusieurs raretés, le poids de toutes
      * les raretés au-dessus de la plus commune est multiplié par 1,10 (+10 % relatifs).

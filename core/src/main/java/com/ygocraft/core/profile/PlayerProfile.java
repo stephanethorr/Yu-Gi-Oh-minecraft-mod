@@ -32,6 +32,7 @@ public final class PlayerProfile {
     // objets du Millénium : compteurs de duel (Millennium.Stat), objets réclamés / équipés / masqués (un bit par objet)
     private final long[] millenniumStats = new long[com.ygocraft.core.millennium.Millennium.Stat.values().length];
     private int millenniumClaimed, millenniumEquipped, millenniumHidden;
+    private int millenniumOrder = com.ygocraft.core.millennium.Millennium.DEFAULT_ORDER;   // disposition des emplacements
     private int millenniumCharged;                       // activés avec 1 Orichalque (une fois par objet)
     // dons à numéro unique (API grantOnce) : numéros déjà appliqués, et total des boosters scellés dus depuis toujours
     // shortcut: les numéros ne sont jamais purgés (au moins 90 jours demandés), purger par date si un profil devient gros
@@ -117,6 +118,12 @@ public final class PlayerProfile {
     public int millenniumEquipped() { return millenniumEquipped; }
     public int millenniumHidden() { return millenniumHidden; }
     public int millenniumCharged() { return millenniumCharged; }
+    public int millenniumOrder() { return millenniumOrder; }
+
+    public void setMillenniumOrder(int order) {
+        millenniumOrder = com.ygocraft.core.millennium.Millennium.checkedOrder(order);
+        touch();
+    }
 
     public void setMillenniumCharged(int charged) {
         millenniumCharged = charged & com.ygocraft.core.millennium.Millennium.ALL;

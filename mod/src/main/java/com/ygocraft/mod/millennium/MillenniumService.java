@@ -98,12 +98,14 @@ public final class MillenniumService {
     public static void onAction(ServerPlayer player, Message.MillenniumAction action) {
         PlayerProfile profile = profile(player);
         if (profile == null) return;
+        // SLOT_CLICK : index = emplacement ; sinon index = objet
+        int slot = action.index();
         Item item = Item.of(action.index());
-        if (action.op() != Message.MillenniumOp.REQUEST && item == null) return;
+        if (action.op() != Message.MillenniumOp.REQUEST && item == null) return;   // 7 objets, 7 emplacements
         switch (action.op()) {
             case REQUEST -> {}
             case CLAIM -> claim(player, profile, item);
-            case SLOT_CLICK -> slotClick(player, profile, item);
+            case SLOT_CLICK -> slotClick(player, profile, slot);
             case TOGGLE_VISIBLE -> {
                 profile.lock().lock();
                 try {
@@ -138,21 +140,27 @@ public final class MillenniumService {
     }
 
     /**
-     * Emplacement vide + bon objet au curseur → équipé ; objet déchargé + Orichalque au curseur → activé (1 Orichalque,
-     * une seule fois) ; emplacement plein + curseur vide → l'objet revient au curseur.
+     * N'importe quel objet du Millénium au curseur → rangé et équipé dans l'emplacement cliqué (celui qui l'occupait
+     * revient au curseur) ; objet déchargé + Orichalque au curseur → activé (1 Orichalque, une seule fois) ;
+     * emplacement plein + curseur vide → l'objet revient au curseur.
      */
-    private static void slotClick(ServerPlayer player, PlayerProfile profile, Item item) {
+    private static void slotClick(ServerPlayer player, PlayerProfile profile, int slot) {
         var menu = player.containerMenu;
         ItemStack carried = menu.getCarried();
         boolean changed = false;
         profile.lock().lock();
         try {
             int eq = profile.millenniumEquipped();
+            Item item = Millennium.itemAt(profile.millenniumOrder(), slot);    // celui rangé à cet emplacement
             boolean in = (eq & item.bit()) != 0;
-            if (!in && carried.getItem() == YgoItems.MILLENNIUM[item.ordinal()]) {
+            Item held = null;
+            for (Item i : Item.values()) if (carried.getItem() == YgoItems.MILLENNIUM[i.ordinal()]) held = i;
+            if (held != null) {
+                if ((eq & held.bit()) != 0 || (in && carried.getCount() > 1)) return;   // déjà équipé / pas de place au curseur
+                profile.setMillenniumOrder(Millennium.move(profile.millenniumOrder(), held, slot));
                 carried.shrink(1);
-                menu.setCarried(carried.isEmpty() ? ItemStack.EMPTY : carried);
-                profile.setMillenniumMasks(profile.millenniumClaimed(), eq | item.bit(), profile.millenniumHidden());
+                menu.setCarried(in ? stack(item) : carried.isEmpty() ? ItemStack.EMPTY : carried);
+                profile.setMillenniumMasks(profile.millenniumClaimed(), (eq & ~item.bit()) | held.bit(), profile.millenniumHidden());
                 changed = true;
             } else if (in && (profile.millenniumCharged() & item.bit()) == 0 && carried.getItem() == YgoItems.ORICHALCUM) {
                 carried.shrink(1);
@@ -215,7 +223,7 @@ public final class MillenniumService {
         PlayerProfile profile = profile(p);
         if (profile == null) return;
         List<Long> stats = new ArrayList<>();
-        int claimed, equipped, hidden, charged;
+        int claimed, equipped, hidden, charged, order;
         profile.lock().lock();
         try {
             for (long v : profile.millenniumStats()) stats.add(v);
@@ -223,10 +231,11 @@ public final class MillenniumService {
             equipped = profile.millenniumEquipped();
             hidden = profile.millenniumHidden();
             charged = profile.millenniumCharged();
+            order = profile.millenniumOrder();
         } finally {
             profile.lock().unlock();
         }
-        YgoNetworking.send(p, new Message.MillenniumState(stats, claimed, equipped, hidden, charged));
+        YgoNetworking.send(p, new Message.MillenniumState(stats, claimed, equipped, hidden, charged, order));
     }
 
     private static Map<String, Integer> shown(MinecraftServer server) {

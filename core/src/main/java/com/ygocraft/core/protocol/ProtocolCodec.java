@@ -96,7 +96,7 @@ public final class ProtocolCodec {
             case Message.ImageRequest q -> w.varInt(IMAGE_REQUEST).varInt(q.requestId()).enumOrNull(q.kind()).varLong(q.cardId()).string(q.packUrl());
             case Message.MillenniumAction a -> w.varInt(MILLENNIUM_ACTION).enumOrNull(a.op()).varInt(a.index());
             case Message.MillenniumState ms -> w.varInt(MILLENNIUM_STATE).list(ms.stats(), WireWriter::varLong)
-                    .varInt(ms.claimed()).varInt(ms.equipped()).varInt(ms.hidden()).varInt(ms.charged());
+                    .varInt(ms.claimed()).varInt(ms.equipped()).varInt(ms.hidden()).varInt(ms.charged()).varInt(ms.order());
             case Message.MillenniumWearers mw -> w.varInt(MILLENNIUM_WEARERS).list(mw.wearers(), (ww, x) -> ww.string(x.playerUuid()).varInt(x.shown()));
             case Message.ImageChunk c -> w.varInt(IMAGE_CHUNK).varInt(c.requestId()).varInt(c.index()).varInt(c.count()).bytes(c.data());
             case Message.DiskInvite d -> w.varInt(DISK_INVITE).bool(d.tag()).list(d.playerUuids(), WireWriter::string);
@@ -178,7 +178,7 @@ public final class ProtocolCodec {
             case SPECTATE_REQUEST -> new Message.SpectateRequest(r.string());
             case IMAGE_REQUEST -> new Message.ImageRequest(r.varInt(), r.enumValue(com.ygocraft.core.images.ImageMirror.Kind.class), r.varLong(), r.string());
             case MILLENNIUM_ACTION -> new Message.MillenniumAction(r.enumValue(Message.MillenniumOp.class), r.varInt());
-            case MILLENNIUM_STATE -> new Message.MillenniumState(r.list(WireReader::varLong), r.varInt(), r.varInt(), r.varInt(), r.varInt());
+            case MILLENNIUM_STATE -> new Message.MillenniumState(r.list(WireReader::varLong), r.varInt(), r.varInt(), r.varInt(), r.varInt(), r.varInt());
             case MILLENNIUM_WEARERS -> new Message.MillenniumWearers(r.list(rr -> new Message.MillenniumWearer(rr.string(), rr.varInt())));
             case IMAGE_CHUNK -> new Message.ImageChunk(r.varInt(), r.varInt(), r.varInt(), r.bytes());
             case DISK_INVITE -> new Message.DiskInvite(r.bool(), r.list(WireReader::string));

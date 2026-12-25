@@ -14,6 +14,7 @@ public final class ClientMillennium {
 
     private static volatile long[] stats = new long[Millennium.Stat.values().length];
     private static volatile int claimed, equipped, hidden, charged;
+    private static volatile int order = Millennium.DEFAULT_ORDER;
     private static volatile boolean known;
     private static volatile Map<UUID, Integer> shown = Map.of();
 
@@ -32,6 +33,7 @@ public final class ClientMillennium {
         equipped = s.equipped();
         hidden = s.hidden();
         charged = s.charged();
+        order = Millennium.checkedOrder(s.order());
         known = true;
     }
 
@@ -46,6 +48,7 @@ public final class ClientMillennium {
     }
 
     public static boolean known() { return known; }
+    public static Millennium.Item itemAt(int slot) { return Millennium.itemAt(order, slot); }
     public static long stat(Millennium.Stat s) { return stats[s.ordinal()]; }
     public static boolean unlocked(Millennium.Item i) { return stat(i.stat) >= i.goal; }
     public static boolean claimed(Millennium.Item i) { return (claimed & i.bit()) != 0; }
