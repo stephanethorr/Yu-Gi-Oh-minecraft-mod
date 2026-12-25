@@ -332,7 +332,7 @@ final class PtdnScriptsC {
         return me(ctx).banished().stream().filter(c -> ctx.cardCounter(c, "chronicle") == ctx.source().uid + 1).toList();
     }
 
-    private static List<CardInstance> proving(EffectContext ctx) { return deck(ctx, c -> gladiator(c) && c.data.monster().level() <= 4); }
+    private static List<CardInstance> proving(EffectContext ctx) { return deck(ctx, c -> gladiator(c) && c.data.monster().levelAtMost(4)); }
 
     private static List<CardInstance> discarded(EffectContext ctx) {
         return grave(ctx, c -> c.data.isMonster() && ctx.cardCounter(c, "grimoire_turn") == ctx.state().turnNumber() && ctx.canBeSpecialSummoned(c));

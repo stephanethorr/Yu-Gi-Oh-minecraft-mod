@@ -68,7 +68,7 @@ final class CdipScriptsA {
                 .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid
                         && s.type() == com.ygocraft.engine.summon.SummonType.NORMAL)
                 .target(Targeting.exactly(1, Filters.monsterInGraveyard().and(Filters.ownedByYou())
-                        .and((ctx, c) -> ctx.race(c) == MonsterRace.DRAGON && ctx.level(c) <= 3)))
+                        .and((ctx, c) -> ctx.race(c) == MonsterRace.DRAGON && ctx.levelAtMost(c, 3))))
                 .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) equipDragon(ctx, ctx.target(0)); }).build();
     }
 
@@ -88,7 +88,7 @@ final class CdipScriptsA {
                 .condition(ctx -> up(ctx.source()) && equipped(ctx) == null && me(ctx).freeSpellTrapZone() >= 0
                         && (!needsLv || ctx.cardCounter(ctx.source(), BY_LV) == 1))
                 .target(Targeting.exactly(1, Filters.faceUpMonster().and(Filters.controlledByOpponent())
-                        .and((ctx, c) -> maxLevel == 0 || ctx.level(c) <= maxLevel)))
+                        .and((ctx, c) -> maxLevel == 0 || ctx.levelAtMost(c, maxLevel))))
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);
                     if (up(ctx.source()) && equipped(ctx) == null && ctx.isStillValidTarget(t) && t.isFaceUp()) ctx.equipMonster(t, ctx.source());

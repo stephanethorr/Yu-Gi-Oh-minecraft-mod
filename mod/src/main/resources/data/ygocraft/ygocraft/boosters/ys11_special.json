@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Starter Deck: Dawn of the Xyz"
+  },
+  "category": "special",
+  "price": 1000,
+  "sets": [
+    "YS11"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [],
+  "cover_card": 84013238,
+  "image_url": "https://images.ygoprodeck.com/images/sets/YS11.jpg"
+}

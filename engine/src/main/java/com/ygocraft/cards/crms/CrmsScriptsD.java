@@ -92,7 +92,7 @@ final class CrmsScriptsD {
                         && s.type() == com.ygocraft.engine.summon.SummonType.NORMAL)
                 .condition(ctx -> me(ctx).freeMonsterZone() >= 0)
                 .target(Targeting.exactly(1, (ctx, c) -> reviveFromGrave(ctx, c) && Filters.isArchetype(c, "Alien")
-                        && c.data.monster().level() <= 4))
+                        && c.data.monster().levelAtMost(4)))
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);
                     if (ctx.isStillValidTarget(t) && ctx.canBeSpecialSummoned(t) && ctx.specialSummon(t, ctx.controller(), ctx.choosePosition(t)))
@@ -259,7 +259,7 @@ final class CrmsScriptsD {
     }
 
     private static List<CardInstance> wellTargets(EffectContext ctx) {
-        return me(ctx).graveyard().stream().filter(c -> psychic(ctx, c) && c.data.monster().level() <= 2 && ctx.canBeSpecialSummoned(c)).toList();
+        return me(ctx).graveyard().stream().filter(c -> psychic(ctx, c) && c.data.monster().levelAtMost(2) && ctx.canBeSpecialSummoned(c)).toList();
     }
 
     private static boolean totemMayReturn(EffectContext ctx) {

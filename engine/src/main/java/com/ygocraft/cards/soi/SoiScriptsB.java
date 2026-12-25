@@ -261,7 +261,7 @@ public final class SoiScriptsB {
                     List<CardInstance> left = new ArrayList<>(gearsToBanish(ctx)), chosen = new ArrayList<>();
                     for (int total = 2 * ctx.level(shown); total > 0; ) {      // un par un : le total reste toujours atteignable
                         int t = total;
-                        List<CardInstance> options = left.stream().filter(c -> ctx.level(c) <= t && levelsReach(ctx,
+                        List<CardInstance> options = left.stream().filter(c -> ctx.levelAtMost(c, t) && levelsReach(ctx,
                                 left.stream().filter(o -> o != c).toList(), t - ctx.level(c))).toList();
                         CardInstance c = ctx.select("ygocraft.select.banish_levels", options, 1, 1).getFirst();
                         left.remove(c);

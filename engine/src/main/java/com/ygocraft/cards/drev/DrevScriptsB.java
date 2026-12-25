@@ -192,7 +192,7 @@ final class DrevScriptsB {
     }
 
     private static boolean lowGenex(EffectContext ctx) {
-        return iControl(ctx, c -> genex(c) && ctx.level(c) <= 4 && ctx.level(c) > 0);
+        return iControl(ctx, c -> genex(c) && ctx.levelAtMost(c, 4) && ctx.level(c) > 0);
     }
 
     private static boolean swapped(EffectContext ctx) {
@@ -208,7 +208,7 @@ final class DrevScriptsB {
         add(r, 1533292L, searchOnNormal((ctx, c) -> rGenex(c) && c.data.monster().level() == 2));
 
         // R-Genex Overseer
-        CardFilter low = (ctx, c) -> genex(c) && c.data.monster().level() <= 3;
+        CardFilter low = (ctx, c) -> genex(c) && c.data.monster().levelAtMost(3);
         add(r, 32744558L, on("summon", TRIGGER).optional().canMissTiming().specialSummons()
                 .when(DrevScriptsB::summonedAs)
                 .condition(ctx -> me(ctx).freeMonsterZone() >= 0 && !summonable(ctx, me(ctx).hand(), low).isEmpty())
@@ -297,7 +297,7 @@ final class DrevScriptsB {
                 .when((ctx, e) -> normalSummonedSelf(ctx, e))
                 .condition(ctx -> monsterUp(ctx.source()) && me(ctx).freeSpellTrapZone() >= 0)
                 .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller()
-                        && c.data.isMonster() && dragunity(c) && ctx.race(c) == MonsterRace.DRAGON && c.data.monster().level() <= 3))
+                        && c.data.isMonster() && dragunity(c) && ctx.race(c) == MonsterRace.DRAGON && c.data.monster().levelAtMost(3)))
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);
                     if (ctx.isStillValidTarget(t) && monsterUp(ctx.source())) ctx.equipMonster(t, ctx.source());
@@ -325,7 +325,7 @@ final class DrevScriptsB {
                         }));
 
         // Dragunity Tribus
-        CardFilter lowDragon = (ctx, c) -> c.data.isMonster() && ctx.race(c) == MonsterRace.DRAGON && c.data.monster().level() <= 3;
+        CardFilter lowDragon = (ctx, c) -> c.data.isMonster() && ctx.race(c) == MonsterRace.DRAGON && c.data.monster().levelAtMost(3);
         add(r, 81962318L, on("send", TRIGGER).optional().canMissTiming()
                 .when(DrevScriptsB::summonedAs)
                 .condition(ctx -> !deck(ctx, lowDragon).isEmpty())
@@ -338,7 +338,7 @@ final class DrevScriptsB {
 
         // Dragunity Darkspear
         CardFilter beast = (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller() && c.data.isMonster()
-                && ctx.race(c) == MonsterRace.WINGED_BEAST && c.data.monster().level() <= 4 && ctx.canBeSpecialSummoned(c);
+                && ctx.race(c) == MonsterRace.WINGED_BEAST && c.data.monster().levelAtMost(4) && ctx.canBeSpecialSummoned(c);
         add(r, 13361027L, on("revive", IGNITION).oncePerTurn().specialSummons()
                 .condition(ctx -> monsterUp(ctx.source()))
                 .cost(Cost.choose("ygocraft.select.tribute_cost", ctx -> me(ctx).monsters().stream()

@@ -36,7 +36,7 @@ public final class AstScriptsB {
             for (int p = 0; p < 2; p++) ctx.state().player(p).hand().forEach(ctx::discard);
             List<CardInstance> doomed = new ArrayList<>();
             for (int p = 0; p < 2; p++) {
-                doomed.addAll(ctx.state().player(p).monsters().stream().filter(m -> !(m.isFaceUp() && m.isNormalMonster() && ctx.level(m) <= 2)).toList());
+                doomed.addAll(ctx.state().player(p).monsters().stream().filter(m -> !(m.isFaceUp() && m.isNormalMonster() && ctx.levelAtMost(m, 2))).toList());
                 doomed.addAll(ctx.state().player(p).spellTraps());
                 if (ctx.state().player(p).fieldZone() != null) doomed.add(ctx.state().player(p).fieldZone());
             }
@@ -92,7 +92,7 @@ public final class AstScriptsB {
     /** Vos monstres Normaux face recto (sans Jetons) de Niveau ≤ {@code maxLevel}. */
     static List<CardInstance> yourNormals(EffectContext ctx, int maxLevel) {
         return ctx.state().player(ctx.controller()).monsters().stream()
-                .filter(m -> m.isFaceUp() && !m.isToken() && m.isNormalMonster() && ctx.level(m) <= maxLevel).toList();
+                .filter(m -> m.isFaceUp() && !m.isToken() && m.isNormalMonster() && ctx.levelAtMost(m, maxLevel)).toList();
     }
 
     /** Vos monstres Normaux dont 3 portent le même nom. */

@@ -1005,6 +1005,37 @@
 {"name": "Test 14 - Starstrike Blast", "try": ["Duel : l'historique à droite du terrain liste les actions (molette pour remonter) ; une carte posée n'y est jamais nommée.", "Inventaire : pose un objet du Millénium dans n'importe quel emplacement ; active-le avec une pile d'Orichalque (le reste ne doit pas tomber).", "Symphonic Warrior Drumss : choisis un Attribut, il s'affiche sur le monstre.", "Genex Ally Changer : déclare un Attribut.", "Synchro Material : choisis le monstre adverse comme matériel.", "Cosmic Compass : choisis le nombre de Jetons."], "cards": {"Symphonic Warrior Drumss": 2, "Genex Ally Changer": 2, "Synchro Material": 2, "Cosmic Compass": 2, "Karakuri Anatomy": 2, "Gravity Collapse": 2, "Pot of Greed": 1, "Upstart Goblin": 3, "Graceful Charity": 1, "Dark Hole": 1, "Gene-Warped Warwolf": 3, "Vorse Raider": 3, "Gemini Elf": 3, "Archfiend Soldier": 3, "Mad Dog of Darkness": 3, "Summoned Skull": 3, "Luster Dragon": 3, "Mirage Dragon": 1}},
 {"name": "Test 15 - Storm of Ragnarok et DT04", "try": ["Thor, Lord of the Aesir : bouton d'effet, puis retour en End Phase après destruction.", "Dragunity Arma Leyvaten : Invoque-le depuis le Cimetière.", "Dragon Ravine : deux boutons d'effet.", "General Raiho of the Ice Barrier en face : la question de défausse (ne rien choisir annule).", "Malefic Paradox Dragon et Malefic Parallel Gear : Synchro depuis la main."], "cards": {"Thor, Lord of the Aesir": 1, "Dragunity Arma Leyvaten": 2, "Dragon Ravine": 2, "General Raiho of the Ice Barrier": 2, "Malefic Paradox Dragon": 1, "Malefic Parallel Gear": 2, "Pot of Greed": 1, "Upstart Goblin": 3, "Graceful Charity": 1, "Dark Hole": 1, "Gene-Warped Warwolf": 3, "Vorse Raider": 3, "Gemini Elf": 3, "Archfiend Soldier": 3, "Mad Dog of Darkness": 3, "Summoned Skull": 3, "Luster Dragon": 3, "Mirage Dragon": 3, "Neo Bug": 2}},
     {"name": "Test 16 - Extreme Victory : Synchros et Meklord", "try": ["T.G. Cyber Magician : fais une Synchro « T.G. » avec des non-Syntoniseurs de ta main.", "Meklord Emperor Granel / Skiel : le bouton équipe un Synchro adverse ; Skiel peut ensuite envoyer l'équipement au Cimetière.", "Tyrant's Tantrum : quand l'adversaire active une Magie, il doit choisir une Magie de son Deck à envoyer au Cimetière.", "Psychic Feel Zone : choisis les 2 monstres bannis puis le Synchro.", "Full House : 5 cibles (2 face recto, 3 Posées).", "Gladiator Taming : deux boutons différents selon le camp du monstre."], "cards": {"T.G. Cyber Magician": 3, "T.G. Striker": 3, "T.G. Warwolf": 2, "Meklord Emperor Granel": 3, "Meklord Emperor Skiel": 3, "Tyrant's Tantrum": 2, "Psychic Feel Zone": 2, "Full House": 2, "Gladiator Taming": 2, "Gladiator Beast Laquari": 3, "Pot of Greed": 3, "Graceful Charity": 3, "Upstart Goblin": 3, "Smashing Ground": 3, "Hammer Shot": 3, "T.G. Hyper Librarian": 1, "T.G. Power Gladiator": 2, "T.G. Wonder Magician": 2, "Life Stream Dragon": 1}},
-    {"name": "Test 17 - Gemmes, Laves et Agents", "try": ["Gem-Knight Fusion : depuis le Cimetière, bannis un « Gem-Knight » pour la reprendre (bouton).", "Laval the Greater et Searing Fire Wall : choix au Cimetière.", "Mara of the Nordic Alfar : Synchro avec 2 monstres « Nordic » de ta main.", "Debunk : répond à un effet de monstre activé dans la main ou au Cimetière.", "Master Hyperion : Invoque-le en bannissant un « Agent » (main, Terrain ou Cimetière) ; deux fois par tour avec le Sanctuaire.", "Shien's Dojo : envoie-le au Cimetière (bouton) pour Invoquer un « Six Samurai » du Deck."], "cards": {"Gem-Knight Fusion": 3, "Gem-Knight Alexandrite": 2, "Gem-Armadillo": 2, "Laval Miller": 3, "Debunk": 2, "Searing Fire Wall": 2, "Mara of the Nordic Alfar": 3, "Master Hyperion": 3, "The Agent of Mystery - Earth": 3, "The Sanctuary in the Sky": 2, "Shien's Dojo": 2, "Elder of the Six Samurai": 3, "Pot of Greed": 3, "Graceful Charity": 3, "Upstart Goblin": 3, "Smashing Ground": 1, "Gem-Knight Ruby": 1, "Gem-Knight Topaz": 1, "Laval the Greater": 2}}
+    {"name": "Test 17 - Gemmes, Laves et Agents", "try": ["Gem-Knight Fusion : depuis le Cimetière, bannis un « Gem-Knight » pour la reprendre (bouton).", "Laval the Greater et Searing Fire Wall : choix au Cimetière.", "Mara of the Nordic Alfar : Synchro avec 2 monstres « Nordic » de ta main.", "Debunk : répond à un effet de monstre activé dans la main ou au Cimetière.", "Master Hyperion : Invoque-le en bannissant un « Agent » (main, Terrain ou Cimetière) ; deux fois par tour avec le Sanctuaire.", "Shien's Dojo : envoie-le au Cimetière (bouton) pour Invoquer un « Six Samurai » du Deck."], "cards": {"Gem-Knight Fusion": 3, "Gem-Knight Alexandrite": 2, "Gem-Armadillo": 2, "Laval Miller": 3, "Debunk": 2, "Searing Fire Wall": 2, "Mara of the Nordic Alfar": 3, "Master Hyperion": 3, "The Agent of Mystery - Earth": 3, "The Sanctuary in the Sky": 2, "Shien's Dojo": 2, "Elder of the Six Samurai": 3, "Pot of Greed": 3, "Graceful Charity": 3, "Upstart Goblin": 3, "Smashing Ground": 1, "Gem-Knight Ruby": 1, "Gem-Knight Topaz": 1, "Laval the Greater": 2}},
+    {
+      "name": "Test 18 - Premiers Xyz (YS11)",
+      "try": [
+        "Invocation Xyz : avec 2 monstres face recto du même Niveau, bouton « Invocation Xyz » (ou clic sur l'Extra Deck), choisis le Xyz puis les 2 monstres ; ils passent sous lui.",
+        "Clic sur un Xyz sur le Terrain (le tien ou l'adverse) : marqueur ◉2 et bouton « Voir les Matériels ».",
+        "Utopia : quand un monstre attaque, active son effet, choisis le Matériel à détacher ; il va au Cimetière et l'attaque est annulée.",
+        "Gachi Gachi Gantetsu : fais-le détruire (Dark Hole) : le jeu demande si tu détaches un Matériel à la place.",
+        "Harmonic Waves / Key Man : change un Niveau, puis Invoque le Xyz du Rang correspondant.",
+        "Xyz Energy et Xyz Effect : la carte détachée ou la cible se choisit dans une liste."
+      ],
+      "cards": {
+        "Gene-Warped Warwolf": 3,
+        "Dark Blade": 3,
+        "Tenshin": 3,
+        "Key Man the Key Warrior": 3,
+        "Zubaba Knight": 3,
+        "Feedback Warrior": 3,
+        "Shine Knight": 2,
+        "Harmonic Waves": 3,
+        "Xyz Energy": 3,
+        "Xyz Effect": 2,
+        "Reinforced Space": 2,
+        "Dark Hole": 2,
+        "Pot of Greed": 3,
+        "Graceful Charity": 3,
+        "Upstart Goblin": 2,
+        "Number 39: Utopia": 2,
+        "Gachi Gachi Gantetsu": 2,
+        "Grenosaurus": 2
+      }
+    }
   ]
 }

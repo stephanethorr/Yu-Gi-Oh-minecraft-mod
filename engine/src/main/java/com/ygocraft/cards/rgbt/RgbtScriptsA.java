@@ -93,7 +93,7 @@ final class RgbtScriptsA {
                             || !faceUp(ctx.source())) return false;
                     CardInstance c = ctx.state().card(m.uid());
                     return c != null && c != ctx.source() && c.data.isMonster() && c.data.monster().hasLevel()
-                            && ctx.level(c) <= 3 && ctx.wasFaceUpWhenItLeftTheField(c);
+                            && ctx.levelAtMost(c, 3) && ctx.wasFaceUpWhenItLeftTheField(c);
                 })
                 .resolve(ctx -> { if (faceUp(ctx.source())) ctx.setFinalAtkThisTurn(ctx.source(), 3000); }).build()));
 

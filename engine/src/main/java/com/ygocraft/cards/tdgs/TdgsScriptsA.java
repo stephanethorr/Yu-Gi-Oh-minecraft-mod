@@ -304,7 +304,7 @@ final class TdgsScriptsA {
                                 (ctx, chosen) -> { ctx.payLifePoints(800); chosen.forEach(ctx::tribute); }))
                         .resolve(ctx -> {
                             var found = me(ctx).deck().stream().filter(c -> c.data.isMonster() && ctx.race(c) == MonsterRace.PSYCHIC
-                                    && c.data.monster().level() <= 4 && ctx.canBeSpecialSummoned(c, BattlePosition.FACE_UP_ATTACK)).toList();
+                                    && c.data.monster().levelAtMost(4) && ctx.canBeSpecialSummoned(c, BattlePosition.FACE_UP_ATTACK)).toList();
                             if (found.isEmpty() || me(ctx).freeMonsterZone() < 0) return;
                             ctx.specialSummon(ctx.select("ygocraft.select.special_summon", found, 1, 1).getFirst(), ctx.controller(), BattlePosition.FACE_UP_ATTACK);
                             ctx.shuffleDeck(ctx.controller());

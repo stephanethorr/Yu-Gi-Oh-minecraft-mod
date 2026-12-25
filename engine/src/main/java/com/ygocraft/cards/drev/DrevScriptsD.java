@@ -302,7 +302,7 @@ final class DrevScriptsD {
     }
 
     private static List<CardInstance> queenCalls(EffectContext ctx, int level) {
-        return mine(ctx, ZoneType.DECK, c -> worm(ctx, c) && ctx.level(c) <= level && ctx.canBeSpecialSummoned(c));
+        return mine(ctx, ZoneType.DECK, c -> worm(ctx, c) && ctx.levelAtMost(c, level) && ctx.canBeSpecialSummoned(c));
     }
 
     private static List<CardInstance> opponentSpellTraps(EffectContext ctx) {
@@ -409,7 +409,7 @@ final class DrevScriptsD {
         // Dewdark — direct attack if your only face-up monsters are Level 2 or lower.
         add(r, 90311614L, on("sneak", CONTINUOUS).restriction(RestrictionKind.CAN_ATTACK_DIRECTLY,
                 (ctx, c) -> c == ctx.source() && monsters(ctx, ctx.controller()).stream()
-                        .allMatch(m -> !m.isFaceUp() || ctx.level(m) <= 2)));
+                        .allMatch(m -> !m.isFaceUp() || ctx.levelAtMost(m, 2))));
 
         // Caravan — return 2 "Ice Barrier" monsters from your GY to the Deck; each player draws 1.
         add(r, 37806313L, on("trade", IGNITION).oncePerTurn().drawsCards()

@@ -206,7 +206,7 @@ final class RgbtScriptsB {
 
         // Blackwing - Blizzard the Far North
         CardFilter lowWing = (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller() && blackwing(c)
-                && c.data.monster().level() <= 4 && ctx.canBeSpecialSummoned(c);
+                && c.data.monster().levelAtMost(4) && ctx.canBeSpecialSummoned(c);
         add(r, 22835145L,
                 self("no_special", RestrictionKind.CANNOT_BE_SPECIAL_SUMMONED),
                 on("call", TRIGGER).optional().specialSummons().when(RgbtScriptsB::normalSummonedSelf)

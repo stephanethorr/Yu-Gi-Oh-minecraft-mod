@@ -204,7 +204,7 @@ public final class SpecialScripts10C {
     }
 
     private static void sabers(CardScriptRegistry r) {
-        CardFilter lowSaber = (ctx, c) -> archetype(c, "X-Saber") && c.data.monster().level() <= 4;
+        CardFilter lowSaber = (ctx, c) -> archetype(c, "X-Saber") && c.data.monster().levelAtMost(4);
 
         // X-Saber Palomuro
         add(r, 96099959L, on("revive", TRIGGER).optional().canMissTiming().allowedInDamageStep().specialSummons()
@@ -234,7 +234,7 @@ public final class SpecialScripts10C {
                         }));
 
         // X-Saber Wayne
-        CardFilter warrior = (ctx, c) -> ctx.race(c) == MonsterRace.WARRIOR && c.data.monster().hasLevel() && c.data.monster().level() <= 4;
+        CardFilter warrior = (ctx, c) -> ctx.race(c) == MonsterRace.WARRIOR && c.data.monster().hasLevel() && c.data.monster().levelAtMost(4);
         add(r, 83810690L, on("call", TRIGGER).optional().canMissTiming().specialSummons()
                 .when((ctx, e) -> summonedSelf(ctx, e, SummonType.SYNCHRO))
                 .condition(ctx -> me(ctx).freeMonsterZone() >= 0 && !summonable(ctx, me(ctx).hand(), warrior).isEmpty())

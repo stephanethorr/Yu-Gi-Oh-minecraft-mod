@@ -53,6 +53,8 @@ public record DuelView(int viewer, int turnNumber, int turnPlayer, String phase,
         public static final String ATTACKS_IN_DEFENSE = "attacks_in_defense";
         /** Main du joueur : ce monstre peut être Invoqué Normalement sans Sacrifice ce tour (Ancient Gear Factory). */
         /** Gemini Invoqué Normalement une 2e fois : ses effets sont actifs. */
+        public static final String MATERIALS = "materials";
+        /** Monstre Xyz : nombre de Matériels attachés (ci-dessus) ; Gemini : voir ci-dessous. */
         public static final String GEMINI_ACTIVE = "gemini_active";
         public static final String NO_TRIBUTE = "no_tribute";
         /** Final Countdown (carte face recto, au Cimetière en général) : son joueur gagne à la fin du tour {@code value}. */

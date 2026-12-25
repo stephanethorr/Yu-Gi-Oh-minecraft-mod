@@ -93,7 +93,7 @@ final class TaevScriptsD {
 
     private static List<CardInstance> zombies(EffectContext ctx) {
         return Stream.of(me(ctx).graveyard(), foe(ctx).graveyard()).flatMap(List::stream)
-                .filter(c -> c.data.isMonster() && ctx.race(c) == MonsterRace.ZOMBIE && ctx.level(c) <= 4 && ctx.canBeSpecialSummoned(c)).toList();
+                .filter(c -> c.data.isMonster() && ctx.race(c) == MonsterRace.ZOMBIE && ctx.levelAtMost(c, 4) && ctx.canBeSpecialSummoned(c)).toList();
     }
 
     private static List<CardInstance> chargeCards(EffectContext ctx) { return me(ctx).hand().stream().filter(c -> c.data.isNormalMonster()).toList(); }

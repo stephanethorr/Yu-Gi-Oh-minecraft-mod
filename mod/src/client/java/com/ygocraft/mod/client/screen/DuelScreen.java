@@ -375,6 +375,7 @@ public final class DuelScreen extends Screen {
             case DuelView.Marker.BORROWED_TRIBUTE -> "\u2620";
             case DuelView.Marker.BORROWED_MATERIAL -> "\u21C4";
             case DuelView.Marker.NO_TRIBUTE -> "0\u2605";
+            case DuelView.Marker.MATERIALS -> "\u25C9" + m.value();
             case "shown_type" -> "Type";
             case "shown_attribute", "shown_new_attribute" -> "Att.";
             case "shown_ekibyo_left" -> "\u2620" + m.value();
@@ -389,6 +390,7 @@ public final class DuelScreen extends Screen {
             case DuelView.Marker.TURNS_LEFT -> 0xFFFFC83D;
             case DuelView.Marker.NO_ATTACK_UNTIL -> 0xFF8AB4FF;
             case DuelView.Marker.DESTROYED_ON -> 0xFFFF6B6B;
+            case DuelView.Marker.MATERIALS -> 0xFFFFC83D;
             default -> 0xFF7CE08A;
         };
     }
@@ -1025,6 +1027,8 @@ public final class DuelScreen extends Screen {
             acts.add(action("ygocraft.ui.action.pendulum", () -> beginPendulum(v, me)));
         if (myOpenTurn && phase.startsWith("MAIN") && maySynchro(v, me))
             acts.add(action("ygocraft.ui.action.synchro", this::openExtraDeck));
+        if (myOpenTurn && phase.startsWith("MAIN") && mayXyz(v, me))
+            acts.add(action("ygocraft.ui.action.xyz", this::openExtraDeck));
         if (myOpenTurn && phase.startsWith("MAIN")) for (CardView gy : v.cards()) {      // Endymion depuis le Cimetière
             CardInfo known = gy.hidden() || gy.zone() != ZoneType.GRAVEYARD || gy.controller() != me ? null : info(gy.cardId());
             if (known != null && ClientCardData.graveProcedure(gy.cardId())) acts.add(new UiButton(new Rect(0, 0, 0, 0),
@@ -1084,6 +1088,11 @@ public final class DuelScreen extends Screen {
                         () -> send(new Action.DeclareAttack(c.uid(), Action.DeclareAttack.DIRECT))));
         }
         }
+        if (c != null && c.zone() == ZoneType.MONSTER_ZONE) {          // Matériels Xyz : publics, pour les deux joueurs
+            Map<Integer, Long> units = materialsOf(v, c.uid());
+            if (!units.isEmpty()) acts.add(action("ygocraft.ui.action.materials",
+                    () -> showPile(units, Component.translatable("ygocraft.ui.pile.materials", units.size()))));
+        }
         Rect a = layout.actionArea;
         int y = a.y();
         for (UiButton b : acts) {
@@ -1091,6 +1100,12 @@ public final class DuelScreen extends Screen {
             buttons.add(new UiButton(new Rect(a.x() + 4, y, a.w() - 8, 16), b.label(), b.onClick()));
             y += 18;
         }
+    }
+
+    private static Map<Integer, Long> materialsOf(DuelView v, int holderUid) {
+        Map<Integer, Long> units = new LinkedHashMap<>();
+        for (CardView u : v.cards()) if (u.zone() == ZoneType.OVERLAY && u.sequence() == holderUid) units.put(u.uid(), u.cardId());
+        return units;
     }
 
     /** Pour les tests : Sacrifices demandés par le client pour Invoquer cette carte de la main (-1 : inconnue). */
@@ -1420,6 +1435,19 @@ public final class DuelScreen extends Screen {
         return tuner && synchro;
     }
 
+    /** Deux monstres face recto et un Xyz dans l'Extra Deck : le bouton s'affiche (le serveur reste seul juge). */
+    private boolean mayXyz(DuelView v, int me) {
+        int monsters = 0;
+        boolean xyz = false;
+        for (CardView c : v.cards()) {
+            if (c.controller() != me || c.hidden()) continue;
+            if (c.zone() == ZoneType.MONSTER_ZONE && c.faceUp()) monsters++;
+            CardInfo info = c.zone() == ZoneType.EXTRA_DECK ? info(c.cardId()) : null;
+            xyz |= info != null && "xyz".equals(info.subtype());
+        }
+        return monsters >= 2 && xyz;
+    }
+
     /** Invocation Pendule : choisir les monstres de la main (le serveur vérifie les Niveaux et les zones). */
     private void beginPendulum(DuelView v, int me) {
         Set<Integer> hand = new HashSet<>();
@@ -1476,7 +1504,7 @@ public final class DuelScreen extends Screen {
                 if (held != null && held.isMonster()) mine.add(c.uid());
             }
         if (mine.isEmpty()) return;
-        int min = "synchro".equals(info.subtype()) ? 2 : 1;
+        int min = java.util.Set.of("synchro", "xyz").contains(info.subtype()) ? 2 : 1;
         if (mine.size() < min) return;
         beginPick(mine, min, Math.min(5, mine.size()), chosen -> send(new Action.ProcedureSummon(extraUid, chosen, Action.ANY_ZONE)),
                 Mode.MATERIALS);
@@ -2136,6 +2164,7 @@ public final class DuelScreen extends Screen {
                 case "normal" -> 0xFFFDE68A;
                 case "fusion" -> 0xFFA086B7;
                 case "synchro" -> 0xFFE8E8E8;
+                case "xyz" -> 0xFF5A5A66;
                 case "ritual" -> 0xFF9DB5CC;
                 default -> 0xFFFF8B53;
             };

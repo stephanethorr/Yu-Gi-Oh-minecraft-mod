@@ -64,7 +64,7 @@ final class CdipScriptsD {
 
     private static List<CardInstance> instantFusions(EffectContext ctx) {
         return me(ctx).extraDeck().stream().filter(c -> c.data.isMonster() && c.data.monster().frame() == MonsterFrame.FUSION
-                && c.data.monster().level() <= 5 && ctx.canBeSpecialSummonedProperly(c)).toList();
+                && c.data.monster().levelAtMost(5) && ctx.canBeSpecialSummonedProperly(c)).toList();
     }
 
     /** « it cannot attack, also destroy it during the End Phase » */

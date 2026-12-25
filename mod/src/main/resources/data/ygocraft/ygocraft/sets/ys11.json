@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "YS11",
+  "name": {
+    "en": "Starter Deck: Dawn of the Xyz"
+  },
+  "release_date": "2011-07-08",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 43,
+  "cards": "ygocraft:cards/ys11.json",
+  "boosters": [
+    "ygocraft:ys11_special"
+  ],
+  "cover_card": 84013238
+}

@@ -49,7 +49,7 @@ final class CsocScriptsA {
     private static boolean room(EffectContext ctx) { return me(ctx).freeMonsterZone() >= 0; }
 
     private static boolean smallMorph(EffectContext ctx, CardInstance c) {
-        return morph(c) && ctx.level(c) <= 4 && ctx.canBeSpecialSummoned(c);
+        return morph(c) && ctx.levelAtMost(c, 4) && ctx.canBeSpecialSummoned(c);
     }
 
     private static List<CardInstance> top(EffectContext ctx, int n) { return me(ctx).deck().stream().limit(n).toList(); }

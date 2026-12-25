@@ -142,7 +142,7 @@ final class AnprScriptsH {
                 // (l'envoi au Cimetière vient après le calcul des dommages)
                 ruleH("victims", RestrictionKind.NEGATE_BATTLE_VICTIMS, (ctx, c) -> c == ctx.source() && otherWater(ctx)),
                 ruleH("shield", RestrictionKind.MAY_DESTROY_INSTEAD, (ctx, c) -> ownMonster(ctx, c) && c != ctx.source()
-                        && ctx.hasAttribute(c, Attribute.WATER) && ctx.level(c) <= 3));
+                        && ctx.hasAttribute(c, Attribute.WATER) && ctx.levelAtMost(c, 3)));
 
         // Armityle the Chaos Phantasm
         List<String> beasts = List.of("Uria, Lord of Searing Flames", "Hamon, Lord of Striking Thunder", "Raviel, Lord of Phantasms");
@@ -192,7 +192,7 @@ final class AnprScriptsH {
                         .resolve(ctx -> boost(ctx, 800)));
 
         // Reinforce Truth
-        EffectParts.CardFilter recruit = (ctx, c) -> c.data.isMonster() && ctx.race(c) == MonsterRace.WARRIOR && ctx.level(c) <= 2
+        EffectParts.CardFilter recruit = (ctx, c) -> c.data.isMonster() && ctx.race(c) == MonsterRace.WARRIOR && ctx.levelAtMost(c, 2)
                 && ctx.canBeSpecialSummoned(c);
         cardH(r, 10118318L, effectH("activate", CARD_ACTIVATION).specialSummons()
                 .condition(ctx -> me(ctx).freeMonsterZone() >= 0 && me(ctx).deck().stream().anyMatch(c -> recruit.test(ctx, c))

@@ -70,7 +70,7 @@ final class SovrScriptsC {
         // Worm Cartaros — FLIP : ajoute 1 « Worm » Reptile de Niveau 4 ou moins.
         add(r, 51043243L, on("flip", FLIP).resolve(ctx -> {
             List<CardInstance> found = me(ctx).deck().stream()
-                    .filter(c -> wormReptile(ctx, c) && c.data.monster().level() <= 4).toList();
+                    .filter(c -> wormReptile(ctx, c) && c.data.monster().levelAtMost(4)).toList();
             if (found.isEmpty()) return;
             CardInstance c = ctx.selectRevealed("ygocraft.select.add_to_hand", found, 1, 1).getFirst();
             ctx.returnToHand(c);
@@ -200,7 +200,7 @@ final class SovrScriptsC {
                         (ctx, c) -> c.isNormalMonster() && me(ctx).graveyard().stream().filter(CardInstance::isNormalMonster).count() == 3),
                 on("revive", IGNITION).oncePerTurn().specialSummons()
                         .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.controller() == ctx.controller()
-                                && c.isNormalMonster() && c.data.monster().level() <= 4 && ctx.canBeSpecialSummoned(c)))
+                                && c.isNormalMonster() && c.data.monster().levelAtMost(4) && ctx.canBeSpecialSummoned(c)))
                         .condition(ctx -> me(ctx).freeMonsterZone() >= 0)
                         .resolve(ctx -> summonTarget(ctx)));
 
@@ -255,7 +255,7 @@ final class SovrScriptsC {
                         .stream().anyMatch(c -> c.uid == d.uid() && c.owner == ctx.opponent() && ctx.battleDestructionPosition(c).isDefense()))
                 .condition(ctx -> me(ctx).freeMonsterZone() >= 0)
                 .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.controller() == ctx.controller()
-                        && c.data.isMonster() && c.data.monster().level() <= 4 && ctx.race(c) == MonsterRace.INSECT && ctx.canBeSpecialSummoned(c)))
+                        && c.data.isMonster() && c.data.monster().levelAtMost(4) && ctx.race(c) == MonsterRace.INSECT && ctx.canBeSpecialSummoned(c)))
                 .resolve(ctx -> summonTarget(ctx)));
 
         // Vice Dragon — depuis la main si seul l'adversaire a des monstres, ATK/DEF d'origine divisées par 2.

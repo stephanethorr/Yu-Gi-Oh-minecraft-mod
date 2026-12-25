@@ -892,12 +892,13 @@ public final class DuelEngine {
                     && !(frame == com.ygocraft.engine.card.MonsterFrame.SYNCHRO && lentTo(c, player)))) return E_MATERIALS;
             mats.add(c);
         }
+        if (frame == com.ygocraft.engine.card.MonsterFrame.XYZ && mats.stream().anyMatch(CardInstance::isToken)) return E_MATERIALS;
         if (frame == com.ygocraft.engine.card.MonsterFrame.SYNCHRO && (noSynchroTurn[player] == state.turnNumber()
                 || !synchroPlacesOk(m, mats))) return E_MATERIALS;
         List<CardData> data = mats.stream().map(c -> c.data).toList();
         boolean ok = switch (frame) {
             case SYNCHRO -> !ruleActive(EffectParts.RestrictionKind.NO_SYNCHRO_SUMMONS) && synchroFits(m, mats);   // Discord
-            case XYZ -> com.ygocraft.engine.summon.MaterialRules.xyz(m.data, data);
+            case XYZ -> xyzFits(m, mats);
             default -> com.ygocraft.engine.summon.MaterialRules.link(m.data, data);
         };
         if (!ok) return E_MATERIALS;
@@ -1082,6 +1083,30 @@ public final class DuelEngine {
     }
 
     /** Invocations Synchro possibles maintenant (bots, tests) : un choix de matériels par ligne ; rien est modifié. */
+    public List<Action.ProcedureSummon> xyzOptions(int player) {
+        List<Action.ProcedureSummon> out = new ArrayList<>();
+        if (requireOpenMainPhase(player) != null || summonForbidden(true, player)) return out;
+        List<CardInstance> pool = state.player(player).monsters().stream().filter(c -> c.isFaceUp() && !c.isToken()).toList();
+        for (CardInstance m : state.player(player).extraDeck()) {
+            if (!m.data.isMonster() || m.data.monster().frame() != com.ygocraft.engine.card.MonsterFrame.XYZ
+                    || prohibited(m) || summonBlocked(m, player) || warlordsForbid(m, player)) continue;
+            for (int mask = 1; mask < 1 << pool.size(); mask++) {
+                List<CardInstance> mats = new ArrayList<>();
+                for (int i = 0; i < pool.size(); i++) if ((mask & 1 << i) != 0) mats.add(pool.get(i));
+                if (!xyzFits(m, mats)) continue;
+                Set<Integer> uids = mats.stream().map(c -> c.uid).collect(java.util.stream.Collectors.toSet());
+                if (!com.ygocraft.engine.summon.ExtraDeckZones.allowed(state, player, m.data, m.isFaceUp(), uids).isEmpty())
+                    out.add(new Action.ProcedureSummon(m.uid, mats.stream().map(c -> c.uid).toList(), Action.ANY_ZONE));
+            }
+        }
+        return out;
+    }
+
+    private boolean xyzFits(CardInstance m, List<CardInstance> mats) {
+        return com.ygocraft.engine.summon.MaterialRules.xyz(m.data, mats.stream().map(c -> c.data).toList(),
+                mats.stream().map(this::effectiveLevel).toList());
+    }
+
     public List<Action.ProcedureSummon> synchroOptions(int player) {
         List<Action.ProcedureSummon> out = new ArrayList<>();
         if (requireOpenMainPhase(player) != null) return out;
@@ -3447,6 +3472,7 @@ public final class DuelEngine {
     /** Le substitut part : banni depuis le Cimetière, « envoyé » (Équipement facultatif) ou détruit. */
     private void useSubstitute(CardInstance sub, CardInstance victim, boolean may) {
         if (sub.zone() == ZoneType.GRAVEYARD) { moveCard(sub, ZoneType.BANISHED, -1); return; }
+        if (sub.zone() == ZoneType.OVERLAY) { moveCard(sub, ZoneType.GRAVEYARD, -1); return; }
         if (sub.zone() == ZoneType.HAND) { new Ctx(victim, victim.controller(), List.of()).paying().discard(sub); return; }
         if (!(sub.zone() == ZoneType.SPELL_TRAP_ZONE && (may || optionalGuard(sub, victim)))) events.add(new DuelEvent.CardDestroyed(sub.uid, false));
         moveCard(sub, ZoneType.GRAVEYARD, -1);
@@ -3469,7 +3495,7 @@ public final class DuelEngine {
 
     /** Tous les substituts sont « you can » : le joueur peut aussi n'en choisir aucun. */
     private boolean allOptional(CardInstance m, List<CardInstance> subs) {
-        return !subs.isEmpty() && subs.stream().allMatch(s -> s.zone() == ZoneType.GRAVEYARD || optionalGuard(s, m));
+        return !subs.isEmpty() && subs.stream().allMatch(s -> s.zone() == ZoneType.GRAVEYARD || s.zone() == ZoneType.OVERLAY || optionalGuard(s, m));
     }
 
     private CardInstance equipSubstitute(CardInstance m, boolean battle) {
@@ -3529,7 +3555,8 @@ public final class DuelEngine {
     /** {@code m} a une règle « you can … instead » : le joueur peut refuser le remplacement. */
     private boolean mayDecline(CardInstance m) {
         return m.isFaceUp() && (hasOwnRule(m, EffectParts.RestrictionKind.MAY_DESTROY_INSTEAD)
-                || hasOwnRule(m, EffectParts.RestrictionKind.MAY_DISCARD_INSTEAD)) && !effectsNegated(m);
+                || hasOwnRule(m, EffectParts.RestrictionKind.MAY_DISCARD_INSTEAD)
+                || hasOwnRule(m, EffectParts.RestrictionKind.MAY_DETACH_INSTEAD)) && !effectsNegated(m);
     }
 
     /** Toutes les Unions qui protègent {@code m} (voir {@link #equipSubstitute}). */
@@ -3553,6 +3580,8 @@ public final class DuelEngine {
             for (CardInstance other : state.player(m.controller()).monsters())
                 if (other != m && !destroyGroup.contains(other) && ownRuleAllows(m, EffectParts.RestrictionKind.TRIBUTE_INSTEAD_IN_BATTLE, other)
                         && new Ctx(m, m.controller(), List.of()).canBeTributed(other)) out.add(other);
+        if (m.isFaceUp() && !effectsNegated(m) && hasOwnRule(m, EffectParts.RestrictionKind.MAY_DETACH_INSTEAD))
+            out.addAll(m.overlayUnits());                                     // Gachi Gachi Gantetsu : un Matériel à la place
         if (mayDecline(m))                                                    // Slingen, Power Tool Dragon
             for (EffectDefinition e : effectsOf(m)) {
                 if (e.restriction() == null || e.restriction().kind() != EffectParts.RestrictionKind.MAY_DESTROY_INSTEAD) continue;
@@ -3688,6 +3717,7 @@ public final class DuelEngine {
     private void revertTempMods(EffectContext.Until until) {
         for (Object[] m : List.copyOf(tempMods)) {
             if (m[4] != until || (until == EffectContext.Until.END_OF_NEXT_TURN && (int) m[5] >= state.turnNumber())) continue;
+            if (until == EffectContext.Until.NEXT_OWN_STANDBY && ((int) m[6] != state.turnPlayer() || (int) m[5] >= state.turnNumber())) continue;
             tempMods.remove(m);
             CardInstance c = (CardInstance) m[0];
             if (m[2] instanceof int[] entry) c.removeOriginal(entry);   // ATK d'origine remplacée (Amazoness Spellcaster)
@@ -4166,6 +4196,7 @@ public final class DuelEngine {
     private void enterStandbyPhase() {
         if (skippedPhases.remove(state.turnPlayer() + ":" + Phase.STANDBY)) { enterMainPhase1(); return; }
         setPhase(Phase.STANDBY, null);
+        revertTempMods(EffectContext.Until.NEXT_OWN_STANDBY);
         returnCardsAtStandby();
         returnMonstersAtStandby();
         if (openWindow("standby_phase", state.turnPlayer(), Flow.STANDBY)) return;
@@ -5871,6 +5902,7 @@ public final class DuelEngine {
         for (CardInstance c : state.allCards()) {
             if (!c.zone().isOnField() || !c.isFaceUp()) continue;
             if (canAttackMonstersInDefense(c)) out.add(new DuelView.Marker(c.uid, DuelView.Marker.ATTACKS_IN_DEFENSE, 1));
+            if (!c.overlayUnits().isEmpty()) out.add(new DuelView.Marker(c.uid, DuelView.Marker.MATERIALS, c.overlayUnits().size()));
             if (c.geminiUnlocked()) out.add(new DuelView.Marker(c.uid, DuelView.Marker.GEMINI_ACTIVE, 1));
             if (canDeclareDirectAttack(c)) out.add(new DuelView.Marker(c.uid, DuelView.Marker.DIRECT_ATTACK, 1));
             Integer left = lingering.get(c.uid);
@@ -7605,7 +7637,7 @@ public final class DuelEngine {
             if (c.zone() != ZoneType.MONSTER_ZONE || shielded(c)) return;
             silentMutation = true;
             c.addStatModifier(atk, def);
-            tempMods.add(new Object[]{c, c.incarnation(), atk, def, until, state.turnNumber()});
+            tempMods.add(new Object[]{c, c.incarnation(), atk, def, until, state.turnNumber(), controller});
         }
 
         @Override public int originalAtk(CardInstance c) { return DuelEngine.this.originalAtk(c); }
@@ -8272,6 +8304,9 @@ public final class DuelEngine {
         }
         @Override public int overlayCount(CardInstance xyz) { return xyz.overlayUnits().size(); }
 
+        @Override public void detachMaterial(CardInstance unit) {
+            if (unit.zone() == ZoneType.OVERLAY) moveCard(unit, ZoneType.GRAVEYARD, -1);
+        }
         @Override public boolean detachMaterials(CardInstance xyz, int count) {
             List<CardInstance> units = xyz.overlayUnits();
             if (xyz.zone() != ZoneType.MONSTER_ZONE || units.size() < count) return false;

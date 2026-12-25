@@ -27,7 +27,7 @@ final class TlmScriptsF {
     private static List<CardInstance> heroes(EffectContext ctx) {
         var me = ctx.state().player(ctx.controller());
         return Stream.concat(me.hand().stream(), me.deck().stream())
-                .filter(c -> c.data.isMonster() && Filters.isArchetype(c, "Elemental HERO") && ctx.level(c) >= 1 && ctx.level(c) <= 4
+                .filter(c -> c.data.isMonster() && Filters.isArchetype(c, "Elemental HERO") && ctx.level(c) >= 1 && ctx.levelAtMost(c, 4)
                         && ctx.canBeSpecialSummoned(c)).toList();
     }
 

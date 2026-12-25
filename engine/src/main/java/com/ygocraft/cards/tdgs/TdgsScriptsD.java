@@ -49,7 +49,7 @@ final class TdgsScriptsD {
         add(r, 98273947L, List.of(
                 on("activate", CARD_ACTIVATION).specialSummons()
                         .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller() && c.data.isMonster()
-                                && c.data.monster().hasLevel() && c.data.monster().level() <= 2 && ctx.canBeSpecialSummoned(c)))
+                                && c.data.monster().hasLevel() && c.data.monster().levelAtMost(2) && ctx.canBeSpecialSummoned(c)))
                         .resolve(ctx -> LodtScripts.reviveLinked(ctx, ctx.target(0))).build(),
                 LodtScripts.leavesWithMonster()));
 
@@ -273,7 +273,7 @@ final class TdgsScriptsD {
     }
 
     private static List<CardInstance> gated(EffectContext ctx, int counters) {
-        return me(ctx).hand().stream().filter(c -> c.data.isMonster() && c.data.monster().hasLevel() && c.data.monster().level() <= counters
+        return me(ctx).hand().stream().filter(c -> c.data.isMonster() && c.data.monster().hasLevel() && c.data.monster().levelAtMost(counters)
                 && ctx.canBeSpecialSummoned(c)).toList();
     }
 

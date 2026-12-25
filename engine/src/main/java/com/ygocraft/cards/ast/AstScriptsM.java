@@ -77,7 +77,7 @@ public final class AstScriptsM {
                 .target(Targeting.exactly(1, Filters.faceUpMonster().and(Filters.controlledByOpponent()).and((ctx, c) -> ctx.level(c) > 1)))
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);
-                    if (!ctx.isStillValidTarget(t) || !t.isFaceUp() || ctx.level(t) <= 1) return;
+                    if (!ctx.isStillValidTarget(t) || !t.isFaceUp() || ctx.levelAtMost(t, 1)) return;
                     int lv = ctx.level(t);
                     ctx.watchEvents(ctx.state().turnNumber() + 1, (c2, e) -> {
                         if (!(e instanceof DuelEvent.Summoned s) || s.player() != c2.controller() || c2.state().turnPlayer() != c2.controller()

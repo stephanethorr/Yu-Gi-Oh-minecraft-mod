@@ -78,7 +78,7 @@ final class SpecialScriptsM {
     }
 
     private static boolean smallToon(EffectContext ctx, CardInstance c) {
-        return c != null && SpecialScriptsK.faceUpMonster(c) && c.controller() == ctx.controller() && c.data.monster().has(MonsterAbility.TOON) && ctx.level(c) <= 4;
+        return c != null && SpecialScriptsK.faceUpMonster(c) && c.controller() == ctx.controller() && c.data.monster().has(MonsterAbility.TOON) && ctx.levelAtMost(c, 4);
     }
 
     private static boolean faceUp(CardInstance c) { return c.zone().isOnField() && c.isFaceUp(); }

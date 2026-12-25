@@ -39,7 +39,7 @@ public final class SodScriptsC {
     /** Équipement « Equip only to a Level 6 or lower {@code frame} Monster » : +1500 ATK/DEF, détruit par la règle sinon. */
     private static SimpleScript weapon(long id, MonsterFrame frame) {
         EffectParts.CardFilter ok = (ctx, m) -> m.zone() == ZoneType.MONSTER_ZONE && m.isFaceUp() && m.data.isMonster()
-                && m.data.monster().frame() == frame && ctx.level(m) <= 6;
+                && m.data.monster().frame() == frame && ctx.levelAtMost(m, 6);
         return new SimpleScript(id, List.of(
                 EffectDefinition.builder("activate", CARD_ACTIVATION).target(Targeting.exactly(1, ok)).resolve(ctx -> {
                     CardInstance t = ctx.target(0);

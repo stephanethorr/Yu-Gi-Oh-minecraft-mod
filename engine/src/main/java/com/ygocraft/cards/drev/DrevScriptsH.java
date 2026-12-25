@@ -98,7 +98,7 @@ final class DrevScriptsH {
                     ctx.setCostValue(sum);
                 }))
                 .target(Targeting.exactly(1, (ctx, c) -> graveSynchro(ctx, c)
-                        && c.data.monster().level() <= (ctx.costValue() > 0 ? ctx.costValue() : birdMax(ctx))).chosenAfterCost())
+                        && c.data.monster().levelAtMost((ctx.costValue() > 0 ? ctx.costValue() : birdMax(ctx)))).chosenAfterCost())
                 .resolve(ctx -> summonTarget(ctx)));
 
         // Mine Mole — 1 fois par tour pas détruite au combat ; matériel d'un Synchro Bête : piochez 1 ; bannie si l'adversaire la retire.
@@ -133,7 +133,7 @@ final class DrevScriptsH {
                 .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.byBattle() && d.uid() == ctx.source().uid
                         && ctx.source().zone() == ZoneType.GRAVEYARD)
                 .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.BANISHED && c.owner == ctx.controller() && c.isFaceUp()
-                        && c.data.isMonster() && c.data.monster().level() <= 3 && beastFamily(ctx, c, true)))
+                        && c.data.isMonster() && c.data.monster().levelAtMost(3) && beastFamily(ctx, c, true)))
                 .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.returnToHand(ctx.target(0)); }));
 
         // Ambitious Gofer — jusqu'à 2 monstres adverses : détruits, sauf si l'adversaire révèle 1 monstre de sa main.
@@ -169,7 +169,7 @@ final class DrevScriptsH {
         add(r, 70187958L, on("tapir", TRIGGER).optional().specialSummons().allowedInDamageStep()
                 .when((ctx, e) -> e instanceof DuelEvent.CardMoved m && m.uid() == ctx.source().uid && m.to() == ZoneType.BANISHED)
                 .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller() && c.data.isMonster()
-                        && c.data.monster().level() <= 4 && ctx.race(c) == MonsterRace.BEAST && ctx.canBeSpecialSummoned(c)))
+                        && c.data.monster().levelAtMost(4) && ctx.race(c) == MonsterRace.BEAST && ctx.canBeSpecialSummoned(c)))
                 .resolve(ctx -> summonTarget(ctx)));
 
         // Rapid Warrior — Main Phase 1 : attaque directement ce tour, les autres monstres ne peuvent pas attaquer.
@@ -477,7 +477,7 @@ final class DrevScriptsH {
     }
 
     private static List<CardInstance> instinctive(EffectContext ctx) {
-        return me(ctx).hand().stream().filter(c -> c.data.isMonster() && c.data.monster().level() <= 4 && ctx.race(c) == MonsterRace.BEAST
+        return me(ctx).hand().stream().filter(c -> c.data.isMonster() && c.data.monster().levelAtMost(4) && ctx.race(c) == MonsterRace.BEAST
                 && ctx.canBeSpecialSummoned(c, BattlePosition.FACE_UP_ATTACK)).toList();
     }
 

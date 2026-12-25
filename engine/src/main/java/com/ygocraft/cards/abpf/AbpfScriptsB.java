@@ -255,7 +255,7 @@ final class AbpfScriptsB {
     }
 
     private static List<CardInstance> urnightChoices(EffectContext ctx) {
-        return deck(ctx, c -> koakiMonster(c) && c.data.monster().level() <= 4 && !c.data.name().equals("Koa'ki Meiru Urnight")
+        return deck(ctx, c -> koakiMonster(c) && c.data.monster().levelAtMost(4) && !c.data.name().equals("Koa'ki Meiru Urnight")
                 && ctx.canBeSpecialSummoned(c));
     }
 

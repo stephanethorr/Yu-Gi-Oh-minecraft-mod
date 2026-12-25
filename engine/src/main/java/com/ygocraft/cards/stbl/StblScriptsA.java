@@ -136,8 +136,8 @@ final class StblScriptsA {
         karakuriMonster(r, 3846170L, true,
                 on("nisamu_call", TRIGGER).optional().allowedInDamageStep().specialSummons()
                         .when(StblScriptsA::destroyedSelfByBattle)
-                        .condition(ctx -> canSummonFromDeck(ctx, c -> karakuri(c) && ctx.level(c) <= 4))
-                        .resolve(ctx -> summonFromDeck(ctx, c -> karakuri(c) && ctx.level(c) <= 4, true)));
+                        .condition(ctx -> canSummonFromDeck(ctx, c -> karakuri(c) && ctx.levelAtMost(c, 4)))
+                        .resolve(ctx -> summonFromDeck(ctx, c -> karakuri(c) && ctx.levelAtMost(c, 4), true)));
 
         // Karakuri Merchant mdl 177 "Inashichi"
         karakuriMonster(r, 30230789L, true,
@@ -223,7 +223,7 @@ final class StblScriptsA {
                                 && ctx.destroyedByBattleThisTurn(ctx.source()).stream()
                                 .anyMatch(c -> c.uid == d.uid() && c.owner == ctx.opponent()))
                         .target(Targeting.exactly(1, Filters.monsterInGraveyard().and(Filters.ownedByYou())
-                                .and((ctx, c) -> karakuri(c) && ctx.level(c) <= 4
+                                .and((ctx, c) -> karakuri(c) && ctx.levelAtMost(c, 4)
                                         && ctx.canBeSpecialSummoned(c, BattlePosition.FACE_UP_DEFENSE))))
                         .resolve(ctx -> {
                             if (ctx.isStillValidTarget(ctx.target(0)) && room(ctx))
@@ -314,9 +314,9 @@ final class StblScriptsA {
 
         // Karakuri Cash Cache
         add(r, 80204957L, on("activate", CARD_ACTIVATION)
-                .condition(ctx -> !deck(ctx, c -> karakuri(c) && ctx.level(c) <= 4).isEmpty())
+                .condition(ctx -> !deck(ctx, c -> karakuri(c) && ctx.levelAtMost(c, 4)).isEmpty())
                 .target(Targeting.exactly(1, (ctx, c) -> mine(ctx, c) && karakuri(c)))
-                .resolve(ctx -> addFromDeck(ctx, c -> karakuri(c) && ctx.level(c) <= 4, () -> {
+                .resolve(ctx -> addFromDeck(ctx, c -> karakuri(c) && ctx.levelAtMost(c, 4), () -> {
                     CardInstance t = ctx.target(0);
                     if (ctx.isStillValidTarget(t) && t.isFaceUp()) toggle(ctx, t);
                 })));
@@ -436,7 +436,7 @@ final class StblScriptsA {
 
         // Power Giant
         add(r, 7025445L,
-                on("procedure", CONTINUOUS).alsoSendingProcedure((ctx, c) -> c.zone() == ZoneType.HAND && c.data.isMonster() && ctx.level(c) <= 4),
+                on("procedure", CONTINUOUS).alsoSendingProcedure((ctx, c) -> c.zone() == ZoneType.HAND && c.data.isMonster() && ctx.levelAtMost(c, 4)),
                 on("shrink", CONTINUOUS).onEvent((ctx, e) -> {
                     int levels = ctx.cardCounter(ctx.source(), "material_levels");
                     if (levels > 0 && summoned(ctx, e, SummonType.SPECIAL)) ctx.lowerLevelOnField(ctx.source(), levels);
@@ -469,8 +469,8 @@ final class StblScriptsA {
         // Vortex the Whirlwind
         add(r, 25373678L, on("vortex", TRIGGER).optional().allowedInDamageStep().specialSummons()
                 .when(StblScriptsA::destroyedSelfByBattle)
-                .condition(ctx -> canSummonFromDeck(ctx, c -> c.data.isMonster() && ctx.race(c) == MonsterRace.WINGED_BEAST && ctx.level(c) <= 4))
-                .resolve(ctx -> summonFromDeck(ctx, c -> c.data.isMonster() && ctx.race(c) == MonsterRace.WINGED_BEAST && ctx.level(c) <= 4, false)));
+                .condition(ctx -> canSummonFromDeck(ctx, c -> c.data.isMonster() && ctx.race(c) == MonsterRace.WINGED_BEAST && ctx.levelAtMost(c, 4)))
+                .resolve(ctx -> summonFromDeck(ctx, c -> c.data.isMonster() && ctx.race(c) == MonsterRace.WINGED_BEAST && ctx.levelAtMost(c, 4), false)));
 
         // Gravity Collapse
         add(r, 7811875L, on("activate", CARD_ACTIVATION).threatensMonsters(MonsterThreat.NEGATED_MONSTER)

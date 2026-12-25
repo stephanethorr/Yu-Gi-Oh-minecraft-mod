@@ -193,7 +193,7 @@ public final class RgbtScriptsF {
     private static void synchros(CardScriptRegistry r) {
         // Road Warrior — "Road Synchron" + 2 or more non-Tuner monsters. Once per turn: You can Special Summon 1 Level 2 or lower
         // Warrior or Machine-Type monster from your Deck.
-        CardFilter small = (ctx, c) -> c.data.isMonster() && c.data.monster().hasLevel() && c.data.monster().level() <= 2
+        CardFilter small = (ctx, c) -> c.data.isMonster() && c.data.monster().hasLevel() && c.data.monster().levelAtMost(2)
                 && (c.data.monster().race() == MonsterRace.WARRIOR || c.data.monster().race() == MonsterRace.MACHINE);
         add(r, 2322421L, on("recruit", EffectType.IGNITION).oncePerTurn().specialSummons()
                 .condition(ctx -> me(ctx).freeMonsterZone() >= 0 && !revivable(ctx, deck(ctx, small)).isEmpty())
@@ -532,7 +532,7 @@ public final class RgbtScriptsF {
     private static boolean weakKill(EffectContext ctx, int victim) {
         CardInstance v = ctx.state().card(victim);
         return v != null && v.owner == ctx.opponent() && v.zone() == ZoneType.GRAVEYARD && me(ctx).monsters().stream()
-                .anyMatch(m -> m.isFaceUp() && ctx.level(m) >= 1 && ctx.level(m) <= 2 && ctx.destroyedByBattleThisTurn(m).contains(v));
+                .anyMatch(m -> m.isFaceUp() && ctx.level(m) >= 1 && ctx.levelAtMost(m, 2) && ctx.destroyedByBattleThisTurn(m).contains(v));
     }
 
     private static int wingedBeasts(EffectContext ctx) {

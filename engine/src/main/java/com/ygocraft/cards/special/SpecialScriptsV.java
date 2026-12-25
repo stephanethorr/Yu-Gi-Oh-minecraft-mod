@@ -95,7 +95,7 @@ final class SpecialScriptsV {
 
     private static List<CardInstance> soldiers(EffectContext ctx) {
         return ctx.state().player(ctx.controller()).hand().stream()
-                .filter(c -> c.data.isMonster() && c.data.monster().level() <= 4 && ctx.hasAttribute(c, Attribute.DARK)
+                .filter(c -> c.data.isMonster() && c.data.monster().levelAtMost(4) && ctx.hasAttribute(c, Attribute.DARK)
                         && ctx.canBeSpecialSummoned(c)).toList();
     }
 }

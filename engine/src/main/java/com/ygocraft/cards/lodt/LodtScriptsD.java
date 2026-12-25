@@ -115,7 +115,7 @@ final class LodtScriptsD {
         // Batteryman Micro-Cell : FLIP Invoque 1 « Batteryman » du Deck ; retourné puis détruit au combat : piochez 1.
         add(r, SimpleScript.of(MICRO, EffectDefinition.builder("flip", FLIP).specialSummons()
                         .resolve(ctx -> summonOne(ctx, me(ctx).deck().stream().filter(c -> battery(c) && c.data.id() != MICRO
-                                && c.data.monster().level() <= 4 && ctx.canBeSpecialSummoned(c)).toList(), null)).build(),
+                                && c.data.monster().levelAtMost(4) && ctx.canBeSpecialSummoned(c)).toList(), null)).build(),
                 EffectDefinition.builder("remember", CONTINUOUS).onEvent((ctx, e) -> {
                     if (RdsScriptsC.flippedFaceUp(ctx, e)) ctx.setCardCounter(ctx.source(), FLIPPED, 1);
                 }).build(),
@@ -127,7 +127,7 @@ final class LodtScriptsD {
                         .resolve(ctx -> ctx.draw(ctx.controller(), 1)).build()));
         // Quick Charger : 2 « Batteryman » Niveau 4 ou - du Cimetière en main.
         add(r, SimpleScript.of(49479374L, act()
-                .target(Targeting.exactly(2, batteryGrave.and((ctx, c) -> c.data.monster().level() <= 4)))
+                .target(Targeting.exactly(2, batteryGrave.and((ctx, c) -> c.data.monster().levelAtMost(4))))
                 .resolve(ctx -> ctx.targets().stream().filter(ctx::isStillValidTarget).toList().forEach(ctx::returnToHand)).build()));
         // Short Circuit : 3 « Batteryman » ou plus, détruit toutes les cartes adverses.
         add(r, SimpleScript.of(75967082L, act()

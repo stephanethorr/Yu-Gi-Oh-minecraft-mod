@@ -137,11 +137,11 @@ final class EojScriptsA {
     }
 
     private static List<CardInstance> destinyUpTo(EffectContext ctx, int level) {
-        return me(ctx).deck().stream().filter(c -> c.data.isMonster() && Filters.isArchetype(c, DHERO) && c.data.monster().level() <= level).toList();
+        return me(ctx).deck().stream().filter(c -> c.data.isMonster() && Filters.isArchetype(c, DHERO) && c.data.monster().levelAtMost(level)).toList();
     }
 
     private static List<CardInstance> smallDestiny(EffectContext ctx) {
-        return handOrDeck(ctx, c -> Filters.isArchetype(c, DHERO) && ctx.level(c) >= 1 && ctx.level(c) <= 4);
+        return handOrDeck(ctx, c -> Filters.isArchetype(c, DHERO) && ctx.level(c) >= 1 && ctx.levelAtMost(c, 4));
     }
 
     // ------------------------------------------------------------------ cartes

@@ -111,7 +111,7 @@ final class SovrScriptsH {
                         }));
 
         // Gemini Soldier (le moteur ignore ces effets tant que le Gemini n'est pas réveillé)
-        EffectParts.CardFilter gemini = (ctx, c) -> c.data.isMonster() && c.isGemini() && ctx.level(c) <= 4
+        EffectParts.CardFilter gemini = (ctx, c) -> c.data.isMonster() && c.isGemini() && ctx.levelAtMost(c, 4)
                 && !Filters.hasName(c, "Gemini Soldier") && ctx.canBeSpecialSummoned(c);
         cardH(r, 68366996L,
                 ruleH("endure", RestrictionKind.ONCE_PER_TURN_BATTLE_INDESTRUCTIBLE, Filters.self()),
@@ -205,7 +205,7 @@ final class SovrScriptsH {
                         .target(Targeting.exactly(1, (ctx, c) -> ownMonster(ctx, c) && ctx.level(c) >= 5))
                         .resolve(ctx -> {
                             CardInstance t = ctx.target(0);
-                            if (!ctx.isStillValidTarget(t) || !t.isFaceUp() || ctx.level(t) < 2 || ctx.source().zone() != ZoneType.GRAVEYARD) return;
+                            if (!ctx.isStillValidTarget(t) || !t.isFaceUp() || ctx.levelAtMost(t, 1) || ctx.source().zone() != ZoneType.GRAVEYARD) return;
                             BattlePosition pos = ctx.choosePosition(ctx.source());
                             ctx.lowerLevelOnField(t, 1);
                             ctx.specialSummon(ctx.source(), ctx.controller(), pos);
@@ -301,7 +301,7 @@ final class SovrScriptsH {
                 }));
 
         // Slip Summon
-        EffectParts.CardFilter small = (ctx, c) -> c.data.isMonster() && ctx.level(c) <= 4
+        EffectParts.CardFilter small = (ctx, c) -> c.data.isMonster() && ctx.levelAtMost(c, 4)
                 && ctx.canBeSpecialSummoned(c, BattlePosition.FACE_UP_DEFENSE);
         cardH(r, 94484482L, effectH("activate", CARD_ACTIVATION).specialSummons()
                 .condition(ctx -> ctx.recentEvents().stream().anyMatch(e -> e instanceof DuelEvent.Summoned s && s.player() == ctx.opponent())

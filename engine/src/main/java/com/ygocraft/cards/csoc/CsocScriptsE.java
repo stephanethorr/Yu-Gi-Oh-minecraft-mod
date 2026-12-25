@@ -89,7 +89,7 @@ final class CsocScriptsE {
 
     private static boolean seedPlant(EffectContext ctx, CardInstance c) {
         return c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller() && c.data.isMonster() && ctx.race(c) == MonsterRace.PLANT
-                && ctx.level(c) <= 4 && !Filters.hasName(c, "Seed of Flame") && ctx.canBeSpecialSummoned(c);
+                && ctx.levelAtMost(c, 4) && !Filters.hasName(c, "Seed of Flame") && ctx.canBeSpecialSummoned(c);
     }
 
     static void register(CardScriptRegistry r) {

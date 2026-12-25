@@ -36,10 +36,10 @@ final class TlmScriptsE {
                 .condition(ctx -> ctx.state().turnPlayer() == ctx.controller() && ctx.state().phase() == Phase.MAIN1)
                 .cost(EffectParts.Cost.choose("ygocraft.select.discard_cost",
                         ctx -> handMonsters(ctx).stream().filter(h -> myFaceUp(ctx).stream()
-                                .anyMatch(m -> ctx.level(m) > 0 && ctx.level(m) < ctx.level(h))).toList(), 1,
+                                .anyMatch(m -> ctx.level(m) > 0 && ctx.levelAtMost(m, ctx.level(h) - 1))).toList(), 1,
                         (ctx, chosen) -> { ctx.setCostValue(ctx.level(chosen.getFirst())); ctx.discard(chosen.getFirst()); }))
                 .target(new Targeting(1, 1, (ctx, c) -> c.zone() == ZoneType.MONSTER_ZONE && c.controller() == ctx.controller()
-                        && c.isFaceUp() && ctx.level(c) > 0 && (ctx.costValue() == 0 || ctx.level(c) < ctx.costValue())).chosenAfterCost())
+                        && c.isFaceUp() && ctx.level(c) > 0 && (ctx.costValue() == 0 || ctx.levelAtMost(c, ctx.costValue() - 1))).chosenAfterCost())
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);
                     if (!ctx.isStillValidTarget(t)) return;

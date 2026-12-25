@@ -230,7 +230,7 @@ final class FetScriptsE {
 
     private static List<CardInstance> rescuable(EffectContext ctx) {
         return ctx.state().player(ctx.controller()).deck().stream().filter(c -> c.data.isMonster()
-                && c.data.monster().race() == MonsterRace.BEAST && c.data.monster().level() <= 3 && ctx.canBeSpecialSummoned(c)).toList();
+                && c.data.monster().race() == MonsterRace.BEAST && c.data.monster().levelAtMost(3) && ctx.canBeSpecialSummoned(c)).toList();
     }
 
     /** Monstre Fusion détruit par un effet et envoyé au Cimetière (uid de l'événement), sinon null. */

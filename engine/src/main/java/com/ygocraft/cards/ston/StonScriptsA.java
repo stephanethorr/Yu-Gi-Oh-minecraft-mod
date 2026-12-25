@@ -54,7 +54,7 @@ final class StonScriptsA {
     }
 
     private static List<CardInstance> smallSamurai(EffectContext ctx) {
-        return summonable(ctx, me(ctx).deck(), c -> samurai(c) && c.data.monster().level() <= 3);
+        return summonable(ctx, me(ctx).deck(), c -> samurai(c) && c.data.monster().levelAtMost(3));
     }
 
     static void register(CardScriptRegistry r) {

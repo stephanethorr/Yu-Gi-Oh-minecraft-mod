@@ -1544,5 +1544,10 @@
   "ygocraft.select.send_equip": "Coût : choisissez la Carte Équipement à envoyer au Cimetière",
   "ygocraft.ui.action.activate.seal": "Bannir cartes",
   "ygocraft.ui.action.activate.agent_atk": "+800 ATK",
-  "ygocraft.ui.action.activate.agent_revive": "Invoquer Elfe"
+  "ygocraft.ui.action.activate.agent_revive": "Invoquer Elfe",
+  "ygocraft.ui.action.materials": "Voir les Matériels",
+  "ygocraft.ui.pile.materials": "Matériels Xyz (%s)",
+  "ygocraft.ui.marker.materials": "Matériels Xyz : %s",
+  "ygocraft.select.detach": "Coût : choisissez le Matériel à détacher",
+  "ygocraft.ui.action.xyz": "Invocation Xyz"
 }

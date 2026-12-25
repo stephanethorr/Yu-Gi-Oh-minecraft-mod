@@ -832,7 +832,7 @@ public final class MfcScripts {
         // field whose Level is equal to that result. (Monstre face recto, choisi après les lancers.)
         add(r, SimpleScript.of(46303688L, EffectDefinition.builder("roulette", EffectType.IGNITION).oncePerTurn()
                 .threatensMonsters(MonsterThreat.ANY_MONSTER)
-                .condition(ctx -> ctx.state().monstersOnField().stream().anyMatch(m -> m.isFaceUp() && ctx.level(m) >= 1 && ctx.level(m) <= 6))
+                .condition(ctx -> ctx.state().monstersOnField().stream().anyMatch(m -> m.isFaceUp() && ctx.level(m) >= 1 && ctx.levelAtMost(m, 6)))
                 .resolve(ctx -> {
                     int a = ctx.rollDie(), b = ctx.rollDie();
                     ctx.andThen(c2 -> {
@@ -848,7 +848,7 @@ public final class MfcScripts {
 
     private static List<CardInstance> scientistFusions(EffectContext ctx) {
         return ctx.state().player(ctx.controller()).extraDeck().stream().filter(c -> c.data.isMonster()
-                && c.data.monster().frame() == com.ygocraft.engine.card.MonsterFrame.FUSION && c.data.monster().level() <= 6).toList();
+                && c.data.monster().frame() == com.ygocraft.engine.card.MonsterFrame.FUSION && c.data.monster().levelAtMost(6)).toList();
     }
 
     private static boolean cliffDamage(EffectContext ctx, DuelEvent e) {
@@ -869,7 +869,7 @@ public final class MfcScripts {
 
     private static List<CardInstance> apprentices(EffectContext ctx) {
         return ctx.state().player(ctx.controller()).deck().stream().filter(c -> c.data.isMonster()
-                && c.data.monster().race() == MonsterRace.SPELLCASTER && c.data.monster().level() <= 2 && ctx.canBeSpecialSummoned(c, BattlePosition.FACE_DOWN_DEFENSE)).toList();
+                && c.data.monster().race() == MonsterRace.SPELLCASTER && c.data.monster().levelAtMost(2) && ctx.canBeSpecialSummoned(c, BattlePosition.FACE_DOWN_DEFENSE)).toList();
     }
 
     private static boolean isUnion(CardInstance c) {
@@ -890,7 +890,7 @@ public final class MfcScripts {
 
     private static List<CardInstance> frontlineUnions(EffectContext ctx) {
         return ctx.state().player(ctx.controller()).hand().stream()
-                .filter(c -> isUnion(c) && ctx.level(c) <= 4 && ctx.canBeSpecialSummoned(c)).toList();
+                .filter(c -> isUnion(c) && ctx.levelAtMost(c, 4) && ctx.canBeSpecialSummoned(c)).toList();
     }
 
     /** Combination Attack : Unions équipées « par leur effet » à {@code m} et qui peuvent être Invoquées Spécialement. */

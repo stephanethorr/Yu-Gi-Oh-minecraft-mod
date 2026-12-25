@@ -87,7 +87,7 @@ final class TaevScriptsC {
     }
 
     private static List<CardInstance> whistle(EffectContext ctx) {
-        return deck(ctx, c -> reptile(ctx, c) && ctx.level(c) <= 4 && ctx.canBeSpecialSummoned(c));
+        return deck(ctx, c -> reptile(ctx, c) && ctx.levelAtMost(c, 4) && ctx.canBeSpecialSummoned(c));
     }
 
     /** Un des événements récents : un monstre que vous contrôliez, face recto, accepté, détruit. */

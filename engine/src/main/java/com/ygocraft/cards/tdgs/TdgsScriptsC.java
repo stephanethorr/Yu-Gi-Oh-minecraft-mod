@@ -221,7 +221,7 @@ final class TdgsScriptsC {
 
     private static List<CardInstance> teleportable(EffectContext ctx) {
         return java.util.stream.Stream.concat(me(ctx).hand().stream(), me(ctx).deck().stream())
-                .filter(c -> c.data.isMonster() && ctx.race(c) == MonsterRace.PSYCHIC && c.data.monster().level() <= 3 && ctx.canBeSpecialSummoned(c))
+                .filter(c -> c.data.isMonster() && ctx.race(c) == MonsterRace.PSYCHIC && c.data.monster().levelAtMost(3) && ctx.canBeSpecialSummoned(c))
                 .toList();
     }
 

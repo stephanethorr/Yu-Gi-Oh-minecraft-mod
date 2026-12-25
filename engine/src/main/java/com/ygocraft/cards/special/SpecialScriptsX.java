@@ -166,7 +166,7 @@ final class SpecialScriptsX {
 
     private static List<CardInstance> swept(EffectContext ctx, CardInstance dino) {
         return ctx.state().player(ctx.opponent()).monsters().stream()
-                .filter(m -> !m.isFaceUp() || ctx.level(m) < ctx.level(dino)).toList();
+                .filter(m -> !m.isFaceUp() || ctx.levelAtMost(m, ctx.level(dino) - 1)).toList();
     }
 
     private static List<CardInstance> hand(EffectContext ctx) {

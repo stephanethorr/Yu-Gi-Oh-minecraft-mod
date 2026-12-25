@@ -98,7 +98,7 @@ final class CsocScriptsF {
                             if (!all.isEmpty()) ctx.destroy(ctx.select("ygocraft.select.destroy", all, 1, 1).getFirst());
                         }));
         // Rai-Mei
-        CardFilter tinyLight = (ctx, c) -> c.data.isMonster() && c.data.monster().level() <= 2 && ctx.hasAttribute(c, Attribute.LIGHT);
+        CardFilter tinyLight = (ctx, c) -> c.data.isMonster() && c.data.monster().levelAtMost(2) && ctx.hasAttribute(c, Attribute.LIGHT);
         add(r, 63223467L, on("search", TRIGGER).optional().allowedInDamageStep().when(CsocScripts::diedInBattle)
                 .condition(ctx -> me(ctx).deck().stream().anyMatch(c -> tinyLight.test(ctx, c)))
                 .resolve(ctx -> {

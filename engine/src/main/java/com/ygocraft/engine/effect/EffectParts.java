@@ -196,6 +196,12 @@ public final class EffectParts {
         }
 
         /** « Tribute this card » (monstre face recto sur le Terrain, Sacrifiable), à réutiliser au lieu d'une aide privée. */
+        /** « Detach {@code n} Xyz Material(s) from this card » : le joueur choisit lesquels. */
+        static Cost detach(int n) {
+            return choose("ygocraft.select.detach", ctx -> ctx.source().zone() == com.ygocraft.engine.state.ZoneType.MONSTER_ZONE
+                    ? ctx.source().overlayUnits() : java.util.List.of(), n, (ctx, chosen) -> chosen.forEach(ctx::detachMaterial));
+        }
+
         static Cost tributeSelf() {
             return tributing(of(ctx -> ctx.source().zone() == com.ygocraft.engine.state.ZoneType.MONSTER_ZONE && ctx.source().isFaceUp(),
                     ctx -> ctx.tribute(ctx.source())));
@@ -781,6 +787,8 @@ public final class EffectParts {
         DESTROYS_INSTEAD_OF_SELF,
         /** « If a [filtre] monster you control would be destroyed, you can destroy this card instead » (Desert Protector) : demandé. */
         OPTIONAL_DESTROYED_INSTEAD,
+        /** « If this face-up card would be destroyed, you can detach 1 Xyz Material from this card instead » : demandé. */
+        MAY_DETACH_INSTEAD,
         /** les effets des monstres face recto concernés sont annulés tant que la carte est face recto (Brain Golem) */
         NEGATES_EFFECTS,
         /** les cartes sur le Terrain ne peuvent pas retourner dans le Deck ni l'Extra Deck (G.B. Hunter) ; filtre non utilisé */

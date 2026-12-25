@@ -33,7 +33,7 @@ final class SpecialScriptsG {
         r.register(new SimpleScript(4149689L, List.of(
                 EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
                 EffectDefinition.builder("fan", EffectType.CONTINUOUS)
-                        .restriction(RestrictionKind.DESTROYED_WHEN_FLIP_SUMMONED, (ctx, c) -> ctx.level(c) <= 2).build())));
+                        .restriction(RestrictionKind.DESTROYED_WHEN_FLIP_SUMMONED, (ctx, c) -> ctx.levelAtMost(c, 2)).build())));
         // Fairy King Truesdale — en Défense, vos monstres Plante gagnent 500 ATK/DEF.
         r.register(SimpleScript.of(45425051L, EffectDefinition.builder("court", EffectType.CONTINUOUS)
                 .scalingAura((ctx, c) -> c.controller() == ctx.controller() && c.isFaceUp() && c.zone() == ZoneType.MONSTER_ZONE && ctx.race(c) == MonsterRace.PLANT,
@@ -92,7 +92,7 @@ final class SpecialScriptsG {
     private static CardInstance flipped(EffectContext ctx, DuelEvent e) {
         if (!(e instanceof DuelEvent.Summoned s) || s.type() != SummonType.FLIP) return null;
         CardInstance c = ctx.state().card(s.uid());
-        return c != null && c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp() && ctx.level(c) <= 2 ? c : null;
+        return c != null && c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp() && ctx.levelAtMost(c, 2) ? c : null;
     }
 
     private static int courtBonus(EffectContext ctx) {

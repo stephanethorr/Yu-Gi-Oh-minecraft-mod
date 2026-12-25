@@ -60,11 +60,11 @@ final class CrmsScriptsE {
 
     private static List<CardInstance> solarPlants(EffectContext ctx, int maxLevel) {
         return Stream.concat(me(ctx).hand().stream(), me(ctx).deck().stream())
-                .filter(c -> plant(ctx, c) && ctx.level(c) <= maxLevel && ctx.canBeSpecialSummoned(c)).toList();
+                .filter(c -> plant(ctx, c) && ctx.levelAtMost(c, maxLevel) && ctx.canBeSpecialSummoned(c)).toList();
     }
 
     private static List<CardInstance> solarTributes(EffectContext ctx) {
-        return me(ctx).monsters().stream().filter(c -> plant(ctx, c) && ctx.level(c) <= 2 && !solarPlants(ctx, ctx.level(c) + 3).isEmpty()).toList();
+        return me(ctx).monsters().stream().filter(c -> plant(ctx, c) && ctx.levelAtMost(c, 2) && !solarPlants(ctx, ctx.level(c) + 3).isEmpty()).toList();
     }
 
     private static CardInstance linked(EffectContext ctx, int counter) {
@@ -104,10 +104,10 @@ final class CrmsScriptsE {
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid
                                 && (s.type() == SummonType.NORMAL || s.type() == SummonType.TRIBUTE))
                         .condition(ctx -> me(ctx).freeMonsterZone() >= 0
-                                && me(ctx).hand().stream().anyMatch(c -> plant(ctx, c) && ctx.level(c) <= 4 && ctx.canBeSpecialSummoned(c)))
+                                && me(ctx).hand().stream().anyMatch(c -> plant(ctx, c) && ctx.levelAtMost(c, 4) && ctx.canBeSpecialSummoned(c)))
                         .resolve(ctx -> {
                             List<CardInstance> hand = me(ctx).hand().stream()
-                                    .filter(c -> plant(ctx, c) && ctx.level(c) <= 4 && ctx.canBeSpecialSummoned(c)).toList();
+                                    .filter(c -> plant(ctx, c) && ctx.levelAtMost(c, 4) && ctx.canBeSpecialSummoned(c)).toList();
                             if (hand.isEmpty() || me(ctx).freeMonsterZone() < 0) return;
                             CardInstance c = ctx.select("ygocraft.select.special_summon", hand, 1, 1).getFirst();
                             ctx.specialSummon(c, ctx.controller(), ctx.choosePosition(c));

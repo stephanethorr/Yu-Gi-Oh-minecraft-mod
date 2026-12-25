@@ -198,7 +198,8 @@ class FocusFuzzTest {
                 List<ActivatableEffect> acts = o.activatable();
                 if (!acts.isEmpty() && rng.nextInt(3) > 0)
                     return offered(e, p, acts.get(rng.nextInt(acts.size())), rng, refused, seed);
-                List<Action.ProcedureSummon> synchros = e.synchroOptions(p);
+                List<Action.ProcedureSummon> synchros = new ArrayList<>(e.synchroOptions(p));
+                synchros.addAll(e.xyzOptions(p));
                 if (!synchros.isEmpty() && rng.nextBoolean() && accept(e, p, synchros.get(rng.nextInt(synchros.size())))) return true;
                 List<CardInstance> mine = e.state().player(p).monsters();
                 for (CardInstance h : e.state().player(p).hand()) {

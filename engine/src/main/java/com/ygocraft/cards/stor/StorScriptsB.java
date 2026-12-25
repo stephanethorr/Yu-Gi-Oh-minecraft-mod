@@ -270,7 +270,7 @@ final class StorScriptsB {
         int uid = ctx.cardCounter(ctx.source(), "garmr");
         CardInstance foe = uid > 0 ? ctx.state().card(uid) : null;
         return foe != null && monsterUp(ctx.source()) && foe.zone() == ZoneType.MONSTER_ZONE && foe.data.isMonster()
-                && !foe.data.monster().isLink() && ctx.level(foe) > 0 && ctx.level(foe) <= 4 ? foe : null;
+                && !foe.data.monster().isLink() && ctx.level(foe) > 0 && ctx.levelAtMost(foe, 4) ? foe : null;
     }
 
     private static boolean njostrPick(EffectContext ctx, CardInstance c) {
@@ -281,7 +281,7 @@ final class StorScriptsB {
     private static List<CardInstance> ljosalfPicks(EffectContext ctx, CardInstance t) {
         int max = ctx.level(t);
         return ctx.state().player(ctx.controller()).hand().stream()
-                .filter(c -> nordic(c) && ctx.level(c) <= max && ctx.canBeSpecialSummoned(c)).toList();
+                .filter(c -> nordic(c) && ctx.levelAtMost(c, max) && ctx.canBeSpecialSummoned(c)).toList();
     }
 
     private static boolean onlyCard(EffectContext ctx) {

@@ -89,7 +89,7 @@ final class SpecialScriptsLot11 {
         r.register(SimpleScript.of(68670547L, EffectDefinition.builder("curse", IGNITION).oncePerTurn().specialSummons()
                 .condition(ctx -> faceUpOnField(ctx.source()) && ctx.state().player(ctx.controller()).freeMonsterZone() >= 0)
                 .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.opponent()
-                        && c.data.isMonster() && ctx.level(c) <= 4 && ctx.race(c) == MonsterRace.ZOMBIE
+                        && c.data.isMonster() && ctx.levelAtMost(c, 4) && ctx.race(c) == MonsterRace.ZOMBIE
                         && ctx.cardCounter(c, "destroyed_by_battle") == 1 && ctx.canBeSpecialSummoned(c)))
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);

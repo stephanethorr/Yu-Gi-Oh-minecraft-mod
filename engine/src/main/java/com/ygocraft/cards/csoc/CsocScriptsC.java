@@ -237,7 +237,7 @@ final class CsocScriptsC {
     }
 
     private static List<CardInstance> seedlings(EffectContext ctx) {
-        return me(ctx).hand().stream().filter(c -> plant(ctx, c) && c.data.monster().level() <= 2 && ctx.canBeSpecialSummoned(c)).toList();
+        return me(ctx).hand().stream().filter(c -> plant(ctx, c) && c.data.monster().levelAtMost(2) && ctx.canBeSpecialSummoned(c)).toList();
     }
 
     private static void horseytailToken(EffectContext ctx) {

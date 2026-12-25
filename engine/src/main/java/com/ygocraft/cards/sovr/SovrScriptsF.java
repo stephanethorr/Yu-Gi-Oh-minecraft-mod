@@ -240,7 +240,7 @@ final class SovrScriptsF {
     }
 
     private static List<CardInstance> smallGeminis(EffectContext ctx) {
-        return me(ctx).hand().stream().filter(c -> c.isGemini() && c.data.monster().level() <= 4 && ctx.canBeSpecialSummoned(c)).toList();
+        return me(ctx).hand().stream().filter(c -> c.isGemini() && c.data.monster().levelAtMost(4) && ctx.canBeSpecialSummoned(c)).toList();
     }
 
     private static void spells(CardScriptRegistry r) {

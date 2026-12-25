@@ -52,7 +52,7 @@ final class SpecialScriptsSynchro {
                 .when((ctx, e) -> summoned(ctx, e, false))
                 .condition(ctx -> ctx.state().player(ctx.controller()).freeMonsterZone() >= 0)
                 .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller() && c.data.isMonster()
-                        && c.data.monster().hasLevel() && c.data.monster().level() <= 2 && ctx.canBeSpecialSummoned(c)))
+                        && c.data.monster().hasLevel() && c.data.monster().levelAtMost(2) && ctx.canBeSpecialSummoned(c)))
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);
                     if (!ctx.isStillValidTarget(t) || !ctx.specialSummon(t, ctx.controller(), BattlePosition.FACE_UP_DEFENSE)) return;
@@ -68,7 +68,7 @@ final class SpecialScriptsSynchro {
                     CardInstance self = ctx.source();
                     if (!faceUp(self)) return;
                     int sum = ctx.state().player(ctx.controller()).monsters().stream()
-                            .filter(c -> c != self && c.isFaceUp() && ctx.level(c) > 0 && ctx.level(c) <= 2).mapToInt(ctx::effectiveAtk).sum();
+                            .filter(c -> c != self && c.isFaceUp() && ctx.level(c) > 0 && ctx.levelAtMost(c, 2)).mapToInt(ctx::effectiveAtk).sum();
                     ctx.modifyStats(self, sum, 0);
                 }).build()));
 

@@ -143,7 +143,7 @@ final class AnprScriptsG {
                         .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && ctx.canBeSpecialSummoned(ctx.source())
                                 && ctx.state().player(ctx.controller()).freeMonsterZone() >= 0
                                 && ctx.state().player(ctx.controller()).monsters().stream().anyMatch(m -> m.isFaceUp()
-                                && ctx.level(m) >= 1 && ctx.level(m) <= 3 && ctx.hasAttribute(m, Attribute.WATER)))
+                                && ctx.level(m) >= 1 && ctx.levelAtMost(m, 3) && ctx.hasAttribute(m, Attribute.WATER)))
                         .resolve(ctx -> {
                             if (ctx.source().zone() == ZoneType.GRAVEYARD && ctx.canBeSpecialSummoned(ctx.source()))
                                 ctx.specialSummon(ctx.source(), ctx.controller(), ctx.choosePosition(ctx.source()));
@@ -178,7 +178,7 @@ final class AnprScriptsG {
                 }).build()));
 
         // Hydro Pressure Cannon — monstre EAU Niveau 3 ou moins : un monstre détruit au combat = 1 carte au hasard au Cimetière.
-        EffectParts.CardFilter small = (ctx, c) -> faceUp(c) && ctx.hasAttribute(c, Attribute.WATER) && ctx.level(c) >= 1 && ctx.level(c) <= 3;
+        EffectParts.CardFilter small = (ctx, c) -> faceUp(c) && ctx.hasAttribute(c, Attribute.WATER) && ctx.level(c) >= 1 && ctx.levelAtMost(c, 3);
         r.register(SimpleScript.of(12174035L,
                 MrdScripts.equipActivation(small, 0, 0), LobScripts.equipOnlyTo(small),
                 EffectDefinition.builder("splash", TRIGGER).allowedInDamageStep()
@@ -234,6 +234,6 @@ final class AnprScriptsG {
     private static List<CardInstance> waters(EffectContext ctx) {
         if (ctx.state().player(ctx.controller()).freeMonsterZone() < 0) return List.of();
         return ctx.state().player(ctx.controller()).hand().stream().filter(c -> c.data.isMonster() && ctx.hasAttribute(c, Attribute.WATER)
-                && ctx.level(c) >= 1 && ctx.level(c) <= 4 && ctx.canBeSpecialSummoned(c)).toList();
+                && ctx.level(c) >= 1 && ctx.levelAtMost(c, 4) && ctx.canBeSpecialSummoned(c)).toList();
     }
 }

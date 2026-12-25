@@ -155,7 +155,7 @@ final class DrevScriptsG {
 
     private static List<CardInstance> warriors(EffectContext ctx) {
         return hand(ctx, ctx.controller()).stream().filter(c -> c.data.isMonster() && ctx.race(c) == MonsterRace.WARRIOR
-                && ctx.level(c) <= 4 && ctx.canBeSpecialSummoned(c)).toList();
+                && ctx.levelAtMost(c, 4) && ctx.canBeSpecialSummoned(c)).toList();
     }
 
     private static String tag(EffectContext ctx) {
@@ -268,7 +268,7 @@ final class DrevScriptsG {
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid
                                 && ctx.summonedByOwnProcedure(ctx.source()))
                         .condition(DrevScriptsG::room)
-                        .target(Targeting.exactly(1, banishedOwn(c -> c.data.monster().level() > 0 && c.data.monster().level() <= 3
+                        .target(Targeting.exactly(1, banishedOwn(c -> c.data.monster().level() > 0 && c.data.monster().levelAtMost(3)
                                 && !c.data.monster().isTuner()).and((ctx, c) -> ctx.canBeSpecialSummoned(c))))
                         .resolve(ctx -> {
                             CardInstance t = ctx.target(0);
@@ -409,7 +409,7 @@ final class DrevScriptsG {
                 }));
 
         // Unicorn Beacon — banished Level 5 or lower Beast / Winged Beast; banish 1 hand card and Special Summon it in Attack.
-        CardFilter beast = banishedOwn(c -> c.data.monster().level() > 0 && c.data.monster().level() <= 5
+        CardFilter beast = banishedOwn(c -> c.data.monster().level() > 0 && c.data.monster().levelAtMost(5)
                 && (c.data.monster().race() == MonsterRace.BEAST || c.data.monster().race() == MonsterRace.WINGED_BEAST))
                 .and((ctx, c) -> ctx.canBeSpecialSummoned(c));
         card(r, 63595262L, on("activate", CARD_ACTIVATION).specialSummons()
@@ -525,7 +525,7 @@ final class DrevScriptsG {
                         && MrdScripts.opponentJustAttacked(ctx))
                 .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller() && c.data.isMonster()
                         && c.data.monster().frame() == MonsterFrame.SYNCHRO && ctx.attacker() != null
-                        && c.data.monster().level() <= ctx.level(ctx.attacker())))
+                        && c.data.monster().levelAtMost(ctx.level(ctx.attacker()))))
                 .resolve(ctx -> {
                     ctx.halveBattleDamage(ctx.controller());
                     CardInstance t = ctx.target(0);

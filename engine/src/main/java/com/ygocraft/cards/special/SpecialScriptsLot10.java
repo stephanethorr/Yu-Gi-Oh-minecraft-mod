@@ -275,7 +275,7 @@ final class SpecialScriptsLot10 {
                         && !named(ctx, me(ctx).monsters().stream().filter(CardInstance::isFaceUp).toList(), TERRA).isEmpty())
                 .resolve(ctx -> {
                     int opp = ctx.opponent(), self = ctx.controller();
-                    CardFilter small = (c2, c) -> c.controller() == opp && onFieldFaceUp(c) && c2.level(c) <= 4;
+                    CardFilter small = (c2, c) -> c.controller() == opp && onFieldFaceUp(c) && c2.levelAtMost(c, 4);
                     ctx.restrictThisTurn(RestrictionKind.LURE, (c2, c) -> c.controller() == self && onFieldFaceUp(c)
                             && Filters.hasName(c, TERRA));
                     ctx.restrictThisTurn(RestrictionKind.LURED, small);
@@ -302,7 +302,7 @@ final class SpecialScriptsLot10 {
     }
 
     private static List<CardInstance> smallHeroes(EffectContext ctx) {
-        return me(ctx).hand().stream().filter(c -> ehero(c) && ctx.level(c) <= 4 && ctx.canBeSpecialSummoned(c)).toList();
+        return me(ctx).hand().stream().filter(c -> ehero(c) && ctx.levelAtMost(c, 4) && ctx.canBeSpecialSummoned(c)).toList();
     }
 
     // ------------------------------------------------------------------ Premium Pack 2 : Fées et autres

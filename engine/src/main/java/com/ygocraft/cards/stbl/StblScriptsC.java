@@ -205,7 +205,7 @@ final class StblScriptsC {
 
     private static void dragunity(CardScriptRegistry r) {
         CardFilter beast = StblScriptsC::dragunityBeast;
-        CardFilter lowDragon = (ctx, c) -> dragunityDragon(ctx, c) && c.data.monster().level() <= 3;
+        CardFilter lowDragon = (ctx, c) -> dragunityDragon(ctx, c) && c.data.monster().levelAtMost(3);
 
         // Dragunity Knight - Vajrayana
         add(r, 21249921L,
@@ -221,7 +221,7 @@ final class StblScriptsC {
         // Dragunity Knight - Gae Dearg
         CardFilter dragonOrBeast = (ctx, c) -> c.data.isMonster()
                 && (ctx.race(c) == MonsterRace.DRAGON || ctx.race(c) == MonsterRace.WINGED_BEAST);
-        CardFilter lowDragonOrBeast = (ctx, c) -> dragonOrBeast.test(ctx, c) && c.data.monster().level() <= 4;
+        CardFilter lowDragonOrBeast = (ctx, c) -> dragonOrBeast.test(ctx, c) && c.data.monster().levelAtMost(4);
         add(r, 34116027L, on("search", IGNITION).oncePerTurn().makesDiscard()
                 .condition(ctx -> monsterUp(ctx.source()) && !deck(ctx, lowDragonOrBeast).isEmpty())
                 .resolve(ctx -> {
@@ -374,7 +374,7 @@ final class StblScriptsC {
                         }));
 
         // Dragon Ravine — « activate 1 of these effects » : une fois par tour pour les deux
-        CardFilter lowDragunity = (ctx, c) -> dragunityMonster(c) && c.data.monster().level() <= 4;
+        CardFilter lowDragunity = (ctx, c) -> dragunityMonster(c) && c.data.monster().levelAtMost(4);
         CardFilter dragon = (ctx, c) -> c.data.isMonster() && ctx.race(c) == MonsterRace.DRAGON;
         add(r, 62265044L,
                 on("activate", CARD_ACTIVATION),
@@ -406,7 +406,7 @@ final class StblScriptsC {
     /** Dragunity Corsesca : Niveau 4 ou moins, même Type et même Attribut que le monstre équipé. */
     private static CardFilter sameKind(EffectContext outer) {
         CardInstance h = holder(outer);
-        return (ctx, c) -> h != null && c.data.isMonster() && c.data.monster().level() <= 4 && ctx.race(c) == ctx.race(h)
+        return (ctx, c) -> h != null && c.data.isMonster() && c.data.monster().levelAtMost(4) && ctx.race(c) == ctx.race(h)
                 && ctx.hasAttribute(h, ctx.attribute(c));
     }
 

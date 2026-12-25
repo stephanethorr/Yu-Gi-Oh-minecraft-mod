@@ -287,7 +287,7 @@ final class ExvcScriptsE {
                 }));
 
         // Vampire Dragon
-        CardFilter small = (ctx, c) -> c.data.isMonster() && c.data.monster().hasLevel() && c.data.monster().level() <= 4;
+        CardFilter small = (ctx, c) -> c.data.isMonster() && c.data.monster().hasLevel() && c.data.monster().levelAtMost(4);
         add(r, 36352429L, on("thirst", TRIGGER).optional().allowedInDamageStep()
                 .when((ctx, e) -> sentFromField(ctx, e) && ctx.previousCardCounter(ctx.source(), "~tribute_summoned") == 1)
                 .condition(ctx -> !deck(ctx, c -> small.test(ctx, c)).isEmpty())

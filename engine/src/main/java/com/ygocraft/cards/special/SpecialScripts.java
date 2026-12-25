@@ -58,5 +58,6 @@ public final class SpecialScripts {
         SpecialScripts10F.register(r);
         SpecialScripts10G.register(r);
         SpecialScripts10H.register(r);
+        SpecialScriptsYs11.register(r);
     }
 }

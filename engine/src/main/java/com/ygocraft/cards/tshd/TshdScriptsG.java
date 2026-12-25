@@ -248,7 +248,7 @@ final class TshdScriptsG {
         add(r, 91107093L,
                 on("activate", CARD_ACTIVATION),
                 rule("field", RestrictionKind.CANNOT_BE_DESTROYED_BY_BATTLE, (ctx, c) -> monsterUp(c) && c.controller() == ctx.controller()
-                        && c.position().isDefense() && ctx.level(c) >= 1 && ctx.level(c) <= 3 && race(ctx, c, MonsterRace.THUNDER)),
+                        && c.position().isDefense() && ctx.level(c) >= 1 && ctx.levelAtMost(c, 3) && race(ctx, c, MonsterRace.THUNDER)),
                 rule("drop", RestrictionKind.DESTROYED_UNLESS, (ctx, c) -> me(ctx).monsters().stream()
                         .noneMatch(m -> m.position() == BattlePosition.FACE_UP_ATTACK)));
     }

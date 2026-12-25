@@ -536,7 +536,7 @@ public final class LonScripts {
         add(r, new SimpleScript(6733059L, List.of(EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
                 EffectDefinition.builder("feast", EffectType.QUICK)
                         .target(Targeting.exactly(1, Filters.faceUpMonster().and((ctx, c) -> c.data.monster().hasLevel()
-                                && ctx.level(c) >= 1 && ctx.level(c) <= myDeadMonsters(ctx).size())))
+                                && ctx.level(c) >= 1 && ctx.levelAtMost(c, myDeadMonsters(ctx).size()))))
                         .cost(skullLairCost())
                         .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0)) && ctx.target(0).isFaceUp()) ctx.destroy(ctx.target(0)); })
                         .threatensMonsters(MonsterThreat.TARGETED_MONSTER).build())));

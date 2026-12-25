@@ -146,7 +146,7 @@ final class DrevScriptsC {
 
         // Fabled Krus
         CardFilter low = (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller() && c != ctx.source() && fabled(c)
-                && c.data.monster().hasLevel() && c.data.monster().level() <= 4 && ctx.canBeSpecialSummoned(c);
+                && c.data.monster().hasLevel() && c.data.monster().levelAtMost(4) && ctx.canBeSpecialSummoned(c);
         add(r, 19439119L, on("krus", TRIGGER).allowedInDamageStep().specialSummons()
                 .when(DrevScriptsC::discardedSelf)
                 .condition(ctx -> me(ctx).freeMonsterZone() >= 0)

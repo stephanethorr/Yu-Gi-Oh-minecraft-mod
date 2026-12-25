@@ -90,7 +90,7 @@ final class LodtScriptsB {
                 }).build()));
         // Lumina : défaussez 1 carte, Invoquez 1 « Lightsworn » Niveau 4 ou - du Cimetière ; End Phase : 3.
         CardFilter lumina = (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller() && c.data.isMonster()
-                && lightsworn(c) && ctx.level(c) <= 4 && ctx.canBeSpecialSummoned(c);
+                && lightsworn(c) && ctx.levelAtMost(c, 4) && ctx.canBeSpecialSummoned(c);
         add(r, SimpleScript.of(95503687L, EffectDefinition.builder("lumina", IGNITION).oncePerTurn().specialSummons()
                 .condition(ctx -> up(ctx.source()) && me(ctx).freeMonsterZone() >= 0)
                 .cost(Cost.choose("ygocraft.select.discard_cost", ctx -> List.copyOf(me(ctx).hand()), 1,
