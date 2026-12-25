@@ -1267,5 +1267,8 @@
   "ygocraft.option.opponent": "Opponent",
   "ygocraft.select.player": "Choose a player",
   "ygocraft.select.reveal_to_negate": "You may reveal 1 monster to negate the effect",
-  "ygocraft.ui.action.activate.rise": "Beast ATK"
+  "ygocraft.ui.action.activate.rise": "Beast ATK",
+  "ygocraft.ui.action.activate.ravine#add": "Add monster",
+  "ygocraft.ui.action.activate.ravine#send": "Send to GY",
+  "ygocraft.select.equip_from_hand": "Choose the monster to equip from your hand"
 }
