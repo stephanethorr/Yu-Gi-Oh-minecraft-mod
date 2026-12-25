@@ -466,7 +466,7 @@ public final class ExvcScriptsB {
                         .target(Targeting.exactly(1, (ctx, c) -> mine(ctx, c) && monster(c, "Morphtronic")))
                         .resolve(ctx -> {
                             CardInstance t = ctx.target(0);
-                            if (!ctx.isStillValidTarget(t) || !up(t)) return;
+                            if (!ctx.isStillValidTarget(t) || !up(t) || !ctx.source().zone().isOnField()) return;   // détruite en chaîne : rien
                             List<CardInstance> others = ctx.state().monstersOnField().stream().filter(c -> c != t && c.isFaceUp()).toList();
                             CardInstance boosted = others.isEmpty() ? null
                                     : ctx.select("ygocraft.select.gain_atk", others, 1, 1).getFirst();   // avant toute modification

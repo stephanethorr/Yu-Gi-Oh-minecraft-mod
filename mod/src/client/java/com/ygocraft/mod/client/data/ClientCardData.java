@@ -163,6 +163,7 @@ public final class ClientCardData {
         return cannotNormalSummon(id) && (en.contains("(from your hand) by banishing") || en.contains("Special Summoned by removing from play")
                 || en.contains("Special Summoned except by removing from play")                       // Yamato-no-Kami
                 || en.contains("(from your hand) by sending") || en.contains("Special Summoned except by sending")   // Uria, Neo Bubbleman
+                || en.contains("Special Summoned, except by removing from play")                       // Malefic Cyber End / Rainbow Dragon
                 || en.contains("in face-up Attack Position, by sending"));                             // Card Breaker
     }
 
@@ -188,19 +189,24 @@ public final class ClientCardData {
                 || opponentFieldProcedure(id)
                 || possessed(id)                                                      // Familiar-Possessed : le serveur demande les matériels
                 || en.contains("to Special Summon this card from your hand.") && (en.contains("\"Eva Token\"") || removesACounters(id))
-                || en.contains("Special Summon it (from your hand)"));                // Guardian Grarl
+                || en.contains("Special Summon it (from your hand)")                  // Guardian Grarl
+                || en.contains("this card from your hand by sending")                 // Dragunity Arma Mystletainn
+                || en.contains("opponent controls a monster, you can Special Summon this card from your hand"));   // Scrap Breaker
     }
 
     /** Endymion : la procédure de la main vaut aussi depuis le Cimetière. */
     public static synchronized boolean graveProcedure(long id) {
         String en = englishText(id);
         return en.contains("You can Special Summon this card (from your hand or GY) by removing")
-                || en.contains("then Special Summon this card (from your hand or GY)");             // Machina Fortress
+                || en.contains("then Special Summon this card (from your hand or GY)")             // Machina Fortress
+                || en.contains("this card from your hand or Graveyard by removing from play 1 face-up");   // Dragunity Arma Leyvaten
     }
 
     /** Ice Master : « (from your hand) by Tributing » dont le joueur choisit les Sacrifices. */
     public static synchronized boolean picksTributes(long id) { return englishText(id).contains("by Tributing 2 WATER monsters")
-            || englishText(id).contains("from your hand by returning 1 face-up"); }                    // Mist Condor
+            || englishText(id).contains("from your hand by returning 1 face-up")                       // Mist Condor
+            || englishText(id).contains("this card from your hand by sending 1 face-up")               // Dragunity Arma Mystletainn
+            || englishText(id).contains("from your hand or Graveyard by removing from play 1 face-up"); }   // Dragunity Arma Leyvaten
 
     /** Toy Magician : peut être Posé depuis la main comme une Magie. */
     public static synchronized boolean settableAsSpell(long id) { return englishText(id).contains("to your Spell & Trap Zone as a Spell"); }

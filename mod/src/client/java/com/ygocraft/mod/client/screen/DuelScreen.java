@@ -1034,7 +1034,7 @@ public final class DuelScreen extends Screen {
             CardInfo known = gy.hidden() || gy.zone() != ZoneType.GRAVEYARD || gy.controller() != me ? null : info(gy.cardId());
             if (known != null && ClientCardData.graveProcedure(gy.cardId())) acts.add(new UiButton(new Rect(0, 0, 0, 0),
                     Component.translatable("ygocraft.ui.action.summon_from_gy", known.name()),
-                    () -> send(new Action.ProcedureSummon(gy.uid(), List.of(), Action.ANY_ZONE))));
+                    () -> beginHandProcedure(gy.uid(), v, me)));
         }
         if (myOpenTurn) for (ActivatableEffect e : prompt.activatable()) {        // Magie utilisable depuis le Cimetière (Diamond Dude)
             CardView spell = duel.card(e.uid());
