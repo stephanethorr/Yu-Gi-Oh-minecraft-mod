@@ -1262,5 +1262,10 @@
   "ygocraft.ui.action.activate.dodge": "Stop attack",
   "ygocraft.ui.action.activate.open": "Serket summon",
   "ygocraft.ui.action.activate.tag": "Tag out",
-  "ygocraft.ui.action.activate.activate_tag": "Tag out"
+  "ygocraft.ui.action.activate.activate_tag": "Tag out",
+  "ygocraft.option.yourself": "You",
+  "ygocraft.option.opponent": "Opponent",
+  "ygocraft.select.player": "Choose a player",
+  "ygocraft.select.reveal_to_negate": "You may reveal 1 monster to negate the effect",
+  "ygocraft.ui.action.activate.rise": "Beast ATK"
 }
