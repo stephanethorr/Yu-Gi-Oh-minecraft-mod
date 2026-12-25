@@ -111,6 +111,7 @@ public final class DuelEngine {
     private final Map<Integer, Integer> noSynchroMaterial = new HashMap<>();
     /** Dernier ajout du Deck à la main par un effet : uid → {incarnation, carte de l'effet}. */
     private final Map<Integer, Object[]> addedFromDeck = new HashMap<>();
+    private final Map<Integer, Integer> synchroPiercing = new HashMap<>();           // uid → incarnation (Needle Soldier)
     private final Map<Integer, int[]> synchroGuards = new HashMap<>();              // uid → {incarnation, tour d'utilisation}
     private final List<CardInstance> guardPenalties = new ArrayList<>();             // -400/-400 à la fin du Damage Step
     private final int[] noSynchroTurn = {-1, -1}, synchroDoneTurn = {-1, -1};
@@ -956,7 +957,8 @@ public final class DuelEngine {
         List<EffectParts.RestrictionKind> out = new ArrayList<>();
         for (CardInstance c : mats)
             for (EffectParts.RestrictionKind k : List.of(EffectParts.RestrictionKind.SYNCHRO_BONUS_ATK_300,
-                    EffectParts.RestrictionKind.SYNCHRO_GUARD, EffectParts.RestrictionKind.SYNCHRO_HAND_PARTNER))
+                    EffectParts.RestrictionKind.SYNCHRO_GUARD, EffectParts.RestrictionKind.SYNCHRO_HAND_PARTNER,
+                    EffectParts.RestrictionKind.SYNCHRO_PIERCING))
                 if (c.zone() == ZoneType.MONSTER_ZONE && !effectsNegated(c) && hasOwnRule(c, k)) out.add(k);
         return out;
     }
@@ -966,6 +968,7 @@ public final class DuelEngine {
         for (EffectParts.RestrictionKind k : granted) switch (k) {
             case SYNCHRO_BONUS_ATK_300 -> new Ctx(m, player, List.of()).modifyStats(m, 300, 0);
             case SYNCHRO_GUARD -> synchroGuards.put(m.uid, new int[]{m.incarnation(), -1});
+            case SYNCHRO_PIERCING -> synchroPiercing.put(m.uid, m.incarnation());
             default -> {
                 negatedVictims.put(m.uid, m.incarnation());
                 banishOnLeave.put(m.uid, m.incarnation());
@@ -2951,6 +2954,11 @@ public final class DuelEngine {
     private List<Integer> lastBattle = List.of();                        // uid des monstres du dernier calcul des dommages
     private int lastAttacker;                                            // … et le joueur qui attaquait
 
+    private boolean piercing(CardInstance atk) {
+        return restricted(atk, EffectParts.RestrictionKind.PIERCING)
+                || Integer.valueOf(atk.incarnation()).equals(synchroPiercing.get(atk.uid)) && !effectsNegated(atk);
+    }
+
     private void damageCalculation() {
         if (pendingAttack == null) { backToBattleStep(); return; }   // attaque annulée pendant la Damage Step (Cyber Ogre)
         CardInstance atk = state.card(pendingAttack[0]);
@@ -3005,7 +3013,7 @@ public final class DuelEngine {
             int d = effectiveDef(def);
             if (a > d) {
                 destroyed.add(def);
-                if (restricted(atk, EffectParts.RestrictionKind.PIERCING)) battleDamage(defender, a - d, atk.uid);   // perce-défense
+                if (piercing(atk)) battleDamage(defender, a - d, atk.uid);   // perce-défense
             }
             else if (a < d) battleDamage(attacker, d - a, def.uid);
         }
@@ -4286,6 +4294,8 @@ public final class DuelEngine {
         if (!c.data.isMonster()) return null;   // Magie/Piège (au Cimetière, Sacrifiée…) : aucun Attribut
         com.ygocraft.engine.card.Attribute out = c.data.monster().attribute();
         if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp()) return out;
+        int[] own = cardCounters.get(c.uid + ":" + NEW_ATTRIBUTE);                 // Symphonic Warrior Drumss
+        if (own != null && own[0] == c.incarnation() && own[1] > 0) out = com.ygocraft.engine.card.Attribute.values()[own[1] - 1];
         int best = -1;
         for (CardInstance src : state.allCards()) {
             if (!src.zone().isOnField() || !src.isFaceUp() || effectsNegated(src)) continue;
@@ -4301,6 +4311,7 @@ public final class DuelEngine {
         return out;
     }
 
+    private static final String NEW_ATTRIBUTE = "shown_new_attribute";
     private final Map<Integer, int[]> attributeStamps = new HashMap<>(); // uid → {incarnation, ordre, Attribut}
     private CardInstance punch;                                          // Destruction Punch actif pour le combat en cours
     private int punchController;
@@ -4868,7 +4879,7 @@ public final class DuelEngine {
             if (a > d) out[defender] = a - d; else if (a < d) out[attacker] = d - a;
         } else {
             int d = effectiveDef(def);
-            if (a > d && restricted(atk, EffectParts.RestrictionKind.PIERCING)) out[defender] = a - d;
+            if (a > d && piercing(atk)) out[defender] = a - d;
             else if (a < d) out[attacker] = d - a;
         }
         if (restricted(atk, EffectParts.RestrictionKind.HALVE_BATTLE_DAMAGE_DEALT)) out[defender] /= 2;
@@ -5093,6 +5104,7 @@ public final class DuelEngine {
     public int effectiveAtk(CardInstance c) {
         if (mirrored(c) != null) return effectiveAtk(mirrored(c));       // Option Token
         if (c.zone() == ZoneType.MONSTER_ZONE && restricted(c, EffectParts.RestrictionKind.ATK_BECOMES_ZERO)) return 0;   // Water Dragon
+        if (c.zone() == ZoneType.MONSTER_ZONE && restricted(c, EffectParts.RestrictionKind.STATS_BECOME_100)) return 100;  // Darkworld Shackles
         if (c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp() && hasOwnRule(c, EffectParts.RestrictionKind.STATS_FIXED)
                 && !effectsNegated(c)) return originalAtk(c);
         FinalStat fin = finalStat(c, true);                          // Triangle Ecstasy Spark, Cybernetic Magician
@@ -5181,6 +5193,7 @@ public final class DuelEngine {
 
     public int effectiveDef(CardInstance c) {
         if (mirrored(c) != null) return effectiveDef(mirrored(c));
+        if (c.zone() == ZoneType.MONSTER_ZONE && restricted(c, EffectParts.RestrictionKind.STATS_BECOME_100)) return 100;
         if (c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp() && hasOwnRule(c, EffectParts.RestrictionKind.STATS_FIXED)
                 && !effectsNegated(c)) return originalStat(c, false);
         FinalStat fin = finalStat(c, false);
@@ -7177,6 +7190,7 @@ public final class DuelEngine {
         }
 
         @Override public boolean activatedFromHand(ChainLink link) { return handLinks.contains(link.number()); }
+        @Override public boolean activatedFromGraveyard(ChainLink link) { return graveyardLinks.contains(link.number()); }
 
         @Override public void setFaceDownAgain(CardInstance c) {
             if (c.zone() != ZoneType.SPELL_TRAP_ZONE || !c.isFaceUp()) return;
@@ -7889,6 +7903,10 @@ public final class DuelEngine {
         }
 
         @Override public MonsterRace raceWhenItLeftTheField(CardInstance c) { return leftFieldRace.getOrDefault(c, raceOf(c)); }
+
+        @Override public void changeAttributeWhileFaceUp(CardInstance c, com.ygocraft.engine.card.Attribute a) {
+            if (c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp()) setCardCounter(c, NEW_ATTRIBUTE, a.ordinal() + 1);
+        }
 
         @Override public void changeRaceWhileFaceUp(CardInstance c, MonsterRace race) {
             if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp()) return;

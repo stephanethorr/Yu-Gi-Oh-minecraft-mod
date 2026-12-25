@@ -374,7 +374,7 @@ public final class DuelScreen extends Screen {
             case DuelView.Marker.GEMINI_ACTIVE -> "\u2726";
             case DuelView.Marker.BORROWED_TRIBUTE -> "\u2620";
             case "shown_type" -> "Type";
-            case "shown_attribute" -> "Att.";
+            case "shown_attribute", "shown_new_attribute" -> "Att.";
             case "shown_ekibyo_left" -> "\u2620" + m.value();
             case "shown_name" -> "\u2718";
             case DuelView.BLOCKED_ZONES -> "\u2716";
@@ -400,7 +400,7 @@ public final class DuelScreen extends Screen {
 
     /** Valeur affichée : le nom du Type déclaré (The Regulation of Tribe…), sinon le nombre. */
     private static Object markerValue(DuelView.Marker m) {
-        if (m.key().equals("shown_attribute"))
+        if (m.key().equals("shown_attribute") || m.key().equals("shown_new_attribute"))
             return Component.translatable("ygocraft.attribute." + com.ygocraft.engine.card.Attribute.values()[m.value() - 1].name().toLowerCase(java.util.Locale.ROOT));
         if (m.key().equals("shown_name")) return optionLabel("card:" + m.value());
         if (m.key().equals(DuelView.BLOCKED_ZONES)) return Integer.bitCount(m.value());
