@@ -199,4 +199,18 @@ class StblDFlamvellTest {
         assertEquals(1000, damage(d, 0));
         assertEquals(1000, damage(d, 1));
     }
+
+    /** Bug trouvé par le fuzz d'équipe : Tyler the Great Warrior plantait en détruisant un Piège-Monstre. */
+    @Test
+    void tylerSurvivesDestroyingATrapMonster() {
+        RealDuel d = main();
+        CardInstance tyler = d.monster("Tyler the Great Warrior", 0), apophis = d.setCard("Embodiment of Apophis", 1);
+        d.advanceTo(4, Phase.MAIN1);
+        d.activate(1, apophis);
+        d.settle();
+        d.advanceTo(5, Phase.MAIN1);
+        attack(d, tyler, apophis);
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, apophis));
+    }
 }
