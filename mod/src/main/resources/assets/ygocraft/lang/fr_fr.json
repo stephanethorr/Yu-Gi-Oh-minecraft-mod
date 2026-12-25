@@ -1574,5 +1574,9 @@
   "ygocraft.ui.action.activate.up": "Niveau +1",
   "ygocraft.ui.action.activate.down": "Niveau -1",
   "ygocraft.ui.action.activate.unleash": "Libérer",
-  "ygocraft.select.direct_attacker": "Choisissez le monstre qui peut attaquer directement"
+  "ygocraft.select.direct_attacker": "Choisissez le monstre qui peut attaquer directement",
+  "ygocraft.select.detach_effect": "Choisissez le Matériel à détacher",
+  "ygocraft.select.rocket_upkeep": "Envoyer toute votre main au Cimetière, ou détruire cette carte ?",
+  "ygocraft.select.return_wind": "Choisissez le monstre VENT à remettre sous votre Deck",
+  "ygocraft.option.send_hand": "Envoyer la main"
 }

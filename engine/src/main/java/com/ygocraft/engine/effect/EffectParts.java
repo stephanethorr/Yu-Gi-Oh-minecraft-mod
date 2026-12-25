@@ -755,6 +755,8 @@ public final class EffectParts {
         OPPONENT_CANNOT_SPECIAL_SUMMON,
         /** l'adversaire ne peut ni Poser de carte ni retourner un monstre face verso ; seulement via restrictThisTurn, filtre non utilisé (Searchlightman) */
         OPPONENT_CANNOT_SET,
+        /** « You cannot Set any cards » : le contrôleur de la carte ne Pose rien (Rocket Arrow Express) */
+        CONTROLLER_CANNOT_SET,
         /** l'adversaire ne peut ni Invoquer ni Poser de monstre ; seulement via restrictThisTurn, filtre non utilisé (Judgment of the Pharaoh) */
         OPPONENT_CANNOT_SUMMON_OR_SET_MONSTERS,
         /** l'adversaire ne peut pas Poser de Magie/Piège ; seulement via restrictThisTurn, filtre non utilisé (Judgment of the Pharaoh) */

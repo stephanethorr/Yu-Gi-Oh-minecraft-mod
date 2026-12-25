@@ -914,11 +914,15 @@ public final class DuelEngine {
         };
         if (type == SummonType.XYZ) {
             // les matériels quittent le terrain AVANT l'arrivée du Xyz, puis lui sont attachés
+            // Xyz par-dessus un Xyz (Gaia Dragon) : ses Matériels passent au nouveau
+            boolean transfer = mats.size() == 1 && com.ygocraft.engine.summon.MaterialRules.xyzOver(m.data, mats.getFirst().data);
+            List<CardInstance> held = new ArrayList<>();
             for (CardInstance c : mats) {
-                for (CardInstance u : c.overlayUnits()) moveCard(u, ZoneType.GRAVEYARD, -1);   // matériels d'un Xyz utilisé
+                for (CardInstance u : c.overlayUnits())
+                    if (transfer) held.add(u);
+                    else moveCard(u, ZoneType.GRAVEYARD, -1);   // matériels d'un Xyz utilisé
                 onLeaveField(c);
             }
-            List<CardInstance> held = new ArrayList<>();
             for (CardInstance c : mats) { state.moveCard(c, ZoneType.GRAVEYARD, c.owner, -1); held.add(c); }
             placeProcedureMonster(m, zone, player, type);
             for (CardInstance c : held) {
@@ -1107,6 +1111,7 @@ public final class DuelEngine {
     }
 
     private boolean xyzFits(CardInstance m, List<CardInstance> mats) {
+        if (mats.size() == 1 && com.ygocraft.engine.summon.MaterialRules.xyzOver(m.data, mats.getFirst().data)) return true;
         return com.ygocraft.engine.summon.MaterialRules.xyz(m.data, mats.stream().map(c -> c.data).toList(),
                 mats.stream().map(this::effectiveLevel).toList());
     }
@@ -1485,7 +1490,8 @@ public final class DuelEngine {
     /** Ce joueur ne peut ni Poser de carte ni mettre un monstre face verso (Searchlightman). */
     private boolean cannotSet(int player) {
         if (opponentForbids(player, EffectParts.RestrictionKind.OPPONENT_CANNOT_SET)) return true;
-        return controllerRule(DuelState.opponentOf(player), EffectParts.RestrictionKind.OPPONENT_CANNOT_SET);   // Dark Simorgh
+        return controllerRule(DuelState.opponentOf(player), EffectParts.RestrictionKind.OPPONENT_CANNOT_SET)   // Dark Simorgh
+                || controllerRule(player, EffectParts.RestrictionKind.CONTROLLER_CANNOT_SET);        // Rocket Arrow Express
     }
 
     private boolean cannotSetSpellTraps(int player) {
@@ -8370,6 +8376,15 @@ public final class DuelEngine {
         @Override public void detachMaterial(CardInstance unit) {
             if (unit.zone() == ZoneType.OVERLAY) moveCard(unit, ZoneType.GRAVEYARD, -1);
         }
+        @Override public boolean attachMaterial(CardInstance card, CardInstance xyz) {
+            if (xyz.zone() != ZoneType.MONSTER_ZONE || !xyz.data.monster().isXyz()) return false;
+            ZoneType from = card.zone();
+            if (from.isOnField()) onLeaveField(card);
+            state.moveCard(card, ZoneType.OVERLAY, xyz.controller(), xyz.uid);
+            events.add(new DuelEvent.CardMoved(card.uid, from, ZoneType.OVERLAY));
+            return true;
+        }
+
         @Override public boolean detachMaterials(CardInstance xyz, int count) {
             List<CardInstance> units = xyz.overlayUnits();
             if (xyz.zone() != ZoneType.MONSTER_ZONE || units.size() < count) return false;

@@ -1574,5 +1574,9 @@
   "ygocraft.ui.action.activate.up": "Level +1",
   "ygocraft.ui.action.activate.down": "Level -1",
   "ygocraft.ui.action.activate.unleash": "Unleash",
-  "ygocraft.select.direct_attacker": "Choose the monster that can attack directly"
+  "ygocraft.select.direct_attacker": "Choose the monster that can attack directly",
+  "ygocraft.select.detach_effect": "Choose the material to detach",
+  "ygocraft.select.rocket_upkeep": "Send your whole hand to the GY, or destroy this card?",
+  "ygocraft.select.return_wind": "Choose the WIND monster to return to the bottom of your Deck",
+  "ygocraft.option.send_hand": "Send hand"
 }

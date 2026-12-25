@@ -43,7 +43,9 @@ public final class MaterialRules {
                     && vanillaSynchro(materials.get(1 - i)));
         if (fusion.text().startsWith("Must be Special Summoned with")) return false;        // Masked HERO : jamais par Fusion
         var trio = NAMED_GROUP.matcher(fusion.text());                        // Vision HERO Trinity : « 3 "HERO" monsters »
-        if (trio.find()) return materials.size() == Integer.parseInt(trio.group(1)) && materials.stream().allMatch(x -> x.name().contains(trio.group(2)));
+        if (trio.find()) return materials.size() == Integer.parseInt(trio.group(1))
+                && materials.stream().allMatch(x -> x.name().contains(trio.group(3))
+                && (trio.group(2) == null || x.monster().race() == race(trio.group(2))));
         String pair = pairOf(fusion);
         if (pair != null) return materials.size() == 2 && materials.stream().allMatch(x -> x.name().contains(pair));
         if (fusion.text().startsWith("1 Gemini Monster + 1 Gemini Monster"))                 // Superalloy Beast Raptinus
@@ -127,7 +129,7 @@ public final class MaterialRules {
     private static final java.util.regex.Pattern TWO_OF = java.util.regex.Pattern.compile("^(?:1 \"([^\"]+)\" monster \\+ 1 \"\\1\" monster|2 \"([^\"]+)\" monsters)");
 
     /** « 1 "Ojama" monster + 1 "Ojama" monster » (Ojama Knight), « 2 "Gladiator Beast" monsters » (Essedarii) : deux monstres de l'archétype, sinon {@code null}. */
-    private static final java.util.regex.Pattern NAMED_GROUP = java.util.regex.Pattern.compile("^([3-9]) \"([^\"]+)\" monsters(?![^\\r\\n]* \\+)");
+    private static final java.util.regex.Pattern NAMED_GROUP = java.util.regex.Pattern.compile("^([3-9]) (?:([A-Z][a-z-]+)-Type )?\"([^\"]+)\" monsters(?![^\\r\\n]* \\+)");
 
     private static String pairOf(CardData fusion) {
         var m = TWO_OF.matcher(fusion.text());
@@ -543,6 +545,16 @@ public final class MaterialRules {
     private static com.ygocraft.engine.card.Attribute attribute(String word) {
         for (var a : com.ygocraft.engine.card.Attribute.values()) if (a.name().equals(word)) return a;
         return null;
+    }
+
+    private static final java.util.regex.Pattern XYZ_OVER = java.util.regex.Pattern.compile(
+            "You can also Xyz Summon this card by using a Rank (\\d+) or (\\d+) Xyz Monster you control as material");
+
+    /** « … by using a Rank 5 or 6 Xyz Monster you control as material » (Gaia Dragon) : ce monstre seul suffit. */
+    public static boolean xyzOver(CardData xyz, CardData material) {
+        var m = XYZ_OVER.matcher(xyz.text());
+        return m.find() && material.isMonster() && material.monster().isXyz()
+                && (material.monster().rank() == Integer.parseInt(m.group(1)) || material.monster().rank() == Integer.parseInt(m.group(2)));
     }
 
     public static boolean xyz(CardData xyz, List<CardData> materials) {
