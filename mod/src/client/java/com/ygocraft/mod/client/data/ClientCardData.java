@@ -300,6 +300,11 @@ public final class ClientCardData {
              "race":"fiend","level":1,"atk":0,"def":0,"rarity":"common",
              "text":{"en":"Special Summoned by the effect of \\"The Golden Apples\\".","fr":"Invoqué Spécialement par l'effet de la carte « Les Pommes d'Or »."}}""";
 
+    private static final String MAIZE_TOKEN = """
+            {"id":74983882,"name":{"en":"Maize Token","fr":"Jeton Maïs"},"kind":"monster","frame":"normal","attribute":"EARTH",
+             "race":"plant","level":1,"atk":0,"def":0,"rarity":"common",
+             "text":{"en":"Special Summoned by the effect of \\"Sweet Corn\\".","fr":"Invoqué Spécialement par l'effet de la carte « Maïs Doux »."}}""";
+
     private static final String WALTZ_TOKEN = """
             {"id":15629802,"name":{"en":"Waltz Token","fr":"Jeton Valse"},"kind":"monster","frame":"normal","attribute":"LIGHT",
              "race":"warrior","level":1,"atk":0,"def":0,"rarity":"common",
@@ -373,7 +378,7 @@ public final class ClientCardData {
         raw.put(97452818L, com.google.gson.JsonParser.parseString(MOON_TOKEN).getAsJsonObject());
         raw.put(53855410L, com.google.gson.JsonParser.parseString(DOPPEL_TOKEN).getAsJsonObject());
         raw.put(42671152L, com.google.gson.JsonParser.parseString(MALUS_TOKEN).getAsJsonObject());
-        raw.put(15629802L, com.google.gson.JsonParser.parseString(WALTZ_TOKEN).getAsJsonObject());
+        raw.put(15629802L, com.google.gson.JsonParser.parseString(MAIZE_TOKEN, WALTZ_TOKEN).getAsJsonObject());
         raw.put(23116809L, com.google.gson.JsonParser.parseString(FIREBALL_TOKEN).getAsJsonObject());
         raw.put(93130022L, com.google.gson.JsonParser.parseString(OPTION_TOKEN).getAsJsonObject());
         raw.put(83239740L, com.google.gson.JsonParser.parseString(OYSTER_TOKEN).getAsJsonObject());
