@@ -959,6 +959,7 @@
   "ygocraft.option.excelion_burn": "Dommages égaux à l'ATK du monstre détruit",
   "ygocraft.select.junior_attacker": "Choisissez le monstre qui attaque (ATK la plus faible)",
   "ygocraft.select.junior_defender": "Choisissez le monstre attaqué (DEF la plus faible)",
+  "ygocraft.ui.marker.procedure": "Invocation Spéciale possible",
   "ygocraft.ui.marker.one_fewer_tribute": "1 Sacrifice de moins",
   "ygocraft.ui.marker.no_material": "Invocation Spéciale sans matériel",
   "ygocraft.ui.marker.no_tribute": "Invocable Normalement sans Sacrifice",

@@ -15,6 +15,26 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /** Ce que l'écran propose : Invocations depuis la main (marqueur du serveur) et Sacrifices réduits (texte). */
 class Audit1ScreenTest {
+    private static Integer procedure(RealDuel d, int uid) {
+        return d.e.viewFor(0).markersOf(uid).stream().filter(m -> m.key().equals(DuelView.Marker.PROCEDURE))
+                .map(DuelView.Marker::value).findFirst().orElse(null);
+    }
+
+    @Test
+    void everyHandProcedureIsMarked() {
+        RealDuel d = new RealDuel();
+        for (String name : new String[]{"Judgment Dragon", "Jinzo - Lord", "Batteryman Industrial Strength", "Cloudian - Storm Dragon",
+                "Arcana Force EX - The Dark Ruler", "Arcana Force EX - The Light Ruler", "Turbo Booster", "Izanagi", "The Tricky",
+                "Montage Dragon", "Evil Dragon Ananta", "Yamato-no-Kami",
+                "XX-Saber Gardestrike", "Boost Warrior", "Big One Warrior", "Dark Armed Dragon"})
+            assertEquals(DuelView.Marker.PICK_NONE, procedure(d, d.hand(name, 0).uid), name);
+        for (String name : new String[]{"Helios Trice Megistus", "Ice Master"})
+            assertEquals(DuelView.Marker.PICK_OWN_MONSTERS, procedure(d, d.hand(name, 0).uid), name);
+        assertEquals(DuelView.Marker.PICK_OPPONENT_MONSTERS, procedure(d, d.hand("Volcanic Queen", 0).uid));
+        for (String name : new String[]{"Elemental HERO Poison Rose", "Wulf, Lightsworn Beast", "Honest"})       // jamais par le joueur
+            assertEquals(null, procedure(d, d.hand(name, 0).uid), name);
+    }
+
     /** Toute carte (toutes extensions) qui accepte moins de Sacrifices par son propre texte doit le proposer à l'écran. */
     @Test
     void everyReducedTributeIsOffered() {
