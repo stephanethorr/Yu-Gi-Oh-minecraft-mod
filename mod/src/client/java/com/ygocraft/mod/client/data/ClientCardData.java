@@ -200,7 +200,8 @@ public final class ClientCardData {
 
     /** Ice Master : « (from your hand) by Tributing » dont le joueur choisit les Sacrifices. */
     public static synchronized boolean picksTributes(long id) { return englishText(id).contains("by Tributing 2 WATER monsters")
-            || englishText(id).contains("from your hand by returning 1 face-up"); }                    // Mist Condor
+            || englishText(id).contains("from your hand by returning 1 face-up")                       // Mist Condor
+            || englishText(id).contains("(from your hand) by Tributing"); }                        // Hieratic Nebthet / Su
 
     /** Toy Magician : peut être Posé depuis la main comme une Magie. */
     public static synchronized boolean settableAsSpell(long id) { return englishText(id).contains("to your Spell & Trap Zone as a Spell"); }

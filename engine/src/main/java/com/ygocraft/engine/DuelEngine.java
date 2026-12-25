@@ -1485,6 +1485,8 @@ public final class DuelEngine {
     /** Ce joueur ne peut ni Poser de carte ni mettre un monstre face verso (Searchlightman). */
     private boolean cannotSet(int player) {
         if (opponentForbids(player, EffectParts.RestrictionKind.OPPONENT_CANNOT_SET)) return true;
+        for (Object[] f : floatingRestrictions)
+            if (f[1] == EffectParts.RestrictionKind.CONTROLLER_CANNOT_SET && (int) f[4] == player && (int) f[0] >= state.turnNumber()) return true;
         return controllerRule(DuelState.opponentOf(player), EffectParts.RestrictionKind.OPPONENT_CANNOT_SET);   // Dark Simorgh
     }
 
@@ -1670,6 +1672,9 @@ public final class DuelEngine {
                 && nst.kind() == EffectParts.RestrictionKind.NO_SPELL_TRAP_RESPONSE_TO_THIS_EFFECT) return false;   // Milla
         if (!state.chain().isEmpty() && state.chain().top().effect().restriction() instanceof EffectParts.Restriction rr
                 && rr.kind() == EffectParts.RestrictionKind.NO_RESPONSE_TO_THIS_EFFECT) return false;
+        for (ChainLink l : state.chain().links())                                   // Night Beam
+            if (l.controller() != player && l.targetUids().contains(c.uid) && l.effect().restriction() != null
+                    && l.effect().restriction().kind() == EffectParts.RestrictionKind.TARGETS_CANNOT_RESPOND) return false;
 
         switch (e.type()) {
             case CARD_ACTIVATION -> {
@@ -3500,6 +3505,11 @@ public final class DuelEngine {
             new Ctx(victim, victim.controller(), List.of()).paying().sendToGraveyard(sub);
             return;
         }
+        if (sub.zone() == ZoneType.MONSTER_ZONE && hasOwnRule(victim, EffectParts.RestrictionKind.MAY_TRIBUTE_INSTEAD)) {
+            recordTribute(sub, victim.controller());
+            moveCard(sub, ZoneType.GRAVEYARD, -1);
+            return;
+        }
         if (sub.zone() == ZoneType.HAND) { new Ctx(victim, victim.controller(), List.of()).paying().discard(sub); return; }
         if (!(sub.zone() == ZoneType.SPELL_TRAP_ZONE && (may || optionalGuard(sub, victim)))) events.add(new DuelEvent.CardDestroyed(sub.uid, false));
         moveCard(sub, ZoneType.GRAVEYARD, -1);
@@ -3585,7 +3595,8 @@ public final class DuelEngine {
                 || hasOwnRule(m, EffectParts.RestrictionKind.MAY_DISCARD_INSTEAD)
                 || hasOwnRule(m, EffectParts.RestrictionKind.MAY_SEND_INSTEAD)
                 || hasOwnRule(m, EffectParts.RestrictionKind.MAY_DETACH_INSTEAD)
-                || hasOwnRule(m, EffectParts.RestrictionKind.MAY_DETACH_ANY_INSTEAD)) && !effectsNegated(m);
+                || hasOwnRule(m, EffectParts.RestrictionKind.MAY_DETACH_ANY_INSTEAD)
+                || hasOwnRule(m, EffectParts.RestrictionKind.MAY_TRIBUTE_INSTEAD)) && !effectsNegated(m);
     }
 
     /** Toutes les Unions qui protègent {@code m} (voir {@link #equipSubstitute}). */
@@ -3610,6 +3621,11 @@ public final class DuelEngine {
                 && !ruleActive(EffectParts.RestrictionKind.NO_TRIBUTES))
             for (CardInstance other : state.player(m.controller()).monsters())
                 if (other != m && !destroyGroup.contains(other) && ownRuleAllows(m, EffectParts.RestrictionKind.TRIBUTE_INSTEAD_IN_BATTLE, other)
+                        && new Ctx(m, m.controller(), List.of()).canBeTributed(other)) out.add(other);
+        if (m.isFaceUp() && !effectsNegated(m) && hasOwnRule(m, EffectParts.RestrictionKind.MAY_TRIBUTE_INSTEAD)
+                && !ruleActive(EffectParts.RestrictionKind.NO_TRIBUTES))                  // Hieratic Dragon of Asar
+            for (CardInstance other : state.player(m.controller()).monsters())
+                if (other != m && !destroyGroup.contains(other) && ownRuleAllows(m, EffectParts.RestrictionKind.MAY_TRIBUTE_INSTEAD, other)
                         && new Ctx(m, m.controller(), List.of()).canBeTributed(other)) out.add(other);
         if (m.isFaceUp() && !effectsNegated(m) && hasOwnRule(m, EffectParts.RestrictionKind.MAY_DETACH_INSTEAD))
             out.addAll(m.overlayUnits());                                     // Gachi Gachi Gantetsu : un Matériel à la place
@@ -4497,9 +4513,12 @@ public final class DuelEngine {
     public MonsterRace currentRace(CardInstance c) { return raceOf(c); }
 
     /** Sacrifice : noté avec le Type du monstre à ce moment (Super Rejuvenation). */
+    private final Map<Integer, Integer> tributedLife = new HashMap<>();   // uid → incarnation née du Sacrifice
+
     private void recordTribute(CardInstance c, int player) {
         if (c == null || !c.data.isMonster()) return;
         tributedAt.put(c.uid, state.turnNumber());
+        tributedLife.put(c.uid, c.incarnation() + 1);          // la carte change de zone juste après
         MonsterRace race = c.zone() == ZoneType.MONSTER_ZONE ? raceOf(c) : c.data.monster().race();
         turnTributesAndDiscards.add(new int[]{state.turnNumber(), player, race.ordinal(), 1});
     }
@@ -6781,6 +6800,10 @@ public final class DuelEngine {
 
         @Override public void reduceNextBattleDamageToZero(int player) { silentMutation = true; nextBattleDamageZero[player] = state.turnNumber(); }
         @Override public void halveBattleDamage(int player) { silentMutation = true; halvedBattleDamage[player] = true; }
+
+        @Override public boolean leftByTribute(CardInstance c) {
+            return tributedLife.getOrDefault(c.uid, -1) == c.incarnation();
+        }
 
         @Override public boolean tributedThisTurn(CardInstance c, boolean byEffect) {
             if (c == null) return false;                       // hôte disparu (Jeton, carte mélangée)

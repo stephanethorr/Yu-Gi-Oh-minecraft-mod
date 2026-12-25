@@ -773,6 +773,10 @@ public final class EffectParts {
         OPPONENT_CANNOT_SPECIAL_SUMMON,
         /** l'adversaire ne peut ni Poser de carte ni retourner un monstre face verso ; seulement via restrictThisTurn, filtre non utilisé (Searchlightman) */
         OPPONENT_CANNOT_SET,
+        /** le joueur ne peut rien Poser ; seulement via restrictThisTurn, filtre non utilisé (Absorbing Jar) */
+        CONTROLLER_CANNOT_SET,
+        /** l'adversaire ne peut pas activer la carte ciblée en réponse à cette activation (Night Beam) ; filtre non utilisé */
+        TARGETS_CANNOT_RESPOND,
         /** l'adversaire ne peut ni Invoquer ni Poser de monstre ; seulement via restrictThisTurn, filtre non utilisé (Judgment of the Pharaoh) */
         OPPONENT_CANNOT_SUMMON_OR_SET_MONSTERS,
         /** l'adversaire ne peut pas Poser de Magie/Piège ; seulement via restrictThisTurn, filtre non utilisé (Judgment of the Pharaoh) */
@@ -947,6 +951,8 @@ public final class EffectParts {
         SPELL_ACTIVATION_COSTS_500,
         /** détruit au combat : un monstre concerné peut être Sacrifié à la place, l'adversaire perd la moitié de ses LP (Cusillu) */
         TRIBUTE_INSTEAD_IN_BATTLE,
+        /** « if this face-up card would be destroyed, you can Tribute 1 [filtre] monster instead » (Hieratic Dragon of Asar) */
+        MAY_TRIBUTE_INSTEAD,
         /** procédure « … by banishing … from your hand, field, and/or Graveyard » (Beast Machine King Barbaros Ür) */
         PROCEDURE_BANISHES_HAND_FIELD_GRAVEYARD,
         /** chaque joueur ne peut Invoquer Spécialement qu'une fois par tour, des monstres simultanés comptant pour une fois (Scary Moth) ; filtre non utilisé */
