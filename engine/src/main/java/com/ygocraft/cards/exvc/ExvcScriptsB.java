@@ -32,7 +32,7 @@ import java.util.stream.Stream;
 import static com.ygocraft.engine.effect.EffectType.*;
 
 /** Extreme Victory (et WQ11), lot B : les Meklord, Karakuri, Scrap et Morphtronic. */
-final class ExvcScriptsB {
+public final class ExvcScriptsB {
     private ExvcScriptsB() {}
 
     private static final String MEKLORD = "Meklord", ARMY = "Meklord Army", KARAKURI = "Karakuri";
@@ -315,12 +315,12 @@ final class ExvcScriptsB {
         return c != null && c.data.isMonster() && c.data.monster().frame() == MonsterFrame.SYNCHRO ? s.player() : -1;
     }
 
-    private static EffectDefinition.Builder onlyProperly() {
+    public static EffectDefinition.Builder onlyProperly() {
         return rule("only", RestrictionKind.SPECIAL_SUMMONED_ONLY_PROPERLY, (ctx, c) -> false);
     }
 
     /** « When a face-up monster you control is destroyed by a card effect and sent to the GY (except during the Damage Step) ». */
-    private static EffectDefinition.Builder emperorCall() {
+    public static EffectDefinition.Builder emperorCall() {
         return on("emperor", TRIGGER).optional().canMissTiming().specialSummons()
                 .when((ctx, e) -> {
                     if (ctx.source().zone() != ZoneType.HAND || !(e instanceof DuelEvent.CardDestroyed d) || d.byBattle()) return false;
@@ -346,7 +346,7 @@ final class ExvcScriptsB {
         return ctx.state().allCards().stream().filter(c -> equippedBy(ctx, c)).toList();
     }
 
-    private static EffectDefinition.Builder equipSynchro() {
+    public static EffectDefinition.Builder equipSynchro() {
         return on("absorb_synchro", IGNITION).oncePerTurn()
                 .condition(ctx -> up(ctx.source()) && me(ctx).freeSpellTrapZone() >= 0)
                 .target(Targeting.exactly(1, (ctx, c) -> up(c) && c.controller() == ctx.opponent()
@@ -358,7 +358,7 @@ final class ExvcScriptsB {
                 });
     }
 
-    private static EffectDefinition.Builder equippedAtk() {
+    public static EffectDefinition.Builder equippedAtk() {
         return on("synchro_atk", CONTINUOUS).scalingAura(Filters.self(),
                 ctx -> equipped(ctx).stream().mapToInt(c -> Math.max(0, c.data.monster().atk())).sum(), ctx -> 0);
     }

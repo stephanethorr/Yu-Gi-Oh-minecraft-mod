@@ -139,6 +139,7 @@ public final class DuelEngine {
     private final Set<Integer> normalSummonLinks = new HashSet<>();    // maillons de ces effets
     private final Set<String> specialSummonTriggers = new HashSet<>(); // « uid:effet » déclenchés par une Invocation Spéciale (Swallow Flip)
     private final Set<Integer> specialSummonLinks = new HashSet<>();
+    private int[] negatedAttacker;   // {uid, incarnation} de la dernière attaque annulée (Double or Nothing!)
     private final Map<Integer, int[]> levelLoss = new HashMap<>();     // uid → {incarnation, Niveaux perdus} (Descending Lost Star)
     private final Set<Integer> doubledDamageLinks = new HashSet<>();   // dommages renvoyés ET doublés (Crimson Fire)
     private int protectedBattle = -1;                                  // attaque dont les monstres ne sont pas détruits (Fake Explosion)
@@ -974,7 +975,7 @@ public final class DuelEngine {
     }
 
     private boolean synchroPlacesOk(CardInstance synchro, List<CardInstance> mats) {
-        if (mats.stream().anyMatch(c -> marked(noSynchroMaterial, c))) return false;
+        if (mats.stream().anyMatch(c -> marked(noSynchroMaterial, c) || restricted(c, EffectParts.RestrictionKind.CANNOT_BE_SYNCHRO_MATERIAL))) return false;
         long hand = mats.stream().filter(c -> c.zone() == ZoneType.HAND).count();
         CardInstance partner = mats.stream().filter(c -> c.zone() == ZoneType.MONSTER_ZONE && needsHandPartner(c)).findFirst().orElse(null);
         int need = partner != null && hasOwnRule(partner, EffectParts.RestrictionKind.TWO_SYNCHRO_PARTNERS_FROM_HAND) ? 2 : 1;
@@ -2920,6 +2921,7 @@ public final class DuelEngine {
         replayAttacker = -1;
         events.add(new DuelEvent.AttackDeclared(attackerUid, targetUid));
         pendingAttack = new int[]{attackerUid, targetUid, oppMonsters.size()};
+        negatedAttacker = null;
         attackSerial++;
         forcedBattle = false;
         CardInstance negator = replay ? null : attackNegatedByRule(atk);                                  // Cyber Barrier Dragon
@@ -6589,9 +6591,15 @@ public final class DuelEngine {
             if (attacking != null && shielded(attacking)) return false;      // insensible à cet effet (Wildheart contre un Piège)
             silentMutation = true;
             recordAttackEnd();
+            if (attacking != null) negatedAttacker = new int[]{attacking.uid, attacking.incarnation(), state.turnNumber()};
             pendingAttack = null;
             replayAttacker = -1;
             return true;
+        }
+
+        @Override public CardInstance negatedAttacker() {
+            CardInstance c = negatedAttacker == null || state.phase() != Phase.BATTLE ? null : state.card(negatedAttacker[0]);
+            return c != null && c.incarnation() == negatedAttacker[1] && negatedAttacker[2] == state.turnNumber() && c.zone() == ZoneType.MONSTER_ZONE ? c : null;
         }
 
         @Override public List<CardInstance> directAttackersThisBattlePhase() {
@@ -6835,7 +6843,8 @@ public final class DuelEngine {
         @Override public void lowerLevelOnField(CardInstance c, int levels) {
             if (c.zone() != ZoneType.MONSTER_ZONE) return;
             silentMutation = true;
-            levelLoss.put(c.uid, new int[]{c.incarnation(), levels});
+            int[] had = levelLoss.get(c.uid);
+            levelLoss.put(c.uid, new int[]{c.incarnation(), levels + (had != null && had[0] == c.incarnation() ? had[1] : 0)});
         }
 
         @Override public void redirectDoubleDamage(ChainLink link, int player) {
@@ -8822,7 +8831,7 @@ public final class DuelEngine {
         @Override public void skipNextTurn(int player) { silentMutation = true; skippedTurns.add(player); }
 
         @Override public boolean setFromHand(CardInstance c) {
-            if (c.zone() != ZoneType.HAND && c.zone() != ZoneType.DECK || c.data.isMonster() || spellTrapsLocked() || cannotSetSpellTraps(controller) || prohibited(c)
+            if (c.zone() != ZoneType.HAND && c.zone() != ZoneType.DECK && c.zone() != ZoneType.BANISHED || c.data.isMonster() || spellTrapsLocked() || cannotSetSpellTraps(controller) || prohibited(c)
                     || hasOwnRule(c, EffectParts.RestrictionKind.PLACED_ONLY_BY_EFFECT)) return false;
             PlayerState ps = state.player(c.controller());
             int player = c.controller();

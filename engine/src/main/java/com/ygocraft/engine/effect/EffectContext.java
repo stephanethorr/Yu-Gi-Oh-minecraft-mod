@@ -171,6 +171,9 @@ public interface EffectContext {
     /** Annule l'attaque en cours. @return false s'il n'y en a plus */
     boolean negateAttack();
 
+    /** Monstre dont la dernière attaque de cette Battle Phase a été annulée (null sinon ; oublié à l'attaque suivante). */
+    CardInstance negatedAttacker();
+
     /** Zones Monstre principales libres juste à côté de ce monstre (même contrôleur). */
     List<Integer> adjacentFreeZones(CardInstance monster);
 
