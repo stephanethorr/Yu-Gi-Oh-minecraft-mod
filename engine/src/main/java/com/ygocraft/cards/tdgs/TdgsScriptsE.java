@@ -124,10 +124,10 @@ final class TdgsScriptsE {
         // Charge of the Light Brigade — 3 cartes au Cimetière, puis un « Lightsworn » Niveau 4 ou moins.
         add(r, 94886282L,
                 on("activate", CARD_ACTIVATION)
-                        .condition(ctx -> me(ctx).deck().size() >= 3 && me(ctx).deck().stream().anyMatch(c -> is(c, "Lightsworn") && c.data.monster().level() <= 4))
+                        .condition(ctx -> me(ctx).deck().size() >= 3 && me(ctx).deck().stream().anyMatch(c -> is(c, "Lightsworn") && c.data.monster().levelAtMost(4)))
                         .cost(Cost.of(ctx -> me(ctx).deck().size() >= 3, ctx -> ctx.sendTopOfDeckToGraveyard(ctx.controller(), 3)))
                         .resolve(ctx -> TdgsScriptsB.search(ctx, me(ctx).deck().stream()
-                                .filter(c -> is(c, "Lightsworn") && c.data.monster().level() <= 4).toList())));
+                                .filter(c -> is(c, "Lightsworn") && c.data.monster().levelAtMost(4)).toList())));
 
         // The Tricky — Invocation en défaussant 1 carte.
         add(r, 14778250L,

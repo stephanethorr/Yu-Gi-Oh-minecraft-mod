@@ -96,7 +96,7 @@ public final class AstScriptsD {
                         (ctx, c) -> c == ctx.source() && !lowNormals(ctx).isEmpty()).build(),
                 EffectDefinition.builder("peace", EffectType.CONTINUOUS).restriction(RestrictionKind.NO_BATTLE_DAMAGE_IN_ITS_BATTLES,
                         (ctx, c) -> c.controller() == ctx.controller() && c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp()
-                                && c.isNormalMonster() && ctx.level(c) <= 3).build())));
+                                && c.isNormalMonster() && ctx.levelAtMost(c, 3)).build())));
 
         // Piranha Army — The Battle Damage this card inflicts by attacking your opponent's Life Points directly is doubled.
         add(r, SimpleScript.of(50823978L, EffectDefinition.builder("piranha", EffectType.CONTINUOUS)
@@ -134,6 +134,6 @@ public final class AstScriptsD {
 
     private static List<CardInstance> lowNormals(EffectContext ctx) {
         return ctx.state().player(ctx.controller()).monsters().stream()
-                .filter(m -> m.isFaceUp() && m.isNormalMonster() && ctx.level(m) <= 3).toList();
+                .filter(m -> m.isFaceUp() && m.isNormalMonster() && ctx.levelAtMost(m, 3)).toList();
     }
 }

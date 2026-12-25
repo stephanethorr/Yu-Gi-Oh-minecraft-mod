@@ -42,7 +42,7 @@ final class RgbtScriptsG {
     private static boolean inHand(EffectContext ctx, CardInstance c) { return c.zone() == ZoneType.HAND && c.controller() == ctx.controller(); }
 
     private static List<CardInstance> dragons(EffectContext ctx, List<CardInstance> from) {
-        return summonable(ctx, from, c -> ctx.race(c) == MonsterRace.DRAGON && c.data.monster().level() <= 3);
+        return summonable(ctx, from, c -> ctx.race(c) == MonsterRace.DRAGON && c.data.monster().levelAtMost(3));
     }
 
     private static long zones(EffectContext ctx) { return ctx.freeMonsterZoneCodes().stream().filter(z -> z / 5 == ctx.controller()).count(); }
@@ -59,7 +59,7 @@ final class RgbtScriptsG {
     private static List<CardInstance> koaki(EffectContext ctx) {
         List<CardInstance> from = new java.util.ArrayList<>(me(ctx).hand());
         from.addAll(me(ctx).graveyard());
-        return summonable(ctx, from, c -> Filters.isArchetype(c, "Koa'ki Meiru") && c.data.monster().level() <= 4);
+        return summonable(ctx, from, c -> Filters.isArchetype(c, "Koa'ki Meiru") && c.data.monster().levelAtMost(4));
     }
 
     private static List<CardInstance> core(EffectContext ctx) {
@@ -104,7 +104,7 @@ final class RgbtScriptsG {
                 .target(Targeting.exactly(1, (ctx, c) -> monsterUp(c) && c.controller() == ctx.controller() && ctx.level(c) > 1))
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);
-                    if (!ctx.isStillValidTarget(t) || !monsterUp(t) || ctx.level(t) <= 1) return;
+                    if (!ctx.isStillValidTarget(t) || !monsterUp(t) || ctx.levelAtMost(t, 1)) return;
                     int down = ctx.level(t) == 2 ? 1 : 1 + ctx.chooseOption(ctx.controller(), "ygocraft.select.level_down",
                             List.of("ygocraft.option.level_one", "ygocraft.option.level_two"));
                     ctx.setCardCounter(t, LEVEL_COUNTER, ctx.cardCounter(t, LEVEL_COUNTER) - down);
@@ -242,6 +242,6 @@ final class RgbtScriptsG {
     }
 
     private static CardFilter normalSmall() {
-        return (ctx, c) -> monsterUp(c) && c.controller() == ctx.controller() && c.isNormalMonster() && ctx.level(c) <= 4;
+        return (ctx, c) -> monsterUp(c) && c.controller() == ctx.controller() && c.isNormalMonster() && ctx.levelAtMost(c, 4);
     }
 }

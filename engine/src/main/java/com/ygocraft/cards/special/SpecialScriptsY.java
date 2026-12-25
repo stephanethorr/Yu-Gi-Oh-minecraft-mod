@@ -31,7 +31,7 @@ final class SpecialScriptsY {
                 rule("sturdy", RestrictionKind.CANNOT_BE_DESTROYED_BY_BATTLE, (ctx, c) -> {
                     if (c != ctx.source()) return false;
                     CardInstance other = ctx.attacker() == c ? ctx.attackTarget() : ctx.attackTarget() == c ? ctx.attacker() : null;
-                    return other != null && other.zone() == ZoneType.MONSTER_ZONE && ctx.level(other) <= 7;
+                    return other != null && other.zone() == ZoneType.MONSTER_ZONE && ctx.levelAtMost(other, 7);
                 }),
                 EffectDefinition.builder("charge", TRIGGER)
                         .when((ctx, e) -> e instanceof DuelEvent.PhaseChanged p && p.phase() == Phase.END && faceUp(ctx.source())

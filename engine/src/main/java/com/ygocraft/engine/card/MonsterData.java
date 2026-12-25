@@ -51,4 +51,7 @@ public record MonsterData(MonsterFrame frame, Set<MonsterAbility> abilities, Att
 
     /** Les monstres Xyz et Lien n'ont pas de Niveau (ils ne comptent pas pour les sommes de Niveaux). */
     public boolean hasLevel() { return !isXyz() && !isLink(); }
+
+    /** « Niveau {@code n} ou moins » : jamais un Xyz ou un Lien, qui n'ont pas de Niveau (leur {@link #level} vaut 0). */
+    public boolean levelAtMost(int n) { return hasLevel() && level <= n; }
 }

@@ -240,7 +240,7 @@ final class AnprScriptsF {
     }
 
     private static List<CardInstance> sharks(EffectContext ctx) {
-        return summonable(ctx, me(ctx).deck(), c -> ctx.hasAttribute(c, Attribute.WATER) && c.data.monster().level() <= 4);
+        return summonable(ctx, me(ctx).deck(), c -> ctx.hasAttribute(c, Attribute.WATER) && c.data.monster().levelAtMost(4));
     }
 
     /** Les 2 autres monstres en Attaque, si la source est en Attaque et qu'il n'y a qu'eux. */
@@ -264,7 +264,7 @@ final class AnprScriptsF {
                 on("activate", CARD_ACTIVATION)
                         .condition(ctx -> !bigOnes(ctx).isEmpty())
                         .cost(Cost.choose("ygocraft.select.tribute", ctx -> me(ctx).monsters().stream()
-                                .filter(c -> c.position() == BattlePosition.FACE_UP_ATTACK && ctx.level(c) <= 2 && ctx.canBeTributed(c)).toList(),
+                                .filter(c -> c.position() == BattlePosition.FACE_UP_ATTACK && ctx.levelAtMost(c, 2) && ctx.canBeTributed(c)).toList(),
                                 1, (ctx, l) -> ctx.tribute(l.getFirst())))
                         .resolve(ctx -> bigOnes(ctx).forEach(ctx::returnToHand)));
 
@@ -316,6 +316,6 @@ final class AnprScriptsF {
 
     private static List<CardInstance> dinos(EffectContext ctx) {
         return me(ctx).deck().stream().filter(c -> c.data.isMonster() && c.data.monster().race() == MonsterRace.DINOSAUR
-                && c.data.monster().level() <= 6).toList();
+                && c.data.monster().levelAtMost(6)).toList();
     }
 }

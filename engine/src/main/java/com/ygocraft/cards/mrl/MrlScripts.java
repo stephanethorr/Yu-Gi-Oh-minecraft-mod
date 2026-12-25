@@ -192,7 +192,7 @@ public final class MrlScripts {
     }
 
     private static boolean jarSummonable(EffectContext ctx, CardInstance c) {
-        return c.data.isMonster() && c.data.monster().hasLevel() && c.data.monster().level() <= 4
+        return c.data.isMonster() && c.data.monster().hasLevel() && c.data.monster().levelAtMost(4)
                 && ctx.canBeSpecialSummoned(c, BattlePosition.FACE_DOWN_DEFENSE);
     }
 

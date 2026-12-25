@@ -405,6 +405,7 @@ public final class MaterialRules {
                                   java.util.function.BiPredicate<Integer, String> also) {
         if (!isFrame(synchro, MonsterFrame.SYNCHRO) || materials.size() < 2 || !allMonsters(materials)) return false;
         if (materials.stream().anyMatch(m -> !m.monster().hasLevel())) return false;
+        if (materials.stream().anyMatch(m -> !m.monster().hasLevel())) return false;
         long tuners = tuning.stream().filter(t -> t).count();
         var double2 = TWO_TUNERS.matcher(synchro.text());                   // « 2 Tuners + "Red Dragon Archfiend" » (Red Nova)
         if (double2.find()) {
@@ -502,13 +503,51 @@ public final class MaterialRules {
         return m.monster().isTuner() && (m.name().equals(name) || name.contains("Synchron") && m.text().contains(SYNCHRON_WILD));
     }
 
-    /** Xyz : N monstres (2 par défaut) dont le Niveau = Rang du monstre Xyz (les Xyz/Lien, sans Niveau, sont exclus). */
+    /** « 2 Level 4 monsters », « 3+ Level 5 LIGHT monsters », « 2 or more Level 4 Dragon-Type monsters ». */
+    private static final java.util.regex.Pattern XYZ_LINE = java.util.regex.Pattern.compile(
+            "^(\\d+)(\\+| or more)? Level (\\d+) (?:([A-Za-z -]+?) )?[Mm]onsters(?=[ \\t]*(?:\\r|\\n|$)| /| \\()");
+
+    /**
+     * Matériels Xyz décrits par le texte : {@code count} monstres de Niveau {@code level} ({@code orMore} : au moins autant),
+     * éventuellement d'un Attribut ou d'un Type ({@code qualifier}, vide sinon).
+     */
+    public record XyzLine(int count, boolean orMore, int level, String qualifier) {}
+
+    /**
+     * Ligne de Matériels d'un Xyz, ou null si elle n'est pas comprise (cette carte ne peut alors pas être Invoquée). Sans
+     * texte (cartes factices des tests) : {@code materialCount} monstres (2 par défaut) de Niveau = Rang.
+     */
+    public static XyzLine xyzLine(CardData xyz) {
+        if (!isFrame(xyz, MonsterFrame.XYZ)) return null;
+        if (xyz.text().isBlank())
+            return new XyzLine(xyz.monster().materialCount() > 0 ? xyz.monster().materialCount() : 2, false, xyz.monster().rank(), "");
+        var m = XYZ_LINE.matcher(xyz.text());
+        if (!m.find()) return null;
+        String q = m.group(4) == null ? "" : m.group(4).replace("-Type", "");
+        if (!q.isEmpty() && attribute(q) == null && race(q) == null) return null;
+        return new XyzLine(Integer.parseInt(m.group(1)), m.group(2) != null, Integer.parseInt(m.group(3)), q);
+    }
+
+    private static com.ygocraft.engine.card.Attribute attribute(String word) {
+        for (var a : com.ygocraft.engine.card.Attribute.values()) if (a.name().equals(word)) return a;
+        return null;
+    }
+
     public static boolean xyz(CardData xyz, List<CardData> materials) {
-        if (!isFrame(xyz, MonsterFrame.XYZ) || !allMonsters(materials)) return false;
-        int count = xyz.monster().materialCount() > 0 ? xyz.monster().materialCount() : 2;
-        if (materials.size() != count) return false;
-        int rank = xyz.monster().rank();
-        return materials.stream().allMatch(m -> m.monster().hasLevel() && m.monster().level() == rank);
+        if (!allMonsters(materials)) return false;
+        return xyz(xyz, materials, materials.stream().map(m -> m.monster().hasLevel() ? m.monster().level() : 0).toList());
+    }
+
+    /** Même règle avec les Niveaux ACTUELS des matériels (0 = pas de Niveau : Xyz, Lien). */
+    public static boolean xyz(CardData xyz, List<CardData> materials, List<Integer> levels) {
+        XyzLine line = xyzLine(xyz);
+        if (line == null || !allMonsters(materials) || materials.size() < line.count()
+                || !line.orMore() && materials.size() != line.count()) return false;
+        if (levels.stream().anyMatch(l -> l != line.level())) return false;
+        String q = line.qualifier();
+        if (q.isEmpty()) return true;
+        var a = attribute(q);
+        return materials.stream().allMatch(m -> a != null ? m.monster().attribute() == a : m.monster().race() == race(q));
     }
 
     /**

@@ -397,7 +397,7 @@ final class StorScriptsH {
 
     private static List<CardInstance> breeze(EffectContext ctx) {
         return me(ctx).deck().stream().filter(c -> c.data.isMonster() && c.data.monster().attribute() == Attribute.WIND
-                && c.data.monster().level() <= 4 && ctx.canBeSpecialSummoned(c)).toList();
+                && c.data.monster().levelAtMost(4) && ctx.canBeSpecialSummoned(c)).toList();
     }
 
     private static List<String> raceKeys() {

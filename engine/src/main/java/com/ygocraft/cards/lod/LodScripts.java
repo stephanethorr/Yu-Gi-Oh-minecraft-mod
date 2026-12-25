@@ -247,7 +247,7 @@ public final class LodScripts {
                     while (left > 0) {
                         final int rest = left;
                         List<CardInstance> ok = pool.stream().filter(m -> ctx.level(m) == rest
-                                || (ctx.level(m) < rest && subsetWithLevels(ctx, without(pool, m), rest - ctx.level(m)))).toList();
+                                || (ctx.levelAtMost(m, rest - 1) && subsetWithLevels(ctx, without(pool, m), rest - ctx.level(m)))).toList();
                         CardInstance m = ctx.select("ygocraft.select.banish_levels", ok, 1, 1).getFirst();
                         chosen.add(m);
                         pool.remove(m);
@@ -684,7 +684,7 @@ public final class LodScripts {
         add(r, SimpleScript.of(52860176L, EffectDefinition.builder("possess", EffectType.IGNITION).cost(EffectParts.Cost.tributeSelf())
                 .condition(EffectContext::controlCanChange)
                 .resolve(ctx -> ctx.state().player(ctx.opponent()).monsters().stream()
-                        .filter(m -> m.isFaceUp() && ctx.level(m) > 0 && ctx.level(m) <= 3).toList()
+                        .filter(m -> m.isFaceUp() && ctx.level(m) > 0 && ctx.levelAtMost(m, 3)).toList()
                         .forEach(m -> ctx.giveControl(m, ctx.controller()))).build()));
 
         // Winged Minion — Tribute this face-up card. Select 1 face-up Fiend-Type monster on the field. Increase the ATK and
@@ -877,7 +877,7 @@ public final class LodScripts {
                         && m.to() == ZoneType.DECK && ctx.wasFaceUpWhenItLeftTheField(ctx.source()))
                 .resolve(ctx -> {
                     List<CardInstance> small = ctx.state().player(ctx.controller()).deck().stream().filter(c -> c != ctx.source()
-                            && c.data.isMonster() && c.data.monster().hasLevel() && c.data.monster().level() <= 3 && ctx.canBeSpecialSummoned(c)).toList();
+                            && c.data.isMonster() && c.data.monster().hasLevel() && c.data.monster().levelAtMost(3) && ctx.canBeSpecialSummoned(c)).toList();
                     if (!small.isEmpty() && ctx.state().player(ctx.controller()).freeMonsterZone() >= 0) {
                         CardInstance m = ctx.select("ygocraft.select.special_summon", small, 1, 1).getFirst();
                         ctx.specialSummon(m, ctx.controller(), ctx.choosePosition(m));
@@ -1239,7 +1239,7 @@ public final class LodScripts {
     private static List<CardInstance> smallInHand(EffectContext ctx) {
         if (ctx.state().player(ctx.controller()).freeMonsterZone() < 0) return List.of();
         return ctx.state().player(ctx.controller()).hand().stream().filter(c -> c.data.isMonster() && c.data.monster().hasLevel()
-                && ctx.level(c) <= 4 && ctx.canBeSpecialSummoned(c)).toList();
+                && ctx.levelAtMost(c, 4) && ctx.canBeSpecialSummoned(c)).toList();
     }
 
     /** The Hunter with 7 Weapons : en calcul des dommages contre un monstre du Type déclaré. */
@@ -1316,7 +1316,7 @@ public final class LodScripts {
 
     private static List<CardInstance> armyRecruits(EffectContext ctx) {
         return ctx.state().player(ctx.controller()).deck().stream().filter(c -> c.data.isMonster()
-                && c.data.monster().race() == MonsterRace.WARRIOR && c.data.monster().level() <= 4).toList();
+                && c.data.monster().race() == MonsterRace.WARRIOR && c.data.monster().levelAtMost(4)).toList();
     }
 
     /** Vos monstres du Terrain qui ont un Niveau (pas les Xyz / Lien). */

@@ -137,7 +137,7 @@ final class StblScriptsD {
 
         // Wattjustment
         add(r, 84428023L,
-                equip((ctx, c) -> ctx.race(c) == MonsterRace.THUNDER && ctx.level(c) >= 1 && ctx.level(c) <= 3, 800),
+                equip((ctx, c) -> ctx.race(c) == MonsterRace.THUNDER && ctx.level(c) >= 1 && ctx.levelAtMost(c, 3), 800),
                 rule("negate", RestrictionKind.NEGATES_EFFECTS, (ctx, c) -> c == ctx.equippedMonster(ctx.source())),
                 on("draw", TRIGGER).drawsCards().allowedInDamageStep()
                         .when((ctx, e) -> damagedFoe(ctx, e, ctx.equippedMonster(ctx.source())))
@@ -147,7 +147,7 @@ final class StblScriptsD {
         add(r, 32061744L, on("activate", CARD_ACTIVATION).specialSummons()
                 .condition(ctx -> me(ctx).freeMonsterZone() >= 0)
                 .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller() && watt(c)
-                        && c.data.monster().level() <= 4 && ctx.canBeSpecialSummoned(c)))
+                        && c.data.monster().levelAtMost(4) && ctx.canBeSpecialSummoned(c)))
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);
                     if (!ctx.isStillValidTarget(t) || me(ctx).freeMonsterZone() < 0 || !ctx.canBeSpecialSummoned(t)) return;
@@ -189,7 +189,7 @@ final class StblScriptsD {
 
         // Genex Ally Axel
         CardFilter lowMachine = (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller() && c.data.isMonster()
-                && ctx.race(c) == MonsterRace.MACHINE && c.data.monster().level() <= 4 && ctx.canBeSpecialSummoned(c);
+                && ctx.race(c) == MonsterRace.MACHINE && c.data.monster().levelAtMost(4) && ctx.canBeSpecialSummoned(c);
         add(r, 66165755L, on("revive", IGNITION).oncePerTurn().specialSummons()
                 .condition(ctx -> monsterUp(ctx.source()) && me(ctx).freeMonsterZone() >= 0)
                 .cost(Cost.choose("ygocraft.select.discard_cost", ctx -> me(ctx).hand(), 1, (ctx, chosen) -> chosen.forEach(ctx::discard)))

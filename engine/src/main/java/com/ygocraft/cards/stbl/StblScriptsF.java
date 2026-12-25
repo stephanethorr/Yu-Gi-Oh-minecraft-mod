@@ -79,7 +79,7 @@ final class StblScriptsF {
     }
 
     private static List<CardInstance> smallFabled(EffectContext ctx) {
-        return summonable(ctx, me(ctx).hand(), (c2, c) -> fabled(c) && c.data.monster().level() <= 2);
+        return summonable(ctx, me(ctx).hand(), (c2, c) -> fabled(c) && c.data.monster().levelAtMost(2));
     }
 
     static final CardData DOPPEL_TOKEN = CardData.monster(53855410L, "Doppel Token", new MonsterData(MonsterFrame.NORMAL, Set.of(),

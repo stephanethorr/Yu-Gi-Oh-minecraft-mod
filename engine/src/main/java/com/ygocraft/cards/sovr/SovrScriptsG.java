@@ -180,7 +180,7 @@ final class SovrScriptsG {
     private static List<CardInstance> swapFood(EffectContext ctx) {
         var p = ctx.state().player(ctx.controller());
         return Stream.concat(p.deck().stream(), p.monsters().stream().filter(CardInstance::isFaceUp))
-                .filter(c -> c.data.isMonster() && ctx.level(c) >= 1 && ctx.level(c) <= 2 && ctx.race(c) == MonsterRace.AQUA
+                .filter(c -> c.data.isMonster() && ctx.level(c) >= 1 && ctx.levelAtMost(c, 2) && ctx.race(c) == MonsterRace.AQUA
                         && ctx.hasAttribute(c, Attribute.WATER)).toList();
     }
 
@@ -354,7 +354,7 @@ final class SovrScriptsG {
 
     private static List<CardInstance> geminis(EffectContext ctx) {
         if (!freeZone(ctx)) return List.of();
-        return mine(ctx, ZoneType.HAND, c -> c.isGemini() && ctx.level(c) <= 4 && ctx.canBeSpecialSummoned(c));
+        return mine(ctx, ZoneType.HAND, c -> c.isGemini() && ctx.levelAtMost(c, 4) && ctx.canBeSpecialSummoned(c));
     }
 
     private static List<CardInstance> cyberDragons(EffectContext ctx) {
@@ -362,7 +362,7 @@ final class SovrScriptsG {
     }
 
     private static List<CardInstance> normals(EffectContext ctx) {
-        return mine(ctx, ZoneType.HAND, c -> c.data.isNormalMonster() && ctx.level(c) <= 4 && ctx.canBeSpecialSummoned(c));
+        return mine(ctx, ZoneType.HAND, c -> c.data.isNormalMonster() && ctx.levelAtMost(c, 4) && ctx.canBeSpecialSummoned(c));
     }
 
     // ------------------------------------------------------------------ Gateway of the Six
@@ -471,6 +471,6 @@ final class SovrScriptsG {
 
     private static List<CardInstance> smallRituals(EffectContext ctx) {
         return mine(ctx, ZoneType.DECK, c -> c.data.isMonster() && c.data.monster().frame() == MonsterFrame.RITUAL
-                && c.data.monster().level() <= 7);
+                && c.data.monster().levelAtMost(7));
     }
 }

@@ -137,7 +137,7 @@ final class SoiScriptsA {
     }
 
     private static List<CardInstance> smallMachines(EffectContext ctx) {
-        return me(ctx).hand().stream().filter(c -> c.data.isMonster() && ctx.level(c) <= 2 && c.data.monster().hasLevel()
+        return me(ctx).hand().stream().filter(c -> c.data.isMonster() && ctx.levelAtMost(c, 2) && c.data.monster().hasLevel()
                 && ctx.race(c) == MonsterRace.MACHINE && ctx.canBeSpecialSummoned(c)).toList();
     }
 

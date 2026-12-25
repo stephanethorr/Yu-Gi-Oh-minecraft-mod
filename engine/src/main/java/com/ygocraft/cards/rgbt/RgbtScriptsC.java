@@ -168,7 +168,7 @@ final class RgbtScriptsC {
                 on("activate", CARD_ACTIVATION).specialSummons()
                         .condition(ctx -> me(ctx).freeMonsterZone() >= 0)
                         .target(Targeting.exactly(1, Filters.monsterInGraveyard().and(Filters.ownedByYou())
-                                .and((ctx, c) -> morph(c) && ctx.level(c) <= 4 && ctx.canBeSpecialSummoned(c))))
+                                .and((ctx, c) -> morph(c) && ctx.levelAtMost(c, 4) && ctx.canBeSpecialSummoned(c))))
                         .resolve(ctx -> {
                             CardInstance t = ctx.target(0);
                             if (ctx.isStillValidTarget(t) && ctx.specialSummon(t, ctx.controller(), ctx.choosePosition(t)))

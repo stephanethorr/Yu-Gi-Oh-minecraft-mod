@@ -198,7 +198,7 @@ public final class StblScriptsE {
     // ------------------------------------------------------------------ Naturia
 
     private static List<CardInstance> naturiaDeck(EffectContext ctx) {
-        return me(ctx).deck().stream().filter(c -> naturia(c) && c.data.monster().level() <= 4 && ctx.canBeSpecialSummoned(c)).toList();
+        return me(ctx).deck().stream().filter(c -> naturia(c) && c.data.monster().levelAtMost(4) && ctx.canBeSpecialSummoned(c)).toList();
     }
 
     private static List<CardInstance> cherries(EffectContext ctx) {
@@ -364,7 +364,7 @@ public final class StblScriptsE {
     // ------------------------------------------------------------------ Jurrac
 
     private static boolean reviveJurrac(EffectContext ctx, CardInstance c) {
-        return c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller() && jurrac(c) && c.data.monster().level() <= 4
+        return c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller() && jurrac(c) && c.data.monster().levelAtMost(4)
                 && !Filters.hasName(c, "Jurrac Aeolo") && ctx.canBeSpecialSummoned(c);
     }
 

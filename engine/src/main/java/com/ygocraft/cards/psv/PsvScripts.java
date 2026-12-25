@@ -492,7 +492,7 @@ public final class PsvScripts {
                 }
                 for (CardInstance c : excavated) ctx.reveal(c);
                 for (CardInstance c : excavated) {
-                    boolean summon = c.data.isMonster() && c.data.monster().level() <= 4 && !c.data.isExtraDeck()
+                    boolean summon = c.data.isMonster() && c.data.monster().levelAtMost(4) && !c.data.isExtraDeck()
                             && ctx.canBeSpecialSummoned(c, BattlePosition.FACE_DOWN_DEFENSE) && ctx.state().player(p).freeMonsterZone() >= 0;
                     if (!summon || !ctx.specialSummon(c, p, BattlePosition.FACE_DOWN_DEFENSE)) ctx.sendToGraveyard(c);
                 }
@@ -899,7 +899,7 @@ public final class PsvScripts {
     }
 
     private static List<CardInstance> dismissed(EffectContext ctx) {
-        return ctx.state().monstersOnField().stream().filter(m -> m.isFaceUp() && m.data.monster().hasLevel() && ctx.level(m) <= 3
+        return ctx.state().monstersOnField().stream().filter(m -> m.isFaceUp() && m.data.monster().hasLevel() && ctx.levelAtMost(m, 3)
                 && ctx.normalOrFlipSummonedThisTurn(m)).toList();
     }
 

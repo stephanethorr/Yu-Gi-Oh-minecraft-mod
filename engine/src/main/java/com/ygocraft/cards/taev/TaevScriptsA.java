@@ -79,7 +79,7 @@ final class TaevScriptsA {
         // Shadow Delver : un TÉNÈBRES de Niveau 4 ou moins attaque directement ce tour.
         add(r, 57827484L, ignition("delver")
                 .target(Targeting.exactly(1, Filters.faceUpMonster().and(Filters.controlledByYou()).and(Filters.attribute(Attribute.DARK))
-                        .and((ctx, c) -> ctx.level(c) <= 4)))
+                        .and((ctx, c) -> ctx.levelAtMost(c, 4))))
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);
                     int life = t.incarnation();

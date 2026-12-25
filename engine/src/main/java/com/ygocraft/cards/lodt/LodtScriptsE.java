@@ -182,7 +182,7 @@ final class LodtScriptsE {
                 .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.returnToHand(ctx.target(0)); }).build()));
         // The Lady in Wight : les Zombies Niveau 3 ou moins (autres) sont indestructibles au combat et insensibles aux M/P.
         CardFilter wights = (ctx, c) -> c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp() && !c.data.name().equals("The Lady in Wight")
-                && c.data.isMonster() && c.data.monster().level() <= 3 && c.data.monster().race() == MonsterRace.ZOMBIE;
+                && c.data.isMonster() && c.data.monster().levelAtMost(3) && c.data.monster().race() == MonsterRace.ZOMBIE;
         add(r, SimpleScript.of(40991587L, rule("battle", RestrictionKind.CANNOT_BE_DESTROYED_BY_BATTLE, wights),
                 rule("spells", RestrictionKind.UNAFFECTED_BY_SPELLS, wights), rule("traps", RestrictionKind.UNAFFECTED_BY_TRAPS_AURA, wights)));
         // Simorgh, Bird of Ancestry : les VENT à 1 Sacrifice de moins ; par Sacrifices VENT seuls, renvoie 2 cartes adverses.
@@ -211,7 +211,7 @@ final class LodtScriptsE {
         // Magical Exemplar : 2 Compteurs par Magie résolue ; retirez-en N : Invoque un Magicien de Niveau N.
         CardFilter caster = (ctx, c) -> (c.zone() == ZoneType.HAND || c.zone() == ZoneType.GRAVEYARD) && c.owner == ctx.controller()
                 && c.data.isMonster() && c.data.monster().race() == MonsterRace.SPELLCASTER && ctx.level(c) > 0
-                && ctx.level(c) <= ctx.cardCounter(ctx.source(), com.ygocraft.cards.mfc.MfcScripts.SPELL_COUNTER) && ctx.canBeSpecialSummoned(c);
+                && ctx.levelAtMost(c, ctx.cardCounter(ctx.source(), com.ygocraft.cards.mfc.MfcScripts.SPELL_COUNTER)) && ctx.canBeSpecialSummoned(c);
         add(r, SimpleScript.of(6061630L, EffectDefinition.builder("charge", CONTINUOUS).onEvent((ctx, e) -> {
                     if (e instanceof DuelEvent.ChainLinkAdded a && ctx.isSpellCardActivation(a))
                         ctx.setCardCounter(ctx.source(), SPELL_PENDING, ctx.cardCounter(ctx.source(), SPELL_PENDING) | 1 << a.number());
@@ -361,7 +361,7 @@ final class LodtScriptsE {
         // Wetlands : Aqua / EAU / Niveau 2 ou moins : +1200 ATK.
         add(r, SimpleScript.of(2084239L, act().build(), EffectDefinition.builder("boost", CONTINUOUS).aura(new StatAura(
                 (ctx, c) -> c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp() && ctx.race(c) == MonsterRace.AQUA
-                        && ctx.hasAttribute(c, Attribute.WATER) && ctx.level(c) <= 2, 1200, 0)).build()));
+                        && ctx.hasAttribute(c, Attribute.WATER) && ctx.levelAtMost(c, 2), 1200, 0)).build()));
         // Union Attack : 1 monstre gagne l'ATK des autres en Attaque pour cette Battle Phase, sans dommages ; les autres n'attaquent pas.
         add(r, SimpleScript.of(60399954L, act()
                 .condition(ctx -> ctx.state().turnPlayer() == ctx.controller() && me(ctx).monsters().size() >= 1)

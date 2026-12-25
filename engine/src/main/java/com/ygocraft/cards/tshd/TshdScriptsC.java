@@ -34,7 +34,7 @@ final class TshdScriptsC {
     }
 
     private static CardFilter lowRace(MonsterRace race) {
-        return (ctx, c) -> c.data.isMonster() && ctx.race(c) == race && c.data.monster().hasLevel() && c.data.monster().level() <= 3;
+        return (ctx, c) -> c.data.isMonster() && ctx.race(c) == race && c.data.monster().hasLevel() && c.data.monster().levelAtMost(3);
     }
 
     static void register(CardScriptRegistry r) {

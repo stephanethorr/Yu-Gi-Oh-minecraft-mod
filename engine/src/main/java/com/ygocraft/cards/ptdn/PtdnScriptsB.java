@@ -326,7 +326,7 @@ final class PtdnScriptsB {
                 EffectDefinition.builder("gate", IGNITION).oncePerTurn().inflictsDamage((ctx, p) -> p == ctx.opponent())
                         .condition(ctx -> up(ctx.source()) && ctx.source().position() == BattlePosition.FACE_UP_ATTACK)
                         .cost(Cost.choose("ygocraft.select.tribute", ctx -> me(ctx).monsters().stream()
-                                .filter(c -> ctx.canBeTributed(c) && ctx.level(c) <= 5).toList(), 1, (ctx, chosen) -> {
+                                .filter(c -> ctx.canBeTributed(c) && ctx.levelAtMost(c, 5)).toList(), 1, (ctx, chosen) -> {
                                     ctx.setCostValue(Math.max(0, ctx.originalAtk(chosen.getFirst())));
                                     chosen.forEach(ctx::tribute);
                                 }))
@@ -411,7 +411,7 @@ final class PtdnScriptsB {
     private static EffectDefinition onlyProperly() { return PtdnScriptsA.onlyProperly(); }
 
     private static List<CardInstance> school(EffectContext ctx) {
-        return deck(ctx, c -> fish(ctx, c) && c.data.monster().level() <= 4 && ctx.canBeSpecialSummoned(c));
+        return deck(ctx, c -> fish(ctx, c) && c.data.monster().levelAtMost(4) && ctx.canBeSpecialSummoned(c));
     }
 
     private static List<CardInstance> plants(EffectContext ctx) {
@@ -419,7 +419,7 @@ final class PtdnScriptsB {
     }
 
     private static List<CardInstance> warriors(EffectContext ctx) {
-        return deck(ctx, c -> race(ctx, c, MonsterRace.WARRIOR) && c.data.monster().level() <= 4 && !Filters.hasName(c, "Field-Commander Rahz"));
+        return deck(ctx, c -> race(ctx, c, MonsterRace.WARRIOR) && c.data.monster().levelAtMost(4) && !Filters.hasName(c, "Field-Commander Rahz"));
     }
 
     private static List<CardInstance> tagTargets(EffectContext ctx) {

@@ -83,7 +83,7 @@ final class AbpfScriptsC {
                 }));
 
         // XX-Saber Emmersblade
-        CardFilter low = (ctx, c) -> saber(c) && c.data.monster().level() <= 4;
+        CardFilter low = (ctx, c) -> saber(c) && c.data.monster().levelAtMost(4);
         add(r, 42737833L, destroyedByBattle("recruit").optional().canMissTiming().specialSummons()
                 .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && canSummonFromDeck(ctx, low))
                 .resolve(ctx -> summonFromDeck(ctx, low)));

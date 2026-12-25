@@ -218,7 +218,7 @@ final class AnprScriptsB {
 
     private static List<CardInstance> boulderTargets(EffectContext ctx) {
         return me(ctx).deck().stream().filter(c -> Filters.hasName(c, CORE)
-                || c.data.isMonster() && koaki(c) && ctx.level(c) <= 4).toList();
+                || c.data.isMonster() && koaki(c) && ctx.levelAtMost(c, 4)).toList();
     }
 
     private static CardInstance drawnCore(EffectContext ctx, DuelEvent e) {
@@ -245,7 +245,7 @@ final class AnprScriptsB {
     private static CardInstance linked(EffectContext ctx, int counter) { return counter > 0 ? ctx.state().card(counter - 1) : null; }
 
     private static List<CardInstance> lowMonsters(EffectContext ctx) {
-        return me(ctx).deck().stream().filter(c -> c.data.isMonster() && c.data.monster().hasLevel() && ctx.level(c) <= 3).toList();
+        return me(ctx).deck().stream().filter(c -> c.data.isMonster() && c.data.monster().hasLevel() && ctx.levelAtMost(c, 3)).toList();
     }
 
     /** « Exactly 1 Synchro Monster is Special Summoned to your opponent's side of the field », sinon null. */

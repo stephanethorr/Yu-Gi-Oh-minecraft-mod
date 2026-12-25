@@ -68,13 +68,13 @@ final class AbpfScriptsG {
 
     private static List<CardInstance> dragons(EffectContext ctx, int max) {
         if (me(ctx).freeMonsterZone() < 0) return List.of();
-        return me(ctx).deck().stream().filter(c -> race(ctx, c, MonsterRace.DRAGON) && c.data.monster().level() <= max
+        return me(ctx).deck().stream().filter(c -> race(ctx, c, MonsterRace.DRAGON) && c.data.monster().levelAtMost(max)
                 && ctx.canBeSpecialSummoned(c)).toList();
     }
 
     private static List<CardInstance> beasts(EffectContext ctx) {
         if (me(ctx).freeMonsterZone() < 0) return List.of();
-        return me(ctx).deck().stream().filter(c -> race(ctx, c, MonsterRace.BEAST) && c.data.monster().level() <= 3
+        return me(ctx).deck().stream().filter(c -> race(ctx, c, MonsterRace.BEAST) && c.data.monster().levelAtMost(3)
                 && ctx.canBeSpecialSummoned(c, BattlePosition.FACE_DOWN_DEFENSE)).toList();
     }
 
@@ -199,7 +199,7 @@ final class AbpfScriptsG {
     }
 
     private static List<CardInstance> templeTargets(EffectContext ctx) {
-        return me(ctx).monsters().stream().filter(c -> c.isFaceUp() && ctx.level(c) >= 1 && ctx.level(c) <= 4
+        return me(ctx).monsters().stream().filter(c -> c.isFaceUp() && ctx.level(c) >= 1 && ctx.levelAtMost(c, 4)
                 && race(ctx, c, MonsterRace.FISH, MonsterRace.SEA_SERPENT, MonsterRace.AQUA)).toList();
     }
 

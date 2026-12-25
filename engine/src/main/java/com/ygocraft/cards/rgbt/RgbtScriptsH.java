@@ -221,7 +221,7 @@ final class RgbtScriptsH {
                 .condition(ctx -> me(ctx).monsters().stream().anyMatch(m -> m.isFaceUp() && ctx.level(m) >= 7))
                 .resolve(ctx -> {
                     ctx.destroyAll(ctx.state().player(ctx.opponent()).monsters().stream()
-                            .filter(m -> m.isFaceUp() && ctx.level(m) >= 1 && ctx.level(m) <= 5).toList());
+                            .filter(m -> m.isFaceUp() && ctx.level(m) >= 1 && ctx.levelAtMost(m, 5)).toList());
                     int me = ctx.controller();
                     ctx.restrictThisTurn(RestrictionKind.CANNOT_ATTACK, (c2, c) -> c.controller() == me);
                 }).threatensMonsters(MonsterThreat.ANY_MONSTER).build()));
@@ -398,7 +398,7 @@ final class RgbtScriptsH {
         if (a == null || t == null) return null;
         CardInstance mine = a.controller() == ctx.controller() ? a : t, foe = mine == a ? t : a;
         return mine.controller() == ctx.controller() && foe.controller() != ctx.controller() && mine.isFaceUp() && foe.isFaceUp()
-                && mine.isNormalMonster() && ctx.level(mine) <= 3 ? foe : null;
+                && mine.isNormalMonster() && ctx.levelAtMost(mine, 3) ? foe : null;
     }
 
     private static List<String> ratAmounts(EffectContext ctx) {
@@ -411,7 +411,7 @@ final class RgbtScriptsH {
 
     private static List<CardInstance> lowInGrave(EffectContext ctx, int owner, int summoner) {
         return ctx.state().player(owner).graveyard().stream().filter(c -> c.data.isMonster() && c.data.monster().hasLevel()
-                && c.data.monster().level() <= 4 && ctx.canBeSpecialSummoned(c)).toList();
+                && c.data.monster().levelAtMost(4) && ctx.canBeSpecialSummoned(c)).toList();
     }
 
     private static List<CardInstance> birds(EffectContext ctx, int level) {

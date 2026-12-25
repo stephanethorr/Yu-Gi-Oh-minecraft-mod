@@ -123,7 +123,7 @@ public final class DcrScriptsH {
                                 int player = ctx.controllerWhenItLeftTheField(dead);
                                 int level = dead.data.monster().level();
                                 List<CardInstance> found = ctx.state().player(player).deck().stream()
-                                        .filter(c -> c.data.isMonster() && Filters.isArchetype(c, "Archfiend") && c.data.monster().level() < level).toList();
+                                        .filter(c -> c.data.isMonster() && Filters.isArchetype(c, "Archfiend") && c.data.monster().levelAtMost(level - 1)).toList();
                                 if (found.isEmpty()) continue;
                                 ctx.select(player, "ygocraft.select.search_deck", found, 0, 1).forEach(ctx::returnToHand);
                                 ctx.shuffleDeck(player);

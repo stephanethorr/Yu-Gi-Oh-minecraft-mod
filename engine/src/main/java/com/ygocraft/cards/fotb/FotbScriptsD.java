@@ -54,7 +54,7 @@ final class FotbScriptsD {
 
     private static List<CardInstance> handLow(EffectContext ctx, int player) {
         return ctx.state().player(player).hand().stream()
-                .filter(c -> c.data.isMonster() && c.data.monster().level() <= 4 && ctx.canBeSpecialSummoned(c)).toList();
+                .filter(c -> c.data.isMonster() && c.data.monster().levelAtMost(4) && ctx.canBeSpecialSummoned(c)).toList();
     }
 
     private static List<CardInstance> backUp(EffectContext ctx) {

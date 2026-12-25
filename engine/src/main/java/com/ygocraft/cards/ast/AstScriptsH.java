@@ -51,7 +51,7 @@ public final class AstScriptsH {
                 .resolve(ctx -> {
                     List<List<CardInstance>> picks = new java.util.ArrayList<>();
                     for (int p = 0; p < 2; p++) {                // chaque joueur choisit dans son propre Deck (questions avant toute modification)
-                        List<CardInstance> pool = ctx.state().player(p).deck().stream().filter(c -> c.isNormalMonster() && c.data.monster().level() <= 3).toList();
+                        List<CardInstance> pool = ctx.state().player(p).deck().stream().filter(c -> c.isNormalMonster() && c.data.monster().levelAtMost(3)).toList();
                         picks.add(pool.isEmpty() ? List.of() : ctx.select(p, "ygocraft.select.add_to_hand", pool, 1, 1));
                     }
                     picks.forEach(l -> l.forEach(ctx::returnToHand));
@@ -116,6 +116,6 @@ public final class AstScriptsH {
 
     private static List<CardInstance> calls(EffectContext ctx) {
         return ctx.state().player(ctx.controller()).graveyard().stream()
-                .filter(c -> c.isNormalMonster() && c.data.monster().level() <= 3 && ctx.canBeSpecialSummoned(c)).toList();
+                .filter(c -> c.isNormalMonster() && c.data.monster().levelAtMost(3) && ctx.canBeSpecialSummoned(c)).toList();
     }
 }

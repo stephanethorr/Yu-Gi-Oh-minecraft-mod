@@ -61,7 +61,7 @@ final class SpecialScripts10E {
                 EffectDefinition.builder("gaze", IGNITION).oncePerTurn()
                         .condition(ctx -> ctx.source().zone() == ZoneType.MONSTER_ZONE && ctx.source().isFaceUp())
                         .cost(Cost.choose("ygocraft.select.banish_graveyard",
-                                ctx -> ctx.banishableGraveyardMonsters((x, c) -> x.isEffectMonster(c) && x.level(c) <= 6
+                                ctx -> ctx.banishableGraveyardMonsters((x, c) -> x.isEffectMonster(c) && x.levelAtMost(c, 6)
                                         && x.hasAttribute(c, Attribute.DARK)), 1, (ctx, l) -> {
                                     ctx.setCostValue(l.getFirst().uid);
                                     ctx.banish(l.getFirst());

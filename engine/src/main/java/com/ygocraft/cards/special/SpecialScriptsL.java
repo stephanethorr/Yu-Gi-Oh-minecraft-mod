@@ -44,14 +44,14 @@ final class SpecialScriptsL {
                 EffectDefinition.builder("genesis", IGNITION).oncePerTurn().specialSummons()
                         .condition(ctx -> me(ctx).freeMonsterZone() >= 0)
                         .cost(EffectParts.Cost.choose("ygocraft.select.discard_cost", ctx -> me(ctx).hand().stream()
-                                .filter(h -> zombie(ctx, h) && me(ctx).graveyard().stream().anyMatch(g -> raisable(ctx, g) && ctx.level(g) < ctx.level(h))).toList(), 1,
+                                .filter(h -> zombie(ctx, h) && me(ctx).graveyard().stream().anyMatch(g -> raisable(ctx, g) && ctx.levelAtMost(g, ctx.level(h) - 1))).toList(), 1,
                                 (ctx, chosen) -> {
                                     ctx.setCardCounter(ctx.source(), "level", ctx.level(chosen.getFirst()));
                                     ctx.setCardCounter(ctx.source(), "turn", ctx.state().turnNumber());
                                     ctx.discard(chosen.getFirst());
                                 }))
                         .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller() && raisable(ctx, c)
-                                && (ctx.cardCounter(ctx.source(), "turn") != ctx.state().turnNumber() || ctx.level(c) < ctx.cardCounter(ctx.source(), "level"))).chosenAfterCost())
+                                && (ctx.cardCounter(ctx.source(), "turn") != ctx.state().turnNumber() || ctx.levelAtMost(c, ctx.cardCounter(ctx.source(), "level") - 1))).chosenAfterCost())
                         .resolve(ctx -> {
                             if (ctx.targets().isEmpty() || !ctx.isStillValidTarget(ctx.target(0))) return;
                             ctx.specialSummon(ctx.target(0), ctx.controller(), ctx.choosePosition(ctx.target(0)));

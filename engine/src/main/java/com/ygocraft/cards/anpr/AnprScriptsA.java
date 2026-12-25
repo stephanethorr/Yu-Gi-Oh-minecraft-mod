@@ -194,7 +194,7 @@ final class AnprScriptsA {
         // destroyed by battle or by card effects.
         add(r, 7935043L, on("activate", EffectType.CARD_ACTIVATION).resolve(ctx -> {
             CardFilter small = (c2, c) -> c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp() && c.controller() == c2.controller()
-                    && c2.hasAttribute(c, Attribute.WATER) && c2.level(c) <= 3;
+                    && c2.hasAttribute(c, Attribute.WATER) && c2.levelAtMost(c, 3);
             ctx.restrictThisTurn(RestrictionKind.CANNOT_BE_DESTROYED_BY_BATTLE, small);
             ctx.restrictThisTurn(RestrictionKind.CANNOT_BE_DESTROYED_BY_EFFECT, small);
         }));

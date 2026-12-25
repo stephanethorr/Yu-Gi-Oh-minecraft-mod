@@ -233,6 +233,7 @@ public final class DuelState {
         detach(c);
         players[newController].monsterZones[seq] = c;
         c.place(ZoneType.MONSTER_ZONE, newController, seq);
+        followHolder(c);
         return true;
     }
 
@@ -243,6 +244,13 @@ public final class DuelState {
         players[cb].monsterZones[sb] = a;
         a.place(ZoneType.MONSTER_ZONE, cb, sb);
         b.place(ZoneType.MONSTER_ZONE, ca, sa);
+        followHolder(a);
+        followHolder(b);
+    }
+
+    /** Les Matériels Xyz suivent leur monstre quand il change de contrôle. */
+    private static void followHolder(CardInstance holder) {
+        for (CardInstance u : holder.overlay) u.place(ZoneType.OVERLAY, holder.controller(), holder.uid);
     }
 
     private void detach(CardInstance c) {

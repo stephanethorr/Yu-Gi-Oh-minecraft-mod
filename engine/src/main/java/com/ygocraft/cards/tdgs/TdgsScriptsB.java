@@ -122,7 +122,7 @@ final class TdgsScriptsB {
                 on("revive", TRIGGER).optional().specialSummons()
                         .when((ctx, e) -> usedForSynchro(ctx, e) != null)
                         .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller() && c != ctx.source()
-                                && c.data.isMonster() && ctx.race(c) == MonsterRace.ZOMBIE && c.data.monster().level() <= 4 && ctx.canBeSpecialSummoned(c)))
+                                && c.data.isMonster() && ctx.race(c) == MonsterRace.ZOMBIE && c.data.monster().levelAtMost(4) && ctx.canBeSpecialSummoned(c)))
                         .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.specialSummon(ctx.target(0), ctx.controller(), ctx.choosePosition(ctx.target(0))); }));
 
         // Dark Hunter — ATK selon les monstres TÉNÈBRES du Cimetière ; 5 ou plus : détruit les monstres face verso adverses.

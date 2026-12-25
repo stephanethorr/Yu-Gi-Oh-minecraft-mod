@@ -130,7 +130,7 @@ final class TshdScriptsF {
     }
 
     private static List<CardInstance> revivable(EffectContext ctx) {
-        return ctx.state().player(ctx.controller()).graveyard().stream().filter(c -> c.data.isMonster() && ctx.level(c) <= 4
+        return ctx.state().player(ctx.controller()).graveyard().stream().filter(c -> c.data.isMonster() && ctx.levelAtMost(c, 4)
                 && ctx.race(c) == MonsterRace.MACHINE && ctx.hasAttribute(c, Attribute.LIGHT) && ctx.canBeSpecialSummoned(c)).toList();
     }
 }

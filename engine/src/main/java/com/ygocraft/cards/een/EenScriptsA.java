@@ -98,7 +98,7 @@ final class EenScriptsA {
     /** Monstre face recto de Niveau 3 ou moins attaqué par cette carte (Nanobreaker), sinon null. */
     private static CardInstance weakTarget(EffectContext ctx) {
         CardInstance t = ctx.attackTarget();
-        return ctx.attacker() == ctx.source() && t != null && faceUp(t) && ctx.level(t) >= 1 && ctx.level(t) <= 3 ? t : null;
+        return ctx.attacker() == ctx.source() && t != null && faceUp(t) && ctx.level(t) >= 1 && ctx.levelAtMost(t, 3) ? t : null;
     }
 
     static void register(CardScriptRegistry r) {
@@ -163,7 +163,7 @@ final class EenScriptsA {
         add(r, SimpleScript.of(5498296L, EffectDefinition.builder("scout", EffectType.TRIGGER)
                 .when(EenScriptsA::destroyedByBattleToGraveyard)
                 .resolve(ctx -> {
-                    List<CardInstance> found = me(ctx).deck().stream().filter(c -> c.data.isMonster() && ctx.level(c) <= 4
+                    List<CardInstance> found = me(ctx).deck().stream().filter(c -> c.data.isMonster() && ctx.levelAtMost(c, 4)
                             && Filters.isArchetype(c, "Dark World")).toList();
                     if (found.isEmpty()) return;
                     ctx.returnToHand(ctx.select("ygocraft.select.search_deck", found, 1, 1).getFirst());
@@ -239,7 +239,7 @@ final class EenScriptsA {
         // Level Limit - Area A — Change all face-up Level 3 or lower monsters to Attack Position. (Continu : ils y restent.)
         add(r, new SimpleScript(54976796L, List.of(EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
                 EffectDefinition.builder("area_a", EffectType.CONTINUOUS).restriction(RestrictionKind.FORCED_ATTACK,
-                        (ctx, c) -> faceUp(c) && ctx.level(c) >= 1 && ctx.level(c) <= 3).build())));
+                        (ctx, c) -> faceUp(c) && ctx.level(c) >= 1 && ctx.levelAtMost(c, 3)).build())));
 
         // Feather Wind — When a Spell/Trap Card is activated while you control a face-up "Elemental HERO Avian": Negate the
         // activation and destroy it.
@@ -273,7 +273,7 @@ final class EenScriptsA {
         add(r, SimpleScript.of(55008284L, EffectDefinition.builder("activate", CARD_ACTIVATION).specialSummons()
                 .condition(EenScriptsA::hasZone)
                 .target(Targeting.exactly(1, (ctx, c) -> faceUp(c) && c.controller() == ctx.controller() && c.isNormalMonster()
-                        && ctx.level(c) <= 2 && !namesakesInDeck(ctx, c).isEmpty()))
+                        && ctx.levelAtMost(c, 2) && !namesakesInDeck(ctx, c).isEmpty()))
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);
                     if (!ctx.isStillValidTarget(t) || !t.isFaceUp()) return;

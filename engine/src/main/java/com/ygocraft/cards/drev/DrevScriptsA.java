@@ -79,7 +79,7 @@ final class DrevScriptsA {
 
     private static List<CardInstance> deckNaturias(EffectContext ctx, int maxLevel) {
         return ctx.state().player(ctx.controller()).deck().stream()
-                .filter(c -> naturia(c) && ctx.level(c) <= maxLevel && ctx.canBeSpecialSummoned(c)).toList();
+                .filter(c -> naturia(c) && ctx.levelAtMost(c, maxLevel) && ctx.canBeSpecialSummoned(c)).toList();
     }
 
     private static void summonFromDeck(EffectContext ctx, int maxLevel, boolean attackOnly) {
@@ -413,7 +413,7 @@ final class DrevScriptsA {
     }
 
     private static List<CardInstance> forestPool(EffectContext ctx) {
-        return ctx.state().player(ctx.controller()).deck().stream().filter(c -> naturia(c) && ctx.level(c) <= 3).toList();
+        return ctx.state().player(ctx.controller()).deck().stream().filter(c -> naturia(c) && ctx.levelAtMost(c, 3)).toList();
     }
 
     /** « If you negate the activation of a card your opponent controls » : l'annuleur est le maillon qui finit juste après. */

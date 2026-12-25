@@ -300,7 +300,7 @@ final class PtdnScriptsA {
                 EffectDefinition.builder("queen", TRIGGER).optional()
                         .when((ctx, e) -> standbyOf(ctx, e, ctx.controller()) && ctx.source().zone() == ZoneType.GRAVEYARD)
                         .condition(ctx -> pandemonium(ctx))
-                        .target(Targeting.exactly(1, (ctx, c) -> Filters.faceUpMonster().test(ctx, c) && race(ctx, c, MonsterRace.FIEND) && ctx.level(c) <= 4))
+                        .target(Targeting.exactly(1, (ctx, c) -> Filters.faceUpMonster().test(ctx, c) && race(ctx, c, MonsterRace.FIEND) && ctx.levelAtMost(c, 4)))
                         .resolve(ctx -> {
                             if (ctx.source().zone() == ZoneType.GRAVEYARD && pandemonium(ctx) && ctx.isStillValidTarget(ctx.target(0)))
                                 ctx.modifyStatsUntil(ctx.target(0), 1000, 0, EffectContext.Until.END_OF_TURN);

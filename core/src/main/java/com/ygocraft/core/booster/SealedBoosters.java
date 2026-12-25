@@ -379,7 +379,8 @@ public final class SealedBoosters {
             new Bundled("ygocraft:dt05_classic", "Duel Terminal 5a"),
             new Bundled("ygocraft:sdls_special", "Lost Sanctuary Structure Deck"),
             new Bundled("ygocraft:gld4_special", "Gold Series 4: Pyramids Edition"),
-            new Bundled("ygocraft:yf01_special", "Yu-Gi-Oh! 5D's Volume 1 promotional card"));
+            new Bundled("ygocraft:yf01_special", "Yu-Gi-Oh! 5D's Volume 1 promotional card"),
+            new Bundled("ygocraft:ys11_special", "Starter Deck: Dawn of the Xyz"));
 
     /** Boosters qui peuvent sortir d'un coffre : non désactivés et avec au moins une carte débloquée, triés par id. */
     public static List<BoosterDefinition> available(Collection<BoosterDefinition> boosters, BoosterOpener opener, Set<String> disabled) {

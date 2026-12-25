@@ -402,7 +402,7 @@ final class GlasScriptsD {
         List<CardInstance> from = new ArrayList<>(me(ctx).hand());
         from.addAll(me(ctx).graveyard());
         from.addAll(foe(ctx).graveyard());
-        return me(ctx).freeMonsterZone() < 0 ? List.of() : summonable(ctx, from, c -> cloudian(c) && c.data.monster().level() <= 4);
+        return me(ctx).freeMonsterZone() < 0 ? List.of() : summonable(ctx, from, c -> cloudian(c) && c.data.monster().levelAtMost(4));
     }
 
     private static boolean bambooArmed(EffectContext ctx, CardInstance m) {

@@ -161,6 +161,7 @@ Lis `CLAUDE.md` en entier (court).
 - Lenteur d'un test : `java -XX:StartFlightRecording=filename=f.jfr,settings=profile …` puis `jfr print --events jdk.ExecutionSample f.jfr` ; la CI affiche `LENT <s> <classe>` au-delà de 60 s.
 - Travail à plusieurs : un bug ancien trouvé par le fuzz est corrigé par PLUSIEURS agents à la fois (Lifeforce Harmonizer, 5 fois) : après `keep-both.py`, chercher les lignes doublées. Faire `git fetch` des branches juste avant de fusionner (une branche poussée après le fetch manque sans erreur).
 - Audit des textes : une aide `static` écrite sur UNE ligne fait lire à l'audit la méthode suivante ; une aide au nom banal (`monsters`, `named`) peut casser la relecture d'une carte d'une autre extension.
+- Carte Xyz : rien à coder pour l'Invocation (`MaterialRules.xyzLine` lit « N[+] Level L [Attribut|Type] monsters » ; une autre condition = l'étendre là, avec un test). Détacher comme coût = `Cost.detach(n)` (tout Matériel de vos monstres : `ctx.detachMaterial`) ; nombre = `ctx.overlayCount` ; « détachez 1 à la place de la destruction » = `MAY_DETACH_INSTEAD`. Un Xyz n'a pas de Niveau : filtres « Niveau N ou moins » = `levelAtMost(N)` / `ctx.levelAtMost(c, N)`, jamais `level() <= N`. Modèle : `SpecialScriptsYs11`, tests `Ys11Test`.
 
 ## 4. Vérifier avant de pousser
 

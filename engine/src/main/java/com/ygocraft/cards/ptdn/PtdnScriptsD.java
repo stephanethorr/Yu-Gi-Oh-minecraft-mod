@@ -287,7 +287,7 @@ final class PtdnScriptsD {
 
     private static List<CardInstance> tag(EffectContext ctx) {
         return java.util.stream.Stream.of(me(ctx).hand(), me(ctx).deck()).flatMap(List::stream)
-                .filter(c -> gladiator(c) && c.data.monster().level() <= 4 && ctx.canBeSpecialSummoned(c)).toList();
+                .filter(c -> gladiator(c) && c.data.monster().levelAtMost(4) && ctx.canBeSpecialSummoned(c)).toList();
     }
 
     private static boolean myReptile(EffectContext ctx, CardInstance c) {

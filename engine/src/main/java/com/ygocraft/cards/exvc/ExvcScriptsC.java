@@ -81,12 +81,12 @@ final class ExvcScriptsC {
     private static List<CardInstance> dojo(EffectContext ctx, int counters) {
         return deck(ctx, (x, c) -> c.data.isMonster() && !c.isNormalMonster()
                 && (Filters.isArchetype(c, "Six Samurai") || Filters.isArchetype(c, "Shien"))
-                && c.data.monster().level() <= counters && x.canBeSpecialSummoned(c));
+                && c.data.monster().levelAtMost(counters) && x.canBeSpecialSummoned(c));
     }
 
     private static boolean hillenTarget(EffectContext ctx, CardInstance c) {
         return c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller() && c != ctx.source() && blackwing(c)
-                && c.data.monster().level() <= 3 && ctx.canBeSpecialSummoned(c);
+                && c.data.monster().levelAtMost(3) && ctx.canBeSpecialSummoned(c);
     }
 
     private static boolean lostBlackwing(EffectContext ctx, DuelEvent e) {
@@ -237,7 +237,7 @@ final class ExvcScriptsC {
                 }));
 
         // Black Feather Beacon
-        CardFilter small = (ctx, c) -> blackwing(c) && c.data.monster().level() <= 4;
+        CardFilter small = (ctx, c) -> blackwing(c) && c.data.monster().levelAtMost(4);
         add(r, 40279770L, act().specialSummons().allowedInDamageStep()
                 .condition(ctx -> me(ctx).freeMonsterZone() >= 0 && !summonable(ctx, me(ctx).hand(), small).isEmpty()
                         && ctx.recentEvents().stream().anyMatch(e -> e instanceof DuelEvent.EffectDamage d

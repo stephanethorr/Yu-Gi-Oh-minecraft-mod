@@ -65,8 +65,8 @@ public final class SovrScriptsD {
     public static EffectDefinition ladyLevelUp() {
         return on("level_up", TRIGGER)
                 .when((ctx, e) -> phase(ctx, e, Phase.STANDBY) && monsterUp(ctx.source()) && ctx.state().turnPlayer() == ctx.controller())
-                .condition(ctx -> ctx.level(ctx.source()) < 12)
-                .resolve(ctx -> { if (monsterUp(ctx.source()) && ctx.level(ctx.source()) < 12) changeLevel(ctx, ctx.source(), 1); }).build();
+                .condition(ctx -> ctx.levelAtMost(ctx.source(), 11))
+                .resolve(ctx -> { if (monsterUp(ctx.source()) && ctx.levelAtMost(ctx.source(), 11)) changeLevel(ctx, ctx.source(), 1); }).build();
     }
 
     /** Change durablement le Niveau d'un monstre face recto (compteur de Niveau). */

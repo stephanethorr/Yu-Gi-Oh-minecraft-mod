@@ -288,7 +288,7 @@ final class SovrScriptsA {
         // cannot conduct your Battle Phase the turn you activate this effect. During your Main Phase: You can destroy as many cards
         // in the Field Zones as possible (min. 1), and if you do, gain 1000 LP, then you can add 1 Field Spell with a different name
         // than the destroyed card(s), from your Deck to your hand. You can only use each effect once per turn.
-        CardFilter young = (ctx, c) -> c.data.isMonster() && c.data.monster().hasLevel() && c.data.monster().level() <= 4 && ctx.canBeSpecialSummoned(c);
+        CardFilter young = (ctx, c) -> c.data.isMonster() && c.data.monster().hasLevel() && c.data.monster().levelAtMost(4) && ctx.canBeSpecialSummoned(c);
         add(r, 25862681L,
                 on("call", EffectType.IGNITION).hardOncePerTurn().specialSummons()
                         .condition(ctx -> ctx.state().phase() == Phase.MAIN1 && ctx.state().player(ctx.controller()).freeMonsterZone() >= 0

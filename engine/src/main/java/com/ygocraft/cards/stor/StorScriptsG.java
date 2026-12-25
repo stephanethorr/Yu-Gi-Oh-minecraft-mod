@@ -142,9 +142,9 @@ final class StorScriptsG {
                 on("kageki", TRIGGER).optional().canMissTiming().specialSummons()
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid
                                 && (s.type() == SummonType.NORMAL || s.type() == SummonType.TRIBUTE))
-                        .condition(ctx -> room(ctx) && handSix(ctx).stream().anyMatch(c -> ctx.level(c) <= 4))
+                        .condition(ctx -> room(ctx) && handSix(ctx).stream().anyMatch(c -> ctx.levelAtMost(c, 4)))
                         .resolve(ctx -> {
-                            List<CardInstance> list = handSix(ctx).stream().filter(c -> ctx.level(c) <= 4).toList();
+                            List<CardInstance> list = handSix(ctx).stream().filter(c -> ctx.levelAtMost(c, 4)).toList();
                             if (list.isEmpty() || !room(ctx)) return;
                             CardInstance m = ctx.select("ygocraft.select.special_summon_hand", list, 1, 1).getFirst();
                             ctx.specialSummon(m, ctx.controller(), ctx.choosePosition(m));
@@ -325,7 +325,7 @@ final class StorScriptsG {
     }
 
     private static List<CardInstance> smallSix(EffectContext ctx) {
-        return ctx.state().player(ctx.controller()).deck().stream().filter(c -> six(c) && c.data.monster().level() <= 3).toList();
+        return ctx.state().player(ctx.controller()).deck().stream().filter(c -> six(c) && c.data.monster().levelAtMost(3)).toList();
     }
 
     private static boolean threeSix(EffectContext ctx) {
@@ -392,7 +392,7 @@ final class StorScriptsG {
                     int left = t.data.monster().level();
                     while (left > 0) {
                         int need = left;
-                        List<CardInstance> next = pool.stream().filter(c -> ctx.level(c) <= need && reachable(ctx,
+                        List<CardInstance> next = pool.stream().filter(c -> ctx.levelAtMost(c, need) && reachable(ctx,
                                 pool.stream().filter(o -> o != c).toList(), need - ctx.level(c))).toList();
                         if (next.isEmpty()) return;
                         CardInstance pick = ctx.select("ygocraft.select.banish_graveyard", next, 1, 1).getFirst();

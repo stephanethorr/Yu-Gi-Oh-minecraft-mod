@@ -134,7 +134,7 @@ public final class PotdScriptsC {
         // cannot Normal Summon or Set the same turn. (If a monster with an A-Counter battles an "Alien" monster, it loses 300 ATK and DEF
         // for each A-Counter during damage calculation only.)
         add(r, SimpleScript.of(25920413L, EffectDefinition.builder("procedure", CONTINUOUS).opponentFieldSpecialSummon((ctx, mats) -> mats.size() == 1
-                        && mats.getFirst().isFaceUp() && mats.getFirst().data.monster().hasLevel() && ctx.level(mats.getFirst()) <= 3).build(),
+                        && mats.getFirst().isFaceUp() && mats.getFirst().data.monster().hasLevel() && ctx.levelAtMost(mats.getFirst(), 3)).build(),
                 rule("lock", RestrictionKind.NO_NORMAL_SUMMON_THE_TURN_SUMMONED, (ctx, c) -> false),
                 EffectDefinition.builder("skull", CONTINUOUS).onEvent(EventListener.evenIfNegated((ctx, e) -> {
                     if (e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && ctx.summonedByOwnProcedure(ctx.source()))

@@ -203,7 +203,7 @@ final class CrmsScriptsH {
     private static List<CardInstance> blastable(EffectContext ctx) {
         List<CardInstance> out = new ArrayList<>(me(ctx).hand());
         out.addAll(me(ctx).monsters().stream().filter(CardInstance::isFaceUp).toList());
-        out.removeIf(c -> !c.data.isMonster() || ctx.level(c) < 2);
+        out.removeIf(c -> !c.data.isMonster() || ctx.levelAtMost(c, 1));
         return out;
     }
 

@@ -91,7 +91,7 @@ public final class PotdScriptsB {
     private static boolean controlsHero(EffectContext ctx) { return me(ctx).monsters().stream().anyMatch(c -> c.isFaceUp() && hero(c)); }
 
     private static List<CardInstance> smallHeroes(EffectContext ctx) {
-        return summonable(ctx, me(ctx).hand(), c -> hero(c) && ctx.level(c) <= 4);
+        return summonable(ctx, me(ctx).hand(), c -> hero(c) && ctx.levelAtMost(c, 4));
     }
 
     private static List<CardInstance> elementalHeroes(EffectContext ctx) {
@@ -298,7 +298,7 @@ public final class PotdScriptsB {
         // Machine-Type "roid" monster from your hand.
         add(r, SimpleScript.of(50684552L, act().condition(ctx -> false).build(), EffectDefinition.builder("garage", TRIGGER).optional().canMissTiming()
                 .specialSummons().when(PotdScriptsB::destroyedWhileSet)
-                .resolve(ctx -> summonOne(ctx, summonable(ctx, me(ctx).hand(), c -> roid(c) && ctx.race(c) == MonsterRace.MACHINE && ctx.level(c) <= 4)))
+                .resolve(ctx -> summonOne(ctx, summonable(ctx, me(ctx).hand(), c -> roid(c) && ctx.race(c) == MonsterRace.MACHINE && ctx.levelAtMost(c, 4))))
                 .build()));
 
         // Supercharge — When your opponent declares an attack while the only monsters you control are Machine-Type "roid" monster(s):

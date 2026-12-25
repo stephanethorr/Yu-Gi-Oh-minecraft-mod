@@ -51,16 +51,16 @@ final class AbpfScriptsF {
         // Shreddder — 1 Machine de la main au Cimetière : détruit 1 monstre adverse de Niveau inférieur ou égal.
         r.register(SimpleScript.of(3603242L, EffectDefinition.builder("shred", IGNITION).oncePerTurn().threatensMonsters(MonsterThreat.TARGETED_MONSTER)
                 .condition(ctx -> handMachines(ctx).stream().anyMatch(m -> ctx.state().player(ctx.opponent()).monsters().stream()
-                        .anyMatch(t -> t.isFaceUp() && ctx.level(t) >= 1 && ctx.level(t) <= ctx.level(m))))
+                        .anyMatch(t -> t.isFaceUp() && ctx.level(t) >= 1 && ctx.levelAtMost(t, ctx.level(m)))))
                 .cost(Cost.chooseSet("ygocraft.select.send_to_graveyard", AbpfScriptsF::handMachines, 1, ctx -> true,
                         (ctx, chosen) -> ctx.state().player(ctx.opponent()).monsters().stream()
-                                .anyMatch(t -> t.isFaceUp() && ctx.level(t) >= 1 && ctx.level(t) <= ctx.level(chosen.getFirst())),
+                                .anyMatch(t -> t.isFaceUp() && ctx.level(t) >= 1 && ctx.levelAtMost(t, ctx.level(chosen.getFirst()))),
                         (ctx, chosen) -> {
                             ctx.setCostValue(ctx.level(chosen.getFirst()));
                             ctx.sendToGraveyard(chosen.getFirst());
                         }))
                 .target(new Targeting(1, 1, (ctx, c) -> c.zone() == ZoneType.MONSTER_ZONE && c.controller() == ctx.opponent() && c.isFaceUp()
-                        && ctx.level(c) >= 1 && ctx.level(c) <= (ctx.costValue() > 0 ? ctx.costValue() : 99), null, true, null))   // 99 : avant le coût
+                        && ctx.level(c) >= 1 && ctx.levelAtMost(c, (ctx.costValue() > 0 ? ctx.costValue() : 99)), null, true, null))   // 99 : avant le coût
                 .resolve(ctx -> {
                     if (!ctx.targets().isEmpty() && ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0));
                 }).build()));
@@ -135,7 +135,7 @@ final class AbpfScriptsF {
                         .target(Targeting.exactly(1, (ctx, c) -> {
                             CardInstance m = ctx.equippedMonster(ctx.source());
                             return m != null && c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.opponent() && c.data.isMonster()
-                                    && ctx.level(c) >= 1 && ctx.level(c) <= ctx.level(m);
+                                    && ctx.level(c) >= 1 && ctx.levelAtMost(c, ctx.level(m));
                         }))
                         .resolve(ctx -> {
                             CardInstance t = ctx.target(0), m = ctx.equippedMonster(ctx.source());
@@ -160,7 +160,7 @@ final class AbpfScriptsF {
                         }))
                         .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller()
                                 && c.data.isMonster() && ctx.race(c) == MonsterRace.MACHINE && ctx.level(c) >= 1
-                                && ctx.level(c) <= junk(ctx) && ctx.canBeSpecialSummoned(c)))
+                                && ctx.levelAtMost(c, junk(ctx)) && ctx.canBeSpecialSummoned(c)))
                         .resolve(ctx -> {
                             CardInstance t = ctx.target(0);
                             if (ctx.isStillValidTarget(t) && ctx.state().player(ctx.controller()).freeMonsterZone() >= 0)

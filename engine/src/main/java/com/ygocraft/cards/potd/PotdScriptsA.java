@@ -312,20 +312,20 @@ public final class PotdScriptsA {
                         ctx.setCardCounter(ctx.source(), egg, ctx.cardCounter(ctx.source(), egg) + 2);
                 })).build(),
                 EffectDefinition.builder("hatch", IGNITION).specialSummons()
-                        .condition(ctx -> !summonable(ctx, me(ctx).deck(), c -> dinosaur(ctx, c) && ctx.level(c) <= ctx.cardCounter(ctx.source(), egg)).isEmpty())
+                        .condition(ctx -> !summonable(ctx, me(ctx).deck(), c -> dinosaur(ctx, c) && ctx.levelAtMost(c, ctx.cardCounter(ctx.source(), egg))).isEmpty())
                         .cost(Cost.tributing(Cost.of(ctx -> up(ctx.source()), ctx -> {
                             ctx.setCostValue(ctx.cardCounter(ctx.source(), egg));
                             ctx.tribute(ctx.source());
                         })))
                         .resolve(ctx -> {
                             int counters = ctx.costValue();
-                            summonOne(ctx, summonable(ctx, me(ctx).deck(), c -> dinosaur(ctx, c) && ctx.level(c) <= counters));
+                            summonOne(ctx, summonable(ctx, me(ctx).deck(), c -> dinosaur(ctx, c) && ctx.levelAtMost(c, counters)));
                         }).build()));
 
         // Babycerasaurus — If this card is destroyed by a card effect and sent to the Graveyard: Special Summon 1 Level 4 or lower
         // Dinosaur-Type monster from your Deck.
         add(r, SimpleScript.of(36042004L, EffectDefinition.builder("baby", TRIGGER).specialSummons().allowedInDamageStep()
                 .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && !d.byBattle() && d.uid() == ctx.source().uid && ctx.source().zone() == ZoneType.GRAVEYARD)
-                .resolve(ctx -> summonOne(ctx, summonable(ctx, me(ctx).deck(), c -> dinosaur(ctx, c) && ctx.level(c) <= 4))).build()));
+                .resolve(ctx -> summonOne(ctx, summonable(ctx, me(ctx).deck(), c -> dinosaur(ctx, c) && ctx.levelAtMost(c, 4)))).build()));
     }
 }

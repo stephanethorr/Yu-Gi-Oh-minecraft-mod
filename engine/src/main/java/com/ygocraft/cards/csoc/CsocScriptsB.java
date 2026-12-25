@@ -234,7 +234,7 @@ final class CsocScriptsB {
     }
 
     private static List<CardInstance> repairable(EffectContext ctx) {
-        return me(ctx).graveyard().stream().filter(c -> is(c, CHAIN) && c.data.monster().level() <= 4
+        return me(ctx).graveyard().stream().filter(c -> is(c, CHAIN) && c.data.monster().levelAtMost(4)
                 && !Filters.hasName(c, "Iron Chain Repairman") && ctx.canBeSpecialSummoned(c)).toList();
     }
 

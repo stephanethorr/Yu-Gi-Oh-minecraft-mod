@@ -133,7 +133,7 @@ final class ExvcScriptsA {
                 on("howl", TRIGGER).optional().canMissTiming().specialSummons()
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.type().isSpecial() && s.uid() != ctx.source().uid
                                 && ctx.source().zone() == ZoneType.HAND && ctx.state().card(s.uid()) != null
-                                && ctx.state().card(s.uid()).data.monster().hasLevel() && ctx.level(ctx.state().card(s.uid())) <= 4)
+                                && ctx.state().card(s.uid()).data.monster().hasLevel() && ctx.levelAtMost(ctx.state().card(s.uid()), 4))
                         .condition(ctx -> me(ctx).freeMonsterZone() >= 0 && ctx.canBeSpecialSummoned(ctx.source()))
                         .resolve(ctx -> {
                             if (ctx.source().zone() == ZoneType.HAND && ctx.canBeSpecialSummoned(ctx.source()))
@@ -173,7 +173,7 @@ final class ExvcScriptsA {
     }
 
     private static List<CardInstance> smallTuners(EffectContext ctx) {
-        return me(ctx).hand().stream().filter(c -> tg(c) && c.data.monster().has(MonsterAbility.TUNER) && ctx.level(c) <= 3
+        return me(ctx).hand().stream().filter(c -> tg(c) && c.data.monster().has(MonsterAbility.TUNER) && ctx.levelAtMost(c, 3)
                 && ctx.canBeSpecialSummoned(c)).toList();
     }
 

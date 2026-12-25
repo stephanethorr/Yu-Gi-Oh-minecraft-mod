@@ -245,7 +245,7 @@ final class DrevScriptsF {
                         int free = 0;
                         for (int i = 0; i < 5; i++) if (next.state().player(next.controller()).monsterZoneUsable(i)) free++;
                         List<CardInstance> options = next.state().player(next.controller()).graveyard().stream()
-                                .filter(c -> c.data.isMonster() && amazon(c) && next.level(c) <= 4
+                                .filter(c -> c.data.isMonster() && amazon(c) && next.levelAtMost(c, 4)
                                         && next.canBeSpecialSummoned(c, BattlePosition.FACE_UP_DEFENSE)).toList();
                         int max = Math.min(Math.min(gone, free), options.size());
                         if (max == 0) return;
@@ -264,7 +264,7 @@ final class DrevScriptsF {
 
     private static List<CardInstance> villagers(EffectContext ctx, int level) {
         return ctx.state().player(ctx.controller()).deck().stream()
-                .filter(c -> c.data.isMonster() && amazon(c) && ctx.level(c) <= level && ctx.canBeSpecialSummoned(c)).toList();
+                .filter(c -> c.data.isMonster() && amazon(c) && ctx.levelAtMost(c, level) && ctx.canBeSpecialSummoned(c)).toList();
     }
 
     // ---- Électro (Watt) ----
@@ -336,7 +336,7 @@ final class DrevScriptsF {
                             if (!onFieldUp(ctx.source()) || !(e instanceof DuelEvent.Summoned s)
                                     || !(s.type().isSpecial() || s.type() == SummonType.NORMAL || s.type() == SummonType.TRIBUTE)) return false;
                             CardInstance m = ctx.state().card(s.uid());
-                            return up(m) && ctx.level(m) <= 4 && thunder(ctx, m);
+                            return up(m) && ctx.levelAtMost(m, 4) && thunder(ctx, m);
                         })
                         .resolve(ctx -> { if (onFieldUp(ctx.source())) ctx.inflictDamage(ctx.opponent(), 600); }));
     }
@@ -567,6 +567,6 @@ final class DrevScriptsF {
 
     private static List<CardInstance> smallHand(EffectContext ctx) {
         return ctx.state().player(ctx.controller()).hand().stream()
-                .filter(c -> c.data.isMonster() && ctx.level(c) <= 2 && ctx.canBeSpecialSummoned(c)).toList();
+                .filter(c -> c.data.isMonster() && ctx.levelAtMost(c, 2) && ctx.canBeSpecialSummoned(c)).toList();
     }
 }

@@ -40,7 +40,7 @@ final class CrvScriptsB {
         add(r, SimpleScript.of(70156997L, EffectDefinition.builder("activate", CARD_ACTIVATION).specialSummons()
                 .cost(tributeAttribute(Attribute.EARTH, (ctx, m) -> ctx.setCardCounter(m, "kurogane", ctx.source().uid + 1)))
                 .target(Targeting.exactly(1, Filters.cardInGraveyard().and(Filters.ownedByYou()).and((ctx, c) -> c.data.isMonster()
-                        && ctx.hasAttribute(c, Attribute.EARTH) && ctx.level(c) <= 4
+                        && ctx.hasAttribute(c, Attribute.EARTH) && ctx.levelAtMost(c, 4)
                         && ctx.previousCardCounter(c, "kurogane") != ctx.source().uid + 1)).chosenAfterCost())
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);

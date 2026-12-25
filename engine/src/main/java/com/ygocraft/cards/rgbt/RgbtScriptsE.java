@@ -73,7 +73,7 @@ final class RgbtScriptsE {
     }
 
     private static List<CardInstance> divaTargets(EffectContext ctx) {
-        return me(ctx).deck().stream().filter(c -> c.data.isMonster() && ctx.race(c) == MonsterRace.SEA_SERPENT && ctx.level(c) <= 3
+        return me(ctx).deck().stream().filter(c -> c.data.isMonster() && ctx.race(c) == MonsterRace.SEA_SERPENT && ctx.levelAtMost(c, 3)
                 && ctx.canBeSpecialSummoned(c)).toList();
     }
 
@@ -273,7 +273,7 @@ final class RgbtScriptsE {
                 on("capture", IGNITION).oncePerTurn()
                         .condition(ctx -> monsterUp(ctx.source()) && me(ctx).freeSpellTrapZone() >= 0 && !archerBusy(ctx))
                         .target(Targeting.exactly(1, (ctx, c) -> monsterUp(c) && c.controller() == ctx.controller() && c != ctx.source()
-                                && !c.isToken() && ctx.level(c) <= 3))
+                                && !c.isToken() && ctx.levelAtMost(c, 3)))
                         .resolve(ctx -> {
                             CardInstance t = ctx.target(0);
                             if (monsterUp(ctx.source()) && !archerBusy(ctx) && ctx.isStillValidTarget(t) && ctx.equipMonster(t, ctx.source()))

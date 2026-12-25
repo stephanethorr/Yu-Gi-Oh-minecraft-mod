@@ -253,8 +253,8 @@ public final class GlasScriptsB {
         add(r, SimpleScript.of(3030892L, EffectDefinition.builder("monkey", TRIGGER).optional().specialSummons().allowedInDamageStep()   // Test Ape
                 .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.byBattle() && d.uid() == ctx.source().uid
                         && ctx.source().zone() == ZoneType.GRAVEYARD)
-                .condition(ctx -> !summonable(ctx, me(ctx).deck(), c -> gladiatorMonster(c) && c.data.monster().level() <= 4).isEmpty())
-                .resolve(ctx -> summonOne(ctx, summonable(ctx, me(ctx).deck(), c -> gladiatorMonster(c) && c.data.monster().level() <= 4))).build()));
+                .condition(ctx -> !summonable(ctx, me(ctx).deck(), c -> gladiatorMonster(c) && c.data.monster().levelAtMost(4)).isEmpty())
+                .resolve(ctx -> summonOne(ctx, summonable(ctx, me(ctx).deck(), c -> gladiatorMonster(c) && c.data.monster().levelAtMost(4)))).build()));
 
         // ---------------------------------------------------------------- Équipements
         add(r, gladiatorEquip(99013397L, com.ygocraft.cards.mrd.MrdScripts.equipActivation((ctx, c) -> gladiator(c), 0, 0),   // Battle Halberd

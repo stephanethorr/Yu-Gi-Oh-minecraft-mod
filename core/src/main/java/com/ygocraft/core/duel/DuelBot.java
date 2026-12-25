@@ -242,7 +242,7 @@ public final class DuelBot {
 
     /** Invocation Synchro la plus forte, si le Synchro bat chacun de ses matériels (le Débutant aussi). */
     static Optional<Action> synchro(DuelEngine engine, DuelState s, int seat) {
-        return engine.synchroOptions(seat).stream()
+        return java.util.stream.Stream.concat(engine.synchroOptions(seat).stream(), engine.xyzOptions(seat).stream())
                 .filter(o -> o.materialUids().stream().allMatch(u -> engine.effectiveAtk(s.card(u)) <= s.card(o.extraUid()).data.monster().atk()))
                 .max(Comparator.comparingInt(o -> s.card(o.extraUid()).data.monster().atk())).map(o -> (Action) o);
     }

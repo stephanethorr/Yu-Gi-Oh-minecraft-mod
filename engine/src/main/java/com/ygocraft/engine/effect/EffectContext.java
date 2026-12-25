@@ -428,6 +428,8 @@ public interface EffectContext {
 
     /** Détache {@code count} unités de matériel (vers le Cimetière), typiquement comme coût. @return false si impossible. */
     boolean detachMaterials(CardInstance xyz, int count);
+    /** Détache ce Matériel précis (carte en {@code OVERLAY}) : il va au Cimetière de son propriétaire. */
+    void detachMaterial(CardInstance unit);
 
     /**
      * Cette carte reste sur le Terrain après sa résolution (Magie Normale « reste pendant N tours », ex. Swords of
@@ -575,7 +577,9 @@ public interface EffectContext {
 
     enum Until { END_OF_DAMAGE_STEP, END_OF_BATTLE_PHASE, END_OF_TURN, END_OF_NEXT_TURN,
         /** « until the end of the next Damage Step that monster attacks or is attacked » (Gauntlet Warrior) */
-        END_OF_NEXT_BATTLE }
+        END_OF_NEXT_BATTLE,
+        /** « until your next Standby Phase » (Blustering Winds) : la Standby Phase suivante du joueur de l'effet. */
+        NEXT_OWN_STANDBY }
 
     /** Modification d'ATK/DEF annulée automatiquement à l'échéance (si la carte est toujours la même). */
     void modifyStatsUntil(CardInstance c, int atk, int def, Until until);
@@ -855,6 +859,8 @@ public interface EffectContext {
 
     /** Niveau actuel d'un monstre (A Legendary Ocean le réduit en main et sur le Terrain) ; 0 sans Niveau. */
     int level(CardInstance c);
+    /** « Niveau actuel {@code n} ou moins » ; faux pour une carte sans Niveau (Xyz, Lien, Magie/Piège). */
+    default boolean levelAtMost(CardInstance c, int n) { int l = level(c); return l >= 1 && l <= n; }
 
     /** Magic Reflector : la prochaine fois que cette carte devrait être détruite par un effet, un compteur est retiré à la place. */
     void addDestructionShield(CardInstance c);

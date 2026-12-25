@@ -66,7 +66,7 @@ final class AnprScriptsE {
 
     private static void sabers(CardScriptRegistry r) {
         CardFilter lowSaber = (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller() && saber(c)
-                && c.data.monster().level() <= 4 && ctx.canBeSpecialSummoned(c);
+                && c.data.monster().levelAtMost(4) && ctx.canBeSpecialSummoned(c);
 
         // XX-Saber Faultroll
         add(r, 51808422L,

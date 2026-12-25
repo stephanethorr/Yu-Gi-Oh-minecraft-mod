@@ -166,7 +166,7 @@ public final class RgbtScriptsD {
                         .condition(ctx -> monsterUp(ctx.source()) && me(ctx).freeSpellTrapZone() >= 0)
                         .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller()
                                 && c.data.isMonster() && ctx.race(c) == MonsterRace.WARRIOR && c.data.monster().hasLevel()
-                                && c.data.monster().level() <= 3))
+                                && c.data.monster().levelAtMost(3)))
                         .resolve(ctx -> {
                             CardInstance t = ctx.target(0);
                             if (ctx.isStillValidTarget(t) && monsterUp(ctx.source()) && ctx.equipMonster(t, ctx.source()))

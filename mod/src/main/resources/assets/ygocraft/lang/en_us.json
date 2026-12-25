@@ -1544,5 +1544,10 @@
   "ygocraft.select.send_equip": "Cost: choose the Equip Card to send to the Graveyard",
   "ygocraft.ui.action.activate.seal": "Banish cards",
   "ygocraft.ui.action.activate.agent_atk": "+800 ATK",
-  "ygocraft.ui.action.activate.agent_revive": "Summon Fairy"
+  "ygocraft.ui.action.activate.agent_revive": "Summon Fairy",
+  "ygocraft.ui.action.materials": "View materials",
+  "ygocraft.ui.pile.materials": "Xyz Materials (%s)",
+  "ygocraft.ui.marker.materials": "Xyz Materials: %s",
+  "ygocraft.select.detach": "Cost: choose the Material to detach",
+  "ygocraft.ui.action.xyz": "Xyz Summon"
 }

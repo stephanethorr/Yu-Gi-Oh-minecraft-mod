@@ -297,7 +297,7 @@ public final class DrevScriptsE {
         add(r, 82012319L, on("build", IGNITION).oncePerTurn().specialSummons()
                 .condition(ctx -> monsterUp(ctx.source()) && (room(ctx, ctx.controller()) || room(ctx, ctx.opponent())))
                 .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller() && scrap(c)
-                        && c.data.monster().level() <= 4 && ctx.canBeSpecialSummoned(c)))
+                        && c.data.monster().levelAtMost(4) && ctx.canBeSpecialSummoned(c)))
                 .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) summonToEitherSide(ctx, ctx.target(0), List.of()); }));
 
         // Scrap Dragon
