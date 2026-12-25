@@ -1549,5 +1549,9 @@
   "ygocraft.ui.pile.materials": "Matériels Xyz (%s)",
   "ygocraft.ui.marker.materials": "Matériels Xyz : %s",
   "ygocraft.select.detach": "Coût : choisissez le Matériel à détacher",
-  "ygocraft.ui.action.xyz": "Invocation Xyz"
+  "ygocraft.ui.action.xyz": "Invocation Xyz",
+  "ygocraft.ui.action.activate.up": "Niveau +1",
+  "ygocraft.ui.action.activate.down": "Niveau -1",
+  "ygocraft.ui.action.activate.unleash": "Libérer",
+  "ygocraft.select.direct_attacker": "Choisissez le monstre qui peut attaquer directement"
 }

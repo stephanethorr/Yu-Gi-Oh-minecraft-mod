@@ -41,6 +41,9 @@ public final class MaterialRules {
         if (vanillaSynchroPair(fusion))     // Gaia Drake
             return materials.size() == 2 && java.util.stream.IntStream.range(0, 2).anyMatch(i -> named.contains(materials.get(i).id())
                     && vanillaSynchro(materials.get(1 - i)));
+        if (fusion.text().startsWith("Must be Special Summoned with")) return false;        // Masked HERO : jamais par Fusion
+        var trio = NAMED_GROUP.matcher(fusion.text());                        // Vision HERO Trinity : « 3 "HERO" monsters »
+        if (trio.find()) return materials.size() == Integer.parseInt(trio.group(1)) && materials.stream().allMatch(x -> x.name().contains(trio.group(2)));
         String pair = pairOf(fusion);
         if (pair != null) return materials.size() == 2 && materials.stream().allMatch(x -> x.name().contains(pair));
         if (fusion.text().startsWith("1 Gemini Monster + 1 Gemini Monster"))                 // Superalloy Beast Raptinus
@@ -124,6 +127,8 @@ public final class MaterialRules {
     private static final java.util.regex.Pattern TWO_OF = java.util.regex.Pattern.compile("^(?:1 \"([^\"]+)\" monster \\+ 1 \"\\1\" monster|2 \"([^\"]+)\" monsters)");
 
     /** « 1 "Ojama" monster + 1 "Ojama" monster » (Ojama Knight), « 2 "Gladiator Beast" monsters » (Essedarii) : deux monstres de l'archétype, sinon {@code null}. */
+    private static final java.util.regex.Pattern NAMED_GROUP = java.util.regex.Pattern.compile("^([3-9]) \"([^\"]+)\" monsters(?![^\\r\\n]* \\+)");
+
     private static String pairOf(CardData fusion) {
         var m = TWO_OF.matcher(fusion.text());
         return fusion.monster().namedMaterials().isEmpty() && m.find() ? m.group(1) != null ? m.group(1) : m.group(2) : null;
@@ -219,6 +224,8 @@ public final class MaterialRules {
         if (pairOf(fusion) != null || archetypeAndAttribute(fusion) != null || fusion.text().startsWith(DRAGON_SYNCHRO_AND_WARRIOR)
                 || synchroPairRace(fusion) != null || vanillaSynchroPair(fusion)) return 2;
         if (onlyCount(fusion) > 0) return onlyCount(fusion);
+        var trio = NAMED_GROUP.matcher(fusion.text());
+        if (trio.find()) return Integer.parseInt(trio.group(1));
         if (genericPair(fusion)) return 2;
         return fusion.monster().namedMaterials().size() + archetypeCount(fusion) + (genericRace(fusion) != null || LEVELED.matcher(fusion.text()).find() ? 1 : 0);
     }
@@ -231,6 +238,8 @@ public final class MaterialRules {
         if (group.find()) return m.isMonster() && inGroup(group, m);
         if (fusion.text().startsWith(DRAGON_SYNCHRO_AND_WARRIOR)) return m.isMonster() && (dragonSynchro(m) || m.monster().race() == MonsterRace.WARRIOR);
         if (pairOf(fusion) != null) return m.isMonster() && m.name().contains(pairOf(fusion));
+        var trio = NAMED_GROUP.matcher(fusion.text());
+        if (trio.find()) return m.isMonster() && m.name().contains(trio.group(2));
         if (vanillaSynchroPair(fusion)) return fusion.monster().namedMaterials().contains(m.id()) || vanillaSynchro(m);
         var heroA = archetypeAndAttribute(fusion);
         if (heroA != null) return m.isMonster() && (archetypeOf(m, heroA) || attributeOf(m, heroA));
@@ -274,7 +283,7 @@ public final class MaterialRules {
 
     /** Les cartes {@code available} (main + Terrain) suffisent-elles à Invoquer ce monstre Fusion (substituts compris) ? */
     public static boolean fusionPossible(CardData fusion, List<CardData> available) {
-        if (!isFrame(fusion, MonsterFrame.FUSION) || darkOnly(fusion)) return false;
+        if (!isFrame(fusion, MonsterFrame.FUSION) || darkOnly(fusion) || fusion.text().startsWith("Must be Special Summoned with")) return false;
         var group = N_OR_MORE_ARCHETYPE.matcher(fusion.text());
         if (group.find()) return available.stream().filter(c -> fusionMaterial(fusion, c)).count() >= Integer.parseInt(group.group(1));
         if (divine(fusion)) {
@@ -286,6 +295,8 @@ public final class MaterialRules {
             return false;
         }
         if (pairOf(fusion) != null) return available.stream().filter(c -> fusionMaterial(fusion, c)).count() >= 2;
+        var trio = NAMED_GROUP.matcher(fusion.text());
+        if (trio.find()) return available.stream().filter(c -> fusionMaterial(fusion, c)).count() >= Integer.parseInt(trio.group(1));
         if (onlyCount(fusion) > 0) return available.stream().filter(c -> fusionMaterial(fusion, c)).count() >= onlyCount(fusion);
         List<Long> need = new ArrayList<>(fusion.monster().namedMaterials());
         if (genericPair(fusion) || synchroPairRace(fusion) != null) {
