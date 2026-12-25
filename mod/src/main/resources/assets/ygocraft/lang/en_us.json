@@ -1312,5 +1312,9 @@
   "ygocraft.ui.action.activate.grave_guard": "Protect Dragon",
   "ygocraft.ui.action.activate.wind": "Wind: hand",
   "ygocraft.ui.action.activate.water": "Water: S/T",
-  "ygocraft.ui.action.activate.dark": "Dark: destroy"
+  "ygocraft.ui.action.activate.dark": "Dark: destroy",
+  "ygocraft.ui.action.activate.ravine#add": "Add monster",
+  "ygocraft.ui.action.activate.ravine#send": "Send to GY",
+  "ygocraft.select.equip_from_hand": "Choose the monster to equip from your hand",
+  "ygocraft.ui.action.activate.arm": "Equip from hand"
 }

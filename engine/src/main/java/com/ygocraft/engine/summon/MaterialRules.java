@@ -36,6 +36,9 @@ public final class MaterialRules {
             return materials.size() == 2 && java.util.stream.IntStream.range(0, 2).anyMatch(i -> dragonSynchro(materials.get(i))
                     && materials.get(1 - i).monster().race() == MonsterRace.WARRIOR);
         List<Long> named = fusion.monster().namedMaterials();
+        if (vanillaSynchroPair(fusion))     // Gaia Drake
+            return materials.size() == 2 && java.util.stream.IntStream.range(0, 2).anyMatch(i -> named.contains(materials.get(i).id())
+                    && vanillaSynchro(materials.get(1 - i)));
         String pair = pairOf(fusion);
         if (pair != null) return materials.size() == 2 && materials.stream().allMatch(x -> x.name().contains(pair));
         if (fusion.text().startsWith("1 Gemini Monster + 1 Gemini Monster"))                 // Superalloy Beast Raptinus
@@ -211,7 +214,7 @@ public final class MaterialRules {
         if (group.find()) return Integer.parseInt(group.group(1));
         if (divine(fusion)) return 5;
         if (pairOf(fusion) != null || archetypeAndAttribute(fusion) != null || fusion.text().startsWith(DRAGON_SYNCHRO_AND_WARRIOR)
-                || synchroPairRace(fusion) != null) return 2;
+                || synchroPairRace(fusion) != null || vanillaSynchroPair(fusion)) return 2;
         if (onlyCount(fusion) > 0) return onlyCount(fusion);
         if (genericPair(fusion)) return 2;
         return fusion.monster().namedMaterials().size() + archetypeCount(fusion) + (genericRace(fusion) != null || LEVELED.matcher(fusion.text()).find() ? 1 : 0);
@@ -225,6 +228,7 @@ public final class MaterialRules {
         if (group.find()) return m.isMonster() && inGroup(group, m);
         if (fusion.text().startsWith(DRAGON_SYNCHRO_AND_WARRIOR)) return m.isMonster() && (dragonSynchro(m) || m.monster().race() == MonsterRace.WARRIOR);
         if (pairOf(fusion) != null) return m.isMonster() && m.name().contains(pairOf(fusion));
+        if (vanillaSynchroPair(fusion)) return fusion.monster().namedMaterials().contains(m.id()) || vanillaSynchro(m);
         var heroA = archetypeAndAttribute(fusion);
         if (heroA != null) return m.isMonster() && (archetypeOf(m, heroA) || attributeOf(m, heroA));
         if (onlyCount(fusion) > 0) return m.isMonster() && m.monster().race() == onlyRace(fusion);
@@ -274,7 +278,7 @@ public final class MaterialRules {
             List<CardData> pool = available.stream().filter(MaterialRules::divineMaterial).toList();
             return pool.size() >= 5 && divineRoles(pool);
         }
-        if (archetypeAndAttribute(fusion) != null || fusion.text().startsWith(DRAGON_SYNCHRO_AND_WARRIOR)) {
+        if (archetypeAndAttribute(fusion) != null || vanillaSynchroPair(fusion) || fusion.text().startsWith(DRAGON_SYNCHRO_AND_WARRIOR)) {
             for (CardData a : available) for (CardData b : available) if (a != b && fusion(fusion, List.of(a, b))) return true;
             return false;
         }
@@ -325,6 +329,12 @@ public final class MaterialRules {
     private static final java.util.regex.Pattern TWO_TUNERS = java.util.regex.Pattern.compile("^2 Tuners \\+ \"([^\"]+)\"");
     private static final java.util.regex.Pattern SYNCHRO_TUNER = java.util.regex.Pattern.compile("^1 Tuner Synchro Monster \\+ \"([^\"]+)\"");
     private static final String DRAGON_SYNCHRO_AND_WARRIOR = "1 Dragon-Type Synchro Monster + 1 Warrior-Type monster";
+
+    private static final String NAMED_AND_VANILLA_SYNCHRO = "+ 1 non-Effect Synchro Monster";
+
+    private static boolean vanillaSynchroPair(CardData fusion) { return fusion.text().lines().findFirst().orElse("").endsWith(NAMED_AND_VANILLA_SYNCHRO); }
+
+    private static boolean vanillaSynchro(CardData m) { return isFrame(m, MonsterFrame.SYNCHRO) && !m.needsScript(); }
 
     private static boolean dragonSynchro(CardData m) { return isFrame(m, MonsterFrame.SYNCHRO) && m.monster().race() == MonsterRace.DRAGON; }
 

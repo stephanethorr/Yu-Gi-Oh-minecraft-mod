@@ -53,6 +53,7 @@ class CardTextAuditTest {
             Map.entry("62892347:destroy", "Arcana Force LODT : effets de pièce partagés (LodtScriptsA.coinEffects)"),
             Map.entry("62892347:negate", "Arcana Force LODT : effets de pièce partagés (LodtScriptsA.coinEffects)"),
             Map.entry("69831560:destroy", "Arcana Force LODT : effets de pièce partagés (LodtScriptsA.coinEffects)"),
+            Map.entry("89235196:special summon", "procédure « by sending » (alsoSendingProcedure, moteur)"),
             Map.entry("69831560:special summon", "Arcana Force LODT : effets de pièce partagés (LodtScriptsA.coinEffects)"),
             Map.entry("8396952:500", "Arcana Force LODT : effets de pièce partagés (LodtScriptsA.coinEffects)"),
             Map.entry("35781051:special summon", "Arcana Force LODT : effets de pièce partagés (LodtScriptsA.coinEffects)"),

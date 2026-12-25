@@ -480,6 +480,8 @@ public final class EffectParts {
         REVERSE_RECOVERY,
         /** aucun joueur ne peut conduire sa Battle Phase tant que le filtre (évalué avec la carte source) est vrai (D.D. Borderline) */
         NO_BATTLE_PHASE,
+        /** les deux joueurs sautent leur Main Phase 2 (Terminal World) ; filtre non utilisé */
+        NO_MAIN_PHASE_2,
         /** chaque joueur a au plus 5 cartes (monstres + Magies/Pièges) sur le Terrain (Spatial Collapse) */
         MAX_FIVE_CARDS_ON_FIELD,
         /** règle de la carte elle-même : elle ne peut pas être Invoquée Spécialement (monstres Spirit) */

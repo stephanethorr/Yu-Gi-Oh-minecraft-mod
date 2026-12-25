@@ -2046,6 +2046,7 @@ public final class DuelEngine {
         // effet d'une Magie/d'un Piège annulé sur le Terrain (Imperial Order, Jinzo…) : il ne se résout pas
         boolean effectNegated = !fizzled && !cannotBeNegated(src) && (flipEffectsNegated(src) || (!src.data.isMonster() && effectsNegated(src))
                 || skillDrained(src)                                                  // monstre encore face recto sur le Terrain
+                || src.zone() == ZoneType.MONSTER_ZONE && negatedVictims.getOrDefault(src.uid, -1) == src.incarnation()   // negateEffects (Defenders Intersect)
                 || negatedEffectLinks.contains(link.number()));                       // Jar Robber
         // Magie / Piège qui cible une carte protégée (Freed, Frontier Wiseman, Tyrant Dragon) : effet annulé, carte détruite
         if (!fizzled && !effectNegated && !cannotBeNegated(src) && targetsProtectedCard(link)) {
@@ -2911,7 +2912,8 @@ public final class DuelEngine {
         checkStateBased();
         if (forcedBattle && !state.isOver()) {
             setPhase(Phase.BATTLE, BattleStep.END);
-            setPhase(Phase.MAIN2, null);
+            if (ruleActive(EffectParts.RestrictionKind.NO_MAIN_PHASE_2)) endTurn();
+            else setPhase(Phase.MAIN2, null);
         }
         forcedBattle = false;
     }
@@ -4584,7 +4586,8 @@ public final class DuelEngine {
             setPhase(Phase.BATTLE, BattleStep.BATTLE);
             return;
         }
-        setPhase(Phase.MAIN2, null);
+        if (ruleActive(EffectParts.RestrictionKind.NO_MAIN_PHASE_2)) endTurn();   // Terminal World
+        else setPhase(Phase.MAIN2, null);
     }
 
     private int secondBattleTurn = -1, secondBattlePlayer = -1;
@@ -7162,7 +7165,8 @@ public final class DuelEngine {
             pendingAttack = null;
             replayAttacker = -1;
             setPhase(Phase.BATTLE, BattleStep.END);
-            setPhase(Phase.MAIN2, null);
+            if (ruleActive(EffectParts.RestrictionKind.NO_MAIN_PHASE_2)) endPhaseNow = true;
+            else setPhase(Phase.MAIN2, null);
         }
 
         int costValue;
@@ -7684,8 +7688,9 @@ public final class DuelEngine {
         }
 
         @Override public boolean equipMonsterOnSide(CardInstance monster, CardInstance holder, int side) {
-            // depuis le Terrain (Relinquished) ou le Cimetière (Sword Hunter)
-            if ((monster.zone() != ZoneType.MONSTER_ZONE && monster.zone() != ZoneType.GRAVEYARD) || holder.zone() != ZoneType.MONSTER_ZONE) return false;
+            // depuis le Terrain (Relinquished), le Cimetière (Sword Hunter), la main ou le Deck (Dragunity)
+            if ((monster.zone() != ZoneType.MONSTER_ZONE && monster.zone() != ZoneType.GRAVEYARD && monster.zone() != ZoneType.HAND
+                    && monster.zone() != ZoneType.DECK) || holder.zone() != ZoneType.MONSTER_ZONE) return false;
             int zone = state.player(side).freeSpellTrapZone();
             if (zone < 0 || monster.isToken()) return false;
             moveCard(monster, ZoneType.SPELL_TRAP_ZONE, zone, side);

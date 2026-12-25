@@ -1312,5 +1312,9 @@
   "ygocraft.ui.action.activate.grave_guard": "Protéger Dragon",
   "ygocraft.ui.action.activate.wind": "Vent : main",
   "ygocraft.ui.action.activate.water": "Eau : M/P",
-  "ygocraft.ui.action.activate.dark": "Ténèbres"
+  "ygocraft.ui.action.activate.dark": "Ténèbres",
+  "ygocraft.ui.action.activate.ravine#add": "Ajouter monstre",
+  "ygocraft.ui.action.activate.ravine#send": "Envoyer au Cim.",
+  "ygocraft.select.equip_from_hand": "Choisissez le monstre de votre main à équiper",
+  "ygocraft.ui.action.activate.arm": "Équiper (main)"
 }
