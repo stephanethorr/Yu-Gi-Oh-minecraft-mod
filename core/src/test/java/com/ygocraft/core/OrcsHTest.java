@@ -419,4 +419,16 @@ class OrcsHTest {
         d.settle();
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, top));
     }
+
+    @Test
+    void dharcIsChosenFromTheDeckThroughTheCharmersButton() {
+        RealDuel d = turn(3);
+        CardInstance dharc = d.deck("Familiar-Possessed - Dharc", 0), charmer = d.monster("Dharc the Dark Charmer", 0),
+                dark = d.monster("Mad Dog of Darkness", 0);
+        d.ok(0, new Action.ProcedureSummon(Action.ProcedureSummon.FROM_DECK, List.of(), Action.ANY_ZONE));
+        pick(d, dharc);
+        pick(d, charmer, dark);
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, dharc));
+    }
 }

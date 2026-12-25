@@ -212,7 +212,7 @@ public final class ClientCardData {
     public static synchronized boolean charmer(long id) {
         if (raw == null) load();
         JsonObject c = raw.get(id);
-        return c != null && c.getAsJsonObject("name").get("en").getAsString().matches("(Aussa|Eria|Hiita|Wynn) the \\w+ Charmer|Red-Eyes Black Dragon|Zoa");
+        return c != null && c.getAsJsonObject("name").get("en").getAsString().matches("(Aussa|Eria|Hiita|Wynn|Dharc|Lyna) the \\w+ Charmer|Red-Eyes Black Dragon|Zoa");
     }
 
     /** Carte d'origine d'une illustration alternative (la banlist s'écrit sur elle). */
