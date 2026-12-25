@@ -916,6 +916,7 @@ public final class DuelEngine {
             }
         } else {
             List<EffectParts.RestrictionKind> granted = type == SummonType.SYNCHRO ? materialGrants(mats) : List.of();
+            if (type == SummonType.SYNCHRO) noteSynchroAttributes(m, mats);
             for (CardInstance c : mats) moveCard(c, ZoneType.GRAVEYARD, -1);
             if (type == SummonType.SYNCHRO) recordSynchroMaterials(m, mats);
             placeProcedureMonster(m, zone, player, type);
@@ -2032,20 +2033,20 @@ public final class DuelEngine {
         // Magie / Piège qui cible une carte protégée (Freed, Frontier Wiseman, Tyrant Dragon) : effet annulé, carte détruite
         if (!fizzled && !effectNegated && !cannotBeNegated(src) && targetsProtectedCard(link)) {
             effectNegated = true;
-            events.add(new DuelEvent.ActivationNegated(link.number(), src.uid));
+            events.add(new DuelEvent.ActivationNegated(link.number(), src.uid, -1));
             if (src.zone().isOnField()) new Ctx(src, link.controller(), List.of()).destroy(src);
         }
         CardInstance gardna = fizzled || effectNegated || cannotBeNegated(src) ? null : shieldedLinks.get(link.number());
         if (gardna != null) {                                                        // Mid Shield Gardna
             effectNegated = true;
-            events.add(new DuelEvent.ActivationNegated(link.number(), src.uid));
+            events.add(new DuelEvent.ActivationNegated(link.number(), src.uid, -1));
             Ctx g = new Ctx(gardna, gardna.controller(), List.of());
             if (src.zone().isOnField()) g.sendToGraveyard(src);
             g.changePosition(gardna, BattlePosition.FACE_UP_DEFENSE);
         }
         if (!fizzled && !effectNegated && !cannotBeNegated(src) && keptSpellNegated(link)) {   // Silent Swordsman LV3, Rare Metalmorph
             effectNegated = true;
-            events.add(new DuelEvent.ActivationNegated(link.number(), src.uid));
+            events.add(new DuelEvent.ActivationNegated(link.number(), src.uid, -1));
         }
         if (!fizzled && !effectNegated && !cannotBeNegated(src) && monsterEffectTargetsProtected(link)) effectNegated = true;   // Chaos Command Magician
         if (!fizzled && !effectNegated && !cannotBeNegated(src) && src.data.isMonster() && (src.zone() == ZoneType.MONSTER_ZONE || src.zone() == ZoneType.GRAVEYARD)
@@ -2103,7 +2104,7 @@ public final class DuelEngine {
             int die = rctx.rollDieFor(t.controller());
             for (int v : set) {
                 if (v != die) continue;
-                events.add(new DuelEvent.ActivationNegated(link.number(), link.source().uid));
+                events.add(new DuelEvent.ActivationNegated(link.number(), link.source().uid, resolving == null ? -1 : resolving.controller()));
                 if (link.source().zone().isOnField()) new Ctx(t, t.controller(), List.of()).destroy(link.source());
                 return true;
             }
@@ -2434,11 +2435,15 @@ public final class DuelEngine {
             payHandTax(player, m, true);
             int materialLevels = uids.stream().map(state::card).filter(c -> c.data.isMonster() && c.data.monster().hasLevel())
                     .mapToInt(c -> c.data.monster().level()).sum();
+            List<int[]> gone = new ArrayList<>();
             for (int uid : uids) {
                 CardInstance c = state.card(uid);
+                int position = c.position() == null ? 0 : c.position().ordinal();
                 if (hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_DISCARDS)) new Ctx(m, player, List.of()).paying().discard(c);
                 else moveCard(c, proc.sends() ? ZoneType.GRAVEYARD : ZoneType.BANISHED, -1);
+                gone.add(new int[]{uid, c.incarnation(), position});
             }
+            procedureBanished.put(m.uid, gone);   // avant le placement : lu dès l'événement d'Invocation
             placeProcedureMonster(m, state.player(player).freeMonsterZone(), player, SummonType.SPECIAL);
             if (hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_BANISHES_FROM_DECK)) state.shuffleDeck(player, rng);
             if (!proc.sends()) cardCounters.put(m.uid + ":" + BANISHED_KEY, new int[]{m.incarnation(), uids.size()});
@@ -4298,7 +4303,21 @@ public final class DuelEngine {
                 out = com.ygocraft.engine.card.Attribute.values()[stamp[2]];
             }
         }
+        int[] own = attributeChanges.get(c.uid);
+        if (own != null && own[0] == c.incarnation() && own[1] > best && own[3] >= state.turnNumber())
+            out = com.ygocraft.engine.card.Attribute.values()[own[2]];
         return out;
+    }
+
+    private final Map<Integer, int[]> attributeChanges = new HashMap<>(); // uid → {incarnation, ordre, Attribut, dernier tour}
+    private final Map<Integer, Integer> synchroAttributes = new HashMap<>(); // uid du Synchro → Attributs des non-Syntoniseurs (bits)
+    private final Map<Integer, List<int[]>> procedureBanished = new HashMap<>(); // uid → {uid banni, incarnation, position}
+
+    private void noteSynchroAttributes(CardInstance synchro, List<CardInstance> mats) {
+        int mask = 0;
+        for (CardInstance c : mats)
+            if (!c.data.monster().isTuner() && counter(c, EffectContext.TUNER_COUNTER) == 0) mask |= 1 << attributeOf(c).ordinal();
+        synchroAttributes.put(synchro.uid, mask);
     }
 
     private final Map<Integer, int[]> attributeStamps = new HashMap<>(); // uid → {incarnation, ordre, Attribut}
@@ -6165,6 +6184,7 @@ public final class DuelEngine {
             int zone = com.ygocraft.engine.summon.ExtraDeckZones.allowed(state, controller, synchro.data, synchro.isFaceUp(),
                     materials.stream().map(c -> c.uid).collect(java.util.stream.Collectors.toSet())).getFirst();
             List<EffectParts.RestrictionKind> granted = materialGrants(materials);
+            noteSynchroAttributes(synchro, materials);
             materials.forEach(c -> moveCard(c, ZoneType.GRAVEYARD, -1));
             recordSynchroMaterials(synchro, materials);
             placeProcedureMonster(synchro, zone, controller, SummonType.SYNCHRO);
@@ -6276,6 +6296,24 @@ public final class DuelEngine {
                         && hasOwnRule(c, EffectParts.RestrictionKind.ALSO_LIGHT);     // Sphere of Chaos
                 default -> false;
             };
+        }
+
+        @Override public void changeAttribute(CardInstance c, com.ygocraft.engine.card.Attribute a, boolean thisTurnOnly) {
+            attributeChanges.put(c.uid, new int[]{c.incarnation(), ++clock, a.ordinal(), thisTurnOnly ? state.turnNumber() : Integer.MAX_VALUE});
+        }
+
+        @Override public boolean synchroUsedAttribute(CardInstance synchro, com.ygocraft.engine.card.Attribute a) {
+            return Integer.valueOf(synchro.incarnation()).equals(synchroSummoned.get(synchro.uid))
+                    && (synchroAttributes.getOrDefault(synchro.uid, 0) & 1 << a.ordinal()) != 0;
+        }
+
+        @Override public Map<CardInstance, BattlePosition> banishedCardsForSummon(CardInstance c) {
+            Map<CardInstance, BattlePosition> out = new java.util.LinkedHashMap<>();
+            for (int[] b : procedureBanished.getOrDefault(c.uid, List.of())) {
+                CardInstance x = state.card(b[0]);
+                if (x != null && x.zone() == ZoneType.BANISHED && x.incarnation() == b[1]) out.put(x, BattlePosition.values()[b[2]]);
+            }
+            return out;
         }
 
         @Override public void declareAttribute(com.ygocraft.engine.card.Attribute attribute) {
@@ -7165,14 +7203,14 @@ public final class DuelEngine {
         @Override public void negateActivation(ChainLink link) {
             if (link == null || cannotBeNegated(link.source())) return;
             negatedLinks.add(link.number());
-            events.add(new DuelEvent.ActivationNegated(link.number(), link.source().uid));
+            events.add(new DuelEvent.ActivationNegated(link.number(), link.source().uid, resolving == null ? -1 : resolving.controller()));
             if (link.source().zone().isOnField()) destroy(link.source());
         }
 
         @Override public boolean negateActivationOnly(ChainLink link) {
             if (link == null || cannotBeNegated(link.source())) return false;
             negatedLinks.add(link.number());
-            events.add(new DuelEvent.ActivationNegated(link.number(), link.source().uid));
+            events.add(new DuelEvent.ActivationNegated(link.number(), link.source().uid, resolving == null ? -1 : resolving.controller()));
             return true;
         }
 

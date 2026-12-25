@@ -371,7 +371,7 @@ public final class ProtocolCodec {
             case DuelEvent.CardDiscarded d -> w.varInt(18).varInt(d.uid()).varInt(d.player());
             case DuelEvent.PendulumScaleActivated p -> w.varInt(19).varInt(p.uid()).varInt(p.player()).varInt(p.zone());
             case DuelEvent.CoinTossed c -> w.varInt(20).varInt(c.player()).bool(c.heads());
-            case DuelEvent.ActivationNegated n -> w.varInt(21).varInt(n.chainLink()).varInt(n.uid());
+            case DuelEvent.ActivationNegated n -> w.varInt(21).varInt(n.chainLink()).varInt(n.uid()).varInt(n.by() + 1);
             case DuelEvent.SummonNegated n -> w.varInt(22).varInt(n.uid());
             case DuelEvent.CardRevealed c -> w.varInt(23).varInt(c.player()).varInt(c.uid()).varLong(c.cardId());
             case DuelEvent.SentByEffect s -> w.varInt(24).varInt(s.uid()).enumOrNull(s.from()).varInt(s.byPlayer());
@@ -409,7 +409,7 @@ public final class ProtocolCodec {
             case 18 -> new DuelEvent.CardDiscarded(r.varInt(), r.varInt());
             case 19 -> new DuelEvent.PendulumScaleActivated(r.varInt(), r.varInt(), r.varInt());
             case 20 -> new DuelEvent.CoinTossed(r.varInt(), r.bool());
-            case 21 -> new DuelEvent.ActivationNegated(r.varInt(), r.varInt());
+            case 21 -> new DuelEvent.ActivationNegated(r.varInt(), r.varInt(), r.varInt() - 1);
             case 22 -> new DuelEvent.SummonNegated(r.varInt());
             case 23 -> new DuelEvent.CardRevealed(r.varInt(), r.varInt(), r.varLong());
             case 24 -> new DuelEvent.SentByEffect(r.varInt(), r.enumValue(ZoneType.class), r.varInt());
