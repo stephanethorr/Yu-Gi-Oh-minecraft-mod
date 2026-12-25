@@ -1253,5 +1253,11 @@
   "ygocraft.ui.action.activate.armor#wipe": "Détruire M/P",
   "ygocraft.ui.action.activate.armor#hand": "Brûler LUMIÈRE",
   "ygocraft.ui.action.activate.send": "Envoyer monstre",
-  "ygocraft.ui.action.activate.draw": "Piocher 1"
+  "ygocraft.ui.action.activate.draw": "Piocher 1",
+  "ygocraft.select.field_side": "Sur quel Terrain ?",
+  "ygocraft.option.my_field": "Mon Terrain",
+  "ygocraft.option.opponent_field": "Terrain adverse",
+  "ygocraft.ui.action.activate.excavate": "Excaver 5",
+  "ygocraft.ui.action.activate.shield": "Annuler destr.",
+  "ygocraft.ui.action.activate.dodge": "Stopper attaque"
 }

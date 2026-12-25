@@ -403,6 +403,8 @@ public final class ClientCardData {
         token(82324106L, "Soul Token", "Jeton Âme", "DARK", "fiend", 1, 0, 0);
         token(35268888L, "Ghost Token", "Jeton Fantôme", "DARK", "fiend", 1, 0, 0);
         token(66661679L, "Ice Coffin Token", "Jeton Cercueil de Glace", "WATER", "aqua", 1, 1000, 0);
+        token(44689689L, "Spinos Token", "Jeton Spinos", "FIRE", "dinosaur", 1, 300, 0);
+        token(48411997L, "Jurrac Token", "Jeton Jurrac", "FIRE", "dinosaur", 1, 0, 0);
     }
 
     /** Empreintes des fichiers connus (pour ne demander au serveur que ce qui manque). */

@@ -1253,5 +1253,11 @@
   "ygocraft.ui.action.activate.armor#wipe": "Wipe S/T",
   "ygocraft.ui.action.activate.armor#hand": "Burn LIGHT",
   "ygocraft.ui.action.activate.send": "Send monster",
-  "ygocraft.ui.action.activate.draw": "Draw 1"
+  "ygocraft.ui.action.activate.draw": "Draw 1",
+  "ygocraft.select.field_side": "Which side of the field?",
+  "ygocraft.option.my_field": "My field",
+  "ygocraft.option.opponent_field": "Opponent's field",
+  "ygocraft.ui.action.activate.excavate": "Excavate 5",
+  "ygocraft.ui.action.activate.shield": "Negate destroy",
+  "ygocraft.ui.action.activate.dodge": "Stop attack"
 }
