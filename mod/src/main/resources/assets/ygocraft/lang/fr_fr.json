@@ -1246,5 +1246,10 @@
   "ygocraft.option.destiny_damage": "Infliger des dommages",
   "ygocraft.select.spell_counter_holder": "Choisissez la carte qui reçoit le compteur Magie",
   "ygocraft.ui.action.activate.raid": "Finir Battle",
-  "ygocraft.ui.action.activate.spirit": "Renforcer"
+  "ygocraft.ui.action.activate.spirit": "Renforcer",
+  "ygocraft.option.yourself": "Vous",
+  "ygocraft.option.opponent": "Adversaire",
+  "ygocraft.select.player": "Choisissez un joueur",
+  "ygocraft.select.reveal_to_negate": "Vous pouvez montrer 1 monstre pour annuler l'effet",
+  "ygocraft.ui.action.activate.rise": "ATK Bête"
 }

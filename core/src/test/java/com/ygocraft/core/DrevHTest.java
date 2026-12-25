@@ -605,4 +605,104 @@ class DrevHTest {
         d.activate(1, d.hand("Dark Hole", 1));
         assertFalse(d.canUse(0, trap));
     }
+
+    // ---------------------------------------------------------------- cas limites
+
+    @Test
+    void unibirdWorksWithAFullMonsterZone() {
+        RealDuel d = main();
+        CardInstance bird = d.monster("Unibird", 0), mole = d.monster("Mine Mole", 0), unicorn = d.grave("Thunder Unicorn", 0);
+        for (int i = 0; i < 3; i++) d.monster("Beaver Warrior", 0);
+        unicorn.markProperlySummoned();
+        d.activate(0, bird);
+        pick(d, mole);
+        pick(d, unicorn);
+        d.settle();
+        assertNotNull(d.onField(0, "Thunder Unicorn"));
+    }
+
+    @Test
+    void lightningTricornAlsoRevivesAfterBattleButNotAfterYourOwnCard() {
+        RealDuel d = main();
+        CardInstance tricorn = d.monster("Lightning Tricorn", 1), unicorn = d.grave("Thunder Unicorn", 1);
+        CardInstance attacker = d.monster("Blue-Eyes White Dragon", 0);
+        unicorn.markProperlySummoned();
+        d.toBattle(3);
+        attack(d, attacker, tricorn);
+        fire(d, tricorn, unicorn);
+        d.passAll();
+        option0(d);
+        d.settle();
+        assertNotNull(d.onField(1, "Thunder Unicorn"));
+        d = main();
+        d.monster("Lightning Tricorn", 0);
+        d.grave("Thunder Unicorn", 0).markProperlySummoned();
+        d.activate(0, d.hand("Dark Hole", 0));
+        d.settle();
+        assertTrue(d.where(0, ZoneType.MONSTER_ZONE, c -> true).isEmpty());
+    }
+
+    @Test
+    void parallelSelectionIgnoresYourOwnDestruction() {
+        RealDuel d = main();
+        d.monster("Thunder Unicorn", 0);
+        CardInstance trap = d.setCard("Parallel Selection", 0);
+        banished(d, "Ookazi", 0);
+        d.activate(0, d.hand("Dark Hole", 0));
+        d.assertNeverOffered(0, trap);
+    }
+
+    @Test
+    void battleInstinctNeedsAnEmptyMonsterZone() {
+        RealDuel d = turn(2);
+        CardInstance attacker = d.monster("Beaver Warrior", 1), trap = d.setCard("Battle Instinct", 0);
+        d.monster("Mine Mole", 0);
+        d.hand("Mine Mole", 0);
+        d.toBattle(2);
+        d.ok(1, new Action.DeclareAttack(attacker.uid, d.onField(0, "Mine Mole").uid));
+        d.assertNeverOffered(0, trap);
+    }
+
+    @Test
+    void pestilenceStopsWhenItLeaves() {
+        RealDuel d = main();
+        CardInstance warrior = d.monster("Beaver Warrior", 1), pest = d.hand("Pestilence", 0);
+        d.activate(0, pest, warrior);
+        d.settle();
+        CardInstance own = d.setCard("Battle Instinct", 0), cyclone = d.hand("Double Cyclone", 1);
+        d.advanceTo(4, Phase.MAIN1);
+        d.activate(1, cyclone, d.setCard("Battle Instinct", 1), now(d, pest));
+        d.settle();
+        assertEquals(1200, d.atk(warrior));
+        assertNotNull(own);
+    }
+
+    @Test
+    void wisemansChaliceMonsterIsNotSynchroMaterial() {
+        RealDuel d = main();
+        CardInstance veiler = d.grave("Effect Veiler", 1), chalice = d.hand("Wiseman's Chalice", 0);
+        d.activate(0, chalice, veiler);
+        d.passAll();
+        option0(d);
+        d.settle();
+        CardInstance beast = d.monster("Mine Mole", 0), catastor = extra(d, "Armory Arm", 0);
+        assertFalse(d.submit(0, SynchroTest.summonOf(catastor, now(d, veiler), beast)).accepted());
+    }
+
+    @Test
+    void paradoxFusionNegatesASpecialSummonButNotANormalOne() {
+        RealDuel d = turn(2);
+        emptyHand(d, 1);
+        CardInstance fusion = d.monster("Flame Swordsman", 0), trap = d.setCard("Paradox Fusion", 0);
+        CardInstance beaver = d.hand("Beaver Warrior", 1), mono = d.hand("Monoceros", 1), spell = d.hand("Ookazi", 1);
+        normal(d, 1, beaver);
+        assertFalse(d.canUse(0, trap));
+        d.settle();
+        procedure(d, 1, mono, spell);
+        d.activate(0, trap);
+        option0(d);
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, mono));
+        assertEquals(ZoneType.BANISHED, zone(d, fusion));
+    }
 }
