@@ -2135,7 +2135,7 @@ public final class DuelEngine {
         if (!fizzled && !effectNegated && !cannotBeNegated(src) && opponentNegates(link, EffectParts.RestrictionKind.NEGATE_OPPONENT_ACTIVATIONS)) effectNegated = true;   // Cyber Blader
         if (!fizzled && !cannotBeNegated(src) && opponentNegates(link, EffectParts.RestrictionKind.NEGATE_AND_DESTROY_OPPONENT_ACTIVATIONS)) {   // The Fabled Unicore
             effectNegated = true;
-            events.add(new DuelEvent.ActivationNegated(link.number(), src.uid));
+            events.add(new DuelEvent.ActivationNegated(link.number(), src.uid, 1 - link.controller()));
             if (src.zone().isOnField()) new Ctx(src, link.controller(), List.of()).destroy(src);
         }
         if (!fizzled && !effectNegated) {
