@@ -1247,5 +1247,6 @@
   "ygocraft.select.spell_counter_holder": "Choose the card that gets the Spell Counter",
   "ygocraft.ui.action.activate.raid": "End Battle",
   "ygocraft.ui.action.activate.spirit": "Power up",
-  "ygocraft.select.return_card_cost": "Cost: choose the card to return to the hand"
+  "ygocraft.select.return_card_cost": "Cost: choose the card to return to the hand",
+  "ygocraft.select.take_highest": "Choose the monster to take control of"
 }

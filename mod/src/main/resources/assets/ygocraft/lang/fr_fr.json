@@ -1247,5 +1247,6 @@
   "ygocraft.select.spell_counter_holder": "Choisissez la carte qui reçoit le compteur Magie",
   "ygocraft.ui.action.activate.raid": "Finir Battle",
   "ygocraft.ui.action.activate.spirit": "Renforcer",
-  "ygocraft.select.return_card_cost": "Coût : choisissez la carte à renvoyer dans la main"
+  "ygocraft.select.return_card_cost": "Coût : choisissez la carte à renvoyer dans la main",
+  "ygocraft.select.take_highest": "Choisissez le monstre à contrôler"
 }

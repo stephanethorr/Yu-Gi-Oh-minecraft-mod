@@ -109,6 +109,8 @@ public final class DuelEngine {
     private final Map<Integer, Integer> banishOnLeave = new HashMap<>();            // uid → incarnation
     private final Map<Integer, Integer> banishOnDestroy = new HashMap<>();
     private final Map<Integer, Integer> noSynchroMaterial = new HashMap<>();
+    /** Dernier ajout du Deck à la main par un effet : uid → {incarnation, carte de l'effet}. */
+    private final Map<Integer, Object[]> addedFromDeck = new HashMap<>();
     private final Map<Integer, int[]> synchroGuards = new HashMap<>();              // uid → {incarnation, tour d'utilisation}
     private final List<CardInstance> guardPenalties = new ArrayList<>();             // -400/-400 à la fin du Damage Step
     private final int[] noSynchroTurn = {-1, -1}, synchroDoneTurn = {-1, -1};
@@ -1002,7 +1004,7 @@ public final class DuelEngine {
 
     /** Essaie chaque Niveau possible des matériels « peut être traité comme Niveau 2 » (Tuningware). */
     private boolean synchroFits(CardInstance m, List<CardInstance> mats, List<Integer> levels, int from) {
-        if (com.ygocraft.engine.summon.MaterialRules.synchro(m.data, mats.stream().map(c -> c.data).toList(), levels,
+        if (com.ygocraft.engine.summon.MaterialRules.synchro(m.data, mats.stream().map(c -> c.data.withName(com.ygocraft.engine.effect.Filters.nameOf(c))).toList(), levels,
                 mats.stream().map(c -> c.data.monster().isTuner() || restricted(c, EffectParts.RestrictionKind.TREATED_AS_TUNER)
                         || counter(c, EffectContext.TUNER_COUNTER) > 0).toList(),
                 (i, need) -> java.util.Arrays.stream(com.ygocraft.engine.card.Attribute.values())
@@ -6886,6 +6888,11 @@ public final class DuelEngine {
             if (!shielded(c)) moveCard(c, ZoneType.BANISHED, -1);
             if (!paying && c.zone() == ZoneType.BANISHED) banishedBy.put(c.uid, new int[]{c.incarnation(), controller});
         }
+        @Override public CardData addedToHandBy(CardInstance c) {
+            Object[] added = addedFromDeck.get(c.uid);
+            return added != null && c.zone() == ZoneType.HAND && (int) added[0] == c.incarnation() ? (CardData) added[1] : null;
+        }
+
         @Override public void returnToHand(CardInstance c) {
             if (shielded(c) || necroLocked(c)) return;
             if (c.zone() == ZoneType.DECK && (ruleActive(EffectParts.RestrictionKind.DECK_LOCKED)          // Deck Lockdown
@@ -6895,6 +6902,7 @@ public final class DuelEngine {
             boolean monster = c.data.isMonster() && from == ZoneType.MONSTER_ZONE;
             boolean hidden = from == ZoneType.DECK || (from == ZoneType.EXTRA_DECK && !c.isFaceUp());
             moveCard(c, ZoneType.HAND, -1);
+            if (from == ZoneType.DECK && c.zone() == ZoneType.HAND) addedFromDeck.put(c.uid, new Object[]{c.incarnation(), source.data});
             if (monster && !paying && c.zone() == ZoneType.HAND)        // Major Riot : qui a renvoyé quoi
                 for (int i = events.size() - 1; i >= 0; i--)
                     if (events.get(i) instanceof DuelEvent.CardMoved mv && mv.uid() == c.uid) {
