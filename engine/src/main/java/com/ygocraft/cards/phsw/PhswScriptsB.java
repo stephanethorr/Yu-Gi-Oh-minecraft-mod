@@ -54,8 +54,7 @@ final class PhswScriptsB {
 
         // Prior of the Ice Barrier — pas de Niveau 5+ Invoqué Spécialement le tour où on utilise la procédure.
         add(r, 50088247L,
-                on("procedure", CONTINUOUS).handSpecialSummon((ctx, mats) -> mats.isEmpty()
-                        && me(ctx).monsters().stream().anyMatch(c -> c.isFaceUp() && Filters.isArchetype(c, "Ice Barrier"))
+                on("procedure", CONTINUOUS).handSpecialSummon(ctx -> me(ctx).monsters().stream().anyMatch(c -> c.isFaceUp() && Filters.isArchetype(c, "Ice Barrier"))
                         && ctx.cardsSummonedThisTurn().stream().noneMatch(c -> c.controller() == ctx.controller()
                         && ctx.wasSpecialSummoned(c) && !ctx.levelAtMost(c, 4))),
                 on("chill", CONTINUOUS).onEvent((ctx, e) -> {

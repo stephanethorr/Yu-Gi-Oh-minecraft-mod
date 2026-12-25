@@ -105,7 +105,7 @@ final class ExvcScriptsA {
 
         // T.G. Striker
         card(r, 1315120L,
-                on("procedure", CONTINUOUS).handSpecialSummon((ctx, mats) -> mats.isEmpty() && me(ctx).monsters().isEmpty()
+                on("procedure", CONTINUOUS).handSpecialSummon(ctx -> me(ctx).monsters().isEmpty()
                         && !ctx.state().player(ctx.opponent()).monsters().isEmpty()),
                 endSearch("T.G. Striker"));
 

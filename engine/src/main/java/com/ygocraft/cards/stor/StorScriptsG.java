@@ -117,7 +117,7 @@ final class StorScriptsG {
     private static void samurai(CardScriptRegistry r) {
         // Kizan — Special Summon from hand if you control a "Six Samurai" with a different name; +300 with 2+ others.
         card(r, 49721904L,
-                on("procedure", CONTINUOUS).handSpecialSummon((ctx, mats) -> mats.isEmpty() && otherNames(ctx).findAny().isPresent()),
+                on("procedure", CONTINUOUS).handSpecialSummon(ctx -> otherNames(ctx).findAny().isPresent()),
                 on("boost", CONTINUOUS).scalingAura(Filters.self(),
                         ctx -> others(ctx).count() >= 2 ? 300 : 0, ctx -> others(ctx).count() >= 2 ? 300 : 0));
 
@@ -155,8 +155,7 @@ final class StorScriptsG {
         CardFilter recover = (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller() && six(c)
                 && !Filters.hasName(c, "Legendary Six Samurai - Shinai");
         card(r, 48505422L,
-                on("procedure", CONTINUOUS).handSpecialSummon((ctx, mats) -> mats.isEmpty()
-                        && others(ctx).anyMatch(c -> Filters.hasName(c, "Legendary Six Samurai - Mizuho"))),
+                on("procedure", CONTINUOUS).handSpecialSummon(ctx -> others(ctx).anyMatch(c -> Filters.hasName(c, "Legendary Six Samurai - Mizuho"))),
                 on("shinai", TRIGGER).allowedInDamageStep()
                         .when((ctx, e) -> e instanceof DuelEvent.CardMoved m && m.uid() == ctx.source().uid
                                 && m.from() == ZoneType.MONSTER_ZONE && ctx.tributedThisTurn(ctx.source(), false))
@@ -165,8 +164,7 @@ final class StorScriptsG {
 
         // Mizuho — Special Summon from hand with Shinai. Once per turn: Tribute another "Six Samurai"; destroy 1 card.
         card(r, 74094021L,
-                on("procedure", CONTINUOUS).handSpecialSummon((ctx, mats) -> mats.isEmpty()
-                        && others(ctx).anyMatch(c -> Filters.hasName(c, "Legendary Six Samurai - Shinai"))),
+                on("procedure", CONTINUOUS).handSpecialSummon(ctx -> others(ctx).anyMatch(c -> Filters.hasName(c, "Legendary Six Samurai - Shinai"))),
                 on("mizuho", IGNITION).oncePerTurn().destroysTargets().threatensMonsters(EffectParts.MonsterThreat.TARGETED_MONSTER)
                         .destroysSpellTraps(ctx -> true)
                         .threatensTraps((ctx, p) -> ctx.targets().stream().anyMatch(c -> c.controller() == p && c.data.isTrap()))

@@ -1190,6 +1190,11 @@ public final class EffectParts {
      * n'est pas null, il peut être Invoqué Spécialement depuis la main en sacrifiant des monstres que vous contrôlez qui
      * le satisfont (ex. Gate Guardian) — {@code ctx.source()} = le monstre à Invoquer.
      */
+    /** Procédure « sans matériel » : la condition seule. L'écran ne demande alors aucun monstre (marqueur {@code NO_MATERIAL}). */
+    public record NoMaterials(Condition when) implements java.util.function.BiPredicate<EffectContext, List<CardInstance>> {
+        @Override public boolean test(EffectContext ctx, List<CardInstance> mats) { return mats.isEmpty() && when.test(ctx); }
+    }
+
     public record SummonProcedure(java.util.function.BiPredicate<EffectContext, List<CardInstance>> materials, boolean alsoNormalSummonable,
                                   int banishCount, CardFilter banishFilter, boolean selectsMaterials, boolean toOpponentField,
                                   List<CardFilter> banishEach, boolean banishMore, boolean sends, boolean attackOnly, int lpCost) {
@@ -1202,7 +1207,7 @@ public final class EffectParts {
 
         /** « You can pay N LP to Special Summon this card (from your hand) when … », sans matériel (Andro Sphinx). */
         public static SummonProcedure payingLp(int lp, Condition condition) {
-            return new SummonProcedure((ctx, mats) -> mats.isEmpty() && condition.and(ctx2 -> ctx2.state().player(ctx2.controller()).lifePoints() > lp).test(ctx),
+            return new SummonProcedure(new NoMaterials(condition.and(ctx -> ctx.state().player(ctx.controller()).lifePoints() > lp)),
                     true, 0, null, false, false, List.of(), false, false, false, lp);
         }
 

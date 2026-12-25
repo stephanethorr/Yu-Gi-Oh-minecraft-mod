@@ -57,6 +57,8 @@ public record DuelView(int viewer, int turnNumber, int turnPlayer, String phase,
         /** Monstre Xyz : nombre de Matériels attachés (ci-dessus) ; Gemini : voir ci-dessous. */
         public static final String GEMINI_ACTIVE = "gemini_active";
         public static final String NO_TRIBUTE = "no_tribute";
+        /** Main du joueur : sa procédure d'Invocation Spéciale ne prend aucun matériel (Dark Armed Dragon). */
+        public static final String NO_MATERIAL = "no_material";
         /** Final Countdown (carte face recto, au Cimetière en général) : son joueur gagne à la fin du tour {@code value}. */
         public static final String WIN_AT_END_OF = "win_at_end_of";
         /** Soul Exchange : l'adversaire de son contrôleur doit Sacrifier ce monstre s'il Sacrifie ce tour. */

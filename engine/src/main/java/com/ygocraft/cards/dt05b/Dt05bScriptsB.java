@@ -273,7 +273,7 @@ final class Dt05bScriptsB {
     private static void steelswarm(CardScriptRegistry r) {
         // Steelswarm Cell
         add(r, 54338958L, locked(
-                on("procedure", CONTINUOUS).handSpecialSummon((ctx, mats) -> mats.isEmpty() && me(ctx).monsters().isEmpty())));
+                on("procedure", CONTINUOUS).handSpecialSummon(ctx -> me(ctx).monsters().isEmpty())));
 
         // Steelswarm Scout
         add(r, 90727556L, locked(on("grave_scout", IGNITION).specialSummons()

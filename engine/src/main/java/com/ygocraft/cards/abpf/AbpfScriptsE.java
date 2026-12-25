@@ -126,7 +126,7 @@ final class AbpfScriptsE {
 
         // Oracle of the Sun
         add(r, 42280216L,
-                on("procedure", CONTINUOUS).handSpecialSummon((ctx, mats) -> mats.isEmpty() && me(ctx).monsters().isEmpty()
+                on("procedure", CONTINUOUS).handSpecialSummon(ctx -> me(ctx).monsters().isEmpty()
                         && !ctx.state().player(ctx.opponent()).monsters().isEmpty()),
                 on("search", TRIGGER).optional().allowedInDamageStep()
                         .when(AbpfScriptsE::destroyedSelf)

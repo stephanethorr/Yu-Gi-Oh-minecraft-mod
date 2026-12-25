@@ -149,7 +149,7 @@ final class StorScriptsB {
                 }));
 
         // Guldfaxe
-        add(r, 41788781L, on("guld_ride", CONTINUOUS).handSpecialSummon((ctx, mats) -> mats.isEmpty() && mine(ctx).isEmpty()
+        add(r, 41788781L, on("guld_ride", CONTINUOUS).handSpecialSummon(ctx -> mine(ctx).isEmpty()
                 && theirs(ctx).stream().anyMatch(c -> c.isFaceUp() && c.data.isMonster() && c.data.monster().frame() == MonsterFrame.SYNCHRO)));
 
         // Garmr — après le calcul des dommages

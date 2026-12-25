@@ -78,8 +78,7 @@ final class StonScriptsA {
 
         // Grandmaster of the Six Samurai.
         add(r, SimpleScript.of(83039729L, rule("unique", RestrictionKind.UNIQUE_FACE_UP, (ctx, c) -> false),
-                EffectDefinition.builder("procedure", CONTINUOUS).handSpecialSummon((ctx, mats) -> mats.isEmpty()
-                        && me(ctx).monsters().stream().anyMatch(c -> c.isFaceUp() && samurai(c))).build(),
+                EffectDefinition.builder("procedure", CONTINUOUS).handSpecialSummon(ctx -> me(ctx).monsters().stream().anyMatch(c -> c.isFaceUp() && samurai(c))).build(),
                 EffectDefinition.builder("recover", TRIGGER).allowedInDamageStep()
                         .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && !d.byBattle() && d.uid() == ctx.source().uid
                                 && ctx.destroyedBy(ctx.source()) == ctx.opponent() && ctx.controllerWhenItLeftTheField(ctx.source()) == ctx.controller())
@@ -89,8 +88,7 @@ final class StonScriptsA {
         // Great Shogun Shien : Invocation avec 2 Six Samurai ; l'adversaire n'active qu'1 Magie/Piège par tour.
         String activated = "shien_turn";
         add(r, SimpleScript.of(63176202L, shield(),
-                EffectDefinition.builder("procedure", CONTINUOUS).handSpecialSummon((ctx, mats) -> mats.isEmpty()
-                        && me(ctx).monsters().stream().filter(c -> c.isFaceUp() && samurai(c)).count() >= 2).build(),
+                EffectDefinition.builder("procedure", CONTINUOUS).handSpecialSummon(ctx -> me(ctx).monsters().stream().filter(c -> c.isFaceUp() && samurai(c)).count() >= 2).build(),
                 // shortcut: une activation faite avant que Shien soit face recto n'est pas comptée
                 EffectDefinition.builder("count", CONTINUOUS).onEvent((ctx, e) -> {
                     if (e instanceof DuelEvent.ChainLinkAdded a && a.player() == ctx.opponent()

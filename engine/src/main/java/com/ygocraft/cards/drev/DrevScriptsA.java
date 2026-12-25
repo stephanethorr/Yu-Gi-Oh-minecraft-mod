@@ -244,8 +244,7 @@ final class DrevScriptsA {
 
         // Naturia Hydrangea — procédure d'Invocation depuis la main, sans chaîne.
         add(r, 47795344L,
-                on("hydrangea_bloom", CONTINUOUS).handSpecialSummon((ctx, mats) -> mats.isEmpty()
-                        && ctx.activationsThisTurn().stream().anyMatch(a -> {
+                on("hydrangea_bloom", CONTINUOUS).handSpecialSummon(ctx -> ctx.activationsThisTurn().stream().anyMatch(a -> {
                             CardInstance c = ctx.state().card(a.uid());
                             return !a.card() && a.player() == ctx.controller() && c != null && naturia(c);
                         })));

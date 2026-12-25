@@ -423,8 +423,7 @@ public final class PsvScripts {
         // The Fiend Megacyber — If your opponent controls at least 2 more monsters than you do, you can Special Summon this
         // card (from your hand). (Invocation Spéciale intrinsèque : sans chaîne)
         add(r, SimpleScript.of(66362965L, EffectDefinition.builder("procedure", EffectType.CONTINUOUS)
-                .handSpecialSummon((ctx, mats) -> mats.isEmpty()
-                        && ctx.state().player(1 - ctx.controller()).monsters().size() >= ctx.state().player(ctx.controller()).monsters().size() + 2)
+                .handSpecialSummon(ctx -> ctx.state().player(1 - ctx.controller()).monsters().size() >= ctx.state().player(ctx.controller()).monsters().size() + 2)
                 .build()));
         // Deepsea Warrior — As long as "Umi" is face-up on the field, this card is unaffected by any Spell Cards.
         add(r, SimpleScript.of(24128274L, EffectDefinition.builder("umi", EffectType.CONTINUOUS)

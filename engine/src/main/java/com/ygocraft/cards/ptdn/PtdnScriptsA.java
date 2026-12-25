@@ -195,7 +195,7 @@ final class PtdnScriptsA {
         // The Dark Creator
         add(r, SimpleScript.of(92719314L, onlyProperly(),
                 EffectDefinition.builder("procedure", CONTINUOUS).cannotNormalSummon()
-                        .handSpecialSummon((ctx, mats) -> mats.isEmpty() && me(ctx).monsters().isEmpty() && darkInGrave(ctx) >= 5).build(),
+                        .handSpecialSummon(ctx -> me(ctx).monsters().isEmpty() && darkInGrave(ctx) >= 5).build(),
                 EffectDefinition.builder("creator", IGNITION).oncePerTurn().specialSummons()
                         .condition(ctx -> up(ctx.source()) && monsterRoom(ctx))
                         .cost(Cost.choose("ygocraft.select.banish_graveyard", ctx -> grave(ctx, c -> dark(ctx, c) && grave(ctx, x -> x != c && dark(ctx, x) && ctx.canBeSpecialSummoned(x)).size() > 0), 1,
@@ -225,7 +225,7 @@ final class PtdnScriptsA {
         // Dark Armed Dragon
         add(r, SimpleScript.of(65192027L, noOtherSummon(),
                 EffectDefinition.builder("procedure", CONTINUOUS).cannotNormalSummon()
-                        .handSpecialSummon((ctx, mats) -> mats.isEmpty() && darkInGrave(ctx) == 3).build(),
+                        .handSpecialSummon(ctx -> darkInGrave(ctx) == 3).build(),
                 EffectDefinition.builder("armed", IGNITION).condition(ctx -> up(ctx.source()) && ctx.canBanishFromGraveyard())
                         .cost(Cost.choose("ygocraft.select.banish_graveyard", ctx -> grave(ctx, c -> dark(ctx, c)), 1, (ctx, chosen) -> chosen.forEach(ctx::banish)))
                         .target(Targeting.exactly(1, (ctx, c) -> c.zone().isOnField()))

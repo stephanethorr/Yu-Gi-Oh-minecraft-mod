@@ -74,8 +74,7 @@ final class LodtScriptsE {
 
     private static void monsters(CardScriptRegistry r) {
         // Guardian of Order : 2 monstres LUMIÈRE face recto ; 1 seul exemplaire.
-        add(r, SimpleScript.of(71799173L, EffectDefinition.builder("procedure", CONTINUOUS).handSpecialSummon((ctx, mats) -> mats.isEmpty()
-                        && me(ctx).monsters().stream().filter(c -> c.isFaceUp() && ctx.hasAttribute(c, Attribute.LIGHT)).count() >= 2
+        add(r, SimpleScript.of(71799173L, EffectDefinition.builder("procedure", CONTINUOUS).handSpecialSummon(ctx -> me(ctx).monsters().stream().filter(c -> c.isFaceUp() && ctx.hasAttribute(c, Attribute.LIGHT)).count() >= 2
                         && me(ctx).monsters().stream().noneMatch(c -> c.isFaceUp() && Filters.hasName(c, "Guardian of Order"))).build(),
                 rule("unique", RestrictionKind.UNIQUE_FACE_UP, Filters.self())));
         // Miracle Flipper : 1 seul ; seul attaquable ; détruit au combat, revient chez l'adversaire ; détruit par M/P, détruit 1 monstre.

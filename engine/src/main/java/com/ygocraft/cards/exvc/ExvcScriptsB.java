@@ -98,12 +98,11 @@ public final class ExvcScriptsB {
 
     private static void monsters(CardScriptRegistry r) {
         // Junk Servant
-        add(r, 78922939L, on("procedure", CONTINUOUS).handSpecialSummon((ctx, mats) -> mats.isEmpty()
-                && me(ctx).monsters().stream().anyMatch(c -> c.isFaceUp() && monster(c, "Junk"))));
+        add(r, 78922939L, on("procedure", CONTINUOUS).handSpecialSummon(ctx -> me(ctx).monsters().stream().anyMatch(c -> c.isFaceUp() && monster(c, "Junk"))));
 
         // Unknown Synchron — « once per Duel this way » : noté quand il arrive par sa propre procédure.
         add(r, 15310033L,
-                on("procedure", CONTINUOUS).handSpecialSummon((ctx, mats) -> mats.isEmpty() && me(ctx).monsters().isEmpty()
+                on("procedure", CONTINUOUS).handSpecialSummon(ctx -> me(ctx).monsters().isEmpty()
                         && !ctx.state().player(ctx.opponent()).monsters().isEmpty() && !ctx.usedOncePerDuel("unknown_synchron")),
                 on("once", CONTINUOUS).onEvent((ctx, e) -> {
                     if (self(ctx, e, SummonType.SPECIAL) && ctx.summonedByOwnProcedure(ctx.source())) ctx.markUsedOncePerDuel("unknown_synchron");

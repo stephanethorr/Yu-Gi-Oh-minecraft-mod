@@ -110,8 +110,7 @@ final class SovrScriptsG {
 
         // Guardian Eatos — sans monstre au Cimetière : depuis la main ; 1 Équipement envoyé : bannit jusqu'à 3 monstres adverses.
         r.register(SimpleScript.of(34022290L,
-                EffectDefinition.builder("hand_summon", CONTINUOUS).handSpecialSummon((ctx, mats) -> mats.isEmpty()
-                        && ctx.state().player(ctx.controller()).graveyard().stream().noneMatch(c -> c.data.isMonster())).build(),
+                EffectDefinition.builder("hand_summon", CONTINUOUS).handSpecialSummon(ctx -> ctx.state().player(ctx.controller()).graveyard().stream().noneMatch(c -> c.data.isMonster())).build(),
                 EffectDefinition.builder("devour", IGNITION)
                         .condition(ctx -> faceUp(ctx.source()))
                         .cost(Cost.choose("ygocraft.select.send_graveyard", ctx -> ctx.state().player(ctx.controller()).spellTraps().stream()
@@ -131,8 +130,7 @@ final class SovrScriptsG {
 
         // Archlord Kristya — 4 Fées exactement au Cimetière ; pas d'Invocation Spéciale ; retourne au-dessus du Deck.
         r.register(SimpleScript.of(59509952L,
-                EffectDefinition.builder("hand_summon", CONTINUOUS).handSpecialSummon((ctx, mats) -> mats.isEmpty()
-                        && mine(ctx, ZoneType.GRAVEYARD, c -> c.data.isMonster() && ctx.race(c) == MonsterRace.FAIRY).size() == 4).build(),
+                EffectDefinition.builder("hand_summon", CONTINUOUS).handSpecialSummon(ctx -> mine(ctx, ZoneType.GRAVEYARD, c -> c.data.isMonster() && ctx.race(c) == MonsterRace.FAIRY).size() == 4).build(),
                 EffectDefinition.builder("recover", TRIGGER)
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && ctx.summonedByOwnProcedure(ctx.source()))
                         .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller() && c.data.isMonster()

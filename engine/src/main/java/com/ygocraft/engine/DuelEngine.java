@@ -5940,6 +5940,9 @@ public final class DuelEngine {
             if (ownRuleAllows(h, EffectParts.RestrictionKind.MAY_NORMAL_SUMMON_WITHOUT_TRIBUTES_IF, h)
                     || ownRuleAllows(h, EffectParts.RestrictionKind.MAY_SUMMON_OR_SET_WITHOUT_TRIBUTES_IF, h)
                     || SummonRules.tributesRequired(effectiveLevel(h)) > 0 && graveWaiver(h) != null) out.add(new DuelView.Marker(h.uid, DuelView.Marker.NO_TRIBUTE, 1));
+        if (viewer != DuelView.SPECTATOR) for (CardInstance h : state.player(viewer).hand())
+            if (scripts.effectsOf(h.data.id()).stream().anyMatch(e -> e.summonProcedure() != null && e.summonProcedure().materials() instanceof EffectParts.NoMaterials))
+                out.add(new DuelView.Marker(h.uid, DuelView.Marker.NO_MATERIAL, 1));
         int turn = state.turnNumber();
         for (CardInstance c : state.allCards()) {
             if (!c.zone().isOnField() || !c.isFaceUp()) continue;

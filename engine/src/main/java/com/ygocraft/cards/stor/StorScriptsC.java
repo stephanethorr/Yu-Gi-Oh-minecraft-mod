@@ -60,7 +60,7 @@ final class StorScriptsC {
 
         // Blackwing - Brisote the Tailwind
         add(r, 52900379L,
-                on("procedure", CONTINUOUS).handSpecialSummon((ctx, mats) -> mats.isEmpty() && blackwingsDestroyed(ctx) >= 2),
+                on("procedure", CONTINUOUS).handSpecialSummon(ctx -> blackwingsDestroyed(ctx) >= 2),
                 on("gain", TRIGGER)
                         .when((ctx, e) -> {
                             if (!(e instanceof DuelEvent.Summoned s) || s.type() != SummonType.SYNCHRO

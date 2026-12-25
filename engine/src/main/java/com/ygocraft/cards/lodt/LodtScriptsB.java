@@ -137,7 +137,7 @@ final class LodtScriptsB {
                 rule("piercing", RestrictionKind.PIERCING, Filters.self()), endMill(3)));
         // Judgment Dragon : Invoqué avec 4 « Lightsworn » de noms différents au Cimetière ; 1000 LP : détruit toutes les autres cartes.
         add(r, SimpleScript.of(57774843L,
-                EffectDefinition.builder("procedure", CONTINUOUS).handSpecialSummon((ctx, mats) -> mats.isEmpty() && distinctInGrave(ctx).size() >= 4).build(),
+                EffectDefinition.builder("procedure", CONTINUOUS).handSpecialSummon(ctx -> distinctInGrave(ctx).size() >= 4).build(),
                 rule("proper", RestrictionKind.SPECIAL_SUMMONED_ONLY_PROPERLY, Filters.self()),
                 EffectDefinition.builder("judgment", IGNITION)
                         .condition(ctx -> up(ctx.source()) && ctx.state().allCards().stream().anyMatch(c -> c.zone().isOnField() && c != ctx.source()))

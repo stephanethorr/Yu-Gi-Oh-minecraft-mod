@@ -522,8 +522,7 @@ final class StblScriptsA {
                 .resolve(ctx -> { if (ctx.respondingTo() != null) ctx.negateEffect(ctx.respondingTo()); }));
 
         // Creation Resonator
-        add(r, 5780210L, on("procedure", CONTINUOUS).handSpecialSummon((ctx, mats) -> mats.isEmpty()
-                && ctx.state().player(ctx.controller()).monsters().stream().anyMatch(c -> c.isFaceUp() && c.data.isMonster()
+        add(r, 5780210L, on("procedure", CONTINUOUS).handSpecialSummon(ctx -> ctx.state().player(ctx.controller()).monsters().stream().anyMatch(c -> c.isFaceUp() && c.data.isMonster()
                 && c.data.monster().frame() == MonsterFrame.SYNCHRO && ctx.level(c) >= 8)));
 
         // Token Sundae

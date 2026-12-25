@@ -665,7 +665,7 @@ public final class DcrScripts {
         // your hand).
         add(r, new SimpleScript(47150851L, List.of(guardianCondition("Gravity Axe - Grarl"),
                 EffectDefinition.builder("procedure", EffectType.CONTINUOUS)
-                        .handSpecialSummon((ctx, mats) -> mats.isEmpty() && ctx.state().player(ctx.controller()).hand().size() == 1).build())));
+                        .handSpecialSummon(ctx -> ctx.state().player(ctx.controller()).hand().size() == 1).build())));
         // Guardian Baou — … "Wicked-Breaking Flamberge - Baou". When this card destroys an opponent's monster by battle and
         // sends it to the Graveyard: It gains 1000 ATK. Negate the effects of monsters destroyed by battle with this card.
         add(r, new SimpleScript(73544866L, List.of(guardianCondition("Wicked-Breaking Flamberge - Baou"),

@@ -260,7 +260,7 @@ final class SovrScriptsC {
 
         // Vice Dragon — depuis la main si seul l'adversaire a des monstres, ATK/DEF d'origine divisées par 2.
         add(r, 54343893L,
-                on("procedure", CONTINUOUS).handSpecialSummon((ctx, mats) -> mats.isEmpty() && me(ctx).monsters().isEmpty()
+                on("procedure", CONTINUOUS).handSpecialSummon(ctx -> me(ctx).monsters().isEmpty()
                         && !ctx.state().player(ctx.opponent()).monsters().isEmpty()),
                 on("halved", CONTINUOUS).onEvent(EffectParts.EventListener.evenIfNegated((ctx, e) -> {
                     CardInstance self = ctx.source();

@@ -398,7 +398,7 @@ final class StblScriptsD {
 
     private static void flamvell(CardScriptRegistry r) {
         // Neo Flamvell Origin
-        add(r, 66378485L, on("origin", CONTINUOUS).handSpecialSummon((ctx, mats) -> mats.isEmpty() && oppGraveyard(ctx) <= 3
+        add(r, 66378485L, on("origin", CONTINUOUS).handSpecialSummon(ctx -> oppGraveyard(ctx) <= 3
                 && me(ctx).monsters().stream().anyMatch(c -> c.isFaceUp() && flamvell(c) && !Filters.hasName(c, "Neo Flamvell Origin"))));
 
         // Neo Flamvell Hedgehog

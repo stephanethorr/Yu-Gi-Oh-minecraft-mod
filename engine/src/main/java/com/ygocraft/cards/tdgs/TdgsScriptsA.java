@@ -185,7 +185,7 @@ final class TdgsScriptsA {
 
         // Turbo Booster — Invocation depuis la main si vous avez Invoqué Normalement ; Sacrifier : détruit un adversaire combattu.
         add(r, 60187739L,
-                on("boost", CONTINUOUS).handSpecialSummon((ctx, mats) -> mats.isEmpty() && me(ctx).normalSummonUsed()),
+                on("boost", CONTINUOUS).handSpecialSummon(ctx -> me(ctx).normalSummonUsed()),
                 on("crash", IGNITION).destroysTargets().threatensMonsters(MonsterThreat.TARGETED_MONSTER)
                         .cost(Cost.tributeSelf())
                         .target(Targeting.exactly(1, (ctx, c) -> oppMonster(ctx, c) && ctx.involvedInDamageCalculationThisTurn().contains(c)))

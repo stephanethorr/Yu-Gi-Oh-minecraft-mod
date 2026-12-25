@@ -238,7 +238,7 @@ public final class GlasScriptsB {
                         .resolve(ctx -> { if (up(ctx.source())) ctx.negateActivation(ctx.respondingTo()); }).build()));
 
         add(r, SimpleScript.of(92373006L,                                                              // Test Tiger
-                EffectDefinition.builder("procedure", CONTINUOUS).handSpecialSummon((ctx, mats) -> mats.isEmpty() && glad(ctx)).build(),
+                EffectDefinition.builder("procedure", CONTINUOUS).handSpecialSummon(ctx -> glad(ctx)).build(),
                 EffectDefinition.builder("relay", com.ygocraft.engine.effect.EffectType.IGNITION).specialSummons()
                         .condition(ctx -> up(ctx.source()) && !fromDeck(ctx, "").isEmpty())
                         .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp()

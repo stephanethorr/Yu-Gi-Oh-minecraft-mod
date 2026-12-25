@@ -97,7 +97,7 @@ final class RgbtScriptsB {
         // Endymion, the Master Magician
         CardFilter graveSpell = (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller() && ctx.isSpellCard(c);
         add(r, 40732515L,
-                on("procedure", CONTINUOUS).handSpecialSummon((ctx, mats) -> mats.isEmpty()),
+                on("procedure", CONTINUOUS).handSpecialSummon(ctx -> true),
                 self("from_gy", RestrictionKind.PROCEDURE_ALSO_FROM_GRAVEYARD),
                 on("pay", CONTINUOUS).restriction(RestrictionKind.PROCEDURE_REMOVES_SIX_SPELL_COUNTERS,
                         (ctx, c) -> Filters.hasName(c, "Magical Citadel of Endymion")),

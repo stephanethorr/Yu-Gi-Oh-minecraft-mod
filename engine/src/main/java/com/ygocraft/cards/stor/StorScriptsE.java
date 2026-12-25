@@ -111,8 +111,7 @@ final class StorScriptsE {
 
         // Scrap Breaker
         add(r, 51555725L,
-                on("procedure", CONTINUOUS).handSpecialSummon((ctx, mats) -> mats.isEmpty()
-                        && !ctx.state().player(ctx.opponent()).monsters().isEmpty()),
+                on("procedure", CONTINUOUS).handSpecialSummon(ctx -> !ctx.state().player(ctx.opponent()).monsters().isEmpty()),
                 on("break", TRIGGER).allowedInDamageStep().destroysTargets().threatensMonsters(MonsterThreat.TARGETED_MONSTER)
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid
                                 && ctx.summonedByOwnProcedure(ctx.source()))

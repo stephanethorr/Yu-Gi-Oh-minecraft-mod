@@ -285,7 +285,7 @@ final class ExvcScriptsC {
 
     private static void samurais(CardScriptRegistry r) {
         // Elder of the Six Samurai
-        add(r, 61737116L, on("procedure", CONTINUOUS).handSpecialSummon((ctx, mats) -> mats.isEmpty() && me(ctx).monsters().isEmpty()
+        add(r, 61737116L, on("procedure", CONTINUOUS).handSpecialSummon(ctx -> me(ctx).monsters().isEmpty()
                 && !ctx.state().player(ctx.opponent()).monsters().isEmpty()));
 
         // Shien's Advisor

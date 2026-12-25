@@ -84,8 +84,7 @@ final class StblScriptsB {
                 }));
 
         // Reed Butterfly
-        add(r, 71353388L, on("reed_flight", CONTINUOUS).handSpecialSummon((ctx, mats) -> mats.isEmpty()
-                && ctx.state().allCards().stream().anyMatch(c -> synchroUp(c) && c.controller() == ctx.opponent())
+        add(r, 71353388L, on("reed_flight", CONTINUOUS).handSpecialSummon(ctx -> ctx.state().allCards().stream().anyMatch(c -> synchroUp(c) && c.controller() == ctx.opponent())
                 && ctx.state().allCards().stream().noneMatch(c -> synchroUp(c) && c.controller() == ctx.controller())));
     }
 

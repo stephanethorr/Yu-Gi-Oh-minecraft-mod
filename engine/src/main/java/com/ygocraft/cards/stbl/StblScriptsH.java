@@ -53,8 +53,7 @@ final class StblScriptsH {
         // this card from your hand. When this card is Special Summoned this way, this card's Level becomes equal to the total
         // Levels of all other monsters you control. If the Level of this card is higher than 12, destroy this card.
         card(r, 45358284L,
-                on("procedure", CONTINUOUS).handSpecialSummon((ctx, mats) -> mats.isEmpty()
-                        && me(ctx).monsters().stream().anyMatch(CardInstance::isFaceUp)
+                on("procedure", CONTINUOUS).handSpecialSummon(ctx -> me(ctx).monsters().stream().anyMatch(CardInstance::isFaceUp)
                         && me(ctx).graveyard().stream().noneMatch(c -> c.data.isMonster())),
                 on("mirror", CONTINUOUS).onEvent((ctx, e) -> {
                     CardInstance self = ctx.source();

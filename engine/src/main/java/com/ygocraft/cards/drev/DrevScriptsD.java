@@ -334,8 +334,7 @@ final class DrevScriptsD {
 
         // Medium — Special Summon from hand if the opponent controls 4+ more cards; they activate 1 Spell/Trap per turn.
         add(r, 88494899L,
-                on("procedure", CONTINUOUS).handSpecialSummon((ctx, mats) -> mats.isEmpty()
-                        && onField(ctx, ctx.opponent()) >= onField(ctx, ctx.controller()) + 4),
+                on("procedure", CONTINUOUS).handSpecialSummon(ctx -> onField(ctx, ctx.opponent()) >= onField(ctx, ctx.controller()) + 4),
                 on("limit", CONTINUOUS).restriction(RestrictionKind.ONE_SPELL_TRAP_ACTIVATION_PER_TURN,
                         (ctx, c) -> c.controller() == ctx.opponent()));
 

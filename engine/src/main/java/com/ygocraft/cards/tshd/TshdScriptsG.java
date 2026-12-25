@@ -277,8 +277,7 @@ final class TshdScriptsG {
 
         // Batteryman Fuel Cell — 2 « Batteryman » face recto : depuis la main ; Sacrifiez-en un : 1 carte adverse en main.
         add(r, 74730899L,
-                on("plug", CONTINUOUS).handSpecialSummon((ctx, mats) -> mats.isEmpty()
-                        && me(ctx).monsters().stream().filter(c -> c.isFaceUp() && battery(c)).count() >= 2),
+                on("plug", CONTINUOUS).handSpecialSummon(ctx -> me(ctx).monsters().stream().filter(c -> c.isFaceUp() && battery(c)).count() >= 2),
                 on("eject", IGNITION).oncePerTurn()
                         .condition(ctx -> monsterUp(ctx.source()))
                         .cost(Cost.choose("ygocraft.select.tribute", ctx -> me(ctx).monsters().stream()

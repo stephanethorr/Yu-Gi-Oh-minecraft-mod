@@ -131,7 +131,7 @@ final class TaevScriptsD {
                 }).build());
         // Rainbow Dragon : 7 « Crystal Beast » de noms différents ; pas d'effet le tour de l'Invocation.
         add(r, 79856792L, EffectDefinition.builder("procedure", CONTINUOUS)
-                        .handSpecialSummon((ctx, mats) -> mats.isEmpty() && sevenCrystals(ctx)).build(),
+                        .handSpecialSummon(ctx -> sevenCrystals(ctx)).build(),
                 rule("no_normal", RestrictionKind.NO_NORMAL_SUMMON, Filters.self()),
                 rule("hand_only", RestrictionKind.SPECIAL_SUMMONED_ONLY_PROPERLY, Filters.self()),
                 EffectDefinition.builder("rainbow", QUICK).allowedInDamageStep().condition(ctx -> notThisTurn(ctx)

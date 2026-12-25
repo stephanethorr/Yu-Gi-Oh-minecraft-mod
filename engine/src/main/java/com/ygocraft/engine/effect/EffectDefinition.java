@@ -261,6 +261,9 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
             this.summonProcedure = new EffectParts.SummonProcedure(materials, true, 0, null, false, true); return this;
         }
 
+        /** Sans matériel : « Special Summon this card (from your hand) when … ». */
+        public Builder handSpecialSummon(EffectParts.Condition when) { return handSpecialSummon(new EffectParts.NoMaterials(when)); }
+
         public Builder handSpecialSummon(java.util.function.BiPredicate<EffectContext, java.util.List<com.ygocraft.engine.state.CardInstance>> materials) {
             this.summonProcedure = new EffectParts.SummonProcedure(materials, true); return this;
         }

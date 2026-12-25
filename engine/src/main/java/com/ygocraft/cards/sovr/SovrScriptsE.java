@@ -57,7 +57,7 @@ final class SovrScriptsE {
 
     private static void sabers(CardScriptRegistry r) {
         // XX-Saber Gardestrike
-        add(r, 42024143L, on("procedure", CONTINUOUS).handSpecialSummon((ctx, mats) -> mats.isEmpty() && me(ctx).monsters().isEmpty()
+        add(r, 42024143L, on("procedure", CONTINUOUS).handSpecialSummon(ctx -> me(ctx).monsters().isEmpty()
                 && me(ctx).graveyard().stream().filter(c -> named(c, "X-Saber")).count() >= 2));
 
         // X-Saber Axel

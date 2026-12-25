@@ -135,8 +135,7 @@ final class TshdScriptsD {
 
         // Blackwing - Gust the Backblast
         add(r, 52869807L,
-                on("procedure", CONTINUOUS).handSpecialSummon((ctx, mats) -> mats.isEmpty()
-                        && me(ctx).monsters().isEmpty() && me(ctx).spellTraps().isEmpty()),
+                on("procedure", CONTINUOUS).handSpecialSummon(ctx -> me(ctx).monsters().isEmpty() && me(ctx).spellTraps().isEmpty()),
                 on("gust", CONTINUOUS).scalingAura((ctx, c) -> c == ctx.attacker() && c.controller() == ctx.opponent()
                                 && ctx.state().battleStep() == BattleStep.DAMAGE && ctx.attackTarget() != null
                                 && ctx.attackTarget().controller() == ctx.controller() && wing(ctx.attackTarget()),

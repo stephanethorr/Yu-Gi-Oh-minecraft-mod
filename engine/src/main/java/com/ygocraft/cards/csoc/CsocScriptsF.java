@@ -199,8 +199,7 @@ final class CsocScriptsF {
                         }));
         // Goka, the Pyre of Malice
         add(r, 23116808L,
-                on("procedure", CONTINUOUS).handSpecialSummon((ctx, mats) -> mats.isEmpty()
-                        && me(ctx).monsters().stream().anyMatch(c -> ownFire(ctx, c))),
+                on("procedure", CONTINUOUS).handSpecialSummon(ctx -> me(ctx).monsters().stream().anyMatch(c -> ownFire(ctx, c))),
                 on("pyre", TRIGGER).destroysTargets().threatensMonsters(MonsterThreat.ANY_MONSTER)
                         .when((ctx, e) -> summonedSelf(ctx, e) && ctx.summonedByOwnProcedure(ctx.source()))
                         .target(Targeting.exactly(1, CsocScriptsF::ownFire))

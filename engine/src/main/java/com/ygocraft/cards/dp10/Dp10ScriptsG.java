@@ -82,8 +82,7 @@ final class Dp10ScriptsG {
 
         // Boost Warrior
         card(r, 80457744L,
-                on("procedure", CONTINUOUS).handSpecialSummon((ctx, mats) -> mats.isEmpty()
-                        && ctx.state().player(ctx.controller()).monsters().stream().anyMatch(c -> c.isFaceUp() && c.data.monster().isTuner())),
+                on("procedure", CONTINUOUS).handSpecialSummon(ctx -> ctx.state().player(ctx.controller()).monsters().stream().anyMatch(c -> c.isFaceUp() && c.data.monster().isTuner())),
                 on("defense", CONTINUOUS).restriction(RestrictionKind.PROCEDURE_IN_DEFENSE, Filters.self()),
                 on("boost", CONTINUOUS).scalingAura((ctx, c) -> up(c) && c.controller() == ctx.controller() && ctx.race(c) == MonsterRace.WARRIOR,
                         ctx -> 300, ctx -> 0));

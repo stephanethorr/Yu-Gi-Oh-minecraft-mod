@@ -77,8 +77,7 @@ final class CrmsScriptsB {
 
     /** « If you control a "Blackwing" monster other than X, you can Special Summon this card (from your hand) ». */
     private static EffectDefinition.Builder otherBlackwing(String name) {
-        return on("procedure", CONTINUOUS).handSpecialSummon((ctx, mats) -> mats.isEmpty()
-                && me(ctx).monsters().stream().anyMatch(c -> c.isFaceUp() && blackwing(c) && !Filters.hasName(c, name)));
+        return on("procedure", CONTINUOUS).handSpecialSummon(ctx -> me(ctx).monsters().stream().anyMatch(c -> c.isFaceUp() && blackwing(c) && !Filters.hasName(c, name)));
     }
 
     static void register(CardScriptRegistry r) {

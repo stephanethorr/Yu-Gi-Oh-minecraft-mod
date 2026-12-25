@@ -368,7 +368,7 @@ final class DrevScriptsG {
 
         // Alector, Sovereign of Birds — hand procedure; once per turn negate 1 face-up card for the turn; only 1 on the field.
         card(r, 17573739L,
-                on("own", CONTINUOUS).handSpecialSummon((ctx, mats) -> mats.isEmpty() && opponentHasTwoOfAnAttribute(ctx)),
+                on("own", CONTINUOUS).handSpecialSummon(ctx -> opponentHasTwoOfAnAttribute(ctx)),
                 rule("unique", RestrictionKind.UNIQUE_ON_FIELD, (ctx, c) -> false),
                 on("hush", IGNITION).oncePerTurn().condition(ctx -> monsterUp(ctx.source()))
                         .target(Targeting.exactly(1, (ctx, c) -> onFieldUp(c)))

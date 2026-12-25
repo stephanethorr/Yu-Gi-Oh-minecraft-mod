@@ -316,8 +316,7 @@ final class DrevScriptsC {
                         (ctx, c) -> c.controller() == ctx.controller() && ally(c)));
 
         // Ally of Justice Cosmic Gateway
-        add(r, 8822710L, on("procedure", CONTINUOUS).handSpecialSummon((ctx, mats) -> mats.isEmpty()
-                && ctx.state().player(ctx.opponent()).monsters().size() >= 2 && foeLightUp(ctx)));
+        add(r, 8822710L, on("procedure", CONTINUOUS).handSpecialSummon(ctx -> ctx.state().player(ctx.opponent()).monsters().size() >= 2 && foeLightUp(ctx)));
 
         // Ally of Justice Field Marshal
         add(r, 69461394L,

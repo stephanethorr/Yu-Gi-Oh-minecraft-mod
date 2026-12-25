@@ -194,7 +194,7 @@ final class Dt05ScriptsD {
 
         // Laval Burner
         r.register(SimpleScript.of(88958576L, on("procedure", CONTINUOUS)
-                .handSpecialSummon((ctx, mats) -> mats.isEmpty() && lavalNames(ctx, 3)).build()));
+                .handSpecialSummon(ctx -> lavalNames(ctx, 3)).build()));
 
         // Laval Judgment Lord
         Cost lord = banishLaval();

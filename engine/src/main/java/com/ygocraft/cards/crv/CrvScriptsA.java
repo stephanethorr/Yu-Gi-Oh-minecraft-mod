@@ -60,7 +60,7 @@ final class CrvScriptsA {
     static void register(CardScriptRegistry r) {
         // Cyber Dragon — If only your opponent controls a monster, you can Special Summon this card (from your hand).
         add(r, SimpleScript.of(70095154L, EffectDefinition.builder("procedure", EffectType.CONTINUOUS)
-                .handSpecialSummon((ctx, mats) -> mats.isEmpty() && ctx.state().player(ctx.controller()).monsters().isEmpty()
+                .handSpecialSummon(ctx -> ctx.state().player(ctx.controller()).monsters().isEmpty()
                         && !ctx.state().player(ctx.opponent()).monsters().isEmpty()).build()));
 
         // Cyber Twin / Cyber End Dragon (Fusions : hors de SCRIPTED, qui fournit les decks principaux du fuzz).
@@ -77,7 +77,7 @@ final class CrvScriptsA {
         // activate and to resolve this effect.
         add(r, new SimpleScript(79979666L, List.of(
                 EffectDefinition.builder("procedure", EffectType.CONTINUOUS)
-                        .handSpecialSummon((ctx, mats) -> mats.isEmpty() && ctx.state().player(ctx.controller()).hand().size() == 1).build(),
+                        .handSpecialSummon(ctx -> ctx.state().player(ctx.controller()).hand().size() == 1).build(),
                 EffectDefinition.builder("bubble", TRIGGER).optional().canMissTiming().drawsCards()
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid)
                         .condition(CrvScriptsA::bubblemanAlone)

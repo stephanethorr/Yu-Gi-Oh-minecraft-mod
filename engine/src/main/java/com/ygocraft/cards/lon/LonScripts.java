@@ -363,7 +363,7 @@ public final class LonScripts {
         // Gilasaurus — You can Special Summon this card (from your hand). If Summoned this way: your opponent can Special
         // Summon 1 monster from their GY.
         add(r, new SimpleScript(45894482L, List.of(
-                EffectDefinition.builder("procedure", EffectType.CONTINUOUS).handSpecialSummon((ctx, mats) -> mats.isEmpty()).build(),
+                EffectDefinition.builder("procedure", EffectType.CONTINUOUS).handSpecialSummon(ctx -> true).build(),
                 EffectDefinition.builder("gift", EffectType.TRIGGER).specialSummons()
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && ctx.summonedByOwnProcedure(ctx.source()))
                         .resolve(ctx -> {
