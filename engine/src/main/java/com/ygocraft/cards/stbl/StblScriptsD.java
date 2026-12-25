@@ -472,7 +472,7 @@ final class StblScriptsD {
                 on("exorcise", TRIGGER).optional().allowedInDamageStep()
                         .when((ctx, e) -> damagedFoe(ctx, e, ctx.equippedMonster(ctx.source())))
                         .target(Targeting.upTo(2, (ctx, c) -> inOppGrave(ctx, c) && c.data.isMonster()))
-                        .resolve(ctx -> List.copyOf(ctx.targets()).stream().filter(ctx::isStillValidTarget).toList().forEach(ctx::banish)));
+                        .resolve(ctx -> new java.util.ArrayList<>(ctx.targets()).stream().filter(ctx::isStillValidTarget).toList().forEach(ctx::banish)));
 
         // Troposphere
         add(r, 72144675L,
