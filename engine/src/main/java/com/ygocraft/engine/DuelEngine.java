@@ -1284,10 +1284,12 @@ public final class DuelEngine {
         boolean fromHand = hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_BANISHES_FROM_HAND);
         boolean fromDeck = hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_BANISHES_FROM_DECK);             // Malefic
         boolean anywhere = hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_BANISHES_HAND_FIELD_GRAVEYARD);   // Barbaros Ür
+        boolean fromExtra = hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_BANISHES_FROM_EXTRA);           // Malefic Stardust
         List<CardInstance> options = !proc.sends() && noBanishing() ? List.of() : anywhere ? java.util.stream.Stream.concat(
                         java.util.stream.Stream.concat(state.player(player).hand().stream(), state.player(player).monsters().stream())
                                 .filter(c -> c != m && proc.banishFilter().test(ctx, c)),
                         ctx.banishableGraveyardMonsters(proc.banishFilter()).stream()).distinct().toList()
+                : fromExtra ? state.player(player).extraDeck().stream().filter(c -> proc.banishFilter().test(ctx, c)).toList()
                 : fromDeck ? state.player(player).deck().stream().filter(c -> proc.banishFilter().test(ctx, c)).toList()
                 : fromHand ? state.player(player).hand().stream().filter(c -> c != m && proc.banishFilter().test(ctx, c)).toList() : all ? java.util.stream.Stream.concat(state.player(player).monsters().stream().filter(c -> proc.banishFilter().test(ctx, c)),
                         ctx.banishableGraveyardMonsters(proc.banishFilter()).stream()).distinct().toList()
@@ -3038,7 +3040,10 @@ public final class DuelEngine {
             boolean toDeck = !banished && !stuckOnField(c) && restricted(c, EffectParts.RestrictionKind.BATTLE_VICTIMS_SHUFFLED_INTO_DECK);   // Grave Protector
             boolean onTop = !banished && !toDeck && !stuckOnField(c) && (deckTopChoice.getOrDefault(c.uid, false)
                     || killer != null && restricted(killer, EffectParts.RestrictionKind.BATTLE_VICTIMS_TO_DECK_TOP));   // Ritual of Destruction
+            boolean onBottom = !banished && !toDeck && !onTop && !stuckOnField(c) && killer != null
+                    && restricted(killer, EffectParts.RestrictionKind.BATTLE_VICTIMS_TO_DECK_BOTTOM);              // Amazoness Trainee
             if (onTop) moveCard(c, ZoneType.DECK, 0, c.owner);
+            else if (onBottom) moveCard(c, ZoneType.DECK, -1, c.owner);
             else moveCard(c, banished ? ZoneType.BANISHED : toDeck ? ZoneType.DECK : ZoneType.GRAVEYARD, -1);
             if (toDeck && c.zone() == ZoneType.DECK) state.shuffleDeck(c.owner, rng);
             if (c.zone() == ZoneType.GRAVEYARD)                  // Helpoemer, Winged Sage Falcos
@@ -3567,6 +3572,7 @@ public final class DuelEngine {
                 if (e.type() != EffectType.TRIGGER || e.triggerWhen() == null) continue;
                 if (queued.contains(c.uid + ":" + e.key())) continue;
                 if (effectsNegated(c) || flipEffectsNegated(c) || prohibited(c) || monsterEffectsBlocked(c)) continue;  // ex. Piège Continu sous Jinzo ; carte interdite (Prohibition)
+                if (e.oncePerTurn() && softOptUsed.contains(c.uid + ":" + e.key())) continue;
                 if (e.hardOncePerTurn() && hardOptUsed.contains(c.controller() + ":" + c.data.id() + ":" + e.key())) continue;
                 Ctx ctx = new Ctx(c, c.controller(), List.of());
                 int who = c.controller();
@@ -4347,6 +4353,9 @@ public final class DuelEngine {
     /** Une carte face recto non annulée impose cette règle à tout le duel (son filtre n'est pas utilisé). */
     /** Une carte face recto dont la règle NO_BATTLE_PHASE est vraie interdit la Battle Phase aux deux joueurs. */
     private boolean battlePhaseBarred() {
+        for (Object[] f : floatingRestrictions)                  // Wattlemur : « during their next turn »
+            if ((int) f[0] >= state.turnNumber() && f[1] == EffectParts.RestrictionKind.NO_BATTLE_PHASE && ((EffectParts.CardFilter) f[2])
+                    .test(new Ctx((CardInstance) f[3], (int) f[4], List.of()), (CardInstance) f[3])) return true;
         for (CardInstance src : state.allCards()) {
             if (!src.zone().isOnField() || !src.isFaceUp() || effectsNegated(src)) continue;
             for (EffectDefinition e : effectsOf(src))

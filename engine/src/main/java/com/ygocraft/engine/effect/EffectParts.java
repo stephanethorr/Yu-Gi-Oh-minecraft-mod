@@ -977,7 +977,11 @@ public final class EffectParts {
         /** les monstres concernés ne peuvent pas être ciblés par des effets de Piège (Jurrac Titano) */
         CANNOT_BE_TARGETED_BY_TRAPS,
         /** face recto en Attaque : l'adversaire subit les dommages d'effet de SES cartes que le contrôleur aurait subis (Draco-Equiste) */
-        REFLECTS_EFFECT_DAMAGE
+        REFLECTS_EFFECT_DAMAGE,
+        /** les monstres détruits au combat PAR un monstre concerné vont au-dessous du Deck de leur propriétaire (Amazoness Trainee) */
+        BATTLE_VICTIMS_TO_DECK_BOTTOM,
+        /** règle de la carte : la procédure « by banishing … from your Extra Deck » (Malefic Stardust Dragon) */
+        PROCEDURE_BANISHES_FROM_EXTRA
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}
