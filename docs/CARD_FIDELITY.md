@@ -8,7 +8,7 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
 ## Écarts restants (connus)
 
 - TDGS : Nitro Warrior (la 2e attaque n'est pas imposée sur le monstre redressé), Psychic Commander (LP payés à la résolution).
-- ABPF / TSHD / spéciaux : Obelisk (le client propose encore « Poser », le serveur refuse) ; Djinn (effet greffé sur le Rituel, tombe si
+- ABPF / TSHD / spéciaux : Djinn (effet greffé sur le Rituel, tombe si
   annulé) ; Worm Gulse ne compte pas son propre retournement ; Jeton Koa'ki Meiru d'id inventé ; Gravekeeper's Priestess ne donne que le
   nom Necrovalley ; Infernity Avenger lit le Niveau imprimé ; Drill Synchron juge la position à la déclaration ; Underground Arachnid
   détruit l'Équipement sans demander ; Machine Assembly Line ignore les Jetons Machine détruits ; Wattgiraffe / Wattfox ne bloquent pas
@@ -1200,6 +1200,9 @@ control ».
 | Moins de Sacrifices pour l'Invocation mais pas pour la Pose | `FEWER_TRIBUTES_NOT_FOR_SET` | Majestic Mech - Ohka, Goryu |
 | Question posée hors chaîne par un observateur | `ctx.applyOutsideChain(r)` | Layard the Liberator |
 | Jeton qui copie en continu un monstre | compteur `DuelEngine.MIRROR_KEY` | Victory Viper XX03, Power Capsule |
+| Victimes au combat renvoyées sous le Deck | `BATTLE_VICTIMS_TO_DECK_BOTTOM` | Amazoness Trainee |
+| Procédure qui bannit depuis l'Extra Deck | `PROCEDURE_BANISHES_FROM_EXTRA` | Malefic Stardust Dragon |
+| « Pas de Battle Phase » au prochain tour d'un joueur | `ctx.restrictUntilEndOfTurn(NO_BATTLE_PHASE, …)` | Wattlemur |
 | Effet d'une Magie du Cimetière au tour suivant, sans coût | compteur `DuelEngine.USABLE_FROM_GRAVE_KEY` | Diamond Dude |
 | Après chaque Contre-Piège | `EojScriptsB.afterEachCounterTrapResolves` | Bountiful Artemis, Layard |
 | Monstre lié à la présence d'une autre carte | `ctx.watchEvents(Integer.MAX_VALUE, …)` | Aussa, Eria, Hiita, Wynn |

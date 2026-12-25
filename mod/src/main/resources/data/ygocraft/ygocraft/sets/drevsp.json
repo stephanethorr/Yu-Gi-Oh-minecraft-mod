@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "DREVSP",
+  "name": {
+    "en": "Duelist Revolution Sneak Peek Participation Card"
+  },
+  "release_date": "2010-08-07",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/drevsp.json",
+  "boosters": [
+    "ygocraft:drevsp_special"
+  ],
+  "cover_card": 45815891
+}

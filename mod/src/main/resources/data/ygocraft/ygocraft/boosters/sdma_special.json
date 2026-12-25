@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Structure Deck: Marik (TCG)"
+  },
+  "category": "special",
+  "price": 1000,
+  "sets": [
+    "SDMA"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [],
+  "cover_card": 102380,
+  "image_url": "https://images.ygoprodeck.com/images/sets/SDMA.jpg"
+}

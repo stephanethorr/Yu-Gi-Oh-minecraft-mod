@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": {
+    "en": "World Championship 2010 Card Pack"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "WCPP"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "rare": 26
+      }
+    }
+  ],
+  "cover_card": 97973387,
+  "image_url": "https://images.ygoprodeck.com/images/sets/WCPP.jpg"
+}

@@ -30,6 +30,12 @@ public interface EffectContext {
     List<CardInstance> targets();
     default CardInstance target(int i) { return targets().get(i); }
 
+    /** Une activation de ce tour (même annulée ensuite). {@code card} : activation d'une carte Magie/Piège (pas l'effet d'une carte). */
+    record Activation(int turn, int player, int uid, boolean card) {}
+
+    /** Toutes les activations de ce tour, dans l'ordre, que la source ait été en jeu ou non (Naturia Spiderfang, Rosewhip). */
+    List<Activation> activationsThisTurn();
+
     /** Une cible est-elle toujours valide à la résolution (encore au même endroit, face recto…) ? */
     boolean isStillValidTarget(CardInstance target);
 
@@ -110,6 +116,8 @@ public interface EffectContext {
     List<com.ygocraft.engine.event.DuelEvent> triggerEvents();
     /** Monstres que vous contrôliez, détruits au combat ce tour-ci, où qu'ils soient maintenant (à lire seulement : Human-Wave Tactics). */
     List<CardInstance> battleLossesThisTurn();
+    /** Monstres que {@code player} contrôlait, détruits au combat ce tour-ci, Jetons compris (Rhinotaurus). */
+    int battleLossCount(int player);
     /**
      * Effet qui attend un événement jusqu'à la fin du tour {@code lastTurn}, sans chaîne et sans que la source reste sur le Terrain ;
      * {@code onEvent} renvoie true quand il a servi (Dora of Fate).
@@ -267,6 +275,9 @@ public interface EffectContext {
     /** L'attaque en cours devient une attaque directe (Astral Barrier). @return false hors attaque sur un monstre */
     boolean makeAttackDirect();
     void returnToHand(CardInstance c);
+
+    /** Carte dont l'effet a ajouté {@code c} (toujours en main) depuis le Deck, sinon null (R-Genex Oracle). */
+    com.ygocraft.engine.card.CardData addedToHandBy(CardInstance c);
 
     /** Montre une carte aux deux joueurs (information publique : événement {@code CardRevealed}). */
     void reveal(CardInstance c);
@@ -760,7 +771,9 @@ public interface EffectContext {
     void markUsedThisTurn(String key);
 
     /** Relinquished : {@code monster} devient une Carte d'Équipement (zone Magie/Piège de {@code holder}) équipée à {@code holder}. */
-    boolean equipMonster(CardInstance monster, CardInstance holder);
+    default boolean equipMonster(CardInstance monster, CardInstance holder) { return equipMonsterOnSide(monster, holder, holder.controller()); }
+    /** Même chose, la Carte d'Équipement restant dans la zone Magie/Piège de {@code side} (Worm Millidith sur un monstre adverse). */
+    boolean equipMonsterOnSide(CardInstance monster, CardInstance holder, int side);
 
     /**
      * Double Spell : cette Magie d'un Cimetière pourrait-elle être utilisée maintenant par le contrôleur comme s'il
@@ -1044,6 +1057,15 @@ public interface EffectContext {
 
     /** Barrel Behind the Door : les dommages que ce maillon infligerait à {@code player} sont infligés à son adversaire. */
     void redirectDamage(com.ygocraft.engine.chain.ChainLink link, int player);
+
+    /** Les dommages de ce maillon font gagner autant de LP à la place (Damage Eater). */
+    void damageBecomesLp(com.ygocraft.engine.chain.ChainLink link);
+
+    /** Le maillon agit-il (dommages, gain de LP, pioche) sur un seul joueur ? (Mystical Refpanel) */
+    boolean affectsOnePlayer(com.ygocraft.engine.chain.ChainLink link);
+
+    /** Dommages, gains de LP et pioches de ce maillon vont à l'autre joueur. */
+    void swapPlayers(com.ygocraft.engine.chain.ChainLink link);
 
     /** Trap of Board Eraser : {@code player} ne subit pas les dommages d'effet de ce maillon. */
     void negateDamage(com.ygocraft.engine.chain.ChainLink link, int player);

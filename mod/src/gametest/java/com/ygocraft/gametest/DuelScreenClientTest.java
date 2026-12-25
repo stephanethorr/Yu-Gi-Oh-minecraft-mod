@@ -2507,6 +2507,7 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
         deckTops.add(new com.ygocraft.engine.state.CardView(9045, 39711336L, me, com.ygocraft.engine.state.ZoneType.HAND, -1,
                 null, true, 0, 0, 0));
         deckTops.add(fakeCard(9047, 501000000L, me, com.ygocraft.engine.state.ZoneType.HAND, -1));      // Ulevo : 3 Sacrifices, jamais Posé
+        deckTops.add(fakeCard(9048, 10000000L, me, com.ygocraft.engine.state.ZoneType.HAND, -1));      // Obelisk : idem
         // Lava Golem : ses matériels sont les monstres de l'ADVERSAIRE
         deckTops.add(new com.ygocraft.engine.state.CardView(9046, 102380L, me, com.ygocraft.engine.state.ZoneType.HAND, -1,
                 null, true, 0, 0, 0));
@@ -2538,6 +2539,11 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
         if (!ulevoButtons.contains("ygocraft.ui.action.summon") || ulevoButtons.contains("ygocraft.ui.action.set"))
             throw new AssertionError("Ulevo : Invocation sans Pose attendue, boutons " + ulevoButtons);
         ctx.takeScreenshot("16d_ulevo_trois_sacrifices");
+        ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testClickCard(9048));
+        ctx.waitTicks(5);
+        var obeliskButtons = ctx.computeOnClient(mc -> ((DuelScreen) mc.gui.screen()).testButtonKeys());
+        if (!obeliskButtons.contains("ygocraft.ui.action.summon") || obeliskButtons.contains("ygocraft.ui.action.set"))
+            throw new AssertionError("Obelisk : Invocation sans Pose attendue, boutons " + obeliskButtons);
         ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testClickCard(9045));
         ctx.waitTicks(5);
         var richieButtons = ctx.computeOnClient(mc -> ((DuelScreen) mc.gui.screen()).testButtonKeys());

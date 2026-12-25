@@ -25,6 +25,9 @@ public final class DuelState {
     private final Chain chain = new Chain();
     private int nextUid = 1;
 
+    /** Change à chaque nouvelle carte du duel : sert à périmer les caches sur « les cartes en jeu ». */
+    public int uidStamp() { return nextUid; }
+
     private int turnNumber = 0;
     private int turnPlayer = 0;
     private Phase phase = Phase.DRAW;

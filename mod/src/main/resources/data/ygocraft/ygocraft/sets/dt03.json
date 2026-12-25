@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "DT03",
+  "name": {
+    "en": "Duel Terminal 3"
+  },
+  "release_date": "2010-09-25",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 100,
+  "cards": "ygocraft:cards/dt03.json",
+  "boosters": [
+    "ygocraft:dt03_special"
+  ],
+  "cover_card": 39477584
+}

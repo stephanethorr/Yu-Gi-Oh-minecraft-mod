@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "J807",
+  "name": {
+    "en": "Shonen Jump Vol. 8, Issue 7 promotional card"
+  },
+  "release_date": "2010-07-01",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/j807.json",
+  "boosters": [
+    "ygocraft:j807_special"
+  ],
+  "cover_card": 9666558
+}

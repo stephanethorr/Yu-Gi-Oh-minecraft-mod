@@ -1,0 +1,811 @@
+{
+  "format": 1,
+  "set": "SDMA",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-25",
+  "cards": [
+    {
+      "id": 38445524,
+      "set_number": "SDMA-EN001",
+      "rarity": "common",
+      "name": {
+        "en": "Gil Garth",
+        "fr": "Gil Garth"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1800,
+      "def": 1200,
+      "text": {
+        "en": "This steel-armored terror machine ruthlessly strikes down enemies with its giant katana.",
+        "fr": "Cette machine redoutable à l'armure d'acier pourfend sans pitié ses ennemis à l'aide de son katana géant."
+      },
+      "image": {
+        "id": 38445524
+      }
+    },
+    {
+      "id": 83011277,
+      "set_number": "SDMA-EN002",
+      "rarity": "common",
+      "name": {
+        "en": "Mystic Tomato",
+        "fr": "Tomate Mystique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "plant",
+      "level": 4,
+      "atk": 1400,
+      "def": 1100,
+      "text": {
+        "en": "When this card is destroyed by battle and sent to the GY: You can Special Summon 1 DARK monster with 1500 or less ATK from your Deck, in face-up Attack Position.",
+        "fr": "Lorsque cette carte est détruite au combat et envoyée au Cimetière : vous pouvez Invoquer Spécialement 1 monstre TÉNÈBRES avec max. 1500 ATK depuis votre Deck en Position d'Attaque face recto."
+      },
+      "image": {
+        "id": 83011277
+      }
+    },
+    {
+      "id": 56043446,
+      "set_number": "SDMA-EN003",
+      "rarity": "common",
+      "name": {
+        "en": "Viser Des",
+        "fr": "Viser Des le Maléfique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 500,
+      "def": 1200,
+      "text": {
+        "en": "If this card is Normal Summoned: Target 1 monster your opponent controls; during your third Standby Phase after this effect's activation, destroy that monster. This card cannot be destroyed by battle while the targeted monster is on the field.",
+        "fr": "Si cette carte est Invoquée Normalement : ciblez 1 monstre contrôlé par votre adversaire ; durant votre troisième Standby Phase après l'activation de cet effet, détruisez le monstre. Cette carte ne peut pas être détruite au combat tant que le monstre ciblé est sur le Terrain."
+      },
+      "image": {
+        "id": 56043446
+      }
+    },
+    {
+      "id": 99747800,
+      "set_number": "SDMA-EN004",
+      "rarity": "common",
+      "name": {
+        "en": "Legendary Fiend",
+        "fr": "Démon Légendaire"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 6,
+      "atk": 1500,
+      "def": 1800,
+      "text": {
+        "en": "Once per turn, during your Standby Phase: This card gains 700 ATK.",
+        "fr": "Une fois par tour, durant votre Standby Phase : cette carte gagne 700 ATK."
+      },
+      "image": {
+        "id": 99747800
+      }
+    },
+    {
+      "id": 90980792,
+      "set_number": "SDMA-EN005",
+      "rarity": "common",
+      "name": {
+        "en": "Dark Jeroid",
+        "fr": "Jeroid des Ténèbres"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1200,
+      "def": 1500,
+      "text": {
+        "en": "If this card is Summoned: Target 1 face-up monster on the field; it loses 800 ATK.",
+        "fr": "Si cette carte est Invoquée : ciblez 1 monstre face recto sur le Terrain ; il perd 800 ATK."
+      },
+      "image": {
+        "id": 90980792
+      }
+    },
+    {
+      "id": 4335645,
+      "set_number": "SDMA-EN006",
+      "rarity": "common",
+      "name": {
+        "en": "Newdoria",
+        "fr": "Newdoria"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1200,
+      "def": 800,
+      "text": {
+        "en": "If this card is destroyed by battle and sent to the GY: Target 1 monster on the field; destroy that target.",
+        "fr": "Si cette carte est détruite au combat et envoyée au Cimetière : ciblez 1 monstre sur le Terrain ; détruisez la cible."
+      },
+      "image": {
+        "id": 4335645
+      }
+    },
+    {
+      "id": 24317029,
+      "set_number": "SDMA-EN007",
+      "rarity": "common",
+      "name": {
+        "en": "Gravekeeper's Spy",
+        "fr": "Espion des Protecteurs du Tombeau"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1200,
+      "def": 2000,
+      "text": {
+        "en": "FLIP: Special Summon 1 \"Gravekeeper's\" monster with 1500 or less ATK from your Deck.",
+        "fr": "FLIP : Invoquez Spécialement 1 monstre \"Protecteurs du Tombeau\" avec max. 1500 ATK depuis votre Deck."
+      },
+      "image": {
+        "id": 24317029
+      }
+    },
+    {
+      "id": 50712728,
+      "set_number": "SDMA-EN008",
+      "rarity": "common",
+      "name": {
+        "en": "Gravekeeper's Curse",
+        "fr": "Malédiction des Protecteurs du Tombeau"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 3,
+      "atk": 800,
+      "def": 800,
+      "text": {
+        "en": "If this card is Summoned: Inflict 500 damage to your opponent.",
+        "fr": "Si cette carte est Invoquée : infligez 500 points de dommages à votre adversaire."
+      },
+      "image": {
+        "id": 50712728
+      }
+    },
+    {
+      "id": 37101832,
+      "set_number": "SDMA-EN009",
+      "rarity": "common",
+      "name": {
+        "en": "Gravekeeper's Guard",
+        "fr": "Garde des Protecteurs du Tombeau"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1000,
+      "def": 1900,
+      "text": {
+        "en": "FLIP: Target 1 monster your opponent controls; return that target to the hand.",
+        "fr": "FLIP : Ciblez 1 monstre contrôlé par votre adversaire ; renvoyez la cible à la main."
+      },
+      "image": {
+        "id": 37101832
+      }
+    },
+    {
+      "id": 63695531,
+      "set_number": "SDMA-EN010",
+      "rarity": "common",
+      "name": {
+        "en": "Gravekeeper's Spear Soldier",
+        "fr": "Lancier des Protecteurs du Tombeau"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1500,
+      "def": 1000,
+      "text": {
+        "en": "If this card attacks a Defense Position monster, inflict piercing Battle Damage to your opponent.",
+        "fr": "Si cette carte attaque un monstre en Position de Défense, infligez des dommages de combat perçants à votre adversaire."
+      },
+      "image": {
+        "id": 63695531
+      }
+    },
+    {
+      "id": 62473983,
+      "set_number": "SDMA-EN011",
+      "rarity": "common",
+      "name": {
+        "en": "Gravekeeper's Chief",
+        "fr": "Chef des Protecteurs du Tombeau"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 5,
+      "atk": 1900,
+      "def": 1200,
+      "text": {
+        "en": "You can only control 1 face-up \"Gravekeeper's Chief\". Your GY is unaffected by \"Necrovalley\". When this card is Tribute Summoned: You can target 1 \"Gravekeeper's\" monster in your GY; Special Summon that target.",
+        "fr": "Vous ne pouvez contrôler qu'1 \"Chef des Protecteurs du Tombeau\" face recto. Votre Cimetière n'est pas affecté par \"Vallée Mortuaire\". Lorsque cette carte est Invoquée par Sacrifice : vous pouvez cibler 1 monstre \"Protecteurs du Tombeau\" dans votre Cimetière ; Invoquez Spécialement la cible."
+      },
+      "image": {
+        "id": 62473983
+      }
+    },
+    {
+      "id": 99877698,
+      "set_number": "SDMA-EN012",
+      "rarity": "common",
+      "name": {
+        "en": "Gravekeeper's Cannonholder",
+        "fr": "Canonnier des Protecteurs du Tombeau"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1400,
+      "def": 1200,
+      "text": {
+        "en": "You can Tribute 1 \"Gravekeeper's\" monster, except \"Gravekeeper's Cannonholder\"; inflict 700 damage to your opponent.",
+        "fr": "Vous pouvez Sacrifier 1 monstre \"Protecteurs du Tombeau\" (\"Canonnier des Protecteurs du Tombeau\" exclu) ; infligez 700 points de dommages à votre adversaire."
+      },
+      "image": {
+        "id": 99877698
+      }
+    },
+    {
+      "id": 25262697,
+      "set_number": "SDMA-EN013",
+      "rarity": "common",
+      "name": {
+        "en": "Gravekeeper's Assailant",
+        "fr": "Assaillant des Protecteurs du Tombeau"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1500,
+      "def": 1500,
+      "text": {
+        "en": "When this card declares an attack while \"Necrovalley\" is on the field: You can target 1 face-up monster your opponent controls; change that target's battle position.",
+        "fr": "Lorsque cette carte déclare une attaque tant que \"Vallée Mortuaire\" est sur le Terrain : vous pouvez cibler 1 monstre face recto contrôlé par votre adversaire ; changez la position de combat de la cible."
+      },
+      "image": {
+        "id": 25262697
+      }
+    },
+    {
+      "id": 102380,
+      "set_number": "SDMA-EN014",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Lava Golem",
+        "fr": "Golem de Lave"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "fiend",
+      "level": 8,
+      "atk": 3000,
+      "def": 2500,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must first be Special Summoned (from your hand) to your opponent's field by Tributing 2 monsters they control. You cannot Normal Summon/Set the turn you Special Summon this card. Once per turn, during your Standby Phase: Take 1000 damage.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Doit d'abord être Invoquée Spécialement (depuis votre main) sur le Terrain de votre adversaire en Sacrifiant 2 monstres qu'il contrôle. Vous ne pouvez pas Invoquer/Poser Normalement le tour où vous Invoquez Spécialement cette carte. Une fois par tour, durant votre Standby Phase : recevez 1000 points de dommages."
+      },
+      "image": {
+        "id": 102380
+      }
+    },
+    {
+      "id": 99050989,
+      "set_number": "SDMA-EN015",
+      "rarity": "common",
+      "name": {
+        "en": "Drillago",
+        "fr": "Drillago"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "machine",
+      "level": 4,
+      "atk": 1600,
+      "def": 1100,
+      "text": {
+        "en": "If the only cards your opponent controls are face-up monsters with 1600 or more ATK, this card can attack your opponent directly.",
+        "fr": "Si les seules cartes contrôlées par votre adversaire sont des monstres face recto avec min. 1600 ATK, cette carte peut attaquer directement votre adversaire."
+      },
+      "image": {
+        "id": 99050989
+      }
+    },
+    {
+      "id": 52090844,
+      "set_number": "SDMA-EN016",
+      "rarity": "common",
+      "name": {
+        "en": "Bowganian",
+        "fr": "Bowganian"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "machine",
+      "level": 3,
+      "atk": 1300,
+      "def": 1000,
+      "text": {
+        "en": "Once per turn, during your Standby Phase: Inflict 600 damage to your opponent.",
+        "fr": "Une fois par tour, durant votre Standby Phase : infligez 600 points de dommages à votre adversaire."
+      },
+      "image": {
+        "id": 52090844
+      }
+    },
+    {
+      "id": 17393207,
+      "set_number": "SDMA-EN017",
+      "rarity": "common",
+      "name": {
+        "en": "Gravekeeper's Commandant",
+        "fr": "Commandant des Protecteurs du Tombeau"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1600,
+      "def": 1500,
+      "text": {
+        "en": "You can discard this card to the Graveyard; add 1 \"Necrovalley\" from your Deck to your hand.",
+        "fr": "Vous pouvez défausser cette carte au Cimetière ; ajoutez 1 \"Vallée Mortuaire\" depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 17393207
+      }
+    },
+    {
+      "id": 3825890,
+      "set_number": "SDMA-EN018",
+      "rarity": "common",
+      "name": {
+        "en": "Gravekeeper's Visionary",
+        "fr": "Oracle des Protecteurs du Tombeau"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 8,
+      "atk": 2000,
+      "def": 1800,
+      "text": {
+        "en": "You can Tribute Summon this card by Tributing 1 \"Gravekeeper's\" monster. This card gains 200 ATK for each \"Gravekeeper's\" monster in your Graveyard. If this face-up card would be destroyed, you can discard 1 \"Gravekeeper's\" monster instead.",
+        "fr": "Vous pouvez Invoquer par Sacrifice cette carte en Sacrifiant 1 monstre \"Protecteurs du Tombeau\". Cette carte gagne 200 ATK pour chaque monstre \"Protecteurs du Tombeau\" dans votre Cimetière. Si cette carte face recto va être détruite, vous pouvez défausser 1 monstre \"Protecteurs du Tombeau\" à la place."
+      },
+      "image": {
+        "id": 3825890
+      }
+    },
+    {
+      "id": 30213599,
+      "set_number": "SDMA-EN019",
+      "rarity": "common",
+      "name": {
+        "en": "Gravekeeper's Descendant",
+        "fr": "Héritier des Protecteurs du Tombeau"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1500,
+      "def": 1200,
+      "text": {
+        "en": "You can Tribute 1 other face-up \"Gravekeeper's\" monster to target 1 card your opponent controls; destroy that target.",
+        "fr": "Vous pouvez Sacrifier 1 autre monstre \"Protecteurs du Tombeau\" face recto pour cibler 1 carte contrôlée par votre adversaire ; détruisez la cible."
+      },
+      "image": {
+        "id": 30213599
+      }
+    },
+    {
+      "id": 5318639,
+      "set_number": "SDMA-EN020",
+      "rarity": "common",
+      "name": {
+        "en": "Mystical Space Typhoon",
+        "fr": "Typhon d'Espace Mystique"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Target 1 Spell/Trap on the field; destroy that target.",
+        "fr": "Ciblez 1 Magie/Piège sur le Terrain ; détruisez la cible."
+      },
+      "image": {
+        "id": 5318639
+      }
+    },
+    {
+      "id": 58775978,
+      "set_number": "SDMA-EN021",
+      "rarity": "common",
+      "name": {
+        "en": "Nightmare's Steelcage",
+        "fr": "Cage d'Acier de Cauchemar"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "This card remains on the field for 2 of your opponent's turns. While this card is face-up on the field, no monsters can attack.",
+        "fr": "Cette carte reste sur le Terrain pour 2 tours de votre adversaire. Tant que cette carte est face recto sur le Terrain, aucun monstre ne peut attaquer."
+      },
+      "image": {
+        "id": 58775978
+      }
+    },
+    {
+      "id": 31036355,
+      "set_number": "SDMA-EN022",
+      "rarity": "common",
+      "name": {
+        "en": "Creature Swap",
+        "fr": "Permutation de Créature"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Each player chooses 1 monster they control and switches control of those monsters with each other. Those monsters cannot change their battle positions for the rest of this turn.",
+        "fr": "Chaque joueur choisit 1 monstre qu'il contrôle et échange son contrôle avec celui choisi par l'adversaire. Le reste de ce tour, ces monstres ne peuvent pas changer de position de combat."
+      },
+      "image": {
+        "id": 31036355
+      }
+    },
+    {
+      "id": 14087893,
+      "set_number": "SDMA-EN023",
+      "rarity": "common",
+      "name": {
+        "en": "Book of Moon",
+        "fr": "Le Livre de la Lune"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Target 1 face-up monster on the field; change that target to face-down Defense Position.",
+        "fr": "Ciblez 1 monstre face recto sur le Terrain ; changez la cible en Position de Défense face verso."
+      },
+      "image": {
+        "id": 14087893
+      }
+    },
+    {
+      "id": 85562745,
+      "set_number": "SDMA-EN024",
+      "rarity": "common",
+      "name": {
+        "en": "Dark Room of Nightmare",
+        "fr": "Chambre Ténébreuse du Cauchemar"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Each time your opponent takes damage from a card effect, except \"Dark Room of Nightmare\", inflict 300 damage to your opponent.",
+        "fr": "Chaque fois que votre adversaire subit des dommages par l'effet d'une carte, excepté \"Chambre Ténébreuse du Cauchemar\", infligez 300 points de dommages à votre adversaire."
+      },
+      "image": {
+        "id": 85562745
+      }
+    },
+    {
+      "id": 47355498,
+      "set_number": "SDMA-EN025",
+      "rarity": "common",
+      "name": {
+        "en": "Necrovalley",
+        "fr": "Vallée Mortuaire"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "All \"Gravekeeper's\" monsters gain 500 ATK and DEF. Cards in the Graveyard cannot be banished. Negate any card effect that would move a card in the Graveyard to a different place. Negate any card effect that changes Types or Attributes in the Graveyard.",
+        "fr": "Tous les monstres \"Protecteurs du Tombeau\" gagnent 500 ATK/DEF. Les cartes dans le Cimetière ne peuvent pas être bannies. Annulez les effets de carte qui vont déplacer une carte dans le Cimetière à un autre endroit. Annulez les effets de carte qui changent les Types ou Attributs dans le Cimetière."
+      },
+      "image": {
+        "id": 47355498
+      }
+    },
+    {
+      "id": 81439174,
+      "set_number": "SDMA-EN026",
+      "rarity": "common",
+      "name": {
+        "en": "Foolish Burial"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Send 1 monster from your Deck to the Graveyard."
+      },
+      "image": {
+        "id": 81439174
+      }
+    },
+    {
+      "id": 98494543,
+      "set_number": "SDMA-EN027",
+      "rarity": "common",
+      "name": {
+        "en": "Magical Stone Excavation",
+        "fr": "Excavation de Pierre Magique"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Discard 2 cards, then target 1 Spell in your GY; add it to your hand.",
+        "fr": "Défaussez 2 cartes, puis ciblez 1 Magie dans votre Cimetière ; ajoutez-la à votre main."
+      },
+      "image": {
+        "id": 98494543
+      }
+    },
+    {
+      "id": 1475311,
+      "set_number": "SDMA-EN028",
+      "rarity": "common",
+      "name": {
+        "en": "Allure of Darkness",
+        "fr": "Invitation des Ténèbres"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Draw 2 cards, then banish 1 DARK monster from your hand, or, if you do not have any in your hand, send your entire hand to the GY.",
+        "fr": "Piochez 2 cartes, puis bannissez 1 monstre TÉNÈBRES depuis votre main, ou, si vous n'en avez aucun dans votre main, envoyez toute votre main au Cimetière."
+      },
+      "image": {
+        "id": 1475311
+      }
+    },
+    {
+      "id": 41356845,
+      "set_number": "SDMA-EN029",
+      "rarity": "common",
+      "name": {
+        "en": "Acid Trap Hole"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 face-down Defense Position monster on the field; flip it face-up, then destroy it if its DEF is 2000 or less, or return it face-down if its DEF is more than 2000."
+      },
+      "image": {
+        "id": 41356845
+      }
+    },
+    {
+      "id": 44095762,
+      "set_number": "SDMA-EN030",
+      "rarity": "common",
+      "name": {
+        "en": "Mirror Force",
+        "fr": "Force de Miroir"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When an opponent's monster declares an attack: Destroy all your opponent's Attack Position monsters.",
+        "fr": "Lorsqu'un monstre de l'adversaire déclare une attaque : détruisez tous les monstres en Position d'Attaque de votre adversaire."
+      },
+      "image": {
+        "id": 44095762
+      }
+    },
+    {
+      "id": 98139712,
+      "set_number": "SDMA-EN031",
+      "rarity": "common",
+      "name": {
+        "en": "Skull Invitation",
+        "fr": "L'appel du Squelette"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Each time a card(s) is sent to the Graveyard, inflict 300 damage to its owner for each card sent.",
+        "fr": "Chaque fois qu'une carte est envoyée au Cimetière, infligez 300 points de dommages à son propriétaire pour chaque carte envoyée."
+      },
+      "image": {
+        "id": 98139712
+      }
+    },
+    {
+      "id": 65830223,
+      "set_number": "SDMA-EN032",
+      "rarity": "common",
+      "name": {
+        "en": "Coffin Seller",
+        "fr": "Vendeur de Cercueils"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Each time a monster(s) is sent to your opponent's GY: Inflict 300 damage to your opponent.",
+        "fr": "Chaque fois qu'un ou plusieurs monstres sont envoyés au Cimetière de votre adversaire : infligez 300 points de dommages à votre adversaire."
+      },
+      "image": {
+        "id": 65830223
+      }
+    },
+    {
+      "id": 54704216,
+      "set_number": "SDMA-EN033",
+      "rarity": "common",
+      "name": {
+        "en": "Nightmare Wheel",
+        "fr": "Roue du Cauchemar"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Activate this card by targeting 1 monster your opponent controls; it cannot attack or change its battle position. When it leaves the field, destroy this card. Once per turn, during your Standby Phase: Inflict 500 damage to your opponent. That monster must be on the field to activate and to resolve this effect.",
+        "fr": "Activez cette carte en ciblant 1 monstre contrôlé par votre adversaire ; il ne peut ni attaquer ni changer sa position de combat. Lorsqu'il quitte le Terrain, détruisez cette carte. Une fois par tour, durant votre Standby Phase : infligez 500 points de dommages à votre adversaire. Le monstre doit être sur le Terrain pour activer et résoudre cet effet."
+      },
+      "image": {
+        "id": 54704216
+      }
+    },
+    {
+      "id": 26905245,
+      "set_number": "SDMA-EN034",
+      "rarity": "common",
+      "name": {
+        "en": "Metal Reflect Slime",
+        "fr": "Slime Métallique"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Special Summon this card in Defense Position as an Effect Monster (Aqua/WATER/Level 10/ATK 0/DEF 3000). (This card is also still a Trap.) This card cannot attack.",
+        "fr": "Invoquez Spécialement cette carte en Position de Défense comme un Monstre à Effet (Aqua/EAU/Niveau 10/ATK 0/DEF 3000). (Cette carte est toujours aussi un Piège.) Si elle est Invoquée de cette façon, cette carte ne peut pas attaquer."
+      },
+      "image": {
+        "id": 26905245
+      }
+    },
+    {
+      "id": 1224927,
+      "set_number": "SDMA-EN035",
+      "rarity": "common",
+      "name": {
+        "en": "Malevolent Catastrophe",
+        "fr": "Catastrophe Infernale"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When an opponent's monster declares an attack: Destroy all Spell and Trap Cards on the field.",
+        "fr": "Lorsqu'un monstre de votre adversaire déclare une attaque : détruisez toutes les Cartes Magie/Piège sur le Terrain."
+      },
+      "image": {
+        "id": 1224927
+      }
+    },
+    {
+      "id": 5562461,
+      "set_number": "SDMA-EN036",
+      "rarity": "common",
+      "name": {
+        "en": "Dark Illusion",
+        "fr": "Illusion des Ténèbres"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "When a Spell/Trap Card, or monster effect, is activated that targets a DARK monster on the field: Negate the activation, and if you do, destroy that card.",
+        "fr": "Lorsqu'une Carte Magie/Piège ou un effet de monstre qui cible un monstre TÉNÈBRES sur le Terrain est activé : annulez l'activation, et si vous le faites, détruisez la carte."
+      },
+      "image": {
+        "id": 5562461
+      }
+    },
+    {
+      "id": 89194033,
+      "set_number": "SDMA-EN037",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Mystical Beast of Serket",
+        "fr": "Bête Mystique de Serket"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "fairy",
+      "level": 6,
+      "atk": 2500,
+      "def": 2000,
+      "text": {
+        "en": "If you do not control \"Temple of the Kings\", destroy this card. Banish any monster destroyed by battle with this card. If this card destroys a monster by battle: It gains 500 ATK.",
+        "fr": "Si vous ne contrôlez pas \"Le Temple des Rois\", détruisez cette carte. Bannissez les monstres détruits au combat avec cette carte. Si cette carte détruit un monstre au combat : elle gagne 500 ATK."
+      },
+      "image": {
+        "id": 89194033
+      }
+    },
+    {
+      "id": 29762407,
+      "set_number": "SDMA-EN038",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Temple of the Kings",
+        "fr": "Le Temple des Rois"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "You can activate 1 Trap Card the turn it was Set. You can send 1 \"Mystical Beast of Serket\" in your Monster Zone and this card you control to the Graveyard; Special Summon 1 monster from your hand or Deck, or 1 Fusion Monster from your Extra Deck. You can only use each effect of \"Temple of the Kings\" once per turn.",
+        "fr": "Vous pouvez activer 1 Carte Piège le tour où elle a été Posée. Vous pouvez envoyer 1 \"Bête Mystique de Serket\" dans votre Zone Monstre et cette carte que vous contrôlez au Cimetière ; Invoquez Spécialement 1 monstre depuis votre main ou Deck, ou 1 Monstre de Fusion depuis votre Extra Deck. Vous ne pouvez utiliser chaque effet de \"Le Temple des Rois\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 29762407
+      }
+    }
+  ]
+}

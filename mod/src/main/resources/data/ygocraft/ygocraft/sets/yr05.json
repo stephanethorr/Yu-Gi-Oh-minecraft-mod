@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "YR05",
+  "name": {
+    "en": "Yu-Gi-Oh! R Volume 5 promotional card"
+  },
+  "release_date": "2010-06-02",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/yr05.json",
+  "boosters": [
+    "ygocraft:yr05_special"
+  ],
+  "cover_card": 17573739
+}

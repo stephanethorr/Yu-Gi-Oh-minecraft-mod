@@ -32,6 +32,9 @@ public final class MaterialRules {
         if (!isFrame(fusion, MonsterFrame.FUSION) || materials.isEmpty() || !allMonsters(materials)) return false;
         if (materials.stream().anyMatch(MaterialRules::neverFusionMaterial)) return false;
         if (divine(fusion)) return materials.size() == 5 && materials.stream().allMatch(MaterialRules::divineMaterial) && divineRoles(materials);
+        if (fusion.text().startsWith(DRAGON_SYNCHRO_AND_WARRIOR))                            // Dragon Knight Draco-Equiste
+            return materials.size() == 2 && java.util.stream.IntStream.range(0, 2).anyMatch(i -> dragonSynchro(materials.get(i))
+                    && materials.get(1 - i).monster().race() == MonsterRace.WARRIOR);
         List<Long> named = fusion.monster().namedMaterials();
         String pair = pairOf(fusion);
         if (pair != null) return materials.size() == 2 && materials.stream().allMatch(x -> x.name().contains(pair));
@@ -44,8 +47,13 @@ public final class MaterialRules {
         if (heroA != null) return materials.size() == 2
                 && (archetypeOf(materials.get(0), heroA) && attributeOf(materials.get(1), heroA)
                 || archetypeOf(materials.get(1), heroA) && attributeOf(materials.get(0), heroA));
+        var group = N_OR_MORE_ARCHETYPE.matcher(fusion.text());                // Worm Zero
+        if (group.find()) return materials.size() >= Integer.parseInt(group.group(1)) && materials.stream().allMatch(x -> inGroup(group, x));
         int only = onlyCount(fusion);
         if (only > 0) return materials.size() == only && materials.stream().allMatch(x -> x.monster().race() == onlyRace(fusion));
+        MonsterRace typed = synchroPairRace(fusion);
+        if (typed != null) return materials.size() == 2 && materials.stream().allMatch(x -> x.monster().race() == typed)
+                && materials.stream().anyMatch(x -> x.monster().frame() == MonsterFrame.SYNCHRO);
         if (named.isEmpty()) return materials.size() >= Math.max(2, fusion.monster().materialCount());
         int arch = archetypeCount(fusion);
         if (arch > 0) {
@@ -128,6 +136,13 @@ public final class MaterialRules {
 
     private static boolean attributeOf(CardData m, java.util.regex.MatchResult r) { return m.monster().attribute().name().equals(r.group(2)); }
 
+    private static final java.util.regex.Pattern N_OR_MORE_ARCHETYPE =
+            java.util.regex.Pattern.compile("^(\\d) or more ([A-Z][a-z-]+?)-Type \"([^\"]+)\" monsters");
+
+    private static boolean inGroup(java.util.regex.MatchResult group, CardData m) {
+        return m.monster().race() == race(group.group(2)) && m.name().contains(group.group(3));
+    }
+
     private static final java.util.regex.Pattern ONLY = java.util.regex.Pattern.compile("^(\\d) ([A-Z][a-z-]+) monsters\\b");
 
     /** « 5 Dragon monsters » (Five-Headed Dragon) : nombre de matériels d'un même Type, sans matériel nommé ; 0 sinon. */
@@ -170,19 +185,33 @@ public final class MaterialRules {
 
     /** « "X" + 1+ &lt;Type&gt; monsters » (Chimeratech Overdragon) : autant de matériels génériques que voulu. */
     public static boolean openEnded(CardData fusion) {
+        if (N_OR_MORE_ARCHETYPE.matcher(fusion.text()).find()) return true;
         var m = GENERIC.matcher(fusion.text());
         return m.find() && m.group(2) != null;
     }
 
     /** {@code m} peut s'ajouter aux matériels d'une Fusion {@link #openEnded}. */
     public static boolean extraMaterial(CardData fusion, CardData m) {
+        var group = N_OR_MORE_ARCHETYPE.matcher(fusion.text());
+        if (group.find()) return m.isMonster() && inGroup(group, m);
         return openEnded(fusion) && m.isMonster() && m.monster().race() == genericRace(fusion);
+    }
+
+    /** « 1 X-Type Synchro Monster + 1 X-Type monster » (Ultimate Axon Kicker). */
+    private static final java.util.regex.Pattern TYPED_PAIR = java.util.regex.Pattern.compile("^1 ([A-Za-z-]+)-Type Synchro Monster \\+ 1 \\1-Type monster");
+
+    private static MonsterRace synchroPairRace(CardData fusion) {
+        var m = TYPED_PAIR.matcher(fusion.text());
+        return m.find() ? race(m.group(1)) : null;
     }
 
     /** Nombre exact de matériels d'une Fusion à matériels nommés (le générique compris) ; le minimum si {@link #openEnded}. */
     public static int fusionCount(CardData fusion) {
+        var group = N_OR_MORE_ARCHETYPE.matcher(fusion.text());
+        if (group.find()) return Integer.parseInt(group.group(1));
         if (divine(fusion)) return 5;
-        if (pairOf(fusion) != null || archetypeAndAttribute(fusion) != null) return 2;
+        if (pairOf(fusion) != null || archetypeAndAttribute(fusion) != null || fusion.text().startsWith(DRAGON_SYNCHRO_AND_WARRIOR)
+                || synchroPairRace(fusion) != null) return 2;
         if (onlyCount(fusion) > 0) return onlyCount(fusion);
         if (genericPair(fusion)) return 2;
         return fusion.monster().namedMaterials().size() + archetypeCount(fusion) + (genericRace(fusion) != null || LEVELED.matcher(fusion.text()).find() ? 1 : 0);
@@ -192,10 +221,14 @@ public final class MaterialRules {
     public static boolean fusionMaterial(CardData fusion, CardData m) {
         if (neverFusionMaterial(m)) return false;
         if (divine(fusion)) return divineMaterial(m);
+        var group = N_OR_MORE_ARCHETYPE.matcher(fusion.text());
+        if (group.find()) return m.isMonster() && inGroup(group, m);
+        if (fusion.text().startsWith(DRAGON_SYNCHRO_AND_WARRIOR)) return m.isMonster() && (dragonSynchro(m) || m.monster().race() == MonsterRace.WARRIOR);
         if (pairOf(fusion) != null) return m.isMonster() && m.name().contains(pairOf(fusion));
         var heroA = archetypeAndAttribute(fusion);
         if (heroA != null) return m.isMonster() && (archetypeOf(m, heroA) || attributeOf(m, heroA));
         if (onlyCount(fusion) > 0) return m.isMonster() && m.monster().race() == onlyRace(fusion);
+        if (synchroPairRace(fusion) != null) return m.isMonster() && m.monster().race() == synchroPairRace(fusion);
         if (genericPair(fusion)) return m.isMonster() && (fusion.text().startsWith("1 Gemini") ? m.isGemini()
                 : m.monster().race() == MonsterRace.FIEND || m.monster().race() == MonsterRace.ROCK);
         var leveled = LEVELED.matcher(fusion.text());
@@ -235,18 +268,20 @@ public final class MaterialRules {
     /** Les cartes {@code available} (main + Terrain) suffisent-elles à Invoquer ce monstre Fusion (substituts compris) ? */
     public static boolean fusionPossible(CardData fusion, List<CardData> available) {
         if (!isFrame(fusion, MonsterFrame.FUSION) || darkOnly(fusion)) return false;
+        var group = N_OR_MORE_ARCHETYPE.matcher(fusion.text());
+        if (group.find()) return available.stream().filter(c -> fusionMaterial(fusion, c)).count() >= Integer.parseInt(group.group(1));
         if (divine(fusion)) {
             List<CardData> pool = available.stream().filter(MaterialRules::divineMaterial).toList();
             return pool.size() >= 5 && divineRoles(pool);
         }
-        if (archetypeAndAttribute(fusion) != null) {
+        if (archetypeAndAttribute(fusion) != null || fusion.text().startsWith(DRAGON_SYNCHRO_AND_WARRIOR)) {
             for (CardData a : available) for (CardData b : available) if (a != b && fusion(fusion, List.of(a, b))) return true;
             return false;
         }
         if (pairOf(fusion) != null) return available.stream().filter(c -> fusionMaterial(fusion, c)).count() >= 2;
         if (onlyCount(fusion) > 0) return available.stream().filter(c -> fusionMaterial(fusion, c)).count() >= onlyCount(fusion);
         List<Long> need = new ArrayList<>(fusion.monster().namedMaterials());
-        if (genericPair(fusion)) {
+        if (genericPair(fusion) || synchroPairRace(fusion) != null) {
             for (CardData a : available) for (CardData b : available) if (a != b && fusion(fusion, List.of(a, b))) return true;
             return false;
         }
@@ -287,16 +322,22 @@ public final class MaterialRules {
         return true;
     }
 
+    private static final java.util.regex.Pattern TWO_TUNERS = java.util.regex.Pattern.compile("^2 Tuners \\+ \"([^\"]+)\"");
+    private static final java.util.regex.Pattern SYNCHRO_TUNER = java.util.regex.Pattern.compile("^1 Tuner Synchro Monster \\+ \"([^\"]+)\"");
+    private static final String DRAGON_SYNCHRO_AND_WARRIOR = "1 Dragon-Type Synchro Monster + 1 Warrior-Type monster";
+
+    private static boolean dragonSynchro(CardData m) { return isFrame(m, MonsterFrame.SYNCHRO) && m.monster().race() == MonsterRace.DRAGON; }
+
     /** Synchro : exactement 1 Syntoniseur + au moins 1 non-Syntoniseur, somme des Niveaux = Niveau du Synchro. */
     public static boolean synchro(CardData synchro, List<CardData> materials) {
         return synchro(synchro, materials, materials.stream().map(m -> m.isMonster() ? m.monster().level() : 0).toList());
     }
 
     private static final java.util.regex.Pattern TYPED_SYNCHRO =
-            java.util.regex.Pattern.compile("^1(?: ([A-Za-z-]+?)(?:-Type)?)? Tuner \\+ (?:1|2)(?: or more|\\+)(?: non-Tuner)?(?: ([A-Za-z-]+?))?(?:-Type)? [Mm]onsters?");
+            java.util.regex.Pattern.compile("^1(?: ([A-Za-z-]+?)(?:-Type)?)? Tuner \\+ (?:1|2)(?: or more|\\+)(?: non-Tuner)?(?: ((?:Winged )?[A-Za-z-]+?))?(?:-Type)? [Mm]onsters?");
 
     private static final java.util.regex.Pattern ATTRIBUTE_NON_TUNERS =          // « 1 Tuner + 1 or more EARTH monsters » (Gottoms)
-            java.util.regex.Pattern.compile("^1 Tuner \\+ 1(?: or more|\\+) (EARTH|WATER|FIRE|WIND|LIGHT|DARK) monsters");
+            java.util.regex.Pattern.compile("^1 (?:\"[^\"]+\" )?Tuner \\+ 1(?: or more|\\+)(?: non-Tuner)? (EARTH|WATER|FIRE|WIND|LIGHT|DARK) monsters");
     private static final java.util.regex.Pattern ONE_NON_TUNER = java.util.regex.Pattern.compile("^1 Tuner \\+ 1 Level (\\d) non-Tuner monster");
 
     private static final java.util.regex.Pattern ARCHETYPE_NON_TUNERS =
@@ -342,7 +383,18 @@ public final class MaterialRules {
         if (!isFrame(synchro, MonsterFrame.SYNCHRO) || materials.size() < 2 || !allMonsters(materials)) return false;
         if (materials.stream().anyMatch(m -> !m.monster().hasLevel())) return false;
         long tuners = tuning.stream().filter(t -> t).count();
-        if (tuners != 1) return false;
+        var double2 = TWO_TUNERS.matcher(synchro.text());                   // « 2 Tuners + "Red Dragon Archfiend" » (Red Nova)
+        if (double2.find()) {
+            if (tuners != 2 || materials.size() != 3 || java.util.stream.IntStream.range(0, 3)
+                    .noneMatch(i -> !tuning.get(i) && materials.get(i).name().equals(double2.group(1)))) return false;
+        } else if (tuners != 1) return false;
+        var synTuner = SYNCHRO_TUNER.matcher(synchro.text());               // « 1 Tuner Synchro Monster + "Stardust Dragon" »
+        if (synTuner.find() && (materials.size() != 2 || java.util.stream.IntStream.range(0, 2)
+                .noneMatch(i -> tuning.get(i) && isFrame(materials.get(i), MonsterFrame.SYNCHRO)
+                        && !tuning.get(1 - i) && materials.get(1 - i).name().equals(synTuner.group(1))))) return false;
+        for (CardData m : materials)                                        // Scrap Chimera : les AUTRES Matériels sont « Scrap »
+            if (m.text().contains("all other Synchro Material Monsters must also be \"Scrap\"")
+                    && materials.stream().anyMatch(o -> o != m && !o.name().contains("Scrap"))) return false;
         var group = ARCHETYPE_TUNER.matcher(synchro.text());                // « 1 "Blackwing" Tuner + … »
         if (group.find()) for (int i = 0; i < materials.size(); i++)
             if (tuning.get(i) && !materials.get(i).name().contains(group.group(1))) return false;
@@ -362,7 +414,7 @@ public final class MaterialRules {
             CardData m = materials.get(i);
             String need = typed.group(tuning.get(i) ? 1 : 2);
             if ("Gemini".equals(need)) { if (!m.isGemini()) return false; }
-            else if (need != null && !m.monster().attribute().name().equals(need) && !m.monster().race().name().equalsIgnoreCase(need.replace('-', '_')) && !also.test(i, need))
+            else if (need != null && !m.monster().attribute().name().equals(need) && !m.monster().race().name().equalsIgnoreCase(need.replace('-', '_').replace(' ', '_')) && !also.test(i, need))
                 return false;
         }
         var attr = ATTRIBUTE_NON_TUNERS.matcher(synchro.text());

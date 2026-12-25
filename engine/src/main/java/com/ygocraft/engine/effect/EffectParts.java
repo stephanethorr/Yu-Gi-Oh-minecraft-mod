@@ -308,6 +308,10 @@ public final class EffectParts {
 
     /** Restriction continue (tant que la carte source est face recto sur le Terrain). */
     public enum RestrictionKind {
+        /** la source ne peut pas être choisie comme cible d'attaque par les attaquants concernés (Geomancer of the Ice Barrier) */
+        CANNOT_BE_ATTACKED_BY,
+        /** le joueur contrôlant les cartes concernées n'active qu'une carte Magie/Piège par tour (Medium of the Ice Barrier) */
+        ONE_SPELL_TRAP_ACTIVATION_PER_TURN,
         /** les monstres concernés ne peuvent pas être Invoqués Spécialement (Statues-Barrières : filtre sur le monstre Invoqué) */
         SPECIAL_SUMMON_BLOCKED,
         /** l'adversaire du contrôleur de la source ne peut pas Invoquer Spécialement les monstres concernés (Vanity's Ruler) */
@@ -967,9 +971,20 @@ public final class EffectParts {
         /** règle de la carte : avant la résolution d'un effet de monstre adverse qui la cible, regarder la main adverse et en défausser 1 (Machina Fortress) */
         LOOKS_AT_HAND_WHEN_TARGETED,
         /** les cartes concernées ne sont pas détruites par leur propre effet (Earthbound Linewalker) */
+        CONTROLLER_CANNOT_SPECIAL_SUMMON,
+        /** Cette carte est bannie au lieu de quitter le Terrain à cause d'un effet adverse (Mine Mole). */
+        BANISHED_WHEN_REMOVED_BY_OPPONENT,
         NOT_DESTROYED_BY_OWN_EFFECT,
         /** Magie/Piège face recto : si le monstre concerné est seul détruit, elle peut être envoyée au Cimetière à sa place (Pyramid of Wonders) */
-        SENT_INSTEAD_OF_LONE_MONSTER
+        SENT_INSTEAD_OF_LONE_MONSTER,
+        /** les monstres concernés ne peuvent pas être ciblés par des effets de Piège (Jurrac Titano) */
+        CANNOT_BE_TARGETED_BY_TRAPS,
+        /** face recto en Attaque : l'adversaire subit les dommages d'effet de SES cartes que le contrôleur aurait subis (Draco-Equiste) */
+        REFLECTS_EFFECT_DAMAGE,
+        /** les monstres détruits au combat PAR un monstre concerné vont au-dessous du Deck de leur propriétaire (Amazoness Trainee) */
+        BATTLE_VICTIMS_TO_DECK_BOTTOM,
+        /** règle de la carte : la procédure « by banishing … from your Extra Deck » (Malefic Stardust Dragon) */
+        PROCEDURE_BANISHES_FROM_EXTRA
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}
@@ -1007,7 +1022,12 @@ public final class EffectParts {
      * {@code choices} (null = aucun choix) : cartes parmi lesquelles le joueur en choisit 1, lue par {@code pay} avec {@code target(0)}.
      */
     public record AttackCost(Condition canPay, java.util.function.Consumer<EffectContext> pay,
-                             java.util.function.Function<EffectContext, List<CardInstance>> choices) {}
+                             java.util.function.Function<EffectContext, List<CardInstance>> choices, String prompt) {
+        public AttackCost(Condition canPay, java.util.function.Consumer<EffectContext> pay,
+                          java.util.function.Function<EffectContext, List<CardInstance>> choices) {
+            this(canPay, pay, choices, "ygocraft.select.tribute");
+        }
+    }
 
     /**
      * Taxe d'attaque d'une carte face recto sur le Terrain : {@code affected} est testé avec le contrôleur de cette carte ;

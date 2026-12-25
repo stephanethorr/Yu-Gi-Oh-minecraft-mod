@@ -340,7 +340,21 @@ public final class SealedBoosters {
             new Bundled("ygocraft:jmps4_special", "Shonen Jump May 2010 subscription bonus"),
             new Bundled("ygocraft:j805_special", "Shonen Jump Vol. 8, Issue 5 promotional card"),
             new Bundled("ygocraft:tshdsp_special", "The Shining Darkness Sneak Peek Participation Card"),
-            new Bundled("ygocraft:tshd_classic", "The Shining Darkness"));
+            new Bundled("ygocraft:tshd_classic", "The Shining Darkness"),
+            new Bundled("ygocraft:drev_classic", "Duelist Revolution"),
+            new Bundled("ygocraft:ycsw_special", "Yu-Gi-Oh! Championship Series 2010 Prize Cards"),
+            new Bundled("ygocraft:dt02_special", "Duel Terminal 2"),
+            new Bundled("ygocraft:5ds3_special", "Starter Deck: Duelist Toolbox"),
+            new Bundled("ygocraft:yr05_special", "Yu-Gi-Oh! R Volume 5 promotional card"),
+            new Bundled("ygocraft:j807_special", "Shonen Jump Vol. 8, Issue 7 promotional card"),
+            new Bundled("ygocraft:drevsp_special", "Duelist Revolution Sneak Peek Participation Card"),
+            new Bundled("ygocraft:wcpp_special", "World Championship 2010 Card Pack"),
+            new Bundled("ygocraft:j809_special", "Shonen Jump Vol. 8, Issue 9 promotional card"),
+            new Bundled("ygocraft:dt03_special", "Duel Terminal 3"),
+            new Bundled("ygocraft:yg05_special", "Yu-Gi-Oh! GX Volume 5 promotional card"),
+            new Bundled("ygocraft:sdma_special", "Structure Deck: Marik (TCG)"),
+            new Bundled("ygocraft:tf05_special", "Yu-Gi-Oh! 5D's Tag Force 5 Promotional Cards"),
+            new Bundled("ygocraft:ct7b_special", "Collectible Tins 2010 Wave 2"));
 
     /** Boosters qui peuvent sortir d'un coffre : non désactivés et avec au moins une carte débloquée, triés par id. */
     public static List<BoosterDefinition> available(Collection<BoosterDefinition> boosters, BoosterOpener opener, Set<String> disabled) {

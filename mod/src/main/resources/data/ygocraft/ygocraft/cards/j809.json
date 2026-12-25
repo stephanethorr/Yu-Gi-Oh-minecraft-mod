@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "J809",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-25",
+  "cards": [
+    {
+      "id": 36521459,
+      "set_number": "JUMP-EN043",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Malefic Stardust Dragon",
+        "fr": "Dragon Poussière d'Étoile Corrompu"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "level": 8,
+      "atk": 2500,
+      "def": 2000,
+      "text": {
+        "en": "Cannot be Normal Summoned or Set. Must be Special Summoned (from your hand) by banishing 1 \"Stardust Dragon\" from your Extra Deck, and cannot be Special Summoned by other ways. There can only be 1 face-up \"Malefic\" monster on the field. Face-up Field Spell Cards cannot be destroyed by effects. Other monsters you control cannot declare an attack. If there is no face-up Field Spell Card on the field, destroy this card.",
+        "fr": "Ni Invocable Normalement ni Posable. Uniquement Invocable Spécialement (depuis votre main) en bannissant 1 \"Dragon Poussière d'Étoile\" depuis votre Extra Deck et non Invocable Spécialement autrement. Il ne peut y avoir qu'1 monstre \"Corrompu\" face recto sur le Terrain. Les Cartes Magie de Terrain face recto ne peuvent pas être détruites par des effets. Les autres monstres que vous contrôlez ne peuvent pas déclarer d'attaque. S'il n'y a aucune Carte Magie de Terrain face recto sur le Terrain, détruisez cette carte."
+      },
+      "image": {
+        "id": 36521459
+      }
+    }
+  ]
+}

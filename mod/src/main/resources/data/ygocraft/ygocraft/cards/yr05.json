@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "YR05",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-25",
+  "cards": [
+    {
+      "id": 17573739,
+      "set_number": "YR05-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Alector, Sovereign of Birds",
+        "fr": "Alector, Souverain des Oiseaux"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 6,
+      "atk": 2400,
+      "def": 2000,
+      "text": {
+        "en": "If your opponent controls 2 or more face-up monsters of the same Attribute, you can Special Summon this card (from your hand). Once per turn: You can target 1 face-up card on the field; that target's effects are negated during this turn. There can only be 1 face-up \"Alector, Sovereign of Birds\" on the field.",
+        "fr": "Si votre adversaire contrôle min. 2 monstres face recto du même Attribut, vous pouvez Invoquer Spécialement cette carte (depuis votre main). Une fois par tour : vous pouvez cibler 1 carte face recto sur le Terrain ; durant ce tour, les effets de la cible sont annulés. Il ne peut y avoir qu'1 \"Alector, Souverain des Oiseaux\" face recto sur le Terrain."
+      },
+      "image": {
+        "id": 17573739
+      }
+    }
+  ]
+}

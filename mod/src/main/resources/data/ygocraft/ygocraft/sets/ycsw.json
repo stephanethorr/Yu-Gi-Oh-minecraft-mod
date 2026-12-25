@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "YCSW",
+  "name": {
+    "en": "Yu-Gi-Oh! Championship Series 2010 Prize Cards"
+  },
+  "release_date": "2010-05-16",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 3,
+  "cards": "ygocraft:cards/ycsw.json",
+  "boosters": [
+    "ygocraft:ycsw_special"
+  ],
+  "cover_card": 85771019
+}

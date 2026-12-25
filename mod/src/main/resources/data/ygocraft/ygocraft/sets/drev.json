@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "DREV",
+  "name": {
+    "en": "Duelist Revolution"
+  },
+  "release_date": "2010-08-17",
+  "region": "TCG",
+  "category": "classic",
+  "card_count": 100,
+  "cards": "ygocraft:cards/drev.json",
+  "boosters": [
+    "ygocraft:drev_classic"
+  ],
+  "cover_card": 98645731
+}

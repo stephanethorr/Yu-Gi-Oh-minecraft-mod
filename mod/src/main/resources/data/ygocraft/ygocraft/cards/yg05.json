@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "YG05",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-25",
+  "cards": [
+    {
+      "id": 55690251,
+      "set_number": "YG05-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Darklord Desire",
+        "fr": "Ange Déchu Désir"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fairy",
+      "level": 10,
+      "atk": 3000,
+      "def": 2800,
+      "text": {
+        "en": "Cannot be Special Summoned. You can Tribute Summon this card by Tributing 1 Fairy-Type monster. Once per turn: You can target 1 monster your opponent controls; this card loses exactly 1000 ATK, and if it does, send that target to the Graveyard.",
+        "fr": "Non Invocable Spécialement. Vous pouvez Invoquer par Sacrifice cette carte en Sacrifiant 1 monstre de Type Elfe. Une fois par tour : vous pouvez cibler 1 monstre contrôlé par votre adversaire ; cette carte perd exactement 1000 ATK, et si elle le fait, envoyez la cible au Cimetière."
+      },
+      "image": {
+        "id": 55690251
+      }
+    }
+  ]
+}

@@ -39,14 +39,17 @@ public final class CardScriptRegistry {
     }
 
     /** La carte a-t-elle une règle continue de ce genre ? Réponse gardée : le moteur la demande des millions de fois par duel. */
-    public boolean declares(long cardId, EffectParts.RestrictionKind kind) {
+    public boolean declares(long cardId, EffectParts.RestrictionKind kind) { return declared(cardId).contains(kind); }
+
+    /** Les genres de règles continues de cette carte (ne pas modifier). */
+    public Set<EffectParts.RestrictionKind> declared(long cardId) {
         Set<EffectParts.RestrictionKind> k = rules.get(cardId);
         if (k == null) {
             k = EnumSet.noneOf(EffectParts.RestrictionKind.class);
             for (EffectDefinition e : effectsOf(cardId)) if (e.restriction() != null) k.add(e.restriction().kind());
             rules.put(cardId, k);
         }
-        return k.contains(kind);
+        return k;
     }
 
     public boolean has(long cardId) { return factories.containsKey(cardId); }

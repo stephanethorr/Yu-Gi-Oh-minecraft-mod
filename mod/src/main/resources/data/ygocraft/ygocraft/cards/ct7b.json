@@ -1,0 +1,247 @@
+{
+  "format": 1,
+  "set": "CT7B",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-25",
+  "cards": [
+    {
+      "id": 24696097,
+      "set_number": "CT07-EN004",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Shooting Star Dragon",
+        "fr": "Dragon Étoile Filante"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 10,
+      "atk": 3300,
+      "def": 2500,
+      "text": {
+        "en": "1 Tuner Synchro Monster + \"Stardust Dragon\"\nOnce per turn: You can excavate the top 5 cards of your Deck, shuffle them back in, also this card's maximum number of attacks per Battle Phase this turn equals the number of Tuner monsters excavated. Once per turn, during either player's turn, when a card or effect is activated that would destroy a card(s) on the field: You can negate the effect, and if you do, destroy it. Once per turn, when an opponent's monster declares an attack: You can target the attacking monster; banish this card, and if you do, negate that attack. During the next End Phase: Special Summon this card banished by this effect.",
+        "fr": "1 Monstre Synchro Syntoniseur + \"Dragon Poussière d'Étoile\"\nUne fois par tour : vous pouvez dévoiler les 5 cartes du dessus de votre Deck, mélangez-les dans le Deck, et aussi, le nombre maximum d'attaques de cette carte par Battle Phase ce tour est égal au nombre de monstres Syntoniseur dévoilés. Une fois par tour, lorsqu'une carte ou un effet qui va détruire une ou plusieurs cartes sur le Terrain est activé (Effet Rapide) : vous pouvez annuler l'effet, et si vous le faites, détruisez-la. Une fois par tour, lorsqu'un monstre de l'adversaire déclare une attaque : vous pouvez cibler le monstre attaquant ; bannissez cette carte, et si vous le faites, annulez l'attaque. Durant la prochaine End Phase : Invoquez Spécialement cette carte bannie par cet effet."
+      },
+      "image": {
+        "id": 24696097
+      }
+    },
+    {
+      "id": 97489701,
+      "set_number": "CT07-EN005",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Red Nova Dragon",
+        "fr": "Dragon Nova Rouge"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "level": 12,
+      "atk": 3500,
+      "def": 3000,
+      "text": {
+        "en": "2 Tuners + \"Red Dragon Archfiend\"\nThis card gains 500 ATK for each Tuner monster in your Graveyard. Cannot be destroyed by an opponent's card effects. When an opponent's monster declares an attack: You can target the attacking monster; banish this card, and if you do, negate that attack. During the next End Phase: Special Summon this card banished by this effect.",
+        "fr": "2 Syntoniseurs + \"Dragon Rouge Archdémon\"\nCette carte gagne 500 ATK pour chaque monstre Syntoniseur dans votre Cimetière. Non destructible par des effets de carte de votre adversaire. Lorsqu'un monstre de votre adversaire déclare une attaque : vous pouvez cibler le monstre attaquant ; bannissez cette carte, et si vous le faites, annulez l'attaque. Durant la prochaine End Phase : Invoquez Spécialement cette carte bannie par cet effet."
+      },
+      "image": {
+        "id": 97489701
+      }
+    },
+    {
+      "id": 37195861,
+      "set_number": "CT07-EN018",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Elemental HERO Ocean",
+        "fr": "Océan, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1500,
+      "def": 1200,
+      "text": {
+        "en": "Once per turn, during your Standby Phase: You can target 1 \"HERO\" monster you control or in your Graveyard; return that target to the hand.",
+        "fr": "Une fois par tour, durant votre Standby Phase : vous pouvez cibler 1 monstre \"HÉROS\" que vous contrôlez ou dans votre Cimetière ; renvoyez la cible à la main."
+      },
+      "image": {
+        "id": 37195861
+      }
+    },
+    {
+      "id": 66973070,
+      "set_number": "CT07-EN019",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Dreadscythe Harvester",
+        "fr": "Insecte Assassin à la Faux"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "insect",
+      "level": 8,
+      "atk": 2300,
+      "def": 1600,
+      "text": {
+        "en": "You can Tribute 1 Insect-Type monster to have this card gain 500 ATK until the end of the turn.",
+        "fr": "Vous pouvez Sacrifier 1 monstre de Type Insecte pour que cette carte gagne 500 points d'ATK jusqu'à la fin du tour."
+      },
+      "image": {
+        "id": 66973070
+      }
+    },
+    {
+      "id": 64681432,
+      "set_number": "CT07-EN020",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Gandora the Dragon of Destruction",
+        "fr": "Gandora le Dragon de la Destruction"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "level": 8,
+      "atk": 0,
+      "def": 0,
+      "text": {
+        "en": "Cannot be Special Summoned. You can pay half your LP; destroy as many cards on the field as possible (other than this card), and if you do, banish them. This card gains 300 ATK for each card destroyed this way. Once per turn, during the End Phase, if this card was Normal or Flip Summoned this turn: Send it to the Graveyard.",
+        "fr": "Non Invocable Spécialement. Vous pouvez payer la moitié de vos LP ; détruisez autant de cartes sur le Terrain que possible (cette carte exclue), et si vous le faites, bannissez-les. Cette carte gagne 300 ATK pour chaque carte détruite de cette façon. Une fois par tour, durant la End Phase, si cette carte a été Invoquée Normalement ou par Flip ce tour : envoyez-la au Cimetière."
+      },
+      "image": {
+        "id": 64681432
+      }
+    },
+    {
+      "id": 44508094,
+      "set_number": "CT07-EN021",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Stardust Dragon",
+        "fr": "Dragon Poussière d'Étoile"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 8,
+      "atk": 2500,
+      "def": 2000,
+      "text": {
+        "en": "1 Tuner + 1+ non-Tuner monsters\r\nWhen a card or effect is activated that would destroy a card(s) on the field (Quick Effect): You can Tribute this card; negate the activation, and if you do, destroy it. During the End Phase, if this effect was activated this turn (and was not negated): You can Special Summon this card from your GY.",
+        "fr": "1 Syntoniseur + 1+ monstre non-Syntoniseur\nLorsqu'une carte ou un effet qui va détruire une ou plusieurs cartes sur le Terrain est activé (Effet Rapide) : vous pouvez Sacrifier cette carte ; annulez l'activation, et si vous le faites, détruisez-la. Durant la End Phase, si cet effet a été activé ce tour (et n'a pas été annulé) : vous pouvez Invoquer Spécialement cette carte depuis votre Cimetière."
+      },
+      "image": {
+        "id": 44508094
+      }
+    },
+    {
+      "id": 80304126,
+      "set_number": "CT07-EN022",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Magician's Valkyria",
+        "fr": "Valkyrie de Magicien"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1600,
+      "def": 1800,
+      "text": {
+        "en": "Monsters your opponent controls cannot target face-up Spellcaster-Type monsters for attacks, except this one.",
+        "fr": "Les monstres contrôlés par votre adversaire ne peuvent pas cibler de monstres de Type Magicien face recto (celui-ci exclu) avec une attaque."
+      },
+      "image": {
+        "id": 80304126
+      }
+    },
+    {
+      "id": 21208154,
+      "set_number": "CT07-EN023",
+      "rarity": "super_rare",
+      "name": {
+        "en": "The Wicked Avatar",
+        "fr": "Avatar le Démon de l'Enfer"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 10,
+      "atk": -1,
+      "def": -1,
+      "text": {
+        "en": "This card cannot be Special Summoned. This card cannot be Normal Summoned or Set except by Tributing 3 monsters. Your opponent cannot activate Spell or Trap Cards until the end of their 2nd turn after this card is Normal Summoned. The ATK and DEF of this card are each 100 points higher than the highest face-up monster's ATK on the field (except \"The Wicked Avatar\").",
+        "fr": "Non Invocable Spécialement. Uniquement Invocable/Posable Normalement en Sacrifiant 3 monstres. Si cette carte est Invoquée Normalement : jusqu'à la fin de son 2e tour après l'activation de cet effet, votre adversaire ne peut pas activer de Cartes Magie/Piège. L'ATK/DEF de cette carte sont égales à la plus haute ATK sur le Terrain +100 (\"Avatar le Démon de l'Enfer\" exclu)."
+      },
+      "image": {
+        "id": 21208154
+      }
+    },
+    {
+      "id": 13893596,
+      "set_number": "CT07-EN024",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Exodius the Ultimate Forbidden Lord",
+        "fr": "Exodius l'Ultime Interdit"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 10,
+      "atk": -1,
+      "def": 0,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must be Special Summoned (from your hand) by shuffling all monsters in your Graveyard into the Deck, and cannot be Special Summoned by other ways. When this card declares an attack: Send 1 monster from your hand or Deck to the Graveyard. This card gains 1000 ATK for each Normal Monster in your Graveyard. If this face-up card would leave the field, banish it instead. If there are 5 different \"Forbidden One\" cards in your Graveyard that were sent there by this card's effect, you win the Duel.",
+        "fr": "Ni Invocable Normalement ni Posable. Uniquement Invocable Spécialement (depuis votre main) en mélangeant tous les monstres dans votre Cimetière dans le Deck, et non Invocable Spécialement autrement. Lorsque cette carte déclare une attaque : envoyez 1 monstre depuis votre main ou Deck au Cimetière. Cette carte gagne 1000 ATK pour chaque Monstre Normal dans votre Cimetière. Si cette carte face recto va quitter le Terrain, bannissez-la à la place. S'il y a 5 cartes \"l'Interdit\" différentes dans votre Cimetière qui y ont été envoyées par cet effet de carte, vous gagnez le Duel."
+      },
+      "image": {
+        "id": 13893596
+      }
+    },
+    {
+      "id": 70902743,
+      "set_number": "CT07-EN025",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Red Dragon Archfiend",
+        "fr": "Dragon Rouge Archdémon"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "level": 8,
+      "atk": 3000,
+      "def": 2000,
+      "text": {
+        "en": "1 Tuner + 1 or more non-Tuner monsters\nAfter damage calculation, if this card attacks a Defense Position monster your opponent controls: Destroy all Defense Position monsters your opponent controls. During your End Phase: Destroy all other monsters you control that did not declare an attack this turn. This card must be face-up on the field to activate and to resolve this effect.",
+        "fr": "1 Syntoniseur + 1+ monstre non-Syntoniseur\nAprès le calcul des dommages, si cette carte a attaqué un monstre de l'adversaire en Position de Défense : détruisez tous les monstres en Position de Défense contrôlés par votre adversaire. Une fois par tour, durant votre End Phase : détruisez tous les autres monstres que vous contrôlez qui n'ont pas déclaré d'attaque ce tour. Cette carte doit être face recto sur le Terrain pour activer et résoudre cet effet."
+      },
+      "image": {
+        "id": 70902743
+      }
+    }
+  ]
+}
