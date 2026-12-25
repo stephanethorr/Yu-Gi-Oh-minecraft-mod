@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Yu-Gi-Oh! World Championship Qualifier National Championships 2011 prize cards"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "WQ11"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "secret_rare": 1
+      }
+    }
+  ],
+  "cover_card": 63468625,
+  "image_url": "https://images.ygoprodeck.com/images/sets/WQ11.jpg"
+}

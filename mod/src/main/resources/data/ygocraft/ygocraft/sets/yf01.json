@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "YF01",
+  "name": {
+    "en": "Yu-Gi-Oh! 5D's Volume 1 promotional card"
+  },
+  "release_date": "2011-07-06",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/yf01.json",
+  "boosters": [
+    "ygocraft:yf01_special"
+  ],
+  "cover_card": 75326861
+}

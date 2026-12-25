@@ -1,0 +1,1157 @@
+{
+  "format": 1,
+  "set": "DT05",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-25",
+  "cards": [
+    {
+      "id": 70781052,
+      "set_number": "DT05-EN001",
+      "rarity": "rare",
+      "name": {
+        "en": "Summoned Skull",
+        "fr": "Crâne Invoqué"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 6,
+      "atk": 2500,
+      "def": 1200,
+      "text": {
+        "en": "A fiend with dark powers for confusing the enemy. Among the Fiend-Type monsters, this monster boasts considerable force.\n\n(This card is always treated as an \"Archfiend\" card.)",
+        "fr": "Démon dont les pouvoirs diaboliques désorientent l'ennemi. Parmi les monstres de Type Démon, ce monstre a une force considérable.\n\n(Cette carte est toujours traitée comme une carte \"Archdémon\".)"
+      },
+      "image": {
+        "id": 70781052
+      }
+    },
+    {
+      "id": 3019642,
+      "set_number": "DT05-EN002",
+      "rarity": "rare",
+      "name": {
+        "en": "Cyberdark Keel",
+        "fr": "Queue Cyberténébreuse"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "machine",
+      "level": 4,
+      "atk": 800,
+      "def": 800,
+      "text": {
+        "en": "If this card is Normal Summoned: Target 1 Level 3 or lower Dragon monster in your GY; equip that Dragon monster to this card. Gains ATK equal to the original ATK of the monster equipped to it by this effect. If this card destroys an opponent's monster by battle: Inflict 300 damage to your opponent. If this card would be destroyed by battle, destroy the monster equipped to it by its effect, instead.",
+        "fr": "Si cette carte est Invoquée Normalement : ciblez 1 monstre Dragon de max. Niveau 3 dans votre Cimetière ; équipez le monstre Dragon à cette carte. Gagne une ATK égale à l'ATK d'origine du monstre qui lui est équipé par cet effet. Si cette carte détruit un monstre de l'adversaire au combat : infligez 300 points de dommages à votre adversaire. Si cette carte va être détruite au combat, détruisez le monstre équipé à la place."
+      },
+      "image": {
+        "id": 3019642
+      }
+    },
+    {
+      "id": 24508238,
+      "set_number": "DT05-EN003",
+      "rarity": "rare",
+      "name": {
+        "en": "D.D. Crow",
+        "fr": "Corbeau D.D."
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "winged_beast",
+      "level": 1,
+      "atk": 100,
+      "def": 100,
+      "text": {
+        "en": "(Quick Effect): You can discard this card to the GY, then target 1 card in your opponent's GY; banish that target.",
+        "fr": "(Effet Rapide) : vous pouvez défausser cette carte au Cimetière, puis ciblez 1 carte dans le Cimetière de votre adversaire ; bannissez la cible."
+      },
+      "image": {
+        "id": 24508238
+      }
+    },
+    {
+      "id": 4906301,
+      "set_number": "DT05-EN004",
+      "rarity": "rare",
+      "name": {
+        "en": "Necro Gardna",
+        "fr": "Protecteur Mortuaire"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 3,
+      "atk": 600,
+      "def": 1300,
+      "text": {
+        "en": "During your opponent's turn: You can banish this card from your Graveyard; negate the next attack this turn from a monster your opponent controls (this is a Quick Effect).",
+        "fr": "Durant le tour de votre adversaire : vous pouvez bannir cette carte depuis votre Cimetière ; ce tour, annulez la prochaine attaque de monstre contrôlé par votre adversaire (ceci est un Effet Rapide)."
+      },
+      "image": {
+        "id": 4906301
+      }
+    },
+    {
+      "id": 57421866,
+      "set_number": "DT05-EN005",
+      "rarity": "rare",
+      "name": {
+        "en": "Level Eater",
+        "fr": "Dévoreur de Niveau"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "insect",
+      "level": 1,
+      "atk": 600,
+      "def": 0,
+      "text": {
+        "en": "If this card is in your Graveyard: You can target 1 Level 5 or higher monster you control; reduce its Level by 1, and if you do, Special Summon this card. This face-up card on the field cannot be Tributed, except for a Tribute Summon.",
+        "fr": "Si cette carte est dans votre Cimetière : vous pouvez cibler 1 monstre de min. Niveau 5 que vous contrôlez ; réduisez son Niveau de 1, et si vous le faites, Invoquez Spécialement cette carte. Cette carte face recto sur le Terrain ne peut pas être Sacrifiée, sauf pour une Invocation Sacrifice."
+      },
+      "image": {
+        "id": 57421866
+      }
+    },
+    {
+      "id": 58551308,
+      "set_number": "DT05-EN006",
+      "rarity": "rare",
+      "name": {
+        "en": "Spear Cretin",
+        "fr": "Familier des Ténèbres"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 2,
+      "atk": 500,
+      "def": 500,
+      "text": {
+        "en": "FLIP: When this card is sent to the Graveyard after being flipped, each player selects 1 monster from their Graveyard, and Special Summons it in face-up Attack Position or face-down Defense Position.",
+        "fr": "FLIP : Lorsque cette carte est envoyée au Cimetière après avoir été retournée, chaque joueur Invoque Spécialement 1 monstre de son Cimetière soit en Position d'Attaque face recto soit en Position de Défense face verso."
+      },
+      "image": {
+        "id": 58551308
+      }
+    },
+    {
+      "id": 93013676,
+      "set_number": "DT05-EN007",
+      "rarity": "rare",
+      "name": {
+        "en": "Maha Vailo",
+        "fr": "Maha Vailo"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1550,
+      "def": 1400,
+      "text": {
+        "en": "This card gains 500 ATK for each Equip Card equipped to this card.",
+        "fr": "Gagne 500 ATK pour chaque Carte d'Équipement équipée à cette carte."
+      },
+      "image": {
+        "id": 93013676
+      }
+    },
+    {
+      "id": 22567609,
+      "set_number": "DT05-EN008",
+      "rarity": "rare",
+      "name": {
+        "en": "Nimble Momonga",
+        "fr": "Momonga Agile"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 2,
+      "atk": 1000,
+      "def": 100,
+      "text": {
+        "en": "When this card is destroyed by battle and sent to the Graveyard: Gain 1000 Life Points, then you can Special Summon any number of \"Nimble Momongas\" from your Deck in face-down Defense Position.",
+        "fr": "Si cette carte est détruite au combat et envoyée au Cimetière : gagnez 1000 LP, puis vous pouvez Invoquer Spécialement un nombre de votre choix de \"Momonga Agile\" depuis votre Deck en Position de Défense face verso."
+      },
+      "image": {
+        "id": 22567609
+      }
+    },
+    {
+      "id": 1995985,
+      "set_number": "DT05-EN009",
+      "rarity": "rare",
+      "name": {
+        "en": "Silent Swordsman LV3",
+        "fr": "Spadassin Silencieux LV3"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 3,
+      "atk": 1000,
+      "def": 1000,
+      "text": {
+        "en": "Negate your opponent's Spell effects that target this card. During your Standby Phase: You can send this face-up card to the Graveyard; Special Summon 1 \"Silent Swordsman LV5\" from your hand or Deck. You cannot activate this effect the turn this card is Summoned or flipped face-up.",
+        "fr": "Annulez les effets de Magie de votre adversaire qui ciblent cette carte. Durant votre Standby Phase : vous pouvez envoyer cette carte face recto au Cimetière ; Invoquez Spécialement 1 \"Spadassin Silencieux LV5\" depuis votre main ou Deck. Vous ne pouvez pas activer cet effet le tour où cette carte est Invoquée ou retournée face recto."
+      },
+      "image": {
+        "id": 1995985
+      }
+    },
+    {
+      "id": 37970940,
+      "set_number": "DT05-EN010",
+      "rarity": "rare",
+      "name": {
+        "en": "Aussa the Earth Charmer",
+        "fr": "Aussa la Charmeuse de Terre"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "EARTH",
+      "race": "spellcaster",
+      "level": 3,
+      "atk": 500,
+      "def": 1500,
+      "text": {
+        "en": "FLIP: While this card is face-up on the field, take control of 1 EARTH monster your opponent controls.",
+        "fr": "FLIP : Ciblez 1 monstre TERRE contrôlé par votre adversaire ; prenez le contrôle de la cible tant que cette carte est face recto sur le Terrain."
+      },
+      "image": {
+        "id": 37970940
+      }
+    },
+    {
+      "id": 78636495,
+      "set_number": "DT05-EN011",
+      "rarity": "rare",
+      "name": {
+        "en": "Slate Warrior",
+        "fr": "Guerrier Ardoise"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "WIND",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1900,
+      "def": 400,
+      "text": {
+        "en": "FLIP: This card gains 500 ATK and DEF.\nIf this card is destroyed by battle: The monster that destroyed it loses 500 ATK and DEF.",
+        "fr": "FLIP : Cette carte gagne 500 ATK/DEF.\nSi cette carte est détruite au combat : le monstre qui l'a détruite perd 500 ATK/DEF."
+      },
+      "image": {
+        "id": 78636495
+      }
+    },
+    {
+      "id": 11662742,
+      "set_number": "DT05-EN012",
+      "rarity": "rare",
+      "name": {
+        "en": "Gellenduo",
+        "fr": "Duo Gellen"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 4,
+      "atk": 1700,
+      "def": 0,
+      "text": {
+        "en": "Cannot be destroyed by battle. If you take any damage: Destroy this face-up card. This card can be treated as 2 Tributes for the Tribute Summon of a LIGHT Fairy monster.",
+        "fr": "Non destructible au combat. Si vous recevez des dommages : détruisez cette carte face recto. Cette carte peut être traitée comme 2 Sacrifices pour l'Invocation Sacrifice d'un monstre LUMIÈRE Elfe."
+      },
+      "image": {
+        "id": 11662742
+      }
+    },
+    {
+      "id": 26701483,
+      "set_number": "DT05-EN013",
+      "rarity": "rare",
+      "name": {
+        "en": "Card Ejector",
+        "fr": "Éjecte Carte"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "spellcaster",
+      "level": 3,
+      "atk": 400,
+      "def": 400,
+      "text": {
+        "en": "Once per turn: You can target 1 card in your opponent's Graveyard; banish that target.",
+        "fr": "Une fois par tour : vous pouvez cibler 1 carte dans le Cimetière de votre adversaire ; bannissez la cible."
+      },
+      "image": {
+        "id": 26701483
+      }
+    },
+    {
+      "id": 37195861,
+      "set_number": "DT05-EN014",
+      "rarity": "rare",
+      "name": {
+        "en": "Elemental HERO Ocean",
+        "fr": "Océan, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1500,
+      "def": 1200,
+      "text": {
+        "en": "Once per turn, during your Standby Phase: You can target 1 \"HERO\" monster you control or in your Graveyard; return that target to the hand.",
+        "fr": "Une fois par tour, durant votre Standby Phase : vous pouvez cibler 1 monstre \"HÉROS\" que vous contrôlez ou dans votre Cimetière ; renvoyez la cible à la main."
+      },
+      "image": {
+        "id": 37195861
+      }
+    },
+    {
+      "id": 27769400,
+      "set_number": "DT05-EN015",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Tualatin",
+        "fr": "Tualatin"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 8,
+      "atk": 2800,
+      "def": 2500,
+      "text": {
+        "en": "If it is your opponent's Battle Phase, a monster you controlled at the start of this Battle Phase was just destroyed, and all monsters you controlled at the start of this Battle Phase (min. 2) have now been destroyed by battle and sent to the GY: You can Special Summon this card from your hand. If Summoned this way: Choose an Attribute, and if you do, destroy all face-up monsters with that Attribute. Your opponent cannot Normal or Special Summon monsters with that Attribute.",
+        "fr": "Si vous contrôliez 2 ou plusieurs monstres au début de la Battle Phase de votre adversaire et qu'ils ont tous été détruits au combat et envoyés au Cimetière, vous pouvez Invoquer Spécialement cette carte depuis votre main durant la Battle Phase. Si vous le faites, choisissez un Attribut et détruisez tous les monstres face recto avec cet Attribut. Votre adversaire ne peut pas Invoquer Normalement ou Spécialement des monstres avec cet Attribut."
+      },
+      "image": {
+        "id": 27769400
+      }
+    },
+    {
+      "id": 91731841,
+      "set_number": "DT05-EN016",
+      "rarity": "rare",
+      "name": {
+        "en": "Gem-Knight Garnet",
+        "fr": "Grenat, Chevalier-Gemmes"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "pyro",
+      "level": 4,
+      "atk": 1900,
+      "def": 0,
+      "text": {
+        "en": "The Gem-Knight Warrior who carries the Garnet Soul. His Flaming Iron Fist crushes all enemies.",
+        "fr": "Le Chevalier-Gemmes porteur de l'âme grenat. Son poing enflammé terrasse tous ses ennemis."
+      },
+      "image": {
+        "id": 91731841
+      }
+    },
+    {
+      "id": 27126980,
+      "set_number": "DT05-EN017",
+      "rarity": "rare",
+      "name": {
+        "en": "Gem-Knight Sapphire",
+        "fr": "Saphir, Chevalier-Gemmes"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "aqua",
+      "level": 4,
+      "atk": 0,
+      "def": 2100,
+      "text": {
+        "en": "His Sapphire power commands the waters to protect him from attack. His comrades trust in his silent protection.",
+        "fr": "Son pouvoir saphir contrôle l'eau et le protège des attaques. Ses compagnons d'armes ont entière confiance en sa protection silencieuse."
+      },
+      "image": {
+        "id": 27126980
+      }
+    },
+    {
+      "id": 54620698,
+      "set_number": "DT05-EN018",
+      "rarity": "rare",
+      "name": {
+        "en": "Gem-Knight Tourmaline",
+        "fr": "Tourmaline, Chevalier-Gemmes"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "thunder",
+      "level": 4,
+      "atk": 1600,
+      "def": 1800,
+      "text": {
+        "en": "He channels mystic energies and changes them into fighting strength through the power of Tourmaline. Many admire his way of life.",
+        "fr": "Il canalise des énergies mystiques et les utilise au combat grâce à son pouvoir tourmaline. Il est admiré pour sa vision de la vie."
+      },
+      "image": {
+        "id": 54620698
+      }
+    },
+    {
+      "id": 90019393,
+      "set_number": "DT05-EN019",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Gem-Knight Alexandrite",
+        "fr": "Alexandrite, Chevalier-Gemmes"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 4,
+      "atk": 1800,
+      "def": 1200,
+      "text": {
+        "en": "You can Tribute this card; Special Summon 1 \"Gem-Knight\" Normal Monster from your Deck.",
+        "fr": "Vous pouvez Sacrifier cette carte ; Invoquez Spécialement 1 Monstre Normal \"Chevalier-Gemmes\" depuis votre Deck."
+      },
+      "image": {
+        "id": 90019393
+      }
+    },
+    {
+      "id": 27004302,
+      "set_number": "DT05-EN020",
+      "rarity": "rare",
+      "name": {
+        "en": "Gem-Armadillo",
+        "fr": "Tatou-Gemmes"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 4,
+      "atk": 1700,
+      "def": 500,
+      "text": {
+        "en": "When this card is Normal Summoned: You can add 1 \"Gem-Knight\" monster from your Deck to your hand.",
+        "fr": "Lorsque cette carte est Invoquée Normalement : vous pouvez ajouter 1 monstre \"Chevalier-Gemmes\" depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 27004302
+      }
+    },
+    {
+      "id": 53408006,
+      "set_number": "DT05-EN021",
+      "rarity": "rare",
+      "name": {
+        "en": "Gem-Merchant",
+        "fr": "Marchand-Gemmes"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "spellcaster",
+      "level": 3,
+      "atk": 1000,
+      "def": 1000,
+      "text": {
+        "en": "During the Damage Step, in either player's turn, when a face-up EARTH Normal Monster you control attacks or is attacked: You can send this card from your hand to the Graveyard; that monster gains 1000 ATK and DEF until the End Phase.",
+        "fr": "Durant la Damage Step de chaque joueur, lorsqu'un Monstre Normal TERRE face recto que vous contrôlez attaque ou est attaqué : vous pouvez envoyer cette carte depuis votre main au Cimetière ; jusqu'à la End Phase, le monstre gagne 1000 ATK/DEF."
+      },
+      "image": {
+        "id": 53408006
+      }
+    },
+    {
+      "id": 89893715,
+      "set_number": "DT05-EN022",
+      "rarity": "rare",
+      "name": {
+        "en": "Laval Miller",
+        "fr": "Meunier Laval"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "pyro",
+      "level": 3,
+      "atk": 300,
+      "def": 400,
+      "text": {
+        "en": "When this card is destroyed by battle and sent to the Graveyard: You can send 2 \"Laval\" monsters from your Deck to the Graveyard.",
+        "fr": "Lorsque cette carte est détruite au combat et envoyée au Cimetière : vous pouvez envoyer 2 monstres \"Laval\" depuis votre Deck au Cimetière."
+      },
+      "image": {
+        "id": 89893715
+      }
+    },
+    {
+      "id": 26381750,
+      "set_number": "DT05-EN023",
+      "rarity": "rare",
+      "name": {
+        "en": "Soaring Eagle Above the Searing Land",
+        "fr": "Aigle des Terres Brûlantes"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "FIRE",
+      "race": "winged_beast",
+      "level": 1,
+      "atk": 100,
+      "def": 0,
+      "text": {
+        "en": "If this card is sent to the Graveyard for a Synchro Summon: You can Special Summon this card. You must have 3 or more \"Laval\" monsters with different names in your Graveyard to activate and to resolve this effect. If this card is Special Summoned with this effect, banish it when it leaves the field.",
+        "fr": "Si cette carte est envoyée au Cimetière pour une Invocation Synchro : vous pouvez Invoquer Spécialement cette carte. Vous devez avoir min. 3 monstres \"Laval\" de noms différents dans votre Cimetière pour activer et résoudre cet effet. Si cette carte est Invoquée Spécialement avec cet effet, bannissez-la lorsqu'elle quitte le Terrain."
+      },
+      "image": {
+        "id": 26381750
+      }
+    },
+    {
+      "id": 52786469,
+      "set_number": "DT05-EN024",
+      "rarity": "rare",
+      "name": {
+        "en": "Laval Warrior",
+        "fr": "Guerrier Laval"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1800,
+      "def": 500,
+      "text": {
+        "en": "When this card destroys an opponent's monster by battle: Inflict damage to your opponent equal to the original ATK of the destroyed monster. You must have 4 or more \"Laval\" monsters with different names in your Graveyard to activate and to resolve this effect.",
+        "fr": "Lorsque cette carte détruit un monstre de votre adversaire au combat : infligez des dommages à votre adversaire égaux à l'ATK d'origine du monstre détruit. Vous devez avoir min. 4 monstres \"Laval\" de noms différents dans votre Cimetière pour activer et résoudre cet effet."
+      },
+      "image": {
+        "id": 52786469
+      }
+    },
+    {
+      "id": 89770167,
+      "set_number": "DT05-EN025",
+      "rarity": "rare",
+      "name": {
+        "en": "Prominence, Molten Swordsman",
+        "fr": "Prominence le Combattant en Fusion"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "beast_warrior",
+      "level": 4,
+      "atk": 1800,
+      "def": 600,
+      "text": {
+        "en": "Once per turn, during either player's turn: You can banish 1 \"Laval\" monster from your Graveyard; this card gains 300 ATK until the End Phase.",
+        "fr": "Une fois par tour, durant le tour de chaque joueur : vous pouvez bannir 1 monstre \"Laval\" depuis votre Cimetière ; jusqu'à la End Phase, cette carte gagne 300 ATK."
+      },
+      "image": {
+        "id": 89770167
+      }
+    },
+    {
+      "id": 15169262,
+      "set_number": "DT05-EN026",
+      "rarity": "rare",
+      "name": {
+        "en": "Laval Forest Sprite",
+        "fr": "Esprit de la Forêt Laval"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "FIRE",
+      "race": "pyro",
+      "level": 2,
+      "atk": 300,
+      "def": 200,
+      "text": {
+        "en": "When this card is sent from the field to the Graveyard: All face-up \"Laval\" monsters you currently control gain 200 ATK for each \"Laval\" monster in your Graveyard, until the End Phase.",
+        "fr": "Lorsque cette carte est envoyée depuis le Terrain au Cimetière : jusqu'à la End Phase, tous les monstres \"Laval\" face recto que vous contrôlez actuellement gagnent 200 ATK pour chaque monstre \"Laval\" dans votre Cimetière."
+      },
+      "image": {
+        "id": 15169262
+      }
+    },
+    {
+      "id": 51554871,
+      "set_number": "DT05-EN027",
+      "rarity": "rare",
+      "name": {
+        "en": "Kayenn, the Master Magma Blacksmith",
+        "fr": "Kayenn le Maître Forgeron du Magma"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "rock",
+      "level": 3,
+      "atk": 1200,
+      "def": 200,
+      "text": {
+        "en": "You can banish this card from your Graveyard; all face-up \"Laval\" monsters you currently control gain 400 ATK.",
+        "fr": "Vous pouvez bannir cette carte depuis votre Cimetière ; tous les monstres \"Laval\" face recto que vous contrôlez actuellement gagnent 400 ATK."
+      },
+      "image": {
+        "id": 51554871
+      }
+    },
+    {
+      "id": 88958576,
+      "set_number": "DT05-EN028",
+      "rarity": "rare",
+      "name": {
+        "en": "Laval Burner",
+        "fr": "Brûleur Laval"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "pyro",
+      "level": 5,
+      "atk": 2100,
+      "def": 1000,
+      "text": {
+        "en": "If you have 3 or more \"Laval\" monsters with different names in your Graveyard, you can Special Summon this card (from your hand).",
+        "fr": "Si vous avez min. 3 monstres \"Laval\" de noms différents dans votre Cimetière, vous pouvez Invoquer Spécialement cette carte (depuis votre main)."
+      },
+      "image": {
+        "id": 88958576
+      }
+    },
+    {
+      "id": 14047624,
+      "set_number": "DT05-EN029",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Laval Judgment Lord",
+        "fr": "Seigneur du Jugement Laval"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "warrior",
+      "level": 7,
+      "atk": 2700,
+      "def": 1800,
+      "text": {
+        "en": "Once per turn: You can banish 1 \"Laval\" monster from your Graveyard; inflict 1000 damage to your opponent. \"Laval Judgment Lord\" cannot declare an attack the turn this effect is activated.",
+        "fr": "Une fois par tour : vous pouvez bannir 1 monstre \"Laval\" depuis votre Cimetière ; infligez 1000 points de dommages à votre adversaire. \"Seigneur du Jugement Laval\" ne peut pas déclarer d'attaque le tour où cet effet est activé."
+      },
+      "image": {
+        "id": 14047624
+      }
+    },
+    {
+      "id": 41431329,
+      "set_number": "DT05-EN030",
+      "rarity": "rare",
+      "name": {
+        "en": "Vylon Cube",
+        "fr": "Cube Vylon"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "level": 3,
+      "atk": 800,
+      "def": 800,
+      "text": {
+        "en": "If this card is sent to the Graveyard for the Synchro Summon of a LIGHT monster: You can add 1 Equip Spell Card from your Deck to your hand.",
+        "fr": "Si cette carte est envoyée au Cimetière pour l'Invocation Synchro d'un monstre LUMIÈRE : vous pouvez ajouter 1 Carte Magie d'Équipement depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 41431329
+      }
+    },
+    {
+      "id": 87836938,
+      "set_number": "DT05-EN031",
+      "rarity": "rare",
+      "name": {
+        "en": "Vylon Vanguard",
+        "fr": "Avant-Garde Vylon"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 4,
+      "atk": 1400,
+      "def": 1000,
+      "text": {
+        "en": "When this card is destroyed by a card effect and sent to the Graveyard: You can draw 1 card for each Equip Card that was equipped to this card.",
+        "fr": "Lorsque cette carte est détruite par un effet de carte et envoyée au Cimetière : vous pouvez piocher 1 carte pour chaque Carte d'Équipement équipée à cette carte."
+      },
+      "image": {
+        "id": 87836938
+      }
+    },
+    {
+      "id": 13220032,
+      "set_number": "DT05-EN032",
+      "rarity": "rare",
+      "name": {
+        "en": "Vylon Charger",
+        "fr": "Chargeur Vylon"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 4,
+      "atk": 1000,
+      "def": 1000,
+      "text": {
+        "en": "All face-up LIGHT monsters you control gain 300 ATK for each Equip Card equipped to this card.",
+        "fr": "Tous les monstres LUMIÈRE face recto que vous contrôlez gagnent 300 ATK pour chaque Carte d'Équipement équipée à cette carte."
+      },
+      "image": {
+        "id": 13220032
+      }
+    },
+    {
+      "id": 40619741,
+      "set_number": "DT05-EN033",
+      "rarity": "rare",
+      "name": {
+        "en": "Vylon Soldier",
+        "fr": "Soldat Vylon"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 4,
+      "atk": 1700,
+      "def": 1000,
+      "text": {
+        "en": "When this card declares an attack: You can target monsters your opponent controls, up to the number of Equip Cards equipped to this card; change those targets' battle positions.",
+        "fr": "Lorsque cette carte déclare une attaque : vous pouvez cibler un nombre de monstres contrôlés par votre adversaire inférieur ou égal au nombre de Cartes d'Équipement équipées à cette carte ; changez la position de combat des cibles."
+      },
+      "image": {
+        "id": 40619741
+      }
+    },
+    {
+      "id": 76614340,
+      "set_number": "DT05-EN034",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Gem-Knight Ruby",
+        "fr": "Rubis, Chevalier-Gemmes"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "pyro",
+      "level": 6,
+      "atk": 2500,
+      "def": 1300,
+      "text": {
+        "en": "\"Gem-Knight Garnet\" + 1 \"Gem-Knight\" monster\nMust first be Fusion Summoned with the above Fusion Material Monsters. Once per turn: You can Tribute 1 face-up \"Gem-\" monster; this card gains ATK equal to the Tributed monster's ATK on the field, until the End Phase. If this card attacks a Defense Position monster, inflict piercing Battle Damage to your opponent.",
+        "fr": "\"Grenat, Chevalier-Gemmes\" + 1 monstre \"Chevalier-Gemmes\"\nDoit d'abord être Invoquée Spécialement avec les Monstres-Matériels de Fusion ci-dessus. Une fois par tour : vous pouvez Sacrifier 1 monstre \"-Gemmes\" face recto ; jusqu'à la End Phase, cette carte gagne une ATK égale à l'ATK du monstre Sacrifié sur le Terrain. Si cette carte attaque un monstre en Position de Défense, infligez des dommages de combat perçants à votre adversaire."
+      },
+      "image": {
+        "id": 76614340
+      }
+    },
+    {
+      "id": 13108445,
+      "set_number": "DT05-EN035",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Gem-Knight Aquamarine",
+        "fr": "Aigue-Marine, Chevalier-Gemmes"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "aqua",
+      "level": 6,
+      "atk": 1400,
+      "def": 2600,
+      "text": {
+        "en": "\"Gem-Knight Sapphire\" + 1 \"Gem-Knight\" monster\nMust first be Fusion Summoned with the above Fusion Material Monsters. If this card attacks, it is changed to Defense Position at the end of the Battle Phase. When this card is sent from the field to the Graveyard: Target 1 card your opponent controls; return that target to the hand.",
+        "fr": "\"Saphir, Chevalier-Gemmes\" + 1 monstre \"Chevalier-Gemmes\"\nDoit d'abord être Invoquée Spécialement avec les Monstres-Matériels de Fusion ci-dessus. Si cette carte attaque, à la fin de la Battle Phase, elle est changée en Position de Défense. Lorsque cette carte est envoyée depuis le Terrain au Cimetière : ciblez 1 carte contrôlée par votre adversaire ; renvoyez la cible à la main."
+      },
+      "image": {
+        "id": 13108445
+      }
+    },
+    {
+      "id": 49597193,
+      "set_number": "DT05-EN036",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Gem-Knight Topaz",
+        "fr": "Topaze, Chevalier-Gemmes"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "thunder",
+      "level": 6,
+      "atk": 1800,
+      "def": 1800,
+      "text": {
+        "en": "\"Gem-Knight Tourmaline\" + 1 \"Gem-Knight\" monster\r\nMust first be Fusion Summoned with the above Fusion Material Monsters. This card can attack twice during each Battle Phase. When this card destroys a monster by battle and sends it to the Graveyard: Inflict damage to your opponent equal to the ATK of the destroyed monster in the Graveyard.",
+        "fr": "\"Tourmaline, Chevalier-Gemmes\" + 1 monstre \"Chevalier-Gemmes\"\nDoit d'abord être Invoquée Spécialement avec les Monstres-Matériels de Fusion ci-dessus. Durant chaque Battle Phase, cette carte peut attaquer deux fois. Lorsque cette carte détruit un monstre au combat et l'envoie au Cimetière : infligez des dommages à votre adversaire égaux à l'ATK du monstre détruit dans le Cimetière."
+      },
+      "image": {
+        "id": 49597193
+      }
+    },
+    {
+      "id": 75991898,
+      "set_number": "DT05-EN037",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Lavalval Dragon",
+        "fr": "Dragon Lavalval"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "dragon",
+      "level": 5,
+      "atk": 2000,
+      "def": 1100,
+      "text": {
+        "en": "1 Tuner + 1 or more non-Tuner FIRE monsters\n You can shuffle 2 \"Laval\" monsters from your Graveyard into your Main Deck to target 1 card your opponent controls; return it to the hand.",
+        "fr": "1 Syntoniseur + 1+ monstre non-Syntoniseur FEU\nVous pouvez mélanger 2 monstres \"Laval\" depuis votre Cimetière dans votre Main Deck, puis ciblez 1 carte contrôlée par votre adversaire ; renvoyez-la à la main."
+      },
+      "image": {
+        "id": 75991898
+      }
+    },
+    {
+      "id": 12986807,
+      "set_number": "DT05-EN038",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Laval the Greater",
+        "fr": "Laval le Puissant"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "warrior",
+      "level": 6,
+      "atk": 2400,
+      "def": 800,
+      "text": {
+        "en": "1 Tuner + 1 or more non-Tuner FIRE monsters\nWhen this card is Synchro Summoned: Send 1 card from your hand to the Graveyard. If this card would be destroyed by a card effect, you can banish 1 \"Laval\" monster from your Graveyard instead.",
+        "fr": "1 Syntoniseur + 1 monstre non-Syntoniseur FEU ou plus\nLorsque cette carte est Invoquée par Synchronisation : envoyez 1 carte depuis votre main au Cimetière. Si cette carte va être détruite par un effet de carte, vous pouvez bannir 1 monstre \"Laval\" depuis votre Cimetière à la place."
+      },
+      "image": {
+        "id": 12986807
+      }
+    },
+    {
+      "id": 48370501,
+      "set_number": "DT05-EN039",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Vylon Sigma",
+        "fr": "Sigma Vylon"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 7,
+      "atk": 1800,
+      "def": 1000,
+      "text": {
+        "en": "1 LIGHT Tuner + 1 or more non-Tuner LIGHT monsters\nWhen this card declares an attack, if it is the only monster you control: You can equip 1 Equip Spell Card from your Deck to this face-up card.",
+        "fr": "1 Syntoniseur LUMIÈRE + 1 monstre non-Syntoniseur LUMIÈRE ou plus\nLorsque cette carte déclare une attaque, si c'est le seul monstre que vous contrôlez : vous pouvez équiper 1 Carte Magie d'Équipement depuis votre Deck à cette carte face recto."
+      },
+      "image": {
+        "id": 48370501
+      }
+    },
+    {
+      "id": 75779210,
+      "set_number": "DT05-EN040",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Vylon Epsilon",
+        "fr": "Epsilon Vylon"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 8,
+      "atk": 2800,
+      "def": 1200,
+      "text": {
+        "en": "1 LIGHT Tuner + 1 or more non-Tuner monsters\nEquip Cards equipped to this card cannot be targeted by cards or effects. Once per turn: You can send 1 Equip Card equipped to this card to the Graveyard to target 1 monster your opponent controls; destroy that target.",
+        "fr": "1 Syntoniseur LUMIÈRE + 1 monstre non-Syntoniseur ou plus\nLes Cartes d'Équipement équipées à cette carte ne peuvent pas être ciblées par des cartes ou des effets. Une fois par tour : vous pouvez envoyer 1 Carte d'Équipement équipée à cette carte au Cimetière pour cibler 1 monstre contrôlé par votre adversaire ; détruisez la cible."
+      },
+      "image": {
+        "id": 75779210
+      }
+    },
+    {
+      "id": 69279219,
+      "set_number": "DT05-EN041",
+      "rarity": "rare",
+      "name": {
+        "en": "My Body as a Shield",
+        "fr": "Bouclier Humain"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "When your opponent activates a Spell/Trap Card or monster effect that would destroy a monster(s) on the field: Pay 1500 LP; negate the activation, and if you do, destroy it.",
+        "fr": "Lorsque votre adversaire active une Carte Magie/Piège ou un effet de monstre qui va détruire un ou plusieurs monstres sur le Terrain : payez 1500 LP ; annulez l'activation, et si vous le faites, détruisez-la."
+      },
+      "image": {
+        "id": 69279219
+      }
+    },
+    {
+      "id": 81439174,
+      "set_number": "DT05-EN042",
+      "rarity": "rare",
+      "name": {
+        "en": "Foolish Burial"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Send 1 monster from your Deck to the Graveyard."
+      },
+      "image": {
+        "id": 81439174
+      }
+    },
+    {
+      "id": 1264319,
+      "set_number": "DT05-EN043",
+      "rarity": "rare",
+      "name": {
+        "en": "Gem-Knight Fusion",
+        "fr": "Fusion Chevalier-Gemmes"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Fusion Summon 1 \"Gem-Knight\" Fusion Monster from your Extra Deck, using monsters from your hand or your side of the field as Fusion Materials. If this card is in your Graveyard: You can banish 1 \"Gem-Knight\" monster from your Graveyard; add this card to your hand.",
+        "fr": "Invoquez par Fusion 1 Monstre de Fusion \"Chevalier-Gemmes\" depuis votre Extra Deck, en utilisant des monstres depuis votre main ou de votre Terrain comme des Matériels de Fusion. Si cette carte est dans votre Cimetière : vous pouvez bannir 1 monstre \"Chevalier-Gemmes\" depuis votre Cimetière ; ajoutez cette carte à votre main."
+      },
+      "image": {
+        "id": 1264319
+      }
+    },
+    {
+      "id": 47658964,
+      "set_number": "DT05-EN044",
+      "rarity": "rare",
+      "name": {
+        "en": "Searing Fire Wall",
+        "fr": "Mur de Feu Dévorant"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Banish any number of \"Laval\" monsters from your Graveyard; Special Summon an equal number of \"Laval Tokens\" (Pyro-Type/FIRE/Level 1/ATK 0/DEF 0) in Defense Position.",
+        "fr": "Bannissez un nombre de votre choix de monstres \"Laval\" depuis votre Cimetière ; Invoquez Spécialement un nombre égal de \"Jetons Laval\" (Type Pyro/FEU/Niveau 1/ATK 0/DEF 0) en Position de Défense."
+      },
+      "image": {
+        "id": 47658964
+      }
+    },
+    {
+      "id": 74657662,
+      "set_number": "DT05-EN045",
+      "rarity": "rare",
+      "name": {
+        "en": "Vylon Material",
+        "fr": "Matériel Vylon"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Equip only to a \"Vylon\" monster. It gains 600 ATK. If this face-up card is sent from the field to the Graveyard: You can add 1 \"Vylon\" Spell Card from your Deck to your hand.",
+        "fr": "Équipable uniquement à un monstre \"Vylon\". Il gagne 600 ATK. Si cette carte face recto est envoyée depuis le Terrain au Cimetière : vous pouvez ajouter 1 Carte Magie \"Vylon\" depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 74657662
+      }
+    },
+    {
+      "id": 59616123,
+      "set_number": "DT05-EN046",
+      "rarity": "rare",
+      "name": {
+        "en": "Trap Stun",
+        "fr": "Paralysateur de Piège"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Negate all other Trap effects on the field this turn.",
+        "fr": "Ce tour, annulez tous les autres effets de Piège sur le Terrain."
+      },
+      "image": {
+        "id": 59616123
+      }
+    },
+    {
+      "id": 73729209,
+      "set_number": "DT05-EN047",
+      "rarity": "rare",
+      "name": {
+        "en": "Skill Successor",
+        "fr": "Héritier Talentueux"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 face-up monster you control; it gains 400 ATK until the end of this turn. During your turn, except the turn this card was sent to the GY: You can banish this card from your GY, then target 1 face-up monster you control; that target gains 800 ATK until the end of this turn.",
+        "fr": "Ciblez 1 monstre face recto que vous contrôlez ; jusqu'à la fin de ce tour, il gagne 400 ATK. Durant votre tour, sauf le tour où cette carte a été envoyée au Cimetière : vous pouvez bannir cette carte depuis votre Cimetière, puis ciblez 1 monstre face recto que vous contrôlez ; jusqu'à la fin de ce tour, la cible gagne 800 ATK."
+      },
+      "image": {
+        "id": 73729209
+      }
+    },
+    {
+      "id": 37390589,
+      "set_number": "DT05-EN048",
+      "rarity": "rare",
+      "name": {
+        "en": "Kunai with Chain",
+        "fr": "Kunai avec Chaîne"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Activate 1 or both of these effects (simultaneously).\n● When an opponent's monster declares an attack: Target the attacking monster; change that target to Defense Position.\n● Target 1 face-up monster you control; equip this card to that target. It gains 500 ATK.",
+        "fr": "Activez 1 de ces effets ou les deux (simultanément).\n●Lorsqu'un monstre de l'adversaire déclare une attaque : ciblez le monstre attaquant ; changez la cible en Position de Défense.\n●Ciblez 1 monstre face recto que vous contrôlez ; équipez cette carte à la cible. Il gagne 500 ATK."
+      },
+      "image": {
+        "id": 37390589
+      }
+    },
+    {
+      "id": 41777,
+      "set_number": "DT05-EN049",
+      "rarity": "rare",
+      "name": {
+        "en": "Gem-Enhancement",
+        "fr": "Amélioration-Gemmes"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Tribute 1 \"Gem-Knight\" monster, then target 1 \"Gem-Knight\" monster in your Graveyard; Special Summon that target from the Graveyard.",
+        "fr": "Sacrifiez 1 monstre \"Chevalier-Gemmes\", puis ciblez 1 monstre \"Chevalier-Gemmes\" dans votre Cimetière ; Invoquez Spécialement la cible depuis le Cimetière."
+      },
+      "image": {
+        "id": 41777
+      }
+    },
+    {
+      "id": 37436476,
+      "set_number": "DT05-EN050",
+      "rarity": "rare",
+      "name": {
+        "en": "Molten Whirlwind Wall",
+        "fr": "Mur Tourbillon de Lave"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "All face-up \"Laval\" monsters you control gain 100 ATK for each \"Laval\" monster in your Graveyard.",
+        "fr": "Tous les monstres \"Laval\" face recto que vous contrôlez gagnent 100 ATK pour chaque monstre \"Laval\" dans votre Cimetière."
+      },
+      "image": {
+        "id": 37436476
+      }
+    }
+  ]
+}

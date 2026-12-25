@@ -1,0 +1,1110 @@
+{
+  "format": 1,
+  "set": "GLD4",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-25",
+  "cards": [
+    {
+      "id": 32012841,
+      "set_number": "GLD4-EN001",
+      "rarity": "common",
+      "name": {
+        "en": "Millennium Shield",
+        "fr": "Bouclier Millénaire"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 5,
+      "atk": 0,
+      "def": 3000,
+      "text": {
+        "en": "A famous shield said to belong to an ancient Egyptian Pharaoh. Legends tell of its power to block any strong attack.",
+        "fr": "Un bouclier légendaire dont la rumeur raconte qu'il provient d'un ancien pharaon égyptien. Il est réputé bloquer les attaques puissantes."
+      },
+      "image": {
+        "id": 32012841
+      }
+    },
+    {
+      "id": 24433921,
+      "set_number": "GLD4-EN002",
+      "rarity": "common",
+      "name": {
+        "en": "Pendulum Machine",
+        "fr": "Machine Pendule"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "machine",
+      "level": 6,
+      "atk": 1750,
+      "def": 2000,
+      "text": {
+        "en": "A horrible torture machine with a large pendulum blade.",
+        "fr": "Terrible instrument de torture muni d'une lame en forme de pendule."
+      },
+      "image": {
+        "id": 24433921
+      }
+    },
+    {
+      "id": 6285791,
+      "set_number": "GLD4-EN003",
+      "rarity": "common",
+      "name": {
+        "en": "The Wicked Worm Beast",
+        "fr": "Le Ver Malfaisant"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 3,
+      "atk": 1400,
+      "def": 700,
+      "text": {
+        "en": "This face-up card on the field is returned to the owner's hand during the End Phase of your turn.",
+        "fr": "Cette carte face recto sur le Terrain est renvoyée dans la main de son propriétaire durant la End Phase de votre tour."
+      },
+      "image": {
+        "id": 6285791
+      }
+    },
+    {
+      "id": 53493204,
+      "set_number": "GLD4-EN004",
+      "rarity": "common",
+      "name": {
+        "en": "Goddess with the Third Eye",
+        "fr": "Déesse au 3ème Œil"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 4,
+      "atk": 1200,
+      "def": 1000,
+      "text": {
+        "en": "You can substitute this card for any 1 Fusion Material Monster. When you do this, the other Fusion Material Monster(s) must be the correct one(s).",
+        "fr": "Cette carte peut être utilisée comme substitut pour 1 Matériel Fusion dont le nom est mentionné sur la Carte Monstre Fusion, mais les autres Matériels doivent être corrects."
+      },
+      "image": {
+        "id": 53493204
+      }
+    },
+    {
+      "id": 99426834,
+      "set_number": "GLD4-EN005",
+      "rarity": "common",
+      "name": {
+        "en": "Beastking of the Swamps",
+        "fr": "Roi-Bête des Marais"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 4,
+      "atk": 1000,
+      "def": 1100,
+      "text": {
+        "en": "You can substitute this card for any 1 Fusion Material Monster. When you do this, the other Fusion Material Monster(s) must be the correct one(s).",
+        "fr": "Vous pouvez substituer cette carte à 1 Monstre-Matériel de Fusion. Lorsque vous le faites, le ou les autres Monstres-Matériel de Fusion doivent correspondre à ceux listés sur la carte."
+      },
+      "image": {
+        "id": 99426834
+      }
+    },
+    {
+      "id": 50259460,
+      "set_number": "GLD4-EN006",
+      "rarity": "common",
+      "name": {
+        "en": "Versago the Destroyer",
+        "fr": "Versago, le Destructeur"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 3,
+      "atk": 1100,
+      "def": 900,
+      "text": {
+        "en": "You can substitute this card for any 1 Fusion Material Monster. When you do this, the other Fusion Material Monster(s) must be the correct one(s).",
+        "fr": "Vous pouvez substituer cette carte à 1 Monstre-Matériel de Fusion. Lorsque vous le faites, le ou les autres Monstres-Matériel de Fusion doivent correspondre à ceux listés sur la carte."
+      },
+      "image": {
+        "id": 50259460
+      }
+    },
+    {
+      "id": 33508719,
+      "set_number": "GLD4-EN007",
+      "rarity": "rare",
+      "name": {
+        "en": "Morphing Jar",
+        "fr": "Morphojarre"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 2,
+      "atk": 700,
+      "def": 600,
+      "text": {
+        "en": "FLIP: Both players discard as many cards as possible from their hands, then each player draws 5 cards.",
+        "fr": "FLIP : Chaque joueur défausse autant de cartes que possible depuis sa main, puis chaque joueur pioche 5 cartes."
+      },
+      "image": {
+        "id": 33508719
+      }
+    },
+    {
+      "id": 67959180,
+      "set_number": "GLD4-EN008",
+      "rarity": "common",
+      "name": {
+        "en": "Goddess of Whim",
+        "fr": "Déesse des Caprices"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 3,
+      "atk": 950,
+      "def": 700,
+      "text": {
+        "en": "Once per turn: You can toss a coin and call Heads or Tails. If you call it right, double this card's ATK during this turn. If you call it wrong, halve its ATK during this turn.",
+        "fr": "Une fois par tour : vous pouvez jouer à pile ou face. Si vous gagnez, doublez l'ATK de cette carte durant ce tour. Si vous perdez, divisez par deux son ATK durant ce tour."
+      },
+      "image": {
+        "id": 67959180
+      }
+    },
+    {
+      "id": 79575620,
+      "set_number": "GLD4-EN009",
+      "rarity": "common",
+      "name": {
+        "en": "Injection Fairy Lily",
+        "fr": "Lily Fée des Piqûres"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "spellcaster",
+      "level": 3,
+      "atk": 400,
+      "def": 1500,
+      "text": {
+        "en": "If this card attacks or is attacked, during damage calculation (in either player's turn): You can pay 2000 LP once per battle; this card gains 3000 ATK during that damage calculation only.",
+        "fr": "Si cette carte attaque ou est attaquée, durant le calcul des dommages (du tour de chaque joueur) : une fois par combat, vous pouvez payer 2000 LP ; durant ce calcul des dommages uniquement, cette carte gagne 3000 ATK."
+      },
+      "image": {
+        "id": 79575620
+      }
+    },
+    {
+      "id": 24317029,
+      "set_number": "GLD4-EN010",
+      "rarity": "rare",
+      "name": {
+        "en": "Gravekeeper's Spy",
+        "fr": "Espion des Protecteurs du Tombeau"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1200,
+      "def": 2000,
+      "text": {
+        "en": "FLIP: Special Summon 1 \"Gravekeeper's\" monster with 1500 or less ATK from your Deck.",
+        "fr": "FLIP : Invoquez Spécialement 1 monstre \"Protecteurs du Tombeau\" avec max. 1500 ATK depuis votre Deck."
+      },
+      "image": {
+        "id": 24317029
+      }
+    },
+    {
+      "id": 23205979,
+      "set_number": "GLD4-EN011",
+      "rarity": "rare",
+      "name": {
+        "en": "Spirit Reaper",
+        "fr": "Moissonneur d'Esprit"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "zombie",
+      "level": 3,
+      "atk": 300,
+      "def": 200,
+      "text": {
+        "en": "Cannot be destroyed by battle. After resolving a card effect that targets this face-up card, destroy this card. When this card inflicts battle damage to your opponent by a direct attack: Discard 1 random card from their hand.",
+        "fr": "Non destructible au combat. Après la résolution d'un effet de carte qui cible cette carte face recto, détruisez cette carte. Lorsque cette carte inflige des dommages de combat à votre adversaire par une attaque directe : défaussez-lui 1 carte au hasard."
+      },
+      "image": {
+        "id": 23205979
+      }
+    },
+    {
+      "id": 9596126,
+      "set_number": "GLD4-EN012",
+      "rarity": "rare",
+      "name": {
+        "en": "Chaos Sorcerer",
+        "fr": "Sorcier du Chaos"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 6,
+      "atk": 2300,
+      "def": 2000,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must first be Special Summoned (from your hand) by banishing 1 LIGHT and 1 DARK monster from your GY. Once per turn: You can target 1 face-up monster on the field; banish that target. This card cannot attack the turn you activate this effect.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Doit d'abord être Invoquée Spécialement (depuis votre main) en bannissant 1 monstre LUMIÈRE et 1 monstre TÉNÈBRES depuis votre Cimetière. Une fois par tour : vous pouvez cibler 1 monstre face recto sur le Terrain ; bannissez la cible. Cette carte ne peut pas attaquer le tour où vous activez cet effet."
+      },
+      "image": {
+        "id": 9596126
+      }
+    },
+    {
+      "id": 72989439,
+      "set_number": "GLD4-EN013",
+      "rarity": "rare",
+      "name": {
+        "en": "Black Luster Soldier - Envoy of the Beginning",
+        "fr": "Soldat du Lustre Noir - Émissaire du Commencement"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 8,
+      "atk": 3000,
+      "def": 2500,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must first be Special Summoned (from your hand) by banishing 1 LIGHT and 1 DARK monster from your GY. Once per turn, you can activate 1 of these effects.\r\n● Target 1 monster on the field; banish it. This card cannot attack the turn this effect is activated.\r\n● If this attacking card destroys an opponent's monster by battle: It can make a second attack in a row.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Doit d'abord être Invoquée Spécialement (depuis votre main) en bannissant 1 monstre LUMIÈRE et 1 monstre TÉNÈBRES depuis votre Cimetière. Une fois par tour, vous pouvez activer 1 de ces effets.\n●Ciblez 1 monstre sur le Terrain ; bannissez-le. Cette carte ne peut pas attaquer le tour où cet effet est activé.\n●Si cette carte attaquante détruit un monstre de l'adversaire au combat : elle peut faire une seconde attaque à la suite."
+      },
+      "image": {
+        "id": 72989439
+      }
+    },
+    {
+      "id": 73891874,
+      "set_number": "GLD4-EN014",
+      "rarity": "common",
+      "name": {
+        "en": "White-Horned Dragon",
+        "fr": "Dragon aux Cornes Blanches"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "level": 6,
+      "atk": 2200,
+      "def": 1400,
+      "text": {
+        "en": "When this card is Normal or Special Summoned: Target up to 5 Spell Cards in your opponent's Graveyard; banish those target(s), and if you do, this card gains 300 ATK for each card banished by this effect.",
+        "fr": "Lorsque cette carte est Invoquée Normalement ou Spécialement : ciblez max. 5 Cartes Magie dans le Cimetière de votre adversaire ; bannissez les cibles, et si vous le faites, cette carte gagne 300 ATK pour chaque carte bannie par cet effet."
+      },
+      "image": {
+        "id": 73891874
+      }
+    },
+    {
+      "id": 90960358,
+      "set_number": "GLD4-EN015",
+      "rarity": "common",
+      "name": {
+        "en": "Toon Dark Magician Girl",
+        "fr": "Magicienne des Ténèbres Toon"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "toon"
+      ],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 6,
+      "atk": 2000,
+      "def": 1700,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must first be Special Summoned (from your hand) by Tributing 1 monster, while you control \"Toon World\". If \"Toon World\" on the field is destroyed, destroy this card. Can attack your opponent directly, unless they control a Toon monster, in which case this card must target a Toon monster for its attacks. Gains 300 ATK for every \"Dark Magician\" or \"Magician of Black Chaos\" in either player's GY.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Doit d'abord être Invoquée Spécialement (depuis votre main) en Sacrifiant 1 monstre, tant que vous contrôlez \"Monde des Toons\". Si \"Monde des Toons\" sur le Terrain est détruit, détruisez cette carte. Peut attaquer directement votre adversaire, sauf s'il contrôle un monstre Toon, auquel cas cette carte doit cibler un monstre Toon avec ses attaques. Gagne 300 ATK pour chaque \"Magicien Sombre\" et \"Magicien du Chaos Sombre\" dans les Cimetières."
+      },
+      "image": {
+        "id": 90960358
+      }
+    },
+    {
+      "id": 49905576,
+      "set_number": "GLD4-EN016",
+      "rarity": "common",
+      "name": {
+        "en": "Meltiel, Sage of the Sky",
+        "fr": "Meltiel, Sage du Paradis"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 4,
+      "atk": 1600,
+      "def": 1200,
+      "text": {
+        "en": "Each time a Counter Trap Card is activated, immediately after it resolves, gain 1000 LP, and if you do, if \"The Sanctuary in the Sky\" is on the field, destroy 1 card your opponent controls.",
+        "fr": "Chaque fois qu'une Carte Contre-Piège est activée, immédiatement après sa résolution, gagnez 1000 LP, et si vous le faites, si \"Le Sanctuaire Céleste\" est sur le Terrain, détruisez 1 carte contrôlée par votre adversaire."
+      },
+      "image": {
+        "id": 49905576
+      }
+    },
+    {
+      "id": 84177693,
+      "set_number": "GLD4-EN017",
+      "rarity": "common",
+      "name": {
+        "en": "Radiant Jeral",
+        "fr": "Jeral Radieux"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 4,
+      "atk": 1000,
+      "def": 2000,
+      "text": {
+        "en": "When this card is sent to the Graveyard (except if destroyed by battle), gain 1000 Life Points if \"The Sanctuary in the Sky\" is on the field.",
+        "fr": "Lorsque cette carte est envoyée au Cimetière (excepté si elle a été détruite au combat), gagnez 1000 Life Points si \"Le Sanctuaire Céleste\" est sur le Terrain."
+      },
+      "image": {
+        "id": 84177693
+      }
+    },
+    {
+      "id": 29424328,
+      "set_number": "GLD4-EN018",
+      "rarity": "common",
+      "name": {
+        "en": "Diabolos, King of the Abyss",
+        "fr": "Diabolos, Roi des Abysses"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "level": 7,
+      "atk": 2800,
+      "def": 1000,
+      "text": {
+        "en": "Cannot be Special Summoned. If you Tribute Summon this card, the Tributes must be DARK. Cannot be Tributed by card effects while face-up on the field. Once per turn, during your opponent's Draw Phase, before their normal draw: Look at the top card of your opponent's Deck, and if you do, place that card on either the top or bottom of their Deck.",
+        "fr": "Non Invocable Spécialement. Si vous Invoquez par Sacrifice cette carte, les Sacrifices doivent être TÉNÈBRES. Non Sacrifiable par des effets de carte tant qu'elle est face recto sur le Terrain. Une fois par tour, durant la Draw Phase de votre adversaire, avant sa pioche normale : regardez la carte du dessus du Deck de votre adversaire, et si vous le faites, placez la carte soit au-dessus soit au-dessous de son Deck."
+      },
+      "image": {
+        "id": 29424328
+      }
+    },
+    {
+      "id": 55818463,
+      "set_number": "GLD4-EN019",
+      "rarity": "common",
+      "name": {
+        "en": "Lich Lord, King of the Underworld",
+        "fr": "Seigneur Liche, Roi des Enfers"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "zombie",
+      "level": 6,
+      "atk": 2400,
+      "def": 1200,
+      "text": {
+        "en": "If you Tribute Summon this card, the Tribute must be DARK. If this card is Tributed by a card effect and sent to the GY: Add this card from your GY to your hand.",
+        "fr": "Si vous Invoquez par Sacrifice cette carte, le Sacrifice doit être TÉNÈBRES. Si cette carte est Sacrifiée par un effet de carte et envoyée au Cimetière : ajoutez cette carte depuis votre Cimetière à votre main."
+      },
+      "image": {
+        "id": 55818463
+      }
+    },
+    {
+      "id": 82213171,
+      "set_number": "GLD4-EN020",
+      "rarity": "common",
+      "name": {
+        "en": "Prometheus, King of the Shadows",
+        "fr": "Prométhée, Roi des Ombres"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1200,
+      "def": 800,
+      "text": {
+        "en": "If this card is Normal Summoned: Banish 1 or more DARK monsters from your GY, and if you do, this card gains 400 ATK for each, until the end of this turn.",
+        "fr": "Si cette carte est Invoquée Normalement : bannissez min. 1 monstre TÉNÈBRES depuis votre Cimetière, et si vous le faites, cette carte gagne 400 ATK pour chacun d'eux jusqu'à la fin de ce tour."
+      },
+      "image": {
+        "id": 82213171
+      }
+    },
+    {
+      "id": 71717923,
+      "set_number": "GLD4-EN021",
+      "rarity": "common",
+      "name": {
+        "en": "Mormolith",
+        "fr": "Mormolithe"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 4,
+      "atk": 1000,
+      "def": 900,
+      "text": {
+        "en": "You can Tribute 1 face-up EARTH monster to destroy all face-up monsters with DEF equal to or less than the ATK of the Tributed card.",
+        "fr": "Vous pouvez Sacrifier 1 monstre TERRE face recto pour détruire tous les monstres face recto dont la DEF est inférieure ou égale à l'ATK de la carte Sacrifiée."
+      },
+      "image": {
+        "id": 71717923
+      }
+    },
+    {
+      "id": 40921744,
+      "set_number": "GLD4-EN022",
+      "rarity": "rare",
+      "name": {
+        "en": "Darklord Zerato",
+        "fr": "Ange Déchu Zerato"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fairy",
+      "level": 8,
+      "atk": 2800,
+      "def": 2300,
+      "text": {
+        "en": "If you have 4 or more DARK monsters with different names in your Graveyard, you can Tribute Summon this card by Tributing 1 DARK monster. You can send 1 DARK monster from your hand to the Graveyard; destroy all monsters your opponent controls. Once per turn, during the End Phase, if this effect was activated this turn: Destroy this card.",
+        "fr": "Si vous avez min. 4 monstres TÉNÈBRES de noms différents dans votre Cimetière, vous pouvez Invoquer par Sacrifice cette carte en Sacrifiant 1 monstre TÉNÈBRES. Vous pouvez envoyer 1 monstre TÉNÈBRES depuis votre main au Cimetière ; détruisez tous les monstres contrôlés par votre adversaire. Une fois par tour, durant la End Phase, si cet effet a été activé ce tour : détruisez cette carte."
+      },
+      "image": {
+        "id": 40921744
+      }
+    },
+    {
+      "id": 78700060,
+      "set_number": "GLD4-EN023",
+      "rarity": "rare",
+      "name": {
+        "en": "Doomcaliber Knight",
+        "fr": "Cavalier Squelette Deathcalibur"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1900,
+      "def": 1800,
+      "text": {
+        "en": "Cannot be Special Summoned. If a monster effect is activated (Quick Effect): Tribute this face-up card; negate the activation, and if you do, destroy that monster.",
+        "fr": "Non Invocable Spécialement. Si un effet de monstre est activé (Effet Rapide) : Sacrifiez cette carte face recto ; annulez l'activation, et si vous le faites, détruisez le monstre."
+      },
+      "image": {
+        "id": 78700060
+      }
+    },
+    {
+      "id": 21502796,
+      "set_number": "GLD4-EN024",
+      "rarity": "rare",
+      "name": {
+        "en": "Ryko, Lightsworn Hunter",
+        "fr": "Ryko le Chasseur, Seigneur Lumière"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "LIGHT",
+      "race": "beast",
+      "level": 2,
+      "atk": 200,
+      "def": 100,
+      "text": {
+        "en": "FLIP: Apply these effects (simultaneously).\r\n● You can destroy 1 card on the field.\r\n● Send the top 3 cards of your Deck to the GY.",
+        "fr": "FLIP : Appliquez ces effets (simultanément).\n●Vous pouvez détruire 1 carte sur le Terrain.\n●Envoyez les 3 cartes du dessus de votre Deck au Cimetière."
+      },
+      "image": {
+        "id": 21502796
+      }
+    },
+    {
+      "id": 94381039,
+      "set_number": "GLD4-EN025",
+      "rarity": "rare",
+      "name": {
+        "en": "Celestia, Lightsworn Angel",
+        "fr": "Celestia l'Ange, Seigneur Lumière"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 5,
+      "atk": 2300,
+      "def": 200,
+      "text": {
+        "en": "When you Tribute Summon this card by Tributing a \"Lightsworn\" monster: You can send the top 4 cards of your Deck to the GY, then target up to 2 cards your opponent controls; destroy those targets.",
+        "fr": "Lorsque vous Invoquez par Sacrifice cette carte en Sacrifiant un monstre \"Seigneur Lumière\" : vous pouvez envoyer les 4 cartes du dessus de votre Deck au Cimetière, puis ciblez max. 2 cartes contrôlées par votre adversaire ; détruisez les cibles."
+      },
+      "image": {
+        "id": 94381039
+      }
+    },
+    {
+      "id": 11819616,
+      "set_number": "GLD4-EN026",
+      "rarity": "rare",
+      "name": {
+        "en": "Tytannial, Princess of Camellias",
+        "fr": "Tytannial, Princesse des Camélias"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "plant",
+      "level": 8,
+      "atk": 2800,
+      "def": 2600,
+      "text": {
+        "en": "When a card or effect is activated that targets a card(s) on the field (Quick Effect): You can Tribute 1 face-up Plant monster; negate the activation, and if you do, destroy it.",
+        "fr": "Lorsqu'une carte ou un effet qui cible une ou plusieurs cartes sur le Terrain est activé (Effet Rapide) : vous pouvez Sacrifier 1 monstre Plante face recto ; annulez l'activation, et si vous le faites, détruisez-la."
+      },
+      "image": {
+        "id": 11819616
+      }
+    },
+    {
+      "id": 423585,
+      "set_number": "GLD4-EN027",
+      "rarity": "rare",
+      "name": {
+        "en": "Summoner Monk",
+        "fr": "Prêtre Invocateur"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 800,
+      "def": 1600,
+      "text": {
+        "en": "While this card is face-up on the field, it cannot be Tributed. If this card is Normal or Flip Summoned: Change this card to Defense Position. Once per turn: You can discard 1 Spell; Special Summon 1 Level 4 monster from your Deck, but that monster cannot attack this turn.",
+        "fr": "Tant que cette carte est face recto sur le Terrain, elle ne peut pas être Sacrifiée. Si cette carte est Invoquée Normalement ou par Flip : changez cette carte en Position de Défense. Une fois par tour : vous pouvez défausser 1 Magie ; Invoquez Spécialement 1 monstre de Niveau 4 depuis votre Deck, mais le monstre ne peut pas attaquer ce tour."
+      },
+      "image": {
+        "id": 423585
+      }
+    },
+    {
+      "id": 31038159,
+      "set_number": "GLD4-EN028",
+      "rarity": "common",
+      "name": {
+        "en": "Genesis Dragon",
+        "fr": "Dragon de la Genèse"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 6,
+      "atk": 2200,
+      "def": 1800,
+      "text": {
+        "en": "Once per turn, you can send 1 Dragon-Type monster from your hand to the Graveyard to add 1 Dragon-Type monster from your Graveyard to your hand. When this card is sent from the field to the Graveyard, you can return all Dragon-Type monsters from your Graveyard to your Deck.",
+        "fr": "Une fois par tour, vous pouvez envoyer 1 monstre de Type Dragon depuis votre main au Cimetière pour ajouter 1 monstre de Type Dragon depuis votre Cimetière à votre main. Lorsque cette carte est envoyée depuis le Terrain au Cimetière, vous pouvez renvoyer tous les monstres de Type Dragon depuis votre Cimetière à votre Deck."
+      },
+      "image": {
+        "id": 31038159
+      }
+    },
+    {
+      "id": 7634581,
+      "set_number": "GLD4-EN029",
+      "rarity": "common",
+      "name": {
+        "en": "Orichalcos Shunoros",
+        "fr": "Orichalcos Shunoros"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "machine",
+      "level": 10,
+      "atk": -1,
+      "def": 0,
+      "text": {
+        "en": "This card cannot be Normal Summoned or Set. If a Normal Monster you control is destroyed by battle, you can Special Summon this card from your hand. This card gains 1000 ATK for each monster your opponent controls. Face-up Level 4 Normal Monsters on the field cannot be destroyed by card effects.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Doit d'abord être Invoquée Spécialement par son propre effet. À la fin de la Damage Step, si votre Monstre Normal est détruit au combat : vous pouvez Invoquer Spécialement cette carte depuis votre main. Gagne 1000 ATK pour chaque monstre contrôlé par votre adversaire. Les Monstres Normaux de Niveau 4 face recto sur le Terrain ne peuvent pas être détruits par des effets de carte."
+      },
+      "image": {
+        "id": 7634581
+      }
+    },
+    {
+      "id": 10000000,
+      "set_number": "GLD4-EN030",
+      "rarity": "rare",
+      "name": {
+        "en": "Obelisk the Tormentor",
+        "fr": "Obelisk, le Tourmenteur"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DIVINE",
+      "race": "divine_beast",
+      "level": 10,
+      "atk": 4000,
+      "def": 4000,
+      "text": {
+        "en": "Requires 3 Tributes to Normal Summon (cannot be Normal Set). This card's Normal Summon cannot be negated. When Normal Summoned, cards and effects cannot be activated. Neither player can target this card with card effects. Once per turn, during the End Phase, if this card was Special Summoned: Send it to the GY. You can Tribute 2 monsters; destroy all monsters your opponent controls. This card cannot declare an attack the turn this effect is activated.",
+        "fr": "Nécessite 3 Sacrifices pour son Invocation Normale (non Posable Normalement). L'Invocation Normale de cette carte ne peut pas être annulée. Lorsqu'elle est Invoquée Normalement, les cartes et les effets ne peuvent pas être activés. Aucun joueur ne peut cibler cette carte avec des effets de carte. Une fois par tour, durant la End Phase, si cette carte a été Invoquée Spécialement : envoyez-la au Cimetière. Vous pouvez Sacrifier 2 monstres ; détruisez tous les monstres contrôlés par votre adversaire. Cette carte ne peut pas déclarer d'attaque le tour où cet effet est activé."
+      },
+      "image": {
+        "id": 10000000
+      }
+    },
+    {
+      "id": 99267150,
+      "set_number": "GLD4-EN031",
+      "rarity": "rare",
+      "name": {
+        "en": "Five-Headed Dragon",
+        "fr": "Dragon à Cinq Têtes"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "level": 12,
+      "atk": 5000,
+      "def": 5000,
+      "text": {
+        "en": "5 Dragon monsters\r\nMust be Fusion Summoned. Cannot be destroyed by battle with a DARK, EARTH, WATER, FIRE, or WIND monster.",
+        "fr": "5 monstres Dragon\nUniquement Invocable par Fusion. Non destructible au combat avec un monstre TÉNÈBRES, TERRE, EAU, FEU ou VENT."
+      },
+      "image": {
+        "id": 99267150
+      }
+    },
+    {
+      "id": 48156348,
+      "set_number": "GLD4-EN032",
+      "rarity": "rare",
+      "name": {
+        "en": "Gladiator Beast Gyzarus",
+        "fr": "Gyzarus, Bête Gladiateur"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "winged_beast",
+      "level": 6,
+      "atk": 2400,
+      "def": 1500,
+      "text": {
+        "en": "\"Gladiator Beast Bestiari\" + 1 \"Gladiator Beast\" monster\nMust first be Special Summoned (from your Extra Deck) by shuffling the above cards you control into the Deck. (You do not use \"Polymerization\".) When this card is Special Summoned: You can target up to 2 cards on the field; destroy those targets. At the end of the Battle Phase, if this card battled: You can return it to the Extra Deck; Special Summon 2 \"Gladiator Beast\" monsters from your Deck, except \"Gladiator Beast Bestiari\".",
+        "fr": "\"Bestiari, Bête Gladiateur\" + 1 monstre \"Bête Gladiateur\"\nDoit d'abord être Invoquée Spécialement (depuis votre Extra Deck) en mélangeant les cartes ci-dessus que vous contrôlez dans le Deck. (N'utilisez pas \"Polymérisation\".) Lorsque cette carte est Invoquée Spécialement : vous pouvez cibler max. 2 cartes sur le Terrain ; détruisez les cibles. À la fin de la Battle Phase, si cette carte a combattu : vous pouvez la mélanger dans l'Extra Deck ; Invoquez Spécialement 2 monstres \"Bête Gladiateur\" (\"Bestiari, Bête Gladiateur\" exclu) depuis votre Deck."
+      },
+      "image": {
+        "id": 48156348
+      },
+      "materials": [
+        41470137
+      ]
+    },
+    {
+      "id": 56606928,
+      "set_number": "GLD4-EN033",
+      "rarity": "common",
+      "name": {
+        "en": "Eternal Drought",
+        "fr": "Sécheresse Éternelle"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Destroy all face-up Fish-Type monsters on the field.",
+        "fr": "Détruisez tous les monstres de Type Poisson face recto sur le Terrain."
+      },
+      "image": {
+        "id": 56606928
+      }
+    },
+    {
+      "id": 94716515,
+      "set_number": "GLD4-EN034",
+      "rarity": "common",
+      "name": {
+        "en": "Eradicating Aerosol",
+        "fr": "Aérosol de Destruction"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Destroy all Insect monsters on the field.",
+        "fr": "Détruisez tous les monstres Insecte sur le Terrain."
+      },
+      "image": {
+        "id": 94716515
+      }
+    },
+    {
+      "id": 68005187,
+      "set_number": "GLD4-EN035",
+      "rarity": "common",
+      "name": {
+        "en": "Soul Exchange",
+        "fr": "Bourse des Âmes"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 monster your opponent controls; this turn, if you Tribute a monster, you must Tribute that target, as if you controlled it. You cannot conduct your Battle Phase the turn you activate this card.",
+        "fr": "Ciblez 1 monstre contrôlé par votre adversaire ; ce tour, si vous Sacrifiez un monstre, vous devez Sacrifier la cible comme si vous le contrôliez. Vous ne pouvez pas mener votre Battle Phase le tour où vous activez cette carte."
+      },
+      "image": {
+        "id": 68005187
+      }
+    },
+    {
+      "id": 15259703,
+      "set_number": "GLD4-EN036",
+      "rarity": "common",
+      "name": {
+        "en": "Toon World",
+        "fr": "Monde des Toons"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Activate this card by paying 1000 LP.",
+        "fr": "Activez cette carte en payant 1000 LP."
+      },
+      "image": {
+        "id": 15259703
+      }
+    },
+    {
+      "id": 74137509,
+      "set_number": "GLD4-EN037",
+      "rarity": "common",
+      "name": {
+        "en": "Graceful Dice",
+        "fr": "Dé gracieux"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Roll a six-sided die. All monsters you currently control gain ATK/DEF equal to the result x 100, until the end of this turn.",
+        "fr": "Lancez un dé à six faces. Jusqu'à la fin de ce tour, tous les monstres que vous contrôlez actuellement gagnent une ATK/DEF égales au résultat x 100."
+      },
+      "image": {
+        "id": 74137509
+      }
+    },
+    {
+      "id": 13604200,
+      "set_number": "GLD4-EN038",
+      "rarity": "common",
+      "name": {
+        "en": "Sage's Stone",
+        "fr": "Pierre de Sagesse"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "If you control a face-up \"Dark Magician Girl\": Special Summon 1 \"Dark Magician\" from your hand or Deck.",
+        "fr": "Si vous contrôlez \"Magicienne des Ténèbres\" face recto : Invoquez Spécialement 1 \"Magicien Sombre\" depuis votre main ou Deck."
+      },
+      "image": {
+        "id": 13604200
+      }
+    },
+    {
+      "id": 89997728,
+      "set_number": "GLD4-EN039",
+      "rarity": "rare",
+      "name": {
+        "en": "Toon Table of Contents",
+        "fr": "Table des Matières Toon"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Add 1 \"Toon\" card from your Deck to your hand.",
+        "fr": "Ajoutez 1 carte \"Toon\" depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 89997728
+      }
+    },
+    {
+      "id": 67169062,
+      "set_number": "GLD4-EN040",
+      "rarity": "rare",
+      "name": {
+        "en": "Pot of Avarice",
+        "fr": "Pot d'Avarice"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 5 monsters in your GY; shuffle all 5 into the Deck, then draw 2 cards.",
+        "fr": "Ciblez 5 monstres dans votre Cimetière ; mélangez-les tous les 5 dans le Deck, puis piochez 2 cartes."
+      },
+      "image": {
+        "id": 67169062
+      }
+    },
+    {
+      "id": 81191584,
+      "set_number": "GLD4-EN041",
+      "rarity": "common",
+      "name": {
+        "en": "Recurring Nightmare",
+        "fr": "Cauchemar Récurrent"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 2 DARK monsters with 0 DEF in your GY; add those targets to your hand.",
+        "fr": "Ciblez 2 monstres TÉNÈBRES avec 0 DEF dans votre Cimetière ; ajoutez les cibles à votre main."
+      },
+      "image": {
+        "id": 81191584
+      }
+    },
+    {
+      "id": 17589298,
+      "set_number": "GLD4-EN042",
+      "rarity": "common",
+      "name": {
+        "en": "Sword of Dark Rites",
+        "fr": "Épée des Rites Ténébreux"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Equip only to a DARK monster. It gains 400 ATK. When the equipped monster is Tributed and this card is sent to the Graveyard, return this card to your hand.",
+        "fr": "Équipable uniquement à un monstre TÉNÈBRES. Il gagne 400 ATK. Lorsque le monstre équipé est Sacrifié et cette carte est envoyée au Cimetière, renvoyez cette carte à votre main."
+      },
+      "image": {
+        "id": 17589298
+      }
+    },
+    {
+      "id": 38120068,
+      "set_number": "GLD4-EN043",
+      "rarity": "common",
+      "name": {
+        "en": "Trade-In",
+        "fr": "Transaction"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Discard 1 Level 8 monster; draw 2 cards.",
+        "fr": "Défaussez 1 monstre de Niveau 8 ; piochez 2 cartes."
+      },
+      "image": {
+        "id": 38120068
+      }
+    },
+    {
+      "id": 67227834,
+      "set_number": "GLD4-EN044",
+      "rarity": "common",
+      "name": {
+        "en": "Magic Formula",
+        "fr": "Formule Magique"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Equip only to \"Dark Magician\" or \"Dark Magician Girl\". It gains 700 ATK. If this card is sent from the field to the GY: Gain 1000 LP.",
+        "fr": "Équipable uniquement à \"Magicien Sombre\" ou \"Magicienne des Ténèbres\". Il gagne 700 ATK. Si cette carte est envoyée depuis le Terrain au Cimetière : gagnez 1000 LP."
+      },
+      "image": {
+        "id": 67227834
+      }
+    },
+    {
+      "id": 88279736,
+      "set_number": "GLD4-EN045",
+      "rarity": "common",
+      "name": {
+        "en": "Robbin' Goblin",
+        "fr": "Gobelin de Robbin"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Each time a monster you control inflicts Battle Damage to your opponent, your opponent discards 1 random card.",
+        "fr": "Chaque fois qu'un monstre que vous contrôlez inflige des dommages de combat à votre adversaire, votre adversaire défausse 1 carte au hasard."
+      },
+      "image": {
+        "id": 88279736
+      }
+    },
+    {
+      "id": 126218,
+      "set_number": "GLD4-EN046",
+      "rarity": "common",
+      "name": {
+        "en": "Skull Dice",
+        "fr": "Dé-crâne"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Roll a six-sided die. All monsters your opponent currently controls lose ATK/DEF equal to the result x 100, until the end of this turn.",
+        "fr": "Lancez un dé à six faces. Jusqu'à la fin de ce tour, tous les monstres actuellement contrôlés par votre adversaire perdent une ATK/DEF égales au résultat x 100."
+      },
+      "image": {
+        "id": 126218
+      }
+    },
+    {
+      "id": 93016201,
+      "set_number": "GLD4-EN047",
+      "rarity": "rare",
+      "name": {
+        "en": "Royal Oppression",
+        "fr": "Oppression Royale"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Either player can pay 800 Life Points to negate the Special Summon of a monster(s), and/or an effect that Special Summons a monster(s), and destroy those cards.",
+        "fr": "Chaque joueur peut payer 800 Life Points pour annuler l'Invocation Spéciale d'un ou plusieurs monstres, et/ou un effet qui permet d'Invoquer Spécialement un ou plusieurs monstres, et détruire ces cartes."
+      },
+      "image": {
+        "id": 93016201
+      }
+    },
+    {
+      "id": 76515293,
+      "set_number": "GLD4-EN048",
+      "rarity": "common",
+      "name": {
+        "en": "Xing Zhen Hu",
+        "fr": "Xing Zhen Hu"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Activate by selecting 2 Set Spell or Trap Cards on the field. The selected Spell or Trap Cards cannot be activated.",
+        "fr": "Activable en sélectionnant 2 Cartes Magie/Piège Posées sur le Terrain. Les Cartes Magie/Piège sélectionnées ne peuvent pas être activées."
+      },
+      "image": {
+        "id": 76515293
+      }
+    },
+    {
+      "id": 35027493,
+      "set_number": "GLD4-EN049",
+      "rarity": "common",
+      "name": {
+        "en": "Deck Devastation Virus",
+        "fr": "Virus Démoniaque de Destruction de Deck"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Tribute 1 DARK monster with 2000 or more ATK; look at your opponent's hand, all monsters they control, and all cards they draw until the end of their 3rd turn after this card's activation, and destroy all those monsters with 1500 or less ATK.",
+        "fr": "Sacrifiez 1 monstre TÉNÈBRES avec min. 2000 ATK ; regardez la main de votre adversaire, tous les monstres qu'il contrôle et toutes les cartes qu'il pioche jusqu'à la fin de son 3e tour après activation de cette carte, et détruisez tous ces monstres avec max. 1500 ATK."
+      },
+      "image": {
+        "id": 35027493
+      }
+    },
+    {
+      "id": 59616123,
+      "set_number": "GLD4-EN050",
+      "rarity": "rare",
+      "name": {
+        "en": "Trap Stun",
+        "fr": "Paralysateur de Piège"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Negate all other Trap effects on the field this turn.",
+        "fr": "Ce tour, annulez tous les autres effets de Piège sur le Terrain."
+      },
+      "image": {
+        "id": 59616123
+      }
+    }
+  ]
+}

@@ -369,7 +369,17 @@ public final class SealedBoosters {
             new Bundled("ygocraft:j903_special", "Shonen Jump Vol. 9, Issue 3 promotional card"),
             new Bundled("ygocraft:yg06_special", "Yu-Gi-Oh! GX Volume 6 promotional card"),
             new Bundled("ygocraft:sddl_special", "Dragunity Legion Structure Deck"),
-            new Bundled("ygocraft:dpc5_special", "Duelist Pack Collection Tin 2011"));
+            new Bundled("ygocraft:dpc5_special", "Duelist Pack Collection Tin 2011"),
+            new Bundled("ygocraft:ha04_classic", "Hidden Arsenal 4: Trishula's Triumph"),
+            new Bundled("ygocraft:exvcp_special", "Extreme Victory Sneak Peek Participation Card"),
+            new Bundled("ygocraft:wq11_special", "Yu-Gi-Oh! World Championship Qualifier National Championships 2011 prize cards"),
+            new Bundled("ygocraft:exvc_classic", "Extreme Victory"),
+            new Bundled("ygocraft:wc11_special", "Yu-Gi-Oh! 5D's World Championship 2011: Over the Nexus promotional cards"),
+            new Bundled("ygocraft:dp11_classic", "Duelist Pack: Crow"),
+            new Bundled("ygocraft:dt05_classic", "Duel Terminal 5a"),
+            new Bundled("ygocraft:sdls_special", "Lost Sanctuary Structure Deck"),
+            new Bundled("ygocraft:gld4_special", "Gold Series 4: Pyramids Edition"),
+            new Bundled("ygocraft:yf01_special", "Yu-Gi-Oh! 5D's Volume 1 promotional card"));
 
     /** Boosters qui peuvent sortir d'un coffre : non désactivés et avec au moins une carte débloquée, triés par id. */
     public static List<BoosterDefinition> available(Collection<BoosterDefinition> boosters, BoosterOpener opener, Set<String> disabled) {

@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "DP11",
+  "name": {
+    "en": "Duelist Pack: Crow"
+  },
+  "release_date": "2011-05-27",
+  "region": "TCG",
+  "category": "classic",
+  "card_count": 30,
+  "cards": "ygocraft:cards/dp11.json",
+  "boosters": [
+    "ygocraft:dp11_classic"
+  ],
+  "cover_card": 87390067
+}

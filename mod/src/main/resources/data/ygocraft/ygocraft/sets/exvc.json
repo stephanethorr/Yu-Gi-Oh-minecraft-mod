@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "EXVC",
+  "name": {
+    "en": "Extreme Victory"
+  },
+  "release_date": "2011-05-06",
+  "region": "TCG",
+  "category": "classic",
+  "card_count": 100,
+  "cards": "ygocraft:cards/exvc.json",
+  "boosters": [
+    "ygocraft:exvc_classic"
+  ],
+  "cover_card": 14198496
+}

@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "SDLS",
+  "name": {
+    "en": "Lost Sanctuary Structure Deck"
+  },
+  "release_date": "2011-06-10",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 38,
+  "cards": "ygocraft:cards/sdls.json",
+  "boosters": [
+    "ygocraft:sdls_special"
+  ],
+  "cover_card": 55794644
+}

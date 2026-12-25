@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Lost Sanctuary Structure Deck"
+  },
+  "category": "special",
+  "price": 1000,
+  "sets": [
+    "SDLS"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [],
+  "cover_card": 55794644,
+  "image_url": "https://images.ygoprodeck.com/images/sets/SDLS.jpg"
+}

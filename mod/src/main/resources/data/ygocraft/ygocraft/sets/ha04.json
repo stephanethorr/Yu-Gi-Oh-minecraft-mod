@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "HA04",
+  "name": {
+    "en": "Hidden Arsenal 4: Trishula's Triumph"
+  },
+  "release_date": "2011-04-15",
+  "region": "TCG",
+  "category": "classic",
+  "card_count": 60,
+  "cards": "ygocraft:cards/ha04.json",
+  "boosters": [
+    "ygocraft:ha04_classic"
+  ],
+  "cover_card": 94622638
+}

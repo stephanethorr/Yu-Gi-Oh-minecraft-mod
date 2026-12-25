@@ -1,0 +1,651 @@
+{
+  "format": 1,
+  "set": "DP11",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-25",
+  "cards": [
+    {
+      "id": 2009101,
+      "set_number": "DP11-EN001",
+      "rarity": "rare",
+      "name": {
+        "en": "Blackwing - Gale the Whirlwind",
+        "fr": "Aile Noire - Mistral le Tourbillon"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "DARK",
+      "race": "winged_beast",
+      "level": 3,
+      "atk": 1300,
+      "def": 400,
+      "text": {
+        "en": "If you control a \"Blackwing\" monster other than \"Blackwing - Gale the Whirlwind\", you can Special Summon this card (from your hand). Once per turn: You can target 1 face-up monster your opponent controls; that target's ATK and DEF become half its current ATK and DEF.",
+        "fr": "Si vous contrôlez un monstre \"Aile Noire\" (\"Aile Noire - Mistral le Tourbillon\" exclu), vous pouvez Invoquer Spécialement cette carte (depuis votre main). Une fois par tour : vous pouvez cibler 1 monstre face recto contrôlé par votre adversaire ; l'ATK/DEF de la cible deviennent la moitié de son ATK/DEF actuelles."
+      },
+      "image": {
+        "id": 2009101
+      }
+    },
+    {
+      "id": 49003716,
+      "set_number": "DP11-EN002",
+      "rarity": "rare",
+      "name": {
+        "en": "Blackwing - Bora the Spear",
+        "fr": "Aile Noire - Bora la Lance"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "winged_beast",
+      "level": 4,
+      "atk": 1700,
+      "def": 800,
+      "text": {
+        "en": "If you control a \"Blackwing\" monster other than \"Blackwing - Bora the Spear\", you can Special Summon this card (from your hand). If this card attacks a Defense Position monster, inflict piercing battle damage.",
+        "fr": "Si vous contrôlez un monstre \"Aile Noire\" (\"Aile Noire - Bora la Lance\" exclu), vous pouvez Invoquer Spécialement cette carte (depuis votre main). Si cette carte attaque un monstre en Position de Défense, infligez des dommages de combat perçants."
+      },
+      "image": {
+        "id": 49003716
+      }
+    },
+    {
+      "id": 22835145,
+      "set_number": "DP11-EN003",
+      "rarity": "common",
+      "name": {
+        "en": "Blackwing - Blizzard the Far North",
+        "fr": "Aile Noire - Blizzard, la Tempête d'Extrême Nord"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "DARK",
+      "race": "winged_beast",
+      "level": 2,
+      "atk": 1300,
+      "def": 0,
+      "text": {
+        "en": "Cannot be Special Summoned. When this card is Normal Summoned: You can target 1 Level 4 or lower \"Blackwing\" monster in your Graveyard; Special Summon that target in Defense Position.",
+        "fr": "Non Invocable Spécialement. Lorsque cette carte est Invoquée Normalement : vous pouvez cibler 1 monstre \"Aile Noire\" de max. Niveau 4 dans votre Cimetière ; Invoquez Spécialement la cible en Position de Défense."
+      },
+      "image": {
+        "id": 22835145
+      }
+    },
+    {
+      "id": 58820853,
+      "set_number": "DP11-EN004",
+      "rarity": "rare",
+      "name": {
+        "en": "Blackwing - Shura the Blue Flame",
+        "fr": "Aile Noire - Shura la Flamme Bleue"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "winged_beast",
+      "level": 4,
+      "atk": 1800,
+      "def": 1200,
+      "text": {
+        "en": "When this card destroys an opponent's monster by battle and sends it to the Graveyard: You can Special Summon 1 \"Blackwing\" monster with 1500 or less ATK from your Deck, but its effects are negated.",
+        "fr": "Lorsque cette carte détruit un monstre de votre adversaire au combat et l'envoie au Cimetière : vous pouvez Invoquer Spécialement 1 monstre \"Aile Noire\" avec max. 1500 ATK depuis votre Deck, mais ses effets sont annulés."
+      },
+      "image": {
+        "id": 58820853
+      }
+    },
+    {
+      "id": 11613567,
+      "set_number": "DP11-EN005",
+      "rarity": "rare",
+      "name": {
+        "en": "Blackwing - Elphin the Raven",
+        "fr": "Aile Noire - Elphin le Corbeau Funeste"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "winged_beast",
+      "level": 6,
+      "atk": 2200,
+      "def": 1200,
+      "text": {
+        "en": "If you control a \"Blackwing\" monster, you can Normal Summon this card without Tributing. When this card is Normal Summoned: You can target 1 monster your opponent controls; change that target's battle position.",
+        "fr": "Si vous contrôlez un monstre \"Aile Noire\", vous pouvez Invoquer Normalement cette carte sans Sacrifice. Lorsque cette carte est Invoquée Normalement : vous pouvez cibler 1 monstre contrôlé par votre adversaire ; changez la position de combat de la cible."
+      },
+      "image": {
+        "id": 11613567
+      }
+    },
+    {
+      "id": 46710683,
+      "set_number": "DP11-EN006",
+      "rarity": "common",
+      "name": {
+        "en": "Blackwing - Mistral the Silver Shield",
+        "fr": "Aile Noire - Mistral le Bouclier d'Argent"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "DARK",
+      "race": "winged_beast",
+      "level": 2,
+      "atk": 100,
+      "def": 1800,
+      "text": {
+        "en": "If this card on the field is destroyed and sent to the Graveyard: Reduce the next battle damage you would take this turn to 0.",
+        "fr": "Si cette carte sur le Terrain est détruite et envoyée au Cimetière : réduisez les prochains dommages de combat que vous allez recevoir ce tour à 0."
+      },
+      "image": {
+        "id": 46710683
+      }
+    },
+    {
+      "id": 9109991,
+      "set_number": "DP11-EN007",
+      "rarity": "common",
+      "name": {
+        "en": "Blackwing - Fane the Steel Chain",
+        "fr": "Aile Noire - Foehn la Chaîne d'Acier"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "winged_beast",
+      "level": 2,
+      "atk": 500,
+      "def": 800,
+      "text": {
+        "en": "This card can attack your opponent directly. If this card inflicts battle damage to your opponent by a direct attack: Target 1 Attack Position monster your opponent controls; change that target to Defense Position.",
+        "fr": "Cette carte peut attaquer directement votre adversaire. Si cette carte inflige des dommages de combat à votre adversaire par une attaque directe : ciblez 1 monstre en Position d'Attaque contrôlé par votre adversaire ; changez la cible en Position de Défense."
+      },
+      "image": {
+        "id": 9109991
+      }
+    },
+    {
+      "id": 26775203,
+      "set_number": "DP11-EN008",
+      "rarity": "common",
+      "name": {
+        "en": "Blackwing - Ghibli the Searing Wind",
+        "fr": "Aile Noire - Ghibli le Vent Flamboyant"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "winged_beast",
+      "level": 3,
+      "atk": 0,
+      "def": 1600,
+      "text": {
+        "en": "When your opponent declares a direct attack: You can Special Summon this card from your hand. Once per turn: You can switch the original ATK and DEF of this card, until the end of this turn.",
+        "fr": "Lorsque votre adversaire déclare une attaque directe : vous pouvez Invoquer Spécialement cette carte depuis votre main. Une fois par tour : jusqu'à la fin de ce tour, vous pouvez échanger l'ATK et la DEF d'origine de cette carte."
+      },
+      "image": {
+        "id": 26775203
+      }
+    },
+    {
+      "id": 52869807,
+      "set_number": "DP11-EN009",
+      "rarity": "common",
+      "name": {
+        "en": "Blackwing - Gust the Backblast",
+        "fr": "Aile Noire - Rafale la Bourrasque"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "winged_beast",
+      "level": 2,
+      "atk": 900,
+      "def": 1400,
+      "text": {
+        "en": "If you control no cards, you can Special Summon this card (from your hand). If your opponent's monster attacks a \"Blackwing\" monster you control, the attacking monster loses 300 ATK during the Damage Step only.",
+        "fr": "Si vous ne contrôlez aucune carte, vous pouvez Invoquer Spécialement cette carte (depuis votre main). Si un monstre de votre adversaire attaque un monstre \"Aile Noire\" que vous contrôlez : le monstre attaquant perd 300 ATK durant la Damage Step uniquement."
+      },
+      "image": {
+        "id": 52869807
+      }
+    },
+    {
+      "id": 41902352,
+      "set_number": "DP11-EN010",
+      "rarity": "rare",
+      "name": {
+        "en": "Blackwing - Kochi the Daybreak",
+        "fr": "Aile Noire - Kochi l'Aube"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "DARK",
+      "race": "winged_beast",
+      "level": 4,
+      "atk": 700,
+      "def": 1500,
+      "text": {
+        "en": "If this card was Special Summoned, it cannot be used as a Synchro Material.",
+        "fr": "Si cette carte a été Invoquée Spécialement, elle ne peut pas être utilisée comme Matériel de Synchro."
+      },
+      "image": {
+        "id": 41902352
+      }
+    },
+    {
+      "id": 87390067,
+      "set_number": "DP11-EN011",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Blackwing - Jetstream the Blue Sky",
+        "fr": "Aile Noire - Jet le Ciel Bleu"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "winged_beast",
+      "level": 1,
+      "atk": 100,
+      "def": 800,
+      "text": {
+        "en": "During damage calculation, you can send this card from your hand to the Graveyard to prevent a \"Blackwing\" monster you control from being destroyed by this battle.",
+        "fr": "Durant le calcul des dommages, vous pouvez envoyer cette carte depuis votre main au Cimetière pour empêcher un monstre \"Aile Noire\" que vous contrôlez d'être détruit par ce combat."
+      },
+      "image": {
+        "id": 87390067
+      }
+    },
+    {
+      "id": 14785765,
+      "set_number": "DP11-EN012",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Blackwing - Zephyros the Elite",
+        "fr": "Aile Noire - Zephyros l'Élite"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "winged_beast",
+      "level": 4,
+      "atk": 1600,
+      "def": 1000,
+      "text": {
+        "en": "If this card is in your GY: You can return 1 face-up card you control to the hand; Special Summon this card, and if you do, take 400 damage. You can only use this effect of \"Blackwing - Zephyros the Elite\" once per Duel.",
+        "fr": "Si cette carte est dans votre Cimetière : vous pouvez renvoyer 1 carte face recto que vous contrôlez à la main ; Invoquez Spécialement cette carte, et si vous le faites, recevez 400 points de dommages. Vous ne pouvez utiliser cet effet de \"Aile Noire - Zephyros l'Élite\" qu'une fois par Duel."
+      },
+      "image": {
+        "id": 14785765
+      }
+    },
+    {
+      "id": 69031175,
+      "set_number": "DP11-EN013",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Blackwing Armor Master",
+        "fr": "Aile Noire - Maître des Armures"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "winged_beast",
+      "level": 7,
+      "atk": 2500,
+      "def": 1500,
+      "text": {
+        "en": "1 \"Blackwing\" Tuner + 1 or more non-Tuner monsters\nCannot be destroyed by battle, and you take no battle damage from attacks involving this card. At the end of the Damage Step, if this card attacked a monster: You can place 1 Wedge Counter on that monster (max. 1). You can remove all Wedge Counters from your opponent's monsters; the ATK and DEF of those monsters that had Wedge Counters become 0 until the end of this turn.",
+        "fr": "1 Syntoniseur \"Aile Noire\" + 1 monstre non-Syntoniseur ou plus\nNon destructible au combat et vous ne recevez aucun dommage de combat de combats impliquant cette carte. À la fin de la Damage Step, si cette carte a attaqué un monstre : vous pouvez placer 1 Compteur Cuirasse sur le monstre (max. 1). Vous pouvez retirer tous les Compteurs Cuirasse des monstres de votre adversaire ; jusqu'à la fin de ce tour, l'ATK/DEF de ces monstres qui avaient des Compteurs Cuirasse deviennent 0."
+      },
+      "image": {
+        "id": 69031175
+      }
+    },
+    {
+      "id": 76913983,
+      "set_number": "DP11-EN014",
+      "rarity": "rare",
+      "name": {
+        "en": "Blackwing Armed Wing",
+        "fr": "Aile Noire - Arsenal Aérien"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "winged_beast",
+      "level": 6,
+      "atk": 2300,
+      "def": 1000,
+      "text": {
+        "en": "1 \"Blackwing\" Tuner + 1 or more non-Tuner monsters\nIf this card attacks a Defense Position monster, it gains 500 ATK during the Damage Step only, also inflict piercing battle damage to your opponent.",
+        "fr": "1 Syntoniseur \"Aile Noire\" + 1 monstre non-Syntoniseur ou plus\nSi cette carte attaque un monstre en Position de Défense, elle gagne 500 ATK durant la Damage Step uniquement, et aussi, infligez des dommages de combat perçants à votre adversaire."
+      },
+      "image": {
+        "id": 76913983
+      }
+    },
+    {
+      "id": 33236860,
+      "set_number": "DP11-EN015",
+      "rarity": "rare",
+      "name": {
+        "en": "Blackwing - Silverwind the Ascendant",
+        "fr": "Aile Noire - Vent d'Argent le Suprême"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "winged_beast",
+      "level": 8,
+      "atk": 2800,
+      "def": 2000,
+      "text": {
+        "en": "1 \"Blackwing\" Tuner + 2 or more non-Tuner monsters\nWhen this card is Synchro Summoned: You can target up to 2 face-up monsters on the field with DEF lower than this card's ATK; destroy those targets. You cannot conduct your Battle Phase the turn you activate this effect. During each of your opponent's turns, the first \"Blackwing\" monster you control that would be destroyed by battle, is not destroyed.",
+        "fr": "1 Syntoniseur \"Aile Noire\" + 2 monstres non-Syntoniseur ou plus\nLorsque cette carte est Invoquée par Synchronisation : vous pouvez cibler max. 2 monstres face recto sur le Terrain avec une DEF inférieure à l'ATK de cette carte ; détruisez les cibles. Vous ne pouvez pas mener votre Battle Phase le tour où vous activez cet effet. Durant chacun des tours de votre adversaire, le premier monstre \"Aile Noire\" que vous contrôlez qui va être détruit au combat n'est pas détruit."
+      },
+      "image": {
+        "id": 33236860
+      }
+    },
+    {
+      "id": 9012916,
+      "set_number": "DP11-EN016",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Black-Winged Dragon",
+        "fr": "Dragon Ailes Sombres"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "level": 8,
+      "atk": 2800,
+      "def": 1600,
+      "text": {
+        "en": "1 Tuner + 1+ non-Tuner monsters\r\nIf you would take damage from a card effect, place 1 Black Feather Counter on this card instead. This card loses 700 ATK for each Black Feather Counter on it. Once per turn: You can remove all Black Feather Counters on this card, then target 1 face-up monster your opponent controls; that target loses 700 ATK for each Black Feather Counter you removed, and if it does, inflict damage to your opponent equal to the ATK lost by this effect.",
+        "fr": "1 Syntoniseur + 1+ monstre non-Syntoniseur\nSi vous allez recevoir des dommages d'un effet de carte, placez 1 Compteur Plumes Noires sur cette carte à la place. Cette carte perd 700 ATK pour chaque Compteur Plumes Noires sur elle. Une fois par tour : vous pouvez retirer tous les Compteurs Plumes Noires sur cette carte, puis ciblez 1 monstre face recto contrôlé par votre adversaire ; la cible perd 700 ATK pour chaque Compteur Plumes Noires que vous avez retiré, et si elle le fait, infligez des dommages à votre adversaire égaux à l'ATK perdue par cet effet."
+      },
+      "image": {
+        "id": 9012916
+      }
+    },
+    {
+      "id": 94681654,
+      "set_number": "DP11-EN017",
+      "rarity": "common",
+      "name": {
+        "en": "Raptor Wing Strike",
+        "fr": "Attaque Tourbillonnante de Rapace"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Shuffle 1 \"Blackwing\" monster you control into the Main Deck; add 1 \"Blackwing\" monster from your Deck to your hand.",
+        "fr": "Mélangez 1 monstre \"Aile Noire\" que vous contrôlez dans le Main Deck ; ajoutez 1 monstre \"Aile Noire\" depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 94681654
+      }
+    },
+    {
+      "id": 64952266,
+      "set_number": "DP11-EN018",
+      "rarity": "common",
+      "name": {
+        "en": "Against the Wind",
+        "fr": "Puissance du Vent"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Select 1 \"Blackwing\" monster in your Graveyard. Take damage equal to the ATK of the selected monster, and add it to your hand.",
+        "fr": "Sélectionnez 1 monstre \"Aile Noire\" dans votre Cimetière. Recevez des dommages égaux à l'ATK du monstre sélectionné, et ajoutez-le à votre main."
+      },
+      "image": {
+        "id": 64952266
+      }
+    },
+    {
+      "id": 67779172,
+      "set_number": "DP11-EN019",
+      "rarity": "common",
+      "name": {
+        "en": "Black-Winged Strafe",
+        "fr": "Mitrailleuse Ailes Sombres"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Send 1 \"Blackwing\" monster from your hand to the Graveyard to select 1 Defense Position monster your opponent controls. Send that monster to the Graveyard.",
+        "fr": "Envoyez 1 monstre \"Aile Noire\" depuis votre main au Cimetière pour sélectionner 1 monstre en Position de Défense contrôlé par votre adversaire. Envoyez ce monstre au Cimetière."
+      },
+      "image": {
+        "id": 67779172
+      }
+    },
+    {
+      "id": 4168871,
+      "set_number": "DP11-EN020",
+      "rarity": "common",
+      "name": {
+        "en": "Cards for Black Feathers",
+        "fr": "Cartes Plumes Noires"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Banish 1 \"Blackwing\" monster from your hand; draw 2 cards. You cannot Special Summon during the turn you activate this card. You can only activate 1 \"Cards for Black Feathers\" per turn.",
+        "fr": "Bannissez 1 monstre \"Aile Noire\" monstre depuis votre main ; piochez 2 cartes. Vous ne pouvez pas Invoquer Spécialement durant le tour où vous activez cette carte. Vous ne pouvez activer qu'1 \"Cartes Plumes Noires\" par tour."
+      },
+      "image": {
+        "id": 4168871
+      }
+    },
+    {
+      "id": 88341502,
+      "set_number": "DP11-EN021",
+      "rarity": "common",
+      "name": {
+        "en": "Ebon Arrow",
+        "fr": "Flèche d'Ébène"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Select 1 face-up monster you control. Until the End Phase, it loses 500 ATK and during battle between that attacking monster and a Defense Position monster whose DEF is lower than the selected monster's ATK, inflict the difference as Battle Damage to your opponent. When the selected monster destroys a monster by battle and sends it to the Graveyard this turn, inflict damage to your opponent equal to the destroyed monster's original DEF.",
+        "fr": "Sélectionnez 1 monstre face recto que vous contrôlez. Jusqu'à la End Phase, il perd 500 ATK et durant un combat entre cette carte attaquant et un monstre en Position de Défense dont la DEF est inférieure à l'ATK du monstre sélectionné, infligez la différence en tant que dommages de combat à votre adversaire. Lorsque le monstre sélectionné détruit un monstre au combat et l'envoie au Cimetière ce tour, infligez des dommages à votre adversaire égaux à la DEF d'origine du monstre détruit."
+      },
+      "image": {
+        "id": 88341502
+      }
+    },
+    {
+      "id": 59839761,
+      "set_number": "DP11-EN022",
+      "rarity": "common",
+      "name": {
+        "en": "Delta Crow - Anti Reverse",
+        "fr": "Corbeaux Delta - Anti Retournement"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "If you control a \"Blackwing\" monster: Destroy all face-down Spells and Traps your opponent controls. If you control exactly 3 \"Blackwing\" monsters, you can activate this card from your hand.",
+        "fr": "Si vous contrôlez un monstre \"Aile Noire\" : détruisez toutes les Magies/Pièges face verso contrôlés par votre adversaire. Si vous contrôlez exactement 3 monstres \"Aile Noire\", vous pouvez activer cette carte depuis votre main."
+      },
+      "image": {
+        "id": 59839761
+      }
+    },
+    {
+      "id": 86223870,
+      "set_number": "DP11-EN023",
+      "rarity": "common",
+      "name": {
+        "en": "Level Retuner",
+        "fr": "Modificateur de Niveau"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Reduce the Level of 1 face-up monster you control by up to 2.",
+        "fr": "Réduisez le Niveau d'1 monstre face recto que vous contrôlez d'un maximum de 2."
+      },
+      "image": {
+        "id": 86223870
+      }
+    },
+    {
+      "id": 22628574,
+      "set_number": "DP11-EN024",
+      "rarity": "common",
+      "name": {
+        "en": "Fake Feather",
+        "fr": "Plume de Duplication"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Send 1 \"Blackwing\" monster from your hand to the Graveyard and select 1 Normal Trap Card in your opponent's Graveyard. The effect of this card will be same as the selected Normal Trap Card.",
+        "fr": "Envoyez 1 monstre \"Aile Noire\" depuis votre main au Cimetière et sélectionnez 1 Carte Piège Normal dans le Cimetière de votre adversaire. L'effet de cette carte est le même que la Carte Piège Normal sélectionnée."
+      },
+      "image": {
+        "id": 22628574
+      }
+    },
+    {
+      "id": 89040386,
+      "set_number": "DP11-EN025",
+      "rarity": "common",
+      "name": {
+        "en": "Blackwing - Backlash",
+        "fr": "Aile Noire - Bourrasque"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When an opponent's monster declares a direct attack while you have 5 or more \"Blackwing\" monsters in your Graveyard: Destroy all monsters your opponent controls.",
+        "fr": "Lorsqu'un monstre de votre adversaire déclare une attaque directe tant que vous avez min. 5 monstres \"Aile Noire\" dans votre Cimetière : détruisez tous les monstres contrôlés par votre adversaire."
+      },
+      "image": {
+        "id": 89040386
+      }
+    },
+    {
+      "id": 25435080,
+      "set_number": "DP11-EN026",
+      "rarity": "common",
+      "name": {
+        "en": "Blackwing - Bombardment",
+        "fr": "Aile Noire - Bombardement"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Tribute 1 \"Blackwing\" monster to select 1 face-up Synchro Monster you control. That Synchro Monster gains ATK equal to the Tributed monster's ATK, until the End Phase.",
+        "fr": "Sacrifiez 1 monstre \"Aile Noire\" pour sélectionner 1 Monstre Synchro face recto que vous contrôlez. Ce Monstre Synchro gagne un montant d'ATK égal à l'ATK du monstre Sacrifié, jusqu'à la End Phase."
+      },
+      "image": {
+        "id": 25435080
+      }
+    },
+    {
+      "id": 52833089,
+      "set_number": "DP11-EN027",
+      "rarity": "common",
+      "name": {
+        "en": "Black Thunder",
+        "fr": "Tonnerre Sombre"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Activate only when a \"Blackwing\" monster you control is destroyed by battle and sent to the Graveyard. Inflict 400 damage to your opponent for each card your opponent controls.",
+        "fr": "Activable uniquement lorsqu'un monstre \"Aile Noire\" que vous contrôlez est détruit au combat et envoyé au Cimetière. Infligez 400 points de dommages à votre adversaire pour chaque carte contrôlée par votre adversaire."
+      },
+      "image": {
+        "id": 52833089
+      }
+    },
+    {
+      "id": 88928798,
+      "set_number": "DP11-EN028",
+      "rarity": "common",
+      "name": {
+        "en": "Guard Mines",
+        "fr": "Défense Anti-Mines"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Activate only when a card is activated with an effect that would target and destroy 1 monster you control. Negate the effect and destroy that card. Then inflict 500 damage to your opponent.",
+        "fr": "Activable uniquement lorsqu'une carte est activée avec un effet qui cible et détruit 1 monstre que vous contrôlez. Annulez cet effet et détruisez cette carte. Puis infligez 500 points de dommages à votre adversaire."
+      },
+      "image": {
+        "id": 88928798
+      }
+    },
+    {
+      "id": 40279770,
+      "set_number": "DP11-EN029",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Black Feather Beacon",
+        "fr": "Balise Plume Noire"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Activate only when you take damage from a card effect. Special Summon 1 Level 4 or lower \"Blackwing\" monster from your hand.",
+        "fr": "Activable uniquement lorsque vous recevez des dommages par l'effet d'une carte. Invoquez Spécialement 1 monstre \"Aile Noire\" de Niveau 4 ou moins depuis votre main."
+      },
+      "image": {
+        "id": 40279770
+      }
+    },
+    {
+      "id": 72278479,
+      "set_number": "DP11-EN030",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Black Return",
+        "fr": "Retour Noir"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When exactly 1 \"Blackwing\" monster (and no other monster) is Special Summoned: Target 1 face-up monster your opponent controls; gain LP equal to the ATK of that target, and if you do, return it to the hand.",
+        "fr": "Lorsqu'exactement 1 monstre \"Aile Noire\" (et aucun autre monstre) est Invoqué Spécialement : ciblez 1 monstre face recto contrôlé par votre adversaire ; gagnez des LP égaux à l'ATK de la cible, et si vous le faites, renvoyez-la à la main."
+      },
+      "image": {
+        "id": 72278479
+      }
+    }
+  ]
+}

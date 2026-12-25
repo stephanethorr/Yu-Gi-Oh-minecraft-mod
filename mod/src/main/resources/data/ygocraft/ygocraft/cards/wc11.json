@@ -1,0 +1,73 @@
+{
+  "format": 1,
+  "set": "WC11",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-25",
+  "cards": [
+    {
+      "id": 99000151,
+      "set_number": "WC11-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Necro Fleur",
+        "fr": "Fleur Nécro"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "plant",
+      "level": 1,
+      "atk": 0,
+      "def": 0,
+      "text": {
+        "en": "If this card is destroyed by a card effect and sent to the Graveyard, you can Special Summon 1 \"Sorciere de Fleur\" from your Deck.",
+        "fr": "Si cette carte est détruite par un effet de carte et envoyée au Cimetière : vous pouvez Invoquer Spécialement 1 \"Sorcière des Fleurs\" depuis votre Deck."
+      },
+      "image": {
+        "id": 99000151
+      }
+    },
+    {
+      "id": 36405256,
+      "set_number": "WC11-EN002",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Sorciere de Fleur",
+        "fr": "Sorcière des Fleurs"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 8,
+      "atk": 2900,
+      "def": 0,
+      "text": {
+        "en": "When this card is Normal or Special Summoned, select 1 monster in your opponent's Graveyard. Special Summon that monster to your side of the field. It cannot attack your opponent directly, and is destroyed during the End Phase of this turn. The effect of \"Sorciere de Fleur\" can only be activated once per turn.",
+        "fr": "Si cette carte est Invoquée Normalement ou Spécialement : ciblez 1 monstre dans le Cimetière de votre adversaire ; Invoquez-le Spécialement sur votre Terrain, mais il ne peut pas attaquer directement votre adversaire, et il est détruit durant la End Phase de ce tour. Vous ne pouvez utiliser cet effet de \"Sorcière des Fleurs\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 36405256
+      }
+    },
+    {
+      "id": 62499965,
+      "set_number": "WC11-EN003",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Z-ONE",
+        "fr": "Z-ONE"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "When this Set card is destroyed and sent to the Graveyard, select 1 Continuous Spell or Field Spell Card in your Graveyard, and add it to your hand.",
+        "fr": "Si cette carte Posée est détruite et envoyée au Cimetière : ciblez 1 Magie Continue ou Magie de Terrain dans votre Cimetière ; ajoutez-la à votre main."
+      },
+      "image": {
+        "id": 62499965
+      }
+    }
+  ]
+}

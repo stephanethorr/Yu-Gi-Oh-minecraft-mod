@@ -1,0 +1,827 @@
+{
+  "format": 1,
+  "set": "SDLS",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-25",
+  "cards": [
+    {
+      "id": 55794644,
+      "set_number": "SDLS-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Master Hyperion",
+        "fr": "Maître Hypérion"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 8,
+      "atk": 2700,
+      "def": 2100,
+      "text": {
+        "en": "You can Special Summon this card (from your hand) by banishing 1 \"The Agent\" monster from your hand, field, or Graveyard. Once per turn: You can banish 1 LIGHT Fairy-Type monster from your Graveyard, then target 1 card on the field; destroy that target. While \"The Sanctuary in the Sky\" is on the field, you can activate this effect up to twice per turn.",
+        "fr": "Vous pouvez Invoquer Spécialement cette carte (depuis votre main) en bannissant 1 monstre \"Agent\" depuis votre main, Terrain ou Cimetière. Une fois par tour : vous pouvez bannir 1 monstre LUMIÈRE Elfe depuis votre Cimetière, puis ciblez 1 carte sur le Terrain ; détruisez la cible. Tant que \"Le Sanctuaire Céleste\" est sur le Terrain, vous pouvez activer cet effet max. deux fois par tour."
+      },
+      "image": {
+        "id": 55794644
+      }
+    },
+    {
+      "id": 91188343,
+      "set_number": "SDLS-EN002",
+      "rarity": "super_rare",
+      "name": {
+        "en": "The Agent of Mystery - Earth",
+        "fr": "Terre, Agent du Mystère"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 2,
+      "atk": 1000,
+      "def": 800,
+      "text": {
+        "en": "When this card is Normal Summoned, you can add 1 \"The Agent\" monster from your Deck to your hand, except \"The Agent of Mystery - Earth\". While \"The Sanctuary in the Sky\" is face-up on the field, you can add 1 \"Master Hyperion\" from your Deck to your hand instead.",
+        "fr": "Lorsque cette carte est Invoquée Normalement : vous pouvez ajouter 1 monstre \"Agent\" (\"Terre, Agent du Mystère\" exclu) depuis votre Deck à votre main, ou si \"Le Sanctuaire Céleste\" est sur le Terrain, vous pouvez ajouter 1 \"Maître Hypérion\" depuis votre Deck à votre main à la place."
+      },
+      "image": {
+        "id": 91188343
+      }
+    },
+    {
+      "id": 28573958,
+      "set_number": "SDLS-EN003",
+      "rarity": "super_rare",
+      "name": {
+        "en": "The Agent of Miracles - Jupiter",
+        "fr": "Jupiter, Agent des Miracles"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 4,
+      "atk": 1800,
+      "def": 1000,
+      "text": {
+        "en": "Once per turn, you can remove from play 1 \"The Agent\" monster in your Graveyard to select 1 face-up LIGHT Fairy-Type monster you control. The selected monster gains 800 ATK until the End Phase. While \"The Sanctuary in the Sky\" is face-up on the field, once per turn, you can discard 1 Fairy-Type monster to select 1 of your removed from play LIGHT Fairy-Type monster, and Special Summon it.",
+        "fr": "Une fois par tour : vous pouvez bannir 1 monstre \"Agent\" depuis votre Cimetière, puis ciblez 1 monstre LUMIÈRE Elfe que vous contrôlez ; jusqu'à la fin de ce tour, la cible gagne 800 ATK. Une fois par tour : vous pouvez défausser 1 monstre Elfe, puis ciblez 1 de vos monstres LUMIÈRE Elfe bannis ; Invoquez-le Spécialement. \"Le Sanctuaire Céleste\" doit être sur le Terrain pour activer et résoudre cet effet."
+      },
+      "image": {
+        "id": 28573958
+      }
+    },
+    {
+      "id": 91345518,
+      "set_number": "SDLS-EN004",
+      "rarity": "common",
+      "name": {
+        "en": "The Agent of Judgment - Saturn",
+        "fr": "Saturne, Agent du Jugement"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 6,
+      "atk": 2400,
+      "def": 0,
+      "text": {
+        "en": "While your Life Points are higher than your opponent's, you can Tribute this card to inflict damage to your opponent equal to the difference. If you do not control a face-up \"The Sanctuary in the Sky\", this effect is not applied. You cannot conduct your Battle Phase the turn you activate this effect.",
+        "fr": "Tant que vos LP sont supérieurs à ceux de votre adversaire : vous pouvez Sacrifier cette carte ; infligez des dommages à votre adversaire égaux à la différence. Vous devez contrôler \"Le Sanctuaire Céleste\" pour activer et résoudre cet effet. Vous ne pouvez pas mener votre Battle Phase le tour où vous activez cet effet."
+      },
+      "image": {
+        "id": 91345518
+      }
+    },
+    {
+      "id": 38730226,
+      "set_number": "SDLS-EN005",
+      "rarity": "common",
+      "name": {
+        "en": "The Agent of Wisdom - Mercury",
+        "fr": "Mercure, Agent de la Sagesse"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 4,
+      "atk": 0,
+      "def": 1700,
+      "text": {
+        "en": "During your Standby Phase, if you controlled this face-up card and had no cards in your hand at the end of the opponent's last End Phase: Draw 1 card.",
+        "fr": "Une fois par tour, durant votre Standby Phase, si vous contrôliez cette carte face recto dans votre Zone Monstre et que vous n'aviez aucune carte dans votre main à la fin du dernier tour de l'adversaire : piochez 1 carte."
+      },
+      "image": {
+        "id": 38730226
+      }
+    },
+    {
+      "id": 64734921,
+      "set_number": "SDLS-EN006",
+      "rarity": "common",
+      "name": {
+        "en": "The Agent of Creation - Venus",
+        "fr": "Vénus, Agent de la Création"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 3,
+      "atk": 1600,
+      "def": 0,
+      "text": {
+        "en": "You can pay 500 LP; Special Summon 1 \"Mystical Shine Ball\" from your hand or Deck.",
+        "fr": "Vous pouvez payer 500 LP ; Invoquez Spécialement 1 \"Sphère Mystique Lumineuse\" depuis votre main ou Deck."
+      },
+      "image": {
+        "id": 64734921
+      }
+    },
+    {
+      "id": 91123920,
+      "set_number": "SDLS-EN007",
+      "rarity": "common",
+      "name": {
+        "en": "The Agent of Force - Mars",
+        "fr": "Mars, Agent de la Force"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 3,
+      "atk": 0,
+      "def": 0,
+      "text": {
+        "en": "This card is unaffected by any Spell Cards. While you control a face-up \"The Sanctuary in the Sky\" and your Life Points are higher than your opponent's, this card gains ATK and DEF by the difference between your and your opponent's Life Points.",
+        "fr": "Non affectée ni par des Cartes Magie ni par des effets de Magie. Tant que vous contrôlez \"Le Sanctuaire Céleste\" et que vos LP sont supérieurs à ceux de votre adversaire, cette carte gagne une ATK/DEF égales à la différence."
+      },
+      "image": {
+        "id": 91123920
+      }
+    },
+    {
+      "id": 39552864,
+      "set_number": "SDLS-EN008",
+      "rarity": "common",
+      "name": {
+        "en": "Mystical Shine Ball",
+        "fr": "Sphère Mystique Lumineuse"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 2,
+      "atk": 500,
+      "def": 500,
+      "text": {
+        "en": "A soul of light covered by mystical shine. When you see its beautiful shape, your dream will come true.",
+        "fr": "Une âme de lumière recouverte d'une aura mystique. Si vous apercevez sa forme magnifique, votre souhait sera exaucé."
+      },
+      "image": {
+        "id": 39552864
+      }
+    },
+    {
+      "id": 5645210,
+      "set_number": "SDLS-EN009",
+      "rarity": "common",
+      "name": {
+        "en": "Splendid Venus",
+        "fr": "Vénus Splendide"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 8,
+      "atk": 2800,
+      "def": 2400,
+      "text": {
+        "en": "All non-Fairy monsters lose 500 ATK/DEF. The activation and effects of Spell/Trap Cards activated on your field cannot be negated.",
+        "fr": "Tous les monstres non-Elfe perdent 500 ATK/DEF. L'activation et les effets de Cartes Magie/Piège activés sur votre Terrain ne peuvent pas être annulés."
+      },
+      "image": {
+        "id": 5645210
+      }
+    },
+    {
+      "id": 87148330,
+      "set_number": "SDLS-EN010",
+      "rarity": "common",
+      "name": {
+        "en": "Tethys, Goddess of Light",
+        "fr": "Téthys, Déesse de la Lumière"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 5,
+      "atk": 2400,
+      "def": 1800,
+      "text": {
+        "en": "When you draw a Fairy monster(s) (except during the Damage Step): You can reveal 1 of those monsters; draw 1 card. This card must be face-up on the field to activate and to resolve this effect.",
+        "fr": "Lorsque vous piochez un ou plusieurs monstres Elfe (sauf durant la Damage Step) : vous pouvez révéler 1 de ces monstres ; piochez 1 carte. Cette carte doit être face recto sur le Terrain pour activer et résoudre cet effet."
+      },
+      "image": {
+        "id": 87148330
+      }
+    },
+    {
+      "id": 75162696,
+      "set_number": "SDLS-EN011",
+      "rarity": "common",
+      "name": {
+        "en": "Victoria",
+        "fr": "Victoria"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 4,
+      "atk": 1800,
+      "def": 1500,
+      "text": {
+        "en": "Once per turn: You can target 1 Dragon-Type monster in your opponent's Graveyard; Special Summon that target to your side of the field. Your opponent cannot target face-up Fairy-Type monsters for attacks, except this one.",
+        "fr": "Une fois par tour : vous pouvez cibler 1 monstre de Type Dragon dans le Cimetière de votre adversaire ; Invoquez Spécialement la cible sur votre Terrain. Votre adversaire ne peut pas cibler de monstres de Type Elfe face recto (celui-ci exclu) avec une attaque."
+      },
+      "image": {
+        "id": 75162696
+      }
+    },
+    {
+      "id": 48964966,
+      "set_number": "SDLS-EN012",
+      "rarity": "common",
+      "name": {
+        "en": "Athena",
+        "fr": "Athéna"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 7,
+      "atk": 2600,
+      "def": 800,
+      "text": {
+        "en": "If another Fairy monster(s) is Summoned: Inflict 600 damage to your opponent. Once per turn: You can send 1 face-up Fairy monster you control to the GY, except \"Athena\", then target 1 Fairy monster in your GY, except \"Athena\"; Special Summon that target.",
+        "fr": "Si un ou plusieurs autres monstres Elfe sont Invoqués : infligez 600 points de dommages à votre adversaire. Une fois par tour : vous pouvez envoyer 1 monstre Elfe face recto que vous contrôlez (\"Athéna\" exclu) au Cimetière, puis ciblez 1 monstre Elfe (\"Athéna\" exclu) dans votre Cimetière ; Invoquez Spécialement la cible."
+      },
+      "image": {
+        "id": 48964966
+      }
+    },
+    {
+      "id": 31305911,
+      "set_number": "SDLS-EN013",
+      "rarity": "common",
+      "name": {
+        "en": "Marshmallon",
+        "fr": "Marshmallon"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 3,
+      "atk": 300,
+      "def": 500,
+      "text": {
+        "en": "Cannot be destroyed by battle. After damage calculation, if this card was attacked, and was face-down at the start of the Damage Step: The attacking player takes 1000 damage.",
+        "fr": "Non destructible au combat. Après le calcul des dommages, si cette carte a été attaquée et qu'elle était face verso au début de la Damage Step : le joueur attaquant reçoit 1000 points de dommages."
+      },
+      "image": {
+        "id": 31305911
+      }
+    },
+    {
+      "id": 74968065,
+      "set_number": "SDLS-EN014",
+      "rarity": "common",
+      "name": {
+        "en": "Hecatrice",
+        "fr": "Hécatris"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 4,
+      "atk": 1500,
+      "def": 1100,
+      "text": {
+        "en": "You can discard this card to the GY; add 1 \"Valhalla, Hall of the Fallen\" from your Deck to your hand.",
+        "fr": "Vous pouvez défausser cette carte au Cimetière ; ajoutez 1 \"Walhalla, Sanctuaire du Déchu\" depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 74968065
+      }
+    },
+    {
+      "id": 95956346,
+      "set_number": "SDLS-EN015",
+      "rarity": "common",
+      "name": {
+        "en": "Shining Angel",
+        "fr": "Ange Lumineux"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 4,
+      "atk": 1400,
+      "def": 800,
+      "text": {
+        "en": "When this card is destroyed by battle and sent to the Graveyard: You can Special Summon 1 LIGHT monster with 1500 or less ATK from your Deck, in face-up Attack Position.",
+        "fr": "Lorsque cette carte est détruite au combat et envoyée au Cimetière : vous pouvez Invoquer Spécialement 1 monstre LUMIÈRE avec max. 1500 ATK depuis votre Deck en Position d'Attaque face recto."
+      },
+      "image": {
+        "id": 95956346
+      }
+    },
+    {
+      "id": 77527210,
+      "set_number": "SDLS-EN016",
+      "rarity": "common",
+      "name": {
+        "en": "Soul of Purity and Light",
+        "fr": "Âme de Pureté et de Lumière"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 6,
+      "atk": 2000,
+      "def": 1800,
+      "text": {
+        "en": "This card cannot be Normal Summoned or Set. This card can only be Special Summoned by removing from play 2 LIGHT monsters in your Graveyard. All monsters your opponent controls lose 300 ATK during their Battle Phase only.",
+        "fr": "Cette carte ne peut ni être Invoquée Normalement ni être Posée. Cette carte ne peut être Invoquée Spécialement qu'en retirant du jeu 2 monstres LUMIÈRE dans votre Cimetière. Les monstres contrôlés par votre adversaire perdent 300 ATK durant sa Battle Phase uniquement."
+      },
+      "image": {
+        "id": 77527210
+      }
+    },
+    {
+      "id": 18036057,
+      "set_number": "SDLS-EN017",
+      "rarity": "common",
+      "name": {
+        "en": "Airknight Parshath",
+        "fr": "Parshath le Chevalier du Ciel"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 5,
+      "atk": 1900,
+      "def": 1400,
+      "text": {
+        "en": "If this card attacks a Defense Position monster, inflict piercing battle damage. If this card inflicts battle damage to your opponent: Draw 1 card.",
+        "fr": "Si cette carte attaque un monstre en Position de Défense, infligez des dommages de combat perçants. Si cette carte inflige des dommages de combat à votre adversaire : piochez 1 carte."
+      },
+      "image": {
+        "id": 18036057
+      }
+    },
+    {
+      "id": 48783998,
+      "set_number": "SDLS-EN018",
+      "rarity": "common",
+      "name": {
+        "en": "Nova Summoner",
+        "fr": "Invocateur de Nova"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 4,
+      "atk": 1400,
+      "def": 800,
+      "text": {
+        "en": "When this card is destroyed by battle and sent to the GY: You can Special Summon 1 LIGHT Fairy monster with 1500 or less ATK from your Deck. If \"The Sanctuary in the Sky\" is on the field, you can Special Summon 1 \"Airknight Parshath\" instead.",
+        "fr": "Lorsque cette carte est détruite au combat et envoyée au Cimetière : vous pouvez Invoquer Spécialement 1 monstre LUMIÈRE Elfe avec max. 1500 ATK depuis votre Deck. Si \"Le Sanctuaire Céleste\" est sur le Terrain, vous pouvez Invoquer Spécialement 1 \"Parshath le Chevalier du Ciel\" à la place."
+      },
+      "image": {
+        "id": 48783998
+      }
+    },
+    {
+      "id": 12171659,
+      "set_number": "SDLS-EN019",
+      "rarity": "common",
+      "name": {
+        "en": "Zeradias, Herald of Heaven",
+        "fr": "Zéradias, Héraut du Paradis"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 4,
+      "atk": 2100,
+      "def": 800,
+      "text": {
+        "en": "You can discard this card to the GY; add 1 \"The Sanctuary in the Sky\" from your Deck to your hand. If \"The Sanctuary in the Sky\" is not on the field, destroy this card.",
+        "fr": "Vous pouvez défausser cette carte au Cimetière ; ajoutez 1 \"Le Sanctuaire Céleste\" depuis votre Deck à votre main. Si \"Le Sanctuaire Céleste\" n'est pas sur le Terrain, détruisez cette carte."
+      },
+      "image": {
+        "id": 12171659
+      }
+    },
+    {
+      "id": 37742478,
+      "set_number": "SDLS-EN020",
+      "rarity": "common",
+      "name": {
+        "en": "Honest",
+        "fr": "Ange de Loyauté"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 4,
+      "atk": 1100,
+      "def": 1900,
+      "text": {
+        "en": "During your Main Phase: You can return this face-up card from the field to the hand. During the Damage Step, when a LIGHT monster you control battles (Quick Effect): You can send this card from your hand to the GY; that monster gains ATK equal to the ATK of the opponent's monster it is battling, until the end of this turn.",
+        "fr": "Durant votre Main Phase : vous pouvez renvoyer cette carte face recto depuis le Terrain à la main. Durant la Damage Step, lorsqu'un monstre LUMIÈRE que vous contrôlez combat (Effet Rapide) : vous pouvez envoyer cette carte depuis votre main au Cimetière ; jusqu'à la fin de ce tour, le monstre gagne une ATK égale à l'ATK du monstre de l'adversaire qu'il combat."
+      },
+      "image": {
+        "id": 37742478
+      }
+    },
+    {
+      "id": 20450925,
+      "set_number": "SDLS-EN021",
+      "rarity": "common",
+      "name": {
+        "en": "Hanewata",
+        "fr": "Coton-Plume"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 1,
+      "atk": 200,
+      "def": 300,
+      "text": {
+        "en": "(Quick Effect): You can discard this card; you take no effect damage this turn.",
+        "fr": "(Effet Rapide) : vous pouvez défausser cette carte ; vous ne recevez aucun dommage d'effet ce tour."
+      },
+      "image": {
+        "id": 20450925
+      }
+    },
+    {
+      "id": 2980764,
+      "set_number": "SDLS-EN022",
+      "rarity": "common",
+      "name": {
+        "en": "Consecrated Light",
+        "fr": "Lumière Sacrée"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 1,
+      "atk": 0,
+      "def": 0,
+      "text": {
+        "en": "Neither player can Normal or Special Summon DARK monsters or declare an attack with a DARK monster. This card cannot be destroyed by battle with a DARK monster, also you take no battle damage from that battle.",
+        "fr": "Aucun joueur ne peut ni Invoquer Normalement ou Spécialement de monstres TÉNÈBRES ni déclarer d'attaque avec un monstre TÉNÈBRES. Cette carte ne peut pas être détruite au combat avec un monstre TÉNÈBRES, et aussi, vous ne recevez aucun dommage de combat de ce combat."
+      },
+      "image": {
+        "id": 2980764
+      }
+    },
+    {
+      "id": 54977057,
+      "set_number": "SDLS-EN023",
+      "rarity": "common",
+      "name": {
+        "en": "Cards from the Sky",
+        "fr": "Cartes Célestes"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Banish 1 LIGHT Fairy monster in your hand, and if you do, draw 2 cards. You cannot Special Summon or conduct your Battle Phase the turn you activate this card.",
+        "fr": "Bannissez 1 monstre LUMIÈRE Elfe dans votre main, et si vous le faites, piochez 2 cartes. Vous ne pouvez ni Invoquer Spécialement ni mener votre Battle Phase le tour où vous activez cette carte."
+      },
+      "image": {
+        "id": 54977057
+      }
+    },
+    {
+      "id": 1353770,
+      "set_number": "SDLS-EN024",
+      "rarity": "common",
+      "name": {
+        "en": "Valhalla, Hall of the Fallen",
+        "fr": "Walhalla, Sanctuaire du Déchu"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Once per turn: You can Special Summon 1 Fairy monster from your hand. You must control no monsters to activate and to resolve this effect.",
+        "fr": "Une fois par tour : vous pouvez Invoquer Spécialement 1 monstre Elfe depuis votre main. Vous ne devez contrôler aucun monstre pour activer et résoudre cet effet."
+      },
+      "image": {
+        "id": 1353770
+      }
+    },
+    {
+      "id": 73628505,
+      "set_number": "SDLS-EN025",
+      "rarity": "common",
+      "name": {
+        "en": "Terraforming",
+        "fr": "Terra Formation"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Add 1 Field Spell from your Deck to your hand.",
+        "fr": "Ajoutez 1 Magie de Terrain depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 73628505
+      }
+    },
+    {
+      "id": 97169186,
+      "set_number": "SDLS-EN026",
+      "rarity": "common",
+      "name": {
+        "en": "Smashing Ground",
+        "fr": "Destruction Terrestre"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Destroy the 1 face-up monster your opponent controls that has the highest DEF (your choice, if tied).",
+        "fr": "Détruisez le monstre face recto contrôlé par votre adversaire avec la plus haute DEF (en cas d'égalité, vous choisissez)."
+      },
+      "image": {
+        "id": 97169186
+      }
+    },
+    {
+      "id": 56433456,
+      "set_number": "SDLS-EN027",
+      "rarity": "common",
+      "name": {
+        "en": "The Sanctuary in the Sky",
+        "fr": "Le Sanctuaire Céleste"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "Battle damage to the controller of a Fairy monster from a battle involving that monster becomes 0.",
+        "fr": "Les dommages de combat infligés au contrôleur d'un monstre Elfe d'un combat impliquant le monstre deviennent 0."
+      },
+      "image": {
+        "id": 56433456
+      }
+    },
+    {
+      "id": 28890974,
+      "set_number": "SDLS-EN028",
+      "rarity": "common",
+      "name": {
+        "en": "Celestial Transformation",
+        "fr": "Transformation Céleste"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Special Summon 1 Fairy monster from your hand. That monster's ATK is halved, also it is destroyed during the End Phase.",
+        "fr": "Invoquez Spécialement 1 monstre Elfe depuis votre main. L'ATK du monstre est divisée par deux, et aussi, il est détruit durant la End Phase."
+      },
+      "image": {
+        "id": 28890974
+      }
+    },
+    {
+      "id": 48976825,
+      "set_number": "SDLS-EN029",
+      "rarity": "common",
+      "name": {
+        "en": "Burial from a Different Dimension",
+        "fr": "Enterrement d'une Autre Dimension"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Target up to 3 banished monsters; return them to the GY.",
+        "fr": "Ciblez max. 3 monstres bannis ; renvoyez-les au Cimetière."
+      },
+      "image": {
+        "id": 48976825
+      }
+    },
+    {
+      "id": 80921533,
+      "set_number": "SDLS-EN030",
+      "rarity": "common",
+      "name": {
+        "en": "Mausoleum of the Emperor",
+        "fr": "Mausolée de l'Empereur"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "During any Main Phase: The turn player can pay 1000 LP x the number of monsters normally needed for the Tribute Summon of a monster (max. 2000); that player Normal Summons/Sets that monster without Tributing. (This is their one Normal Summon/Set for that turn. This is not a Tribute Summon.)",
+        "fr": "Durant la Main Phase : le joueur du tour peut activer ces effets.\n●Payez 1000 LP ; immédiatement après la résolution de cet effet, Invoquez Normalement 1 monstre depuis votre main qui nécessite 1 Sacrifice, sans Sacrifier.\n●Payez 2000 LP ; immédiatement après la résolution de cet effet, Invoquez Normalement 1 monstre depuis votre main qui nécessite 2 Sacrifices, sans Sacrifier.\n(C'est son Invocation/Pose Normale pour ce tour.)"
+      },
+      "image": {
+        "id": 80921533
+      }
+    },
+    {
+      "id": 86780027,
+      "set_number": "SDLS-EN031",
+      "rarity": "common",
+      "name": {
+        "en": "Solidarity",
+        "fr": "Solidarité"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "If you have only 1 original Type of monster in your Graveyard, all monsters you control with the same Type gain 800 ATK.",
+        "fr": "Si vous n'avez qu'1 seul Type d'origine de monstre dans votre Cimetière, les monstres face recto que vous contrôlez de ce même Type gagnent 800 ATK."
+      },
+      "image": {
+        "id": 86780027
+      }
+    },
+    {
+      "id": 92223641,
+      "set_number": "SDLS-EN032",
+      "rarity": "common",
+      "name": {
+        "en": "The Fountain in the Sky",
+        "fr": "Fontaine du Ciel"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "When a LIGHT monster is destroyed by battle and sent to your Graveyard, you can remove that monster from play to gain Life Points equal to its ATK.",
+        "fr": "Lorsqu'un monstre LUMIÈRE est détruit au combat et envoyé dans votre Cimetière, vous pouvez retirer ce monstre du jeu pour gagner des Life Points égaux à son ATK."
+      },
+      "image": {
+        "id": 92223641
+      }
+    },
+    {
+      "id": 81066751,
+      "set_number": "SDLS-EN033",
+      "rarity": "common",
+      "name": {
+        "en": "Divine Punishment",
+        "fr": "Châtiment Divin"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "When a Spell/Trap Card, or monster effect, is activated, while \"The Sanctuary in the Sky\" is on the field: Negate the activation, and if you do, destroy it.",
+        "fr": "Lorsqu'une Carte Magie/Piège ou un effet de monstre est activé, tant que \"Le Sanctuaire Céleste\" est sur le Terrain : annulez l'activation, et si vous le faites, détruisez-la."
+      },
+      "image": {
+        "id": 81066751
+      }
+    },
+    {
+      "id": 27174286,
+      "set_number": "SDLS-EN034",
+      "rarity": "common",
+      "name": {
+        "en": "Return from the Different Dimension",
+        "fr": "Retour de La Dimension Différente"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Pay half your Life Points; Special Summon as many of your banished monsters as possible. During the End Phase, banish all monsters that were Special Summoned by this effect.",
+        "fr": "Payez la moitié de vos Life Points. Invoquez Spécialement autant de vos monstres retirés du jeu que possible. Durant la End Phase, retirez du jeu tous les monstres ayant été Invoqués Spécialement par cet effet."
+      },
+      "image": {
+        "id": 27174286
+      }
+    },
+    {
+      "id": 53582587,
+      "set_number": "SDLS-EN035",
+      "rarity": "common",
+      "name": {
+        "en": "Torrential Tribute",
+        "fr": "Hommage Torrentiel"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When a monster(s) is Summoned: Destroy all monsters on the field.",
+        "fr": "Lorsqu'un ou plusieurs monstres sont Invoqués : détruisez tous les monstres sur le Terrain."
+      },
+      "image": {
+        "id": 53582587
+      }
+    },
+    {
+      "id": 16255442,
+      "set_number": "SDLS-EN036",
+      "rarity": "common",
+      "name": {
+        "en": "Beckoning Light",
+        "fr": "Lumière Attirante"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Discard your entire hand, then for each card you discarded to the GY by this effect, add 1 LIGHT monster from your GY to your hand.",
+        "fr": "Défaussez toute votre main, puis pour chaque carte que vous avez défaussée au Cimetière par cet effet, ajoutez 1 monstre LUMIÈRE depuis votre Cimetière à votre main."
+      },
+      "image": {
+        "id": 16255442
+      }
+    },
+    {
+      "id": 80551130,
+      "set_number": "SDLS-EN037",
+      "rarity": "common",
+      "name": {
+        "en": "Miraculous Descent",
+        "fr": "Chute Miraculeuse"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Target 1 of your banished Fairy monsters; Special Summon it. When this card leaves the field, destroy that monster. When that monster is destroyed, destroy this card.",
+        "fr": "Ciblez 1 de vos monstres Elfe bannis ; Invoquez-le Spécialement. Lorsque cette carte quitte le Terrain, détruisez le monstre. Lorsque le monstre est détruit, détruisez cette carte."
+      },
+      "image": {
+        "id": 80551130
+      }
+    },
+    {
+      "id": 41420027,
+      "set_number": "SDLS-EN038",
+      "rarity": "common",
+      "name": {
+        "en": "Solemn Judgment",
+        "fr": "Jugement Solennel"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "When a monster(s) would be Summoned, OR a Spell/Trap Card is activated: Pay half your LP; negate the Summon or activation, and if you do, destroy that card.",
+        "fr": "Lorsqu'un ou plusieurs monstres vont être Invoqués, OU qu'une Carte Magie/Piège est activée : payez la moitié de vos LP ; annulez l'Invocation ou l'activation, et si vous le faites, détruisez la carte."
+      },
+      "image": {
+        "id": 41420027
+      }
+    }
+  ]
+}

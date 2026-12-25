@@ -1,0 +1,79 @@
+{
+  "format": 1,
+  "set": "WQ11",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-25",
+  "cards": [
+    {
+      "id": 63468625,
+      "set_number": "WQ11-EN001",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Meklord Astro Mekanikle",
+        "fr": "Mekanikle, Astre Meklord"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "level": 12,
+      "atk": 4000,
+      "def": 4000,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must be Special Summoned (from your hand) by sending 3 \"Meklord\" monsters from your hand to the Graveyard, and cannot be Special Summoned by other ways. Once per turn: You can target 1 Synchro Monster your opponent controls; equip that target to this card. This card gains ATK equal to the combined ATK of the monsters equipped to it by this effect. Once per turn, during your Standby Phase: You can send 1 of these equipped monsters you control to the Graveyard; inflict damage to your opponent equal to that monster's original ATK. You cannot conduct your Battle Phase the turn you activate this effect.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Uniquement Invocable Spécialement (depuis votre main) en envoyant 3 monstres \"Meklord\" depuis votre main au Cimetière. Une fois par tour : vous pouvez cibler 1 Monstre Synchro contrôlé par votre adversaire ; équipez la cible à cette carte. Cette carte gagne une ATK égale à la somme des ATK des monstres qui lui sont équipés par cet effet. Une fois par tour, durant votre Standby Phase : vous pouvez envoyer 1 de ces monstres équipés que vous contrôlez au Cimetière ; infligez des dommages à votre adversaire égaux à l'ATK d'origine du monstre. Vous ne pouvez pas mener votre Battle Phase le tour où vous activez cet effet."
+      },
+      "image": {
+        "id": 63468625
+      }
+    },
+    {
+      "id": 90953320,
+      "set_number": "WQ11-EN002",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "T.G. Hyper Librarian",
+        "fr": "Hyper Bibliothécaire T.G."
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 5,
+      "atk": 2400,
+      "def": 1800,
+      "text": {
+        "en": "1 Tuner + 1+ non-Tuner monsters\r\nIf a monster is Synchro Summoned: Draw 1 card. This card must be face-up on the field to activate and to resolve this effect.",
+        "fr": "1 Syntoniseur + 1+ monstre non-Syntoniseur\nSi un monstre est Invoqué par Synchronisation : piochez 1 carte. Cette carte doit être face recto sur le Terrain pour activer et résoudre cet effet."
+      },
+      "image": {
+        "id": 90953320
+      }
+    },
+    {
+      "id": 4545683,
+      "set_number": "WQ11-EN003",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Meklord Emperor Granel",
+        "fr": "Granel, Empereur Meklord"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 1,
+      "atk": 0,
+      "def": 0,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must be Special Summoned by its own effect, and cannot be Special Summoned by other ways. When a face-up monster you control is destroyed by a card effect and sent to the Graveyard (except during the Damage Step): You can Special Summon this card from your hand. This card gains ATK and DEF equal to half your LP. Once per turn: You can target 1 Synchro Monster your opponent controls; equip that target to this card. This card gains ATK equal to the combined ATK of the monsters equipped to it by this effect. You can target 1 of these equipped monsters; Special Summon that target to your side of the field in Defense Position.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Uniquement Invocable Spécialement par son propre effet. Lorsqu'un monstre face recto que vous contrôlez est détruit par un effet de carte et envoyé au Cimetière (sauf durant la Damage Step) : vous pouvez Invoquer Spécialement cette carte depuis votre main. Une fois par tour : vous pouvez cibler 1 Monstre Synchro contrôlé par votre adversaire ; équipez la cible à cette carte. Cette carte gagne une ATK/DEF égales à la moitié de vos LP et une ATK égale à la somme des ATK des monstres qui lui sont équipés par cet effet. Vous pouvez cibler 1 de ces monstres équipés ; Invoquez Spécialement la cible sur votre Terrain en Position de Défense."
+      },
+      "image": {
+        "id": 4545683
+      }
+    }
+  ]
+}

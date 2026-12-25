@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "DT05",
+  "name": {
+    "en": "Duel Terminal 5a"
+  },
+  "release_date": "2011-05-29",
+  "region": "TCG",
+  "category": "classic",
+  "card_count": 50,
+  "cards": "ygocraft:cards/dt05.json",
+  "boosters": [
+    "ygocraft:dt05_classic"
+  ],
+  "cover_card": 76614340
+}

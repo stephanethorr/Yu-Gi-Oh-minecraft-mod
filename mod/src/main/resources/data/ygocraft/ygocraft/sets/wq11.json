@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "WQ11",
+  "name": {
+    "en": "Yu-Gi-Oh! World Championship Qualifier National Championships 2011 prize cards"
+  },
+  "release_date": "2011-05-01",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 3,
+  "cards": "ygocraft:cards/wq11.json",
+  "boosters": [
+    "ygocraft:wq11_special"
+  ],
+  "cover_card": 63468625
+}

@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "EXVCP",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-25",
+  "cards": [
+    {
+      "id": 10028593,
+      "set_number": "EXVC-ENSP1",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Reborn Tengu",
+        "fr": "Tengu Réincarné"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "beast_warrior",
+      "level": 4,
+      "atk": 1700,
+      "def": 600,
+      "text": {
+        "en": "If this face-up card leaves the field: Special Summon 1 \"Reborn Tengu\" from your Deck.",
+        "fr": "Si cette carte face recto quitte le Terrain : Invoquez Spécialement 1 \"Tengu Réincarné\" depuis votre Deck."
+      },
+      "image": {
+        "id": 10028593
+      }
+    }
+  ]
+}

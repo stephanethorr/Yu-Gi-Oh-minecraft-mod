@@ -31,7 +31,7 @@ import static org.junit.jupiter.api.Assertions.*;
  * chaque action est vérifiée et tous les événements sont gardés.
  */
 final class RealDuel {
-    static final String[] SETS = {"lob", "mrd", "mrl", "psv", "lon", "lod", "pgd", "mfc", "dcr", "ioc", "ast", "sod", "rds", "fet", "tlm", "crv", "een", "soi", "eoj", "potd", "cdip", "ston", "fotb", "taev", "glas", "ptdn", "lodt", "tdgs", "csoc", "crms", "rgbt", "anpr", "sovr", "abpf", "tshd", "drev", "stbl", "dp10", "stor"};
+    static final String[] SETS = {"lob", "mrd", "mrl", "psv", "lon", "lod", "pgd", "mfc", "dcr", "ioc", "ast", "sod", "rds", "fet", "tlm", "crv", "een", "soi", "eoj", "potd", "cdip", "ston", "fotb", "taev", "glas", "ptdn", "lodt", "tdgs", "csoc", "crms", "rgbt", "anpr", "sovr", "abpf", "tshd", "drev", "stbl", "dp10", "stor", "ha04", "exvc", "dp11", "dt05"};
     private static InMemoryCardCatalog catalog;
     private static CardScriptRegistry scripts;
 
@@ -90,6 +90,10 @@ final class RealDuel {
             com.ygocraft.cards.stbl.StblScripts.registerAll(scripts);
             com.ygocraft.cards.dp10.Dp10Scripts.registerAll(scripts);
             com.ygocraft.cards.stor.StorScripts.registerAll(scripts);
+            com.ygocraft.cards.ha04.Ha04Scripts.registerAll(scripts);
+            com.ygocraft.cards.exvc.ExvcScripts.registerAll(scripts);
+            com.ygocraft.cards.dp11.Dp11Scripts.registerAll(scripts);
+            com.ygocraft.cards.dt05.Dt05Scripts.registerAll(scripts);
         }
         return scripts;
     }

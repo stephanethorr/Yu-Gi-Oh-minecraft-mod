@@ -3,14 +3,12 @@
 → docs/worklists/lot-A.md … lot-H.md. Adapter `groups` aux archétypes du lot ; le reste est réparti par longueur de texte."""
 import re, sys
 L=open(sys.argv[1]).read().splitlines()
-groups={'A':['Karakuri','Morphtronic','Gadget','Machina'],
-'B':['Nordic','Aesir','Odin','Thor','Loki','Gleipnir','Draupnir','Gjallarhorn','Mjollnir','Vanadis','Tyr'],
-'C':['Dragunity','Gusto','Winged Beast','Blackwing'],
-'D':['Genex','Watt','Flamvell','Laval'],
-'E':['Naturia','Scrap','Jurrac','Gem-'],
-'F':['Fabled','Ice Barrier','Worm','Ally of Justice','Steelswarm','Vylon','X-Saber','Gishki'],
-'G':['Six Samurai','Shien','T.G.','Synchron','Stardust','Junk','Formula','Quillbolt','Synchro'],
-'H':['HERO','Archfiend','Amazoness','Infernity','Meklord','Wise']}
+groups={'A':['T.G.','TGX','TG-','TG1-','Power Tool','Life Stream'],
+'B':['Meklord','Mektimed','Karakuri','Morphtronic','Junk','Synchron','Scrap'],
+'C':['Blackwing','Black ','Resonator','Red Dragon','Red Carpet','Six Samurai','Shien','Six Style','Gladiator'],
+'D':['Laval','Molten','Searing','Gem-'],
+'E':['Vylon','Agent','Hyperion','Fairy','Neos','HERO','Fleur'],
+'F':['Psych','ESP','Telekin','Naturia','Ice Barrier','Fabled','Worm','Ally of Justice','Steelswarm','Gishki','Aquamirror','X-Saber','Gusto','Dragunity']}
 names={k:[] for k in groups}; rest=[]
 for l in L:
     n=l.split(' (')[0]
