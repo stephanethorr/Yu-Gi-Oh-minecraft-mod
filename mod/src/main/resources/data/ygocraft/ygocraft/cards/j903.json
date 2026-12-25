@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "J903",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-25",
+  "cards": [
+    {
+      "id": 37115575,
+      "set_number": "JUMP-EN048",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Malefic Truth Dragon",
+        "fr": "Dragon de la Vérité Corrompu"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "level": 12,
+      "atk": 5000,
+      "def": 5000,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must be Special Summoned by its own effect, and cannot be Special Summoned by other ways. If a \"Malefic\" monster you control, except \"Malefic Truth Dragon\", is destroyed by battle or by card effect: You can pay half your Life Points; Special Summon this card from your hand or Graveyard. There can only be 1 \"Malefic\" monster on the field. If there is no face-up Field Spell Card on the field, destroy this card. If this card destroys an opponent's monster by battle: Destroy all face-up monsters your opponent controls.",
+        "fr": "Ni Invocable Normalement ni Posable. Uniquement Invocable Spécialement par son propre effet et non Invocable Spécialement autrement. Si un monstre \"Corrompu\" que vous contrôlez (\"Dragon de la Vérité Corrompu\" exclu) est détruit au combat ou par un effet de carte : vous pouvez payer la moitié de vos Life Points ; Invoquez Spécialement cette carte depuis votre main ou Cimetière. Il ne peut y avoir qu'1 monstre \"Corrompu\" sur le Terrain. S'il n'y a aucune Carte Magie de Terrain face recto sur le Terrain, détruisez cette carte. Si cette carte détruit un monstre de votre adversaire au combat : détruisez tous les monstres face recto contrôlés par votre adversaire."
+      },
+      "image": {
+        "id": 37115575
+      }
+    }
+  ]
+}

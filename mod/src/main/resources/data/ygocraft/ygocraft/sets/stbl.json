@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "STBL",
+  "name": {
+    "en": "Starstrike Blast"
+  },
+  "release_date": "2010-11-11",
+  "region": "TCG",
+  "category": "classic",
+  "card_count": 100,
+  "cards": "ygocraft:cards/stbl.json",
+  "boosters": [
+    "ygocraft:stbl_classic"
+  ],
+  "cover_card": 67750322
+}

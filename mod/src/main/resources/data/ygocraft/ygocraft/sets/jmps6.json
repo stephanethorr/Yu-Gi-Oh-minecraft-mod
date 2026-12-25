@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "JMPS6",
+  "name": {
+    "en": "Shonen Jump Scholastic Edition Vol. 9, Issue 1 promotional card"
+  },
+  "release_date": "2011-01-01",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/jmps6.json",
+  "boosters": [
+    "ygocraft:jmps6_special"
+  ],
+  "cover_card": 72144675
+}

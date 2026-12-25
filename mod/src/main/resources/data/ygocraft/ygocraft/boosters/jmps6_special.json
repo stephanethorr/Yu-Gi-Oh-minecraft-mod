@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Shonen Jump Scholastic Edition Vol. 9, Issue 1 promotional card"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "JMPS6"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "ultra_rare": 3
+      }
+    }
+  ],
+  "cover_card": 72144675,
+  "image_url": "https://images.ygoprodeck.com/images/sets/JMPS.jpg"
+}

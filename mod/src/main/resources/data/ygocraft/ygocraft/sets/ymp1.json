@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "YMP1",
+  "name": {
+    "en": "Yu-Gi-Oh! 3D Bonds Beyond Time Movie Pack"
+  },
+  "release_date": "2011-02-22",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 9,
+  "cards": "ygocraft:cards/ymp1.json",
+  "boosters": [
+    "ygocraft:ymp1_special"
+  ],
+  "cover_card": 55343236
+}

@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "SDDL",
+  "name": {
+    "en": "Dragunity Legion Structure Deck"
+  },
+  "release_date": "2011-03-04",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 39,
+  "cards": "ygocraft:cards/sddl.json",
+  "boosters": [
+    "ygocraft:sddl_special"
+  ],
+  "cover_card": 63487632
+}

@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Yu-Gi-Oh! 3D Bonds Beyond Time Movie Pack"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "YMP1"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "secret_rare": 1
+      }
+    }
+  ],
+  "cover_card": 55343236,
+  "image_url": "https://images.ygoprodeck.com/images/sets/YMP1.jpg"
+}

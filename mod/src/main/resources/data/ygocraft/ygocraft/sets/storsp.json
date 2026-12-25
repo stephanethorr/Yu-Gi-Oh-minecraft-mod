@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "STORSP",
+  "name": {
+    "en": "Storm of Ragnarok Sneak Peek Participation Card"
+  },
+  "release_date": "2011-02-05",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/storsp.json",
+  "boosters": [
+    "ygocraft:storsp_special"
+  ],
+  "cover_card": 25373678
+}

@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "DT04",
+  "name": {
+    "en": "Duel Terminal 4"
+  },
+  "release_date": "2011-01-25",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 100,
+  "cards": "ygocraft:cards/dt04.json",
+  "boosters": [
+    "ygocraft:dt04_special"
+  ],
+  "cover_card": 17760003
+}

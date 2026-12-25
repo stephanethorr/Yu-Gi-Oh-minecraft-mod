@@ -1,0 +1,55 @@
+{
+  "format": 1,
+  "set": "JMPS5",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-25",
+  "cards": [
+    {
+      "id": 87259077,
+      "set_number": "JUMP-EN046",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Lightning Warrior",
+        "fr": "Guerrier Foudroyant"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 7,
+      "atk": 2400,
+      "def": 1200,
+      "text": {
+        "en": "1 Tuner + 1 or more non-Tuner monsters\nIf this card destroys an opponent's monster by battle and sends it to the Graveyard: Inflict 300 damage to your opponent for each card in your opponent's hand.",
+        "fr": "1 Syntoniseur + 1 monstre non-Syntoniseur ou plus\nSi cette carte détruit un monstre de votre adversaire au combat et l'envoie au Cimetière : infligez 300 points de dommages à votre adversaire pour chaque carte dans la main de votre adversaire."
+      },
+      "image": {
+        "id": 87259077
+      }
+    },
+    {
+      "id": 43366227,
+      "set_number": "JUMP-EN047",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Seven Swords Warrior",
+        "fr": "Guerrier aux Sept Épées"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 7,
+      "atk": 2300,
+      "def": 1800,
+      "text": {
+        "en": "1 Tuner + 1 or more non-Tuner monsters\nOnce per turn, when an Equip Card is equipped to this card: Inflict 800 damage to your opponent. Once per turn: You can target 1 Equip Card equipped to this card; send it to the Graveyard. When an Equip Card equipped to this card is sent to the Graveyard (except during the Damage Step): You can target 1 face-up monster your opponent controls; destroy that target.",
+        "fr": "1 Syntoniseur + 1 monstre non-Syntoniseur ou plus\nUne fois par tour, lorsqu'une Carte d'Équipement est équipée à cette carte : infligez 800 points de dommages à votre adversaire. Une fois par tour : vous pouvez cibler 1 Carte d'Équipement équipée à cette carte ; envoyez-la au Cimetière. Lorsqu'une Carte d'Équipement équipée à cette carte est envoyée au Cimetière (sauf durant la Damage Step) : vous pouvez cibler 1 monstre face recto contrôlé par votre adversaire ; détruisez la cible."
+      },
+      "image": {
+        "id": 43366227
+      }
+    }
+  ]
+}

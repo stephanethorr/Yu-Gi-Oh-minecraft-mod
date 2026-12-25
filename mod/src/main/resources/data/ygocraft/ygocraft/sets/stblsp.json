@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "STBLSP",
+  "name": {
+    "en": "Starstrike Blast Sneak Peek Participation Card"
+  },
+  "release_date": "2010-11-06",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/stblsp.json",
+  "boosters": [
+    "ygocraft:stblsp_special"
+  ],
+  "cover_card": 31766317
+}

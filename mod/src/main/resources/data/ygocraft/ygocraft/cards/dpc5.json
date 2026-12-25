@@ -1,0 +1,103 @@
+{
+  "format": 1,
+  "set": "DPC5",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-25",
+  "cards": [
+    {
+      "id": 63465535,
+      "set_number": "DPC5-EN001",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Underground Arachnid",
+        "fr": "Arachnée Souterraine"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "insect",
+      "level": 6,
+      "atk": 2400,
+      "def": 1200,
+      "text": {
+        "en": "1 DARK Tuner + 1 non-Tuner Insect-Type monster\nIf this card attacks, your opponent cannot activate any Spell or Trap Cards until the end of the Damage Step. Once per turn, you can select 1 face-up monster your opponent controls, and equip it to this card. If this card would be destroyed by battle, you can destroy the monster equipped to this card by its effect instead. (You can only equip 1 monster at a time to this card.)",
+        "fr": "1 Syntoniseur TÉNÈBRES + 1 monstre non Syntoniseur de Type Insecte\nSi cette carte attaque, votre adversaire ne peut pas activer de Cartes Magie ou Piège jusqu'à la fin de la Damage Step. Une fois par tour, vous pouvez sélectionner 1 monstre face recto contrôlé par votre adversaire et l'équiper à cette carte. Si cette carte doit être détruite au combat, vous pouvez détruire le monstre équipé à cette carte par cet effet à la place (vous ne pouvez équiper qu'1 seul monstre à la fois à cette carte)."
+      },
+      "image": {
+        "id": 63465535
+      }
+    },
+    {
+      "id": 22858242,
+      "set_number": "DPC5-EN002",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Zeman the Ape King",
+        "fr": "Zeman, Roi Singe Démoniaque"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 7,
+      "atk": 2500,
+      "def": 1800,
+      "text": {
+        "en": "1 DARK Tuner + 1 non-Tuner Beast-Type monster\nIf this card attacks, your opponent cannot activate any Spell or Trap Cards until the end of the Damage Step. When an opponent's monster declares an attack, you can select that monster and send 1 monster from your hand or your side of the field to the Graveyard to negate the attack.",
+        "fr": "1 Syntoniseur TÉNÈBRES + 1 monstre non Syntoniseur de Type Bête\nSi cette carte attaque, votre adversaire ne peut pas activer de Cartes Magie ou Piège jusqu'à la fin de la Damage Step. Lorsqu'un monstre de l'adversaire déclare une attaque, vous pouvez sélectionner ce monstre et envoyer 1 monstre depuis votre main ou votre Terrain au Cimetière pour annuler l'attaque."
+      },
+      "image": {
+        "id": 22858242
+      }
+    },
+    {
+      "id": 95453143,
+      "set_number": "DPC5-EN003",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Hundred Eyes Dragon",
+        "fr": "Dragon aux Cent Yeux"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "level": 8,
+      "atk": 3000,
+      "def": 2500,
+      "text": {
+        "en": "1 DARK Tuner + 1 or more non-Tuner Fiend-Type monsters\nOnce per turn: You can banish 1 Level 6 or lower DARK Effect Monster from your Graveyard; until the End Phase, this card's name becomes that banished monster's, and replace this effect with that banished monster's original effects. If this card is destroyed and sent to the Graveyard: Add 1 \"Earthbound Immortal\" monster from your Deck to your hand.",
+        "fr": "1 Syntoniseur TÉNÈBRES + 1 monstre non-Syntoniseur de Type Démon ou plus\nUne fois par tour : vous pouvez bannir 1 Monstre à Effet TÉNÈBRES de max. Niveau 6 depuis votre Cimetière ; jusqu'à la End Phase, le nom de cette carte devient celui du monstre banni, et remplacez cet effet par les effets d'origine du monstre banni. Si cette carte est détruite et envoyée au Cimetière : ajoutez 1 monstre \"Esprit de la Terre Immortel\" depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 95453143
+      }
+    },
+    {
+      "id": 94515289,
+      "set_number": "DPCT-EN005",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Frozen Fitzgerald",
+        "fr": "Fitzgerald de Glace"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "fiend",
+      "level": 5,
+      "atk": 2500,
+      "def": 2500,
+      "text": {
+        "en": "1 DARK Tuner + 1 non-Tuner Beast-Type monster\nIf this card attacks, your opponent cannot activate any Spell or Trap Cards until the end of the Damage Step. When this card is destroyed by battle and sent to the Graveyard, while you control no monsters, you can discard 1 card to Special Summon this card from the Graveyard in face-up Defense Position.",
+        "fr": "1 Syntoniseur TÉNÈBRES + 1 monstre non Syntoniseur de Type Bête\nSi cette carte attaque, votre adversaire ne peut pas activer de Cartes Magie ou Piège jusqu'à la fin de la Damage Step. Lorsque cette carte est détruite au combat et envoyée au Cimetière, tant que vous ne contrôlez aucun monstre, vous pouvez défausser 1 carte pour Invoquer Spécialement cette carte depuis le Cimetière en Position de Défense face recto."
+      },
+      "image": {
+        "id": 94515289
+      }
+    }
+  ]
+}

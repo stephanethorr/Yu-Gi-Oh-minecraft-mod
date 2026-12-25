@@ -1,0 +1,213 @@
+{
+  "format": 1,
+  "set": "YMP1",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-25",
+  "cards": [
+    {
+      "id": 55343236,
+      "set_number": "YMP1-EN001",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Malefic Red-Eyes Black Dragon",
+        "fr": "Dragon Noir aux Yeux Rouges Corrompu"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "level": 7,
+      "atk": 2400,
+      "def": 2000,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must first be Special Summoned (from your hand) by banishing 1 \"Red-Eyes Black Dragon\" from your Deck. There can only be 1 \"Malefic\" monster on the field. Other monsters you control cannot declare an attack. If there is no face-up Field Spell on the field, destroy this card.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Doit d'abord être Invoquée Spécialement (depuis votre main) en bannissant 1 \"Dragon Noir aux Yeux Rouges\" depuis votre Deck. Il ne peut y avoir qu'1 monstre \"Corrompu\" sur le Terrain. Les autres monstres que vous contrôlez ne peuvent pas déclarer d'attaque. S'il n'y a aucune Magie de Terrain face recto sur le Terrain, détruisez cette carte."
+      },
+      "image": {
+        "id": 55343236
+      }
+    },
+    {
+      "id": 9433350,
+      "set_number": "YMP1-EN002",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Malefic Blue-Eyes White Dragon",
+        "fr": "Dragon Blanc aux Yeux Bleus Corrompu"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "level": 8,
+      "atk": 3000,
+      "def": 2500,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must first be Special Summoned (from your hand) by banishing 1 \"Blue-Eyes White Dragon\" from your Deck. There can only be 1 \"Malefic\" monster on the field. Other monsters you control cannot declare an attack. If there is no face-up Field Spell Card on the field, destroy this card.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Doit d'abord être Invoquée Spécialement (depuis votre main) en bannissant 1 \"Dragon Blanc aux Yeux Bleus\" depuis votre Deck. Il ne peut y avoir qu'1 monstre \"Corrompu\" sur le Terrain. Les autres monstres que vous contrôlez ne peuvent pas déclarer d'attaque. S'il n'y a aucune Magie de Terrain face recto sur le Terrain, détruisez cette carte."
+      },
+      "image": {
+        "id": 9433350
+      }
+    },
+    {
+      "id": 74509280,
+      "set_number": "YMP1-EN003",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Malefic Parallel Gear",
+        "fr": "Rouage Dimensionnel Corrompu"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "DARK",
+      "race": "machine",
+      "level": 2,
+      "atk": 0,
+      "def": 0,
+      "text": {
+        "en": "When using this card as a Synchro Material Monster, the other Synchro Material Monster is 1 \"Malefic\" monster in your hand.",
+        "fr": "Lorsque cette carte est utilisée comme un Monstre-Matériel de Synchro, l'autre Monstre-Matériel de Synchro est 1 monstre \"Corrompu\" dans votre main."
+      },
+      "image": {
+        "id": 74509280
+      }
+    },
+    {
+      "id": 1710476,
+      "set_number": "YMP1-EN004",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Malefic Cyber End Dragon",
+        "fr": "Cyber Dragon Ultime Corrompu"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "machine",
+      "level": 10,
+      "atk": 4000,
+      "def": 2800,
+      "text": {
+        "en": "This card cannot be Normal Summoned or Set. This card cannot be Special Summoned, except by removing from play 1 \"Cyber End Dragon\" from your Extra Deck. There can only be 1 face-up \"Malefic\" monster on the field. Other monsters you control cannot declare an attack. If there is no face-up Field Spell Card on the field, destroy this card.",
+        "fr": "(Cette carte n'est pas traitée comme une carte \"Cyber Dragon\".)\nNi Invocable Normalement ni Posable Normalement. Uniquement Invocable Spécialement (depuis votre main) en bannissant 1 \"Dragon Cyber Ultime\" depuis votre Extra Deck. Il ne peut y avoir qu'1 monstre \"Corrompu\" sur le Terrain. Les autres monstres que vous contrôlez ne peuvent pas déclarer d'attaque. S'il n'y a aucune Magie de Terrain face recto sur le Terrain, détruisez cette carte."
+      },
+      "image": {
+        "id": 1710476
+      }
+    },
+    {
+      "id": 598988,
+      "set_number": "YMP1-EN005",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Malefic Rainbow Dragon",
+        "fr": "Dragon Arc-en-Ciel Corrompu"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "level": 10,
+      "atk": 4000,
+      "def": 0,
+      "text": {
+        "en": "This card cannot be Normal Summoned or Set. This card cannot be Special Summoned, except by removing from play 1 \"Rainbow Dragon\" from your hand or Deck. There can only be 1 face-up \"Malefic\" monster on the field. Other monsters you control cannot declare an attack. If there is no face-up Field Spell Card on the field, destroy this card.",
+        "fr": "Cette carte ne peut ni être Invoquée Normalement ni être Posée. Cette carte ne peut pas être Invoquée Spécialement, excepté en retirant du jeu 1 \"Dragon Arc-en-Ciel\" depuis votre main ou Deck. Il ne peut y avoir qu'1 seul monstre \"Corrompu\" face recto sur le Terrain. Les autres monstres que vous contrôlez ne peuvent pas déclarer d'attaque. S'il n'y a aucune Carte Magie de Terrain face recto sur le Terrain, détruisez cette carte."
+      },
+      "image": {
+        "id": 598988
+      }
+    },
+    {
+      "id": 37993923,
+      "set_number": "YMP1-EN006",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Junk Gardna",
+        "fr": "Robot Gardna"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 6,
+      "atk": 1400,
+      "def": 2600,
+      "text": {
+        "en": "\"Junk Synchron\" + 1 or more non-Tuner monsters\nOnce per turn, you can select 1 monster your opponent controls, and change its battle position. This effect can be activated during either player's turn. If this card is sent from the field to the Graveyard, you can select 1 monster on the field and change its battle position.",
+        "fr": "\"Robot Synchronique\" + 1 monstre non Syntoniseur ou plus\nUne fois par tour, vous pouvez sélectionner 1 monstre contrôlé par votre adversaire et changer sa position de combat. Cet effet peut être activé durant votre tour ou celui de votre adversaire. Si cette carte est envoyée du Terrain au Cimetière, vous pouvez sélectionner 1 monstre sur le Terrain et changer sa position de combat."
+      },
+      "image": {
+        "id": 37993923
+      }
+    },
+    {
+      "id": 8310162,
+      "set_number": "YMP1-EN007",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Malefic Paradox Dragon",
+        "fr": "Dragon Paradoxe Corrompu"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "level": 10,
+      "atk": 4000,
+      "def": 4000,
+      "text": {
+        "en": "\"Malefic Parallel Gear\" + 1 non-Tuner \"Malefic\" monster\nWhen this card is Synchro Summoned, you can select 1 Synchro Monster in either player's Graveyard, and Special Summon it. There can only be 1 face-up \"Malefic Paradox Dragon\" on the field. If \"Malefic World\" is not face-up on the field, destroy this card.",
+        "fr": "\"Rouage Dimensionnel Corrompu\" + 1 monstre \"Corrompu\" non Syntoniseur\nLorsque cette carte est Invoquée par Synchronisation, vous pouvez sélectionner 1 Monstre Synchro dans l'un des Cimetières et l'Invoquer Spécialement. Il ne peut y avoir qu'1 seul \"Dragon Paradoxe Corrompu\" face recto sur le Terrain. Si \"Monde Corrompu\" n'est pas face recto sur le Terrain, détruisez cette carte."
+      },
+      "image": {
+        "id": 8310162
+      }
+    },
+    {
+      "id": 27564031,
+      "set_number": "YMP1-EN008",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Malefic World",
+        "fr": "Monde Corrompu"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "While this card is face-up on the field, you can activate this effect instead of conducting a normal draw during your Draw Phase. Choose 3 \"Malefic\" cards from your Deck and have your opponent pick 1 of them at random to add to your hand. Shuffle the rest back into your Deck.",
+        "fr": "Tant que cette carte est face recto sur le Terrain, vous pouvez activer cet effet au lieu de mener votre pioche normale durant votre Draw Phase. Choisissez 3 cartes \"Corrompu\" depuis votre Deck et laissez votre adversaire en sélectionner 1 au hasard pour l'ajouter à votre main. Mélangez le reste des cartes dans votre Deck."
+      },
+      "image": {
+        "id": 27564031
+      }
+    },
+    {
+      "id": 53063039,
+      "set_number": "YMP1-EN009",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Malefic Claw Stream",
+        "fr": "Déluge de Griffes Corrompu"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Activate only if you control a face-up \"Malefic\" monster. Select 1 monster your opponent controls, and destroy it.",
+        "fr": "Activable uniquement si vous contrôlez un monstre \"Corrompu\" face recto. Sélectionnez 1 monstre contrôlé par votre adversaire et détruisez-le."
+      },
+      "image": {
+        "id": 53063039
+      }
+    }
+  ]
+}

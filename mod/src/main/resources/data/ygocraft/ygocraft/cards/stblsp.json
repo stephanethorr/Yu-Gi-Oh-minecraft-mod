@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "STBLSP",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-25",
+  "cards": [
+    {
+      "id": 31766317,
+      "set_number": "STBL-ENSP1",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Archfiend Empress",
+        "fr": "Impératrice Archdémon"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 8,
+      "atk": 2900,
+      "def": 2100,
+      "text": {
+        "en": "If (exactly) 1 face-up DARK Fiend-Type monster on the field, except this card, would be destroyed, you can remove from play 1 DARK Fiend-Type monster from your Graveyard, instead. When this card is destroyed and sent from the field to the Graveyard, you can select 1 Level 6 or higher DARK Fiend-Type monster in your Graveyard, except \"Archfiend Empress\", and Special Summon it.",
+        "fr": "Si exactement 1 monstre TÉNÈBRES Démon face recto sur le Terrain (cette carte exclue) va être détruit, vous pouvez bannir 1 monstre TÉNÈBRES Démon depuis votre Cimetière, à la place. Lorsque cette carte est détruite et envoyée depuis le Terrain au Cimetière : vous pouvez cibler 1 monstre TÉNÈBRES Démon de min. Niveau 6 (\"Impératrice Archdémon\" exclu) dans votre Cimetière ; Invoquez-le Spécialement."
+      },
+      "image": {
+        "id": 31766317
+      }
+    }
+  ]
+}

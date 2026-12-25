@@ -354,7 +354,22 @@ public final class SealedBoosters {
             new Bundled("ygocraft:yg05_special", "Yu-Gi-Oh! GX Volume 5 promotional card"),
             new Bundled("ygocraft:sdma_special", "Structure Deck: Marik (TCG)"),
             new Bundled("ygocraft:tf05_special", "Yu-Gi-Oh! 5D's Tag Force 5 Promotional Cards"),
-            new Bundled("ygocraft:ct7b_special", "Collectible Tins 2010 Wave 2"));
+            new Bundled("ygocraft:ct7b_special", "Collectible Tins 2010 Wave 2"),
+            new Bundled("ygocraft:stblsp_special", "Starstrike Blast Sneak Peek Participation Card"),
+            new Bundled("ygocraft:stbl_classic", "Starstrike Blast"),
+            new Bundled("ygocraft:jmps5_special", "Shonen Jump December 2010 subscription bonus"),
+            new Bundled("ygocraft:ydt1_special", "Yu-Gi-Oh! 5D's Duel Transer promotional cards"),
+            new Bundled("ygocraft:jmps6_special", "Shonen Jump Scholastic Edition Vol. 9, Issue 1 promotional card"),
+            new Bundled("ygocraft:j901_special", "Shonen Jump Vol. 9, Issue 1 promotional card"),
+            new Bundled("ygocraft:dp10_classic", "Duelist Pack: Yusei 3"),
+            new Bundled("ygocraft:dt04_special", "Duel Terminal 4"),
+            new Bundled("ygocraft:storsp_special", "Storm of Ragnarok Sneak Peek Participation Card"),
+            new Bundled("ygocraft:stor_classic", "Storm of Ragnarok"),
+            new Bundled("ygocraft:ymp1_special", "Yu-Gi-Oh! 3D Bonds Beyond Time Movie Pack"),
+            new Bundled("ygocraft:j903_special", "Shonen Jump Vol. 9, Issue 3 promotional card"),
+            new Bundled("ygocraft:yg06_special", "Yu-Gi-Oh! GX Volume 6 promotional card"),
+            new Bundled("ygocraft:sddl_special", "Dragunity Legion Structure Deck"),
+            new Bundled("ygocraft:dpc5_special", "Duelist Pack Collection Tin 2011"));
 
     /** Boosters qui peuvent sortir d'un coffre : non désactivés et avec au moins une carte débloquée, triés par id. */
     public static List<BoosterDefinition> available(Collection<BoosterDefinition> boosters, BoosterOpener opener, Set<String> disabled) {

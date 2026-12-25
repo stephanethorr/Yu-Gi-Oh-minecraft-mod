@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "JMPS6",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-25",
+  "cards": [
+    {
+      "id": 72144675,
+      "set_number": "JMPS-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Troposphere",
+        "fr": "Troposphère"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 6,
+      "atk": 2400,
+      "def": 2000,
+      "text": {
+        "en": "If you Tribute Summon this card, the Tribute must be Winged Beast-Type. This card is unaffected by the effects of Trap Cards.",
+        "fr": "Si vous Invoquez par Sacrifice cette carte, le Sacrifice doit être de type Bête Ailée. Cette carte n'est pas affectée par des effets de Cartes Piège.\n"
+      },
+      "image": {
+        "id": 72144675
+      }
+    }
+  ]
+}

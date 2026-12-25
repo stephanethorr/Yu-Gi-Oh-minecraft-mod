@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "STORSP",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-25",
+  "cards": [
+    {
+      "id": 25373678,
+      "set_number": "STOR-ENSP1",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Vortex the Whirlwind",
+        "fr": "Vortex le Tourbillon"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 5,
+      "atk": 2100,
+      "def": 700,
+      "text": {
+        "en": "1 Tuner + 1 or more non-Tuner Winged Beast-Type monsters\nWhen this card is destroyed by battle and sent to the Graveyard, you can Special Summon 1 Level 4 or lower Winged Beast-Type monster from your Deck.",
+        "fr": "1 Syntoniseur + 1 monstre non Syntoniseur de Type Bête Ailée ou plus\nLorsque cette carte est détruite au combat et envoyée au Cimetière, vous pouvez Invoquer Spécialement 1 monstre de Type Bête Ailée de Niveau 4 ou moins depuis votre Deck."
+      },
+      "image": {
+        "id": 25373678
+      }
+    }
+  ]
+}

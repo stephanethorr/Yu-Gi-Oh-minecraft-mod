@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "J903",
+  "name": {
+    "en": "Shonen Jump Vol. 9, Issue 3 promotional card"
+  },
+  "release_date": "2011-03-01",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/j903.json",
+  "boosters": [
+    "ygocraft:j903_special"
+  ],
+  "cover_card": 37115575
+}

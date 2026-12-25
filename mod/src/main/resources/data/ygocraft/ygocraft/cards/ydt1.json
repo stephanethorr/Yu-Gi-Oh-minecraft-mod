@@ -1,0 +1,67 @@
+{
+  "format": 1,
+  "set": "YDT1",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-25",
+  "cards": [
+    {
+      "id": 41098335,
+      "set_number": "YDT1-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Ape Fighter",
+        "fr": "Singe Guerrier"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "beast",
+      "level": 4,
+      "atk": 1900,
+      "def": 1200,
+      "text": {
+        "en": "If this card destroys an opponent's monster by battle: This card gains 300 ATK. If this card does not attack during your turn, the ATK gained from this effect returns to 0 during the End Phase of that turn.",
+        "fr": "Si cette carte détruit un monstre de votre adversaire au combat : cette carte gagne 300 ATK. Si cette carte n'attaque pas durant votre tour, l'ATK gagnée par cet effet redevient 0 durant la End Phase de ce tour."
+      },
+      "image": {
+        "id": 41098335
+      }
+    },
+    {
+      "id": 78082039,
+      "set_number": "YDT1-EN002",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Closed Forest",
+        "fr": "Forêt Interdite"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "All Beast-Type monsters you control gain 100 ATK for each monster in your Graveyard. Field Spell Cards cannot be activated. Field Spell Cards cannot be activated during the turn this card is destroyed.",
+        "fr": "Tous les monstres de Type Bête que vous contrôlez gagnent 100 ATK pour chaque monstre dans votre Cimetière. Les Cartes Magie de Terrain ne peuvent pas être activées. Les Cartes Magie de Terrain ne peuvent pas être activées durant le tour où cette carte est détruite."
+      },
+      "image": {
+        "id": 78082039
+      }
+    },
+    {
+      "id": 4587638,
+      "set_number": "YDT1-EN003",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Roaring Earth",
+        "fr": "Terre Rugissante"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "If a Beast-Type monster you control attacks a Defense Position monster, inflict piercing battle damage to your opponent. If you inflict battle damage to your opponent with this effect: Target 1 face-up monster your opponent controls; that target loses 500 ATK and DEF. (This remains even if this card leaves the field.)",
+        "fr": "Si un monstre de Type Bête que vous contrôlez attaque un monstre en Position de Défense, infligez des dommages de combat perçants à votre adversaire. Si vous infligez des dommages de combat à votre adversaire avec cet effet : ciblez 1 monstre face recto contrôlé par votre adversaire ; la cible perd 500 ATK/DEF. (Ceci est valide même si cette carte quitte le Terrain.)"
+      },
+      "image": {
+        "id": 4587638
+      }
+    }
+  ]
+}

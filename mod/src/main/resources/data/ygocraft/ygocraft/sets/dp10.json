@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "DP10",
+  "name": {
+    "en": "Duelist Pack: Yusei 3"
+  },
+  "release_date": "2011-01-21",
+  "region": "TCG",
+  "category": "classic",
+  "card_count": 30,
+  "cards": "ygocraft:cards/dp10.json",
+  "boosters": [
+    "ygocraft:dp10_classic"
+  ],
+  "cover_card": 26842483
+}

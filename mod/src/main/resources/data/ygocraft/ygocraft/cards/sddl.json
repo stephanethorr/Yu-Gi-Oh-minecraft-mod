@@ -1,0 +1,835 @@
+{
+  "format": 1,
+  "set": "SDDL",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-25",
+  "cards": [
+    {
+      "id": 63487632,
+      "set_number": "SDDL-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Dragunity Arma Leyvaten",
+        "fr": "Arsenal Dragunité - Leyvaten"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 8,
+      "atk": 2600,
+      "def": 1200,
+      "text": {
+        "en": "You can Special Summon this card from your hand or Graveyard by removing from play 1 face-up monster you control equipped with a \"Dragunity\" card(s). When this card is Normal or Special Summoned, you can select 1 Dragon-Type monster in your Graveyard, except \"Dragunity Arma Leyvaten\", and equip it to this card. When this card is sent to the Graveyard by your opponent's card effect, you can select 1 of the monsters that were equipped to this card when it was sent to the Graveyard, and Special Summon that monster from the Graveyard.",
+        "fr": "Vous pouvez Invoquer Spécialement cette carte depuis votre main ou Cimetière, en retirant du jeu 1 monstre face recto que vous contrôlez équipé avec une ou plusieurs cartes \"Dragunité\". Lorsque cette carte est Invoquée Normalement ou Spécialement, vous pouvez sélectionner 1 monstre de Type Dragon dans votre Cimetière, excepté \"Arsenal Dragunité - Leyvaten\", et l'équiper à cette carte. Lorsque cette carte est envoyée au Cimetière par l'effet d'une carte de votre adversaire, vous pouvez sélectionner 1 des monstres qui était équipé à cette carte lorsqu'elle a été envoyée au Cimetière et Invoquer Spécialement ce monstre depuis le Cimetière."
+      },
+      "image": {
+        "id": 63487632
+      }
+    },
+    {
+      "id": 876330,
+      "set_number": "SDDL-EN002",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Dragunity Arma Mystletainn",
+        "fr": "Arsenal Dragunité - Mystletainn"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 6,
+      "atk": 2100,
+      "def": 1500,
+      "text": {
+        "en": "You can Special Summon this card from your hand by sending 1 face-up \"Dragunity\" monster you control to the Graveyard. When this card is Normal or Special Summoned from the hand, you can select 1 Dragon-Type \"Dragunity\" monster in your Graveyard, and equip it to this card.",
+        "fr": "Vous pouvez Invoquer Spécialement cette carte depuis votre main en envoyant 1 monstre \"Dragunité\" face recto que vous contrôlez au Cimetière. Lorsque cette carte est Invoquée Normalement ou Spécialement depuis la main, vous pouvez sélectionner 1 monstre \"Dragunité\" de Type Dragon dans votre Cimetière et l'équiper à cette carte."
+      },
+      "image": {
+        "id": 876330
+      }
+    },
+    {
+      "id": 36870345,
+      "set_number": "SDDL-EN003",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Dragunity Aklys",
+        "fr": "Aklys Dragunité"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 2,
+      "atk": 1000,
+      "def": 800,
+      "text": {
+        "en": "When this card is Normal Summoned, you can Special Summon 1 \"Dragunity\" monster from your hand, then equip it with this card. When this card is sent to the Graveyard while equipped to a monster, select 1 card on the field, and destroy it.",
+        "fr": "Lorsque cette carte est Invoquée Normalement, vous pouvez Invoquer Spécialement 1 monstre \"Dragunité\" depuis votre main, puis l'équiper avec cette carte. Lorsque cette carte est envoyée au Cimetière équipée à un monstre, sélectionnez 1 carte sur le Terrain et détruisez-la."
+      },
+      "image": {
+        "id": 36870345
+      }
+    },
+    {
+      "id": 28183605,
+      "set_number": "SDDL-EN004",
+      "rarity": "common",
+      "name": {
+        "en": "Dragunity Dux",
+        "fr": "Duc Dragunité"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 4,
+      "atk": 1500,
+      "def": 1000,
+      "text": {
+        "en": "Gains 200 ATK for each \"Dragunity\" card you control. When this card is Normal Summoned: You can target 1 Level 3 or lower Dragon \"Dragunity\" monster in your GY; equip that target to this card.",
+        "fr": "Gagne 200 ATK pour chaque carte \"Dragunité\" que vous contrôlez. Lorsque cette carte est Invoquée Normalement : vous pouvez cibler 1 monstre \"Dragunité\" Dragon de max. Niveau 3 dans votre Cimetière ; équipez la cible à cette carte."
+      },
+      "image": {
+        "id": 28183605
+      }
+    },
+    {
+      "id": 54578613,
+      "set_number": "SDDL-EN005",
+      "rarity": "common",
+      "name": {
+        "en": "Dragunity Legionnaire",
+        "fr": "Légionnaire Dragunité"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 3,
+      "atk": 1200,
+      "def": 800,
+      "text": {
+        "en": "When this card is Normal Summoned: You can target 1 Level 3 or lower Dragon \"Dragunity\" monster in your GY; equip that target to this card. You can send 1 \"Dragunity\" card from your Spell & Trap Zone to the GY, then target 1 face-up monster your opponent controls; destroy that target.",
+        "fr": "Lorsque cette carte est Invoquée Normalement : vous pouvez cibler 1 monstre \"Dragunité\" Dragon de max. Niveau 3 dans votre Cimetière ; équipez la cible à cette carte. Vous pouvez envoyer 1 carte \"Dragunité\" depuis votre Zone Magie & Piège au Cimetière, puis ciblez 1 monstre face recto contrôlé par votre adversaire ; détruisez la cible."
+      },
+      "image": {
+        "id": 54578613
+      }
+    },
+    {
+      "id": 81962318,
+      "set_number": "SDDL-EN006",
+      "rarity": "common",
+      "name": {
+        "en": "Dragunity Tribus",
+        "fr": "Tribun Dragunité"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 1,
+      "atk": 500,
+      "def": 300,
+      "text": {
+        "en": "When this card is Normal or Special Summoned, you can send 1 Level 3 or lower Dragon-Type monster from your Deck to the Graveyard.",
+        "fr": "Lorsque cette carte est Invoquée Normalement ou Spécialement : vous pouvez envoyer 1 monstre Dragon de max. Niveau 3 depuis votre Deck au Cimetière."
+      },
+      "image": {
+        "id": 81962318
+      }
+    },
+    {
+      "id": 13361027,
+      "set_number": "SDDL-EN007",
+      "rarity": "common",
+      "name": {
+        "en": "Dragunity Darkspear",
+        "fr": "Lance Sombre Dragunité"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 3,
+      "atk": 1000,
+      "def": 1000,
+      "text": {
+        "en": "Once per turn, you can Tribute 1 Dragon-Type \"Dragunity\" monster to select 1 Level 4 or lower Winged Beast-Type monster in your Graveyard, and Special Summon it.",
+        "fr": "Une fois par tour : vous pouvez Sacrifier 1 monstre \"Dragunité\" Dragon, puis ciblez 1 monstre Bête Ailée de max. Niveau 4 dans votre Cimetière ; Invoquez Spécialement la cible."
+      },
+      "image": {
+        "id": 13361027
+      }
+    },
+    {
+      "id": 81661951,
+      "set_number": "SDDL-EN008",
+      "rarity": "common",
+      "name": {
+        "en": "Dragunity Militum",
+        "fr": "Militum Dragunité"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 4,
+      "atk": 1700,
+      "def": 1200,
+      "text": {
+        "en": "Once per turn, you can select 1 \"Dragunity\" card in your Spell & Trap Card Zone, and Special Summon it.",
+        "fr": "Une fois par tour : vous pouvez cibler 1 carte \"Dragunité\" dans votre Zone Magie & Piège ; Invoquez-la Spécialement."
+      },
+      "image": {
+        "id": 81661951
+      }
+    },
+    {
+      "id": 18060565,
+      "set_number": "SDDL-EN009",
+      "rarity": "common",
+      "name": {
+        "en": "Dragunity Primus Pilus",
+        "fr": "Primus Pilus Dragunité"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 5,
+      "atk": 2200,
+      "def": 1600,
+      "text": {
+        "en": "When this card is Normal or Special Summoned, you can select 1 face-up Winged Beast-Type \"Dragunity\" monster you control. Equip it with 1 Level 3 or lower Dragon-Type \"Dragunity\" monster from your Deck.",
+        "fr": "Lorsque cette carte est Invoquée Normalement ou Spécialement : vous pouvez cibler 1 monstre \"Dragunité\" Bête Ailée que vous contrôlez ; équipez-le avec 1 monstre \"Dragunité\" Dragon de max. Niveau 3 depuis votre Deck."
+      },
+      "image": {
+        "id": 18060565
+      }
+    },
+    {
+      "id": 54455664,
+      "set_number": "SDDL-EN010",
+      "rarity": "common",
+      "name": {
+        "en": "Dragunity Brandistock",
+        "fr": "Brandistok Dragunité"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 1,
+      "atk": 600,
+      "def": 400,
+      "text": {
+        "en": "While this card is equipped to a monster, that monster can attack twice during each Battle Phase.",
+        "fr": "Tant que cette carte est équipée à un monstre, le monstre peut faire une seconde attaque durant chaque Battle Phase."
+      },
+      "image": {
+        "id": 54455664
+      }
+    },
+    {
+      "id": 80549379,
+      "set_number": "SDDL-EN011",
+      "rarity": "common",
+      "name": {
+        "en": "Dragunity Javelin",
+        "fr": "Javelot Dragunité"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 2,
+      "atk": 1200,
+      "def": 800,
+      "text": {
+        "en": "If this face-up card is destroyed while in the Monster Card Zone, you can equip it to 1 face-up Winged Beast-Type \"Dragunity\" monster you control, instead of sending it to the Graveyard.",
+        "fr": "Si cette carte face recto est détruite tant qu'elle est dans une Zone Monstre, vous pouvez l'équiper à 1 monstre \"Dragunité\" Bête Ailée que vous contrôlez au lieu de l'envoyer au Cimetière."
+      },
+      "image": {
+        "id": 80549379
+      }
+    },
+    {
+      "id": 82199284,
+      "set_number": "SDDL-EN012",
+      "rarity": "common",
+      "name": {
+        "en": "Mist Valley Falcon",
+        "fr": "Guerrier-Faucon de la Vallée de Brume"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 4,
+      "atk": 2000,
+      "def": 1200,
+      "text": {
+        "en": "This card cannot declare an attack unless you return 1 card you control to the hand.",
+        "fr": "Ne peut pas déclarer d'attaque sauf si vous renvoyez 1 carte que vous contrôlez à la main."
+      },
+      "image": {
+        "id": 82199284
+      }
+    },
+    {
+      "id": 51962254,
+      "set_number": "SDDL-EN013",
+      "rarity": "common",
+      "name": {
+        "en": "Hunter Owl",
+        "fr": "Chouette Chasseresse"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 4,
+      "atk": 1000,
+      "def": 900,
+      "text": {
+        "en": "This card gains 500 ATK for each face-up WIND monster you control. While you control another face-up WIND monster, your opponent cannot select this card as an attack target.",
+        "fr": "Cette carte gagne 500 points d'ATK pour chaque monstre VENT face recto que vous contrôlez. Tant que vous contrôlez un autre monstre VENT face recto, votre adversaire ne peut pas sélectionner cette carte comme cible d'une attaque."
+      },
+      "image": {
+        "id": 51962254
+      }
+    },
+    {
+      "id": 12800777,
+      "set_number": "SDDL-EN014",
+      "rarity": "common",
+      "name": {
+        "en": "Garuda the Wind Spirit",
+        "fr": "Garuda l'Esprit du Vent"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 4,
+      "atk": 1600,
+      "def": 1200,
+      "text": {
+        "en": "This card cannot be Normal Summoned or Set. This card can only be Special Summoned by removing from play 1 WIND monster in your Graveyard. During your opponent's End Phase, you can select 1 face-up monster your opponent controls, and change its battle position.",
+        "fr": "Cette carte ne peut ni être Invoquée Normalement ni être Posée. Cette carte ne peut être Invoquée Spécialement qu'en retirant du jeu 1 monstre VENT dans votre Cimetière. Durant la End Phase de votre adversaire, vous pouvez sélectionner 1 monstre face recto contrôlé par votre adversaire et changer sa position de combat."
+      },
+      "image": {
+        "id": 12800777
+      }
+    },
+    {
+      "id": 84834865,
+      "set_number": "SDDL-EN015",
+      "rarity": "common",
+      "name": {
+        "en": "Flying Kamakiri #1",
+        "fr": "Kamakiri Volant N°1"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "insect",
+      "level": 4,
+      "atk": 1400,
+      "def": 900,
+      "text": {
+        "en": "When this card is destroyed by battle and sent to the Graveyard: You can Special Summon 1 WIND monster with 1500 or less ATK from your Deck, in face-up Attack Position.",
+        "fr": "Lorsque cette carte est détruite au combat et envoyée au Cimetière : vous pouvez Invoquer Spécialement 1 monstre VENT avec max. 1500 ATK depuis votre Deck en Position d'Attaque face recto."
+      },
+      "image": {
+        "id": 84834865
+      }
+    },
+    {
+      "id": 31553716,
+      "set_number": "SDDL-EN016",
+      "rarity": "common",
+      "name": {
+        "en": "Spear Dragon",
+        "fr": "Lance Dragon"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 4,
+      "atk": 1900,
+      "def": 0,
+      "text": {
+        "en": "During battle between this attacking card and a Defense Position monster whose DEF is lower than the ATK of this card, inflict the difference as Battle Damage to your opponent. If this card attacks, it is changed to Defense Position at the end of the Damage Step.",
+        "fr": "Si cette carte attaque un monstre en Position de Défense, infligez des dommages de combat perçants. Si cette carte attaque, elle est changée en Position de Défense à la fin de la Damage Step."
+      },
+      "image": {
+        "id": 31553716
+      }
+    },
+    {
+      "id": 43586926,
+      "set_number": "SDDL-EN017",
+      "rarity": "common",
+      "name": {
+        "en": "Twin-Headed Behemoth",
+        "fr": "Béhémoth à Deux Têtes"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 3,
+      "atk": 1500,
+      "def": 1200,
+      "text": {
+        "en": "During the End Phase, if this card is in the GY because it was destroyed on the field and sent there this turn: You can Special Summon this card, but its ATK/DEF become 1000. You can only use this effect of \"Twin-Headed Behemoth\" once per Duel.",
+        "fr": "Durant la End Phase, si cette carte est dans le Cimetière parce qu'elle a été détruite sur le Terrain et y a été envoyée ce tour : vous pouvez Invoquer Spécialement cette carte, mais son ATK/DEF deviennent 1000. Vous ne pouvez utiliser cet effet de \"Béhémoth à Deux Têtes\" qu'une fois par Duel."
+      },
+      "image": {
+        "id": 43586926
+      }
+    },
+    {
+      "id": 980973,
+      "set_number": "SDDL-EN018",
+      "rarity": "common",
+      "name": {
+        "en": "Armed Dragon LV3",
+        "fr": "Dragon Armé LV3"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 3,
+      "atk": 1200,
+      "def": 900,
+      "text": {
+        "en": "During your Standby Phase: You can send this card to the GY; Special Summon 1 \"Armed Dragon LV5\" from your hand or Deck.",
+        "fr": "Durant votre Standby Phase : vous pouvez envoyer cette carte au Cimetière ; Invoquez Spécialement 1 \"Dragon Armé LV5\" depuis votre main ou Deck."
+      },
+      "image": {
+        "id": 980973
+      }
+    },
+    {
+      "id": 46384672,
+      "set_number": "SDDL-EN019",
+      "rarity": "common",
+      "name": {
+        "en": "Armed Dragon LV5",
+        "fr": "Dragon Armé LV5"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 5,
+      "atk": 2400,
+      "def": 1700,
+      "text": {
+        "en": "You can send 1 monster from your hand to the GY, then target 1 monster your opponent controls with ATK less than or equal to the sent monster's ATK; destroy that target. During the End Phase, if this card destroyed a monster by battle this turn: You can send this card to the GY; Special Summon 1 \"Armed Dragon LV7\" from your hand or Deck.",
+        "fr": "Vous pouvez envoyer 1 monstre depuis votre main au Cimetière, puis ciblez 1 monstre contrôlé par votre adversaire avec une ATK inférieure ou égale à l'ATK du monstre envoyé ; détruisez la cible. Durant la End Phase, si cette carte a détruit un monstre au combat ce tour : vous pouvez envoyer cette carte au Cimetière ; Invoquez Spécialement 1 \"Dragon Armé LV7\" depuis votre main ou Deck."
+      },
+      "image": {
+        "id": 46384672
+      }
+    },
+    {
+      "id": 39191307,
+      "set_number": "SDDL-EN020",
+      "rarity": "common",
+      "name": {
+        "en": "Masked Dragon",
+        "fr": "Dragon Masqué"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "dragon",
+      "level": 3,
+      "atk": 1400,
+      "def": 1100,
+      "text": {
+        "en": "When this card is destroyed by battle and sent to the Graveyard: You can Special Summon 1 Dragon-Type monster with 1500 or less ATK from your Deck.",
+        "fr": "Lorsque cette carte est détruite au combat et envoyée au Cimetière : vous pouvez Invoquer Spécialement 1 monstre de Type Dragon avec max. 1500 ATK depuis votre Deck."
+      },
+      "image": {
+        "id": 39191307
+      }
+    },
+    {
+      "id": 62265044,
+      "set_number": "SDDL-EN021",
+      "rarity": "common",
+      "name": {
+        "en": "Dragon Ravine",
+        "fr": "Ravin des Dragons"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "Once per turn: You can discard 1 card, then activate 1 of these effects;\r\n● Add 1 Level 4 or lower \"Dragunity\" monster from your Deck to your hand.\r\n● Send 1 Dragon monster from your Deck to the GY.",
+        "fr": "Une fois par tour : vous pouvez défausser 1 carte, puis activez 1 de ces effets ;\n●Ajoutez 1 monstre \"Dragunité\" de max. Niveau 4 depuis votre Deck à votre main.\n●Envoyez 1 monstre Dragon depuis votre Deck au Cimetière."
+      },
+      "image": {
+        "id": 62265044
+      }
+    },
+    {
+      "id": 99659159,
+      "set_number": "SDDL-EN022",
+      "rarity": "common",
+      "name": {
+        "en": "Dragon Mastery",
+        "fr": "Maîtrise des Dragons"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Each monster you control that is equipped with a \"Dragunity\" monster(s) gains 500 ATK. Once per turn, you can select 1 face-up monster you control, and equip it with 1 Dragon-Type \"Dragunity\" monster from your hand.",
+        "fr": "Chaque monstre que vous contrôlez, qui est équipé avec un ou plusieurs monstres \"Dragunité\", gagne 500 points d'ATK. Une fois par tour, vous pouvez sélectionner 1 monstre face recto que vous contrôlez et l'équiper avec 1 monstre \"Dragunité\" de Type Dragon depuis votre main."
+      },
+      "image": {
+        "id": 99659159
+      }
+    },
+    {
+      "id": 56747793,
+      "set_number": "SDDL-EN023",
+      "rarity": "common",
+      "name": {
+        "en": "United We Stand",
+        "fr": "L'Union Fait La Force"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "The equipped monster gains 800 ATK/DEF for each face-up monster you control.",
+        "fr": "Le monstre équipé gagne 800 ATK/DEF pour chaque monstre face recto que vous contrôlez."
+      },
+      "image": {
+        "id": 56747793
+      }
+    },
+    {
+      "id": 83746708,
+      "set_number": "SDDL-EN024",
+      "rarity": "common",
+      "name": {
+        "en": "Mage Power",
+        "fr": "Puissance du Mage"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "The equipped monster gains 500 ATK and DEF for each Spell/Trap Card you control.",
+        "fr": "Le monstre équipé gagne 500 ATK/DEF pour chaque Magie/Piège que vous contrôlez."
+      },
+      "image": {
+        "id": 83746708
+      }
+    },
+    {
+      "id": 55991637,
+      "set_number": "SDDL-EN025",
+      "rarity": "common",
+      "name": {
+        "en": "Dragon's Gunfire",
+        "fr": "Le Souffle du Dragon"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "If you control a Dragon monster: Activate 1 of these effects;\r\n● Inflict 800 damage to your opponent.\r\n● Target 1 monster with 800 or less DEF; destroy that target.",
+        "fr": "Si vous contrôlez un monstre Dragon : activez 1 de ces effets ;\n●Infligez 800 points de dommages à votre adversaire.\n●Ciblez 1 monstre avec max. 800 DEF ; détruisez la cible."
+      },
+      "image": {
+        "id": 55991637
+      }
+    },
+    {
+      "id": 81385346,
+      "set_number": "SDDL-EN026",
+      "rarity": "common",
+      "name": {
+        "en": "Stamping Destruction",
+        "fr": "Écrasement Destructeur"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "If you control a Dragon monster: Target 1 Spell/Trap on the field; destroy that target, and if you do, inflict 500 damage to its controller.",
+        "fr": "Si vous contrôlez un monstre Dragon : ciblez 1 Magie/Piège sur le Terrain ; détruisez la cible, et si vous le faites, infligez 500 points de dommages à son contrôleur."
+      },
+      "image": {
+        "id": 81385346
+      }
+    },
+    {
+      "id": 31036355,
+      "set_number": "SDDL-EN027",
+      "rarity": "common",
+      "name": {
+        "en": "Creature Swap",
+        "fr": "Permutation de Créature"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Each player chooses 1 monster they control and switches control of those monsters with each other. Those monsters cannot change their battle positions for the rest of this turn.",
+        "fr": "Chaque joueur choisit 1 monstre qu'il contrôle et échange son contrôle avec celui choisi par l'adversaire. Le reste de ce tour, ces monstres ne peuvent pas changer de position de combat."
+      },
+      "image": {
+        "id": 31036355
+      }
+    },
+    {
+      "id": 74848038,
+      "set_number": "SDDL-EN028",
+      "rarity": "common",
+      "name": {
+        "en": "Monster Reincarnation",
+        "fr": "Réincarnation de Monstre"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Discard 1 card, then target 1 monster in your GY; add it to your hand.",
+        "fr": "Défaussez 1 carte, puis ciblez 1 monstre dans votre Cimetière ; ajoutez-le à votre main."
+      },
+      "image": {
+        "id": 74848038
+      }
+    },
+    {
+      "id": 81439174,
+      "set_number": "SDDL-EN029",
+      "rarity": "common",
+      "name": {
+        "en": "Foolish Burial"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Send 1 monster from your Deck to the Graveyard."
+      },
+      "image": {
+        "id": 81439174
+      }
+    },
+    {
+      "id": 72892473,
+      "set_number": "SDDL-EN030",
+      "rarity": "common",
+      "name": {
+        "en": "Card Destruction",
+        "fr": "Destruction de Carte"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Both players discard as many cards as possible from their hands, then each player draws the same number of cards they discarded.",
+        "fr": "Chaque joueur défausse autant de cartes que possible depuis sa main, puis chaque joueur pioche le même nombre de cartes qu'il a défaussées."
+      },
+      "image": {
+        "id": 72892473
+      }
+    },
+    {
+      "id": 59744639,
+      "set_number": "SDDL-EN031",
+      "rarity": "common",
+      "name": {
+        "en": "Windstorm of Etaqua",
+        "fr": "Tempête d'Étaqua"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Change the battle positions of all face-up monsters your opponent controls.",
+        "fr": "Changez la position de combat de tous les monstres face recto contrôlés par votre adversaire."
+      },
+      "image": {
+        "id": 59744639
+      }
+    },
+    {
+      "id": 37507488,
+      "set_number": "SDDL-EN032",
+      "rarity": "common",
+      "name": {
+        "en": "Relieve Monster",
+        "fr": "Délivrance de Monstre"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When an opponent's monster declares an attack: Target 1 monster you control; return that target to the hand, then Special Summon 1 Level 4 monster from your hand.",
+        "fr": "Lorsqu'un monstre de votre adversaire déclare une attaque : ciblez 1 monstre que vous contrôlez ; renvoyez la cible à la main, puis Invoquez Spécialement 1 monstre de Niveau 4 depuis votre main."
+      },
+      "image": {
+        "id": 37507488
+      }
+    },
+    {
+      "id": 30461781,
+      "set_number": "SDDL-EN033",
+      "rarity": "common",
+      "name": {
+        "en": "Legacy of Yata-Garasu",
+        "fr": "Cadavre du Yata-Garasu"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Activate 1 of these effects:\n● Draw 1 card.\n● Activate only if your opponent controls a face-up Spirit monster. Draw 2 cards.",
+        "fr": "Activez 1 de ces effets :\n ● Piochez 1 carte.\n ● Activable uniquement si votre adversaire contrôle un monstre Spirit face recto. Piochez 2 cartes."
+      },
+      "image": {
+        "id": 30461781
+      }
+    },
+    {
+      "id": 52503575,
+      "set_number": "SDDL-EN034",
+      "rarity": "common",
+      "name": {
+        "en": "Final Attack Orders",
+        "fr": "Derniers Ordres de Combat"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "All face-up monsters on the field are changed to Attack Position and their battle positions cannot be changed.",
+        "fr": "Tous les monstres face recto sur le Terrain sont changés en Position d'Attaque et leur position de combat ne peut pas être changée."
+      },
+      "image": {
+        "id": 52503575
+      }
+    },
+    {
+      "id": 44095762,
+      "set_number": "SDDL-EN035",
+      "rarity": "common",
+      "name": {
+        "en": "Mirror Force",
+        "fr": "Force de Miroir"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When an opponent's monster declares an attack: Destroy all your opponent's Attack Position monsters.",
+        "fr": "Lorsqu'un monstre de l'adversaire déclare une attaque : détruisez tous les monstres en Position d'Attaque de votre adversaire."
+      },
+      "image": {
+        "id": 44095762
+      }
+    },
+    {
+      "id": 54178050,
+      "set_number": "SDDL-EN036",
+      "rarity": "common",
+      "name": {
+        "en": "Dragon's Rage",
+        "fr": "La Colère du Dragon"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Dragon-Type monsters you control inflict piercing Battle Damage when they attack a Defense Position monster.",
+        "fr": "Durant un combat entre un monstre attaquant de Type Dragon que vous contrôlez et un monstre en Position de Défense dont la DEF est inférieure à l'ATK du monstre attaquant, infligez la différence en tant que dommages de combat à votre adversaire."
+      },
+      "image": {
+        "id": 54178050
+      }
+    },
+    {
+      "id": 29401950,
+      "set_number": "SDDL-EN037",
+      "rarity": "common",
+      "name": {
+        "en": "Bottomless Trap Hole",
+        "fr": "Trappe sans Fond"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When your opponent Summons a monster(s) with 1500 or more ATK: Destroy that monster(s) with 1500 or more ATK, and if you do, banish it.",
+        "fr": "Lorsque votre adversaire Invoque un ou plusieurs monstres avec min. 1500 ATK : détruisez ces monstres avec min. 1500 ATK, et si vous le faites, bannissez-les."
+      },
+      "image": {
+        "id": 29401950
+      }
+    },
+    {
+      "id": 79333300,
+      "set_number": "SDDL-EN038",
+      "rarity": "common",
+      "name": {
+        "en": "Spiritual Wind Art - Miyabi",
+        "fr": "Miyabi, Artiste du Vent Spirituel"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Tribute 1 WIND monster, then target 1 card your opponent controls; place that card on the bottom of the Deck.",
+        "fr": "Sacrifiez 1 monstre VENT, puis ciblez 1 carte contrôlée par votre adversaire ; placez la carte de l'adversaire au-dessous du Deck."
+      },
+      "image": {
+        "id": 79333300
+      }
+    },
+    {
+      "id": 53567095,
+      "set_number": "SDDL-EN039",
+      "rarity": "common",
+      "name": {
+        "en": "Icarus Attack",
+        "fr": "Attaque d'Icare"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Tribute 1 Winged Beast-Type monster, then target 2 cards on the field; destroy them.",
+        "fr": "Sacrifiez 1 monstre Bête Ailée, puis ciblez 2 cartes sur le Terrain ; détruisez-les."
+      },
+      "image": {
+        "id": 53567095
+      }
+    }
+  ]
+}

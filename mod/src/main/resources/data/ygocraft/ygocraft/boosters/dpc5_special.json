@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Duelist Pack Collection Tin 2011"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "DPC5"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "super_rare": 6,
+        "secret_rare": 1
+      }
+    }
+  ],
+  "cover_card": 94515289
+}

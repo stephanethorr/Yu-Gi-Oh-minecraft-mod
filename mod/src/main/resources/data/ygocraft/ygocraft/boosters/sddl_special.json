@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Dragunity Legion Structure Deck"
+  },
+  "category": "special",
+  "price": 1000,
+  "sets": [
+    "SDDL"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [],
+  "cover_card": 63487632,
+  "image_url": "https://images.ygoprodeck.com/images/sets/SDDL.jpg"
+}
