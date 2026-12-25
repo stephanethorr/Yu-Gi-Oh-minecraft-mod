@@ -1166,8 +1166,8 @@ public final class DuelScreen extends Screen {
         if (!set && !instead && card != null && !card.hidden())                       // Majestic Mech - Ohka, Goryu
             for (int n = 0; n < 2; n++) if (ClientCardData.fewerTributesToSummon(card.cardId(), n)) min = Math.min(min, n);
         CardInfo summoned = card == null || card.hidden() ? null : info(card.cardId());
-        if (min == 2 && summoned != null && mine.stream().map(duel::card).anyMatch(c -> !c.hidden() && c.faceUp()
-                && summoned.attribute().equalsIgnoreCase(ClientCardData.doubleTributeFor(c.cardId())))) min = 1;   // Double Coston
+        if (min >= 2 && summoned != null && mine.stream().map(duel::card).anyMatch(c -> !c.hidden() && c.faceUp()
+                && ClientCardData.countsAsTwo(c.cardId(), summoned))) min--;   // Double Coston, Steelswarm Genome
         if (min == 2 && summoned != null && summoned.level() >= 7                                              // Advance Force
                 && duel.view().cards().stream().anyMatch(c -> c.zone() == ZoneType.SPELL_TRAP_ZONE && c.controller() == duel.bottomPlayer()
                 && c.faceUp() && ClientCardData.doublesHighTributes(c.cardId()))

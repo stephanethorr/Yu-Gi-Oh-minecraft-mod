@@ -482,6 +482,15 @@ class OrcsFTest {
     }
 
     @Test
+    void genomeCountsTwiceAmongTheThreeTributesOfHercules() {
+        RealDuel d = main(1);
+        CardInstance h = d.hand("Steelswarm Hercules", 0);
+        normal(d, 0, h, d.monster("Steelswarm Genome", 0), d.monster("Steelswarm Caller", 0));
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, z(d, h));
+    }
+
+    @Test
     void sentinelStopsBigSpecialSummonedMonsterEffectsInAttackPosition() {
         RealDuel d = main(1);
         CardInstance s = d.monster("Steelswarm Sentinel", 0, ATK);

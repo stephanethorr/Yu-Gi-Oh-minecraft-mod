@@ -536,7 +536,8 @@ public final class DuelEngine {
         if (!set && warlordsForbid(c, player)) return E_SUMMON_FORBIDDEN;         // Rivalry of Warlords
         if (hasOwnRule(c, EffectParts.RestrictionKind.MUST_TRIBUTE_THREE)) {      // Ulevo, Meteo the Matchless
             if (set) return E_SUMMON_FORBIDDEN;
-            if (tributeUids.size() != 3 || !tributeUids.stream().allMatch(t -> state.card(t) != null && ownRuleAllows(c, EffectParts.RestrictionKind.MUST_TRIBUTE_THREE, state.card(t))))
+            // 2 monstres suffisent si l'un compte double (Génome) : la valeur totale (3) et le superflu sont vérifiés plus bas
+            if (tributeUids.size() < 2 || !tributeUids.stream().allMatch(t -> state.card(t) != null && ownRuleAllows(c, EffectParts.RestrictionKind.MUST_TRIBUTE_THREE, state.card(t))))
                 return E_TRIBUTES;
         }
         if (hasOwnRule(c, EffectParts.RestrictionKind.NEEDS_THREE_TRIBUTES) && tributeUids.size() != 3) return E_TRIBUTES;
