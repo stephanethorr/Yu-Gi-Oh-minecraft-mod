@@ -44,6 +44,8 @@ public final class MaterialRules {
         if (heroA != null) return materials.size() == 2
                 && (archetypeOf(materials.get(0), heroA) && attributeOf(materials.get(1), heroA)
                 || archetypeOf(materials.get(1), heroA) && attributeOf(materials.get(0), heroA));
+        var group = N_OR_MORE_ARCHETYPE.matcher(fusion.text());                // Worm Zero
+        if (group.find()) return materials.size() >= Integer.parseInt(group.group(1)) && materials.stream().allMatch(x -> inGroup(group, x));
         int only = onlyCount(fusion);
         if (only > 0) return materials.size() == only && materials.stream().allMatch(x -> x.monster().race() == onlyRace(fusion));
         if (named.isEmpty()) return materials.size() >= Math.max(2, fusion.monster().materialCount());
@@ -128,6 +130,13 @@ public final class MaterialRules {
 
     private static boolean attributeOf(CardData m, java.util.regex.MatchResult r) { return m.monster().attribute().name().equals(r.group(2)); }
 
+    private static final java.util.regex.Pattern N_OR_MORE_ARCHETYPE =
+            java.util.regex.Pattern.compile("^(\\d) or more ([A-Z][a-z-]+?)-Type \"([^\"]+)\" monsters");
+
+    private static boolean inGroup(java.util.regex.MatchResult group, CardData m) {
+        return m.monster().race() == race(group.group(2)) && m.name().contains(group.group(3));
+    }
+
     private static final java.util.regex.Pattern ONLY = java.util.regex.Pattern.compile("^(\\d) ([A-Z][a-z-]+) monsters\\b");
 
     /** « 5 Dragon monsters » (Five-Headed Dragon) : nombre de matériels d'un même Type, sans matériel nommé ; 0 sinon. */
@@ -170,17 +179,22 @@ public final class MaterialRules {
 
     /** « "X" + 1+ &lt;Type&gt; monsters » (Chimeratech Overdragon) : autant de matériels génériques que voulu. */
     public static boolean openEnded(CardData fusion) {
+        if (N_OR_MORE_ARCHETYPE.matcher(fusion.text()).find()) return true;
         var m = GENERIC.matcher(fusion.text());
         return m.find() && m.group(2) != null;
     }
 
     /** {@code m} peut s'ajouter aux matériels d'une Fusion {@link #openEnded}. */
     public static boolean extraMaterial(CardData fusion, CardData m) {
+        var group = N_OR_MORE_ARCHETYPE.matcher(fusion.text());
+        if (group.find()) return m.isMonster() && inGroup(group, m);
         return openEnded(fusion) && m.isMonster() && m.monster().race() == genericRace(fusion);
     }
 
     /** Nombre exact de matériels d'une Fusion à matériels nommés (le générique compris) ; le minimum si {@link #openEnded}. */
     public static int fusionCount(CardData fusion) {
+        var group = N_OR_MORE_ARCHETYPE.matcher(fusion.text());
+        if (group.find()) return Integer.parseInt(group.group(1));
         if (divine(fusion)) return 5;
         if (pairOf(fusion) != null || archetypeAndAttribute(fusion) != null) return 2;
         if (onlyCount(fusion) > 0) return onlyCount(fusion);
@@ -192,6 +206,8 @@ public final class MaterialRules {
     public static boolean fusionMaterial(CardData fusion, CardData m) {
         if (neverFusionMaterial(m)) return false;
         if (divine(fusion)) return divineMaterial(m);
+        var group = N_OR_MORE_ARCHETYPE.matcher(fusion.text());
+        if (group.find()) return m.isMonster() && inGroup(group, m);
         if (pairOf(fusion) != null) return m.isMonster() && m.name().contains(pairOf(fusion));
         var heroA = archetypeAndAttribute(fusion);
         if (heroA != null) return m.isMonster() && (archetypeOf(m, heroA) || attributeOf(m, heroA));
@@ -235,6 +251,8 @@ public final class MaterialRules {
     /** Les cartes {@code available} (main + Terrain) suffisent-elles à Invoquer ce monstre Fusion (substituts compris) ? */
     public static boolean fusionPossible(CardData fusion, List<CardData> available) {
         if (!isFrame(fusion, MonsterFrame.FUSION) || darkOnly(fusion)) return false;
+        var group = N_OR_MORE_ARCHETYPE.matcher(fusion.text());
+        if (group.find()) return available.stream().filter(c -> fusionMaterial(fusion, c)).count() >= Integer.parseInt(group.group(1));
         if (divine(fusion)) {
             List<CardData> pool = available.stream().filter(MaterialRules::divineMaterial).toList();
             return pool.size() >= 5 && divineRoles(pool);

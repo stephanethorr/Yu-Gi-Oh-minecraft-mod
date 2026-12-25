@@ -452,6 +452,8 @@ public final class DuelEngine {
         return null;
     }
 
+    private final int[] spellTrapActivationTurn = new int[2];     // dernier tour où ce joueur a activé une carte Magie/Piège
+
     private final Object[][] normalSlot = new Object[2][];     // {monstre qui a pris l'Invocation Normale, tour}
 
     private void useNormalSummon(int player, CardInstance c, boolean set) {
@@ -604,7 +606,9 @@ public final class DuelEngine {
         for (CardInstance src : state.allCards())
             if (src.zone().isOnField() && src.isFaceUp() && Integer.valueOf(targetUid).equals(src.equippedToUid()) && !effectsNegated(src)
                     && ownRuleAllows(src, EffectParts.RestrictionKind.EQUIPPED_CANNOT_BE_ATTACKED_BY, atk)) return true;
-        return false;
+        CardInstance target = state.card(targetUid);                    // Geomancer of the Ice Barrier
+        return target != null && target.isFaceUp() && !effectsNegated(target)
+                && ownRuleAllows(target, EffectParts.RestrictionKind.CANNOT_BE_ATTACKED_BY, atk);
     }
 
     /** Règle propre {@code kind} de {@code c} dont le filtre accepte {@code tested}. */
@@ -1521,6 +1525,9 @@ public final class DuelEngine {
                 && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_ACTIVATED)) return false;   // Fairy of the Spring, Sasuke Samurai #2
         if (e.type() == EffectType.CARD_ACTIVATION && restricted(c, EffectParts.RestrictionKind.CARD_CANNOT_BE_ACTIVATED)) return false;  // Eagle Eye
         if (monsterEffectsBlocked(c)) return false;   // Level Modulation
+        if (e.type() == EffectType.CARD_ACTIVATION && (c.data.isSpell() || c.data.isTrap())              // Medium of the Ice Barrier
+                && spellTrapActivationTurn[player] == state.turnNumber()
+                && restricted(c, EffectParts.RestrictionKind.ONE_SPELL_TRAP_ACTIVATION_PER_TURN)) return false;
         // effet d'une carte annulée (sous Skill Drain, un monstre peut quand même activer son effet : annulé à la résolution)
         if (e.type() != EffectType.CARD_ACTIVATION && effectsNegatedBesidesSkillDrain(c)) return false;   // Skill Drain seul : encore activable
         if (e.oncePerTurn() && softOptUsed.contains(c.uid + ":" + e.key())) return false;
@@ -1754,6 +1761,8 @@ public final class DuelEngine {
         activatingFromHand = false;
         if (damageAfterUse > 0) linkDamage.put(link.number(), damageAfterUse);
         if (isTrigger) state.chain().pushSimultaneous(link); else state.chain().push(link);
+        if (e.type() == EffectType.CARD_ACTIVATION && (c.data.isSpell() || c.data.isTrap()))
+            spellTrapActivationTurn[player] = state.turnNumber();
         events.add(new DuelEvent.ChainLinkAdded(link.number(), c.uid, e.key(), player));
         chainLinks = link.number();
         chainRepeatedName |= chainNames.contains(c.data.name());
@@ -7523,12 +7532,12 @@ public final class DuelEngine {
             battleSurvivors.add(c.uid);
         }
 
-        @Override public boolean equipMonster(CardInstance monster, CardInstance holder) {
+        @Override public boolean equipMonsterOnSide(CardInstance monster, CardInstance holder, int side) {
             // depuis le Terrain (Relinquished) ou le Cimetière (Sword Hunter)
             if ((monster.zone() != ZoneType.MONSTER_ZONE && monster.zone() != ZoneType.GRAVEYARD) || holder.zone() != ZoneType.MONSTER_ZONE) return false;
-            int zone = state.player(holder.controller()).freeSpellTrapZone();
+            int zone = state.player(side).freeSpellTrapZone();
             if (zone < 0 || monster.isToken()) return false;
-            moveCard(monster, ZoneType.SPELL_TRAP_ZONE, zone, holder.controller());
+            moveCard(monster, ZoneType.SPELL_TRAP_ZONE, zone, side);
             monster.setFaceUp(true);
             monster.setEquippedTo(holder.uid);
             equipBonus.put(monster.uid, new int[]{holder.uid, 0, 0});
