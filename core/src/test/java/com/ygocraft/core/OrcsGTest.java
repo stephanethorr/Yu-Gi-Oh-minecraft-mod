@@ -250,6 +250,9 @@ class OrcsGTest {
         CardData barbaroid = RealDuel.card("Barbaroid, the Ultimate Battle Machine");
         List<CardData> roids = List.of("Drillroid", "Truckroid", "Stealthroid", "Expressroid", "Cycroid").stream().map(RealDuel::card).toList();
         assertTrue(MaterialRules.fusion(barbaroid, roids));
+        assertTrue(MaterialRules.fusionMaterial(barbaroid, roids.getFirst()));
+        assertFalse(MaterialRules.fusionMaterial(barbaroid, RealDuel.card("Dark Jeroid")));
+        assertTrue(MaterialRules.fusionMaterial(RealDuel.card("Vision HERO Trinity"), RealDuel.card("Elemental HERO Avian")));
         assertFalse(MaterialRules.fusion(barbaroid, roids.subList(0, 4)));
         List<CardData> bad = new java.util.ArrayList<>(roids.subList(0, 4));
         bad.add(RealDuel.card("Dark Jeroid"));                      // « roid » mais pas Machine

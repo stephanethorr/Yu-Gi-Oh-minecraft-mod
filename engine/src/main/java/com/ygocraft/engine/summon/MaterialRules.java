@@ -241,7 +241,8 @@ public final class MaterialRules {
         if (fusion.text().startsWith(DRAGON_SYNCHRO_AND_WARRIOR)) return m.isMonster() && (dragonSynchro(m) || m.monster().race() == MonsterRace.WARRIOR);
         if (pairOf(fusion) != null) return m.isMonster() && m.name().contains(pairOf(fusion));
         var trio = NAMED_GROUP.matcher(fusion.text());
-        if (trio.find()) return m.isMonster() && m.name().contains(trio.group(2));
+        if (trio.find()) return m.isMonster() && m.name().contains(trio.group(3))
+                && (trio.group(2) == null || m.monster().race() == race(trio.group(2)));
         if (vanillaSynchroPair(fusion)) return fusion.monster().namedMaterials().contains(m.id()) || vanillaSynchro(m);
         var heroA = archetypeAndAttribute(fusion);
         if (heroA != null) return m.isMonster() && (archetypeOf(m, heroA) || attributeOf(m, heroA));
