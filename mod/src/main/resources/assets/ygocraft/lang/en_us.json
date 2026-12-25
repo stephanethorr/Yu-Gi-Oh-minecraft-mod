@@ -1517,5 +1517,10 @@
   "ygocraft.select.banish_hand_card": "Also banish 1 random card from your opponent's hand?",
   "ygocraft.select.vylon_matter": "Vylon Matter: choose an effect",
   "ygocraft.option.draw": "Draw 1",
-  "ygocraft.ui.action.activate.grave_yokai": "Level -1 (GY)"
+  "ygocraft.ui.action.activate.grave_yokai": "Level -1 (GY)",
+  "ygocraft.select.aqua_effect": "Contact with the Aquamirror: effect",
+  "ygocraft.select.aqua_deck": "Look at which Deck?",
+  "ygocraft.option.aqua_set": "Set cards",
+  "ygocraft.option.aqua_deck": "Top 2 cards",
+  "ygocraft.option.aqua_both": "Both"
 }
