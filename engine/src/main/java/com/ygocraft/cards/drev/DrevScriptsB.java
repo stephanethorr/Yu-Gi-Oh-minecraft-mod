@@ -122,7 +122,7 @@ final class DrevScriptsB {
                             if (!(e instanceof DuelEvent.CardMoved m) || m.from() != ZoneType.MONSTER_ZONE
                                     || m.to() != ZoneType.GRAVEYARD || !monsterUp(ctx.source())) return false;
                             CardInstance c = ctx.state().card(m.uid());
-                            return c != null && c != ctx.source() && genex(c) && ctx.wasFaceUpWhenItLeftTheField(c)
+                            return c != null && c != ctx.source() && genex(c) && !ctx.tributedForSummonOf(c, ctx.source()) && ctx.wasFaceUpWhenItLeftTheField(c)
                                     && ctx.controllerWhenItLeftTheField(c) == ctx.controller();
                         })
                         .resolve(ctx -> ctx.inflictDamage(ctx.opponent(), 500)));
