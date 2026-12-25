@@ -175,6 +175,8 @@ public interface EffectContext {
 
     /** Monstre dont la dernière attaque de cette Battle Phase a été annulée (null sinon ; oublié à l'attaque suivante). */
     CardInstance negatedAttacker();
+    /** Cible de cette attaque annulée, si c'était un monstre toujours là (Counterforce) ; null sinon. */
+    CardInstance negatedAttackTarget();
 
     /** Zones Monstre principales libres juste à côté de ce monstre (même contrôleur). */
     List<Integer> adjacentFreeZones(CardInstance monster);
