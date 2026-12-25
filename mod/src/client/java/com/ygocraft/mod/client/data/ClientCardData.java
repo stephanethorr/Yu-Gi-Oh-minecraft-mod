@@ -134,13 +134,13 @@ public final class ClientCardData {
     public static synchronized boolean mayTributeOne(long id) {
         return englishText(id).contains("Normal Summoned or Set with 1 Tribute")
                 || englishText(id).contains("can be Normal Summoned with 1 Tribute")                                           // Gangi'el
-                || englishText(id).contains("Tribute Summon this card by Tributing 1 monster")   // The Tyrant Neptune
-                || englishText(id).contains("Tribute Summon this card by Tributing 1 Fairy-Type");   // Darklord Desire
+                || englishText(id).contains("Tribute Summon this card by Tributing 1 ")          // Neptune, Desire, Visionary
+                || englishText(id).contains("in face-up Attack Position by Tributing 1 ");         // Worm King
     }
 
     /** … mais pas pour une Pose (Majestic Mech - Ohka, Goryu). */
     public static synchronized boolean fewerTributesToSummon(long id, int tributes) {
-        return englishText(id).contains("You can Normal Summon this card without Tributing") && tributes == 0
+        return englishText(id).contains("ou can Normal Summon this card without Tributing") && tributes == 0
                 || englishText(id).contains("You can Tribute Summon (but not Set) this card with 1 Tribute") && tributes == 1;
     }
 
@@ -163,7 +163,8 @@ public final class ClientCardData {
         return cannotNormalSummon(id) && (en.contains("(from your hand) by banishing") || en.contains("Special Summoned by removing from play")
                 || en.contains("Special Summoned except by removing from play")                       // Yamato-no-Kami
                 || en.contains("(from your hand) by sending") || en.contains("Special Summoned except by sending")   // Uria, Neo Bubbleman
-                || en.contains("in face-up Attack Position, by sending"));                             // Card Breaker
+                || en.contains("in face-up Attack Position, by sending")                              // Card Breaker
+                || en.contains("Special Summoned except by having"));                                 // Woodland Archer : aucun matériel
     }
 
     /** « Remove 2 A-Counters from anywhere on the field … » (Alien Overlord) : les monstres se choisissent des deux côtés. */
@@ -184,6 +185,7 @@ public final class ClientCardData {
                 || en.contains("to Special Summon this card when")                    // Andro Sphinx, Sphinx Teleia
                 || en.contains("Special Summon this card from your hand by removing from play")   // Izanagi
                 || en.contains("Special Summon this card from your hand by returning")            // Mist Condor
+                || en.contains("in your Graveyard to Special Summon this card from your hand")     // Weeping Idol
                 || en.contains("Normal Summoned a monster this turn, you can Special Summon this card")   // Turbo Booster
                 || opponentFieldProcedure(id)
                 || possessed(id)                                                      // Familiar-Possessed : le serveur demande les matériels
