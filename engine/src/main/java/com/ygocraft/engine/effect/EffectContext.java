@@ -948,6 +948,9 @@ public interface EffectContext {
     /** Cette carte a quitté le Terrain encore équipée à son monstre (pas envoyée par la règle après le départ du monstre) (Elma). */
     boolean leftTheFieldEquipped(CardInstance c);
 
+    /** Nombre de Cartes Équipement attachées à ce monstre quand il a quitté le Terrain (Vylon Vanguard). */
+    int equipsWhenItLeftTheField(CardInstance c);
+
     /** Contrôleur de cette carte quand elle a quitté le Terrain pour la dernière fois (EDOPro {@code GetPreviousControler}). */
     int controllerWhenItLeftTheField(CardInstance c);
 

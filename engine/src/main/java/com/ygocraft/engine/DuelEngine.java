@@ -1971,6 +1971,7 @@ public final class DuelEngine {
     private final Map<CardInstance, Boolean> leftFieldFaceUp = new java.util.IdentityHashMap<>();   // Serpentine Princess
     /** Carte qui a quitté le Terrain en étant équipée → son contrôleur à ce moment (Morale Boost). */
     private final Map<CardInstance, Integer> leftFieldEquipped = new java.util.IdentityHashMap<>();
+    private final Map<CardInstance, Integer> leftFieldEquips = new java.util.IdentityHashMap<>();     // monstre → nombre d'Équipements
     /** Équipement envoyé par la règle après le départ de son monstre (EDOPro : REASON_LOST_TARGET, plus de cible) (Elma). */
     private final Set<CardInstance> leftFieldLostTarget = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
     private boolean lostTargetRule;
@@ -4626,6 +4627,7 @@ public final class DuelEngine {
         if (leftFieldFaceUp.containsKey(c)) leftFieldFaceUp.put(moved, leftFieldFaceUp.get(c));
         if (leftFieldEquipped.containsKey(c)) leftFieldEquipped.put(moved, leftFieldEquipped.get(c));
         if (leftFieldLostTarget.contains(c)) leftFieldLostTarget.add(moved);
+        if (leftFieldEquips.containsKey(c)) leftFieldEquips.put(moved, leftFieldEquips.get(c));
         if (leftFieldController.containsKey(c)) leftFieldController.put(moved, leftFieldController.get(c));
         if (leftFieldRace.containsKey(c)) leftFieldRace.put(moved, leftFieldRace.get(c));
     }
@@ -4634,7 +4636,11 @@ public final class DuelEngine {
         softOptUsed.removeIf(k -> k.startsWith(c.uid + ":"));        // « once per turn » : une nouvelle carte en revenant
         leftFieldFaceUp.put(c, c.isFaceUp());
         leftFieldController.put(c, c.controller());
-        if (c.data.isMonster()) leftFieldRace.put(c, raceOf(c));
+        if (c.data.isMonster()) {
+            leftFieldRace.put(c, raceOf(c));
+            leftFieldEquips.put(c, (int) java.util.stream.IntStream.range(0, 2).mapToObj(state::player).flatMap(p -> p.spellTraps().stream())
+                    .filter(e -> Integer.valueOf(c.uid).equals(e.equippedToUid())).count());
+        }
         if (equipBonus.containsKey(c.uid)) leftFieldEquipped.put(c, c.controller());
         else leftFieldEquipped.remove(c);
         if (lostTargetRule) leftFieldLostTarget.add(c);
@@ -5054,6 +5060,8 @@ public final class DuelEngine {
         if (damageBlocked(defender, atk, true)) out[defender] = 0;                // Spirit Barrier, Hallowed Life Barrier
         if (def != null && damageBlocked(attacker, def, true)) out[attacker] = 0;
         if (restricted(atk, EffectParts.RestrictionKind.NO_BATTLE_DAMAGE_FROM)) out[defender] = 0;   // Tornado Wall
+        if (restricted(atk, EffectParts.RestrictionKind.OPPONENT_TAKES_NO_DAMAGE_FROM)) out[defender] = 0;          // Neos Knight
+        if (def != null && restricted(def, EffectParts.RestrictionKind.OPPONENT_TAKES_NO_DAMAGE_FROM)) out[attacker] = 0;
         return out;
     }
 
@@ -6703,6 +6711,7 @@ public final class DuelEngine {
         @Override public boolean wasFaceUpWhenItLeftTheField(CardInstance c) { return leftFieldFaceUp.getOrDefault(c, false); }
 
         @Override public int equipControllerWhenItLeftTheField(CardInstance c) { return leftFieldEquipped.getOrDefault(c, -1); }
+        @Override public int equipsWhenItLeftTheField(CardInstance c) { return leftFieldEquips.getOrDefault(c, 0); }
         @Override public boolean leftTheFieldEquipped(CardInstance c) { return leftFieldEquipped.containsKey(c) && !leftFieldLostTarget.contains(c); }
         @Override public int controllerWhenItLeftTheField(CardInstance c) { return leftFieldController.getOrDefault(c, c.owner); }
 

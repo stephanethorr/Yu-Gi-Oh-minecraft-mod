@@ -1517,5 +1517,10 @@
   "ygocraft.select.banish_hand_card": "Bannir aussi 1 carte au hasard de la main adverse ?",
   "ygocraft.select.vylon_matter": "Vylon Matter : choisissez un effet",
   "ygocraft.option.draw": "Piocher 1",
-  "ygocraft.ui.action.activate.grave_yokai": "Niveau -1 (Cim.)"
+  "ygocraft.ui.action.activate.grave_yokai": "Niveau -1 (Cim.)",
+  "ygocraft.select.equip_from_deck": "Choisissez la Carte Équipement de votre Deck à équiper",
+  "ygocraft.select.send_equip": "Coût : choisissez la Carte Équipement à envoyer au Cimetière",
+  "ygocraft.ui.action.activate.seal": "Bannir cartes",
+  "ygocraft.ui.action.activate.agent_atk": "+800 ATK",
+  "ygocraft.ui.action.activate.agent_revive": "Invoquer Elfe"
 }
