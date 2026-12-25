@@ -212,6 +212,12 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
             this.attackCost = new EffectParts.AttackCost(canPay, pay, null); return this;
         }
 
+        /** Coût d'attaque avec une carte au choix, lue par {@code pay} dans {@code ctx.target(0)} (Mist Valley Falcon). */
+        public Builder attackCost(java.util.function.Function<EffectContext, java.util.List<com.ygocraft.engine.state.CardInstance>> choices,
+                                  java.util.function.Consumer<EffectContext> pay, String prompt) {
+            this.attackCost = new EffectParts.AttackCost(ctx -> !choices.apply(ctx).isEmpty(), pay, choices, prompt); return this;
+        }
+
         /** « Cannot declare an attack unless you Tribute 1 monster » : un autre monstre au choix, Sacrifié à la déclaration (Insect Queen). */
         public Builder attackTribute() {
             java.util.function.Function<EffectContext, java.util.List<com.ygocraft.engine.state.CardInstance>> others = ctx ->

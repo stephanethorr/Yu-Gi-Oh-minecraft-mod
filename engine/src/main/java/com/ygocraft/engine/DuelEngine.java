@@ -1736,6 +1736,8 @@ public final class DuelEngine {
         return null;
     }
 
+    private final List<EffectContext.Activation> activations = new ArrayList<>();
+
     /** {carte, effet, valeur du coût, dommages de Graverobber, déclencheur ?, événements du coût} : cibles à choisir. */
     private Object[] pendingAfterCost;
 
@@ -1755,6 +1757,9 @@ public final class DuelEngine {
         if (damageAfterUse > 0) linkDamage.put(link.number(), damageAfterUse);
         if (isTrigger) state.chain().pushSimultaneous(link); else state.chain().push(link);
         events.add(new DuelEvent.ChainLinkAdded(link.number(), c.uid, e.key(), player));
+        activations.removeIf(a -> a.turn() != state.turnNumber());
+        activations.add(new EffectContext.Activation(state.turnNumber(), player, c.uid,
+                e.type() == EffectType.CARD_ACTIVATION && (c.data.isSpell() || c.data.isTrap())));
         chainLinks = link.number();
         chainRepeatedName |= chainNames.contains(c.data.name());
         chainNames.add(c.data.name());
@@ -2653,7 +2658,8 @@ public final class DuelEngine {
         List<CardInstance> costChoices = replay ? List.of() : attackCostChoices(atk, player);
         if (costChoices.size() > 1 && costChoices.stream().noneMatch(c -> c.uid == attackCostChoice)) {   // Insect Queen
             pendingAttackCost = new int[]{attackerUid, player, targetUid};
-            pendingSelect = new PendingDecision.SelectCards(player, "ygocraft.select.tribute", costChoices.stream().map(c -> c.uid).toList(),
+            String prompt = effectsOf(atk).stream().filter(ef -> ef.attackCost() != null).findFirst().orElseThrow().attackCost().prompt();
+            pendingSelect = new PendingDecision.SelectCards(player, prompt, costChoices.stream().map(c -> c.uid).toList(),
                     costChoices.stream().map(c -> c.data.id()).toList(), 1, 1);
             return null;
         }
@@ -7550,6 +7556,10 @@ public final class DuelEngine {
         @Override public void then() { stepBreaks.add(events.size()); }
 
         @Override public void endPhaseNow() { silentMutation = true; endPhaseNow = true; }
+
+        @Override public List<EffectContext.Activation> activationsThisTurn() {
+            return activations.stream().filter(a -> a.turn() == state.turnNumber()).toList();
+        }
 
         @Override public boolean isSpellCardActivation(DuelEvent.ChainLinkAdded added) {
             CardInstance c = state.card(added.uid());
