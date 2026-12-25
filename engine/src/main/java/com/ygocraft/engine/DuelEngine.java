@@ -3560,12 +3560,15 @@ public final class DuelEngine {
     private boolean mayDecline(CardInstance m) {
         return m.isFaceUp() && (hasOwnRule(m, EffectParts.RestrictionKind.MAY_DESTROY_INSTEAD)
                 || hasOwnRule(m, EffectParts.RestrictionKind.MAY_DISCARD_INSTEAD)
-                || hasOwnRule(m, EffectParts.RestrictionKind.MAY_DETACH_INSTEAD)) && !effectsNegated(m);
+                || hasOwnRule(m, EffectParts.RestrictionKind.MAY_DETACH_INSTEAD)
+                || hasOwnRule(m, EffectParts.RestrictionKind.MAY_DETACH_ANY_INSTEAD)) && !effectsNegated(m);
     }
 
     /** Toutes les Unions qui protègent {@code m} (voir {@link #equipSubstitute}). */
     private List<CardInstance> equipSubstitutes(CardInstance m, boolean battle) {
         List<CardInstance> out = new ArrayList<>();
+        if (m.zone().isOnField() && m.isFaceUp() && !effectsNegated(m) && hasOwnRule(m, EffectParts.RestrictionKind.MAY_DETACH_ANY_INSTEAD))
+            state.player(m.controller()).monsters().forEach(x -> out.addAll(x.overlayUnits()));   // Xyz Territory
         if (m.zone() != ZoneType.MONSTER_ZONE) return out;
         if (m.isFaceUp() && !effectsNegated(m))                              // Zanji : un autre Six Samurai à sa place
             for (EffectDefinition e : effectsOf(m)) {
@@ -5790,7 +5793,7 @@ public final class DuelEngine {
             if (!src.zone().isOnField() || !src.isFaceUp() || src.data.isTrap() || !mayDeclare(src, kind)) continue;
             for (EffectDefinition e : effectsOf(src))
                 if (e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.NEGATE_TRAPS
-                        && !(src.controller() == trap.controller() && amplified(src)) && !negatedByOpponentMonster(src)) return true;
+                        && !(src.controller() == trap.controller() && amplified(src)) && !negatedByOpponentMonster(src) && !negatedThisTurnByFilter(src)) return true;
         }
         return false;
     }
