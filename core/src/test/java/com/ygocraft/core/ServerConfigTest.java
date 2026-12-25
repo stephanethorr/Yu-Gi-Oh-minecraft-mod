@@ -46,8 +46,7 @@ class ServerConfigTest {
             assertEquals(0, c.banlist().maxCopies(34206604L, 3), "Magical Scientist interdite (MFC)");
             assertEquals(1, c.banlist().maxCopies(71413901L, 3), "Breaker the Magical Warrior limitée (MFC)");
             assertEquals(1, c.banlist().maxCopies(33184167L, 3), "Tribe-Infecting Virus limitée (MFC)");
-            assertEquals(1, c.banlist().maxCopies(82732705L, 3), "Skill Drain limitée (DCR)");
-            assertEquals(2, c.banlist().maxCopies(29843091L, 3), "Ojama Trio semi-limitée (DCR)");
+                        assertEquals(2, c.banlist().maxCopies(29843091L, 3), "Ojama Trio semi-limitée (DCR)");
             assertEquals(0, c.banlist().maxCopies(82301904L, 3), "Chaos Emperor Dragon interdit (IOC)");
             assertEquals(1, c.banlist().maxCopies(23557835L, 3), "Dimension Fusion limitée (IOC)");
             assertEquals(2, c.banlist().maxCopies(98045062L, 3), "Enemy Controller semi-limitée (AST)");
@@ -75,6 +74,24 @@ class ServerConfigTest {
             assertEquals(1, c.banlist().maxCopies(2009101L, 3), "Gale the Whirlwind limité (CRMS)");
             assertEquals(1, c.banlist().maxCopies(91351370L, 3), "Black Whirlwind limité (RGBT)");
             assertEquals(1, c.banlist().maxCopies(2295440L, 3), "One for One limitée (RGBT)");
+            assertEquals(0, c.banlist().maxCopies(3136426L, 3), "Level Limit - Area B interdite (blocage)");
+            assertEquals(0, c.banlist().maxCopies(85742772L, 3), "Gravity Bind interdite (blocage)");
+            assertEquals(0, c.banlist().maxCopies(39537362L, 3), "Ordeal of a Traveler interdite (blocage)");
+            assertEquals(0, c.banlist().maxCopies(44656491L, 3), "Messenger of Peace interdite (blocage)");
+            assertEquals(0, c.banlist().maxCopies(17078030L, 3), "Wall of Revealing Light interdite (blocage)");
+            assertEquals(0, c.banlist().maxCopies(60912752L, 3), "D.D. Borderline interdite (blocage)");
+            assertEquals(0, c.banlist().maxCopies(18634367L, 3), "Red Screen interdite (blocage)");
+            assertEquals(0, c.banlist().maxCopies(296499L, 3), "The Regulation of Tribe interdite (blocage)");
+            assertEquals(0, c.banlist().maxCopies(5851097L, 3), "Vanity's Emptiness interdite (blocage)");
+            assertEquals(0, c.banlist().maxCopies(93016201L, 3), "Royal Oppression interdite (blocage)");
+            assertEquals(0, c.banlist().maxCopies(23516703L, 3), "Summon Limit interdite (blocage)");
+            assertEquals(0, c.banlist().maxCopies(1149109L, 3), "Deck Lockdown interdite (blocage)");
+            assertEquals(0, c.banlist().maxCopies(58921041L, 3), "Anti-Spell Fragrance interdite (blocage)");
+            assertEquals(0, c.banlist().maxCopies(68462976L, 3), "Secret Village of the Spellcasters interdite (blocage)");
+            assertEquals(0, c.banlist().maxCopies(82732705L, 3), "Skill Drain interdite (blocage)");
+            assertEquals(0, c.banlist().maxCopies(35316708L, 3), "Time Seal interdite (blocage)");
+            assertEquals(0, c.banlist().maxCopies(55773067L, 3), "Drop Off interdite (blocage)");
+            assertEquals(0, c.banlist().maxCopies(29549364L, 3), "Mask of Restrict interdite (blocage)");
         }
     }
 

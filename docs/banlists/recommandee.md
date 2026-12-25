@@ -4,6 +4,8 @@ Liste refaite à la fin de chaque extension terminée (dernière relecture : YS1
 (2004-2006) et les adapte avec ce qu'on sait aujourd'hui de la force des cartes. Il y a moins de cartes qu'à l'époque,
 donc chaque carte qui pioche, retire ou vole pèse plus lourd. Elle s'applique toute seule (voir la fin du fichier).
 
+Les cartes « Blocage » (consigne du propriétaire) empêchent l'adversaire de jouer : interdites. Swords of Revealing Light (3 tours) reste limitée.
+
 Les cartes interdites restent possédables et peuvent toujours sortir des boosters. Seuls les decks qui les jouent
 sont refusés en duel. Les joueurs qui en ont sont prévenus à leur connexion.
 
@@ -37,6 +39,24 @@ sont refusés en duel. Les joueurs qui en ont sont prévenus à leur connexion.
 | Emperor of Lightning (WCPS07) | Même raison. |
 | Get Your Game On! (WCPS07) | Son texte la réserve aux joueurs présents au World Championship 2007 (règle 19). |
 | Dark Strike Fighter (CRMS) | Sacrifie tous les autres monstres pour brûler l'adversaire, sans limite par tour : des combos le tuent en un tour. Interdit en TCG par la suite. |
+| Level Limit - Area B | Blocage : Met en Défense tous les monstres de Niveau 4 ou plus : on ne peut plus attaquer. |
+| Gravity Bind | Blocage : Aucun monstre de Niveau 4 ou plus ne peut attaquer. |
+| Ordeal of a Traveler | Blocage : À chaque attaque, l'adversaire doit deviner une carte au hasard ou son monstre repart en main. |
+| Messenger of Peace | Blocage : Plus aucune attaque à 1500 ATK ou plus, sans carte pour l'enlever facilement. |
+| Wall of Revealing Light | Blocage : Avec assez de LP payés, plus aucun monstre adverse ne peut attaquer. |
+| D.D. Borderline | Blocage : Sans Magie au Cimetière, plus de Battle Phase pour personne. |
+| Red Screen | Blocage : Les monstres adverses ne peuvent plus déclarer d'attaque. |
+| The Regulation of Tribe | Blocage : Un Type entier ne peut plus attaquer. |
+| Vanity's Emptiness | Blocage : Plus aucune Invocation Spéciale pour personne : verrou des decks Synchro et Xyz. |
+| Royal Oppression | Blocage : Bloque toutes les Invocations Spéciales pour 800 LP. |
+| Summon Limit | Blocage : Deux Invocations par tour au maximum : les decks à combos ne jouent plus. |
+| Deck Lockdown | Blocage : Plus de recherche dans le Deck ni d'Invocation Spéciale depuis le Deck. |
+| Anti-Spell Fragrance | Blocage : Les Magies doivent être Posées un tour avant de servir. |
+| Secret Village of the Spellcasters | Blocage : Avec un seul Magicien, l'adversaire ne peut plus activer de Magie. |
+| Skill Drain | Blocage : Annule les effets de tous les monstres face recto. |
+| Time Seal | Blocage : L'adversaire saute sa pioche ; plusieurs à la suite l'empêchent de jouer. |
+| Drop Off | Blocage : Défausse la carte que l'adversaire vient de piocher. |
+| Mask of Restrict | Blocage : Interdit tous les Sacrifices : les decks de gros monstres ne jouent plus. |
 
 ## Limitées (1 exemplaire)
 
@@ -44,7 +64,6 @@ sont refusés en duel. Les joueurs qui en ont sont prévenus à leur connexion.
 |---|---|
 | Trishula, Dragon of the Ice Barrier (DT04) | À l'Invocation Synchro, bannit une carte de la main, du Terrain et du Cimetière adverses : trois cartes d'un coup. Interdite plus tard. |
 | Maxx "C" (STOR) | Piochez à chaque Invocation Spéciale adverse : l'adversaire arrête de jouer ou vous remplit la main. |
-| Vanity's Emptiness (STOR) | Plus aucune Invocation Spéciale pour personne : verrou complet des decks Synchro. Interdite plus tard. |
 | T.G. Hyper Librarian (WQ11) | Pioche à chaque Synchro de qui que ce soit : avec les Synchros en série, la pioche ne s'arrête plus. Limitée plus tard. |
 | Rescue Rabbit (PHSW) | Se bannit pour sortir 2 monstres Normaux du Deck : un Xyz de Rang 4 ou moins gratuit, à la demande. Limité plus tard. |
 | Dark Armed Dragon (PTDN) | Sans Sacrifice, détruit une carte par monstre TÉNÈBRES banni : dès qu'on a 3 TÉNÈBRES au Cimetière, il vide le Terrain adverse. Limité en 2008. |
@@ -60,7 +79,6 @@ sont refusés en duel. Les joueurs qui en ont sont prévenus à leur connexion.
 | Heavy Storm | Détruit toutes les Magies et Pièges. |
 | Mystical Space Typhoon | Retire une Magie ou un Piège sans perdre de carte (elle remplace celle visée). |
 | Swords of Revealing Light | Empêche l'adversaire d'attaquer pendant 3 tours. |
-| Messenger of Peace | Sans Harpie's Feather Duster pour l'enlever, elle bloque toute partie offensive. |
 | Jinzo | Annule tous les Pièges : avec ce pool, les Pièges sont la principale défense. |
 | Torrential Tribute | Détruit tous les monstres dès une Invocation. |
 | Magic Cylinder | Annule une attaque et renvoie ses dégâts à l'adversaire. |
@@ -73,7 +91,7 @@ sont refusés en duel. Les joueurs qui en ont sont prévenus à leur connexion.
 | Injection Fairy Lily | +3000 d'ATK, assez pour battre n'importe quel monstre du pool. |
 | Upstart Goblin | Fait maigrir le Deck, surtout pour Exodia. |
 | Morphing Jar #2 | Remet à zéro tous les monstres sur le Terrain. |
-| Cannon Soldier | Brûle les LP en sacrifiant des monstres, la base des boucles avec Gravity Bind et Scapegoat. |
+| Cannon Soldier | Brûle les LP en sacrifiant des monstres, la base des boucles avec Scapegoat. |
 | Ring of Destruction (PGD) | Détruit le meilleur monstre adverse pendant son tour et inflige ses ATK aux deux joueurs : c'est aussi une carte de victoire. Limitée en 2004. |
 | Reckless Greed (PGD) | +2 cartes tout de suite, sans coût réel quand la partie se joue en peu de tours. |
 | Metamorphosis (PGD) | Change n'importe quel monstre en Fusion de même Niveau, sans matériels. |
@@ -82,7 +100,6 @@ sont refusés en duel. Les joueurs qui en ont sont prévenus à leur connexion.
 | Lava Golem (PGD) | Retire 2 monstres adverses avec une seule carte de la main ; il ne coûte presque rien à celui qui le joue. |
 | Breaker the Magical Warrior (MFC) | 1900 d'ATK sans Sacrifice et détruit une Magie ou un Piège en prime : limitée en 2005. |
 | Tribe-Infecting Virus (MFC) | Détruit tous les monstres d'un Type contre une seule carte, autant de fois que l'on a de cartes à défausser. Limitée en 2005. |
-| Skill Drain (DCR) | Pour 1000 LP, annule les effets de tous les monstres face recto : un pool qui ne fait presque que de monstres à effet s'arrête, et la carte reste en jeu. |
 | Sasuke Samurai #2 (DCR) | Plus aucune Magie ni aucun Piège jusqu'à l'End Phase : à lui seul il coupe tout ce sur quoi ce pool repose. |
 | Chaos Sorcerer (IOC) | 2300 d'ATK sans Sacrifice (un LUMIÈRE et un TÉNÈBRES bannis) ; chaque tour, il bannit un monstre face recto ciblé (sans attaquer ce tour-là). Limité en 2005. |
 | Dark Magician of Chaos (IOC) | Récupère une Magie du Cimetière le tour où il est Invoqué (Monster Reborn, Dark Hole…) et bannit les monstres qu'il détruit au combat. Limité à l'époque. |
@@ -91,9 +108,6 @@ sont refusés en duel. Les joueurs qui en ont sont prévenus à leur connexion.
 | Card Destruction (SDY) | Renouvelle toute la main, casse celle de l'adversaire et accélère Exodia ; limitée comme à l'époque. |
 | Limiter Removal (PSV) | Double l'ATK des Machines : Cyber Twin Dragon, Cyber End Dragon ou Chimeratech Overdragon gagnent en une attaque. |
 | Last Will (SDY) | Invoque depuis le Deck n'importe quel monstre de 1500 ATK ou moins, sans coût. |
-| Royal Oppression (LOD) | Bloque toutes les Invocations Spéciales pour 800 LP ; un joueur qui n'en fait pas n'en souffre pas. |
-| Time Seal (PSV) | L'adversaire saute sa pioche ; plusieurs à la suite l'empêchent de jouer. |
-| Drop Off (LOD) | Défausse la carte que l'adversaire vient de piocher : même problème que Time Seal. |
 | Exodia the Forbidden One (LOB) | Victoire immédiate : 3 exemplaires de chaque pièce rendaient la main gagnante trop facile. Les 5 pièces sont limitées, comme à l'époque. |
 | Right Leg of the Forbidden One (LOB) | Pièce d'Exodia. |
 | Left Leg of the Forbidden One (LOB) | Pièce d'Exodia. |
@@ -120,7 +134,6 @@ sont refusés en duel. Les joueurs qui en ont sont prévenus à leur connexion.
 | Giant Trunade | Renvoie toutes les Magies et Pièges dans la main. |
 | Dust Tornado | Retire une Magie ou un Piège adverse, en réponse. |
 | Twin-Headed Behemoth | Revient tout seul une fois par Duel. |
-| Mask of Restrict | Interdit tous les Sacrifices, ce qui bloque les decks de gros monstres. |
 | Book of Moon (PGD) | Magie Jeu-Rapide qui arrête une attaque, annule une Invocation par Sacrifice ou réutilise un FLIP. |
 | Reasoning (PGD) | Invoque gratuitement un gros monstre du Deck en remplissant le Cimetière. |
 | Don Zaloog (PGD) | Chaque attaque réussie retire une carte de la main ou du Deck adverse. |
