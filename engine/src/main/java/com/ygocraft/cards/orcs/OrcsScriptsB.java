@@ -71,17 +71,17 @@ final class OrcsScriptsB {
 
         // Ninja Grandmaster Hanzo
         add(r, 95027497L,
-                on("art", TRIGGER).optional()
+                on("hanzo_art", TRIGGER).optional()
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && s.type().usesNormalSummon())
                         .condition(ctx -> inDeck(ctx, c -> Filters.isArchetype(c, "Ninjitsu Art")))
                         .resolve(ctx -> search(ctx, c -> Filters.isArchetype(c, "Ninjitsu Art"))),
-                on("call", TRIGGER).optional()
+                on("hanzo_ninja", TRIGGER).optional()
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && !s.type().usesNormalSummon())
                         .condition(ctx -> inDeck(ctx, OrcsScriptsB::otherThanHanzo))
                         .resolve(ctx -> search(ctx, OrcsScriptsB::otherThanHanzo)));
 
         // Masked Ninja Ebisu
-        add(r, 22512406L, on("sweep", IGNITION).oncePerTurn()
+        add(r, 22512406L, on("ebisu", IGNITION).oncePerTurn()
                 .condition(ctx -> up(ctx.source()) && me(ctx).monsters().stream()
                         .anyMatch(c -> up(c) && ninja(c) && !Filters.hasName(c, "Masked Ninja Ebisu"))
                         && !opposingSpellTraps(ctx).isEmpty())
@@ -140,7 +140,7 @@ final class OrcsScriptsB {
                 }));
 
         // Number 12: Crimson Shadow Armor Ninja
-        add(r, 19333131L, on("shadow", QUICK).oncePerTurn()
+        add(r, 19333131L, on("shroud", QUICK).oncePerTurn()
                 .condition(ctx -> up(ctx.source()))
                 .cost(Cost.detach(1))
                 .resolve(ctx -> {

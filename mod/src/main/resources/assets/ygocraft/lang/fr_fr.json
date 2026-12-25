@@ -1577,5 +1577,20 @@
   "ygocraft.select.direct_attacker": "Choisissez le monstre qui peut attaquer directement",
   "ygocraft.option.destroy_spell_trap": "Détruire 1 Magie/Piège adverse",
   "ygocraft.option.discard_drawn": "Défausser la carte piochée",
-  "ygocraft.select.declare_card_kind": "Déclarez Magie ou Piège"
+  "ygocraft.select.declare_card_kind": "Déclarez Magie ou Piège",
+  "ygocraft.ui.action.activate.hanzo_art": "Art Ninjitsu",
+  "ygocraft.ui.action.activate.hanzo_ninja": "Chercher Ninja",
+  "ygocraft.ui.action.activate.ebisu": "Renvoyer",
+  "ygocraft.ui.action.activate.recruit": "Appeler Ninja",
+  "ygocraft.ui.action.activate.foresee": "Prophétie",
+  "ygocraft.ui.action.activate.shroud": "Protéger Ninja",
+  "ygocraft.ui.action.activate.pull": "Forcer attaque",
+  "ygocraft.ui.action.activate.sting": "ATK divisée",
+  "ygocraft.ui.action.activate.pierce_set": "Détruire posée",
+  "ygocraft.ui.action.activate.lightray": "Détruire 3",
+  "ygocraft.ui.action.activate.steer": "Changer position",
+  "ygocraft.ui.action.activate.bust": "Détruire",
+  "ygocraft.ui.action.activate.veil": "Annuler attaque",
+  "ygocraft.ui.action.activate.guard": "Annuler attaque",
+  "ygocraft.ui.action.activate.light_grepher": "Bannir LUMIÈRE"
 }

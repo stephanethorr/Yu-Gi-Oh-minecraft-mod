@@ -1577,5 +1577,20 @@
   "ygocraft.select.direct_attacker": "Choose the monster that can attack directly",
   "ygocraft.option.destroy_spell_trap": "Destroy 1 opposing S/T",
   "ygocraft.option.discard_drawn": "Discard drawn card",
-  "ygocraft.select.declare_card_kind": "Declare Spell or Trap"
+  "ygocraft.select.declare_card_kind": "Declare Spell or Trap",
+  "ygocraft.ui.action.activate.hanzo_art": "Ninjitsu Art",
+  "ygocraft.ui.action.activate.hanzo_ninja": "Search Ninja",
+  "ygocraft.ui.action.activate.ebisu": "Return cards",
+  "ygocraft.ui.action.activate.recruit": "Call a Ninja",
+  "ygocraft.ui.action.activate.foresee": "Prophesy",
+  "ygocraft.ui.action.activate.shroud": "Protect Ninjas",
+  "ygocraft.ui.action.activate.pull": "Force attack",
+  "ygocraft.ui.action.activate.sting": "Halve ATK",
+  "ygocraft.ui.action.activate.pierce_set": "Destroy Set",
+  "ygocraft.ui.action.activate.lightray": "Destroy 3",
+  "ygocraft.ui.action.activate.steer": "Change position",
+  "ygocraft.ui.action.activate.bust": "Destroy it",
+  "ygocraft.ui.action.activate.veil": "Negate attack",
+  "ygocraft.ui.action.activate.guard": "Negate attack",
+  "ygocraft.ui.action.activate.light_grepher": "Banish LIGHT"
 }

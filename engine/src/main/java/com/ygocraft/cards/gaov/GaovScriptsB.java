@@ -38,7 +38,7 @@ final class GaovScriptsB {
                 on("procedure", CONTINUOUS).cannotNormalSummon().handSpecialSummon(ctx -> me(ctx).graveyard().stream()
                         .filter(c -> c.data.isMonster() && ctx.hasAttribute(c, Attribute.LIGHT)).count() >= 4),
                 on("only", CONTINUOUS).restriction(RestrictionKind.SPECIAL_SUMMONED_ONLY_PROPERLY, Filters.self()),
-                on("tide", IGNITION).oncePerTurn().threatensMonsters()
+                on("lightray", IGNITION).oncePerTurn().threatensMonsters()
                         .destroysSpellTraps(ctx -> true)
                         .condition(ctx -> up(ctx.source()))
                         .target(Targeting.exactly(3, (ctx, c) -> c.zone().isOnField())
@@ -110,7 +110,7 @@ final class GaovScriptsB {
         add(r, 27407330L,
                 on("procedure", CONTINUOUS).discardingProcedure((ctx, c) -> light(ctx, c) && c != ctx.source()
                         && c.data.monster().hasLevel() && c.data.monster().level() >= 5),
-                on("purge", IGNITION).oncePerTurn()
+                on("light_grepher", IGNITION).oncePerTurn()
                         .condition(ctx -> up(ctx.source()) && ctx.canBanish() && me(ctx).deck().stream().anyMatch(c -> light(ctx, c)))
                         .cost(Cost.choose("ygocraft.select.discard_cost", ctx -> me(ctx).hand().stream().filter(c -> light(ctx, c)).toList(), 1,
                                 (ctx, l) -> ctx.discard(l.getFirst())))
