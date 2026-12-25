@@ -4,6 +4,7 @@ import com.ygocraft.engine.effect.CardScriptRegistry;
 import com.ygocraft.engine.effect.EffectContext;
 import com.ygocraft.engine.effect.EffectDefinition;
 import com.ygocraft.engine.effect.EffectParts.CardFilter;
+import com.ygocraft.engine.effect.EffectParts;
 import com.ygocraft.engine.effect.EffectParts.Cost;
 import com.ygocraft.engine.effect.EffectParts.DamageThreat;
 import com.ygocraft.engine.effect.EffectParts.MonsterThreat;
@@ -70,8 +71,7 @@ final class AnprScriptsE {
 
         // XX-Saber Faultroll
         add(r, 51808422L,
-                on("procedure", CONTINUOUS).summonProcedure((ctx, mats) -> mats.isEmpty()
-                        && me(ctx).monsters().stream().filter(c -> c.isFaceUp() && saber(c)).count() >= 2),
+                on("procedure", CONTINUOUS).summonProcedure(new EffectParts.NoMaterials(ctx -> me(ctx).monsters().stream().filter(c -> c.isFaceUp() && saber(c)).count() >= 2)),
                 on("only", CONTINUOUS).restriction(RestrictionKind.CANNOT_BE_SPECIAL_SUMMONED, Filters.self()),
                 on("revive", IGNITION).oncePerTurn().specialSummons()
                         .condition(ctx -> monsterUp(ctx.source()) && me(ctx).freeMonsterZone() >= 0)

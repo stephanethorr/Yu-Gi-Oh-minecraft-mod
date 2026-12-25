@@ -175,7 +175,8 @@ final class AnprScriptsD {
         // Jester Lord — seul monstre sur le Terrain : +1000 ATK par carte des Zones Magie & Piège.
         r.register(SimpleScript.of(72992744L, on("jest", CONTINUOUS).scalingAura(Filters.self(), ctx -> {
             if (ctx.state().monstersOnField().size() != 1) return 0;
-            return 1000 * (ctx.state().player(0).spellTraps().size() + ctx.state().player(1).spellTraps().size());
+            return 1000 * (int) ctx.state().allCards().stream()                       // la zone Terrain n'est pas une Zone Magie/Piège
+                    .filter(c -> c.zone() == ZoneType.SPELL_TRAP_ZONE).count();
         }, ctx -> 0).build()));
 
         // Ancient Crimson Ape — un de vos monstres détruit va au Cimetière : +1000 LP.
