@@ -16,14 +16,13 @@ import java.util.regex.Pattern;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * Audit 7 : chaque monstre de la liste qui a une procédure d'Invocation depuis la main est reconnu par le vrai
- * {@code ClientCardData} (compilé avec de faux Fabric) : sans quoi l'écran n'affiche pas le bouton. Les effets activés depuis
- * la main ou le Cimetière passent par la liste du serveur (aucune lecture de texte).
+ * Audit 7 : monstres de la liste à procédure depuis la main, contre le vrai {@code ClientCardData} (compilé avec de faux
+ * Fabric) : Invocation Normale permise ou non, et monstre à désigner. Le bouton vient du marqueur serveur (audit 5).
  */
 class Audit7ClientTest {
 
     @Test
-    void handProceduresHaveTheirButton(@TempDir Path tmp) throws Exception {
+    void handProceduresAgreeWithTheScreen(@TempDir Path tmp) throws Exception {
         Path root = Path.of("").toAbsolutePath();
         while (!Files.isDirectory(root.resolve("engine/src"))) root = root.getParent();
         Path cards = root.resolve("mod/src/main/resources/data/ygocraft/ygocraft/cards");
@@ -43,7 +42,6 @@ class Audit7ClientTest {
         try (var loader = new URLClassLoader(new URL[]{tmp.toUri().toURL()}, getClass().getClassLoader())) {
             Class<?> client = loader.loadClass("com.ygocraft.mod.client.data.ClientCardData");
             var ids = Pattern.compile("(?m)^- (\\d+) \\[").matcher(Files.readString(root.resolve("docs/worklists/audit-7.md")));
-            List<String> missing = new ArrayList<>();
             List<String> normal = new ArrayList<>();
             int checked = 0;
             while (ids.find()) {
@@ -57,13 +55,10 @@ class Audit7ClientTest {
                 boolean scriptForbids = script.effects().stream().anyMatch(d -> d.summonProcedure() != null
                         && !d.summonProcedure().alsoNormalSummonable());
                 if (scriptForbids != is(client, "cannotNormalSummon", id)) normal.add(data.name());
-                boolean button = is(client, "selfSpecialFromHand", id) || is(client, "cannotNormalSummon", id) && is(client, "tributeProcedure", id);
-                if (!button) missing.add(data.name());
             }
             assertTrue(checked >= 10, "procédures vues : " + checked);
             for (String arma : List.of("Dragunity Arma Leyvaten", "Dragunity Arma Mystletainn"))   // le joueur choisit le monstre
                 assertTrue(is(client, "picksTributes", RealDuel.card(arma).id()), arma);
-            assertEquals(List.of(), missing, "pas de bouton d'Invocation à l'écran");
             assertEquals(List.of(), normal, "Invocation Normale : le script et le texte se contredisent");
         }
     }
