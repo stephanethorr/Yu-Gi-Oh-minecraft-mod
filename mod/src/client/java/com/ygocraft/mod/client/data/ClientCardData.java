@@ -136,13 +136,13 @@ public final class ClientCardData {
     public static synchronized boolean mayTributeOne(long id) {
         return englishText(id).contains("Normal Summoned or Set with 1 Tribute")
                 || englishText(id).contains("can be Normal Summoned with 1 Tribute")                                           // Gangi'el
-                || englishText(id).contains("Tribute Summon this card by Tributing 1 monster")   // The Tyrant Neptune
-                || englishText(id).contains("Tribute Summon this card by Tributing 1 Fairy-Type");   // Darklord Desire
+                || englishText(id).contains("Tribute Summon this card by Tributing 1 ")          // Neptune, Desire, Visionary
+                || englishText(id).contains("in face-up Attack Position by Tributing 1 ");         // Worm King
     }
 
     /** … mais pas pour une Pose (Majestic Mech - Ohka, Goryu). */
     public static synchronized boolean fewerTributesToSummon(long id, int tributes) {
-        return englishText(id).contains("You can Normal Summon this card without Tributing") && tributes == 0
+        return englishText(id).contains("ou can Normal Summon this card without Tributing") && tributes == 0
                 || tributes == 1 && (englishText(id).contains("You can Tribute Summon (but not Set) this card with 1 Tribute")
                 || englishText(id).contains("You can Normal Summon this card with 1 Tribute")           // Emissary from Pandemonium
                 || englishText(id).contains("Tribute Summon this card face-up by Tributing 1 ")        // Sauropod Brachion
