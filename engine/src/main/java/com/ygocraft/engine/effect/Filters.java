@@ -95,15 +95,19 @@ public final class Filters {
      * "Cyber Dragon" while on the field »). shortcut: vaut aussi sous Skill Drain, à revoir si une carte en dépend.
      */
     public static String nameOf(com.ygocraft.engine.state.CardInstance c) {
-        if (c.zone() == ZoneType.GRAVEYARD) {                              // The Lady in Wight
+        // contains/startsWith avant chaque regex : nameOf est appelé des millions de fois par fuzz
+        if (c.zone() == ZoneType.GRAVEYARD && c.data.text().contains("name becomes \"")) {   // The Lady in Wight
             java.util.regex.Matcher g = GRAVE_NAME.matcher(c.data.text());
             return g.find() ? g.group(1) : c.data.name();
         }
+        if (c.zone() == ZoneType.GRAVEYARD) return c.data.name();
         if (c.zone() == ZoneType.SPELL_TRAP_ZONE && c.isFaceUp() && c.data.text().contains("this card's name becomes \"Umi\"")) return "Umi";
         if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp()) return c.data.name();
         if (c.nameOverride() != null) return c.nameOverride();
-        var painted = PAINTED_NAME.matcher(c.data.text());                    // Pain Painter
-        if (painted.find()) return painted.group(1);
+        if (c.data.text().startsWith("While this card is face-up on the field, its name")) {   // Pain Painter
+            var painted = PAINTED_NAME.matcher(c.data.text());
+            if (painted.find()) return painted.group(1);
+        }
         if (c.isDormantGemini() || !c.data.text().contains("\" while ")) return c.data.name();
         java.util.regex.Matcher m = FIELD_NAME.matcher(c.data.text());
         return m.find() ? m.group(1) : c.data.name();
@@ -111,8 +115,11 @@ public final class Filters {
 
     /** Nom exact, ou « This card's name is always treated as "X" » (Harpie Lady 1/2/3). */
     public static boolean hasName(com.ygocraft.engine.state.CardInstance c, String name) {
-        return c.data.name().equals(name) && c.nameOverride() == null || c.data.text().contains("name is always treated as \"" + name + "\"")
-                || c.data.text().contains("name is also treated as \"" + name + "\"") || nameOf(c).equalsIgnoreCase(name);
+        if (c.data.name().equals(name) && c.nameOverride() == null) return true;
+        String t = c.data.text();
+        if (t.contains("treated as \"") && (t.contains("name is always treated as \"" + name + "\"")
+                || t.contains("name is also treated as \"" + name + "\""))) return true;
+        return nameOf(c).equalsIgnoreCase(name);
     }
 
     public static CardFilter cardInGraveyard() { return (ctx, c) -> c.zone() == ZoneType.GRAVEYARD; }
