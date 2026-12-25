@@ -116,6 +116,8 @@ public interface EffectContext {
     List<com.ygocraft.engine.event.DuelEvent> triggerEvents();
     /** Monstres que vous contrôliez, détruits au combat ce tour-ci, où qu'ils soient maintenant (à lire seulement : Human-Wave Tactics). */
     List<CardInstance> battleLossesThisTurn();
+    /** Monstres que {@code player} contrôlait, détruits au combat ce tour-ci, Jetons compris (Rhinotaurus). */
+    int battleLossCount(int player);
     /**
      * Effet qui attend un événement jusqu'à la fin du tour {@code lastTurn}, sans chaîne et sans que la source reste sur le Terrain ;
      * {@code onEvent} renvoie true quand il a servi (Dora of Fate).

@@ -1260,5 +1260,7 @@
   "ygocraft.ui.action.activate.excavate": "Excaver 5",
   "ygocraft.ui.action.activate.shield": "Annuler destr.",
   "ygocraft.ui.action.activate.dodge": "Stopper attaque",
-  "ygocraft.ui.action.activate.open": "Appel de Serket"
+  "ygocraft.ui.action.activate.open": "Appel de Serket",
+  "ygocraft.ui.action.activate.tag": "Relais",
+  "ygocraft.ui.action.activate.activate_tag": "Relais"
 }

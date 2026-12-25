@@ -84,4 +84,37 @@ final class TdgsKit {
     static void emptyHand(RealDuel d, int p) {
         for (CardInstance c : java.util.List.copyOf(d.e.state().player(p).hand())) d.e.state().moveCard(c, ZoneType.DECK, p, -1);
     }
+
+    /** Carte face recto sur le Terrain, posée un tour précédent : Monstre en Attaque, Magie de Terrain, ou Magie / Piège. */
+    static CardInstance field(RealDuel d, String name, int p) {
+        var data = RealDuel.card(name);
+        if (data.isMonster()) return d.monster(name, p);
+        CardInstance c = data.isSpell() && data.spellType() == com.ygocraft.engine.card.SpellType.FIELD ? d.hand(name, p) : null;
+        if (c != null) d.e.state().moveCard(c, ZoneType.FIELD_ZONE, p, 0);
+        else c = d.setCard(name, p);
+        c.setFaceUp(true);
+        return c;
+    }
+
+    /** Avance jusqu'à la première décision de la prochaine Standby Phase (déclencheurs non réglés). */
+    static void toUpkeep(RealDuel d) {
+        int now = d.e.state().turnNumber();
+        for (int i = 0; i < 100 && !(d.e.state().turnNumber() > now && d.e.state().phase() == Phase.STANDBY); i++)
+            if (d.decision() instanceof PendingDecision.OpenGameState) d.ok(d.e.state().turnPlayer(), new Action.NextPhase());
+            else d.settleOneForTest();
+    }
+
+    /** Passe les fenêtres (déclencheurs obligatoires placés) jusqu'à la prochaine question « choisissez des cartes ». */
+    static PendingDecision.SelectCards untilQuestion(RealDuel d) {
+        for (int i = 0; i < 40 && !(d.decision() instanceof PendingDecision.SelectCards); i++) d.settleOneForTest();
+        return (PendingDecision.SelectCards) d.decision();
+    }
+
+    /** Invocation Rituelle en cours : répond à la question des Sacrifices avec ces cartes. */
+    static void ritualWith(RealDuel d, CardInstance... sacrifices) {
+        var q = untilQuestion(d);
+        d.ok(q.player(), new Action.Select(Arrays.stream(sacrifices).map(x -> x.uid).toList()));
+    }
+
+    static void setLifePoints(RealDuel d, int p, int value) { d.e.state().setLifePoints(p, value); }
 }

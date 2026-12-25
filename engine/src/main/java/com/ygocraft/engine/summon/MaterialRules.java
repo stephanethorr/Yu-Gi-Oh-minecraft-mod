@@ -51,6 +51,9 @@ public final class MaterialRules {
         if (group.find()) return materials.size() >= Integer.parseInt(group.group(1)) && materials.stream().allMatch(x -> inGroup(group, x));
         int only = onlyCount(fusion);
         if (only > 0) return materials.size() == only && materials.stream().allMatch(x -> x.monster().race() == onlyRace(fusion));
+        MonsterRace typed = synchroPairRace(fusion);
+        if (typed != null) return materials.size() == 2 && materials.stream().allMatch(x -> x.monster().race() == typed)
+                && materials.stream().anyMatch(x -> x.monster().frame() == MonsterFrame.SYNCHRO);
         if (named.isEmpty()) return materials.size() >= Math.max(2, fusion.monster().materialCount());
         int arch = archetypeCount(fusion);
         if (arch > 0) {
@@ -194,12 +197,21 @@ public final class MaterialRules {
         return openEnded(fusion) && m.isMonster() && m.monster().race() == genericRace(fusion);
     }
 
+    /** « 1 X-Type Synchro Monster + 1 X-Type monster » (Ultimate Axon Kicker). */
+    private static final java.util.regex.Pattern TYPED_PAIR = java.util.regex.Pattern.compile("^1 ([A-Za-z-]+)-Type Synchro Monster \\+ 1 \\1-Type monster");
+
+    private static MonsterRace synchroPairRace(CardData fusion) {
+        var m = TYPED_PAIR.matcher(fusion.text());
+        return m.find() ? race(m.group(1)) : null;
+    }
+
     /** Nombre exact de matériels d'une Fusion à matériels nommés (le générique compris) ; le minimum si {@link #openEnded}. */
     public static int fusionCount(CardData fusion) {
         var group = N_OR_MORE_ARCHETYPE.matcher(fusion.text());
         if (group.find()) return Integer.parseInt(group.group(1));
         if (divine(fusion)) return 5;
-        if (pairOf(fusion) != null || archetypeAndAttribute(fusion) != null || fusion.text().startsWith(DRAGON_SYNCHRO_AND_WARRIOR)) return 2;
+        if (pairOf(fusion) != null || archetypeAndAttribute(fusion) != null || fusion.text().startsWith(DRAGON_SYNCHRO_AND_WARRIOR)
+                || synchroPairRace(fusion) != null) return 2;
         if (onlyCount(fusion) > 0) return onlyCount(fusion);
         if (genericPair(fusion)) return 2;
         return fusion.monster().namedMaterials().size() + archetypeCount(fusion) + (genericRace(fusion) != null || LEVELED.matcher(fusion.text()).find() ? 1 : 0);
@@ -216,6 +228,7 @@ public final class MaterialRules {
         var heroA = archetypeAndAttribute(fusion);
         if (heroA != null) return m.isMonster() && (archetypeOf(m, heroA) || attributeOf(m, heroA));
         if (onlyCount(fusion) > 0) return m.isMonster() && m.monster().race() == onlyRace(fusion);
+        if (synchroPairRace(fusion) != null) return m.isMonster() && m.monster().race() == synchroPairRace(fusion);
         if (genericPair(fusion)) return m.isMonster() && (fusion.text().startsWith("1 Gemini") ? m.isGemini()
                 : m.monster().race() == MonsterRace.FIEND || m.monster().race() == MonsterRace.ROCK);
         var leveled = LEVELED.matcher(fusion.text());
@@ -268,7 +281,7 @@ public final class MaterialRules {
         if (pairOf(fusion) != null) return available.stream().filter(c -> fusionMaterial(fusion, c)).count() >= 2;
         if (onlyCount(fusion) > 0) return available.stream().filter(c -> fusionMaterial(fusion, c)).count() >= onlyCount(fusion);
         List<Long> need = new ArrayList<>(fusion.monster().namedMaterials());
-        if (genericPair(fusion)) {
+        if (genericPair(fusion) || synchroPairRace(fusion) != null) {
             for (CardData a : available) for (CardData b : available) if (a != b && fusion(fusion, List.of(a, b))) return true;
             return false;
         }

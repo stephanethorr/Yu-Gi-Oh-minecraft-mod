@@ -52,6 +52,10 @@ public final class CrvScriptsC {
                 .filter(f -> f.data.monster().frame() == MonsterFrame.FUSION && kind.test(ctx, f) && MaterialRules.fusionPossible(f.data, pool)).toList();
     }
 
+    public static boolean canFuse(EffectContext ctx, CardFilter kind, boolean fieldOrGrave) {
+        return !fusionOptions(ctx, kind, fieldOrGrave).isEmpty();
+    }
+
     /**
      * « Fusion Summon 1 &lt;kind&gt; Fusion Monster » : Matériels de la main + Terrain envoyés au Cimetière (Power Bond), ou
      * ({@code fieldOrGrave}) du Terrain + Cimetière bannis (Miracle Fusion). Renvoie le monstre Invoqué, sinon null.

@@ -3679,7 +3679,7 @@ public final class DuelEngine {
      */
     private boolean askForcedAttack(int player) {
         for (CardInstance atk : state.player(player).monsters()) {
-            if (atk.position() != BattlePosition.FACE_UP_ATTACK || atk.attacksThisTurn() >= attacksAllowed(atk)
+            if (atk.position() != BattlePosition.FACE_UP_ATTACK || atk.attacksThisTurn() >= attacksAllowed(atk) && atk.uid != replayAttacker
                     || !restricted(atk, EffectParts.RestrictionKind.MUST_ATTACK)) continue;
             List<CardInstance> legal = state.player(DuelState.opponentOf(player)).monsters().stream()
                     .filter(m -> attackError(player, atk, m.uid) == null).toList();
@@ -6030,6 +6030,8 @@ public final class DuelEngine {
             return battleKills.values().stream().flatMap(List::stream).distinct().map(state::card)
                     .filter(c -> c != null && c.owner == controller && c.zone() == ZoneType.GRAVEYARD).toList();
         }
+
+        @Override public int battleLossCount(int player) { return (int) battleLosses.stream().filter(l -> (int) l[1] == player).count(); }
 
         @Override public List<CardInstance> battleLossesThisTurn() {
             return battleLosses.stream().filter(l -> (int) l[1] == controller).map(l -> (CardInstance) l[0]).toList();
