@@ -1539,5 +1539,10 @@
   "ygocraft.ui.action.activate.release": "Invoquer équipé",
   "ygocraft.ui.action.activate.dive": "Attaque directe",
   "ygocraft.select.gain_atk": "Choisissez le monstre qui gagne l'ATK",
-  "ygocraft.ui.action.activate.deploy": "Invoquer Armée"
+  "ygocraft.ui.action.activate.deploy": "Invoquer Armée",
+  "ygocraft.select.equip_from_deck": "Choisissez la Carte Équipement de votre Deck à équiper",
+  "ygocraft.select.send_equip": "Coût : choisissez la Carte Équipement à envoyer au Cimetière",
+  "ygocraft.ui.action.activate.seal": "Bannir cartes",
+  "ygocraft.ui.action.activate.agent_atk": "+800 ATK",
+  "ygocraft.ui.action.activate.agent_revive": "Invoquer Elfe"
 }

@@ -1539,5 +1539,10 @@
   "ygocraft.ui.action.activate.release": "Summon equipped",
   "ygocraft.ui.action.activate.dive": "Direct attack",
   "ygocraft.select.gain_atk": "Choose the monster that gains ATK",
-  "ygocraft.ui.action.activate.deploy": "Summon Army"
+  "ygocraft.ui.action.activate.deploy": "Summon Army",
+  "ygocraft.select.equip_from_deck": "Choose the Equip Card to equip from your Deck",
+  "ygocraft.select.send_equip": "Cost: choose the Equip Card to send to the Graveyard",
+  "ygocraft.ui.action.activate.seal": "Banish cards",
+  "ygocraft.ui.action.activate.agent_atk": "+800 ATK",
+  "ygocraft.ui.action.activate.agent_revive": "Summon Fairy"
 }
