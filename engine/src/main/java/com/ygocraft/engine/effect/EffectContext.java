@@ -437,10 +437,12 @@ public interface EffectContext {
 
     /** Détache {@code count} unités de matériel (vers le Cimetière), typiquement comme coût. @return false si impossible. */
     boolean detachMaterials(CardInstance xyz, int count);
+    /** Attache {@code card} à ce monstre Xyz comme Matériel (Xyz Reborn). */
+    boolean attachMaterial(CardInstance card, CardInstance xyz);
     /** Détache ce Matériel précis (carte en {@code OVERLAY}) : il va au Cimetière de son propriétaire. */
     void detachMaterial(CardInstance unit);
     /** Déplace un Matériel Xyz sous un autre monstre Xyz (Overlay Eater). */
-    boolean attachMaterial(CardInstance xyz, CardInstance unit);
+    boolean moveMaterial(CardInstance xyz, CardInstance unit);
 
     /**
      * Cette carte reste sur le Terrain après sa résolution (Magie Normale « reste pendant N tours », ex. Swords of

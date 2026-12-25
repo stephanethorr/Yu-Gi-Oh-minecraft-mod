@@ -147,7 +147,7 @@ final class GaovScriptsA {
                     List<CardInstance> mine = ctx.state().player(ctx.controller()).monsters().stream().filter(c -> myXyz.test(ctx, c)).toList();
                     if (theirUnits.isEmpty() || mine.isEmpty()) return;
                     CardInstance unit = ctx.select("ygocraft.select.detach_from_opponent", theirUnits, 1, 1).getFirst();
-                    ctx.attachMaterial(ctx.select("ygocraft.select.attach_to", mine, 1, 1).getFirst(), unit);
+                    ctx.moveMaterial(ctx.select("ygocraft.select.attach_to", mine, 1, 1).getFirst(), unit);
                 }).build()));
 
         // That Wacky Magic!

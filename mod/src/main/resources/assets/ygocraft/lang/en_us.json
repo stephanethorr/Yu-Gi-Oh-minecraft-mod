@@ -1624,5 +1624,9 @@
   "ygocraft.select.lucky_straight": "Roll of 7: choose an effect",
   "ygocraft.option.lucky_send": "Send all other cards to the GY",
   "ygocraft.option.lucky_summon": "Special Summon a monster",
-  "ygocraft.option.lucky_draw": "Draw 3, discard 2"
+  "ygocraft.option.lucky_draw": "Draw 3, discard 2",
+  "ygocraft.select.detach_effect": "Choose the material to detach",
+  "ygocraft.select.rocket_upkeep": "Send your whole hand to the GY, or destroy this card?",
+  "ygocraft.select.return_wind": "Choose the WIND monster to return to the bottom of your Deck",
+  "ygocraft.option.send_hand": "Send hand"
 }

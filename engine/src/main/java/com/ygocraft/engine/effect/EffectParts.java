@@ -775,7 +775,7 @@ public final class EffectParts {
         OPPONENT_CANNOT_SPECIAL_SUMMON,
         /** l'adversaire ne peut ni Poser de carte ni retourner un monstre face verso ; seulement via restrictThisTurn, filtre non utilisé (Searchlightman) */
         OPPONENT_CANNOT_SET,
-        /** le joueur ne peut rien Poser ; seulement via restrictThisTurn, filtre non utilisé (Absorbing Jar) */
+        /** le joueur ne peut rien Poser ; restrictThisTurn (Absorbing Jar) ou rule() (Rocket Arrow Express), filtre non utilisé */
         CONTROLLER_CANNOT_SET,
         /** l'adversaire ne peut pas activer la carte ciblée en réponse à cette activation (Night Beam) ; filtre non utilisé */
         TARGETS_CANNOT_RESPOND,

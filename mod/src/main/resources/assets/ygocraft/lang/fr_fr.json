@@ -1624,5 +1624,9 @@
   "ygocraft.select.lucky_straight": "Total de 7 : choisissez un effet",
   "ygocraft.option.lucky_send": "Envoyer les autres cartes au Cimetière",
   "ygocraft.option.lucky_summon": "Invoquer un monstre",
-  "ygocraft.option.lucky_draw": "Piocher 3, défausser 2"
+  "ygocraft.option.lucky_draw": "Piocher 3, défausser 2",
+  "ygocraft.select.detach_effect": "Choisissez le Matériel à détacher",
+  "ygocraft.select.rocket_upkeep": "Envoyer toute votre main au Cimetière, ou détruire cette carte ?",
+  "ygocraft.select.return_wind": "Choisissez le monstre VENT à remettre sous votre Deck",
+  "ygocraft.option.send_hand": "Envoyer la main"
 }

@@ -16,7 +16,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /** Produits spéciaux et booster Duel Terminal de janvier à mai 2010, lot D. */
-final class SpecialScripts10D {
+public final class SpecialScripts10D {
     private SpecialScripts10D() {}
 
     private static final Pattern DESTROY_ALL = Pattern.compile("(?i)destroys? all ([^.;]*)");
@@ -25,7 +25,7 @@ final class SpecialScripts10D {
         // Starlight Road
         r.register(SimpleScript.of(58120309L, EffectDefinition.builder("activate", EffectType.CARD_ACTIVATION)
                 .threatensMonsters(MonsterThreat.NEGATED_MONSTER).destroysSpellTraps(ctx -> true).specialSummons()
-                .condition(ctx -> wouldDestroyMine(ctx, ctx.respondingTo()) >= 2)
+                .condition(ctx -> wouldDestroy(ctx, ctx.respondingTo(), ctx.controller()) >= 2)
                 .resolve(ctx -> {
                     ChainLink link = ctx.respondingTo();
                     if (link == null) return;
@@ -42,33 +42,36 @@ final class SpecialScripts10D {
     }
 
     /**
-     * Nombre de mes cartes du Terrain que ce maillon détruirait : ses cibles, ou pour une destruction de masse ce que dit son
+     * Nombre de cartes du Terrain de {@code who} (-1 : des deux joueurs) que ce maillon détruirait : ses cibles, ou pour une destruction de masse ce que dit son
      * texte (« destroy all … »).
      * shortcut: une destruction non ciblée d'un nombre fixe (« destroy 2 monsters ») n'est pas vue, et « destroy all » ne filtre
      * que monstres / Magies-Pièges / position / face recto ; à déclarer carte par carte si une carte jouée le contredit.
      */
-    private static int wouldDestroyMine(EffectContext ctx, ChainLink link) {
+    public static int wouldDestroy(EffectContext ctx, ChainLink link, int who) {
         if (link == null) return 0;
         boolean monsters = ctx.threatensMonsters(link), backrow = ctx.destroysSpellTrapsOf(link);
         if (!monsters && !backrow) return 0;
-        var me = ctx.state().player(ctx.controller());
         if (!link.targetUids().isEmpty())
             return (int) link.targetUids().stream().map(ctx.state()::card)
-                    .filter(c -> c != null && c.zone().isOnField() && c.controller() == ctx.controller()).count();
+                    .filter(c -> c != null && c.zone().isOnField() && (who < 0 || c.controller() == who)).count();
         Matcher m = DESTROY_ALL.matcher(link.source().data.text());
         if (!m.find()) return 0;
         String what = m.group(1);
-        boolean mine = link.controller() == ctx.controller();
-        if (what.contains("opponent") && mine) return 0;
-        if ((what.contains("you control") || what.contains("your own")) && !mine) return 0;
         boolean all = what.contains("card");
         int n = 0;
-        if (all || what.contains("monster")) n += (int) me.monsters().stream()
-                .filter(c -> !what.contains("Attack Position") || c.position().isAttack())
-                .filter(c -> !what.contains("Defense Position") || c.position().isDefense())
-                .filter(c -> !what.contains("face-up") || c.isFaceUp()).count();
-        if (all || what.contains("Spell") || what.contains("Trap"))
-            n += (int) me.spellTraps().stream().filter(c -> !me.monsters().contains(c)).count();   // Starlight Road comprise
+        for (int p = 0; p < 2; p++) {
+            if (who >= 0 && p != who) continue;
+            boolean own = link.controller() == p;
+            if (what.contains("opponent") && own) continue;
+            if ((what.contains("you control") || what.contains("your own")) && !own) continue;
+            var side = ctx.state().player(p);
+            if (all || what.contains("monster")) n += (int) side.monsters().stream()
+                    .filter(c -> !what.contains("Attack Position") || c.position().isAttack())
+                    .filter(c -> !what.contains("Defense Position") || c.position().isDefense())
+                    .filter(c -> !what.contains("face-up") || c.isFaceUp()).count();
+            if (all || what.contains("Spell") || what.contains("Trap"))
+                n += (int) side.spellTraps().stream().filter(c -> !side.monsters().contains(c)).count();   // Starlight Road comprise
+        }
         return n;
     }
 }
