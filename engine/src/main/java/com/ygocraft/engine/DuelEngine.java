@@ -151,6 +151,8 @@ public final class DuelEngine {
     private final Map<Integer, Integer> damageAbsorbs = new HashMap<>();       // n° de maillon → joueur qui récupère les dommages en LP
     private final Map<Integer, Integer> damageRedirects = new HashMap<>(); // n° de maillon → joueur dont les dommages vont à l'adversaire (Barrel)
     private final Map<Integer, Integer> damageNegations = new HashMap<>(); // n° de maillon → joueur qui ne subit pas ses dommages (Board Eraser)
+    private final Set<Integer> damageToLpLinks = new HashSet<>();          // Damage Eater
+    private final Set<Integer> swappedLinks = new HashSet<>();             // Mystical Refpanel
     private final Set<Integer> drawDiscards = new HashSet<>();             // n° de maillon dont les pioches sont défaussées (Muko)
     private final List<int[]> summonLocks = new ArrayList<>();          // {joueur, tour d'activation, tour visé (-1 = pas commencé)}
     private final int[] extraSummonPending = new int[2];               // Double Summon : n° du tour où une 2e Invocation reste
@@ -1350,6 +1352,8 @@ public final class DuelEngine {
         if (special && specialSummonedAlready(player)) return true;
         if (opponentForbids(player, EffectParts.RestrictionKind.OPPONENT_CANNOT_SUMMON_OR_SET_MONSTERS)) return true;
         if (special && opponentForbids(player, EffectParts.RestrictionKind.OPPONENT_CANNOT_SPECIAL_SUMMON)) return true;   // Guard Dog
+        if (special && floatingRestrictions.stream().anyMatch(f -> f[1] == EffectParts.RestrictionKind.CONTROLLER_CANNOT_SPECIAL_SUMMON
+                && (int) f[4] == player && (int) f[0] >= state.turnNumber())) return true;                               // Pot of Duality
         for (Object[] f : floatingRestrictions)          // « You cannot Summon other monsters this turn » (Stray Lambs) : Poser reste permis
             if (f[1] == EffectParts.RestrictionKind.CONTROLLER_CANNOT_SUMMON && (int) f[4] == player && (int) f[0] >= state.turnNumber()
                     && (resolving == null || resolving.source() != f[3])) return true;     // « other monsters » : pas l'effet de la carte elle-même (Gateway)
@@ -2497,6 +2501,8 @@ public final class DuelEngine {
         handLinks.clear();
         trapShields.clear();
         damageRedirects.clear();
+        damageToLpLinks.clear();
+        swappedLinks.clear();
         damageAbsorbs.clear();
         damageNegations.clear();
         doubledDamageLinks.clear();
@@ -4059,6 +4065,8 @@ public final class DuelEngine {
     /** « If this face-up card would leave the field, banish it instead » (EDOPro : LEAVE_FIELD_REDIRECT, même effets annulés). */
     private boolean banishedIfItLeaves(CardInstance c, ZoneType to) {
         if (c.zone().isOnField() && !to.isOnField() && marked(banishOnLeave, c)) return true;
+        if (c.zone().isOnField() && !to.isOnField() && resolving != null && resolving.controller() != c.controller()     // Mine Mole
+                && c.isFaceUp() && hasOwnRule(c, EffectParts.RestrictionKind.BANISHED_WHEN_REMOVED_BY_OPPONENT) && !effectsNegated(c)) return true;
         return c.zone().isOnField() && !to.isOnField() && c.isFaceUp() && (restricted(c, EffectParts.RestrictionKind.BANISHED_WHEN_IT_LEAVES)
                 || effectsOf(c).stream().anyMatch(e -> e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.BANISHED_WHEN_IT_LEAVES));
     }
@@ -6901,6 +6909,7 @@ public final class DuelEngine {
         }
 
         @Override public void draw(int player, int count) {
+            player = swapped(player);
             if (state.phase() != com.ygocraft.engine.phase.Phase.DRAW && ruleOfOpponentOf(player, EffectParts.RestrictionKind.OPPONENT_DRAWS_ONLY_IN_DRAW_PHASE)) return;
             for (int i = 0; i < count; i++) {
                 int from = events.size();
@@ -6936,6 +6945,11 @@ public final class DuelEngine {
 
         @Override public void inflictDamage(int player, int amount) {
             if (amount <= 0) return;
+            player = swapped(player);
+            if (resolving != null && damageToLpLinks.contains(resolving.number()) && !recoveryReversedFor(player)) {
+                changeLp(player, amount);
+                return;
+            }
             if (damageBlocked(player, source, false)) return;                     // Hallowed Life Barrier
             if (resolving != null) {
                 Integer negated = damageNegations.get(resolving.number());           // Trap of Board Eraser
@@ -6959,8 +6973,8 @@ public final class DuelEngine {
         }
         @Override public void gainLifePoints(int player, int amount) {
             if (amount <= 0) return;
-            if (recoveryReversedFor(player)) inflictDamage(player, amount);       // Bad Reaction to Simochi
-            else changeLp(player, amount);
+            if (recoveryReversedFor(swapped(player))) inflictDamage(player, amount);       // Bad Reaction to Simochi
+            else changeLp(swapped(player), amount);
         }
 
 
@@ -7755,9 +7769,27 @@ public final class DuelEngine {
             EffectDefinition e = link.effect();
             List<CardInstance> targets = link.targetUids().stream().map(state::card).filter(java.util.Objects::nonNull).toList();
             Ctx linkCtx = new Ctx(link.source(), link.controller(), targets);
+            linkCtx.costValue = costValues.getOrDefault(link.number(), 0);
             if (e.damageThreat() != null && e.damageThreat().test(linkCtx, player)) return true;
             // un gain de LP devient des dommages sous Bad Reaction to Simochi
             return e.recoveryThreat() != null && e.recoveryThreat().test(linkCtx, player) && recoveryReversedFor(player);
+        }
+
+        @Override public void damageBecomesLp(ChainLink link) { silentMutation = true; damageToLpLinks.add(link.number()); }
+        @Override public void swapPlayers(ChainLink link) { silentMutation = true; swappedLinks.add(link.number()); }
+        private int swapped(int player) {
+            return resolving != null && swappedLinks.contains(resolving.number()) ? DuelState.opponentOf(player) : player;
+        }
+
+        @Override public boolean affectsOnePlayer(ChainLink link) {
+            EffectDefinition e = link.effect();
+            Ctx linkCtx = new Ctx(link.source(), link.controller(), List.of());
+            linkCtx.costValue = costValues.getOrDefault(link.number(), 0);
+            int hit = 0;
+            for (int p = 0; p < 2; p++)
+                if (e.damageThreat() != null && e.damageThreat().test(linkCtx, p)
+                        || e.recoveryThreat() != null && e.recoveryThreat().test(linkCtx, p)) hit++;
+            return hit == 1 || hit == 0 && e.drawsCards();
         }
 
         @Override public void redirectDamage(ChainLink link, int player) { silentMutation = true; damageRedirects.put(link.number(), player); }

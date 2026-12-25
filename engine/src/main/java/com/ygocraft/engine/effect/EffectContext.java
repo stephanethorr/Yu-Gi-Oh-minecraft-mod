@@ -1045,6 +1045,15 @@ public interface EffectContext {
     /** Barrel Behind the Door : les dommages que ce maillon infligerait à {@code player} sont infligés à son adversaire. */
     void redirectDamage(com.ygocraft.engine.chain.ChainLink link, int player);
 
+    /** Les dommages de ce maillon font gagner autant de LP à la place (Damage Eater). */
+    void damageBecomesLp(com.ygocraft.engine.chain.ChainLink link);
+
+    /** Le maillon agit-il (dommages, gain de LP, pioche) sur un seul joueur ? (Mystical Refpanel) */
+    boolean affectsOnePlayer(com.ygocraft.engine.chain.ChainLink link);
+
+    /** Dommages, gains de LP et pioches de ce maillon vont à l'autre joueur. */
+    void swapPlayers(com.ygocraft.engine.chain.ChainLink link);
+
     /** Trap of Board Eraser : {@code player} ne subit pas les dommages d'effet de ce maillon. */
     void negateDamage(com.ygocraft.engine.chain.ChainLink link, int player);
 

@@ -967,6 +967,9 @@ public final class EffectParts {
         /** règle de la carte : avant la résolution d'un effet de monstre adverse qui la cible, regarder la main adverse et en défausser 1 (Machina Fortress) */
         LOOKS_AT_HAND_WHEN_TARGETED,
         /** les cartes concernées ne sont pas détruites par leur propre effet (Earthbound Linewalker) */
+        CONTROLLER_CANNOT_SPECIAL_SUMMON,
+        /** Cette carte est bannie au lieu de quitter le Terrain à cause d'un effet adverse (Mine Mole). */
+        BANISHED_WHEN_REMOVED_BY_OPPONENT,
         NOT_DESTROYED_BY_OWN_EFFECT,
         /** Magie/Piège face recto : si le monstre concerné est seul détruit, elle peut être envoyée au Cimetière à sa place (Pyramid of Wonders) */
         SENT_INSTEAD_OF_LONE_MONSTER
