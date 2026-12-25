@@ -1549,5 +1549,8 @@
   "ygocraft.ui.pile.materials": "Xyz Materials (%s)",
   "ygocraft.ui.marker.materials": "Xyz Materials: %s",
   "ygocraft.select.detach": "Cost: choose the Material to detach",
-  "ygocraft.ui.action.xyz": "Xyz Summon"
+  "ygocraft.ui.action.xyz": "Xyz Summon",
+  "ygocraft.ui.action.activate.choke": "Banish card",
+  "ygocraft.ui.action.activate.grave_diet": "Halve damage",
+  "ygocraft.ui.action.activate.summon": "Summon Fairy"
 }

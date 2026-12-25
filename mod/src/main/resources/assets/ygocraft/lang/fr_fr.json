@@ -1549,5 +1549,8 @@
   "ygocraft.ui.pile.materials": "Matériels Xyz (%s)",
   "ygocraft.ui.marker.materials": "Matériels Xyz : %s",
   "ygocraft.select.detach": "Coût : choisissez le Matériel à détacher",
-  "ygocraft.ui.action.xyz": "Invocation Xyz"
+  "ygocraft.ui.action.xyz": "Invocation Xyz",
+  "ygocraft.ui.action.activate.choke": "Bannir (Démon)",
+  "ygocraft.ui.action.activate.grave_diet": "Moitié dégâts",
+  "ygocraft.ui.action.activate.summon": "Invoquer Fée"
 }
