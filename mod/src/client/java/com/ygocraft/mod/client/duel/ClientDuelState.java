@@ -35,6 +35,7 @@ public final class ClientDuelState {
     private final Map<Integer, CardView> byUid = new HashMap<>();
     private final Deque<DuelEvent> pendingAnimations = new ArrayDeque<>();
     private final Deque<DuelEvent> eventLog = new ArrayDeque<>();      // historique borné (tests, futur journal de duel)
+    private final com.ygocraft.core.duel.DuelLog log = new com.ygocraft.core.duel.DuelLog();
     private String lastErrorKey;
     private DuelClosed closed;
 
@@ -54,6 +55,7 @@ public final class ClientDuelState {
                 closed = null;
                 byUid.clear();
                 pendingAnimations.clear();
+                log.clear();
                 return true;
             }
             case DuelSnapshot s -> {
@@ -67,6 +69,7 @@ public final class ClientDuelState {
                 for (CardView c : view.cards()) byUid.put(c.uid(), c);
                 for (CardView c : partnerHand) byUid.put(c.uid(), c);         // détail au survol quand on regarde sa main
                 pendingAnimations.addAll(s.events());
+                log.add(s.events(), view.cards());
                 for (DuelEvent ev : s.events()) { eventLog.addLast(ev); if (eventLog.size() > 256) eventLog.removeFirst(); }
                 return true;
             }
@@ -147,6 +150,9 @@ public final class ClientDuelState {
     public CardView card(int uid) { return byUid.get(uid); }
     public String lastErrorKey() { return lastErrorKey; }
     public DuelClosed closed() { return closed; }
+
+    /** Historique affiché à côté du terrain. */
+    public List<com.ygocraft.core.duel.DuelLog.Entry> history() { return log.entries(); }
 
     /** Derniers événements reçus (les 256 plus récents), sans les consommer. */
     public List<DuelEvent> eventLog() { return List.copyOf(eventLog); }

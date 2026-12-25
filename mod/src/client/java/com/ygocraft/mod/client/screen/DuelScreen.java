@@ -74,6 +74,8 @@ public final class DuelScreen extends Screen {
     private int startLp = 8000;
     private int autoPassSeq = -1, promptSeq = -1;
     private int detailUid = -1, detailScroll, detailMaxScroll;     // défilement du panneau de détail
+    private int historyScroll;                                       // lignes remontées dans l'historique
+    private Rect historyRect;
     private long promptReceivedAt;
     private long autoPassAt;
 
@@ -157,6 +159,7 @@ public final class DuelScreen extends Screen {
         drawPiles(g, v, me, opp);
         drawHeader(g, v, me, opp);
         drawChain(g, v);
+        drawHistory(g, v);
         drawDetail(g);
         drawPromptAndActions(g, v, me);
         if (optionPrompt != null && optionFolded()) {
@@ -618,6 +621,31 @@ public final class DuelScreen extends Screen {
         }
     }
 
+    /** Historique des actions, sous la chaîne (colonne de droite) : le plus récent en bas, molette pour remonter. */
+    private void drawHistory(GuiGraphicsExtractor g, DuelView v) {
+        Rect c = layout.chainPanel;
+        int top = c.y() + (v.chain().isEmpty() ? 0 : 18 + 12 * v.chain().size()), h = c.y() + c.h() - top;
+        historyRect = new Rect(c.x(), top, c.w(), Math.max(0, h));
+        int rows = (h - 14) / 9;
+        if (rows <= 0 || duel.history().isEmpty()) return;
+        List<net.minecraft.util.FormattedCharSequence> lines = new ArrayList<>();
+        for (var e : duel.history()) {
+            Component text = Component.translatable("ygocraft.log." + e.key(), duel.campLabel(e.player()), logName(e.card()),
+                    logName(e.other()), e.amount());
+            lines.addAll(font.split(text, c.w() - 8));
+        }
+        historyScroll = Math.max(0, Math.min(historyScroll, lines.size() - rows));
+        g.fill(c.x(), top, c.x() + c.w(), top + h, PANEL);
+        g.text(font, Component.translatable("ygocraft.ui.history"), c.x() + 4, top + 3, GOLD, false);
+        int end = lines.size() - historyScroll, y = top + 14;
+        for (int i = Math.max(0, end - rows); i < end; i++, y += 9) g.text(font, lines.get(i), c.x() + 4, y, TEXT, false);
+    }
+
+    private Component logName(long cardId) {
+        CardInfo info = cardId == 0 ? null : info(cardId);
+        return info == null ? Component.translatable("ygocraft.log.a_card") : Component.literal(info.name());
+    }
+
     private void drawDetail(GuiGraphicsExtractor g) {
         int uid = hoveredUid >= 0 ? hoveredUid : selectedUid;
         CardView c = uid < 0 ? null : duel.card(uid);
@@ -723,6 +751,10 @@ public final class DuelScreen extends Screen {
         }
         if (layout != null && layout.detailPanel.contains(mouseX, mouseY) && detailMaxScroll > 0) {
             detailScroll = (int) Math.max(0, Math.min(detailMaxScroll, detailScroll - scrollY * 12));
+            return true;
+        }
+        if (historyRect != null && historyRect.contains(mouseX, mouseY)) {
+            historyScroll = (int) Math.max(0, historyScroll + Math.signum(scrollY) * 2);
             return true;
         }
         return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
