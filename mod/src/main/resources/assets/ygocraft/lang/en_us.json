@@ -1574,5 +1574,8 @@
   "ygocraft.ui.action.activate.up": "Level +1",
   "ygocraft.ui.action.activate.down": "Level -1",
   "ygocraft.ui.action.activate.unleash": "Unleash",
-  "ygocraft.select.direct_attacker": "Choose the monster that can attack directly"
+  "ygocraft.select.direct_attacker": "Choose the monster that can attack directly",
+  "ygocraft.option.souza_slay": "Destroy the monster it battles",
+  "ygocraft.option.souza_trap": "Trap effects cannot destroy it",
+  "ygocraft.select.level": "Declare a Level"
 }

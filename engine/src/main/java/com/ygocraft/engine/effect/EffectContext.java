@@ -705,6 +705,9 @@ public interface EffectContext {
      */
     void allowAttackAgain(CardInstance c);
 
+    /** « can attack the same monster again » : une attaque de plus ce tour, sur cette cible seulement. */
+    void attackAgainOnly(CardInstance attacker, CardInstance target);
+
     /** Ce monstre peut attaquer {@code times} fois en tout pendant ce tour (Feather Shot). */
     void allowAttacks(CardInstance c, int times);
 
@@ -884,6 +887,9 @@ public interface EffectContext {
 
     /** Super Rejuvenation : monstres de ce Type défaussés ou Sacrifiés par ce joueur ce tour-ci (Type au moment du Sacrifice). */
     int tributedOrDiscardedThisTurn(int player, com.ygocraft.engine.card.MonsterRace race);
+
+    /** Trial and Tribulation : monstres (Jetons exclus) Sacrifiés par ce joueur ce tour-ci. */
+    int monstersTributedThisTurn(int player);
 
     /** Effet différé, appliqué une fois à la fin de la Battle Phase de CE tour (ou au début de la Main Phase 2 / End Phase s'il n'y en a pas). */
     void atEndOfBattlePhase(EffectParts.Resolution r);

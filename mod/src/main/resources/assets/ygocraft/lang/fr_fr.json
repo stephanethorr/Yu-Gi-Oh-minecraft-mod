@@ -1574,5 +1574,8 @@
   "ygocraft.ui.action.activate.up": "Niveau +1",
   "ygocraft.ui.action.activate.down": "Niveau -1",
   "ygocraft.ui.action.activate.unleash": "Libérer",
-  "ygocraft.select.direct_attacker": "Choisissez le monstre qui peut attaquer directement"
+  "ygocraft.select.direct_attacker": "Choisissez le monstre qui peut attaquer directement",
+  "ygocraft.option.souza_slay": "Détruit le monstre combattu",
+  "ygocraft.option.souza_trap": "Indestructible par les Pièges",
+  "ygocraft.select.level": "Déclarez un Niveau"
 }
