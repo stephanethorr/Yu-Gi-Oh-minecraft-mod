@@ -188,7 +188,9 @@ public final class ConfigScreen extends Screen {
         g.enableScissor(0, top, width, bottom);
         int y = top - scroll;
         for (Setting s : ConfigEditor.SETTINGS) {
-            if (s.section().equals(tab)) y = drawSetting(g, s, px, y, pw, mouseX, mouseY, top, bottom) + 3;
+            if (!s.section().equals(tab) || s.path().startsWith("unlock.progressive.") && !progressive()) continue;
+            y = drawSetting(g, s, px, y, pw, mouseX, mouseY, top, bottom) + 3;
+            if (s.path().equals("unlock.current_date") && progressive()) y = drawToday(g, px, y, pw);
         }
         g.disableScissor();
         maxScroll = Math.max(0, y + scroll - bottom);
@@ -208,6 +210,26 @@ public final class ConfigScreen extends Screen {
         button(g, new Rect(width / 2 + 2, height - 21, bw, 17), Component.translatable("ygocraft.config.screen.cancel"),
                 BUTTON, mouseX, mouseY, this::onClose);
         super.extractRenderState(g, mouseX, mouseY, partialTick);
+    }
+
+    private boolean progressive() { return shown(current(ConfigEditor.setting("unlock.mode"))).equals("progressive"); }
+
+    /** En progressif : la date atteinte aujourd'hui (telle qu'après « Enregistrer ») et la prochaine avancée. */
+    private int drawToday(GuiGraphicsExtractor g, int px, int y, int pw) {
+        JsonObject root = file.deepCopy(), changes = new JsonObject();
+        for (var e : edits.entrySet()) {
+            if (!ConfigEditor.isValid(ConfigEditor.setting(e.getKey()), e.getValue())) return y;
+            changes.add(e.getKey(), e.getValue());
+        }
+        java.time.LocalDate today = java.time.LocalDate.now();
+        ConfigEditor.apply(root, changes, today);
+        var unlock = com.ygocraft.core.config.ServerConfigParser.parse(new java.io.StringReader(root.toString())).config().unlock();
+        long days = Math.max(0, java.time.temporal.ChronoUnit.DAYS.between(unlock.startRealDate(), today));
+        var next = unlock.startRealDate().plusDays((days / unlock.daysPerStep() + 1) * unlock.daysPerStep());
+        var lines = font.split(Component.translatable("ygocraft.config.screen.today", unlock.formatDate(today).toString(),
+                next.toString()), pw - 12);
+        for (var line : lines) { g.text(font, line, px + 6, y + 1, GOLD, false); y += font.lineHeight; }
+        return y + 4;
     }
 
     private int drawSetting(GuiGraphicsExtractor g, Setting s, int px, int y, int pw, int mouseX, int mouseY, int top, int bottom) {
@@ -490,6 +512,8 @@ public final class ConfigScreen extends Screen {
     public void testType(String path, String text) { boxes.get(path).setValue(text); }
 
     public void testScrollToBottom() { scroll = maxScroll; }
+
+    public void testChoose(String path, String choice) { put(ConfigEditor.setting(path), new JsonPrimitive(choice)); }
 
     public void testSave() { save(); }
 

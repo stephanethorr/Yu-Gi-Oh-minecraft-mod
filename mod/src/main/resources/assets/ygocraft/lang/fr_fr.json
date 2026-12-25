@@ -1250,15 +1250,11 @@
   "ygocraft.config.s.unlock.mode": "Mode de déblocage",
   "ygocraft.config.s.unlock.mode.desc": "« Date fixe » garde la même date ; « Progressif » l'avance toute seule avec le temps.",
   "ygocraft.config.s.unlock.current_date": "Date du format",
-  "ygocraft.config.s.unlock.current_date.desc": "En date fixe, les extensions sorties jusqu'à ce jour sont débloquées (AAAA-MM-JJ).",
-  "ygocraft.config.s.unlock.progressive.start_real_date": "Début réel",
-  "ygocraft.config.s.unlock.progressive.start_real_date.desc": "En progressif, jour réel où la progression commence (AAAA-MM-JJ).",
-  "ygocraft.config.s.unlock.progressive.start_format_date": "Date du format au début",
-  "ygocraft.config.s.unlock.progressive.start_format_date.desc": "En progressif, date du jeu de cartes au premier jour.",
-  "ygocraft.config.s.unlock.progressive.days_per_step": "Jours par palier",
+  "ygocraft.config.s.unlock.current_date.desc": "Les extensions sorties jusqu'à cette date sont débloquées (AAAA-MM-JJ). En progressif, c'est la date de départ.",
+  "ygocraft.config.s.unlock.progressive.days_per_step": "Avancer tous les … jours",
   "ygocraft.config.s.unlock.progressive.days_per_step.desc": "Nombre de jours réels entre deux avancées.",
-  "ygocraft.config.s.unlock.progressive.step_months": "Mois par palier",
-  "ygocraft.config.s.unlock.progressive.step_months.desc": "Mois du calendrier des cartes gagnés à chaque avancée.",
+  "ygocraft.config.s.unlock.progressive.step_months": "De combien de mois",
+  "ygocraft.config.s.unlock.progressive.step_months.desc": "Mois de sorties de cartes gagnés à chaque avancée.",
   "ygocraft.config.s.unlock.force_unlock": "Toujours débloqués",
   "ygocraft.config.s.unlock.force_unlock.desc": "Extensions ou cartes disponibles quelle que soit la date.",
   "ygocraft.config.s.unlock.force_lock": "Toujours verrouillés",
@@ -1435,5 +1431,6 @@
   "ygocraft.config.error.invalid": "Valeur invalide, rien n'a été écrit",
   "ygocraft.config.error.conflict": "Fichier modifié sur le disque, vérifiez puis enregistrez de nouveau.",
   "ygocraft.config.error.write": "Impossible d'écrire server.json (voir la console).",
-  "ygocraft.config.screen.default": "Défaut"
+  "ygocraft.config.screen.default": "Défaut",
+  "ygocraft.config.screen.today": "Aujourd'hui : %s. Prochaine avancée le %s."
 }

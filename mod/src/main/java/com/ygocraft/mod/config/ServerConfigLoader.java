@@ -95,6 +95,7 @@ public final class ServerConfigLoader {
                 }
                 YgoCraftMod.LOG.info("Created default YGOCraft config at {}", file);
             }
+            com.ygocraft.core.config.ConfigEditor.upgradeFile(file);
             ServerConfigParser.Result r;
             try (Reader reader = Files.newBufferedReader(file, StandardCharsets.UTF_8)) {
                 r = ServerConfigParser.parse(reader, RECOMMENDED);

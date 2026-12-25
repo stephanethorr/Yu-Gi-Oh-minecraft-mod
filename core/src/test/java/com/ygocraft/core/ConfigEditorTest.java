@@ -102,6 +102,30 @@ class ConfigEditorTest {
     }
 
     @Test
+    void progressiveDateStartsFromTheFormatDateAndNeverJumps() throws IOException {
+        Path file = dir.resolve("server.json");
+        Files.writeString(file, "{\"unlock\":{\"mode\":\"progressive\",\"progressive\":{\"start_format_date\":\"2004-01-01\"}}}");
+        ConfigEditor.upgradeFile(file);                                      // ancien fichier : date reprise, départ noté
+        JsonObject root = JsonParser.parseString(Files.readString(file)).getAsJsonObject();
+        assertEquals("2004-01-01", ConfigEditor.get(root, "unlock.current_date").getAsString());
+        assertNull(ConfigEditor.get(root, "unlock.progressive.start_format_date"));
+        var day = java.time.LocalDate.parse(ConfigEditor.get(root, "unlock.progressive.start_real_date").getAsString());
+
+        JsonObject pace = new JsonObject();
+        pace.addProperty("unlock.progressive.days_per_step", 7);
+        ConfigEditor.apply(root, pace, day.plusDays(28));                    // 2 paliers de 14 jours : +6 mois
+        var unlock = ServerConfigParser.parse(new StringReader(root.toString())).config().unlock();
+        assertEquals("2004-07-01", unlock.formatDate(day.plusDays(28)).toString());
+        assertEquals("2004-10-01", unlock.formatDate(day.plusDays(35)).toString());
+
+        JsonObject date = new JsonObject();
+        date.addProperty("unlock.current_date", "2002-03-08");
+        ConfigEditor.apply(root, date, day.plusDays(100));                   // nouvelle date : on repart d'aujourd'hui
+        unlock = ServerConfigParser.parse(new StringReader(root.toString())).config().unlock();
+        assertEquals("2002-03-08", unlock.formatDate(day.plusDays(100)).toString());
+    }
+
+    @Test
     void refusesUnknownSettingCrossedBoundsAndChangedFile() throws IOException {
         Path file = dir.resolve("server.json");
         Files.writeString(file, "{}");

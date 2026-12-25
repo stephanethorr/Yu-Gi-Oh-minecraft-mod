@@ -719,6 +719,10 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
         ctx.waitForScreen(com.ygocraft.mod.client.screen.ConfigScreen.class);
         ctx.waitTicks(5);
         ctx.takeScreenshot("60_config_deblocage");
+        onConfig(ctx, c -> c.testChoose("unlock.mode", "progressive"));
+        ctx.waitTicks(3);
+        ctx.takeScreenshot("60b_config_progressif");
+        onConfig(ctx, c -> c.testChoose("unlock.mode", "fixed"));
         onConfig(ctx, c -> c.testTab("economy"));
         ctx.waitTicks(2);
         onConfig(ctx, c -> c.testType("economy.win_reward", "123"));

@@ -47,7 +47,7 @@ public final class ConfigEditor {
     private static List<Setting> settings() {
         List<Setting> s = new ArrayList<>();
         s.add(new Setting("unlock.mode", Type.CHOICE, 0, 0, List.of("fixed", "progressive"), true));
-        add(s, Type.DATE, "unlock.current_date", "unlock.progressive.start_real_date", "unlock.progressive.start_format_date");
+        add(s, Type.DATE, "unlock.current_date");
         num(s, 1, ANY, "unlock.progressive.days_per_step", "unlock.progressive.step_months");
         add(s, Type.UNLOCKS, "unlock.force_unlock", "unlock.force_lock");
         add(s, Type.BOOL, "banlist.use_recommended", "banlist.enforce_in_duels");
@@ -199,6 +199,61 @@ public final class ConfigEditor {
 
     private static final Gson PRETTY = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
 
+    private static final String START = "unlock.progressive.start_real_date";
+
+    private static void write(Path file, JsonObject root) throws IOException {
+        Path tmp = file.resolveSibling(file.getFileName() + ".tmp");
+        Files.writeString(tmp, PRETTY.toJson(root) + "\n", StandardCharsets.UTF_8);
+        Files.move(tmp, file, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
+    }
+
+    private static boolean progressive(JsonObject root) {
+        JsonElement mode = get(root, "unlock.mode");
+        return mode != null && mode.isJsonPrimitive() && mode.getAsString().equals("progressive");
+    }
+
+    /**
+     * Mode progressif : la date de départ réelle est tenue par le mod (notée si elle manque), et l'ancien
+     * {@code start_format_date} passe dans {@code current_date}. Retourne vrai si le fichier a changé.
+     */
+    static boolean upgrade(JsonObject root, LocalDate today) {
+        boolean changed = false;
+        JsonElement prog = get(root, "unlock.progressive");
+        JsonElement old = get(root, "unlock.progressive.start_format_date");
+        if (old != null) {
+            if (progressive(root)) set(root, "unlock.current_date", old);
+            prog.getAsJsonObject().remove("start_format_date");
+            changed = true;
+        }
+        if (progressive(root) && get(root, START) == null) {
+            set(root, START, new JsonPrimitive(today.toString()));
+            changed = true;
+        }
+        return changed;
+    }
+
+    /** {@link #upgrade} du fichier, au chargement par le serveur. */
+    public static synchronized void upgradeFile(Path file) throws IOException {
+        JsonObject root = JsonParser.parseString(Files.readString(file, StandardCharsets.UTF_8)).getAsJsonObject();
+        if (upgrade(root, LocalDate.now())) write(file, root);
+    }
+
+    /**
+     * Les changements sur le fichier lu. Changer le mode ou la date fait repartir la progression d'aujourd'hui ;
+     * changer seulement le rythme repart de la date atteinte (la date du jeu ne saute pas).
+     */
+    public static void apply(JsonObject root, JsonObject changes, LocalDate today) {
+        upgrade(root, today);
+        boolean restart = changes.has("unlock.mode") || changes.has("unlock.current_date");
+        boolean pace = changes.has("unlock.progressive.days_per_step") || changes.has("unlock.progressive.step_months");
+        String reached = pace && !restart && progressive(root) ? ServerConfigParser
+                .parse(new java.io.StringReader(root.toString())).config().unlock().formatDate(today).toString() : null;
+        changes.entrySet().forEach(e -> set(root, e.getKey(), e.getValue()));
+        if (reached != null) set(root, "unlock.current_date", new JsonPrimitive(reached));
+        if (progressive(root) && (restart || pace || get(root, START) == null))
+            set(root, START, new JsonPrimitive(today.toString()));
+    }
+
     /** Applique {@code changes} ({"chemin.du.reglage": valeur}) au fichier. Rien n'est écrit en cas de refus. */
     public static synchronized Result save(Path file, String expectedVersion, JsonObject changes, JsonObject defaults) {
         try {
@@ -207,10 +262,8 @@ public final class ConfigEditor {
             JsonObject root = JsonParser.parseString(content).getAsJsonObject();
             String bad = firstInvalid(root, changes, defaults);
             if (bad != null) return new Result(Status.INVALID, bad);
-            changes.entrySet().forEach(e -> set(root, e.getKey(), e.getValue()));
-            Path tmp = file.resolveSibling(file.getFileName() + ".tmp");
-            Files.writeString(tmp, PRETTY.toJson(root) + "\n", StandardCharsets.UTF_8);
-            Files.move(tmp, file, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
+            apply(root, changes, LocalDate.now());
+            write(file, root);
             return new Result(Status.SAVED, "");
         } catch (IOException | RuntimeException e) {
             return new Result(Status.IO_ERROR, String.valueOf(e.getMessage()));
