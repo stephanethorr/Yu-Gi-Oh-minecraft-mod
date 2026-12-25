@@ -92,6 +92,47 @@ class ServerConfigTest {
             assertEquals(0, c.banlist().maxCopies(35316708L, 3), "Time Seal interdite (blocage)");
             assertEquals(0, c.banlist().maxCopies(55773067L, 3), "Drop Off interdite (blocage)");
             assertEquals(0, c.banlist().maxCopies(29549364L, 3), "Mask of Restrict interdite (blocage)");
+            assertEquals(1, c.banlist().maxCopies(58775978L, 3), "Nightmare's Steelcage limitée (blocage)");
+            assertEquals(1, c.banlist().maxCopies(12923641L, 3), "Swords of Concealing Light limitée (blocage)");
+            assertEquals(1, c.banlist().maxCopies(54704216L, 3), "Nightmare Wheel limitée (blocage)");
+            assertEquals(1, c.banlist().maxCopies(18807108L, 3), "Spellbinding Circle limitée (blocage)");
+            assertEquals(1, c.banlist().maxCopies(29267084L, 3), "Shadow Spell limitée (blocage)");
+            assertEquals(1, c.banlist().maxCopies(50078509L, 3), "Fiendish Chain limitée (blocage)");
+            assertEquals(1, c.banlist().maxCopies(46083380L, 3), "Attraffic Control limitée (blocage)");
+            assertEquals(1, c.banlist().maxCopies(69296555L, 3), "Array of Revealing Light limitée (blocage)");
+            assertEquals(1, c.banlist().maxCopies(83266092L, 3), "Grave of the Super Ancient Organism limitée (blocage)");
+            assertEquals(1, c.banlist().maxCopies(85101228L, 3), "Morphtronic Bind limitée (blocage)");
+            assertEquals(1, c.banlist().maxCopies(36361633L, 3), "Threatening Roar limitée (blocage)");
+            assertEquals(1, c.banlist().maxCopies(98427577L, 3), "Scrap-Iron Scarecrow limitée (blocage)");
+            assertEquals(1, c.banlist().maxCopies(33782437L, 3), "One Day of Peace limitée (blocage)");
+            assertEquals(1, c.banlist().maxCopies(90502999L, 3), "Ground Collapse limitée (blocage)");
+            assertEquals(1, c.banlist().maxCopies(53334471L, 3), "Gozen Match limitée (blocage)");
+            assertEquals(1, c.banlist().maxCopies(90846359L, 3), "Rivalry of Warlords limitée (blocage)");
+            assertEquals(1, c.banlist().maxCopies(46480475L, 3), "Discord limitée (blocage)");
+            assertEquals(1, c.banlist().maxCopies(27581098L, 3), "Non-Fusion Area limitée (blocage)");
+            assertEquals(1, c.banlist().maxCopies(19844995L, 3), "Power Filter limitée (blocage)");
+            assertEquals(1, c.banlist().maxCopies(55271628L, 3), "Tyrant's Throes limitée (blocage)");
+            assertEquals(1, c.banlist().maxCopies(62784717L, 3), "Tour of Doom limitée (blocage)");
+            assertEquals(1, c.banlist().maxCopies(47084486L, 3), "Vanity's Fiend limitée (blocage)");
+            assertEquals(1, c.banlist().maxCopies(72634965L, 3), "Vanity's Ruler limitée (blocage)");
+            assertEquals(1, c.banlist().maxCopies(42009836L, 3), "Fossil Dyna Pachycephalo limitée (blocage)");
+            assertEquals(1, c.banlist().maxCopies(84478195L, 3), "Barrier Statue of the Abyss limitée (blocage)");
+            assertEquals(1, c.banlist().maxCopies(19740112L, 3), "Barrier Statue of the Drought limitée (blocage)");
+            assertEquals(1, c.banlist().maxCopies(46145256L, 3), "Barrier Statue of the Heavens limitée (blocage)");
+            assertEquals(1, c.banlist().maxCopies(47961808L, 3), "Barrier Statue of the Inferno limitée (blocage)");
+            assertEquals(1, c.banlist().maxCopies(73356503L, 3), "Barrier Statue of the Stormwinds limitée (blocage)");
+            assertEquals(1, c.banlist().maxCopies(10963799L, 3), "Barrier Statue of the Torrent limitée (blocage)");
+            assertEquals(1, c.banlist().maxCopies(81674782L, 3), "Dimensional Fissure limitée (blocage)");
+            assertEquals(1, c.banlist().maxCopies(30241314L, 3), "Macro Cosmos limitée (blocage)");
+            assertEquals(1, c.banlist().maxCopies(53341729L, 3), "Light-Imprisoning Mirror limitée (blocage)");
+            assertEquals(1, c.banlist().maxCopies(99735427L, 3), "Shadow-Imprisoning Mirror limitée (blocage)");
+            assertEquals(1, c.banlist().maxCopies(33950246L, 3), "Royal Command limitée (blocage)");
+            assertEquals(1, c.banlist().maxCopies(60627999L, 3), "Sanguine Swamp limitée (blocage)");
+            assertEquals(1, c.banlist().maxCopies(76721030L, 3), "Tyrant's Tirade limitée (blocage)");
+            assertEquals(1, c.banlist().maxCopies(38318146L, 3), "Tyrant's Tantrum limitée (blocage)");
+            assertEquals(1, c.banlist().maxCopies(71564252L, 3), "Thunder King Rai-Oh limitée (blocage)");
+            assertEquals(1, c.banlist().maxCopies(84636823L, 3), "Spell Canceller limitée (blocage)");
+            assertEquals(1, c.banlist().maxCopies(60682203L, 3), "Cold Wave limitée (blocage)");
         }
     }
 

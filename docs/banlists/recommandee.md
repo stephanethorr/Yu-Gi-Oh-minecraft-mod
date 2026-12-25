@@ -123,6 +123,47 @@ sont refusés en duel. Les joueurs qui en ont sont prévenus à leur connexion.
 | Black Whirlwind (RGBT) | Chaque Invocation Normale d'un Blackwing en cherche un autre : avantage sans coût, cumulé avec plusieurs exemplaires. |
 | One for One (RGBT) | Sort un monstre de Niveau 1 du Deck à la demande : moteur de Synchros dès le premier tour. |
 | Infernity Launcher (TSHD) | Remet deux Infernity sur le Terrain dès que la main est vide ; avec Infernity Mirage et les Synchros, il rejoue en boucle (limité ensuite en vrai). |
+| Nightmare's Steelcage | Blocage : Empêche un monstre ou l'adversaire d'attaquer : un seul exemplaire. |
+| Swords of Concealing Light | Blocage : Empêche un monstre ou l'adversaire d'attaquer : un seul exemplaire. |
+| Nightmare Wheel | Blocage : Empêche un monstre ou l'adversaire d'attaquer : un seul exemplaire. |
+| Spellbinding Circle | Blocage : Empêche un monstre ou l'adversaire d'attaquer : un seul exemplaire. |
+| Shadow Spell | Blocage : Empêche un monstre ou l'adversaire d'attaquer : un seul exemplaire. |
+| Fiendish Chain | Blocage : Empêche un monstre ou l'adversaire d'attaquer : un seul exemplaire. |
+| Attraffic Control | Blocage : Empêche un monstre ou l'adversaire d'attaquer : un seul exemplaire. |
+| Array of Revealing Light | Blocage : Empêche un monstre ou l'adversaire d'attaquer : un seul exemplaire. |
+| Grave of the Super Ancient Organism | Blocage : Empêche un monstre ou l'adversaire d'attaquer : un seul exemplaire. |
+| Morphtronic Bind | Blocage : Empêche un monstre ou l'adversaire d'attaquer : un seul exemplaire. |
+| Threatening Roar | Blocage : Empêche un monstre ou l'adversaire d'attaquer : un seul exemplaire. |
+| Scrap-Iron Scarecrow | Blocage : Empêche un monstre ou l'adversaire d'attaquer : un seul exemplaire. |
+| One Day of Peace | Blocage : Empêche un monstre ou l'adversaire d'attaquer : un seul exemplaire. |
+| Ground Collapse | Blocage : Empêche un monstre ou l'adversaire d'attaquer : un seul exemplaire. |
+| Gozen Match | Blocage : Interdit des Invocations, des Types ou des Attributs : un seul exemplaire. |
+| Rivalry of Warlords | Blocage : Interdit des Invocations, des Types ou des Attributs : un seul exemplaire. |
+| Discord | Blocage : Interdit des Invocations, des Types ou des Attributs : un seul exemplaire. |
+| Non-Fusion Area | Blocage : Interdit des Invocations, des Types ou des Attributs : un seul exemplaire. |
+| Power Filter | Blocage : Interdit des Invocations, des Types ou des Attributs : un seul exemplaire. |
+| Tyrant's Throes | Blocage : Interdit des Invocations, des Types ou des Attributs : un seul exemplaire. |
+| Tour of Doom | Blocage : Interdit des Invocations, des Types ou des Attributs : un seul exemplaire. |
+| Vanity's Fiend | Blocage : Interdit des Invocations, des Types ou des Attributs : un seul exemplaire. |
+| Vanity's Ruler | Blocage : Interdit des Invocations, des Types ou des Attributs : un seul exemplaire. |
+| Fossil Dyna Pachycephalo | Blocage : Interdit des Invocations, des Types ou des Attributs : un seul exemplaire. |
+| Barrier Statue of the Abyss | Blocage : Interdit des Invocations, des Types ou des Attributs : un seul exemplaire. |
+| Barrier Statue of the Drought | Blocage : Interdit des Invocations, des Types ou des Attributs : un seul exemplaire. |
+| Barrier Statue of the Heavens | Blocage : Interdit des Invocations, des Types ou des Attributs : un seul exemplaire. |
+| Barrier Statue of the Inferno | Blocage : Interdit des Invocations, des Types ou des Attributs : un seul exemplaire. |
+| Barrier Statue of the Stormwinds | Blocage : Interdit des Invocations, des Types ou des Attributs : un seul exemplaire. |
+| Barrier Statue of the Torrent | Blocage : Interdit des Invocations, des Types ou des Attributs : un seul exemplaire. |
+| Dimensional Fissure | Blocage : Coupe des effets, des Magies, des Pièges, la recherche ou le Cimetière : un seul exemplaire. |
+| Macro Cosmos | Blocage : Coupe des effets, des Magies, des Pièges, la recherche ou le Cimetière : un seul exemplaire. |
+| Light-Imprisoning Mirror | Blocage : Coupe des effets, des Magies, des Pièges, la recherche ou le Cimetière : un seul exemplaire. |
+| Shadow-Imprisoning Mirror | Blocage : Coupe des effets, des Magies, des Pièges, la recherche ou le Cimetière : un seul exemplaire. |
+| Royal Command | Blocage : Coupe des effets, des Magies, des Pièges, la recherche ou le Cimetière : un seul exemplaire. |
+| Sanguine Swamp | Blocage : Coupe des effets, des Magies, des Pièges, la recherche ou le Cimetière : un seul exemplaire. |
+| Tyrant's Tirade | Blocage : Coupe des effets, des Magies, des Pièges, la recherche ou le Cimetière : un seul exemplaire. |
+| Tyrant's Tantrum | Blocage : Coupe des effets, des Magies, des Pièges, la recherche ou le Cimetière : un seul exemplaire. |
+| Thunder King Rai-Oh | Blocage : Coupe des effets, des Magies, des Pièges, la recherche ou le Cimetière : un seul exemplaire. |
+| Spell Canceller | Blocage : Coupe des effets, des Magies, des Pièges, la recherche ou le Cimetière : un seul exemplaire. |
+| Cold Wave | Blocage : Coupe des effets, des Magies, des Pièges, la recherche ou le Cimetière : un seul exemplaire. |
 
 ## Semi-limitées (2 exemplaires)
 
