@@ -378,7 +378,8 @@ public final class ClientCardData {
         raw.put(97452818L, com.google.gson.JsonParser.parseString(MOON_TOKEN).getAsJsonObject());
         raw.put(53855410L, com.google.gson.JsonParser.parseString(DOPPEL_TOKEN).getAsJsonObject());
         raw.put(42671152L, com.google.gson.JsonParser.parseString(MALUS_TOKEN).getAsJsonObject());
-        raw.put(15629802L, com.google.gson.JsonParser.parseString(MAIZE_TOKEN, WALTZ_TOKEN).getAsJsonObject());
+        raw.put(74983882L, com.google.gson.JsonParser.parseString(MAIZE_TOKEN).getAsJsonObject());
+        raw.put(15629802L, com.google.gson.JsonParser.parseString(WALTZ_TOKEN).getAsJsonObject());
         raw.put(23116809L, com.google.gson.JsonParser.parseString(FIREBALL_TOKEN).getAsJsonObject());
         raw.put(93130022L, com.google.gson.JsonParser.parseString(OPTION_TOKEN).getAsJsonObject());
         raw.put(83239740L, com.google.gson.JsonParser.parseString(OYSTER_TOKEN).getAsJsonObject());
