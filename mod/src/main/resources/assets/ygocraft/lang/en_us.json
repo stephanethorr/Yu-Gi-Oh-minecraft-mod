@@ -1543,6 +1543,8 @@
   "ygocraft.option.aqua_both": "Both",
   "ygocraft.ui.action.activate.absorb_synchro": "Equip Synchro",
   "ygocraft.ui.action.activate.release": "Summon equipped",
+  "ygocraft.ui.action.activate.ashes_mill": "Deck to GY",
+  "ygocraft.ui.action.activate.ashes_back": "Banished to GY",
   "ygocraft.ui.action.activate.dive": "Direct attack",
   "ygocraft.select.gain_atk": "Choose the monster that gains ATK",
   "ygocraft.ui.action.activate.deploy": "Summon Army",

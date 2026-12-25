@@ -663,6 +663,8 @@ public interface EffectContext {
     void halveBattleDamage(int player);
     /** Cette carte a été Sacrifiée ce tour ; {@code byEffect} : seulement par un effet ou son coût (Lich Lord). */
     boolean tributedThisTurn(CardInstance c, boolean byEffect);
+    /** La carte vient de quitter sa zone parce qu'elle a été Sacrifiée (et n'a pas rebougé depuis). */
+    boolean leftByTribute(CardInstance c);
 
     /** Place une carte sur le dessus du deck de son propriétaire. */
     void sendToDeckTop(CardInstance c);
