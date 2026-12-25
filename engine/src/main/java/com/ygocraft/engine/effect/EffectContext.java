@@ -431,6 +431,8 @@ public interface EffectContext {
     boolean ritualAllowed(CardInstance ritual);
     boolean ritualAlone(CardInstance tribute, CardInstance ritual);
     boolean ritualSummon(CardInstance ritual, List<CardInstance> tributes, boolean exactLevels);
+    /** Rituel dont les Sacrifices sont des monstres face recto de l'un ou l'autre Terrain, Niveaux exacts (Forbidden Arts of the Gishki). */
+    boolean ritualSummonFromEitherField(CardInstance ritual, List<CardInstance> tributes);
 
     /** Nombre d'unités de matériel attachées à un monstre Xyz. */
     int overlayCount(CardInstance xyz);
@@ -1301,6 +1303,8 @@ public interface EffectContext {
 
     /** Ce monstre ne peut pas servir de Matériel Synchro tant qu'il reste sur le Terrain. */
     void forbidSynchroMaterial(CardInstance monster);
+    /** Ne sert de Matériel Synchro que pour un Synchro de cet archétype, tant qu'il reste là (Vylon Element). */
+    void restrictSynchroMaterialTo(CardInstance monster, String archetype);
     /** Ce tour, si {@code attacker} attaque, son adversaire ne peut cibler aucun monstre jusqu'à la fin du Damage Step (Force Resonator). */
     void lockMonsterTargetingWhileAttacking(CardInstance attacker);
     /** Ce tour, {@code monster} (adverse) peut servir de Matériel Synchro au contrôleur comme s'il le contrôlait (Synchro Material). */

@@ -814,6 +814,10 @@ public final class EffectParts {
         /** « If a [filtre] monster you control would be destroyed, you can destroy this card instead » (Desert Protector) : demandé. */
         OPTIONAL_DESTROYED_INSTEAD,
         /** « If this face-up card would be destroyed, you can detach 1 Xyz Material from this card instead » : demandé. */
+        /** les monstres concernés peuvent détacher 1 de LEURS Matériels à la place d'une destruction, règle donnée par une autre carte (Maestroke) */
+        GRANTS_DETACH_INSTEAD,
+        /** l'activation d'un effet de monstre LUMIÈRE ne peut pas être annulée (Constellar Belt) ; filtre non utilisé */
+        LIGHT_ACTIVATIONS_CANNOT_BE_NEGATED,
         /** Carte face recto : « you can detach 1 Xyz Material from a monster you control instead » (Xyz Territory). */
         MAY_DETACH_ANY_INSTEAD,
         MAY_DETACH_INSTEAD,

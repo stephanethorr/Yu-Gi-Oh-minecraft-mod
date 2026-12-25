@@ -1628,5 +1628,8 @@
   "ygocraft.select.detach_effect": "Choose the material to detach",
   "ygocraft.select.rocket_upkeep": "Send your whole hand to the GY, or destroy this card?",
   "ygocraft.select.return_wind": "Choose the WIND monster to return to the bottom of your Deck",
-  "ygocraft.option.send_hand": "Send hand"
+  "ygocraft.option.send_hand": "Send hand",
+  "ygocraft.select.declare_type_card": "Declare a card type",
+  "ygocraft.select.order_bottom": "Choose the order of the cards sent to the bottom of the Deck",
+  "ygocraft.select.tetrogre_discard": "Discard 1 card to negate the effect?"
 }

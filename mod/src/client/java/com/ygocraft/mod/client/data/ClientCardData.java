@@ -121,13 +121,15 @@ public final class ClientCardData {
     /** Ulevo, Meteo the Matchless, Xexex, Eternia : Invoqués seulement avec 3 Sacrifices, jamais Posés (le serveur le revérifie). */
     public static synchronized boolean mustTributeThree(long id) {
         return englishText(id).contains("must be Tribute Summoned by offering 3") || englishText(id).contains("must be Tribute Summoned by Tributing 3")
-                || englishText(id).contains("Requires 3 Tributes to Normal Summon");                                       // Obelisk
+                || englishText(id).matches("(?s).*Requires 3 (\"[^\"]+\" )?Tributes to Normal Summon.*");      // Obelisk, Hercules
     }
 
-    /** Attribut des monstres pour lesquels cette carte vaut 2 Sacrifices (Double Coston, Whirlwind Prodigy…), ou null (le serveur le revérifie). */
-    public static synchronized String doubleTributeFor(long id) {
-        var m = java.util.regex.Pattern.compile("Tribute Summon(?:ing| of) an? (\\w+) monster").matcher(englishText(id));
-        return englishText(id).contains("as 2 Tributes") && m.find() ? m.group(1) : null;
+    /** {@code material} vaut 2 Sacrifices pour {@code summoned} (par Attribut, ou par archétype : Génome Colonie de Chrome). Le serveur le revérifie. */
+    public static synchronized boolean countsAsTwo(long material, CardInfo summoned) {
+        var m = java.util.regex.Pattern.compile("Tribute Summon(?:ing| of) an? \"?([\\w-]+)\"? monster").matcher(englishText(material));
+        if (!englishText(material).contains("as 2 Tributes") || !m.find()) return false;
+        JsonObject c = raw.get(summoned.id());
+        return summoned.attribute().equalsIgnoreCase(m.group(1)) || c != null && c.getAsJsonObject("name").get("en").getAsString().contains(m.group(1));
     }
 
     /** Behemoth the King of All Animals : peut être Invoqué / Posé Normalement avec 1 Sacrifice (le serveur le revérifie). */

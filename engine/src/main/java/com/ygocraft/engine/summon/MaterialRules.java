@@ -136,9 +136,9 @@ public final class MaterialRules {
         return fusion.monster().namedMaterials().isEmpty() && m.find() ? m.group(1) != null ? m.group(1) : m.group(2) : null;
     }
 
-    private static final java.util.regex.Pattern ARCH_ATTR = java.util.regex.Pattern.compile("^1 \"([^\"]+)\" monster \\+ 1 ([A-Z]+) monster");
+    private static final java.util.regex.Pattern ARCH_ATTR = java.util.regex.Pattern.compile("^1 \"([^\"]+)\" monster \\+ 1 ([A-Z]+|[A-Z][a-z-]+(?=-Type))(?:-Type)? monster");
 
-    /** « 1 "Elemental HERO" monster + 1 EARTH monster » (Elemental HERO Gaia) : (archétype, Attribut), sinon {@code null}. */
+    /** « 1 "Elemental HERO" monster + 1 EARTH monster » (Elemental HERO Gaia) : (archétype, Attribut ou Type : Gem-Knight Citrine), sinon {@code null}. */
     private static java.util.regex.MatchResult archetypeAndAttribute(CardData fusion) {
         var m = ARCH_ATTR.matcher(fusion.text());
         return fusion.monster().namedMaterials().isEmpty() && m.find() ? m.toMatchResult() : null;
@@ -146,7 +146,7 @@ public final class MaterialRules {
 
     private static boolean archetypeOf(CardData m, java.util.regex.MatchResult r) { return m.name().contains(r.group(1)); }
 
-    private static boolean attributeOf(CardData m, java.util.regex.MatchResult r) { return m.monster().attribute().name().equals(r.group(2)); }
+    private static boolean attributeOf(CardData m, java.util.regex.MatchResult r) { return m.monster().attribute().name().equals(r.group(2)) || m.monster().race() == race(r.group(2)); }
 
     private static final java.util.regex.Pattern N_OR_MORE_ARCHETYPE =
             java.util.regex.Pattern.compile("^(\\d) or more ([A-Z][a-z-]+?)-Type \"([^\"]+)\" monsters");
@@ -353,6 +353,7 @@ public final class MaterialRules {
 
     private static final java.util.regex.Pattern ONE_TUNER_AND_NAMED = java.util.regex.Pattern.compile("1 Tuner \\+ \"([^\"]+)\"");
     private static final java.util.regex.Pattern TWO_TUNERS = java.util.regex.Pattern.compile("^2 Tuners \\+ \"([^\"]+)\"");
+    private static final java.util.regex.Pattern TWO_TUNERS_FAMILY = java.util.regex.Pattern.compile("^2 Tuners \\+ 1 non-Tuner \"([^\"]+)\" monster");
     private static final java.util.regex.Pattern SYNCHRO_TUNER = java.util.regex.Pattern.compile("^1 Tuner Synchro Monster \\+ \"([^\"]+)\"");
     private static final String DRAGON_SYNCHRO_AND_WARRIOR = "1 Dragon-Type Synchro Monster + 1 Warrior-Type monster";
 
@@ -433,6 +434,10 @@ public final class MaterialRules {
         if (double2.find()) {
             if (tuners != 2 || materials.size() != 3 || java.util.stream.IntStream.range(0, 3)
                     .noneMatch(i -> !tuning.get(i) && materials.get(i).name().equals(double2.group(1)))) return false;
+        } else if (TWO_TUNERS_FAMILY.matcher(synchro.text()).find()) {                // Vylon Omega
+            var fam = TWO_TUNERS_FAMILY.matcher(synchro.text());
+            if (!fam.find() || tuners != 2 || materials.size() != 3 || java.util.stream.IntStream.range(0, 3)
+                    .noneMatch(i -> !tuning.get(i) && materials.get(i).name().contains(fam.group(1)))) return false;
         } else if (tuners != 1) return false;
         var synTuner = SYNCHRO_TUNER.matcher(synchro.text());               // « 1 Tuner Synchro Monster + "Stardust Dragon" »
         if (synTuner.find() && (materials.size() != 2 || java.util.stream.IntStream.range(0, 2)
