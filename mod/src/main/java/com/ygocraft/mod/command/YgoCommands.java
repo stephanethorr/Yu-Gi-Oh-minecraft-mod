@@ -125,8 +125,8 @@ public final class YgoCommands {
     /**
      * Commandes d'administration, réservées aux opérateurs (niveau « maître du jeu »), avec auto-complétion :
      * <ul>
-     *   <li>{@code /ygo admin cards <joueurs> [extension]} : chaque carte (de tout le catalogue, ou d'une extension,
-     *       débloquée ou non) complétée à 3 exemplaires ;</li>
+     *   <li>{@code /ygo admin cards <joueurs> [extension]} : chaque carte (de tout le catalogue, ou d'une extension)
+     *       débloquée sur le serveur, complétée à 3 exemplaires ;</li>
      *   <li>{@code /ygo admin card <joueurs> <id>} : un exemplaire d'une carte précise ;</li>
      *   <li>{@code /ygo admin points <joueurs> <montant>} : crédite la monnaie des boosters (solde plafonné par la config) ;</li>
      *   <li>{@code /ygo admin images download} : copie de secours de toutes les images sur le serveur.</li>
@@ -163,8 +163,11 @@ public final class YgoCommands {
         var incomplete = com.ygocraft.mod.data.CardDataReloader.incompleteSets();
         if (set != null && incomplete.stream().anyMatch(s -> s.equalsIgnoreCase(set.trim())))
             return reply(src, "ygocraft.admin.error.set_incomplete");          // pas encore entièrement scriptée
-        var ids = com.ygocraft.core.profile.AdminGrants.cards(com.ygocraft.mod.data.CardDataReloader.catalog(), set, incomplete);
-        if (ids.isEmpty()) return reply(src, "ygocraft.admin.error.unknown_set");
+        var ids = com.ygocraft.core.profile.AdminGrants.cards(com.ygocraft.mod.data.CardDataReloader.catalog(), set, incomplete,
+                com.ygocraft.mod.config.ServerConfigLoader.unlockPolicy());
+        if (ids.isEmpty()) return reply(src, set != null && com.ygocraft.core.profile.AdminGrants.cards(
+                com.ygocraft.mod.data.CardDataReloader.catalog(), set).isEmpty()
+                ? "ygocraft.admin.error.unknown_set" : "ygocraft.admin.error.set_locked");
         int done = 0;
         for (ServerPlayer target : targets) {
             var profile = com.ygocraft.mod.profile.ProfileManager.get().online(target.getUUID()).orElse(null);

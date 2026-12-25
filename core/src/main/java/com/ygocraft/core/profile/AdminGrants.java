@@ -2,6 +2,7 @@ package com.ygocraft.core.profile;
 
 import com.ygocraft.core.catalog.CardCatalog;
 import com.ygocraft.core.catalog.CardPrinting;
+import com.ygocraft.core.rules.UnlockPolicy;
 
 import java.util.Collection;
 import java.util.LinkedHashSet;
@@ -37,16 +38,18 @@ public final class AdminGrants {
 
     /**
      * Comme {@link #cards(CardCatalog, String)}, mais sans les extensions pas encore entièrement scriptées
-     * ({@code incompleteSets}) : aucune de leurs cartes, sauf celles réimprimées dans une extension finie. Une extension
-     * finie mais verrouillée par la date est donnée quand même. @return vide si l'extension demandée est incomplète
+     * ({@code incompleteSets}) : aucune de leurs cartes, sauf celles réimprimées dans une extension finie. Seules les
+     * cartes débloquées sur le serveur ({@code unlock} : date et force_*) sont données.
+     * @return vide si l'extension demandée est incomplète ou n'a encore aucune carte débloquée
      */
-    public static Set<Long> cards(CardCatalog catalog, String setCode, Set<String> incompleteSets) {
+    public static Set<Long> cards(CardCatalog catalog, String setCode, Set<String> incompleteSets, UnlockPolicy unlock) {
         boolean one = setCode != null && !setCode.isBlank();
         Set<Long> ids = new LinkedHashSet<>();
         for (var s : catalog.sets()) {
             if (incompleteSets.contains(s.code()) || (one && !s.code().equalsIgnoreCase(setCode.trim()))) continue;
             catalog.printingsInSet(s.code()).stream().map(CardPrinting::cardId).forEach(ids::add);
         }
+        ids.removeIf(id -> !unlock.isCardUnlocked(id, catalog));
         return ids;
     }
 

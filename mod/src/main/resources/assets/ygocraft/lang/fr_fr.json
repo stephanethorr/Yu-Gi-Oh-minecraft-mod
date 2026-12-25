@@ -114,6 +114,7 @@
   "ygocraft.shop.locked": "Verrouillé",
   "ygocraft.shop.locked.hint": "Extension pas encore sortie sur ce serveur.",
   "ygocraft.shop.error.locked": "Ce booster est encore verrouillé : son extension n'est pas encore sortie.",
+  "ygocraft.admin.error.set_locked": "Aucune carte débloquée à donner : l'extension n'est pas encore sortie à la date du serveur.",
   "ygocraft.admin.cards.done": "%1$s : %2$s cartes complétées à 3 exemplaires (+%3$s).",
   "ygocraft.admin.cards.received": "Un administrateur vous a donné toutes les cartes en 3 exemplaires (%1$s cartes, +%2$s).",
   "ygocraft.admin.points.done": "%1$s : +%2$s %3$s.",

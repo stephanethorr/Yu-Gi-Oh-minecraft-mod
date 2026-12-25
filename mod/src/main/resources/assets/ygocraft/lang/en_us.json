@@ -114,6 +114,7 @@
   "ygocraft.shop.locked": "Locked",
   "ygocraft.shop.locked.hint": "This set is not released on this server yet.",
   "ygocraft.shop.error.locked": "This booster is still locked: its set is not released yet.",
+  "ygocraft.admin.error.set_locked": "No unlocked card to give: that set is not released yet at the server date.",
   "ygocraft.admin.cards.done": "%1$s: %2$s cards topped up to 3 copies (+%3$s).",
   "ygocraft.admin.cards.received": "An administrator gave you every card in 3 copies (%1$s cards, +%2$s).",
   "ygocraft.admin.points.done": "%1$s: +%2$s %3$s.",
