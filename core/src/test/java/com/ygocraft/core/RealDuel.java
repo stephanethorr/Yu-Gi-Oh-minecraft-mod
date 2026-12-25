@@ -91,9 +91,13 @@ final class RealDuel {
     }
 
     /** Carte des données réelles, par son nom anglais exact. */
-    static CardData card(String name) {
-        return catalog().all().stream().filter(c -> c.name().equals(name)).findFirst()
-                .orElseThrow(() -> new AssertionError("carte absente des données : " + name));
+    private static java.util.Map<String, CardData> byName;
+
+    static synchronized CardData card(String name) {
+        if (byName == null) byName = catalog().all().stream().collect(java.util.stream.Collectors.toMap(CardData::name, c -> c, (a, b) -> a));
+        CardData c = byName.get(name);
+        if (c == null) throw new AssertionError("carte absente des données : " + name);
+        return c;
     }
 
     final DuelEngine e;

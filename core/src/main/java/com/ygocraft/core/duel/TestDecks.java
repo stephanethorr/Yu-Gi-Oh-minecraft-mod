@@ -38,19 +38,19 @@ public final class TestDecks {
 
     private static List<Long> allowed(CardCatalog catalog, CardScriptRegistry scripts,
                                       java.util.function.Predicate<com.ygocraft.core.catalog.CardSetInfo> setFilter, Banlist banlist) {
-        List<Long> pool = new ArrayList<>();
+        java.util.Set<Long> pool = new java.util.LinkedHashSet<>();   // Set : une liste rendait chaque deck quadratique
         for (var set : catalog.sets()) {
             if (!setFilter.test(set)) continue;
             for (CardPrinting p : catalog.printingsInSet(set.code())) {
                 CardData c = catalog.get(p.cardId());
-                if (!c.isExtraDeck() && (c.isNormalMonster() || scripts.has(c.id())) && !pool.contains(c.id())) pool.add(c.id());
+                if (!c.isExtraDeck() && (c.isNormalMonster() || scripts.has(c.id()))) pool.add(c.id());
             }
         }
         // shortcut: si les interdictions ne laissent pas 14 cartes, le deck de prêt les ignore plutôt que de planter
         List<Long> legal = pool.stream().filter(id -> banlist.maxCopies(id, 3) > 0).toList();
         if (legal.size() >= 14) return legal;
         if (pool.size() < 14) throw new IllegalStateException("Not enough playable cards for a test deck: " + pool.size());
-        return pool;
+        return List.copyOf(pool);
     }
 
     private static DuelDeck random(List<Long> pool, RandomGenerator rng, Banlist banlist) {

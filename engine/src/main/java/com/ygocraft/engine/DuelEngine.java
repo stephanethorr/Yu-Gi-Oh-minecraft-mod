@@ -4398,7 +4398,7 @@ public final class DuelEngine {
 
     private boolean ruleActive(EffectParts.RestrictionKind kind) {
         for (CardInstance src : state.allCards()) {
-            if (src == consideredGone || !src.zone().isOnField() || !src.isFaceUp() || effectsNegated(src)) continue;
+            if (src == consideredGone || !src.zone().isOnField() || !src.isFaceUp() || !mayDeclare(src, kind) || effectsNegated(src)) continue;
             for (EffectDefinition e : effectsOf(src))
                 if (e.restriction() != null && e.restriction().kind() == kind) return true;
         }
@@ -5439,7 +5439,7 @@ public final class DuelEngine {
 
     private boolean cardRestrictionActive(EffectParts.RestrictionKind kind) {
         for (CardInstance src : state.allCards()) {
-            if (!src.zone().isOnField() || !src.isFaceUp() || src.data.isTrap()) continue;
+            if (!src.zone().isOnField() || !src.isFaceUp() || src.data.isTrap() || !mayDeclare(src, kind)) continue;
             for (EffectDefinition e : effectsOf(src))
                 // Jinzo l'emporte sur Skill Drain (un Piège) : ne pas le vérifier pour NEGATE_TRAPS évite aussi la boucle ;
                 // skillDrained (coûteux) seulement pour une carte qui porte la règle
