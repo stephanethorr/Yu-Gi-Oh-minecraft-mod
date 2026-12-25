@@ -15,16 +15,17 @@ find "$R"/engine/src/main "$R"/core/src/main -name '*.java' > "$O/main.txt"; fin
 javac --release 25 -nowarn -encoding UTF-8 -cp "$G" -d "$O/main" @"$O/main.txt" 2>&1 | grep -v 'Picked\|^Note:'
 javac --release 25 -nowarn -encoding UTF-8 -cp "$G$S$J$S$O/main" -d "$O/test" @"$O/test.txt" 2>&1 | grep -v 'Picked\|^Note:'
 cd "$R/core" || exit 1
-if [ "$1" = --parallel ]; then   # toute la suite, une JVM par classe (par méthode pour le fuzz) sur tous les cœurs ; journaux dans $O/logs
-  mkdir -p "$O/logs"; L="$O/logs"; export O S G J L
-  one() { n="${1##*.}"; t=$SECONDS; java -Dfile.encoding=UTF-8 -Xmx2g -cp "$O/main$S$O/test$S$G$S$J" org.junit.platform.console.ConsoleLauncher --disable-banner --details=summary "$1" > "$L/${n//[^A-Za-z0-9#]/_}.log" 2>&1 || echo "ÉCHEC $1"; echo "$((SECONDS-t)) $n" >> "$O/durations.txt"; }
+if [ "$1" = --parallel ]; then   # toute la suite sur tous les cœurs : 10 classes par JVM (données et JIT partagés), un fuzz par JVM ; journaux dans $O/logs
+  mkdir -p "$O/logs" "$O/xml"; L="$O/logs"; export O S G J L
+  one() { n="${1##*.}"; n="${n//[^A-Za-z0-9#]/_}"; java -Dfile.encoding=UTF-8 -Xmx2g -cp "$O/main$S$O/test$S$G$S$J" org.junit.platform.console.ConsoleLauncher --disable-banner --details=summary --reports-dir="$O/xml/$n" $1 > "$L/$n.log" 2>&1 || echo "ÉCHEC $n ($L/$n.log)"; }
   export -f one
   { for f in "$R"/core/src/test/java/com/ygocraft/core/FocusFuzz[0-9]*Test.java; do c="com.ygocraft.core.$(basename "$f" .java)"
       grep -A1 '^ *@Test' "$f" | sed -n 's/.*void \([A-Za-z0-9_]*\)(.*/--select-method='"$c"'#\1/p'; done
-    (cd "$O/test" && find . -name '*Test.class' ! -name 'FocusFuzz*Test.class' | sed 's|^\./||;s|/|.|g;s|\.class$||;s|^|--select-class=|'); } > "$O/jobs.txt"
-  xargs -P "$(nproc)" -I{} bash -c 'one "$1"' _ {} < "$O/jobs.txt" | tee "$O/failed.txt"
-  echo "$(wc -l < "$O/jobs.txt") lancements, $(cat "$L"/*.log | sed -n 's/^\[ *\([0-9]*\) tests successful.*/\1/p' | paste -sd+ | bc) tests réussis, $(wc -l < "$O/failed.txt") lancements en échec"
-  echo "Les plus lents (s) :"; sort -rn "$O/durations.txt" | head -15
+    (cd "$O/test" && find . -name '*Test.class' ! -name 'FocusFuzz*Test.class' | sed 's|^\./||;s|/|.|g;s|\.class$||;s|^|--select-class=|') | sort | xargs -n 10; } > "$O/jobs.txt"
+  tr '\n' '\0' < "$O/jobs.txt" | xargs -0 -P "$(nproc)" -I{} bash -c 'one "$1"' _ {} | tee "$O/failed.txt"
+  cat "$O"/xml/*/*.xml | awk -F'"' '/<testcase /{for(i=1;i<NF;i++){if($i~/ classname=$/)c=$(i+1);if($i~/ time=$/)t=$(i+1)} sub(/.*\./,"",c);d[c]+=t} END{for(c in d)printf "%d %s\n",d[c]+.5,c}' | sort -rn > "$O/durations.txt"
+  echo "$(wc -l < "$O/jobs.txt") lancements, $(cat "$L"/*.log | sed -n 's/^\[ *\([0-9]*\) tests successful.*/\1/p' | paste -sd+ | bc) tests réussis, $(wc -l < "$O/failed.txt") lancements en échec, ${SECONDS} s"
+  echo "Classes les plus lentes (s) :"; head -15 "$O/durations.txt"
   [ ! -s "$O/failed.txt" ]; exit
 fi
 java -Dfile.encoding=UTF-8 -cp "$O/main$S$O/test$S$G$S$J" org.junit.platform.console.ConsoleLauncher --disable-banner --details=summary "$@" 2>&1 | grep -v 'Picked\|WARNING\|deprecated\|Please use'
