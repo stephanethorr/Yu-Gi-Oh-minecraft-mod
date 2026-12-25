@@ -878,6 +878,8 @@ public interface EffectContext {
      * Restriction flottante jusqu'à la fin de CE tour, même si la carte source quitte le Terrain (A Feint Plan : « this
      * turn »). Le filtre est évalué avec cette carte source et ce contrôleur.
      */
+    /** Ce tour, les dommages d'effet que {@code player} subirait des cartes adverses sont subis par leur contrôleur (Extra Veiler). */
+    void reflectEffectDamageThisTurn(int player);
     /** Ce tour, {@code player} ne subit aucun dommage d'effet (Cocoon Veil, pour les deux joueurs). */
     void preventEffectDamageThisTurn(int player);
     void restrictThisTurn(EffectParts.RestrictionKind kind, EffectParts.CardFilter affected);

@@ -982,6 +982,14 @@ public final class EffectParts {
         PROCEDURE_CHECKS_CHOSEN,
         /** règle de la carte : avant la résolution d'un effet de monstre adverse qui la cible, regarder la main adverse et en défausser 1 (Machina Fortress) */
         LOOKS_AT_HAND_WHEN_TARGETED,
+        /** « the other Synchro Material is 1 … in your hand » : filtre du partenaire (Malefic Parallel Gear) */
+        SYNCHRO_PARTNER_FROM_HAND,
+        /** pendant que ce monstre attaque, son adversaire n'active aucune carte Magie / Piège (Frozen Fitzgerald) */
+        LOCKS_SPELL_TRAPS_WHILE_ATTACKING,
+        /** un monstre concerné, seul à devoir être détruit, peut l'être « à la place » en bannissant un du Cimetière (Archfiend Empress) */
+        LONE_GRAVE_BANISH_SUBSTITUTE,
+        /** un Piège-Monstre concerné, détruit par l'adversaire, est Posé à la place (Tiki Soul) */
+        SET_INSTEAD_OF_DESTRUCTION,
         /** les cartes concernées ne sont pas détruites par leur propre effet (Earthbound Linewalker) */
         CONTROLLER_CANNOT_SPECIAL_SUMMON,
         /** Cette carte est bannie au lieu de quitter le Terrain à cause d'un effet adverse (Mine Mole). */

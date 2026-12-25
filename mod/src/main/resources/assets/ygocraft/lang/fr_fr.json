@@ -1321,5 +1321,10 @@
   "ygocraft.select.discard_to_negate": "Défaussez 1 carte pour annuler l'effet (ou aucune)",
   "ygocraft.select.odins_eye": "Main et cartes Posées adverses (vous les regardez)",
   "ygocraft.ui.action.activate.eye": "Activer",
-  "ygocraft.ui.action.activate.eye_look": "Annuler+voir"
+  "ygocraft.ui.action.activate.eye_look": "Annuler+voir",
+  "ygocraft.ui.action.activate.boost": "Monter Niveau",
+  "ygocraft.ui.action.activate.grave_echo": "Monter Niveau",
+  "ygocraft.ui.action.activate.retype": "Changer Type",
+  "ygocraft.ui.action.activate.supreme#destroy": "Détruire",
+  "ygocraft.ui.action.activate.supreme#draw": "Piocher"
 }

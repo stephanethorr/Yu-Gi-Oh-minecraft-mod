@@ -1321,5 +1321,10 @@
   "ygocraft.select.discard_to_negate": "Discard 1 card to negate the effect (or none)",
   "ygocraft.select.odins_eye": "Opponent's hand and Set cards (you look at them)",
   "ygocraft.ui.action.activate.eye": "Activate",
-  "ygocraft.ui.action.activate.eye_look": "Negate & look"
+  "ygocraft.ui.action.activate.eye_look": "Negate & look",
+  "ygocraft.ui.action.activate.boost": "Raise Level",
+  "ygocraft.ui.action.activate.grave_echo": "Raise Level",
+  "ygocraft.ui.action.activate.retype": "Change Type",
+  "ygocraft.ui.action.activate.supreme#destroy": "Destroy",
+  "ygocraft.ui.action.activate.supreme#draw": "Draw"
 }

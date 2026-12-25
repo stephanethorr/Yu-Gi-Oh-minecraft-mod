@@ -344,11 +344,17 @@ public final class MaterialRules {
     }
 
     private static final java.util.regex.Pattern TYPED_SYNCHRO =
-            java.util.regex.Pattern.compile("^1(?: ([A-Za-z-]+?)(?:-Type)?)? Tuner \\+ (?:1|2)(?: or more|\\+)(?: non-Tuner)?(?: ((?:Winged )?[A-Za-z-]+?))?(?:-Type)? [Mm]onsters?");
+            java.util.regex.Pattern.compile("^1(?: ([A-Za-z-]+?)(?:-Type)?)? Tuner \\+ (?:1|2)(?: or more|\\+| (?=non-Tuner))(?: ?non-Tuner)?(?: ((?:Winged )?[A-Za-z-]+?))?(?:-Type)? [Mm]onsters?");
 
     private static final java.util.regex.Pattern ATTRIBUTE_NON_TUNERS =          // « 1 Tuner + 1 or more EARTH monsters » (Gottoms)
             java.util.regex.Pattern.compile("^1 (?:\"[^\"]+\" )?Tuner \\+ 1(?: or more|\\+)(?: non-Tuner)? (EARTH|WATER|FIRE|WIND|LIGHT|DARK) monsters");
     private static final java.util.regex.Pattern ONE_NON_TUNER = java.util.regex.Pattern.compile("^1 Tuner \\+ 1 Level (\\d) non-Tuner monster");
+
+    /** « "X" + 1 non-Tuner "Y" monster » (Malefic Paradox Dragon). */
+    private static final java.util.regex.Pattern NAMED_PLUS_ONE_FAMILY =
+            java.util.regex.Pattern.compile("^\"([^\"]+)\" \\+ 1 non-Tuner \"([^\"]+)\" monster");
+    /** « … + 1 non-Tuner … » : exactement 1 non-Syntoniseur (Frozen Fitzgerald). */
+    private static final java.util.regex.Pattern EXACTLY_ONE_NON_TUNER = java.util.regex.Pattern.compile("^1 [A-Z]+ Tuner \\+ 1 non-Tuner ");
 
     private static final java.util.regex.Pattern ARCHETYPE_NON_TUNERS =
             java.util.regex.Pattern.compile("^(?:\"[^\"]+\"|1 Tuner) \\+ \\d(?: or more|\\+) non-Tuner \"([^\"]+)\" monsters");
@@ -434,6 +440,10 @@ public final class MaterialRules {
             else if (need != null && !m.monster().attribute().name().equals(need) && !m.monster().race().name().equalsIgnoreCase(need.replace('-', '_').replace(' ', '_')) && !also.test(i, need))
                 return false;
         }
+        if (EXACTLY_ONE_NON_TUNER.matcher(synchro.text()).find() && materials.size() != 2) return false;
+        var plusOne = NAMED_PLUS_ONE_FAMILY.matcher(synchro.text());
+        if (plusOne.find() && (materials.size() != 2 || materials.stream().noneMatch(m -> namedTuner(m, plusOne.group(1)))
+                || materials.stream().noneMatch(m -> !m.monster().isTuner() && m.name().contains(plusOne.group(2))))) return false;
         var attr = ATTRIBUTE_NON_TUNERS.matcher(synchro.text());
         if (attr.find()) for (int i = 0; i < materials.size(); i++)
             if (!tuning.get(i) && !materials.get(i).monster().attribute().name().equals(attr.group(1)) && !also.test(i, attr.group(1))) return false;

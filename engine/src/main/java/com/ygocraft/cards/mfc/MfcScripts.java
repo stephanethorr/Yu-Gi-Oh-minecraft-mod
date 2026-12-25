@@ -298,6 +298,7 @@ public final class MfcScripts {
             java.util.Map.entry(55424270L, Integer.MAX_VALUE),   // Mythical Beast Cerberus (SD6, sans maximum)
             java.util.Map.entry(45462639L, Integer.MAX_VALUE),   // Dark Red Enchanter (PTDN, sans maximum)
             java.util.Map.entry(63101919L, Integer.MAX_VALUE),   // Tempest Magician (CSOC)
+            java.util.Map.entry(21113684L, Integer.MAX_VALUE),   // Supreme Arcanite Magician (STBL)
             java.util.Map.entry(5640330L, 1),
             java.util.Map.entry(MfcScripts.CITADEL, Integer.MAX_VALUE),
             java.util.Map.entry(17896384L, 4),   // Arcane Barrier
