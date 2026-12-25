@@ -1551,5 +1551,7 @@
   "ygocraft.select.detach": "Coût : choisissez le Matériel à détacher",
   "ygocraft.ui.action.xyz": "Invocation Xyz",
   "ygocraft.select.take_control": "Choisissez le monstre à contrôler",
-  "ygocraft.ui.action.activate.mail": "Courrier"
+  "ygocraft.ui.action.activate.mail": "Courrier",
+  "ygocraft.select.detach_from": "Choisissez le monstre dont détacher les Matériels",
+  "ygocraft.select.send_to_gy": "Choisissez la carte à envoyer au Cimetière"
 }

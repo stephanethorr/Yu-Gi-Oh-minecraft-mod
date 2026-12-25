@@ -1551,5 +1551,7 @@
   "ygocraft.select.detach": "Cost: choose the Material to detach",
   "ygocraft.ui.action.xyz": "Xyz Summon",
   "ygocraft.select.take_control": "Choose the monster to take control of",
-  "ygocraft.ui.action.activate.mail": "Mail"
+  "ygocraft.ui.action.activate.mail": "Mail",
+  "ygocraft.select.detach_from": "Choose the monster to detach materials from",
+  "ygocraft.select.send_to_gy": "Choose the card to send to the Graveyard"
 }
