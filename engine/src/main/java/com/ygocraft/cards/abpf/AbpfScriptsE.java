@@ -241,7 +241,7 @@ final class AbpfScriptsE {
                             int life = self.incarnation();
                             ctx.restrictThisTurn(RestrictionKind.CAN_ATTACK_DIRECTLY, (x, c) -> c == self && c.incarnation() == life);
                         }),
-                on("burrow", IGNITION).oncePerTurn()
+                on("burrow", IGNITION).oncePerTurn().makesDiscard()
                         .condition(ctx -> monsterUp(ctx.source()) && !me(ctx).hand().isEmpty())
                         .resolve(ctx -> {
                             if (!monsterUp(ctx.source()) || me(ctx).hand().isEmpty()) return;

@@ -1,17 +1,17 @@
-# Consignes des agents (lot STBL → DPC5)
+# Consignes des agents (lots parallèles ; `<set>` = code du lot, donné dans le prompt)
 
-Branche `lot/<lettre>-stbl` partie de `origin/lot/base-stbl`. Lis CLAUDE.md, docs/AGENT_START.md (§3, §5, recettes),
+Branche `lot/<lettre>-<set>` partie de `origin/lot/base-<set>`. Lis CLAUDE.md, docs/AGENT_START.md (§3, §5, recettes),
 docs/ARCHITECTURE.md, ton `docs/worklists/lot-<lettre>.md`. Active le skill ponytail. PAS d'autres agents.
 
-- Scripts : UNIQUEMENT dans tes fichiers `*Scripts<lettre>.java` de `engine/.../cards/{stbl,stor,dp10}` (le paquet ne
-  compte pas : une carte DT04 ou promo va aussi dans `StblScripts<lettre>` ou `StorScripts<lettre>`).
-- Tests (`core/src/test/.../Stbl<lettre>*Test.java`) : AU MOINS un test de comportement par carte, plusieurs dès qu'il y a
+- Scripts : UNIQUEMENT dans tes fichiers `*Scripts<lettre>.java` de `engine/.../cards/<sets importés>` (le paquet ne
+  compte pas : une carte de produit spécial va dans un des tiens).
+- Tests (`core/src/test/.../<Set><lettre>*Test.java`) : AU MOINS un test de comportement par carte, plusieurs dès qu'il y a
   des cas limites (chaîne, ciblage, coûts, timing, activation impossible, carte annulée ou partie avant la résolution,
   Jetons, contrôle volé, Duel en Équipe). Chaque phrase du texte est vérifiée. Chaque bug trouvé = un test qui le reproduit.
 - Fuzz de bots sur tes cartes (modèle `FocusFuzzTest.run(…)`, plusieurs centaines de parties), audit du texte, libellés fr/en,
   Jetons, boutons client. Decks de test : ne les modifie pas, cite les cartes à essayer.
 - Fusions/Synchros : une condition de matériels non lue (`MaterialRules`, `materials`) est à ajouter avec son test
-  (`FidGapsGTest` est rouge sur la base à cause de Gaia Drake : c'est au lot qui l'a).
+  (`FidGapsGTest` les signale).
 - Moteur : primitive générique, hunks petits, ajoutée près de ses voisines (pas en fin de fichier) ; test dans `engine/src/test` ou core.
   Aides de test utiles à ajouter si tu répètes une mise en place (dis-le dans le rapport).
 - Avant de pousser : suite complète `tools/local-test.sh --parallel` (seule, en arrière-plan, timeout 7200000) verte, hormis

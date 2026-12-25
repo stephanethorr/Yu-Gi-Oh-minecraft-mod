@@ -20,6 +20,7 @@ configure([project(':engine'), project(':core'), project(':tools')]) {
         // CI : -Pshard=0/2 ne garde qu'un paquet de classes, équilibré par tools/durations.txt (les inconnues : par leur nom)
         def shard = rootProject.findProperty('shard')
         if (shard != null) {
+            inputs.property('shard', shard)
             def (i, n) = shard.split('/')*.toInteger()
             def load = [0] * n, where = [:]
             rootProject.file('tools/durations.txt').eachLine { line ->

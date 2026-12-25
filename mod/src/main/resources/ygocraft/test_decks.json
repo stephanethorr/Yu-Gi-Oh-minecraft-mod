@@ -1001,6 +1001,8 @@
         "Dark Hole": 1,
         "Reinforcement of the Army": 3
       }
-    }
-  ]
+    },
+{"name": "Test 14 - Starstrike Blast", "try": ["Duel : l'historique à droite du terrain liste les actions (molette pour remonter) ; une carte posée n'y est jamais nommée.", "Inventaire : pose un objet du Millénium dans n'importe quel emplacement ; active-le avec une pile d'Orichalque (le reste ne doit pas tomber).", "Symphonic Warrior Drumss : choisis un Attribut, il s'affiche sur le monstre.", "Genex Ally Changer : déclare un Attribut.", "Synchro Material : choisis le monstre adverse comme matériel.", "Cosmic Compass : choisis le nombre de Jetons."], "cards": {"Symphonic Warrior Drumss": 2, "Genex Ally Changer": 2, "Synchro Material": 2, "Cosmic Compass": 2, "Karakuri Anatomy": 2, "Gravity Collapse": 2, "Pot of Greed": 1, "Upstart Goblin": 3, "Graceful Charity": 1, "Dark Hole": 1, "Gene-Warped Warwolf": 3, "Vorse Raider": 3, "Gemini Elf": 3, "Archfiend Soldier": 3, "Mad Dog of Darkness": 3, "Summoned Skull": 3, "Luster Dragon": 3, "Mirage Dragon": 1}},
+{"name": "Test 15 - Storm of Ragnarok et DT04", "try": ["Thor, Lord of the Aesir : bouton d'effet, puis retour en End Phase après destruction.", "Dragunity Arma Leyvaten : Invoque-le depuis le Cimetière.", "Dragon Ravine : deux boutons d'effet.", "General Raiho of the Ice Barrier en face : la question de défausse (ne rien choisir annule).", "Malefic Paradox Dragon et Malefic Parallel Gear : Synchro depuis la main."], "cards": {"Thor, Lord of the Aesir": 1, "Dragunity Arma Leyvaten": 2, "Dragon Ravine": 2, "General Raiho of the Ice Barrier": 2, "Malefic Paradox Dragon": 1, "Malefic Parallel Gear": 2, "Pot of Greed": 1, "Upstart Goblin": 3, "Graceful Charity": 1, "Dark Hole": 1, "Gene-Warped Warwolf": 3, "Vorse Raider": 3, "Gemini Elf": 3, "Archfiend Soldier": 3, "Mad Dog of Darkness": 3, "Summoned Skull": 3, "Luster Dragon": 3, "Mirage Dragon": 3, "Neo Bug": 2}}
+]
 }
