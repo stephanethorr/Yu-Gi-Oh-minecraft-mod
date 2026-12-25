@@ -1534,5 +1534,10 @@
   "ygocraft.select.aqua_deck": "Regarder quel Deck ?",
   "ygocraft.option.aqua_set": "Cartes Posées",
   "ygocraft.option.aqua_deck": "2 du dessus",
-  "ygocraft.option.aqua_both": "Les deux"
+  "ygocraft.option.aqua_both": "Les deux",
+  "ygocraft.ui.action.activate.absorb_synchro": "Équiper Synchro",
+  "ygocraft.ui.action.activate.release": "Invoquer équipé",
+  "ygocraft.ui.action.activate.dive": "Attaque directe",
+  "ygocraft.select.gain_atk": "Choisissez le monstre qui gagne l'ATK",
+  "ygocraft.ui.action.activate.deploy": "Invoquer Armée"
 }

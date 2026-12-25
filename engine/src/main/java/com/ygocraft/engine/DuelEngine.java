@@ -445,6 +445,8 @@ public final class DuelEngine {
         return !byEffect && state.player(player).normalSummonUsed() ? E_ALREADY_SUMMONED : null;
     }
 
+    private final java.util.Map<String, Integer> extraSummonTurns = new java.util.HashMap<>();   // « joueur:nom » → tour de l'Invocation en plus
+
     /**
      * Brain Research Lab : carte face recto qui permet à {@code c} une Invocation Normale en plus. Elle vaut aussi quand
      * l'Invocation Normale du tour a servi à un monstre concerné et que {@code c} ne l'est pas (l'ordre ne compte pas).
@@ -453,8 +455,8 @@ public final class DuelEngine {
         for (CardInstance src : state.allCards()) {
             if (!src.zone().isOnField() || !src.isFaceUp() || src.controller() != player || effectsNegated(src)
                     || !hasOwnRule(src, EffectParts.RestrictionKind.EXTRA_NORMAL_SUMMON)) continue;
-            int[] used = cardCounters.get(src.uid + ":extra_summon");
-            if (used != null && used[0] == src.incarnation() && used[1] == state.turnNumber()) continue;
+            Integer used = extraSummonTurns.get(player + ":" + src.data.name());
+            if (used != null && used == state.turnNumber()) continue;
             CardInstance first = normalSlot[player] != null && (int) normalSlot[player][1] == state.turnNumber() ? (CardInstance) normalSlot[player][0] : null;
             if (ownRuleAllows(src, EffectParts.RestrictionKind.EXTRA_NORMAL_SUMMON, c)
                     || first != null && ownRuleAllows(src, EffectParts.RestrictionKind.EXTRA_NORMAL_SUMMON, first)) return src;
@@ -470,7 +472,7 @@ public final class DuelEngine {
         if (state.player(player).normalSummonUsed() && !set) {
             CardInstance lab = extraSummonSource(player, c);
             if (lab != null) {
-                cardCounters.put(lab.uid + ":extra_summon", new int[]{lab.incarnation(), state.turnNumber()});
+                extraSummonTurns.put(player + ":" + lab.data.name(), state.turnNumber());
                 Ctx ctx = new Ctx(lab, player, List.of());
                 ctx.setCardCounter(lab, "shown_counter", ctx.cardCounter(lab, "shown_counter") + 1);
                 return;
@@ -6137,6 +6139,8 @@ public final class DuelEngine {
                     && !(source.data.isMonster() && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_TARGETED_BY_MONSTERS))
                     && !(source.data.isMonster() && c.controller() != controller && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_TARGETED_BY_OPPONENT_MONSTERS))
                     && !(source.data.isTrap() && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_TARGETED_BY_TRAPS))
+                    && !(source.data.isMonster() && source.data.monster().frame() == com.ygocraft.engine.card.MonsterFrame.SYNCHRO
+                    && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_TARGETED_BY_SYNCHRO))
                     && (c.controller() == controller || !restricted(c, EffectParts.RestrictionKind.CANNOT_BE_TARGETED_BY_OPPONENT)
                     && (source.data.isMonster() || !restricted(c, EffectParts.RestrictionKind.CANNOT_BE_TARGETED_BY_OPPONENT_SPELLS_TRAPS)));
         }

@@ -1534,5 +1534,10 @@
   "ygocraft.select.aqua_deck": "Look at which Deck?",
   "ygocraft.option.aqua_set": "Set cards",
   "ygocraft.option.aqua_deck": "Top 2 cards",
-  "ygocraft.option.aqua_both": "Both"
+  "ygocraft.option.aqua_both": "Both",
+  "ygocraft.ui.action.activate.absorb_synchro": "Equip Synchro",
+  "ygocraft.ui.action.activate.release": "Summon equipped",
+  "ygocraft.ui.action.activate.dive": "Direct attack",
+  "ygocraft.select.gain_atk": "Choose the monster that gains ATK",
+  "ygocraft.ui.action.activate.deploy": "Summon Army"
 }
