@@ -1631,5 +1631,8 @@
   "ygocraft.option.send_hand": "Envoyer la main",
   "ygocraft.select.declare_type_card": "Déclarez un type de carte",
   "ygocraft.select.order_bottom": "Choisissez l'ordre des cartes placées sous le Deck",
-  "ygocraft.select.tetrogre_discard": "Défausser 1 carte pour annuler l'effet ?"
+  "ygocraft.select.tetrogre_discard": "Défausser 1 carte pour annuler l'effet ?",
+  "ygocraft.option.souza_slay": "Détruit le monstre combattu",
+  "ygocraft.option.souza_trap": "Indestructible par les Pièges",
+  "ygocraft.select.level": "Déclarez un Niveau"
 }

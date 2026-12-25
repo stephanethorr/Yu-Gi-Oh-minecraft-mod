@@ -1631,5 +1631,8 @@
   "ygocraft.option.send_hand": "Send hand",
   "ygocraft.select.declare_type_card": "Declare a card type",
   "ygocraft.select.order_bottom": "Choose the order of the cards sent to the bottom of the Deck",
-  "ygocraft.select.tetrogre_discard": "Discard 1 card to negate the effect?"
+  "ygocraft.select.tetrogre_discard": "Discard 1 card to negate the effect?",
+  "ygocraft.option.souza_slay": "Destroy the monster it battles",
+  "ygocraft.option.souza_trap": "Trap effects cannot destroy it",
+  "ygocraft.select.level": "Declare a Level"
 }

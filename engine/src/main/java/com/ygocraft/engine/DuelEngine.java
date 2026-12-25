@@ -183,6 +183,7 @@ public final class DuelEngine {
     /** Dimension Wall : n° de l'attaque dont les dommages de combat de {@code reflectPlayer} sont renvoyés. */
     private int attackSerial, reflectAttack = -1, reflectPlayer = -1, answeredAttack = -1;
     private final Map<Integer, int[]> attackBans = new HashMap<>();     // uid → {incarnation, dernier tour sans attaque}
+    private final Map<Integer, int[]> attackOnly = new HashMap<>();     // uid → {incarnation, tour, seule cible permise}
 
     public DuelEngine(CardRepository cards, CardScriptRegistry scripts, DuelConfig config, long seed) {
         this.cards = cards;
@@ -1708,7 +1709,8 @@ public final class DuelEngine {
                     if (c.zone() == ZoneType.HAND) {                                 // Jetroid
                         if (!trapsFromHand(player) && !e.activateFromHand() || state.player(player).freeSpellTrapZone() < 0) return false;
                     } else if (c.zone() != ZoneType.SPELL_TRAP_ZONE || c.turnPlaced() >= state.turnNumber()
-                            && !restricted(c, EffectParts.RestrictionKind.ACTIVATES_THE_TURN_SET)) return false;
+                            && !restricted(c, EffectParts.RestrictionKind.ACTIVATES_THE_TURN_SET)
+                            && !ownRuleAllows(c, EffectParts.RestrictionKind.ACTIVATES_THE_TURN_SET, c)) return false;   // Dimension Slice
                 } else if (c.data.isSpell()) {
                     if (c.zone() == ZoneType.HAND) {
                         if (player != state.turnPlayer()) return false;
@@ -3043,6 +3045,8 @@ public final class DuelEngine {
                 || guardedAgainst(targetUid, atk)) {
             return E_CANNOT_ATTACK;
         }
+        int[] only = attackOnly.get(atk.uid);                                   // Great Poseidon Beetle
+        if (only != null && only[0] == atk.incarnation() && only[1] == state.turnNumber() && only[2] != targetUid) return E_CANNOT_ATTACK;
         if (targetUid != Action.DeclareAttack.DIRECT && restricted(atk, EffectParts.RestrictionKind.ONLY_ATTACKS_HIGHEST_ATK)) {
             var top = oppMonsters.stream().filter(CardInstance::isFaceUp).mapToInt(this::effectiveAtk).max();
             if (top.isPresent() && oppMonsters.stream().noneMatch(m -> m.uid == targetUid && m.isFaceUp() && effectiveAtk(m) == top.getAsInt()))
@@ -4559,7 +4563,7 @@ public final class DuelEngine {
         tributedAt.put(c.uid, state.turnNumber());
         tributedLife.put(c.uid, c.incarnation() + 1);          // la carte change de zone juste après
         MonsterRace race = c.zone() == ZoneType.MONSTER_ZONE ? raceOf(c) : c.data.monster().race();
-        turnTributesAndDiscards.add(new int[]{state.turnNumber(), player, race.ordinal(), 1});
+        turnTributesAndDiscards.add(new int[]{state.turnNumber(), player, race.ordinal(), c.isToken() ? 2 : 1});
     }
 
     /** Effets différés de CE tour (After the Struggle, Super Rejuvenation) : appliqués une seule fois, sans chaîne. */
@@ -6299,6 +6303,10 @@ public final class DuelEngine {
                 if (c != null && c.incarnation() == en.getValue()[0] && en.getValue()[1] == state.turnNumber()) out.add(c);
             }
             return out;
+        }
+
+        @Override public int monstersTributedThisTurn(int player) {
+            return (int) turnTributesAndDiscards.stream().filter(t -> t[0] == state.turnNumber() && t[1] == player && t[3] == 1).count();
         }
 
         @Override public int tributedOrDiscardedThisTurn(int player, MonsterRace race) {
@@ -8205,6 +8213,11 @@ public final class DuelEngine {
                     || c.attacksThisTurn() >= attacksAllowed(c) && c.uid != replayAttacker) return false;
             return attackError(c.controller(), c, Action.DeclareAttack.DIRECT) == null || state.player(DuelState.opponentOf(c.controller())).monsters()
                     .stream().anyMatch(m -> attackError(c.controller(), c, m.uid) == null);
+        }
+
+        @Override public void attackAgainOnly(CardInstance attacker, CardInstance target) {
+            allowAttackAgain(attacker);
+            attackOnly.put(attacker.uid, new int[]{attacker.incarnation(), state.turnNumber(), target.uid});
         }
 
         @Override public void allowAttackAgain(CardInstance c) {
