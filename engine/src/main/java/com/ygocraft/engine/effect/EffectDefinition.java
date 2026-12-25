@@ -343,7 +343,12 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
         }
         /** « The original ATK/DEF of this card is … » (continu, cette carte seulement) ; {@code null} = stat imprimée (EDOPro : SET_BASE_ATTACK). */
         public Builder originalStats(java.util.function.ToIntFunction<EffectContext> atk, java.util.function.ToIntFunction<EffectContext> def) {
-            this.scalingAura = new EffectParts.ScalingAura((ctx, c) -> false, atk, def, true);   // jamais ajoutée comme bonus
+            this.scalingAura = new EffectParts.ScalingAura((ctx, c) -> c == ctx.source(), atk, def, true);   // jamais ajoutée comme bonus
+            return this;
+        }
+        /** « While this card is equipped to a monster, that monster's original ATK/DEF becomes … » (Inzektor Giga-Mantis). */
+        public Builder equippedOriginalStats(java.util.function.ToIntFunction<EffectContext> atk, java.util.function.ToIntFunction<EffectContext> def) {
+            this.scalingAura = new EffectParts.ScalingAura((ctx, c) -> ctx.equippedMonster(ctx.source()) == c, atk, def, true);
             return this;
         }
         /** « The turn player can … » : utilisable aussi par l'adversaire du contrôleur (Fusion Gate). */

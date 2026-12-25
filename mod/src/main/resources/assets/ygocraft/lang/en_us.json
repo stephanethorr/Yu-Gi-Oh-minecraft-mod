@@ -1574,5 +1574,20 @@
   "ygocraft.ui.action.activate.up": "Level +1",
   "ygocraft.ui.action.activate.down": "Level -1",
   "ygocraft.ui.action.activate.unleash": "Unleash",
-  "ygocraft.select.direct_attacker": "Choose the monster that can attack directly"
+  "ygocraft.select.direct_attacker": "Choose the monster that can attack directly",
+  "ygocraft.select.equip_from": "Choose the monster to equip",
+  "ygocraft.select.level_up": "Increase the Level by",
+  "ygocraft.option.level_plus_1": "+1 Level",
+  "ygocraft.option.level_plus_2": "+2 Levels",
+  "ygocraft.select.detach_from_opponent": "Choose the opponent's Material to take",
+  "ygocraft.select.attach_to": "Choose your Xyz Monster to attach it to",
+  "ygocraft.ui.action.activate.inz_equip": "Equip Inzektor",
+  "ygocraft.ui.action.activate.inz_destroy": "Destroy",
+  "ygocraft.ui.action.activate.inz_direct": "Direct attack",
+  "ygocraft.ui.action.activate.inz_level_up": "Raise Level",
+  "ygocraft.ui.action.activate.orb_negate": "Negate",
+  "ygocraft.ui.action.activate.form_equip": "Equip",
+  "ygocraft.ui.action.activate.form_summon": "Summon",
+  "ygocraft.ui.action.activate.katon": "Banish",
+  "ygocraft.ui.action.activate.exa_send": "Send to GY"
 }

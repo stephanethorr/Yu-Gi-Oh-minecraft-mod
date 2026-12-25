@@ -446,6 +446,8 @@ public final class EffectParts {
         OPPONENT_CANNOT_BANISH,
         /** posé sur UN effet (pas la carte) : ni carte ni effet ne peut être activé en réponse à son maillon (Laevateinn, Odin's Eye) */
         NO_RESPONSE_TO_THIS_EFFECT,
+        /** l'adversaire ne peut activer ni carte ni effet en réponse à l'activation d'un effet d'un monstre concerné (Zektarrow) */
+        OPPONENT_CANNOT_RESPOND_TO_EFFECTS,
         /** pas de limite de main (Infinite Cards) ; filtre non utilisé */
         NO_HAND_LIMIT,
         /** Necrovalley : les effets ne peuvent ni cibler, ni déplacer, ni bannir une carte du Cimetière (règle globale). */
