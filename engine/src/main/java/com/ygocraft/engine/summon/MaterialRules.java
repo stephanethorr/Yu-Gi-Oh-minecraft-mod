@@ -293,10 +293,10 @@ public final class MaterialRules {
     }
 
     private static final java.util.regex.Pattern TYPED_SYNCHRO =
-            java.util.regex.Pattern.compile("^1(?: ([A-Za-z-]+?)(?:-Type)?)? Tuner \\+ (?:1|2)(?: or more|\\+)(?: non-Tuner)?(?: ([A-Za-z-]+?))?(?:-Type)? [Mm]onsters?");
+            java.util.regex.Pattern.compile("^1(?: ([A-Za-z-]+?)(?:-Type)?)? Tuner \\+ (?:1|2)(?: or more|\\+)(?: non-Tuner)?(?: ((?:Winged )?[A-Za-z-]+?))?(?:-Type)? [Mm]onsters?");
 
     private static final java.util.regex.Pattern ATTRIBUTE_NON_TUNERS =          // « 1 Tuner + 1 or more EARTH monsters » (Gottoms)
-            java.util.regex.Pattern.compile("^1 Tuner \\+ 1(?: or more|\\+) (EARTH|WATER|FIRE|WIND|LIGHT|DARK) monsters");
+            java.util.regex.Pattern.compile("^1 (?:\"[^\"]+\" )?Tuner \\+ 1(?: or more|\\+)(?: non-Tuner)? (EARTH|WATER|FIRE|WIND|LIGHT|DARK) monsters");
     private static final java.util.regex.Pattern ONE_NON_TUNER = java.util.regex.Pattern.compile("^1 Tuner \\+ 1 Level (\\d) non-Tuner monster");
 
     private static final java.util.regex.Pattern ARCHETYPE_NON_TUNERS =
@@ -362,7 +362,7 @@ public final class MaterialRules {
             CardData m = materials.get(i);
             String need = typed.group(tuning.get(i) ? 1 : 2);
             if ("Gemini".equals(need)) { if (!m.isGemini()) return false; }
-            else if (need != null && !m.monster().attribute().name().equals(need) && !m.monster().race().name().equalsIgnoreCase(need.replace('-', '_')) && !also.test(i, need))
+            else if (need != null && !m.monster().attribute().name().equals(need) && !m.monster().race().name().equalsIgnoreCase(need.replace('-', '_').replace(' ', '_')) && !also.test(i, need))
                 return false;
         }
         var attr = ATTRIBUTE_NON_TUNERS.matcher(synchro.text());

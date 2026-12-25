@@ -1246,5 +1246,6 @@
   "ygocraft.option.destiny_damage": "Infliger des dommages",
   "ygocraft.select.spell_counter_holder": "Choisissez la carte qui reçoit le compteur Magie",
   "ygocraft.ui.action.activate.raid": "Finir Battle",
-  "ygocraft.ui.action.activate.spirit": "Renforcer"
+  "ygocraft.ui.action.activate.spirit": "Renforcer",
+  "ygocraft.select.take_highest": "Choisissez le monstre à contrôler"
 }

@@ -18,6 +18,8 @@ public record CardData(long id, String name, CardKind kind, MonsterData monster,
      * Même carte, autre illustration (champ {@code alias} des données) : {@code id} reste celui de la carte d'origine
      * (scripts, Matériels, limites de deck), {@code art} est le numéro de cette version (image, collection).
      */
+    /** La même carte sous son nom actuel (Matériel renommé sur le Terrain). */
+    public CardData withName(String n) { return n.equals(name) ? this : new CardData(id, n, kind, monster, spellType, trapType, text, art); }
     public CardData withArt(long version) { return new CardData(id, name, kind, monster, spellType, trapType, text, version); }
 
     public CardData {

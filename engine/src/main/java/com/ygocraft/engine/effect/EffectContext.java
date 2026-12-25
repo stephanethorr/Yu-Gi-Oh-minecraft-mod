@@ -268,6 +268,9 @@ public interface EffectContext {
     boolean makeAttackDirect();
     void returnToHand(CardInstance c);
 
+    /** Carte dont l'effet a ajouté {@code c} (toujours en main) depuis le Deck, sinon null (R-Genex Oracle). */
+    com.ygocraft.engine.card.CardData addedToHandBy(CardInstance c);
+
     /** Montre une carte aux deux joueurs (information publique : événement {@code CardRevealed}). */
     void reveal(CardInstance c);
 
