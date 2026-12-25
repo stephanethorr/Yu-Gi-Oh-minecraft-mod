@@ -5,7 +5,7 @@ Produit spécial sans aucune carte nouvelle à sa date : ne pas le créer, retir
 Consigne du propriétaire (2026-12-23) : UNE SEULE liste (lots parallèles : tranches contiguës). Prendre toujours la PREMIÈRE ligne, spéciale ou classique, dans
 l'ordre de sortie TCG ; ne jamais avancer les classiques d'un côté et les spéciaux de l'autre. Une ligne validée (CI verte) est SUPPRIMÉE.
 
-Déjà dans le mod : tout ce qui est sorti jusqu'au 2010-05-07 (The Shining Darkness).
+Déjà dans le mod : tout ce qui est sorti jusqu'au 2010-11-02 (Collectible Tins 2010 Wave 2).
 
 Source : API YGOPRODeck (`cardsets.php`, relevé du 2026-12-24, complété le même jour), nombre de cartes entre parenthèses. Prix et règles : `CLAUDE.md`, règle 16.
 Avant une ligne, vérifier qu'elle n'est pas déjà importée sous un autre nom ou un autre code. Plusieurs petites lignes voisines = un seul lot.
@@ -13,18 +13,25 @@ Liste finie : relever les produits suivants de la même façon et continuer.
 
 ## Liste
 
-- [ ] 2010-05-16 · YCSW · Yu-Gi-Oh! Championship Series 2010 Prize Cards (3) — cartes-prix : vérifier la règle 19
-- [ ] 2010-05-25 · DT02 · Duel Terminal 2 (100)
-- [ ] 2010-05-28 · 5DS3 · Starter Deck: Duelist Toolbox (42)
-- [ ] 2010-06-02 · YR05 · Yu-Gi-Oh! R Volume 5 promotional card (1)
-- [ ] 2010-06-18 · GLD3 · Gold Series 3 (50)
-- [ ] 2010-07-01 · JUMP · Shonen Jump Vol. 8, Issue 7 promotional card (1)
-- [ ] 2010-07-10 · TU03 · Turbo Pack: Booster Three (21)
-- [ ] 2010-07-15 · HA02 · Hidden Arsenal 2 (60)
-- [ ] 2010-08-07 · DREV · Duelist Revolution Sneak Peek Participation Card (1)
-- [ ] 2010-08-14 · WCPP · World Championship 2010 Card Pack (20)
-- [ ] 2010-08-17 · DREV · Duelist Revolution (100)
-- [ ] 2010-08-31 · CT07 · Collectible Tins 2010 Wave 1 (15)
+- [ ] 2010-11-06 · STBL · Starstrike Blast Sneak Peek Participation Card (1)
+- [ ] 2010-11-11 · STBL · Starstrike Blast (100)
+- [ ] 2010-11-13 · TU04 · Turbo Pack: Booster Four (21)
+- [ ] 2010-11-23 · XSPU · X-Saber Power-Up (1)
+- [ ] 2010-12-01 · DL11 · Duelist League 2 participation cards (21)
+- [ ] 2010-12-01 · JUMP · Shonen Jump December 2010 subscription bonus (2)
+- [ ] 2010-12-02 · HA03 · Hidden Arsenal 3 (60)
+- [ ] 2010-12-07 · YDT1 · Yu-Gi-Oh! 5D's Duel Transer promotional cards (3)
+- [ ] 2011-01-01 · JMPS / JUMP · Shonen Jump Vol. 9, Issue 1 promos (1+1)
+- [ ] 2011-01-21 · DP10 · Duelist Pack: Yusei 3 (30)
+- [ ] 2011-01-25 · DT04 · Duel Terminal 4 (100)
+- [ ] 2011-02-05 · STOR · Storm of Ragnarok Sneak Peek (1)
+- [ ] 2011-02-08 · STOR · Storm of Ragnarok (100)
+- [ ] 2011-02-12 · DEM1 · Demo Pack (20)
+- [ ] 2011-02-22 · YMP1 / MOV2 · 3D Bonds Beyond Time (9+1)
+- [ ] 2011-03-01 · JUMP / YG06 · promos (1+1)
+- [ ] 2011-03-04 · SDDL · Dragunity Legion Structure Deck (39)
+- [ ] 2011-03-22 · STOR · Storm of Ragnarok: Special Edition (2)
+- [ ] 2011-03-31 · DPC5 · Duelist Pack Collection Tin 2011 (4)
 
 Synchros : une procédure « "X" + 1 or more non-Tuner monsters » est lue dans le texte (`MaterialRules.synchro`) ; toute autre
 condition de matériels (Type, Attribut, 2+ non-Syntoniseurs, Syntoniseur d'archétype) est à y ajouter avec son test.

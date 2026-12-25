@@ -1,6 +1,6 @@
-# Liste conseillée — jusqu'à Stardust Overdrive (LOB → TSHD, avec les produits jusqu'à mai 2010)
+# Liste conseillée — jusqu'à Duelist Revolution (LOB → DREV, avec les produits jusqu'à novembre 2010)
 
-Liste refaite à la fin de chaque extension terminée (dernière relecture : ABPF, TSHD, DT01 et les produits jusqu'à mai 2010 ; seules les cartes nouvelles ont été relues). Elle part des listes officielles de l’époque
+Liste refaite à la fin de chaque extension terminée (dernière relecture : DREV, DT02, DT03 et les produits jusqu'à novembre 2010 ; seules les cartes nouvelles ont été relues). Elle part des listes officielles de l’époque
 (2004-2006) et les adapte avec ce qu'on sait aujourd'hui de la force des cartes. Il y a moins de cartes qu'à l'époque,
 donc chaque carte qui pioche, retire ou vole pèse plus lourd. Elle s'applique toute seule (voir la fin du fichier).
 
@@ -132,6 +132,8 @@ sont refusés en duel. Les joueurs qui en ont sont prévenus à leur connexion.
 
 ## Extensions relues sans changement
 
+- **Duelist Revolution, Duel Terminal 2 et 3, Duelist Toolbox, Structure Deck Marik et promos (jusqu'à novembre 2010)** : légales à
+  leur sortie ; Naturia Beast et Naturia Rosewhip, interdits bien plus tard, demandent des matériels Naturia précis : ils restent à 3.
 - **Absolute Powerforce, The Shining Darkness, Duel Terminal 1, Machina Mayhem et promos (2010)** : Obelisk demande 3 Sacrifices,
   la Fortresse Machina défausse 8 Niveaux de Machines, les Synchros demandent leurs matériels. Seul Infernity Launcher est limité.
 - **Ancient Prophecy (ANPR), Stardust Overdrive (SOVR), Hidden Arsenal** : les Esprits de la Terre Immortels demandent une Magie de

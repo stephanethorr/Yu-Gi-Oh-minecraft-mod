@@ -2328,6 +2328,20 @@ public final class DuelEngine {
         return false;
     }
 
+    /** Genres de règles portés par au moins une carte du duel : un balayage pour un autre genre est inutile. */
+    private final java.util.EnumSet<EffectParts.RestrictionKind> inDuel = java.util.EnumSet.noneOf(EffectParts.RestrictionKind.class);
+    private int inDuelStamp = -1;
+
+    private boolean anyDeclares(EffectParts.RestrictionKind kind) {
+        if (!gainedEffects.isEmpty()) return true;
+        if (inDuelStamp != state.uidStamp()) {
+            inDuelStamp = state.uidStamp();
+            inDuel.clear();
+            for (CardInstance c : state.allCards()) inDuel.addAll(scripts.declared(c.data.id()));
+        }
+        return inDuel.contains(kind);
+    }
+
     /** Tri rapide avant {@link #effectsOf} : faux = aucun effet de cette carte ne peut porter la règle. */
     private boolean mayDeclare(CardInstance c, EffectParts.RestrictionKind kind) {
         return scripts.declares(c.data.id(), kind) || gainedEffects.containsKey(c.uid);
@@ -4651,6 +4665,7 @@ public final class DuelEngine {
             if ((int) f[0] >= state.turnNumber() && f[1] == kind
                     && ((EffectParts.CardFilter) f[2]).test(new Ctx((CardInstance) f[3], (int) f[4], List.of()), target)
                     && !ignoresTrapRule((CardInstance) f[3], target, kind) && !ignoresSpellRule((CardInstance) f[3], (int) f[4], target, kind)) n++;
+        if (!anyDeclares(kind)) return n;
         for (CardInstance src : state.allCards()) {
             if (!src.zone().isOnField() || !src.isFaceUp() || !mayDeclare(src, kind)) continue;
             for (EffectDefinition e : effectsOf(src)) {
@@ -5243,6 +5258,7 @@ public final class DuelEngine {
 
     /** Une carte face recto (non annulée) contrôlée par l'ADVERSAIRE de {@code player} protège {@code target} avec cette règle (Dust Barrier). */
     private boolean restrictedBySourceOpponent(CardInstance target, int player, EffectParts.RestrictionKind kind) {
+        if (!anyDeclares(kind)) return false;
         for (CardInstance src : state.allCards()) {
             if (!src.zone().isOnField() || !src.isFaceUp() || src.controller() == player || effectsNegated(src)) continue;
             for (EffectDefinition e : effectsOf(src))
@@ -5300,7 +5316,7 @@ public final class DuelEngine {
 
     /** Destiny HERO - Plasma. Une source n'est pas elle-même vérifiée pendant la vérification (deux Plasma : évite la boucle). */
     private boolean negatedByOpponentMonster(CardInstance c) {
-        if (checkingNegators) return false;
+        if (checkingNegators || !anyDeclares(EffectParts.RestrictionKind.NEGATES_OPPONENT_MONSTERS)) return false;
         checkingNegators = true;
         try {
             for (CardInstance src : state.allCards())
@@ -5314,7 +5330,7 @@ public final class DuelEngine {
 
     /** Koa'ki Meiru Powerhand. La source n'est pas revérifiée pendant la vérification (évite la boucle). */
     private boolean negatedByFieldRule(CardInstance c) {
-        if (checkingNegators) return false;
+        if (checkingNegators || !anyDeclares(EffectParts.RestrictionKind.NEGATE_FIELD_EFFECTS_OF)) return false;
         checkingNegators = true;
         try {
             for (CardInstance src : state.allCards()) {
@@ -5354,6 +5370,7 @@ public final class DuelEngine {
 
     /** Monstre face recto non FLIP qui annule les monstres FLIP (Fiend Skull Dragon) ; un FLIP n'est pas lu : pas de récursion. */
     private boolean monsterNegatesFlips() {
+        if (!anyDeclares(EffectParts.RestrictionKind.NEGATE_FLIP_MONSTERS)) return false;
         for (CardInstance src : state.allCards()) {
             if (src.zone() != ZoneType.MONSTER_ZONE || !src.isFaceUp() || src.data.monster().has(com.ygocraft.engine.card.MonsterAbility.FLIP)) continue;
             for (EffectDefinition e : effectsOf(src))
@@ -5382,6 +5399,7 @@ public final class DuelEngine {
 
     /** Piège face recto avec cette règle (Imperial Order…), et lui-même non annulé (Jinzo, Metal Detector). */
     private boolean trapRuleActive(EffectParts.RestrictionKind kind) {
+        if (!anyDeclares(kind)) return false;
         for (CardInstance src : state.allCards()) {
             if (!src.zone().isOnField() || !src.isFaceUp() || !src.data.isTrap() || !mayDeclare(src, kind)) continue;
             for (EffectDefinition e : effectsOf(src))       // trapsNegated (coûteux) seulement si la règle correspond
@@ -5472,6 +5490,7 @@ public final class DuelEngine {
     }
 
     private boolean cardRestrictionActive(EffectParts.RestrictionKind kind) {
+        if (!anyDeclares(kind)) return false;
         for (CardInstance src : state.allCards()) {
             if (!src.zone().isOnField() || !src.isFaceUp() || src.data.isTrap() || !mayDeclare(src, kind)) continue;
             for (EffectDefinition e : effectsOf(src))
@@ -6015,6 +6034,7 @@ public final class DuelEngine {
                 // EDOPro : REMOVE_ATTRIBUTE / REMOVE_RACE / STATUS_NO_LEVEL → ni Attribut, ni Type (null), ni Niveau (0)
                 hat.disguise(CardData.monster(hat.data.id(), hat.data.name(), new com.ygocraft.engine.card.MonsterData(
                         com.ygocraft.engine.card.MonsterFrame.NORMAL, Set.of(), null, null, 0, 0, 0), ""));
+                inDuelStamp = -1;
                 state.moveCard(hat, ZoneType.MONSTER_ZONE, player, zones.get(i + 1));
                 hat.setPosition(BattlePosition.FACE_DOWN_DEFENSE);
                 hat.setTurnPlaced(state.turnNumber());
@@ -6362,6 +6382,7 @@ public final class DuelEngine {
             if (source.zone() != ZoneType.SPELL_TRAP_ZONE || !source.isFaceUp() || zone < 0 || summonForbidden(true, controller)) return false;
             if (summonBlocked(state.detached(source.data.asTrapMonster(as), controller), controller)) return false;
             source.disguise(source.data.asTrapMonster(as));
+            inDuelStamp = -1;
             moveCard(source, ZoneType.MONSTER_ZONE, zone, controller);
             source.setPosition(position);
             source.setTurnPlaced(state.turnNumber());

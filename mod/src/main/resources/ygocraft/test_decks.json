@@ -947,6 +947,58 @@
 },
  {"name": "Test TSHD 1 - Divin, Rituel, Glace", "try": ["Obelisk : Invoque-le avec 3 Sacrifices (l'adversaire ne peut rien activer), puis « détruire tout » avec 2 Sacrifices.", "Mist Condor : Invoque-le en renvoyant un monstre Mist Valley (à choisir), ATK 1700.", "Advance Force : Invoque un Niveau 7+ avec un seul Sacrifice de Niveau 5+.", "The Tyrant Neptune : 1 Sacrifice à effet ; il prend son nom et ses effets.", "Numbing Grub : choisis la zone adverse à bloquer. Magic Triangle : révèle 3 Barrière de Glace puis cible.", "Ritual of Destruction : depuis le Cimetière, bouton « Ruine (Cim.) ». Malefic Blue-Eyes : bannis un Dragon Blanc du Deck."], "cards": {"Obelisk the Tormentor": 2, "Mist Condor": 2, "Mist Valley Windmaster": 2, "Advance Force": 2, "The Tyrant Neptune": 2, "Numbing Grub in the Ice Barrier": 2, "Magic Triangle of the Ice Barrier": 2, "Royal Knight of the Ice Barrier": 1, "Reese the Ice Mistress": 1, "Garlandolf, King of Destruction": 2, "Ritual of Destruction": 3, "Malefic Blue-Eyes White Dragon": 2, "Blue-Eyes White Dragon": 2, "Pot of Greed": 3, "Graceful Charity": 3, "Upstart Goblin": 3, "Smashing Ground": 3, "Fissure": 3}},
  {"name": "Test TSHD 2 - Machina et combat", "try": ["Machina Fortress : Invoque-la de la main ou du Cimetière en défaussant des Machines ; ciblée par un monstre adverse, sa main s'affiche.", "Card Breaker : Invocation en envoyant une Magie/Piège. Commander Covington : envoie le trio, Machina Force arrive.", "Machine King - 3000 B.C. : active-le puis « Dévorer ». Delta Tri : choix entre 2 effets après un combat.", "Changing Destiny : l'adversaire choisit gain ou dommages. Transforming Sphere : absorbe un monstre en Défense, rendu en End Phase.", "Scrubbed Raid : bouton « Finir Battle ». Assault Spirits : bouton « Renforcer » en Damage Step.", "Ally of Justice Thousand Arms : attaque 2 monstres LUMIÈRE d'affilée. Genex Undine : choisis le monstre EAU envoyé."], "cards": {"Machina Fortress": 2, "Machina Gearframe": 2, "Card Breaker": 2, "Commander Covington": 2, "Machina Soldier": 1, "Machina Sniper": 1, "Machina Defender": 1, "Machina Force": 1, "Machine King - 3000 B.C.": 2, "Delta Tri": 2, "Changing Destiny": 2, "Transforming Sphere": 2, "Scrubbed Raid": 2, "Assault Spirits": 1, "Ally of Justice Thousand Arms": 2, "Genex Undine": 2, "Genex Controller": 1, "Pot of Greed": 3, "Graceful Charity": 3, "Upstart Goblin": 3, "Smashing Ground": 3}},
- {"name": "Test TSHD 3 - Infernity, Reptiles, Insectes", "try": ["Phantom Hand : bouton « Bannir la main », retour à ta Standby. Infernity Launcher : boutons « Envoyer Monstre » et « Tirer ».", "Starlight Road contre Dark Hole : choix d'Invoquer Stardust Dragon. Crevice : choisis 2 monstres de même Attribut.", "Reptilianne Vaskii : Invocation depuis la main avec un monstre à 0 ATK de chaque côté.", "Gravekeeper's Visionary : détruit, propose de défausser un Gardien à la place. Koa'ki Meiru Prototype : proposé en End Phase, puis Jeton.", "Worm Illidan : compteur affiché quand tu Poses une carte. Morphtronic Vacuumen : aspire en Défense, envoie en Attaque (500).", "Spiders' Lair, Forgotten Temple (le Poisson revient à ta End Phase), Akz (deux boutons, un par tour), Dragonic Guard (compteurs)."], "cards": {"Phantom Hand": 1, "Infernity Launcher": 1, "Infernity Beetle": 2, "Starlight Road": 2, "Crevice Into the Different Dimension": 1, "Reptilianne Vaskii": 2, "Gravekeeper's Visionary": 2, "Gravekeeper's Spy": 2, "Koa'ki Meiru Prototype": 2, "Worm Illidan": 2, "Morphtronic Vacuumen": 2, "Spiders' Lair": 2, "Forgotten Temple of the Deep": 1, "Akz, the Pumer": 2, "Dragonic Guard": 2, "Pot of Greed": 3, "Graceful Charity": 3, "Upstart Goblin": 3, "Smashing Ground": 3, "Fissure": 2, "Stardust Dragon": 1}}
-]
+ {"name": "Test TSHD 3 - Infernity, Reptiles, Insectes", "try": ["Phantom Hand : bouton « Bannir la main », retour à ta Standby. Infernity Launcher : boutons « Envoyer Monstre » et « Tirer ».", "Starlight Road contre Dark Hole : choix d'Invoquer Stardust Dragon. Crevice : choisis 2 monstres de même Attribut.", "Reptilianne Vaskii : Invocation depuis la main avec un monstre à 0 ATK de chaque côté.", "Gravekeeper's Visionary : détruit, propose de défausser un Gardien à la place. Koa'ki Meiru Prototype : proposé en End Phase, puis Jeton.", "Worm Illidan : compteur affiché quand tu Poses une carte. Morphtronic Vacuumen : aspire en Défense, envoie en Attaque (500).", "Spiders' Lair, Forgotten Temple (le Poisson revient à ta End Phase), Akz (deux boutons, un par tour), Dragonic Guard (compteurs)."], "cards": {"Phantom Hand": 1, "Infernity Launcher": 1, "Infernity Beetle": 2, "Starlight Road": 2, "Crevice Into the Different Dimension": 1, "Reptilianne Vaskii": 2, "Gravekeeper's Visionary": 2, "Gravekeeper's Spy": 2, "Koa'ki Meiru Prototype": 2, "Worm Illidan": 2, "Morphtronic Vacuumen": 2, "Spiders' Lair": 2, "Forgotten Temple of the Deep": 1, "Akz, the Pumer": 2, "Dragonic Guard": 2, "Pot of Greed": 3, "Graceful Charity": 3, "Upstart Goblin": 3, "Smashing Ground": 3, "Fissure": 2, "Stardust Dragon": 1}},
+    {
+      "name": "Test 12 - Duelist Revolution",
+      "try": [
+        "Scrap Golem : active son effet, choisis le Terrain où le Scrap arrive.",
+        "Guts of Steel : quand ton adversaire l'a devant lui, c'est lui qui choisit 1 des 3 cartes.",
+        "Temple of the Kings : Pose un Piège et active-le le même tour, puis essaie son second effet.",
+        "Darklord Desire : Invoque-le avec 1 seul monstre Elfe en Sacrifice.",
+        "Darklord Asmodeus : fais-le détruire, 2 Jetons arrivent et tu choisis leurs positions."
+      ],
+      "cards": {
+        "Scrap Golem": 3,
+        "Scrap Beast": 3,
+        "Guts of Steel": 3,
+        "Temple of the Kings": 3,
+        "Darklord Desire": 3,
+        "Darklord Asmodeus": 3,
+        "Pot of Greed": 3,
+        "Graceful Charity": 3,
+        "Upstart Goblin": 3,
+        "Smashing Ground": 3,
+        "Hammer Shot": 3,
+        "Fissure": 3,
+        "Dark Hole": 1,
+        "Reinforcement of the Army": 3
+      }
+    },
+    {
+      "name": "Test 13 - Duel Terminal",
+      "try": [
+        "Mist Valley Falcon : attaquer demande quelle carte renvoyer dans ta main.",
+        "Dragunity Legionnaire : à son Invocation, équipe Dragunity Phalanx, puis Invoque Phalanx depuis la zone Magie.",
+        "Fabled Raven : défausse plusieurs cartes, son Niveau et son ATK montent.",
+        "Worm Millidith : il s'équipe à un monstre adverse mais reste de ton côté.",
+        "Ambitious Gofer : l'adversaire peut montrer un monstre."
+      ],
+      "cards": {
+        "Mist Valley Falcon": 3,
+        "Dragunity Legionnaire": 3,
+        "Dragunity Phalanx": 3,
+        "Fabled Raven": 3,
+        "Worm Millidith": 3,
+        "Ambitious Gofer": 3,
+        "Pot of Greed": 3,
+        "Graceful Charity": 3,
+        "Upstart Goblin": 3,
+        "Smashing Ground": 3,
+        "Hammer Shot": 3,
+        "Fissure": 3,
+        "Dark Hole": 1,
+        "Reinforcement of the Army": 3
+      }
+    }
+  ]
 }
