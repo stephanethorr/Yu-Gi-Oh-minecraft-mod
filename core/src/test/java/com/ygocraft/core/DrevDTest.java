@@ -290,7 +290,7 @@ class DrevDTest {
     }
 
     @Test
-    void zeroWithSixNamesSendsAndDraws() {
+    void zeroWithFiveNamesSendsAMonsterButCannotDraw() {
         RealDuel d = turn(3);
         emptyHand(d, 0);
         CardInstance foe = d.monster("Gemini Elf", 1);
@@ -308,17 +308,18 @@ class DrevDTest {
     }
 
     @Test
-    void zeroDrawsWithSixNames() {
+    void zeroDrawsOncePerTurnWithSixNames() {
         RealDuel d = turn(3);
         emptyHand(d, 0);
-        CardInstance z = zero(d, "Worm Linx", "Worm Opera", "Worm Solid", "Worm Xex", "Worm Yagan");
-        d.monster("Worm Noble", 0);
-        assertEquals(2500, d.atk(z));
-        RealDuel e = turn(3);
-        emptyHand(e, 0);
-        e.monster("Worm Noble", 0);
-        CardInstance six = zero(e, "Worm Linx", "Worm Opera", "Worm Solid", "Worm Xex");
-        assertEquals(2500, e.atk(six), "Noble compté : 5 noms");
+        d.hand("Worm Noble", 0);
+        for (String m : new String[]{"Worm Linx", "Worm Opera", "Worm Solid", "Worm Xex", "Worm Yagan"}) d.monster(m, 0);
+        CardInstance z = zero(d);
+        assertEquals(3000, d.atk(z));
+        int hand = d.handSize(0);
+        d.activate(0, z, "draw");
+        d.settle();
+        assertEquals(hand + 1, d.handSize(0));
+        assertTrue(d.offer(0, z, "draw").isEmpty());
     }
 
     // ------------------------------------------------------------------ Ice Barrier
@@ -557,6 +558,52 @@ class DrevDTest {
         assertEquals(2400, d.atk(n), "mauvaise annonce");
     }
 
+    // ------------------------------------------------------------------ cas limites
+
+    @Test
+    void daiSojoAlsoSitsWhenFlipSummoned() {
+        RealDuel d = turn(3);
+        CardInstance sojo = d.monster("Dai-sojo of the Ice Barrier", 0, DOWN);
+        flip(d, sojo);
+        d.settle();
+        assertEquals(DEF, now(d, sojo).position());
+    }
+
+    @Test
+    void shockTroopsStillPayWhenTheTargetLeavesFirst() {
+        RealDuel d = turn(3);
+        CardInstance troops = d.monster("Shock Troops of the Ice Barrier", 0), fish = d.monster("7 Colored Fish", 1),
+                found = d.deck("Pilgrim of the Ice Barrier", 0), away = d.setCard("Compulsory Evacuation Device", 1);
+        d.activate(0, troops, fish);
+        d.activate(1, away, fish);
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, troops));
+        assertEquals(ZoneType.HAND, zone(d, fish));
+        assertEquals(ZoneType.DECK, zone(d, found), "sans cible, pas de recherche");
+    }
+
+    @Test
+    void dewlorenReturningASynchroAndATokenCountsOnlyCardsThatReachTheHandOrExtraDeck() {
+        RealDuel d = turn(3);
+        CardInstance tiger = d.monster("Dewloren, Tiger King of the Ice Barrier", 0), synchro = d.monster("Psychic Nightmare", 0);
+        d.activate(0, tiger);
+        pick(d, synchro);
+        d.settle();
+        assertEquals(ZoneType.EXTRA_DECK, zone(d, synchro));
+        assertEquals(2500, d.atk(tiger));
+    }
+
+    @Test
+    void aStolenGrunardGivesTheExtraSummonToItsNewController() {
+        RealDuel d = turn(3);
+        CardInstance general = d.monster("General Grunard of the Ice Barrier", 1);
+        d.activate(0, d.hand("Change of Heart", 0), general);
+        d.settle();
+        normal(d, 0, d.hand("Kuriboh", 0));
+        d.settle();
+        assertTrue(tryNormal(d, 0, d.hand("Pilgrim of the Ice Barrier", 0)));
+    }
+
     // ------------------------------------------------------------------ fuzz
 
     @Test
@@ -569,10 +616,12 @@ class DrevDTest {
         List<Long> extras = new ArrayList<>();
         for (String n : new String[]{"Worm Zero", "Dewloren, Tiger King of the Ice Barrier", "Gungnir, Dragon of the Ice Barrier", "Psychic Nightmare"})
             extras.add(RealDuel.card(n).id());
-        FocusFuzzTest.run(100, 812_004, rng -> {
+        java.util.function.Function<java.util.SplittableRandom, DuelDeck> decks = rng -> {
             List<Long> ids = new ArrayList<>();
             while (ids.size() < 40) ids.add(RealDuel.card(cards[rng.nextInt(cards.length)]).id());
             return new DuelDeck(ids, extras);
-        });
+        };
+        FocusFuzzTest.run(80, 812_004, decks);
+        FocusFuzzTest.run(20, 812_900, decks, true);                    // Duel en Équipe
     }
 }
