@@ -898,6 +898,8 @@ public final class EffectParts {
         CONTACT_SENDS_FROM_EITHER_FIELD,
         /** règle de la carte : un seul exemplaire face recto sur tout le Terrain (Rai-Jin) ; filtre non utilisé */
         UNIQUE_ON_FIELD,
+        /** « if this card would be destroyed, the … equipped to it is destroyed instead » (obligatoire) ; filtre : la carte équipée */
+        EQUIPPED_DESTROYED_INSTEAD,
         /** « There can only be 1 "X" monster on the field » : le filtre reconnaît les autres monstres X (Earthbound Immortal) */
         UNIQUE_ARCHETYPE_ON_FIELD,
         /** les ATK et DEF d'origine des monstres concernés sont échangées (Ojama Country) */
