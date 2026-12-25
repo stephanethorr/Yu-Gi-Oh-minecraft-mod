@@ -69,8 +69,8 @@ final class OrcsScriptsG {
 
         // Degen-Force
         r.register(SimpleScript.of(37421075L, on("activate", EffectType.CARD_ACTIVATION).specialSummons()
-                .cost(Cost.tributing(Cost.choose("ygocraft.select.tribute", ctx -> dinosaurs(ctx), 1,
-                        (ctx, chosen) -> chosen.forEach(ctx::tribute))))
+                .cost(Cost.choose("ygocraft.select.tribute", OrcsScriptsG::dinosaurs, 1,
+                        (ctx, chosen) -> chosen.forEach(ctx::tribute)))
                 .condition(ctx -> !dinosaurs(ctx).isEmpty() && reptiles(ctx).size() >= 2)
                 .resolve(ctx -> {
                     List<CardInstance> options = reptiles(ctx);

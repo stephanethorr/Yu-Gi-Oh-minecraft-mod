@@ -163,6 +163,7 @@ public final class ClientCardData {
         return cannotNormalSummon(id) && (en.contains("(from your hand) by banishing") || en.contains("Special Summoned by removing from play")
                 || en.contains("Special Summoned except by removing from play")                       // Yamato-no-Kami
                 || en.contains("(from your hand) by sending") || en.contains("Special Summoned except by sending")   // Uria, Neo Bubbleman
+                || en.contains("(from your hand) while") || en.contains("(from your hand) by having")   // Lightray Sorcerer, Diabolos
                 || en.contains("in face-up Attack Position, by sending"));                             // Card Breaker
     }
 
@@ -200,7 +201,11 @@ public final class ClientCardData {
 
     /** Ice Master : « (from your hand) by Tributing » dont le joueur choisit les Sacrifices. */
     public static synchronized boolean picksTributes(long id) { return englishText(id).contains("by Tributing 2 WATER monsters")
-            || englishText(id).contains("from your hand by returning 1 face-up"); }                    // Mist Condor
+            || englishText(id).contains("from your hand by returning 1 face-up")                      // Mist Condor
+            || englishText(id).contains("(from your hand) by returning 1 "); }                         // Fallen Angel of Roses
+
+    /** « … by using a Rank 5 or 6 Xyz Monster you control as material » (Gaia Dragon) : un seul monstre suffit. */
+    public static synchronized boolean xyzOnXyz(long id) { return englishText(id).contains("Xyz Monster you control as material"); }
 
     /** Toy Magician : peut être Posé depuis la main comme une Magie. */
     public static synchronized boolean settableAsSpell(long id) { return englishText(id).contains("to your Spell & Trap Zone as a Spell"); }

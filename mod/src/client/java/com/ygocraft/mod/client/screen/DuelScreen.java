@@ -1439,14 +1439,15 @@ public final class DuelScreen extends Screen {
     /** Deux monstres face recto et un Xyz dans l'Extra Deck : le bouton s'affiche (le serveur reste seul juge). */
     private boolean mayXyz(DuelView v, int me) {
         int monsters = 0;
-        boolean xyz = false;
+        boolean xyz = false, over = false;
         for (CardView c : v.cards()) {
             if (c.controller() != me || c.hidden()) continue;
             if (c.zone() == ZoneType.MONSTER_ZONE && c.faceUp()) monsters++;
             CardInfo info = c.zone() == ZoneType.EXTRA_DECK ? info(c.cardId()) : null;
             xyz |= info != null && "xyz".equals(info.subtype());
+            over |= info != null && ClientCardData.xyzOnXyz(c.cardId());
         }
-        return monsters >= 2 && xyz;
+        return monsters >= 2 && xyz || monsters >= 1 && over;
     }
 
     /** Invocation Pendule : choisir les monstres de la main (le serveur vérifie les Niveaux et les zones). */
@@ -1505,7 +1506,7 @@ public final class DuelScreen extends Screen {
                 if (held != null && held.isMonster()) mine.add(c.uid());
             }
         if (mine.isEmpty()) return;
-        int min = java.util.Set.of("synchro", "xyz").contains(info.subtype()) ? 2 : 1;
+        int min = java.util.Set.of("synchro", "xyz").contains(info.subtype()) && !ClientCardData.xyzOnXyz(card.cardId()) ? 2 : 1;
         if (mine.size() < min) return;
         beginPick(mine, min, Math.min(5, mine.size()), chosen -> send(new Action.ProcedureSummon(extraUid, chosen, Action.ANY_ZONE)),
                 Mode.MATERIALS);
