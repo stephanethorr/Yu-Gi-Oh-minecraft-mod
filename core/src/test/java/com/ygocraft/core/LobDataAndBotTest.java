@@ -462,10 +462,10 @@ class LobDataAndBotTest {
         assertTrue(finished >= DUELS - 2, "presque tous les duels vont jusqu'au bout : " + finished);
     }
 
-    /** Dernière extension ajoutée (PHSW) : 50 duels entre bots avec les 46 extensions, sans erreur moteur. */
+    /** Dernière extension ajoutée (GAOV) : 50 duels entre bots avec les 50 extensions, sans erreur moteur. */
     @Test
     void fiftyBotDuelsWithLatestSetsRunWithoutEngineErrors() throws Exception {
-        InMemoryCardCatalog catalog = loadSets(withSpecials("lob", "mrd", "mrl", "psv", "lon", "lod", "pgd", "mfc", "dcr", "ioc", "ast", "sod", "rds", "fet", "tlm", "crv", "een", "soi", "eoj", "potd", "cdip", "ston", "fotb", "taev", "glas", "ptdn", "lodt", "tdgs", "csoc", "crms", "rgbt", "anpr", "sovr", "abpf", "tshd", "drev", "stbl", "dp10", "stor", "ha04", "exvc", "dp11", "dt05", "genf", "dt05b", "phsw"));
+        InMemoryCardCatalog catalog = loadSets(withSpecials("lob", "mrd", "mrl", "psv", "lon", "lod", "pgd", "mfc", "dcr", "ioc", "ast", "sod", "rds", "fet", "tlm", "crv", "een", "soi", "eoj", "potd", "cdip", "ston", "fotb", "taev", "glas", "ptdn", "lodt", "tdgs", "csoc", "crms", "rgbt", "anpr", "sovr", "abpf", "tshd", "drev", "stbl", "dp10", "stor", "ha04", "exvc", "dp11", "dt05", "genf", "dt05b", "phsw", "ha05", "orcs", "dt06", "gaov"));
         CardScriptRegistry scripts = new CardScriptRegistry();
         LobScripts.registerAll(scripts);
         com.ygocraft.cards.mrd.MrdScripts.registerAll(scripts);
@@ -514,6 +514,10 @@ class LobDataAndBotTest {
         com.ygocraft.cards.genf.GenfScripts.registerAll(scripts);
         com.ygocraft.cards.dt05b.Dt05bScripts.registerAll(scripts);
         com.ygocraft.cards.phsw.PhswScripts.registerAll(scripts);
+        com.ygocraft.cards.ha05.Ha05Scripts.registerAll(scripts);
+        com.ygocraft.cards.orcs.OrcsScripts.registerAll(scripts);
+        com.ygocraft.cards.dt06.Dt06Scripts.registerAll(scripts);
+        com.ygocraft.cards.gaov.GaovScripts.registerAll(scripts);
         int finished = 0;
         for (long seed = 8001; seed <= 8000 + DUELS; seed++) {
             SplittableRandom rng = new SplittableRandom(seed);

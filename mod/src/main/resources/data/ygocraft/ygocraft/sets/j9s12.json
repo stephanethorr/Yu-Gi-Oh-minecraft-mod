@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "J9S12",
+  "name": {
+    "en": "Shonen Jump December 2011 subscription bonus"
+  },
+  "release_date": "2011-12-01",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 2,
+  "cards": "ygocraft:cards/j9s12.json",
+  "boosters": [
+    "ygocraft:j9s12_special"
+  ],
+  "cover_card": 8967776
+}

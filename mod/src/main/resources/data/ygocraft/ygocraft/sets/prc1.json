@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "PRC1",
+  "name": {
+    "en": "Premium Collection Tin"
+  },
+  "release_date": "2012-03-16",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 25,
+  "cards": "ygocraft:cards/prc1.json",
+  "boosters": [
+    "ygocraft:prc1_special"
+  ],
+  "cover_card": 19353570
+}

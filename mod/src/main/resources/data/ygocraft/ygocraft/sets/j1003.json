@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "J1003",
+  "name": {
+    "en": "Shonen Jump Vol. 10, Issue 3 promotional card"
+  },
+  "release_date": "2012-03-01",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/j1003.json",
+  "boosters": [
+    "ygocraft:j1003_special"
+  ],
+  "cover_card": 63612442
+}

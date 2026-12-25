@@ -393,7 +393,24 @@ public final class SealedBoosters {
             new Bundled("ygocraft:sdgu_special", "Gates of the Underworld Structure Deck"),
             new Bundled("ygocraft:ct8b_special", "Collectible Tins 2011 Wave 2"),
             new Bundled("ygocraft:phswsp_special", "Photon Shockwave Sneak Peek Participation Card"),
-            new Bundled("ygocraft:phsw_classic", "Photon Shockwave"));
+            new Bundled("ygocraft:phsw_classic", "Photon Shockwave"),
+            new Bundled("ygocraft:ha05_classic", "Hidden Arsenal 5: Steelswarm Invasion"),
+            new Bundled("ygocraft:j9s12_special", "Shonen Jump December 2011 subscription bonus"),
+            new Bundled("ygocraft:j910_special", "Shonen Jump Vol. 9, Issue 10 promotional card"),
+            new Bundled("ygocraft:j1001_special", "Shonen Jump Vol. 10, Issue 1 promotional card"),
+            new Bundled("ygocraft:yg08_special", "Yu-Gi-Oh! GX Volume 8 promotional card"),
+            new Bundled("ygocraft:orcssp_special", "Order of Chaos Sneak Peek Participation Card"),
+            new Bundled("ygocraft:orcs_classic", "Order of Chaos"),
+            new Bundled("ygocraft:sddc_special", "Dragons Collide Structure Deck"),
+            new Bundled("ygocraft:dt06_classic", "Duel Terminal 6a"),
+            new Bundled("ygocraft:dt06b_special", "Duel Terminal 6"),
+            new Bundled("ygocraft:yf02_special", "Yu-Gi-Oh! 5D's Volume 2 promotional card"),
+            new Bundled("ygocraft:j1003_special", "Shonen Jump Vol. 10, Issue 3 promotional card"),
+            new Bundled("ygocraft:prc1_special", "Premium Collection Tin"),
+            new Bundled("ygocraft:j1004_special", "Shonen Jump Vol. 10, Issue 4 promotional card"),
+            new Bundled("ygocraft:ys12_special", "Starter Deck: Xyz Symphony"),
+            new Bundled("ygocraft:gaovsp_special", "Galactic Overlord Sneak Peek Participation Card"),
+            new Bundled("ygocraft:gaov_classic", "Galactic Overlord"));
 
     /** Boosters qui peuvent sortir d'un coffre : non désactivés et avec au moins une carte débloquée, triés par id. */
     public static List<BoosterDefinition> available(Collection<BoosterDefinition> boosters, BoosterOpener opener, Set<String> disabled) {

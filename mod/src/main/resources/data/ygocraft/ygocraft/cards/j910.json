@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "J910",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-25",
+  "cards": [
+    {
+      "id": 7845138,
+      "set_number": "JUMP-EN056",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Endless Decay",
+        "fr": "Décomposition Sans Fin"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "zombie",
+      "level": 5,
+      "atk": -1,
+      "def": 0,
+      "text": {
+        "en": "If you have 2000 LP or less, you can Special Summon this card (from your hand). If this card is Normal or Special Summoned: This card's ATK becomes half the opponent's LP.",
+        "fr": "Si vous avez max. 2000 LP, vous pouvez Invoquer Spécialement cette carte (depuis votre main). Si cette carte est Invoquée Normalement ou Spécialement : l'ATK de cette carte devient la moitié des LP de l'adversaire."
+      },
+      "image": {
+        "id": 7845138
+      }
+    }
+  ]
+}

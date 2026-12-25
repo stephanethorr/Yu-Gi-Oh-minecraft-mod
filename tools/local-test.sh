@@ -5,9 +5,7 @@
 # Usage : tools/local-test.sh --select-class com.ygocraft.core.AstBatchJTest [--details=tree]   (ou --scan-classpath : tout, ~15-25 min ;
 #   --parallel : tout aussi, une JVM par classe sur tous les cœurs, bien plus rapide)
 R="$(cd "$(dirname "$0")/.." && { pwd -W 2>/dev/null || pwd; })"; O="${YGO_OUT:-$R/build/local-test}"
-M=~/.m2/repository; GV=2.13.1; GJ=$M/com/google/code/gson/gson/$GV/gson-$GV.jar   # Gson de Gradle (2.10) trop vieux pour RarityDataTest
-[ -z "$YGO_GSON" ] && ! ls $M/com/google/code/gson/gson/*/gson-2*[0-9].jar >/dev/null 2>&1 && mkdir -p "${GJ%/*}" && curl -sfo "$GJ" https://repo1.maven.org/maven2/com/google/code/gson/gson/$GV/gson-$GV.jar
-G="${YGO_GSON:-$(ls /opt/gradle-*/lib/gson-*.jar /opt/apache-maven-*/lib/gson-2*.jar $M/com/google/code/gson/gson/*/gson-2*[0-9].jar 2>/dev/null | awk -F/ "{print \$NF, \$0}" | sort -V | tail -1 | cut -d" " -f2)}"
+M=~/.m2/repository; G="$("$R/tools/gson.sh")"
 J="${YGO_JUNIT:-$(ls /usr/share/java/junit-platform-console-standalone.jar $M/org/junit/platform/junit-platform-console-standalone/*/*.jar 2>/dev/null | head -1)}"
 S=':'; [[ "$OSTYPE" == msys* || "$OSTYPE" == cygwin* ]] && { S=';'; G=$(cygpath -m "$G"); J=$(cygpath -m "$J"); }
 mkdir -p "$R/build"; D="$O.durations"; cp "$O/durations.txt" "$D" 2>/dev/null || cp "$R/tools/durations.txt" "$D" 2>/dev/null || : > "$D"   # durées du run précédent

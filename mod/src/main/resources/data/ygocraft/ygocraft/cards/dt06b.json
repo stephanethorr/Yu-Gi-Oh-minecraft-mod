@@ -1,0 +1,57 @@
+{
+  "format": 1,
+  "set": "DT06B",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-25",
+  "cards": [
+    {
+      "id": 69884162,
+      "set_number": "DT06-EN052",
+      "rarity": "rare",
+      "name": {
+        "en": "Elemental HERO Neos Alius",
+        "fr": "Nouveau Néos, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "gemini"
+      ],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1900,
+      "def": 1300,
+      "text": {
+        "en": "This card is treated as a Normal Monster while face-up on the field or in the GY. While this card is a Normal Monster on the field, you can Normal Summon it to have it become an Effect Monster with this effect.\r\n● This card's name becomes \"Elemental HERO Neos\" while on the field.",
+        "fr": "Cette carte est traitée comme un Monstre Normal tant qu'elle est face recto sur le Terrain ou dans le Cimetière. Tant que cette carte est un Monstre Normal sur le Terrain, vous pouvez l'Invoquer Normalement pour qu'elle devienne un Monstre à Effet avec cet effet.\n●Le nom de cette carte devient \"Néos, HÉROS Élémentaire\" tant qu'elle est sur le Terrain."
+      },
+      "image": {
+        "id": 69884162
+      }
+    },
+    {
+      "id": 9837195,
+      "set_number": "DT06-EN081",
+      "rarity": "rare",
+      "name": {
+        "en": "Musto, Oracle of Gusto",
+        "fr": "Musto, Oracle de Gusto"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "psychic",
+      "level": 4,
+      "atk": 1800,
+      "def": 900,
+      "text": {
+        "en": "Once per turn: You can target 1 \"Gusto\" monster in your Graveyard and 1 face-up monster on the field; shuffle the first target into the Deck, and if you do, negate the second target's effects until the End Phase.",
+        "fr": "Une fois par tour : vous pouvez cibler 1 monstre \"Gusto\" dans votre Cimetière et 1 monstre face recto sur le Terrain ; mélangez la première cible dans le Deck, et jusqu'à la End Phase, annulez les effets de la seconde cible."
+      },
+      "image": {
+        "id": 9837195
+      }
+    }
+  ]
+}

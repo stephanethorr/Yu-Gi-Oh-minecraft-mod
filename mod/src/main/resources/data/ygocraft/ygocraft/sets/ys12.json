@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "YS12",
+  "name": {
+    "en": "Starter Deck: Xyz Symphony"
+  },
+  "release_date": "2012-04-13",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 43,
+  "cards": "ygocraft:cards/ys12.json",
+  "boosters": [
+    "ygocraft:ys12_special"
+  ],
+  "cover_card": 84013238
+}

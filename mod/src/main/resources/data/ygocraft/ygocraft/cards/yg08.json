@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "YG08",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-25",
+  "cards": [
+    {
+      "id": 54702678,
+      "set_number": "YG08-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Barbaroid, the Ultimate Battle Machine",
+        "fr": "Barbaroid, l'Ultime Machine de Guerre"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 12,
+      "atk": 4000,
+      "def": 4000,
+      "text": {
+        "en": "5 Machine-Type \"roid\" monsters\nThis card can make a second attack during each Battle Phase. This card cannot attack your opponent directly. After damage calculation, if this card attacked an opponent's monster: Negate the effects of that monster (including in the Graveyard). If this card destroys an opponent's monster by battle: Inflict 1000 damage to your opponent.",
+        "fr": "5 monstres \"roid\" de Type Machine\nDurant chaque Battle Phase, cette carte peut attaquer une seconde fois. Cette carte ne peut pas attaquer directement votre adversaire. Après le calcul des dommages, si cette carte a attaqué un monstre de votre adversaire : annulez les effets du monstre (y compris dans le Cimetière). Si cette carte détruit un monstre de votre adversaire au combat : infligez 1000 points de dommages à votre adversaire."
+      },
+      "image": {
+        "id": 54702678
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Order of Chaos Sneak Peek Participation Card"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "ORCSSP"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "ultra_rare": 3
+      }
+    }
+  ],
+  "cover_card": 87973893,
+  "image_url": "https://images.ygoprodeck.com/images/sets/ORCS.jpg"
+}

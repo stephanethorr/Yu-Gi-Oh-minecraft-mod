@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "ORCSSP",
+  "name": {
+    "en": "Order of Chaos Sneak Peek Participation Card"
+  },
+  "release_date": "2012-01-14",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/orcssp.json",
+  "boosters": [
+    "ygocraft:orcssp_special"
+  ],
+  "cover_card": 87973893
+}

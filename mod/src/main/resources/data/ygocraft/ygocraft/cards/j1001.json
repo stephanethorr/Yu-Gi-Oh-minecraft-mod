@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "J1001",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-25",
+  "cards": [
+    {
+      "id": 51402908,
+      "set_number": "JUMP-EN057",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "The Supremacy Sun",
+        "fr": "Soleil le Suprême"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 10,
+      "atk": 3000,
+      "def": 3000,
+      "text": {
+        "en": "Cannot be Special Summoned, except by its own effect. After this face-up card on the field is destroyed and sent to the Graveyard, during the Standby Phase of the next turn: You can discard 1 card; Special Summon this card from the Graveyard.",
+        "fr": "Non Invocable Spécialement, sauf par son propre effet. Après que cette carte face recto sur le Terrain est détruite et envoyée au Cimetière, durant la Standby Phase du prochain tour : vous pouvez défausser 1 carte ; Invoquez Spécialement cette carte depuis le Cimetière."
+      },
+      "image": {
+        "id": 51402908
+      }
+    }
+  ]
+}

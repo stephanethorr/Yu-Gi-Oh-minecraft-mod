@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "GAOVSP",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-25",
+  "cards": [
+    {
+      "id": 92125819,
+      "set_number": "GAOV-ENSP1",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Noble Knight Artorigus",
+        "fr": "Artorigus le Chevalier Noble"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1800,
+      "def": 1800,
+      "text": {
+        "en": "No one shall ever know the truth behind\nThat fateful day. Artorigus went forth\nTo where the brilliant sword didst lay.\n‘Twas the first of many feats so great,\nA legend through and through. We sing of him,\nArtorigus, the Noble and the brave.\n-From the Tales of the Noble Knights",
+        "fr": "Le secret concernant ce jour fatidique,\nPersonne ne doit en avoir connaissance.\nArtorigus pénétra en ce lieu fantastique,\nL'enceinte de cette épée de bienveillance.\nCe fut la genèse d'un homme adorée de tous,\nLe légendaire brave et noble Artorigus.\n- Extrait de l'Histoire des Chevaliers Nobles"
+      },
+      "image": {
+        "id": 92125819
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "GAOV",
+  "name": {
+    "en": "Galactic Overlord"
+  },
+  "release_date": "2012-05-08",
+  "region": "TCG",
+  "category": "classic",
+  "card_count": 100,
+  "cards": "ygocraft:cards/gaov.json",
+  "boosters": [
+    "ygocraft:gaov_classic"
+  ],
+  "cover_card": 45812361
+}

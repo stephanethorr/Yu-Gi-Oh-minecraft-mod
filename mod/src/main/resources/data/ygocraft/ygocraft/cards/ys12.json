@@ -1,0 +1,919 @@
+{
+  "format": 1,
+  "set": "YS12",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-25",
+  "cards": [
+    {
+      "id": 43096270,
+      "set_number": "YS12-EN001",
+      "rarity": "common",
+      "name": {
+        "en": "Alexandrite Dragon",
+        "fr": "Dragon Alexandrite"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 4,
+      "atk": 2000,
+      "def": 100,
+      "text": {
+        "en": "Many of the czars' lost jewels can be found in the scales of this priceless dragon. Its creator remains a mystery, along with how they acquired the imperial treasures. But whosoever finds this dragon has hit the jackpot... whether they know it or not.",
+        "fr": "Nombre de joyaux disparus du tsar se retrouvent dans les écailles de cet inestimable dragon. Personne ne connaît son créateur ni comment celui-ci a acquis ces trésors impériaux. Mais une chose est sûre, quiconque trouvera ce monstre mettra la main sur le gros lot... qu'il le sache ou non."
+      },
+      "image": {
+        "id": 43096270
+      }
+    },
+    {
+      "id": 80770678,
+      "set_number": "YS12-EN002",
+      "rarity": "common",
+      "name": {
+        "en": "Spirit of the Harp",
+        "fr": "Esprit de la Harpe"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 4,
+      "atk": 800,
+      "def": 2000,
+      "text": {
+        "en": "A spirit that soothes the soul with the music of its heavenly harp.",
+        "fr": "Esprit qui apaise l'âme grâce à la musique de sa harpe divine."
+      },
+      "image": {
+        "id": 80770678
+      }
+    },
+    {
+      "id": 6631034,
+      "set_number": "YS12-EN003",
+      "rarity": "common",
+      "name": {
+        "en": "Frostosaurus",
+        "fr": "Givrosaure"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "dinosaur",
+      "level": 6,
+      "atk": 2600,
+      "def": 1700,
+      "text": {
+        "en": "This monster's metabolism enables it to endure long periods of cold, harnessing the power to become a creature of solid ice! Nothing else can withstand such temperatures, especially victims of its glacial rampage.",
+        "fr": "Le métabolisme de ce monstre lui permet d'endurer de longues périodes de froid, exploitant sa puissance pour devenir une créature de glace ! Personne d'autre ne peut supporter de telles températures, particulièrement les victimes de son déchaînement glacial."
+      },
+      "image": {
+        "id": 6631034
+      }
+    },
+    {
+      "id": 97896503,
+      "set_number": "YS12-EN004",
+      "rarity": "common",
+      "name": {
+        "en": "Zubaba Knight",
+        "fr": "Chevalier Zubaba"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 3,
+      "atk": 1600,
+      "def": 900,
+      "text": {
+        "en": "At the start of the Damage Step, if this card attacks a face-up Defense Position monster: Destroy that monster.",
+        "fr": "Au début de la Damage Step, si cette carte attaque un monstre en Position de Défense face recto : détruisez le monstre."
+      },
+      "image": {
+        "id": 97896503
+      }
+    },
+    {
+      "id": 24291651,
+      "set_number": "YS12-EN005",
+      "rarity": "common",
+      "name": {
+        "en": "Ganbara Knight",
+        "fr": "Chevalier Ganbara"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 4,
+      "atk": 0,
+      "def": 1800,
+      "text": {
+        "en": "When this face-up Attack Position card is targeted for an attack: You can change it to Defense Position.",
+        "fr": "Lorsque cette carte en Position d'Attaque face recto est ciblée par une attaque : vous pouvez la changer en Position de Défense."
+      },
+      "image": {
+        "id": 24291651
+      }
+    },
+    {
+      "id": 62476815,
+      "set_number": "YS12-EN006",
+      "rarity": "common",
+      "name": {
+        "en": "Gogogo Golem",
+        "fr": "Golem Gogogo"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 4,
+      "atk": 1800,
+      "def": 1500,
+      "text": {
+        "en": "Once per turn, this Defense Position card cannot be destroyed by battle.",
+        "fr": "Une fois par tour, cette carte en Position de Défense ne peut pas être détruite au combat."
+      },
+      "image": {
+        "id": 62476815
+      }
+    },
+    {
+      "id": 39695323,
+      "set_number": "YS12-EN007",
+      "rarity": "common",
+      "name": {
+        "en": "Gogogo Giant",
+        "fr": "Géant Gogogo"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 4,
+      "atk": 2000,
+      "def": 0,
+      "text": {
+        "en": "When this card is Normal Summoned: You can target 1 \"Gogogo\" monster in your GY; Special Summon that target in Defense Position, then change this card to Defense Position. If this card attacks, it is changed to Defense Position at the end of the Battle Phase.",
+        "fr": "Lorsque cette carte est Invoquée Normalement : vous pouvez cibler 1 monstre \"Gogogo\" dans votre Cimetière ; Invoquez Spécialement la cible en Position de Défense, puis changez cette carte en Position de Défense. Si cette carte attaque, elle est changée en Position de Défense à la fin de la Battle Phase."
+      },
+      "image": {
+        "id": 39695323
+      }
+    },
+    {
+      "id": 25259669,
+      "set_number": "YS12-EN008",
+      "rarity": "common",
+      "name": {
+        "en": "Goblindbergh",
+        "fr": "Gobelindbergh"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1400,
+      "def": 0,
+      "text": {
+        "en": "When this card is Normal Summoned: You can Special Summon 1 Level 4 or lower monster from your hand, also, after that, change this card to Defense Position.",
+        "fr": "Lorsque cette carte est Invoquée Normalement : vous pouvez Invoquer Spécialement 1 monstre de max. Niveau 4 depuis votre main, et aussi, après ça, changez cette carte en Position de Défense."
+      },
+      "image": {
+        "id": 25259669
+      }
+    },
+    {
+      "id": 50785356,
+      "set_number": "YS12-EN009",
+      "rarity": "common",
+      "name": {
+        "en": "Feedback Warrior",
+        "fr": "Guerrier Rétroaction"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 3,
+      "atk": 800,
+      "def": 700,
+      "text": {
+        "en": "When this card is Normal or Special Summoned: You can target 1 face-up monster you control; it becomes Level 3.",
+        "fr": "Lorsque cette carte est Invoquée Normalement ou Spécialement : vous pouvez cibler 1 monstre face recto que vous contrôlez ; il devient Niveau 3."
+      },
+      "image": {
+        "id": 50785356
+      }
+    },
+    {
+      "id": 86952477,
+      "set_number": "YS12-EN010",
+      "rarity": "common",
+      "name": {
+        "en": "Shine Knight",
+        "fr": "Chevalier Brillant"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 3,
+      "atk": 400,
+      "def": 1900,
+      "text": {
+        "en": "This card is Level 4 while in face-up Defense Position.",
+        "fr": "Cette carte est Niveau 4 tant qu'elle est en Position de Défense face recto."
+      },
+      "image": {
+        "id": 86952477
+      }
+    },
+    {
+      "id": 70095154,
+      "set_number": "YS12-EN011",
+      "rarity": "common",
+      "name": {
+        "en": "Cyber Dragon",
+        "fr": "Cyber Dragon"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "level": 5,
+      "atk": 2100,
+      "def": 1600,
+      "text": {
+        "en": "If only your opponent controls a monster, you can Special Summon this card (from your hand).",
+        "fr": "Si uniquement votre adversaire contrôle un monstre, vous pouvez Invoquer Spécialement cette carte (depuis votre main)."
+      },
+      "image": {
+        "id": 70095154
+      }
+    },
+    {
+      "id": 20474741,
+      "set_number": "YS12-EN012",
+      "rarity": "common",
+      "name": {
+        "en": "Trident Warrior",
+        "fr": "Guerrier au Trident"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1800,
+      "def": 1200,
+      "text": {
+        "en": "When this card is Normal Summoned: You can Special Summon 1 Level 3 monster from your hand.",
+        "fr": "Lorsque cette carte est Invoquée Normalement : vous pouvez Invoquer Spécialement 1 monstre de Niveau 3 depuis votre main."
+      },
+      "image": {
+        "id": 20474741
+      }
+    },
+    {
+      "id": 16956455,
+      "set_number": "YS12-EN013",
+      "rarity": "common",
+      "name": {
+        "en": "Chiron the Mage",
+        "fr": "Chiron le Mage"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast_warrior",
+      "level": 4,
+      "atk": 1800,
+      "def": 1000,
+      "text": {
+        "en": "Once per turn: You can discard 1 Spell Card, then target 1 Spell/Trap Card your opponent controls; destroy that target.",
+        "fr": "Une fois par tour : vous pouvez défausser 1 Magie, puis ciblez 1 Magie/Piège contrôlé par votre adversaire ; détruisez la cible."
+      },
+      "image": {
+        "id": 16956455
+      }
+    },
+    {
+      "id": 2460565,
+      "set_number": "YS12-EN014",
+      "rarity": "common",
+      "name": {
+        "en": "Marauding Captain",
+        "fr": "Capitaine en Maraude"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 3,
+      "atk": 1200,
+      "def": 400,
+      "text": {
+        "en": "Your opponent cannot target Warrior monsters for attacks, except this one. When this card is Normal Summoned: You can Special Summon 1 Level 4 or lower monster from your hand.",
+        "fr": "Votre adversaire ne peut pas cibler de monstres Guerrier (celui-ci exclu) avec une attaque. Lorsque cette carte est Invoquée Normalement : vous pouvez Invoquer Spécialement 1 monstre de max. Niveau 4 depuis votre main."
+      },
+      "image": {
+        "id": 2460565
+      }
+    },
+    {
+      "id": 93920745,
+      "set_number": "YS12-EN015",
+      "rarity": "common",
+      "name": {
+        "en": "Penguin Soldier",
+        "fr": "Soldat Pingouin"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 2,
+      "atk": 750,
+      "def": 500,
+      "text": {
+        "en": "FLIP: You can target up to 2 monsters on the field; return those targets to the hand.",
+        "fr": "FLIP : Vous pouvez cibler max. 2 monstres sur le Terrain ; renvoyez les cibles à la main."
+      },
+      "image": {
+        "id": 93920745
+      }
+    },
+    {
+      "id": 26202165,
+      "set_number": "YS12-EN016",
+      "rarity": "common",
+      "name": {
+        "en": "Sangan",
+        "fr": "Sangan"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 3,
+      "atk": 1000,
+      "def": 600,
+      "text": {
+        "en": "If this card is sent from the field to the GY: Add 1 monster with 1500 or less ATK from your Deck to your hand, but you cannot activate cards, or the effects of cards, with that name for the rest of this turn. You can only use this effect of \"Sangan\" once per turn.",
+        "fr": "Si cette carte est envoyée depuis le Terrain au Cimetière : ajoutez 1 monstre avec max. 1500 ATK depuis votre Deck à votre main, mais vous ne pouvez activer ni de cartes ni d'effets de carte de ce nom le reste de ce tour. Vous ne pouvez utiliser cet effet de \"Sangan\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 26202165
+      }
+    },
+    {
+      "id": 97017120,
+      "set_number": "YS12-EN017",
+      "rarity": "common",
+      "name": {
+        "en": "Giant Rat",
+        "fr": "Rat Géant"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 4,
+      "atk": 1400,
+      "def": 1450,
+      "text": {
+        "en": "When this card is destroyed by battle and sent to the Graveyard: You can Special Summon 1 EARTH monster with 1500 or less ATK from your Deck, in Attack Position.",
+        "fr": "Lorsque cette carte est détruite au combat et envoyée au Cimetière : vous pouvez Invoquer Spécialement 1 monstre TERRE avec max. 1500 ATK depuis votre Deck en Position d'Attaque."
+      },
+      "image": {
+        "id": 97017120
+      }
+    },
+    {
+      "id": 95956346,
+      "set_number": "YS12-EN018",
+      "rarity": "common",
+      "name": {
+        "en": "Shining Angel",
+        "fr": "Ange Lumineux"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 4,
+      "atk": 1400,
+      "def": 800,
+      "text": {
+        "en": "When this card is destroyed by battle and sent to the Graveyard: You can Special Summon 1 LIGHT monster with 1500 or less ATK from your Deck, in face-up Attack Position.",
+        "fr": "Lorsque cette carte est détruite au combat et envoyée au Cimetière : vous pouvez Invoquer Spécialement 1 monstre LUMIÈRE avec max. 1500 ATK depuis votre Deck en Position d'Attaque face recto."
+      },
+      "image": {
+        "id": 95956346
+      }
+    },
+    {
+      "id": 22346472,
+      "set_number": "YS12-EN019",
+      "rarity": "common",
+      "name": {
+        "en": "Blustering Winds",
+        "fr": "Vent Époustouflant"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 face-up monster you control; it gains 1000 ATK and DEF until your next Standby Phase.",
+        "fr": "Ciblez 1 monstre face recto que vous contrôlez ; jusqu'à votre prochaine Standby Phase, il gagne 1000 ATK/DEF."
+      },
+      "image": {
+        "id": 22346472
+      }
+    },
+    {
+      "id": 73178098,
+      "set_number": "YS12-EN020",
+      "rarity": "common",
+      "name": {
+        "en": "Ego Boost",
+        "fr": "Boost d'Ego"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "When a monster declares an attack: Target 1 face-up monster on the field; it gains 1000 ATK until the end of the Battle Phase.",
+        "fr": "Lorsqu'un monstre déclare une attaque : ciblez 1 monstre face recto sur le Terrain ; jusqu'à la fin de la Battle Phase, il gagne 1000 ATK."
+      },
+      "image": {
+        "id": 73178098
+      }
+    },
+    {
+      "id": 85839825,
+      "set_number": "YS12-EN021",
+      "rarity": "common",
+      "name": {
+        "en": "Xyz Energy",
+        "fr": "Énergie Xyz"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Detach 1 Xyz Material you control to target 1 face-up monster your opponent controls; destroy that target.",
+        "fr": "Détachez 1 Matériel Xyz que vous contrôlez pour cibler 1 monstre face recto contrôlé par votre adversaire ; détruisez la cible."
+      },
+      "image": {
+        "id": 85839825
+      }
+    },
+    {
+      "id": 63485233,
+      "set_number": "YS12-EN022",
+      "rarity": "common",
+      "name": {
+        "en": "Star Changer",
+        "fr": "Changeur d'Étoiles"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Target 1 face-up monster on the field and activate 1 of these effects;\n● Increase that target's Level by 1.\n● Reduce that target's Level by 1.",
+        "fr": "Ciblez 1 monstre face recto sur le Terrain et activez 1 de ces effets ;\n ●Augmentez le Niveau de la cible de 1.\n ●Réduisez le Niveau de la cible de 1."
+      },
+      "image": {
+        "id": 63485233
+      }
+    },
+    {
+      "id": 72302403,
+      "set_number": "YS12-EN023",
+      "rarity": "common",
+      "name": {
+        "en": "Swords of Revealing Light",
+        "fr": "Épées de Révélation de la Lumière"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "After this card's activation, it remains on the field, but you must destroy it during the End Phase of your opponent's 3rd turn. When this card is activated: If your opponent controls a face-down monster, flip all monsters they control face-up. While this card is face-up on the field, your opponent's monsters cannot declare an attack.",
+        "fr": "Après activation de cette carte, elle reste sur le Terrain, mais vous devez la détruire durant la End Phase du 3e tour de votre adversaire. Lorsque cette carte est activée : si votre adversaire contrôle un monstre face verso, retournez face recto tous les monstres qu'il contrôle. Tant que cette carte est face recto sur le Terrain, les monstres de votre adversaire ne peuvent pas déclarer d'attaque."
+      },
+      "image": {
+        "id": 72302403
+      }
+    },
+    {
+      "id": 5318639,
+      "set_number": "YS12-EN024",
+      "rarity": "common",
+      "name": {
+        "en": "Mystical Space Typhoon",
+        "fr": "Typhon d'Espace Mystique"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Target 1 Spell/Trap on the field; destroy that target.",
+        "fr": "Ciblez 1 Magie/Piège sur le Terrain ; détruisez la cible."
+      },
+      "image": {
+        "id": 5318639
+      }
+    },
+    {
+      "id": 66788016,
+      "set_number": "YS12-EN025",
+      "rarity": "common",
+      "name": {
+        "en": "Fissure",
+        "fr": "Fissure"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Destroy the 1 face-up monster your opponent controls that has the lowest ATK (your choice, if tied).",
+        "fr": "Détruisez le monstre face recto contrôlé par votre adversaire avec la plus faible ATK (en cas d'égalité, vous choisissez)."
+      },
+      "image": {
+        "id": 66788016
+      }
+    },
+    {
+      "id": 32022366,
+      "set_number": "YS12-EN026",
+      "rarity": "common",
+      "name": {
+        "en": "Gravity Axe - Grarl",
+        "fr": "Grarl - Hache Gravitationnelle"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "The equipped monster gains 500 ATK. Monsters your opponent controls cannot change their battle positions.",
+        "fr": "Le monstre équipé gagne 500 ATK. Les monstres contrôlés par votre adversaire ne peuvent pas changer de position de combat."
+      },
+      "image": {
+        "id": 32022366
+      }
+    },
+    {
+      "id": 32807846,
+      "set_number": "YS12-EN027",
+      "rarity": "common",
+      "name": {
+        "en": "Reinforcement of the Army",
+        "fr": "Renfort de l'Armée"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Add 1 Level 4 or lower Warrior monster from your Deck to your hand.",
+        "fr": "Ajoutez 1 monstre Guerrier de max. Niveau 4 depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 32807846
+      }
+    },
+    {
+      "id": 44947065,
+      "set_number": "YS12-EN028",
+      "rarity": "common",
+      "name": {
+        "en": "Burden of the Mighty",
+        "fr": "Fardeau du Puissant"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Each face-up monster your opponent controls loses 100 ATK x its own Level.",
+        "fr": "Chaque monstre face recto contrôlé par votre adversaire perd 100 ATK x son propre Niveau."
+      },
+      "image": {
+        "id": 44947065
+      }
+    },
+    {
+      "id": 32065885,
+      "set_number": "YS12-EN029",
+      "rarity": "common",
+      "name": {
+        "en": "Heartfelt Appeal",
+        "fr": "Appel Chaleureux"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When you take battle damage from your opponent's direct attack: Take control of the 1 face-up monster your opponent controls with the highest DEF, until your next End Phase. (If it's a tie, you get to choose.) Its effects are negated, also it cannot declare an attack.",
+        "fr": "Lorsque vous recevez des dommages de combat par une attaque directe de votre adversaire : jusqu'à votre prochaine End Phase, prenez le contrôle du monstre face recto contrôlé par votre adversaire avec la plus haute DEF. (En cas d'égalité, vous choisissez.) Ses effets sont annulés, et aussi, il ne peut pas déclarer d'attaque."
+      },
+      "image": {
+        "id": 32065885
+      }
+    },
+    {
+      "id": 58628539,
+      "set_number": "YS12-EN030",
+      "rarity": "common",
+      "name": {
+        "en": "Xyz Effect",
+        "fr": "Effet Xyz"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When you Xyz Summon a monster: You can target 1 card on the field; destroy it.",
+        "fr": "Lorsque vous Invoquez par Xyz un monstre : vous pouvez cibler 1 carte sur le Terrain ; détruisez-la."
+      },
+      "image": {
+        "id": 58628539
+      }
+    },
+    {
+      "id": 4178474,
+      "set_number": "YS12-EN031",
+      "rarity": "common",
+      "name": {
+        "en": "Raigeki Break",
+        "fr": "Interruption de Raigeki"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Discard 1 card, then target 1 card on the field; destroy it.",
+        "fr": "Défaussez 1 carte, puis ciblez 1 carte sur le Terrain ; détruisez-la."
+      },
+      "image": {
+        "id": 4178474
+      }
+    },
+    {
+      "id": 4206964,
+      "set_number": "YS12-EN032",
+      "rarity": "common",
+      "name": {
+        "en": "Trap Hole",
+        "fr": "Trappe"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When your opponent Normal or Flip Summons 1 monster with 1000 or more ATK: Target that monster; destroy that target.",
+        "fr": "Lorsque votre adversaire Invoque Normalement ou par Flip 1 monstre avec min. 1000 ATK : ciblez le monstre ; détruisez la cible."
+      },
+      "image": {
+        "id": 4206964
+      }
+    },
+    {
+      "id": 60082869,
+      "set_number": "YS12-EN033",
+      "rarity": "common",
+      "name": {
+        "en": "Dust Tornado",
+        "fr": "Tornade de Poussière"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 Spell/Trap your opponent controls; destroy that target, then you can Set 1 Spell/Trap from your hand.",
+        "fr": "Ciblez 1 Magie/Piège contrôlé par votre adversaire ; détruisez la cible, puis vous pouvez Poser 1 Magie/Piège depuis votre main."
+      },
+      "image": {
+        "id": 60082869
+      }
+    },
+    {
+      "id": 62279055,
+      "set_number": "YS12-EN034",
+      "rarity": "common",
+      "name": {
+        "en": "Magic Cylinder",
+        "fr": "Cylindre Magique"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When an opponent's monster declares an attack: Target the attacking monster; negate the attack, and if you do, inflict damage to your opponent equal to its ATK.",
+        "fr": "Lorsqu'un monstre de l'adversaire déclare une attaque : ciblez le monstre attaquant ; annulez l'attaque, et si vous le faites, infligez des dommages à votre adversaire égaux à son ATK."
+      },
+      "image": {
+        "id": 62279055
+      }
+    },
+    {
+      "id": 43250041,
+      "set_number": "YS12-EN035",
+      "rarity": "common",
+      "name": {
+        "en": "Draining Shield",
+        "fr": "Bouclier Drainant"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When an opponent's monster declares an attack: Target the attacking monster; negate that attack, and if you do, gain LP equal to that target's ATK.",
+        "fr": "Si un monstre de l'adversaire déclare une attaque : ciblez le monstre attaquant ; annulez l'attaque, et si vous le faites, gagnez des LP égaux à l'ATK de la cible."
+      },
+      "image": {
+        "id": 43250041
+      }
+    },
+    {
+      "id": 97077563,
+      "set_number": "YS12-EN036",
+      "rarity": "common",
+      "name": {
+        "en": "Call of the Haunted",
+        "fr": "Appel de l'Être Hanté"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Activate this card by targeting 1 monster in your GY; Special Summon that target in Attack Position. When this card leaves the field, destroy that monster. When that monster is destroyed, destroy this card.",
+        "fr": "Activez cette carte en ciblant 1 monstre dans votre Cimetière ; Invoquez Spécialement la cible en Position d'Attaque. Lorsque cette carte quitte le Terrain, détruisez le monstre. Lorsque le monstre est détruit, détruisez cette carte."
+      },
+      "image": {
+        "id": 97077563
+      }
+    },
+    {
+      "id": 27551,
+      "set_number": "YS12-EN037",
+      "rarity": "common",
+      "name": {
+        "en": "Limit Reverse",
+        "fr": "Inverseur de Limite"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Target 1 monster with 1000 or less ATK in your Graveyard; Special Summon it in Attack Position. If the target is changed to Defense Position, destroy it and this card. When this card leaves the field, destroy the target. When the target is destroyed, destroy this card.",
+        "fr": "Ciblez 1 monstre avec max. 1000 ATK dans votre Cimetière ; Invoquez-le Spécialement en Position d'Attaque. Si la cible est changée en Position de Défense, détruisez-la ainsi que cette carte. Lorsque cette carte quitte le Terrain, détruisez la cible. Lorsque la cible est détruite, détruisez cette carte."
+      },
+      "image": {
+        "id": 27551
+      }
+    },
+    {
+      "id": 3819470,
+      "set_number": "YS12-EN038",
+      "rarity": "common",
+      "name": {
+        "en": "Seven Tools of the Bandit",
+        "fr": "Sept Outils du Bandit"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "When a Trap Card is activated: Pay 1000 LP; negate the activation, and if you do, destroy it.",
+        "fr": "Lorsqu'une Carte Piège est activée : payez 1000 LP ; annulez l'activation, et si vous le faites, détruisez-la."
+      },
+      "image": {
+        "id": 3819470
+      }
+    },
+    {
+      "id": 84013238,
+      "set_number": "YS12-EN039",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Number 39: Utopia"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "rank": 4,
+      "atk": 2500,
+      "def": 2000,
+      "text": {
+        "en": "2 Level 4 monsters\r\nWhen a monster declares an attack: You can detach 1 material from this card; negate the attack. If this card is targeted for an attack, while it has no material: Destroy this card."
+      },
+      "image": {
+        "id": 84013238
+      }
+    },
+    {
+      "id": 26563200,
+      "set_number": "YS12-EN040",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Muzurhythm the String Djinn",
+        "fr": "Muzurhythm le Génie de la Gratte"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "fiend",
+      "rank": 3,
+      "atk": 1500,
+      "def": 1000,
+      "text": {
+        "en": "2 Level 3 monsters\nWhen a \"Djinn\" Xyz Monster you control is attacking an opponent's monster, during the Damage Step: You can detach 1 Xyz Material from this card; the attacking monster's ATK is doubled until the End Phase. You can only use this effect of \"Muzurhythm the String Djinn\" once per turn.",
+        "fr": "2 monstres de Niveau 3\nLorsqu'un Monstre Xyz \"Génie\" que vous contrôlez attaque un monstre de votre adversaire, durant la Damage Step : vous pouvez détacher 1 Matériel Xyz de cette carte ; jusqu'à la End Phase, l'ATK du monstre attaquant est doublée. Vous ne pouvez utiliser cet effet de \"Muzurhythm le Génie de la Gratte\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 26563200
+      }
+    },
+    {
+      "id": 52558805,
+      "set_number": "YS12-EN041",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Temtempo the Percussion Djinn",
+        "fr": "Temtempo le Génie de la Batterie"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "fiend",
+      "rank": 3,
+      "atk": 1700,
+      "def": 1000,
+      "text": {
+        "en": "2 Level 3 monsters\nOnce per turn, during either player's turn: You can detach 1 Xyz Material from this card, then target 1 face-up Xyz Monster your opponent controls; detach 1 Xyz Material from that monster, and if you do, all \"Djinn\" Xyz Monsters you currently control gain 500 ATK.",
+        "fr": "2 monstres de Niveau 3\nUne fois par tour, durant le tour de chaque joueur : vous pouvez détacher 1 Matériel Xyz de cette carte, puis ciblez 1 Monstre Xyz face recto contrôlé par votre adversaire ; détachez 1 Matériel Xyz du monstre, et si vous le faites, tous les Monstres Xyz \"Génie\" que vous contrôlez actuellement gagnent 500 ATK."
+      },
+      "image": {
+        "id": 52558805
+      }
+    },
+    {
+      "id": 88942504,
+      "set_number": "YS12-EN042",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Melomelody the Brass Djinn",
+        "fr": "Melomelody le Génie de la Trompette"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fiend",
+      "rank": 3,
+      "atk": 1400,
+      "def": 1600,
+      "text": {
+        "en": "2 Level 3 monsters\nOnce per turn: You can detach 1 Xyz Material from this card, then target 1 \"Djinn\" Xyz Monster you control; it can make a second attack during each Battle Phase this turn.",
+        "fr": "2 monstres de Niveau 3\nUne fois par tour : vous pouvez détacher 1 Matériel Xyz de cette carte, puis ciblez 1 Monstre Xyz \"Génie\" que vous contrôlez ; durant chaque Battle Phase ce tour, il peut attaquer une seconde fois."
+      },
+      "image": {
+        "id": 88942504
+      }
+    },
+    {
+      "id": 25341652,
+      "set_number": "YS12-EN043",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Maestroke the Symphony Djinn",
+        "fr": "Maestroke le Génie de la Symphonie"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "rank": 4,
+      "atk": 1800,
+      "def": 2300,
+      "text": {
+        "en": "2 Level 4 monsters\nOnce per turn: You can detach 1 Xyz Material from this card, then target 1 face-up Attack Position monster your opponent controls; change it to face-down Defense Position. If a \"Djinn\" Xyz Monster you control would be destroyed, you can detach 1 Xyz Material from that monster instead.",
+        "fr": "2 monstres de Niveau 4\nUne fois par tour : vous pouvez détacher 1 Matériel Xyz de cette carte, puis ciblez 1 monstre en Position d'Attaque face recto contrôlé par votre adversaire ; changez-le en Position de Défense face verso. Si un Monstre Xyz \"Génie\" que vous contrôlez va être détruit, vous pouvez détacher 1 Matériel Xyz du monstre à la place."
+      },
+      "image": {
+        "id": 25341652
+      }
+    }
+  ]
+}

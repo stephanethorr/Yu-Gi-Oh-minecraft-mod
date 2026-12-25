@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "J1003",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-25",
+  "cards": [
+    {
+      "id": 63612442,
+      "set_number": "JUMP-EN058",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "X-Saber Souza",
+        "fr": "Souza, Sabre X"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 7,
+      "atk": 2500,
+      "def": 1600,
+      "text": {
+        "en": "1 Tuner + 1 or more non-Tuner \"X-Saber\" monsters\nYou can Tribute 1 \"X-Saber\" monster, then choose 1 of these effects; this card gains that effect until the end of this turn.\n● At the start of the Damage Step, if this card battles an opponent's monster: Destroy that monster.\n● This card cannot be destroyed by Trap effects.",
+        "fr": "1 Syntoniseur + 1 monstre non-Syntoniseur \"Sabre X\" ou plus\nVous pouvez Sacrifier 1 monstre \"Sabre X\", puis choisissez 1 de ces effets ; jusqu'à la fin de ce tour, cette carte gagne cet effet.\n●Au début de la Damage Step, si cette carte combat un monstre de votre adversaire : détruisez le monstre.\n●Cette carte ne peut pas être détruite par des effets de Piège."
+      },
+      "image": {
+        "id": 63612442
+      }
+    }
+  ]
+}

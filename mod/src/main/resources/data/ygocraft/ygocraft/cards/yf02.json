@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "YF02",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-25",
+  "cards": [
+    {
+      "id": 37474917,
+      "set_number": "YF02-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Catapult Warrior",
+        "fr": "Guerrier Catapulte"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 5,
+      "atk": 1000,
+      "def": 1500,
+      "text": {
+        "en": "1 Tuner + 1 or more non-Tuner monsters\nOnce per turn: You can Tribute 1 \"Junk\" monster; inflict damage to your opponent equal to the original ATK of the Tributed monster.",
+        "fr": "1 Syntoniseur + 1 monstre non-Syntoniseur ou plus\nUne fois par tour : vous pouvez Sacrifier 1 monstre \"Robot\" (\"Robot Patrouilleur\", \"Chevalier Robotisé\", \"Robot d'Assistance au Combat\", \"Robot Hyper Synchronique\" et \"Robot Vrille Koa'ki Meiru\" exclus) ; infligez des dommages à votre adversaire égaux à l'ATK d'origine du monstre Sacrifié."
+      },
+      "image": {
+        "id": 37474917
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "HA05",
+  "name": {
+    "en": "Hidden Arsenal 5: Steelswarm Invasion"
+  },
+  "release_date": "2011-12-01",
+  "region": "TCG",
+  "category": "classic",
+  "card_count": 60,
+  "cards": "ygocraft:cards/ha05.json",
+  "boosters": [
+    "ygocraft:ha05_classic"
+  ],
+  "cover_card": 90019393
+}

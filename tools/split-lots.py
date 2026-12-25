@@ -3,12 +3,14 @@
 → docs/worklists/lot-A.md … lot-H.md. Adapter `groups` aux archétypes du lot ; le reste est réparti par longueur de texte."""
 import re, sys
 L=open(sys.argv[1]).read().splitlines()
-groups={'A':['Wind-Up','Zenmai','Geargi','Crashbug','Watt','Gadget','Goblin'],
-'B':['Gishki','Aquamirror','Gusto','Daigusto','Steelswarm','Infestation','Laval','Gem-','Vylon','Naturia','Ice Barrier'],
-'C':['Dark World','Grapha','Infernity','Malefic','Meklord','Junk'],
-'D':['HERO','Mask','A Hero','Neos','Gladiator','Cyber','Crystal','Ancient Gear'],
-'E':['Fish','F!sh','Shark','Aqua','Evol','Penguin','Surface','Poseidon','Sea '],
-'F':['Xyz','Number','Photon','Galaxy','Gagaga','Gogogo','Utopi']}
+groups={'A':['Inzektor'],
+'B':['Ninja','Ninjitsu','Goe Goe','Ebisu','Hanzo'],
+'C':['Hieratic','Dragon Ruler'],
+'D':['Evol','Primordial'],
+'E':['Wind-Up','Gagaga','Gogogo','Photon','Number','Utopi','ZW','Galaxy'],
+'F':['Steelswarm','Infestation','Gishki','Aquamirror','Gusto','Vylon','Laval','Gem-','Djinn','Constellar'],
+'G':['HERO','Mask Change','Neos','Bounzer','roid'],
+'H':['Charmer','Koala','X-Saber','Junk','Reactor']}
 names={k:[] for k in groups}; rest=[]
 for l in L:
     n=l.split(' (')[0]

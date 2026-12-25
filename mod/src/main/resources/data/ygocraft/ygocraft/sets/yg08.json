@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "YG08",
+  "name": {
+    "en": "Yu-Gi-Oh! GX Volume 8 promotional card"
+  },
+  "release_date": "2012-01-03",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/yg08.json",
+  "boosters": [
+    "ygocraft:yg08_special"
+  ],
+  "cover_card": 54702678
+}

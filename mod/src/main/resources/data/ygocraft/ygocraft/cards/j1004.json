@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "J1004",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-25",
+  "cards": [
+    {
+      "id": 81330115,
+      "set_number": "JUMP-EN059",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Number 30: Acid Golem of Destruction",
+        "fr": "Numéro 30 : Golem Acide de Destruction"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "rock",
+      "rank": 3,
+      "atk": 3000,
+      "def": 3000,
+      "text": {
+        "en": "2 Level 3 monsters\nDuring your Standby Phase: Detach 1 Xyz Material from this card or take 2000 damage. You cannot Special Summon any monsters. While this card has no Xyz Materials, it cannot attack.",
+        "fr": "2 monstres de Niveau 3\nDurant votre Standby Phase : détachez 1 Matériel Xyz de cette carte ou recevez 2000 points de dommages. Vous ne pouvez pas Invoquer Spécialement de monstres. Tant que cette carte n'a pas de Matériel Xyz, elle ne peut pas attaquer."
+      },
+      "image": {
+        "id": 81330115
+      }
+    }
+  ]
+}

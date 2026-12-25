@@ -1,0 +1,2213 @@
+{
+  "format": 1,
+  "set": "GAOV",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-25",
+  "cards": [
+    {
+      "id": 92125819,
+      "set_number": "GAOV-EN000",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Noble Knight Artorigus",
+        "fr": "Artorigus le Chevalier Noble"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1800,
+      "def": 1800,
+      "text": {
+        "en": "No one shall ever know the truth behind\nThat fateful day. Artorigus went forth\nTo where the brilliant sword didst lay.\n‘Twas the first of many feats so great,\nA legend through and through. We sing of him,\nArtorigus, the Noble and the brave.\n-From the Tales of the Noble Knights",
+        "fr": "Le secret concernant ce jour fatidique,\nPersonne ne doit en avoir connaissance.\nArtorigus pénétra en ce lieu fantastique,\nL'enceinte de cette épée de bienveillance.\nCe fut la genèse d'un homme adorée de tous,\nLe légendaire brave et noble Artorigus.\n- Extrait de l'Histoire des Chevaliers Nobles"
+      },
+      "image": {
+        "id": 92125819
+      }
+    },
+    {
+      "id": 87151205,
+      "set_number": "GAOV-EN001",
+      "rarity": "common",
+      "name": {
+        "en": "Wattaildragon",
+        "fr": "Électro-Dragonqueue"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 6,
+      "atk": 2500,
+      "def": 1000,
+      "text": {
+        "en": "Capable of indefinite flight. Attacks by wrapping its body with electricity and ramming into opponents.\nIMPORTANT: Capturing the \"Wattaildragon\" is forbidden by the Ancient Rules and is a Level 6 offense, the minimum sentence for which is imprisonment for no less than 2500 heliocycles.",
+        "fr": "Capable de voler indéfiniment, il attaque en enveloppant son corps d'électricité et en déversant celle-ci sur ses adversaires.\nATTENTION : capturer \"Électro-Dragonqueue\" est interdit par les Anciens Règlements et constitue une infraction de Niveau 6 encourant une sentence d'emprisonnement minimum de 2500 héliocycles."
+      },
+      "image": {
+        "id": 87151205
+      }
+    },
+    {
+      "id": 13140300,
+      "set_number": "GAOV-EN002",
+      "rarity": "common",
+      "name": {
+        "en": "Hieratic Seal of the Sun Dragon Overlord",
+        "fr": "Sceau Hiératique du Seigneur Dragon Soleil"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 8,
+      "atk": 0,
+      "def": 0,
+      "text": {
+        "en": "A mysterious engraved Hieratic relic. It was thought to be a simple stone, but it was actually infused with the power of a sun-wielding dragon. Aeons passed, and the power of the relic grew and grew until it finally shone like the sun itself.",
+        "fr": "Une mystérieuse relique hiératique. C'était à l'origine une simple pierre, mais celle-ci fut injectée avec le pouvoir d'un dragon capable de contrôler le soleil. Des éons passèrent et le pouvoir de la relique grandit jusqu'à briller comme le soleil."
+      },
+      "image": {
+        "id": 13140300
+      }
+    },
+    {
+      "id": 59644958,
+      "set_number": "GAOV-EN003",
+      "rarity": "common",
+      "name": {
+        "en": "Overlay Owl",
+        "fr": "Hibou Habillé"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 4,
+      "atk": 800,
+      "def": 1600,
+      "text": {
+        "en": "Once per turn: You can pay 600 Life Points; detach 1 Xyz Material from a monster on the field.",
+        "fr": "Une fois par tour : vous pouvez payer 600 Life Points ; détachez 1 Matériel Xyz d'un monstre sur le Terrain."
+      },
+      "image": {
+        "id": 59644958
+      }
+    },
+    {
+      "id": 86039057,
+      "set_number": "GAOV-EN004",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Tasuke Knight",
+        "fr": "Chevalier Tasuke"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1700,
+      "def": 100,
+      "text": {
+        "en": "When an opponent's monster declares an attack, while you have no cards in your hand and this card is in your Graveyard: You can Special Summon this card from your Graveyard, then end the Battle Phase. You can only use this effect of \"Tasuke Knight\" once per Duel.",
+        "fr": "Lorsqu'un monstre de votre adversaire déclare une attaque, tant que vous n'avez aucune carte dans votre main et que cette carte est dans votre Cimetière : vous pouvez Invoquer Spécialement cette carte depuis votre Cimetière, puis terminez la Battle Phase. Vous ne pouvez utiliser cet effet de \"Chevalier Tasuke\" qu'une fois par Duel."
+      },
+      "image": {
+        "id": 86039057
+      }
+    },
+    {
+      "id": 12423762,
+      "set_number": "GAOV-EN005",
+      "rarity": "rare",
+      "name": {
+        "en": "Gagaga Gardna",
+        "fr": "Gardna Gagaga"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1500,
+      "def": 2000,
+      "text": {
+        "en": "When an opponent's monster declares a direct attack: You can Special Summon this card from your hand. When this card is targeted for an attack: You can discard 1 card; this card cannot be destroyed by that battle.",
+        "fr": "Lorsqu'un monstre de votre adversaire déclare une attaque directe : vous pouvez Invoquer Spécialement cette carte depuis votre main. Lorsque cette carte est ciblée par une attaque : vous pouvez défausser 1 carte ; cette carte ne peut pas être détruite par ce combat."
+      },
+      "image": {
+        "id": 12423762
+      }
+    },
+    {
+      "id": 45812361,
+      "set_number": "GAOV-EN006",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Cardcar D",
+        "fr": "Voiturcarte D"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 2,
+      "atk": 800,
+      "def": 400,
+      "text": {
+        "en": "Cannot be Special Summoned. During your Main Phase 1, if this card was Normal Summoned this turn: You can Tribute this card; draw 2 cards, then it becomes the End Phase. You cannot Special Summon during the turn you activate this effect.",
+        "fr": "Non Invocable Spécialement. Durant votre Main Phase 1, si cette carte a été Invoquée Normalement ce tour : vous pouvez Sacrifier cette carte ; piochez 2 cartes, puis passez à la End Phase. Vous ne pouvez pas Invoquer Spécialement durant le tour où vous activez cet effet."
+      },
+      "image": {
+        "id": 45812361
+      }
+    },
+    {
+      "id": 81816475,
+      "set_number": "GAOV-EN007",
+      "rarity": "common",
+      "name": {
+        "en": "Overlay Eater",
+        "fr": "Mangeur Habillé"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "reptile",
+      "level": 2,
+      "atk": 300,
+      "def": 800,
+      "text": {
+        "en": "You can banish this card from your Graveyard; take 1 Xyz Material from a monster your opponent controls and attach it to an Xyz Monster you control as Xyz Material.",
+        "fr": "Vous pouvez bannir cette carte depuis votre Cimetière ; prenez 1 Matériel Xyz d'un monstre contrôlé par votre adversaire et attachez-le comme Matériel Xyz à un Monstre Xyz que vous contrôlez."
+      },
+      "image": {
+        "id": 81816475
+      }
+    },
+    {
+      "id": 17201174,
+      "set_number": "GAOV-EN008",
+      "rarity": "rare",
+      "name": {
+        "en": "Hammer Shark",
+        "fr": "Requin Marteau"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "fish",
+      "level": 4,
+      "atk": 1700,
+      "def": 1500,
+      "text": {
+        "en": "Once per turn: You can reduce the Level of this card by 1, and if you do, Special Summon 1 Level 3 or lower WATER monster from your hand.",
+        "fr": "Une fois par tour : vous pouvez réduire le Niveau de cette carte de 1, et si vous le faites, Invoquez Spécialement 1 monstre EAU de max. Niveau 3 depuis votre main."
+      },
+      "image": {
+        "id": 17201174
+      }
+    },
+    {
+      "id": 44790889,
+      "set_number": "GAOV-EN009",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Hammer Bounzer",
+        "fr": "Marteau Bounzer"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 6,
+      "atk": 2300,
+      "def": 2000,
+      "text": {
+        "en": "If your opponent controls a card and you control no cards, you can Normal Summon this card without Tributing. If this card attacks an opponent's monster, as long as you control no Spell/Trap Cards, your opponent cannot activate any Spell/Trap Cards until the end of the Damage Step.",
+        "fr": "Si votre adversaire contrôle une carte et que vous n'en contrôlez aucune, vous pouvez Invoquer Normalement cette carte sans Sacrifice. Si cette carte attaque un monstre de votre adversaire, tant que vous ne contrôlez aucune Carte Magie/Piège, jusqu'à la fin de la Damage Step, votre adversaire ne peut pas activer de Cartes Magie/Piège."
+      },
+      "image": {
+        "id": 44790889
+      }
+    },
+    {
+      "id": 70194827,
+      "set_number": "GAOV-EN010",
+      "rarity": "common",
+      "name": {
+        "en": "Blade Bounzer",
+        "fr": "Lame Bounzer"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1800,
+      "def": 1400,
+      "text": {
+        "en": "Once per turn, if this card attacks and your opponent controls a monster at the end of the Damage Step: You can discard 1 card; this card can attack an opponent's monster once again during this Battle Phase.",
+        "fr": "Une fois par tour, si cette carte attaque et qu'à la fin de la Damage Step votre adversaire contrôle un monstre : vous pouvez défausser 1 carte ; durant cette Battle Phase, cette carte peut réattaquer un monstre de votre adversaire."
+      },
+      "image": {
+        "id": 70194827
+      }
+    },
+    {
+      "id": 17189532,
+      "set_number": "GAOV-EN011",
+      "rarity": "common",
+      "name": {
+        "en": "Phantom Bounzer",
+        "fr": "Fantôme Bounzer"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 6,
+      "atk": 2400,
+      "def": 1200,
+      "text": {
+        "en": "If this card on the field is destroyed and sent to the Graveyard: You can add 2 \"Bounzer\" cards from your Deck to your hand.",
+        "fr": "Si cette carte sur le Terrain est détruite et envoyée au Cimetière : vous pouvez ajouter 2 cartes \"Bounzer\" depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 17189532
+      }
+    },
+    {
+      "id": 43573231,
+      "set_number": "GAOV-EN012",
+      "rarity": "common",
+      "name": {
+        "en": "Morpho Butterspy",
+        "fr": "Espillon Morpho"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1200,
+      "def": 1600,
+      "text": {
+        "en": "Once per turn, when the battle position of an opponent's monster(s) is changed (except during the Damage Step): You can target one of those monsters; it loses 1000 ATK and DEF.",
+        "fr": "Une fois par tour, lorsque la position de combat d'un ou plusieurs monstres de votre adversaire est changée (sauf durant la Damage Step) : vous pouvez cibler un de ces monstres ; il perd 1000 ATK/DEF."
+      },
+      "image": {
+        "id": 43573231
+      }
+    },
+    {
+      "id": 79972330,
+      "set_number": "GAOV-EN013",
+      "rarity": "common",
+      "name": {
+        "en": "Swallowtail Butterspy",
+        "fr": "Espillon Machaon"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1800,
+      "def": 1200,
+      "text": {
+        "en": "When another monster you control inflicts battle damage to your opponent: Target 1 face-up monster your opponent controls; it loses ATK equal to the battle damage inflicted.",
+        "fr": "Lorsqu'un autre monstre que vous contrôlez inflige des dommages de combat à votre adversaire : ciblez 1 monstre face recto contrôlé par votre adversaire ; il perd une ATK égale aux dommages de combat infligés."
+      },
+      "image": {
+        "id": 79972330
+      }
+    },
+    {
+      "id": 16366944,
+      "set_number": "GAOV-EN014",
+      "rarity": "common",
+      "name": {
+        "en": "Moonlit Papillon",
+        "fr": "Papillon Lumière de Lune"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "insect",
+      "level": 4,
+      "atk": 1200,
+      "def": 1600,
+      "text": {
+        "en": "When this card is sent from the field to the Graveyard: You can Special Summon 1 Level 4 or lower \"Butterspy\" monster from your Deck.",
+        "fr": "Lorsque cette carte est envoyée depuis le Terrain au Cimetière : vous pouvez Invoquer Spécialement 1 monstre \"Espillon\" de max. Niveau 4 depuis votre Deck."
+      },
+      "image": {
+        "id": 16366944
+      }
+    },
+    {
+      "id": 42851643,
+      "set_number": "GAOV-EN015",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Jumbo Drill",
+        "fr": "Foreuse Jumbo"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 4,
+      "atk": 1800,
+      "def": 100,
+      "text": {
+        "en": "When this card is Normal Summoned: You can increase the Levels of all Machine-Type monsters you currently control by 1. If this card attacks a Defense Position monster, inflict piercing battle damage to your opponent. If this card attacks, it is changed to Defense Position at the end of the Damage Step.",
+        "fr": "Lorsque cette carte est Invoquée Normalement : vous pouvez augmenter le Niveau de tous les monstres de Type Machine que vous contrôlez actuellement de 1. Si cette carte attaque un monstre en Position de Défense, infligez des dommages de combat perçants à votre adversaire. Si cette carte attaque, à la fin de la Damage Step, elle est changée en Position de Défense."
+      },
+      "image": {
+        "id": 42851643
+      }
+    },
+    {
+      "id": 79850798,
+      "set_number": "GAOV-EN016",
+      "rarity": "rare",
+      "name": {
+        "en": "Rocket Arrow Express",
+        "fr": "Flèche Roquette Express"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 10,
+      "atk": 5000,
+      "def": 0,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must be Special Summoned (from your hand) by controlling no cards, and cannot be Special Summoned by other ways. You cannot conduct your Battle Phase the turn you Special Summon this card. You cannot activate cards or effects, or Set any cards. During each of your Standby Phases, destroy this card unless you send your entire hand to the Graveyard (min.1).",
+        "fr": "Ni Invocable Normalement ni Posable. Uniquement Invocable Spécialement (depuis votre main) en ne contrôlant aucune carte et non Invocable Spécialement autrement. Vous ne pouvez pas mener votre Battle Phase le tour où vous Invoquez Spécialement cette carte. Vous ne pouvez ni activer de cartes ou d'effets ni Poser de cartes. Durant chacune de vos Standby Phases, détruisez cette carte sauf si vous envoyez toute votre main au Cimetière (min. 1)."
+      },
+      "image": {
+        "id": 79850798
+      }
+    },
+    {
+      "id": 5244497,
+      "set_number": "GAOV-EN017",
+      "rarity": "common",
+      "name": {
+        "en": "Cameraclops",
+        "fr": "Caméraclops"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1400,
+      "def": 1600,
+      "text": {
+        "en": "If this card attacks a face-up monster on the field, at the start of the Damage Step: Destroy that monster. Its DEF must be higher than this card's ATK to activate and to resolve this effect.",
+        "fr": "Si cette carte attaque un monstre face recto sur le Terrain, au début de la Damage Step : détruisez le monstre. Sa DEF doit être supérieure à l'ATK de cette carte pour activer et résoudre cet effet."
+      },
+      "image": {
+        "id": 5244497
+      }
+    },
+    {
+      "id": 41639001,
+      "set_number": "GAOV-EN018",
+      "rarity": "common",
+      "name": {
+        "en": "Hieratic Dragon of Nuit",
+        "fr": "Dragon Hiératique de Nuit"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 4,
+      "atk": 1700,
+      "def": 900,
+      "text": {
+        "en": "Once per turn, during either player's turn, when this face-up card on the field is targeted by a Spell Card, Trap Card, or card effect: Special Summon 1 Dragon-Type Normal Monster from your hand, Deck, or Graveyard, and make its ATK and DEF 0.",
+        "fr": "Une fois par tour, durant le tour de chaque joueur, lorsque cette carte face recto sur le Terrain est ciblée par une Carte Magie/Piège ou un effet de carte : Invoquez Spécialement 1 Monstre Normal de Type Dragon depuis votre main, Deck ou Cimetière, et son ATK/DEF deviennent 0."
+      },
+      "image": {
+        "id": 41639001
+      }
+    },
+    {
+      "id": 78033100,
+      "set_number": "GAOV-EN019",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Hieratic Dragon of Gebeb",
+        "fr": "Dragon Hiératique de Gebeb"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 4,
+      "atk": 1800,
+      "def": 400,
+      "text": {
+        "en": "When this card destroys an opponent's monster by battle and sends it to the Graveyard: Special Summon 1 Dragon-Type Normal Monster from your hand, Deck, or Graveyard, and make its ATK and DEF 0. When this card is Tributed: Special Summon 1 \"Hieratic\" Normal Monster from your hand, Deck or Graveyard.",
+        "fr": "Lorsque cette carte détruit un monstre de votre adversaire au combat et l'envoie au Cimetière : Invoquez Spécialement 1 Monstre Normal de Type Dragon depuis votre main, Deck ou Cimetière, et son ATK/DEF deviennent 0. Lorsque cette carte est Sacrifiée : Invoquez Spécialement 1 Monstre Normal \"Hiératique\" depuis votre main, Deck ou Cimetière."
+      },
+      "image": {
+        "id": 78033100
+      }
+    },
+    {
+      "id": 4022819,
+      "set_number": "GAOV-EN020",
+      "rarity": "common",
+      "name": {
+        "en": "Hieratic Dragon of Eset",
+        "fr": "Dragon Hiératique d'Eset"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 5,
+      "atk": 1900,
+      "def": 1200,
+      "text": {
+        "en": "You can Normal Summon this card without Tributing, but its original ATK becomes 1000. Once per turn: You can target 1 face-up Dragon-Type Normal Monster on the field; the Levels of all face-up \"Hieratic\" monsters currently on the field become the Level of that monster, until the End Phase. When this card is Tributed: Special Summon 1 Dragon-Type Normal Monster from your hand, Deck, or Graveyard, and make its ATK and DEF 0.",
+        "fr": "Vous pouvez Invoquer Normalement cette carte sans Sacrifice, mais son ATK d'origine devient 1000. Une fois par tour : vous pouvez cibler 1 Monstre Normal Dragon face recto sur le Terrain ; jusqu'à la End Phase, le Niveau de tous les monstres \"Hiératique\" face recto actuellement sur le Terrain devient le Niveau du monstre. Lorsque cette carte est Sacrifiée : Invoquez Spécialement 1 Monstre Normal Dragon depuis votre main, Deck ou Cimetière, et faites devenir 0 son ATK/DEF."
+      },
+      "image": {
+        "id": 4022819
+      }
+    },
+    {
+      "id": 31516413,
+      "set_number": "GAOV-EN021",
+      "rarity": "common",
+      "name": {
+        "en": "Hieratic Dragon of Nebthet",
+        "fr": "Dragon Hiératique de Nebthet"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 5,
+      "atk": 2000,
+      "def": 1600,
+      "text": {
+        "en": "You can Special Summon this card (from your hand) by Tributing 1 \"Hieratic\" monster. Once per turn: You can Tribute 1 \"Hieratic\" monster, except this card, from your hand or your side of the field, to target 1 monster your opponent controls; destroy that target. When this card is Tributed: Special Summon 1 Dragon-Type Normal Monster from your hand, Deck, or Graveyard, and make its ATK and DEF 0.",
+        "fr": "Vous pouvez Invoquer Spécialement cette carte (depuis votre main) en Sacrifiant 1 monstre \"Hiératique\". Une fois par tour : vous pouvez Sacrifier 1 monstre \"Hiératique\" (cette carte exclue) depuis votre main ou votre Terrain pour cibler 1 monstre contrôlé par votre adversaire ; détruisez la cible. Lorsque cette carte est Sacrifiée : Invoquez Spécialement 1 Monstre Normal de Type Dragon depuis votre main, Deck ou Cimetière, et son ATK/DEF deviennent 0."
+      },
+      "image": {
+        "id": 31516413
+      }
+    },
+    {
+      "id": 77901552,
+      "set_number": "GAOV-EN022",
+      "rarity": "rare",
+      "name": {
+        "en": "Hieratic Dragon of Tefnuit",
+        "fr": "Dragon Hiératique de Tefnuit"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 6,
+      "atk": 2100,
+      "def": 1400,
+      "text": {
+        "en": "If only your opponent controls a monster, you can Special Summon this card (from your hand). This card cannot attack during the turn it is Special Summoned this way. When this card is Tributed: Special Summon 1 Dragon Normal Monster from your hand, Deck, or GY, but make its ATK/DEF 0.",
+        "fr": "Si uniquement votre adversaire contrôle un monstre, vous pouvez Invoquer Spécialement cette carte (depuis votre main). Ne peut pas attaquer durant le tour où elle est Invoquée Spécialement de cette façon. Lorsque cette carte est Sacrifiée : Invoquez Spécialement 1 Monstre Normal Dragon depuis votre main, Deck ou Cimetière, et faites devenir 0 son ATK/DEF."
+      },
+      "image": {
+        "id": 77901552
+      }
+    },
+    {
+      "id": 3300267,
+      "set_number": "GAOV-EN023",
+      "rarity": "common",
+      "name": {
+        "en": "Hieratic Dragon of Su",
+        "fr": "Dragon Hiératique de Su"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 6,
+      "atk": 2200,
+      "def": 1000,
+      "text": {
+        "en": "You can Special Summon this card (from your hand) by Tributing 1 \"Hieratic\" monster. Once per turn: You can Tribute 1 \"Hieratic\" monster, except this card, from your hand or your side of the field, to target 1 Spell/Trap Card your opponent controls; destroy that target. When this card is Tributed: Special Summon 1 Dragon-Type Normal Monster from your hand, Deck, or Graveyard, and make its ATK and DEF 0.",
+        "fr": "Vous pouvez Invoquer Spécialement cette carte (depuis votre main) en Sacrifiant 1 monstre \"Hiératique\". Une fois par tour : vous pouvez Sacrifier 1 monstre \"Hiératique\" (cette carte exclue) depuis votre main ou votre Terrain pour cibler 1 Carte Magie/Piège contrôlée par votre adversaire ; détruisez la cible. Lorsque cette carte est Sacrifiée : Invoquez Spécialement 1 Monstre Normal de Type Dragon depuis votre main, Deck ou Cimetière, et son ATK/DEF deviennent 0."
+      },
+      "image": {
+        "id": 3300267
+      }
+    },
+    {
+      "id": 30794966,
+      "set_number": "GAOV-EN024",
+      "rarity": "rare",
+      "name": {
+        "en": "Hieratic Dragon of Asar",
+        "fr": "Dragon Hiératique d'Asar"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 7,
+      "atk": 2600,
+      "def": 700,
+      "text": {
+        "en": "You can Special Summon this card (from your hand) by banishing 1 LIGHT Dragon-Type monster and 1 Dragon-Type Normal Monster from your Graveyard. If this face-up card on the field would be destroyed, you can Tribute 1 face-up \"Hieratic\" monster instead, except this card.",
+        "fr": "Vous pouvez Invoquer Spécialement cette carte (depuis votre main) en bannissant 1 monstre LUMIÈRE de Type Dragon et 1 Monstre Normal de Type Dragon depuis votre Cimetière. Si cette carte face recto sur le Terrain va être détruite, vous pouvez Sacrifier 1 monstre \"Hiératique\" face recto (cette carte exclue) à la place."
+      },
+      "image": {
+        "id": 30794966
+      }
+    },
+    {
+      "id": 66789970,
+      "set_number": "GAOV-EN025",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Hieratic Dragon of Sutekh",
+        "fr": "Dragon Hiératique de Sutekh"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 8,
+      "atk": 2800,
+      "def": 2000,
+      "text": {
+        "en": "Cannot be Normal Summoned or Set. Must first be Special Summoned (from your hand) by banishing 3 Dragon-Type Normal Monsters from your Graveyard. Once per turn: You can banish 1 Dragon-Type monster from your Graveyard to target 1 card on the field; destroy that target.",
+        "fr": "Ni Invocable Normalement ni Posable. Doit d'abord être Invoquée Spécialement (depuis votre main) en bannissant 3 Monstres Normaux de Type Dragon depuis votre Cimetière. Une fois par tour : vous pouvez bannir 1 monstre de Type Dragon depuis votre Cimetière pour cibler 1 carte sur le Terrain ; détruisez la cible."
+      },
+      "image": {
+        "id": 66789970
+      }
+    },
+    {
+      "id": 3283679,
+      "set_number": "GAOV-EN026",
+      "rarity": "common",
+      "name": {
+        "en": "Evoltile Lagosucho",
+        "fr": "Évoltile Lagosucho"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "reptile",
+      "level": 3,
+      "atk": 1200,
+      "def": 500,
+      "text": {
+        "en": "When this card is Normal Summoned: You can send 1 \"Evolsaur\" monster from your Deck to the Graveyard. When this card is flipped face-up: You can Special Summon 1 \"Evoltile\" monster from your Deck.",
+        "fr": "Lorsque cette carte est Invoquée Normalement : vous pouvez envoyer 1 monstre \"Évolsaure\" depuis votre Deck au Cimetière. Lorsque cette carte est retournée face recto : vous pouvez Invoquer Spécialement 1 monstre \"Évoltile\" depuis votre Deck."
+      },
+      "image": {
+        "id": 3283679
+      }
+    },
+    {
+      "id": 39672388,
+      "set_number": "GAOV-EN027",
+      "rarity": "common",
+      "name": {
+        "en": "Evolsaur Darwino",
+        "fr": "Évolsaure Darwino"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "dinosaur",
+      "level": 5,
+      "atk": 2200,
+      "def": 700,
+      "text": {
+        "en": "When this card is Special Summoned by the effect of an \"Evoltile\" monster: You can target 1 face-up monster on the field; increase that target's Level by up to 2.",
+        "fr": "Lorsque cette carte est Invoquée Spécialement par l'effet d'un monstre \"Évoltile\" : vous pouvez cibler 1 monstre face recto sur le Terrain ; augmentez le Niveau de la cible de max. 2."
+      },
+      "image": {
+        "id": 39672388
+      }
+    },
+    {
+      "id": 66066482,
+      "set_number": "GAOV-EN028",
+      "rarity": "common",
+      "name": {
+        "en": "Inzektor Firefly",
+        "fr": "Inzektor Luciole"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "insect",
+      "level": 1,
+      "atk": 100,
+      "def": 100,
+      "text": {
+        "en": "Once per turn: You can equip 1 \"Inzektor\" monster from your hand or Graveyard to this card. If an \"Inzektor\" card equips to this card: You can look at all Set cards your opponent controls. While this card is equipped to a monster, that monster's Level is increased by 1, also it gains ATK and DEF equal to this card's ATK and DEF.",
+        "fr": "Une fois par tour : vous pouvez équiper 1 monstre \"Inzektor\" depuis votre main ou Cimetière à cette carte. Si une carte \"Inzektor\" équipe cette carte : vous pouvez regarder toutes les cartes Posées contrôlées par votre adversaire. Tant que cette carte est équipée à un monstre, le Niveau du monstre est augmenté de 1, et il gagne aussi une ATK/DEF égales à l'ATK/DEF de cette carte."
+      },
+      "image": {
+        "id": 66066482
+      }
+    },
+    {
+      "id": 2461031,
+      "set_number": "GAOV-EN029",
+      "rarity": "common",
+      "name": {
+        "en": "Inzektor Ladybug",
+        "fr": "Inzektor Coccinelle"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "insect",
+      "level": 2,
+      "atk": 500,
+      "def": 100,
+      "text": {
+        "en": "Once per turn: You can equip 1 \"Inzektor\" monster from your hand or Graveyard to this card. While this card is equipped to a monster, that monster's Level is increased by 2, also it gains ATK and DEF equal to this card's ATK and DEF. While this card is equipped to a monster: You can send this Equip Card to the Graveyard to target 1 face-up monster you control; increase that target's Level by up to 2.",
+        "fr": "Une fois par tour : vous pouvez équiper 1 monstre \"Inzektor\" depuis votre main ou Cimetière à cette carte. Tant que cette carte est équipée à un monstre, le Niveau du monstre est augmenté de 2, et aussi, il gagne une ATK/DEF égales à l'ATK/DEF de cette carte. Tant que cette carte est équipée à un monstre : vous pouvez envoyer cette Carte d'Équipement au Cimetière, puis ciblez 1 monstre face recto que vous contrôlez ; augmentez le Niveau de la cible de 1 ou 2."
+      },
+      "image": {
+        "id": 2461031
+      }
+    },
+    {
+      "id": 38450736,
+      "set_number": "GAOV-EN030",
+      "rarity": "common",
+      "name": {
+        "en": "Inzektor Earwig",
+        "fr": "Inzektor Forficule"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "insect",
+      "level": 4,
+      "atk": 1000,
+      "def": 1000,
+      "text": {
+        "en": "Once per turn: You can equip 1 \"Inzektor\" monster from your hand or Graveyard to this card. While this card is equipped to a monster, that monster gains ATK and DEF equal to this card's ATK and DEF. When this card is sent to the Graveyard while equipped to a monster: The monster this card was equipped to gains 1000 ATK, until the End Phase.",
+        "fr": "Une fois par tour : vous pouvez équiper 1 monstre \"Inzektor\" depuis votre main ou Cimetière à cette carte. Tant que cette carte est équipée à un monstre, le monstre gagne une ATK/DEF égales à l'ATK/DEF de cette carte. Lorsque cette carte est envoyée au Cimetière tant qu'elle était équipée à un monstre : jusqu'à la End Phase, le monstre qui était équipé à cette carte gagne 1000 ATK."
+      },
+      "image": {
+        "id": 38450736
+      }
+    },
+    {
+      "id": 65844845,
+      "set_number": "GAOV-EN031",
+      "rarity": "rare",
+      "name": {
+        "en": "Inzektor Giga-Cricket",
+        "fr": "Inzektor Giga-Criquet"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "insect",
+      "level": 5,
+      "atk": 2000,
+      "def": 1300,
+      "text": {
+        "en": "If this card is in your Graveyard: You can banish 1 Insect-Type monster from your Graveyard to target 1 face-up \"Inzektor\" monster you control; equip this card from the Graveyard to that target. This effect of \"Inzektor Giga-Cricket\" can only be used once per turn. While this card is equipped to a monster, that monster's original ATK becomes 2000, and if it attacks a Defense Position monster, inflict piercing Battle Damage to your opponent.",
+        "fr": "Si cette carte est dans votre Cimetière : vous pouvez bannir 1 monstre de Type Insecte depuis votre Cimetière pour cibler 1 monstre \"Inzektor\" face recto que vous contrôlez ; équipez cette carte depuis le Cimetière à la cible. Cet effet de \"Inzektor Giga-Criquet\" ne peut être utilisé qu'une fois par tour. Tant que cette carte est équipée à un monstre, l'ATK d'origine du monstre devient 2000, et s'il attaque un monstre en Position de Défense, infligez des dommages de combat perçants à votre adversaire."
+      },
+      "image": {
+        "id": 65844845
+      }
+    },
+    {
+      "id": 91349449,
+      "set_number": "GAOV-EN032",
+      "rarity": "rare",
+      "name": {
+        "en": "Lightray Sorcerer",
+        "fr": "Sorcier Rayon Lumineux"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "level": 6,
+      "atk": 2300,
+      "def": 2000,
+      "text": {
+        "en": "Cannot be Normal Summoned or Set. Must be Special Summoned (from your hand) while 3 or more of your LIGHT monsters are banished, and cannot be Special Summoned by other ways. Once per turn: You can target 1 of your banished LIGHT monsters and 1 face-up monster on the field; shuffle the first target into the Deck, and if you do, banish the second target. This card cannot attack during the turn you activate this effect.",
+        "fr": "Ni Invocable Normalement ni Posable. Uniquement Invocable Spécialement (depuis votre main) tant que min. 3 de vos monstres LUMIÈRE sont bannis et non Invocable Spécialement autrement. Une fois par tour : vous pouvez cibler 1 de vos monstres LUMIÈRE bannis et 1 monstre face recto sur le Terrain ; mélangez la première cible dans le Deck, et si vous le faites, bannissez la deuxième cible. Cette carte ne peut pas attaquer durant le tour où vous activez cet effet."
+      },
+      "image": {
+        "id": 91349449
+      }
+    },
+    {
+      "id": 38737148,
+      "set_number": "GAOV-EN033",
+      "rarity": "common",
+      "name": {
+        "en": "Lightray Daedalus",
+        "fr": "Dédale Rayon Lumineux"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "sea_serpent",
+      "level": 7,
+      "atk": 2600,
+      "def": 1500,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must be Special Summoned (from your hand) by having 4 or more LIGHT monsters in your Graveyard, and cannot be Special Summoned by other ways. Once per turn: You can target 1 Field Spell Card and 2 other cards on the field; destroy them.",
+        "fr": "Ni Invocable Normalement ni Posable. Uniquement Invocable Spécialement (depuis votre main) en ayant min. 4 monstres LUMIÈRE dans votre Cimetière et non Invocable Spécialement autrement. Une fois par tour : vous pouvez cibler 1 Carte Magie de Terrain et 2 autres cartes sur le Terrain ; détruisez-les."
+      },
+      "image": {
+        "id": 38737148
+      }
+    },
+    {
+      "id": 4722253,
+      "set_number": "GAOV-EN034",
+      "rarity": "rare",
+      "name": {
+        "en": "Lightray Gearfried",
+        "fr": "Gearfried Rayon Lumineux"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 8,
+      "atk": 2800,
+      "def": 2200,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must be Special Summoned (from your hand) by having 5 or more LIGHT monsters with different names in your Graveyard, and cannot be Special Summoned by other ways. Once per turn, during either player's turn, when a Spell/Trap Card is activated: You can banish 1 Warrior-Type monster from your Graveyard; negate the activation, and if you do, destroy it. All face-up monsters you control must be Warrior-Type to activate and to resolve this effect.",
+        "fr": "Ni Invocable Normalement ni Posable. Uniquement Invocable Spécialement (depuis votre main) en ayant min. 5 monstres LUMIÈRE de noms différents dans votre Cimetière et non Invocable Spécialement autrement. Une fois par tour, durant le tour de chaque joueur, lorsqu'une Carte Magie/Piège est activée : vous pouvez bannir 1 monstre de Type Guerrier depuis votre Cimetière ; annulez l'activation, et si vous le faites, détruisez-la. Tous les monstres face recto que vous contrôlez doivent être de Type Guerrier pour activer et résoudre cet effet."
+      },
+      "image": {
+        "id": 4722253
+      }
+    },
+    {
+      "id": 30126992,
+      "set_number": "GAOV-EN035",
+      "rarity": "rare",
+      "name": {
+        "en": "Lightray Diabolos",
+        "fr": "Diabolos Rayon Lumineux"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 7,
+      "atk": 2800,
+      "def": 1000,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must first be Special Summoned (from your hand) by having 5 or more LIGHT monsters with different names in your Graveyard. Once per turn: You can banish 1 LIGHT monster from your Graveyard, then target 1 Set card your opponent controls; reveal that target, then place that target on either the top or bottom of the Deck.",
+        "fr": "Ni Invocable Normalement ni Posable. Doit d'abord être Invoquée Spécialement (depuis votre main) en ayant min. 5 monstres LUMIÈRE de noms différents dans votre Cimetière. Une fois par tour : vous pouvez bannir 1 monstre LUMIÈRE depuis votre Cimetière, puis ciblez 1 carte Posée contrôlée par votre adversaire ; révélez la cible, puis placez la cible au-dessus ou au-dessous du Deck."
+      },
+      "image": {
+        "id": 30126992
+      }
+    },
+    {
+      "id": 67511500,
+      "set_number": "GAOV-EN036",
+      "rarity": "common",
+      "name": {
+        "en": "Lady of D.",
+        "fr": "Dame des D"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1500,
+      "def": 1100,
+      "text": {
+        "en": "Your opponent cannot target face-up Dragon-Type monsters you control for attacks. If this card on the field would be destroyed by battle or by a card effect, you can send 1 Dragon-Type monster from your hand to the Graveyard instead.",
+        "fr": "Votre adversaire ne peut cibler aucun monstre de Type Dragon face recto que vous contrôlez avec une attaque. Si cette carte sur le Terrain va être détruite au combat ou par un effet de carte, vous pouvez envoyer 1 monstre de Type Dragon depuis votre main au Cimetière à la place."
+      },
+      "image": {
+        "id": 67511500
+      }
+    },
+    {
+      "id": 3900605,
+      "set_number": "GAOV-EN037",
+      "rarity": "rare",
+      "name": {
+        "en": "Absorbing Jar",
+        "fr": "Jarre Absorbante"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 3,
+      "atk": 600,
+      "def": 500,
+      "text": {
+        "en": "FLIP: Destroy all Set Spell/Trap Cards on the field, then each player draws 1 card for each of the cards they controlled that was destroyed by this effect. You cannot Set any cards this turn.",
+        "fr": "FLIP : Détruisez toutes les Magies/Pièges Posés sur le Terrain, puis chaque joueur pioche 1 carte pour chacune des cartes qu'il contrôlait détruites par cet effet. Vous ne pouvez pas Poser de cartes ce tour."
+      },
+      "image": {
+        "id": 3900605
+      }
+    },
+    {
+      "id": 30494314,
+      "set_number": "GAOV-EN038",
+      "rarity": "common",
+      "name": {
+        "en": "Red-Headed Oni",
+        "fr": "Oni à la Tête Rouge"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "zombie",
+      "level": 4,
+      "atk": 1700,
+      "def": 1000,
+      "text": {
+        "en": "When this card is Special Summoned from the Graveyard by the effect of a Zombie-Type monster: You can target 1 face-up Zombie-Type monster you control; detach 1 Xyz Material from a monster on the field, and if you do, increase the targeted monster's Level by 1 and its ATK by 300 (even if the targeting conditions are no longer correct).",
+        "fr": "Lorsque cette carte est Invoquée Spécialement depuis le Cimetière par l'effet d'un monstre de Type Zombie : vous pouvez cibler 1 monstre de Type Zombie face recto que vous contrôlez ; détachez 1 Matériel Xyz d'un monstre sur le Terrain, et si vous le faites, augmentez le Niveau du monstre ciblé de 1 et son ATK de 300 (même si les conditions de ciblage ne sont plus remplies)."
+      },
+      "image": {
+        "id": 30494314
+      }
+    },
+    {
+      "id": 66499018,
+      "set_number": "GAOV-EN039",
+      "rarity": "short_print",
+      "name": {
+        "en": "Flame Tiger",
+        "fr": "Tigre des Flammes"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "beast",
+      "level": 4,
+      "atk": 1800,
+      "def": 0,
+      "text": {
+        "en": "During your Draw Phase, if this card is in your Graveyard and you control no monsters, instead of conducting your normal draw: You can Special Summon this card, and if you do, banish it when it leaves the field.",
+        "fr": "Durant votre Draw Phase, si cette carte est dans votre Cimetière et que vous ne contrôlez aucun monstre, au lieu de mener votre pioche normale : vous pouvez Invoquer Spécialement cette carte, et si vous le faites, bannissez-la lorsqu'elle quitte le Terrain."
+      },
+      "image": {
+        "id": 66499018
+      }
+    },
+    {
+      "id": 92887027,
+      "set_number": "GAOV-EN040",
+      "rarity": "short_print",
+      "name": {
+        "en": "Nomadic Force",
+        "fr": "La Troupe Nomade"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1700,
+      "def": 1000,
+      "text": {
+        "en": "When this card destroys an opponent's monster by battle and sends it to the Graveyard: You can Tribute this card to target 1 face-down Defense Position monster your opponent controls; destroy that target.",
+        "fr": "Lorsque cette carte détruit un monstre de votre adversaire au combat et l'envoie au Cimetière : vous pouvez Sacrifier cette carte pour cibler 1 monstre en Position de Défense face verso contrôlé par votre adversaire ; détruisez la cible."
+      },
+      "image": {
+        "id": 92887027
+      }
+    },
+    {
+      "id": 39272762,
+      "set_number": "GAOV-EN041",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Neo Galaxy-Eyes Photon Dragon",
+        "fr": "Néo Dragon Photon aux Yeux Galactiques"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "rank": 8,
+      "atk": 4500,
+      "def": 3000,
+      "text": {
+        "en": "3 Level 8 monsters\r\nIf this card is Xyz Summoned using \"Galaxy-Eyes Photon Dragon\" as any of its materials: All other face-up cards currently on the field have their effects negated. Once per turn: You can detach 1 material from this card; detach all materials from monsters your opponent controls, then this card gains 500 ATK for each, also it can attack up to that many times during each Battle Phase this turn.",
+        "fr": "3 monstres de Niveau 8\nSi cette carte est Invoquée par Xyz en utilisant \"Dragon Photon aux Yeux Galactiques\" comme un de ses Matériels : toutes les autres cartes face recto actuellement sur le Terrain ont leurs effets annulés. Une fois par tour : vous pouvez détacher 1 Matériel de cette carte ; détachez tous les Matériels des monstres contrôlés par votre adversaire, puis cette carte gagne 500 ATK pour chacun d'eux, et aussi, elle peut attaquer max. autant de fois durant chaque Battle Phase ce tour."
+      },
+      "image": {
+        "id": 39272762
+      }
+    },
+    {
+      "id": 65676461,
+      "set_number": "GAOV-EN042",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Number 32: Shark Drake",
+        "fr": "Numéro 32 : Requin Drakonien"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "sea_serpent",
+      "rank": 4,
+      "atk": 2800,
+      "def": 2100,
+      "text": {
+        "en": "3 Level 4 monsters\r\nOnce per turn, when this attacking card destroys an opponent's monster by battle and sends it to the GY: You can detach 1 material from this card; Special Summon the destroyed monster to your opponent's field in Attack Position (but it loses 1000 ATK), and if you do, this card can make a second attack during this Battle Phase.",
+        "fr": "3 monstres de Niveau 4\nUne fois par tour, lorsque cette carte attaquante détruit un monstre de votre adversaire au combat et l'envoie au Cimetière : vous pouvez détacher 1 Matériel Xyz de cette carte ; Invoquez Spécialement le monstre détruit sur le Terrain de votre adversaire en Position d'Attaque face recto, et aussi, il perd 1000 ATK, et si vous l'Invoquez de cette façon, cette carte peut attaquer une seconde fois durant cette Battle Phase."
+      },
+      "image": {
+        "id": 65676461
+      }
+    },
+    {
+      "id": 92661479,
+      "set_number": "GAOV-EN043",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Photon Strike Bounzer",
+        "fr": "Riposteur Bounzer Photon"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "rank": 6,
+      "atk": 2700,
+      "def": 2000,
+      "text": {
+        "en": "2 Level 6 monsters\nOnce per turn, during either player's turn, when a monster effect is activated on your opponent's side of the field: You can detach 1 Xyz Material from this card; negate the effect, and if you do, inflict 1000 damage to your opponent.",
+        "fr": "2 monstres de Niveau 6\nUne fois par tour, durant le tour de chaque joueur, lorsqu'un effet de monstre est activé sur le Terrain de votre adversaire : vous pouvez détacher 1 Matériel Xyz de cette carte ; annulez l'effet, et si vous le faites, infligez 1000 points de dommages à votre adversaire."
+      },
+      "image": {
+        "id": 92661479
+      }
+    },
+    {
+      "id": 28150174,
+      "set_number": "GAOV-EN044",
+      "rarity": "rare",
+      "name": {
+        "en": "Photon Papilloperative",
+        "fr": "Papillopérative Photon"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "rank": 4,
+      "atk": 2100,
+      "def": 1800,
+      "text": {
+        "en": "2 Level 4 monsters\nOnce per turn: You can detach 1 Xyz Material from this card, then target 1 Defense Position monster on the field; change it to face-up Attack Position, and if you do, it loses 600 ATK.",
+        "fr": "2 monstres de Niveau 4\nUne fois par tour : vous pouvez détacher 1 Matériel Xyz de cette carte, puis ciblez 1 monstre en Position de Défense sur le Terrain ; changez-le en Position d'Attaque face recto, et si vous le faites, il perd 600 ATK."
+      },
+      "image": {
+        "id": 28150174
+      }
+    },
+    {
+      "id": 64554883,
+      "set_number": "GAOV-EN045",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Number 25: Force Focus",
+        "fr": "Numéro 25 : Force Focus"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "rank": 6,
+      "atk": 2800,
+      "def": 2400,
+      "text": {
+        "en": "2 Level 6 monsters\nOnce per turn, during either player's turn: You can detach 1 Xyz Material from this card, then target 1 Level 5 or higher Effect Monster your opponent controls; negate the effects of that opponent's face-up monster, until the end of the turn.",
+        "fr": "2 monstres de Niveau 6\nUne fois par tour, durant le tour de chaque joueur : vous pouvez détacher 1 Matériel Xyz de cette carte, puis ciblez 1 Monstre à Effet de min. Niveau 5 contrôlé par votre adversaire ; jusqu'à la fin du tour, annulez les effets du monstre de votre adversaire face recto."
+      },
+      "image": {
+        "id": 64554883
+      }
+    },
+    {
+      "id": 91949988,
+      "set_number": "GAOV-EN046",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Gaia Dragon, the Thunder Charger",
+        "fr": "Dragon Gaïa, le Chargeur de Tonnerre"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dragon",
+      "rank": 7,
+      "atk": 2600,
+      "def": 2100,
+      "text": {
+        "en": "2 Level 7 monsters\r\nYou can also Xyz Summon this card by using a Rank 5 or 6 Xyz Monster you control as material. (Transfer its materials to this card.) If this card attacks a Defense Position monster, inflict piercing battle damage.",
+        "fr": "2 monstres de Niveau 7\nVous pouvez aussi Invoquer par Xyz cette carte en utilisant un Monstre Xyz de Rang 5 ou 6 que vous contrôlez comme Matériel. (Transférez ses Matériels à cette carte.) Si cette carte attaque un monstre en Position de Défense, infligez des dommages de combat perçants."
+      },
+      "image": {
+        "id": 91949988
+      }
+    },
+    {
+      "id": 27337596,
+      "set_number": "GAOV-EN047",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Hieratic Dragon King of Atum",
+        "fr": "Dragon Hiératique Roi d'Atum"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "rank": 6,
+      "atk": 2400,
+      "def": 2100,
+      "text": {
+        "en": "2 Level 6 Dragon monsters\r\nOnce per turn: You can detach 1 material from this card; Special Summon 1 Dragon monster from your Deck, but make its ATK/DEF 0. This card cannot attack during the turn you activate this effect.",
+        "fr": "2 monstres Dragon de Niveau 6\nUne fois par tour : vous pouvez détacher 1 Matériel de cette carte ; Invoquez Spécialement 1 monstre Dragon depuis votre Deck, et faites devenir 0 son ATK/DEF. Cette carte ne peut pas attaquer durant le tour où vous activez cet effet."
+      },
+      "image": {
+        "id": 27337596
+      }
+    },
+    {
+      "id": 64332231,
+      "set_number": "GAOV-EN048",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Hieratic Sun Dragon Overlord of Heliopolis",
+        "fr": "Dragon Hiératique du Seigneur Soleil d'Héliopolis"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "rank": 8,
+      "atk": 3000,
+      "def": 2400,
+      "text": {
+        "en": "2 Level 8 monsters\nOnce per turn: You can detach 1 Xyz Material from this card; Tribute any number of monsters from your hand and/or your side of the field (minimum 1), then destroy an equal number of cards on the field.",
+        "fr": "2 monstres de Niveau 8\nUne fois par tour : vous pouvez détacher 1 Matériel de cette carte ; Sacrifiez un nombre de votre choix de monstres depuis votre main et/ou Terrain (min. 1), puis détruisez un nombre égal de cartes sur le Terrain."
+      },
+      "image": {
+        "id": 64332231
+      }
+    },
+    {
+      "id": 90726340,
+      "set_number": "GAOV-EN049",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Queen Dragun Djinn",
+        "fr": "Génie Reine Dragun"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "rank": 4,
+      "atk": 2200,
+      "def": 1200,
+      "text": {
+        "en": "2 Level 4 monsters\nDragon-Type monsters you control cannot be destroyed by battle, except \"Queen Dragun Djinn\". Once per turn: You can detach 1 Xyz Material from this card to target 1 Level 5 or higher Dragon-Type monster in your Graveyard; Special Summon that target. It cannot attack this turn, and its effects are negated.",
+        "fr": "2 monstres de Niveau 4\nLes monstres de Type Dragon que vous contrôlez (\"Génie Reine Dragun\" exclu) ne peuvent pas être détruits au combat. Une fois par tour : vous pouvez détacher 1 Matériel Xyz de cette carte pour cibler 1 monstre de Type Dragon de min. Niveau 5 dans votre Cimetière ; Invoquez Spécialement la cible. Il ne peut pas attaquer ce tour et ses effets sont annulés."
+      },
+      "image": {
+        "id": 90726340
+      }
+    },
+    {
+      "id": 26211048,
+      "set_number": "GAOV-EN050",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Inzektor Exa-Stag",
+        "fr": "Inzektor Exa-Lucane"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "insect",
+      "rank": 5,
+      "atk": 800,
+      "def": 800,
+      "text": {
+        "en": "2 Level 5 Insect-Type monsters\nOnce per turn: You can detach 1 Xyz Material from this card to target 1 monster your opponent controls or in their Graveyard; equip that target to this card. This card gains ATK and DEF equal to half the original ATK and DEF of the monster(s) equipped by this effect.",
+        "fr": "2 monstres Insecte de Niveau 5\nUne fois par tour : vous pouvez détacher 1 Matériel de cette carte, puis ciblez 1 monstre contrôlé par votre adversaire ou dans son Cimetière ; équipez la cible à cette carte. Cette carte gagne une ATK/DEF égales à la moitié de l'ATK/DEF d'origine des monstres équipés par cet effet."
+      },
+      "image": {
+        "id": 26211048
+      }
+    },
+    {
+      "id": 53610653,
+      "set_number": "GAOV-EN051",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Bound Wand",
+        "fr": "Sceptre du Bond"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Equip only to a Spellcaster monster that has a Level. It gains ATK equal to its Level x 100. If the equipped monster is destroyed by your opponent's card and sent to the GY, and this card is sent to your GY as a result: You can Special Summon that monster.",
+        "fr": "Équipable uniquement à un monstre Magicien qui a un Niveau. Il gagne une ATK égale à son Niveau x 100. Si le monstre équipé est détruit par une carte de votre adversaire et envoyé au Cimetière, et que cette carte est envoyée à votre Cimetière en conséquence : vous pouvez Invoquer Spécialement le monstre."
+      },
+      "image": {
+        "id": 53610653
+      }
+    },
+    {
+      "id": 99004752,
+      "set_number": "GAOV-EN052",
+      "rarity": "common",
+      "name": {
+        "en": "Mini-Guts",
+        "fr": "Mini Courage"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Tribute 1 monster, then target 1 face-up monster your opponent controls; its ATK becomes 0 until the End Phase. This turn, when it is destroyed by battle and sent to their Graveyard: Inflict damage to your opponent equal to its original ATK in the Graveyard.",
+        "fr": "Sacrifiez 1 monstre, puis ciblez 1 monstre face recto contrôlé par votre adversaire ; jusqu'à la End Phase, son ATK devient 0. Ce tour, lorsqu'il est détruit au combat et envoyé au Cimetière de votre adversaire : infligez des dommages à votre adversaire égaux à son ATK d'origine dans le Cimetière."
+      },
+      "image": {
+        "id": 99004752
+      }
+    },
+    {
+      "id": 26099457,
+      "set_number": "GAOV-EN053",
+      "rarity": "common",
+      "name": {
+        "en": "Falling Current",
+        "fr": "Courant en Chute"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 face-up monster you control and declare a Level between 1 and 3; it becomes that Level.",
+        "fr": "Ciblez 1 monstre face recto que vous contrôlez et déclarez un Niveau entre 1 et 3 ; il devient de ce Niveau."
+      },
+      "image": {
+        "id": 26099457
+      }
+    },
+    {
+      "id": 52497105,
+      "set_number": "GAOV-EN054",
+      "rarity": "common",
+      "name": {
+        "en": "Berserk Scales",
+        "fr": "Écailles d'Enragement"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Target 1 face-up monster you control (except a monster that is attacking directly); it gains 1000 ATK, also it cannot attack your opponent directly for the rest of this turn. During the End Phase of this turn, it loses 2000 ATK.",
+        "fr": "Ciblez 1 monstre face recto que vous contrôlez (monstre qui attaque directement exclu) ; il gagne 1000 ATK, et aussi, il ne peut pas attaquer directement le reste de ce tour. Durant la End Phase de ce tour, il perd 2000 ATK."
+      },
+      "image": {
+        "id": 52497105
+      }
+    },
+    {
+      "id": 89882100,
+      "set_number": "GAOV-EN055",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Night Beam",
+        "fr": "Rayon Nocturne"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 Set Spell/Trap your opponent controls; destroy that target. Your opponent cannot activate the targeted card in response to this card's activation.",
+        "fr": "Ciblez 1 Magie/Piège Posé contrôlé par votre adversaire ; détruisez la cible. Votre adversaire ne peut pas activer la carte ciblée en réponse à l'activation de cette carte."
+      },
+      "image": {
+        "id": 89882100
+      }
+    },
+    {
+      "id": 25377819,
+      "set_number": "GAOV-EN056",
+      "rarity": "rare",
+      "name": {
+        "en": "Hieratic Seal of Convocation",
+        "fr": "Sceau Hiératique de la Convocation"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Add 1 \"Hieratic\" monster from your Deck to your hand.",
+        "fr": "Ajoutez 1 monstre \"Hiératique\" depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 25377819
+      }
+    },
+    {
+      "id": 51365514,
+      "set_number": "GAOV-EN057",
+      "rarity": "common",
+      "name": {
+        "en": "Hieratic Seal of Supremacy",
+        "fr": "Sceau Hiératique de la Suprématie"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Special Summon 1 \"Hieratic\" monster from your hand.",
+        "fr": "Invoquez Spécialement 1 monstre \"Hiératique\" depuis votre main."
+      },
+      "image": {
+        "id": 51365514
+      }
+    },
+    {
+      "id": 88760522,
+      "set_number": "GAOV-EN058",
+      "rarity": "rare",
+      "name": {
+        "en": "Evo-Diversity",
+        "fr": "Diversité-Évo"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Add 1 \"Evoltile\" or \"Evolsaur\" monster from your Deck to your hand. You can only activate 1 \"Evo-Diversity\" per turn.",
+        "fr": "Ajoutez 1 monstre \"Évoltile\" ou \"Évolsaure\" depuis votre Deck à votre main. Vous ne pouvez activer qu'1 \"Diversité-Évo\" par tour."
+      },
+      "image": {
+        "id": 88760522
+      }
+    },
+    {
+      "id": 14154221,
+      "set_number": "GAOV-EN059",
+      "rarity": "rare",
+      "name": {
+        "en": "Evo-Price",
+        "fr": "Prix-Évo"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Once per turn, if a monster is Special Summoned by the effect of an \"Evoltile\" monster (except during the Damage Step): You can target 1 card on the field; destroy that target.",
+        "fr": "Une fois par tour, si un monstre est Invoqué Spécialement par l'effet d'un monstre \"Évoltile\" (sauf durant la Damage Step) : vous pouvez cibler 1 carte sur le Terrain ; détruisez la cible."
+      },
+      "image": {
+        "id": 14154221
+      }
+    },
+    {
+      "id": 51549976,
+      "set_number": "GAOV-EN060",
+      "rarity": "rare",
+      "name": {
+        "en": "Final Inzektion",
+        "fr": "Inzektion Terminale"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Send 5 face-up \"Inzektor\" cards you control to the Graveyard; destroy all cards your opponent controls, also, during the Battle Phase of this turn, your opponent cannot activate monster effects that activate in the hand or Graveyard.",
+        "fr": "Envoyez 5 cartes \"Inzektor\" face recto que vous contrôlez au Cimetière ; détruisez toutes les cartes contrôlées par votre adversaire, et aussi, durant la Battle Phase de ce tour, votre adversaire ne peut pas activer d'effets de monstre qui s'activent dans la main ou dans le Cimetière."
+      },
+      "image": {
+        "id": 51549976
+      }
+    },
+    {
+      "id": 87047074,
+      "set_number": "GAOV-EN061",
+      "rarity": "rare",
+      "name": {
+        "en": "Inzektor Crossbow - Zektarrow",
+        "fr": "Arbalète Inzektor - Zektarrow"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Equip only to an \"Inzektor\" monster. It gains 500 ATK. Your opponent cannot activate cards or effects in response to the activation of the equipped monster's effects.",
+        "fr": "Équipable uniquement à un monstre \"Inzektor\". Il gagne 500 ATK. Votre adversaire ne peut ni activer de cartes ni d'effets en réponse à l'activation des effets du monstre équipé."
+      },
+      "image": {
+        "id": 87047074
+      }
+    },
+    {
+      "id": 13032689,
+      "set_number": "GAOV-EN062",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Xyz Unit",
+        "fr": "Unité Xyz"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Equip only to a face-up Xyz Monster. It gains ATK equal to its Rank x 200. If the equipped monster you control would detach its Xyz Material to activate its effect: You can detach this card as 1 of the Xyz Materials.",
+        "fr": "Équipable uniquement à un Monstre Xyz face recto. Il gagne une ATK égale à son Rang x 200. Si le monstre équipé que vous contrôlez va détacher son Matériel pour activer son effet : vous pouvez détacher cette carte comme 1 de ses Matériels."
+      },
+      "image": {
+        "id": 13032689
+      }
+    },
+    {
+      "id": 50427388,
+      "set_number": "GAOV-EN063",
+      "rarity": "common",
+      "name": {
+        "en": "That Wacky Magic!",
+        "fr": "Quelle Magie !"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Banish all Spell Cards from your Graveyard; destroy all face-up monsters your opponent controls with DEF less than or equal to the number of Spell Cards you banished x 300.",
+        "fr": "Bannissez toutes les Cartes Magie depuis votre Cimetière ; détruisez tous les monstres face recto contrôlés par votre adversaire dont la DEF est inférieure ou égale au nombre de Cartes Magie que vous avez bannies x 300."
+      },
+      "image": {
+        "id": 50427388
+      }
+    },
+    {
+      "id": 86825483,
+      "set_number": "GAOV-EN064",
+      "rarity": "common",
+      "name": {
+        "en": "Constellar Belt",
+        "fr": "Ceinture Constellée"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "The activation of LIGHT monsters' effects cannot be negated.",
+        "fr": "L'activation d'effets de monstres LUMIÈRE ne peut pas être annulée."
+      },
+      "image": {
+        "id": 86825483
+      }
+    },
+    {
+      "id": 13210191,
+      "set_number": "GAOV-EN065",
+      "rarity": "short_print",
+      "name": {
+        "en": "Storm",
+        "fr": "Tempête"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Destroy as many Spell/Trap Cards you control as possible, then destroy as many Spell/Trap Cards your opponent controls as possible, up to the number of cards destroyed by this effect.",
+        "fr": "Détruisez autant de Magies/Pièges que vous contrôlez que possible, puis détruisez un nombre de Magies/Pièges contrôlés par votre adversaire inférieur ou égal au nombre de cartes détruites par cet effet."
+      },
+      "image": {
+        "id": 13210191
+      }
+    },
+    {
+      "id": 49204190,
+      "set_number": "GAOV-EN066",
+      "rarity": "common",
+      "name": {
+        "en": "Nitwit Outwit",
+        "fr": "Nitwit Outwit"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Discard 1 monster, then target 1 face-up monster on the field; it loses ATK equal to the discarded monster's original ATK.",
+        "fr": "Défaussez 1 monstre, puis ciblez 1 monstre face recto sur le Terrain ; il perd une ATK égale à l'ATK d'origine du monstre défaussé."
+      },
+      "image": {
+        "id": 49204190
+      }
+    },
+    {
+      "id": 85709845,
+      "set_number": "GAOV-EN067",
+      "rarity": "common",
+      "name": {
+        "en": "Gamushara",
+        "fr": "Gamushara"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When a Defense Position monster you control is targeted for an attack: Change that Defense Position monster to face-up Attack Position. Then, if the attacking monster is destroyed by that battle and sent to the Graveyard: Inflict damage to your opponent equal to that monster's original ATK in the Graveyard.",
+        "fr": "Lorsqu'un monstre en Position de Défense que vous contrôlez est ciblé par une attaque : changez le monstre en Position de Défense en Position d'Attaque face recto. Puis, si le monstre attaquant est détruit par ce combat et envoyé au Cimetière : infligez des dommages à votre adversaire égaux à l'ATK d'origine du monstre dans le Cimetière."
+      },
+      "image": {
+        "id": 85709845
+      }
+    },
+    {
+      "id": 12197543,
+      "set_number": "GAOV-EN068",
+      "rarity": "common",
+      "name": {
+        "en": "Commander of Swords",
+        "fr": "Commandant des Épées"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When your opponent draws for their normal draw in their Draw Phase: They reveal the card(s) they drew, then if any is a Spell/Trap Card, you apply 1 of these effects.\n● Discard all cards they drew.\n● Destroy 1 Spell/Trap Card they control.",
+        "fr": "Lorsque votre adversaire pioche pour sa pioche normale durant sa Draw Phase : il révèle les cartes qu'il pioche, puis s'il y une Carte Magie/Piège, vous appliquez 1 de ces effets.\n ●Défaussez toutes les cartes qu'il a piochées.\n ●Détruisez 1 Carte Magie/Piège qu'il contrôle."
+      },
+      "image": {
+        "id": 12197543
+      }
+    },
+    {
+      "id": 48582558,
+      "set_number": "GAOV-EN069",
+      "rarity": "common",
+      "name": {
+        "en": "Bounzer Guard",
+        "fr": "Garde Bounzer"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 face-up \"Bounzer\" monster you control; this turn, it cannot be targeted by other card effects, or be destroyed by battle. This turn, if an opponent's monster attacks, it must target that monster for an attack if it is still on the field.",
+        "fr": "Ciblez 1 monstre \"Bounzer\" face recto que vous contrôlez ; ce tour, il ne peut ni être ciblé par d'autres effets de carte ni détruit au combat. Ce tour, si un monstre de votre adversaire attaque, il doit cibler le monstre avec une attaque s'il est encore sur le Terrain."
+      },
+      "image": {
+        "id": 48582558
+      }
+    },
+    {
+      "id": 75987257,
+      "set_number": "GAOV-EN070",
+      "rarity": "common",
+      "name": {
+        "en": "Butterflyoke",
+        "fr": "Assujettissement Papillonnant"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When an opponent's monster declares an attack: Target the attacking monster; change that target to Defense Position, and if you do, equip this card to that monster. Once per turn, during either player's Main Phase or Battle Phase: You can change the equipped monster's Battle Position.",
+        "fr": "Lorsqu'un monstre de votre adversaire déclare une attaque : ciblez le monstre attaquant ; changez la cible en Position de Défense, et si vous le faites, équipez cette carte au monstre. Une fois par tour, durant la Main Phase ou Battle Phase de chaque joueur : vous pouvez changer la position de combat du monstre équipé."
+      },
+      "image": {
+        "id": 75987257
+      }
+    },
+    {
+      "id": 11975962,
+      "set_number": "GAOV-EN071",
+      "rarity": "rare",
+      "name": {
+        "en": "Hieratic Seal of Banishment",
+        "fr": "Sceau Hiératique du Bannissement"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Tribute 1 \"Hieratic\" monster to target 1 card your opponent controls; banish that target.",
+        "fr": "Sacrifiez 1 monstre \"Hiératique\", puis ciblez 1 carte contrôlée par votre adversaire ; bannissez la cible."
+      },
+      "image": {
+        "id": 11975962
+      }
+    },
+    {
+      "id": 47360060,
+      "set_number": "GAOV-EN072",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Hieratic Seal of Reflection",
+        "fr": "Sceau Hiératique du Reflet"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "When a Spell Card, Trap Card, or monster effect is activated: Tribute 1 \"Hieratic\" monster; negate the activation, and if you do, destroy it.",
+        "fr": "Lorsqu'une Carte Magie/Piège ou un effet de monstre est activé : Sacrifiez 1 monstre \"Hiératique\" ; annulez l'activation, et si vous le faites, détruisez-le."
+      },
+      "image": {
+        "id": 47360060
+      }
+    },
+    {
+      "id": 74854609,
+      "set_number": "GAOV-EN073",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Zekt Conversion",
+        "fr": "Transformation Zekt"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When a face-up \"Inzektor\" monster you control is targeted for an attack: Target the attacking monster; equip the attack target to that attacking monster. Take control of the equipped monster while it is equipped with an \"Inzektor\" monster by this effect.",
+        "fr": "Lorsqu'un monstre \"Inzektor\" face recto que vous contrôlez est ciblé par une attaque : ciblez le monstre attaquant ; équipez la cible de l'attaque au monstre attaquant. Prenez le contrôle du monstre équipé tant qu'il est équipé avec un monstre \"Inzektor\" par cet effet."
+      },
+      "image": {
+        "id": 74854609
+      }
+    },
+    {
+      "id": 259314,
+      "set_number": "GAOV-EN074",
+      "rarity": "common",
+      "name": {
+        "en": "Inzektor Gauntlet",
+        "fr": "Gantelet Inzektor"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 face-up \"Inzektor\" monster you control; equip this card to that target. It gains 1000 DEF, and cannot be destroyed by your opponent's card effects.",
+        "fr": "Ciblez 1 monstre \"Inzektor\" face recto que vous contrôlez ; équipez cette carte à la cible. Il gagne 1000 DEF et ne peut pas être détruit par des effets de carte de votre adversaire."
+      },
+      "image": {
+        "id": 259314
+      }
+    },
+    {
+      "id": 47247413,
+      "set_number": "GAOV-EN075",
+      "rarity": "common",
+      "name": {
+        "en": "Return",
+        "fr": "Retour"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When your opponent adds a card(s) from the Graveyard to their hand: They must shuffle 1 of those cards into their Deck.",
+        "fr": "Lorsque votre adversaire ajoute une ou plusieurs cartes depuis le Cimetière à sa main : il doit mélanger 1 de ces cartes dans son Deck."
+      },
+      "image": {
+        "id": 47247413
+      }
+    },
+    {
+      "id": 73632127,
+      "set_number": "GAOV-EN076",
+      "rarity": "rare",
+      "name": {
+        "en": "Dimension Slice",
+        "fr": "Coupure de Dimension"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When a monster(s) is Special Summoned to your side of the field (except during the Damage Step): Target 1 face-up monster your opponent controls; banish that target. If the Summon is an Xyz Summon, you can activate this card the turn it was Set.",
+        "fr": "Lorsqu'un ou plusieurs monstres sont Invoqués Spécialement sur votre Terrain (sauf durant la Damage Step) : ciblez 1 monstre face recto contrôlé par votre adversaire ; bannissez la cible. Si l'Invocation est une Invocation Xyz, vous pouvez activer cette carte le tour où elle a été Posée."
+      },
+      "image": {
+        "id": 73632127
+      }
+    },
+    {
+      "id": 5037726,
+      "set_number": "GAOV-EN077",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Spiritual Light Art - Hijiri",
+        "fr": "Hijiri, Artiste de la Lumière Spirituelle"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Tribute 1 LIGHT monster to target 1 banished monster; your opponent can reveal 1 Trap Card from their hand to negate this card's effect, otherwise you Special Summon that monster.",
+        "fr": "Sacrifiez 1 monstre LUMIÈRE pour cibler 1 monstre banni ; votre adversaire peut révéler 1 Carte Piège depuis sa main pour annuler l'effet de cette carte, sinon vous Invoquez Spécialement le monstre."
+      },
+      "image": {
+        "id": 5037726
+      }
+    },
+    {
+      "id": 42425831,
+      "set_number": "GAOV-EN078",
+      "rarity": "common",
+      "name": {
+        "en": "Sealing Ceremony of Raiton",
+        "fr": "Cérémonie de Sceau du Raiton"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Once per turn: You can return 1 face-up WIND monster you control to the bottom of the Main Deck to target up to 2 cards in your opponent's Graveyard; banish those targets.",
+        "fr": "Une fois par tour : vous pouvez renvoyer 1 monstre VENT face recto que vous contrôlez au-dessous du Main Deck pour cibler max. 2 cartes dans le Cimetière de votre adversaire ; bannissez les cibles."
+      },
+      "image": {
+        "id": 42425831
+      }
+    },
+    {
+      "id": 78910579,
+      "set_number": "GAOV-EN079",
+      "rarity": "common",
+      "name": {
+        "en": "Aquamirror Cycle",
+        "fr": "Cycle Aquamiroir"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 WATER monster you control and 2 WATER monsters in your Graveyard; shuffle the first target into the Deck, and if you do, add the second targets to your hand.",
+        "fr": "Ciblez 1 monstre EAU que vous contrôlez et 2 monstres EAU dans votre Cimetière ; mélangez la première cible dans le Deck, et si vous le faites, ajoutez les secondes cibles à votre main."
+      },
+      "image": {
+        "id": 78910579
+      }
+    },
+    {
+      "id": 5914184,
+      "set_number": "GAOV-EN080",
+      "rarity": "short_print",
+      "name": {
+        "en": "Double Payback",
+        "fr": "Double Remboursement"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Activate only when you take 1000 or more damage from your opponent's card effect: Place 1 Payback Counter on this card for every 1000 damage you took. During the End Phase of your opponent's next turn: Destroy this card, and if you do, inflict 2000 damage to your opponent for each Payback Counter on this card.",
+        "fr": "Activable uniquement lorsque vous recevez min. 1000 points de dommage par un effet de carte de votre adversaire : placez 1 Compteur Remboursement sur cette carte pour chaque 1000 points de dommages reçus. Durant la End Phase du prochain tour de votre adversaire : détruisez cette carte, et si vous le faites, infligez 2000 points de dommage à votre adversaire pour chaque Compteur Remboursement sur cette carte."
+      },
+      "image": {
+        "id": 5914184
+      }
+    },
+    {
+      "id": 38520918,
+      "set_number": "GAOV-EN081",
+      "rarity": "rare",
+      "name": {
+        "en": "Ancient Dragon",
+        "fr": "Ancien Dragon"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 4,
+      "atk": 1400,
+      "def": 1300,
+      "text": {
+        "en": "When this card inflicts battle damage to your opponent by a direct attack: You can increase this card's Level by 1 and ATK by 500.",
+        "fr": "Lorsque cette carte inflige des dommages de combat à votre adversaire par une attaque directe : vous pouvez augmenter le Niveau de cette carte de 1 et l'ATK de 500."
+      },
+      "image": {
+        "id": 38520918
+      }
+    },
+    {
+      "id": 64514622,
+      "set_number": "GAOV-EN082",
+      "rarity": "common",
+      "name": {
+        "en": "Hieratic Seal of the Dragon King",
+        "fr": "Sceau Hiératique du Roi Dragon"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "gemini"
+      ],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 6,
+      "atk": 0,
+      "def": 0,
+      "text": {
+        "en": "This card is treated as a Normal Monster while face-up on the field or in the Graveyard. While this card is face-up on the field, you can Normal Summon it to have it become an Effect Monster with this effect.\n● You can Tribute this card; Special Summon 1 \"Hieratic\" monster, except \"Hieratic Seal of the Dragon King\", from your hand, Deck or Graveyard, in face-up Defense Position.",
+        "fr": "Cette carte est traitée comme un Monstre Normal tant qu'elle est face recto sur le Terrain ou dans le Cimetière. Tant que cette carte est face recto sur le Terrain, vous pouvez l'Invoquer Normalement pour qu'elle devienne un Monstre à Effet avec cet effet.\n ●Vous pouvez Sacrifier cette carte ; Invoquez Spécialement 1 monstre \"Hiératique\" (\"Sceau Hiératique du Roi Dragon\" exclu) depuis votre main, Deck ou Cimetière, en Position de Défense face recto."
+      },
+      "image": {
+        "id": 64514622
+      }
+    },
+    {
+      "id": 91903221,
+      "set_number": "GAOV-EN083",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Evoltile Elginero",
+        "fr": "Évoltile Elginero"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "reptile",
+      "level": 2,
+      "atk": 0,
+      "def": 0,
+      "text": {
+        "en": "When this card on the field is Tributed and sent to the Graveyard: Draw 1 card, then, you can shuffle 1 Dinosaur-Type monster from your hand into the Deck, then add 1 \"Evoltile\" monster from your Deck to your hand.",
+        "fr": "Lorsque cette carte sur le Terrain est Sacrifiée et envoyée au Cimetière : piochez 1 carte, puis vous pouvez mélanger 1 monstre de Type Dinosaure depuis votre main dans le Deck, puis ajoutez 1 monstre \"Évoltile\" depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 91903221
+      }
+    },
+    {
+      "id": 27407330,
+      "set_number": "GAOV-EN084",
+      "rarity": "rare",
+      "name": {
+        "en": "Lightray Grepher",
+        "fr": "Grepher Rayon Lumineux"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1700,
+      "def": 1600,
+      "text": {
+        "en": "You can Special Summon this card (from your hand) by discarding 1 Level 5 or higher LIGHT monster. Once per turn: You can discard 1 LIGHT monster; banish 1 LIGHT monster from your Deck.",
+        "fr": "Vous pouvez Invoquer Spécialement cette carte (depuis votre main) en défaussant 1 monstre LUMIÈRE de min. Niveau 5. Une fois par tour : vous pouvez défausser 1 monstre LUMIÈRE ; bannissez 1 monstre LUMIÈRE depuis votre Deck."
+      },
+      "image": {
+        "id": 27407330
+      }
+    },
+    {
+      "id": 64892035,
+      "set_number": "GAOV-EN085",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Tardy Orc",
+        "fr": "Orc en Retard"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 2200,
+      "def": 0,
+      "text": {
+        "en": "This card cannot attack the turn it is Normal Summoned.",
+        "fr": "Cette carte ne peut pas attaquer le tour où elle est Invoquée Normalement."
+      },
+      "image": {
+        "id": 64892035
+      }
+    },
+    {
+      "id": 90887783,
+      "set_number": "GAOV-EN086",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Draconnection",
+        "fr": "Draconnexion"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Reveal 1 Dragon-Type monster in your hand, add 1 Dragon-Type monster with the same Level from your Deck to your hand, then shuffle the revealed monster into the Deck.",
+        "fr": "Révélez 1 monstre de Type Dragon dans votre main, ajoutez 1 monstre de Type Dragon du même Niveau depuis votre Deck à votre main, puis mélangez le monstre révélé dans le Deck."
+      },
+      "image": {
+        "id": 90887783
+      }
+    },
+    {
+      "id": 26285788,
+      "set_number": "GAOV-EN087",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Trial and Tribulation",
+        "fr": "Essai et Châtiment"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "You can only activate 1 \"Trial and Tribulation\" per turn. During the End Phase of the turn this card was activated, apply this effect, depending on the number of monsters you Tributed from the field and from your hand this turn, except Tokens.\n● 1: Draw 1 card.\n● 2: Add 2 monsters from your Graveyard to your hand.\n● 3+: Destroy up to 3 face-up cards on the field.",
+        "fr": "Vous ne pouvez activer qu'1 \"Essai et Châtiment\" par tour. Durant la End Phase du tour où cette carte a été activée, appliquez cet effet selon le nombre de monstres que vous avez Sacrifiés (Jetons exclus) depuis le Terrain et votre main ce tour.\n ●1 : Piochez 1 carte.\n ●2 : Ajoutez 2 monstres depuis votre Cimetière à votre main.\n ●3+ : Détruisez max. 3 cartes face recto sur le Terrain."
+      },
+      "image": {
+        "id": 26285788
+      }
+    },
+    {
+      "id": 53670497,
+      "set_number": "GAOV-EN088",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Hieratic Seal From the Ashes",
+        "fr": "Sceau Hiératique des Cendres"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Once per turn, during your opponent's turn: You can send 1 \"Hieratic\" monster from your Deck to your Graveyard. Once per turn, during your turn: You can target 1 of your banished \"Hieratic\" monsters; return that target to the Graveyard. When this face-up card on the field is sent to the Graveyard: Target 1 \"Hieratic\" monster in your Graveyard; Special Summon that target.",
+        "fr": "Une fois par tour de l'adversaire : vous pouvez envoyer 1 monstre \"Hiératique\" depuis votre Deck à votre Cimetière. Une fois par tour, durant votre tour : vous pouvez cibler 1 de vos monstres \"Hiératique\" bannis ; renvoyez la cible au Cimetière. Si cette carte face recto sur le Terrain est envoyée au Cimetière : ciblez 1 monstre \"Hiératique\" dans votre Cimetière ; Invoquez Spécialement la cible."
+      },
+      "image": {
+        "id": 53670497
+      }
+    },
+    {
+      "id": 99064191,
+      "set_number": "GAOV-EN089",
+      "rarity": "common",
+      "name": {
+        "en": "Xyz Wrath",
+        "fr": "Fureur Xyz"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Once per turn, when a Level 5 or higher monster's effect is activated (except during the Damage Step), and you control an Xyz Monster: You can discard 1 card; negate the effect, and if you do, destroy that monster.",
+        "fr": "Une fois par tour, lorsqu'un effet de monstre de min. Niveau 5 est activé (sauf durant la Damage Step) et que vous contrôlez un Monstre Xyz : vous pouvez défausser 1 carte ; annulez l'effet, et si vous le faites, détruisez le monstre."
+      },
+      "image": {
+        "id": 99064191
+      }
+    },
+    {
+      "id": 80117527,
+      "set_number": "GAOV-EN090",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Number 11: Big Eye",
+        "fr": "Numéro 11 : Gros Œil"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "rank": 7,
+      "atk": 2600,
+      "def": 2000,
+      "text": {
+        "en": "2 Level 7 monsters\r\nOnce per turn: You can detach 1 material from this card, then target 1 monster your opponent controls; take control of that monster. This card cannot attack the turn this effect is activated.",
+        "fr": "2 monstres de Niveau 7\nUne fois par tour : vous pouvez détacher 1 Matériel de cette carte, puis ciblez 1 monstre contrôlé par votre adversaire ; prenez le contrôle du monstre. Cette carte ne peut pas attaquer le tour où cet effet est activé."
+      },
+      "image": {
+        "id": 80117527
+      }
+    },
+    {
+      "id": 82308875,
+      "set_number": "GAOV-EN091",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Number 7: Lucky Straight",
+        "fr": "Numéro 7 : Ligne de la Chance"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "rank": 7,
+      "atk": 700,
+      "def": 700,
+      "text": {
+        "en": "3 Level 7 monsters\nYou can detach 1 Xyz Material from this card; roll a six-sided die twice and this card's ATK becomes the larger number rolled x 700 until your opponent's next End Phase, then if the total roll was exactly 7, apply 1 of these effects.\n● Send all other cards on the field to the Graveyard.\n● Special Summon 1 monster from your hand or from either Graveyard.\n● Draw 3 cards, then discard 2 cards.",
+        "fr": "3 monstres de Niveau 7\nVous pouvez détacher 1 Matériel Xyz de cette carte ; lancez deux fois un dé à six faces et l'ATK de cette carte devient le plus grand résultat x 700, puis si le total des résultats était 7, vous pouvez appliquer 1 de ces effets.\n●Envoyez toutes les autres cartes sur le Terrain au Cimetière.\n●Invoquez Spécialement 1 monstre depuis votre main ou depuis l'un des Cimetières.\n●Piochez 3 cartes, puis défaussez 2 cartes."
+      },
+      "image": {
+        "id": 82308875
+      }
+    },
+    {
+      "id": 30587695,
+      "set_number": "GAOV-EN092",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Beetron",
+        "fr": "Beetron"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "insect",
+      "level": 4,
+      "atk": 1600,
+      "def": 900,
+      "text": {
+        "en": "You can send 1 face-up Spell/Trap you control to the GY, then target 1 Level 4 or lower Insect monster in your GY; Special Summon that Insect monster in Defense Position. You can only use this effect of \"Beetron\" once per turn.",
+        "fr": "Vous pouvez envoyer 1 Magie/Piège face recto que vous contrôlez au Cimetière, puis ciblez 1 monstre Insecte de max. Niveau 4 dans votre Cimetière ; Invoquez Spécialement le monstre Insecte en Position de Défense. Vous ne pouvez utiliser cet effet de \"Beetron\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 30587695
+      }
+    },
+    {
+      "id": 54936498,
+      "set_number": "GAOV-EN093",
+      "rarity": "common",
+      "name": {
+        "en": "Influence Dragon",
+        "fr": "Dragon Influence"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 3,
+      "atk": 300,
+      "def": 900,
+      "text": {
+        "en": "Once per turn: You can target 1 face-up monster you control; it becomes Dragon-Type until the End Phase.",
+        "fr": "Une fois par tour : vous pouvez cibler 1 monstre face recto que vous contrôlez ; jusqu'à la End Phase, il devient de Type Dragon."
+      },
+      "image": {
+        "id": 54936498
+      }
+    },
+    {
+      "id": 16719802,
+      "set_number": "GAOV-EN094",
+      "rarity": "common",
+      "name": {
+        "en": "Bright Star Dragon",
+        "fr": "Dragon Étoile Brillante"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 4,
+      "atk": 1900,
+      "def": 1000,
+      "text": {
+        "en": "When this card is Normal Summoned: You can target 1 other face-up monster on the field; increase that target's Level by 2 until the end of this turn.",
+        "fr": "Lorsque cette carte est Invoquée Normalement : vous pouvez cibler 1 autre monstre face recto sur le Terrain ; jusqu'à la fin de ce tour, augmentez le Niveau de la cible de 2."
+      },
+      "image": {
+        "id": 16719802
+      }
+    },
+    {
+      "id": 83991690,
+      "set_number": "GAOV-EN095",
+      "rarity": "common",
+      "name": {
+        "en": "Buten",
+        "fr": "Buten"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 1,
+      "atk": 200,
+      "def": 300,
+      "text": {
+        "en": "During your Main Phase: You can banish this card from the Graveyard to target 1 face-up Level 4 or lower LIGHT Fairy-Type monster you control; it is treated as a Tuner monster while face-up on the field.",
+        "fr": "Durant votre Main Phase : vous pouvez bannir cette carte depuis le Cimetière pour cibler 1 monstre LUMIÈRE de Type Elfe de max. Niveau 4 face recto que vous contrôlez ; il est traité comme un monstre Syntoniseur tant qu'il est face recto sur le Terrain."
+      },
+      "image": {
+        "id": 83991690
+      }
+    },
+    {
+      "id": 10389794,
+      "set_number": "GAOV-EN096",
+      "rarity": "common",
+      "name": {
+        "en": "Doom Donuts",
+        "fr": "Beignet de la Mort"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 1,
+      "atk": 0,
+      "def": 0,
+      "text": {
+        "en": "FLIP: Destroy all face-up monsters on the field with an original ATK or DEF of 0.",
+        "fr": "FLIP : Détruisez tous les monstres face recto sur le Terrain avec une ATK ou DEF d'origine de 0."
+      },
+      "image": {
+        "id": 10389794
+      }
+    },
+    {
+      "id": 46384403,
+      "set_number": "GAOV-EN097",
+      "rarity": "common",
+      "name": {
+        "en": "Nimble Manta",
+        "fr": "Manta Agile"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "fish",
+      "level": 2,
+      "atk": 800,
+      "def": 100,
+      "text": {
+        "en": "When this card is sent from the field to the Graveyard by a card effect: You can Special Summon any number of \"Nimble Manta\" from your Deck.",
+        "fr": "Lorsque cette carte est envoyée depuis le Terrain au Cimetière par un effet de carte : vous pouvez Invoquer Spécialement un nombre de votre choix de \"Manta Agile\" depuis votre Deck."
+      },
+      "image": {
+        "id": 46384403
+      }
+    },
+    {
+      "id": 97170107,
+      "set_number": "GAOV-EN098",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Shining Elf",
+        "fr": "Elfe Étincelant"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "spellcaster",
+      "rank": 2,
+      "atk": 1600,
+      "def": 1000,
+      "text": {
+        "en": "2 Level 2 monsters\nWhen your opponent Normal or Special Summons a monster(s) (except during the Damage Step): You can detach 1 Xyz Material from this card; that monster(s) loses 500 ATK.",
+        "fr": "2 monstres de Niveau 2\nLorsque votre adversaire Invoque Normalement ou Spécialement un ou plusieurs monstres (sauf durant la Damage Step) : vous pouvez détacher 1 Matériel Xyz de cette carte ; ces monstres perdent 500 ATK."
+      },
+      "image": {
+        "id": 97170107
+      }
+    },
+    {
+      "id": 61807040,
+      "set_number": "GAOV-EN099",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Flelf",
+        "fr": "Flelfe"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "spellcaster",
+      "level": 2,
+      "atk": 800,
+      "def": 1300,
+      "text": {
+        "en": "Once per turn: You can reveal 1 monster in your hand; increase the Level of this card by the Level of that monster, until the End Phase.",
+        "fr": "Une fois par tour : vous pouvez révéler 1 monstre dans votre main ; jusqu'à la End Phase, augmentez le Niveau de cette carte par le Niveau du monstre."
+      },
+      "image": {
+        "id": 61807040
+      }
+    }
+  ]
+}

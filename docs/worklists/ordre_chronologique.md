@@ -13,7 +13,6 @@ Liste finie : relever les produits suivants de la même façon et continuer.
 
 ## Liste
 
-- [ ] 2011-12-01 · DL13 · Duelist League 13 (20)
 - [ ] 2011-12-01 · HA05 · Hidden Arsenal 5: Steelswarm Invasion (60)
 - [ ] 2011-12-01 · JUMP · Shonen Jump December 2011 subscription bonus (2)
 - [ ] 2011-12-01 · JUMP · Shonen Jump Vol. 9, Issue 10 promo (1)
