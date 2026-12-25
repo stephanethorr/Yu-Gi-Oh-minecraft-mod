@@ -5931,6 +5931,15 @@ public final class DuelEngine {
      */
     private List<DuelView.Marker> publicMarkers(int viewer) {
         List<DuelView.Marker> out = new ArrayList<>();
+        if (viewer != DuelView.SPECTATOR) {                             // ce que l'écran ne doit pas deviner d'après le texte
+            for (CardInstance g : state.player(viewer).graveyard())     // Grapha : procédure aussi depuis le Cimetière
+                if (hasOwnRule(g, EffectParts.RestrictionKind.PROCEDURE_ALSO_FROM_GRAVEYARD))
+                    out.add(new DuelView.Marker(g.uid, DuelView.Marker.GRAVE_PROCEDURE, 1));
+            for (CardInstance h : state.player(viewer).hand())          // Blizzard Princess, Girastag : 1 Sacrifice possible
+                if (SummonRules.tributesRequired(effectiveLevel(h)) == 2 && state.player(viewer).monsters().stream()
+                        .anyMatch(m -> ownRuleAllows(h, EffectParts.RestrictionKind.MAY_TRIBUTE_ONE_IF, m)))
+                    out.add(new DuelView.Marker(h.uid, DuelView.Marker.ONE_TRIBUTE, 1));
+        }
         for (Object[] f : floatingRestrictions)                          // Ancient Gear Factory : dit seulement au joueur de la main
             if (f[1] == EffectParts.RestrictionKind.NORMAL_SUMMONED_WITHOUT_TRIBUTES && (int) f[4] == viewer && (int) f[0] >= state.turnNumber())
                 for (CardInstance h : state.player(viewer).hand())

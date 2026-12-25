@@ -59,6 +59,10 @@ public record DuelView(int viewer, int turnNumber, int turnPlayer, String phase,
         public static final String NO_TRIBUTE = "no_tribute";
         /** Main du joueur : sa procédure d'Invocation Spéciale ne prend aucun matériel (Dark Armed Dragon). */
         public static final String NO_MATERIAL = "no_material";
+        /** Cimetière du joueur : ce monstre a une procédure d'Invocation Spéciale depuis le Cimetière (bouton à l'écran). */
+        public static final String GRAVE_PROCEDURE = "grave_procedure";
+        /** Main du joueur : un de ses monstres permet de l'Invoquer avec 1 seul Sacrifice au lieu de 2. */
+        public static final String ONE_TRIBUTE = "one_tribute";
         /** Final Countdown (carte face recto, au Cimetière en général) : son joueur gagne à la fin du tour {@code value}. */
         public static final String WIN_AT_END_OF = "win_at_end_of";
         /** Soul Exchange : l'adversaire de son contrôleur doit Sacrifier ce monstre s'il Sacrifie ce tour. */
