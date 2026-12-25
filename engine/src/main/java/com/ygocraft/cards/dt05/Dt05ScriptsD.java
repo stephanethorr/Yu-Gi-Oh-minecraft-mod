@@ -207,7 +207,7 @@ final class Dt05ScriptsD {
                 .resolve(ctx -> ctx.inflictDamage(ctx.opponent(), 1000)).build()));
 
         // Gem-Knight Ruby
-        r.register(new SimpleScript(76614340L, List.of(properOnly(),
+        r.register(new SimpleScript(76614340L, List.of(
                 rule("pierce", RestrictionKind.PIERCING, Filters.self()),
                 on("absorb", IGNITION).oncePerTurn()
                         .condition(ctx -> monsterUp(ctx.source()))
@@ -221,13 +221,13 @@ final class Dt05ScriptsD {
                         }).build())));
 
         // Gem-Knight Aquamarine
-        r.register(new SimpleScript(13108445L, List.of(properOnly(), PsvScripts.restAfterAttacking(),
+        r.register(new SimpleScript(13108445L, List.of(PsvScripts.restAfterAttacking(),
                 on("tide", TRIGGER).allowedInDamageStep().when(Dt05ScriptsD::sentFromField)
                         .target(Targeting.exactly(1, (ctx, c) -> c.zone().isOnField() && c.controller() == ctx.opponent()))
                         .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.returnToHand(ctx.target(0)); }).build())));
 
         // Gem-Knight Topaz
-        r.register(new SimpleScript(49597193L, List.of(properOnly(),
+        r.register(new SimpleScript(49597193L, List.of(
                 rule("twice", RestrictionKind.SECOND_ATTACK, Filters.self()), FusionScripts.skydive())));
 
         // Lavalval Dragon

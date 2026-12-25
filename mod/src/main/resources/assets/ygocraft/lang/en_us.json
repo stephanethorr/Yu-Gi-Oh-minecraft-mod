@@ -1563,5 +1563,11 @@
   "ygocraft.select.send_to_gy": "Choose the card to send to the Graveyard",
   "ygocraft.ui.action.activate.choke": "Banish card",
   "ygocraft.ui.action.activate.grave_diet": "Halve damage",
-  "ygocraft.ui.action.activate.summon": "Summon Fairy"
+  "ygocraft.ui.action.activate.summon": "Summon Fairy",
+  "ygocraft.option.destroy_monsters": "Destroy all other monsters",
+  "ygocraft.option.destroy_spells_traps": "Destroy all Spells/Traps",
+  "ygocraft.select.banish_from_field": "Choose a card to banish",
+  "ygocraft.ui.action.activate.grave_mirror": "Recover ritual",
+  "ygocraft.ui.action.activate.grave_rekindle": "Rekindle",
+  "ygocraft.ui.action.activate.harden": "Gain DEF"
 }
