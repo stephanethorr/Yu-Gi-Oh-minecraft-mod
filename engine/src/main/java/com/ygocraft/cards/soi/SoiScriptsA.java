@@ -460,7 +460,7 @@ final class SoiScriptsA {
                 .condition(ctx -> lostInBattle(ctx) != null)
                 .resolve(ctx -> {
                     CardInstance lost = lostInBattle(ctx);
-                    if (lost != null) ctx.gainLifePoints(ctx.controller(), Math.max(0, lost.data.monster().atk()));
+                    if (lost != null && lost.data.isMonster()) ctx.gainLifePoints(ctx.controller(), Math.max(0, lost.data.monster().atk()));   // Piège-Monstre : plus de stats au Cimetière
                 }).build()));
     }
 }
