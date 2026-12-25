@@ -82,7 +82,7 @@ final class AbpfScriptsG {
         // Witch of the Black Rose — Invocation Normale seulement ; seule carte : piochez 1 et montrez-la.
         add(r, 17720747L,
                 rule("no_ss", RestrictionKind.CANNOT_BE_SPECIAL_SUMMONED, Filters.self()),
-                on("rose_draw", TRIGGER).drawsCards()
+                on("rose_draw", TRIGGER).drawsCards().threatensMonsters()
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && s.type() == SummonType.NORMAL
                                 && me(ctx).monsters().size() + me(ctx).spellTraps().size() == 1)   // spellTraps() compte la Zone Terrain
                         .resolve(ctx -> {

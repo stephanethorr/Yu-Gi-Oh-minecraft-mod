@@ -1267,5 +1267,10 @@
   "ygocraft.option.opponent": "Opponent",
   "ygocraft.select.player": "Choose a player",
   "ygocraft.select.reveal_to_negate": "You may reveal 1 monster to negate the effect",
-  "ygocraft.ui.action.activate.rise": "Beast ATK"
+  "ygocraft.ui.action.activate.rise": "Beast ATK",
+  "ygocraft.ui.action.activate.boost": "Raise Level",
+  "ygocraft.ui.action.activate.grave_echo": "Raise Level",
+  "ygocraft.ui.action.activate.retype": "Change Type",
+  "ygocraft.ui.action.activate.supreme#destroy": "Destroy",
+  "ygocraft.ui.action.activate.supreme#draw": "Draw"
 }

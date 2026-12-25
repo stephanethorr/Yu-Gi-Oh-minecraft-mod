@@ -1267,5 +1267,10 @@
   "ygocraft.option.opponent": "Adversaire",
   "ygocraft.select.player": "Choisissez un joueur",
   "ygocraft.select.reveal_to_negate": "Vous pouvez montrer 1 monstre pour annuler l'effet",
-  "ygocraft.ui.action.activate.rise": "ATK Bête"
+  "ygocraft.ui.action.activate.rise": "ATK Bête",
+  "ygocraft.ui.action.activate.boost": "Monter Niveau",
+  "ygocraft.ui.action.activate.grave_echo": "Monter Niveau",
+  "ygocraft.ui.action.activate.retype": "Changer Type",
+  "ygocraft.ui.action.activate.supreme#destroy": "Détruire",
+  "ygocraft.ui.action.activate.supreme#draw": "Piocher"
 }
