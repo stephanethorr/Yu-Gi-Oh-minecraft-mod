@@ -1250,6 +1250,8 @@ public interface EffectContext {
      */
     /** Carte dont l'effet a Invoqué Spécialement ce monstre (encore sur le Terrain), sinon null. */
     CardInstance specialSummonedByEffectOf(CardInstance c);
+    /** « It is treated as if it was Special Summoned by the effect of [by] » (Evo-Force). */
+    void countAsSummonedByEffectOf(CardInstance monster, CardInstance by);
 
     default boolean umiOnField() {
         boolean activeField = false;

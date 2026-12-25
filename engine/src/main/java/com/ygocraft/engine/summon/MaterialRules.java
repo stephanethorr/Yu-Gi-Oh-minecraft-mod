@@ -48,9 +48,9 @@ public final class MaterialRules {
         if (pair != null) return materials.size() == 2 && materials.stream().allMatch(x -> x.name().contains(pair));
         if (fusion.text().startsWith("1 Gemini Monster + 1 Gemini Monster"))                 // Superalloy Beast Raptinus
             return materials.size() == 2 && materials.stream().allMatch(CardData::isGemini);
-        if (fusion.text().startsWith("1 Fiend-Type monster + 1 Rock-Type monster"))          // Evil HERO Dark Gaia
-            return materials.size() == 2 && materials.stream().anyMatch(x -> x.monster().race() == MonsterRace.FIEND)
-                    && materials.stream().anyMatch(x -> x.monster().race() == MonsterRace.ROCK);
+        var two = TWO_TYPES.matcher(fusion.text());                           // Dark Gaia, Blaze Fenix
+        if (two.find()) return materials.size() == 2 && java.util.stream.IntStream.range(0, 2).anyMatch(i ->
+                materials.get(i).monster().race() == race(two.group(1)) && materials.get(1 - i).monster().race() == race(two.group(2)));
         var heroA = archetypeAndAttribute(fusion);
         if (heroA != null) return materials.size() == 2
                 && (archetypeOf(materials.get(0), heroA) && attributeOf(materials.get(1), heroA)
@@ -246,7 +246,7 @@ public final class MaterialRules {
         if (onlyCount(fusion) > 0) return m.isMonster() && m.monster().race() == onlyRace(fusion);
         if (synchroPairRace(fusion) != null) return m.isMonster() && m.monster().race() == synchroPairRace(fusion);
         if (genericPair(fusion)) return m.isMonster() && (fusion.text().startsWith("1 Gemini") ? m.isGemini()
-                : m.monster().race() == MonsterRace.FIEND || m.monster().race() == MonsterRace.ROCK);
+                : typeOfPair(fusion, m));
         var leveled = LEVELED.matcher(fusion.text());
         if (leveled.find() && m.isMonster() && m.monster().race() == race(leveled.group(2)) && m.monster().level() >= Integer.parseInt(leveled.group(1))) return true;
         return m.isMonster() && (fusion.monster().namedMaterials().contains(m.id()) || substitute(m, fusion) || m.monster().race() == genericRace(fusion)
@@ -278,7 +278,15 @@ public final class MaterialRules {
 
     /** « 1 Gemini Monster + 1 Gemini Monster », « 1 Fiend-Type monster + 1 Rock-Type monster » : deux monstres génériques. */
     private static boolean genericPair(CardData fusion) {
-        return fusion.text().startsWith("1 Gemini Monster + 1 Gemini Monster") || fusion.text().startsWith("1 Fiend-Type monster + 1 Rock-Type monster");
+        return fusion.text().startsWith("1 Gemini Monster + 1 Gemini Monster") || TWO_TYPES.matcher(fusion.text()).find();
+    }
+
+    private static final java.util.regex.Pattern TWO_TYPES =
+            java.util.regex.Pattern.compile("^1 ([A-Za-z-]+)-Type monster \\+ 1 ([A-Za-z-]+)-Type monster[ \\t]*(?=\\r|\\n|$)");
+
+    private static boolean typeOfPair(CardData fusion, CardData m) {
+        var two = TWO_TYPES.matcher(fusion.text());
+        return two.find() && (m.monster().race() == race(two.group(1)) || m.monster().race() == race(two.group(2)));
     }
 
     /** Les cartes {@code available} (main + Terrain) suffisent-elles à Invoquer ce monstre Fusion (substituts compris) ? */
@@ -465,7 +473,7 @@ public final class MaterialRules {
         if (attr.find()) for (int i = 0; i < materials.size(); i++)
             if (!tuning.get(i) && !materials.get(i).monster().attribute().name().equals(attr.group(1)) && !also.test(i, attr.group(1))) return false;
         if (materials.stream().anyMatch(m -> m.text().contains("face-up card on the field cannot be used as a Synchro Material")
-                || m.text().contains("Cannot be used as a Synchro Material.")
+                || m.text().contains("Cannot be used as a Synchro Material.") || m.text().contains("Cannot be used as Synchro Material.")
                 || m.text().contains("cannot be used as a Synchro Material Monster."))) return false;
         var single = ONE_NON_TUNER.matcher(synchro.text());                 // « 1 Tuner + 1 Level 3 non-Tuner monster »
         if (single.find()) {

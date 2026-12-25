@@ -2636,7 +2636,7 @@ public final class DuelEngine {
             procedureBanished.put(m.uid, gone);   // avant le placement : lu dès l'événement d'Invocation
             placeProcedureMonster(m, state.player(player).freeMonsterZone(), player, SummonType.SPECIAL);
             if (hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_BANISHES_FROM_DECK)) state.shuffleDeck(player, rng);
-            if (!proc.sends()) cardCounters.put(m.uid + ":" + BANISHED_KEY, new int[]{m.incarnation(), uids.size()});
+            cardCounters.put(m.uid + ":" + BANISHED_KEY, new int[]{m.incarnation(), uids.size()});
             cardCounters.put(m.uid + ":material_levels", new int[]{m.incarnation(), materialLevels});
             procedureSummons.put(m.uid, m.incarnation());
             askProcedurePosition(player, m);
@@ -3592,6 +3592,13 @@ public final class DuelEngine {
         for (CardInstance guard : state.player(m.controller()).spellTraps())        // Pyramid of Wonders
             if (guard.isFaceUp() && hasOwnRule(guard, EffectParts.RestrictionKind.SENT_INSTEAD_OF_LONE_MONSTER) && optionalGuard(guard, m)
                     && !out.contains(guard)) out.add(guard);
+        if (m.isFaceUp() && !effectsNegated(m))                              // Dark Blade the Captain : la carte équipée, obligatoire
+            for (EffectDefinition e : effectsOf(m)) {
+                if (e.restriction() == null || e.restriction().kind() != EffectParts.RestrictionKind.EQUIPPED_DESTROYED_INSTEAD) continue;
+                for (CardInstance eq : state.allCards())
+                    if (eq.zone() == ZoneType.SPELL_TRAP_ZONE && Integer.valueOf(m.uid).equals(eq.equippedToUid()) && !destroyGroup.contains(eq)
+                            && e.restriction().affected().test(new Ctx(m, m.controller(), List.of()), eq)) out.add(eq);
+            }
         if (battle && m.isFaceUp() && !effectsNegated(m) && hasOwnRule(m, EffectParts.RestrictionKind.TRIBUTE_INSTEAD_IN_BATTLE)
                 && !ruleActive(EffectParts.RestrictionKind.NO_TRIBUTES))
             for (CardInstance other : state.player(m.controller()).monsters())
@@ -8611,6 +8618,10 @@ public final class DuelEngine {
             if (ruleActive(EffectParts.RestrictionKind.NO_TRIBUTES)) return List.of();
             return state.player(player).monsters().stream().filter(m -> (m.isFaceUp() ? raceOf(m) : m.data.monster().race())
                     == MonsterRace.DRAGON).toList();
+        }
+
+        @Override public void countAsSummonedByEffectOf(CardInstance monster, CardInstance by) {
+            effectSummoners.put(monster.uid, new Object[]{monster.incarnation(), by});
         }
 
         @Override public CardInstance specialSummonedByEffectOf(CardInstance c) {
