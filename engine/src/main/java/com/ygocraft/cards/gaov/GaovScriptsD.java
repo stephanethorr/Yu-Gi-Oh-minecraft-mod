@@ -5,6 +5,7 @@ import com.ygocraft.engine.card.MonsterRace;
 import com.ygocraft.engine.effect.CardScriptRegistry;
 import com.ygocraft.engine.effect.EffectContext;
 import com.ygocraft.engine.effect.EffectDefinition;
+import com.ygocraft.engine.effect.EffectParts;
 import com.ygocraft.engine.effect.EffectParts.Cost;
 import com.ygocraft.engine.effect.EffectParts.DamageThreat;
 import com.ygocraft.engine.effect.EffectParts.MonsterThreat;
@@ -218,8 +219,8 @@ final class GaovScriptsD {
 
         // Sephylon, the Ultimate Timelord
         r.register(SimpleScript.of(8967776L,
-                on("procedure", EffectType.CONTINUOUS).summonProcedure((ctx, mats) -> mats.isEmpty()
-                        && me(ctx).graveyard().stream().filter(c -> c.data.isMonster()).count() >= 10).build(),
+                on("procedure", EffectType.CONTINUOUS).summonProcedure(new EffectParts.NoMaterials(
+                        ctx -> me(ctx).graveyard().stream().filter(c -> c.data.isMonster()).count() >= 10)).build(),
                 on("only", EffectType.CONTINUOUS).restriction(RestrictionKind.SPECIAL_SUMMONED_ONLY_PROPERLY, (ctx, c) -> false).build(),
                 on("host", EffectType.IGNITION).oncePerTurn().specialSummons()
                         .condition(ctx -> up(ctx.source()) && room(ctx) && !fairies(ctx).isEmpty())
