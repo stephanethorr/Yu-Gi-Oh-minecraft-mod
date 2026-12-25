@@ -159,10 +159,11 @@ public final class MaterialRules {
         return m.find() ? race(m.group(2)) : null;
     }
 
-    private static MonsterRace race(String word) {
-        for (MonsterRace r : MonsterRace.values()) if (r.name().replace('_', '-').equalsIgnoreCase(word)) return r;
-        return null;
-    }
+    /** Nom anglais du Type (« winged-beast », casse ignorée) → Type ; lu à chaque essai de matériels. */
+    private static final java.util.Map<String, MonsterRace> RACES = new java.util.TreeMap<>(String.CASE_INSENSITIVE_ORDER);
+    static { for (MonsterRace r : MonsterRace.values()) RACES.put(r.name().replace('_', '-'), r); }
+
+    private static MonsterRace race(String word) { return word == null ? null : RACES.get(word); }
 
     private static final java.util.regex.Pattern GENERIC = java.util.regex.Pattern.compile("^\"[^\n]*\" \\+ 1(?: ([A-Za-z -]+?)-Type monster|\\+ ([A-Za-z -]+?) monsters)");
 
@@ -412,7 +413,8 @@ public final class MaterialRules {
                 .noneMatch(i -> tuning.get(i) && isFrame(materials.get(i), MonsterFrame.SYNCHRO)
                         && !tuning.get(1 - i) && materials.get(1 - i).name().equals(synTuner.group(1))))) return false;
         for (CardData m : materials)                                        // Scrap Chimera : les AUTRES Matériels sont « Scrap »
-            if (m.text().matches("(?s).*all other Synchro Material Monsters must (also )?be \"Scrap\".*")   // Chimera, Mind Reader
+            if ((m.text().contains("all other Synchro Material Monsters must be \"Scrap\"")        // Chimera
+                    || m.text().contains("all other Synchro Material Monsters must also be \"Scrap\""))  // Mind Reader
                     && materials.stream().anyMatch(o -> o != m && !o.name().contains("Scrap"))) return false;
         var group = ARCHETYPE_TUNER.matcher(synchro.text());                // « 1 "Blackwing" Tuner + … »
         if (group.find()) for (int i = 0; i < materials.size(); i++)
