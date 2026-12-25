@@ -711,8 +711,11 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
     private static void configSection(ClientGameTestContext ctx, TestSingleplayerContext world) {
         ctx.setScreen(() -> null);
         String before = world.getServer().computeOnServer(server -> readConfig());
-        world.getServer().runOnServer(server -> server.getCommands().performPrefixedCommand(
-                server.getPlayerList().getPlayers().getFirst().createCommandSourceStack(), "ygo config"));
+        world.getServer().runOnServer(server -> {
+            var me = server.getPlayerList().getPlayers().getFirst();
+            server.getPlayerList().op(me.nameAndId());
+            server.getCommands().performPrefixedCommand(me.createCommandSourceStack(), "ygo config");
+        });
         ctx.waitForScreen(com.ygocraft.mod.client.screen.ConfigScreen.class);
         ctx.waitTicks(5);
         ctx.takeScreenshot("60_config_deblocage");
@@ -731,6 +734,15 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
         expect("récompense appliquée en direct", world.getServer().computeOnServer(server ->
                 com.ygocraft.mod.config.ServerConfigLoader.get().economy().winReward()), 123L);
         ctx.takeScreenshot("62_config_enregistre");
+        onConfig(ctx, c -> c.testTab("duel"));
+        ctx.waitTicks(3);
+        ctx.takeScreenshot("63_config_duels");
+        onConfig(ctx, c -> c.testTab("banlist"));
+        onConfig(ctx, c -> { c.testOpenList("banlist.ban_rules", ""); c.testScrollToBottom(); });
+        ctx.waitTicks(3);
+        onConfig(ctx, com.ygocraft.mod.client.screen.ConfigScreen::testScrollToBottom);
+        ctx.waitTicks(3);
+        ctx.takeScreenshot("64_config_regles");
         // un joueur non opérateur ne peut rien écrire, même en forgeant le message
         var intruder = java.util.UUID.randomUUID();
         world.getServer().runOnServer(server -> joinMockPlayer(server, intruder, "Intrus"));
@@ -743,6 +755,7 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
         expect("fichier intact après un non-opérateur", world.getServer().computeOnServer(server -> readConfig()), saved);
         world.getServer().runOnServer(server -> {
             server.getPlayerList().remove(server.getPlayerList().getPlayer(intruder));
+            server.getPlayerList().deop(server.getPlayerList().getPlayers().getFirst().nameAndId());
             try { java.nio.file.Files.writeString(com.ygocraft.mod.config.ServerConfigLoader.path(), before); }
             catch (java.io.IOException e) { throw new java.io.UncheckedIOException(e); }
             com.ygocraft.mod.config.ServerConfigLoader.reloadAsync(server, key -> {});

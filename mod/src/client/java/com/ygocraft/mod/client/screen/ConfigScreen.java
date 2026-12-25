@@ -216,10 +216,10 @@ public final class ConfigScreen extends Screen {
         JsonElement now = current(s);
         boolean valid = ConfigEditor.isValid(s, now);
         g.fill(px, y, px + pw, y + h, PANEL);
-        int cw = Math.min(150, pw / 2), cx = px + pw - cw - 22;
+        int cw = Math.min(130, pw / 2), cx = px + pw - cw - 46;
         g.text(font, fit(label(s).getString(), cx - px - 10), px + 6, y + 6,
                 !valid ? BAD : edits.containsKey(s.path()) ? GOLD : TEXT, false);
-        button(g, new Rect(px + pw - 19, y + 3, 16, 14), Component.literal("↺"), BUTTON, mouseX, mouseY, () -> reset(s));
+        button(g, new Rect(px + pw - 43, y + 3, 40, 14), Component.translatable("ygocraft.config.screen.default"), BUTTON, mouseX, mouseY, () -> reset(s));
         Rect c = new Rect(cx, y + 3, cw, 14);
         if (s.type() == Type.BOOL) {
             boolean on = now != null && now.getAsBoolean();
@@ -275,7 +275,7 @@ public final class ConfigScreen extends Screen {
         Rect second = new Rect(px + 12 + half, y + 1, half, 14);
         if (!choices.isEmpty()) {
             String v = choices.get(choice % choices.size());
-            button(g, second, Component.literal(v), BUTTON, mouseX, mouseY, () -> choice = (choice + 1) % choices.size());
+            button(g, second, Component.literal(valueText(key, v)), BUTTON, mouseX, mouseY, () -> choice = (choice + 1) % choices.size());
         } else if (key.equals("ids")) {
             place(search, second.x(), second.y(), second.w(), top, bottom);
         } else {
@@ -327,10 +327,17 @@ public final class ConfigScreen extends Screen {
             if (e.getKey().startsWith("_")) continue;
             var values = e.getValue().isJsonArray() ? e.getValue().getAsJsonArray().asList() : List.of(e.getValue());
             parts.add(Component.translatable("ygocraft.config.rule." + e.getKey()).getString() + " "
-                    + values.stream().map(v -> e.getKey().equals("ids") ? cardName(v) : v.getAsString())
+                    + values.stream().map(v -> e.getKey().equals("ids") ? cardName(v) : valueText(e.getKey(), v.getAsString()))
                     .collect(java.util.stream.Collectors.joining(" / ")));
         }
         return String.join(" + ", parts);
+    }
+
+    /** Valeur d'un critère dans la langue du jeu (« dragon » → « Dragon ») ; nombres et texte tels quels. */
+    private static String valueText(String criterion, String v) {
+        if (CRITERIA.getOrDefault(criterion, List.of()).isEmpty()) return v;
+        String prefix = criterion.equals("kind") ? "binder.kind" : criterion;
+        return Component.translatable("ygocraft." + prefix + "." + v.toLowerCase(Locale.ROOT)).getString();
     }
 
     private static String cardName(JsonElement id) {
@@ -481,6 +488,8 @@ public final class ConfigScreen extends Screen {
     public void testAddFirstResult(String path) { Setting s = ConfigEditor.setting(path); add(s, results(s).getFirst().value()); }
 
     public void testType(String path, String text) { boxes.get(path).setValue(text); }
+
+    public void testScrollToBottom() { scroll = maxScroll; }
 
     public void testSave() { save(); }
 

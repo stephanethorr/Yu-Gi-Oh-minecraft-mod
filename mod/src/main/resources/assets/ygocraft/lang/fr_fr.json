@@ -1434,5 +1434,6 @@
   "ygocraft.config.error.forbidden": "Réservé aux opérateurs.",
   "ygocraft.config.error.invalid": "Valeur invalide, rien n'a été écrit",
   "ygocraft.config.error.conflict": "Fichier modifié sur le disque, vérifiez puis enregistrez de nouveau.",
-  "ygocraft.config.error.write": "Impossible d'écrire server.json (voir la console)."
+  "ygocraft.config.error.write": "Impossible d'écrire server.json (voir la console).",
+  "ygocraft.config.screen.default": "Défaut"
 }
