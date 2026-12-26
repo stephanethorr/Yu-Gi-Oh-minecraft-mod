@@ -515,6 +515,17 @@ class AbyrATest {
     }
 
     @Test
+    void cashBackSeesTheChainEnergyTax() {
+        RealDuel d = turn(2);
+        emptyHand(d, 1);
+        d.setCard("Chain Energy", 0).setFaceUp(true);
+        CardInstance cash = d.setCard("Cash Back", 0);
+        d.activate(1, d.hand("Pot of Greed", 1));
+        d.windowFor(0);
+        assertTrue(d.canUse(0, cash));
+    }
+
+    @Test
     void gagagigoTheRisenHasNoEffect() {
         assertTrue(RealDuel.scripts().effectsOf(RealDuel.card("Gagagigo the Risen").id()).isEmpty());
     }

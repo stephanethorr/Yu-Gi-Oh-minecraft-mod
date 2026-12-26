@@ -257,8 +257,6 @@ final class AbyrScriptsG {
                 .resolve(ctx -> {
                     CardInstance a = ctx.attacker();
                     if (!monsterUp(a) || a.controller() != ctx.opponent()) return;
-                    // position choisie avant toute modification : l'effet différé de la End Phase ne peut pas poser de question
-                    BattlePosition position = ctx.choosePosition(a);
                     int before = me(ctx).lifePoints();
                     ctx.inflictDamage(ctx.controller(), ctx.effectiveAtk(a));
                     if (me(ctx).lifePoints() >= before) return;
@@ -267,12 +265,12 @@ final class AbyrScriptsG {
                     CardInstance gone = ctx.state().card(uid);
                     if (gone == null || gone.zone() != ZoneType.BANISHED) return;
                     int life = gone.incarnation();
-                    ctx.atEndPhaseOfTurn(turn + 2, c2 -> {
+                    ctx.atEndPhaseOfTurn(turn + 2, hook -> hook.applyOutsideChain(c2 -> {
                         CardInstance back = c2.state().card(uid);
                         if (back != null && back.zone() == ZoneType.BANISHED && back.incarnation() == life && c2.canBeSpecialSummoned(back)
                                 && c2.state().player(c2.controller()).freeMonsterZone() >= 0)
-                            c2.specialSummon(back, c2.controller(), position);
-                    });
+                            c2.specialSummon(back, c2.controller(), c2.choosePosition(back));     // position choisie au retour
+                    }));
                 }).build());
 
         // Achacha Chanbara

@@ -309,6 +309,19 @@ class Dt07bCTest {
         assertTrue(d.events(com.ygocraft.engine.event.DuelEvent.ControlChanged.class).isEmpty());
     }
 
+    @Test
+    void coppeliaSeesTheOpposingLavaGolemTribute() {
+        RealDuel d = d();
+        CardInstance cop = d.monster("Evilswarm Coppelia", 1), other = d.monster(FILLER, 1);
+        CardInstance golem = d.hand("Lava Golem", 0);
+        d.monster("Gene-Warped Warwolf", 0);
+        d.ok(0, new Action.ProcedureSummon(golem.uid, java.util.List.of(cop.uid, other.uid), Action.ANY_ZONE));
+        for (int n = 0; n < 6 && d.decision() instanceof PendingDecision.SelectCards q; n++)
+            d.ok(q.player(), new Action.Select(q.optionKeys().isEmpty() ? q.candidates().subList(0, q.min()) : java.util.List.of(0)));
+        assertEquals(ZoneType.GRAVEYARD, zone(d, cop));
+        assertTrue(d.decision() instanceof PendingDecision.PlaceTrigger q && q.player() == 1, "déclencheur proposé : " + d.decision());
+    }
+
     // ------------------------------------------------------------------ Xyz
 
     @Test
@@ -487,6 +500,36 @@ class Dt07bCTest {
         RealDuel e = d();
         e.grave("Constellar Algiedi", 0);
         assertFalse(e.canUse(0, e.hand("Constellar Star Cradle", 0)), "il faut 2 cibles");
+    }
+
+    @Test
+    void negatedActivationLiftsTheTurnRestriction() {
+        RealDuel d = d();
+        CardInstance a = d.grave("Constellar Algiedi", 0), b = d.grave("Constellar Acubens", 0);
+        CardInstance solemn = d.setCard("Solemn Judgment", 1), cradle = d.hand("Constellar Star Cradle", 0);
+        d.activate(0, cradle, a, b);
+        d.windowFor(1);
+        d.activate(1, solemn);
+        d.passAll();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, a), "activation annulée");
+        d.ok(0, new Action.NextPhase());
+        d.settle();
+        assertEquals(Phase.BATTLE, d.e.state().phase());
+    }
+
+    @Test
+    void kickfireCountsAFireToken() {
+        RealDuel d = d();
+        CardInstance fire = d.setCard("Kickfire", 0);
+        d.activate(0, fire);
+        d.passAll();
+        CardInstance token = d.e.state().createToken(com.ygocraft.engine.card.CardData.monster(23116809L, "Fireball Token",
+                new com.ygocraft.engine.card.MonsterData(com.ygocraft.engine.card.MonsterFrame.NORMAL, java.util.Set.of(),
+                        com.ygocraft.engine.card.Attribute.FIRE, com.ygocraft.engine.card.MonsterRace.PYRO, 1, 100, 100), ""), 0, 0);
+        token.setPosition(com.ygocraft.engine.state.BattlePosition.FACE_UP_ATTACK);
+        d.activate(0, d.hand("Dark Hole", 0));
+        d.passAll();
+        assertEquals(1, d.e.viewFor(0).markersOf(fire.uid).stream().filter(m -> m.key().equals("shown_counter")).mapToInt(m -> m.value()).sum());
     }
 
     @Test

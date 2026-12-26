@@ -67,7 +67,7 @@ final class Dt07bScriptsG {
                     int races = MonsterRace.values().length;
                     MonsterRace race = MonsterRace.values()[ctx.costValue() % races];
                     Attribute attribute = Attribute.values()[ctx.costValue() / races];
-                    ctx.reveal(seen);
+                    ctx.selectRevealed("ygocraft.select.look_at", List.of(seen), 1, 1);     // « look at » : vous seul la voyez
                     if (seen.data.isMonster() && ctx.race(seen) == race && ctx.hasAttribute(seen, attribute))
                         ctx.shuffleIntoDeckOf(seen, seen.owner);
                 }).build());

@@ -384,7 +384,7 @@ final class Dt07bScriptsC {
         // The Big Cattle Drive — piochez 1 par Type (Bête, Bête-Guerrier, Bête Ailée) ; aucune autre Magie / Piège ce tour.
         card(r, 82386016L, on("activate", CARD_ACTIVATION).drawsCards()
                 .condition(ctx -> herds(ctx) > 0 && ctx.state().player(ctx.controller()).deck().size() >= herds(ctx)
-                        && ctx.activationsThisTurn().stream().noneMatch(a -> a.player() == ctx.controller() && spellOrTrap(ctx.state().card(a.uid()))))
+                        && ctx.activationsThisTurn().stream().noneMatch(a -> a.player() == ctx.controller() && !a.negated() && spellOrTrap(ctx.state().card(a.uid()))))
                 .cost(Cost.of(ctx -> true, ctx -> ctx.restrictThisTurn(RestrictionKind.CANNOT_BE_ACTIVATED,
                         (c2, c) -> c.controller() == c2.controller() && c != c2.source() && spellOrTrap(c))))
                 .resolve(ctx -> { int n = herds(ctx); if (n > 0) ctx.draw(ctx.controller(), n); }));

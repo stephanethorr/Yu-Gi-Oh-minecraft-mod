@@ -69,7 +69,12 @@ class Dt07bGTest {
             d.activate(0, psy, "gaze");
             option(d, (right ? MonsterRace.SPELLCASTER : MonsterRace.FIEND).ordinal());
             option(d, Attribute.LIGHT.ordinal());
+            d.passAll();
+            var look = (com.ygocraft.engine.decision.PendingDecision.SelectCards) d.decision();
+            assertEquals(List.of(held.data.id()), look.shownIds(), "seul le contrôleur la voit");
+            assertEquals(0, look.player());
             d.settle();
+            assertTrue(d.events(com.ygocraft.engine.event.DuelEvent.CardRevealed.class).isEmpty(), "rien de public");
             assertEquals(right ? deck + 1 : deck, d.e.state().player(1).deck().size());
             assertEquals(right ? 0 : 1, d.handSize(1));
         }

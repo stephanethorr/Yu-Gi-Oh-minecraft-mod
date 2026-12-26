@@ -488,6 +488,20 @@ class AbyrBTest {
         assertEquals(5, d.e.effectiveLevel(now(d, b)));
     }
 
+    @Test void porteTannhauserPasseDevantUnNiveauDevientNAnterieur() {
+        RealDuel d = start();
+        CardInstance a = d.monster("Stoic of Prophecy", 0), b = d.monster("Mystical Elf", 0);
+        CardInstance lab = d.setCard("Level Conversion Lab", 0), dice = d.hand("Summoned Skull", 0);
+        d.activate(0, lab);
+        d.choose(dice);
+        d.settle();
+        CardInstance gate = d.hand("Tannhauser Gate", 0);
+        int sum = d.e.effectiveLevel(now(d, a)) + d.e.effectiveLevel(now(d, b));
+        d.activate(0, gate, a, b);
+        d.settle();
+        assertEquals(sum, d.e.effectiveLevel(now(d, a)));
+    }
+
     @Test void espritPolluant() {
         RealDuel d = start();
         CardInstance foe = d.monster("Summoned Skull", 1);
