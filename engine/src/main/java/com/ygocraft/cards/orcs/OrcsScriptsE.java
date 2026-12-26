@@ -80,7 +80,7 @@ final class OrcsScriptsE {
                             if (ctx.source().zone() == ZoneType.HAND && ctx.isStillValidTarget(t) && t.isFaceUp())
                                 ctx.equipFromHand(ctx.source(), t, 1900, 0);
                         }).build(),
-                on("unique", EffectType.CONTINUOUS).restriction(RestrictionKind.UNIQUE_ON_FIELD, (ctx, c) -> false).build(),
+                on("unique", EffectType.CONTINUOUS).restriction(RestrictionKind.UNIQUE_FACE_UP, (ctx, c) -> false).build(),
                 on("pierce", EffectType.CONTINUOUS).onEvent((ctx, e) -> {
                     if (!(e instanceof DuelEvent.AttackDeclared a) || a.targetUid() < 0) return;
                     CardInstance m = ctx.equippedMonster(ctx.source());

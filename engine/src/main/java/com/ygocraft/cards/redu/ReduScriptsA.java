@@ -262,7 +262,7 @@ final class ReduScriptsA {
                             if (ctx.source().zone() == ZoneType.HAND && ctx.isStillValidTarget(t) && t.isFaceUp())
                                 ctx.equipFromHand(ctx.source(), t, 1100, 0);
                         }).build(),
-                rule("unique", RestrictionKind.UNIQUE_ON_FIELD, (ctx, c) -> false),
+                rule("unique", RestrictionKind.UNIQUE_FACE_UP, (ctx, c) -> false),
                 on("burn", EffectType.TRIGGER).allowedInDamageStep().inflictsDamage((ctx, p) -> p == ctx.opponent())
                         .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.byBattle() && ctx.equippedMonster(ctx.source()) != null
                                 && ctx.destroyedByBattleThisTurn(ctx.equippedMonster(ctx.source())).stream()

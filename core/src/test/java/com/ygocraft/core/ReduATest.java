@@ -379,6 +379,7 @@ class ReduATest {
         d.passAll();
         assertEquals(2500 + 1100, d.atk(ray));
         assertFalse(d.canUse(0, bow2), "un seul");
+        assertFalse(tryNormal(d, 0, bow2), "ni en monstre pendant qu'un exemplaire est équipé");
         var foe = d.monster("Mystical Elf", 1, ATK);
         attack(d, ray, foe);
         d.settle();
