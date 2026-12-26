@@ -3440,7 +3440,7 @@ public final class DuelEngine {
             boolean may = mayDecline(v) || tributesInstead(v) || allOptional(v, subs);
             if (subs.isEmpty() || subs.size() < 2 && !may || unionChoice.containsKey(v.uid)) continue;
             pendingUnionVictim = v.uid;
-            pendingSelect = new PendingDecision.SelectCards(v.controller(), tributesInstead(v) ? "ygocraft.select.tribute_instead" : mayDecline(v) || allOptional(v, subs) ? "ygocraft.select.destroy_instead" : "ygocraft.select.union_substitute",
+            pendingSelect = new PendingDecision.SelectCards(v.controller(), tributesInstead(v) ? "ygocraft.select.tribute_instead" : mayDecline(v) || allOptional(v, subs) ? substitutePrompt(v, subs) : "ygocraft.select.union_substitute",
                     subs.stream().map(c -> c.uid).toList(), subs.stream().map(c -> c.data.id()).toList(), may ? 0 : 1, 1);
             return;
         }
@@ -3765,7 +3765,24 @@ public final class DuelEngine {
     }
 
     /** Le substitut part : banni depuis le Cimetière, « envoyé » (Équipement facultatif) ou détruit. */
+    /** {@code victim} peut s'équiper à {@code host} au lieu d'être détruite (Dragunity Javelin). */
+    private boolean canHostInstead(CardInstance host, CardInstance victim) {
+        if (host == victim || host.zone() != ZoneType.MONSTER_ZONE || !host.isFaceUp() || victim.zone() != ZoneType.MONSTER_ZONE
+                || !victim.isFaceUp() || host.controller() != victim.controller() || effectsNegated(victim)
+                || !hasOwnRule(victim, EffectParts.RestrictionKind.MAY_EQUIP_SELF_INSTEAD)
+                || state.player(victim.controller()).freeSpellTrapZone() < 0) return false;
+        for (EffectDefinition e : effectsOf(victim))
+            if (e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.MAY_EQUIP_SELF_INSTEAD
+                    && e.restriction().affected().test(new Ctx(victim, victim.controller(), List.of()), host)) return true;
+        return false;
+    }
+
+    private String substitutePrompt(CardInstance victim, List<CardInstance> subs) {
+        return subs.stream().allMatch(s -> canHostInstead(s, victim)) ? "ygocraft.select.equip_instead" : "ygocraft.select.destroy_instead";
+    }
+
     private void useSubstitute(CardInstance sub, CardInstance victim, boolean may) {
+        if (canHostInstead(sub, victim)) { new Ctx(victim, victim.controller(), List.of()).equipMonster(victim, sub); return; }
         if (sub.zone() == ZoneType.GRAVEYARD) { moveCard(sub, ZoneType.BANISHED, -1); return; }
         if (sub.zone() == ZoneType.DECK) {
             for (CardInstance src : state.player(victim.controller()).spellTraps())
@@ -3801,6 +3818,7 @@ public final class DuelEngine {
     }
 
     private boolean optionalGuard(CardInstance guard, CardInstance m) {
+        if (canHostInstead(guard, m)) return true;
         if (guard.equippedToUid() != null && guard.equippedToUid() == m.uid                     // Underground Arachnid
                 && hasOwnRule(m, EffectParts.RestrictionKind.OPTIONAL_DESTROYS_EQUIP_INSTEAD_IN_BATTLE)) return true;
         if (!guard.isFaceUp() || effectsNegated(guard)) return false;
@@ -3963,6 +3981,8 @@ public final class DuelEngine {
                     if (e.restriction().affected().test(new Ctx(src, src.controller(), List.of()), d)) out.add(d);
             }
         }
+        for (CardInstance host : state.player(m.controller()).monsters())
+            if (!destroyGroup.contains(host) && canHostInstead(host, m)) out.add(host);
         for (Map.Entry<Integer, int[]> en : equipBonus.entrySet()) {
             if (en.getValue()[0] != m.uid) continue;
             CardInstance eq = state.card(en.getKey());
@@ -6752,7 +6772,7 @@ public final class DuelEngine {
             // shortcut: après une modification du duel on ne peut plus demander : un substitut « you can » est alors utilisé d'office
             CardInstance sub = subs.isEmpty() ? null : subs.getFirst();
             if (askUnion)
-                sub = select(c.controller(), optional ? "ygocraft.select.destroy_instead" : "ygocraft.select.union_substitute",
+                sub = select(c.controller(), optional ? substitutePrompt(c, subs) : "ygocraft.select.union_substitute",
                         subs, optional ? 0 : 1, 1).stream().findFirst().orElse(null);
             if (sub != null) {
                 payGuard(sub, c);

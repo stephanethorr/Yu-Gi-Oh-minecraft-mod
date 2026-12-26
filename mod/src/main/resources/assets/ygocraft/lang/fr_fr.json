@@ -1185,6 +1185,7 @@
   "ygocraft.ui.action.activate.barrier": "Piocher",
   "ygocraft.ui.action.activate.remote_search": "Bannir : Deck",
   "ygocraft.ui.action.activate.remote_trade": "Envoyer : récup.",
+  "ygocraft.select.equip_instead": "Vous pouvez équiper cette carte à un monstre au lieu qu'elle soit détruite",
   "ygocraft.select.destroy_instead": "Vous pouvez choisir la carte qui part à sa place",
   "ygocraft.select.destroy_one": "Choisissez la carte à détruire",
   "ygocraft.select.reveal_equips": "Révélez 3 Magies d'Équipement",

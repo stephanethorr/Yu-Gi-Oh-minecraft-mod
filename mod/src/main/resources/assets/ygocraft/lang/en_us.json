@@ -1185,6 +1185,7 @@
   "ygocraft.ui.action.activate.barrier": "Draw",
   "ygocraft.ui.action.activate.remote_search": "Banish: search",
   "ygocraft.ui.action.activate.remote_trade": "Send: recover",
+  "ygocraft.select.equip_instead": "You may equip this card to a monster instead of destroying it",
   "ygocraft.select.destroy_instead": "You may choose the card that leaves instead",
   "ygocraft.select.destroy_one": "Choose the card to destroy",
   "ygocraft.select.reveal_equips": "Reveal 3 Equip Spells",

@@ -1048,6 +1048,8 @@ public final class EffectParts {
         /** les monstres face recto concernés sont de Type Plante (Ivy Shackles) */
         TREATED_AS_PLANT,
         /** « if this card would be destroyed, destroy the monster equipped to it instead » : le filtre désigne la carte équipée sacrifiée (Mermaid Archer) */
+        /** « If this face-up card is destroyed while in the Monster Zone, you can equip it to [filtre] instead » : demandé (Dragunity Javelin). */
+        MAY_EQUIP_SELF_INSTEAD,
         DESTROYS_EQUIP_INSTEAD,
         /** idem, au combat seulement et « you can » : demandé (Underground Arachnid) */
         OPTIONAL_DESTROYS_EQUIP_INSTEAD_IN_BATTLE,
