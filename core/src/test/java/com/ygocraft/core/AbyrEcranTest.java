@@ -10,7 +10,7 @@ import static com.ygocraft.core.TdgsKit.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 /** Revue écran : ce que le serveur dit à l'écran pour ne pas montrer un bouton refusé au clic. */
-class CblzEcranTest {
+class AbyrEcranTest {
     @Test
     void swallowButtonOnlyWithThreeFireFormations() {
         RealDuel d = main();
@@ -30,6 +30,17 @@ class CblzEcranTest {
         d.settle();
         assertTrue(marked(d, dragon, DuelView.Marker.NO_NORMAL_SUMMON));
         assertFalse(d.submit(0, new Action.NormalSummon(dragon.uid, java.util.List.of(), Action.ANY_ZONE)).accepted());
+    }
+
+    @Test
+    void snowdustButtonOnlyWithFourIceCounters() {
+        RealDuel d = turn(1);
+        CardInstance dragon = d.hand("Snowdust Dragon", 0);
+        d.monster("Celtic Guardian", 1);
+        d.monster("Aqua Madoor", 0);
+        assertTrue(marked(d, dragon, DuelView.Marker.PROCEDURE_BLOCKED));
+        for (int i = 0; i < 3; i++) AbyrGTest.snowfall(d);
+        assertFalse(marked(d, dragon, DuelView.Marker.PROCEDURE_BLOCKED));
     }
 
     private static boolean marked(RealDuel d, CardInstance c, String key) {

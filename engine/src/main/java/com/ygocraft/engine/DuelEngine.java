@@ -898,8 +898,11 @@ public final class DuelEngine {
                 || hasOwnRule(c, EffectParts.RestrictionKind.PROCEDURE_TRIBUTES_EITHER_FIELD) ? DuelView.Marker.PICK_BOTH
                 : DuelView.Marker.PICK_OWN;
         out.add(new DuelView.Marker(c.uid, DuelView.Marker.PROCEDURE, pick));
-        // grisé : nom interdit (Lion Emperor), cartes à payer absentes (Swallow) ou, « sans matériel », condition fausse
-        if (summonBlocked(c, player) || (proc.banishCount() > 0 ? banishingProcedure(player, c, proc, true) != null
+        // grisé : nom interdit (Lion Emperor), cartes à payer ou 4 Compteurs Glace absents, ou, « sans matériel », condition fausse
+        Ctx ice = new Ctx(c, player, List.of());
+        if (summonBlocked(c, player) || hasOwnRule(c, EffectParts.RestrictionKind.PROCEDURE_REMOVES_4_ICE_COUNTERS)
+                && state.allCards().stream().filter(x -> x.zone().isOnField()).mapToInt(x -> ice.cardCounter(x, EffectContext.ICE_COUNTER)).sum() < 4
+                || (proc.banishCount() > 0 ? banishingProcedure(player, c, proc, true) != null
                 : proc.materials() instanceof EffectParts.NoMaterials
                 && !hasOwnRule(c, EffectParts.RestrictionKind.PROCEDURE_ALSO_FROM_DECK)
                 && !proc.materials().test(new Ctx(c, player, List.of()), List.of())))
