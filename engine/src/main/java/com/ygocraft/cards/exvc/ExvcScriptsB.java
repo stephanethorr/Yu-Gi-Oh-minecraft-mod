@@ -1,5 +1,6 @@
 package com.ygocraft.cards.exvc;
 
+import com.ygocraft.engine.effect.EffectParts;
 import com.ygocraft.cards.drev.DrevScriptsE;
 import com.ygocraft.cards.mrd.MrdScripts;
 import com.ygocraft.engine.card.MonsterFrame;
@@ -157,8 +158,7 @@ public final class ExvcScriptsB {
 
         // Scrap Orthros — « Must first » : la procédure ; « If Summoned this way » : seulement par elle.
         add(r, 64550682L,
-                on("procedure", CONTINUOUS).summonProcedure((ctx, mats) -> mats.isEmpty()
-                        && me(ctx).monsters().stream().anyMatch(c -> c.isFaceUp() && monster(c, "Scrap"))),
+                on("procedure", CONTINUOUS).summonProcedure(new EffectParts.NoMaterials(ctx -> me(ctx).monsters().stream().anyMatch(c -> c.isFaceUp() && monster(c, "Scrap")))),
                 on("bite", TRIGGER).destroysTargets().threatensMonsters(MonsterThreat.TARGETED_MONSTER)
                         .when((ctx, e) -> self(ctx, e, SummonType.SPECIAL) && ctx.summonedByOwnProcedure(ctx.source()))
                         .target(Targeting.exactly(1, (ctx, c) -> mine(ctx, c) && monster(c, "Scrap")))
@@ -223,7 +223,7 @@ public final class ExvcScriptsB {
 
         // Meklord Astro Dragon Asterisk
         add(r, 38522377L,
-                on("procedure", CONTINUOUS).summonProcedure((ctx, mats) -> mats.isEmpty() && controlledMeklords(ctx) >= 3),
+                on("procedure", CONTINUOUS).summonProcedure(new EffectParts.NoMaterials(ctx -> controlledMeklords(ctx) >= 3)),
                 on("absorb", TRIGGER).optional()
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && s.type().isSpecial())
                         .target(Targeting.upTo(5, (ctx, c) -> mine(ctx, c) && meklord(c) && c != ctx.source()))

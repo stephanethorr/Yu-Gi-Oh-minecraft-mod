@@ -1,5 +1,6 @@
 package com.ygocraft.cards.special;
 
+import com.ygocraft.engine.effect.EffectParts;
 import com.ygocraft.cards.mfc.MfcScripts;
 import com.ygocraft.cards.tlm.TlmScriptsB;
 import com.ygocraft.engine.card.CardData;
@@ -280,7 +281,7 @@ final class SpecialScriptsLot06 {
                 .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0)); }).build()));
         // Grinder Golem — chez l'adversaire, en échange de 2 « Grinder Token » de votre côté ; plus d'Invocation Normale ce tour.
         r.register(SimpleScript.of(75732622L,
-                EffectDefinition.builder("procedure", CONTINUOUS).opponentFieldProcedure((ctx, mats) -> mats.isEmpty() && freeZones(ctx) >= 2).build(),
+                EffectDefinition.builder("procedure", CONTINUOUS).opponentFieldProcedure(new EffectParts.NoMaterials(ctx -> freeZones(ctx) >= 2)).build(),
                 rule("lock", RestrictionKind.NO_NORMAL_SUMMON_THE_TURN_SUMMONED, (ctx, c) -> false),
                 EffectDefinition.builder("grind", CONTINUOUS).onEvent((ctx, e) -> {
                     if (!(e instanceof DuelEvent.Summoned s) || s.uid() != ctx.source().uid || !ctx.summonedByOwnProcedure(ctx.source())) return;

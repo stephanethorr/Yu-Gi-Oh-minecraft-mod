@@ -27,10 +27,10 @@ class Audit1ScreenTest {
                 "Arcana Force EX - The Dark Ruler", "Arcana Force EX - The Light Ruler", "Turbo Booster", "Izanagi", "The Tricky",
                 "Montage Dragon", "Evil Dragon Ananta", "Yamato-no-Kami",
                 "XX-Saber Gardestrike", "Boost Warrior", "Big One Warrior", "Dark Armed Dragon"})
-            assertEquals(DuelView.Marker.PICK_NONE, procedure(d, d.hand(name, 0).uid), name);
+            assertEquals(DuelView.Marker.PICK_NOTHING, procedure(d, d.hand(name, 0).uid), name);
         for (String name : new String[]{"Helios Trice Megistus", "Ice Master"})
-            assertEquals(DuelView.Marker.PICK_OWN_MONSTERS, procedure(d, d.hand(name, 0).uid), name);
-        assertEquals(DuelView.Marker.PICK_OPPONENT_MONSTERS, procedure(d, d.hand("Volcanic Queen", 0).uid));
+            assertEquals(DuelView.Marker.PICK_OWN, procedure(d, d.hand(name, 0).uid), name);
+        assertEquals(DuelView.Marker.PICK_THEIRS, procedure(d, d.hand("Volcanic Queen", 0).uid));
         for (String name : new String[]{"Elemental HERO Poison Rose", "Wulf, Lightsworn Beast", "Honest"})       // jamais par le joueur
             assertEquals(null, procedure(d, d.hand(name, 0).uid), name);
     }

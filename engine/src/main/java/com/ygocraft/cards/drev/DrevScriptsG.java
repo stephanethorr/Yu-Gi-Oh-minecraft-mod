@@ -1,5 +1,6 @@
 package com.ygocraft.cards.drev;
 
+import com.ygocraft.engine.effect.EffectParts;
 import com.ygocraft.cards.crv.CrvScriptsC;
 import com.ygocraft.cards.mrd.MrdScripts;
 import com.ygocraft.engine.card.MonsterFrame;
@@ -256,7 +257,7 @@ final class DrevScriptsG {
         // (effects negated); no Normal Summon/Set the turn you Special Summon it.
         card(r, 95291684L,
                 on("own", CONTINUOUS).procedure(new SummonProcedure(
-                        (ctx, mats) -> mats.isEmpty() && unicornAllowed(ctx) && !ctx.state().player(ctx.controller()).normalSummonUsed())),
+                        new EffectParts.NoMaterials(ctx -> unicornAllowed(ctx) && !ctx.state().player(ctx.controller()).normalSummonUsed()))),
                 rule("free", RestrictionKind.FREELY_SPECIAL_SUMMONABLE, (ctx, c) -> false),
                 rule("only_if", RestrictionKind.SPECIAL_SUMMON_REQUIRES, (ctx, c) -> unicornAllowed(ctx)),
                 on("no_normal", CONTINUOUS).onEvent(EventListener.evenIfNegated((ctx, e) -> {

@@ -1,5 +1,6 @@
 package com.ygocraft.cards.sovr;
 
+import com.ygocraft.engine.effect.EffectParts;
 import com.ygocraft.cards.mfc.MfcScripts;
 import com.ygocraft.engine.card.Attribute;
 import com.ygocraft.engine.card.CardData;
@@ -164,7 +165,7 @@ final class SovrScriptsF {
 
         // Woodland Archer
         add(r, 9848939L,
-                on("procedure", CONTINUOUS).summonProcedure((ctx, mats) -> mats.isEmpty() && normalsInGrave(ctx)),
+                on("procedure", CONTINUOUS).summonProcedure(new EffectParts.NoMaterials(ctx -> normalsInGrave(ctx))),
                 rule("revival", RestrictionKind.SPECIAL_SUMMON_REQUIRES, (ctx, c) -> normalsInGrave(ctx)),
                 on("scout", IGNITION)
                         .condition(ctx -> me(ctx).deck().stream().anyMatch(CardInstance::isGemini))

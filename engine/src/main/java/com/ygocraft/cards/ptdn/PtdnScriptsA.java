@@ -79,7 +79,7 @@ final class PtdnScriptsA {
         // Dark Grepher : Invocation de la main en défaussant 1 TÉNÈBRES Niv. 5+ ; 1/tour : défausser 1 TÉNÈBRES, envoyer 1 du Deck.
         add(r, SimpleScript.of(14536035L,
                 EffectDefinition.builder("procedure", CONTINUOUS).sendingEachProcedure((ctx, c) -> c.zone() == ZoneType.HAND
-                        && c != ctx.source() && dark(ctx, c) && ctx.level(c) >= 5).build(),
+                        && c != ctx.source() && dark(ctx, c) && ctx.level(c) >= 5).alsoNormalSummonable().build(),
                 EffectDefinition.builder("grepher", IGNITION).oncePerTurn()
                         .condition(ctx -> up(ctx.source()) && !deck(ctx, c -> dark(ctx, c)).isEmpty())
                         .cost(sendFromHand(PtdnScripts::dark))

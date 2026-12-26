@@ -316,6 +316,14 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
             this.summonProcedure = EffectParts.SummonProcedure.banishing(count, filter); return this;
         }
 
+        /** « You can Special Summon this card by … » : la procédure déjà déclarée laisse l'Invocation Normale (Dark Grepher). */
+        public Builder alsoNormalSummonable() {
+            var p = summonProcedure;
+            this.summonProcedure = new EffectParts.SummonProcedure(p.materials(), true, p.banishCount(), p.banishFilter(), p.selectsMaterials(),
+                    p.toOpponentField(), p.banishEach(), p.banishMore(), p.sends(), p.attackOnly(), p.lpCost());
+            return this;
+        }
+
         /** Procédure d'Invocation déjà construite (Card Breaker, Machina Fortress). */
         public Builder procedure(EffectParts.SummonProcedure p) { this.summonProcedure = p; return this; }
 

@@ -1,5 +1,6 @@
 package com.ygocraft.cards.anpr;
 
+import com.ygocraft.engine.effect.EffectParts;
 import com.ygocraft.engine.effect.CardScriptRegistry;
 import com.ygocraft.engine.effect.EffectContext;
 import com.ygocraft.engine.effect.EffectDefinition;

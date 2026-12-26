@@ -125,7 +125,7 @@ final class ExvcScriptsE {
     private static void agents(CardScriptRegistry r) {
         // Master Hyperion — bannit 1 « The Agent » de la main, du Terrain ou du Cimetière.
         add(r, 55794644L,
-                on("procedure", CONTINUOUS).banishingProcedure(1, (ctx, c) -> agent(c) && (c.zone() != ZoneType.MONSTER_ZONE || c.isFaceUp())),
+                on("procedure", CONTINUOUS).banishingProcedure(1, (ctx, c) -> agent(c) && (c.zone() != ZoneType.MONSTER_ZONE || c.isFaceUp())).alsoNormalSummonable(),
                 on("anywhere", CONTINUOUS).restriction(RestrictionKind.PROCEDURE_BANISHES_HAND_FIELD_GRAVEYARD, Filters.self()),
                 on("hyperion", IGNITION).destroysTargets().threatensMonsters(MonsterThreat.ANY_MONSTER)
                         .destroysSpellTraps(ctx -> true)

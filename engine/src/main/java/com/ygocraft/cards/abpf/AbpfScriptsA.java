@@ -1,5 +1,6 @@
 package com.ygocraft.cards.abpf;
 
+import com.ygocraft.engine.effect.EffectParts;
 import com.ygocraft.cards.lod.LodScripts;
 import com.ygocraft.cards.mrl.MrlScripts;
 import com.ygocraft.engine.card.Attribute;
@@ -94,7 +95,7 @@ final class AbpfScriptsA {
         // card is in your Graveyard and was sent there from the field: You can send 1 face-up Continuous Spell Card you control to
         // the Graveyard; Special Summon this card from the Graveyard.
         card(r, 80513550L,
-                on("procedure", CONTINUOUS).summonProcedure((ctx, mats) -> mats.isEmpty() && continuousSpells(ctx).size() >= 3),
+                on("procedure", CONTINUOUS).summonProcedure(new EffectParts.NoMaterials(ctx -> continuousSpells(ctx).size() >= 3)),
                 on("seen", CONTINUOUS).onEvent(com.ygocraft.engine.effect.EffectParts.EventListener.alsoJustSentToGraveyard((ctx, e) -> {
                     if (e instanceof DuelEvent.CardMoved m && m.uid() == ctx.source().uid && m.from().isOnField()
                             && m.to() == ZoneType.GRAVEYARD) ctx.setCardCounter(ctx.source(), "from_field", 1);

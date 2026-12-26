@@ -961,6 +961,7 @@
   "ygocraft.option.excelion_burn": "Damage equal to the destroyed monster's ATK",
   "ygocraft.select.junior_attacker": "Choose the attacking monster (lowest ATK)",
   "ygocraft.select.junior_defender": "Choose the monster that is attacked (lowest DEF)",
+  "ygocraft.ui.marker.one_fewer_tribute": "1 fewer Tribute",
   "ygocraft.ui.marker.procedure": "Can be Special Summoned by itself",
   "ygocraft.ui.marker.no_tribute": "Can be Normal Summoned without Tributing",
   "ygocraft.select.banish_field": "Choose the monsters you control to banish",

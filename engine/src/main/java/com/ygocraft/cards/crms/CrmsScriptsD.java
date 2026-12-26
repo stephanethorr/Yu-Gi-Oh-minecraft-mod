@@ -79,7 +79,7 @@ final class CrmsScriptsD {
 
         // Alien Overlord — Invocation en retirant 2 Compteurs A ; 1 Compteur A sur chaque monstre adverse ; 1 seul sous contrôle.
         add(r, 63253763L,
-                on("procedure", CONTINUOUS).selectingProcedure(CrmsScriptsD::countersFrom),
+                on("procedure", CONTINUOUS).selectingProcedure(CrmsScriptsD::countersFrom).alsoNormalSummonable(),
                 rule("counters", RestrictionKind.PROCEDURE_REMOVES_2_A_COUNTERS, (ctx, c) -> false),
                 rule("unique", RestrictionKind.UNIQUE_FACE_UP, (ctx, c) -> false),
                 on("mark", IGNITION).oncePerTurn()
