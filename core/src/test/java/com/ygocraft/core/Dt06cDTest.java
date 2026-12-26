@@ -276,4 +276,19 @@ class Dt06cDTest {
         d.settle();
         assertEquals(ZoneType.GRAVEYARD, zone(d, foe));
     }
+
+    /** Trouvé par le fuzz : Armored Axon Kicker plantait en détruisant un Piège-Monstre (plus un monstre au Cimetière). */
+    @Test
+    void axonKickerSurvivesDestroyingATrapMonster() {
+        RealDuel d = turn(1);
+        CardInstance kicker = d.monster("Armored Axon Kicker", 0), apophis = d.setCard("Embodiment of Apophis", 1);
+        d.advanceTo(2, Phase.MAIN1);
+        d.activate(1, apophis);
+        d.settle();
+        now(d, apophis).setPosition(BattlePosition.FACE_UP_ATTACK);
+        d.toBattle(3);
+        attack(d, kicker, now(d, apophis));
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, apophis));
+    }
 }
