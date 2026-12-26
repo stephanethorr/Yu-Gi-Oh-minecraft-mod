@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "SDRE",
+  "name": {
+    "en": "Realm of the Sea Emperor Structure Deck"
+  },
+  "release_date": "2012-10-11",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 39,
+  "cards": "ygocraft:cards/sdre.json",
+  "boosters": [
+    "ygocraft:sdre_special"
+  ],
+  "cover_card": 47826112
+}

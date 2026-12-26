@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "J1204",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-26",
+  "cards": [
+    {
+      "id": 54719828,
+      "set_number": "JUMP-EN060",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Number 16: Shock Master",
+        "fr": "Numéro 16 : Maître du Choc"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "rank": 4,
+      "atk": 2300,
+      "def": 1600,
+      "text": {
+        "en": "3 Level 4 monsters\nOnce per turn: You can detach 1 Xyz Material from this card to declare 1 card type (Monster, Spell, or Trap); that type of card (if Spell or Trap) cannot be activated, or (if Monster) cannot activate its effects, until the end of your opponent's next turn.",
+        "fr": "3 monstres de Niveau 4\nUne fois par tour : vous pouvez détacher 1 Matériel Xyz de cette carte pour déclarer 1 type de carte (Monstre, Magie ou Piège) ; jusqu'à la fin du prochain tour de votre adversaire, ce type de carte (si Magie ou Piège) ne peut pas être activé, ou (si Monstre) ne peut pas activer ses effets."
+      },
+      "image": {
+        "id": 54719828
+      }
+    }
+  ]
+}

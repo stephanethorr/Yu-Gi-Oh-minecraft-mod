@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "YF03",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-26",
+  "cards": [
+    {
+      "id": 17502671,
+      "set_number": "YF03-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Infernity General",
+        "fr": "Général Enfernité"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 7,
+      "atk": 2700,
+      "def": 1500,
+      "text": {
+        "en": "If you have no cards in your hand: You can banish this card from your Graveyard to target 2 Level 3 or lower \"Infernity\" monsters in your Graveyard; Special Summon them from the Graveyard, but their effects are negated.",
+        "fr": "Si vous n'avez aucune carte dans votre main : vous pouvez bannir cette carte depuis votre Cimetière, puis ciblez 2 monstres \"Enfernité\" de max. Niveau 3 dans votre Cimetière ; Invoquez-les Spécialement depuis le Cimetière, mais leurs effets sont annulés."
+      },
+      "image": {
+        "id": 17502671
+      }
+    }
+  ]
+}

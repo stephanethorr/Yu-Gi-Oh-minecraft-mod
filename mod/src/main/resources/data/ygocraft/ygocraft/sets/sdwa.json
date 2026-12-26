@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "SDWA",
+  "name": {
+    "en": "Samurai Warlords Structure Deck"
+  },
+  "release_date": "2012-06-21",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 41,
+  "cards": "ygocraft:cards/sdwa.json",
+  "boosters": [
+    "ygocraft:sdwa_special"
+  ],
+  "cover_card": 1828513
+}

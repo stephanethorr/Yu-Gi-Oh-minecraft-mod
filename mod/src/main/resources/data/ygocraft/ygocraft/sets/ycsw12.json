@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "YCSW12",
+  "name": {
+    "en": "Yu-Gi-Oh! Championship Series 2012 Prize Card"
+  },
+  "release_date": "2012-09-01",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/ycsw12.json",
+  "boosters": [
+    "ygocraft:ycsw12_special"
+  ],
+  "cover_card": 29515122
+}

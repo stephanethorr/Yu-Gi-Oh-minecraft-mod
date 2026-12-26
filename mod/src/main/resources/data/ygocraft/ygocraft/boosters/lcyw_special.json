@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Legendary Collection 3: Yugi's World Mega Pack"
+  },
+  "category": "special",
+  "price": 100,
+  "sets": [
+    "LCYW"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 8,
+      "weights": {
+        "common": 1
+      }
+    },
+    {
+      "count": 1,
+      "weights": {
+        "rare": 26,
+        "super_rare": 6,
+        "ultra_rare": 3,
+        "secret_rare": 1
+      }
+    }
+  ],
+  "cover_card": 36996508,
+  "image_url": "https://images.ygoprodeck.com/images/sets/LCYW.jpg"
+}

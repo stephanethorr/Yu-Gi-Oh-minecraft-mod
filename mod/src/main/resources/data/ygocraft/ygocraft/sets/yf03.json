@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "YF03",
+  "name": {
+    "en": "Yu-Gi-Oh! 5D's Volume 3 promotional card"
+  },
+  "release_date": "2012-10-02",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/yf03.json",
+  "boosters": [
+    "ygocraft:yf03_special"
+  ],
+  "cover_card": 17502671
+}

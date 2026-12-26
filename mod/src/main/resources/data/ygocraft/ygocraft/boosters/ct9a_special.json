@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Collectible Tins 2012 Wave 1"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "CT9A"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "super_rare": 6,
+        "secret_rare": 1
+      }
+    }
+  ],
+  "cover_card": 42752141,
+  "image_url": "https://images.ygoprodeck.com/images/sets/CT09.jpg"
+}

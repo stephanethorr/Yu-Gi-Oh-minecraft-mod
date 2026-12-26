@@ -1,0 +1,889 @@
+{
+  "format": 1,
+  "set": "SDWA",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-26",
+  "cards": [
+    {
+      "id": 44430454,
+      "set_number": "SDWA-EN001",
+      "rarity": "common",
+      "name": {
+        "en": "Chamberlain of the Six Samurai",
+        "fr": "Chambellan des Six Samouraïs"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 3,
+      "atk": 200,
+      "def": 2000,
+      "text": {
+        "en": "The Six Samurai are supported from the shadows by this silent and mysterious warrior. His past is unknown to them, but his countless scars are proof of his experience.",
+        "fr": "Ce silencieux et mystérieux guerrier est l'éminence grise qui aide en secret les Six Samouraïs. Personne ne connaît son passé, mais ses nombreuses cicatrices sont la preuve de son immense expérience."
+      },
+      "image": {
+        "id": 44430454
+      }
+    },
+    {
+      "id": 83039729,
+      "set_number": "SDWA-EN002",
+      "rarity": "common",
+      "name": {
+        "en": "Grandmaster of the Six Samurai",
+        "fr": "Grand Maître des Six Samouraïs"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 5,
+      "atk": 2100,
+      "def": 800,
+      "text": {
+        "en": "You can only control 1 \"Grandmaster of the Six Samurai\". If you control a \"Six Samurai\" monster, you can Special Summon this card (from your hand). If this card in your possession is destroyed by an opponent's card effect: Target 1 \"Six Samurai\" monster in your GY; add that target to your hand.",
+        "fr": "Vous ne pouvez contrôler qu'1 \"Grand Maître des Six Samouraïs\". Si vous contrôlez un monstre \"Six Samouraïs\", vous pouvez Invoquer Spécialement cette carte (depuis votre main). Si cette carte en votre possession est détruite par un effet de carte de l'adversaire : ciblez 1 monstre \"Six Samouraïs\" dans votre Cimetière ; ajoutez la cible à votre main."
+      },
+      "image": {
+        "id": 83039729
+      }
+    },
+    {
+      "id": 69025477,
+      "set_number": "SDWA-EN003",
+      "rarity": "common",
+      "name": {
+        "en": "The Six Samurai - Yariza",
+        "fr": "Les Six Samouraïs - Yariza"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 3,
+      "atk": 1000,
+      "def": 500,
+      "text": {
+        "en": "While you control a face-up \"Six Samurai\" monster with a different name, this card can attack your opponent directly. If this card would be destroyed, you can destroy another face-up \"Six Samurai\" monster you control instead.",
+        "fr": "Tant que vous contrôlez un monstre \"Six Samouraïs\" face recto de nom différent, cette carte peut attaquer directement votre adversaire. Si cette carte va être détruite, vous pouvez détruire un autre monstre \"Six Samouraïs\" face recto que vous contrôlez à la place."
+      },
+      "image": {
+        "id": 69025477
+      }
+    },
+    {
+      "id": 95519486,
+      "set_number": "SDWA-EN004",
+      "rarity": "common",
+      "name": {
+        "en": "The Six Samurai - Zanji",
+        "fr": "Les Six Samouraïs - Zanji"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1800,
+      "def": 1300,
+      "text": {
+        "en": "At the end of the Damage Step, if this card attacked: Destroy the monster this card attacked. You must control a face-up \"Six Samurai\" monster with a different name to activate and to resolve this effect. If this card would be destroyed, you can destroy another face-up \"Six Samurai\" monster you control instead.",
+        "fr": "À la fin de la Damage Step, si cette carte a attaqué : détruisez le monstre que cette carte a attaqué. Vous devez contrôler un monstre \"Six Samouraïs\" face recto de nom différent pour activer et résoudre cet effet. Si cette carte va être détruite, vous pouvez détruire un autre monstre \"Six Samouraïs\" face recto que vous contrôlez à la place."
+      },
+      "image": {
+        "id": 95519486
+      }
+    },
+    {
+      "id": 31904181,
+      "set_number": "SDWA-EN005",
+      "rarity": "common",
+      "name": {
+        "en": "The Six Samurai - Nisashi",
+        "fr": "Les Six Samouraïs - Nisashi"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1400,
+      "def": 700,
+      "text": {
+        "en": "While you control a face-up \"Six Samurai\" monster with a different name, this card can attack twice during each Battle Phase. If this card would be destroyed, you can destroy another face-up \"Six Samurai\" monster you control instead.",
+        "fr": "Tant que vous contrôlez un monstre \"Six Samouraïs\" face recto de nom différent, durant chaque Battle Phase, cette carte peut attaquer deux fois. Si cette carte va être détruite, vous pouvez détruire un autre monstre \"Six Samouraïs\" face recto que vous contrôlez à la place."
+      },
+      "image": {
+        "id": 31904181
+      }
+    },
+    {
+      "id": 64398890,
+      "set_number": "SDWA-EN006",
+      "rarity": "common",
+      "name": {
+        "en": "The Six Samurai - Yaichi",
+        "fr": "Les Six Samouraïs - Yaichi"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "warrior",
+      "level": 3,
+      "atk": 1300,
+      "def": 800,
+      "text": {
+        "en": "Once per turn: You can target 1 Set Spell/Trap Card; destroy that target. You must control a face-up \"Six Samurai\" monster with a different name to activate and to resolve this effect. This card cannot declare an attack during the turn this effect is activated. If this card would be destroyed, you can destroy another face-up \"Six Samurai\" monster you control instead.",
+        "fr": "Une fois par tour : vous pouvez cibler 1 Carte Magie/Piège Posée ; détruisez la cible. Vous devez contrôler un monstre \"Six Samouraïs\" face recto de nom différent pour activer et résoudre cet effet. Cette carte ne peut pas déclarer d'attaque durant le tour où cet effet est activé. Si cette carte va être détruite, vous pouvez détruire un autre monstre \"Six Samouraïs\" face recto que vous contrôlez à la place."
+      },
+      "image": {
+        "id": 64398890
+      }
+    },
+    {
+      "id": 90397998,
+      "set_number": "SDWA-EN007",
+      "rarity": "common",
+      "name": {
+        "en": "The Six Samurai - Kamon",
+        "fr": "Les Six Samouraïs - Kamon"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "warrior",
+      "level": 3,
+      "atk": 1500,
+      "def": 1000,
+      "text": {
+        "en": "Once per turn: You can target 1 face-up Spell/Trap Card; destroy that target. You must control a face-up \"Six Samurai\" monster with a different name to activate and to resolve this effect. This card cannot declare an attack during the turn this effect is activated. If this card would be destroyed, you can destroy another face-up \"Six Samurai\" monster you control instead.",
+        "fr": "Une fois par tour : vous pouvez cibler 1 Carte Magie/Piège face recto ; détruisez la cible. Vous devez contrôler un monstre \"Six Samouraïs\" face recto de nom différent pour activer et résoudre cet effet. Cette carte ne peut pas déclarer d'attaque durant le tour où cet effet est activé. Si cette carte va être détruite, vous pouvez détruire un autre monstre \"Six Samouraïs\" face recto que vous contrôlez à la place."
+      },
+      "image": {
+        "id": 90397998
+      }
+    },
+    {
+      "id": 27782503,
+      "set_number": "SDWA-EN008",
+      "rarity": "common",
+      "name": {
+        "en": "The Six Samurai - Irou",
+        "fr": "Les Six Samouraïs - Irou"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1700,
+      "def": 1200,
+      "text": {
+        "en": "At the start of the Damage Step, if this card attacked a face-down Defense Position monster: Destroy that monster. You must control a face-up \"Six Samurai\" monster with a different name to activate and to resolve this effect. If this card would be destroyed, you can destroy another face-up \"Six Samurai\" monster you control instead.",
+        "fr": "Au début de la Damage Step, si cette carte a attaqué un monstre en Position de Défense face verso : détruisez le monstre. Vous devez contrôler un monstre \"Six Samouraïs\" face recto de nom différent pour activer et résoudre cet effet. Si cette carte va être détruite, vous pouvez détruire un autre monstre \"Six Samouraïs\" face recto que vous contrôlez à la place."
+      },
+      "image": {
+        "id": 27782503
+      }
+    },
+    {
+      "id": 63176202,
+      "set_number": "SDWA-EN009",
+      "rarity": "common",
+      "name": {
+        "en": "Great Shogun Shien",
+        "fr": "Grand Shogun Shien"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "warrior",
+      "level": 7,
+      "atk": 2500,
+      "def": 2400,
+      "text": {
+        "en": "If you control 2 or more face-up \"Six Samurai\" monsters, you can Special Summon this card (from your hand). Your opponent can only activate 1 Spell/Trap Card each turn. If this card would be destroyed, you can destroy a face-up \"Six Samurai\" monster you control instead.",
+        "fr": "Si vous contrôlez min. 2 monstres \"Six Samouraïs\" face recto, vous pouvez Invoquer Spécialement cette carte (depuis votre main). Votre adversaire ne peut activer qu'1 Carte Magie/Piège chaque tour. Si cette carte va être détruite, vous pouvez détruire un monstre \"Six Samouraïs\" face recto que vous contrôlez à la place."
+      },
+      "image": {
+        "id": 63176202
+      }
+    },
+    {
+      "id": 99675356,
+      "set_number": "SDWA-EN010",
+      "rarity": "common",
+      "name": {
+        "en": "Shien's Footsoldier",
+        "fr": "Fantassin de Shien"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 2,
+      "atk": 700,
+      "def": 300,
+      "text": {
+        "en": "When this card is destroyed by battle and sent to the Graveyard: You can Special Summon 1 Level 3 or lower \"Six Samurai\" monster from your Deck.",
+        "fr": "Lorsque cette carte est détruite au combat et envoyée au Cimetière : vous pouvez Invoquer Spécialement 1 monstre \"Six Samouraïs\" de max. Niveau 3 depuis votre Deck."
+      },
+      "image": {
+        "id": 99675356
+      }
+    },
+    {
+      "id": 38280762,
+      "set_number": "SDWA-EN011",
+      "rarity": "common",
+      "name": {
+        "en": "Enishi, Shien's Chancellor",
+        "fr": "Enishi, Chancelier de Shien"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 6,
+      "atk": 2200,
+      "def": 1200,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must be Special Summoned (from your hand) by banishing 2 \"Six Samurai\" monsters from your GY. Once per turn: You can target 1 face-up monster; destroy that target. This card cannot attack the turn this effect is activated.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Uniquement Invocable Spécialement (depuis votre main) en bannissant 2 monstres \"Six Samouraïs\" depuis votre Cimetière. Une fois par tour : vous pouvez cibler 1 monstre face recto ; détruisez la cible. Cette carte ne peut pas attaquer le tour où cet effet est activé."
+      },
+      "image": {
+        "id": 38280762
+      }
+    },
+    {
+      "id": 65685470,
+      "set_number": "SDWA-EN012",
+      "rarity": "common",
+      "name": {
+        "en": "Spirit of the Six Samurai",
+        "fr": "Esprit des Six Samouraïs"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "union"
+      ],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 3,
+      "atk": 500,
+      "def": 500,
+      "text": {
+        "en": "Once per turn, you can either: Target 1 face-up \"Six Samurai\" monster you control; equip this card to that target, OR: Unequip this card and Special Summon it in face-up Attack Position. While equipped by this effect, the equipped monster gains 500 ATK and DEF. If the equipped monster destroys an opponent's monster by battle: Draw 1 card. (A monster can only be equipped with 1 Union Monster at a time. If the equipped monster would be destroyed, destroy this card instead.)",
+        "fr": "Une fois par tour, vous pouvez SOIT : ciblez 1 monstre \"Six Samouraïs\" face recto que vous contrôlez ; équipez cette carte à la cible, SOIT : déséquipez cette carte et Invoquez-la Spécialement en Position d'Attaque face recto. Tant qu'elle est équipée par cet effet, le monstre équipé gagne 500 ATK/DEF. Si le monstre équipé détruit un monstre de votre adversaire au combat : piochez 1 carte. (Un monstre ne peut être équipé qu'avec 1 Monstre Union à la fois. Si le monstre équipé va être détruit, détruisez cette carte à la place.)"
+      },
+      "image": {
+        "id": 65685470
+      }
+    },
+    {
+      "id": 90642597,
+      "set_number": "SDWA-EN013",
+      "rarity": "common",
+      "name": {
+        "en": "Future Samurai",
+        "fr": "Samouraï du Futur"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "gemini"
+      ],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1600,
+      "def": 1200,
+      "text": {
+        "en": "This card is treated as a Normal Monster while face-up on the field or in the Graveyard. While this card is face-up on the field, you can Normal Summon it to have it become an Effect Monster with this effect.\n● Once per turn: You can banish 1 monster from your Graveyard to target 1 face-up monster on the field; destroy that target.",
+        "fr": "Cette carte est traitée comme un Monstre Normal tant qu'elle est face recto sur le Terrain ou dans le Cimetière. Tant que cette carte est face recto sur le Terrain, vous pouvez l'Invoquer Normalement pour qu'elle devienne un Monstre à Effet avec cet effet.\n ●Une fois par tour : vous pouvez bannir 1 monstre depuis votre Cimetière pour cibler 1 monstre face recto sur le Terrain ; détruisez la cible."
+      },
+      "image": {
+        "id": 90642597
+      }
+    },
+    {
+      "id": 52035300,
+      "set_number": "SDWA-EN014",
+      "rarity": "common",
+      "name": {
+        "en": "The Immortal Bushi",
+        "fr": "Bushi Immortel"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 3,
+      "atk": 1200,
+      "def": 600,
+      "text": {
+        "en": "While this card is face-up on the field, it cannot be Tributed, except for the Tribute Summon of a Warrior-Type monster. During your Standby Phase, if this card is in your Graveyard and all the monsters in your Graveyard are Warrior-Type: You can Special Summon this card. You must also control no monsters to activate and to resolve this effect.",
+        "fr": "Tant que cette carte est face recto sur le Terrain, elle ne peut pas être Sacrifiée, sauf pour l'Invocation Sacrifice d'un monstre de Type Guerrier. Durant votre Standby Phase, si cette carte est dans votre Cimetière et que tous les monstres dans votre Cimetière sont de Type Guerrier : vous pouvez Invoquer Spécialement cette carte. Aussi, vous ne devez contrôler aucun monstre pour activer et résoudre cet effet."
+      },
+      "image": {
+        "id": 52035300
+      }
+    },
+    {
+      "id": 78792195,
+      "set_number": "SDWA-EN015",
+      "rarity": "common",
+      "name": {
+        "en": "Hand of the Six Samurai",
+        "fr": "Envoyé des Six Samouraïs"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "warrior",
+      "level": 3,
+      "atk": 1600,
+      "def": 1000,
+      "text": {
+        "en": "If you control another \"Six Samurai\" monster: You can Tribute 1 \"Six Samurai\" monster, then target 1 monster on the field; destroy that target.",
+        "fr": "Si vous contrôlez un autre monstre \"Six Samouraïs\" : vous pouvez Sacrifier 1 monstre \"Six Samouraïs\", puis ciblez 1 monstre sur le Terrain ; détruisez la cible."
+      },
+      "image": {
+        "id": 78792195
+      }
+    },
+    {
+      "id": 49721904,
+      "set_number": "SDWA-EN016",
+      "rarity": "common",
+      "name": {
+        "en": "Legendary Six Samurai - Kizan",
+        "fr": "Six Samouraïs Légendaires - Kizan"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1800,
+      "def": 500,
+      "text": {
+        "en": "If you control a \"Six Samurai\" monster with a different name, you can Special Summon this card (from your hand). While you control 2 or more other \"Six Samurai\" monsters, this card gains 300 ATK and DEF.",
+        "fr": "Si vous contrôlez un monstre \"Six Samouraïs\" de nom différent, vous pouvez Invoquer Spécialement cette carte (depuis votre main). Tant que vous les contrôlez min. 2 autres monstres \"Six Samouraïs\", cette carte gagne 300 ATK/DEF."
+      },
+      "image": {
+        "id": 49721904
+      }
+    },
+    {
+      "id": 75116619,
+      "set_number": "SDWA-EN017",
+      "rarity": "common",
+      "name": {
+        "en": "Legendary Six Samurai - Enishi",
+        "fr": "Six Samouraïs Légendaires - Enishi"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1700,
+      "def": 700,
+      "text": {
+        "en": "Once per turn, during either player's turn: You can banish 2 \"Six Samurai\" monsters from your Graveyard to target 1 face-up monster on the field; return that target to the hand. You must control a face-up \"Six Samurai\" monster with a different name to activate and to resolve this effect. While you control 2 or more face-up \"Six Samurai\" monsters except \"Legendary Six Samurai - Enishi\", this card gains 500 ATK and DEF.",
+        "fr": "Une fois par tour, durant le tour de chaque joueur : vous pouvez bannir 2 monstres \"Six Samouraïs\" depuis votre Cimetière pour cibler 1 monstre face recto sur le Terrain ; renvoyez la cible à la main. Vous devez contrôler un monstre \"Six Samouraïs\" face recto de nom différent pour activer et résoudre cet effet. Tant que vous contrôlez min. 2 monstres \"Six Samouraïs\" face recto (\"Six Samouraïs Légendaires - Enishi\" exclu), cette carte gagne 500 ATK/DEF."
+      },
+      "image": {
+        "id": 75116619
+      }
+    },
+    {
+      "id": 2511717,
+      "set_number": "SDWA-EN018",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Legendary Six Samurai - Kageki",
+        "fr": "Six Samouraïs Légendaires - Kageki"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "warrior",
+      "level": 3,
+      "atk": 200,
+      "def": 2000,
+      "text": {
+        "en": "When this card is Normal Summoned: You can Special Summon 1 Level 4 or lower \"Six Samurai\" monster from your hand. While you control a \"Six Samurai\" monster with a different name, this card gains 1500 ATK.",
+        "fr": "Lorsque cette carte est Invoquée Normalement : vous pouvez Invoquer Spécialement 1 monstre \"Six Samouraïs\" de max. Niveau 4 depuis votre main. Tant que vous contrôlez un monstre \"Six Samouraïs\" de nom différent, cette carte gagne 1500 ATK."
+      },
+      "image": {
+        "id": 2511717
+      }
+    },
+    {
+      "id": 33883834,
+      "set_number": "SDWA-EN019",
+      "rarity": "common",
+      "name": {
+        "en": "Shien's Squire",
+        "fr": "Écuyer de Shien"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 1,
+      "atk": 300,
+      "def": 700,
+      "text": {
+        "en": "During damage calculation, in either player's turn, if a \"Six Samurai\" monster you control battles: You can send this card from your hand to the Graveyard; that monster cannot be destroyed by battle this turn.",
+        "fr": "Durant le calcul des dommages du tour de chaque joueur, si un monstre \"Six Samouraïs\" que vous contrôlez combat : vous pouvez envoyer cette carte depuis votre main au Cimetière ; ce tour, le monstre ne peut pas être détruit au combat."
+      },
+      "image": {
+        "id": 33883834
+      }
+    },
+    {
+      "id": 98162021,
+      "set_number": "SDWA-EN020",
+      "rarity": "common",
+      "name": {
+        "en": "Shien's Daredevil",
+        "fr": "Légionnaire de Shien"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1600,
+      "def": 1000,
+      "text": {
+        "en": "When this card is Normal Summoned: Place 1 Bushido Counter on it (max. 1). This card gains 300 ATK while it has a Bushido Counter on it. Once per turn: You can target 1 face-up card on the field that you can place a Bushido Counter on; remove 1 Bushido Counter from this card, then place it on that target.",
+        "fr": "Lorsque cette carte est Invoquée Normalement : placez 1 Compteur Bushido sur elle (max. 1). Cette carte gagne 300 ATK tant qu'elle a un Compteur Bushido sur elle. Une fois par tour : vous pouvez cibler 1 carte face recto sur le Terrain sur laquelle vous pouvez placer un Compteur Bushido ; retirez 1 Compteur Bushido de cette carte, puis placez-le sur la cible."
+      },
+      "image": {
+        "id": 98162021
+      }
+    },
+    {
+      "id": 61737116,
+      "set_number": "SDWA-EN021",
+      "rarity": "common",
+      "name": {
+        "en": "Elder of the Six Samurai",
+        "fr": "Ancien des Six Samouraïs"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 3,
+      "atk": 400,
+      "def": 0,
+      "text": {
+        "en": "If your opponent controls a monster and you control no monsters, you can Special Summon this card (from your hand).",
+        "fr": "Si votre adversaire contrôle un monstre et que vous n'en contrôlez aucun, vous pouvez Invoquer Spécialement cette carte (depuis votre main)."
+      },
+      "image": {
+        "id": 61737116
+      }
+    },
+    {
+      "id": 98126725,
+      "set_number": "SDWA-EN022",
+      "rarity": "common",
+      "name": {
+        "en": "Shien's Advisor",
+        "fr": "Conseiller de Shien"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1200,
+      "def": 400,
+      "text": {
+        "en": "If this card is Normal Summoned while you control a \"Six Samurai\" monster: Declare 1 Monster Type; while this card is face-up on the field, monsters with the declared Monster Type cannot declare an attack or be Special Summoned.",
+        "fr": "Si cette carte est Invoquée Normalement tant que vous contrôlez un monstre \"Six Samouraïs\" : déclarez 1 Type de Monstre ; tant que cette carte est face recto sur le Terrain, les monstres du Type de Monstre déclaré ne peuvent ni déclarer d'attaque ni être Invoqués Spécialement."
+      },
+      "image": {
+        "id": 98126725
+      }
+    },
+    {
+      "id": 53129443,
+      "set_number": "SDWA-EN023",
+      "rarity": "common",
+      "name": {
+        "en": "Dark Hole",
+        "fr": "Trou Noir"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Destroy all monsters on the field.",
+        "fr": "Détruisez tous les monstres sur le Terrain."
+      },
+      "image": {
+        "id": 53129443
+      }
+    },
+    {
+      "id": 403847,
+      "set_number": "SDWA-EN024",
+      "rarity": "common",
+      "name": {
+        "en": "The A. Forces",
+        "fr": "Les Forces A."
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "All Warrior-Type monsters you control gain 200 ATK for each Warrior or Spellcaster-Type monster you control.",
+        "fr": "Tous les monstres de Type Guerrier que vous contrôlez gagnent 200 ATK pour chaque monstre de Type Guerrier ou Magicien que vous contrôlez."
+      },
+      "image": {
+        "id": 403847
+      }
+    },
+    {
+      "id": 32807846,
+      "set_number": "SDWA-EN025",
+      "rarity": "common",
+      "name": {
+        "en": "Reinforcement of the Army",
+        "fr": "Renfort de l'Armée"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Add 1 Level 4 or lower Warrior monster from your Deck to your hand.",
+        "fr": "Ajoutez 1 monstre Guerrier de max. Niveau 4 depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 32807846
+      }
+    },
+    {
+      "id": 95281259,
+      "set_number": "SDWA-EN026",
+      "rarity": "common",
+      "name": {
+        "en": "The Warrior Returning Alive",
+        "fr": "Le Guerrier Réincarné"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 Warrior-Type monster in your Graveyard; add that target to your hand.",
+        "fr": "Ciblez 1 monstre Guerrier dans votre Cimetière ; ajoutez la cible à votre main."
+      },
+      "image": {
+        "id": 95281259
+      }
+    },
+    {
+      "id": 27178262,
+      "set_number": "SDWA-EN027",
+      "rarity": "common",
+      "name": {
+        "en": "Cunning of the Six Samurai",
+        "fr": "Ruse des Six Samouraïs"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Send 1 face-up \"Six Samurai\" monster you control to the Graveyard, then target 1 \"Six Samurai\" monster in either player's Graveyard; Special Summon that target.",
+        "fr": "Envoyez 1 monstre \"Six Samouraïs\" face recto que vous contrôlez au Cimetière, puis ciblez 1 monstre \"Six Samouraïs\" dans l'un des Cimetières ; Invoquez Spécialement la cible."
+      },
+      "image": {
+        "id": 27178262
+      }
+    },
+    {
+      "id": 72345736,
+      "set_number": "SDWA-EN028",
+      "rarity": "common",
+      "name": {
+        "en": "Six Samurai United",
+        "fr": "Union des Six Samouraïs"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Each time a \"Six Samurai\" monster(s) is Normal or Special Summoned, place 1 Bushido Counter on this card (max. 2). You can send this card to the GY; draw 1 card for each Bushido Counter on this card.",
+        "fr": "Chaque fois qu'un ou plusieurs monstres \"Six Samouraïs\" sont Invoqués Normalement ou Spécialement, placez 1 Compteur Bushido sur cette carte (max. 2). Vous pouvez envoyer cette carte au Cimetière ; piochez 1 carte pour chaque Compteur Bushido sur cette carte."
+      },
+      "image": {
+        "id": 72345736
+      }
+    },
+    {
+      "id": 27970830,
+      "set_number": "SDWA-EN029",
+      "rarity": "common",
+      "name": {
+        "en": "Gateway of the Six",
+        "fr": "Portail des Six"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Each time a \"Six Samurai\" monster(s) is Normal or Special Summoned, place 2 Bushido Counters on this card. You can remove Bushido Counters from your field to activate these effects.\r\n● 2 Counters: Target 1 \"Six Samurai\" or \"Shien\" Effect Monster; that target gains 500 ATK until the end of this turn.\r\n● 4 Counters: Add 1 \"Six Samurai\" monster from your Deck or GY to your hand.\r\n● 6 Counters: Target 1 \"Shien\" Effect Monster in your GY; Special Summon that target.",
+        "fr": "Chaque fois qu'un ou plusieurs monstres \"Six Samouraïs\" sont Invoqués Normalement ou Spécialement, placez 2 Compteurs Bushido sur cette carte. Vous pouvez retirer des Compteurs Bushido depuis votre Terrain pour activer ces effets.\n●2 Compteurs : Ciblez 1 Monstre à Effet \"Six Samouraïs\" ou \"Shien\" ; jusqu'à la fin de ce tour, la cible gagne 500 ATK.\n●4 Compteurs : Ajoutez 1 monstre \"Six Samouraïs\" depuis votre Deck ou Cimetière à votre main.\n●6 Compteurs : Ciblez 1 Monstre à Effet \"Shien\" dans votre Cimetière ; Invoquez Spécialement la cible."
+      },
+      "image": {
+        "id": 27970830
+      }
+    },
+    {
+      "id": 54031490,
+      "set_number": "SDWA-EN030",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Shien's Smoke Signal",
+        "fr": "Signaux de Fumée de Shien"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Add 1 Level 3 or lower \"Six Samurai\" monster from your Deck to your hand.",
+        "fr": "Ajoutez 1 monstre \"Six Samouraïs\" de max. Niveau 3 depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 54031490
+      }
+    },
+    {
+      "id": 53819808,
+      "set_number": "SDWA-EN031",
+      "rarity": "common",
+      "name": {
+        "en": "Temple of the Six",
+        "fr": "Temple des Six"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "Each time a \"Six Samurai\" monster(s) is Normal or Special Summoned, place 1 Bushido Counter on this card. Monsters your opponent controls lose 100 ATK for each Bushido Counter on this card.",
+        "fr": "Chaque fois qu'un ou plusieurs monstres \"Six Samouraïs\" sont Invoqués Normalement ou Spécialement, placez 1 Compteur Bushido sur cette carte. Les monstres contrôlés par votre adversaire perdent 100 ATK pour chaque Compteur Bushido sur cette carte."
+      },
+      "image": {
+        "id": 53819808
+      }
+    },
+    {
+      "id": 47436247,
+      "set_number": "SDWA-EN032",
+      "rarity": "common",
+      "name": {
+        "en": "Shien's Dojo",
+        "fr": "Dojo de Shien"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Each time a \"Six Samurai\" monster(s) is Normal or Special Summoned, place 1 Bushido Counter on this card. You can send this card to the GY; Special Summon 1 \"Six Samurai\" or \"Shien\" Effect Monster from your Main Deck, whose Level is less than or equal to the number of Bushido Counters on this card.",
+        "fr": "Chaque fois qu'un ou plusieurs monstres \"Six Samouraïs\" sont Invoqués Normalement ou Spécialement, placez 1 Compteur Bushido sur cette carte. Vous pouvez envoyer cette carte au Cimetière ; Invoquez Spécialement 1 Monstre à Effet \"Six Samouraïs\" ou \"Shien\" depuis votre Main Deck, dont le Niveau est inférieur ou égal au nombre de Compteurs Bushido sur cette carte."
+      },
+      "image": {
+        "id": 47436247
+      }
+    },
+    {
+      "id": 90846359,
+      "set_number": "SDWA-EN033",
+      "rarity": "common",
+      "name": {
+        "en": "Rivalry of Warlords",
+        "fr": "Rivalité des Seigneurs de Guerre"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Each player can only control 1 Type of monster. Send all other face-up monsters they control to the GY.",
+        "fr": "Chaque joueur ne peut contrôler qu'1 Type de monstre. Envoyez tous les autres monstres face recto qu'il contrôle au Cimetière."
+      },
+      "image": {
+        "id": 90846359
+      }
+    },
+    {
+      "id": 46874015,
+      "set_number": "SDWA-EN034",
+      "rarity": "common",
+      "name": {
+        "en": "Return of the Six Samurai",
+        "fr": "Le Retour des Six Samouraïs"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 \"Six Samurai\" monster in your GY; Special Summon that target. Destroy it during the End Phase of this turn.",
+        "fr": "Ciblez 1 monstre \"Six Samouraïs\" dans votre Cimetière ; Invoquez Spécialement la cible. Détruisez-le durant la End Phase de ce tour."
+      },
+      "image": {
+        "id": 46874015
+      }
+    },
+    {
+      "id": 21007444,
+      "set_number": "SDWA-EN035",
+      "rarity": "common",
+      "name": {
+        "en": "Double-Edged Sword Technique",
+        "fr": "Technique de la Double Lame"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 2 \"Six Samurai\" monsters in your GY; Special Summon those targets in Attack Position. During the End Phase of this turn, destroy them, and if you do, take damage equal to those destroyed monsters' ATK.",
+        "fr": "Ciblez 2 monstres \"Six Samouraïs\" dans votre Cimetière ; Invoquez Spécialement ces cibles en Position d'Attaque. Durant la End Phase de ce tour, détruisez-les, et si vous le faites, recevez des dommages égaux à l'ATK de ces monstres détruits."
+      },
+      "image": {
+        "id": 21007444
+      }
+    },
+    {
+      "id": 50078509,
+      "set_number": "SDWA-EN036",
+      "rarity": "common",
+      "name": {
+        "en": "Fiendish Chain",
+        "fr": "Chaîne Démoniaque"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Activate this card by targeting 1 Effect Monster on the field; negate the effects of that face-up monster while it is on the field, also that face-up monster cannot attack. When it is destroyed, destroy this card.",
+        "fr": "Activez cette carte en ciblant 1 Monstre à Effet sur le Terrain ; annulez les effets du monstre face recto tant qu'il est sur le Terrain, et aussi, le monstre face recto ne peut pas attaquer. Lorsqu'il est détruit, détruisez cette carte."
+      },
+      "image": {
+        "id": 50078509
+      }
+    },
+    {
+      "id": 41458579,
+      "set_number": "SDWA-EN037",
+      "rarity": "common",
+      "name": {
+        "en": "Musakani Magatama",
+        "fr": "Musakani Magatama"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "When your opponent activates a Spell/Trap Card, or monster effect, that destroys a card(s), while you control a \"Six Samurai\" monster: Negate the activation, and if you do, destroy it.",
+        "fr": "Lorsque votre adversaire active une Carte Magie/Piège ou un effet de monstre qui détruit une ou plusieurs cartes, tant que vous contrôlez un monstre \"Six Samouraïs\" : annulez l'activation, et si vous le faites, détruisez-la."
+      },
+      "image": {
+        "id": 41458579
+      }
+    },
+    {
+      "id": 77847678,
+      "set_number": "SDWA-EN038",
+      "rarity": "common",
+      "name": {
+        "en": "Shien's Scheme",
+        "fr": "Stratégie de Shien"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "If a \"Six Samurai\" monster you control is destroyed by battle: Special Summon up to 2 \"Six Samurai\" monsters from your hand.",
+        "fr": "Si un monstre \"Six Samouraïs\" que vous contrôlez est détruit au combat : Invoquez Spécialement max. 2 monstres \"Six Samouraïs\" depuis votre main."
+      },
+      "image": {
+        "id": 77847678
+      }
+    },
+    {
+      "id": 23212990,
+      "set_number": "SDWA-EN039",
+      "rarity": "common",
+      "name": {
+        "en": "Six Strike - Thunder Blast",
+        "fr": "Rafale Six - Explosion de Tonnerre"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Remove 1 Bushido Counter from your side of the field to activate 1 of these effects.\n● Target 1 monster your opponent controls; destroy that target.\n● Target 1 card your opponent controls; return that target to the hand.",
+        "fr": "Retirez 1 Compteur Bushido depuis votre Terrain pour activer 1 de ces effets.\n ●Ciblez 1 monstre contrôlé par votre adversaire ; détruisez la cible.\n ●Ciblez 1 carte contrôlée par votre adversaire ; renvoyez la cible à la main."
+      },
+      "image": {
+        "id": 23212990
+      }
+    },
+    {
+      "id": 75525309,
+      "set_number": "SDWA-EN040",
+      "rarity": "common",
+      "name": {
+        "en": "Six Style - Dual Wield",
+        "fr": "Six Styles - Double Lame"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "If the only monster you control is 1 \"Six Samurai\" monster in face-up Attack Position: Target 2 cards your opponent controls; return those targets to the hand.",
+        "fr": "Si le seul monstre que vous contrôlez est 1 monstre \"Six Samouraïs\" en Position d'Attaque face recto : ciblez 2 cartes contrôlées par votre adversaire ; renvoyez les cibles à la main."
+      },
+      "image": {
+        "id": 75525309
+      }
+    },
+    {
+      "id": 1828513,
+      "set_number": "SDWA-EN041",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Shadow of the Six Samurai - Shien",
+        "fr": "Shien, Ombre des Six Samouraïs"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "rank": 4,
+      "atk": 2500,
+      "def": 400,
+      "text": {
+        "en": "2 Level 4 \"Six Samurai\" monsters\r\nOnce per turn (Quick Effect): You can detach 1 material from this card, then target 1 \"Six Samurai\" monster you control with less than 2000 ATK; its original ATK becomes 2000 until the end of this turn.",
+        "fr": "2 monstres \"Six Samouraïs\" de Niveau 4\nUne fois par tour (Effet Rapide) : vous pouvez détacher 1 Matériel de cette carte, puis ciblez 1 monstre \"Six Samouraïs\" que vous contrôlez avec moins de 2000 ATK ; jusqu'à la fin de ce tour, son ATK d'origine devient 2000."
+      },
+      "image": {
+        "id": 1828513
+      }
+    }
+  ]
+}

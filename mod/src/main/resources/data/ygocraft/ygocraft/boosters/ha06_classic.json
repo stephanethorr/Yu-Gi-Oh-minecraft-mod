@@ -1,0 +1,29 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Hidden Arsenal 6: Omega Xyz — Booster"
+  },
+  "category": "classic",
+  "price": 100,
+  "sets": [
+    "HA06"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 8,
+      "weights": {
+        "common": 1
+      }
+    },
+    {
+      "count": 1,
+      "weights": {
+        "super_rare": 6,
+        "secret_rare": 1
+      }
+    }
+  ],
+  "cover_card": 38492752,
+  "image_url": "https://images.ygoprodeck.com/images/sets/HA06.jpg"
+}

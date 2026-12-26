@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "REDUP",
+  "name": {
+    "en": "Return of the Duelist Sneak Peek Participation Card"
+  },
+  "release_date": "2012-08-18",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/redup.json",
+  "boosters": [
+    "ygocraft:redup_special"
+  ],
+  "cover_card": 19680539
+}

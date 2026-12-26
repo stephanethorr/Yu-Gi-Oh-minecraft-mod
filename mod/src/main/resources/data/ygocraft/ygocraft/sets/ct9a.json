@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "CT9A",
+  "name": {
+    "en": "Collectible Tins 2012 Wave 1"
+  },
+  "release_date": "2012-08-10",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 9,
+  "cards": "ygocraft:cards/ct9a.json",
+  "boosters": [
+    "ygocraft:ct9a_special"
+  ],
+  "cover_card": 42752141
+}

@@ -1,0 +1,2189 @@
+{
+  "format": 1,
+  "set": "REDU",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-26",
+  "cards": [
+    {
+      "id": 19680539,
+      "set_number": "REDU-EN000",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Noble Knight Gawayn",
+        "fr": "Gawayn le Chevalier Noble"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1900,
+      "def": 500,
+      "text": {
+        "en": "If you control a LIGHT Normal Monster, you can Special Summon this card (from your hand) in Defense Position.",
+        "fr": "Si vous contrôlez un Monstre Normal LUMIÈRE, vous pouvez Invoquer Spécialement cette carte (depuis votre main) en Position de Défense."
+      },
+      "image": {
+        "id": 19680539
+      }
+    },
+    {
+      "id": 14214060,
+      "set_number": "REDU-EN001",
+      "rarity": "common",
+      "name": {
+        "en": "Trance the Magic Swordsman",
+        "fr": "Transe le Spadassin Magique"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "spellcaster",
+      "level": 6,
+      "atk": 2600,
+      "def": 200,
+      "text": {
+        "en": "A peculiar magician with considerable abilities. Supposedly, he's just returned from a trip to outer space.",
+        "fr": "Un magicien unique aux pouvoirs considérables. Apparemment, il vient tout juste de rentrer d'un voyage dans l'espace."
+      },
+      "image": {
+        "id": 14214060
+      }
+    },
+    {
+      "id": 50613779,
+      "set_number": "REDU-EN002",
+      "rarity": "common",
+      "name": {
+        "en": "Damage Mage",
+        "fr": "Mage de Dommages"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 3,
+      "atk": 600,
+      "def": 1200,
+      "text": {
+        "en": "When you take damage from a card effect: You can Special Summon this card from your hand, and if you do, gain Life Points equal to the damage you took.",
+        "fr": "Lorsque vous recevez des dommages par un effet de carte : vous pouvez Invoquer Spécialement cette carte depuis votre main, et si vous le faites, gagnez des Life Points égaux aux dommages que vous avez reçus."
+      },
+      "image": {
+        "id": 50613779
+      }
+    },
+    {
+      "id": 87008374,
+      "set_number": "REDU-EN003",
+      "rarity": "rare",
+      "name": {
+        "en": "ZW - Phoenix Bow",
+        "fr": "ZW - Arc Phénix"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "winged_beast",
+      "level": 3,
+      "atk": 1100,
+      "def": 0,
+      "text": {
+        "en": "You can target 1 face-up \"Number C39: Utopia Ray\" you control; equip this card from your hand to that target. It gains 1100 ATK. When the equipped monster destroys an opponent's monster by battle: Inflict 1000 damage to your opponent. You can only control 1 face-up \"ZW - Phoenix Bow\".",
+        "fr": "Vous pouvez cibler 1 \"Numéro C39 : Rayon Utopie\" face recto que vous contrôlez ; équipez cette carte depuis votre main à la cible. Il gagne 1100 ATK. Lorsque le monstre équipé détruit un monstre de votre adversaire au combat : infligez 1000 points de dommages à votre adversaire. Vous ne pouvez contrôler qu'1 \"ZW - Arc Phénix\" face recto."
+      },
+      "image": {
+        "id": 87008374
+      }
+    },
+    {
+      "id": 13492423,
+      "set_number": "REDU-EN004",
+      "rarity": "common",
+      "name": {
+        "en": "Photon Caesar",
+        "fr": "César Photon"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 8,
+      "atk": 2000,
+      "def": 2800,
+      "text": {
+        "en": "When this card is Normal or Flip Summoned: You can Special Summon 1 \"Photon Caesar\" from your hand or Deck.",
+        "fr": "Lorsque cette carte est Invoquée Normalement ou par Flip : vous pouvez Invoquer Spécialement 1 \"César Photon\" depuis votre main ou Deck."
+      },
+      "image": {
+        "id": 13492423
+      }
+    },
+    {
+      "id": 50491121,
+      "set_number": "REDU-EN005",
+      "rarity": "common",
+      "name": {
+        "en": "Heroic Challenger - Spartan",
+        "fr": "Challenger Héroïque - Spartiate"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1600,
+      "def": 1000,
+      "text": {
+        "en": "Once per turn, when an opponent's monster declares an attack: You can target 1 face-up \"Heroic\" monster you control, except this card; this card gains ATK equal to that face-up monster's original ATK, until the end of the Battle Phase.",
+        "fr": "Une fois par tour, lorsqu'un monstre de votre adversaire déclare une attaque : vous pouvez cibler 1 monstre \"Héroïque\" face recto que vous contrôlez (cette carte exclue) ; jusqu'à la fin de la Battle Phase, cette carte gagne une ATK égale à l'ATK d'origine du monstre face recto."
+      },
+      "image": {
+        "id": 50491121
+      }
+    },
+    {
+      "id": 26885836,
+      "set_number": "REDU-EN006",
+      "rarity": "common",
+      "name": {
+        "en": "Heroic Challenger - War Hammer",
+        "fr": "Challenger Héroïque - Marteau de Guerre"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 6,
+      "atk": 2100,
+      "def": 1300,
+      "text": {
+        "en": "When this card destroys an opponent's monster by battle and sends it to the Graveyard: You can equip the destroyed monster to this card. (You can only equip 1 monster at a time to this card with this effect.) This card gains ATK equal to that equipped monster's ATK.",
+        "fr": "Lorsque cette carte détruit un monstre de votre adversaire au combat et l'envoie au Cimetière : vous pouvez équiper le monstre détruit à cette carte. (Vous ne pouvez équiper qu'1 monstre à cette carte à la fois avec cet effet.) Cette carte gagne une ATK égale à l'ATK du monstre équipé."
+      },
+      "image": {
+        "id": 26885836
+      }
+    },
+    {
+      "id": 52370835,
+      "set_number": "REDU-EN007",
+      "rarity": "common",
+      "name": {
+        "en": "Heroic Challenger - Swordshield",
+        "fr": "Challenger Héroïque - Boucliépée"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 0,
+      "def": 2000,
+      "text": {
+        "en": "During either player's turn, if you control a face-up \"Heroic\" monster: You can send this card from your hand to the Graveyard; for the rest of this turn, you take no Battle Damage and \"Heroic\" monsters you control cannot be destroyed by battle.",
+        "fr": "Durant le tour de chaque joueur, si vous contrôlez un monstre \"Héroïque\" face recto : vous pouvez envoyer cette carte depuis votre main au Cimetière ; le reste de ce tour, vous ne recevez aucun dommage de combat et les monstres \"Héroïque\" que vous contrôlez ne peuvent pas être détruits au combat."
+      },
+      "image": {
+        "id": 52370835
+      }
+    },
+    {
+      "id": 89774530,
+      "set_number": "REDU-EN008",
+      "rarity": "rare",
+      "name": {
+        "en": "Heroic Challenger - Double Lance",
+        "fr": "Challenger Héroïque - Double Lance"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1700,
+      "def": 900,
+      "text": {
+        "en": "When this card is Normal Summoned: You can Special Summon 1 \"Heroic Challenger - Double Lance\" from your hand or Graveyard in face-up Defense Position. This card cannot be used as a Synchro Material Monster. This card cannot be used as an Xyz Material, except for the Xyz Summon of a Warrior-Type monster.",
+        "fr": "Lorsque cette carte est Invoquée Normalement : vous pouvez Invoquer Spécialement 1 \"Challenger Héroïque - Double Lance\" depuis votre main ou Cimetière en Position de Défense face recto. Cette carte ne peut pas être utilisée comme Monstre-Matériel de Synchro. Cette carte ne peut pas être utilisée comme Matériel Xyz, sauf pour l'Invocation Xyz d'un monstre de Type Guerrier."
+      },
+      "image": {
+        "id": 89774530
+      }
+    },
+    {
+      "id": 25163248,
+      "set_number": "REDU-EN009",
+      "rarity": "common",
+      "name": {
+        "en": "Chronomaly Mayan Machine",
+        "fr": "Machine Maya Chronomal"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 3,
+      "atk": 1500,
+      "def": 700,
+      "text": {
+        "en": "This card can be treated as 2 Tributes for the Tribute Summon of a Machine-Type monster.",
+        "fr": "Cette carte peut être traitée comme 2 Sacrifices pour l'Invocation Sacrifice d'un monstre de Type Machine."
+      },
+      "image": {
+        "id": 25163248
+      }
+    },
+    {
+      "id": 52158283,
+      "set_number": "REDU-EN010",
+      "rarity": "rare",
+      "name": {
+        "en": "Chronomaly Colossal Head",
+        "fr": "Tête Colossale Chronomal"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 4,
+      "atk": 800,
+      "def": 1600,
+      "text": {
+        "en": "You can banish this card from your Graveyard to target 1 Level 3 or higher Attack Position monster on the field; change it to face-up or face-down Defense Position. The effect of \"Chronomaly Colossal Head\" can only be used once per turn.",
+        "fr": "Vous pouvez bannir cette carte depuis votre Cimetière pour cibler 1 monstre de min. Niveau 3 en Position d'Attaque sur le Terrain ; changez-le en Position de Défense face recto ou face verso. L'effet de \"Tête Colossale Chronomal\" ne peut être utilisé qu'une fois par tour."
+      },
+      "image": {
+        "id": 52158283
+      }
+    },
+    {
+      "id": 88552992,
+      "set_number": "REDU-EN011",
+      "rarity": "common",
+      "name": {
+        "en": "Chronomaly Golden Jet",
+        "fr": "Jet Doré Chronomal"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "level": 4,
+      "atk": 1300,
+      "def": 1400,
+      "text": {
+        "en": "Once per turn: You can increase the Levels of all \"Chronomaly\" monsters you currently control by 1.",
+        "fr": "Une fois par tour : vous pouvez augmenter les Niveaux de tous les monstres \"Chronomal\" que vous contrôlez actuellement de 1."
+      },
+      "image": {
+        "id": 88552992
+      }
+    },
+    {
+      "id": 15941690,
+      "set_number": "REDU-EN012",
+      "rarity": "rare",
+      "name": {
+        "en": "Chronomaly Crystal Bones",
+        "fr": "Os de Cristal Chronomal"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "rock",
+      "level": 3,
+      "atk": 1300,
+      "def": 400,
+      "text": {
+        "en": "If your opponent controls a monster and you control no monsters, you can Special Summon this card (from your hand). When you do: You can Special Summon 1 \"Chronomaly\" monster from your hand or Graveyard, except \"Chronomaly Crystal Bones\".",
+        "fr": "Si votre adversaire contrôle un monstre et que vous n'en contrôlez aucun, vous pouvez Invoquer Spécialement cette carte (depuis votre main). Lorsque vous le faites : vous pouvez Invoquer Spécialement 1 monstre \"Chronomal\" (\"Os de Cristal Chronomal\" exclu) depuis votre main ou Cimetière."
+      },
+      "image": {
+        "id": 15941690
+      }
+    },
+    {
+      "id": 51435705,
+      "set_number": "REDU-EN013",
+      "rarity": "rare",
+      "name": {
+        "en": "Chronomaly Crystal Skull",
+        "fr": "Crâne de Cristal Chronomal"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "rock",
+      "level": 3,
+      "atk": 900,
+      "def": 600,
+      "text": {
+        "en": "If you control a face-up \"Chronomaly\" monster: You can discard this card to the Graveyard; add 1 \"Chronomaly\" monster from your Deck or Graveyard to your hand, except \"Chronomaly Crystal Skull\". The effect of \"Chronomaly Crystal Skull\" can only be used once per turn.",
+        "fr": "Si vous contrôlez un monstre \"Chronomal\" face recto : vous pouvez défausser cette carte au Cimetière ; ajoutez 1 monstre \"Chronomal\" (\"Crâne de Cristal Chronomal\" exclu) depuis votre Deck ou Cimetière à votre main. L'effet de \"Crâne de Cristal Chronomal\" ne peut être utilisé qu'une fois par tour."
+      },
+      "image": {
+        "id": 51435705
+      }
+    },
+    {
+      "id": 87430304,
+      "set_number": "REDU-EN014",
+      "rarity": "common",
+      "name": {
+        "en": "Chronomaly Moai",
+        "fr": "Moai Chronomal"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 5,
+      "atk": 1800,
+      "def": 1600,
+      "text": {
+        "en": "If you control a face-up \"Chronomaly\" monster, you can Special Summon this card (from your hand) in face-up Defense Position.",
+        "fr": "Si vous contrôlez un monstre \"Chronomal\" face recto, vous pouvez Invoquer Spécialement cette carte (depuis votre main) en Position de Défense face recto."
+      },
+      "image": {
+        "id": 87430304
+      }
+    },
+    {
+      "id": 14824019,
+      "set_number": "REDU-EN015",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Spellbook Magician of Prophecy",
+        "fr": "Magicien du Livre de Magie de la Prophétie"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "spellcaster",
+      "level": 2,
+      "atk": 500,
+      "def": 400,
+      "text": {
+        "en": "If this card is Normal Summoned or flipped face-up: Add 1 \"Spellbook\" Spell from your Deck to your hand.",
+        "fr": "Si cette carte est Invoquée Normalement ou retournée face recto : ajoutez 1 Magie \"Livre de Magie\" depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 14824019
+      }
+    },
+    {
+      "id": 40213117,
+      "set_number": "REDU-EN016",
+      "rarity": "common",
+      "name": {
+        "en": "Amores of Prophecy",
+        "fr": "Amores de la Prophétie"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "spellcaster",
+      "level": 3,
+      "atk": 600,
+      "def": 2000,
+      "text": {
+        "en": "Once per turn: You can reveal 1 \"Spellbook\" Spell Card in your hand; Special Summon 1 Level 4 or lower Spellcaster-Type monster from your hand.",
+        "fr": "Une fois par tour : vous pouvez révéler 1 Carte Magie \"Livre de Magie\" dans votre main ; Invoquez Spécialement 1 monstre de Type Magicien de max. Niveau 4 depuis votre main."
+      },
+      "image": {
+        "id": 40213117
+      }
+    },
+    {
+      "id": 87608852,
+      "set_number": "REDU-EN017",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Temperance of Prophecy",
+        "fr": "Tempérance de la Prophétie"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "spellcaster",
+      "level": 3,
+      "atk": 1000,
+      "def": 1000,
+      "text": {
+        "en": "During your Main Phase, if you have activated a \"Spellbook\" Spell Card previously this turn: You can Tribute this card; Special Summon 1 Level 5 or higher LIGHT or DARK Spellcaster-Type monster from your Deck. You cannot Special Summon another Level 5 or higher monster during the turn you activate this effect.",
+        "fr": "Durant votre Main Phase, si vous avez activé auparavant une Carte Magie \"Livre de Magie\" ce tour : vous pouvez Sacrifier cette carte ; Invoquez Spécialement 1 monstre LUMIÈRE ou TÉNÈBRES de Type Magicien de min. Niveau 5 depuis votre Deck. Vous ne pouvez pas Invoquer Spécialement d'autres monstres de min. Niveau 5 durant le tour où vous activez cet effet."
+      },
+      "image": {
+        "id": 87608852
+      }
+    },
+    {
+      "id": 13002461,
+      "set_number": "REDU-EN018",
+      "rarity": "common",
+      "name": {
+        "en": "Strength of Prophecy",
+        "fr": "Force de la Prophétie"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1500,
+      "def": 1400,
+      "text": {
+        "en": "Once per turn: You can shuffle 1 \"Spellbook\" Spell Card from your Graveyard into your Deck to target 1 face-up Spellcaster-Type monster on the field; increase its Level by 1 and its ATK by 500.",
+        "fr": "Une fois par tour : vous pouvez mélanger 1 Carte Magie \"Livre de Magie\" depuis votre Cimetière dans votre Deck pour cibler 1 monstre de Type Magicien face recto sur le Terrain ; augmentez son Niveau de 1 et son ATK de 500."
+      },
+      "image": {
+        "id": 13002461
+      }
+    },
+    {
+      "id": 49191560,
+      "set_number": "REDU-EN019",
+      "rarity": "common",
+      "name": {
+        "en": "Charioteer of Prophecy",
+        "fr": "Cocher de la Prophétie"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1800,
+      "def": 1300,
+      "text": {
+        "en": "Once per turn: You can discard 1 \"Spellbook\" Spell Card to target 1 Spellcaster-Type monster in your Graveyard; add that target to your hand.",
+        "fr": "Une fois par tour : vous pouvez défausser 1 Carte Magie \"Livre de Magie\" pour cibler 1 monstre de Type Magicien dans votre Cimetière ; ajoutez la cible à votre main."
+      },
+      "image": {
+        "id": 49191560
+      }
+    },
+    {
+      "id": 86585274,
+      "set_number": "REDU-EN020",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "High Priestess of Prophecy",
+        "fr": "Grande Prêtresse de la Prophétie"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "level": 7,
+      "atk": 2500,
+      "def": 2100,
+      "text": {
+        "en": "You can reveal 3 \"Spellbook\" Spells in your hand; Special Summon this card from your hand. Once per turn: You can banish 1 \"Spellbook\" Spell from your hand or GY, then target 1 card on the field; destroy that target.",
+        "fr": "Vous pouvez révéler 3 Magies \"Livre de Magie\" dans votre main ; Invoquez Spécialement cette carte depuis votre main. Une fois par tour : vous pouvez bannir 1 Magie \"Livre de Magie\" depuis votre main ou Cimetière, puis ciblez 1 carte sur le Terrain ; détruisez la cible."
+      },
+      "image": {
+        "id": 86585274
+      }
+    },
+    {
+      "id": 12980373,
+      "set_number": "REDU-EN021",
+      "rarity": "common",
+      "name": {
+        "en": "Madolche Mewfeuille",
+        "fr": "Miaoufeuille Magidolce"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 3,
+      "atk": 500,
+      "def": 300,
+      "text": {
+        "en": "When this card you control is destroyed by your opponent's card (either by battle or by card effect) and sent to your Graveyard: Shuffle this card into your Deck. When this card is Normal Summoned: You can Special Summon 1 \"Madolche\" monster from your hand.",
+        "fr": "Lorsque cette carte que vous contrôlez est détruite par une carte de votre adversaire (au combat ou par un effet de carte) et envoyée à votre Cimetière : mélangez cette carte dans votre Deck. Lorsque cette carte est Invoquée Normalement : vous pouvez Invoquer Spécialement 1 monstre \"Magidolce\" depuis votre main."
+      },
+      "image": {
+        "id": 12980373
+      }
+    },
+    {
+      "id": 49374988,
+      "set_number": "REDU-EN022",
+      "rarity": "common",
+      "name": {
+        "en": "Madolche Baaple",
+        "fr": "Mêrable Magidolce"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 3,
+      "atk": 0,
+      "def": 1800,
+      "text": {
+        "en": "If this card in your possession is destroyed by your opponent's card (by battle or card effect) and sent to your Graveyard: Shuffle this card into your Deck. Once per turn: You can target 1 Attack Position \"Madolche\" monster you control and 1 face-up Attack Position monster your opponent controls; if both monsters are still on the field, change them to face-up Defense Position, and if you do, the ones changed by this effect cannot have their battle positions changed until the end of your opponent's next turn.",
+        "fr": "Si cette carte en votre possession est détruite par une carte de votre adversaire (au combat ou par un effet de carte) et envoyée à votre Cimetière : mélangez cette carte dans votre Deck. Une fois par tour : vous pouvez cibler 1 monstre \"Magidolce\" en Position d'Attaque que vous contrôlez et 1 monstre en Position d'Attaque face recto contrôlé par votre adversaire ; si les deux monstres sont toujours sur le Terrain, changez-les en Position de Défense face recto, et si vous le faites, jusqu'à la fin du prochain tour de votre adversaire, ceux changés par cet effet ne peuvent pas changer de position de combat."
+      },
+      "image": {
+        "id": 49374988
+      }
+    },
+    {
+      "id": 75363626,
+      "set_number": "REDU-EN023",
+      "rarity": "rare",
+      "name": {
+        "en": "Madolche Chouxvalier",
+        "fr": "Chouvalier Magidolce"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1700,
+      "def": 1300,
+      "text": {
+        "en": "When this card you control is destroyed by your opponent's card (either by battle or by card effect) and sent to your Graveyard: Shuffle this card into your Deck. Your opponent cannot target face-up \"Madolche\" monsters for attacks, except \"Madolche Chouxvalier\".",
+        "fr": "Lorsque cette carte que vous contrôlez est détruite par une carte de votre adversaire (au combat ou par un effet de carte) et envoyée à votre Cimetière : mélangez cette carte dans votre Deck. Votre adversaire ne peut pas cibler de monstres \"Magidolce\" face recto (\"Chouvalier Magidolce\" exclu) avec une attaque."
+      },
+      "image": {
+        "id": 75363626
+      }
+    },
+    {
+      "id": 11868731,
+      "set_number": "REDU-EN024",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Madolche Magileine",
+        "fr": "Magideleine Magidolce"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1400,
+      "def": 1200,
+      "text": {
+        "en": "If this card in your possession is destroyed by an opponent's card and sent to your GY: Shuffle this card into the Deck. When this card is Normal or Flip Summoned: You can add 1 \"Madolche\" monster from your Deck to your hand.",
+        "fr": "Si cette carte en votre possession est détruite par une carte de l'adversaire et envoyée à votre Cimetière : mélangez cette carte dans le Deck. Lorsque cette carte est Invoquée Normalement ou par Flip : vous pouvez ajouter 1 monstre \"Magidolce\" depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 11868731
+      }
+    },
+    {
+      "id": 48252330,
+      "set_number": "REDU-EN025",
+      "rarity": "common",
+      "name": {
+        "en": "Madolche Butlerusk",
+        "fr": "Majordoscotte Magidolce"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1500,
+      "def": 800,
+      "text": {
+        "en": "When this card you control is destroyed by your opponent's card (either by battle or by card effect) and sent to your Graveyard: Shuffle this card into your Deck. When this card is Normal Summoned: You can add 1 Field Spell Card from your Deck to your hand. There must be another face-up \"Madolche\" monster on the field to activate and to resolve this effect.",
+        "fr": "Lorsque cette carte que vous contrôlez est détruite par une carte de votre adversaire (au combat ou par un effet de carte) et envoyée à votre Cimetière : mélangez cette carte dans votre Deck. Lorsque cette carte est Invoquée Normalement : vous pouvez ajouter 1 Carte Magie de Terrain depuis votre Deck à votre main. Il doit y avoir un autre monstre \"Magidolce\" face recto sur le Terrain pour activer et résoudre cet effet."
+      },
+      "image": {
+        "id": 48252330
+      }
+    },
+    {
+      "id": 74641045,
+      "set_number": "REDU-EN026",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Madolche Puddingcess",
+        "fr": "Puddingcesse Magidolce"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "fairy",
+      "level": 5,
+      "atk": 1000,
+      "def": 1000,
+      "text": {
+        "en": "If this card in your possession is destroyed by your opponent's card (by battle or card effect) and sent to your Graveyard: Shuffle this card into the Deck. While you have no monsters in your Graveyard, this card gains 800 ATK and DEF. After damage calculation, when this card battles an opponent's monster: You can target 1 card your opponent controls; destroy that target.",
+        "fr": "Gagne 800 ATK/DEF tant que vous n'avez aucun monstre dans votre Cimetière. Si cette carte en votre possession est détruite par une carte de l'adversaire et envoyée à votre Cimetière : mélangez cette carte dans le Deck. Après le calcul des dommages, si cette carte combat un monstre de l'adversaire : vous pouvez cibler 1 carte contrôlée par votre adversaire ; détruisez la cible."
+      },
+      "image": {
+        "id": 74641045
+      }
+    },
+    {
+      "id": 1045143,
+      "set_number": "REDU-EN027",
+      "rarity": "rare",
+      "name": {
+        "en": "Geargiano Mk-II",
+        "fr": "Geargiano Mk-II"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 3,
+      "atk": 1000,
+      "def": 500,
+      "text": {
+        "en": "When this card is Normal or Flip Summoned: You can Special Summon 1 \"Geargia\" monster from your hand or Graveyard in Defense Position.",
+        "fr": "Lorsque cette carte est Invoquée Normalement ou par Flip : vous pouvez Invoquer Spécialement 1 monstre \"Geargia\" depuis votre main ou Cimetière en Position de Défense."
+      },
+      "image": {
+        "id": 1045143
+      }
+    },
+    {
+      "id": 47030842,
+      "set_number": "REDU-EN028",
+      "rarity": "common",
+      "name": {
+        "en": "Geargiaccelerator",
+        "fr": "Geargiaccélérateur"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 4,
+      "atk": 1400,
+      "def": 800,
+      "text": {
+        "en": "If you control a \"Geargia\" monster, you can Special Summon this card (from your hand) in Defense Position. When this card is sent from the field to the Graveyard: You can target 1 \"Geargia\" monster in your Graveyard, except \"Geargiaccelerator\"; add that target to your hand.",
+        "fr": "Si vous contrôlez un monstre \"Geargia\", vous pouvez Invoquer Spécialement cette carte (depuis votre main) en Position de Défense. Lorsque cette carte est envoyée depuis le Terrain au Cimetière : vous pouvez cibler 1 monstre \"Geargia\" (\"Geargiaccélérateur\" exclu) dans votre Cimetière ; ajoutez la cible à votre main."
+      },
+      "image": {
+        "id": 47030842
+      }
+    },
+    {
+      "id": 73428497,
+      "set_number": "REDU-EN029",
+      "rarity": "rare",
+      "name": {
+        "en": "Geargiarsenal",
+        "fr": "Geargiarsenal"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 4,
+      "atk": 1500,
+      "def": 500,
+      "text": {
+        "en": "This card gains 200 ATK for each \"Geargia\" monster you control. You can Tribute this card; Special Summon 1 \"Geargia\" monster from your Deck in Defense Position, except \"Geargiarsenal\".",
+        "fr": "Cette carte gagne 200 ATK pour chaque monstre \"Geargia\" que vous contrôlez. Vous pouvez Sacrifier cette carte ; Invoquez Spécialement 1 monstre \"Geargia\" (\"Geargiarsenal\" exclu) depuis votre Deck en Position de Défense."
+      },
+      "image": {
+        "id": 73428497
+      }
+    },
+    {
+      "id": 923596,
+      "set_number": "REDU-EN030",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Geargiarmor",
+        "fr": "Geargiarmure"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 4,
+      "atk": 1100,
+      "def": 1900,
+      "text": {
+        "en": "Once per turn: You can change this card to face-down Defense Position. When this card is flipped face-up: You can add 1 \"Geargia\" monster from your Deck to your hand, except \"Geargiarmor\".",
+        "fr": "Une fois par tour : vous pouvez changer cette carte en Position de Défense face verso. Lorsque cette carte est retournée face recto : vous pouvez ajouter 1 monstre \"Geargia\" (\"Geargiarmure\" exclu) depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 923596
+      }
+    },
+    {
+      "id": 36318200,
+      "set_number": "REDU-EN031",
+      "rarity": "common",
+      "name": {
+        "en": "Uniflora, Mystical Beast of the Forest",
+        "fr": "Uniflora, Bête Mystique de la Forêt"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 1,
+      "atk": 700,
+      "def": 500,
+      "text": {
+        "en": "If all the monsters in your Graveyard are Beast-Type: You can Tribute this card; Special Summon 1 Beast-Type monster from your hand or Graveyard, except \"Uniflora, Mystical Beast of the Forest\", but it cannot attack this turn.",
+        "fr": "Si tous les monstres dans votre Cimetière sont de Type Bête : vous pouvez Sacrifier cette carte ; Invoquez Spécialement 1 monstre de Type Bête (\"Uniflora, Bête Mystique de la Forêt\" exclu) depuis votre main ou Cimetière, mais il ne peut pas attaquer ce tour."
+      },
+      "image": {
+        "id": 36318200
+      }
+    },
+    {
+      "id": 73702909,
+      "set_number": "REDU-EN032",
+      "rarity": "common",
+      "name": {
+        "en": "Little Trooper",
+        "fr": "Petit Soldat"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 1,
+      "atk": 900,
+      "def": 500,
+      "text": {
+        "en": "If this card is destroyed by battle: You can Special Summon 1 Level 2 or lower Warrior-Type monster from your Deck in face-down Defense Position.",
+        "fr": "Si cette carte est détruite au combat : vous pouvez Invoquer Spécialement 1 monstre de Type Guerrier de max. Niveau 2 depuis votre Deck en Position de Défense face verso."
+      },
+      "image": {
+        "id": 73702909
+      }
+    },
+    {
+      "id": 9791914,
+      "set_number": "REDU-EN033",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Silver Sentinel",
+        "fr": "Sentinelle Argent"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1500,
+      "def": 1300,
+      "text": {
+        "en": "You can Set this card from your hand to your Spell & Trap Card Zone as a Spell Card. During the End Phase of the turn this Set card in your Spell & Trap Card Zone was destroyed by an opponent's card effect and sent to the Graveyard: Target 1 card your opponent controls (if possible); Special Summon this card from the Graveyard, and if you do, destroy that target (if any).",
+        "fr": "Vous pouvez Poser cette carte depuis votre main dans votre Zone Carte Magie & Piège comme une Carte Magie. Durant la End Phase du tour où cette carte Posée dans votre Zone Carte Magie & Piège a été détruite par un effet de carte de votre adversaire et envoyée au Cimetière : ciblez 1 carte contrôlée par votre adversaire (si possible) ; Invoquez Spécialement cette carte depuis le Cimetière, et si vous le faites, détruisez la cible (s'il y en a une)."
+      },
+      "image": {
+        "id": 9791914
+      }
+    },
+    {
+      "id": 35195612,
+      "set_number": "REDU-EN034",
+      "rarity": "rare",
+      "name": {
+        "en": "Dust Knight",
+        "fr": "Chevalier de Poussière"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1400,
+      "def": 1200,
+      "text": {
+        "en": "FLIP: Send 1 EARTH monster from your Deck to the Graveyard.",
+        "fr": "FLIP : Envoyez 1 monstre TERRE depuis votre Deck au Cimetière."
+      },
+      "image": {
+        "id": 35195612
+      }
+    },
+    {
+      "id": 72580321,
+      "set_number": "REDU-EN035",
+      "rarity": "common",
+      "name": {
+        "en": "Block Golem",
+        "fr": "Golem en Briques"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 3,
+      "atk": 1000,
+      "def": 1500,
+      "text": {
+        "en": "If all the monsters in your Graveyard are EARTH: You can Tribute this card to target 2 Level 4 or lower Rock-Type monsters in your Graveyard, except \"Block Golem\"; Special Summon those targets, but their effects that activate on the field cannot be activated this turn.",
+        "fr": "Si tous les monstres dans votre Cimetière sont TERRE : vous pouvez Sacrifier cette carte, puis ciblez 2 monstres Rocher de max. Niveau 4 (\"Golem en Briques\" exclu) dans votre Cimetière ; Invoquez Spécialement ces monstres Rocher, mais leurs effets qui s'activent sur le Terrain ne peuvent pas être activés ce tour."
+      },
+      "image": {
+        "id": 72580321
+      }
+    },
+    {
+      "id": 8078366,
+      "set_number": "REDU-EN036",
+      "rarity": "common",
+      "name": {
+        "en": "Atlantean Attack Squad",
+        "fr": "Escouade d'Attaque de l'Atlantide"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "sea_serpent",
+      "level": 3,
+      "atk": 1400,
+      "def": 0,
+      "text": {
+        "en": "This card gains 800 ATK while you control a face-up Fish, Sea Serpent, or Aqua-Type monster other than this card.",
+        "fr": "Cette carte gagne 800 ATK tant que vous contrôlez un monstre de Type Poisson/Serpent de Mer/Aqua face recto (cette carte exclue)."
+      },
+      "image": {
+        "id": 8078366
+      }
+    },
+    {
+      "id": 35073065,
+      "set_number": "REDU-EN037",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Illusory Snatcher",
+        "fr": "Ravisseur Illusoire"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 7,
+      "atk": 2400,
+      "def": 1000,
+      "text": {
+        "en": "When you Tribute Summon a monster: You can Special Summon this card from your hand, and if you do, the Type, Attribute, and Level of this card become the same as that face-up Tribute Summoned monster.",
+        "fr": "Lorsque vous Invoquez par Sacrifice un monstre : vous pouvez Invoquer Spécialement cette carte depuis votre main, et si vous le faites, le Type, Attribut et Niveau de cette carte deviennent les mêmes que ceux du monstre face recto Invoqué par Sacrifice."
+      },
+      "image": {
+        "id": 35073065
+      }
+    },
+    {
+      "id": 61468779,
+      "set_number": "REDU-EN038",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Grandsoil the Elemental Lord",
+        "fr": "Grandsoil le Seigneur Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast_warrior",
+      "level": 8,
+      "atk": 2800,
+      "def": 2200,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must be Special Summoned (from your hand) by having exactly 5 EARTH monsters in your GY. When this card is Special Summoned: You can target 1 monster in either player's GY; Special Summon that target. You can only use this effect of \"Grandsoil the Elemental Lord\" once per turn. If this face-up card leaves the field, skip the Battle Phase of your next turn.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Uniquement Invocable Spécialement (depuis votre main) en ayant exactement 5 monstres TERRE dans votre Cimetière. Lorsque cette carte est Invoquée Spécialement : vous pouvez cibler 1 monstre dans l'un des Cimetières ; Invoquez Spécialement la cible. Vous ne pouvez utiliser cet effet de \"Grandsoil le Seigneur Élémentaire\" qu'une fois par tour. Si cette carte face recto quitte le Terrain, sautez la Battle Phase de votre prochain tour."
+      },
+      "image": {
+        "id": 61468779
+      }
+    },
+    {
+      "id": 7852878,
+      "set_number": "REDU-EN039",
+      "rarity": "short_print",
+      "name": {
+        "en": "Three Thousand Needles",
+        "fr": "Trois Mille Aiguilles"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 8,
+      "atk": 3000,
+      "def": 1800,
+      "text": {
+        "en": "At the end of the Damage Step, if this Defense Position card was attacked by a monster whose ATK is lower than this card's DEF: Destroy the attacking monster.",
+        "fr": "À la fin de la Damage Step, si cette carte en Position de Défense a été attaquée par un monstre dont l'ATK est inférieure à la DEF de cette carte : détruisez le monstre attaquant."
+      },
+      "image": {
+        "id": 7852878
+      }
+    },
+    {
+      "id": 34251483,
+      "set_number": "REDU-EN040",
+      "rarity": "short_print",
+      "name": {
+        "en": "Goblin Marauding Squad",
+        "fr": "Unité Gobeline de Pillage"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast_warrior",
+      "level": 4,
+      "atk": 1900,
+      "def": 0,
+      "text": {
+        "en": "When this card declares an attack, your opponent cannot activate cards or effects. If this card attacks, it is changed to Defense Position at the end of the Battle Phase, and its battle position cannot be changed until the End Phase of your next turn.",
+        "fr": "Lorsque cette carte déclare une attaque, votre adversaire ne peut ni activer de cartes ni d'effets. Si cette carte attaque, à la fin de la Battle Phase, elle est changée en Position de Défense, et jusqu'à la End Phase de votre prochain tour, sa position de combat ne peut pas être changée."
+      },
+      "image": {
+        "id": 34251483
+      }
+    },
+    {
+      "id": 60645181,
+      "set_number": "REDU-EN041",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Heroic Champion - Excalibur",
+        "fr": "Champion Héroïque - Excalibur"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "rank": 4,
+      "atk": 2000,
+      "def": 2000,
+      "text": {
+        "en": "2 Level 4 Warrior-Type monsters\nOnce per turn: You can detach 2 Xyz Materials from this card; this card's ATK becomes double its original ATK until your opponent's next End Phase.",
+        "fr": "2 monstres Guerrier de Niveau 4\nUne fois par tour : vous pouvez détacher 2 Matériels de cette carte ; jusqu'à la fin du tour de votre adversaire, l'ATK de cette carte devient le double de son ATK d'origine."
+      },
+      "image": {
+        "id": 60645181
+      }
+    },
+    {
+      "id": 93730230,
+      "set_number": "REDU-EN042",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Chronomaly Crystal Chrononaut",
+        "fr": "Chrononaute de Cristal Chronomal"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "psychic",
+      "rank": 3,
+      "atk": 2100,
+      "def": 1000,
+      "text": {
+        "en": "2 Level 3 monsters\nOnce per turn, when this card is targeted for an attack: You can detach 1 Xyz Material from this card; this turn, this card cannot be destroyed by battle or by card effects, also your opponent takes any Battle Damage you would have taken from battles involving this card.",
+        "fr": "2 monstres de Niveau 3\nUne fois par tour, lorsque cette carte est ciblée par une attaque : vous pouvez détacher 1 Matériel Xyz de cette carte ; ce tour, cette carte ne peut être détruite ni au combat ni par des effets de carte, et aussi, votre adversaire reçoit les dommages de combat que vous auriez dû recevoir de combats impliquant cette carte."
+      },
+      "image": {
+        "id": 93730230
+      }
+    },
+    {
+      "id": 39139935,
+      "set_number": "REDU-EN043",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Number 33: Chronomaly Machu Mech",
+        "fr": "Numéro 33 : Machu Mech Chronomal"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "rank": 5,
+      "atk": 2400,
+      "def": 1500,
+      "text": {
+        "en": "2 Level 5 monsters\nOnce per turn: You can detach 1 Xyz Material from this card to target 1 face-up monster your opponent controls; inflict damage to your opponent equal to the difference between its original ATK and current ATK, and if you do, this card gains ATK equal to the damage inflicted.",
+        "fr": "2 monstres de Niveau 5\nUne fois par tour : vous pouvez détacher 1 Matériel Xyz de cette carte pour cibler 1 monstre face recto contrôlé par votre adversaire ; infligez des dommages à votre adversaire égaux à la différence entre son ATK d'origine et son ATK actuelle, et si vous le faites, cette carte gagne une ATK égale aux dommages infligés."
+      },
+      "image": {
+        "id": 39139935
+      }
+    },
+    {
+      "id": 66523544,
+      "set_number": "REDU-EN044",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Superdimensional Robot Galaxy Destroyer",
+        "fr": "Destructeur Galactique Superdimensionnel"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "rank": 10,
+      "atk": 5000,
+      "def": 2000,
+      "text": {
+        "en": "3 Level 10 monsters\nOnce per turn: You can detach 1 Xyz Material from this card; destroy all Spell and Trap Cards your opponent controls. Your opponent cannot activate Spell/Trap Cards in response to this effect's activation.",
+        "fr": "3 monstres de Niveau 10\nUne fois par tour : vous pouvez détacher 1 Matériel de cette carte ; détruisez toutes les Magies/Pièges contrôlés par votre adversaire. Votre adversaire ne peut pas activer de Cartes Magie/Piège en réponse à l'activation de cet effet."
+      },
+      "image": {
+        "id": 66523544
+      }
+    },
+    {
+      "id": 92918648,
+      "set_number": "REDU-EN045",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Hierophant of Prophecy",
+        "fr": "Hiérophante de la Prophétie"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "rank": 7,
+      "atk": 2800,
+      "def": 2600,
+      "text": {
+        "en": "2 Level 7 Spellcaster-Type monsters\n Once per turn: You can detach 1 Xyz Material from this card; destroy Spell/Trap Card(s) your opponent controls, up to the number of \"Spellbook\" Spell Cards in your Graveyard.",
+        "fr": "2 monstres de Type Magicien de Niveau 7\nUne fois par tour : vous pouvez détacher 1 Matériel Xyz de cette carte ; détruisez un nombre de Cartes Magie/Piège contrôlées par votre adversaire inférieur ou égal au nombre de Cartes Magie \"Livre de Magie\" dans votre Cimetière."
+      },
+      "image": {
+        "id": 92918648
+      }
+    },
+    {
+      "id": 28912357,
+      "set_number": "REDU-EN046",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Gear Gigant X",
+        "fr": "Gear Gigant X"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "rank": 4,
+      "atk": 2300,
+      "def": 1500,
+      "text": {
+        "en": "2 Level 4 Machine-Type monsters\nOnce per turn: You can detach 1 Xyz Material from this card; add 1 Level 4 or lower Machine-Type monster from your Deck or Graveyard to your hand. When this card leaves the field: You can target 1 Level 3 or lower \"Geargia\" monster in your Graveyard; Special Summon that target.",
+        "fr": "2 monstres Machine de Niveau 4\nUne fois par tour : vous pouvez détacher 1 Matériel de cette carte ; ajoutez 1 monstre Machine de max. Niveau 4 depuis votre Deck ou Cimetière à votre main. Lorsque cette carte face recto quitte le Terrain : vous pouvez cibler 1 monstre \"Geargia\" de max. Niveau 3 dans votre Cimetière ; Invoquez Spécialement la cible."
+      },
+      "image": {
+        "id": 28912357
+      }
+    },
+    {
+      "id": 65301952,
+      "set_number": "REDU-EN047",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Alchemic Magician",
+        "fr": "Magicienne Alchimique"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "rank": 4,
+      "atk": 1500,
+      "def": 1500,
+      "text": {
+        "en": "3 Level 4 Spellcaster-Type monsters\nThis card gains 200 ATK for each Spell Card in your Graveyard. Once per turn, during your End Phase: You can detach 1 Xyz Material from this card and send 1 card from your hand to the Graveyard; choose 1 Spell Card from your Deck, then Set it in your Spell & Trap Card Zone.",
+        "fr": "3 monstres de Type Magicien de Niveau 4\nCette carte gagne 200 ATK pour chaque Carte Magie dans votre Cimetière. Une fois par tour, durant votre End Phase : vous pouvez détacher 1 Matériel Xyz de cette carte et envoyer 1 carte depuis votre main au Cimetière ; choisissez 1 Carte Magie depuis votre Deck, puis Posez-la dans votre Zone Carte Magie & Piège."
+      },
+      "image": {
+        "id": 65301952
+      }
+    },
+    {
+      "id": 91895091,
+      "set_number": "REDU-EN048",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Soul of Silvermountain",
+        "fr": "Âme de la Montagne Argent"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "rank": 3,
+      "atk": 1800,
+      "def": 2200,
+      "text": {
+        "en": "2 Level 3 EARTH monsters\r\nOnce per turn: You can detach 1 Xyz Material from this card to target 1 Set card in your opponent's Spell & Trap Card Zone; it cannot be activated while this card is face-up on the field. If this card destroys an opponent's monster by battle while it has Xyz Material: You can target 1 EARTH monster in your Graveyard; Special Summon that target in face-up Defense Position.",
+        "fr": "2 monstres TERRE de Niveau 3\nUne fois par tour : vous pouvez détacher 1 Matériel Xyz de cette carte pour cibler 1 carte Posée dans la Zone Carte Magie & Piège de votre adversaire ; elle ne peut pas être activée tant que cette carte est face recto sur le Terrain. Si cette carte détruit un monstre de votre adversaire au combat tant qu'elle a du Matériel Xyz : vous pouvez cibler 1 monstre TERRE dans votre Cimetière ; Invoquez Spécialement la cible en Position de Défense face recto."
+      },
+      "image": {
+        "id": 91895091
+      }
+    },
+    {
+      "id": 28290705,
+      "set_number": "REDU-EN049",
+      "rarity": "rare",
+      "name": {
+        "en": "Fairy King Albverdich",
+        "fr": "Roi des Fées Albverdich"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "plant",
+      "rank": 4,
+      "atk": 2300,
+      "def": 1400,
+      "text": {
+        "en": "2 Level 4 EARTH monsters\nOnce per turn: You can detach 1 Xyz Material from this card; all non-EARTH monsters currently on the field lose 500 ATK and DEF.",
+        "fr": "2 monstres TERRE de Niveau 4\nUne fois par tour : vous pouvez détacher 1 Matériel Xyz de cette carte ; tous les monstres non-TERRE actuellement sur le Terrain perdent 500 ATK/DEF."
+      },
+      "image": {
+        "id": 28290705
+      }
+    },
+    {
+      "id": 64689404,
+      "set_number": "REDU-EN050",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Sword Breaker",
+        "fr": "Briseur d'Épée"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "rank": 6,
+      "atk": 2700,
+      "def": 1000,
+      "text": {
+        "en": "2 Level 6 monsters\nOnce per turn: You can detach 1 Xyz Material from this card to declare 1 Monster Type; this card gains the following effect. At the start of the Damage Step, if this card battles a monster of a Type that has been declared: Destroy that monster.",
+        "fr": "2 monstres de Niveau 6\nUne fois par tour : vous pouvez détacher 1 Matériel Xyz de cette carte pour déclarer 1 Type de Monstre ; cette carte gagne l'effet suivant. Au début de la Damage Step, si cette carte combat un monstre du Type qui a été déclaré : détruisez le monstre."
+      },
+      "image": {
+        "id": 64689404
+      }
+    },
+    {
+      "id": 90673413,
+      "set_number": "REDU-EN051",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Gagagarevenge",
+        "fr": "Gagagarevanche"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Target 1 \"Gagaga\" monster in your Graveyard; Special Summon it and equip it with this card. When this card leaves the field, destroy the equipped monster. When this card is sent to the Graveyard because the equipped monster was used as an Xyz Material: All Xyz Monsters you currently control gain 300 ATK.",
+        "fr": "Ciblez 1 monstre \"Gagaga\" dans votre Cimetière ; Invoquez-le Spécialement et équipez-le avec cette carte. Lorsque cette carte quitte le Terrain, détruisez le monstre équipé. Lorsque cette carte est envoyée au Cimetière parce que le monstre équipé a été utilisé comme Matériel Xyz : tous les Monstres Xyz que vous contrôlez actuellement gagnent 300 ATK."
+      },
+      "image": {
+        "id": 90673413
+      }
+    },
+    {
+      "id": 27068117,
+      "set_number": "REDU-EN052",
+      "rarity": "common",
+      "name": {
+        "en": "Overlay Regen",
+        "fr": "Régénérateur Habillé"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 face-up Xyz Monster on the field; attach this card to it as an Xyz Material.",
+        "fr": "Ciblez 1 Monstre Xyz face recto sur le Terrain ; attachez-lui cette carte comme Matériel Xyz."
+      },
+      "image": {
+        "id": 27068117
+      }
+    },
+    {
+      "id": 53466826,
+      "set_number": "REDU-EN053",
+      "rarity": "common",
+      "name": {
+        "en": "Heroic Chance",
+        "fr": "Chance Héroïque"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 face-up \"Heroic\" monster you control; this turn, double its ATK, but it cannot attack your opponent directly. You can only activate 1 \"Heroic Chance\" per turn.",
+        "fr": "Ciblez 1 monstre \"Héroïque\" face recto que vous contrôlez ; ce tour, doublez son ATK, mais il ne peut pas attaquer directement votre adversaire. Vous ne pouvez activer qu'1 \"Chance Héroïque\" par tour."
+      },
+      "image": {
+        "id": 53466826
+      }
+    },
+    {
+      "id": 90951921,
+      "set_number": "REDU-EN054",
+      "rarity": "common",
+      "name": {
+        "en": "Chronomaly Technology",
+        "fr": "Technologie Chronomal"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 \"Chronomaly\" monster in your Graveyard; banish it, then look at the top 2 cards of your Deck, add 1 of them to your hand, and send the other to the Graveyard. You can only activate 1 \"Chronomaly Technology\" per turn. You cannot Special Summon any monsters during the turn you activate this card, except \"Chronomaly\" monsters.",
+        "fr": "Ciblez 1 monstre \"Chronomal\" dans votre Cimetière ; bannissez-le, puis regardez les 2 cartes du dessus de votre Deck, ajoutez-en 1 à votre main et envoyez l'autre au Cimetière. Vous ne pouvez activer qu'1 \"Technologie Chronomal\" par tour. Vous ne pouvez pas Invoquer Spécialement de monstres (monstres \"Chronomal\" exclus) durant le tour où vous activez cette carte."
+      },
+      "image": {
+        "id": 90951921
+      }
+    },
+    {
+      "id": 26345570,
+      "set_number": "REDU-EN055",
+      "rarity": "common",
+      "name": {
+        "en": "Chronomaly Pyramid Eye Tablet",
+        "fr": "Tablette de l'Œil Pyramide Chronomal"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "All \"Chronomaly\" monsters you control gain 800 ATK.",
+        "fr": "Tous les monstres \"Chronomal\" que vous contrôlez gagnent 800 ATK."
+      },
+      "image": {
+        "id": 26345570
+      }
+    },
+    {
+      "id": 52340274,
+      "set_number": "REDU-EN056",
+      "rarity": "common",
+      "name": {
+        "en": "Galaxy Queen's Light",
+        "fr": "Lumière de la Reine Galactique"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 face-up Level 7 or higher monster you control; the Levels of all other face-up monsters you currently control become the current Level of that monster, until the End Phase.",
+        "fr": "Ciblez 1 monstre de min. Niveau 7 face recto que vous contrôlez ; jusqu'à la End Phase, les Niveaux de tous les autres monstres face recto que vous contrôlez actuellement deviennent le Niveau actuel du monstre."
+      },
+      "image": {
+        "id": 52340274
+      }
+    },
+    {
+      "id": 89739383,
+      "set_number": "REDU-EN057",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Spellbook of Secrets",
+        "fr": "Livre de Magie des Secrets"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Add 1 \"Spellbook\" card from your Deck to your hand, except \"Spellbook of Secrets\". You can only activate 1 \"Spellbook of Secrets\" per turn.",
+        "fr": "Ajoutez 1 carte \"Livre de Magie\" (\"Livre de Magie des Secrets\" exclu) depuis votre Deck à votre main. Vous ne pouvez activer qu'1 \"Livre de Magie des Secrets\" par tour."
+      },
+      "image": {
+        "id": 89739383
+      }
+    },
+    {
+      "id": 25123082,
+      "set_number": "REDU-EN058",
+      "rarity": "common",
+      "name": {
+        "en": "Spellbook of Power",
+        "fr": "Livre de Magie de la Puissance"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 Spellcaster monster you control; this turn, it gains 1000 ATK. And if it does, each time it destroys an opponent's monster by battle this turn: You can add 1 \"Spellbook\" Spell from your Deck to your hand. You can only activate 1 \"Spellbook of Power\" per turn.",
+        "fr": "Ciblez 1 monstre Magicien que vous contrôlez ; ce tour, il gagne 1000 ATK. Et s'il le fait, chaque fois qu'il détruit un monstre de l'adversaire au combat ce tour : vous pouvez ajouter 1 Magie \"Livre de Magie\" depuis votre Deck à votre main. Vous ne pouvez activer qu'1 \"Livre de Magie de la Puissance\" par tour."
+      },
+      "image": {
+        "id": 25123082
+      }
+    },
+    {
+      "id": 52628687,
+      "set_number": "REDU-EN059",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Spellbook of Life",
+        "fr": "Livre de Magie de la Vie"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Banish 1 Spellcaster-Type monster from your Graveyard and reveal 1 other \"Spellbook\" Spell Card in your hand to target 1 Spellcaster-Type monster in your Graveyard; Special Summon that target in face-up Attack Position and equip it with this card. The equipped monster's Level is increased by the Level of the monster that was banished for this card's activation. You can only activate 1 \"Spellbook of Life\" per turn.",
+        "fr": "Bannissez 1 monstre de Type Magicien depuis votre Cimetière et révélez 1 autre Carte Magie \"Livre de Magie\" dans votre main pour cibler 1 monstre de Type Magicien dans votre Cimetière ; Invoquez Spécialement la cible en Position d'Attaque face recto et équipez-la avec cette carte. Le Niveau du monstre équipé est augmenté du Niveau du monstre qui a été banni pour l'activation de cette carte. Vous ne pouvez activer qu'1 \"Livre de Magie de la Vie\" par tour."
+      },
+      "image": {
+        "id": 52628687
+      }
+    },
+    {
+      "id": 88616795,
+      "set_number": "REDU-EN060",
+      "rarity": "rare",
+      "name": {
+        "en": "Spellbook of Wisdom",
+        "fr": "Livre de Magie de la Sagesse"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Target 1 Spellcaster monster on the field, then activate 1 of these effects;\n● That face-up monster is unaffected by other Spell effects this turn.\n● That face-up monster is unaffected by Trap effects this turn.",
+        "fr": "Ciblez 1 monstre Magicien sur le Terrain, puis activez 1 de ces effets ;\n●Ce tour, le monstre face recto n'est pas affecté par d'autres effets de Magie.\n●Ce tour, le monstre face recto n'est pas affecté par des effets de Piège."
+      },
+      "image": {
+        "id": 88616795
+      }
+    },
+    {
+      "id": 14001430,
+      "set_number": "REDU-EN061",
+      "rarity": "common",
+      "name": {
+        "en": "Madolche Chateau",
+        "fr": "Château Magidolce"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "When this card is activated: Shuffle all \"Madolche\" monsters in your Graveyard into the Deck. All \"Madolche\" monsters on the field gain 500 ATK and DEF. If a monster(s) in your Graveyard would be returned to the Deck by the effect of a \"Madolche\" monster, you can add it to your hand instead.",
+        "fr": "Lorsque cette carte est activée : mélangez tous les monstres \"Magidolce\" dans votre Cimetière dans le Deck. Tous les monstres \"Magidolce\" sur le Terrain gagnent 500 ATK/DEF. Si un ou plusieurs monstres dans votre Cimetière vont être renvoyés dans le Deck par l'effet d'un monstre \"Magidolce\", vous pouvez les ajouter à votre main à la place."
+      },
+      "image": {
+        "id": 14001430
+      }
+    },
+    {
+      "id": 51405049,
+      "set_number": "REDU-EN062",
+      "rarity": "common",
+      "name": {
+        "en": "Where Arf Thou?",
+        "fr": "Woùf es-tu ?"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "If you control a face-up Level 1 monster: Add 1 Level 1 monster from your Deck to your hand. During the End Phase of this turn, take 2000 damage if you did not Normal Summon the added monster, or a card with the same name, after activating this card.",
+        "fr": "Si vous contrôlez un monstre de Niveau 1 : ajoutez 1 monstre de Niveau 1 depuis votre Deck à votre main. Durant la End Phase de ce tour après avoir activé cette carte, recevez 2000 points de dommages si vous n'avez pas Invoqué Normalement le monstre ajouté ou une carte du même nom."
+      },
+      "image": {
+        "id": 51405049
+      }
+    },
+    {
+      "id": 87890143,
+      "set_number": "REDU-EN063",
+      "rarity": "common",
+      "name": {
+        "en": "Generation Force",
+        "fr": "La Force des Générations"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "If you control an Xyz Monster: Add 1 \"Xyz\" card from your Deck to your hand.",
+        "fr": "Si vous contrôlez un Monstre Xyz : ajoutez 1 carte \"Xyz\" depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 87890143
+      }
+    },
+    {
+      "id": 14289852,
+      "set_number": "REDU-EN064",
+      "rarity": "common",
+      "name": {
+        "en": "Catapult Zone",
+        "fr": "Zone Catapulte"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "Once per turn, if a monster you control would be destroyed by battle, you can send 1 Rock-Type monster from your Deck to the Graveyard instead.",
+        "fr": "Une fois par tour, si un monstre que vous contrôlez va être détruit au combat, vous pouvez envoyer 1 monstre de Type Rocher depuis votre Deck au Cimetière à la place."
+      },
+      "image": {
+        "id": 14289852
+      }
+    },
+    {
+      "id": 40383551,
+      "set_number": "REDU-EN065",
+      "rarity": "short_print",
+      "name": {
+        "en": "Cold Feet",
+        "fr": "Pieds Glacés"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "You cannot activate, Set, or use the effects of any Spell/Trap Cards this turn.",
+        "fr": "Ce tour, vous ne pouvez ni activer ou Poser de Cartes Magie/Piège ni utiliser d'effets de Carte Magie/Piège."
+      },
+      "image": {
+        "id": 40383551
+      }
+    },
+    {
+      "id": 86778566,
+      "set_number": "REDU-EN066",
+      "rarity": "common",
+      "name": {
+        "en": "Impenetrable Attack",
+        "fr": "Attaque Impénétrable"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "During the Battle Phase, activate 1 of these effects.\n● Target 1 monster on the field; it cannot be destroyed by battle or by card effects during this Battle Phase.\n● You take no battle damage during this Battle Phase.",
+        "fr": "Durant la Battle Phase, activez 1 de ces effets.\n ●Ciblez 1 monstre sur le Terrain ; durant cette Battle Phase, il ne peut être détruit ni au combat ni par des effets de carte.\n ●Durant cette Battle Phase, vous ne recevez aucun dommage de combat."
+      },
+      "image": {
+        "id": 86778566
+      }
+    },
+    {
+      "id": 13166204,
+      "set_number": "REDU-EN067",
+      "rarity": "common",
+      "name": {
+        "en": "Gagagarush",
+        "fr": "Gagagarush"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When a face-up \"Gagaga\" monster(s) you control is targeted by the effect of an opponent's monster: Negate the effect of that opponent's monster, and if you do, destroy it, then inflict damage to your opponent equal to the destroyed monster's ATK or DEF in the Graveyard (whichever is higher).",
+        "fr": "Lorsqu'un ou plusieurs monstres \"Gagaga\" face recto que vous contrôlez sont ciblés par l'effet d'un monstre de votre adversaire : annulez l'effet du monstre de votre adversaire, et si vous le faites, détruisez-le, puis infligez des dommages à votre adversaire égaux à l'ATK ou DEF du monstre détruit dans le Cimetière (la plus haute valeur)."
+      },
+      "image": {
+        "id": 13166204
+      }
+    },
+    {
+      "id": 49551909,
+      "set_number": "REDU-EN068",
+      "rarity": "common",
+      "name": {
+        "en": "Heroic Retribution Sword",
+        "fr": "Épée du Châtiment Héroïque"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 face-up \"Heroic\" monster you control; equip this card to that target. All Battle Damage you take from battles involving the equipped monster is also inflicted to your opponent. After damage calculation: Destroy any opponent's monster that battles the equipped monster.",
+        "fr": "Ciblez 1 monstre \"Héroïque\" face recto que vous contrôlez ; équipez cette carte à la cible. Tous les dommages de combat que vous recevez de combats impliquant le monstre équipé sont aussi infligés à votre adversaire. Après le calcul des dommages : détruisez le monstre de votre adversaire qui a combattu le monstre équipé."
+      },
+      "image": {
+        "id": 49551909
+      }
+    },
+    {
+      "id": 86555018,
+      "set_number": "REDU-EN069",
+      "rarity": "common",
+      "name": {
+        "en": "Stonehenge Methods",
+        "fr": "Méthodes Stonehenge"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When a face-up \"Chronomaly\" monster(s) you control is destroyed by battle or by a card effect and sent to the Graveyard: Special Summon 1 Level 4 or lower \"Chronomaly\" monster from your Deck in face-up Defense Position. It cannot change its battle position.",
+        "fr": "Lorsqu'un ou plusieurs monstres \"Chronomal\" face recto que vous contrôlez sont détruits au combat ou par un effet de carte et envoyés au Cimetière : Invoquez Spécialement 1 monstre \"Chronomal\" de max. Niveau 4 depuis votre Deck en Position de Défense face recto. Il ne peut pas changer sa position de combat."
+      },
+      "image": {
+        "id": 86555018
+      }
+    },
+    {
+      "id": 12940613,
+      "set_number": "REDU-EN070",
+      "rarity": "common",
+      "name": {
+        "en": "Madolche Lesson",
+        "fr": "Leçon Magidolce"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 \"Madolche\" monster in your Graveyard; shuffle that target into the Deck, and if you do, all \"Madolche\" monsters you currently control gain 800 ATK and DEF, then you can shuffle 1 other monster from your Graveyard into the Deck.",
+        "fr": "Ciblez 1 monstre \"Magidolce\" dans votre Cimetière ; mélangez la cible dans le Deck, et si vous le faites, tous les monstres \"Magidolce\" que vous contrôlez actuellement gagnent 800 ATK/DEF, puis vous pouvez mélanger 1 autre monstre depuis votre Cimetière dans le Deck."
+      },
+      "image": {
+        "id": 12940613
+      }
+    },
+    {
+      "id": 48439321,
+      "set_number": "REDU-EN071",
+      "rarity": "common",
+      "name": {
+        "en": "Madolche Waltz",
+        "fr": "Valse Magidolce"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Each time a \"Madolche\" monster you control attacks or is attacked, after damage calculation: Inflict 300 damage to your opponent.",
+        "fr": "Chaque fois qu'un monstre \"Magidolce\" que vous contrôlez attaque ou est attaqué, après le calcul des dommages : infligez 300 points de dommages à votre adversaire."
+      },
+      "image": {
+        "id": 48439321
+      }
+    },
+    {
+      "id": 75833426,
+      "set_number": "REDU-EN072",
+      "rarity": "rare",
+      "name": {
+        "en": "Madolche Tea Break",
+        "fr": "Thé Magidolce"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "When a Spell/Trap Card is activated, if you have no monsters in your Graveyard: Negate the activation, and if you do, return it to the hand, then, if you control a face-up \"Madolche Puddingcess\", you can destroy 1 card your opponent controls.",
+        "fr": "Lorsque qu'une Carte Magie/Piège est activée, si vous n'avez aucun monstre dans votre Cimetière : annulez l'activation, et si vous le faites, renvoyez-la à la main, puis, si vous contrôlez \"Puddingcesse Magidolce\" face recto, vous pouvez détruire 1 carte contrôlée par votre adversaire."
+      },
+      "image": {
+        "id": 75833426
+      }
+    },
+    {
+      "id": 11228035,
+      "set_number": "REDU-EN073",
+      "rarity": "common",
+      "name": {
+        "en": "Xyz Soul",
+        "fr": "Âme Xyz"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 Xyz Monster in either player's Graveyard; all monsters you currently control gain ATK equal to its Rank x 200, then you can shuffle it into the Extra Deck. This ATK increase lasts until the End Phase.",
+        "fr": "Ciblez 1 Monstre Xyz dans l'un des Cimetières ; tous les monstres que vous contrôlez actuellement gagnent une ATK égale à son Rang x 200, puis vous pouvez le mélanger dans l'Extra Deck. Cette augmentation d'ATK dure jusqu'à la End Phase."
+      },
+      "image": {
+        "id": 11228035
+      }
+    },
+    {
+      "id": 48216773,
+      "set_number": "REDU-EN074",
+      "rarity": "common",
+      "name": {
+        "en": "Compulsory Escape Device",
+        "fr": "Dispositif d'Échappement Obligatoire"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Each player chooses 1 monster they control, then shuffles it into the Deck.",
+        "fr": "Chaque joueur choisit 1 monstre qu'il contrôle, puis le mélange dans le Deck."
+      },
+      "image": {
+        "id": 48216773
+      }
+    },
+    {
+      "id": 74611888,
+      "set_number": "REDU-EN075",
+      "rarity": "common",
+      "name": {
+        "en": "Turnabout",
+        "fr": "Demi-Tour"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "If there is a face-up monster on the field whose current Level is different from its original Level: Change all monsters on the field to face-down Defense Position.",
+        "fr": "S'il y a un monstre face recto sur le Terrain dont le Niveau actuel est différent de son Niveau d'origine : changez tous les monstres sur le Terrain en Position de Défense face verso."
+      },
+      "image": {
+        "id": 74611888
+      }
+    },
+    {
+      "id": 1005587,
+      "set_number": "REDU-EN076",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Void Trap Hole",
+        "fr": "Trappe du Vide"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When your opponent Special Summons a monster(s) with 2000 or more ATK: Negate the effects of 1 of those monsters with 2000 or more ATK, and if you do, destroy it.",
+        "fr": "Lorsque votre adversaire Invoque Spécialement un ou plusieurs monstres avec min. 2000 ATK : annulez les effets d'1 de ces monstres avec min. 2000 ATK, et si vous le faites, détruisez-le."
+      },
+      "image": {
+        "id": 1005587
+      }
+    },
+    {
+      "id": 47594192,
+      "set_number": "REDU-EN077",
+      "rarity": "common",
+      "name": {
+        "en": "Three of a Kind",
+        "fr": "Brelan"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "If you control 3 or more monsters with the same name, except Tokens: Target 3 cards your opponent controls; destroy those targets.",
+        "fr": "Si vous contrôlez min. 3 monstres du même nom (Jetons exclus) : ciblez 3 cartes contrôlées par votre adversaire ; détruisez les cibles."
+      },
+      "image": {
+        "id": 47594192
+      }
+    },
+    {
+      "id": 73599290,
+      "set_number": "REDU-EN078",
+      "rarity": "rare",
+      "name": {
+        "en": "Soul Drain",
+        "fr": "Absorption d'Âme"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Activate by paying 1000 LP. Monsters that are banished, as well as monsters in the GY, cannot activate their effects.",
+        "fr": "Activez en payant 1000 LP. Les monstres qui sont bannis, ainsi que les monstres dans le Cimetière, ne peuvent pas activer leurs effets."
+      },
+      "image": {
+        "id": 73599290
+      }
+    },
+    {
+      "id": 983995,
+      "set_number": "REDU-EN079",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Rebound",
+        "fr": "Rebond"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "When your opponent activates a Spell Card, Trap Card, or monster effect that returns a card(s) from the field to the hand: Negate that effect, and if you do, send 1 card from your opponent's hand (at random) or from their side of the field to the Graveyard. When this Set card is destroyed by your opponent's card effect and sent to the Graveyard: Draw 1 card.",
+        "fr": "Lorsque votre adversaire active une Carte Magie/Piège ou un effet de monstre qui renvoie une ou plusieurs cartes depuis le Terrain à la main : annulez l'effet, et si vous le faites, envoyez 1 carte depuis la main de votre adversaire (au hasard) ou depuis son Terrain au Cimetière. Lorsque cette carte Posée est détruite par un effet de carte de votre adversaire et envoyée au Cimetière : piochez 1 carte."
+      },
+      "image": {
+        "id": 983995
+      }
+    },
+    {
+      "id": 36378044,
+      "set_number": "REDU-EN080",
+      "rarity": "short_print",
+      "name": {
+        "en": "Lucky Punch",
+        "fr": "Coup de Poing Chanceux"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Once per turn, when an opponent's monster declares an attack: You can toss a coin 3 times. If the result is 3 heads, draw 3 cards, but if the result is 3 tails, destroy this card. If this face-up card on the field is destroyed: You lose 6000 Life Points.",
+        "fr": "Une fois par tour, lorsqu'un monstre de votre adversaire déclare une attaque : vous pouvez lancer une pièce 3 fois. Si le résultat est 3 face, piochez 3 cartes, mais si le résultat est 3 pile, détruisez cette carte. Si cette carte face recto sur le Terrain est détruite : vous perdez 6000 Life Points."
+      },
+      "image": {
+        "id": 36378044
+      }
+    },
+    {
+      "id": 56174248,
+      "set_number": "REDU-EN081",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Prophecy Destroyer",
+        "fr": "Destructeur de la Prophétie"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 6,
+      "atk": 2500,
+      "def": 1200,
+      "text": {
+        "en": "If this card is in your Graveyard: You can banish 3 \"Spellbook\" Spell Cards from your Graveyard; Special Summon this card from your Graveyard.",
+        "fr": "Si cette carte est dans votre Cimetière : vous pouvez bannir 3 Cartes Magie \"Livre de Magie\" depuis votre Cimetière ; Invoquez Spécialement cette carte depuis votre Cimetière."
+      },
+      "image": {
+        "id": 56174248
+      }
+    },
+    {
+      "id": 82579942,
+      "set_number": "REDU-EN082",
+      "rarity": "common",
+      "name": {
+        "en": "Lightray Madoor",
+        "fr": "Madoor Rayon Lumineux"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "level": 6,
+      "atk": 1200,
+      "def": 3000,
+      "text": {
+        "en": "If 3 or more of your LIGHT monsters are banished, you can Special Summon this card (from your hand). Once per turn, this card cannot be destroyed by battle.",
+        "fr": "Si min. 3 de vos monstres LUMIÈRE sont bannis, vous pouvez Invoquer Spécialement cette carte (depuis votre main). Une fois par tour, cette carte ne peut pas être détruite au combat."
+      },
+      "image": {
+        "id": 82579942
+      }
+    },
+    {
+      "id": 14568951,
+      "set_number": "REDU-EN083",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Blue Dragon Ninja",
+        "fr": "Ninja Dragon Bleu"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "sea_serpent",
+      "level": 5,
+      "atk": 2100,
+      "def": 1200,
+      "text": {
+        "en": "Once per turn, during either player's turn: You can discard 1 \"Ninja\" monster and 1 \"Ninjitsu Art\" card to target 1 face-up monster your opponent controls; this turn, that monster's effects are negated, also that monster cannot attack.",
+        "fr": "Une fois par tour, durant le tour de chaque joueur : vous pouvez défausser 1 monstre \"Ninja\" et 1 carte \"Ninjitsu\" ou \"Nin-Jitsu\" pour cibler 1 monstre face recto contrôlé par votre adversaire ; ce tour, les effets du monstre sont annulés, et aussi, le monstre ne peut pas attaquer."
+      },
+      "image": {
+        "id": 14568951
+      }
+    },
+    {
+      "id": 41952656,
+      "set_number": "REDU-EN084",
+      "rarity": "rare",
+      "name": {
+        "en": "Imairuka",
+        "fr": "Imairuka"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "sea_serpent",
+      "level": 2,
+      "atk": 1000,
+      "def": 1000,
+      "text": {
+        "en": "If this card you control is destroyed by your opponent's card and sent to your GY: Send the top card of your Deck to the GY, then, if it is a WATER monster, draw 1 card.",
+        "fr": "Si cette carte que vous contrôlez est détruite par une carte de votre adversaire et envoyée à votre Cimetière : envoyez la carte du dessus de votre Deck au Cimetière, puis, si c'est un monstre EAU, piochez 1 carte."
+      },
+      "image": {
+        "id": 41952656
+      }
+    },
+    {
+      "id": 87347365,
+      "set_number": "REDU-EN085",
+      "rarity": "rare",
+      "name": {
+        "en": "Revival Golem",
+        "fr": "Golem de Résurrection"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 4,
+      "atk": 100,
+      "def": 2100,
+      "text": {
+        "en": "The effect of \"Revival Golem\" can only be used once per turn. When this card is sent from your Deck to the Graveyard: Activate 1 of these effects.\n● Special Summon this card from the Graveyard.\n● Add this card from the Graveyard to your hand.",
+        "fr": "L'effet de \"Golem de Résurrection\" ne peut être utilisé qu'une fois par tour. Lorsque cette carte est envoyée depuis votre Deck au Cimetière : activez 1 de ces effets.\n ●Invoquez Spécialement cette carte depuis le Cimetière.\n ●Ajoutez cette carte depuis le Cimetière à votre main."
+      },
+      "image": {
+        "id": 87347365
+      }
+    },
+    {
+      "id": 14745409,
+      "set_number": "REDU-EN086",
+      "rarity": "common",
+      "name": {
+        "en": "Noble Arms - Gallatin",
+        "fr": "Armes Nobles - Gallatin"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "You can only control 1 \"Noble Arms - Gallatin\". Equip only to a Warrior-Type monster. It gains 1000 ATK. During each of your Standby Phases, it loses 200 ATK. If this face-up card on the field is destroyed and sent to the Graveyard: You can target 1 Warrior-Type \"Noble Knight\" monster you control; equip this card to that target. You can only use this effect of \"Noble Arms - Gallatin\" once per turn.",
+        "fr": "Vous ne pouvez contrôler qu'1 \"Armes Nobles - Gallatin\". Équipable uniquement à un monstre de Type Guerrier. Il gagne 1000 ATK. Durant chacune de vos Standby Phases, il perd 200 ATK. Si cette carte face recto sur le Terrain est détruite et envoyée au Cimetière : vous pouvez cibler 1 monstre \"Chevalier Noble\" de Type Guerrier que vous contrôlez ; équipez cette carte à la cible. Vous ne pouvez utiliser cet effet de \"Armes Nobles - Gallatin\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 14745409
+      }
+    },
+    {
+      "id": 40230018,
+      "set_number": "REDU-EN087",
+      "rarity": "rare",
+      "name": {
+        "en": "Spellbook Library of the Crescent",
+        "fr": "Librairie Livre de Magie du Croissant"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "If you have no \"Spellbook\" Spell Cards in your Graveyard: Reveal 3 \"Spellbook\" Spell Cards with different names from your Deck, your opponent randomly adds 1 of them to your hand, and shuffle the rest back into your Deck. You can only activate 1 \"Spellbook Library of the Crescent\" per turn. You cannot activate any Spell Cards the turn you activate this card, except \"Spellbook\" Spell Cards.",
+        "fr": "Si vous n'avez aucune Carte Magie \"Livre de Magie\" dans votre Cimetière : révélez 3 Cartes Magie \"Livre de Magie\" de noms différents depuis votre Deck, et votre adversaire en ajoute 1 au hasard à votre main, puis mélangez les cartes restantes dans votre Deck. Vous ne pouvez activer qu'1 \"Librairie Livre de Magie du Croissant\" par tour. Vous ne pouvez pas activer de Cartes Magie (Cartes Magie \"Livre de Magie\" exclues) le tour où vous activez cette carte."
+      },
+      "image": {
+        "id": 40230018
+      }
+    },
+    {
+      "id": 76224717,
+      "set_number": "REDU-EN088",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Advance Zone",
+        "fr": "Zone de Progrès"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Once per turn, during the End Phase of any turn in which you Tribute Summoned a monster(s): You can apply these effects, in sequence, based on the number of monsters you Tributed for Tribute Summons this turn.\n● 1 or more: Destroy 1 Set card your opponent controls.\n● 2 or more: Draw 1 card.\n● 3 or more: Add 1 monster from your Graveyard to your hand.",
+        "fr": "Une fois par tour, durant la End Phase d'un tour où vous avez Invoqué par Sacrifice un ou plusieurs monstres : vous pouvez appliquer ces effets, dans l'ordre, selon le nombre de monstres que vous avez Sacrifiés pour des Invocations Sacrifice ce tour.\n●Min. 1 : Détruisez 1 carte Posée contrôlée par votre adversaire.\n●Min. 2 : Piochez 1 carte.\n●Min. 3 : Ajoutez 1 monstre depuis votre Cimetière à votre main."
+      },
+      "image": {
+        "id": 76224717
+      }
+    },
+    {
+      "id": 13629812,
+      "set_number": "REDU-EN089",
+      "rarity": "common",
+      "name": {
+        "en": "Ninjitsu Art of Shadow Sealing",
+        "fr": "Art Ninjitsu du Scellement des Ombres"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Tribute 1 \"Ninja\" monster to target 1 monster your opponent controls; banish that target. While that card is banished, its Monster Card Zone cannot be used. When this face-up card leaves the field: Return the card banished by this effect to the same Monster Card Zone, in the same battle position.",
+        "fr": "Sacrifiez 1 monstre \"Ninja\" pour cibler 1 monstre contrôlé par votre adversaire ; bannissez la cible. Tant que la carte est bannie, sa Zone Carte Monstre ne peut pas être utilisée. Lorsque cette carte face recto quitte le Terrain : renvoyez la carte bannie par cet effet à la même Zone Carte Monstre, dans la même position de combat."
+      },
+      "image": {
+        "id": 13629812
+      }
+    },
+    {
+      "id": 7392745,
+      "set_number": "REDU-EN090",
+      "rarity": "common",
+      "name": {
+        "en": "Chewbone",
+        "fr": "Mâchos"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "EARTH",
+      "race": "zombie",
+      "level": 3,
+      "atk": 300,
+      "def": 300,
+      "text": {
+        "en": "FLIP: Special Summon 3 \"Chewbone Jr. Tokens\" (Zombie-Type/EARTH/Level 1/ATK 100/DEF 300) to your opponent's field in Defense Position.",
+        "fr": "FLIP : Invoquez Spécialement 3 \"Jeton Mâchos Junior\" (Type Zombie/TERRE/Niveau 1/ATK 100/DEF 300) sur le Terrain de votre adversaire en Position de Défense."
+      },
+      "image": {
+        "id": 7392745
+      }
+    },
+    {
+      "id": 4192696,
+      "set_number": "REDU-EN091",
+      "rarity": "rare",
+      "name": {
+        "en": "Eco, Mystical Spirit of the Forest",
+        "fr": "Éco, Esprit Mystique de la Forêt"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "plant",
+      "level": 4,
+      "atk": 1700,
+      "def": 1000,
+      "text": {
+        "en": "When you take damage from an opponent's card effect: You can Special Summon this card from your hand, and if you do, inflict damage to your opponent equal to the damage you took, also both players take no further effect damage this turn.",
+        "fr": "Lorsque vous recevez des dommages par un effet de carte de votre adversaire : vous pouvez Invoquer Spécialement cette carte depuis votre main, et si vous le faites, infligez des dommages à votre adversaire égaux aux dommages que vous avez reçus, et aussi, chaque joueur ne reçoit aucun autre dommage d'effet ce tour."
+      },
+      "image": {
+        "id": 4192696
+      }
+    },
+    {
+      "id": 9161357,
+      "set_number": "REDU-EN092",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Number 6: Chronomaly Atlandis",
+        "fr": "Numéro 6 : Atlandis Chronomal"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "rank": 6,
+      "atk": 2600,
+      "def": 3000,
+      "text": {
+        "en": "2 Level 6 monsters\nWhen this card is Xyz Summoned: You can target 1 \"Number\" monster in your Graveyard; equip that target to this card. This card gains ATK equal to half the ATK of that equipped monster. Once per turn: You can detach 1 Xyz Material from this card, then send the monster equipped by this effect to the Graveyard; halve your opponent's Life Points. You cannot conduct your Battle Phase the turn you activate this effect.",
+        "fr": "2 monstres de Niveau 6\nLorsque cette carte est Invoquée par Xyz : vous pouvez cibler 1 monstre \"Numéro\" dans votre Cimetière ; équipez la cible à cette carte. Cette carte gagne une ATK égale à la moitié de l'ATK du monstre équipé. Une fois par tour : vous pouvez détacher 1 Matériel Xyz de cette carte, puis envoyez le monstre équipé par cet effet au Cimetière ; divisez par deux les Life Points de votre adversaire. Vous ne pouvez pas mener votre Battle Phase le tour où vous activez cet effet."
+      },
+      "image": {
+        "id": 9161357
+      }
+    },
+    {
+      "id": 35255456,
+      "set_number": "REDU-EN093",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Miracle Contact",
+        "fr": "Contact Miracle"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Shuffle into the Deck, from your hand, field, or GY, the Fusion Materials that are listed on an \"Elemental HERO\" Fusion Monster that lists \"Elemental HERO Neos\" as Fusion Material, then Special Summon that Fusion Monster from your Extra Deck, ignoring its Summoning conditions.",
+        "fr": "Mélangez les Matériels Fusion listés sur un Monstre Fusion \"HÉROS Élémentaire\" qui liste \"Néos, HÉROS Élémentaire\" comme Matériel Fusion depuis votre main, Terrain ou Cimetière dans le Deck, puis Invoquez Spécialement le Monstre Fusion depuis votre Extra Deck, en ignorant ses conditions d'Invocation."
+      },
+      "image": {
+        "id": 35255456
+      }
+    },
+    {
+      "id": 12644061,
+      "set_number": "REDU-EN094",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Advanced Dark",
+        "fr": "Ténèbres Ultimes"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "All \"Crystal Beast\" monsters on the field and in the GY become DARK. If an \"Ultimate Crystal\" monster attacks, negate the effects of the attack target during that Battle Phase. During damage calculation, if a \"Crystal Beast\" monster you control battles and you would take damage: You can send 1 \"Crystal Beast\" monster from your Deck to the GY; you take no battle damage from that battle.",
+        "fr": "Tous les monstres \"Bête Cristalline\" sur le Terrain et dans le Cimetière deviennent TÉNÈBRES. Si un monstre \"Cristal Ultime\" attaque, annulez les effets de la cible de l'attaque durant cette Battle Phase. Durant le calcul des dommages, si un monstre \"Bête Cristalline\" que vous contrôlez combat et que vous allez recevoir des dommages : vous pouvez envoyer 1 monstre \"Bête Cristalline\" depuis votre Deck au Cimetière ; vous ne recevez aucun dommage de combat de ce combat."
+      },
+      "image": {
+        "id": 12644061
+      }
+    },
+    {
+      "id": 84530620,
+      "set_number": "REDU-EN095",
+      "rarity": "rare",
+      "name": {
+        "en": "Pahunder",
+        "fr": "Patonerre"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "thunder",
+      "level": 4,
+      "atk": 1300,
+      "def": 600,
+      "text": {
+        "en": "Once per turn: You can Normal Summon 1 Level 4 LIGHT Thunder-Type monster from your hand, except \"Pahunder\", as an additional Normal Summon.",
+        "fr": "Une fois par tour : vous pouvez Invoquer Normalement 1 monstre LUMIÈRE de Type Tonnerre de Niveau 4 (\"Patonerre\" exclu) depuis votre main comme une autre Invocation Normale."
+      },
+      "image": {
+        "id": 84530620
+      }
+    },
+    {
+      "id": 21524779,
+      "set_number": "REDU-EN096",
+      "rarity": "rare",
+      "name": {
+        "en": "Mahunder",
+        "fr": "Matonerre"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "thunder",
+      "level": 4,
+      "atk": 1400,
+      "def": 700,
+      "text": {
+        "en": "Once per turn: You can Normal Summon 1 Level 4 LIGHT Thunder-Type monster from your hand, except \"Mahunder\", as an additional Normal Summon.",
+        "fr": "Une fois par tour : vous pouvez Invoquer Normalement 1 monstre LUMIÈRE de Type Tonnerre de Niveau 4 (\"Matonerre\" exclu) depuis votre main comme une autre Invocation Normale."
+      },
+      "image": {
+        "id": 21524779
+      }
+    },
+    {
+      "id": 57019473,
+      "set_number": "REDU-EN097",
+      "rarity": "rare",
+      "name": {
+        "en": "Sishunder",
+        "fr": "Sœutonerre"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "thunder",
+      "level": 4,
+      "atk": 900,
+      "def": 400,
+      "text": {
+        "en": "When this card is Normal Summoned: You can target 1 Level 4 LIGHT Thunder-Type monster with 1600 or less ATK in your Graveyard, except \"Sishunder\"; banish that target. During the End Phase of this turn, add that card to your hand.",
+        "fr": "Lorsque cette carte est Invoquée Normalement : vous pouvez cibler 1 monstre LUMIÈRE de Type Tonnerre de Niveau 4 avec max. 1600 ATK (\"Sœutonerre\" exclu) dans votre Cimetière ; bannissez la cible. Durant la End Phase de ce tour, ajoutez la carte à votre main."
+      },
+      "image": {
+        "id": 57019473
+      }
+    },
+    {
+      "id": 84417082,
+      "set_number": "REDU-EN098",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Number 91: Thunder Spark Dragon",
+        "fr": "Numéro 91 : Dragon Étincelles de Tonerre"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "rank": 4,
+      "atk": 2400,
+      "def": 2000,
+      "text": {
+        "en": "3 Level 4 monsters\nOnce per turn, you can activate 1 of these effects.\n● Detach 3 Xyz Materials from this card; destroy all other face-up monsters on the field.\n● Detach 5 Xyz Materials from this card; destroy all cards your opponent controls.",
+        "fr": "3 monstres de Niveau 4\nUne fois par tour, vous pouvez activer 1 de ces effets.\n ●Détachez 3 Matériels Xyz de cette carte ; détruisez tous les autres monstres face recto sur le Terrain.\n ●Détachez 5 Matériels Xyz de cette carte ; détruisez toutes les cartes contrôlées par votre adversaire."
+      },
+      "image": {
+        "id": 84417082
+      }
+    },
+    {
+      "id": 20802187,
+      "set_number": "REDU-EN099",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Spirit Converter",
+        "fr": "Convertisseur d'Esprit"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Once per turn: You can target 1 Xyz Monster you control; attach 1 face-up Level 4 LIGHT monster you control to that target as an Xyz Material. When this card is sent from the field to the Graveyard: Target 2 Level 4 LIGHT Thunder-Type monsters with the same name in your Graveyard; add those targets to your hand.",
+        "fr": "Une fois par tour : vous pouvez cibler 1 Monstre Xyz que vous contrôlez ; attachez 1 monstre LUMIÈRE de Niveau 4 face recto que vous contrôlez à la cible comme Matériel Xyz. Lorsque cette carte est envoyée depuis le Terrain au Cimetière : ciblez 2 monstres LUMIÈRE de Type Tonnerre de Niveau 4 de même nom dans votre Cimetière ; ajoutez les cibles à votre main."
+      },
+      "image": {
+        "id": 20802187
+      }
+    }
+  ]
+}

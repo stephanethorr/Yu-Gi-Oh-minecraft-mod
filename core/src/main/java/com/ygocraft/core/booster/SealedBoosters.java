@@ -410,7 +410,24 @@ public final class SealedBoosters {
             new Bundled("ygocraft:j1004_special", "Shonen Jump Vol. 10, Issue 4 promotional card"),
             new Bundled("ygocraft:ys12_special", "Starter Deck: Xyz Symphony"),
             new Bundled("ygocraft:gaovsp_special", "Galactic Overlord Sneak Peek Participation Card"),
-            new Bundled("ygocraft:gaov_classic", "Galactic Overlord"));
+            new Bundled("ygocraft:gaov_classic", "Galactic Overlord"),
+            new Bundled("ygocraft:bp01_special", "Battle Pack: Epic Dawn"),
+            new Bundled("ygocraft:dt06c_classic", "Duel Terminal 6b"),
+            new Bundled("ygocraft:j1204_special", "Weekly Shonen Jump Alpha April 2012 membership promotional card"),
+            new Bundled("ygocraft:yz01_special", "Yu-Gi-Oh! ZEXAL Volume 1 promotional card"),
+            new Bundled("ygocraft:sdwa_special", "Samurai Warlords Structure Deck"),
+            new Bundled("ygocraft:ha06_classic", "Hidden Arsenal 6: Omega Xyz"),
+            new Bundled("ygocraft:ct9a_special", "Collectible Tins 2012 Wave 1"),
+            new Bundled("ygocraft:redup_special", "Return of the Duelist Sneak Peek Participation Card"),
+            new Bundled("ygocraft:redu_classic", "Return of the Duelist"),
+            new Bundled("ygocraft:j1207_special", "Weekly Shonen Jump Alpha July 2012 membership promotional card"),
+            new Bundled("ygocraft:ycsw12_special", "Yu-Gi-Oh! Championship Series 2012 Prize Card"),
+            new Bundled("ygocraft:lc03_special", "Legendary Collection 3: Yugi's World"),
+            new Bundled("ygocraft:dt07_classic", "Duel Terminal 7a"),
+            new Bundled("ygocraft:lcyw_special", "Legendary Collection 3: Yugi's World Mega Pack"),
+            new Bundled("ygocraft:yf03_special", "Yu-Gi-Oh! 5D's Volume 3 promotional card"),
+            new Bundled("ygocraft:sdre_special", "Realm of the Sea Emperor Structure Deck"),
+            new Bundled("ygocraft:j1209_special", "Weekly Shonen Jump Alpha September 2012 membership promotional card"));
 
     /** Boosters qui peuvent sortir d'un coffre : non désactivés et avec au moins une carte débloquée, triés par id. */
     public static List<BoosterDefinition> available(Collection<BoosterDefinition> boosters, BoosterOpener opener, Set<String> disabled) {

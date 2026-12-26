@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Samurai Warlords Structure Deck"
+  },
+  "category": "special",
+  "price": 1000,
+  "sets": [
+    "SDWA"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [],
+  "cover_card": 1828513,
+  "image_url": "https://images.ygoprodeck.com/images/sets/SDWA.jpg"
+}

@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "J1209",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-26",
+  "cards": [
+    {
+      "id": 56910167,
+      "set_number": "JUMP-EN062",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Superdreadnought Rail Cannon Gustav Max",
+        "fr": "Super Cuirassé Canon Ferroviaire"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "rank": 10,
+      "atk": 3000,
+      "def": 3000,
+      "text": {
+        "en": "2 Level 10 monsters\r\nOnce per turn: You can detach 1 material from this card; inflict 2000 damage to your opponent.",
+        "fr": "2 monstres de Niveau 10\nUne fois par tour : vous pouvez détacher 1 Matériel de cette carte ; infligez 2000 points de dommages à votre adversaire."
+      },
+      "image": {
+        "id": 56910167
+      }
+    }
+  ]
+}

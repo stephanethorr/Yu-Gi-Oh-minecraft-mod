@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "BP01",
+  "name": {
+    "en": "Battle Pack: Epic Dawn"
+  },
+  "release_date": "2012-05-24",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 220,
+  "cards": "ygocraft:cards/bp01.json",
+  "boosters": [
+    "ygocraft:bp01_special"
+  ],
+  "cover_card": 78010363
+}

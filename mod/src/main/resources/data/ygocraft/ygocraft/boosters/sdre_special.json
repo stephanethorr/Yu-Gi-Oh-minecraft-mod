@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Realm of the Sea Emperor Structure Deck"
+  },
+  "category": "special",
+  "price": 1000,
+  "sets": [
+    "SDRE"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [],
+  "cover_card": 47826112,
+  "image_url": "https://images.ygoprodeck.com/images/sets/SDRE.jpg"
+}

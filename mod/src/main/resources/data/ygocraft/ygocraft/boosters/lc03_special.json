@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Legendary Collection 3: Yugi's World"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "LC03"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "ultra_rare": 3
+      }
+    }
+  ],
+  "cover_card": 48179391,
+  "image_url": "https://images.ygoprodeck.com/images/sets/LC03.jpg"
+}

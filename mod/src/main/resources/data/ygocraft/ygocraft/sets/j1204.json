@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "J1204",
+  "name": {
+    "en": "Weekly Shonen Jump Alpha April 2012 membership promotional card"
+  },
+  "release_date": "2012-05-30",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/j1204.json",
+  "boosters": [
+    "ygocraft:j1204_special"
+  ],
+  "cover_card": 54719828
+}

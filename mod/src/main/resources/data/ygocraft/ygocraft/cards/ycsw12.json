@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "YCSW12",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-26",
+  "cards": [
+    {
+      "id": 29515122,
+      "set_number": "YCSW-EN005",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Digvorzhak, King of Heavy Industry",
+        "fr": "Digvorzhak, Roi de l'Industrie Lourde"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "rank": 5,
+      "atk": 3200,
+      "def": 2000,
+      "text": {
+        "en": "3 Level 5 monsters\r\nOnce per turn: You can detach 1 material from this card; send the top 3 cards of your opponent's Deck to the GY, then, if any monsters were sent to the GY by this effect, destroy cards your opponent controls, up to the number of monsters sent.",
+        "fr": "3 monstres de Niveau 5\nUne fois par tour : vous pouvez détacher 1 Matériel de cette carte ; envoyez les 3 cartes du dessus du Deck de votre adversaire au Cimetière, puis, si des monstres ont été envoyés au Cimetière par cet effet, détruisez un nombre de cartes contrôlées par votre adversaire, inférieur ou égal au nombre de monstres envoyés."
+      },
+      "image": {
+        "id": 29515122
+      }
+    }
+  ]
+}

@@ -1,1 +1,173 @@
 # Cartes importées pas encore scriptées (travail à plusieurs) : tolérées par les tests. Vider à la fin.
+71594310 Gem-Knight Pearl
+95637655 Backup Warrior
+19163116 Gem-Knight Obsidian
+45662855 Gem-Knight Iolite
+72056560 Gem-Knight Amber
+8041569 Laval Lakeside Lady
+45439263 Laval Coatl
+11834972 Laval Blaster
+47228077 Vylon Pentachloro
+84313685 Vylon Tesseract
+10712320 Vylon Stigma
+47106439 Gishki Vision
+73551138 Gishki Emilia
+19959742 Gishki Mollusk
+46044841 Gusto Falco
+72439556 Kamui, Hope of Gusto
+45222299 Evigishki Gustkraken
+71616908 Gem-Knight Amethyst
+8611007 Lavalval Dragun
+34109611 Daigusto Falcos
+3989465 Lavalval Ignis
+39987164 Vylon Disigma
+76372778 Evigishki Merrowgeist
+2766877 Daigusto Phoenix
+39261576 Particle Fusion
+65659181 Vylon Polytope
+1644289 Vylon Segment
+38049934 Dustflame Blast
+64437633 Aquamirror Illusion
+91822647 Whirlwind of Gusto
+54719828 Number 16: Shock Master
+69069911 Kachi Kochi Dragon
+1828513 Shadow of the Six Samurai - Shien
+60645181 Heroic Champion - Excalibur
+19680539 Noble Knight Gawayn
+50613779 Damage Mage
+87008374 ZW - Phoenix Bow
+13492423 Photon Caesar
+50491121 Heroic Challenger - Spartan
+26885836 Heroic Challenger - War Hammer
+52370835 Heroic Challenger - Swordshield
+89774530 Heroic Challenger - Double Lance
+25163248 Chronomaly Mayan Machine
+52158283 Chronomaly Colossal Head
+88552992 Chronomaly Golden Jet
+15941690 Chronomaly Crystal Bones
+51435705 Chronomaly Crystal Skull
+87430304 Chronomaly Moai
+14824019 Spellbook Magician of Prophecy
+40213117 Amores of Prophecy
+87608852 Temperance of Prophecy
+13002461 Strength of Prophecy
+49191560 Charioteer of Prophecy
+86585274 High Priestess of Prophecy
+12980373 Madolche Mewfeuille
+49374988 Madolche Baaple
+75363626 Madolche Chouxvalier
+11868731 Madolche Magileine
+48252330 Madolche Butlerusk
+74641045 Madolche Puddingcess
+1045143 Geargiano Mk-II
+47030842 Geargiaccelerator
+73428497 Geargiarsenal
+923596 Geargiarmor
+36318200 Uniflora, Mystical Beast of the Forest
+73702909 Little Trooper
+9791914 Silver Sentinel
+35195612 Dust Knight
+72580321 Block Golem
+8078366 Atlantean Attack Squad
+35073065 Illusory Snatcher
+61468779 Grandsoil the Elemental Lord
+7852878 Three Thousand Needles
+34251483 Goblin Marauding Squad
+93730230 Chronomaly Crystal Chrononaut
+39139935 Number 33: Chronomaly Machu Mech
+66523544 Superdimensional Robot Galaxy Destroyer
+92918648 Hierophant of Prophecy
+28912357 Gear Gigant X
+65301952 Alchemic Magician
+91895091 Soul of Silvermountain
+28290705 Fairy King Albverdich
+64689404 Sword Breaker
+90673413 Gagagarevenge
+27068117 Overlay Regen
+53466826 Heroic Chance
+90951921 Chronomaly Technology
+26345570 Chronomaly Pyramid Eye Tablet
+52340274 Galaxy Queen's Light
+89739383 Spellbook of Secrets
+25123082 Spellbook of Power
+52628687 Spellbook of Life
+88616795 Spellbook of Wisdom
+14001430 Madolche Chateau
+51405049 Where Arf Thou?
+87890143 Generation Force
+14289852 Catapult Zone
+40383551 Cold Feet
+86778566 Impenetrable Attack
+13166204 Gagagarush
+49551909 Heroic Retribution Sword
+86555018 Stonehenge Methods
+12940613 Madolche Lesson
+48439321 Madolche Waltz
+75833426 Madolche Tea Break
+11228035 Xyz Soul
+48216773 Compulsory Escape Device
+74611888 Turnabout
+1005587 Void Trap Hole
+47594192 Three of a Kind
+73599290 Soul Drain
+983995 Rebound
+36378044 Lucky Punch
+56174248 Prophecy Destroyer
+82579942 Lightray Madoor
+14568951 Blue Dragon Ninja
+41952656 Imairuka
+87347365 Revival Golem
+14745409 Noble Arms - Gallatin
+40230018 Spellbook Library of the Crescent
+76224717 Advance Zone
+13629812 Ninjitsu Art of Shadow Sealing
+7392745 Chewbone
+4192696 Eco, Mystical Spirit of the Forest
+9161357 Number 6: Chronomaly Atlandis
+35255456 Miracle Contact
+12644061 Advanced Dark
+84530620 Pahunder
+21524779 Mahunder
+57019473 Sishunder
+84417082 Number 91: Thunder Spark Dragon
+20802187 Spirit Converter
+10000020 Slifer the Sky Dragon
+29515122 Digvorzhak, King of Heavy Industry
+48179391 The Seal of Orichalcos
+43114901 Gem-Knight Sardonyx
+89609515 Laval Phlogis
+16693254 Gishki Avance
+42082363 Gusto Griffin
+78486968 Constellar Sheratan
+15871676 Constellar Aldebaran
+41269771 Constellar Algiedi
+78364470 Constellar Pollux
+14759024 Constellar Zubeneschamali
+40143123 Constellar Virgo
+3536537 Evilswarm Zahak
+40921545 Evilswarm Ketos
+72429240 Evilswarm O'lantern
+8814959 Evilswarm Mandragora
+35209994 Evilswarm Hraesvelg
+71203602 Evigishki Levianima
+8692301 Gem-Knight Zirconia
+34086406 Lavalval Chain
+581014 Daigusto Emeral
+47579719 Constellar Hyades
+73964868 Constellar Pleiades
+359563 Evilswarm Nightmare
+36757171 Evilswarm Bahamut
+72142276 Molten Conduction Field
+9236985 Gishki Photomirror
+35631584 Constellar Star Chart
+72029628 Fragment Fusion
+8414337 Dust Storm of Gusto
+35419032 Infestation Infection
+70908596 Constellar Kaus
+17502671 Infernity General
+47826112 Poseidra, the Atlantean Dragon
+74311226 Atlantean Dragoons
+706925 Atlantean Marksman
+37104630 Atlantean Heavy Infantry
+73199638 Call of the Atlanteans
+56910167 Superdreadnought Rail Cannon Gustav Max

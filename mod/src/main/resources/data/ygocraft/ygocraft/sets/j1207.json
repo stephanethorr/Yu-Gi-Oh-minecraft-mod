@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "J1207",
+  "name": {
+    "en": "Weekly Shonen Jump Alpha July 2012 membership promotional card"
+  },
+  "release_date": "2012-08-27",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/j1207.json",
+  "boosters": [
+    "ygocraft:j1207_special"
+  ],
+  "cover_card": 10000020
+}

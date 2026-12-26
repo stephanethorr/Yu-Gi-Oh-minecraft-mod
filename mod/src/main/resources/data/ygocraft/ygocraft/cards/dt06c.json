@@ -1,0 +1,1179 @@
+{
+  "format": 1,
+  "set": "DT06C",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-26",
+  "cards": [
+    {
+      "id": 33365932,
+      "set_number": "DT06-EN051",
+      "rarity": "rare",
+      "name": {
+        "en": "Volcanic Shell",
+        "fr": "Obus Volcanique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "pyro",
+      "level": 1,
+      "atk": 100,
+      "def": 0,
+      "text": {
+        "en": "Once per turn: You can pay 500 LP; add 1 \"Volcanic Shell\" from your Deck to your hand. This card must be in the GY to activate and to resolve this effect.",
+        "fr": "Une fois par tour : vous pouvez payer 500 LP ; ajoutez 1 \"Obus Volcanique\" depuis votre Deck à votre main. Cette carte doit être dans le Cimetière pour activer et résoudre cet effet."
+      },
+      "image": {
+        "id": 33365932
+      }
+    },
+    {
+      "id": 69884162,
+      "set_number": "DT06-EN052",
+      "rarity": "rare",
+      "name": {
+        "en": "Elemental HERO Neos Alius",
+        "fr": "Nouveau Néos, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "gemini"
+      ],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1900,
+      "def": 1300,
+      "text": {
+        "en": "This card is treated as a Normal Monster while face-up on the field or in the GY. While this card is a Normal Monster on the field, you can Normal Summon it to have it become an Effect Monster with this effect.\r\n● This card's name becomes \"Elemental HERO Neos\" while on the field.",
+        "fr": "Cette carte est traitée comme un Monstre Normal tant qu'elle est face recto sur le Terrain ou dans le Cimetière. Tant que cette carte est un Monstre Normal sur le Terrain, vous pouvez l'Invoquer Normalement pour qu'elle devienne un Monstre à Effet avec cet effet.\n●Le nom de cette carte devient \"Néos, HÉROS Élémentaire\" tant qu'elle est sur le Terrain."
+      },
+      "image": {
+        "id": 69884162
+      }
+    },
+    {
+      "id": 20932152,
+      "set_number": "DT06-EN053",
+      "rarity": "rare",
+      "name": {
+        "en": "Quickdraw Synchron",
+        "fr": "Hors-la-Loi Synchronique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "WIND",
+      "race": "machine",
+      "level": 5,
+      "atk": 700,
+      "def": 1400,
+      "text": {
+        "en": "You can Special Summon this card (from your hand) by sending 1 monster from your hand to the GY. For a Synchro Summon, you can substitute this card for any 1 \"Synchron\" Tuner. Cannot be used as a Synchro Material, except for the Synchro Summon of a monster that lists a \"Synchron\" Tuner as material.",
+        "fr": "Vous pouvez Invoquer Spécialement cette carte (depuis votre main) en envoyant 1 monstre depuis votre main au Cimetière. Pour une Invocation Synchro, vous pouvez substituer cette carte à 1 Syntoniseur \"Synchronique\". Non utilisable comme Matériel Synchro, sauf pour l'Invocation Synchro d'un monstre qui mentionne un Syntoniseur \"Synchronique\" comme Matériel."
+      },
+      "image": {
+        "id": 20932152
+      }
+    },
+    {
+      "id": 36687247,
+      "set_number": "DT06-EN054",
+      "rarity": "rare",
+      "name": {
+        "en": "T.G. Rush Rhino",
+        "fr": "Rhino Rueur T.G."
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 4,
+      "atk": 1600,
+      "def": 800,
+      "text": {
+        "en": "If this card attacks, it gains 400 ATK during the Damage Step only. Once per turn, during the End Phase, if this card is in the GY because it was destroyed on the field and sent there this turn: You can add 1 \"T.G.\" monster from your Deck to your hand, except \"T.G. Rush Rhino\".",
+        "fr": "Si cette carte attaque, elle gagne 400 ATK durant la Damage Step uniquement. Une fois par tour, durant la End Phase, si cette carte est dans le Cimetière parce qu'elle a été détruite sur le Terrain et y a été envoyée ce tour : vous pouvez ajouter 1 monstre \"T.G.\" (\"Rhino Rueur T.G.\" exclu) depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 36687247
+      }
+    },
+    {
+      "id": 63676256,
+      "set_number": "DT06-EN055",
+      "rarity": "rare",
+      "name": {
+        "en": "Buster Blaster",
+        "fr": "Buster Blaster"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "union"
+      ],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 1,
+      "atk": 0,
+      "def": 0,
+      "text": {
+        "en": "Once per turn, you can either: Target 1 face-up monster you control; equip this card to that target, OR: Unequip this card and Special Summon it in face-up Attack Position. While equipped by this effect, the equipped monster loses 500 ATK and DEF. If the equipped monster destroys an opponent's monster by battle: Destroy all face-up monsters on the field with the same Monster Type as the destroyed monster. (A monster can only be equipped with 1 Union Monster at a time. If the equipped monster would be destroyed, destroy this card instead.)",
+        "fr": "Une fois par tour, durant votre Main Phase, vous pouvez équiper cette carte à un monstre que vous contrôlez en tant que Carte d'Équipement, OU la déséquiper pour Invoquer Spécialement cette carte en Position d'Attaque face recto. Lorsque cette carte est équipée à un monstre par cet effet, le monstre équipé perd 500 d'ATK et de DEF. Si le monstre équipé détruit un monstre de votre adversaire au combat, détruisez tous les monstres face recto sur le Terrain du même Type de Monstre que le monstre détruit. (Un monstre ne peut être équipé qu'avec 1 Monstre Union à la fois. Si le monstre équipé doit être détruit, détruisez cette carte à la place.)"
+      },
+      "image": {
+        "id": 63676256
+      }
+    },
+    {
+      "id": 12958919,
+      "set_number": "DT06-EN056",
+      "rarity": "rare",
+      "name": {
+        "en": "Phantom Skyblaster",
+        "fr": "Chasse-Ciel Fantôme"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1100,
+      "def": 800,
+      "text": {
+        "en": "When this card is Normal or Flip Summoned: You can Special Summon any number of \"Skyblaster Tokens\" (Fiend/DARK/Level 4/ATK 500/DEF 500), up to the number of monsters you control. Once per turn, during your Standby Phase: You can inflict 300 damage to your opponent for each \"Skyblaster\" monster you control. \"Skyblaster\" monsters you control cannot declare an attack during the turn you activate this effect.",
+        "fr": "Lorsque cette carte est Invoquée Normalement ou par Flip : vous pouvez Invoquer Spécialement un nombre de votre choix de \"Jeton Chasse-Ciel\" (Démon/TÉNÈBRES/Niveau 4/ATK 500/DEF 500), inférieur ou égal au nombre de monstres que vous contrôlez. Une fois par tour, durant votre Standby Phase : vous pouvez infliger 300 points de dommages à votre adversaire pour chaque monstre \"Chasse-Ciel\" que vous contrôlez. Les monstres \"Chasse-Ciel\" que vous contrôlez ne peuvent pas déclarer d'attaque durant le tour où vous activez cet effet."
+      },
+      "image": {
+        "id": 12958919
+      }
+    },
+    {
+      "id": 83039729,
+      "set_number": "DT06-EN057",
+      "rarity": "rare",
+      "name": {
+        "en": "Grandmaster of the Six Samurai",
+        "fr": "Grand Maître des Six Samouraïs"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 5,
+      "atk": 2100,
+      "def": 800,
+      "text": {
+        "en": "You can only control 1 \"Grandmaster of the Six Samurai\". If you control a \"Six Samurai\" monster, you can Special Summon this card (from your hand). If this card in your possession is destroyed by an opponent's card effect: Target 1 \"Six Samurai\" monster in your GY; add that target to your hand.",
+        "fr": "Vous ne pouvez contrôler qu'1 \"Grand Maître des Six Samouraïs\". Si vous contrôlez un monstre \"Six Samouraïs\", vous pouvez Invoquer Spécialement cette carte (depuis votre main). Si cette carte en votre possession est détruite par un effet de carte de l'adversaire : ciblez 1 monstre \"Six Samouraïs\" dans votre Cimetière ; ajoutez la cible à votre main."
+      },
+      "image": {
+        "id": 83039729
+      }
+    },
+    {
+      "id": 14536035,
+      "set_number": "DT06-EN058",
+      "rarity": "rare",
+      "name": {
+        "en": "Dark Grepher",
+        "fr": "Grepher des Ténèbres"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1700,
+      "def": 1600,
+      "text": {
+        "en": "You can Special Summon this card (from your hand) by discarding 1 Level 5 or higher DARK monster. Once per turn: You can discard 1 DARK monster; send 1 DARK monster from your Deck to the GY.",
+        "fr": "Vous pouvez Invoquer Spécialement cette carte (depuis votre main) en défaussant 1 monstre TÉNÈBRES de min. Niveau 5. Une fois par tour : vous pouvez défausser 1 monstre TÉNÈBRES ; envoyez 1 monstre TÉNÈBRES depuis votre Deck au Cimetière."
+      },
+      "image": {
+        "id": 14536035
+      }
+    },
+    {
+      "id": 61831093,
+      "set_number": "DT06-EN059",
+      "rarity": "rare",
+      "name": {
+        "en": "Greenkappa",
+        "fr": "Kappa Vert"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 3,
+      "atk": 650,
+      "def": 900,
+      "text": {
+        "en": "FLIP: Target 2 Set Spell/Trap Cards on the field; destroy those targets.",
+        "fr": "FLIP : Ciblez 2 Cartes Magie/Piège Posées sur le Terrain ; détruisez les cibles."
+      },
+      "image": {
+        "id": 61831093
+      }
+    },
+    {
+      "id": 93920745,
+      "set_number": "DT06-EN060",
+      "rarity": "rare",
+      "name": {
+        "en": "Penguin Soldier",
+        "fr": "Soldat Pingouin"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 2,
+      "atk": 750,
+      "def": 500,
+      "text": {
+        "en": "FLIP: You can target up to 2 monsters on the field; return those targets to the hand.",
+        "fr": "FLIP : Vous pouvez cibler max. 2 monstres sur le Terrain ; renvoyez les cibles à la main."
+      },
+      "image": {
+        "id": 93920745
+      }
+    },
+    {
+      "id": 24317029,
+      "set_number": "DT06-EN061",
+      "rarity": "rare",
+      "name": {
+        "en": "Gravekeeper's Spy",
+        "fr": "Espion des Protecteurs du Tombeau"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1200,
+      "def": 2000,
+      "text": {
+        "en": "FLIP: Special Summon 1 \"Gravekeeper's\" monster with 1500 or less ATK from your Deck.",
+        "fr": "FLIP : Invoquez Spécialement 1 monstre \"Protecteurs du Tombeau\" avec max. 1500 ATK depuis votre Deck."
+      },
+      "image": {
+        "id": 24317029
+      }
+    },
+    {
+      "id": 25773409,
+      "set_number": "DT06-EN062",
+      "rarity": "rare",
+      "name": {
+        "en": "Legendary Jujitsu Master",
+        "fr": "Maître Légendaire du Jiu-Jitsu"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 3,
+      "atk": 1300,
+      "def": 1800,
+      "text": {
+        "en": "If this Defense Position card battled a monster, at the end of the Damage Step: Place that monster on the top of the Deck.",
+        "fr": "Si cette carte en Position de Défense combat un monstre, à la fin de la Damage Step : placez le monstre au-dessus du Deck."
+      },
+      "image": {
+        "id": 25773409
+      }
+    },
+    {
+      "id": 759393,
+      "set_number": "DT06-EN063",
+      "rarity": "rare",
+      "name": {
+        "en": "Hiita the Fire Charmer",
+        "fr": "Hiita la Charmeuse de Feu"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "FIRE",
+      "race": "spellcaster",
+      "level": 3,
+      "atk": 500,
+      "def": 1500,
+      "text": {
+        "en": "FLIP: Target 1 face-up FIRE monster your opponent controls; take control of that target while this card is face-up on the field.",
+        "fr": "FLIP : Ciblez 1 monstre FEU contrôlé par votre adversaire ; prenez le contrôle de la cible tant que cette carte est face recto sur le Terrain."
+      },
+      "image": {
+        "id": 759393
+      }
+    },
+    {
+      "id": 38033121,
+      "set_number": "DT06-EN064",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Dark Magician Girl",
+        "fr": "Magicienne des Ténèbres"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 6,
+      "atk": 2000,
+      "def": 1700,
+      "text": {
+        "en": "Gains 300 ATK for every \"Dark Magician\" or \"Magician of Black Chaos\" in the GY.",
+        "fr": "Gagne 300 ATK pour chaque \"Magicien Sombre\" ou \"Magicien du Chaos Sombre\" dans les Cimetières."
+      },
+      "image": {
+        "id": 38033121
+      }
+    },
+    {
+      "id": 18318842,
+      "set_number": "DT06-EN065",
+      "rarity": "rare",
+      "name": {
+        "en": "Abyss Soldier",
+        "fr": "Soldat des Abysses"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 4,
+      "atk": 1800,
+      "def": 1300,
+      "text": {
+        "en": "Once per turn: You can discard 1 WATER monster to the Graveyard to target 1 card on the field; return it to the hand.",
+        "fr": "Une fois par tour : vous pouvez défausser 1 monstre EAU au Cimetière pour cibler 1 carte sur le Terrain ; renvoyez-la à la main."
+      },
+      "image": {
+        "id": 18318842
+      }
+    },
+    {
+      "id": 27408609,
+      "set_number": "DT06-EN066",
+      "rarity": "rare",
+      "name": {
+        "en": "Golden Homunculus",
+        "fr": "Homoncule Doré"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 6,
+      "atk": 1500,
+      "def": 1500,
+      "text": {
+        "en": "This card gains 300 ATK and DEF for each of your banished cards.",
+        "fr": "Cette carte gagne 300 points d'ATK et de DEF pour chacune de vos cartes retirée du jeu."
+      },
+      "image": {
+        "id": 27408609
+      }
+    },
+    {
+      "id": 19163116,
+      "set_number": "DT06-EN067",
+      "rarity": "rare",
+      "name": {
+        "en": "Gem-Knight Obsidian",
+        "fr": "Obsidienne, Chevalier-Gemmes"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 3,
+      "atk": 1500,
+      "def": 1200,
+      "text": {
+        "en": "If this card is sent from the hand to your Graveyard: You can target 1 Level 4 or lower Normal Monster in your Graveyard; Special Summon that target.",
+        "fr": "Si cette carte est envoyée depuis la main à votre Cimetière : vous pouvez cibler 1 Monstre Normal de max. Niveau 4 dans votre Cimetière ; Invoquez Spécialement la cible."
+      },
+      "image": {
+        "id": 19163116
+      }
+    },
+    {
+      "id": 45662855,
+      "set_number": "DT06-EN068",
+      "rarity": "rare",
+      "name": {
+        "en": "Gem-Knight Iolite",
+        "fr": "Cordiérite, Chevalier-Gemmes"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "gemini"
+      ],
+      "attribute": "EARTH",
+      "race": "aqua",
+      "level": 4,
+      "atk": 1300,
+      "def": 2000,
+      "text": {
+        "en": "This card is treated as a Normal Monster while face-up on the field or in the Graveyard. While this card is face-up on the field, you can Normal Summon it to have it become an Effect Monster with this effect.\n● Once per turn: You can banish 1 \"Gem-\" monster from your Graveyard to target 1 \"Gem-Knight\" card in your Graveyard; add that target to your hand.",
+        "fr": "Cette carte est traitée comme un Monstre Normal tant qu'elle est face recto sur le Terrain ou dans le Cimetière. Tant que cette carte est face recto sur le Terrain, vous pouvez l'Invoquer Normalement pour qu'elle devienne un Monstre à Effet avec cet effet.\n ●Une fois par tour : vous pouvez bannir 1 monstre \"-Gemmes\" depuis votre Cimetière pour cibler 1 carte \"Chevalier-Gemmes\" dans votre Cimetière ; ajoutez la cible à votre main."
+      },
+      "image": {
+        "id": 45662855
+      }
+    },
+    {
+      "id": 72056560,
+      "set_number": "DT06-EN069",
+      "rarity": "rare",
+      "name": {
+        "en": "Gem-Knight Amber",
+        "fr": "Ambre, Chevalier-Gemmes"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "gemini"
+      ],
+      "attribute": "EARTH",
+      "race": "thunder",
+      "level": 4,
+      "atk": 1600,
+      "def": 1400,
+      "text": {
+        "en": "This card is treated as a Normal Monster while face-up on the field or in the Graveyard. While this card is face-up on the field, you can Normal Summon it to have it become an Effect Monster with this effect.\n● Once per turn: You can send 1 \"Gem-Knight\" card from your hand to the Graveyard to target 1 of your banished monsters; add that target to your hand.",
+        "fr": "Cette carte est traitée comme un Monstre Normal tant qu'elle est face recto sur le Terrain ou dans le Cimetière. Tant que cette carte est face recto sur le Terrain, vous pouvez l'Invoquer Normalement pour qu'elle devienne un Monstre à Effet avec cet effet.\n ●Une fois par tour : vous pouvez envoyer 1 carte \"Chevalier-Gemmes\" depuis votre main au Cimetière pour cibler 1 de vos monstres bannis ; ajoutez la cible à votre main."
+      },
+      "image": {
+        "id": 72056560
+      }
+    },
+    {
+      "id": 8041569,
+      "set_number": "DT06-EN070",
+      "rarity": "rare",
+      "name": {
+        "en": "Laval Lakeside Lady",
+        "fr": "Dame Lacustre Laval"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "FIRE",
+      "race": "pyro",
+      "level": 3,
+      "atk": 200,
+      "def": 200,
+      "text": {
+        "en": "If this card is in your Graveyard and you have 3 or more \"Laval\" monsters with different names in your Graveyard: You can banish this card and 1 other \"Laval\" monster from your Graveyard to target 1 Set card your opponent controls; destroy that target.",
+        "fr": "Si cette carte est dans votre Cimetière et que vous avez min. 3 monstres \"Laval\" de noms différents dans votre Cimetière : vous pouvez bannir cette carte et 1 autre monstre \"Laval\" depuis votre Cimetière pour cibler 1 carte Posée contrôlée par votre adversaire ; détruisez la cible."
+      },
+      "image": {
+        "id": 8041569
+      }
+    },
+    {
+      "id": 45439263,
+      "set_number": "DT06-EN071",
+      "rarity": "rare",
+      "name": {
+        "en": "Laval Coatl",
+        "fr": "Serpent Laval"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "FIRE",
+      "race": "pyro",
+      "level": 2,
+      "atk": 1300,
+      "def": 700,
+      "text": {
+        "en": "If you have 3 or more \"Laval\" monsters with different names in your Graveyard, you can Special Summon this card (from your hand).",
+        "fr": "Si vous avez min. 3 monstres \"Laval\" de noms différents dans votre Cimetière, vous pouvez Invoquer Spécialement cette carte (depuis votre main)."
+      },
+      "image": {
+        "id": 45439263
+      }
+    },
+    {
+      "id": 11834972,
+      "set_number": "DT06-EN072",
+      "rarity": "rare",
+      "name": {
+        "en": "Laval Blaster",
+        "fr": "Blaster Laval"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1200,
+      "def": 800,
+      "text": {
+        "en": "When this card is Normal Summoned, if you have a \"Laval\" monster in your Graveyard other than \"Laval Blaster\": You can choose a number from 1 to 5, then send that many cards from the top of your Deck to the Graveyard; this card gains 200 ATK for each \"Laval\" monster sent to the Graveyard to activate this effect.",
+        "fr": "Lorsque cette carte est Invoquée Normalement, si vous avez un monstre \"Laval\" (\"Blaster Laval\" exclu) dans votre Cimetière : vous pouvez choisir un nombre entre 1 et 5, puis envoyez ce nombre de cartes du dessus de votre Deck au Cimetière ; cette carte gagne 200 ATK pour chaque monstre \"Laval\" envoyé au Cimetière pour activer cet effet."
+      },
+      "image": {
+        "id": 11834972
+      }
+    },
+    {
+      "id": 47228077,
+      "set_number": "DT06-EN073",
+      "rarity": "rare",
+      "name": {
+        "en": "Vylon Pentachloro",
+        "fr": "Pentachloro Vylon"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "union"
+      ],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "level": 4,
+      "atk": 500,
+      "def": 400,
+      "text": {
+        "en": "Once per turn, you can either: Target 1 face-up \"Vylon\" monster you control; equip this card to that target, OR: Unequip this card and Special Summon it in face-up Attack Position. While equipped by this effect, if the equipped monster destroys an opponent's monster by battle: You can target 1 card your opponent controls; destroy that target. (A monster can only be equipped with 1 Union Monster at a time. If the equipped monster would be destroyed, destroy this card instead.)",
+        "fr": "Une fois par tour, vous pouvez SOIT : ciblez 1 monstre \"Vylon\" face recto que vous contrôlez ; équipez cette carte à la cible, SOIT : déséquipez cette carte et Invoquez-la Spécialement en Position d'Attaque face recto. Tant qu'elle est équipée par cet effet, si le monstre équipé détruit un monstre de votre adversaire au combat : vous pouvez cibler 1 carte contrôlée par votre adversaire ; détruisez la cible. (Un monstre ne peut être équipé qu'avec 1 Monstre Union à la fois. Si le monstre équipé va être détruit, détruisez cette carte à la place.)"
+      },
+      "image": {
+        "id": 47228077
+      }
+    },
+    {
+      "id": 84313685,
+      "set_number": "DT06-EN074",
+      "rarity": "rare",
+      "name": {
+        "en": "Vylon Tesseract",
+        "fr": "Tesseract Vylon"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "union"
+      ],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "level": 4,
+      "atk": 800,
+      "def": 600,
+      "text": {
+        "en": "Once per turn, you can either: Target 1 face-up \"Vylon\" monster you control; equip this card to that target, OR: Unequip this card and Special Summon it in face-up Attack Position. While equipped by this effect, if the equipped monster destroys an opponent's monster by battle: You can target 1 Level 4 or lower \"Vylon\" monster in your Graveyard; Special Summon that target. (A monster can only be equipped with 1 Union Monster at a time. If the equipped monster would be destroyed, destroy this card instead.)",
+        "fr": "Une fois par tour, vous pouvez SOIT : ciblez 1 monstre \"Vylon\" face recto que vous contrôlez ; équipez cette carte à la cible, SOIT : déséquipez cette carte et Invoquez-la Spécialement en Position d'Attaque face recto. Tant qu'elle est équipée par cet effet, si le monstre équipé détruit un monstre de votre adversaire au combat : vous pouvez cibler 1 monstre \"Vylon\" de max. Niveau 4 dans votre Cimetière ; Invoquez Spécialement la cible. (Un monstre ne peut être équipé qu'avec 1 Monstre Union à la fois. Si le monstre équipé va être détruit, détruisez cette carte à la place.)"
+      },
+      "image": {
+        "id": 84313685
+      }
+    },
+    {
+      "id": 10712320,
+      "set_number": "DT06-EN075",
+      "rarity": "rare",
+      "name": {
+        "en": "Vylon Stigma",
+        "fr": "Stigmate Vylon"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 4,
+      "atk": 1600,
+      "def": 1000,
+      "text": {
+        "en": "Once per turn, during either player's turn: You can target 1 face-up \"Vylon\" Equip Card you control and 1 appropriate face-up monster; equip the first target to the second target.",
+        "fr": "Une fois par tour, durant le tour de chaque joueur : vous pouvez cibler 1 Carte d'Équipement \"Vylon\" face recto que vous contrôlez et 1 monstre face recto approprié ; équipez la première cible à la seconde cible."
+      },
+      "image": {
+        "id": 10712320
+      }
+    },
+    {
+      "id": 47106439,
+      "set_number": "DT06-EN076",
+      "rarity": "rare",
+      "name": {
+        "en": "Gishki Vision",
+        "fr": "Vision Gishki"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "sea_serpent",
+      "level": 2,
+      "atk": 700,
+      "def": 500,
+      "text": {
+        "en": "If you Ritual Summon exactly 1 WATER Ritual Monster with a card effect that requires use of monsters, this card can be used as the entire requirement. You can discard this card; add 1 \"Gishki\" Ritual Monster from your Deck to your hand.",
+        "fr": "Si vous Invoquez Rituellement exactement 1 Monstre Rituel EAU avec un effet de carte qui nécessite l'utilisation de monstres, cette carte peut être utilisée pour l'ensemble de cette nécessité. Vous pouvez défausser cette carte ; ajoutez 1 Monstre Rituel \"Gishki\" depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 47106439
+      }
+    },
+    {
+      "id": 73551138,
+      "set_number": "DT06-EN077",
+      "rarity": "rare",
+      "name": {
+        "en": "Gishki Emilia",
+        "fr": "Émilia Gishki"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "spirit"
+      ],
+      "attribute": "WATER",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1600,
+      "def": 800,
+      "text": {
+        "en": "Cannot be Special Summoned. During the End Phase of the turn this card is Normal Summoned or flipped face-up: Return it to the hand. When this card is Normal Summoned or flipped face-up: Negate all Trap Card effects on the field, until the End Phase. You must control another face-up \"Gishki\" monster to activate and to resolve this effect.",
+        "fr": "Non Invocable Spécialement. Durant la End Phase du tour où cette carte est Invoquée Normalement ou retournée face recto : renvoyez-la à la main. Lorsque cette carte est Invoquée Normalement ou retournée face recto : jusqu'à la End Phase, annulez tous les effets de Carte Piège sur le Terrain. Vous devez contrôler un autre monstre \"Gishki\" face recto pour activer et résoudre cet effet."
+      },
+      "image": {
+        "id": 73551138
+      }
+    },
+    {
+      "id": 19959742,
+      "set_number": "DT06-EN078",
+      "rarity": "rare",
+      "name": {
+        "en": "Gishki Mollusk",
+        "fr": "Mollusque Gishki"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 4,
+      "atk": 1700,
+      "def": 900,
+      "text": {
+        "en": "When this card is sent to the Graveyard by a card effect: Look at the top 3 cards of your Deck, then return them all to the top or to the bottom of the Deck, in any order.",
+        "fr": "Lorsque cette carte est envoyée au Cimetière par un effet de carte : regardez les 3 cartes du dessus de votre Deck, puis renvoyez-les toutes au-dessus ou au-dessous du Deck dans l'ordre de votre choix."
+      },
+      "image": {
+        "id": 19959742
+      }
+    },
+    {
+      "id": 46044841,
+      "set_number": "DT06-EN079",
+      "rarity": "rare",
+      "name": {
+        "en": "Gusto Falco",
+        "fr": "Gusto Falco"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 2,
+      "atk": 600,
+      "def": 1400,
+      "text": {
+        "en": "When this face-up card on the field is sent to the Graveyard, except by battle: You can Special Summon 1 \"Gusto\" monster from your Deck in face-down Defense Position.",
+        "fr": "Lorsque cette carte face recto sur le Terrain est envoyée au Cimetière, sauf au combat : vous pouvez Invoquer Spécialement 1 monstre \"Gusto\" depuis votre Deck en Position de Défense face verso."
+      },
+      "image": {
+        "id": 46044841
+      }
+    },
+    {
+      "id": 72439556,
+      "set_number": "DT06-EN080",
+      "rarity": "rare",
+      "name": {
+        "en": "Kamui, Hope of Gusto",
+        "fr": "Kamui, Espoir de Gusto"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "WIND",
+      "race": "psychic",
+      "level": 2,
+      "atk": 200,
+      "def": 1000,
+      "text": {
+        "en": "FLIP: Special Summon 1 \"Gusto\" Tuner monster from your Deck.",
+        "fr": "FLIP : Invoquez Spécialement 1 monstre Syntoniseur \"Gusto\" depuis votre Deck."
+      },
+      "image": {
+        "id": 72439556
+      }
+    },
+    {
+      "id": 9837195,
+      "set_number": "DT06-EN081",
+      "rarity": "rare",
+      "name": {
+        "en": "Musto, Oracle of Gusto",
+        "fr": "Musto, Oracle de Gusto"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "psychic",
+      "level": 4,
+      "atk": 1800,
+      "def": 900,
+      "text": {
+        "en": "Once per turn: You can target 1 \"Gusto\" monster in your Graveyard and 1 face-up monster on the field; shuffle the first target into the Deck, and if you do, negate the second target's effects until the End Phase.",
+        "fr": "Une fois par tour : vous pouvez cibler 1 monstre \"Gusto\" dans votre Cimetière et 1 monstre face recto sur le Terrain ; mélangez la première cible dans le Deck, et jusqu'à la End Phase, annulez les effets de la seconde cible."
+      },
+      "image": {
+        "id": 9837195
+      }
+    },
+    {
+      "id": 45222299,
+      "set_number": "DT06-EN082",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Evigishki Gustkraken",
+        "fr": "Gustkraken Evigishki"
+      },
+      "kind": "monster",
+      "frame": "ritual",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 6,
+      "atk": 2400,
+      "def": 1000,
+      "text": {
+        "en": "You can Ritual Summon this card with any \"Gishki\" Ritual Spell Card. When this card is Ritual Summoned: Look at up to 2 random cards in your opponent's hand, then shuffle 1 of them into the Deck.",
+        "fr": "Vous pouvez Invoquer Rituellement cette carte avec une Carte Magie Rituelle \"Gishki\". Lorsque cette carte est Invoquée Rituellement : regardez max. 2 cartes au hasard dans la main de votre adversaire, puis mélangez-en 1 dans le Deck."
+      },
+      "image": {
+        "id": 45222299
+      }
+    },
+    {
+      "id": 71616908,
+      "set_number": "DT06-EN083",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Gem-Knight Amethyst",
+        "fr": "Améthyste, Chevalier-Gemmes"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "aqua",
+      "level": 7,
+      "atk": 1950,
+      "def": 2450,
+      "text": {
+        "en": "1 \"Gem-Knight\" monster + 1 Aqua-Type monster\nMust first be Fusion Summoned. When this card is sent from the field to the Graveyard: Return all Set Spell and Trap Cards on the field to the hand.",
+        "fr": "1 monstre \"Chevalier-Gemmes\" + 1 monstre de Type Aqua\nDoit d'abord être Invoquée par Fusion. Lorsque cette carte est envoyée depuis le Terrain au Cimetière : renvoyez toutes les Cartes Magie/Piège Posées sur le Terrain à la main."
+      },
+      "image": {
+        "id": 71616908
+      }
+    },
+    {
+      "id": 8611007,
+      "set_number": "DT06-EN084",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Lavalval Dragun",
+        "fr": "Dragun Lavalval"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "dragon",
+      "level": 6,
+      "atk": 2500,
+      "def": 1200,
+      "text": {
+        "en": "1 Tuner + 1 or more non-Tuner FIRE monsters\nOnce per turn: You can add 1 \"Laval\" monster from your Deck to your hand, then send 1 \"Laval\" monster from your hand to the Graveyard.",
+        "fr": "1 Syntoniseur + 1 monstre non-Syntoniseur FEU ou plus\nUne fois par tour : vous pouvez ajouter 1 monstre \"Laval\" depuis votre Deck à votre main, puis envoyez 1 monstre \"Laval\" depuis votre main au Cimetière."
+      },
+      "image": {
+        "id": 8611007
+      }
+    },
+    {
+      "id": 34109611,
+      "set_number": "DT06-EN085",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Daigusto Falcos",
+        "fr": "Daigusto Falcos"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "psychic",
+      "level": 4,
+      "atk": 1400,
+      "def": 1200,
+      "text": {
+        "en": "1 Tuner + 1 or more non-Tuner \"Gusto\" monsters\nWhen this card is Synchro Summoned: All \"Gusto\" monsters currently on the field gain 600 ATK.",
+        "fr": "1 Syntoniseur + 1 monstre non-Syntoniseur \"Gusto\" ou plus\nLorsque cette carte est Invoquée par Synchronisation : tous les monstres \"Gusto\" actuellement sur le Terrain gagnent 600 ATK."
+      },
+      "image": {
+        "id": 34109611
+      }
+    },
+    {
+      "id": 71594310,
+      "set_number": "DT06-EN086",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Gem-Knight Pearl",
+        "fr": "Perle, Chevalier-Gemmes"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "rank": 4,
+      "atk": 2600,
+      "def": 1900,
+      "text": {
+        "en": "2 Level 4 monsters",
+        "fr": "2 monstres de Niveau 4"
+      },
+      "image": {
+        "id": 71594310
+      }
+    },
+    {
+      "id": 3989465,
+      "set_number": "DT06-EN087",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Lavalval Ignis",
+        "fr": "Ignis Lavalval"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "warrior",
+      "rank": 3,
+      "atk": 1800,
+      "def": 1400,
+      "text": {
+        "en": "2 Level 3 monsters\nIf this card attacks or is attacked, during the Damage Step (in either player's turn): You can detach 1 Xyz Material from this card once per battle; this card gains 500 ATK until the end of this turn.",
+        "fr": "2 monstres de Niveau 3\nSi cette carte attaque ou est attaquée, durant la Damage Step (du tour de chaque joueur) : une fois par combat, vous pouvez détacher 1 Matériel Xyz de cette carte ; jusqu'à la fin de ce tour, cette carte gagne 500 ATK."
+      },
+      "image": {
+        "id": 3989465
+      }
+    },
+    {
+      "id": 39987164,
+      "set_number": "DT06-EN088",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Vylon Disigma",
+        "fr": "Disigma Vylon"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "rank": 4,
+      "atk": 2500,
+      "def": 2100,
+      "text": {
+        "en": "3 Level 4 monsters\nOnce per turn: You can detach 1 Xyz Material from this card to target 1 face-up Attack Position Effect Monster your opponent controls; equip that target to this card. At the start of the Damage Step, if this card battles a monster whose Attribute is the same as a card equipped by this effect: Destroy that monster.",
+        "fr": "3 monstres de Niveau 4\nUne fois par tour : vous pouvez détacher 1 Matériel Xyz de cette carte pour cibler 1 Monstre à Effet en Position d'Attaque face recto contrôlé par votre adversaire ; équipez la cible à cette carte. Au début de la Damage Step, si cette carte combat un monstre du même Attribut qu'une carte équipée par cet effet : détruisez le monstre."
+      },
+      "image": {
+        "id": 39987164
+      }
+    },
+    {
+      "id": 76372778,
+      "set_number": "DT06-EN089",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Evigishki Merrowgeist",
+        "fr": "Merrowgeist Evigishki"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "rank": 4,
+      "atk": 2100,
+      "def": 1600,
+      "text": {
+        "en": "2 Level 4 monsters\n After damage calculation, if this card destroys an opponent's monster by battle: You can detach 1 Xyz Material from this card; shuffle the destroyed monster into the Deck instead of sending it to the Graveyard.",
+        "fr": "2 monstres de Niveau 4\nAprès le calcul des dommages, si cette carte détruit un monstre de votre adversaire au combat : vous pouvez détacher 1 Matériel Xyz de cette carte ; mélangez le monstre détruit dans le Deck au lieu de l'envoyer au Cimetière."
+      },
+      "image": {
+        "id": 76372778
+      }
+    },
+    {
+      "id": 2766877,
+      "set_number": "DT06-EN090",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Daigusto Phoenix",
+        "fr": "Daigusto Phénix"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "pyro",
+      "rank": 2,
+      "atk": 1500,
+      "def": 1100,
+      "text": {
+        "en": "2 Level 2 monsters\nOnce per turn: You can detach 1 Xyz Material from this card to target 1 face-up WIND monster you control; this turn, it can attack twice during each Battle Phase.",
+        "fr": "2 monstres de Niveau 2\nUne fois par tour : vous pouvez détacher 1 Matériel Xyz de cette carte pour cibler 1 monstre VENT face recto que vous contrôlez ; ce tour, durant chaque Battle Phase, il peut attaquer deux fois."
+      },
+      "image": {
+        "id": 2766877
+      }
+    },
+    {
+      "id": 43422537,
+      "set_number": "DT06-EN091",
+      "rarity": "rare",
+      "name": {
+        "en": "Double Summon",
+        "fr": "Double Invocation"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "You can conduct 2 Normal Summons/Sets this turn, not just 1.",
+        "fr": "Ce tour, vous pouvez mener 2 Invocations/Poses Normales, pas uniquement 1."
+      },
+      "image": {
+        "id": 43422537
+      }
+    },
+    {
+      "id": 32441317,
+      "set_number": "DT06-EN092",
+      "rarity": "rare",
+      "name": {
+        "en": "De-Synchro",
+        "fr": "Désynchronisation"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 Synchro Monster on the field; return that target to the Extra Deck, then, if all of the monsters that were used for the Synchro Summon of that monster are in your GY, you can Special Summon all of them.",
+        "fr": "Ciblez 1 Monstre Synchro sur le Terrain ; renvoyez la cible à l'Extra Deck, puis, si tous les monstres qui ont été utilisés pour l'Invocation Synchro du monstre sont dans votre Cimetière, vous pouvez tous les Invoquer Spécialement."
+      },
+      "image": {
+        "id": 32441317
+      }
+    },
+    {
+      "id": 39261576,
+      "set_number": "DT06-EN093",
+      "rarity": "rare",
+      "name": {
+        "en": "Particle Fusion",
+        "fr": "Fusion de Particules"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Send, from your side of the field to the Graveyard, the Fusion Material Monsters that are listed on a \"Gem-Knight\" Fusion Monster Card, then Special Summon that Fusion Monster from your Extra Deck. (This Special Summon is treated as a Fusion Summon.) When you do: Banish this card from the Graveyard to target 1 \"Gem-Knight\" Fusion Material Monster used for the Fusion Summon; the Fusion Summoned monster gains that monster's ATK until the End Phase.",
+        "fr": "Envoyez les Monstres-Matériels de Fusion listés sur une Carte Monstre de Fusion \"Chevalier-Gemmes\" depuis votre Terrain au Cimetière, puis Invoquez Spécialement le Monstre de Fusion depuis l'Extra Deck. (Cette Invocation Spéciale est traitée comme une Invocation Fusion.) Si vous le faites : bannissez cette carte depuis le Cimetière pour cibler 1 Monstre-Matériel de Fusion \"Chevalier-Gemmes\" utilisé pour l'Invocation Fusion ; jusqu'à la End Phase, le monstre Invoqué par Fusion gagne l'ATK du monstre."
+      },
+      "image": {
+        "id": 39261576
+      }
+    },
+    {
+      "id": 65659181,
+      "set_number": "DT06-EN094",
+      "rarity": "rare",
+      "name": {
+        "en": "Vylon Polytope",
+        "fr": "Polytope Vylon"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Target any number of \"Vylon\" Monster Cards you control that are Equip Cards; Special Summon them in face-up Defense Position. Banish them when they leave the field.",
+        "fr": "Ciblez un nombre de votre choix de Cartes Monstre \"Vylon\" que vous contrôlez comme Cartes d'Équipement ; Invoquez-les Spécialement en Position de Défense face recto. Bannissez-les lorsqu'elles quittent le Terrain."
+      },
+      "image": {
+        "id": 65659181
+      }
+    },
+    {
+      "id": 1644289,
+      "set_number": "DT06-EN095",
+      "rarity": "rare",
+      "name": {
+        "en": "Vylon Segment",
+        "fr": "Segment Vylon"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Equip only to a \"Vylon\" monster. It cannot be targeted by the opponent's monster effects or Trap effects. If this face-up card on the field is sent to the Graveyard: You can add 1 \"Vylon\" Spell Card from your Deck to your hand.",
+        "fr": "Équipable uniquement à un monstre \"Vylon\". Il ne peut pas être ciblé par des effets de monstre ou des effets de Piège de votre adversaire. Si cette carte face recto sur le Terrain est envoyée au Cimetière : vous pouvez ajouter 1 Carte Magie \"Vylon\" depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 1644289
+      }
+    },
+    {
+      "id": 30241314,
+      "set_number": "DT06-EN096",
+      "rarity": "rare",
+      "name": {
+        "en": "Macro Cosmos",
+        "fr": "Macro Cosmos"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "When this card resolves: You can Special Summon 1 \"Helios - The Primordial Sun\" from your hand or Deck. While this card is face-up on the field, any card sent to the Graveyard is banished instead.",
+        "fr": "Lorsque cette carte est résolue : vous pouvez Invoquer Spécialement 1 \"Hélios, le Soleil Primordial\" depuis votre main ou Deck. Tant que cette carte est face recto sur le Terrain, les cartes envoyées au Cimetière sont bannies à la place."
+      },
+      "image": {
+        "id": 30241314
+      }
+    },
+    {
+      "id": 28649820,
+      "set_number": "DT06-EN097",
+      "rarity": "rare",
+      "name": {
+        "en": "Embodiment of Apophis",
+        "fr": "L'Incarnation d'Apophis"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "During either player's Main Phase: Special Summon this card as a Normal Monster (Reptile-Type/EARTH/Level 4/ATK 1600/DEF 1800). (This card is also still a Trap Card.)",
+        "fr": "Durant la Main Phase : Invoquez Spécialement cette carte comme un Monstre Normal (Reptile/TERRE/Niveau 4/ATK 1600/DEF 1800). (Cette carte est toujours aussi un Piège.)"
+      },
+      "image": {
+        "id": 28649820
+      }
+    },
+    {
+      "id": 38049934,
+      "set_number": "DT06-EN098",
+      "rarity": "rare",
+      "name": {
+        "en": "Dustflame Blast",
+        "fr": "Explosion Poussière de Flammes"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Banish all \"Laval\" monsters from your Graveyard; destroy any number of cards on the field, up to the number of monsters banished for this card's activation.",
+        "fr": "Bannissez tous les monstres \"Laval\" depuis votre Cimetière ; détruisez un nombre de cartes sur le Terrain inférieur ou égal au nombre de monstres bannis pour l'activation de cette carte."
+      },
+      "image": {
+        "id": 38049934
+      }
+    },
+    {
+      "id": 64437633,
+      "set_number": "DT06-EN099",
+      "rarity": "rare",
+      "name": {
+        "en": "Aquamirror Illusion",
+        "fr": "Illusion Aquamiroir"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Special Summon 1 \"Gishki\" Ritual Monster from your hand. It cannot attack, and is returned to the hand during the End Phase.",
+        "fr": "Invoquez Spécialement 1 Monstre Rituel \"Gishki\" depuis votre main. Il ne peut pas attaquer, et durant la End Phase, il est renvoyé à la main."
+      },
+      "image": {
+        "id": 64437633
+      }
+    },
+    {
+      "id": 91822647,
+      "set_number": "DT06-EN100",
+      "rarity": "rare",
+      "name": {
+        "en": "Whirlwind of Gusto",
+        "fr": "Tourbillon de Gusto"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "If you control no monsters: Target 2 \"Gusto\" monsters in your Graveyard; shuffle both targets into the Deck, then Special Summon 1 \"Gusto\" monster with 1000 or less DEF from your Deck.",
+        "fr": "Si vous ne contrôlez aucun monstre : ciblez 2 monstres \"Gusto\" dans votre Cimetière ; mélangez les cibles dans le Deck, puis Invoquez Spécialement 1 monstre \"Gusto\" avec max. 1000 DEF depuis votre Deck."
+      },
+      "image": {
+        "id": 91822647
+      }
+    }
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "format": 1,
+  "set": "CT9A",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-26",
+  "cards": [
+    {
+      "id": 42752141,
+      "set_number": "CT09-EN001",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Evolzar Dolkka",
+        "fr": "Évolzar Dolkka"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "dragon",
+      "rank": 4,
+      "atk": 2300,
+      "def": 1700,
+      "text": {
+        "en": "2 Level 4 Dinosaur-Type monsters\nDuring either player's turn, when a monster effect activates: You can detach 1 Xyz Material from this card; negate the activation, and if you do, destroy that monster.",
+        "fr": "2 monstres Dinosaure de Niveau 4\nLorsque l'effet d'un autre monstre est activé (Effet Rapide) : vous pouvez détacher 1 Matériel de cette carte ; annulez l'activation, et si vous le faites, détruisez le monstre."
+      },
+      "image": {
+        "id": 42752141
+      }
+    },
+    {
+      "id": 60645181,
+      "set_number": "CT09-EN002",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Heroic Champion - Excalibur",
+        "fr": "Champion Héroïque - Excalibur"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "rank": 4,
+      "atk": 2000,
+      "def": 2000,
+      "text": {
+        "en": "2 Level 4 Warrior-Type monsters\nOnce per turn: You can detach 2 Xyz Materials from this card; this card's ATK becomes double its original ATK until your opponent's next End Phase.",
+        "fr": "2 monstres Guerrier de Niveau 4\nUne fois par tour : vous pouvez détacher 2 Matériels de cette carte ; jusqu'à la fin du tour de votre adversaire, l'ATK de cette carte devient le double de son ATK d'origine."
+      },
+      "image": {
+        "id": 60645181
+      }
+    },
+    {
+      "id": 19182751,
+      "set_number": "CT09-EN005",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Genex Neutron",
+        "fr": "Neutron Genex"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "level": 4,
+      "atk": 1800,
+      "def": 1200,
+      "text": {
+        "en": "Once per turn, during the End Phase, if this card was Normal Summoned this turn: You can add 1 Machine-Type Tuner monster from your Deck to your hand.",
+        "fr": "Une fois par tour, durant la End Phase, si cette carte a été Invoquée Normalement ce tour : vous pouvez ajouter 1 monstre Syntoniseur de Type Machine depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 19182751
+      }
+    },
+    {
+      "id": 76774528,
+      "set_number": "CT09-EN006",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Scrap Dragon",
+        "fr": "Dragon de Ferraille"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "dragon",
+      "level": 8,
+      "atk": 2800,
+      "def": 2000,
+      "text": {
+        "en": "1 Tuner + 1+ non-Tuner monsters\r\nOnce per turn: You can target 1 card you control and 1 card your opponent controls; destroy them. When this card in your possession is destroyed by your opponent's card and sent to your GY: Target 1 non-Synchro \"Scrap\" monster in your GY; Special Summon that target.",
+        "fr": "1 Syntoniseur + 1+ monstre non-Syntoniseur\nUne fois par tour : vous pouvez cibler 1 carte que vous contrôlez et 1 carte contrôlée par votre adversaire ; détruisez-les. Lorsque cette carte en votre possession est détruite par une carte de votre adversaire et envoyée à votre Cimetière : ciblez 1 monstre non-Synchro \"Ferraille\" dans votre Cimetière ; Invoquez Spécialement la cible."
+      },
+      "image": {
+        "id": 76774528
+      }
+    },
+    {
+      "id": 75326861,
+      "set_number": "CT09-EN007",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Dark Highlander",
+        "fr": "Highlander des Ténèbres"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 7,
+      "atk": 2800,
+      "def": 2300,
+      "text": {
+        "en": "1 Fiend-Type Tuner + 1 or more non-Tuner Fiend-Type monsters\nNeither player can Synchro Summon. Once per turn: You can target 1 monster your opponent controls that is equipped with an Equip Card; destroy all Equip Cards equipped to that monster, and if you do, inflict 400 damage to your opponent for each card destroyed.",
+        "fr": "1 Syntoniseur de Type Démon + 1 monstre non-Syntoniseur de Type Démon ou plus\nAucun joueur ne peut Invoquer par Synchronisation. Une fois par tour : vous pouvez cibler 1 monstre contrôlé par votre adversaire qui est équipé avec une Carte d'Équipement ; détruisez toutes les Cartes d'Équipement équipées au monstre, et si vous le faites, infligez 400 points de dommages à votre adversaire pour chaque carte détruite."
+      },
+      "image": {
+        "id": 75326861
+      }
+    },
+    {
+      "id": 78156759,
+      "set_number": "CT09-EN008",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Wind-Up Zenmaines",
+        "fr": "Zenmaines Automate"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "machine",
+      "rank": 3,
+      "atk": 1500,
+      "def": 2100,
+      "text": {
+        "en": "2 Level 3 monsters\r\nIf this face-up card on the field would be destroyed, you can detach 1 Xyz Material from this card instead. Once per turn, during the End Phase, if this effect was used this turn: Target 1 card on the field; destroy it.",
+        "fr": "2 monstres de Niveau 3\nSi cette carte face recto sur le Terrain va être détruite, vous pouvez détacher 1 Matériel Xyz de cette carte à la place. Une fois par tour, durant la End Phase, si cet effet a été utilisé ce tour : ciblez 1 carte sur le Terrain ; détruisez-la."
+      },
+      "image": {
+        "id": 78156759
+      }
+    },
+    {
+      "id": 28348537,
+      "set_number": "CT09-EN009",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Blizzard Princess",
+        "fr": "Princesse du Blizzard"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "spellcaster",
+      "level": 8,
+      "atk": 2800,
+      "def": 2100,
+      "text": {
+        "en": "You can Tribute Summon this card in face-up Attack Position by Tributing 1 Spellcaster-Type monster. After this card was Normal Summoned, your opponent cannot activate Spell/Trap Cards for the rest of that turn.",
+        "fr": "Vous pouvez Invoquer par Sacrifice cette carte en Position d'Attaque face recto en Sacrifiant 1 monstre de Type Magicien. Après que cette carte a été Invoquée Normalement, votre adversaire ne peut pas activer de Cartes Magie/Piège le reste de ce tour."
+      },
+      "image": {
+        "id": 28348537
+      }
+    },
+    {
+      "id": 42874792,
+      "set_number": "CT09-EN010",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Wind-Up Rabbit",
+        "fr": "Lapin Automate"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast_warrior",
+      "level": 3,
+      "atk": 1400,
+      "def": 600,
+      "text": {
+        "en": "(Quick Effect): You can target 1 \"Wind-Up\" monster you control; banish it until your next Standby Phase. This effect can be used only once while this card is face-up on the field.",
+        "fr": "Durant le tour de chaque joueur : vous pouvez cibler 1 monstre \"Automate\" que vous contrôlez ; jusqu'à votre prochaine Standby Phase, bannissez-le. Cet effet ne peut être utilisé qu'une fois tant que cette carte est face recto sur le Terrain."
+      },
+      "image": {
+        "id": 42874792
+      }
+    },
+    {
+      "id": 74294676,
+      "set_number": "CT09-EN011",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Evolzar Laggia",
+        "fr": "Évolzar Laggia"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "dragon",
+      "rank": 4,
+      "atk": 2400,
+      "def": 2000,
+      "text": {
+        "en": "2 Level 4 Dinosaur-Type monsters\nDuring either player's turn, when a monster(s) would be Normal or Special Summoned, OR a Spell/Trap Card is activated: You can detach 2 Xyz Materials from this card; negate the Summon or activation, and if you do, destroy that card.",
+        "fr": "2 monstres Dinosaure de Niveau 4\nLorsqu'un ou plusieurs monstres vont être Invoqués Normalement ou Spécialement, OU qu'une Carte Magie/Piège est activée (Effet Rapide) : vous pouvez détacher 2 Matériels de cette carte ; annulez l'Invocation ou l'activation, et si vous le faites, détruisez-les."
+      },
+      "image": {
+        "id": 74294676
+      }
+    }
+  ]
+}

@@ -1,0 +1,847 @@
+{
+  "format": 1,
+  "set": "SDRE",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-26",
+  "cards": [
+    {
+      "id": 47826112,
+      "set_number": "SDRE-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Poseidra, the Atlantean Dragon",
+        "fr": "Poseidra, le Dragon de l'Atlantide"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "sea_serpent",
+      "level": 7,
+      "atk": 2800,
+      "def": 1600,
+      "text": {
+        "en": "You can Tribute 3 Level 3 or lower WATER monsters; Special Summon this card from your hand or Graveyard. When you do: Return all Spell and Trap Cards on the field to the hand, and if you do, if 3 or more cards are returned to the hand by this effect, all monsters your opponent currently controls lose 300 ATK for each.",
+        "fr": "Vous pouvez Sacrifier 3 monstres EAU de max. Niveau 3 ; Invoquez Spécialement cette carte depuis votre main ou Cimetière. Lorsque vous le faites : renvoyez toutes les Cartes Magie/Piège sur le Terrain à la main, et si vous le faites, si min. 3 cartes sont renvoyées à la main par cet effet, tous les monstres actuellement contrôlés par votre adversaire perdent 300 ATK pour chaque carte renvoyée."
+      },
+      "image": {
+        "id": 47826112
+      }
+    },
+    {
+      "id": 74311226,
+      "set_number": "SDRE-EN002",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Atlantean Dragoons",
+        "fr": "Cavalerie Dragon de l'Atlantide"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "sea_serpent",
+      "level": 4,
+      "atk": 1800,
+      "def": 0,
+      "text": {
+        "en": "All Level 3 or lower Sea Serpent-Type monsters you control can attack your opponent directly. When this card is sent to the Graveyard to activate a WATER monster's effect: Add 1 Sea Serpent-Type monster from your Deck to your hand, except \"Atlantean Dragoons\".",
+        "fr": "Tous vos monstres Serpent de Mer de max. Niveau 3 peuvent attaquer directement. Si cette carte est envoyée au Cimetière pour activer un effet de monstre EAU : ajoutez 1 monstre Serpent de Mer (\"Cavalerie Dragon de l'Atlantide\" exclu) depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 74311226
+      }
+    },
+    {
+      "id": 706925,
+      "set_number": "SDRE-EN003",
+      "rarity": "common",
+      "name": {
+        "en": "Atlantean Marksman",
+        "fr": "Tireur de l'Atlantide"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "sea_serpent",
+      "level": 3,
+      "atk": 1400,
+      "def": 0,
+      "text": {
+        "en": "When this card inflicts battle damage to your opponent: You can Special Summon 1 Level 4 or lower \"Atlantean\" Sea Serpent-Type monster from your Deck, except \"Atlantean Marksman\". When this card is sent to the Graveyard to activate a WATER monster's effect: Target 1 Set card your opponent controls; destroy that target.",
+        "fr": "Lorsque cette carte inflige des dommages de combat à votre adversaire : vous pouvez Invoquer Spécialement 1 monstre \"Atlantide\" de Type Serpent de Mer de max. Niveau 4 (\"Tireur de l'Atlantide\" exclu) depuis votre Deck. Lorsque cette carte est envoyée au Cimetière pour activer un effet de monstre EAU : ciblez 1 carte Posée contrôlée par votre adversaire ; détruisez la cible."
+      },
+      "image": {
+        "id": 706925
+      }
+    },
+    {
+      "id": 37104630,
+      "set_number": "SDRE-EN004",
+      "rarity": "common",
+      "name": {
+        "en": "Atlantean Heavy Infantry",
+        "fr": "Infanterie Lourde de l'Atlantide"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "sea_serpent",
+      "level": 2,
+      "atk": 0,
+      "def": 1600,
+      "text": {
+        "en": "During your Main Phase, you can Normal Summon 1 Level 4 or lower Sea Serpent-Type monster in addition to your Normal Summon/Set. (You can only gain this effect once per turn.) When this card is sent to the Graveyard to activate a WATER monster's effect: Target 1 face-up card your opponent controls; destroy that target.",
+        "fr": "Durant votre Main Phase, vous pouvez Invoquer Normalement 1 monstre de Type Serpent de Mer de max. Niveau 4 en plus de votre Invocation Normale/Pose. (Vous ne pouvez gagner cet effet qu'une fois par tour.) Lorsque cette carte est envoyée au Cimetière pour activer un effet de monstre EAU : ciblez 1 carte face recto contrôlée par votre adversaire ; détruisez la cible."
+      },
+      "image": {
+        "id": 37104630
+      }
+    },
+    {
+      "id": 26976414,
+      "set_number": "SDRE-EN005",
+      "rarity": "common",
+      "name": {
+        "en": "Atlantean Pikeman",
+        "fr": "Lancier de l'Atlantide"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "sea_serpent",
+      "level": 2,
+      "atk": 1400,
+      "def": 0,
+      "text": {
+        "en": "The Great Ocean Lord, who reigns over the depths, is served by these lancers. Deep-sea creatures exist in fear of facing the stream of attacks their lances are capable of.",
+        "fr": "Ces soldats d'élite sont la garde personnelle du Seigneur des Océans. Toutes les créatures marines redoutent la furie dévastatrice de leurs lances."
+      },
+      "image": {
+        "id": 26976414
+      }
+    },
+    {
+      "id": 8078366,
+      "set_number": "SDRE-EN006",
+      "rarity": "common",
+      "name": {
+        "en": "Atlantean Attack Squad",
+        "fr": "Escouade d'Attaque de l'Atlantide"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "sea_serpent",
+      "level": 3,
+      "atk": 1400,
+      "def": 0,
+      "text": {
+        "en": "This card gains 800 ATK while you control a face-up Fish, Sea Serpent, or Aqua-Type monster other than this card.",
+        "fr": "Cette carte gagne 800 ATK tant que vous contrôlez un monstre de Type Poisson/Serpent de Mer/Aqua face recto (cette carte exclue)."
+      },
+      "image": {
+        "id": 8078366
+      }
+    },
+    {
+      "id": 95231062,
+      "set_number": "SDRE-EN007",
+      "rarity": "common",
+      "name": {
+        "en": "Lost Blue Breaker",
+        "fr": "Destructeur du Grand Bleu"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "sea_serpent",
+      "level": 3,
+      "atk": 1400,
+      "def": 0,
+      "text": {
+        "en": "If there is another face-up Fish, Sea Serpent, or Aqua monster on the field: You can Tribute this card, then target 1 Spell/Trap on the field; destroy that target.",
+        "fr": "S'il y a un autre monstre Poisson/Serpent de Mer/Aqua face recto sur le Terrain : vous pouvez Sacrifier cette carte, puis ciblez 1 Magie/Piège sur le Terrain ; détruisez la cible."
+      },
+      "image": {
+        "id": 95231062
+      }
+    },
+    {
+      "id": 20470500,
+      "set_number": "SDRE-EN008",
+      "rarity": "common",
+      "name": {
+        "en": "Armed Sea Hunter",
+        "fr": "Chasseur des Mers"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "sea_serpent",
+      "level": 4,
+      "atk": 1800,
+      "def": 400,
+      "text": {
+        "en": "After damage calculation, if this card battles an Effect Monster: Negate the effects of that monster (including in the Graveyard). You must control another face-up WATER monster to activate and to resolve this effect. If this card would be destroyed, you can destroy 1 face-up Level 3 or lower WATER monster you control instead.",
+        "fr": "Après le calcul des dommages, si cette carte combat un Monstre à Effet : annulez les effets du monstre (y compris dans le Cimetière). Vous devez contrôler un autre monstre EAU face recto pour activer et résoudre cet effet. Si cette carte va être détruite, vous pouvez détruire 1 monstre EAU de max. Niveau 3 face recto que vous contrôlez à la place."
+      },
+      "image": {
+        "id": 20470500
+      }
+    },
+    {
+      "id": 42463414,
+      "set_number": "SDRE-EN009",
+      "rarity": "common",
+      "name": {
+        "en": "Spined Gillman",
+        "fr": "Soldat Triton"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "sea_serpent",
+      "level": 3,
+      "atk": 1300,
+      "def": 0,
+      "text": {
+        "en": "All Fish, Sea Serpent, and Aqua-Type monsters you control gain 400 ATK.",
+        "fr": "Tous les monstres de Type Poisson/Serpent de Mer/Aqua que vous contrôlez gagnent 400 ATK."
+      },
+      "image": {
+        "id": 42463414
+      }
+    },
+    {
+      "id": 78868119,
+      "set_number": "SDRE-EN010",
+      "rarity": "common",
+      "name": {
+        "en": "Deep Sea Diva",
+        "fr": "Diva des Profondeurs"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "WATER",
+      "race": "sea_serpent",
+      "level": 2,
+      "atk": 200,
+      "def": 400,
+      "text": {
+        "en": "When this card is Normal Summoned: You can Special Summon 1 Level 3 or lower Sea Serpent monster from your Deck.",
+        "fr": "Lorsque cette carte est Invoquée Normalement : vous pouvez Invoquer Spécialement 1 monstre Serpent de Mer de max. Niveau 3 depuis votre Deck."
+      },
+      "image": {
+        "id": 78868119
+      }
+    },
+    {
+      "id": 4252828,
+      "set_number": "SDRE-EN011",
+      "rarity": "common",
+      "name": {
+        "en": "Mermaid Archer",
+        "fr": "Sirène Archère"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "sea_serpent",
+      "level": 3,
+      "atk": 1200,
+      "def": 200,
+      "text": {
+        "en": "Once per turn: You can target 1 face-up Level 3 or lower monster you control; equip that target to this card. (You can only equip 1 monster at a time to this card with this effect.) While equipped with a monster by this effect, this card gains 800 ATK. If this card would be destroyed, you can destroy the monster equipped to it with this effect, instead.",
+        "fr": "Une fois par tour : vous pouvez cibler 1 monstre de max. Niveau 3 face recto que vous contrôlez ; équipez la cible à cette carte. (Vous ne pouvez équiper qu'1 monstre à cette carte à la fois avec cet effet.) Tant qu'elle est équipée avec un monstre par cet effet, cette carte gagne 800 ATK. Si cette carte va être détruite, vous pouvez détruire le monstre qui lui est équipé avec cet effet à la place."
+      },
+      "image": {
+        "id": 4252828
+      }
+    },
+    {
+      "id": 65496056,
+      "set_number": "SDRE-EN012",
+      "rarity": "common",
+      "name": {
+        "en": "Codarus",
+        "fr": "Codarus"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "sea_serpent",
+      "level": 4,
+      "atk": 1400,
+      "def": 1200,
+      "text": {
+        "en": "You can send 1 face-up \"Umi\" you control to the Graveyard to target up to 2 cards your opponent controls; send those targets to the Graveyard.",
+        "fr": "Vous pouvez envoyer 1 \"Umi\" face recto que vous contrôlez au Cimetière pour cibler max. 2 cartes contrôlées par votre adversaire ; envoyez les cibles au Cimetière."
+      },
+      "image": {
+        "id": 65496056
+      }
+    },
+    {
+      "id": 43797906,
+      "set_number": "SDRE-EN013",
+      "rarity": "common",
+      "name": {
+        "en": "Warrior of Atlantis",
+        "fr": "Guerrier de l'Atlantide"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 4,
+      "atk": 1900,
+      "def": 1200,
+      "text": {
+        "en": "You can discard this card to the Graveyard; add 1 \"A Legendary Ocean\" from your Deck to your hand.",
+        "fr": "Vous pouvez défausser cette carte au Cimetière ; ajoutez 1 \"Océan Légendaire\" depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 43797906
+      }
+    },
+    {
+      "id": 18318842,
+      "set_number": "SDRE-EN014",
+      "rarity": "common",
+      "name": {
+        "en": "Abyss Soldier",
+        "fr": "Soldat des Abysses"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 4,
+      "atk": 1800,
+      "def": 1300,
+      "text": {
+        "en": "Once per turn: You can discard 1 WATER monster to the Graveyard to target 1 card on the field; return it to the hand.",
+        "fr": "Une fois par tour : vous pouvez défausser 1 monstre EAU au Cimetière pour cibler 1 carte sur le Terrain ; renvoyez-la à la main."
+      },
+      "image": {
+        "id": 18318842
+      }
+    },
+    {
+      "id": 27655513,
+      "set_number": "SDRE-EN015",
+      "rarity": "common",
+      "name": {
+        "en": "Skreech",
+        "fr": "Skreech"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "reptile",
+      "level": 4,
+      "atk": 1500,
+      "def": 400,
+      "text": {
+        "en": "If this card is destroyed by battle: Send 2 WATER monsters from your Deck to the GY.",
+        "fr": "Si cette carte est détruite au combat : envoyez 2 monstres EAU depuis votre Deck au Cimetière."
+      },
+      "image": {
+        "id": 27655513
+      }
+    },
+    {
+      "id": 91133740,
+      "set_number": "SDRE-EN016",
+      "rarity": "common",
+      "name": {
+        "en": "Snowman Eater",
+        "fr": "Bonhomme de Neige Carnivore"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 3,
+      "atk": 0,
+      "def": 1900,
+      "text": {
+        "en": "If this card is flipped face-up: Target 1 face-up monster on the field; destroy that target.",
+        "fr": "Lorsque cette carte est retournée face recto : ciblez 1 monstre face recto sur le Terrain ; détruisez la cible."
+      },
+      "image": {
+        "id": 91133740
+      }
+    },
+    {
+      "id": 81306586,
+      "set_number": "SDRE-EN017",
+      "rarity": "common",
+      "name": {
+        "en": "Nightmare Penguin",
+        "fr": "Pingouin de Cauchemar"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 4,
+      "atk": 900,
+      "def": 1800,
+      "text": {
+        "en": "All face-up WATER monsters you control gain 200 ATK. When this card is flipped face-up: Target 1 card your opponent controls; return that target to the hand.",
+        "fr": "Tous les monstres EAU face recto que vous contrôlez gagnent 200 ATK. Lorsque cette carte est retournée face recto : ciblez 1 carte contrôlée par votre adversaire ; renvoyez la cible à la main."
+      },
+      "image": {
+        "id": 81306586
+      }
+    },
+    {
+      "id": 93920745,
+      "set_number": "SDRE-EN018",
+      "rarity": "common",
+      "name": {
+        "en": "Penguin Soldier",
+        "fr": "Soldat Pingouin"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 2,
+      "atk": 750,
+      "def": 500,
+      "text": {
+        "en": "FLIP: You can target up to 2 monsters on the field; return those targets to the hand.",
+        "fr": "FLIP : Vous pouvez cibler max. 2 monstres sur le Terrain ; renvoyez les cibles à la main."
+      },
+      "image": {
+        "id": 93920745
+      }
+    },
+    {
+      "id": 17559367,
+      "set_number": "SDRE-EN019",
+      "rarity": "common",
+      "name": {
+        "en": "Deep Diver",
+        "fr": "Explorateur des Profondeurs"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 3,
+      "atk": 1000,
+      "def": 1100,
+      "text": {
+        "en": "At the end of the Battle Phase, if this card was destroyed by battle and sent to the Graveyard: Choose 1 monster from your Deck and place it on top of your Deck.",
+        "fr": "À la fin de la Battle Phase, si cette carte a été détruite au combat et envoyée au Cimetière : choisissez 1 monstre depuis votre Deck et placez-le au-dessus de votre Deck."
+      },
+      "image": {
+        "id": 17559367
+      }
+    },
+    {
+      "id": 30276969,
+      "set_number": "SDRE-EN020",
+      "rarity": "common",
+      "name": {
+        "en": "Reese the Ice Mistress",
+        "fr": "Reese, Maîtresse de la Glace"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "WATER",
+      "race": "sea_serpent",
+      "level": 2,
+      "atk": 800,
+      "def": 800,
+      "text": {
+        "en": "This card cannot be destroyed by battle with a Level 4 or higher monster.",
+        "fr": "Cette carte ne peut pas être détruite au combat avec un monstre de min. Niveau 4."
+      },
+      "image": {
+        "id": 30276969
+      }
+    },
+    {
+      "id": 57839750,
+      "set_number": "SDRE-EN021",
+      "rarity": "common",
+      "name": {
+        "en": "Mother Grizzly",
+        "fr": "Mère Grizzly"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "beast_warrior",
+      "level": 4,
+      "atk": 1400,
+      "def": 1000,
+      "text": {
+        "en": "When this card is destroyed by battle and sent to the Graveyard: You can Special Summon 1 WATER monster with 1500 or less ATK from your Deck, in face-up Attack Position.",
+        "fr": "Lorsque cette carte est détruite au combat et envoyée au Cimetière : vous pouvez Invoquer Spécialement 1 monstre EAU avec max. 1500 ATK depuis votre Deck en Position d'Attaque face recto."
+      },
+      "image": {
+        "id": 57839750
+      }
+    },
+    {
+      "id": 93830681,
+      "set_number": "SDRE-EN022",
+      "rarity": "common",
+      "name": {
+        "en": "Friller Rabca",
+        "fr": "Rabca Tueur"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "fish",
+      "level": 3,
+      "atk": 700,
+      "def": 1500,
+      "text": {
+        "en": "When a Fish, Sea Serpent, or Aqua-Type monster you control is targeted for an attack: You can banish this card from your Graveyard, then target the attacking monster; negate the attack, and if you do, that target loses 500 ATK until the end of the next turn. You can only use this effect of \"Friller Rabca\" once per turn.",
+        "fr": "Lorsqu'un monstre de Type Poisson/Serpent de Mer/Aqua que vous contrôlez est ciblé par une attaque : vous pouvez bannir cette carte depuis votre Cimetière, puis ciblez le monstre attaquant ; annulez l'attaque, et si vous le faites, jusqu'à la fin du prochain tour, la cible perd 500 ATK. Vous ne pouvez utiliser cet effet de \"Rabca Tueur\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 93830681
+      }
+    },
+    {
+      "id": 73199638,
+      "set_number": "SDRE-EN023",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Call of the Atlanteans",
+        "fr": "Appel de l'Atlantide"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Target 3 Level 3 or lower Sea Serpent-Type monsters in your Graveyard; Special Summon all 3 of them. You cannot Special Summon any other monsters during the turn you activate this card.",
+        "fr": "Ciblez 3 monstres de Type Serpent de Mer de max. Niveau 3 dans votre Cimetière ; Invoquez-les tous les 3 Spécialement. Vous ne pouvez pas Invoquer Spécialement d'autres monstres durant le tour où vous activez cette carte."
+      },
+      "image": {
+        "id": 73199638
+      }
+    },
+    {
+      "id": 295517,
+      "set_number": "SDRE-EN024",
+      "rarity": "common",
+      "name": {
+        "en": "A Legendary Ocean",
+        "fr": "Océan Légendaire"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "(This card's name is always treated as \"Umi\".)\r\nAll WATER monsters on the field gain 200 ATK/DEF. Reduce the Level of all WATER monsters in both players' hands and on the field by 1.",
+        "fr": "(Le nom de cette carte est toujours traité comme \"Umi\".)\nTous les monstres EAU sur le Terrain gagnent 200 ATK/DEF. Réduisez le Niveau de tous les monstres EAU dans la main de chaque joueur et sur le Terrain de 1."
+      },
+      "image": {
+        "id": 295517
+      }
+    },
+    {
+      "id": 73628505,
+      "set_number": "SDRE-EN025",
+      "rarity": "common",
+      "name": {
+        "en": "Terraforming",
+        "fr": "Terra Formation"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Add 1 Field Spell from your Deck to your hand.",
+        "fr": "Ajoutez 1 Magie de Terrain depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 73628505
+      }
+    },
+    {
+      "id": 49669730,
+      "set_number": "SDRE-EN026",
+      "rarity": "common",
+      "name": {
+        "en": "Water Hazard",
+        "fr": "Tsunami"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Once per turn: You can Special Summon 1 Level 4 or lower WATER monster from your hand. You must control no monsters to activate and to resolve this effect.",
+        "fr": "Une fois par tour : vous pouvez Invoquer Spécialement 1 monstre EAU de max. Niveau 4 depuis votre main. Vous ne devez contrôler aucun monstre pour activer et résoudre cet effet."
+      },
+      "image": {
+        "id": 49669730
+      }
+    },
+    {
+      "id": 7653207,
+      "set_number": "SDRE-EN027",
+      "rarity": "common",
+      "name": {
+        "en": "Aqua Jet",
+        "fr": "Jet Aqua"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 face-up Fish, Sea Serpent, or Aqua-Type monster you control; it gains 1000 ATK.",
+        "fr": "Ciblez 1 monstre de Type Poisson/Serpent de Mer/Aqua face recto que vous contrôlez ; il gagne 1000 ATK."
+      },
+      "image": {
+        "id": 7653207
+      }
+    },
+    {
+      "id": 33057951,
+      "set_number": "SDRE-EN028",
+      "rarity": "common",
+      "name": {
+        "en": "Surface",
+        "fr": "Surface"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 Level 3 or lower Fish, Sea Serpent, or Aqua monster in your GY; Special Summon it in face-up Defense Position.",
+        "fr": "Ciblez 1 monstre Poisson/Serpent de Mer/Aqua de max. Niveau 3 dans votre Cimetière ; Invoquez-le Spécialement en Position de Défense."
+      },
+      "image": {
+        "id": 33057951
+      }
+    },
+    {
+      "id": 22123627,
+      "set_number": "SDRE-EN029",
+      "rarity": "common",
+      "name": {
+        "en": "Moray of Greed",
+        "fr": "Murène de Cupidité"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Shuffle 2 WATER monsters from your hand into the Deck, then draw 3 cards.",
+        "fr": "Mélangez 2 monstres EAU depuis votre main dans le Deck, puis piochez 3 cartes."
+      },
+      "image": {
+        "id": 22123627
+      }
+    },
+    {
+      "id": 96947648,
+      "set_number": "SDRE-EN030",
+      "rarity": "common",
+      "name": {
+        "en": "Salvage",
+        "fr": "Sauvetage"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 2 WATER monsters with 1500 or less ATK in your Graveyard; add those targets to your hand.",
+        "fr": "Ciblez 2 monstres EAU avec max. 1500 ATK dans votre Cimetière ; ajoutez les cibles à votre main."
+      },
+      "image": {
+        "id": 96947648
+      }
+    },
+    {
+      "id": 53129443,
+      "set_number": "SDRE-EN031",
+      "rarity": "common",
+      "name": {
+        "en": "Dark Hole",
+        "fr": "Trou Noir"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Destroy all monsters on the field.",
+        "fr": "Détruisez tous les monstres sur le Terrain."
+      },
+      "image": {
+        "id": 53129443
+      }
+    },
+    {
+      "id": 51562916,
+      "set_number": "SDRE-EN032",
+      "rarity": "common",
+      "name": {
+        "en": "Big Wave Small Wave",
+        "fr": "Déferlante et Vaguelette"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Destroy all face-up WATER monsters you control, then you can Special Summon WATER monsters from your hand, up to the number of monsters destroyed by this effect.",
+        "fr": "Détruisez tous les monstres EAU face recto que vous contrôlez, puis vous pouvez Invoquer Spécialement un nombre de monstres EAU depuis votre main, inférieur ou égal au nombre de monstres détruits par cet effet."
+      },
+      "image": {
+        "id": 51562916
+      }
+    },
+    {
+      "id": 7935043,
+      "set_number": "SDRE-EN033",
+      "rarity": "common",
+      "name": {
+        "en": "Aegis of the Ocean Dragon Lord",
+        "fr": "Égide du Seigneur Dragon des Océans"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Until the End Phase, face-up Level 3 or lower WATER monsters you control cannot be destroyed by battle or by card effects.",
+        "fr": "Jusqu'à la End Phase, les monstres EAU de max. Niveau 3 face recto que vous contrôlez ne peuvent être détruits ni au combat ni par des effets de carte."
+      },
+      "image": {
+        "id": 7935043
+      }
+    },
+    {
+      "id": 43889633,
+      "set_number": "SDRE-EN034",
+      "rarity": "common",
+      "name": {
+        "en": "Forgotten Temple of the Deep",
+        "fr": "Temple Oublié des Profondeurs"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "While this card is on the field, this card's name becomes \"Umi\". Once per turn: You can target 1 Level 4 or lower Fish, Sea Serpent or Aqua-Type monster you control; banish that target. During your End Phase: Special Summon the monster(s) banished by this effect.",
+        "fr": "Tant que cette carte est sur le Terrain, le nom de cette carte devient \"Umi\". Une fois par tour : vous pouvez cibler 1 monstre de Type Poisson/Serpent de Mer/Aqua de max. Niveau 4 que vous contrôlez ; bannissez la cible. Durant votre End Phase : Invoquez Spécialement les monstres bannis par cet effet."
+      },
+      "image": {
+        "id": 43889633
+      }
+    },
+    {
+      "id": 18605135,
+      "set_number": "SDRE-EN035",
+      "rarity": "common",
+      "name": {
+        "en": "Tornado Wall",
+        "fr": "Mur Tornade"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Activate only while \"Umi\" is on the field. While \"Umi\" is face-up on the field, you take no Battle Damage from attacking monsters. Destroy this card when \"Umi\" leaves the field.",
+        "fr": "Activable uniquement tant que \"Umi\" est sur le Terrain. Tant que \"Umi\" est face recto sur le Terrain, vous ne recevez aucun dommage de combat des monstres attaquants. Détruisez cette carte lorsque \"Umi\" quitte le Terrain."
+      },
+      "image": {
+        "id": 18605135
+      }
+    },
+    {
+      "id": 53582587,
+      "set_number": "SDRE-EN036",
+      "rarity": "common",
+      "name": {
+        "en": "Torrential Tribute",
+        "fr": "Hommage Torrentiel"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When a monster(s) is Summoned: Destroy all monsters on the field.",
+        "fr": "Lorsqu'un ou plusieurs monstres sont Invoqués : détruisez tous les monstres sur le Terrain."
+      },
+      "image": {
+        "id": 53582587
+      }
+    },
+    {
+      "id": 6540606,
+      "set_number": "SDRE-EN037",
+      "rarity": "common",
+      "name": {
+        "en": "Spiritual Water Art - Aoi",
+        "fr": "Aoi, Artiste de l'Eau Spirituelle"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Tribute 1 WATER monster; look at your opponent's hand, then send 1 card from their hand to the Graveyard.",
+        "fr": "Sacrifiez 1 monstre EAU ; regardez la main de votre adversaire, puis envoyez 1 carte depuis sa main au Cimetière."
+      },
+      "image": {
+        "id": 6540606
+      }
+    },
+    {
+      "id": 85742772,
+      "set_number": "SDRE-EN038",
+      "rarity": "common",
+      "name": {
+        "en": "Gravity Bind",
+        "fr": "Filet Gravitationnel"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Level 4 or higher monsters cannot attack.",
+        "fr": "Les monstres de min. Niveau 4 ne peuvent pas attaquer."
+      },
+      "image": {
+        "id": 85742772
+      }
+    },
+    {
+      "id": 25642998,
+      "set_number": "SDRE-EN039",
+      "rarity": "common",
+      "name": {
+        "en": "Poseidon Wave",
+        "fr": "Vague de Poséidon"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When an opponent's monster declares an attack: Target the attacking monster; negate the attack, and if you do, inflict 800 damage to your opponent for each Fish, Sea Serpent, or Aqua-Type monster you control.",
+        "fr": "Lorsqu'un monstre de votre adversaire déclare une attaque : ciblez le monstre attaquant ; annulez l'attaque, et si vous le faites, infligez 800 points de dommages à votre adversaire pour chaque monstre de Type Poisson/Serpent de Mer/Aqua que vous contrôlez."
+      },
+      "image": {
+        "id": 25642998
+      }
+    }
+  ]
+}

@@ -3,14 +3,14 @@
 → docs/worklists/lot-A.md … lot-H.md. Adapter `groups` aux archétypes du lot ; le reste est réparti par longueur de texte."""
 import re, sys
 L=open(sys.argv[1]).read().splitlines()
-groups={'A':['Inzektor'],
-'B':['Ninja','Ninjitsu','Goe Goe','Ebisu','Hanzo'],
-'C':['Hieratic','Dragon Ruler'],
-'D':['Evol','Primordial'],
-'E':['Wind-Up','Gagaga','Gogogo','Photon','Number','Utopi','ZW','Galaxy'],
-'F':['Steelswarm','Infestation','Gishki','Aquamirror','Gusto','Vylon','Laval','Gem-','Djinn','Constellar'],
-'G':['HERO','Mask Change','Neos','Bounzer','roid'],
-'H':['Charmer','Koala','X-Saber','Junk','Reactor']}
+groups={'A':['Chronomaly','Heroic','ZW','Gagaga','Galaxy','Photon','Overlay','Xyz Soul'],
+'B':['Spellbook','Prophecy'],
+'C':['Madolche','Geargi','Gear Gigant'],
+'D':['Gem-Knight','Laval','Molten Conduction'],
+'E':['Gishki','Aquamirror','Gusto','Vylon'],
+'F':['Constellar','lswarm','Infestation'],
+'G':['Atlantean','Sea Serpent','hunder','Six Samurai','Ninja','Ninjitsu'],
+'H':['Elemental Lord','Noble']}
 names={k:[] for k in groups}; rest=[]
 for l in L:
     n=l.split(' (')[0]

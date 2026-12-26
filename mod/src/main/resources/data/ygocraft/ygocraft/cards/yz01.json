@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "YZ01",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-26",
+  "cards": [
+    {
+      "id": 69069911,
+      "set_number": "YZ01-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Kachi Kochi Dragon",
+        "fr": "Dragon Kachi Kochi"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "dragon",
+      "rank": 4,
+      "atk": 2100,
+      "def": 1300,
+      "text": {
+        "en": "2 Level 4 monsters\nOnce per turn, when this card destroys an opponent's monster by battle and sends it to the Graveyard: You can detach 1 Xyz Material from this card; it can can make a second attack in a row.",
+        "fr": "2 monstres de Niveau 4\nUne fois par tour, lorsque cette carte détruit un monstre de votre adversaire au combat et l'envoie au Cimetière : vous pouvez détacher 1 Matériel Xyz de cette carte ; elle peut faire une seconde attaque à la suite."
+      },
+      "image": {
+        "id": 69069911
+      }
+    }
+  ]
+}
