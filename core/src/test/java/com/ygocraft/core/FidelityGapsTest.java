@@ -606,4 +606,19 @@ class FidelityGapsTest {
         assertEquals(ZoneType.GRAVEYARD, rabbit2.zone(), "l'attaque directe a été détournée sur Blue-Eyes");
         assertEquals(8000, d2.lp(1));
     }
+
+    @Test
+    void spearCretinMakesBothPlayersTargetTheirOwnMonsterAtActivation() {
+        RealDuel d = new RealDuel();
+        d.advanceTo(3, Phase.MAIN1);
+        CardInstance cretin = d.monster("Spear Cretin", 0, com.ygocraft.engine.state.BattlePosition.FACE_DOWN_DEFENSE);
+        CardInstance mine = d.grave("Celtic Guardian", 0), theirs = d.grave("Beaver Warrior", 1);
+        d.ok(0, new com.ygocraft.engine.action.Action.FlipSummon(cretin.uid));
+        d.settle();
+        d.activate(0, d.hand("Dark Hole", 0));
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, mine.zone());
+        assertEquals(ZoneType.MONSTER_ZONE, theirs.zone());
+        assertEquals(1, theirs.controller());
+    }
 }
