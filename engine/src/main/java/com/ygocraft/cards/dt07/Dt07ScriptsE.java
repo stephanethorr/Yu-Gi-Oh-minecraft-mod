@@ -61,7 +61,7 @@ final class Dt07ScriptsE {
                     if (!gishkiMonster(c)) return;
                     ctx.andThen(next -> {
                         List<CardInstance> hand = next.state().player(next.opponent()).hand();
-                        if (!hand.isEmpty()) next.select("ygocraft.select.look_at", List.of(hand.get(next.randomIndex(hand.size()))), 0, 1);
+                        if (!hand.isEmpty()) next.selectRevealed("ygocraft.select.look_at", List.of(hand.get(next.randomIndex(hand.size()))), 0, 1);
                     });
                 }));
 

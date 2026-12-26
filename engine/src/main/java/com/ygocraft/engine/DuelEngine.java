@@ -463,7 +463,7 @@ public final class DuelEngine {
             if (used != null && used == state.turnNumber()) continue;
             CardInstance first = normalSlot[player] != null && (int) normalSlot[player][1] == state.turnNumber() ? (CardInstance) normalSlot[player][0] : null;
             if (ownRuleAllows(src, EffectParts.RestrictionKind.EXTRA_NORMAL_SUMMON, c)
-                    || first != null && ownRuleAllows(src, EffectParts.RestrictionKind.EXTRA_NORMAL_SUMMON, first)) return src;
+                    || first != null && first != src && ownRuleAllows(src, EffectParts.RestrictionKind.EXTRA_NORMAL_SUMMON, first)) return src;
         }
         return null;
     }
@@ -4518,6 +4518,15 @@ public final class DuelEngine {
 
     private void moveCard(CardInstance c, ZoneType to, int sequence, int controller) {
         ZoneType from = c.zone();
+        if (from == ZoneType.SPELL_TRAP_ZONE && to == ZoneType.MONSTER_ZONE) {   // Carte Équipement redevenue monstre (Vylon Polytope)
+            int[] worn = equipBonus.remove(c.uid);
+            if (worn != null) {
+                CardInstance holder = state.card(worn[0]);
+                if (holder != null && holder.zone() == ZoneType.MONSTER_ZONE) holder.addStatModifier(-worn[1], -worn[2]);
+                unionState.remove(c.uid);
+            }
+            c.setEquippedTo(null);
+        }
         // « mélangée dans le Deck quand elle quitte le Terrain » (Gladiator Beast Darius)
         int[] leave = cardCounters.get(c.uid + ":" + SHUFFLE_ON_LEAVE);
         boolean wall = !to.isOnField() && to != ZoneType.OVERLAY && !c.isToken() && noBanishing();
@@ -5563,6 +5572,11 @@ public final class DuelEngine {
         if (e.targeting().afterCost()) return new ActivatableEffect(c.uid, e.key(), 0, 0, List.of());   // demandées après le coût
         List<Integer> cands = e.targeting().required()
                 ? e.targeting().candidates(ctx).stream().map(x -> x.uid).toList() : List.of();
+        if (e.targeting().setRule() != null && e.targeting().min() == 2 && e.targeting().max() == 2) {
+            List<Integer> all = cands;              // ne surligner que les cartes qui ont un partenaire possible (Vylon Stigma)
+            cands = all.stream().filter(a -> all.stream().anyMatch(b -> !a.equals(b)
+                    && e.targeting().setAllowed(ctx, List.of(state.card(a), state.card(b))))).toList();
+        }
         return new ActivatableEffect(c.uid, e.key(), e.targeting().min(), e.targeting().max(), cands);
     }
 
@@ -8202,6 +8216,11 @@ public final class DuelEngine {
         @Override public EffectParts.Targeting trapTargeting(CardInstance trap) {
             EffectDefinition e = copiableActivation(trap);
             return e == null ? EffectParts.Targeting.NONE : e.targeting();
+        }
+
+        @Override public boolean trapThreatensDamage(CardInstance trap, int player) {
+            EffectDefinition e = trap == null ? null : copiableActivation(trap);
+            return e != null && e.damageThreat() != null && e.damageThreat().test(this, player);
         }
 
         @Override public boolean copyTrap(CardInstance trap) {

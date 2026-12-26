@@ -74,7 +74,8 @@ final class Dt06cScriptsE {
         add(r, 10712320L, on("rewire", QUICK).oncePerTurn().allowedInDamageStep()
                 .condition(ctx -> up(ctx.source()) && ctx.state().damageTiming() == null)
                 .target(Targeting.oneEach(gear, wearer).withSetRule((ctx, s) -> s.size() == 2
-                        && (gear.test(ctx, s.get(0)) ? fits(ctx, s.get(0), s.get(1)) : fits(ctx, s.get(1), s.get(0)))))
+                        && (gear.test(ctx, s.get(0)) && fits(ctx, s.get(0), s.get(1))
+                        || gear.test(ctx, s.get(1)) && fits(ctx, s.get(1), s.get(0)))))
                 .resolve(ctx -> {
                     CardInstance a = ctx.target(0), b = ctx.target(1);
                     CardInstance equip = gear.test(ctx, a) ? a : b, to = equip == a ? b : a;
@@ -192,7 +193,7 @@ final class Dt06cScriptsE {
                     List<CardInstance> seen = new ArrayList<>();
                     while (seen.size() < 2 && !hand.isEmpty()) seen.add(hand.remove(ctx.randomIndex(hand.size())));
                     if (seen.isEmpty()) return;
-                    CardInstance c = ctx.select("ygocraft.select.shuffle_into_deck", seen, 1, 1).getFirst();
+                    CardInstance c = ctx.selectRevealed("ygocraft.select.shuffle_into_deck", seen, 1, 1).getFirst();
                     ctx.shuffleIntoDeckOf(c, c.owner);
                 }));
 
