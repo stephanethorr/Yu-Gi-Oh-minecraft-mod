@@ -82,14 +82,13 @@ class AbyrDTest {
         RealDuel d = start();
         CardInstance raven = d.monster(F + "Raven", 0), tensu = field(d, TENSU, 0);
         d.deck(TENKI, 0);
-        CardInstance mst = d.setCard("Mystical Space Typhoon", 1);
-        d.windowFor(1);
+        d.endTurn();
+        CardInstance mst = d.hand("Mystical Space Typhoon", 1);
         d.activate(1, mst, tensu);
-        d.passAll();
-        assertEquals(ZoneType.SPELL_TRAP_ZONE, card(d, tensu).zone(), "protégée de l'adversaire");
-        CardInstance hole = d.hand("Dark Hole", 0);
         d.settle();
-        d.activate(0, hole);
+        assertEquals(ZoneType.SPELL_TRAP_ZONE, card(d, tensu).zone(), "protégée de l'adversaire");
+        CardInstance hole = d.hand("Dark Hole", 1);
+        d.activate(1, hole);
         d.toTrigger(raven);
         d.ok(0, new Action.Activate(raven.uid, "roost", List.of()));
         d.settle();
@@ -190,9 +189,10 @@ class AbyrDTest {
         d.settle();
         assertEquals(List.of(TENKEN), backrow(d, 0));
         assertEquals(1600, d.atk(bear), "plus de Formation face recto");
-        CardInstance prison = d.setCard("Compulsory Evacuation Device", 1);
-        d.windowFor(1);
-        assertTrue(d.offer(1, prison).map(x -> !x.targetCandidates().contains(bear.uid)).orElse(true), "Bête-Guerrier non ciblable");
+        d.endTurn();
+        CardInstance mst = d.hand("Book of Moon", 1);
+        d.monster("Kuriboh", 1);
+        assertFalse(d.offer(1, mst).orElseThrow().targetCandidates().contains(bear.uid), "Bête-Guerrier non ciblable par l'adversaire");
     }
 
     @Test
@@ -220,6 +220,12 @@ class AbyrDTest {
         d.activate(0, hole);
         d.toTrigger(now);
         d.ok(0, new Action.Activate(now.uid, "cubs", List.of()));
+        while (!(d.decision() instanceof PendingDecision.SelectCards q && q.candidates().contains(x.uid))) {
+            if (d.decision() instanceof PendingDecision.SelectCards q) d.ok(q.player(), new Action.Select(q.candidates().subList(0, q.min())));
+            else d.settleOneForTest();
+        }
+        d.ok(0, new Action.Select(List.of(x.uid)));
+        d.ok(0, new Action.Select(List.of(y.uid)));
         d.settle();
         assertNotNull(d.onField(0, F + "Raven"));
         assertNotNull(d.onField(0, F + "Hawk"));
@@ -246,26 +252,16 @@ class AbyrDTest {
     }
 
     @Test
-    void spiritRevivesAFireLevel3AndOnlyBeastWarriorsMayAttack() {
-        RealDuel d = start();
-        CardInstance spirit = d.hand(F + "Spirit", 0), dead = d.grave(F + "Snake", 0), lv3 = d.grave(F + "Raven", 0);
-        CardInstance outsider = d.monster("Gaia The Fierce Knight", 0);
-        d.monster("Kuriboh", 1);
-        normal(d, 0, spirit);
-        d.toTrigger(spirit);
-        var t = (PendingDecision.PlaceTrigger) d.decision();
-        assertFalse(t.trigger().targetCandidates().contains(lv3.uid), "DEF 1800 > 200");
-        assertFalse(t.trigger().targetCandidates().contains(dead.uid), "Niveau 4");
-    }
-
-    @Test
     void spiritSummonsInDefenseAndBlocksOtherAttackers() {
         RealDuel d = start();
         CardInstance spirit = d.hand(F + "Spirit", 0), dead = d.grave(F + "Spirit", 0);
         CardInstance outsider = d.monster("Gaia The Fierce Knight", 0), bear = d.monster(F + "Bear", 0);
         d.monster("Kuriboh", 1);
+        CardInstance defHigh = d.grave(F + "Raven", 0), lv4 = d.grave(F + "Snake", 0);
         normal(d, 0, spirit);
         d.toTrigger(spirit);
+        var t = (PendingDecision.PlaceTrigger) d.decision();
+        assertEquals(List.of(dead.uid), t.trigger().targetCandidates(), "FEU Niveau 3, DEF 200 ou moins");
         d.ok(0, new Action.Activate(spirit.uid, "kindle", List.of(dead.uid)));
         d.settle();
         assertEquals(BattlePosition.FACE_UP_DEFENSE, card(d, dead).position());
@@ -279,8 +275,8 @@ class AbyrDTest {
         RealDuel d = start();
         CardInstance tuner = d.monster(F + "Spirit", 0), mat = d.monster(F + "Raven", 0);
         CardInstance other = extra(d, "Magical Android", 0), horse = extra(d, F + "Horse Prince", 0);
-        assertNotNull(d.whySynchro(other, tuner, mat));
-        assertNull(d.whySynchro(horse, tuner, mat));
+        assertFalse(d.submit(0, new Action.ProcedureSummon(other.uid, List.of(tuner.uid, mat.uid), Action.ANY_ZONE)).accepted());
+        d.synchro(0, horse, tuner, mat);
     }
 
     @Test
@@ -427,6 +423,7 @@ class AbyrDTest {
         CardInstance top = d.e.state().player(0).deck().getFirst();
         d.activate(0, sphynx, "riddle");
         option(d, 0);                                                    // Monstre
+        pick(d, fire);
         d.settle();
         assertEquals(ZoneType.GRAVEYARD, d.e.state().card(top.uid).zone());
         assertEquals(ZoneType.MONSTER_ZONE, card(d, fire).zone());
@@ -511,18 +508,18 @@ class AbyrDTest {
         RealDuel d = start();
         CardInstance pillar = field(d, "Hazy Pillar", 0), six = d.hand("Hazy Flame Sphynx", 0), food = d.monster("Kuriboh", 0);
         assertTrue(d.e.viewFor(0).markersOf(six.uid).stream().anyMatch(m -> m.key().equals(DuelView.Marker.ONE_FEWER_TRIBUTE_SUMMON)));
-        assertFalse(d.submit(0, new Action.SetMonster(six.uid, List.of(food.uid))).accepted(), "la Pose garde 2 Sacrifices");
-        d.ok(0, new Action.NormalSummon(six.uid, List.of(food.uid)));
+        assertFalse(d.submit(0, new Action.SetMonster(six.uid, List.of())).accepted(), "la Pose garde son Sacrifice");
+        normal(d, 0, six);
         d.settle();
         CardInstance x = extra(d, "Hazy Flame Basiltrice", 0);
-        for (int i = 0; i < 2; i++) d.e.state().moveCard(d.monster("Hazy Flame Sphynx", 1), ZoneType.GRAVEYARD, 1, -1);
         CardInstance m1 = d.monster("Hazy Flame Mantikor", 0), m2 = d.monster("Hazy Flame Mantikor", 0);
+        CardInstance unit = d.hand("Hazy Flame Griffin", 0);
         d.ok(0, new Action.ProcedureSummon(x.uid, List.of(m1.uid, m2.uid), Action.ANY_ZONE));
         d.settle();
         CardInstance host = d.onField(0, "Hazy Flame Basiltrice");
         d.activate(0, pillar, "feed", host);
         d.passAll();
-        pick(d, card(d, six));
+        pick(d, unit);
         d.settle();
         assertEquals(3, d.e.state().card(host.uid).overlayUnits().size());
     }
@@ -532,6 +529,7 @@ class AbyrDTest {
         RealDuel d = start();
         field(d, "Hazy Pillar", 0);
         CardInstance glory = field(d, "Hazy Glory", 0), six = d.hand("Hazy Flame Sphynx", 0);
+        assertFalse(d.submit(0, new Action.SetMonster(six.uid, List.of(six.uid))).accepted());
         normal(d, 0, six);
         d.settle();
         assertEquals(ZoneType.MONSTER_ZONE, card(d, six).zone());
@@ -622,11 +620,14 @@ class AbyrDTest {
     @Test
     void onslaughtSummonsAFireBeastWithoutEffectsAndDestroysItAtTheEnd() {
         RealDuel d = start();
-        CardInstance o = d.hand("Onslaught of the Fire Kings", 0), target = d.deck("Fire King High Avatar Garunix", 0);
+        CardInstance o = d.hand("Onslaught of the Fire Kings", 0), target = d.deck(F + "Bear", 0);
         assertTrue(d.offer(0, o).isEmpty(), "l'adversaire n'a pas de monstre");
         d.monster("Kuriboh", 1);
-        act(d, o, "activate");
-        CardInstance g = d.onField(0, "Fire King High Avatar Garunix");
+        d.activate(0, o);
+        while (!(d.decision() instanceof PendingDecision.SelectCards q && q.candidates().contains(target.uid))) d.settleOneForTest();
+        d.ok(0, new Action.Select(List.of(target.uid)));
+        d.settle();
+        CardInstance g = d.onField(0, F + "Bear");
         assertNotNull(g);
         d.advanceTo(d.e.state().turnNumber() + 1, Phase.MAIN1);
         assertEquals(ZoneType.GRAVEYARD, card(d, target).zone());
