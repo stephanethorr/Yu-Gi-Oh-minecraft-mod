@@ -44,6 +44,13 @@ for _ in range(200):
     free=[x for x in names[hi] if not any(a in x for a in groups[hi])]
     if not free or size(hi)-size(lo)<1200: break
     names[hi].remove(free[-1]); names[lo].append(free[-1])
+# 20 cartes au plus par agent (les cartes en trop, hors archétype d'abord, vont au lot le moins chargé)
+for k in names:
+    while len(names[k])>20:
+        dst=min(names,key=lambda x:len(names[x]))
+        if len(names[dst])>=20: sys.exit('plus de 20 cartes par lot : ajouter un lot ou réduire le produit')
+        x=next((x for x in reversed(names[k]) if not any(a in x for a in groups[k])),names[k][-1])
+        names[k].remove(x); names[dst].append(x)
 for k,v in names.items():
     n=len(v); print(k,n,size(k))
     open(f'docs/worklists/lot-{k}.md','w').write(f'# Lot {k} : {n} cartes (id [set] nom (type) : texte)\n\n'+''.join(f'- {near(x)}\n' for x in v))
