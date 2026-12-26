@@ -45,7 +45,7 @@ final class SpecialScriptsYs11 {
         // Grenosaurus — après une destruction au combat : détachez 1 Matériel, 1000 dommages.
         r.register(SimpleScript.of(47506081L, on("bite", EffectType.TRIGGER).optional().inflictsDamage((ctx, p) -> p == ctx.opponent())
                 .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.byBattle() && up(ctx.source())
-                        && ctx.destroyedByBattleThisTurn(ctx.source()).stream().anyMatch(c -> c.uid == d.uid() && c.owner == ctx.opponent()
+                        && ctx.destroyedByBattleThisTurn(ctx.source()).stream().anyMatch(c -> c.uid == d.uid() && ctx.controllerWhenItLeftTheField(c) == ctx.opponent()
                         && c.zone() == ZoneType.GRAVEYARD))
                 .cost(Cost.detach(1))
                 .resolve(ctx -> ctx.inflictDamage(ctx.opponent(), 1000)).build()));

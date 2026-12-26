@@ -142,7 +142,7 @@ final class LtgyScriptsH {
                         .inflictsDamage((ctx, p) -> p == ctx.opponent())
                         .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.byBattle() && up(ctx.source())
                                 && ctx.destroyedByBattleThisTurn(ctx.source()).stream()
-                                .anyMatch(c -> c.uid == d.uid() && c.owner == ctx.opponent()))
+                                .anyMatch(c -> c.uid == d.uid() && ctx.controllerWhenItLeftTheField(c) == ctx.opponent()))
                         .condition(ctx -> up(ctx.source()) && ctx.source().overlayUnits().stream()
                                 .anyMatch(u -> Filters.hasName(u, "Fairy Cheer Girl")))
                         .cost(Cost.detach(1))

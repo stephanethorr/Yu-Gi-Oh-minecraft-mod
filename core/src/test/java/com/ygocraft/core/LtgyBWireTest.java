@@ -24,7 +24,7 @@ class LtgyBWireTest {
         for (int i = 0; i < 20 && !k.offered(0, inGrave); i++) k.send(k.w.acting(), new com.ygocraft.engine.action.Action.Pass());
         assertEquals(PromptKind.RESPOND, k.w.prompt[0].kind());
         assertTrue(k.offered(0, inHand, "grave_punch#hand"));
-        assertTrue(k.offered(0, inGrave, "grave_punch"));
+        assertTrue(k.offered(0, inGrave, "grave_punch#grave"));
         assertFalse(k.offered(1, inGrave));
         k.act(0, inGrave);
         k.done();

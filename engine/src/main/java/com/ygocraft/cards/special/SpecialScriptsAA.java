@@ -194,7 +194,7 @@ final class SpecialScriptsAA {
     private static EffectDefinition burnOnKill(int amount) {
         return EffectDefinition.builder("yellow", TRIGGER).allowedInDamageStep().inflictsDamage(EffectParts.DamageThreat.OPPONENT)
                 .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.byBattle() && has(ctx, YELLOW)
-                        && ctx.destroyedByBattleThisTurn(ctx.source()).stream().anyMatch(c -> c.uid == d.uid() && c.owner == ctx.opponent()))
+                        && ctx.destroyedByBattleThisTurn(ctx.source()).stream().anyMatch(c -> c.uid == d.uid() && ctx.controllerWhenItLeftTheField(c) == ctx.opponent()))
                 .resolve(ctx -> ctx.inflictDamage(ctx.opponent(), amount)).build();
     }
 

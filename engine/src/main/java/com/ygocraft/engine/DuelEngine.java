@@ -4832,12 +4832,30 @@ public final class DuelEngine {
     private void endTurn() {
         setPhase(Phase.END, null);
         if (state.isOver()) return;                                     // Last Turn : duel décidé au début de l'End Phase
+        boolean duty = queueEndPhaseDuties();
         runLaterEffects();                                              // effet différé qui pose une question (Memory of an Adversary)
-        if (pendingSelect != null) { endPhaseHeld = true; return; }     // la End Phase reprend après la réponse (submit)
+        // la End Phase reprend après la réponse (submit) ; de même après un entretien, pour ramasser ce qu'il déclenche
+        if (pendingSelect != null || duty) { endPhaseHeld = true; return; }
         openEndPhaseWindow();
     }
 
     private boolean endPhaseHeld;
+
+    /** Aerial Recharge : chaque carte face recto avec un {@link EffectParts.EndPhaseDuty} doit son entretien. */
+    private boolean queueEndPhaseDuties() {
+        boolean queued = false;
+        for (CardInstance c : List.copyOf(state.allCards())) {
+            if (!c.zone().isOnField() || !c.isFaceUp()) continue;
+            for (EffectDefinition e : effectsOf(c))
+                if (e.listener() instanceof EffectParts.EndPhaseDuty d) {
+                    int incarnation = c.incarnation();
+                    queued |= laterEffects.add(new Object[]{c, c.controller(), (EffectParts.Resolution) ctx -> {
+                        if (c.zone().isOnField() && c.incarnation() == incarnation) d.duty().resolve(ctx);
+                    }});
+                }
+        }
+        return queued;
+    }
 
     private void openEndPhaseWindow() {
         if (openWindow("end_phase", state.turnPlayer(), Flow.END_PHASE)) return;
@@ -8318,6 +8336,9 @@ public final class DuelEngine {
             return true;
         }
 
+        @Override public boolean canReachGraveyard(CardInstance c) {
+            return !restricted(c, EffectParts.RestrictionKind.BANISH_INSTEAD);
+        }
         @Override public boolean canBeTributed(CardInstance c) { return tributesAllowed() && !cannotBeTributed(c, false); }
 
 

@@ -176,6 +176,8 @@ public interface EffectContext {
     boolean tributesAllowed();
     /** Ce monstre peut-il être Sacrifié par un coût ou un effet (Mask of Restrict, Archfiend's Roar) ? */
     boolean canBeTributed(CardInstance c);
+    /** Envoyée au Cimetière, cette carte y arriverait-elle (et non au Banni : Macro Cosmos, Dimensional Fissure) ? */
+    boolean canReachGraveyard(CardInstance c);
     /** Annule l'attaque en cours. @return false s'il n'y en a plus */
     boolean negateAttack();
 

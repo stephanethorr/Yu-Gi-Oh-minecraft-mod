@@ -298,6 +298,14 @@ final class RealDuel {
 
     void settleOneForTest() { settleOne(); }
 
+    /** Passe phases et fenêtres jusqu'à la prochaine question de carte (sans y répondre). */
+    void toQuestion() {
+        for (int i = 0; i < 50 && !(e.pendingDecision() instanceof PendingDecision.SelectCards); i++)
+            if (e.pendingDecision() instanceof PendingDecision.OpenGameState) ok(e.state().turnPlayer(), new Action.NextPhase());
+            else settleOne();
+        assertTrue(e.pendingDecision() instanceof PendingDecision.SelectCards, "aucune question");
+    }
+
     /** Règle le duel pas à pas (fenêtres passées, déclencheurs obligatoires placés) jusqu'à ce que {@code c} soit proposée à {@code p}
      *  (Piège « When … » : ne PAS appeler settle() avant, il passerait la fenêtre). */
     void untilOffered(int p, CardInstance c) {

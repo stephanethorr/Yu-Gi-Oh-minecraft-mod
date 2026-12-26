@@ -117,7 +117,7 @@ final class LtgyScriptsB {
                 }));
 
         // Battlin' Boxer Counterpunch : « une fois par tour » par nom, main et Cimetière confondus (clé commune avant le '#')
-        add(r, 4549095L, punch("grave_punch#hand").fromHand(), punch("grave_punch"));
+        add(r, 4549095L, punch("grave_punch#hand").fromHand(), punch("grave_punch#grave"));
     }
 
     private static EffectDefinition.Builder punch(String key) {
@@ -169,9 +169,9 @@ final class LtgyScriptsB {
                 on("meteor", EffectType.TRIGGER).allowedInDamageStep().inflictsDamage(DamageThreat.OPPONENT)
                         .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.byBattle() && up(ctx.source())
                                 && ctx.destroyedByBattleThisTurn(ctx.source()).stream().anyMatch(c -> c.uid == d.uid()
-                                && c.owner == ctx.opponent() && inGrave(ctx, c.uid)))
+                                && ctx.controllerWhenItLeftTheField(c) == ctx.opponent() && inGrave(ctx, c.uid)))
                         .resolve(ctx -> ctx.destroyedByBattleThisTurn(ctx.source()).stream()
-                                .filter(c -> c.owner == ctx.opponent() && inGrave(ctx, c.uid))
+                                .filter(c -> ctx.controllerWhenItLeftTheField(c) == ctx.opponent() && inGrave(ctx, c.uid))
                                 .reduce((a, b) -> b)
                                 .ifPresent(c -> {
                                     int half = ctx.originalAtk(ctx.state().card(c.uid)) / 2;

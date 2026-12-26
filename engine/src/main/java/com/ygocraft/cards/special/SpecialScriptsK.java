@@ -132,7 +132,7 @@ final class SpecialScriptsK {
     static boolean killed(EffectContext ctx, DuelEvent e) {
         if (!(e instanceof DuelEvent.CardDestroyed d) || !d.byBattle() || !faceUpMonster(ctx.source())) return false;
         CardInstance v = ctx.state().card(d.uid());
-        return v != null && v.owner == ctx.opponent() && v.zone() == ZoneType.GRAVEYARD && ctx.destroyedByBattleThisTurn(ctx.source()).contains(v);
+        return v != null && ctx.controllerWhenItLeftTheField(v) == ctx.opponent() && v.zone() == ZoneType.GRAVEYARD && ctx.destroyedByBattleThisTurn(ctx.source()).contains(v);
     }
 
     /** Le monstre adverse qui a détruit cette carte au combat (peut-être au Cimetière lui aussi). */
