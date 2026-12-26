@@ -140,7 +140,7 @@ final class AnprScriptsF {
                             List<CardInstance> dead = ctx.destroyedByBattleThisTurn(ctx.source());
                             if (dead.isEmpty()) return;
                             int before = me(ctx).lifePoints();
-                            ctx.inflictDamage(ctx.controller(), Math.max(0, dead.getLast().data.monster().atk()) / 2);
+                            ctx.inflictDamage(ctx.controller(), dead.getLast().data.isMonster() ? Math.max(0, dead.getLast().data.monster().atk()) / 2 : 0   /* Piège-Monstre redevenu Piège */);
                             ctx.andThen(next -> {
                                 int taken = before - me(next).lifePoints();
                                 if (taken <= 0 || !room(next)) return;

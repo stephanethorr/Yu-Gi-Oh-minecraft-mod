@@ -480,6 +480,21 @@ class ReduGTest {
         assertTrue(d.events(com.ygocraft.engine.event.DuelEvent.ChainLinkAdded.class).isEmpty());
     }
 
+    /** Bug ANPR trouvé par le fuzz global : le monstre détruit par Armored Axon Kicker peut être un Piège-Monstre. */
+    @Test
+    void axonKickerSurvivesDestroyingATrapMonster() {
+        RealDuel d = turn(2);
+        CardInstance kicker = d.monster("Armored Axon Kicker", 0), apophis = d.setCard("Embodiment of Apophis", 1);
+        d.activate(1, apophis);
+        d.settle();
+        d.advanceTo(3, Phase.MAIN1);
+        int lp = d.lp(0);
+        attack(d, kicker, now(d, apophis));
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, apophis));
+        assertEquals(lp, d.lp(0));
+    }
+
     /** Duels au hasard avec tout le lot. */
     @Test
     void randomDuelsWithTheseCardsNeverBreakTheEngine() {
