@@ -7,6 +7,8 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
 
 ## Écarts restants (connus)
 
+- ABYR : Cash Back ne voit que les LP payés comme coût de l'effet (pas les taxes d'activation : Chain Energy, Clear World, ni le coût d'une Magie/d'un Piège copié).
+
 - TDGS : Nitro Warrior (la 2e attaque n'est pas imposée sur le monstre redressé), Psychic Commander (LP payés à la résolution).
 - ABPF / TSHD / spéciaux : Djinn (effet greffé sur le Rituel, tombe si
   annulé) ; Worm Gulse ne compte pas son propre retournement ; Jeton Koa'ki Meiru d'id inventé ; Gravekeeper's Priestess ne donne que le
@@ -67,6 +69,8 @@ Corrigé en chemin : un déclencheur optionnel dont le coût est impayable (ex. 
 n'est plus proposé.
 
 ## Écarts restants (connus)
+
+- ABYR : Cash Back ne voit que les LP payés comme coût de l'effet (pas les taxes d'activation : Chain Energy, Clear World, ni le coût d'une Magie/d'un Piège copié).
 
 **Spear Cretin**, **The Shallow Grave**, **Soul Demolition** : chaque joueur choisit son monstre à la résolution (EDOPro : les deux le ciblent à l'activation).
 **Tailor of the Fickle** choisit l'Équipement puis son nouveau monstre à la résolution (EDOPro : deux cibles dépendantes). **Kotodama** détruit sans chaîne (effet continu, comme EDOPro), par un observateur qui

@@ -64,6 +64,7 @@ class CblzATest {
         d.monster("Mermail Abysspike", 0);
         CardInstance dine = d.deck("Mermail Abyssdine", 0);
         CardInstance teus = d.hand("Mermail Abyssteus", 0), cost = d.hand(FISH, 0);
+        d.grave("Mermail Abyssgunde", 0);
         d.activate(0, teus, "rise_hand");
         pick(d, cost);
         finish(d);
@@ -72,6 +73,7 @@ class CblzATest {
         fire(d, dine);                                          // ajoutée du Deck à la main par une carte
         finish(d);
         assertEquals(1, d.where(0, ZoneType.MONSTER_ZONE, c -> c.data.name().equals("Mermail Abyssdine")).size());
+        assertFalse(d.decision() instanceof PendingDecision.PlaceTrigger, "1 seul effet d'Abyssdine par tour");
     }
 
     @Test

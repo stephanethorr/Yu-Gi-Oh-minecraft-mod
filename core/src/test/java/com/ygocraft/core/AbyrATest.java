@@ -329,7 +329,8 @@ class AbyrATest {
 
     @Test
     void squallRevivesThreeNegatedThenDestroysThem() {
-        RealDuel d = main();
+        RealDuel d = turn(3);
+        emptyHand(d, 0);
         CardInstance squall = d.setCard("Abyss-squall", 0);
         CardInstance a = d.grave("Mermail Abysslung", 0), b = d.grave("Mermail Abysspike", 0), c = d.grave("Mermail Abysshilde", 0);
         d.activate(0, squall, a, b, c);
@@ -339,7 +340,9 @@ class AbyrATest {
             assertEquals(DEF, now(d, m).position());
         }
         assertEquals(1200, d.atk(a), "Abysslung : effet annulé (pas de +300)");
-        d.advanceTo(2, Phase.MAIN1);
+        d.toBattle(3);
+        assertFalse(d.submit(0, new Action.DeclareAttack(b.uid, Action.DeclareAttack.DIRECT)).accepted(), "ne peut pas attaquer");
+        d.advanceTo(4, Phase.MAIN1);
         assertEquals(ZoneType.GRAVEYARD, zone(d, a));
         // 2 « Mermail » seulement : pas activable
         RealDuel n = main();
