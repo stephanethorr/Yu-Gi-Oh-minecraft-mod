@@ -419,10 +419,13 @@ final class LtgyScriptsA {
                 .condition(ctx -> two(ctx) && geargianos(ctx).size() >= 2)
                 .resolve(ctx -> {
                     if (!two(ctx) || geargianos(ctx).size() < 2) return;
-                    for (CardInstance c : ctx.select("ygocraft.select.special_summon", geargianos(ctx), 2, 2)) {
-                        ctx.specialSummon(c, ctx.controller(), BattlePosition.FACE_UP_ATTACK);
-                        ctx.lowerLevelOnField(c, -1);
+                    var picked = ctx.select("ygocraft.select.special_summon", geargianos(ctx), 2, 2);
+                    var positions = picked.stream().map(ctx::choosePosition).toList();       // toutes les questions avant d'Invoquer
+                    for (int i = 0; i < picked.size(); i++) {
+                        ctx.specialSummon(picked.get(i), ctx.controller(), positions.get(i));
+                        ctx.lowerLevelOnField(picked.get(i), -1);
                     }
+                    ctx.shuffleDeck(ctx.controller());
                 }).build()));
     }
 
