@@ -83,4 +83,6 @@ public sealed interface DuelEvent {
     record Declared(int player, String optionKey) implements DuelEvent {}
     /** Le Niveau du monstre face recto {@code uid} vient d'augmenter (Fortune Lady Earth) ; interne aux déclencheurs, jamais envoyé. */
     record LevelIncreased(int uid) implements DuelEvent {}
+    /** Monstre de {@code player} Sacrifié comme coût d'activation de la carte {@code sourceUid} (Mecha Phantom Beast Harrliard) ; Jetons compris. */
+    record TributedForCost(int uid, int player, int sourceUid) implements DuelEvent {}
 }

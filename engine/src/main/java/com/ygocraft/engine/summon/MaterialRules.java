@@ -393,6 +393,8 @@ public final class MaterialRules {
 
     private static final java.util.regex.Pattern NAMED_TUNER = java.util.regex.Pattern.compile("^\"([^\"]+)\" \\+ (\\d)(?: or more|\\+) non-Tuner");
 
+    private static final java.util.regex.Pattern TYPED_TUNER_NAMED_OTHERS =
+            java.util.regex.Pattern.compile("^1 ([A-Za-z-]+?)(?:-Type)? Tuner \\+ \\d(?: or more|\\+) non-Tuner \"([^\"]+)\" monsters");
     private static final java.util.regex.Pattern NAMED_NON_TUNERS =
             java.util.regex.Pattern.compile("^(?:1 )?\"[^\"]+\"(?: Tuner)? \\+ \\d(?: or more|\\+) non-Tuner ([A-Za-z-]+?)(?:-Type)? monsters");
 
@@ -407,6 +409,8 @@ public final class MaterialRules {
     /** « substitute this card for any 1 "Synchron" Tuner » (Quickdraw Synchron). */
     private static final String SYNCHRON_WILD = "substitute this card for any 1 \"Synchron\" Tuner";
 
+    private static final java.util.regex.Pattern OTHERS_ARE =
+            java.util.regex.Pattern.compile("The other Synchro Material Monster\\(s\\) are \"([^\"]+)\" monsters in your hand or on your side");
     private static final java.util.regex.Pattern ONLY_FOR_TYPE =
             java.util.regex.Pattern.compile("[Cc]annot be used as (?:a )?Synchro Material(?: Monster)?, except for the Synchro Summon of an? ([A-Za-z-]+?)(?:-Type)? monster");
     private static final java.util.regex.Pattern ONLY_FOR_ARCHETYPE =
@@ -465,6 +469,10 @@ public final class MaterialRules {
         for (CardData m : materials)                                        // Fishborg Blaster : les AUTRES Matériels sont EAU
             if (m.text().contains("all other Synchro Material Monsters must be WATER")
                     && materials.stream().anyMatch(o -> o != m && o.monster().attribute() != com.ygocraft.engine.card.Attribute.WATER)) return false;
+        for (CardData m : materials) {                                      // Blue Impala : les AUTRES Matériels sont de l'archétype
+            var theirs = OTHERS_ARE.matcher(m.text());
+            if (theirs.find() && materials.stream().anyMatch(o -> o != m && !o.name().contains(theirs.group(1)))) return false;
+        }
         for (CardData m : materials)                                        // Royal Swamp Eel : les AUTRES Matériels sont des Poissons
             if (m.text().contains("all the other Synchro Material Monsters must be Fish-Type")
                     && materials.stream().anyMatch(o -> o != m && o.monster().race() != MonsterRace.FISH)) return false;
@@ -475,6 +483,13 @@ public final class MaterialRules {
             if ("Gemini".equals(need)) { if (!m.isGemini()) return false; }
             else if (need != null && !m.monster().attribute().name().equals(need) && !m.monster().race().name().equalsIgnoreCase(need.replace('-', '_').replace(' ', '_')) && !also.test(i, need))
                 return false;
+        }
+        var tunerAndFamily = TYPED_TUNER_NAMED_OTHERS.matcher(synchro.text());   // « 1 FIRE Tuner + … non-Tuner "Fire Fist" monsters »
+        if (tunerAndFamily.find()) for (int i = 0; i < materials.size(); i++) {
+            CardData m = materials.get(i);
+            String need = tunerAndFamily.group(1);
+            if (tuning.get(i) ? !m.monster().attribute().name().equals(need) && !m.monster().race().name().equalsIgnoreCase(need.replace('-', '_')) && !also.test(i, need)
+                    : !m.name().contains(tunerAndFamily.group(2))) return false;
         }
         if (EXACTLY_ONE_NON_TUNER.matcher(synchro.text()).find() && materials.size() != 2) return false;
         var plusOne = NAMED_PLUS_ONE_FAMILY.matcher(synchro.text());

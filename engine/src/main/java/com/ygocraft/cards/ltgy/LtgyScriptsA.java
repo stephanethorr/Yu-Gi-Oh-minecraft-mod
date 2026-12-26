@@ -33,10 +33,10 @@ import java.util.Set;
 import static com.ygocraft.engine.effect.EffectType.*;
 
 /** Lord of the Tachyon Galaxy, lot A (+ cartes LTGY Special, NUMH, YS13). */
-final class LtgyScriptsA {
+public final class LtgyScriptsA {
     private LtgyScriptsA() {}
 
-    static final CardData PHANTOM_TOKEN = CardData.monster(31533705L, "Mecha Phantom Beast Token", new MonsterData(
+    public static final CardData PHANTOM_TOKEN = CardData.monster(31533705L, "Mecha Phantom Beast Token", new MonsterData(
             MonsterFrame.NORMAL, Set.of(), Attribute.WIND, MonsterRace.MACHINE, 3, 0, 0), "");
 
     private static final String BEAST = "Mecha Phantom Beast";
@@ -95,7 +95,7 @@ final class LtgyScriptsA {
     }
 
     /** Niveau + jetons (si {@code level}) et protection tant qu'on contrôle un Jeton, communs aux « Mecha Phantom Beast ». */
-    private static void addBeast(CardScriptRegistry r, long id, boolean level, EffectDefinition.Builder... effects) {
+    public static void addBeast(CardScriptRegistry r, long id, boolean level, EffectDefinition.Builder... effects) {
         var all = new java.util.ArrayList<EffectDefinition.Builder>();
         if (level) all.add(on("level", CONTINUOUS).restriction(RestrictionKind.LEVEL_PLUS_LEVELS_OF,
                 (ctx, c) -> c.isToken() && c.controller() == ctx.controller() && Filters.hasName(c, PHANTOM_TOKEN.name())));
