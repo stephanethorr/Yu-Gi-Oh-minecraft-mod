@@ -34,6 +34,7 @@ import com.ygocraft.engine.summon.SummonType;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.regex.Pattern;
 
@@ -383,16 +384,82 @@ final class ReduScriptsH {
     /** Monstres Sacrifiés ce tour pour les Invocations Sacrifice de ce joueur. */
     private static int tributes(EffectContext ctx) { return ctx.tributeSummonMaterialsThisTurn(); }
 
+    /** Cartes à plusieurs effets dont le texte parle de « renvoyer en main » : les clés des seuls effets qui le font depuis le Terrain. */
+    private static final Map<Long, String> BOUNCE_KEYS = Map.ofEntries(
+            Map.entry(2356994L, "spirit_return"),
+            Map.entry(3078576L, "spirit_return"),
+            Map.entry(9126351L, "swap"),
+            Map.entry(13108445L, "tide"),
+            Map.entry(14772491L, "soul_left"),
+            Map.entry(15854426L, ""),
+            Map.entry(16226786L, ""),
+            Map.entry(17032740L, "chaos"),
+            Map.entry(17241370L, "spirit_return"),
+            Map.entry(18654201L, ""),
+            Map.entry(19019586L, "bounce"),
+            Map.entry(20374520L, "knave"),
+            Map.entry(23212990L, "bounce"),
+            Map.entry(31053337L, "bounce sweep"),
+            Map.entry(31863912L, "roll"),
+            Map.entry(34853266L, "spirit_return"),
+            Map.entry(36995273L, ""),
+            Map.entry(37742478L, "return"),
+            Map.entry(38273745L, "ouro#bounce"),
+            Map.entry(38538445L, "spirit_return"),
+            Map.entry(38975369L, "spirit_return banish_synchro"),
+            Map.entry(39188539L, "bounce"),
+            Map.entry(39537362L, "ordeal"),
+            Map.entry(39751093L, "spirit_return"),
+            Map.entry(40659562L, "sphinx"),
+            Map.entry(40695128L, "spirit_return"),
+            Map.entry(43543777L, "spirit_return"),
+            Map.entry(44877690L, "home push"),
+            Map.entry(45452224L, "spirit_return"),
+            Map.entry(46159582L, ""),
+            Map.entry(47826112L, "hand_rise grave_rise tide"),
+            Map.entry(48716139L, ""),
+            Map.entry(48996569L, "grand"),
+            Map.entry(50278554L, "twin"),
+            Map.entry(50418970L, ""),
+            Map.entry(50866755L, "spirit_return"),
+            Map.entry(52323207L, "bounce"),
+            Map.entry(60417395L, "recall"),
+            Map.entry(61587183L, "chick#bounce"),
+            Map.entry(68319538L, "recall"),
+            Map.entry(68875140L, "goblin"),
+            Map.entry(69243953L, ""),
+            Map.entry(69954399L, "plague"),
+            Map.entry(73551138L, "spirit_return"),
+            Map.entry(74115234L, ""),
+            Map.entry(74530899L, "sweep"),
+            Map.entry(75209824L, "bounce"),
+            Map.entry(75524092L, "claw"),
+            Map.entry(75745607L, "spirit_return"),
+            Map.entry(76862289L, "spirit_return"),
+            Map.entry(78512663L, "neos_return neos_may_return"),
+            Map.entry(81122844L, ""),
+            Map.entry(81278754L, "splash"),
+            Map.entry(82841979L, "return"),
+            Map.entry(89111398L, "spirit_return"),
+            Map.entry(89521713L, "recall"),
+            Map.entry(92394653L, "invite"),
+            Map.entry(94215860L, "spirit_return yaksha"),
+            Map.entry(94425169L, ""),
+            Map.entry(97997309L, "fate#bounce"),
+            Map.entry(99173029L, "release"));
+
     private static final Pattern BOUNCE = Pattern.compile("(?i)\\breturn\\b[^.;:]*\\b(?:to|into) (?:the |its |their |your )?(?:owner'?s'? |owners' )?hands?\\b");
 
     /**
-     * L'effet auquel on répond renvoie-t-il une carte du Terrain à la main ? shortcut: lu dans le texte (hors coûts) et les cibles ;
-     * une carte à plusieurs effets dont un seul renvoie peut répondre à tort sur un autre sans cible : déclarer alors l'effet.
+     * L'effet auquel on répond renvoie-t-il une carte du Terrain à la main ? Lu dans les cibles et le texte (hors coûts) ; pour
+     * une carte à plusieurs effets, {@link #BOUNCE_KEYS} dit lequel (à compléter avec toute nouvelle carte de ce genre).
      */
     private static boolean bounces(EffectContext ctx) {
         var link = ctx.respondingTo();
         CardInstance source = link.source();
         if (!link.targetUids().isEmpty() && link.targetUids().stream().map(ctx.state()::card).noneMatch(t -> t != null && t.zone().isOnField())) return false;
+        String keys = BOUNCE_KEYS.get(source.data.id());
+        if (keys != null) return List.of(keys.split(" ")).contains(link.effect().key());
         var m = BOUNCE.matcher(source.data.text());
         while (m.find()) {
             String s = m.group().toLowerCase(java.util.Locale.ROOT);

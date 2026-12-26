@@ -10,7 +10,6 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
 - Evigishki Merrowgeist : détache et mélange sans maillon de chaîne. Pourquoi : le moteur retire les détruits au combat au
   calcul des dommages (pas à la fin de la Damage Step) ; un maillon arriverait après le Cimetière et ne serait plus « au lieu de ».
 - Naturia Exterio : les bots ne l'Invoquent jamais en pratique (il faut 2 Synchros précis + une Fusion ; la carte elle-même est exacte).
-- Rebound reconnaît « renvoie en main » au texte et aux cibles (une carte à plusieurs effets peut le laisser répondre à tort).
 - Mystical Refpanel : seulement les Magies qui déclarent dommages, soin ou pioche pour un seul joueur.
 
 Aucun (étape 22f). Corrigés depuis l'audit :
