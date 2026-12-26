@@ -876,6 +876,8 @@ public final class EffectParts {
         NEGATES_OPPONENT_MONSTERS,
         /** règle de la carte elle-même : face recto, elle est aussi d'Attribut TÉNÈBRES (Light and Darkness Dragon) */
         ALSO_DARK,
+        /** les monstres concernés (Terrain face recto et Cimetières) deviennent TÉNÈBRES (Advanced Dark) */
+        BECOMES_DARK,
         /** règle de la carte elle-même : son effet Rapide est OBLIGATOIRE, il s'active tout seul dès qu'une carte ou un effet est activé */
         MANDATORY_CHAIN_RESPONSE,
         /** règle de la carte elle-même : détruite au combat, elle retire 1 de ses compteurs à la place (Des Mosquito) */

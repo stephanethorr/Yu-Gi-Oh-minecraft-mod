@@ -4691,6 +4691,8 @@ public final class DuelEngine {
         if (mirrored(c) != null) return attributeOf(mirrored(c));
         if (!c.data.isMonster()) return null;   // Magie/Piège (au Cimetière, Sacrifiée…) : aucun Attribut
         com.ygocraft.engine.card.Attribute out = c.data.monster().attribute();
+        if ((c.zone() == ZoneType.GRAVEYARD || c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp())
+                && restricted(c, EffectParts.RestrictionKind.BECOMES_DARK)) return com.ygocraft.engine.card.Attribute.DARK;   // Advanced Dark
         if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp()) return out;
         int best = -1;
         if (!attributeStamps.isEmpty()) for (CardInstance src : state.allCards()) {
