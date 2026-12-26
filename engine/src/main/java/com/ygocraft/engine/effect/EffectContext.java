@@ -544,6 +544,8 @@ public interface EffectContext {
     void negateOpponentGraveEffectsThisAttack();
     /** Une Battle Phase a-t-elle déjà eu lieu ce tour ? */
     boolean battlePhaseThisTurn();
+    /** Cartes que {@code player} a Invoquées Spécialement ce tour, même reparties depuis (Battlin' Boxer Switchitter). */
+    List<com.ygocraft.engine.card.CardData> specialSummonsThisTurn(int player);
 
     /** Cette carte a été activée depuis la main (et non depuis le Terrain où elle était Posée). */
     boolean activatedFromHand(com.ygocraft.engine.chain.ChainLink link);
