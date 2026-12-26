@@ -16,9 +16,8 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
 - ABYR/CBLZ lot F : Dododo Bot ignore les autres cartes dès sa déclaration d'attaque, mais garde les modificateurs et règles
   déjà appliqués avant ; Heroic Advance redirige puis suit la Damage Step normale (des effets peuvent encore s'y activer).
 - Star Drawing (lot H ABYR) : la pioche « gagnée » est portée par le Matériel, pas par le Xyz (une réponse qui vise « l'effet du Xyz » ne la voit pas), comme Gagaga Girl.
-- Pyrotech Mech - Shiryu : « Invoqué ainsi » = 1 seul monstre Sacrifié (un monstre comptant pour 2 Sacrifices passe aussi par là).
 - ABYR / CBLZ lot G : Memory of an Adversary (position de retour choisie à la résolution, pas à la End Phase : un effet différé ne pose pas
-  de question) ; Gishki Psychelone (la carte regardée est montrée à tous, spectateurs compris) ; Xyz Tribalrivals (ne s'active pas si le
+  de question) ; Xyz Tribalrivals (ne s'active pas si le
   monstre adverse est déjà détruit par le combat : EDOPro l'active sans effet).
 - TDGS : Nitro Warrior (la 2e attaque n'est pas imposée sur le monstre redressé), Psychic Commander (LP payés à la résolution).
 - ABPF / TSHD / spéciaux : Djinn (effet greffé sur le Rituel, tombe si
