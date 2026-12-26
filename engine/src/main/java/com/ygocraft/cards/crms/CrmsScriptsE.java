@@ -188,7 +188,8 @@ final class CrmsScriptsE {
                 on("severed", TRIGGER).drawsCards()
                         .when((ctx, e) -> e instanceof DuelEvent.SentByEffect s && s.uid() == ctx.source().uid && s.from().isOnField()
                                 && s.byPlayer() != ctx.source().owner && ctx.source().zone() == ZoneType.GRAVEYARD
-                                && ctx.wasFaceUpWhenItLeftTheField(ctx.source()) && ctx.controllerWhenItLeftTheField(ctx.source()) == ctx.source().owner)
+                                && ctx.wasFaceUpWhenItLeftTheField(ctx.source()) && ctx.controllerWhenItLeftTheField(ctx.source()) == ctx.source().owner
+                                && ctx.destroyedOnFieldThisTurn(ctx.source()))
                         .resolve(ctx -> ctx.draw(ctx.controller(), 1)).build());
 
         // Wall of Thorns

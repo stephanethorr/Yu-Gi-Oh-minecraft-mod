@@ -375,7 +375,7 @@ public final class DuelScreen extends Screen {
             case DuelView.Marker.BORROWED_TRIBUTE -> "\u2620";
             case DuelView.Marker.BORROWED_MATERIAL -> "\u21C4";
             case DuelView.Marker.NO_TRIBUTE -> "0\u2605";
-            case DuelView.Marker.NO_MATERIAL -> "\u2191";
+            case DuelView.Marker.PROCEDURE -> "\u2191";
             case DuelView.Marker.MATERIALS -> "\u25C9" + m.value();
             case "shown_type" -> "Type";
             case "shown_attribute", "shown_new_attribute" -> "Att.";
@@ -1032,9 +1032,9 @@ public final class DuelScreen extends Screen {
             acts.add(action("ygocraft.ui.action.xyz", this::openExtraDeck));
         if (myOpenTurn && phase.startsWith("MAIN")) for (CardView gy : v.cards()) {      // Endymion depuis le Cimetière
             CardInfo known = gy.hidden() || gy.zone() != ZoneType.GRAVEYARD || gy.controller() != me ? null : info(gy.cardId());
-            if (known != null && ClientCardData.graveProcedure(gy.cardId())) acts.add(new UiButton(new Rect(0, 0, 0, 0),
+            if (known != null && procedurePick(v, gy.uid()) >= 0) acts.add(new UiButton(new Rect(0, 0, 0, 0),
                     Component.translatable("ygocraft.ui.action.summon_from_gy", known.name()),
-                    () -> send(new Action.ProcedureSummon(gy.uid(), List.of(), Action.ANY_ZONE))));
+                    () -> beginHandProcedure(gy.uid(), v, me)));
         }
         if (myOpenTurn) for (ActivatableEffect e : prompt.activatable()) {        // Magie utilisable depuis le Cimetière (Diamond Dude)
             CardView spell = duel.card(e.uid());
@@ -1055,9 +1055,7 @@ public final class DuelScreen extends Screen {
         if (myOpenTurn && info != null) {
             boolean main = phase.startsWith("MAIN");
             boolean nomi = ClientCardData.cannotNormalSummon(c.cardId());
-            if (c.zone() == ZoneType.HAND && main && info.isMonster()
-                    && ((nomi && ClientCardData.tributeProcedure(c.cardId())) || ClientCardData.selfSpecialFromHand(c.cardId())
-                    || v.markersOf(c.uid()).stream().anyMatch(m -> m.key().equals(DuelView.Marker.NO_MATERIAL))))
+            if (c.zone() == ZoneType.HAND && main && procedurePick(v, c.uid()) >= 0)
                 acts.add(action("ygocraft.ui.action.special_summon", () -> beginHandProcedure(c.uid(), v, me)));
             if (c.zone() == ZoneType.HAND && main && info.isMonster() && !info.needsSpecialProcedure() && !nomi) {
                 int tributes = tributesFor(c, info);
@@ -1516,20 +1514,22 @@ public final class DuelScreen extends Screen {
     }
 
 
-    /** Invocation Spéciale depuis la main par sacrifice (Gate Guardian, Larvae Moth…) : le serveur vérifie les matériels. */
+    /** Marqueur {@code PROCEDURE} de la carte : ses {@code PICK_…}, ou -1 sans procédure. */
+    private static int procedurePick(DuelView v, int uid) {
+        return v.markersOf(uid).stream().filter(m -> m.key().equals(DuelView.Marker.PROCEDURE)).mapToInt(DuelView.Marker::value)
+                .findFirst().orElse(-1);
+    }
+
+    /** Invocation Spéciale depuis la main (ou le Cimetière) : le serveur dit quoi désigner et vérifie les matériels. */
     private void beginHandProcedure(int handUid, DuelView v, int me) {
-        CardView card = v.cards().stream().filter(c -> c.uid() == handUid).findFirst().orElse(null);
-        // Lava Golem : Invoqué sur le Terrain adverse en Sacrifiant des monstres de l'adversaire
-        boolean theirs = card != null && ClientCardData.opponentFieldProcedure(card.cardId());
+        int pick = procedurePick(v, handUid);
         Set<Integer> mine = new HashSet<>();
         for (CardView c : v.cards())
-            if (c.zone() == ZoneType.MONSTER_ZONE && ((c.controller() == me) != theirs
-                    || card != null && (ClientCardData.removesACounters(card.cardId())
-                    || ClientCardData.tributesEitherField(card.cardId())))) mine.add(c.uid());
-        // sans Sacrifice (Toon Mermaid sans monstre, The Fiend Megacyber, bannissement du Cimetière) : demande directe, le
-        // serveur vérifie la procédure et demande lui-même les cartes à bannir
-        if (mine.isEmpty() || v.markersOf(handUid).stream().anyMatch(m -> m.key().equals(DuelView.Marker.NO_MATERIAL))
-                || (card != null && (ClientCardData.banishingProcedure(card.cardId()) || !theirs && ClientCardData.selfSpecialFromHand(card.cardId()) && !ClientCardData.picksTributes(card.cardId())))) { send(new Action.ProcedureSummon(handUid, List.of(), Action.ANY_ZONE)); return; }
+            if (c.zone() == ZoneType.MONSTER_ZONE && (pick == DuelView.Marker.PICK_BOTH
+                    || pick == DuelView.Marker.PICK_OWN && c.controller() == me
+                    || pick == DuelView.Marker.PICK_THEIRS && c.controller() != me)) mine.add(c.uid());
+        // rien à désigner : demande directe, le serveur vérifie la procédure et demande lui-même les cartes à bannir
+        if (mine.isEmpty()) { send(new Action.ProcedureSummon(handUid, List.of(), Action.ANY_ZONE)); return; }
         beginPick(mine, 0, Math.min(5, mine.size()), chosen -> send(new Action.ProcedureSummon(handUid, chosen, Action.ANY_ZONE)),
                 Mode.MATERIALS);
     }

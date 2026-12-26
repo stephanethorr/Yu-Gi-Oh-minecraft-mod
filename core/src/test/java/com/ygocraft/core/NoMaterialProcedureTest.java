@@ -19,7 +19,7 @@ class NoMaterialProcedureTest {
         d.monster("Beaver Warrior", 0);
         CardInstance dad = d.hand("Dark Armed Dragon", 0), skull = d.hand("Summoned Skull", 0);
         DuelView v = d.e.viewFor(0);
-        assertTrue(v.markersOf(dad.uid).stream().anyMatch(m -> m.key().equals(DuelView.Marker.NO_MATERIAL)));
+        assertTrue(v.markersOf(dad.uid).stream().anyMatch(m -> m.key().equals(DuelView.Marker.PROCEDURE) && m.value() == DuelView.Marker.PICK_NOTHING));
         assertTrue(v.markersOf(skull.uid).isEmpty());
         assertTrue(d.e.viewFor(1).markersOf(dad.uid).isEmpty(), "main cachée à l'adversaire");
         d.ok(0, new Action.ProcedureSummon(dad.uid, List.of(), Action.ANY_ZONE));
