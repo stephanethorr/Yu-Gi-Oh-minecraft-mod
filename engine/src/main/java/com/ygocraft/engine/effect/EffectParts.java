@@ -1038,6 +1038,8 @@ public final class EffectParts {
         TREATED_AS_PLANT,
         /** « if this card would be destroyed, destroy the monster equipped to it instead » : le filtre désigne la carte équipée sacrifiée (Mermaid Archer) */
         DESTROYS_EQUIP_INSTEAD,
+        /** idem, au combat seulement et « you can » : demandé (Underground Arachnid) */
+        OPTIONAL_DESTROYS_EQUIP_INSTEAD_IN_BATTLE,
         /** « You can Normal Summon 1 [filtre] monster in addition to your Normal Summon/Set » (Brain Research Lab), pour son contrôleur */
         EXTRA_NORMAL_SUMMON,
         /** activer un effet d'un monstre concerné : un Compteur sur la source peut remplacer le paiement de LP (Brain Research Lab) */

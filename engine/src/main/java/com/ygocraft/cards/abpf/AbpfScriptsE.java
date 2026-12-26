@@ -300,7 +300,7 @@ final class AbpfScriptsE {
                         .target(Targeting.exactly(1, graveNamed("Sun Dragon Inti")))
                         .resolve(AbpfScriptsE::reviveTarget));
 
-        // Underground Arachnid — shortcut: la substitution (monstre équipé détruit à la place) est automatique, sans demander
+        // Underground Arachnid — détruit au combat : vous pouvez détruire le monstre équipé à la place (demandé)
         add(r, 63465535L,
                 gearLock(),
                 on("web", IGNITION).oncePerTurn()
@@ -311,8 +311,8 @@ final class AbpfScriptsE {
                             if (monsterUp(ctx.source()) && !wrapped(ctx) && ctx.isStillValidTarget(t) && monsterUp(t)
                                     && ctx.equipMonster(t, ctx.source())) ctx.setCardCounter(t, "arachnid", ctx.source().uid + 1);
                         }),
-                rule("shell", RestrictionKind.DESTROYS_EQUIP_INSTEAD, (ctx, c) -> ctx.state().battleStep() == com.ygocraft.engine.phase.BattleStep.DAMAGE
-                        && ctx.cardCounter(c, "arachnid") == ctx.source().uid + 1));
+                rule("shell", RestrictionKind.OPTIONAL_DESTROYS_EQUIP_INSTEAD_IN_BATTLE,
+                        (ctx, c) -> ctx.cardCounter(c, "arachnid") == ctx.source().uid + 1));
 
         // Zeman the Ape King
         add(r, 22858242L,

@@ -148,7 +148,6 @@ final class AbpfScriptsF {
                 EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
                 EffectDefinition.builder("boost", CONTINUOUS).aura(new StatAura(machine, 200, 0)).build(),
                 EffectDefinition.builder("junk", CONTINUOUS).onEvent(EventListener.batch((ctx, events) -> {
-                    // shortcut: un Jeton Machine détruit n'est pas compté (la carte n'existe plus)
                     if (events.stream().anyMatch(e -> e instanceof DuelEvent.CardDestroyed d && wreckedMachine(ctx, d.uid(), events)))
                         ctx.setCardCounter(ctx.source(), CrvScriptsE.COUNTER, ctx.cardCounter(ctx.source(), CrvScriptsE.COUNTER) + 2);
                 })).build(),

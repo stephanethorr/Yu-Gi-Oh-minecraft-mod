@@ -553,9 +553,26 @@ class Lot10ETest {
         d.advanceTo(4, Phase.MAIN1);
         CardInstance big = d.monster("Blue-Eyes White Dragon", 1);
         d.toBattle(4);
-        attackAndSettle(d, big, spider);
+        d.ok(1, new Action.DeclareAttack(big.uid, spider.uid));
+        d.choose(prey);                                             // « vous pouvez » : demandé
+        d.settle();
         assertEquals(ZoneType.MONSTER_ZONE, z(d, spider));
         assertEquals(ZoneType.GRAVEYARD, z(d, prey));
+    }
+
+    @Test
+    void undergroundArachnidMayKeepTheMonsterAndBeDestroyed() {
+        RealDuel d = turn(3);
+        CardInstance spider = d.monster("Underground Arachnid", 0), prey = d.monster("Beaver Warrior", 1);
+        d.activate(0, spider, prey);
+        d.settle();
+        d.advanceTo(4, Phase.MAIN1);
+        CardInstance big = d.monster("Blue-Eyes White Dragon", 1);
+        d.toBattle(4);
+        d.ok(1, new Action.DeclareAttack(big.uid, spider.uid));
+        d.choose();
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, z(d, spider));
     }
 
     @Test

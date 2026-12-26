@@ -7,8 +7,7 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
 
 ## Écarts restants (connus)
 
-- ABPF / TSHD / spéciaux : Jeton Koa'ki Meiru d'id inventé ; Underground Arachnid
-  détruit l'Équipement sans demander ; Machine Assembly Line ignore les Jetons Machine détruits ; Wattgiraffe / Wattfox ne bloquent pas
+- ABPF / TSHD / spéciaux : Wattgiraffe / Wattfox ne bloquent pas
   les Pièges à Déclenchement ; Black Potan ne voit que les Syntoniseurs d'origine ; Magic Hole Golem fixe « seul à attaquer » à la résolution.
 - Moteur (les détruits au combat partent au calcul des dommages, pas à la fin de la Damage Step) : Evigishki Merrowgeist détache et
   mélange sans maillon de chaîne ; Jurrac Ptera renvoie l'attaquant sans maillon ; Madolche Puddingcess détruite au combat active

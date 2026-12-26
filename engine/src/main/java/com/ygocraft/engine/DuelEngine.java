@@ -3786,6 +3786,8 @@ public final class DuelEngine {
     }
 
     private boolean optionalGuard(CardInstance guard, CardInstance m) {
+        if (guard.equippedToUid() != null && guard.equippedToUid() == m.uid                     // Underground Arachnid
+                && hasOwnRule(m, EffectParts.RestrictionKind.OPTIONAL_DESTROYS_EQUIP_INSTEAD_IN_BATTLE)) return true;
         if (!guard.isFaceUp() || effectsNegated(guard)) return false;
         for (EffectDefinition e : effectsOf(guard))
             if (e.restriction() != null && (e.restriction().kind() == EffectParts.RestrictionKind.OPTIONAL_DESTROYED_INSTEAD
@@ -3950,9 +3952,11 @@ public final class DuelEngine {
             if (en.getValue()[0] != m.uid) continue;
             CardInstance eq = state.card(en.getKey());
             if (eq != null && eq.zone().isOnField() && m.isFaceUp() && !effectsNegated(m) && !destroyGroup.contains(eq)
-                    && m.data.isMonster() && hasOwnRule(m, EffectParts.RestrictionKind.DESTROYS_EQUIP_INSTEAD))   // Mermaid Archer
+                    && m.data.isMonster() && (hasOwnRule(m, EffectParts.RestrictionKind.DESTROYS_EQUIP_INSTEAD)   // Mermaid Archer
+                    || battle && hasOwnRule(m, EffectParts.RestrictionKind.OPTIONAL_DESTROYS_EQUIP_INSTEAD_IN_BATTLE)))
                 for (EffectDefinition e : effectsOf(m))
-                    if (e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.DESTROYS_EQUIP_INSTEAD
+                    if (e.restriction() != null && (e.restriction().kind() == EffectParts.RestrictionKind.DESTROYS_EQUIP_INSTEAD
+                            || battle && e.restriction().kind() == EffectParts.RestrictionKind.OPTIONAL_DESTROYS_EQUIP_INSTEAD_IN_BATTLE)
                             && e.restriction().affected().test(new Ctx(m, m.controller(), List.of()), eq)) { out.add(eq); break; }
             if (eq == null || !eq.zone().isOnField() || !eq.isFaceUp() || effectsNegated(eq) || destroyGroup.contains(eq)) continue;
             for (EffectDefinition e : effectsOf(eq)) {
