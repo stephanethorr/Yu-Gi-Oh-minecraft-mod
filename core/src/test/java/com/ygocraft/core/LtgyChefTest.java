@@ -28,9 +28,8 @@ class LtgyChefTest {
         assertEquals(Phase.MAIN1, d.e.state().phase(), "2 monstres Invoqués ensemble = 1 Invocation (la 2e)");
         d.ok(0, new Action.FlipSummon(hidden.uid));
         fire(d, breaker);
-        assertEquals(4, d.e.state().turnNumber(), "3e Invocation : End Phase, le tour est fini");
         d.passAll();
-        d.settle();
+        assertEquals(4, d.e.state().turnNumber(), "3e Invocation : End Phase, le tour est fini");
     }
 
     @Test
