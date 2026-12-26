@@ -238,14 +238,11 @@ final class CblzScriptsH {
                                 && ctx.wasTributeSummoned(ctx.source()) && ctx.tributesForSummon(ctx.source()) == 1)
                         .resolve(ctx -> { if (monsterUp(ctx.source())) ctx.inflictDamage(ctx.controller(), 1000); }).build());
 
-        // Star Drawing — le Xyz Invoqué avec elle pioche 1 (et elle peut compter Niveau 5 : moteur)
+        // Star Drawing — elle peut compter Niveau 5 (moteur) ; le Xyz Invoqué avec elle gagne « xyz_gain_draw »
         add(r, 24610207L,
                 own(RestrictionKind.MAY_BE_LEVEL_5_FOR_XYZ),
-                on("draw", TRIGGER).drawsCards()
-                        .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.type() == SummonType.XYZ
-                                && ctx.source().zone() == ZoneType.OVERLAY && ctx.state().card(s.uid()) != null
-                                && ctx.state().card(s.uid()).overlayUnits().contains(ctx.source())
-                                && !ctx.effectsNegated(ctx.state().card(s.uid())))
+                on("xyz_gain_draw", TRIGGER).drawsCards()
+                        .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.type() == SummonType.XYZ && s.uid() == ctx.source().uid)
                         .resolve(ctx -> ctx.draw(ctx.controller(), 1)).build());
 
         // Leotaur

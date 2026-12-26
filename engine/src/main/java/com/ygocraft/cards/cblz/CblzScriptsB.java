@@ -24,7 +24,7 @@ final class CblzScriptsB {
     private CblzScriptsB() {}
 
     static void register(CardScriptRegistry r) {
-        // Spellbook of the Master : la cible est choisie avec la carte révélée ; son effet (sans coût ni condition) la remplace
+        // Spellbook of the Master : la Magie du Cimetière, choisie avec la carte révélée, est ciblée ; son effet la remplace
         r.register(SimpleScript.of(56981417L, on("activate", EffectType.CARD_ACTIVATION).hardOncePerTurn()
                 .condition(ctx -> ctx.state().player(ctx.controller()).monsters().stream()
                         .anyMatch(c -> up(c) && ctx.race(c) == com.ygocraft.engine.card.MonsterRace.SPELLCASTER))
@@ -39,7 +39,7 @@ final class CblzScriptsB {
                             if (c.zone() == ZoneType.HAND) ctx.reveal(c);
                             else ctx.setCostValue(c.uid);
                         })))
-                .target(Targeting.copying(ctx -> ctx.trapTargeting(ctx.state().card(ctx.costValue()))))
+                .target(Targeting.copying(ctx -> ctx.trapTargeting(ctx.state().card(ctx.costValue()))).alsoTargetingCostCard())
                 .resolve(ctx -> {
                     CardInstance copied = ctx.state().card(ctx.costValue());
                     if (copied != null && copied.zone() == ZoneType.GRAVEYARD) ctx.copyTrap(copied);
@@ -166,7 +166,7 @@ final class CblzScriptsB {
         var deck = ctx.state().player(ctx.controller()).deck();
         return ctx.state().player(ctx.controller()).graveyard().stream()
                 .filter(c -> c.data.isSpell() && c.data.spellType() == SpellType.NORMAL && Filters.isArchetype(c, "Spellbook")
-                        && !Filters.hasName(c, "Spellbook of the Master") && ctx.canCopyTrap(c)
+                        && !Filters.hasName(c, "Spellbook of the Master") && ctx.canBeTargeted(c) && ctx.canCopyTrap(c)
                         // « CheckActivateEffect » d'EDOPro : ce que l'effet copié irait chercher doit exister
                         && (!Filters.hasName(c, "Spellbook of Secrets") || deck.stream().anyMatch(d ->
                                 Filters.isArchetype(d, "Spellbook") && !Filters.hasName(d, "Spellbook of Secrets")))

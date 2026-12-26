@@ -290,6 +290,8 @@ public interface EffectContext {
     boolean canRetargetAttack(CardInstance newTarget);
     /** L'attaque en cours vise désormais {@code newTarget}. @return false si ce n'est pas une cible correcte */
     boolean retargetAttack(CardInstance newTarget);
+    /** « …and perform damage calculation » : plus de fenêtre de Damage Step avant le calcul de cette attaque. */
+    void proceedToDamageCalculation();
 
     /** L'attaquant attaque à la place un monstre de son propre camp (Ancient Lamp) ; la carte visée face verso est retournée. */
     boolean retargetAttackToOwn(CardInstance newTarget);

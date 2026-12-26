@@ -210,7 +210,7 @@ final class CblzScriptsG {
                         }))
                         .resolve(ctx -> {
                             CardInstance t = ctx.state().card(ctx.costValue());
-                            if (ctx.source().isFaceUp() && monsterUp(t) && rival(ctx) == t) ctx.destroy(t);
+                            if (ctx.source().isFaceUp() && monsterUp(t) && rival(ctx) == t) ctx.destroy(t);   // déjà détruit : sans effet
                         }).build());
 
         // Dimension Gate
@@ -287,7 +287,8 @@ final class CblzScriptsG {
         if (battle == null || battle[1] < 0) return null;
         for (int i = 0; i < 2; i++) {
             CardInstance mine = ctx.state().card(battle[i]), foe = ctx.state().card(battle[1 - i]);
-            if (mine == null || foe == null || !monsterUp(foe) || foe.controller() != ctx.opponent() || !mine.data.isMonster()
+            if (mine == null || foe == null || !mine.data.isMonster()
+                    || (monsterUp(foe) ? foe.controller() : ctx.controllerWhenItLeftTheField(foe)) != ctx.opponent()
                     || !mine.data.monster().isXyz()) continue;
             boolean there = mine.zone() == ZoneType.MONSTER_ZONE;
             if (there ? mine.controller() != ctx.controller() : ctx.controllerWhenItLeftTheField(mine) != ctx.controller()) continue;

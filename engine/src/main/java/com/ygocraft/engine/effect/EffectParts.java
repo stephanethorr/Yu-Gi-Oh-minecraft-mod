@@ -293,8 +293,14 @@ public final class EffectParts {
 
     /** Ciblage (« Target 1 monster… ; »). Les cibles sont choisies à l'activation. */
     public record Targeting(int min, int max, CardFilter filter, java.util.function.BiPredicate<EffectContext, List<CardInstance>> setRule,
-                            boolean afterCost, java.util.function.Function<EffectContext, Targeting> source) {
+                            boolean afterCost, java.util.function.Function<EffectContext, Targeting> source,
+                            boolean costCard) {
         public static final Targeting NONE = new Targeting(0, 0, (ctx, c) -> false);
+
+        public Targeting(int min, int max, CardFilter filter, java.util.function.BiPredicate<EffectContext, List<CardInstance>> setRule,
+                         boolean afterCost, java.util.function.Function<EffectContext, Targeting> source) {
+            this(min, max, filter, setRule, afterCost, source, false);
+        }
 
         public Targeting(int min, int max, CardFilter filter) { this(min, max, filter, null, false, null); }
         public Targeting(int min, int max, CardFilter filter, java.util.function.BiPredicate<EffectContext, List<CardInstance>> setRule) {
@@ -303,19 +309,22 @@ public final class EffectParts {
 
         /** Règle sur l'ensemble des cibles (ex. Two-Pronged Attack : 2 à vous + 1 adverse). */
         public Targeting withSetRule(java.util.function.BiPredicate<EffectContext, List<CardInstance>> rule) {
-            return new Targeting(min, max, filter, rule, afterCost, source);
+            return new Targeting(min, max, filter, rule, afterCost, source, costCard);
         }
 
         /**
          * Cibles choisies APRÈS le paiement du coût (EDOPro : le coût passe avant {@code SelectTarget}) : une carte envoyée
          * par le coût peut être ciblée (Spell Reproduction). L'activation n'est possible que s'il y a déjà assez de cibles.
          */
-        public Targeting chosenAfterCost() { return new Targeting(min, max, filter, setRule, true, source); }
+        public Targeting chosenAfterCost() { return new Targeting(min, max, filter, setRule, true, source, costCard); }
 
         /** Mêmes cibles qu'un autre effet, connu seulement à l'activation (Serial Spell) ; choisies après le coût. */
         public static Targeting copying(java.util.function.Function<EffectContext, Targeting> source) {
             return new Targeting(0, 0, NONE.filter, null, true, source);
         }
+
+        /** La carte désignée par le coût ({@code costValue} = uid) compte aussi comme cible, ajoutée en dernier (Spellbook of the Master). */
+        public Targeting alsoTargetingCostCard() { return new Targeting(min, max, filter, setRule, afterCost, source, true); }
 
         /** Le ciblage à appliquer maintenant : celui-ci, ou celui de l'effet copié. */
         public Targeting now(EffectContext ctx) { return source == null ? this : source.apply(ctx); }

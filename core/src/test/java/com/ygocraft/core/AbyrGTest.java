@@ -267,7 +267,6 @@ class AbyrGTest {
         d.windowFor(0);
         d.activate(0, trap);
         d.passAll();
-        option(d, 0);
         d.settle();
         assertEquals(8000 - 2200, d.lp(0));
         assertEquals(ZoneType.BANISHED, zone(d, foe));

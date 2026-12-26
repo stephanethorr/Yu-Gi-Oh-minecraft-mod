@@ -208,6 +208,7 @@ final class AbyrScriptsF {
                     CardInstance t = ctx.target(0), a = ctx.attacker();
                     if (!ctx.isStillValidTarget(t) || !t.isFaceUp() || a == null || !up(a) || !a.position().isAttack()) return;
                     if (!ctx.retargetAttack(t)) return;
+                    ctx.proceedToDamageCalculation();
                     ctx.modifyStatsUntil(t, ctx.effectiveAtk(t), 0, EffectContext.Until.END_OF_BATTLE_PHASE);
                     ctx.surviveThisBattle(t);
                     ctx.surviveThisBattle(a);
