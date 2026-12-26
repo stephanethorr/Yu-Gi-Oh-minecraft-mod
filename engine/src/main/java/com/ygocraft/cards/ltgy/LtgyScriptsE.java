@@ -35,8 +35,8 @@ final class LtgyScriptsE {
                     if (found.isEmpty()) return;
                     for (CardInstance c : others(ctx)) {
                         ctx.negateEffects(c);
-                        ctx.setFinalAtk(c, ctx.originalAtk(c));
-                        ctx.setFinalDef(c, ctx.originalDef(c));
+                        if (ctx.effectiveAtk(c) != ctx.originalAtk(c)) ctx.setFinalAtk(c, ctx.originalAtk(c));
+                        if (!c.data.monster().isLink() && ctx.effectiveDef(c) != ctx.originalDef(c)) ctx.setFinalDef(c, ctx.originalDef(c));
                     }
                     CardInstance me = ctx.source();
                     if (!up(me)) return;
@@ -45,7 +45,7 @@ final class LtgyScriptsE {
                     ctx.watchEvents(turn, (c2, e) -> {
                         CardInstance self = c2.source();
                         if (self.incarnation() != life || !up(self)) return true;
-                        if (e instanceof DuelEvent.ChainLinkResolved d && !d.fizzled() && c2.state().phase() == Phase.BATTLE
+                        if (e instanceof DuelEvent.ChainLinkResolved d && !d.fizzled() && c2.state().phase() == Phase.BATTLE && !c2.effectsNegated(self)
                                 && c2.activationsThisTurn().stream().filter(a -> a.uid() == d.uid())
                                 .reduce((x, y) -> y).map(a -> a.player() == foe).orElse(false))
                             c2.modifyStatsUntil(self, 1000, 0, EffectContext.Until.END_OF_BATTLE_PHASE);

@@ -90,7 +90,7 @@ final class NumhScriptsE {
                     }
                 })
                 .target(Targeting.exactly(1, (ctx, c) -> up(c) && c.controller() == ctx.controller() && chrono(c)
-                        && !c.data.monster().isXyz() && !c.data.monster().isLink()))
+                        && !c.data.monster().isXyz() && !c.data.monster().isLink() && ctx.level(c) != 6))
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);
                     if (ctx.isStillValidTarget(t) && t.isFaceUp()) ctx.lowerLevelOnField(t, ctx.level(t) - 6);
@@ -111,8 +111,8 @@ final class NumhScriptsE {
                                 .ifPresent(d -> ctx.inflictDamage(ctx.opponent(), d.amount()))).build(),
                 on("mirror", EffectType.QUICK).allowedInDamageStep()
                         .condition(ctx -> up(ctx.source()) && ctx.state().damageTiming() == DamageStepTiming.BEFORE_CALCULATION
-                                && battlesFoe(ctx))
-                        .cost(Cost.detach(1))
+                                && battlesFoe(ctx) && ctx.cardCounter(ctx.source(), "mirror") != battleStamp(ctx))
+                        .cost(Cost.detachAnd(1, ctx -> true, ctx -> ctx.setCardCounter(ctx.source(), "mirror", battleStamp(ctx))))
                         .resolve(ctx -> ctx.reflectBattleDamageThisBattle(ctx.controller())).build()));
 
         // Number 44: Sky Pegasus
@@ -155,7 +155,7 @@ final class NumhScriptsE {
 
         // Number 57: Tri-Head Dust Dragon
         r.register(SimpleScript.of(53244294L,
-                on("devour", EffectType.TRIGGER).optional()
+                on("devour", EffectType.TRIGGER).optional().allowedInDamageStep()
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && s.type().isSpecial())
                         .target(Targeting.exactly(1, (ctx, c) -> up(c) && c.controller() == ctx.opponent()))
                         .resolve(ctx -> {
@@ -241,7 +241,7 @@ final class NumhScriptsE {
                             CardInstance t = ctx.target(0);
                             if (ctx.isStillValidTarget(t) && t.isFaceUp()) ctx.changePosition(t, BattlePosition.FACE_DOWN_DEFENSE);
                         }).build(),
-                queen("regal").target(Targeting.exactly(1, (ctx, c) -> up(c)))
+                queen("regal").allowedInDamageStep().condition(ctx -> up(ctx.source()) && !ctx.usedThisTurn("queen") && ctx.damageNotYetCalculated()).target(Targeting.exactly(1, (ctx, c) -> up(c)))
                         .resolve(ctx -> {
                             CardInstance t = ctx.target(0);
                             if (ctx.isStillValidTarget(t) && t.isFaceUp()) ctx.modifyStats(t, 300, 0);
@@ -313,6 +313,12 @@ final class NumhScriptsE {
         List<Integer> out = new ArrayList<>(ctx.freeMonsterZoneCodes());
         out.addAll(ctx.unusedSpellTrapZoneCodes());
         return out;
+    }
+
+    /** Une fois par calcul des dommages (référence EDOPro) : ce combat-ci. */
+    private static int battleStamp(EffectContext ctx) {
+        CardInstance a = ctx.attacker();
+        return a == null ? 0 : ctx.state().turnNumber() * 10000 + a.uid * 10 + a.attacksThisTurn();
     }
 
     private static boolean battlesFoe(EffectContext ctx) {
