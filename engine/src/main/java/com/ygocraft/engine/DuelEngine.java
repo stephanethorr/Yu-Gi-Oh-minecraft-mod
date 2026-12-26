@@ -4207,6 +4207,7 @@ public final class DuelEngine {
                 if (e.type() != EffectType.TRIGGER || e.triggerWhen() == null) continue;
                 if (!queued.isEmpty() && queued.contains(c.uid + ":" + e.key())) continue;   // chaîne construite seulement si utile (fuzz)
                 if (effectsNegated(c) || flipEffectsNegated(c) || prohibited(c) || monsterEffectsBlocked(c)) continue;  // ex. Piège Continu sous Jinzo ; carte interdite (Prohibition)
+                if ((c.data.isSpell() || c.data.isTrap()) && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_ACTIVATED)) continue;   // Wattgiraffe / Wattfox : déclencheurs aussi
                 if (e.oncePerTurn() && softOptUsed.contains(c.uid + ":" + e.key())) continue;
                 if (e.hardOncePerTurn() && hardOptUsed.contains(hardKey(c.controller(), c, e))) continue;
                 Ctx ctx = new Ctx(c, c.controller(), List.of());
