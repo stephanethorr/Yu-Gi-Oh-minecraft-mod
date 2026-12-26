@@ -181,4 +181,22 @@ class JotlVTest {
         assertEquals(lighthouse ? 8000 : 7000, d.lp(0), "End Phase avec un Xyz");
         assertEquals(8000, d.lp(1));
     }
+
+    /** The Atmosphere : la question couvre Terrain ET Cimetière, et le moteur dit quels ensembles conviennent (bots). */
+    @Test
+    void atmosphereAsksForMixedZonesAndAcceptsOnlyTwoMonstersOnTheFieldAndOneInTheGraveyard() {
+        RealDuel d = turn(1);
+        emptyHand(d, 0);
+        CardInstance atmo = d.hand("The Atmosphere", 0);
+        CardInstance a = d.monster(ELF, 0), b = d.monster(ELF, 0);
+        CardInstance g1 = d.grave(ELF, 0), g2 = d.grave(ELF, 0);
+        d.ok(0, new Action.ProcedureSummon(atmo.uid, java.util.List.of(), Action.ANY_ZONE));
+        var q = (PendingDecision.SelectCards) d.decision();
+        assertEquals("ygocraft.select.banish_materials", q.promptKey());
+        assertFalse(d.e.pendingTargetsAllowed(java.util.List.of(a.uid, g1.uid, g2.uid)));
+        assertTrue(d.e.pendingTargetsAllowed(java.util.List.of(a.uid, b.uid, g1.uid)));
+        pick(d, a, b, g1);
+        d.passAll();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, atmo));
+    }
 }

@@ -662,6 +662,7 @@
   "ygocraft.select.return_hand": "Choose the cards to return to the hand",
   "ygocraft.select.return_graveyard": "Choose the cards to return to the Graveyard",
   "ygocraft.select.recall": "Choose the card to return",
+  "ygocraft.select.banish_materials": "Choose the cards to banish for this Summon",
   "ygocraft.select.banish_graveyard": "Choose the cards in your Graveyard to banish",
   "ygocraft.duel.error.summon_forbidden": "An effect forbids this Summon.",
   "ygocraft.select.special_summon_graveyard": "You may choose a monster to Summon from your Graveyard",

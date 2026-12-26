@@ -1184,6 +1184,10 @@ public final class DuelEngine {
 
     /** Bots : ces cibles conviennent-elles au choix « après le coût » en cours (règle d'ensemble) ? Vrai hors de ce choix. */
     public boolean pendingTargetsAllowed(List<Integer> uids) {
+        if (pendingBanishProcedureUid >= 0) {                 // « un de chaque » (The Atmosphere) : mêmes règles qu'à la réponse
+            CardInstance m = state.card(pendingBanishProcedureUid);
+            return summonProcedureOf(m.data).eachMatched(new Ctx(m, m.controller(), List.of()), uids.stream().map(state::card).toList());
+        }
         if (pendingAfterCost == null) return true;
         CardInstance c = (CardInstance) pendingAfterCost[0];
         EffectDefinition e = (EffectDefinition) pendingAfterCost[1];
@@ -1607,7 +1611,8 @@ public final class DuelEngine {
         if (!proc.banishEach().isEmpty() && !proc.eachMatched(ctx, options)) return E_MATERIALS;     // un de chaque
         if (probe) return null;
         pendingBanishProcedureUid = m.uid;
-        pendingSelect = new PendingDecision.SelectCards(player, detaches ? "ygocraft.select.detach" : proc.sends() ? "ygocraft.select.send_to_graveyard" : fromField || either ? "ygocraft.select.banish_field" : "ygocraft.select.banish_graveyard", options.stream().map(c -> c.uid).toList(),
+        pendingSelect = new PendingDecision.SelectCards(player, detaches ? "ygocraft.select.detach" : proc.sends() ? "ygocraft.select.send_to_graveyard" : fromField || either ? "ygocraft.select.banish_field"
+                : options.stream().anyMatch(c -> c.zone() != ZoneType.GRAVEYARD) ? "ygocraft.select.banish_materials" : "ygocraft.select.banish_graveyard", options.stream().map(c -> c.uid).toList(),
                 options.stream().map(c -> c.data.id()).toList(), all ? options.size() : proc.banishCount(), proc.banishMore() ? options.size() : proc.banishCount());
         return null;
     }
