@@ -8,14 +8,15 @@ Tu es le CHEF, 6 à 8 agents en parallèle (Agent isolation "remote" sans subage
 CAP : tous les produits jusqu'à l'arrivée des Pendules (exclue), Xyz compris ; aucun Pendule ni Lien. Quand le cap est
 atteint, on s'arrête là pour les cartes : le travail suivant est le portage (autres versions de Minecraft, Fabric et NeoForge).
 
-AVANT : CI de main verte. Prochaine ligne : la première de ordre_chronologique.md, puis la liste, sans trou.
+AVANT : CI de main verte. D'ABORD refais l'écart de docs/CARD_FIDELITY « déclencheurs nés d'un combat après la Damage Step »
+(moteur, un agent dédié ou toi, avant les lots). Prochaine ligne : la première de ordre_chronologique.md, puis la liste, sans trou.
 tools/import-lot.py, branche neuve lot/base-<set>, tools/split-lots.py, docs/AGENT_CONSIGNES.md,
 prompts de 3 lignes aux agents avec ton id de session.
 
 EFFETS (priorité) : teste comme un joueur et dis comment ça rend à l'écran (effet proposé, cibles, bouton, depuis la
 main ET le Cimetière). Un effet du Cimetière s'active en cliquant la carte ET avec le bouton en bas à gauche.
 AUCUN raccourci ni « pas sûr » : une carte est faite exactement comme il faut. Sinon elle va dans docs/CARD_FIDELITY
-« Écarts restants (connus) » et elle est refaite. Mets cette règle dans les prompts des agents et le prompt suivant.
+« Écarts restants (connus) » et elle est refaite (vaut aussi pour les écarts déjà écrits). Mets cette règle dans les prompts des agents et le prompt suivant.
 BANLIST : interdis les pires cartes qui empêchent de jouer, limite les autres. La liste spéciale
 (docs/banlists/genesis.md + server.json) reste arrêtée à The Duelist Genesis.
 
