@@ -853,6 +853,9 @@ public interface EffectContext {
      */
     boolean copyResolution(com.ygocraft.engine.chain.ChainLink link);
 
+    /** L'activation de ce Piège inflige-t-elle des dommages à {@code player} (Fake Feather qui le copie) ? */
+    boolean trapThreatensDamage(CardInstance trap, int player);
+
     /** Fake Feather : ce Piège peut-il être activé maintenant sans coût, depuis ce contexte ? */
     boolean canCopyTrap(CardInstance trap);
     /** Cibles que demande l'activation de ce Piège. */

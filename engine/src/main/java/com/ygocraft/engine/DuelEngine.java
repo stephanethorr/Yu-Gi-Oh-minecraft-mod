@@ -8218,6 +8218,11 @@ public final class DuelEngine {
             return e == null ? EffectParts.Targeting.NONE : e.targeting();
         }
 
+        @Override public boolean trapThreatensDamage(CardInstance trap, int player) {
+            return trap != null && effectsOf(trap).stream().anyMatch(e -> e.type() == EffectType.CARD_ACTIVATION
+                    && e.damageThreat() != null && e.damageThreat().test(this, player));
+        }
+
         @Override public boolean copyTrap(CardInstance trap) {
             if (trap == null || resolving == null) return false;
             for (EffectDefinition e : effectsOf(trap))
