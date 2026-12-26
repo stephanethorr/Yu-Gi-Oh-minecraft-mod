@@ -28,7 +28,7 @@ TOKENS : un agent = 20 cartes au plus ; grep sur docs/AGENT_API.md ; ne lis jama
 FIN : attends tous les retours, tools/merge-lots.sh, relis le moteur et un échantillon de chaque agent, banlist,
 test_decks, docs, liste, docs/PROMPT.md. Ménage des branches : lance le workflow « Ménage des branches » (case
 Supprimer, sans « vieilles »). CI verte, vérifie dernier-build, donne le lien du .jar et un résumé (fait / pas fait /
-reste). Préviens-moi quand le .jar est prêt. Compare la durée de CI (référence 10 min 29 ; +50 % = dis-le et corrige).
+reste). Préviens-moi quand le .jar est prêt. Compare la durée de CI (référence 11 min 34 ; +50 % = dis-le et corrige).
 Au moins une amélioration de chaque : CI, tests, fuzz, tokens, avec avant/après. Ne lance rien pour la suite ;
 termine par le prompt suivant (celui-ci mis à jour).
 ```
