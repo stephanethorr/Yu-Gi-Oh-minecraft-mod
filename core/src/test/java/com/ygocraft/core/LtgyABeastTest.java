@@ -259,6 +259,15 @@ class LtgyABeastTest {
     }
 
     @Test
+    void levelRaisedByTokensMakesXyzMaterials() {
+        RealDuel d = turn(3);
+        CardInstance a = d.monster(B + "Tetherwolf", 0), b = d.monster(B + "Megaraptor", 0), x = extra(d, B + "Dracossack", 0);
+        token(d, 0);
+        procedure(d, 0, x, a, b);
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, x), "deux Niveau 4 + Jeton de Niveau 3 = Niveau 7");
+    }
+
+    @Test
     void barrelRollNegatesAndCostsAllTokens() {
         RealDuel d = turn(3);
         CardInstance roll = d.setCard("Do a Barrel Roll", 1);
