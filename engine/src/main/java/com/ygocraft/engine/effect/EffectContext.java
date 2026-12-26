@@ -278,6 +278,8 @@ public interface EffectContext {
     com.ygocraft.engine.card.CardData sentToGraveyardBy(CardInstance c);
     /** Carte dont le COÛT d'activation a envoyé {@code c} au Cimetière (Atlantes : « sent to the GY to activate »), ou null. */
     com.ygocraft.engine.card.CardData sentAsCostBy(CardInstance c);
+    /** {@code c} a été envoyée à ce Cimetière ce tour comme coût d'activation d'un effet de monstre (High Tide on Fire Island). */
+    boolean sentForMonsterEffectThisTurn(CardInstance c);
     /** Comme {@link #sentToGraveyardBy}, pour une carte envoyée depuis la main (Pinecono). */
     com.ygocraft.engine.card.CardData sentFromHandBy(CardInstance c);
     /** Ce monstre a été Invoqué Normalement (Sacrifice compris) ou par Flip ce tour-ci. */
@@ -554,6 +556,8 @@ public interface EffectContext {
     /** Ce maillon a-t-il été activé par un monstre depuis la Zone Monstre (même s'il l'a quittée en payant son coût) ? */
     boolean activatedFromMonsterZone(com.ygocraft.engine.chain.ChainLink link);
 
+    /** Ce maillon a été activé en détachant un ou plusieurs de ses propres Matériels Xyz (Heraldry Record). */
+    boolean detachedToActivate(com.ygocraft.engine.chain.ChainLink link);
     /** Le contrôleur a payé des LP comme coût de cette activation. */
     boolean paidLifePoints(com.ygocraft.engine.chain.ChainLink link);
 

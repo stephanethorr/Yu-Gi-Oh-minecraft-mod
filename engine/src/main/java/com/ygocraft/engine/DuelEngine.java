@@ -2078,6 +2078,7 @@ public final class DuelEngine {
         lpToCounter = useCounter ? lab : null;
         activationZone = c.zone();                            // avant le coût, qui peut faire partir la carte
         int restrictionsBefore = floatingRestrictions.size(), noBattleBefore = noBattlePhaseTurn;
+        detachingCost = false;
         if (choice != null) e.cost().pay(payCtx, costChosen); else e.cost().pay(payCtx);
         activationPaidLp = lpPaidThisTurn[player] > lpBefore;
         activationOath = new Object[]{List.copyOf(floatingRestrictions.subList(restrictionsBefore, floatingRestrictions.size())),
@@ -2142,6 +2143,8 @@ public final class DuelEngine {
         costValues.put(link.number(), costValue);
         if (activationPaidLp) lpCostLinks.add(link.number()); else lpCostLinks.remove(link.number());
         activationPaidLp = false;
+        if (detachingCost) detachCostLinks.add(link.number()); else detachCostLinks.remove(link.number());
+        detachingCost = false;
         if (activationOath != null) oaths.put(link.number(), activationOath); else oaths.remove(link.number());
         activationOath = null;
         CardInstance now = state.card(c.uid);
@@ -2357,6 +2360,8 @@ public final class DuelEngine {
     private final Set<Integer> negatedLinks = new HashSet<>();         // n° de maillons annulés (Contre-Pièges)
     private boolean activatingFromGraveyard;
     private final Set<Integer> handLinks = new HashSet<>();        // n° de maillons : cartes activées depuis la main
+    private boolean detachingCost;
+    private final Set<Integer> detachCostLinks = new HashSet<>();  // n° de maillons activés en détachant leurs propres Matériels
     private final Set<Integer> lpCostLinks = new HashSet<>();      // n° de maillons activés en payant des LP (Cash Back)
     private final Map<Integer, Object[]> oaths = new HashMap<>();      // n° de maillon → {restrictions posées au coût, noBattlePhaseTurn d'avant ou null}
     private Object[] activationOath;
@@ -3038,6 +3043,7 @@ public final class DuelEngine {
         graveyardLinks.clear();
         handLinks.clear();
         lpCostLinks.clear();
+        detachCostLinks.clear();
         oaths.clear();
         linkOrigins.clear();
         fieldMonsterLinks.clear();
@@ -5441,7 +5447,7 @@ public final class DuelEngine {
             if (t[2] < 2) { t[2]++; twiceShieldUsed.put(c.uid, t); return true; }
         }
         if (spendsOncePerTurnShield(c) || spendsTwiceShield(c)) return true;
-        if (!restricted(c, EffectParts.RestrictionKind.ONCE_PER_TURN_BATTLE_INDESTRUCTIBLE)) return equipShield(c);
+        if (!restricted(c, EffectParts.RestrictionKind.ONCE_PER_TURN_BATTLE_INDESTRUCTIBLE)) return equipShield(c, false);
         int[] u = battleShieldUsed.get(c.uid);
         if (u != null && u[0] == c.incarnation() && u[1] == state.turnNumber()) return false;
         battleShieldUsed.put(c.uid, new int[]{c.incarnation(), state.turnNumber()});
@@ -5485,11 +5491,12 @@ public final class DuelEngine {
     }
 
     /** Molting Escape, Silver Wing : un Équipement qui protège encore ce tour ; {@code shield_applied} le signale à la carte. */
-    private boolean equipShield(CardInstance m) {
+    private boolean equipShield(CardInstance m, boolean byEffect) {
         for (Map.Entry<Integer, int[]> en : equipBonus.entrySet()) {
             CardInstance eq = en.getValue()[0] == m.uid ? state.card(en.getKey()) : null;
             if (eq == null || !eq.zone().isOnField() || !eq.isFaceUp() || effectsNegated(eq)) continue;
-            int max = hasOwnRule(eq, EffectParts.RestrictionKind.EQUIP_SAVES_ONCE) ? 1
+            int max = hasOwnRule(eq, EffectParts.RestrictionKind.EQUIP_SAVES_ONCE_ALSO_EFFECTS) ? 1 : byEffect ? 0
+                    : hasOwnRule(eq, EffectParts.RestrictionKind.EQUIP_SAVES_ONCE) ? 1
                     : hasOwnRule(eq, EffectParts.RestrictionKind.EQUIP_SAVES_TWICE) ? 2 : 0;
             if (max == 0) continue;
             Ctx ctx = new Ctx(eq, eq.controller(), List.of());
@@ -6820,6 +6827,7 @@ public final class DuelEngine {
             }
             if (spendsOncePerTurnShield(c) || spendsTwiceShield(c)) return false;   // Clock Resonator, Gagagashield
             if (spendsGuardCounter(c)) return false;                     // Card Guard
+            if (equipShield(c, true)) return false;                      // Noble Arms of Destiny
             if (cardCounter(c, DESTRUCTION_SHIELD) > 0) {                // Magic Reflector : le compteur est retiré à la place
                 setCardCounter(c, DESTRUCTION_SHIELD, cardCounter(c, DESTRUCTION_SHIELD) - 1);
                 return false;
@@ -8043,9 +8051,13 @@ public final class DuelEngine {
             Object[] v = costSenders.get(c.uid);
             return v != null && (int) v[0] == c.incarnation() && c.zone() == ZoneType.GRAVEYARD ? (com.ygocraft.engine.card.CardData) v[1] : null;
         }
+        @Override public boolean sentForMonsterEffectThisTurn(CardInstance c) {
+            Object[] v = costSenders.get(c.uid);
+            return sentAsCostBy(c) != null && (int) v[2] == state.turnNumber() && ((com.ygocraft.engine.card.CardData) v[1]).isMonster();
+        }
         /** Coût d'activation de {@code source} : retient la carte arrivée au Cimetière. */
         private void costSent(CardInstance c) {
-            if (activationCost && c.zone() == ZoneType.GRAVEYARD) costSenders.put(c.uid, new Object[]{c.incarnation(), source.data});
+            if (activationCost && c.zone() == ZoneType.GRAVEYARD) costSenders.put(c.uid, new Object[]{c.incarnation(), source.data, state.turnNumber()});
         }
         private boolean activationCost;
         Ctx activationCost() { activationCost = true; return paying(); }
@@ -8442,6 +8454,7 @@ public final class DuelEngine {
         }
 
         @Override public boolean activatedFromHand(ChainLink link) { return handLinks.contains(link.number()); }
+        @Override public boolean detachedToActivate(ChainLink link) { return detachCostLinks.contains(link.number()); }
         @Override public boolean paidLifePoints(ChainLink link) { return lpCostLinks.contains(link.number()); }
         @Override public ZoneType activationZone(ChainLink link) {
             Object[] o = linkOrigins.get(link.number());
@@ -9266,6 +9279,7 @@ public final class DuelEngine {
 
         @Override public void detachMaterial(CardInstance unit) {
             if (unit.zone() != ZoneType.OVERLAY) return;
+            if (activationCost && source.overlayUnits().contains(unit)) detachingCost = true;    // Heraldry Record
             moveCard(unit, ZoneType.GRAVEYARD, -1);
             costSent(unit);
         }
@@ -9290,7 +9304,8 @@ public final class DuelEngine {
             if (xyz.zone() != ZoneType.MONSTER_ZONE || units.size() < count) return false;
             List<CardInstance> chosen = units.size() == count ? List.copyOf(units)          // le joueur choisit lesquels
                     : select("ygocraft.select.detach_effect", units, count, count);
-            for (CardInstance unit : chosen) {      
+            if (activationCost && xyz == source) detachingCost = true;
+            for (CardInstance unit : chosen) {
                 moveCard(unit, ZoneType.GRAVEYARD, -1);
                 costSent(unit);
             }

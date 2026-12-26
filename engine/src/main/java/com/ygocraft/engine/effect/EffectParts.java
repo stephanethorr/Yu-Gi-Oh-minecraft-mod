@@ -1097,6 +1097,8 @@ public final class EffectParts {
         DECK_TOP_INSTEAD_OF_GRAVEYARD,
         /** Carte d'Équipement : le monstre équipé n'est pas détruit au combat 1 fois par tour (Molting Escape) */
         EQUIP_SAVES_ONCE,
+        /** Carte d'Équipement : le monstre équipé n'est pas détruit 1 fois par tour, au combat ou par un effet (Noble Arms of Destiny) */
+        EQUIP_SAVES_ONCE_ALSO_EFFECTS,
         /** … 2 fois par tour (Silver Wing) */
         EQUIP_SAVES_TWICE,
         /** Carte d'Équipement : le Gemini équipé est un Monstre à Effet et a ses effets (Supervise) */
