@@ -273,10 +273,9 @@ final class RgbtScriptsB {
                         && ctx.state().allCards().stream().anyMatch(c -> foeSet.test(ctx, c)))
                 .resolve(ctx -> ctx.destroyAll(ctx.state().allCards().stream().filter(c -> foeSet.test(ctx, c)).distinct().toList())));
         // Fake Feather
-        // shortcut: les catégories « détruit / pioche / Invoque » sont déclarées quel que soit le Piège copié (les dommages suivent le Piège) ;
+        // shortcut: les catégories « détruit / pioche / Invoque » sont déclarées quel que soit le Piège copié (pas les dommages) ;
         // à lire sur l'effet copié si une carte qui y répond (Muko, Barrel Behind the Door) devient jouée avec Fake Feather.
         add(r, 22628574L, on("activate", CARD_ACTIVATION).threatensMonsters(MonsterThreat.ANY_MONSTER).drawsCards().specialSummons()
-                .inflictsDamage((ctx, p) -> ctx.trapThreatensDamage(ctx.state().card(ctx.costValue()), p))
                 .cost(Cost.chooseSet("ygocraft.select.feather",
                         ctx -> Stream.concat(handWings(ctx).stream(), featherTraps(ctx).stream()).toList(), 2,
                         ctx -> !handWings(ctx).isEmpty() && !featherTraps(ctx).isEmpty(),
