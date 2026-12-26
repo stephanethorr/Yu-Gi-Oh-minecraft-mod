@@ -588,6 +588,8 @@ public final class MaterialRules {
     /** Même règle avec les Niveaux ACTUELS des matériels (0 = pas de Niveau : Xyz, Lien). */
     public static boolean xyz(CardData xyz, List<CardData> materials, List<Integer> levels) {
         XyzLine line = xyzLine(xyz);
+        if (xyz.monster().race() != MonsterRace.WARRIOR && materials.stream()                        // Double Lance
+                .anyMatch(m -> m.text().contains("except for the Xyz Summon of a Warrior-Type monster"))) return false;
         if (line == null || !allMonsters(materials) || materials.size() < line.count()
                 || !line.orMore() && materials.size() != line.count()) return false;
         if (levels.stream().anyMatch(l -> l != line.level())) return false;

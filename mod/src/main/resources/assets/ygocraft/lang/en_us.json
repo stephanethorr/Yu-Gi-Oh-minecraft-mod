@@ -1636,5 +1636,6 @@
   "ygocraft.select.tetrogre_discard": "Discard 1 card to negate the effect?",
   "ygocraft.option.souza_slay": "Destroy the monster it battles",
   "ygocraft.option.souza_trap": "Trap effects cannot destroy it",
-  "ygocraft.select.level": "Declare a Level"
+  "ygocraft.select.level": "Declare a Level",
+  "ygocraft.select.xyz_soul_return": "Xyz Soul: return the target to the Extra Deck?"
 }

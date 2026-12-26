@@ -495,6 +495,8 @@ public final class EffectParts {
         NO_BATTLE_DAMAGE_IN_ITS_BATTLES,
         /** les dommages de combat que subirait son contrôleur dans les combats du monstre concerné vont à l'adversaire (Amazoness Swords Woman) */
         REFLECT_BATTLE_DAMAGE,
+        /** les dommages de combat que subit son contrôleur dans les combats du monstre concerné sont AUSSI infligés à l'adversaire */
+        SHARED_BATTLE_DAMAGE,
         /** l'effet d'un monstre qui cible seulement le monstre concerné est annulé (Chaos Command Magician) */
         NEGATE_TARGETING_MONSTER_EFFECTS,
         /** pendant le tour de son adversaire, l'ATK d'origine du monstre qui combat le monstre concerné vaut 200 pendant le Damage Step (Cat's Ear Tribe) */

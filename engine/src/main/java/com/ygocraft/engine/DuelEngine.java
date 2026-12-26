@@ -3294,6 +3294,9 @@ public final class DuelEngine {
         if (flipped && !(destroyed.contains(def) && victimNegatedBy(def, atk))) queueFlipTriggers(def);
         setTiming(DamageStepTiming.END);
         destroyed.removeIf(this::survivesBattle);
+        // lus AVANT les destructions : « détruit le monstre qui combat le monstre équipé » vaut aussi si celui-ci meurt
+        Ctx slaysDef = def == null ? null : restrictionSource(atk, EffectParts.RestrictionKind.DESTROYS_BATTLE_OPPONENTS);
+        Ctx slaysAtk = def == null ? null : restrictionSource(def, EffectParts.RestrictionKind.DESTROYS_BATTLE_OPPONENTS);
         for (CardInstance c : destroyed) {
             if (c.position() == null) continue;                    // déjà parti du Terrain (effet résolu pendant le combat)
             if (spendsCounterInstead(c, EffectParts.RestrictionKind.COUNTER_INSTEAD_OF_BATTLE_DESTRUCTION)) continue;   // Des Mosquito
@@ -3360,7 +3363,7 @@ public final class DuelEngine {
         afterCalculation.clear();
         if (punch != null && weaker) new Ctx(punch, punchController, List.of()).destroy(atk);
         else if (def != null) continuousPunch(atk, def);
-        if (def != null) { destroyBattleOpponent(atk, def); destroyBattleOpponent(def, atk); }
+        if (def != null) { destroyBattleOpponent(slaysDef, def); destroyBattleOpponent(slaysAtk, atk); }
         backToBattleStep();
         // après le combat (dommages subis, monstre détruit…) : fenêtre de réponse, ouverte seulement si un joueur peut
         // activer quelque chose (ex. Numinous Healer, Michizure)
@@ -3387,10 +3390,8 @@ public final class DuelEngine {
     }
 
     /** Kaminote Blow : {@code foe}, encore sur le Terrain, a combattu {@code mine} concerné par DESTROYS_BATTLE_OPPONENTS : détruit. */
-    private void destroyBattleOpponent(CardInstance mine, CardInstance foe) {
-        if (foe.zone() != ZoneType.MONSTER_ZONE || state.isOver()) return;
-        Ctx k = restrictionSource(mine, EffectParts.RestrictionKind.DESTROYS_BATTLE_OPPONENTS);
-        if (k != null) k.destroy(foe);
+    private void destroyBattleOpponent(Ctx k, CardInstance foe) {
+        if (k != null && foe.zone() == ZoneType.MONSTER_ZONE && !state.isOver()) k.destroy(foe);
     }
 
     /** Contexte de la 1re source (restriction « ce tour » ou carte face recto non annulée) dont {@code kind} concerne {@code target}. */
@@ -3807,6 +3808,11 @@ public final class DuelEngine {
             events.add(new DuelEvent.EffectDamage(player, amount, sourceUid));    // Gravekeeper's Vassal : dommages d'effet
         else events.add(new DuelEvent.BattleDamage(player, amount, sourceUid, victim));
         changeLp(player, -amount);
+        if (battlerRule(player, EffectParts.RestrictionKind.SHARED_BATTLE_DAMAGE)) {                  // Heroic Retribution Sword
+            int foe = DuelState.opponentOf(player);
+            events.add(new DuelEvent.BattleDamage(foe, amount, sourceUid, victim));
+            changeLp(foe, -amount);
+        }
     }
 
     private void queueFlipTriggers(CardInstance c) {
@@ -9043,6 +9049,8 @@ public final class DuelEngine {
             silentMutation = true;
             c.copy(of);
         }
+
+        @Override public void halveLifePoints(int player) { changeLp(player, -(state.player(player).lifePoints() / 2)); }
 
         @Override public void noBattlePhaseThisTurn() { silentMutation = true; noBattlePhaseTurn = state.turnNumber(); }
 

@@ -1636,5 +1636,6 @@
   "ygocraft.select.tetrogre_discard": "Défausser 1 carte pour annuler l'effet ?",
   "ygocraft.option.souza_slay": "Détruit le monstre combattu",
   "ygocraft.option.souza_trap": "Indestructible par les Pièges",
-  "ygocraft.select.level": "Déclarez un Niveau"
+  "ygocraft.select.level": "Déclarez un Niveau",
+  "ygocraft.select.xyz_soul_return": "Âme Xyz : renvoyer la cible dans l’Extra Deck ?"
 }

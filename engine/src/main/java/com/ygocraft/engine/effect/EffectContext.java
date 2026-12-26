@@ -485,6 +485,8 @@ public interface EffectContext {
 
     /** Payer des LP (coût : ce ne sont pas des dommages). */
     void payLifePoints(int amount);
+    /** « Halve » les LP du joueur (ni dommages ni coût). */
+    void halveLifePoints(int player);
     /** Fait payer {@code amount} LP à ce joueur (Battle-Scarred : l'adversaire paie aussi). */
     void payLifePointsOf(int player, int amount);
 
