@@ -197,8 +197,16 @@ class Bp01WireFuzzTest {
                 Action a = null;
                 boolean procedure = v.markersOf(c.uid()).stream().anyMatch(m -> m.key().equals(DuelView.Marker.PROCEDURE))
                         && v.markersOf(c.uid()).stream().noneMatch(m -> m.key().equals(DuelView.Marker.PROCEDURE_BLOCKED));
+                // l'écran laisse choisir chez soi, chez l'adversaire (Lava Golem) ou des deux côtés (Snowdust Dragon)
+                int side = v.markersOf(c.uid()).stream().filter(m -> m.key().equals(DuelView.Marker.PROCEDURE)).mapToInt(DuelView.Marker::value).findFirst().orElse(0);
+                List<Integer> pick = v.cards().stream().filter(x -> x.zone() == ZoneType.MONSTER_ZONE && (side == DuelView.Marker.PICK_BOTH
+                        || (x.controller() == seat) != (side == DuelView.Marker.PICK_THEIRS))).map(CardView::uid).toList();
                 if (main && procedure && (c.zone() == ZoneType.HAND || c.zone() == ZoneType.GRAVEYARD)) {
-                    for (int i = 0; i < 200; i++) if (send(seat, new Action.ProcedureSummon(c.uid(), some(mine.stream().filter(x -> x.zone() == ZoneType.MONSTER_ZONE).map(CardView::uid).toList(), 0, 5), Action.ANY_ZONE))) return true;
+                    for (int mask = 0; mask < 1 << pick.size(); mask++) {   // tous les choix : au hasard on rate « 4 parmi 10 »
+                        List<Integer> mats = new ArrayList<>();
+                        for (int i = 0; i < pick.size(); i++) if ((mask >> i & 1) != 0) mats.add(pick.get(i));
+                        if (send(seat, new Action.ProcedureSummon(c.uid(), mats, Action.ANY_ZONE))) return true;
+                    }
                     PROBLEMS.add("seed " + seed + " : Invocation proposée mais refusée : " + d.name() + " (" + c.zone() + ") " + rejected);
                 }
                 else if (main && c.zone() == ZoneType.EXTRA_DECK && !board.isEmpty()) {

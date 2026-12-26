@@ -200,7 +200,7 @@ class AbyrETest {
         var foe = d.monster("Blue-Eyes White Dragon", 1);
         attack(d, foe, dy);
         d.untilOffered(0, dy);
-        d.activate(0, dy, "shell");
+        d.activate(0, dy, "sphere");
         d.settle();
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, dy));
         assertEquals(8000, d.lp(0));

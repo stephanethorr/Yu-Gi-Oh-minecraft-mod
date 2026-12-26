@@ -930,6 +930,7 @@ public final class DuelEngine {
         if (proc.materials() instanceof EffectParts.NoMaterials)
             return !proc.materials().test(new Ctx(m, player, List.of()), List.of()) || !procedureZone(side, 0);
         if (hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_ONLY_FROM_DECK)) return false;
+        if (proc.selectsMaterials() && state.player(player).freeMonsterZone() < 0) return true;   // rien ne quitte le Terrain
         // avec matériels : aucun choix de monstres ne convient (Galaxy-Eyes sans 2 Sacrifices à 2000 ATK)
         boolean anySide = hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_REMOVES_2_A_COUNTERS)
                 || hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_REMOVES_4_ICE_COUNTERS)

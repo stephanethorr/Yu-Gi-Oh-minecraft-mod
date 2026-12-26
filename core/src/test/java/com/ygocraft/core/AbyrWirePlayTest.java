@@ -146,9 +146,9 @@ class AbyrWirePlayTest {
         k.battle(2);
         k.attack(foe, dyson);
         k.trigger(0, dyson, a, b);
-        for (int i = 0; i < 6 && !k.offered(0, dyson, "shell") && k.w.prompt[k.w.acting()].kind() == PromptKind.RESPOND; i++)
+        for (int i = 0; i < 6 && !k.offered(0, dyson, "sphere") && k.w.prompt[k.w.acting()].kind() == PromptKind.RESPOND; i++)
             k.send(k.w.acting(), new Action.Pass());
-        if (k.offered(0, dyson, "shell")) k.act(0, dyson, "shell");
+        if (k.offered(0, dyson, "sphere")) k.act(0, dyson, "sphere");
         else fail("annulation non proposée : " + k.w.prompt[k.w.acting()]);
         k.done();
         assertEquals(ZoneType.MONSTER_ZONE, k.zone(dyson));
