@@ -97,10 +97,7 @@ final class ReduScriptsH {
                             if (ctx.isStillValidTarget(t) && freeMonsterZone(ctx) && ctx.canBeSpecialSummoned(t))
                                 ctx.specialSummon(t, ctx.controller(), ctx.choosePosition(t));
                         }).build(),
-                on("skip", TRIGGER).allowedInDamageStep()
-                        .when((ctx, e) -> e instanceof DuelEvent.CardMoved m && m.uid() == ctx.source().uid && m.from() == ZoneType.MONSTER_ZONE
-                                && m.to() != ZoneType.MONSTER_ZONE && ctx.wasFaceUpWhenItLeftTheField(ctx.source()))
-                        .resolve(ctx -> ctx.beforeNextDraw(ctx.controller(), later -> later.noBattlePhaseThisTurn())).build());
+                rule("skip", RestrictionKind.SKIPS_NEXT_BATTLE_PHASE_WHEN_IT_LEAVES, Filters.self()));
 
         // Soul of Silvermountain
         add(r, 91895091L,
