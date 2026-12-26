@@ -17,7 +17,7 @@ import java.util.concurrent.locks.ReentrantLock;
  * (échange), verrouiller dans l'ordre des UUID (voir {@code TradeService}).</p>
  */
 public final class PlayerProfile {
-    public static final int MAX_DECKS = 50;
+    public static final int MAX_DECKS = 100;
 
     private final UUID uuid;
     private final Map<Long, Integer> collection = new HashMap<>();
