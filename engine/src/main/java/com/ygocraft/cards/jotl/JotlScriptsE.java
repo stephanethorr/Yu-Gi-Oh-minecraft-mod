@@ -35,17 +35,7 @@ final class JotlScriptsE {
     static void register(CardScriptRegistry r) {
         // DZW - Chimera Clad
         r.register(SimpleScript.of(6330307L,
-                on("equip", IGNITION)
-                        .condition(ctx -> (ctx.source().zone() == ZoneType.HAND || up(ctx.source()))
-                                && ctx.state().player(ctx.controller()).freeSpellTrapZone() >= 0)
-                        .target(Targeting.exactly(1, (ctx, c) -> up(c) && c != ctx.source() && c.controller() == ctx.controller()
-                                && c.data.name().startsWith("Number C39")))
-                        .resolve(ctx -> {
-                            CardInstance me = ctx.source(), t = ctx.target(0);
-                            if (!ctx.isStillValidTarget(t) || !up(t) || t.controller() != ctx.controller()) return;
-                            if (me.zone() == ZoneType.HAND) ctx.equipFromHand(me, t, 0, 0);
-                            else if (up(me)) ctx.equipMonster(me, t);
-                        }).build(),
+                chimera(on("equip_hand", IGNITION).fromHand()), chimera(on("equip_field", IGNITION)),
                 EffectDefinition.builder("shield", CONTINUOUS).restriction(RestrictionKind.CANNOT_BE_DESTROYED_BY_BATTLE,
                         (ctx, c) -> ctx.equippedMonster(ctx.source()) == c).build(),
                 on("mark", CONTINUOUS).onEvent((ctx, e) -> {
@@ -85,13 +75,10 @@ final class JotlScriptsE {
                 on("flare", IGNITION).oncePerTurn().threatensMonsters(MonsterThreat.ANY_MONSTER).inflictsDamage(DamageThreat.OPPONENT)
                         .condition(ctx -> ctx.equippedMonster(ctx.source()) != null
                                 && !ctx.state().player(ctx.opponent()).monsters().isEmpty())
-                        .cost(Cost.of(ctx -> {
+                        .cost(Cost.choose("ygocraft.select.detach", ctx -> {
                             CardInstance m = ctx.equippedMonster(ctx.source());
-                            return m != null && !m.overlayUnits().isEmpty();
-                        }, ctx -> {
-                            CardInstance m = ctx.equippedMonster(ctx.source());
-                            ctx.detachMaterials(m, 1);
-                        }))
+                            return m == null ? List.of() : List.copyOf(m.overlayUnits());
+                        }, 1, (ctx, chosen) -> chosen.forEach(ctx::detachMaterial)))
                         .resolve(ctx -> {
                             CardInstance m = ctx.equippedMonster(ctx.source());
                             if (m == null || !up(m)) return;
@@ -110,7 +97,7 @@ final class JotlScriptsE {
         r.register(SimpleScript.of(72502414L, on("grave_attach", IGNITION)
                 .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && !ctx.usedOncePerDuel("xyz_agent"))
                 .cost(Cost.of(ctx -> !ctx.usedOncePerDuel("xyz_agent"), ctx -> ctx.markUsedOncePerDuel("xyz_agent")))
-                .target(Targeting.exactly(1, (ctx, c) -> up(c) && c.controller() == ctx.controller() && utopia(c) && c.data.monster().isXyz()))
+                .target(Targeting.exactly(1, (ctx, c) -> up(c) && c.controller() == ctx.controller() && utopia(c) && xyzMonster(c)))
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);
                     if (ctx.source().zone() == ZoneType.GRAVEYARD && ctx.isStillValidTarget(t) && up(t)) ctx.attachMaterial(ctx.source(), t);
@@ -194,19 +181,21 @@ final class JotlScriptsE {
                         .cost(Cost.detach(1))
                         .resolve(ctx -> {
                             if (ctx.respondingTo() == null || !ctx.negateActivationOnly(ctx.respondingTo())) return;
-                            List<CardInstance> hand = ctx.state().player(ctx.opponent()).hand();
-                            if (hand.isEmpty() || ctx.chooseOption(ctx.controller(), "ygocraft.select.masquerade_hand",
-                                    List.of("ygocraft.option.yes", "ygocraft.option.no")) != 0) return;
-                            CardInstance c = hand.get(ctx.randomIndex(hand.size()));
-                            int uid = c.uid;
-                            ctx.sendToGraveyard(c);
-                            CardInstance gone = ctx.state().card(uid);
-                            if (gone != null && gone.zone() == ZoneType.GRAVEYARD) ctx.halveLifePoints(ctx.opponent());
+                            ctx.andThen(next -> {                               // la question vient après l'annulation
+                                List<CardInstance> hand = next.state().player(next.opponent()).hand();
+                                if (hand.isEmpty() || next.chooseOption(next.controller(), "ygocraft.select.masquerade_hand",
+                                        List.of("ygocraft.option.yes", "ygocraft.option.no")) != 0) return;
+                                CardInstance c = hand.get(next.randomIndex(hand.size()));
+                                int uid = c.uid;
+                                next.sendToGraveyard(c);
+                                CardInstance gone = next.state().card(uid);
+                                if (gone != null && gone.zone() == ZoneType.GRAVEYARD) next.halveLifePoints(next.opponent());
+                            });
                         }).build()));
 
         // Rank-Up-Magic Numeron Force
         r.register(SimpleScript.of(48333324L, on("activate", CARD_ACTIVATION).specialSummons()
-                .target(Targeting.exactly(1, (ctx, c) -> up(c) && c.controller() == ctx.controller() && c.data.monster().isXyz()
+                .target(Targeting.exactly(1, (ctx, c) -> up(c) && c.controller() == ctx.controller() && xyzMonster(c)
                         && !numberCs(ctx, c).isEmpty()))
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);
@@ -228,7 +217,7 @@ final class JotlScriptsE {
         // Xyz Reception
         r.register(SimpleScript.of(74728028L, on("activate", CARD_ACTIVATION).specialSummons()
                 .condition(ctx -> ctx.state().player(ctx.controller()).freeMonsterZone() >= 0)
-                .target(Targeting.exactly(1, (ctx, c) -> up(c) && c.controller() == ctx.controller() && c.data.monster().hasLevel()
+                .target(Targeting.exactly(1, (ctx, c) -> up(c) && c.data.isMonster() && c.controller() == ctx.controller() && c.data.monster().hasLevel()
                         && !sameLevel(ctx, c).isEmpty()))
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);
@@ -246,15 +235,16 @@ final class JotlScriptsE {
         r.register(SimpleScript.of(31554054L, on("activate", CARD_ACTIVATION).specialSummons()
                 .condition(ctx -> ownXyzTarget(ctx) != null)
                 .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller()
-                        && c.data.isMonster() && c.data.monster().isXyz() && ctx.canBeSpecialSummoned(c)))
+                        && xyzMonster(c) && ctx.canBeSpecialSummoned(c)))
                 .resolve(ctx -> {
                     CardInstance at = ownXyzTarget(ctx), t = ctx.target(0);
                     if (at == null) return;
+                    BattlePosition pos = ctx.isStillValidTarget(t) ? ctx.choosePosition(t) : null;   // question avant toute mutation
                     int uid = at.uid;
                     ctx.returnToHand(at);                                   // un Xyz retourne à l'Extra Deck
                     CardInstance gone = ctx.state().card(uid);
-                    if (gone != null && gone.zone() == ZoneType.MONSTER_ZONE || !ctx.isStillValidTarget(t)) return;
-                    if (!ctx.specialSummon(t, ctx.controller(), ctx.choosePosition(t))) return;
+                    if (gone != null && gone.zone() == ZoneType.MONSTER_ZONE || pos == null || !ctx.isStillValidTarget(t)) return;
+                    if (!ctx.specialSummon(t, ctx.controller(), pos)) return;
                     CardInstance xyz = ctx.state().card(t.uid);
                     if (xyz != null) ctx.attachMaterial(ctx.source(), xyz);
                 }).build()));
@@ -262,8 +252,8 @@ final class JotlScriptsE {
         // Xyz Reversal
         r.register(SimpleScript.of(66604523L, on("activate", CARD_ACTIVATION)
                 .condition(ctx -> ctx.controlCanChange())
-                .target(Targeting.oneEach((ctx, c) -> up(c) && c.controller() == ctx.opponent() && c.data.monster().isXyz(),
-                        (ctx, c) -> up(c) && c.controller() == ctx.controller() && c.data.monster().isXyz()))
+                .target(Targeting.oneEach((ctx, c) -> up(c) && c.controller() == ctx.opponent() && xyzMonster(c),
+                        (ctx, c) -> up(c) && c.controller() == ctx.controller() && xyzMonster(c)))
                 .resolve(ctx -> {
                     CardInstance a = ctx.target(0), b = ctx.target(1);
                     if (ctx.isStillValidTarget(a) && ctx.isStillValidTarget(b)) ctx.swapControl(a, b);
@@ -272,7 +262,7 @@ final class JotlScriptsE {
         // Xyz Encore
         r.register(SimpleScript.of(78610936L,
                 on("activate", CARD_ACTIVATION).specialSummons().threatensMonsters(MonsterThreat.TARGETED_MONSTER)
-                        .target(Targeting.exactly(1, (ctx, c) -> up(c) && c.controller() == ctx.opponent() && c.data.monster().isXyz()
+                        .target(Targeting.exactly(1, (ctx, c) -> up(c) && c.controller() == ctx.opponent() && xyzMonster(c)
                                 && !c.overlayUnits().isEmpty()))
                         .resolve(ctx -> {
                             CardInstance t = ctx.target(0);
@@ -283,25 +273,27 @@ final class JotlScriptsE {
                             ctx.returnToHand(t);
                             CardInstance gone = ctx.state().card(uid);
                             if (gone != null && gone.zone() == ZoneType.MONSTER_ZONE) return;
-                            List<CardInstance> found = new ArrayList<>(units.stream().map(u -> ctx.state().card(u))
-                                    .filter(c -> c != null && c.zone() == ZoneType.GRAVEYARD && c.data.isMonster()
-                                            && ctx.canBeSpecialSummoned(c)).toList());
-                            int free = (int) (5 - ctx.state().player(foe).monsters().size());
-                            if (found.isEmpty() || free <= 0) return;
-                            if (found.size() > free) found = ctx.select("ygocraft.select.special_summon", found, free, free);
-                            for (CardInstance c : found) {
-                                int u = c.uid;
-                                if (!ctx.specialSummon(c, foe, BattlePosition.FACE_UP_DEFENSE)) continue;
-                                CardInstance now = ctx.state().card(u);
-                                if (now != null) ctx.lowerLevelOnField(now, 1);
-                            }
+                            ctx.andThen(next -> {                               // « puis » : le choix vient après le retour
+                                List<CardInstance> found = units.stream().map(u -> next.state().card(u))
+                                        .filter(c -> c != null && c.zone() == ZoneType.GRAVEYARD && c.data.isMonster()
+                                                && next.canBeSpecialSummoned(c)).toList();
+                                int free = 5 - next.state().player(foe).monsters().size();
+                                if (found.isEmpty() || free <= 0) return;
+                                if (found.size() > free) found = next.select("ygocraft.select.special_summon", found, free, free);
+                                for (CardInstance c : found) {
+                                    int u = c.uid;
+                                    if (!next.specialSummon(c, foe, BattlePosition.FACE_UP_DEFENSE)) continue;
+                                    CardInstance now = next.state().card(u);
+                                    if (now != null) next.lowerLevelOnField(now, 1);
+                                }
+                            });
                         }).build(),
                 EffectDefinition.builder("silent", CONTINUOUS)
                         .restriction(RestrictionKind.NO_RESPONSE_TO_ITS_ACTIVATION, (ctx, c) -> false).build()));
 
         // Fencing Fire Ferret
         r.register(SimpleScript.of(97396380L, on("parry", TRIGGER).allowedInDamageStep()
-                .destroysTargets().inflictsDamage(DamageThreat.OPPONENT)
+                .destroysTargets().threatensMonsters(MonsterThreat.TARGETED_MONSTER).inflictsDamage(DamageThreat.OPPONENT)
                 .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.uid() == ctx.source().uid
                         && ctx.source().zone() == ZoneType.GRAVEYARD)
                 .target(Targeting.exactly(1, (ctx, c) -> up(c) && c.zone() == ZoneType.MONSTER_ZONE && c.controller() == ctx.opponent()))
@@ -320,7 +312,7 @@ final class JotlScriptsE {
         // The Calibrator
         r.register(SimpleScript.of(54706054L, on("gauge", CONTINUOUS).scalingAura(Filters.self(),
                 ctx -> 300 * ctx.state().player(ctx.opponent()).monsters().stream()
-                        .filter(c -> c.isFaceUp() && c.data.monster().isXyz()).mapToInt(c -> c.data.monster().rank()).sum(),
+                        .filter(c -> c.isFaceUp() && xyzMonster(c)).mapToInt(c -> c.data.monster().rank()).sum(),
                 ctx -> 0).build()));
 
         // Reverse Glasses
@@ -349,6 +341,22 @@ final class JotlScriptsE {
                 EffectDefinition.builder("pin", CONTINUOUS).restriction(RestrictionKind.CANNOT_CHANGE_POSITION,
                         (ctx, c) -> up(ctx.source()) && c.zone() == ZoneType.MONSTER_ZONE && held(ctx, c)).build()));
     }
+
+    /** « equip this monster from your hand or your side of the field » (DZW - Chimera Clad). */
+    private static EffectDefinition chimera(EffectDefinition.Builder b) {
+        return b.condition(ctx -> (ctx.source().zone() == ZoneType.HAND || up(ctx.source()))
+                        && ctx.state().player(ctx.controller()).freeSpellTrapZone() >= 0)
+                .target(Targeting.exactly(1, (ctx, c) -> up(c) && c != ctx.source() && c.controller() == ctx.controller()
+                        && c.data.name().startsWith("Number C39")))
+                .resolve(ctx -> {
+                    CardInstance me = ctx.source(), t = ctx.target(0);
+                    if (!ctx.isStillValidTarget(t) || !up(t) || t.controller() != ctx.controller()) return;
+                    if (me.zone() == ZoneType.HAND) ctx.equipFromHand(me, t, 0, 0);
+                    else if (up(me)) ctx.equipMonster(me, t);
+                }).build();
+    }
+
+    private static boolean xyzMonster(CardInstance c) { return c.data.isMonster() && c.data.monster().isXyz(); }
 
     private static EffectDefinition.Builder on(String key, EffectType type) { return EffectDefinition.builder(key, type); }
 
@@ -403,7 +411,7 @@ final class JotlScriptsE {
 
     private static CardInstance ownXyzTarget(EffectContext ctx) {
         CardInstance t = ctx.attackTarget();
-        return up(t) && t.zone() == ZoneType.MONSTER_ZONE && t.controller() == ctx.controller() && t.data.monster().isXyz() ? t : null;
+        return up(t) && t.zone() == ZoneType.MONSTER_ZONE && t.controller() == ctx.controller() && xyzMonster(t) ? t : null;
     }
 
     private static List<CardInstance> faceUpMonsters(EffectContext ctx) {

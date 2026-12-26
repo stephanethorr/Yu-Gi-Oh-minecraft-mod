@@ -4124,7 +4124,8 @@ public final class DuelEngine {
             out.addAll(m.overlayUnits());
         if (m.isFaceUp() && !effectsNegated(m) && hasOwnRule(m, EffectParts.RestrictionKind.MAY_SEND_TARGET_INSTEAD))   // Master Key Beetle
             for (CardInstance other : state.allCards())
-                if (other != m && other.zone().isOnField() && other.controller() == m.controller() && !destroyGroup.contains(other)
+                if (other != m && other.zone().isOnField() && other.controller() == m.controller()   // une cible protégée reste « envoyable »
+                        && (!destroyGroup.contains(other) || restricted(other, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_EFFECT))
                         && ownRuleAllows(m, EffectParts.RestrictionKind.MAY_SEND_TARGET_INSTEAD, other)) out.add(other);
         if (mayDecline(m))                                                    // Slingen, Power Tool Dragon
             for (EffectDefinition e : effectsOf(m)) {

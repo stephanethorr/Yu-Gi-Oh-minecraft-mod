@@ -7,6 +7,9 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
 
 ## Écarts restants (connus)
 
+- Number 106: Giant Hand et Number 66: Master Key Beetle : si LEURS effets sont annulés, la cible retrouve les siens (Giant Hand)
+  ou sa vulnérabilité (Beetle) jusqu'à la fin de l'annulation. EDOPro pose ces effets sur la cible, qui les garderait ;
+  ruling non tranché. Pourquoi : les effets « tant que cette carte est face recto » sont des règles de la source.
 - Battlin' Boxer Lead Yoke : si la destruction arrive après qu'un effet a déjà modifié le duel (« A, puis détruisez »), le Matériel
   est détaché sans demander. Pourquoi : le moteur ne peut plus poser de question à ce moment (même limite que les Unions).
 - Evigishki Merrowgeist : détache et mélange sans maillon de chaîne. Pourquoi : le moteur retire les détruits au combat au

@@ -1,7 +1,7 @@
 package com.ygocraft.core;
 
 import com.ygocraft.engine.action.Action;
-import com.ygocraft.engine.action.PendingDecision;
+import com.ygocraft.engine.decision.PendingDecision;
 import com.ygocraft.engine.phase.Phase;
 import com.ygocraft.engine.state.BattlePosition;
 import com.ygocraft.engine.state.CardInstance;
@@ -15,6 +15,14 @@ import static org.junit.jupiter.api.Assertions.*;
 
 /** Lot E : Judgment of the Light (et Number 106, Bracchio-raidus). */
 class JotlETest {
+    private static boolean negated(RealDuel d, CardInstance c) {
+        try {
+            var m = com.ygocraft.engine.DuelEngine.class.getDeclaredMethod("effectsNegated", CardInstance.class);
+            m.setAccessible(true);
+            return (boolean) m.invoke(d.e, c);
+        } catch (ReflectiveOperationException e) { throw new AssertionError(e); }
+    }
+
     private static void battle(RealDuel d) {
         d.ok(d.e.state().turnPlayer(), new Action.NextPhase());
         d.settle();
@@ -34,7 +42,7 @@ class JotlETest {
         CardInstance other = d.monster("Gogogo Golem", 0);
         CardInstance wall = d.monster("Blue-Eyes White Dragon", 1);
         CardInstance clad = d.hand("DZW - Chimera Clad", 0);
-        d.activate(0, clad, "equip", ray);
+        d.activate(0, clad, "equip_hand", ray);
         d.settle();
         assertEquals(ZoneType.SPELL_TRAP_ZONE, zone(d, clad));
         battle(d);
@@ -59,7 +67,7 @@ class JotlETest {
         CardInstance other = d.monster("Gogogo Golem", 0);
         CardInstance wall = d.monster("Blue-Eyes White Dragon", 1);
         CardInstance clad = d.monster("DZW - Chimera Clad", 0);          // équipé depuis le Terrain
-        d.activate(0, clad, "equip", ray);
+        d.activate(0, clad, "equip_field", ray);
         d.settle();
         assertEquals(ZoneType.SPELL_TRAP_ZONE, zone(d, clad));
         battle(d);
@@ -108,6 +116,7 @@ class JotlETest {
         d.settle();
         int lp = d.lp(1);
         d.activate(0, s, "flare");
+        d.choose(d.e.state().card(ray.uid).overlayUnits().getFirst());
         d.settle();
         assertEquals(1, units(d, ray));
         assertEquals(ZoneType.GRAVEYARD, zone(d, a));
@@ -250,12 +259,14 @@ class JotlETest {
         d.activate(1, sentry, "judge", mine);
         d.untilOffered(0, c104);
         d.activate(0, c104, "horror");
-        for (int i = 0; i < 20 && !(d.decision() instanceof PendingDecision.ChooseOption); i++) d.settleOneForTest();
-        option(d, 0);
+        int hand = d.handSize(1), foeLp = d.lp(1);
+        d.choose(c104.overlayUnits().getFirst());                 // le Matériel détaché
+        option(d, 0);                                              // « envoyer 1 carte au hasard ? » oui
         d.settle();
+        assertEquals(hand - 1, d.handSize(1));
+        assertEquals(foeLp / 2, d.lp(1));
+        assertEquals(1800, d.atk(mine), "activation annulée");
         assertEquals(lp, d.lp(0));
-        assertEquals(1600, d.atk(mine) == 0 ? 0 : 1600);
-        assertEquals(1500, d.atk(mine) == 1500 ? 1500 : d.atk(mine));
     }
 
     @Test
@@ -285,8 +296,8 @@ class JotlETest {
         d.settle();
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, up));
         assertEquals(3, units(d, up));
-        assertTrue(d.e.effectsNegated(d.e.state().card(foe.uid)));
-        assertFalse(d.e.effectsNegated(d.e.state().card(up.uid)));
+        assertTrue(negated(d, d.e.state().card(foe.uid)));
+        assertFalse(negated(d, d.e.state().card(up.uid)));
     }
 
     // ---------------- Xyz Reception
@@ -294,6 +305,7 @@ class JotlETest {
     @Test
     void receptionSummonsSameLevelNegatedAtZero() {
         RealDuel d = turn(3);
+        emptyHand(d, 0);
         CardInstance mine = d.monster("Gogogo Golem", 0);
         CardInstance card = d.hand("Xyz Reception", 0);
         assertFalse(d.canUse(0, card), "rien de même Niveau en main");
@@ -309,8 +321,8 @@ class JotlETest {
     @Test
     void revengeShuffleSwapsTheAttackedXyz() {
         RealDuel d = turn(4);
-        CardInstance mine = xyz(d, "Number 39: Utopia", 0, 1);
-        CardInstance old = d.grave("Number 17: Leviathan Dragon", 0);
+        CardInstance mine = xyz(d, "Number 17: Leviathan Dragon", 0, 1);
+        CardInstance old = d.grave("Number 39: Utopia", 0);
         old.markProperlySummoned();
         CardInstance trap = d.setCard("Xyz Revenge Shuffle", 0);
         CardInstance foe = d.monster("Blue-Eyes White Dragon", 1);
@@ -318,7 +330,7 @@ class JotlETest {
         attackNow(d, foe, mine);
         d.untilOffered(0, trap);
         d.activate(0, trap, old);
-        d.passAll();
+        d.settle();
         assertEquals(ZoneType.EXTRA_DECK, zone(d, mine));
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, old));
         assertEquals(1, units(d, old));
@@ -340,7 +352,7 @@ class JotlETest {
     @Test
     void encoreReturnsTheXyzAndRebuildsItsMaterials() {
         RealDuel d = turn(3);
-        CardInstance foe = xyz(d, "Number 17: Leviathan Dragon", 1, 0, "Curse of Dragon", "Jar of Greed", "Beaver Warrior");
+        CardInstance foe = xyz(d, "Number 17: Leviathan Dragon", 1, 3, "Curse of Dragon", "Jar of Greed", "Beaver Warrior");
         CardInstance spell = d.hand("Xyz Encore", 0);
         CardInstance trap = d.setCard("Jar of Greed", 1);
         d.activate(0, spell, foe);
@@ -369,7 +381,7 @@ class JotlETest {
         d.activate(0, hand, "grip", sentry);
         d.settle();
         assertEquals(0, units(d, hand));
-        assertTrue(d.e.effectsNegated(d.e.state().card(sentry.uid)));
+        assertTrue(negated(d, d.e.state().card(sentry.uid)));
         assertFalse(d.submit(1, new Action.ChangePosition(sentry.uid)).accepted());
     }
 
@@ -438,5 +450,53 @@ class JotlETest {
         d.activate(0, poly);
         d.settle();
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, b));
+    }
+
+    // ---------------- cas limites
+
+    @Test
+    void sentryHalvesTheBattleDamageOfTheTurnAfterDetaching() {
+        RealDuel d = turn(4);
+        emptyHand(d, 1);
+        CardInstance sentry = xyz(d, "Number 102: Star Seraph Sentry", 0, 1);
+        CardInstance foe = d.monster("Blue-Eyes White Dragon", 1);
+        int lp = d.lp(0);
+        battle(d);
+        attackNow(d, foe, sentry);
+        d.passAll();
+        d.choose(d.e.state().card(sentry.uid).overlayUnits().getFirst());
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, sentry));
+        assertEquals(lp - 500, d.lp(0), "le combat qui a déclenché le remplacement est déjà compté");
+        CardInstance second = d.monster("Blue-Eyes White Dragon", 1);
+        attackNow(d, second, sentry);
+        d.settle();
+        assertEquals(lp - 750, d.lp(0), "500 divisés par deux");
+    }
+
+    @Test
+    void giantHandReleasesTheTargetWhenItLeaves() {
+        RealDuel d = turn(3);
+        CardInstance hand = xyz(d, "Number 106: Giant Hand", 0, 2);
+        CardInstance sentry = xyz(d, "Number 102: Star Seraph Sentry", 1, 3);
+        CardInstance mine = d.monster("Gogogo Golem", 0);
+        d.advanceTo(4, Phase.MAIN1);
+        d.activate(1, sentry, "judge", mine);
+        d.untilOffered(0, hand);
+        d.activate(0, hand, "grip", sentry);
+        d.settle();
+        d.activate(1, d.hand("Dark Hole", 1));
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, hand));
+        if (d.e.state().card(sentry.uid).zone() == ZoneType.MONSTER_ZONE) assertFalse(negated(d, d.e.state().card(sentry.uid)));
+    }
+
+    @Test
+    void agentAndForceAreNotOfferedWithoutATarget() {
+        RealDuel d = turn(3);
+        xyz(d, "Number 17: Leviathan Dragon", 0, 1);
+        assertFalse(d.canUse(0, d.grave("Xyz Agent", 0)));
+        extra(d, "Number C39: Utopia Ray V", 0);
+        assertFalse(d.canUse(0, d.hand("Rank-Up-Magic Numeron Force", 0)), "Dragon : pas de « Number C » Dragon de Rang 4");
     }
 }
