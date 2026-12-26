@@ -431,6 +431,8 @@ public interface EffectContext {
     boolean ritualAllowed(CardInstance ritual);
     boolean ritualAlone(CardInstance tribute, CardInstance ritual);
     boolean ritualSummon(CardInstance ritual, List<CardInstance> tributes, boolean exactLevels);
+    /** Invocation Rituelle depuis la main sans Sacrifice : le prix est payé par la carte (Gishki Photomirror). */
+    boolean ritualSummonWithoutTributes(CardInstance ritual);
     /** Rituel dont les Sacrifices sont des monstres face recto de l'un ou l'autre Terrain, Niveaux exacts (Forbidden Arts of the Gishki). */
     boolean ritualSummonFromEitherField(CardInstance ritual, List<CardInstance> tributes);
 
@@ -1245,6 +1247,8 @@ public interface EffectContext {
 
     /** Pourrait être Invoqué Spécialement par sa propre procédure (Fushioh Richie par Great Dezard), sans rien faire. */
     boolean canBeSpecialSummonedProperly(CardInstance c);
+    /** Invocation Spéciale « en ignorant les conditions » (Aquamirror Illusion) : la carte n'est PAS considérée bien Invoquée ensuite. */
+    boolean specialSummonIgnoringConditions(CardInstance c, int controller, BattlePosition position);
 
     /**
      * Ce monstre est au Cimetière parce qu'il y a été envoyé par une destruction au combat (et n'en a pas bougé) :
