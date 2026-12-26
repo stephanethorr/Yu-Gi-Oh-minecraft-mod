@@ -962,6 +962,7 @@
   "ygocraft.select.junior_attacker": "Choisissez le monstre qui attaque (ATK la plus faible)",
   "ygocraft.select.junior_defender": "Choisissez le monstre attaqué (DEF la plus faible)",
   "ygocraft.ui.marker.one_fewer_tribute": "1 Sacrifice de moins",
+  "ygocraft.ui.marker.one_tribute": "Invocable avec 1 Sacrifice",
   "ygocraft.ui.marker.procedure": "Peut s'Invoquer Spécialement d'elle-même",
   "ygocraft.ui.marker.no_tribute": "Invocable Normalement sans Sacrifice",
   "ygocraft.select.banish_field": "Choisissez vos monstres du Terrain à bannir",

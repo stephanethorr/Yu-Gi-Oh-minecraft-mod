@@ -375,6 +375,7 @@ public final class DuelScreen extends Screen {
             case DuelView.Marker.BORROWED_TRIBUTE -> "\u2620";
             case DuelView.Marker.BORROWED_MATERIAL -> "\u21C4";
             case DuelView.Marker.NO_TRIBUTE -> "0\u2605";
+            case DuelView.Marker.ONE_TRIBUTE -> "1\u2605";
             case DuelView.Marker.PROCEDURE -> "\u2191";
             case DuelView.Marker.ONE_FEWER_TRIBUTE -> "-1\u2605";
             case DuelView.Marker.MATERIALS -> "\u25C9" + m.value();
@@ -1166,6 +1167,8 @@ public final class DuelScreen extends Screen {
         }
         int min = instead ? 1 : card != null && !card.hidden() && ClientCardData.maySummonWithoutTributes(card.cardId()) ? 0
                 : card != null && !card.hidden() && ClientCardData.mayTributeOne(card.cardId()) ? Math.min(1, tributes) : tributes;
+        if (!set && duel.view().markersOf(handUid).stream().anyMatch(m -> m.key().equals(DuelView.Marker.ONE_TRIBUTE)))
+            min = Math.min(1, min);
         if (!set && !instead && card != null && !card.hidden())                       // Majestic Mech - Ohka, Goryu
             for (int n = 0; n < 2; n++) if (ClientCardData.fewerTributesToSummon(card.cardId(), n)) min = Math.min(min, n);
         CardInfo summoned = card == null || card.hidden() ? null : info(card.cardId());
