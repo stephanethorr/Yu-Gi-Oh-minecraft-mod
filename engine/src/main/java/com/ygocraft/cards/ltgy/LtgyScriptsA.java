@@ -315,7 +315,7 @@ final class LtgyScriptsA {
                 }));
 
         // Duck Fighter — depuis la main ou le Cimetière, une seule fois par tour en tout.
-        add(r, 54813225L, duck("grave_drop#hand", ZoneType.HAND).fromHand(), duck("grave_drop", ZoneType.GRAVEYARD));
+        add(r, 54813225L, duck("drop#hand", ZoneType.HAND).fromHand(), duck("grave_drop#gy", ZoneType.GRAVEYARD));
 
         // Memory Loss
         add(r, 71098407L, on("activate", CARD_ACTIVATION).threatensMonsters(MonsterThreat.NEGATED_MONSTER)

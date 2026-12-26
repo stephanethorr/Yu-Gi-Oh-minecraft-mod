@@ -1,5 +1,6 @@
 package com.ygocraft.core;
 
+import com.ygocraft.engine.action.Action;
 import com.ygocraft.core.protocol.Message.PromptKind;
 import com.ygocraft.engine.state.BattlePosition;
 import com.ygocraft.engine.state.CardInstance;
@@ -23,8 +24,8 @@ class LtgyBWireTest {
         k.attack(atk, foe);
         for (int i = 0; i < 20 && !k.offered(0, inGrave); i++) k.send(k.w.acting(), new com.ygocraft.engine.action.Action.Pass());
         assertEquals(PromptKind.RESPOND, k.w.prompt[0].kind());
-        assertTrue(k.offered(0, inHand, "grave_punch#hand"));
-        assertTrue(k.offered(0, inGrave, "grave_punch"));
+        assertTrue(k.offered(0, inHand, "punch#hand"));
+        assertTrue(k.offered(0, inGrave, "grave_punch#gy"));
         assertFalse(k.offered(1, inGrave));
         k.act(0, inGrave);
         k.done();
@@ -97,5 +98,22 @@ class LtgyBWireTest {
     private static boolean usable(Bp01WireKit k, CardInstance c) {
         return k.procedure(0, c) && k.w.view[0].markersOf(c.uid).stream()
                 .noneMatch(m -> m.key().equals(com.ygocraft.engine.state.DuelView.Marker.PROCEDURE_BLOCKED));
+    }
+
+    @Test
+    void counterpunchIsOncePerTurnAcrossHandAndGraveyard() {
+        Bp01WireKit k = Bp01WireKit.turn(3);
+        CardInstance boxer = k.mon("Battlin' Boxer Headgeared", 0);
+        CardInstance inHand = k.hand("Battlin' Boxer Counterpunch", 0), inGrave = k.grave("Battlin' Boxer Counterpunch", 0);
+        CardInstance foe = k.mon("Summoned Skull", 1);
+        k.sync();
+        k.battle(3);
+        k.attack(boxer, foe);
+        for (int i = 0; i < 20 && !k.offered(0, inHand, "punch#hand"); i++) k.send(k.w.acting(), new Action.Pass());
+        k.act(0, inGrave, "grave_punch#gy");
+        for (int i = 0; i < 20 && k.w.prompt[k.w.acting()].kind() == com.ygocraft.core.protocol.Message.PromptKind.RESPOND; i++) {
+            assertFalse(k.offered(0, inHand, "punch#hand"), "déjà utilisé depuis le Cimetière");
+            k.send(k.w.acting(), new Action.Pass());
+        }
     }
 }

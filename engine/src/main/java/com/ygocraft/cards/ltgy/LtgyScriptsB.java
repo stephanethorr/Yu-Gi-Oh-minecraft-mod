@@ -117,7 +117,7 @@ final class LtgyScriptsB {
                 }));
 
         // Battlin' Boxer Counterpunch : « une fois par tour » par nom, main et Cimetière confondus (clé commune avant le '#')
-        add(r, 4549095L, punch("grave_punch#hand").fromHand(), punch("grave_punch"));
+        add(r, 4549095L, punch("punch#hand").fromHand(), punch("grave_punch#gy"));
     }
 
     private static EffectDefinition.Builder punch(String key) {

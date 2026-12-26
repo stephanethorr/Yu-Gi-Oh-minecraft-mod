@@ -2921,7 +2921,7 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
                     YgoClientNetworking.DUEL.seq(), new com.ygocraft.engine.state.DuelView(base.viewer(), 3, me, "BATTLE",
                     List.of(8000, 8000), List.of(1, 0), List.of(30, 30), List.of(1, 0), cards, List.of(), List.of()), List.of()));
         });
-        ask(ctx, 3201, PromptKind.RESPOND, null, List.of(choice(9501, "grave_punch", 0)));
+        ask(ctx, 3201, PromptKind.RESPOND, null, List.of(choice(9501, "grave_punch#gy", 0)));
         ctx.waitTicks(20);
         ctx.takeScreenshot("82_ltgy_cimetiere_en_reponse");
         if (!ctx.computeOnClient(mc -> screen(mc).testButtonKeys()).contains("ygocraft.ui.action.activate_from_gy"))

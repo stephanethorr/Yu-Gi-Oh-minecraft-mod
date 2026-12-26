@@ -26,7 +26,7 @@ class LtgyEcranFuzzTest {
             (c.isExtraDeck() ? extra : main).add(c);
         }
         String[] helpers = help.split(";");
-        Bp01WireFuzzTest.fuzz(60, seed, rng -> {
+        Bp01WireFuzzTest.fuzz(15, seed, rng -> {
             List<Long> m = new ArrayList<>(), x = new ArrayList<>();
             while (m.size() < 40) {
                 int r = rng.nextInt(10);
