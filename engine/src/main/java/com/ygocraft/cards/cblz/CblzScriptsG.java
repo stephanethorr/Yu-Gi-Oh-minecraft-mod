@@ -122,7 +122,7 @@ final class CblzScriptsG {
                         .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.uid() == ctx.source().uid
                                 && ctx.source().zone() == ZoneType.GRAVEYARD && ctx.source().owner == ctx.controller()
                                 && ctx.destroyedBy(ctx.source()) == ctx.opponent()
-                                && (!ctx.arrivedFrom(ctx.source()).isOnField() || ctx.controllerWhenItLeftTheField(ctx.source()) == ctx.controller()))
+                                && (!ctx.destroyedOnFieldThisTurn(ctx.source()) || ctx.controllerWhenItLeftTheField(ctx.source()) == ctx.controller()))
                         .cost(Cost.choose("ygocraft.select.send_to_grave", ctx -> me(ctx).hand(), 1, (ctx, l) -> ctx.sendToGraveyard(l.getFirst())))
                         .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller()
                                 && warrior(ctx, c) && ctx.levelAtMost(c, 4)).chosenAfterCost())
