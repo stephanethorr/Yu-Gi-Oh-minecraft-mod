@@ -878,10 +878,6 @@ public final class DuelEngine {
     private void procedureMarker(List<DuelView.Marker> out, CardInstance c, int player) {
         EffectParts.SummonProcedure proc = summonProcedureOf(c.data);
         if (proc == null || proc.materials() == null || hasOwnRule(c, EffectParts.RestrictionKind.PROCEDURE_ONLY_FROM_DECK)) return;
-        // « sans matériel » : la condition EST la procédure, pas de bouton tant qu'elle n'est pas remplie
-        if (proc.banishCount() == 0 && proc.materials() instanceof EffectParts.NoMaterials
-                && !hasOwnRule(c, EffectParts.RestrictionKind.PROCEDURE_ALSO_FROM_DECK)
-                && !proc.materials().test(new Ctx(c, player, List.of()), List.of())) return;
         int pick = proc.banishCount() > 0 || proc.materials() instanceof EffectParts.NoMaterials          // le moteur demande, ou rien
                 || hasOwnRule(c, EffectParts.RestrictionKind.PROCEDURE_ALSO_FROM_DECK)
                 || proc.materials().test(new Ctx(c, player, List.of()), List.of()) ? DuelView.Marker.PICK_NOTHING
