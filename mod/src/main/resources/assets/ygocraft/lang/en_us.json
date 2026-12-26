@@ -1681,5 +1681,6 @@
   "ygocraft.ui.action.activate.coil": "Draw 1",
   "ygocraft.ui.action.activate.roar": "Negate effects",
   "ygocraft.ui.action.activate.feed": "Attach material",
-  "ygocraft.ui.action.activate.salvage": "Recover Hazy"
+  "ygocraft.ui.action.activate.salvage": "Recover Hazy",
+  "ygocraft.ui.marker.one_fewer_tribute_summon": "1 fewer Tribute to Normal Summon"
 }

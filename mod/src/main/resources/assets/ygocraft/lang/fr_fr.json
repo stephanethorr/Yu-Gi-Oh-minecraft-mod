@@ -1681,5 +1681,6 @@
   "ygocraft.ui.action.activate.coil": "Piocher 1",
   "ygocraft.ui.action.activate.roar": "Annuler effets",
   "ygocraft.ui.action.activate.feed": "Attacher",
-  "ygocraft.ui.action.activate.salvage": "Récupérer"
+  "ygocraft.ui.action.activate.salvage": "Récupérer",
+  "ygocraft.ui.marker.one_fewer_tribute_summon": "Invocation Normale : Sacrifice(s) en moins"
 }
