@@ -170,10 +170,10 @@ class JotlATest {
         RealDuel d = main();
         CardInstance g = d.grave(YAMATO, 0), sword = d.setCard("Bujin Regalia - The Sword", 0);
         CardInstance b = d.banished(QUILIN, 0), sword2 = d.setCard("Bujin Regalia - The Sword", 0);
-        d.activate(0, sword, "recover", g);
+        d.activate(0, sword, "regalia_add", g);
         d.passAll();
         assertEquals(ZoneType.HAND, zone(d, g));
-        d.activate(0, sword2, "bury", b);
+        d.activate(0, sword2, "regalia_bury", b);
         d.passAll();
         assertEquals(ZoneType.GRAVEYARD, zone(d, b));
     }
@@ -226,7 +226,7 @@ class JotlATest {
         attack(d, victim, worm);
         for (int i = 0; i < 30 && !(d.decision() instanceof PendingDecision.PlaceTrigger t && t.trigger().uid() == kingdom.uid); i++)
             d.settleOneForTest();
-        d.ok(0, new Action.Activate(kingdom.uid, "feed", java.util.List.of(victim.uid)));
+        d.ok(0, new Action.Activate(kingdom.uid, "kingdom_feed", java.util.List.of(victim.uid)));
         d.passAll();
         pick(d, food);
         d.settle();

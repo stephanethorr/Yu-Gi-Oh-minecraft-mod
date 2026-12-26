@@ -44,7 +44,7 @@ final class JotlScriptsA {
         // Bujin Yamato
         add(r, 32339440L,
                 rule("unique", RestrictionKind.UNIQUE_ON_FIELD, (ctx, c) -> false),
-                on("search", EffectType.TRIGGER).optional().oncePerTurn()
+                on("yamato_search", EffectType.TRIGGER).optional().oncePerTurn()
                         .when((ctx, e) -> e instanceof DuelEvent.PhaseChanged p && p.phase() == Phase.END
                                 && ctx.state().turnPlayer() == ctx.controller() && up(ctx.source()))
                         .condition(ctx -> !deck(ctx, c -> bujinMonster(c)).isEmpty())
@@ -112,7 +112,7 @@ final class JotlScriptsA {
         add(r, 75840616L,
                 rule("unique", RestrictionKind.UNIQUE_ON_FIELD, (ctx, c) -> false),
                 rule("all", RestrictionKind.ATTACKS_ALL_MONSTERS, Filters.self()),
-                on("seek", EffectType.IGNITION).oncePerTurn()
+                on("susa_seek", EffectType.IGNITION).oncePerTurn()
                         .condition(ctx -> up(ctx.source()) && !deck(ctx, c -> bujinMonster(c)).isEmpty())
                         .cost(Cost.detach(1))
                         .resolve(ctx -> {
@@ -146,10 +146,10 @@ final class JotlScriptsA {
 
         // Bujin Regalia - The Sword
         add(r, 30338466L,
-                on("recover", EffectType.CARD_ACTIVATION)
+                on("regalia_add", EffectType.CARD_ACTIVATION)
                         .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller() && bujinMonster(c)))
                         .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.returnToHand(ctx.target(0)); }).build(),
-                on("bury", EffectType.CARD_ACTIVATION)
+                on("regalia_bury", EffectType.CARD_ACTIVATION)
                         .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.BANISHED && c.isFaceUp() && c.owner == ctx.controller()
                                 && bujinMonster(c)))
                         .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.sendToGraveyard(ctx.target(0)); }).build());
@@ -183,7 +183,7 @@ final class JotlScriptsA {
                 on("activate", EffectType.CARD_ACTIVATION).build(),
                 on("night", EffectType.CONTINUOUS).aura(new StatAura((ctx, c) -> up(c) && ctx.race(c) == MonsterRace.ZOMBIE
                         && ctx.state().damageTiming() == DamageStepTiming.CALCULATION, 500, 0)).build(),
-                on("feed", EffectType.TRIGGER).oncePerTurn().destroysTargets()
+                on("kingdom_feed", EffectType.TRIGGER).oncePerTurn().destroysTargets()
                         .threatensMonsters(MonsterThreat.TARGETED_MONSTER).destroysSpellTraps(ctx -> true)
                         .when((ctx, e) -> {
                             if (!(e instanceof DuelEvent.CardMoved m) || m.from() != ZoneType.DECK || m.to() != ZoneType.GRAVEYARD
@@ -245,7 +245,7 @@ final class JotlScriptsA {
         add(r, 42216237L,
                 on("wrath", EffectType.CONTINUOUS).scalingAura(Filters.self(),
                         ctx -> 100 * ctx.state().player(ctx.opponent()).banished().size(), ctx -> 0).build(),
-                on("return", EffectType.TRIGGER).hardOncePerTurn().specialSummons()
+                on("zera_return", EffectType.TRIGGER).hardOncePerTurn().specialSummons()
                         .when((ctx, e) -> e instanceof DuelEvent.PhaseChanged p && p.phase() == Phase.STANDBY
                                 && ctx.source().zone() == ZoneType.BANISHED && ctx.source().isFaceUp()
                                 && ctx.turnBanished(ctx.source()) == ctx.state().turnNumber() - 1)
@@ -257,7 +257,7 @@ final class JotlScriptsA {
 
         // Shark Caesar
         add(r, 14306092L,
-                on("feed", EffectType.IGNITION).oncePerTurn()
+                on("shark_counter", EffectType.IGNITION).oncePerTurn()
                         .condition(ctx -> up(ctx.source()))
                         .cost(Cost.detach(1))
                         .resolve(ctx -> {
