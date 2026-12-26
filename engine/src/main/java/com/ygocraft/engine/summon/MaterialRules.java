@@ -407,6 +407,8 @@ public final class MaterialRules {
     /** « substitute this card for any 1 "Synchron" Tuner » (Quickdraw Synchron). */
     private static final String SYNCHRON_WILD = "substitute this card for any 1 \"Synchron\" Tuner";
 
+    private static final java.util.regex.Pattern OTHERS_ARE =
+            java.util.regex.Pattern.compile("The other Synchro Material Monster\\(s\\) are \"([^\"]+)\" monsters in your hand or on your side");
     private static final java.util.regex.Pattern ONLY_FOR_TYPE =
             java.util.regex.Pattern.compile("[Cc]annot be used as (?:a )?Synchro Material(?: Monster)?, except for the Synchro Summon of an? ([A-Za-z-]+?)(?:-Type)? monster");
     private static final java.util.regex.Pattern ONLY_FOR_ARCHETYPE =
@@ -465,6 +467,10 @@ public final class MaterialRules {
         for (CardData m : materials)                                        // Fishborg Blaster : les AUTRES Matériels sont EAU
             if (m.text().contains("all other Synchro Material Monsters must be WATER")
                     && materials.stream().anyMatch(o -> o != m && o.monster().attribute() != com.ygocraft.engine.card.Attribute.WATER)) return false;
+        for (CardData m : materials) {                                      // Blue Impala : les AUTRES Matériels sont de l'archétype
+            var theirs = OTHERS_ARE.matcher(m.text());
+            if (theirs.find() && materials.stream().anyMatch(o -> o != m && !o.name().contains(theirs.group(1)))) return false;
+        }
         for (CardData m : materials)                                        // Royal Swamp Eel : les AUTRES Matériels sont des Poissons
             if (m.text().contains("all the other Synchro Material Monsters must be Fish-Type")
                     && materials.stream().anyMatch(o -> o != m && o.monster().race() != MonsterRace.FISH)) return false;

@@ -205,6 +205,9 @@ public interface EffectContext {
     boolean returnTrapMonsterToSet(CardInstance c);
     /** Attaques directes déclarées pendant cette Battle Phase, dans l'ordre (null = l'attaquant a quitté le Terrain). */
     List<CardInstance> directAttackersThisBattlePhase();
+    /** Un autre monstre que {@code c} a déclaré une attaque pendant ce tour (même s'il est parti depuis). */
+    boolean anotherMonsterAttackedThisTurn(CardInstance c);
+
     /** Un AUTRE monstre a-t-il déjà attaqué pendant cette Battle Phase ? */
     boolean anotherMonsterAttackedThisBattlePhase(CardInstance c);
     /** Ce monstre a-t-il été Invoqué ce tour-ci (n'importe quelle Invocation, pas une Pose) ? */

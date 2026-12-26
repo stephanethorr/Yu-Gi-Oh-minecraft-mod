@@ -3298,6 +3298,7 @@ public final class DuelEngine {
         if (!replay) {
             atk.markAttacked();
             battleAttackers.add(atk.uid);
+            attackedOnTurn.put(atk.uid, state.turnNumber());
             if (targetUid == Action.DeclareAttack.DIRECT) directDeclarations.add(new int[]{atk.uid, atk.incarnation()});
             lastAttackTurn[player] = state.turnNumber();
             if (targetUid != Action.DeclareAttack.DIRECT) attackedTargets.computeIfAbsent(atk.uid, k -> new HashSet<>()).add(targetUid);
@@ -5306,6 +5307,7 @@ public final class DuelEngine {
     }
 
     private final Set<Integer> battleAttackers = new HashSet<>();      // monstres qui ont attaqué pendant cette Battle Phase
+    private final Map<Integer, Integer> attackedOnTurn = new HashMap<>();  // uid → dernier tour où il a déclaré une attaque
     private final List<int[]> directDeclarations = new ArrayList<>();  // attaques directes de cette Battle Phase : {uid, incarnation}
 
     /** Compteur de carte : nombre de monstres Sacrifiés pour son Invocation (ou sa Pose) Normale. */
@@ -7603,6 +7605,10 @@ public final class DuelEngine {
             }).toList();
         }
 
+        @Override public boolean anotherMonsterAttackedThisTurn(CardInstance c) {
+            return attackedOnTurn.entrySet().stream().anyMatch(a -> a.getValue() == state.turnNumber() && a.getKey() != c.uid);
+        }
+
         @Override public boolean anotherMonsterAttackedThisBattlePhase(CardInstance c) {
             return battleAttackers.stream().anyMatch(uid -> uid != c.uid);
         }
@@ -8346,6 +8352,7 @@ public final class DuelEngine {
             if (!tributesAllowed() || cannotBeTributed(c, false)) return;
             recordTribute(c, controller);
             effectTributedAt.put(c.uid, state.turnNumber());
+            if (activationCost) events.add(new DuelEvent.TributedForCost(c.uid, c.controller(), source.uid));
             moveCard(c, ZoneType.GRAVEYARD, -1);
             costSent(c);
         }
