@@ -1796,5 +1796,17 @@
   "ygocraft.option.spell_zone.mine.2": "Votre zone Magie/Piège 2",
   "ygocraft.option.spell_zone.mine.3": "Votre zone Magie/Piège 3",
   "ygocraft.option.spell_zone.mine.4": "Votre zone Magie/Piège 4",
-  "ygocraft.option.spell_zone.mine.5": "Votre zone Magie/Piège 5"
+  "ygocraft.option.spell_zone.mine.5": "Votre zone Magie/Piège 5",
+  "ygocraft.ui.action.activate.eyes#target": "Blue-Eyes",
+  "ygocraft.ui.action.activate.eyes#attack": "Parer l'attaque",
+  "ygocraft.ui.action.activate.ride": "S'équiper",
+  "ygocraft.ui.action.activate.ride_hand": "Équiper (main)",
+  "ygocraft.ui.action.activate.soul": "+700 ATK",
+  "ygocraft.ui.action.activate.drum": "+1000 ATK",
+  "ygocraft.ui.action.activate.align#hand": "De la main",
+  "ygocraft.ui.action.activate.align#deck": "Du Deck",
+  "ygocraft.ui.action.activate.grave_volley": "Revenir",
+  "ygocraft.ui.action.activate.wolf_call": "Invoquer",
+  "ygocraft.ui.action.activate.zereort_zero": "ATK à 0",
+  "ygocraft.ui.action.activate.mist": "ATK à 0"
 }

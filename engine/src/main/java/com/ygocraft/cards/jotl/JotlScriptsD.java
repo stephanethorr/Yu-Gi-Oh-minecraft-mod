@@ -106,7 +106,7 @@ final class JotlScriptsD {
         CardFilter fireWarrior = Filters.monsterInGraveyard().and(Filters.ownedByYou()).and((ctx, c) ->
                 ctx.race(c) == MonsterRace.BEAST_WARRIOR && ctx.hasAttribute(c, Attribute.FIRE) && ctx.level(c) == 4
                         && ctx.canBeSpecialSummoned(c));
-        add(r, 3534077L, on("call", EffectType.IGNITION).hardOncePerTurn().specialSummons()
+        add(r, 3534077L, on("wolf_call", EffectType.IGNITION).hardOncePerTurn().specialSummons()
                 .condition(ctx -> up(ctx.source()) && room(ctx))
                 .target(Targeting.exactly(1, fireWarrior))
                 .resolve(ctx -> {
@@ -116,7 +116,7 @@ final class JotlScriptsD {
                 }));
 
         // Archfiend Cavalry — détruite par un effet depuis le Terrain.
-        add(r, 92039899L, on("charge", EffectType.TRIGGER).optional().allowedInDamageStep().specialSummons()
+        add(r, 92039899L, on("cav_charge", EffectType.TRIGGER).optional().allowedInDamageStep().specialSummons()
                 .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.uid() == ctx.source().uid && !d.byBattle()
                         && ctx.source().zone() == ZoneType.GRAVEYARD && ctx.destroyedOnFieldThisTurn(ctx.source()))
                 .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && room(ctx))
@@ -175,7 +175,7 @@ final class JotlScriptsD {
         add(r, 40390147L, galaxion("align#hand", 1, ZoneType.HAND), galaxion("align#deck", 2, ZoneType.DECK));
 
         // Ice Princess Zereort — ATK à 0.
-        add(r, 13183454L, on("freeze", EffectType.IGNITION)
+        add(r, 13183454L, on("zereort_zero", EffectType.IGNITION)
                 .condition(ctx -> up(ctx.source()))
                 .cost(Cost.detach(1))
                 .target(Targeting.exactly(1, (ctx, c) -> up(c) && c.controller() == ctx.opponent() && ctx.effectiveAtk(c) > 0))
@@ -210,7 +210,7 @@ final class JotlScriptsD {
                             ctx.restrictUntilEndOfTurn(RestrictionKind.CANNOT_BE_TARGETED, these, last);
                             ctx.restrictUntilEndOfTurn(RestrictionKind.CANNOT_BE_DESTROYED_BY_EFFECT, these, last);
                         }),
-                on("recall", EffectType.TRIGGER).optional().oncePerTurn().specialSummons()
+                on("azure_recall", EffectType.TRIGGER).optional().oncePerTurn().specialSummons()
                         .when((ctx, e) -> up(ctx.source()) && e instanceof DuelEvent.PhaseChanged p && p.phase() == Phase.STANDBY
                                 && ctx.state().turnPlayer() == ctx.controller())
                         .condition(ctx -> up(ctx.source()) && room(ctx))
@@ -243,7 +243,7 @@ final class JotlScriptsD {
         CardFilter banishedDragon = (ctx, c) -> c.zone() == ZoneType.BANISHED && c.isFaceUp() && c.owner == ctx.controller()
                 && c.data.isMonster() && c.data.monster().race() == MonsterRace.DRAGON && ctx.canBeSpecialSummoned(c);
         add(r, 13513663L,
-                on("activate", EffectType.CARD_ACTIVATION).condition(JotlScriptsD::alone),
+                on("activate", EffectType.CARD_ACTIVATION).allowedInDamageStep().condition(ctx -> alone(ctx) && ctx.damageNotYetCalculated()),
                 on("unique", EffectType.CONTINUOUS).restriction(RestrictionKind.UNIQUE_FACE_UP, Filters.self()),
                 on("soul", EffectType.QUICK).oncePerTurn().allowedInDamageStep()
                         .condition(ctx -> up(ctx.source()) && ctx.damageNotYetCalculated())
@@ -256,7 +256,7 @@ final class JotlScriptsD {
                             if (up(ctx.source()) && ctx.isStillValidTarget(t) && up(t))
                                 ctx.modifyStatsUntil(t, 700, 0, EffectContext.Until.END_OF_TURN);
                         }),
-                on("return", EffectType.TRIGGER).optional().allowedInDamageStep().specialSummons()
+                on("revive_banished", EffectType.TRIGGER).optional().allowedInDamageStep().specialSummons()
                         .when((ctx, e) -> e instanceof DuelEvent.CardMoved m && m.uid() == ctx.source().uid && m.from().isOnField()
                                 && m.to() == ZoneType.GRAVEYARD && ctx.wasFaceUpWhenItLeftTheField(ctx.source()))
                         .condition(JotlScriptsD::room)

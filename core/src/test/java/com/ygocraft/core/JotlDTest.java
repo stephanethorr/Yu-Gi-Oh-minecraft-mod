@@ -562,4 +562,16 @@ class JotlDTest {
         assertFalse((boolean) m.invoke(d.e, 1, field, false), "seulement vous");
         assertFalse((boolean) m.invoke(d.e, 0, other, false), "seulement Sargasso");
     }
+
+    @Test void castleCanBeFlippedInTheDamageStep() {
+        RealDuel d = turn(3);
+        CardInstance castle = d.setCard("Castle of Dragon Souls", 0), a = d.monster(SMALL, 0), foe = d.monster(BIG, 1);
+        d.grave(BEWD, 0);
+        d.toBattle(3);
+        attack(d, a, foe);
+        for (int i = 0; i < 30 && !(d.e.state().battleStep() == com.ygocraft.engine.phase.BattleStep.DAMAGE && d.offer(0, castle).isPresent()); i++)
+            if (d.decision() instanceof PendingDecision.RespondWindow w) d.ok(w.player(), new Action.Pass());
+        assertEquals(com.ygocraft.engine.phase.BattleStep.DAMAGE, d.e.state().battleStep());
+        assertTrue(d.offer(0, castle).isPresent());
+    }
 }

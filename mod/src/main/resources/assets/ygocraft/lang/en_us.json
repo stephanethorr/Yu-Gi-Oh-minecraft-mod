@@ -1796,5 +1796,17 @@
   "ygocraft.option.spell_zone.mine.2": "Your Spell/Trap Zone 2",
   "ygocraft.option.spell_zone.mine.3": "Your Spell/Trap Zone 3",
   "ygocraft.option.spell_zone.mine.4": "Your Spell/Trap Zone 4",
-  "ygocraft.option.spell_zone.mine.5": "Your Spell/Trap Zone 5"
+  "ygocraft.option.spell_zone.mine.5": "Your Spell/Trap Zone 5",
+  "ygocraft.ui.action.activate.eyes#target": "Blue-Eyes",
+  "ygocraft.ui.action.activate.eyes#attack": "Block attack",
+  "ygocraft.ui.action.activate.ride": "Equip",
+  "ygocraft.ui.action.activate.ride_hand": "Equip (hand)",
+  "ygocraft.ui.action.activate.soul": "+700 ATK",
+  "ygocraft.ui.action.activate.drum": "+1000 ATK",
+  "ygocraft.ui.action.activate.align#hand": "From hand",
+  "ygocraft.ui.action.activate.align#deck": "From Deck",
+  "ygocraft.ui.action.activate.grave_volley": "Revive",
+  "ygocraft.ui.action.activate.wolf_call": "Summon",
+  "ygocraft.ui.action.activate.zereort_zero": "ATK to 0",
+  "ygocraft.ui.action.activate.mist": "ATK to 0"
 }
