@@ -131,6 +131,24 @@ class GaovETest {
     }
 
     @Test
+    void golemsOwnerChoosesWhichMaterialToDetach() {
+        RealDuel d = main();
+        CardInstance g = golem(d, 2);
+        d.advanceTo(2, Phase.MAIN1);
+        toUpkeep(d);
+        untilQuestion(d);
+        option(d, 0);
+        var q = (com.ygocraft.engine.decision.PendingDecision.SelectCards) d.decision();
+        assertEquals("ygocraft.select.detach_effect", q.promptKey());
+        assertEquals(2, q.candidates().size());
+        int second = q.candidates().get(1);
+        d.ok(0, new Action.Select(java.util.List.of(second)));
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, d.e.state().card(second).zone());
+        assertEquals(1, units(d, g));
+    }
+
+    @Test
     void golemCanTakeTheDamageAndCostsNothingElse() {
         RealDuel d = main();
         CardInstance g = golem(d, 1);

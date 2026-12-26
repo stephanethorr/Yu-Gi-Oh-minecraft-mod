@@ -20,6 +20,7 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
 - Dragunity Javelin passe par le Cimetière puis s'équipe (pas de remplacement avec choix). La défausse de Dianaira n'est pas déclarée.
 - Jetons Valse / Malus : fiche client fixe (ATK 0, Type). Les bots n'Invoquent jamais Naturia Exterio.
 - Meklord Army of Wisel : perçant jusqu'à l'End Phase (comme EDOPro ; le texte dit « pendant ce combat »).
+- Rebound reconnaît « renvoie en main » au texte et aux cibles (une carte à plusieurs effets peut le laisser répondre à tort).
 - Mystical Refpanel : seulement les Magies qui déclarent dommages, soin ou pioche pour un seul joueur.
 
 Aucun (étape 22f). Corrigés depuis l'audit :

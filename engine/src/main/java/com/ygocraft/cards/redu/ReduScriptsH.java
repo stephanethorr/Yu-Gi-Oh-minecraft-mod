@@ -373,7 +373,8 @@ final class ReduScriptsH {
                     }
                     BattlePosition position = ctx.choosePosition(fusion);
                     for (CardInstance m : mats) ctx.shuffleIntoDeckOf(m, m.owner);
-                    ctx.specialSummonFromExtra(fusion, position);   // conditions d'Invocation ignorées
+                    if (ctx.specialSummonFromExtra(fusion, position))     // conditions d'Invocation ignorées
+                        ctx.markProperlySummoned(fusion);
                 }).build());
     }
 
@@ -383,10 +384,7 @@ final class ReduScriptsH {
     }
 
     /** Monstres Sacrifiés ce tour pour les Invocations Sacrifice de ce joueur. */
-    private static int tributes(EffectContext ctx) {
-        return ctx.cardsSummonedThisTurn().stream().filter(c -> c.controller() == ctx.controller() && ctx.wasTributeSummoned(c))
-                .distinct().mapToInt(c -> ctx.tributesOf(c).size()).sum();
-    }
+    private static int tributes(EffectContext ctx) { return ctx.tributeSummonMaterialsThisTurn(); }
 
     private static final Pattern BOUNCE = Pattern.compile("(?i)\\breturn\\b[^.;:]*\\b(?:to|into) (?:the |its |their |your )?(?:owner'?s'? |owners' )?hands?\\b");
 

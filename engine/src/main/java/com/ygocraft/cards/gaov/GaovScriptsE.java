@@ -190,10 +190,8 @@ final class GaovScriptsE {
         // Number 11: Big Eye — prend le contrôle d'un monstre ; ne peut pas attaquer ce tour.
         r.register(SimpleScript.of(80117527L, on("gaze", EffectType.IGNITION).oncePerTurn()
                 .condition(ctx -> up(ctx.source()))
-                .cost(Cost.of(ctx -> ctx.overlayCount(ctx.source()) > 0, ctx -> {
-                    ctx.detachMaterials(ctx.source(), 1);
-                    ctx.forbidAttackUntilTurn(ctx.source(), ctx.state().turnNumber());
-                }))
+                .cost(Cost.detachAnd(1, ctx -> true,
+                        ctx -> ctx.forbidAttackUntilTurn(ctx.source(), ctx.state().turnNumber())))
                 .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.MONSTER_ZONE && c.controller() == ctx.opponent()))
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);

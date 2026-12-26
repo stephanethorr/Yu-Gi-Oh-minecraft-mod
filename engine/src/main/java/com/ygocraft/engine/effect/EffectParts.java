@@ -204,6 +204,20 @@ public final class EffectParts {
             }));
         }
 
+        /** {@link #detach} puis (avant le détachement) un autre paiement. */
+        static Cost detachAnd(int n, Condition canPay, java.util.function.Consumer<EffectContext> also) {
+            Cost inner = detach(n);
+            return new Cost() {
+                public boolean canPay(EffectContext ctx) { return inner.canPay(ctx) && canPay.test(ctx); }
+                public void pay(EffectContext ctx) { inner.pay(ctx); }
+                public CostChoice choice(EffectContext ctx) { return inner.choice(ctx); }
+                public void pay(EffectContext ctx, java.util.List<com.ygocraft.engine.state.CardInstance> chosen) {
+                    also.accept(ctx);
+                    inner.pay(ctx, chosen);
+                }
+            };
+        }
+
         /** Matériels de la source, plus les Équipements qui comptent comme tels (« detach this card as 1 of the Xyz Materials » : Xyz Unit). */
         private static java.util.List<com.ygocraft.engine.state.CardInstance> detachable(EffectContext ctx) {
             var xyz = ctx.source();

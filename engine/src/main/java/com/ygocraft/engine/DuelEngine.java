@@ -655,6 +655,7 @@ public final class DuelEngine {
             recordTribute(tc, player);
             moveCard(tc, ZoneType.GRAVEYARD, -1);
             tributedFor.put(t, new int[]{tc.incarnation(), c.uid});      // Skull Knight #2
+            if (tc.data.isMonster()) tributeSummonMaterials[player]++;
         }
         // zone choisie par le joueur (glisser-déposer) si elle est libre après les sacrifices, sinon la première libre
         // sans la limite de Kaiser Colosseum : vérifiée avant les Sacrifices, elle peut revenir avec eux (Spell Canceller sacrifié)
@@ -4252,6 +4253,7 @@ public final class DuelEngine {
     /** {monstre, contrôleur} de chaque monstre détruit au combat ce tour-ci, où qu'il soit maintenant (Human-Wave Tactics). */
     private final List<Object[]> battleLosses = new ArrayList<>();
     private int battlePhaseLosses;                                     // taille de battleLosses au début de la Battle Phase
+    private final int[] tributeSummonMaterials = new int[2];           // monstres Sacrifiés ce tour pour Invoquer / Poser (Advance Zone)
     private final List<Object[]> turnFaceUpDestroyed = new ArrayList<>();   // {CardData, contrôleur}
 
     private void startTurn(int player) {
@@ -4259,6 +4261,7 @@ public final class DuelEngine {
         battleLosses.clear();
         battlePhaseLosses = 0;
         turnFaceUpDestroyed.clear();
+        java.util.Arrays.fill(tributeSummonMaterials, 0);
         attackedTargets.clear();
         if (skippedTurns.remove(player)) {                    // « skip your next turn » : l'adversaire rejoue
             events.add(new DuelEvent.TurnSkipped(player));
@@ -7279,6 +7282,9 @@ public final class DuelEngine {
             return out;
         }
 
+        @Override public int tributeSummonMaterialsThisTurn() { return tributeSummonMaterials[controller]; }
+        @Override public void markProperlySummoned(CardInstance c) { c.markProperlySummoned(); }
+
         @Override public boolean wasTributeSummoned(CardInstance c) {
             return c != null && c.zone() == ZoneType.MONSTER_ZONE && cardCounter(c, TRIBUTE_SUMMONED_KEY) == 1;
         }
@@ -8691,8 +8697,9 @@ public final class DuelEngine {
         @Override public boolean detachMaterials(CardInstance xyz, int count) {
             List<CardInstance> units = xyz.overlayUnits();
             if (xyz.zone() != ZoneType.MONSTER_ZONE || units.size() < count) return false;
-            for (int i = 0; i < count; i++) {
-                CardInstance unit = units.get(i);      
+            List<CardInstance> chosen = units.size() == count ? List.copyOf(units)          // le joueur choisit lesquels
+                    : select("ygocraft.select.detach_effect", units, count, count);
+            for (CardInstance unit : chosen) {      
                 moveCard(unit, ZoneType.GRAVEYARD, -1);
                 costSent(unit);
             }

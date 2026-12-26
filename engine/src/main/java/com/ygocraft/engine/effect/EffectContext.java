@@ -988,6 +988,12 @@ public interface EffectContext {
     /** La carte était face recto quand elle a quitté le Terrain pour la dernière fois (Serpentine Princess). */
     boolean wasFaceUpWhenItLeftTheField(CardInstance c);
 
+    /** Monstres que ce joueur a Sacrifiés ce tour pour une Invocation / Pose par Sacrifice (Advance Zone). */
+    int tributeSummonMaterialsThisTurn();
+
+    /** L'Invocation compte comme « correctement » faite (Miracle Contact : CompleteProcedure d'EDOPro). */
+    void markProperlySummoned(CardInstance c);
+
     /** Syntoniseur, y compris « traité comme Syntoniseur ». */
     boolean isTuner(CardInstance c);
 

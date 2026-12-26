@@ -309,10 +309,8 @@ final class ReduScriptsA {
                         }).build(),
                 on("judgment", EffectType.IGNITION).oncePerTurn()
                         .condition(ctx -> up(ctx.source()) && ctx.state().phase() != Phase.MAIN2)
-                        .cost(Cost.of(ctx -> ctx.overlayCount(ctx.source()) > 0 && relic(ctx) != null, ctx -> {
-                            CardInstance relic = relic(ctx);
-                            ctx.detachMaterials(ctx.source(), 1);
-                            ctx.sendToGraveyard(relic);
+                        .cost(Cost.detachAnd(1, ctx -> relic(ctx) != null, ctx -> {
+                            ctx.sendToGraveyard(relic(ctx));
                             ctx.noBattlePhaseThisTurn();
                         }))
                         .resolve(ctx -> ctx.halveLifePoints(ctx.opponent())).build()));

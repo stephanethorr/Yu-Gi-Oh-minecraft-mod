@@ -563,6 +563,7 @@ class ReduHTest {
             d.ok(q.player(), new Action.Select(List.of(q.candidates().getFirst())));
         d.settle();
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, fusion));
+        assertTrue(d.e.state().card(fusion.uid).properlySummoned());
         assertTrue(d.e.state().player(0).deck().stream().anyMatch(c -> c.data.name().equals(neos.data.name())));
         assertTrue(d.e.state().player(0).deck().stream().anyMatch(c -> c.data.name().equals(dolphin.data.name())));
     }
@@ -586,4 +587,20 @@ class ReduHTest {
                         RealDuel.card("Elemental HERO Aqua Neos").id(), RealDuel.card("Elemental HERO Air Neos").id()));
             });
     }
+    @Test
+    void advanceZoneCountsTributesEvenIfTheSummonedMonsterIsGone() {
+        RealDuel d = turn(1);
+        CardInstance zone = field(d, "Advance Zone", 0);
+        CardInstance a = d.monster("Battle Ox", 0), set = d.setCard("Mirror Force", 1);
+        CardInstance skull = d.hand("Summoned Skull", 0);
+        normal(d, 0, skull, a);
+        d.e.state().moveCard(d.e.state().card(skull.uid), ZoneType.BANISHED, 0, -1);
+        d.toTrigger(zone);
+        var t = (PendingDecision.PlaceTrigger) d.decision();
+        d.ok(0, new Action.Activate(zone.uid, t.trigger().effectKey(), List.of()));
+        pick(d, set);
+        d.passAll();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, set));
+    }
+
 }
