@@ -1122,7 +1122,7 @@ public final class DuelEngine {
         if (pendingAfterCost == null) return true;
         CardInstance c = (CardInstance) pendingAfterCost[0];
         EffectDefinition e = (EffectDefinition) pendingAfterCost[1];
-        Ctx after = new Ctx(c, c.controller(), List.of());
+        Ctx after = new Ctx(c, pendingAfterCost.length > 6 ? (int) pendingAfterCost[6] : c.controller(), List.of());
         after.costValue = (int) pendingAfterCost[2];
         return e.targeting().now(after).setAllowed(after, uids.stream().map(state::card).toList());
     }
@@ -2060,6 +2060,10 @@ public final class DuelEngine {
             Ctx after = new Ctx(c, player, List.of());
             after.costValue = payCtx.costValue;                     // « autant que » (Red Ogre), Piège choisi (Fake Feather)
             EffectParts.Targeting targeting = e.targeting().now(after);
+            if (targeting.filter() instanceof EffectParts.PerPlayer
+                    && askNextPlayer(c, e, after, new Object[]{c, e, payCtx.costValue, damageAfterUse, isTrigger, List.copyOf(events),
+                            player, new ArrayList<>(List.of(state.turnPlayer(), DuelState.opponentOf(state.turnPlayer()))), new ArrayList<Integer>()}))
+                return null;
             // un Matériel resté sous le monstre Xyz n'est ciblable qu'une fois détaché (Daigusto Emeral)
             List<CardInstance> cands = targeting.candidates(after).stream().filter(x -> x.zone() != ZoneType.OVERLAY).toList();
             if (targeting.required() && cands.size() >= targeting.min()) {
@@ -2071,6 +2075,23 @@ public final class DuelEngine {
         }
         pushLink(player, c, e, a.targetUids(), incarnations, payCtx.costValue, damageAfterUse, isTrigger, List.of());
         return null;
+    }
+
+    /** Cibles « chaque joueur choisit » : interroge le prochain joueur qui a une candidate ; faux s'il n'y en a plus. */
+    @SuppressWarnings("unchecked")
+    private boolean askNextPlayer(CardInstance c, EffectDefinition e, Ctx after, Object[] pending) {
+        var queue = (List<Integer>) pending[7];
+        var choices = (EffectParts.PerPlayer) e.targeting().now(after).filter();
+        while (!queue.isEmpty()) {
+            int p = queue.removeFirst();
+            List<CardInstance> cands = choices.choices().apply(after, p).stream().filter(after::canBeTargeted).toList();
+            if (cands.isEmpty()) continue;
+            pendingAfterCost = pending;
+            pendingSelect = new PendingDecision.SelectCards(p, "ygocraft.select.target", cands.stream().map(x -> x.uid).toList(),
+                    cands.stream().map(x -> visibleTo(p, x) ? x.data.id() : 0L).toList(), 1, 1);
+            return true;
+        }
+        return false;
     }
 
     private final List<EffectContext.Activation> activations = new ArrayList<>();
@@ -2903,11 +2924,19 @@ public final class DuelEngine {
             CardInstance c = (CardInstance) pa[0];
             EffectDefinition e = (EffectDefinition) pa[1];
             List<CardInstance> chosen = uids.stream().map(state::card).toList();
-            Ctx after = new Ctx(c, player, List.of());
+            int activator = pa.length > 6 ? (int) pa[6] : player;                       // « chaque joueur choisit »
+            Ctx after = new Ctx(c, activator, List.of());
             after.costValue = (int) pa[2];
             if (!e.targeting().now(after).setAllowed(after, chosen)) { pendingSelect = s; return E_BAD_SELECTION; }
             pendingAfterCost = null;
-            pushLink(player, c, e, List.copyOf(uids), chosen.stream().map(CardInstance::incarnation).toList(), (int) pa[2],
+            if (pa.length > 6) {
+                var all = (List<Integer>) pa[8];
+                all.addAll(uids);
+                if (askNextPlayer(c, e, after, pa)) return null;
+                uids = all;
+                chosen = uids.stream().map(state::card).toList();
+            }
+            pushLink(activator, c, e, List.copyOf(uids), chosen.stream().map(CardInstance::incarnation).toList(), (int) pa[2],
                     (int) pa[3], (boolean) pa[4], (List<DuelEvent>) pa[5]);
             return null;
         }

@@ -579,16 +579,13 @@ public final class PsvScripts {
                 }).build()).destroysTargets("activate"));
         // The Shallow Grave — Each player targets 1 monster in their own GY; each player Special Summons the target from
         // their GY in face-down Defense Position. (choix faits à la résolution, d'abord vous puis l'adversaire)
+        // « Each player targets 1 monster in their own GY » : les deux doivent pouvoir (EDOPro).
         add(r, summoningSpell(43434803L, ctx -> !shallowGraveChoices(ctx, ctx.controller()).isEmpty()
-                || !shallowGraveChoices(ctx, ctx.opponent()).isEmpty(), Targeting.NONE, ctx -> {
-            CardInstance[] chosen = new CardInstance[2];
-            for (int p : new int[]{ctx.controller(), ctx.opponent()}) {
-                List<CardInstance> choices = shallowGraveChoices(ctx, p);
-                if (!choices.isEmpty()) chosen[p] = ctx.select(p, "ygocraft.select.shallow_grave", choices, 1, 1).getFirst();
+                && !shallowGraveChoices(ctx, ctx.opponent()).isEmpty(), Targeting.eachPlayer(PsvScripts::shallowGraveChoices), ctx -> {
+            for (CardInstance c : ctx.targets()) {
+                if (ctx.isStillValidTarget(c) && c.zone() == com.ygocraft.engine.state.ZoneType.GRAVEYARD && ctx.state().player(c.owner).freeMonsterZone() >= 0)
+                    ctx.specialSummon(c, c.owner, BattlePosition.FACE_DOWN_DEFENSE);
             }
-            for (int p : new int[]{ctx.controller(), ctx.opponent()})
-                if (chosen[p] != null && ctx.state().player(p).freeMonsterZone() >= 0)
-                    ctx.specialSummon(chosen[p], p, BattlePosition.FACE_DOWN_DEFENSE);
         }));
         // Earthshaker — Select 2 Monster Card Attributes. Your opponent then selects 1 of the 2 Attributes and destroys all
         // face-up monsters with that Attribute on the field.

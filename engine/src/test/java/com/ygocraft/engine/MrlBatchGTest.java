@@ -138,15 +138,8 @@ class MrlBatchGTest {
         ok(e.submit(0, new Action.Activate(horn.uid, "activate", List.of(a.uid))));
         drain(e);
         assertEquals(2500, atk(e, a));
-        ok(e.submit(0, new Action.Activate(inHand(e, TAILOR, 0).uid, "activate", List.of())));
-        for (int i = 0; i < 20; i++) {
-            PendingDecision d = e.pendingDecision();
-            if (d instanceof PendingDecision.SelectCards x && x.promptKey().equals("ygocraft.select.tailor_target"))
-                ok(e.submit(0, new Action.Select(List.of(b.uid))));
-            else if (d instanceof PendingDecision.SelectCards x) ok(e.submit(x.player(), new Action.Select(x.candidates().subList(0, 1))));
-            else if (d instanceof PendingDecision.RespondWindow w) ok(e.submit(w.player(), new Action.Pass()));
-            else break;
-        }
+        ok(e.submit(0, new Action.Activate(inHand(e, TAILOR, 0).uid, "activate", List.of(horn.uid, b.uid))));
+        drain(e);
         assertEquals(1800, atk(e, a), "la Corne quitte le premier monstre");
         assertEquals(1200, atk(e, b), "et équipe le second (+700)");
         // Fairy's Hand Mirror (joueur 1) détourne Rush Recklessly vers l'autre monstre
@@ -176,7 +169,7 @@ class MrlBatchGTest {
         ok(e.submit(0, new Action.Activate(snatch.uid, "activate", List.of(a.uid))));
         drain(e);
         assertEquals(0, a.controller());
-        ok(e.submit(0, new Action.Activate(inHand(e, TAILOR, 0).uid, "activate", List.of())));
+        ok(e.submit(0, new Action.Activate(inHand(e, TAILOR, 0).uid, "activate", List.of(snatch.uid, b.uid))));
         drain(e);                                             // seule cible correcte : « Small » (contrôlé par l'adversaire)
         assertEquals(1, a.controller(), "l'ancien monstre revient à son propriétaire");
         assertEquals(0, b.controller(), "le nouveau monstre équipé est pris");

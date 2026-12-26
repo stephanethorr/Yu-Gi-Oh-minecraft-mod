@@ -83,14 +83,18 @@ public final class MrlScripts {
         }).threatensMonsters(MonsterThreat.ANY_MONSTER).build()));
         // Spear Cretin — FLIP: When this card is sent to the GY after being flipped, each player selects 1 monster from
         // their GY, and Special Summons it in face-up Attack Position or face-down Defense Position.
+        // Spear Cretin — chaque joueur cible 1 monstre de son Cimetière (EDOPro) ; « après avoir été retourné ».
         add(r, new SimpleScript(58551308L, List.of(
-                EffectDefinition.builder("flip", EffectType.FLIP).specialSummons().resolve(ctx -> {
-                    if (ctx.source().zone() == ZoneType.MONSTER_ZONE) ctx.setCardCounter(ctx.source(), "flipped", 1);
-                    else if (ctx.source().zone() == ZoneType.GRAVEYARD) cretinRevival(ctx);   // retourné par une attaque puis détruit
-                }).build(),
+                EffectDefinition.builder("flip", EffectType.FLIP).specialSummons()
+                        .target(Targeting.eachPlayer((ctx, p) -> ctx.source().zone() == ZoneType.GRAVEYARD ? cretinChoices(ctx, p) : List.of()))
+                        .resolve(ctx -> {
+                            if (ctx.source().zone() == ZoneType.MONSTER_ZONE) ctx.setCardCounter(ctx.source(), "flipped", 1);
+                            else cretinRevival(ctx);                                       // retourné par une attaque puis détruit
+                        }).build(),
                 EffectDefinition.builder("revive", EffectType.TRIGGER).specialSummons()
                         .when((ctx, e) -> e instanceof DuelEvent.CardMoved m && m.uid() == ctx.source().uid && m.from().isOnField()
                                 && m.to() == ZoneType.GRAVEYARD && ctx.previousCardCounter(ctx.source(), "flipped") == 1)
+                        .target(Targeting.eachPlayer(MrlScripts::cretinChoices))
                         .resolve(MrlScripts::cretinRevival).build())));
         // Kotodama : face-up monsters with the same name on the field are destroyed (the newly face-up ones; all of
         // them if they arrived at the same time). (Effet continu sans chaîne, comme EDOPro.)
@@ -105,16 +109,17 @@ public final class MrlScripts {
             if (destroyed) ctx.grantSecondBattlePhase(ctx.controller());
         }).build()));
         // Tailor of the Fickle : Switch 1 Equip Card equipped to a monster to another correct target.
-        add(r, spell(43641473L, ctx -> !tailorPairs(ctx).isEmpty(), Targeting.NONE, ctx -> {
-            List<CardInstance> equips = tailorPairs(ctx).stream().map(p -> p[0]).distinct().toList();
-            if (equips.isEmpty()) return;
-            CardInstance equip = ctx.select("ygocraft.select.tailor_equip", equips, 1, 1).getFirst();
-            List<CardInstance> targets = ctx.state().monstersOnField().stream()
-                    .filter(m -> m != ctx.equippedMonster(equip) && ctx.canEquipTo(equip, m)).toList();
-            if (targets.isEmpty()) return;
-            CardInstance to = ctx.select("ygocraft.select.tailor_target", targets, 1, 1).getFirst();
-            ctx.moveEquip(equip, to);
-        }));
+        // Tailor of the Fickle — cible l'Équipement puis son nouveau monstre (EDOPro) ; monstre invalide : l'Équipement part au Cimetière.
+        add(r, spell(43641473L, ctx -> !tailorPairs(ctx).isEmpty(),
+                Targeting.exactly(2, (ctx, c) -> tailorPairs(ctx).stream().anyMatch(p -> p[0] == c || p[1] == c))
+                        .withSetRule((ctx, s) -> tailorPairs(ctx).stream().anyMatch(p -> s.contains(p[0]) && s.contains(p[1]))),
+                ctx -> {
+                    CardInstance a = ctx.target(0), b = ctx.target(1);
+                    CardInstance equip = a.zone() == ZoneType.SPELL_TRAP_ZONE ? a : b, to = equip == a ? b : a;
+                    if (equip.zone() != ZoneType.SPELL_TRAP_ZONE || !equip.isFaceUp() || !ctx.isStillValidTarget(equip)) return;
+                    if (to.zone() == ZoneType.MONSTER_ZONE && ctx.isStillValidTarget(to) && ctx.canEquipTo(equip, to)) ctx.moveEquip(equip, to);
+                    else ctx.sendToGraveyard(equip);
+                }));
         // Fairy's Hand Mirror : When your opponent activates a Spell Card that targets exactly 1 monster (and no other
         // cards) on the field: Target another card that would be an appropriate target; that Spell now targets it.
         add(r, SimpleScript.of(17653779L, EffectDefinition.builder("activate", CARD_ACTIVATION)
@@ -148,19 +153,23 @@ public final class MrlScripts {
     }
 
     /** Spear Cretin : chaque joueur choisit 1 monstre de son Cimetière (tous les choix d'abord), puis les Invocations. */
+    private static List<CardInstance> cretinChoices(EffectContext ctx, int p) {
+        if (ctx.state().player(p).freeMonsterZone() < 0) return List.of();
+        return ctx.state().player(p).graveyard().stream().filter(c -> c != ctx.source() && c.data.isMonster()
+                && ctx.canBeSpecialSummoned(c, BattlePosition.FACE_DOWN_DEFENSE)).toList();
+    }
+
     private static void cretinRevival(EffectContext ctx) {
-        CardInstance[] picks = new CardInstance[2];
-        BattlePosition[] pos = new BattlePosition[2];
-        for (int p = 0; p < 2; p++) {
-            List<CardInstance> gy = ctx.state().player(p).graveyard().stream()
-                    .filter(c -> c.data.isMonster() && ctx.canBeSpecialSummoned(c, BattlePosition.FACE_DOWN_DEFENSE)).toList();
-            if (gy.isEmpty() || ctx.state().player(p).freeMonsterZone() < 0) continue;
-            picks[p] = ctx.select(p, "ygocraft.select.special_summon", gy, 1, 1).getFirst();
+        List<CardInstance> targets = ctx.targets().stream().filter(c -> c.zone() == ZoneType.GRAVEYARD && ctx.isStillValidTarget(c)
+                && ctx.state().player(c.owner).freeMonsterZone() >= 0).toList();
+        BattlePosition[] pos = new BattlePosition[targets.size()];
+        for (int i = 0; i < pos.length; i++) {
+            CardInstance c = targets.get(i);
             // face recto interdit (Rivalry of Warlords) : face verso sans question
-            pos[p] = ctx.canBeSpecialSummoned(picks[p]) && ctx.chooseOption(p, "ygocraft.select.position", List.of("ygocraft.option.attack",
+            pos[i] = ctx.canBeSpecialSummoned(c) && ctx.chooseOption(c.owner, "ygocraft.select.position", List.of("ygocraft.option.attack",
                     "ygocraft.option.defense_set")) == 0 ? BattlePosition.FACE_UP_ATTACK : BattlePosition.FACE_DOWN_DEFENSE;
         }
-        for (int p = 0; p < 2; p++) if (picks[p] != null) ctx.specialSummon(picks[p], p, pos[p]);
+        for (int i = 0; i < pos.length; i++) ctx.specialSummon(targets.get(i), targets.get(i).owner, pos[i]);
     }
 
     /** Relinquished, Thousand-Eyes Restrict : « Once per turn: target 1 monster your opponent controls; equip it to this card (max. 1) ». */

@@ -291,6 +291,14 @@ public final class EffectParts {
     /** Déclaration à l'activation : une option parmi {@code optionKeys} (clés de traduction ou « card:ID »). */
     public record Declaration(String promptKey, java.util.List<String> optionKeys) {}
 
+    /** Voir {@link Targeting#eachPlayer}. */
+    public record PerPlayer(java.util.function.BiFunction<EffectContext, Integer, java.util.List<com.ygocraft.engine.state.CardInstance>> choices)
+            implements CardFilter {
+        @Override public boolean test(EffectContext ctx, com.ygocraft.engine.state.CardInstance c) {
+            return choices.apply(ctx, 0).contains(c) || choices.apply(ctx, 1).contains(c);
+        }
+    }
+
     /** Filtre de carte (cibles, effets de zone, auras). */
     @FunctionalInterface
     public interface CardFilter {
@@ -341,6 +349,14 @@ public final class EffectParts {
         public Targeting now(EffectContext ctx) { return source == null ? this : source.apply(ctx); }
 
         public boolean setAllowed(EffectContext ctx, List<CardInstance> chosen) { return setRule == null || setRule.test(ctx, chosen); }
+
+        /**
+         * « Each player targets 1 … » : chacun choisit la sienne à l'activation (après le coût), le joueur du tour d'abord ; un
+         * joueur sans candidate est sauté (exiger les deux = à mettre dans la condition). Cibles lues à la résolution.
+         */
+        public static Targeting eachPlayer(java.util.function.BiFunction<EffectContext, Integer, List<CardInstance>> choices) {
+            return new Targeting(0, 0, new PerPlayer(choices), null, true, null);
+        }
 
         public static Targeting exactly(int n, CardFilter f) { return new Targeting(n, n, f); }
         public static Targeting upTo(int n, CardFilter f) { return new Targeting(1, n, f); }

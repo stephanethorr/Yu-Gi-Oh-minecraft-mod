@@ -225,7 +225,7 @@ class LodEngineRulesTest {
         CardInstance demolition = setTrap(e, DEMOLITION, 0, 1);
         play(e, 0, demolition);
         put(e, BIG, 0, ZoneType.MONSTER_ZONE, 0);                          // Démon
-        for (int i = 0; i < 3; i++) put(e, WEAK, 1, ZoneType.GRAVEYARD, -1);
+        for (int i = 0; i < 3; i++) { put(e, WEAK, 1, ZoneType.GRAVEYARD, -1); put(e, WEAK, 0, ZoneType.GRAVEYARD, -1); }
         com.ygocraft.engine.LonBatchATest.use(e, 0, demolition, "demolish");
         com.ygocraft.engine.MrdBatchBTest.drain(e);
         com.ygocraft.engine.LonBatchATest.use(e, 0, demolition, "demolish");

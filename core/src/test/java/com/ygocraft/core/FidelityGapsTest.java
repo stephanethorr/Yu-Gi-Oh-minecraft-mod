@@ -423,8 +423,9 @@ class FidelityGapsTest {
         d.settle();
         CardInstance dragon = d.grave("Lesser Dragon", 0);
         assertTrue(d.offer(0, d.hand("Monster Reborn", 0)).isEmpty(), "face recto : toujours refusé");
+        d.grave("Beaver Warrior", 1);
         d.activate(0, d.hand("The Shallow Grave", 0));
-        PendingDecision.SelectCards q = until(d, "ygocraft.select.shallow_grave");
+        PendingDecision.SelectCards q = until(d, "ygocraft.select.target");
         assertTrue(q.candidates().contains(dragon.uid));
         MfcBatchATest.pick(d, dragon);
         d.settle();

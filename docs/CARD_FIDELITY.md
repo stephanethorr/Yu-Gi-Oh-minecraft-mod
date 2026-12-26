@@ -54,11 +54,8 @@ Mécaniques ajoutées au moteur pour MRL :
 Corrigé en chemin : un déclencheur optionnel dont le coût est impayable (ex. Axe of Despair sans monstre à Sacrifier)
 n'est plus proposé.
 
-## Écarts restants (connus)
-
-**Spear Cretin**, **The Shallow Grave**, **Soul Demolition** : chaque joueur choisit son monstre à la résolution (EDOPro : les deux le ciblent à l'activation).
-**Tailor of the Fickle** choisit l'Équipement puis son nouveau monstre à la résolution (EDOPro : deux cibles dépendantes). **Kotodama** détruit sans chaîne (effet continu, comme EDOPro), par un observateur qui
-voit tout un lot d'événements à la fois (`EffectParts.EventListener.batch`) ; `FidelityGapsTest`.
+Kotodama détruit sans chaîne (effet continu, comme EDOPro), par un observateur qui voit tout un lot d'événements à la fois
+(`EffectParts.EventListener.batch`) ; « chaque joueur cible 1 carte » = `Targeting.eachPlayer`.
 
 # Vocabulaire des cartes (audit du 2026-12-01, étape 24b-bis)
 

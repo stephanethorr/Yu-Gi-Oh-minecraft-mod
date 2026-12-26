@@ -131,6 +131,9 @@ class FidGapsCTest {
         RealDuel d = new RealDuel();
         d.monster("Summoned Skull", 1);                                   // Démon : Soul Demolition utilisable
         d.grave("Beaver Warrior", 0);
+        d.grave("Beaver Warrior", 0);
+        d.grave("Beaver Warrior", 1);
+        d.grave("Beaver Warrior", 1);
         CardInstance demolition = d.setCard("Soul Demolition", 1);
         CardInstance torrential = d.setCard("Torrential Tribute", 1);
         d.advanceTo(2, Phase.MAIN1);
