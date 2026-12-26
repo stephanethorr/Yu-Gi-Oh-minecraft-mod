@@ -379,6 +379,7 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             graveyardTargetsAndDirectAttack(ctx);
             consultDuringChoices(ctx);
             newCardsSection(ctx);
+            abyrSection(ctx);
 
             // ---------------------------------------------------------------- boutique de boosters
             ctx.setScreen(() -> null);
@@ -2825,6 +2826,84 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
                 .mapToObj(i -> new com.ygocraft.engine.decision.PendingDecision.ActivatableEffect(i, "opt:" + keys.get(i), 1, 1, java.util.List.of()))
                 .toList(), 60);
     }
+    /**
+     * Abyss Rising : huit effets du Cimetière à la fois, Invocations grisées (nom rappelé, coût absent), Compteurs Glace,
+     * Matériels Xyz et choix propres à l'extension. Captures 81_.
+     */
+    private static void abyrSection(ClientGameTestContext ctx) {
+        var gy = ZoneType.GRAVEYARD;
+        var mz = ZoneType.MONSTER_ZONE;
+        var hand = ZoneType.HAND;
+        int me = YgoClientNetworking.DUEL.bottomPlayer(), opp = 1 - me;
+        long[] grave = {51282878L, 21767650L, 66853752L, 60316373L, 19310321L, 45705025L, 18988391L, 84650463L};
+        long swallow = 2521011L, snowdust = 67675300L, dragon = 43748308L, gaios = 74371660L, dweller = 21044178L;
+        var cards = new java.util.ArrayList<CardView>();
+        for (int i = 0; i < grave.length; i++) cards.add(fakeCard(9401 + i, grave[i], me, gy, i));
+        cards.addAll(List.of(fakeCard(9421, swallow, me, hand, -1), fakeCard(9422, snowdust, me, hand, -1),
+                fakeCard(9423, dragon, me, hand, -1), fakeCard(9431, gaios, me, mz, 1), fakeCard(9432, dweller, me, mz, 3),
+                fakeCard(9433, 32452818L, opp, mz, 2),
+                new CardView(9441, grave[0], me, ZoneType.OVERLAY, 9431, null, true, 0, 0)));
+        var base = YgoClientNetworking.DUEL.view();
+        String procedure = com.ygocraft.engine.state.DuelView.Marker.PROCEDURE;
+        String blocked = com.ygocraft.engine.state.DuelView.Marker.PROCEDURE_BLOCKED;
+        var markers = List.of(new com.ygocraft.engine.state.DuelView.Marker(9421, procedure, 0),
+                new com.ygocraft.engine.state.DuelView.Marker(9421, blocked, 0),
+                new com.ygocraft.engine.state.DuelView.Marker(9422, procedure, com.ygocraft.engine.state.DuelView.Marker.PICK_BOTH),
+                new com.ygocraft.engine.state.DuelView.Marker(9423, com.ygocraft.engine.state.DuelView.Marker.NO_NORMAL_SUMMON, 1),
+                new com.ygocraft.engine.state.DuelView.Marker(9431, com.ygocraft.engine.state.DuelView.Marker.MATERIALS, 1),
+                new com.ygocraft.engine.state.DuelView.Marker(9431, "shown_ice", 3),
+                new com.ygocraft.engine.state.DuelView.Marker(9433, "shown_ice", 12));
+        ctx.runOnClient(mc -> {
+            screen(mc).testClearOverlays();
+            YgoClientNetworking.DUEL.apply(new com.ygocraft.core.protocol.Message.DuelSnapshot(YgoClientNetworking.DUEL.duelId(),
+                    YgoClientNetworking.DUEL.seq(), new com.ygocraft.engine.state.DuelView(base.viewer(), 3, me, "MAIN1",
+                    List.of(8000, 8000), List.of(3, 1), List.of(30, 30), List.of(1, 0), cards, List.of(), markers), List.of()));
+        });
+        var effects = new java.util.ArrayList<com.ygocraft.engine.decision.PendingDecision.ActivatableEffect>();
+        for (int i = 0; i < grave.length; i++) effects.add(choice(9401 + i, "activate", 0));
+        ask(ctx, 3101, PromptKind.OPEN, null, effects);
+        ctx.waitTicks(40);
+        ctx.takeScreenshot("81_abyr_huit_effets_du_cimetiere");
+        press(ctx, "ygocraft.ui.action.more_from_gy");                  // huit effets : les derniers passent par la pile
+        ctx.waitTicks(5);
+        ctx.takeScreenshot("81_abyr_plus_de_boutons");
+        ctx.runOnClient(mc -> screen(mc).testClosePile());
+        ctx.runOnClient(mc -> screen(mc).testClickZone(true, gy));
+        ctx.waitTicks(5);
+        ctx.runOnClient(mc -> screen(mc).testClickSelect(9401));
+        ctx.waitTicks(10);
+        ctx.takeScreenshot("81_abyr_cimetiere_pile");
+        if (!ctx.computeOnClient(mc -> screen(mc).testButtonKeys()).contains("ygocraft.ui.action.activate"))
+            throw new AssertionError("Cimetière : pas de bouton Activer sur la carte cliquée");
+        ctx.runOnClient(mc -> screen(mc).testClosePile());
+
+        for (int uid : new int[]{9421, 9422, 9423, 9431}) {
+            ctx.runOnClient(mc -> screen(mc).testClickCard(uid));
+            ctx.waitTicks(20);
+            var keys = ctx.computeOnClient(mc -> screen(mc).testButtonKeys());
+            ctx.takeScreenshot("81_abyr_carte_" + uid);
+            boolean special = keys.contains("ygocraft.ui.action.special_summon");
+            boolean summon = keys.contains("ygocraft.ui.action.summon");
+            if (uid == 9421 && special) throw new AssertionError("Swallow sans 3 Formations : " + keys);
+            if (uid == 9422 && !special) throw new AssertionError("Snowdust Dragon : " + keys);
+            if (uid == 9423 && (summon || !keys.contains("ygocraft.ui.action.set"))) throw new AssertionError("Nom rappelé : " + keys);
+        }
+
+        var texts = new String[][]{{"ygocraft.select.level_gain", "level_one", "level_two"},
+                {"ygocraft.select.top_or_bottom", "deck_top", "deck_bottom"},
+                {"ygocraft.select.duston_more", "yes", "no"},
+                {"ygocraft.select.position", "face_up_attack", "face_down_defense"}};
+        for (int i = 0; i < texts.length; i++) {
+            String[] t = texts[i];
+            int seq = 3102 + i;
+            ctx.runOnClient(mc -> YgoClientNetworking.DUEL.apply(optionPrompt(seq, t[0],
+                    List.of("ygocraft.option." + t[1], "ygocraft.option." + t[2]))));
+            ctx.waitTicks(10);
+            ctx.takeScreenshot("81_abyr_choix_" + t[1]);
+        }
+        ask(ctx, 3110, PromptKind.OPEN, null, List.of());
+    }
+
     /**
      * Cartes récentes vues par un joueur : effet du Cimetière, deux boutons, longue liste d'options, Matériels Xyz,
      * Invocation depuis la main, longs textes. Chaque bouton attendu doit exister ; les captures 80_ montrent la lisibilité.

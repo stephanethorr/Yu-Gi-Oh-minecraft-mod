@@ -134,7 +134,7 @@ class AbyrGTest {
     }
 
     /** 1 Compteur Glace sur chaque monstre face recto : Snow Dragon détruit par Tribute to the Doomed. */
-    private static void snowfall(RealDuel d) {
+    static void snowfall(RealDuel d) {
         CardInstance snow = d.monster("Snow Dragon", 0), doom = d.hand("Tribute to the Doomed", 0), cost = d.hand("Beaver Warrior", 0);
         d.activate(0, doom, snow);
         d.passThenPick(cost);

@@ -898,10 +898,14 @@ public final class DuelEngine {
                 || hasOwnRule(c, EffectParts.RestrictionKind.PROCEDURE_TRIBUTES_EITHER_FIELD) ? DuelView.Marker.PICK_BOTH
                 : DuelView.Marker.PICK_OWN;
         out.add(new DuelView.Marker(c.uid, DuelView.Marker.PROCEDURE, pick));
-        // « sans matériel » : la condition EST la procédure
-        if (proc.banishCount() == 0 && proc.materials() instanceof EffectParts.NoMaterials
+        // grisé : nom interdit (Lion Emperor), cartes à payer ou 4 Compteurs Glace absents, ou, « sans matériel », condition fausse
+        Ctx ice = new Ctx(c, player, List.of());
+        if (summonBlocked(c, player) || hasOwnRule(c, EffectParts.RestrictionKind.PROCEDURE_REMOVES_4_ICE_COUNTERS)
+                && state.allCards().stream().filter(x -> x.zone().isOnField()).mapToInt(x -> ice.cardCounter(x, EffectContext.ICE_COUNTER)).sum() < 4
+                || (proc.banishCount() > 0 ? banishingProcedure(player, c, proc, true) != null
+                : proc.materials() instanceof EffectParts.NoMaterials
                 && !hasOwnRule(c, EffectParts.RestrictionKind.PROCEDURE_ALSO_FROM_DECK)
-                && !proc.materials().test(new Ctx(c, player, List.of()), List.of()))
+                && !proc.materials().test(new Ctx(c, player, List.of()), List.of())))
             out.add(new DuelView.Marker(c.uid, DuelView.Marker.PROCEDURE_BLOCKED, 0));
     }
 
@@ -1305,7 +1309,7 @@ public final class DuelEngine {
         if (summonForbidden(true, player)) return E_SUMMON_FORBIDDEN;
         if (!summonConditionMet(m, player)) return E_SUMMON_FORBIDDEN;           // Guardian Grarl
         if (uniqueCopyControlled(m, player)) return E_INVALID_CARD;              // Alien Overlord
-        if (proc.banishCount() > 0) return banishingProcedure(player, m, proc);
+        if (proc.banishCount() > 0) return banishingProcedure(player, m, proc, false);
         boolean sends = hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_ALSO_FROM_DECK), fromDeck = m.zone() == ZoneType.DECK;
         boolean deckOnly = hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_ONLY_FROM_DECK);
         if (deckOnly && !fromDeck) return E_INVALID_CARD;
@@ -1479,7 +1483,8 @@ public final class DuelEngine {
                 proc.materials().test(ctx, chosen.stream().filter(c -> c != x).toList()));
     }
 
-    private String banishingProcedure(int player, CardInstance m, EffectParts.SummonProcedure proc) {
+    /** {@code probe} : vérifie seulement que les cartes à payer existent, sans ouvrir la demande (marqueur de l'écran). */
+    private String banishingProcedure(int player, CardInstance m, EffectParts.SummonProcedure proc, boolean probe) {
         Ctx ctx = new Ctx(m, player, List.of());
         boolean fromField = hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_BANISHES_FROM_FIELD);          // Vampire Genesis
         boolean all = hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_BANISHES_ALL_FIELD_AND_GRAVEYARD);   // Ananta
@@ -1516,6 +1521,7 @@ public final class DuelEngine {
         if (!procedureZone(player, all || proc.banishMore() ? leaving : Math.min(leaving, proc.banishCount()))) return E_NO_ZONE;
         if (!canPayHandTax(player, m, true)) return E_HAND_TAX;
         if (!proc.banishEach().isEmpty() && !proc.eachMatched(ctx, options)) return E_MATERIALS;     // un de chaque
+        if (probe) return null;
         pendingBanishProcedureUid = m.uid;
         pendingSelect = new PendingDecision.SelectCards(player, detaches ? "ygocraft.select.detach" : proc.sends() ? "ygocraft.select.send_to_graveyard" : fromField || either ? "ygocraft.select.banish_field" : "ygocraft.select.banish_graveyard", options.stream().map(c -> c.uid).toList(),
                 options.stream().map(c -> c.data.id()).toList(), all ? options.size() : proc.banishCount(), proc.banishMore() ? options.size() : proc.banishCount());
@@ -6408,7 +6414,11 @@ public final class DuelEngine {
                 int fewer = h.data.isMonster() ? restrictions(h, EffectParts.RestrictionKind.ONE_FEWER_TRIBUTE_SUMMON) : 0;
                 if (fewer > 0) out.add(new DuelView.Marker(h.uid, DuelView.Marker.ONE_FEWER_TRIBUTE_SUMMON, fewer));
             }
-            for (CardInstance h : state.player(viewer).hand()) procedureMarker(out, h, viewer);
+            for (CardInstance h : state.player(viewer).hand()) {
+                procedureMarker(out, h, viewer);
+                if (h.data.isMonster() && summonBanned(h, viewer, EffectParts.RestrictionKind.CONTROLLER_CANNOT_NORMAL_SUMMON_MATCHING))
+                    out.add(new DuelView.Marker(h.uid, DuelView.Marker.NO_NORMAL_SUMMON, 1));
+            }
             for (CardInstance g : state.player(viewer).graveyard())                                        // Endymion, Machina Fortress
                 if (hasOwnRule(g, EffectParts.RestrictionKind.PROCEDURE_ALSO_FROM_GRAVEYARD)) procedureMarker(out, g, viewer);
         }

@@ -57,6 +57,8 @@ public record DuelView(int viewer, int turnNumber, int turnPlayer, String phase,
         /** Monstre Xyz : nombre de Matériels attachés (ci-dessus) ; Gemini : voir ci-dessous. */
         public static final String GEMINI_ACTIVE = "gemini_active";
         public static final String NO_TRIBUTE = "no_tribute";
+        /** Carte de la main : son nom ne peut pas être Invoqué Normalement ce tour (Lion Emperor) ; la Pose reste permise. */
+        public static final String NO_NORMAL_SUMMON = "no_normal_summon";
         /** Carte de la main : Invocation / Pose par Sacrifice avec 1 Sacrifice de moins (Simorgh, Geartown). */
         public static final String ONE_FEWER_TRIBUTE = "one_fewer_tribute";
         /** Valeur = nombre de Sacrifices en moins à l'Invocation Normale (la Pose garde les siens). */

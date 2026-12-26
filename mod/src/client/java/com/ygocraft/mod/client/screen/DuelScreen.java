@@ -385,6 +385,7 @@ public final class DuelScreen extends Screen {
             case DuelView.Marker.BORROWED_TRIBUTE -> "\u2620";
             case DuelView.Marker.BORROWED_MATERIAL -> "\u21C4";
             case DuelView.Marker.NO_TRIBUTE -> "0\u2605";
+            case DuelView.Marker.NO_NORMAL_SUMMON -> "\u2718";
             case DuelView.Marker.ONE_TRIBUTE -> "1\u2605";
             case DuelView.Marker.PROCEDURE -> "\u2191";
             case DuelView.Marker.PROCEDURE_BLOCKED -> "";
@@ -1078,7 +1079,8 @@ public final class DuelScreen extends Screen {
                 acts.add(action("ygocraft.ui.action.special_summon", () -> beginHandProcedure(c.uid(), v, me)));
             if (c.zone() == ZoneType.HAND && main && info.isMonster() && !info.needsSpecialProcedure() && !nomi) {
                 int tributes = tributesFor(c, info);
-                acts.add(action("ygocraft.ui.action.summon", () -> summon(c.uid(), fewerForSummon(c, tributes), false)));
+                if (duel.view().markersOf(c.uid()).stream().noneMatch(m -> m.key().equals(DuelView.Marker.NO_NORMAL_SUMMON)))
+                    acts.add(action("ygocraft.ui.action.summon", () -> summon(c.uid(), fewerForSummon(c, tributes), false)));
                 if (!ClientCardData.mustTributeThree(c.cardId())) acts.add(action("ygocraft.ui.action.set", () -> summon(c.uid(), tributes, true)));
             } else if (c.zone() == ZoneType.HAND && main && info.isMonster() && ClientCardData.normalSetOnly(c.cardId())) {
                 int tributes = tributesFor(c, info);   // « (but can be Normal Set) »
@@ -1118,7 +1120,11 @@ public final class DuelScreen extends Screen {
         int rows = Math.min(acts.size(), (a.y() + a.h() - layout.detailPanel.y() - 40) / 18);
         int y = Math.min(a.y(), a.y() + a.h() - rows * 18);
         actionTop = y;
-        for (UiButton b : acts.subList(0, Math.max(0, rows))) {
+        List<UiButton> shown = new ArrayList<>(acts.subList(0, Math.max(0, rows)));
+        if (acts.size() > rows && rows > 0)        // trop d'effets du Cimetière : le dernier bouton ouvre la pile, où ils sont tous
+            shown.set(rows - 1, new UiButton(new Rect(0, 0, 0, 0), Component.translatable("ygocraft.ui.action.more_from_gy",
+                    acts.size() - rows + 1), () -> openPile(true, ZoneType.GRAVEYARD)));
+        for (UiButton b : shown) {
             buttons.add(new UiButton(new Rect(a.x() + 4, y, a.w() - 8, 16), b.label(), b.onClick()));
             y += 18;
         }
