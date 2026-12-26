@@ -309,6 +309,19 @@ class Dt07bCTest {
         assertTrue(d.events(com.ygocraft.engine.event.DuelEvent.ControlChanged.class).isEmpty());
     }
 
+    @Test
+    void coppeliaSeesTheOpposingLavaGolemTribute() {
+        RealDuel d = d();
+        CardInstance cop = d.monster("Evilswarm Coppelia", 1), other = d.monster(FILLER, 1);
+        CardInstance golem = d.hand("Lava Golem", 0);
+        d.monster("Gene-Warped Warwolf", 0);
+        d.ok(0, new Action.ProcedureSummon(golem.uid, java.util.List.of(cop.uid, other.uid), Action.ANY_ZONE));
+        for (int n = 0; n < 6 && d.decision() instanceof PendingDecision.SelectCards q; n++)
+            d.ok(q.player(), new Action.Select(q.optionKeys().isEmpty() ? q.candidates().subList(0, q.min()) : java.util.List.of(0)));
+        assertEquals(ZoneType.GRAVEYARD, zone(d, cop));
+        assertTrue(d.decision() instanceof PendingDecision.PlaceTrigger q && q.player() == 1, "déclencheur proposé : " + d.decision());
+    }
+
     // ------------------------------------------------------------------ Xyz
 
     @Test

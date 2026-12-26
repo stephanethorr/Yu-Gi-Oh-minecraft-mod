@@ -84,7 +84,9 @@ final class CblzScriptsH {
         CardInstance t = ctx.target(0);
         if (!ctx.isStillValidTarget(t) || !negatable(ctx, t)) return;
         int life = t.incarnation();
-        ctx.restrictThisTurn(RestrictionKind.NEGATE_EFFECTS_THIS_TURN, (c2, c) -> c == t && c.incarnation() == life);
+        ctx.setCardCounter(t, "eot:breakthrough", 1);                  // effacé si retourné face verso
+        ctx.restrictThisTurn(RestrictionKind.NEGATE_EFFECTS_THIS_TURN,
+                (c2, c) -> c == t && c.incarnation() == life && c2.cardCounter(c, "eot:breakthrough") == 1);
     }
 
     /** Message in a Bottle : 3 Niveaux différents. */

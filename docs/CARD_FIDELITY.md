@@ -8,15 +8,14 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
 ## Écarts restants (connus)
 
 - ABYR / CBLZ lot B : Spellbook of the Master choisit la Magie copiée avec la carte révélée (coût), sans la « cibler » pour le
-  moteur ; Tannhauser Gate ne passe pas devant un « le Niveau devient N ce tour » posé avant ; Madolche Ticket ignore un
+  moteur ; Madolche Ticket ignore un
   retour fait hors `returnToHand` / mélange au Deck (ex. Piège-Monstre redevenu Posé).
-- ABYR / CBLZ, lot C : Evilswarm Coppelia ne voit pas un retrait adverse hors chaîne autre
-  qu'au combat (Sacrifice pour Lava Golem).
+- ABYR / CBLZ, lot C : Evilswarm Coppelia ne voit pas un retrait adverse hors chaîne autre qu'au combat ou par une Invocation
+  par procédure (ex. Sacrifice via Soul Exchange).
 - ABYR lot D : Fire Formation - Tenken : « insensible » couvre les effets résolus, les restrictions, les auras et les ATK/DEF d’origine ; un effet continu qui passerait par une autre voie du moteur (aucun connu dans le pool) s’appliquerait encore.
 - ABYR/CBLZ lot F : Dododo Bot ignore les autres cartes dès sa déclaration d'attaque, mais garde les modificateurs et règles
   déjà appliqués avant ; Heroic Advance redirige puis suit la Damage Step normale (des effets peuvent encore s'y activer).
 - Star Drawing (lot H ABYR) : la pioche « gagnée » est portée par le Matériel, pas par le Xyz (une réponse qui vise « l'effet du Xyz » ne la voit pas), comme Gagaga Girl.
-- Breakthrough Skill : un monstre remis face verso puis retourné le même tour reste annulé (EDOPro lève l'annulation).
 - Pyrotech Mech - Shiryu : « Invoqué ainsi » = 1 seul monstre Sacrifié (un monstre comptant pour 2 Sacrifices passe aussi par là).
 - ABYR / CBLZ lot G : Memory of an Adversary (position de retour choisie à la résolution, pas à la End Phase : un effet différé ne pose pas
   de question) ; Gishki Psychelone (la carte regardée est montrée à tous, spectateurs compris) ; Xyz Tribalrivals (ne s'active pas si le

@@ -1336,7 +1336,9 @@ public final class DuelEngine {
         if (counters != null) addSpellCounters(counters, -6);
         boolean back = hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_RETURNS_TO_HAND);             // Mist Condor
         if (!proc.selectsMaterials()) for (CardInstance c : mats) {
+            boolean theirs = c.controller() != player;
             moveCard(c, back ? ZoneType.HAND : ZoneType.GRAVEYARD, -1);
+            if (theirs) removedBy.put(c.uid, new int[]{c.incarnation(), player});       // Coppelia : retiré par l'adversaire (Lava Golem)
             if (!sends && !back && state.card(c.uid) != null) tributedFor.put(c.uid, new int[]{c.incarnation(), m.uid});   // Turret Warrior
         }
         if (hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_SHUFFLES_GRAVEYARD_MONSTERS)) {                 // Exodius
@@ -5447,6 +5449,8 @@ public final class DuelEngine {
      * un bonus déjà effacé.
      */
     private void turnFaceDown(CardInstance c) {
+        negatedVictims.remove(c.uid);                       // une annulation ne survit pas au retournement face verso
+        levelThisTurn.remove(c.uid);
         attributeChanges.remove(c.uid);                     // l'Attribut changé se perd face verso
         cardCounters.remove(c.uid + ":" + NEW_ATTRIBUTE);
         cardCounters.remove(c.uid + ":" + EffectContext.ICE_COUNTER);
@@ -8826,6 +8830,7 @@ public final class DuelEngine {
             silentMutation = true;
             if (key.equals(A_COUNTER) && value < cardCounter(c, key)) incubate();
             cardCounters.put(c.uid + ":" + key, new int[]{c.incarnation(), value});
+            if (key.equals(LEVEL_FIXED_KEY)) levelThisTurn.remove(c.uid);   // « devient N » passe devant un « N ce tour » antérieur
         }
 
         private void incubate() {

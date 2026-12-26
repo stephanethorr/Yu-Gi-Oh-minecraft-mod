@@ -231,6 +231,22 @@ class CblzHTest {
     }
 
     @Test
+    void breakthroughNegationEndsWhenTheMonsterIsFlippedDown() {
+        RealDuel d = turn(1);
+        CardInstance trap = d.setCard("Breakthrough Skill", 0), moon = d.hand("Book of Moon", 0);
+        CardInstance foe = d.monster("Marauding Captain", 1);
+        d.activate(0, trap, foe);
+        d.passAll();
+        d.settle();
+        assertTrue(Dt07bCTest.negated(d, d.e.state().card(foe.uid)));
+        d.activate(0, moon, foe);
+        d.passAll();
+        d.e.state().card(foe.uid).setPosition(com.ygocraft.engine.state.BattlePosition.FACE_UP_ATTACK);
+        d.e.state().card(foe.uid).setFaceUp(true);
+        assertFalse(Dt07bCTest.negated(d, d.e.state().card(foe.uid)));
+    }
+
+    @Test
     void messageInABottleSummonsThreeAndCostsFourThousandWithoutXyz() {
         RealDuel d = turn(1);
         emptyHand(d, 0);
