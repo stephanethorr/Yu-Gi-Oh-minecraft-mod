@@ -1662,5 +1662,11 @@
   "ygocraft.select.chain_effect": "Choisissez l'effet",
   "ygocraft.option.deck_to_grave": "Au Cimetière",
   "ygocraft.option.deck_to_top": "Sur le Deck",
-  "ygocraft.select.destroy_cards": "Choisissez les cartes à détruire"
+  "ygocraft.select.destroy_cards": "Choisissez les cartes à détruire",
+  "ygocraft.ui.action.activate.nova#monsters": "Détacher 3",
+  "ygocraft.ui.action.activate.nova#cards": "Détacher 5",
+  "ygocraft.ui.action.activate.gust#draw": "Recycler+piocher",
+  "ygocraft.ui.action.activate.gust#revive": "Ranimer",
+  "ygocraft.ui.action.activate.grave_rise": "Depuis Cimet.",
+  "ygocraft.ui.action.activate.hand_rise": "Depuis la main"
 }

@@ -1662,5 +1662,11 @@
   "ygocraft.select.chain_effect": "Choose the effect",
   "ygocraft.option.deck_to_grave": "Send to the GY",
   "ygocraft.option.deck_to_top": "Place on top",
-  "ygocraft.select.destroy_cards": "Choose the cards to destroy"
+  "ygocraft.select.destroy_cards": "Choose the cards to destroy",
+  "ygocraft.ui.action.activate.nova#monsters": "Detach 3",
+  "ygocraft.ui.action.activate.nova#cards": "Detach 5",
+  "ygocraft.ui.action.activate.gust#draw": "Recycle, draw",
+  "ygocraft.ui.action.activate.gust#revive": "Revive",
+  "ygocraft.ui.action.activate.grave_rise": "From GY",
+  "ygocraft.ui.action.activate.hand_rise": "From hand"
 }

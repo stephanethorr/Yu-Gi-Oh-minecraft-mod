@@ -270,6 +270,8 @@ public interface EffectContext {
     int cardsDrawnByEffectThisTurn(int player);
     /** Carte dont l'effet (maillon en résolution) a envoyé {@code c} du Terrain à ce Cimetière, sinon null (Malice Doll of Demise). */
     com.ygocraft.engine.card.CardData sentToGraveyardBy(CardInstance c);
+    /** Carte dont le COÛT d'activation a envoyé {@code c} au Cimetière (Atlantes : « sent to the GY to activate »), ou null. */
+    com.ygocraft.engine.card.CardData sentAsCostBy(CardInstance c);
     /** Comme {@link #sentToGraveyardBy}, pour une carte envoyée depuis la main (Pinecono). */
     com.ygocraft.engine.card.CardData sentFromHandBy(CardInstance c);
     /** Ce monstre a été Invoqué Normalement (Sacrifice compris) ou par Flip ce tour-ci. */
@@ -374,7 +376,9 @@ public interface EffectContext {
     /** « Immediately after this effect resolves, Normal Summon/Set 1 monster » : choix (monstre, face, Sacrifices) puis Invocation ; à appeler avant toute mutation. */
     default boolean normalSummonNow() { return normalSummonNow(c -> true); }
     /** Comme {@link #normalSummonNow()}, parmi les monstres de la main acceptés par {@code which} (Gemini Summoner). */
-    boolean normalSummonNow(java.util.function.Predicate<CardInstance> which);
+    default boolean normalSummonNow(java.util.function.Predicate<CardInstance> which) { return normalSummonNow(which, true); }
+    /** {@code maySet} faux : « You can Normal Summon » sans « /Set » (Pahunder). */
+    boolean normalSummonNow(java.util.function.Predicate<CardInstance> which, boolean maySet);
     /** Monstres de votre main qui demandent {@code tributes} Sacrifices et que vous pourriez Invoquer / Poser maintenant sans Sacrifice. */
     List<CardInstance> normalSummonableWithoutTributes(int tributes);
     /** Choix parmi {@link #normalSummonableWithoutTributes} puis Invocation / Pose Normale du tour ; à appeler avant toute mutation (Mausoleum of the Emperor). */
@@ -1006,6 +1010,8 @@ public interface EffectContext {
      * libre, il est envoyé au Cimetière (Different Dimension Gate).
      */
     boolean returnToField(CardInstance c, int player, BattlePosition position);
+    /** « to the same Monster Card Zone » : revient dans la zone {@code zone} si elle est vide, sinon reste banni. */
+    boolean returnToZone(CardInstance c, int player, int zone, BattlePosition position);
 
     /** Détruite sur le Terrain (combat ou effet) et envoyée au Cimetière pendant CE tour, toujours au Cimetière (Twin-Headed Behemoth). */
     boolean destroyedOnFieldThisTurn(CardInstance c);
@@ -1143,6 +1149,8 @@ public interface EffectContext {
 
     /** Nombre d'Invocations Normales (Sacrifices compris, pas les Poses) faites par ce joueur depuis le début du duel. */
     int normalSummonCount(int player);
+    /** Invocations Normales (ou par Sacrifice) par {@code player} ce tour d'un monstre nommé {@code name}. */
+    int normalSummonsNamed(int player, String name);
 
     /** Le Type qu'avait ce monstre quand il a quitté le Terrain (changements de Type compris). */
     com.ygocraft.engine.card.MonsterRace raceWhenItLeftTheField(CardInstance c);
