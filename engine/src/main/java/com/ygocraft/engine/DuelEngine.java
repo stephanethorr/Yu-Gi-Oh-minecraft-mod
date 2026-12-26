@@ -647,7 +647,10 @@ public final class DuelEngine {
         PlayerState ps = state.player(player);
         int required = tributesNeeded(c, tributeUids, set);
         boolean discardsHand = hasOwnRule(c, EffectParts.RestrictionKind.NORMAL_SUMMON_DISCARDS_HAND);
-        boolean noTribute = !discardsHand && required == 0 && SummonRules.tributesRequired(effectiveLevel(c)) > 0 && hasOwnRule(c, EffectParts.RestrictionKind.MAY_SUMMON_WITHOUT_TRIBUTES);
+        boolean noTribute = !discardsHand && required == 0 && SummonRules.tributesRequired(effectiveLevel(c)) > 0
+                && (hasOwnRule(c, EffectParts.RestrictionKind.MAY_SUMMON_WITHOUT_TRIBUTES) || !set && tributeUids.isEmpty()
+                && !restricted(c, EffectParts.RestrictionKind.NORMAL_SUMMONED_WITHOUT_TRIBUTES)
+                && ownRuleAllows(c, EffectParts.RestrictionKind.MAY_NORMAL_SUMMON_WITHOUT_TRIBUTES_IF, c));
         // Necroshade : sa dispense n'est consommée que si aucune autre règle ne permettait déjà l'Invocation sans Sacrifice
         CardInstance waiver = !set && tributeUids.isEmpty() && !noTribute && SummonRules.tributesRequired(effectiveLevel(c)) > 0
                 && !restricted(c, EffectParts.RestrictionKind.NORMAL_SUMMONED_WITHOUT_TRIBUTES)
@@ -2879,6 +2882,7 @@ public final class DuelEngine {
         damageNegations.clear();
         doubledDamageLinks.clear();
         drawDiscards.clear();
+        graveLockVictims.clear();
         costValues.clear();
         recentEvents = List.copyOf(events);
         checkStateBased();
@@ -3228,6 +3232,12 @@ public final class DuelEngine {
         }
         pendingAttack = null;
         punch = null;
+        graveLockVictims.clear();
+        if (graveLockAttack != null && graveLockAttack[1] == attackSerial)      // Dododo Warrior : les détruits de ce combat
+            for (int uid : lastBattle) {                                        // déclenchent ici après la Damage Step
+                CardInstance v = state.card(uid);
+                if (v != null && v.zone() == ZoneType.GRAVEYARD && v.controller() != graveLockAttack[0]) graveLockVictims.add(uid);
+            }
         state.setDamageTiming(null);
         state.setBattleStep(BattleStep.BATTLE);
         events.add(new DuelEvent.PhaseChanged(Phase.BATTLE, BattleStep.BATTLE, null));
@@ -4287,6 +4297,7 @@ public final class DuelEngine {
         if (p != Phase.BATTLE || step == BattleStep.START) { battleAttackers.clear(); directDeclarations.clear(); }
         if (p != Phase.BATTLE) revertTempMods(EffectContext.Until.END_OF_BATTLE_PHASE);
         if (p == Phase.BATTLE && state.phase() != Phase.BATTLE) battlePhaseLosses = battleLosses.size();
+        if (p == Phase.BATTLE) battlePhaseTurn = state.turnNumber();
         state.setPhase(p);
         state.setBattleStep(step);
         if (step != BattleStep.BATTLE) replayAttacker = -1;     // le rejeu ne survit pas à un changement d'étape
@@ -4664,6 +4675,8 @@ public final class DuelEngine {
         if (to == ZoneType.BANISHED && from != to && resolving != null && resolving.source().data.isMonster()   // Mirror of the Ice Barrier
                 && resolving.effect().type() != EffectType.CARD_ACTIVATION)
             monsterBanishers.put(c.uid, new int[]{c.incarnation(), resolving.controller()});
+        if (to == ZoneType.BANISHED && from != to && resolving != null)
+            banisherCards.put(c.uid, new long[]{c.incarnation(), resolving.source().data.id()});
         if (from == ZoneType.MONSTER_ZONE && to != from && resolving != null)                  // Fortune Lady Light ; shortcut: « par un effet » = pendant un maillon, élargir si une carte hors chaîne l'exige
             leftByEffect.put(c.uid, c.incarnation());
         if (from == ZoneType.MONSTER_ZONE && to != from && to != ZoneType.OVERLAY && resolving != null)
@@ -4707,6 +4720,7 @@ public final class DuelEngine {
     private final Map<Integer, Integer> leftByEffect = new HashMap<>();   // sorti d'une Zone Monstre par un effet : uid → incarnation
     private final Map<Integer, int[]> removedBy = new HashMap<>();   // uid -> {incarnation, joueur de l'effet qui l'a retiré}
     private final Map<Integer, int[]> monsterBanishers = new HashMap<>(); // uid banni → {incarnation, contrôleur de l'effet de monstre}
+    private final Map<Integer, long[]> banisherCards = new HashMap<>();  // uid banni → {incarnation, id de la carte de l'effet}
     private final Map<Integer, Object[]> costSenders = new HashMap<>();   // uid → {incarnation, carte dont le coût l'a envoyée au Cimetière}
     private final Map<Integer, Object[]> graveSenders = new HashMap<>(); // uid → {incarnation, carte dont l'effet l'a envoyée du Terrain au Cimetière}
     private final Map<Integer, Object[]> handSenders = new HashMap<>();   // idem, envoyée de la main
@@ -5137,6 +5151,7 @@ public final class DuelEngine {
     private int secondBattleTurn = -1, secondBattlePlayer = -1;
     /** Thunder of Ruler : tour sans Battle Phase (une Battle Phase « sautée » par Great Long Nose reste à sauter). */
     private int noBattlePhaseTurn = -1;
+    private int battlePhaseTurn = -1;
 
     private final Map<Integer, int[]> effectShieldUsed = new HashMap<>();    // Abyssal Kingshark : {incarnation, tour}
 
@@ -5164,7 +5179,7 @@ public final class DuelEngine {
             if (t == null || t[0] != c.incarnation() || t[1] != state.turnNumber()) t = new int[]{c.incarnation(), state.turnNumber(), 0};
             if (t[2] < 2) { t[2]++; twiceShieldUsed.put(c.uid, t); return true; }
         }
-        if (spendsOncePerTurnShield(c)) return true;
+        if (spendsOncePerTurnShield(c) || spendsTwiceShield(c)) return true;
         if (!restricted(c, EffectParts.RestrictionKind.ONCE_PER_TURN_BATTLE_INDESTRUCTIBLE)) return equipShield(c);
         int[] u = battleShieldUsed.get(c.uid);
         if (u != null && u[0] == c.incarnation() && u[1] == state.turnNumber()) return false;
@@ -5178,6 +5193,17 @@ public final class DuelEngine {
         int[] u = effectShieldUsed.get(c.uid);
         if (u != null && u[0] == c.incarnation() && u[1] == state.turnNumber()) return false;
         effectShieldUsed.put(c.uid, new int[]{c.incarnation(), state.turnNumber()});
+        return true;
+    }
+
+    /** Gagagashield : deux protections par tour, combat et effets confondus. */
+    private boolean spendsTwiceShield(CardInstance c) {
+        if (!restricted(c, EffectParts.RestrictionKind.TWICE_PER_TURN_INDESTRUCTIBLE)) return false;
+        String key = c.uid + ":~twice";
+        int[] t = cardCounters.get(key);
+        int used = t == null || t[0] != c.incarnation() || t[1] / 4 != state.turnNumber() ? 0 : t[1] % 4;
+        if (used >= 2) return false;
+        cardCounters.put(key, new int[]{c.incarnation(), state.turnNumber() * 4 + used + 1});
         return true;
     }
 
@@ -5355,6 +5381,10 @@ public final class DuelEngine {
     /** The End of Anubis : l'effet a été activé depuis le Cimetière, ou cible une carte qui s'y trouve encore. */
     private boolean graveyardEffectNegated(ChainLink link) {
         if (graveActivationNegationTurn == state.turnNumber() && graveyardLinks.contains(link.number())) return true;   // Silent Graveyard
+        if (graveLockAttack != null && pendingAttack != null && graveLockAttack[1] == attackSerial
+                && graveLockAttack[0] != link.controller() && graveyardLinks.contains(link.number())) return true;       // Dododo Warrior
+        if (link.effect().type() == EffectType.TRIGGER && graveyardLinks.contains(link.number())
+                && graveLockVictims.contains(link.source().uid)) return true;
         if (!ruleActive(EffectParts.RestrictionKind.NEGATE_GRAVEYARD_EFFECTS)) return false;
         if (graveyardLinks.contains(link.number())) return true;
         for (int i = 0; i < link.targetUids().size(); i++) {
@@ -5879,6 +5909,7 @@ public final class DuelEngine {
         if (spell == monster) return false;
         if (spell.data.isTrap()) return ignoresTraps(monster);                 // Elemental HERO Wildheart
         if (!spell.data.isSpell()) return false;
+        if (immuneNow(monster)) return true;
         return restricted(monster, EffectParts.RestrictionKind.UNAFFECTED_BY_SPELLS)
                 || spellController != monster.controller() && restricted(monster, EffectParts.RestrictionKind.UNAFFECTED_BY_OPPONENT_SPELLS)
                 || restrictedBySourceOpponent(monster, spellController, EffectParts.RestrictionKind.UNAFFECTED_BY_SOURCE_OPPONENT_SPELLS);
@@ -5886,14 +5917,25 @@ public final class DuelEngine {
 
     /** Lone Wolf : le monstre ignore les effets des monstres de l'adversaire de son contrôleur. */
     private boolean ignoresMonster(CardInstance source, int sourceController, CardInstance target) {
+        if (source.data.isMonster() && source != target && immuneNow(target)) return true;
         return source.data.isMonster() && source != target && (sourceController != target.controller()
                 && restricted(target, EffectParts.RestrictionKind.UNAFFECTED_BY_OPPONENT_MONSTER_EFFECTS)
                 || restricted(target, EffectParts.RestrictionKind.UNAFFECTED_BY_OTHER_MONSTER_EFFECTS));      // Evilswarm Thanatos
     }
 
+    private int[] immuneAttack;       // Dododo Bot : {uid, attackSerial}
+    private int[] graveLockAttack;    // Dododo Warrior : {contrôleur de l'attaquant, attackSerial}
+    private final Set<Integer> graveLockVictims = new HashSet<>();
+
+    /** Insensible aux autres cartes pendant son attaque, jusqu'à la fin de la Damage Step. */
+    private boolean immuneNow(CardInstance c) {
+        return immuneAttack != null && pendingAttack != null && immuneAttack[0] == c.uid && pendingAttack[0] == c.uid
+                && immuneAttack[1] == attackSerial;
+    }
+
     /** Ce monstre face recto n'est pas affecté par les effets des Pièges (Skill Drain compris). */
     private boolean ignoresTraps(CardInstance c) {
-        return c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp() && (hasOwnRule(c, EffectParts.RestrictionKind.UNAFFECTED_BY_TRAPS)
+        return c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp() && (immuneNow(c) || hasOwnRule(c, EffectParts.RestrictionKind.UNAFFECTED_BY_TRAPS)
                 && !effectsNegatedBesidesSkillDrain(c) && !negatedThisTurnByFilter(c)
                 || trapAura(c));
     }
@@ -6475,7 +6517,7 @@ public final class DuelEngine {
                     return false;
                 }
             }
-            if (spendsOncePerTurnShield(c)) return false;                // Clock Resonator
+            if (spendsOncePerTurnShield(c) || spendsTwiceShield(c)) return false;   // Clock Resonator, Gagagashield
             if (spendsGuardCounter(c)) return false;                     // Card Guard
             if (cardCounter(c, DESTRUCTION_SHIELD) > 0) {                // Magic Reflector : le compteur est retiré à la place
                 setCardCounter(c, DESTRUCTION_SHIELD, cardCounter(c, DESTRUCTION_SHIELD) - 1);
@@ -8526,6 +8568,23 @@ public final class DuelEngine {
         @Override public boolean usedThisTurn(String key) { return softOptUsed.contains(source.uid + ":shared:" + key); }
 
         @Override public void markUsedThisTurn(String key) { silentMutation = true; softOptUsed.add(source.uid + ":shared:" + key); }
+
+        @Override public void unaffectedDuringThisAttack(CardInstance c) {
+            silentMutation = true;
+            immuneAttack = new int[]{c.uid, attackSerial};
+        }
+
+        @Override public void negateOpponentGraveEffectsThisAttack() {
+            silentMutation = true;
+            graveLockAttack = new int[]{controller, attackSerial};
+        }
+
+        @Override public boolean battlePhaseThisTurn() { return battlePhaseTurn == state.turnNumber(); }
+
+        @Override public long banishedByEffectOf(CardInstance c) {
+            long[] v = banisherCards.get(c.uid);
+            return v != null && c.zone() == ZoneType.BANISHED && v[0] == c.incarnation() ? v[1] : -1;
+        }
 
         @Override public void surviveThisBattle(CardInstance c) {
             silentMutation = true;

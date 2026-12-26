@@ -1707,5 +1707,13 @@
   "ygocraft.ui.marker.shown_string": "String Counters: %s",
   "ygocraft.ui.marker.shown_destiny": "Destiny Counters: %s",
   "ygocraft.duel.end.puppet_leo": "Number 88: 3 Destiny Counters, its player wins!",
-  "ygocraft.select.hand_to_deck": "Choose 1 card from your hand to shuffle into your Deck"
+  "ygocraft.select.hand_to_deck": "Choose 1 card from your hand to shuffle into your Deck",
+  "ygocraft.option.banish_face_down": "Banish face-down",
+  "ygocraft.select.goblin_circus": "Goblin Circus: what to do with the bottom card?",
+  "ygocraft.ui.action.activate.ascend": "Level +4",
+  "ygocraft.ui.action.activate.seek": "Search Galaxy",
+  "ygocraft.ui.action.activate.overdrive": "ATK 2000",
+  "ygocraft.ui.action.activate.deliver": "Recover monster",
+  "ygocraft.ui.action.activate.shell": "No damage",
+  "ygocraft.ui.action.activate.grave_fetch": "Back to hand"
 }

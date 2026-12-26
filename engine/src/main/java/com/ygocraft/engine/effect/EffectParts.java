@@ -1111,6 +1111,8 @@ public final class EffectParts {
         // ---- TSHD / 2010, lot F ----
         /** règle de la carte elle-même : deux fois par tour non détruite au combat (Shield Wing) */
         TWICE_PER_TURN_BATTLE_INDESTRUCTIBLE,
+        /** les monstres concernés : deux fois par tour non détruits, au combat OU par un effet, même décompte (Gagagashield) */
+        TWICE_PER_TURN_INDESTRUCTIBLE,
         /** règle de la carte : les cartes choisies pour sa procédure doivent satisfaire {@code materials}, et elle-même peut en être (Machina Fortress) */
         PROCEDURE_CHECKS_CHOSEN,
         /** règle de la carte : avant la résolution d'un effet de monstre adverse qui la cible, regarder la main adverse et en défausser 1 (Machina Fortress) */
