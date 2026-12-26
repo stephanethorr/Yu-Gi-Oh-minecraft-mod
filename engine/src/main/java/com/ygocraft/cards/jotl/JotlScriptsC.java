@@ -419,11 +419,11 @@ final class JotlScriptsC {
                         .target(new Targeting(0, 1, (ctx, c) -> faceUpOnField(c) && c.controller() == ctx.opponent()
                                 && !handBeastWarriors(ctx).isEmpty()))
                         .resolve(ctx -> {
-                            if (ctx.targets().isEmpty() || !ctx.isStillValidTarget(ctx.target(0)) || !faceUpOnField(ctx.source())) return;
+                            if (ctx.targets().isEmpty() || !faceUpOnField(ctx.source())) return;
                             var fodder = handBeastWarriors(ctx);
                             if (fodder.isEmpty()) return;
                             ctx.discard(ctx.select("ygocraft.select.discard_cost", fodder, 1, 1).getFirst());
-                            ctx.destroy(ctx.target(0));
+                            if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0));
                         }),
                 on("rally", CONTINUOUS).aura(new EffectParts.StatAura(
                         (ctx, c) -> up(c) && c.controller() == ctx.controller() && ctx.race(c) == MonsterRace.BEAST_WARRIOR, 100, 0)));

@@ -270,7 +270,7 @@ final class JotlScriptsA {
         // Kujakujaku
         add(r, 24384095L, on("plume", EffectType.TRIGGER).optional().hardOncePerTurn().allowedInDamageStep()
                 .when((ctx, e) -> e instanceof DuelEvent.CardMoved m && m.uid() == ctx.source().uid && m.from().isOnField()
-                        && m.to() == ZoneType.GRAVEYARD && ctx.tributedThisTurn(ctx.source(), false))
+                        && m.to() == ZoneType.GRAVEYARD && ctx.leftByTribute(ctx.source()))
                 .condition(ctx -> !winds(ctx).isEmpty())
                 .resolve(ctx -> search(ctx, winds(ctx))).build());
 
@@ -278,7 +278,7 @@ final class JotlScriptsA {
         add(r, 80978111L,
                 on("infest", EffectType.TRIGGER).fromHand().optional().canMissTiming().specialSummons()
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.player() == ctx.opponent() && s.type() != SummonType.FLIP
-                                && ctx.source().zone() == ZoneType.HAND)
+                                && ctx.source().zone() == ZoneType.HAND && ctx.state().damageTiming() == null)
                         .condition(ctx -> ctx.state().player(ctx.opponent()).freeMonsterZone() >= 0
                                 && ctx.canBeSpecialSummoned(ctx.source(), BattlePosition.FACE_UP_DEFENSE))
                         .resolve(ctx -> {

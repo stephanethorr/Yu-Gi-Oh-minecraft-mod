@@ -55,7 +55,7 @@ final class JotlScriptsE {
 
         // V Salamander
         r.register(SimpleScript.of(33725002L,
-                on("utopia_revive", TRIGGER).optional().specialSummons()
+                on("utopia_revive", TRIGGER).optional().canMissTiming().specialSummons()
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && s.type() == SummonType.NORMAL)
                         .condition(ctx -> ctx.state().player(ctx.controller()).freeMonsterZone() >= 0)
                         .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller()
@@ -142,10 +142,11 @@ final class JotlScriptsE {
                                 && c.controller() == ctx.controller() && !held(ctx, c)))
                         .resolve(ctx -> {
                             CardInstance t = ctx.target(0);
-                            if (up(ctx.source()) && ctx.isStillValidTarget(t)) hold(ctx, t);
+                            if (up(ctx.source()) && ctx.isStillValidTarget(t)) {
+                                hold(ctx, t);
+                                attach(ctx, t, RestrictionKind.CANNOT_BE_DESTROYED_BY_EFFECT);
+                            }
                         }).build(),
-                EffectDefinition.builder("guard", CONTINUOUS).restriction(RestrictionKind.CANNOT_BE_DESTROYED_BY_EFFECT,
-                        (ctx, c) -> up(ctx.source()) && c.zone().isOnField() && held(ctx, c)).build(),
                 EffectDefinition.builder("swap", CONTINUOUS).restriction(RestrictionKind.MAY_SEND_TARGET_INSTEAD,
                         (ctx, c) -> c.zone().isOnField() && held(ctx, c)).build()));
 
@@ -166,7 +167,7 @@ final class JotlScriptsE {
 
         // Number C104: Umbral Horror Masquerade
         r.register(SimpleScript.of(49456901L,
-                on("purge", TRIGGER).optional().allowedInDamageStep()
+                on("purge", TRIGGER).optional().canMissTiming().allowedInDamageStep()
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && s.type() != SummonType.NORMAL
                                 && s.type() != SummonType.TRIBUTE && s.type() != SummonType.FLIP)
                         .destroysSpellTraps(ctx -> true)
@@ -334,12 +335,11 @@ final class JotlScriptsE {
                                 && c.controller() == ctx.opponent() && ctx.isEffectMonster(c)))
                         .resolve(ctx -> {
                             CardInstance t = ctx.target(0);
-                            if (up(ctx.source()) && ctx.isStillValidTarget(t) && up(t)) hold(ctx, t);
-                        }).build(),
-                EffectDefinition.builder("mute", CONTINUOUS).restriction(RestrictionKind.NEGATES_EFFECTS,
-                        (ctx, c) -> up(ctx.source()) && c.zone() == ZoneType.MONSTER_ZONE && held(ctx, c)).build(),
-                EffectDefinition.builder("pin", CONTINUOUS).restriction(RestrictionKind.CANNOT_CHANGE_POSITION,
-                        (ctx, c) -> up(ctx.source()) && c.zone() == ZoneType.MONSTER_ZONE && held(ctx, c)).build()));
+                            if (up(ctx.source()) && ctx.isStillValidTarget(t) && up(t)) {
+                                hold(ctx, t);
+                                attach(ctx, t, RestrictionKind.NEGATES_EFFECTS, RestrictionKind.CANNOT_CHANGE_POSITION);
+                            }
+                        }).build()));
     }
 
     /** « equip this monster from your hand or your side of the field » (DZW - Chimera Clad). */
@@ -366,6 +366,23 @@ final class JotlScriptsE {
 
     private static boolean plant(EffectContext ctx, CardInstance c) {
         return c.data.isMonster() && ctx.race(c) == com.ygocraft.engine.card.MonsterRace.PLANT;
+    }
+
+    /**
+     * Effet posé sur la cible « tant que cette carte est face recto » (EDOPro) : il reste même si les effets de la source
+     * sont annulés, et s'arrête quand la source ou la cible bouge, ou que la source passe face verso.
+     */
+    private static void attach(EffectContext ctx, CardInstance t, RestrictionKind... kinds) {
+        CardInstance me = ctx.source();
+        int src = me.uid, srcLife = me.incarnation(), uid = t.uid, life = t.incarnation();
+        boolean[] broken = {false};
+        ctx.watchEvents(Integer.MAX_VALUE, (x, e) -> {
+            if (e instanceof DuelEvent.PositionChanged p && p.uid() == src && !p.position().isFaceUp()) broken[0] = true;
+            return broken[0];
+        });
+        for (RestrictionKind k : kinds)
+            ctx.restrictUntilEndOfTurn(k, (x, c) -> !broken[0] && c.uid == uid && c.incarnation() == life && c.zone().isOnField()
+                    && me.incarnation() == srcLife && me.zone() == ZoneType.MONSTER_ZONE && me.isFaceUp(), Integer.MAX_VALUE);
     }
 
     /** « its targets » (Master Key Beetle, Giant Hand) : marque liée à cette vie de la source, perdue quand la cible bouge. */
