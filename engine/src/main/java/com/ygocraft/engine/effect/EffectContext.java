@@ -1512,6 +1512,10 @@ public interface EffectContext {
 
     /** Ce joueur a-t-il déjà réussi une Invocation Spéciale ce tour ? (« you cannot Special Summon the turn you activate this card ») */
     boolean specialSummonedThisTurn(int player);
+    /** Une Invocation Spéciale de ce joueur ce tour, autre que celle(s) de {@code except} (World of Prophecy). */
+    boolean otherSpecialSummonedThisTurn(int player, CardInstance except);
+    /** Ce joueur a-t-il Invoqué Spécialement ce tour d'ailleurs que de l'Extra Deck (Masked Chameleon) ? */
+    boolean specialSummonedOutsideExtraThisTurn(int player);
 
     /** Les effets activés depuis un Cimetière sont annulés jusqu'à la fin du tour (Silent Graveyard). */
     void negateGraveyardActivationsThisTurn();

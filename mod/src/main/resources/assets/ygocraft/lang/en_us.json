@@ -1796,5 +1796,11 @@
   "ygocraft.option.spell_zone.mine.2": "Your Spell/Trap Zone 2",
   "ygocraft.option.spell_zone.mine.3": "Your Spell/Trap Zone 3",
   "ygocraft.option.spell_zone.mine.4": "Your Spell/Trap Zone 4",
-  "ygocraft.option.spell_zone.mine.5": "Your Spell/Trap Zone 5"
+  "ygocraft.option.spell_zone.mine.5": "Your Spell/Trap Zone 5",
+  "ygocraft.select.add_or_summon": "Choose the \"Traptrix\" monster from your Deck",
+  "ygocraft.select.reveal_spellbooks": "Reveal 4 \"Spellbook\" cards with different names",
+  "ygocraft.select.sixth_sense": "Declare a number from 1 to 6",
+  "ygocraft.option.number_4": "4",
+  "ygocraft.option.number_5": "5",
+  "ygocraft.option.number_6": "6"
 }

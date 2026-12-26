@@ -573,7 +573,7 @@ public final class MaterialRules {
     /** « 2 Pyro-Type Level 4 monsters » : le Type écrit avant le Niveau. */
     private static final java.util.regex.Pattern TYPE_BEFORE_LEVEL = java.util.regex.Pattern.compile("^(\\d+) ([A-Za-z-]+-Type) Level (\\d+) ");
     private static final java.util.regex.Pattern ONLY_FOR_XYZ_OF = java.util.regex.Pattern.compile(
-            "except (?:for )?the Xyz Summon of an? ([A-Za-z-]+?)(?:-Type)? monster");
+            "except (?:for )?the Xyz Summon of an? (?:([A-Z]+) )?([A-Za-z-]+?)(?:-Type)? monster");
 
     private static com.ygocraft.engine.card.Attribute attribute(String word) {
         for (var a : com.ygocraft.engine.card.Attribute.values()) if (a.name().equals(word)) return a;
@@ -620,7 +620,8 @@ public final class MaterialRules {
         }
         for (CardData m : materials) {                               // « … except for the Xyz Summon of a Warrior / DARK monster »
             var only = ONLY_FOR_XYZ_OF.matcher(m.text());
-            if (only.find() && xyz.monster().attribute() != attribute(only.group(1)) && xyz.monster().race() != race(only.group(1))) return false;
+            if (only.find() && (only.group(1) != null && xyz.monster().attribute() != attribute(only.group(1))      // « a FIRE Warrior »
+                    || xyz.monster().attribute() != attribute(only.group(2)) && xyz.monster().race() != race(only.group(2)))) return false;
         }
         if (line == null || !allMonsters(materials) || materials.size() < line.count()
                 || !line.orMore() && materials.size() != line.count() || materials.size() > line.max()) return false;
