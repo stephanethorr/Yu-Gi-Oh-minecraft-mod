@@ -1219,6 +1219,9 @@ public interface EffectContext {
     /** Invocations Normales (ou par Sacrifice) par {@code player} ce tour d'un monstre nommé {@code name}. */
     int normalSummonsNamed(int player, String name);
 
+    /** Ce monstre était-il d'Attribut EAU en quittant le Terrain ? */
+    boolean wasWaterWhenItLeftTheField(CardInstance c);
+
     /** Le Type qu'avait ce monstre quand il a quitté le Terrain (changements de Type compris). */
     com.ygocraft.engine.card.MonsterRace raceWhenItLeftTheField(CardInstance c);
 
