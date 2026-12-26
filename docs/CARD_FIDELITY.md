@@ -7,6 +7,7 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
 
 ## Écarts restants (connus)
 
+- ABYR (toutes cartes) : après une chaîne activée en réponse à une déclaration d'attaque, le moteur ne rouvre pas de fenêtre avant le Damage Step (un 2e effet rapide de la même Battle Step n'est proposé qu'à l'étape de dégâts) ; seul Number 9: Dyson Sphere la redemande après avoir absorbé.
 - TDGS : Nitro Warrior (la 2e attaque n'est pas imposée sur le monstre redressé), Psychic Commander (LP payés à la résolution).
 - ABPF / TSHD / spéciaux : Djinn (effet greffé sur le Rituel, tombe si
   annulé) ; Worm Gulse ne compte pas son propre retournement ; Jeton Koa'ki Meiru d'id inventé ; Gravekeeper's Priestess ne donne que le

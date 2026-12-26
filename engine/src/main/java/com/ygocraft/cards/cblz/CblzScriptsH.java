@@ -170,7 +170,8 @@ final class CblzScriptsH {
 
         // Xyz Remora
         add(r, 43138260L,
-                on("procedure", CONTINUOUS).procedure(SummonProcedure.banishing(2, CardFilter.ANY)).build(),
+                // Invocable Normalement aussi (second argument) ; les 2 Matériels sont demandés par le moteur
+                on("procedure", CONTINUOUS).procedure(new SummonProcedure((ctx, mats) -> mats.isEmpty(), true, 2, CardFilter.ANY, false)).build(),
                 own(RestrictionKind.PROCEDURE_DETACHES),
                 on("school", TRIGGER).optional().canMissTiming().specialSummons()
                         .when((ctx, e) -> specialSummoned(ctx, e) && ctx.summonedByOwnProcedure(ctx.source()))

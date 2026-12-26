@@ -184,6 +184,7 @@ public final class DuelEngine {
     private final Map<Integer, int[]> battleShieldUsed = new HashMap<>();   // Gyroid : uid → {incarnation, tour} du bouclier utilisé
     /** Dimension Wall : n° de l'attaque dont les dommages de combat de {@code reflectPlayer} sont renvoyés. */
     private int attackSerial, reflectAttack = -1, reflectPlayer = -1, answeredAttack = -1;
+    private int reopenedAttack = -1;                                     // voir EffectContext.reopenAttackWindow
     private final Map<Integer, int[]> attackBans = new HashMap<>();     // uid → {incarnation, dernier tour sans attaque}
     private final Map<Integer, int[]> attackOnly = new HashMap<>();     // uid → {incarnation, tour, seule cible permise}
 
@@ -3017,6 +3018,11 @@ public final class DuelEngine {
             String w = responseWindow;
             if (!openWindow(w, state.turnPlayer(), f)) continueFlow(f);
             return;
+        }
+        if (reopenedAttack == attackSerial && flow == Flow.ATTACK && pendingAttack != null) {
+            reopenedAttack = -1;
+            openResponseWindow("attack:" + pendingAttack[0]);
+            if (!activatable(state.priorityPlayer()).isEmpty()) return;
         }
         boolean open = flow == Flow.NONE && pendingAttack == null
                 && (state.phase().isMain() || (state.phase() == Phase.BATTLE && state.battleStep() == BattleStep.BATTLE));
@@ -7232,6 +7238,7 @@ public final class DuelEngine {
 
         @Override public boolean tributesAllowed() { return !ruleActive(EffectParts.RestrictionKind.NO_TRIBUTES); }
 
+        @Override public void reopenAttackWindow() { reopenedAttack = attackSerial; }
         @Override public boolean negateAttack() {
             if (pendingAttack == null) return false;
             CardInstance attacking = state.card(pendingAttack[0]);
