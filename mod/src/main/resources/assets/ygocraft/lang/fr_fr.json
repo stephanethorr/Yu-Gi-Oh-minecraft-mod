@@ -1255,6 +1255,8 @@
   "ygocraft.select.discard_instead": "Défausser 1 carte à la place de la destruction ?",
   "ygocraft.select.set_face_down": "Choisissez le monstre à mettre face verso",
   "ygocraft.ui.action.activate.take": "Prendre",
+  "ygocraft.ui.action.activate.infect": "Échange",
+  "ygocraft.ui.action.activate.adjust_level": "Niveau +/-1",
   "ygocraft.ui.action.activate.level": "Copier Niveau",
   "ygocraft.ui.action.activate.block": "Bloquer",
   "ygocraft.ui.action.activate.grave_boost": "Bannir : +800",

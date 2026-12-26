@@ -118,7 +118,7 @@ final class Dt07ScriptsF {
         // Constellar Kaus — jamais Matériel Synchro ; deux fois par tour : Niveau +1 ou -1 d'un « Constellar ».
         r.register(SimpleScript.of(70908596L,
                 on("no_synchro", EffectType.CONTINUOUS).restriction(RestrictionKind.CANNOT_BE_SYNCHRO_MATERIAL, Filters.self()).build(),
-                on("level", EffectType.IGNITION)
+                on("adjust_level", EffectType.IGNITION)
                         .condition(ctx -> up(ctx.source()) && !ctx.usedThisTurn("kaus2"))
                         .target(Targeting.exactly(1, (ctx, c) -> up(c) && constellar(c) && ctx.level(c) >= 1))
                         .cost(Cost.declaring(Cost.of(ctx -> true, ctx -> ctx.markUsedThisTurn(ctx.usedThisTurn("kaus1") ? "kaus2" : "kaus1")),

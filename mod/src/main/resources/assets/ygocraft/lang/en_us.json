@@ -1255,6 +1255,8 @@
   "ygocraft.select.discard_instead": "Discard 1 card instead of being destroyed?",
   "ygocraft.select.set_face_down": "Choose the monster to turn face-down",
   "ygocraft.ui.action.activate.take": "Take",
+  "ygocraft.ui.action.activate.infect": "Swap \"lswarm\"",
+  "ygocraft.ui.action.activate.adjust_level": "Level +/-1",
   "ygocraft.ui.action.activate.level": "Copy Level",
   "ygocraft.ui.action.activate.block": "Block",
   "ygocraft.ui.action.activate.grave_boost": "Banish: +800",
