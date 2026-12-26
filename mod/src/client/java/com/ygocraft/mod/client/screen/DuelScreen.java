@@ -387,6 +387,7 @@ public final class DuelScreen extends Screen {
             case DuelView.Marker.NO_TRIBUTE -> "0\u2605";
             case DuelView.Marker.ONE_TRIBUTE -> "1\u2605";
             case DuelView.Marker.PROCEDURE -> "\u2191";
+            case DuelView.Marker.PROCEDURE_BLOCKED -> "";
             case DuelView.Marker.ONE_FEWER_TRIBUTE -> "-1\u2605";
             case DuelView.Marker.MATERIALS -> "\u25C9" + m.value();
             case "shown_type" -> "Type";
