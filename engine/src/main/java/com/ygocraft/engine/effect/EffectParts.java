@@ -493,6 +493,8 @@ public final class EffectParts {
         /** son contrôleur peut activer des Pièges de sa main quand le monstre concerné (face recto) est la cible d'une attaque adverse, dans la chaîne qui y répond (Jetroid) */
         TRAPS_FROM_HAND_WHEN_ATTACKED,
         /** les cartes concernées (monstres en main ou sur le Terrain) gagnent 1 Niveau (Synchro Boost) */
+        /** « This card's Level is increased by the total Levels of … you control » : filtre = les monstres additionnés (Mecha Phantom Beast). */
+        LEVEL_PLUS_LEVELS_OF,
         LEVEL_PLUS_ONE,
         /** les cartes concernées (monstres en main ou sur le Terrain) perdent 1 Niveau, minimum 1 (A Legendary Ocean) */
         LEVEL_MINUS_ONE,

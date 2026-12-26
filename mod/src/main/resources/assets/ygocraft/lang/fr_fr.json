@@ -1735,5 +1735,6 @@
   "ygocraft.ui.action.activate.vixen_ashes": "Bannir 3",
   "ygocraft.ui.action.activate.valkyrie_revive": "Ranimer Guerrier",
   "ygocraft.ui.action.activate.arf_return": "Rééquiper",
-  "ygocraft.ui.action.activate.cali_return": "Rééquiper"
+  "ygocraft.ui.action.activate.cali_return": "Rééquiper",
+  "ygocraft.select.aerial_recharge": "Sacrifiez un Jeton ou une Bête Fantôme Méca (aucun : Ravitaillement au Cimetière)"
 }

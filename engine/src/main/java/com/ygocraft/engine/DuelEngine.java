@@ -6415,9 +6415,23 @@ public final class DuelEngine {
             if (eq != null && eq.incarnation() == bonus.getValue()[0] && eq.isFaceUp() && Integer.valueOf(c.uid).equals(eq.equippedToUid())
                     && !effectsNegated(eq)) base += bonus.getValue()[1];
         }
+        if (c.zone() == ZoneType.MONSTER_ZONE) base += levelsAdded(c);
         return Math.max(1, base + restrictions(c, EffectParts.RestrictionKind.LEVEL_PLUS_ONE)
                 - restrictions(c, EffectParts.RestrictionKind.LEVEL_MINUS_ONE)
                 - 2 * restrictions(c, EffectParts.RestrictionKind.LEVEL_MINUS_TWO));
+    }
+
+    /** {@link EffectParts.RestrictionKind#LEVEL_PLUS_LEVELS_OF} : total des Niveaux des monstres que la carte additionne. */
+    private int levelsAdded(CardInstance c) {
+        var kind = EffectParts.RestrictionKind.LEVEL_PLUS_LEVELS_OF;
+        if (!mayDeclare(c, kind)) return 0;
+        for (EffectDefinition e : effectsOf(c)) {
+            if (e.restriction() == null || e.restriction().kind() != kind || effectsNegated(c)) continue;
+            Ctx ctx = new Ctx(c, c.controller(), List.of());
+            return state.player(c.controller()).monsters().stream()
+                    .filter(m -> m != c && e.restriction().affected().test(ctx, m)).mapToInt(this::effectiveLevel).sum();
+        }
+        return 0;
     }
 
     /** Convulsion of Nature : les Decks sont retournés tant qu'une telle carte est face recto (non annulée). */
