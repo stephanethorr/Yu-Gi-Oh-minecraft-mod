@@ -389,6 +389,7 @@ public final class DuelScreen extends Screen {
             case DuelView.Marker.PROCEDURE -> "\u2191";
             case DuelView.Marker.PROCEDURE_BLOCKED -> "";
             case DuelView.Marker.ONE_FEWER_TRIBUTE -> "-1\u2605";
+            case DuelView.Marker.ONE_FEWER_TRIBUTE_SUMMON -> "-" + m.value() + "\u2605";
             case DuelView.Marker.MATERIALS -> "\u25C9" + m.value();
             case "shown_type" -> "Type";
             case "shown_attribute", "shown_new_attribute" -> "Att.";
@@ -1077,7 +1078,7 @@ public final class DuelScreen extends Screen {
                 acts.add(action("ygocraft.ui.action.special_summon", () -> beginHandProcedure(c.uid(), v, me)));
             if (c.zone() == ZoneType.HAND && main && info.isMonster() && !info.needsSpecialProcedure() && !nomi) {
                 int tributes = tributesFor(c, info);
-                acts.add(action("ygocraft.ui.action.summon", () -> summon(c.uid(), tributes, false)));
+                acts.add(action("ygocraft.ui.action.summon", () -> summon(c.uid(), fewerForSummon(c, tributes), false)));
                 if (!ClientCardData.mustTributeThree(c.cardId())) acts.add(action("ygocraft.ui.action.set", () -> summon(c.uid(), tributes, true)));
             } else if (c.zone() == ZoneType.HAND && main && info.isMonster() && ClientCardData.normalSetOnly(c.cardId())) {
                 int tributes = tributesFor(c, info);   // « (but can be Normal Set) »
@@ -1133,7 +1134,7 @@ public final class DuelScreen extends Screen {
     public int testTributesNeeded(int uid) {
         CardView c = duel.card(uid);
         CardInfo info = c == null || c.hidden() ? null : info(c.cardId());
-        return info == null ? -1 : tributesFor(c, info);
+        return info == null ? -1 : fewerForSummon(c, tributesFor(c, info));
     }
 
     /** Pour les tests : {min, max} des Sacrifices proposés pour Invoquer cette carte de la main (null : inconnue). */
@@ -1154,6 +1155,13 @@ public final class DuelScreen extends Screen {
         int required = SummonRules.tributesRequired(currentLevel(c, info));
         return required > 0 && duel.view().markersOf(c.uid()).stream().anyMatch(m -> m.key().equals(DuelView.Marker.ONE_FEWER_TRIBUTE))
                 ? required - 1 : required;                                              // Simorgh, Geartown
+    }
+
+    /** Hazy Pillar / Hazy Glory : moins de Sacrifices pour Invoquer (la Pose garde les siens). */
+    private int fewerForSummon(CardView c, int tributes) {
+        for (DuelView.Marker m : duel.view().markersOf(c.uid()))
+            if (m.key().equals(DuelView.Marker.ONE_FEWER_TRIBUTE_SUMMON)) return Math.max(0, tributes - m.value());
+        return tributes;
     }
 
     /** Niveau actuel envoyé par le serveur (A Legendary Ocean le réduit), sinon le Niveau imprimé. */
@@ -1972,7 +1980,7 @@ public final class DuelScreen extends Screen {
                 for (int i = 0; i < 5; i++) {
                     int zone = i;
                     if (!occupied(ZoneType.MONSTER_ZONE, me, i) || tributes > 0)
-                        out.add(new DropTarget(layout.slot(true, ZoneType.MONSTER_ZONE, i), shift -> summon(uid, tributes, shift, zone)));
+                        out.add(new DropTarget(layout.slot(true, ZoneType.MONSTER_ZONE, i), shift -> summon(uid, shift ? tributes : fewerForSummon(c, tributes), shift, zone)));
                 }
                 // monstre Pendule : on peut aussi le poser comme Échelle dans une zone Pendule libre (Magie-Piège 1 et 5)
                 if (info.isPendulum()) {

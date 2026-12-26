@@ -542,6 +542,7 @@ public final class DuelEngine {
             if (tributeUids.size() < 2 || !tributeUids.stream().allMatch(t -> state.card(t) != null && ownRuleAllows(c, EffectParts.RestrictionKind.MUST_TRIBUTE_THREE, state.card(t))))
                 return E_TRIBUTES;
         }
+        if (!set && summonBanned(c, player, EffectParts.RestrictionKind.CONTROLLER_CANNOT_NORMAL_SUMMON_MATCHING)) return E_SUMMON_FORBIDDEN;
         if (hasOwnRule(c, EffectParts.RestrictionKind.NEEDS_THREE_TRIBUTES) && tributeUids.size() != 3) return E_TRIBUTES;
         int required = tributesNeeded(c, tributeUids, set);
         boolean castle = !set && required > 0 && tributeUids.size() == 1 && tributedInstead(state.card(tributeUids.getFirst()), c, player);
@@ -589,6 +590,7 @@ public final class DuelEngine {
         if (hasOwnRule(c, EffectParts.RestrictionKind.MUST_TRIBUTE_THREE) || hasOwnRule(c, EffectParts.RestrictionKind.NEEDS_THREE_TRIBUTES)) return 3;
         if (required == 0) return 0;
         if (restricted(c, EffectParts.RestrictionKind.ONE_FEWER_TRIBUTE) && --required == 0) return 0;          // Simorgh, Bird of Ancestry
+        if (!set && (required -= Math.min(required, restrictions(c, EffectParts.RestrictionKind.ONE_FEWER_TRIBUTE_SUMMON))) == 0) return 0;
         boolean notForSet = set && hasOwnRule(c, EffectParts.RestrictionKind.FEWER_TRIBUTES_NOT_FOR_SET);        // Majestic Mech
         // Moisture Creature : Invocation par Sacrifice possible avec 3 monstres au lieu de 2
         if (!set && required == 2 && tributeUids.size() == 3 && !notForSet && hasOwnRule(c, EffectParts.RestrictionKind.MAY_TRIBUTE_THREE)) required = 3;
@@ -1472,7 +1474,16 @@ public final class DuelEngine {
     }
 
     /** Statues-Barrières, Vanity's Ruler : ce monstre ne peut pas être Invoqué Spécialement par ce joueur. */
+    /** Restriction « ce tour » imposée à {@code player} lui-même, filtrée sur la carte (Horse Prince, Lion Emperor). */
+    private boolean summonBanned(CardInstance monster, int player, EffectParts.RestrictionKind kind) {
+        for (Object[] f : floatingRestrictions)
+            if (f[1] == kind && (int) f[4] == player && (int) f[0] >= state.turnNumber()
+                    && ((EffectParts.CardFilter) f[2]).test(new Ctx((CardInstance) f[3], (int) f[4], List.of()), monster)) return true;
+        return false;
+    }
+
     private boolean summonBlocked(CardInstance monster, int player) {
+        if (summonBanned(monster, player, EffectParts.RestrictionKind.CONTROLLER_CANNOT_SPECIAL_SUMMON_MATCHING)) return true;
         if (restricted(monster, EffectParts.RestrictionKind.SPECIAL_SUMMON_BLOCKED)) return true;
         for (CardInstance src : state.allCards()) {
             if (src == consideredGone || !src.zone().isOnField() || !src.isFaceUp() || src.controller() == player) continue;
@@ -5158,10 +5169,19 @@ public final class DuelEngine {
             EffectParts.RestrictionKind.HANDS_REVEALED);
 
     /** Nombre de cartes face recto (non annulées) dont cette restriction concerne {@code target}. */
+    private final Map<Integer, Object[]> phaseShields = new HashMap<>();      // uid → {incarnation, tour, phase, source} (Tenken)
+
+    /** Le monstre {@code target} est-il insensible à la carte {@code by} ({@code null} = ses effets sont annulés) ? */
+    private boolean phaseShielded(CardInstance target, CardInstance by) {
+        Object[] s = phaseShields.get(target.uid);
+        return s != null && target.zone() == ZoneType.MONSTER_ZONE && target.isFaceUp() && (int) s[0] == target.incarnation()
+                && (int) s[1] == state.turnNumber() && s[2] == state.phase() && by != s[3];
+    }
+
     private int restrictions(CardInstance target, EffectParts.RestrictionKind kind) {
         int n = 0;
         for (Object[] f : floatingRestrictions)                  // « this turn » (A Feint Plan), même source partie
-            if ((int) f[0] >= state.turnNumber() && f[1] == kind
+            if ((int) f[0] >= state.turnNumber() && f[1] == kind && !phaseShielded(target, (CardInstance) f[3])
                     && ((EffectParts.CardFilter) f[2]).test(new Ctx((CardInstance) f[3], (int) f[4], List.of()), target)
                     && !ignoresTrapRule((CardInstance) f[3], target, kind) && !ignoresSpellRule((CardInstance) f[3], (int) f[4], target, kind)) n++;
         if (!anyDeclares(kind)) return n;
@@ -5169,6 +5189,7 @@ public final class DuelEngine {
             if (!src.zone().isOnField() || !src.isFaceUp() || !mayDeclare(src, kind)) continue;
             for (EffectDefinition e : effectsOf(src)) {
                 if (e.restriction() == null || e.restriction().kind() != kind || effectsNegated(src)) continue;   // (annulation coûteuse : lue en dernier)
+                if (phaseShielded(target, src)) continue;
                 if (src.data.isTrap() && !PLAYER_PROTECTIONS.contains(kind) && ignoresTraps(target)) continue;     // Wildheart
                 if (e.restriction().affected().test(new Ctx(src, src.controller(), List.of()), target)
                         && !ignoresSpellRule(src, src.controller(), target, kind)) n++;
@@ -5748,7 +5769,7 @@ public final class DuelEngine {
             if (en.getValue()[0] != monster.uid || except.contains(en.getValue())) continue;
             CardInstance eq = state.card(en.getKey());
             if (eq != null && eq.zone().isOnField() && (effectsNegated(eq)        // ou monstre insensible aux Magies (Non-Spellcasting Area)
-                    || ignoresSpell(eq, eq.controller(), monster)))
+                    || phaseShielded(monster, eq) || ignoresSpell(eq, eq.controller(), monster)))
                 sum += atk ? en.getValue()[1] : en.getValue()[2];
         }
         return sum;
@@ -5816,6 +5837,7 @@ public final class DuelEngine {
 
     /** Effets annulés pour une raison autre que Skill Drain (Skill Drain seul laisse activer l'effet, annulé à la résolution). */
     private boolean effectsNegatedBesidesSkillDrain(CardInstance c) {
+        if (phaseShielded(c, c)) return true;                           // Fire Formation - Tenken
         Integer victim = negatedVictims.get(c.uid);                     // Dark Ruler Ha Des, Twin-Headed Wolf
         if (victim != null && victim == c.incarnation()) return true;
         if (!c.zone().isOnField() || !c.isFaceUp()) return false;
@@ -6087,7 +6109,7 @@ public final class DuelEngine {
                     part += atk ? e.scalingAura().atk().applyAsInt(actx) : e.scalingAura().def().applyAsInt(actx);
             }
             // protection lue seulement si l'aura touche la cible : elle est coûteuse (Pole Position compare toutes les ATK)
-            if (part != 0 && !ignoresSpell(src, src.controller(), target) && !ignoresMonster(src, src.controller(), target)) sum += part;
+            if (part != 0 && !phaseShielded(target, src) && !ignoresSpell(src, src.controller(), target) && !ignoresMonster(src, src.controller(), target)) sum += part;
         }
         return sum + sourceBoost(target, atk) - aCounterLoss(target) - (atk ? venomLoss(target) : 0);
     }
@@ -6161,6 +6183,10 @@ public final class DuelEngine {
             for (CardInstance h : state.player(viewer).hand())
                 if (h.data.isMonster() && restricted(h, EffectParts.RestrictionKind.ONE_FEWER_TRIBUTE))
                     out.add(new DuelView.Marker(h.uid, DuelView.Marker.ONE_FEWER_TRIBUTE, 1));
+            for (CardInstance h : state.player(viewer).hand()) {
+                int fewer = h.data.isMonster() ? restrictions(h, EffectParts.RestrictionKind.ONE_FEWER_TRIBUTE_SUMMON) : 0;
+                if (fewer > 0) out.add(new DuelView.Marker(h.uid, DuelView.Marker.ONE_FEWER_TRIBUTE_SUMMON, fewer));
+            }
             for (CardInstance h : state.player(viewer).hand()) procedureMarker(out, h, viewer);
             for (CardInstance g : state.player(viewer).graveyard())                                        // Endymion, Machina Fortress
                 if (hasOwnRule(g, EffectParts.RestrictionKind.PROCEDURE_ALSO_FROM_GRAVEYARD)) procedureMarker(out, g, viewer);
@@ -6291,10 +6317,16 @@ public final class DuelEngine {
          * La cible ignore cet effet (ex. Deepsea Warrior : « unaffected by Spell effects » tant qu'Umi est sur le Terrain ;
          * Lunatite : Magies de l'adversaire seulement, d'après le joueur qui active ou applique l'effet).
          */
+        @Override public void negateAndShieldThisPhase(CardInstance c) {
+            silentMutation = true;
+            if (c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp())
+                phaseShields.put(c.uid, new Object[]{c.incarnation(), state.turnNumber(), state.phase(), source});
+        }
+
         private boolean shielded(CardInstance target) {
             // shortcut: les restrictions continues de monstres adverses (pas leurs auras d'ATK/DEF) touchent encore ce monstre ; à revoir si une carte du pool le montre.
-            return !paying && !negatingSummon && source != null && target.zone() == ZoneType.MONSTER_ZONE && (ignoresSpell(source, controller, target)
-                    || ignoresMonster(source, controller, target));
+            return !paying && !negatingSummon && source != null && target.zone() == ZoneType.MONSTER_ZONE && (phaseShielded(target, source)
+                    || ignoresSpell(source, controller, target) || ignoresMonster(source, controller, target));
         }
 
         @Override public boolean destroy(CardInstance c) { return destroyTo(c, ZoneType.GRAVEYARD); }

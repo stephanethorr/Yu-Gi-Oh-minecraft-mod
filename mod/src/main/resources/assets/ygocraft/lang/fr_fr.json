@@ -1674,5 +1674,12 @@
   "ygocraft.option.opponent_hand": "Main adverse (au hasard)",
   "ygocraft.select.rebound": "Envoyer une carte de où ?",
   "ygocraft.select.material": "Choisissez le monstre à attacher comme Matériel",
-  "ygocraft.ui.action.activate.convert": "Attacher"
+  "ygocraft.ui.action.activate.convert": "Attacher",
+  "ygocraft.select.set_st_from_deck": "Choisissez la Magie/Piège à Poser depuis votre Deck",
+  "ygocraft.ui.action.activate.smash": "Détruire M/P",
+  "ygocraft.ui.action.activate.summon_fist": "Rappeler",
+  "ygocraft.ui.action.activate.coil": "Piocher 1",
+  "ygocraft.ui.action.activate.roar": "Annuler effets",
+  "ygocraft.ui.action.activate.feed": "Attacher",
+  "ygocraft.ui.action.activate.salvage": "Récupérer"
 }

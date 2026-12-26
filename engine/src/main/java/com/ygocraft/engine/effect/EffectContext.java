@@ -905,6 +905,9 @@ public interface EffectContext {
     /** Les effets de cette carte sont-ils annulés en ce moment (Skill Drain, Imperial Order…) ? (Fusilier Dragon : RESET_DISABLE) */
     boolean effectsNegated(CardInstance c);
 
+    /** « During this phase, its effects are negated, also it is unaffected by the effects of cards other than this card » (Tenken). */
+    void negateAndShieldThisPhase(CardInstance c);
+
     /** After the Struggle : monstres encore sur le Terrain qui ont été l'attaquant ou la cible d'un calcul des dommages ce tour-ci. */
     List<CardInstance> involvedInDamageCalculationThisTurn();
 

@@ -1674,5 +1674,12 @@
   "ygocraft.option.opponent_hand": "Their hand (random)",
   "ygocraft.select.rebound": "Send a card from where?",
   "ygocraft.select.material": "Choose the monster to attach as material",
-  "ygocraft.ui.action.activate.convert": "Attach"
+  "ygocraft.ui.action.activate.convert": "Attach",
+  "ygocraft.select.set_st_from_deck": "Choose the Spell/Trap to Set from your Deck",
+  "ygocraft.ui.action.activate.smash": "Destroy S/T",
+  "ygocraft.ui.action.activate.summon_fist": "Revive Fire Fist",
+  "ygocraft.ui.action.activate.coil": "Draw 1",
+  "ygocraft.ui.action.activate.roar": "Negate effects",
+  "ygocraft.ui.action.activate.feed": "Attach material",
+  "ygocraft.ui.action.activate.salvage": "Recover Hazy"
 }

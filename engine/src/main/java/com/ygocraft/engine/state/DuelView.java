@@ -59,6 +59,8 @@ public record DuelView(int viewer, int turnNumber, int turnPlayer, String phase,
         public static final String NO_TRIBUTE = "no_tribute";
         /** Carte de la main : Invocation / Pose par Sacrifice avec 1 Sacrifice de moins (Simorgh, Geartown). */
         public static final String ONE_FEWER_TRIBUTE = "one_fewer_tribute";
+        /** Valeur = nombre de Sacrifices en moins à l'Invocation Normale (la Pose garde les siens). */
+        public static final String ONE_FEWER_TRIBUTE_SUMMON = "one_fewer_tribute_summon";
         /** Main du joueur : un de ses monstres permet de l'Invoquer avec 1 seul Sacrifice au lieu de 2. */
         public static final String ONE_TRIBUTE = "one_tribute";
         /** Main (ou Cimetière) du joueur : la carte a une procédure d'Invocation Spéciale ; {@code value} = {@code PICK_…}. */

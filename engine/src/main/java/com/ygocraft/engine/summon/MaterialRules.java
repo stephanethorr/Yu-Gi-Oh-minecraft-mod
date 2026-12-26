@@ -542,13 +542,13 @@ public final class MaterialRules {
 
     /** « 2 Level 4 monsters », « 3+ Level 5 LIGHT monsters », « 2 or more Level 4 Dragon-Type monsters ». */
     private static final java.util.regex.Pattern XYZ_LINE = java.util.regex.Pattern.compile(
-            "^(\\d+)(\\+| or more)? Level (\\d+) (?:(\"[^\"\n]+\"|[A-Za-z -]+?) )?[Mm]onsters(?=[ \\t]*(?:\\r|\\n|$)| /| \\()");
+            "^(\\d+)(\\+| or more)?(?: \\(max\\. (\\d+)\\))? Level (\\d+) (?:(\"[^\"\n]+\"|[A-Za-z -]+?) )?[Mm]onsters(?=[ \\t]*(?:\\r|\\n|$)| /| \\()");
 
     /**
      * Matériels Xyz décrits par le texte : {@code count} monstres de Niveau {@code level} ({@code orMore} : au moins autant),
      * éventuellement d'un Attribut ou d'un Type ({@code qualifier}, vide sinon).
      */
-    public record XyzLine(int count, boolean orMore, int level, String qualifier) {}
+    public record XyzLine(int count, boolean orMore, int max, int level, String qualifier) {}
 
     /**
      * Ligne de Matériels d'un Xyz, ou null si elle n'est pas comprise (cette carte ne peut alors pas être Invoquée). Sans
@@ -557,12 +557,13 @@ public final class MaterialRules {
     public static XyzLine xyzLine(CardData xyz) {
         if (!isFrame(xyz, MonsterFrame.XYZ)) return null;
         if (xyz.text().isBlank())
-            return new XyzLine(xyz.monster().materialCount() > 0 ? xyz.monster().materialCount() : 2, false, xyz.monster().rank(), "");
+            return new XyzLine(xyz.monster().materialCount() > 0 ? xyz.monster().materialCount() : 2, false, Integer.MAX_VALUE, xyz.monster().rank(), "");
         var m = XYZ_LINE.matcher(xyz.text());
         if (!m.find()) return null;
-        String q = m.group(4) == null ? "" : m.group(4).replace("-Type", "");
+        String q = m.group(5) == null ? "" : m.group(5).replace("-Type", "");
         if (!q.isEmpty() && !q.startsWith("\"") && !q.equals("Normal") && attribute(q) == null && race(q) == null) return null;
-        return new XyzLine(Integer.parseInt(m.group(1)), m.group(2) != null, Integer.parseInt(m.group(3)), q);
+        int max = m.group(3) == null ? Integer.MAX_VALUE : Integer.parseInt(m.group(3));
+        return new XyzLine(Integer.parseInt(m.group(1)), m.group(2) != null, max, Integer.parseInt(m.group(4)), q);
     }
 
     private static com.ygocraft.engine.card.Attribute attribute(String word) {
@@ -591,7 +592,7 @@ public final class MaterialRules {
         if (xyz.monster().race() != MonsterRace.WARRIOR && materials.stream()                        // Double Lance
                 .anyMatch(m -> m.text().contains("except for the Xyz Summon of a Warrior-Type monster"))) return false;
         if (line == null || !allMonsters(materials) || materials.size() < line.count()
-                || !line.orMore() && materials.size() != line.count()) return false;
+                || !line.orMore() && materials.size() != line.count() || materials.size() > line.max()) return false;
         if (levels.stream().anyMatch(l -> l != line.level())) return false;
         String q = line.qualifier();
         if (q.isEmpty()) return true;
