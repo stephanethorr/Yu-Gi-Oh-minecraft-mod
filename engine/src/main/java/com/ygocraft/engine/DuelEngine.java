@@ -1727,7 +1727,7 @@ public final class DuelEngine {
     /** « Cannot be Normal Summoned/Set » (une procédure d'Invocation depuis la main qui n'est pas « en plus »). */
     private boolean cannotNormalSummon(CardData data) {
         EffectParts.SummonProcedure p = summonProcedureOf(data);
-        return p != null && !p.alsoNormalSummonable();
+        return p != null && !p.alsoNormalSummonable() || data.text().startsWith("Cannot be Normal Summoned/Set");   // sans procédure aussi
     }
 
     private EffectParts.SummonProcedure summonProcedureOf(CardData data) {
@@ -2330,6 +2330,7 @@ public final class DuelEngine {
     private final Map<CardInstance, Integer> leftFieldAtk = new java.util.IdentityHashMap<>();   // Infernal Flame Vixen
     private final Map<CardInstance, Integer> leftFieldController = new java.util.IdentityHashMap<>();  // Ojama Trio
     private final Map<CardInstance, MonsterRace> leftFieldRace = new HashMap<>();   // Type au départ du Terrain (Alien Brain)
+    private final Map<CardInstance, Boolean> leftFieldWater = new HashMap<>();      // EAU au départ du Terrain (Torrential Reborn)
     private final Set<CardInstance> leftFieldTuner = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());   // Black Potan
     private final Set<CardInstance> leftFieldNegated = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>()); // Puddingcess
     private final Map<Integer, int[]> turnOtherGraves = new HashMap<>();   // envoyée au Cimetière d'ailleurs que d'une zone Monstre : uid → {incarnation, tour}
@@ -3398,6 +3399,7 @@ public final class DuelEngine {
         noBattleDamage[0] = false;
         noBattleDamage[1] = false;
         java.util.Arrays.fill(halvedBattleDamage, false);
+        revertTempMods(EffectContext.Until.END_OF_DAMAGE_CALCULATION);      // combat annulé avant le calcul
         revertTempMods(EffectContext.Until.END_OF_DAMAGE_STEP);
         if (pendingAttack != null) for (Object[] m : List.copyOf(tempMods)) {          // Gauntlet Warrior : ce monstre a combattu
             CardInstance c = (CardInstance) m[0];
@@ -3568,6 +3570,7 @@ public final class DuelEngine {
                     asEffectOf(def.controller(), () -> e.afterBeingAttacked().apply(new Ctx(def, def.controller(), List.of()), by));
                 }
         setTiming(DamageStepTiming.AFTER_CALCULATION);
+        revertTempMods(EffectContext.Until.END_OF_DAMAGE_CALCULATION);      // « during damage calculation only »
         // FLIP d'un monstre retourné par l'attaque puis détruit : annulé par Twin-Headed Wolf / Dark Ruler Ha Des
         if (flipped && !(destroyed.contains(def) && victimNegatedBy(def, atk))) queueFlipTriggers(def);
         setTiming(DamageStepTiming.END);
@@ -4114,6 +4117,9 @@ public final class DuelEngine {
     /** Stone Statue of the Aztecs / Piranha Army : dommages de combat doublés (2) ou non (1) pour {@code player} dans l'attaque en cours. */
     private int battleDamageFactor(int player, int sourceUid) {
         CardInstance atk = state.card(pendingAttack[0]);
+        CardInstance other = pendingAttack[1] == Action.DeclareAttack.DIRECT ? null : state.card(pendingAttack[1]);
+        for (CardInstance m : atk != null && other != null ? List.of(atk, other) : List.<CardInstance>of())   // Stoic Challenge
+            if (player != m.controller() && restricted(m, EffectParts.RestrictionKind.DOUBLE_DAMAGE_IN_MONSTER_BATTLES)) return 2;
         if (atk == null || player == atk.controller()) {
             CardInstance tgt = pendingAttack[1] == Action.DeclareAttack.DIRECT ? null : state.card(pendingAttack[1]);
             return atk != null && tgt != null && restricted(tgt, EffectParts.RestrictionKind.DOUBLE_DAMAGE_WHEN_ATTACKED) ? 2 : 1;
@@ -5313,6 +5319,7 @@ public final class DuelEngine {
         if (leftFieldHolder.containsKey(c)) leftFieldHolder.put(moved, leftFieldHolder.get(c));
         if (leftFieldController.containsKey(c)) leftFieldController.put(moved, leftFieldController.get(c));
         if (leftFieldRace.containsKey(c)) leftFieldRace.put(moved, leftFieldRace.get(c));
+        if (leftFieldWater.containsKey(c)) leftFieldWater.put(moved, leftFieldWater.get(c));
         if (leftFieldAtk.containsKey(c)) leftFieldAtk.put(moved, leftFieldAtk.get(c));
         if (leftFieldTuner.contains(c)) leftFieldTuner.add(moved);
         if (leftFieldNegated.contains(c)) leftFieldNegated.add(moved);
@@ -5328,6 +5335,7 @@ public final class DuelEngine {
         leftFieldController.put(c, c.controller());
         if (c.data.isMonster() && c.isFaceUp() && effectsNegated(c)) leftFieldNegated.add(c); else leftFieldNegated.remove(c);
         if (c.data.isMonster()) {
+            leftFieldWater.put(c, new Ctx(c, c.controller(), List.of()).hasAttribute(c, com.ygocraft.engine.card.Attribute.WATER));
             leftFieldRace.put(c, raceOf(c));
             if (new Ctx(c, c.controller(), List.of()).isTuner(c)) leftFieldTuner.add(c); else leftFieldTuner.remove(c);
             leftFieldAtk.put(c, c.isFaceUp() ? effectiveAtk(c) : 0);
@@ -9289,6 +9297,8 @@ public final class DuelEngine {
             events.add(new DuelEvent.DiceRolled(player, value));
             return value;
         }
+
+        @Override public boolean wasWaterWhenItLeftTheField(CardInstance c) { return leftFieldWater.getOrDefault(c, false); }
 
         @Override public MonsterRace raceWhenItLeftTheField(CardInstance c) { return leftFieldRace.getOrDefault(c, raceOf(c)); }
 

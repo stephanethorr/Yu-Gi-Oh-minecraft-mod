@@ -637,7 +637,7 @@ public interface EffectContext {
     /** Combat entre ces deux monstres hors déclaration d'attaque, dommages compris (Equip Shot). */
     void forcedBattle(CardInstance attacker, CardInstance target);
 
-    enum Until { END_OF_DAMAGE_STEP, END_OF_BATTLE_PHASE, END_OF_TURN, END_OF_NEXT_TURN,
+    enum Until { END_OF_DAMAGE_CALCULATION, END_OF_DAMAGE_STEP, END_OF_BATTLE_PHASE, END_OF_TURN, END_OF_NEXT_TURN,
         /** « until the end of the next Damage Step that monster attacks or is attacked » (Gauntlet Warrior) */
         END_OF_NEXT_BATTLE,
         /** « until your next Standby Phase » (Blustering Winds) : la Standby Phase suivante du joueur de l'effet. */
@@ -1220,6 +1220,9 @@ public interface EffectContext {
     void forbidSummonsOfLevel(int player, int minLevel, int turnNumber);
     /** Invocations Normales (ou par Sacrifice) par {@code player} ce tour d'un monstre nommé {@code name}. */
     int normalSummonsNamed(int player, String name);
+
+    /** Ce monstre était-il d'Attribut EAU en quittant le Terrain ? */
+    boolean wasWaterWhenItLeftTheField(CardInstance c);
 
     /** Le Type qu'avait ce monstre quand il a quitté le Terrain (changements de Type compris). */
     com.ygocraft.engine.card.MonsterRace raceWhenItLeftTheField(CardInstance c);

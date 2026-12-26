@@ -580,7 +580,7 @@ public final class EffectParts {
         /** les Pièges ne peuvent pas être activés et leurs effets sur le Terrain sont annulés (Jinzo) ; filtre non utilisé */
         NEGATE_TRAPS,
         /** les dommages de combat que subit l'attaquant d'un monstre concerné qu'il attaque sont doublés (Stone Statue of the Aztecs) */
-        DOUBLE_DAMAGE_WHEN_ATTACKED,
+        DOUBLE_DAMAGE_IN_MONSTER_BATTLES, DOUBLE_DAMAGE_WHEN_ATTACKED,
         /** les dommages de combat qu'inflige le monstre concerné par une attaque directe sont doublés (Piranha Army) */
         DOUBLE_DIRECT_ATTACK_DAMAGE,
         /** les effets des Magies sur le Terrain sont annulés (Imperial Order) ; filtre non utilisé */

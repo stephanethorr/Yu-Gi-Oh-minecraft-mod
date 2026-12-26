@@ -11,6 +11,8 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
   un en vrai. Pourquoi : le moteur ne peut pas poser de question hors maillon à l'End Phase (comme Imperial Order en Standby).
 - Battlin' Boxer Lead Yoke : si la destruction arrive après qu'un effet a déjà modifié le duel (« A, puis détruisez »), le Matériel
   est détaché sans demander. Pourquoi : le moteur ne peut plus poser de question à ce moment (même limite que les Unions).
+- Stoic Challenge : si le monstre équipé perd tous ses Matériels, la carte est détruite puis détruit le monstre (lecture du texte).
+  Pourquoi : aucun ruling vérifié ; EDOPro pourrait épargner le monstre dans ce cas.
 - Evigishki Merrowgeist : détache et mélange sans maillon de chaîne. Pourquoi : le moteur retire les détruits au combat au
   calcul des dommages (pas à la fin de la Damage Step) ; un maillon arriverait après le Cimetière et ne serait plus « au lieu de ».
 - Naturia Exterio : les bots ne l'Invoquent jamais en pratique (il faut 2 Synchros précis + une Fusion ; la carte elle-même est exacte).
