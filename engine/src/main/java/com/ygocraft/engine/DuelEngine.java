@@ -110,7 +110,8 @@ public final class DuelEngine {
     private final Map<Integer, Integer> banishOnDestroy = new HashMap<>();
     private final Map<Integer, Object[]> synchroOnlyFor = new HashMap<>();   // uid → {incarnation, archétype}
     private final Map<Integer, Integer> noSynchroMaterial = new HashMap<>();
-    private final Map<Integer, Object[]> xyzOnlyFor = new HashMap<>();   // uid -> {incarnation, Attribut du seul Xyz permis}
+    private final Map<Integer, Object[]> xyzOnlyFor = new HashMap<>();   // uid -> {incarnation, Predicate<CardData> du seul Xyz permis}
+    private final Map<Integer, int[]> banishTurns = new HashMap<>();     // uid -> {incarnation, tour du bannissement} (Angel of Zera)
     private final Map<Integer, int[]> targetingLocks = new HashMap<>();             // uid attaquant → {incarnation, tour} (Force Resonator)
     private int mutedPlayer = -1;                                                  // n'active rien jusqu'à l'état libre (Kogarashi)
     /** Dernier ajout du Deck à la main par un effet : uid → {incarnation, carte de l'effet}. */
@@ -1000,7 +1001,7 @@ public final class DuelEngine {
         List<CardData> data = mats.stream().map(c -> c.data).toList();
         boolean ok = switch (frame) {
             case SYNCHRO -> !ruleActive(EffectParts.RestrictionKind.NO_SYNCHRO_SUMMONS) && synchroFits(m, mats);   // Discord
-            case XYZ -> xyzFits(m, mats) || xyzOnTop(m, mats);
+            case XYZ -> !xyzBarred(player) && (xyzFits(m, mats) || xyzOnTop(m, mats));
             default -> com.ygocraft.engine.summon.MaterialRules.link(m.data, data);
         };
         if (!ok) return E_MATERIALS;
@@ -1143,11 +1144,12 @@ public final class DuelEngine {
 
     private void applySynchroGrants(CardInstance m, int player, List<EffectParts.RestrictionKind> granted) {
         synchroDoneTurn[player] = state.turnNumber();
+        if (hasOwnRule(m, EffectParts.RestrictionKind.NO_ACTIVATIONS_ON_ITS_SYNCHRO_SUMMON) && !effectsNegated(m)) mutedPlayer = MUTE_ALL;   // Star Eater
         for (EffectParts.RestrictionKind k : granted) switch (k) {
             case SYNCHRO_BONUS_ATK_300 -> new Ctx(m, player, List.of()).modifyStats(m, 300, 0);
             case SYNCHRO_GUARD -> synchroGuards.put(m.uid, new int[]{m.incarnation(), -1, 400});
             case SYNCHRO_PIERCING -> synchroPiercing.put(m.uid, m.incarnation());
-            case SYNCHRO_SILENCES -> mutedPlayer = DuelState.opponentOf(player);
+            case SYNCHRO_SILENCES -> mutedPlayer = mutedPlayer == MUTE_ALL ? MUTE_ALL : DuelState.opponentOf(player);
             default -> {
                 negatedVictims.put(m.uid, m.incarnation());
                 banishOnLeave.put(m.uid, m.incarnation());
@@ -1212,7 +1214,7 @@ public final class DuelEngine {
     /** Invocations Synchro possibles maintenant (bots, tests) : un choix de matériels par ligne ; rien est modifié. */
     public List<Action.ProcedureSummon> xyzOptions(int player) {
         List<Action.ProcedureSummon> out = new ArrayList<>();
-        if (requireOpenMainPhase(player) != null || summonForbidden(true, player)) return out;
+        if (requireOpenMainPhase(player) != null || summonForbidden(true, player) || xyzBarred(player)) return out;
         List<CardInstance> pool = state.player(player).monsters().stream().filter(c -> c.isFaceUp() && !c.isToken()).toList();
         for (CardInstance m : state.player(player).extraDeck()) {
             if (!m.data.isMonster() || m.data.monster().frame() != com.ygocraft.engine.card.MonsterFrame.XYZ
@@ -1239,8 +1241,19 @@ public final class DuelEngine {
     private boolean xyzMaterialsAllowed(CardInstance xyz, List<CardInstance> mats) {
         return mats.stream().allMatch(c -> {
             Object[] o = xyzOnlyFor.get(c.uid);
-            return o == null || (int) o[0] != c.incarnation() || xyz.data.monster().attribute() == o[1];
+            return o == null || (int) o[0] != c.incarnation() || permits(o[1], xyz.data);
         });
+    }
+
+    @SuppressWarnings("unchecked")
+    private static boolean permits(Object only, com.ygocraft.engine.card.CardData xyz) {
+        return ((java.util.function.Predicate<com.ygocraft.engine.card.CardData>) only).test(xyz);
+    }
+
+    /** Flying "C" : son contrôleur ne peut pas Invoquer Xyz. */
+    private boolean xyzBarred(int player) {
+        return state.player(player).monsters().stream().anyMatch(c -> c.isFaceUp() && !effectsNegated(c)
+                && hasOwnRule(c, EffectParts.RestrictionKind.CONTROLLER_CANNOT_XYZ_SUMMON));
     }
 
     private boolean xyzUsable(List<CardInstance> mats) {
@@ -1841,9 +1854,13 @@ public final class DuelEngine {
 
     // ---------------------------------------------------------------- activation & chaîne
 
+    private static final int MUTE_ALL = 2;
+
+    private boolean muted(int player) { return mutedPlayer == MUTE_ALL || mutedPlayer == player; }
+
     private boolean canActivate(int player, CardInstance c, EffectDefinition e) {
         if (!e.type().isActivated() || e.type().isTriggerLike()) return false; // déclencheurs : via pendingTriggers
-        if (player == mutedPlayer) return false;   // Kogarashi
+        if (muted(player)) return false;   // Kogarashi, Star Eater
         // déclencheurs retenus : seule une annulation d'Invocation passe avant eux
         if (!heldTriggers.isEmpty() && state.chain().isEmpty() && e.monsterThreat() != EffectParts.MonsterThreat.NEGATED_MONSTER) return false;
         if ((c.controller() != player && !(e.eitherPlayer() && c.zone().isOnField())) || prohibited(c)) return false;
@@ -4442,7 +4459,7 @@ public final class DuelEngine {
                             && s.type() != SummonType.TRIBUTE && s.type() != SummonType.FLIP) specialSummonTriggers.add(c.uid + ":" + e.key());
                 }
                 if (who != c.controller()) ctx = new Ctx(c, who, List.of());
-                if (who == mutedPlayer) continue;   // Kogarashi
+                if (muted(who)) continue;   // Kogarashi, Star Eater
                 if (!fired || !e.condition().test(ctx) || !e.targeting().isSatisfiable(ctx) || !payable(e, ctx)) continue;   // coût impayable : pas d'activation
                 PendingTrigger pt = new PendingTrigger(c.uid, e.key(), who);
                 pendingTriggers.add(pt);
@@ -5051,6 +5068,7 @@ public final class DuelEngine {
                 for (CardInstance xyz : state.player(p).monsters())
                     if (xyz.overlayUnits().contains(c)) events.add(new DuelEvent.MaterialDetached(xyz.uid));
         lastMoved = state.moveCard(c, to, controller, sequence);
+        if (to == ZoneType.BANISHED && from != to) banishTurns.put(c.uid, new int[]{c.incarnation(), state.turnNumber()});
         if (wasGemini) cardCounters.put(c.uid + ":was_gemini", new int[]{c.incarnation(), 1});   // Gemini Trap Hole
         if (shuffleOnLeave && c.zone() == ZoneType.DECK) state.shuffleDeck(c.owner, rng);
         if (asSpell) c.setFaceUp(true);
@@ -7568,6 +7586,14 @@ public final class DuelEngine {
 
         @Override public boolean tributesAllowed() { return !ruleActive(EffectParts.RestrictionKind.NO_TRIBUTES); }
 
+        @Override public void stopAttackOf(CardInstance attacker) {
+            if (pendingAttack == null || pendingAttack[0] != attacker.uid || shielded(attacker)) return;
+            silentMutation = true;
+            recordAttackEnd();
+            pendingAttack = null;
+            replayAttacker = -1;
+        }
+
         @Override public boolean negateAttack() {
             if (pendingAttack == null) return false;
             CardInstance attacking = state.card(pendingAttack[0]);
@@ -8363,7 +8389,17 @@ public final class DuelEngine {
         }
         @Override public void restrictXyzMaterialTo(CardInstance m, com.ygocraft.engine.card.Attribute xyzAttribute) {
             silentMutation = true;
-            xyzOnlyFor.put(m.uid, new Object[]{m.incarnation(), xyzAttribute});
+            java.util.function.Predicate<com.ygocraft.engine.card.CardData> only = x -> x.monster().attribute() == xyzAttribute;
+            xyzOnlyFor.put(m.uid, new Object[]{m.incarnation(), only});
+        }
+        @Override public void restrictXyzMaterialToRaces(CardInstance m, java.util.Set<com.ygocraft.engine.card.MonsterRace> races) {
+            silentMutation = true;
+            java.util.function.Predicate<com.ygocraft.engine.card.CardData> only = x -> races.contains(x.monster().race());
+            xyzOnlyFor.put(m.uid, new Object[]{m.incarnation(), only});
+        }
+        @Override public int turnBanished(CardInstance c) {
+            int[] v = banishTurns.get(c.uid);
+            return v != null && c.zone() == ZoneType.BANISHED && v[0] == c.incarnation() ? v[1] : -1;
         }
 
         @Override public boolean nonXyzSpecialSummonedThisTurn(int player) { return nonXyzSummonTurn[player] == state.turnNumber(); }
@@ -9678,6 +9714,7 @@ public final class DuelEngine {
             if (summonForbidden(true, controller) || summonBlocked(monster, controller) || warlordsForbid(monster, controller)) return false;
             if (type == SummonType.FUSION && ruleActive(EffectParts.RestrictionKind.NO_FUSION_SUMMONS)) return false;   // Non-Fusion Area
             if (type == SummonType.SYNCHRO && ruleActive(EffectParts.RestrictionKind.NO_SYNCHRO_SUMMONS)) return false;   // Discord
+            if (type == SummonType.XYZ && xyzBarred(controller)) return false;                       // Flying "C"
             if (type == SummonType.FUSION && !darkFusion && com.ygocraft.engine.summon.MaterialRules.darkOnly(monster.data)) return false;
             if (monster.zone() == ZoneType.HAND && !canPayHandTax(controller, monster, true)) return false;  // Chain Energy (Rituel depuis la main)
             if (monster.zone() == ZoneType.HAND) payHandTax(controller, monster, true);

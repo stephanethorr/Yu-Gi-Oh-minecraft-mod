@@ -1233,7 +1233,11 @@ public final class EffectParts {
         PROCEDURE_IN_DEFENSE,
         /** Une fois par tour, annule l'effet d'un Piège activé sur le Terrain adverse quand il se résout (ZW - Eagle Claw). */
         NEGATE_ONE_OPPONENT_TRAP_PER_TURN,
-        NO_SPELL_TRAP_RESPONSE_TO_THIS_EFFECT
+        NO_SPELL_TRAP_RESPONSE_TO_THIS_EFFECT,
+        /** Flying "C". */
+        CONTROLLER_CANNOT_XYZ_SUMMON,
+        /** « When Synchro Summoned, cards and effects cannot be activated » (Star Eater). */
+        NO_ACTIVATIONS_ON_ITS_SYNCHRO_SUMMON
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}

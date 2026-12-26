@@ -909,6 +909,8 @@
   "ygocraft.ui.action.activate.orca_monster": "Détruire monstre",
   "ygocraft.ui.action.activate.orca_spelltrap": "Détruire M/P",
   "ygocraft.select.add_to_hand": "Choisissez la ou les cartes à ajouter à votre main",
+  "ygocraft.select.susanowo_card": "Susanowo : choisissez le monstre « Bujin » de votre Deck",
+  "ygocraft.select.susanowo": "Susanowo : que faire de ce monstre ?",
   "ygocraft.select.atk_or_def": "Gagner l'ATK ou la DEF du monstre Sacrifié ?",
   "ygocraft.select.return_to_deck": "Choisissez la carte à placer au sommet de votre Deck",
   "ygocraft.select.sarcophagus": "Choisissez le Sarcophage à placer",

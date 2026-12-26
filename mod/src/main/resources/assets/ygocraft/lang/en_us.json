@@ -909,6 +909,8 @@
   "ygocraft.ui.action.activate.orca_monster": "Destroy monster",
   "ygocraft.ui.action.activate.orca_spelltrap": "Destroy S/T",
   "ygocraft.select.add_to_hand": "Choose the card(s) to add to your hand",
+  "ygocraft.select.susanowo_card": "Susanowo: choose a \"Bujin\" monster from your Deck",
+  "ygocraft.select.susanowo": "Susanowo: what to do with this monster?",
   "ygocraft.select.atk_or_def": "Gain the ATK or the DEF of the Tributed monster?",
   "ygocraft.select.return_to_deck": "Choose the card to place on top of your Deck",
   "ygocraft.select.sarcophagus": "Choose the Sarcophagus to place",

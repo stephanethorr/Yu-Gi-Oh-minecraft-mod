@@ -180,6 +180,8 @@ public interface EffectContext {
     boolean canReachGraveyard(CardInstance c);
     /** Annule l'attaque en cours. @return false s'il n'y en a plus */
     boolean negateAttack();
+    /** L'attaque en cours de ce monstre s'arrête sans être « annulée » : il « ne peut pas attaquer » (Vain Betrayer). */
+    void stopAttackOf(CardInstance attacker);
 
     /** Monstre dont la dernière attaque de cette Battle Phase a été annulée (null sinon ; oublié à l'attaque suivante). */
     CardInstance negatedAttacker();
@@ -1417,6 +1419,10 @@ public interface EffectContext {
     void forbidSynchroMaterial(CardInstance monster);
     /** « Cannot be used as Xyz Material, except for the Xyz Summon of a [Attribut] monster », tant qu'il reste là (Xyz Remora). */
     void restrictXyzMaterialTo(CardInstance monster, com.ygocraft.engine.card.Attribute xyzAttribute);
+    /** Ce monstre n'est Matériel que pour un Xyz de l'un de ces Types (Bujincarnation). */
+    void restrictXyzMaterialToRaces(CardInstance monster, java.util.Set<com.ygocraft.engine.card.MonsterRace> races);
+    /** Tour où cette carte, encore bannie, l'a été ; -1 sinon (Angel of Zera). */
+    int turnBanished(CardInstance c);
     /** Ce joueur a-t-il déjà Invoqué Spécialement ce tour autrement que par Invocation Xyz (Message in a Bottle) ? */
     boolean nonXyzSpecialSummonedThisTurn(int player);
     /** Ne sert de Matériel Synchro que pour un Synchro de cet archétype, tant qu'il reste là (Vylon Element). */
