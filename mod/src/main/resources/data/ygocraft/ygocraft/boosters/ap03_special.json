@@ -1,0 +1,29 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Astral Pack Three"
+  },
+  "category": "special",
+  "price": 80,
+  "sets": [
+    "AP03"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 2,
+      "weights": {
+        "common": 1
+      }
+    },
+    {
+      "count": 1,
+      "weights": {
+        "super_rare": 6,
+        "ultra_rare": 3
+      }
+    }
+  ],
+  "cover_card": 706925,
+  "image_url": "https://images.ygoprodeck.com/images/sets/AP03.jpg"
+}

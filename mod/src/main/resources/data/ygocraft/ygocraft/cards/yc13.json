@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "YC13",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-26",
+  "cards": [
+    {
+      "id": 63746411,
+      "set_number": "YCSW-EN006",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Number 106: Giant Hand",
+        "fr": "Numéro 106 : Main de Géant"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "rank": 4,
+      "atk": 2000,
+      "def": 2000,
+      "text": {
+        "en": "2 Level 4 monsters\nDuring either player's turn, when a monster effect is activated on your opponent's field (except during the Damage Step): You can detach 2 Xyz Materials from this card, then target 1 Effect Monster your opponent controls; while this card is face-up on the field, that Effect Monster's effects are negated, also it cannot change its battle position.",
+        "fr": "2 monstres de Niveau 4\nLorsqu'un effet de monstre est activé sur le Terrain de votre adversaire (Effet Rapide) : vous pouvez détacher 2 Matériels de cette carte, puis ciblez 1 Monstre à Effet contrôlé par votre adversaire ; tant que ce monstre est face recto sur le Terrain, les effets du Monstre à Effet sont annulés, et aussi, il ne peut pas changer sa position de combat."
+      },
+      "image": {
+        "id": 63746411
+      }
+    }
+  ]
+}

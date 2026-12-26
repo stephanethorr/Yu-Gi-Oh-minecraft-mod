@@ -448,7 +448,16 @@ public final class SealedBoosters {
             new Bundled("ygocraft:ys13p_special", "Super Starter Power-Up Pack"),
             new Bundled("ygocraft:ys13_special", "Super Starter: V for Victory"),
             new Bundled("ygocraft:j13jul_special", "Weekly Shonen Jump July 2013 membership promotional card"),
-            new Bundled("ygocraft:numh_classic", "Number Hunters"));
+            new Bundled("ygocraft:numh_classic", "Number Hunters"),
+            new Bundled("ygocraft:jotlsp_special", "Judgment of the Light Sneak Peek Participation Card"),
+            new Bundled("ygocraft:jotl_classic", "Judgment of the Light"),
+            new Bundled("ygocraft:yc13_special", "Yu-Gi-Oh! Championship Series 2013 Prize Card"),
+            new Bundled("ygocraft:sdbe_special", "Saga of Blue-Eyes White Dragon Structure Deck"),
+            new Bundled("ygocraft:ap03_special", "Astral Pack Three"),
+            new Bundled("ygocraft:jotlde_special", "Judgment of the Light: Deluxe Edition"),
+            new Bundled("ygocraft:lc04_special", "Legendary Collection 4: Joey's World"),
+            new Bundled("ygocraft:lcjw_special", "Legendary Collection 4: Joey's World Mega Pack"),
+            new Bundled("ygocraft:j13sep_special", "Weekly Shonen Jump September 2013 membership promotional card"));
 
     /**
      * Ce qui peut se trouver tout seul (coffres, Booster aléatoire) : les extensions principales seulement, ni produit

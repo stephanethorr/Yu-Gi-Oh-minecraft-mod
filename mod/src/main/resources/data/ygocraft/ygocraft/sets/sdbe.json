@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "SDBE",
+  "name": {
+    "en": "Saga of Blue-Eyes White Dragon Structure Deck"
+  },
+  "release_date": "2013-09-12",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 40,
+  "cards": "ygocraft:cards/sdbe.json",
+  "boosters": [
+    "ygocraft:sdbe_special"
+  ],
+  "cover_card": 89631139
+}

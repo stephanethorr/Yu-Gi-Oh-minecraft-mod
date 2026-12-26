@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "AP03",
+  "name": {
+    "en": "Astral Pack Three"
+  },
+  "release_date": "2013-09-13",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 26,
+  "cards": "ygocraft:cards/ap03.json",
+  "boosters": [
+    "ygocraft:ap03_special"
+  ],
+  "cover_card": 706925
+}

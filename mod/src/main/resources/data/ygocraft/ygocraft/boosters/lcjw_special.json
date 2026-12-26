@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Legendary Collection 4: Joey's World Mega Pack"
+  },
+  "category": "special",
+  "price": 100,
+  "sets": [
+    "LCJW"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 8,
+      "weights": {
+        "common": 1
+      }
+    },
+    {
+      "count": 1,
+      "weights": {
+        "rare": 26,
+        "super_rare": 6,
+        "ultra_rare": 3,
+        "secret_rare": 1
+      }
+    }
+  ],
+  "cover_card": 88264978,
+  "image_url": "https://images.ygoprodeck.com/images/sets/LCJW.jpg"
+}

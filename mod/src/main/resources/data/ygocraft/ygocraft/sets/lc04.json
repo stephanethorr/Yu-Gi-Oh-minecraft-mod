@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "LC04",
+  "name": {
+    "en": "Legendary Collection 4: Joey's World"
+  },
+  "release_date": "2013-10-11",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 2,
+  "cards": "ygocraft:cards/lc04.json",
+  "boosters": [
+    "ygocraft:lc04_special"
+  ],
+  "cover_card": 50903514
+}

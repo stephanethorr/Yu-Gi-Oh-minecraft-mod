@@ -1,0 +1,551 @@
+{
+  "format": 1,
+  "set": "AP03",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-26",
+  "cards": [
+    {
+      "id": 706925,
+      "set_number": "AP03-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Atlantean Marksman",
+        "fr": "Tireur de l'Atlantide"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "sea_serpent",
+      "level": 3,
+      "atk": 1400,
+      "def": 0,
+      "text": {
+        "en": "When this card inflicts battle damage to your opponent: You can Special Summon 1 Level 4 or lower \"Atlantean\" Sea Serpent-Type monster from your Deck, except \"Atlantean Marksman\". When this card is sent to the Graveyard to activate a WATER monster's effect: Target 1 Set card your opponent controls; destroy that target.",
+        "fr": "Lorsque cette carte inflige des dommages de combat à votre adversaire : vous pouvez Invoquer Spécialement 1 monstre \"Atlantide\" de Type Serpent de Mer de max. Niveau 4 (\"Tireur de l'Atlantide\" exclu) depuis votre Deck. Lorsque cette carte est envoyée au Cimetière pour activer un effet de monstre EAU : ciblez 1 carte Posée contrôlée par votre adversaire ; détruisez la cible."
+      },
+      "image": {
+        "id": 706925
+      }
+    },
+    {
+      "id": 25341652,
+      "set_number": "AP03-EN002",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Maestroke the Symphony Djinn",
+        "fr": "Maestroke le Génie de la Symphonie"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "rank": 4,
+      "atk": 1800,
+      "def": 2300,
+      "text": {
+        "en": "2 Level 4 monsters\nOnce per turn: You can detach 1 Xyz Material from this card, then target 1 face-up Attack Position monster your opponent controls; change it to face-down Defense Position. If a \"Djinn\" Xyz Monster you control would be destroyed, you can detach 1 Xyz Material from that monster instead.",
+        "fr": "2 monstres de Niveau 4\nUne fois par tour : vous pouvez détacher 1 Matériel Xyz de cette carte, puis ciblez 1 monstre en Position d'Attaque face recto contrôlé par votre adversaire ; changez-le en Position de Défense face verso. Si un Monstre Xyz \"Génie\" que vous contrôlez va être détruit, vous pouvez détacher 1 Matériel Xyz du monstre à la place."
+      },
+      "image": {
+        "id": 25341652
+      }
+    },
+    {
+      "id": 57103969,
+      "set_number": "AP03-EN003",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Fire Formation - Tenki",
+        "fr": "Formation Feu - Tenki"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "When this card is activated: You can add 1 Level 4 or lower Beast-Warrior monster from your Deck to your hand. All Beast-Warrior monsters you control gain 100 ATK. You can only activate 1 \"Fire Formation - Tenki\" per turn.",
+        "fr": "Lorsque cette carte est activée : vous pouvez ajouter 1 monstre Bête-Guerrier de max. Niveau 4 depuis votre Deck à votre main. Tous les monstres Bête-Guerrier que vous contrôlez gagnent 100 ATK. Vous ne pouvez activer qu'1 \"Formation Feu - Tenki\" par tour."
+      },
+      "image": {
+        "id": 57103969
+      }
+    },
+    {
+      "id": 98358303,
+      "set_number": "AP03-EN004",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Serene Psychic Witch",
+        "fr": "Sorcière Psychique de la Sérénité"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "psychic",
+      "level": 3,
+      "atk": 1400,
+      "def": 1200,
+      "text": {
+        "en": "When this card on the field is destroyed and sent to the Graveyard: You can banish 1 Psychic-Type monster with 2000 or less ATK from your Deck. During the next Standby Phase, if this card stays in the Graveyard: Special Summon the monster banished by this card's effect.",
+        "fr": "Lorsque cette carte sur le Terrain est détruite et envoyée au Cimetière : vous pouvez bannir 1 monstre de Type Psychique avec max. 2000 ATK depuis votre Deck. Durant la prochaine Standby Phase, si cette carte reste dans le Cimetière : Invoquez Spécialement le monstre banni par l'effet de cette carte."
+      },
+      "image": {
+        "id": 98358303
+      }
+    },
+    {
+      "id": 69293721,
+      "set_number": "AP03-EN005",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Mermail Abyssgunde",
+        "fr": "Sirènemure Abyssgunde"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 3,
+      "atk": 1400,
+      "def": 800,
+      "text": {
+        "en": "If this card is discarded to the Graveyard: You can target 1 \"Mermail\" monster in your Graveyard, except \"Mermail Abyssgunde\"; Special Summon that target. You can only use the effect of \"Mermail Abyssgunde\" once per turn.",
+        "fr": "Si cette carte est défaussée au Cimetière : vous pouvez cibler 1 monstre \"Sirènemure\" (\"Sirènemure Abyssgunde\" exclu) dans votre Cimetière ; Invoquez Spécialement la cible. Vous ne pouvez utiliser l'effet de \"Sirènemure Abyssgunde\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 69293721
+      }
+    },
+    {
+      "id": 32919136,
+      "set_number": "AP03-EN006",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Falling Down",
+        "fr": "Effondrement"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Activate this card by targeting an opponent's monster; equip this card to it. Take control of it. Destroy this card unless you control an \"Archfiend\" card. During each of your opponent's Standby Phases: You take 800 damage.",
+        "fr": "Activez cette carte en ciblant un monstre de votre adversaire ; équipez-lui cette carte. Prenez-en le contrôle. Détruisez cette carte sauf si vous contrôlez une carte \"Archdémon\". Durant chacune des Standby Phases de votre adversaire : vous recevez 800 points de dommages."
+      },
+      "image": {
+        "id": 32919136
+      }
+    },
+    {
+      "id": 44887817,
+      "set_number": "AP03-EN007",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Miracle Fertilizer",
+        "fr": "Fertilisant Miracle"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Once per turn: You can target 1 Plant monster in your GY; Special Summon that target. You cannot Normal Summon/Set during the turn you Special Summon with this effect (even if this card leaves the field). If a monster Special Summoned by this effect leaves the field, destroy this card.",
+        "fr": "Une fois par tour : vous pouvez cibler 1 monstre Plante dans votre Cimetière ; Invoquez Spécialement la cible. Vous ne pouvez pas Invoquer/Poser Normalement durant le tour où vous Invoquez Spécialement avec cet effet (même si cette carte quitte le Terrain). Si un monstre Invoqué Spécialement par cet effet quitte le Terrain, détruisez cette carte."
+      },
+      "image": {
+        "id": 44887817
+      }
+    },
+    {
+      "id": 14745409,
+      "set_number": "AP03-EN008",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Noble Arms - Gallatin",
+        "fr": "Armes Nobles - Gallatin"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "You can only control 1 \"Noble Arms - Gallatin\". Equip only to a Warrior-Type monster. It gains 1000 ATK. During each of your Standby Phases, it loses 200 ATK. If this face-up card on the field is destroyed and sent to the Graveyard: You can target 1 Warrior-Type \"Noble Knight\" monster you control; equip this card to that target. You can only use this effect of \"Noble Arms - Gallatin\" once per turn.",
+        "fr": "Vous ne pouvez contrôler qu'1 \"Armes Nobles - Gallatin\". Équipable uniquement à un monstre de Type Guerrier. Il gagne 1000 ATK. Durant chacune de vos Standby Phases, il perd 200 ATK. Si cette carte face recto sur le Terrain est détruite et envoyée au Cimetière : vous pouvez cibler 1 monstre \"Chevalier Noble\" de Type Guerrier que vous contrôlez ; équipez cette carte à la cible. Vous ne pouvez utiliser cet effet de \"Armes Nobles - Gallatin\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 14745409
+      }
+    },
+    {
+      "id": 40230018,
+      "set_number": "AP03-EN009",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Spellbook Library of the Crescent",
+        "fr": "Librairie Livre de Magie du Croissant"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "If you have no \"Spellbook\" Spell Cards in your Graveyard: Reveal 3 \"Spellbook\" Spell Cards with different names from your Deck, your opponent randomly adds 1 of them to your hand, and shuffle the rest back into your Deck. You can only activate 1 \"Spellbook Library of the Crescent\" per turn. You cannot activate any Spell Cards the turn you activate this card, except \"Spellbook\" Spell Cards.",
+        "fr": "Si vous n'avez aucune Carte Magie \"Livre de Magie\" dans votre Cimetière : révélez 3 Cartes Magie \"Livre de Magie\" de noms différents depuis votre Deck, et votre adversaire en ajoute 1 au hasard à votre main, puis mélangez les cartes restantes dans votre Deck. Vous ne pouvez activer qu'1 \"Librairie Livre de Magie du Croissant\" par tour. Vous ne pouvez pas activer de Cartes Magie (Cartes Magie \"Livre de Magie\" exclues) le tour où vous activez cette carte."
+      },
+      "image": {
+        "id": 40230018
+      }
+    },
+    {
+      "id": 83438826,
+      "set_number": "AP03-EN010",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Noble Arms - Arfeudutyr",
+        "fr": "Armes Nobles - Arfeudutyr"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "You can only control 1 \"Noble Arms - Arfeudutyr\". Equip only to a Warrior-Type monster. Once per turn: You can target 1 Set card your opponent controls; the equipped monster loses exactly 500 ATK, and if it does, destroy that target. (This ATK loss remains even if this card leaves the field or the monster becomes unaffected by card effects.) If this face-up card on the field is destroyed and sent to the Graveyard: You can target 1 Warrior-Type \"Noble Knight\" monster you control; equip this card to that target. You can only use this effect of \"Noble Arms - Arfeudutyr\" once per turn.",
+        "fr": "Vous ne pouvez contrôler qu'1 \"Armes Nobles - Arfeudutyr\". Équipable uniquement à un monstre de Type Guerrier. Une fois par tour : vous pouvez cibler 1 carte Posée contrôlée par votre adversaire ; le monstre équipé perd exactement 500 ATK, et s'il le fait, détruisez la cible. (Cette perte d'ATK reste même si cette carte quitte le Terrain ou si le monstre n'est plus affecté par des effets de carte.) Si cette carte face recto sur le Terrain est détruite et envoyée au Cimetière : vous pouvez cibler 1 monstre \"Chevalier Noble\" de Type Guerrier que vous contrôlez ; équipez cette carte à la cible. Vous ne pouvez utiliser cet effet de \"Armes Nobles - Arfeudutyr\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 83438826
+      }
+    },
+    {
+      "id": 56321639,
+      "set_number": "AP03-EN011",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Spellbook Star Hall",
+        "fr": "Couloir des Étoiles du Livre de Magie"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Each time a \"Spellbook\" Spell Card is activated, place 1 Spell Counter on this card. All Spellcaster-Type monsters you control gain 100 ATK for each Spell Counter on this card. When this card with Spell Counter(s) is destroyed and sent to the Graveyard: You can add 1 Spellcaster-Type monster from your Deck to your hand, whose Level is less than or equal to the number of Spell Counters that were on this card.",
+        "fr": "Chaque fois qu'une Carte Magie \"Livre de Magie\" est activée, placez 1 Compteur Magie sur cette carte. Tous les monstres de Type Magicien que vous contrôlez gagnent 100 ATK pour chaque Compteur Magie sur cette carte. Lorsque cette carte avec un ou plusieurs Compteurs Magie est détruite et envoyée au Cimetière : vous pouvez ajouter 1 monstre de Type Magicien depuis votre Deck à votre main, dont le Niveau est inférieur ou égal au nombre de Compteurs Magie qui étaient sur cette carte."
+      },
+      "image": {
+        "id": 56321639
+      }
+    },
+    {
+      "id": 91078716,
+      "set_number": "AP03-EN012",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Pollinosis",
+        "fr": "Allergie au Pollen"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "When a monster(s) would be Normal or Special Summoned, OR a Spell/Trap Card is activated: Tribute 1 Plant monster; negate the Summon or activation, and if you do, destroy that card.",
+        "fr": "Lorsqu'un ou plusieurs monstres vont être Invoqués Normalement ou Spécialement, OU qu'une Carte Magie/Piège est activée : Sacrifiez 1 monstre Plante ; annulez l'Invocation ou l'activation, et si vous le faites, détruisez la carte."
+      },
+      "image": {
+        "id": 91078716
+      }
+    },
+    {
+      "id": 2779999,
+      "set_number": "AP03-EN013",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Wall of Thorns",
+        "fr": "Mur d'Épines"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When a Plant-Type monster you control is targeted for an attack: Destroy all Attack Position monsters your opponent controls.",
+        "fr": "Lorsqu'un monstre de Type Plante que vous contrôlez est ciblé par une attaque : détruisez tous les monstres en Position d'Attaque contrôlés par votre adversaire."
+      },
+      "image": {
+        "id": 2779999
+      }
+    },
+    {
+      "id": 22026707,
+      "set_number": "AP03-EN014",
+      "rarity": "short_print",
+      "name": {
+        "en": "Curtain of the Dark Ones",
+        "fr": "Rideau des Plus Sombres"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 2,
+      "atk": 600,
+      "def": 500,
+      "text": {
+        "en": "A curtain that a spellcaster made, it is said to raise a dark power.",
+        "fr": "Un voile créé par un enchanteur, dont on dit qu'il invoque un sombre pouvoir."
+      },
+      "image": {
+        "id": 22026707
+      }
+    },
+    {
+      "id": 41855169,
+      "set_number": "AP03-EN015",
+      "rarity": "common",
+      "name": {
+        "en": "Jowgen the Spiritualist",
+        "fr": "Jowgen le Spirit"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "level": 3,
+      "atk": 200,
+      "def": 1300,
+      "text": {
+        "en": "You can discard 1 random card from your hand to the Graveyard; destroy all Special Summoned monsters on the field. Neither player can Special Summon monsters.",
+        "fr": "Vous pouvez défausser 1 carte au hasard depuis votre main au Cimetière ; détruisez tous les monstres Invoqués Spécialement sur le Terrain. Aucun joueur ne peut Invoquer Spécialement de monstres."
+      },
+      "image": {
+        "id": 41855169
+      }
+    },
+    {
+      "id": 15383415,
+      "set_number": "AP03-EN016",
+      "rarity": "common",
+      "name": {
+        "en": "Swarm of Scarabs",
+        "fr": "Nuée de Scarabées"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "insect",
+      "level": 3,
+      "atk": 500,
+      "def": 1000,
+      "text": {
+        "en": "Once per turn: You can change this card to face-down Defense Position. When this card is Flip Summoned: Target 1 monster your opponent controls; destroy that target.",
+        "fr": "Une fois par tour : vous pouvez changer cette carte en Position de Défense face verso. Si cette carte est Invoquée par Flip : ciblez 1 monstre contrôlé par votre adversaire ; détruisez la cible."
+      },
+      "image": {
+        "id": 15383415
+      }
+    },
+    {
+      "id": 41872150,
+      "set_number": "AP03-EN017",
+      "rarity": "common",
+      "name": {
+        "en": "Swarm of Locusts",
+        "fr": "Nuée de Sauterelles"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "insect",
+      "level": 3,
+      "atk": 1000,
+      "def": 500,
+      "text": {
+        "en": "Once per turn: You can change this card to face-down Defense Position. When this card is Flip Summoned: Target 1 Spell/Trap Card your opponent controls; destroy that target.",
+        "fr": "Une fois par tour : vous pouvez changer cette carte en Position de Défense face verso. Si cette carte est Invoquée par Flip : ciblez 1 Magie/Piège contrôlé par votre adversaire ; détruisez la cible."
+      },
+      "image": {
+        "id": 41872150
+      }
+    },
+    {
+      "id": 2326738,
+      "set_number": "AP03-EN018",
+      "rarity": "common",
+      "name": {
+        "en": "Des Lacooda",
+        "fr": "Des Lacooda"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "zombie",
+      "level": 3,
+      "atk": 500,
+      "def": 600,
+      "text": {
+        "en": "Once per turn: You can change this card to face-down Defense Position. When this card is Flip Summoned: Draw 1 card.",
+        "fr": "Une fois par tour : vous pouvez changer cette carte en Position de Défense face verso. Si cette carte est Invoquée par Flip : piochez 1 carte."
+      },
+      "image": {
+        "id": 2326738
+      }
+    },
+    {
+      "id": 52248570,
+      "set_number": "AP03-EN019",
+      "rarity": "common",
+      "name": {
+        "en": "Imprisoned Queen Archfiend",
+        "fr": "Reine des Archdémons Captive"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 8,
+      "atk": 2600,
+      "def": 1700,
+      "text": {
+        "en": "During each of your Standby Phases, you must pay 1000 Life Points (this is not optional), or this card is destroyed. During your Standby Phase: Target 1 Level 4 or lower Fiend-Type monster on the field; that target gains 1000 ATK until the End Phase. \"Pandemonium\" must be on the field and this card must be in your Graveyard to activate and to resolve this effect.",
+        "fr": "Durant chacune de vos Standby Phases, vous devez payer 1000 Life Points (ceci est obligatoire), ou cette carte est détruite. Durant votre Standby Phase : ciblez 1 monstre de Type Démon de max. Niveau 4 sur le Terrain ; jusqu'à la End Phase, la cible gagne 1000 ATK. \"Pandémonium\" doit être sur le Terrain et cette carte dans votre Cimetière pour activer et résoudre cet effet."
+      },
+      "image": {
+        "id": 52248570
+      }
+    },
+    {
+      "id": 36352429,
+      "set_number": "AP03-EN020",
+      "rarity": "common",
+      "name": {
+        "en": "Vampire Dragon",
+        "fr": "Dragon Vampire"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "zombie",
+      "level": 5,
+      "atk": 2400,
+      "def": 0,
+      "text": {
+        "en": "When this Tribute Summoned card is sent from the field to the Graveyard: You can add 1 Level 4 or lower monster from your Deck to your hand.",
+        "fr": "Lorsque cette carte Invoquée par Sacrifice est envoyée depuis le Terrain au Cimetière : vous pouvez ajouter 1 monstre de max. Niveau 4 depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 36352429
+      }
+    },
+    {
+      "id": 41544074,
+      "set_number": "AP03-EN021",
+      "rarity": "short_print",
+      "name": {
+        "en": "Kamionwizard",
+        "fr": "Kamionsorcier"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        15025844,
+        22026707
+      ],
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1300,
+      "def": 1100,
+      "text": {
+        "en": "\"Mystical Elf\" + \"Curtain of the Dark Ones\"",
+        "fr": "\"Elfe Mystique\" + \"Rideau des Plus Sombres\""
+      },
+      "image": {
+        "id": 41544074
+      }
+    },
+    {
+      "id": 8730435,
+      "set_number": "AP03-EN022",
+      "rarity": "common",
+      "name": {
+        "en": "Gladiator Beast's Battle Archfiend Shield",
+        "fr": "Bouclier de Combat Archdémon des Bêtes Gladiateurs"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Equip only to a \"Gladiator Beast\" monster. If the equipped monster would be destroyed, destroy this card instead. When this card is sent to your Graveyard because the equipped monster you controlled was shuffled into your Deck: Return this card to your hand.",
+        "fr": "Équipable uniquement à un monstre \"Bête Gladiateur\". Si le monstre équipé va être détruit, détruisez cette carte à la place. Lorsque cette carte est envoyée à votre Cimetière parce que le monstre équipé que vous contrôliez a été mélangé dans votre Deck : renvoyez cette carte à votre main."
+      },
+      "image": {
+        "id": 8730435
+      }
+    },
+    {
+      "id": 1149109,
+      "set_number": "AP03-EN023",
+      "rarity": "common",
+      "name": {
+        "en": "Deck Lockdown",
+        "fr": "Verrouillage de Deck"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Neither player can add cards from the Deck to their hand except by drawing them. Monsters cannot be Special Summoned from the Main Deck. Destroy this card during your 2nd Standby Phase after activation.",
+        "fr": "Aucun joueur ne peut ajouter de cartes depuis le Deck à sa main, sauf en les piochant. Les monstres ne peuvent pas être Invoqués Spécialement depuis le Main Deck. Durant votre 2e Standby Phase après activation, détruisez cette carte."
+      },
+      "image": {
+        "id": 1149109
+      }
+    },
+    {
+      "id": 28529976,
+      "set_number": "AP03-EN024",
+      "rarity": "common",
+      "name": {
+        "en": "Super Solar Nutrient",
+        "fr": "Absorption Super Solaire"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Activate this card by Tributing 1 Level 2 or lower Plant-Type monster; Special Summon 1 Plant-Type monster from your hand or Deck whose Level is less than or equal to the Level the Tributed monster had on the field +3. When this card leaves the field, destroy that monster. When that monster leaves the field, destroy this card.",
+        "fr": "Activez cette carte en Sacrifiant 1 monstre de Type Plante de max. Niveau 2 ; Invoquez Spécialement 1 monstre de Type Plante depuis votre main ou Deck dont le Niveau est inférieur ou égal au Niveau que le monstre Sacrifié avait sur le Terrain +3. Lorsque cette carte quitte le Terrain, détruisez le monstre. Lorsque le monstre quitte le Terrain, détruisez cette carte."
+      },
+      "image": {
+        "id": 28529976
+      }
+    },
+    {
+      "id": 56246017,
+      "set_number": "AP03-EN025",
+      "rarity": "common",
+      "name": {
+        "en": "Archfiend's Roar",
+        "fr": "Rugissement de l'Archdémon"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Pay 500 Life Points, then target 1 \"Archfiend\" monster in your Graveyard; Special Summon that target. It cannot be Tributed. Destroy it during the End Phase of this turn.",
+        "fr": "Payez 500 Life Points, puis ciblez 1 monstre \"Archdémon\" dans votre Cimetière ; Invoquez Spécialement la cible. Il ne peut pas être Sacrifié. Durant la End Phase de ce tour, détruisez-le."
+      },
+      "image": {
+        "id": 56246017
+      }
+    },
+    {
+      "id": 52417194,
+      "set_number": "AP03-EN026",
+      "rarity": "common",
+      "name": {
+        "en": "Heavy Slump",
+        "fr": "Crac Boursier"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "If your opponent has 8 or more cards in their hand: They shuffle their entire hand into the Deck, then draw 2 cards.",
+        "fr": "Si votre adversaire a min. 8 cartes dans sa main : il mélange toute sa main dans le Deck, puis pioche 2 cartes."
+      },
+      "image": {
+        "id": 52417194
+      }
+    }
+  ]
+}

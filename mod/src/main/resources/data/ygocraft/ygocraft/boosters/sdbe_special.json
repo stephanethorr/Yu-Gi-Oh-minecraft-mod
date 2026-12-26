@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Saga of Blue-Eyes White Dragon Structure Deck"
+  },
+  "category": "special",
+  "price": 1000,
+  "sets": [
+    "SDBE"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [],
+  "cover_card": 89631139,
+  "image_url": "https://images.ygoprodeck.com/images/sets/SDBE.jpg"
+}

@@ -1,0 +1,49 @@
+{
+  "format": 1,
+  "set": "LC04",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-26",
+  "cards": [
+    {
+      "id": 50903514,
+      "set_number": "LC04-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Blue Flame Swordsman",
+        "fr": "Spadassin des Flammes Bleues"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1800,
+      "def": 1600,
+      "text": {
+        "en": "Once per turn, during either player's Battle Phase: You can target 1 other Warrior-Type monster you control; this card loses exactly 600 ATK, and if it does, that monster gains 600 ATK. When this card you control is destroyed by your opponent's card (by battle or card effect) and sent to your Graveyard: You can banish this card from your Graveyard, then target 1 FIRE Warrior-Type monster in your Graveyard; Special Summon that target.",
+        "fr": "Une fois par tour, durant la Battle Phase de chaque joueur : vous pouvez cibler 1 autre monstre de Type Guerrier que vous contrôlez ; cette carte perd exactement 600 ATK, et si elle le fait, le monstre gagne 600 ATK. Lorsque cette carte que vous contrôlez est détruite par une carte de votre adversaire (au combat ou par un effet de carte) et envoyée à votre Cimetière : vous pouvez bannir cette carte depuis votre Cimetière, puis ciblez 1 monstre FEU de Type Guerrier dans votre Cimetière ; Invoquez Spécialement la cible."
+      },
+      "image": {
+        "id": 50903514
+      }
+    },
+    {
+      "id": 86308219,
+      "set_number": "LC04-EN002",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Harpie Lady Phoenix Formation",
+        "fr": "Dame Harpie en Formation Phœnix"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "If you control 3 or more \"Harpie Lady\" and/or \"Harpie Lady Sisters\": Target as many monsters your opponent controls as possible, but not more than the total number of \"Harpie Lady\" and \"Harpie Lady Sisters\" you control; destroy those targets, and if you do, inflict damage to your opponent equal to the highest original ATK among those destroyed monsters (your choice, if tied). You cannot Special Summon monsters from the Main Deck or Extra Deck, nor conduct your Battle Phase, the turn you activate this card.",
+        "fr": "Si vous contrôlez min. 3 \"Dame Harpie\" et/ou \"Sœurs de Harpie\" : ciblez autant de monstres contrôlés par votre adversaire que possible, mais pas plus que la somme des \"Dame Harpie\" et \"Sœurs de Harpie\" que vous contrôlez ; détruisez les cibles, et si vous le faites, infligez des dommages à votre adversaire égaux à la plus haute ATK d'origine parmi ces monstres détruits (en cas d'égalité, vous choisissez). Vous ne pouvez ni Invoquer Spécialement de monstres depuis le Main Deck ou Extra Deck ni mener votre Battle Phase, le tour où vous activez cette carte."
+      },
+      "image": {
+        "id": 86308219
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "LCJW",
+  "name": {
+    "en": "Legendary Collection 4: Joey's World Mega Pack"
+  },
+  "release_date": "2013-10-11",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 298,
+  "cards": "ygocraft:cards/lcjw.json",
+  "boosters": [
+    "ygocraft:lcjw_special"
+  ],
+  "cover_card": 88264978
+}

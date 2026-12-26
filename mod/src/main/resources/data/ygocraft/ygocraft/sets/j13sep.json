@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "J13SEP",
+  "name": {
+    "en": "Weekly Shonen Jump September 2013 membership promotional card"
+  },
+  "release_date": "2013-10-24",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/j13sep.json",
+  "boosters": [
+    "ygocraft:j13sep_special"
+  ],
+  "cover_card": 98012938
+}

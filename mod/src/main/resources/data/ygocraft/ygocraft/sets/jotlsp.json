@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "JOTLSP",
+  "name": {
+    "en": "Judgment of the Light Sneak Peek Participation Card"
+  },
+  "release_date": "2013-08-03",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/jotlsp.json",
+  "boosters": [
+    "ygocraft:jotlsp_special"
+  ],
+  "cover_card": 11066358
+}

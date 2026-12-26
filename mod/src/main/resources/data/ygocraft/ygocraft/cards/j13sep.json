@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "J13SEP",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-26",
+  "cards": [
+    {
+      "id": 98012938,
+      "set_number": "JUMP-EN066",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Vulcan the Divine",
+        "fr": "Vulcain le Divin"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "beast_warrior",
+      "level": 6,
+      "atk": 2000,
+      "def": 1600,
+      "text": {
+        "en": "1 Tuner + 1 or more non-Tuner monsters\nIf this card is Synchro Summoned: Target 1 face-up card you control and 1 face-up card your opponent controls; return those targets to the hand, but for the rest of this turn, you cannot activate cards, or the effects of cards, with the same name as those returned to the hand by this effect. You can only use this effect of \"Vulcan the Divine\" once per turn.",
+        "fr": "1 Syntoniseur + 1 monstre non-Syntoniseur ou plus\nSi cette carte est Invoquée par Synchronisation : ciblez 1 carte face recto que vous contrôlez et 1 carte face recto contrôlée par votre adversaire ; renvoyez les cibles à la main, mais le reste de ce tour, vous ne pouvez ni activer de cartes ni d'effets de cartes, de même nom que celles renvoyées à la main par cet effet. Vous ne pouvez utiliser cet effet de \"Vulcain le Divin\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 98012938
+      }
+    }
+  ]
+}
