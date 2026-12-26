@@ -859,6 +859,8 @@ public final class EffectParts {
         NORMAL_SUMMONED_WITHOUT_TRIBUTES,
         /** depuis le Cimetière, une seule fois : les monstres concernés en main s'Invoquent Normalement sans Sacrifice (Necroshade) */
         GRAVEYARD_WAIVES_TRIBUTES,
+        /** Au Cimetière, le tour où elle y est envoyée : 1 Invocation Normale du monstre du filtre avec 1 Sacrifice de moins (Constellar Sombre). */
+        GRAVEYARD_ONE_FEWER_TRIBUTE_THE_TURN_SENT,
         /** le monstre équipé par la carte source ne peut pas être attaqué par les monstres concernés (Hero Ring) */
         EQUIPPED_CANNOT_BE_ATTACKED_BY,
         /** règle de la carte elle-même : si le filtre est vrai, son Invocation Normale (pas sa Pose) peut se faire sans Sacrifice (Swift Gaia) */
