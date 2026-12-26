@@ -1636,5 +1636,11 @@
   "ygocraft.select.tetrogre_discard": "Défausser 1 carte pour annuler l'effet ?",
   "ygocraft.option.souza_slay": "Détruit le monstre combattu",
   "ygocraft.option.souza_trap": "Indestructible par les Pièges",
-  "ygocraft.select.level": "Déclarez un Niveau"
+  "ygocraft.select.level": "Déclarez un Niveau",
+  "ygocraft.ui.action.activate.nova#monsters": "Détacher 3",
+  "ygocraft.ui.action.activate.nova#cards": "Détacher 5",
+  "ygocraft.ui.action.activate.gust#draw": "Recycler+piocher",
+  "ygocraft.ui.action.activate.gust#revive": "Ranimer",
+  "ygocraft.ui.action.activate.grave_rise": "Depuis Cimet.",
+  "ygocraft.ui.action.activate.hand_rise": "Depuis la main"
 }

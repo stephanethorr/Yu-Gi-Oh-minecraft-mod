@@ -1636,5 +1636,11 @@
   "ygocraft.select.tetrogre_discard": "Discard 1 card to negate the effect?",
   "ygocraft.option.souza_slay": "Destroy the monster it battles",
   "ygocraft.option.souza_trap": "Trap effects cannot destroy it",
-  "ygocraft.select.level": "Declare a Level"
+  "ygocraft.select.level": "Declare a Level",
+  "ygocraft.ui.action.activate.nova#monsters": "Detach 3",
+  "ygocraft.ui.action.activate.nova#cards": "Detach 5",
+  "ygocraft.ui.action.activate.gust#draw": "Recycle, draw",
+  "ygocraft.ui.action.activate.gust#revive": "Revive",
+  "ygocraft.ui.action.activate.grave_rise": "From GY",
+  "ygocraft.ui.action.activate.hand_rise": "From hand"
 }

@@ -166,6 +166,7 @@ public final class DuelEngine {
     private final List<int[]> summonLocks = new ArrayList<>();          // {joueur, tour d'activation, tour visé (-1 = pas commencé)}
     private final int[] extraSummonPending = new int[2];               // Double Summon : n° du tour où une 2e Invocation reste
     private final int[] extraSummonGranted = new int[2];               // … et où elle a déjà été donnée (non cumulable)
+    private final Map<String, Integer> normalSummonNames = new HashMap<>();  // « joueur:tour:nom » → Invocations Normales (Where Arf Thou?)
     private final int[] normalSummonCount = new int[2];                 // Invocations Normales depuis le début du duel (Narrow Pass)
     private final Map<Integer, int[]> tempRaces = new HashMap<>();       // uid → {incarnation, Type, ordre, dernier tour} (D. Tribe)
     private final List<Object[]> delayedDestroy = new ArrayList<>();    // {carte, incarnation, n° de tour} : End Phase
@@ -1910,7 +1911,7 @@ public final class DuelEngine {
         List<Integer> incarnations = a.targetUids().stream().map(u -> state.card(u).incarnation()).toList();
         activatingFromGraveyard = c.zone() == ZoneType.GRAVEYARD;                      // The End of Anubis : lieu d'ACTIVATION
         activatingFromHand |= c.data.isMonster() && c.zone() == ZoneType.HAND;          // Debunk : effet de monstre dans la main
-        Ctx payCtx = new Ctx(c, player, targets).paying();
+        Ctx payCtx = new Ctx(c, player, targets).activationCost();
         if (declared >= 0) payCtx.costValue = declared;       // lisible pendant le paiement (Wall of Revealing Light)
         lpToCounter = useCounter ? lab : null;
         if (choice != null) e.cost().pay(payCtx, costChosen); else e.cost().pay(payCtx);
@@ -1923,7 +1924,8 @@ public final class DuelEngine {
             Ctx after = new Ctx(c, player, List.of());
             after.costValue = payCtx.costValue;                     // « autant que » (Red Ogre), Piège choisi (Fake Feather)
             EffectParts.Targeting targeting = e.targeting().now(after);
-            List<CardInstance> cands = targeting.candidates(after);
+            // un Matériel resté sous le monstre Xyz n'est ciblable qu'une fois détaché (Daigusto Emeral)
+            List<CardInstance> cands = targeting.candidates(after).stream().filter(x -> x.zone() != ZoneType.OVERLAY).toList();
             if (targeting.required() && cands.size() >= targeting.min()) {
                 pendingAfterCost = new Object[]{c, e, payCtx.costValue, damageAfterUse, isTrigger, List.copyOf(events)};
                 pendingSelect = new PendingDecision.SelectCards(player, "ygocraft.select.target", cands.stream().map(x -> x.uid).toList(),
@@ -3881,7 +3883,10 @@ public final class DuelEngine {
                 lastSummonTurn[s.player()] = state.turnNumber();
                 countSummon(s.player());
                 if (s.type().isSpecial()) specialSummonTurn[s.player()] = state.turnNumber();
-                if (s.type() == SummonType.NORMAL || s.type() == SummonType.TRIBUTE) normalSummonCount[s.player()]++;
+                if (s.type() == SummonType.NORMAL || s.type() == SummonType.TRIBUTE) {
+                    normalSummonCount[s.player()]++;
+                    normalSummonNames.merge(s.player() + ":" + state.turnNumber() + ":" + state.card(s.uid()).data.name(), 1, Integer::sum);
+                }
             }
             else if (ev instanceof DuelEvent.SummonNegated n && state.card(n.uid()) != null) {
                 negatedSummons.add(n.uid());
@@ -4521,6 +4526,7 @@ public final class DuelEngine {
     private final Map<Integer, Object[]> effectSummoners = new HashMap<>(); // uid → {incarnation, carte dont l'effet l'a Invoqué}
     private final Map<Integer, Integer> leftByEffect = new HashMap<>();   // sorti d'une Zone Monstre par un effet : uid → incarnation
     private final Map<Integer, int[]> monsterBanishers = new HashMap<>(); // uid banni → {incarnation, contrôleur de l'effet de monstre}
+    private final Map<Integer, Object[]> costSenders = new HashMap<>();   // uid → {incarnation, carte dont le coût l'a envoyée au Cimetière}
     private final Map<Integer, Object[]> graveSenders = new HashMap<>(); // uid → {incarnation, carte dont l'effet l'a envoyée du Terrain au Cimetière}
     private final Map<Integer, Object[]> handSenders = new HashMap<>();   // idem, envoyée de la main
     private final List<Object[]> endOfTurnReturns = new ArrayList<>(); // {carte, incarnation}
@@ -6398,6 +6404,7 @@ public final class DuelEngine {
             if (c.zone() != ZoneType.HAND) return;
             events.add(new DuelEvent.CardDiscarded(c.uid, c.controller()));
             moveCard(c, graveOrBanish(c), -1);
+            costSent(c);
             if (!paying) events.add(new DuelEvent.SentByEffect(c.uid, ZoneType.HAND, controller));
         }
 
@@ -6982,7 +6989,7 @@ public final class DuelEngine {
                     targets.stream().map(t -> t.uid).toList(), targets.stream().map(CardInstance::incarnation).toList());
             continuation = link;
             continuationCost = () -> {
-                Ctx payCtx = new Ctx(trap, p, targets).paying();
+                Ctx payCtx = new Ctx(trap, p, targets).activationCost();
                 if (choice != null) e.cost().pay(payCtx, costChosen); else e.cost().pay(payCtx);
                 costValues.put(link.number(), payCtx.costValue);
             };
@@ -7196,6 +7203,14 @@ public final class DuelEngine {
             return true;
         }
 
+        @Override public boolean returnToZone(CardInstance c, int player, int zone, BattlePosition position) {
+            if (c.zone() != ZoneType.BANISHED || !c.data.isMonster() || state.player(player).monsterZone(zone) != null) return false;
+            moveCard(c, ZoneType.MONSTER_ZONE, zone, player);
+            c.setPosition(!position.isFaceUp() && faceDownForbidden() ? BattlePosition.FACE_UP_DEFENSE : position);
+            c.setTurnPlaced(state.turnNumber());
+            return true;
+        }
+
         @Override public void decideDuel(int winner, String reason) {
             if (!state.isOver()) state.endDuel(winner, reason);
         }
@@ -7391,6 +7406,17 @@ public final class DuelEngine {
         }
 
         @Override public boolean drawnByEffect(DuelEvent.CardDrawn e) { return effectDraws.contains(e); }
+        @Override public com.ygocraft.engine.card.CardData sentAsCostBy(CardInstance c) {
+            Object[] v = costSenders.get(c.uid);
+            return v != null && (int) v[0] == c.incarnation() && c.zone() == ZoneType.GRAVEYARD ? (com.ygocraft.engine.card.CardData) v[1] : null;
+        }
+        /** Coût d'activation de {@code source} : retient la carte arrivée au Cimetière. */
+        private void costSent(CardInstance c) {
+            if (activationCost && c.zone() == ZoneType.GRAVEYARD) costSenders.put(c.uid, new Object[]{c.incarnation(), source.data});
+        }
+        private boolean activationCost;
+        Ctx activationCost() { activationCost = true; return paying(); }
+
         @Override public com.ygocraft.engine.card.CardData sentToGraveyardBy(CardInstance c) {
             Object[] v = graveSenders.get(c.uid);
             return v != null && (int) v[0] == c.incarnation() && c.zone() == ZoneType.GRAVEYARD ? (com.ygocraft.engine.card.CardData) v[1] : null;
@@ -7462,6 +7488,7 @@ public final class DuelEngine {
             recordTribute(c, controller);
             effectTributedAt.put(c.uid, state.turnNumber());
             moveCard(c, ZoneType.GRAVEYARD, -1);
+            costSent(c);
         }
 
         @Override public void banishWhenItLeaves(CardInstance m) { silentMutation = true; banishOnLeave.put(m.uid, m.incarnation()); }
@@ -7492,6 +7519,7 @@ public final class DuelEngine {
             if (shielded(c)) return;
             ZoneType from = c.zone();
             moveCard(c, graveOrBanish(c), -1);
+            costSent(c);
             // envoyée du Terrain au Cimetière (sans destruction) par cet effet : compte pour Fairy Guardian
             if (from.isOnField() && !paying && c.zone() == ZoneType.GRAVEYARD)
                 sentFromFieldByEffect.put(c.uid, new int[]{c.incarnation(), state.turnNumber(), controller});
@@ -8082,7 +8110,7 @@ public final class DuelEngine {
                     targets.stream().map(t -> t.uid).toList(), targets.stream().map(CardInstance::incarnation).toList());
             continuation = link;
             continuationCost = () -> {                        // payé au début de sa résolution (après ce maillon)
-                Ctx payCtx = new Ctx(spell, controller, targets).paying();
+                Ctx payCtx = new Ctx(spell, controller, targets).activationCost();
                 if (choice != null) e.cost().pay(payCtx, costChosen); else e.cost().pay(payCtx);
                 costValues.put(link.number(), payCtx.costValue);
             };
@@ -8473,6 +8501,9 @@ public final class DuelEngine {
         }
 
         @Override public int normalSummonCount(int player) { return normalSummonCount[player]; }
+        @Override public int normalSummonsNamed(int player, String name) {
+            return normalSummonNames.getOrDefault(player + ":" + state.turnNumber() + ":" + name, 0);
+        }
 
         @Override public void whenDestroyedByBattle(CardInstance c, EffectParts.Resolution r) {
             if (c.zone() != ZoneType.MONSTER_ZONE) return;
@@ -8527,7 +8558,9 @@ public final class DuelEngine {
         @Override public int overlayCount(CardInstance xyz) { return xyz.overlayUnits().size(); }
 
         @Override public void detachMaterial(CardInstance unit) {
-            if (unit.zone() == ZoneType.OVERLAY) moveCard(unit, ZoneType.GRAVEYARD, -1);
+            if (unit.zone() != ZoneType.OVERLAY) return;
+            moveCard(unit, ZoneType.GRAVEYARD, -1);
+            costSent(unit);
         }
         @Override public boolean moveMaterial(CardInstance xyz, CardInstance unit) {
             if (xyz.zone() != ZoneType.MONSTER_ZONE || unit.zone() != ZoneType.OVERLAY || xyz.overlayUnits().contains(unit)) return false;
@@ -8548,7 +8581,11 @@ public final class DuelEngine {
         @Override public boolean detachMaterials(CardInstance xyz, int count) {
             List<CardInstance> units = xyz.overlayUnits();
             if (xyz.zone() != ZoneType.MONSTER_ZONE || units.size() < count) return false;
-            for (int i = 0; i < count; i++) moveCard(units.get(i), ZoneType.GRAVEYARD, -1);
+            for (int i = 0; i < count; i++) {
+                CardInstance unit = units.get(i);      
+                moveCard(unit, ZoneType.GRAVEYARD, -1);
+                costSent(unit);
+            }
             return true;
         }
         @Override public void allowNormalSummonsThisTurn(int total) {
@@ -8947,11 +8984,12 @@ public final class DuelEngine {
                     || !legalTributes(controller, c, true).isEmpty()).toList();
         }
 
-        @Override public boolean normalSummonNow(java.util.function.Predicate<CardInstance> which) {
+        @Override public boolean normalSummonNow(java.util.function.Predicate<CardInstance> which, boolean maySet) {
             List<CardInstance> can = normalSummonableNow().stream().filter(which).toList();
             if (can.isEmpty()) return false;
             CardInstance c = select("ygocraft.select.normal_summon", can, 1, 1).getFirst();
             List<List<Integer>> up = legalTributes(controller, c, false), down = legalTributes(controller, c, true);
+            if (!maySet) { if (up.isEmpty()) return false; down = List.of(); }
             boolean set = up.isEmpty() || !down.isEmpty() && chooseOption(controller, "ygocraft.select.summon_or_set",
                     List.of("ygocraft.ui.action.summon", "ygocraft.ui.action.set")) == 1;
             List<List<Integer>> legal = set ? down : up;
