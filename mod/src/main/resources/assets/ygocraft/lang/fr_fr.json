@@ -557,6 +557,7 @@
   "ygocraft.ui.zone.field": "Terrain",
   "ygocraft.ui.zone.extra": "Extra",
   "ygocraft.ui.level": "Niv. %s",
+  "ygocraft.ui.rank": "Rang %s",
   "ygocraft.ui.duel.title": "Duel",
   "ygocraft.ui.duel.loading": "Préparation du duel…",
   "ygocraft.ui.turn": "Tour %s",
