@@ -91,6 +91,16 @@ class ServerConfigTest {
             assertEquals(1, c.banlist().maxCopies(97997309L, 3), "Spellbook of Fate");
             assertEquals(1, c.banlist().maxCopies(96381979L, 3), "Brotherhood of the Fire Fist - Tiger King");
             assertEquals(1, c.banlist().maxCopies(95352218L, 3), "Unification");
+            assertEquals(0, c.banlist().maxCopies(90411554L, 3), "Redox, Dragon Ruler of Boulders");
+            assertEquals(0, c.banlist().maxCopies(26400609L, 3), "Tidal, Dragon Ruler of Waterfalls");
+            assertEquals(0, c.banlist().maxCopies(53804307L, 3), "Blaster, Dragon Ruler of Infernos");
+            assertEquals(0, c.banlist().maxCopies(89399912L, 3), "Tempest, Dragon Ruler of Storms");
+            assertEquals(0, c.banlist().maxCopies(46448938L, 3), "Spellbook of Judgment");
+            assertEquals(1, c.banlist().maxCopies(68937720L, 3), "Mind Drain");
+            assertEquals(1, c.banlist().maxCopies(91020571L, 3), "Reactan, Dragon Ruler of Pebbles");
+            assertEquals(1, c.banlist().maxCopies(27415516L, 3), "Stream, Dragon Ruler of Droplets");
+            assertEquals(1, c.banlist().maxCopies(53797637L, 3), "Burner, Dragon Ruler of Sparks");
+            assertEquals(1, c.banlist().maxCopies(89185742L, 3), "Lightning, Dragon Ruler of Drafts");
             assertEquals(0, c.banlist().maxCopies(5851097L, 3), "Vanity's Emptiness interdite (blocage)");
             assertEquals(0, c.banlist().maxCopies(93016201L, 3), "Royal Oppression interdite (blocage)");
             assertEquals(0, c.banlist().maxCopies(23516703L, 3), "Summon Limit interdite (blocage)");

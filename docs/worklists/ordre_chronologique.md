@@ -5,7 +5,7 @@ Produit spécial sans aucune carte nouvelle à sa date : ne pas le créer, retir
 Consigne du propriétaire (2026-12-23) : UNE SEULE liste (lots parallèles : tranches contiguës). Prendre toujours la PREMIÈRE ligne, spéciale ou classique, dans
 l'ordre de sortie TCG ; ne jamais avancer les classiques d'un côté et les spéciaux de l'autre. Une ligne validée (CI verte) est SUPPRIMÉE.
 
-Déjà dans le mod : tout ce qui est sorti jusqu'au 2013-03-21 (Cosmo Blazer et ses produits).
+Déjà dans le mod : tout ce qui est sorti jusqu'au 2013-07-12 (Number Hunters et ses produits).
 
 Source : API YGOPRODeck (`cardsets.php`, relevé du 2026-12-26), nombre de cartes entre parenthèses. Prix et règles : `CLAUDE.md`, règle 16.
 Avant une ligne, vérifier qu'elle n'est pas déjà importée sous un autre nom ou un autre code. Plusieurs petites lignes voisines = un seul lot.
@@ -13,18 +13,6 @@ Liste finie : relever les produits suivants de la même façon et continuer.
 
 ## Liste
 
-- [ ] 2013-04-02 · YF04 · Yu-Gi-Oh! 5D's Volume 4 promotional card (1)
-- [ ] 2013-04-19 · AP02 · Astral Pack Two (25)
-- [ ] 2013-04-26 · HA07 · Hidden Arsenal 7: Knight of Stars (70)
-- [ ] 2013-05-11 · LTGY · Lord of the Tachyon Galaxy Sneak Peek Participation Card (1)
-- [ ] 2013-05-17 · LTGY · Lord of the Tachyon Galaxy (100)
-- [ ] 2013-06-04 · YZ03 · Yu-Gi-Oh! ZEXAL Volume 3 promotional card (1)
-- [ ] 2013-06-14 · YS13 · Super Starter Power-Up Pack (15)
-- [ ] 2013-06-14 · YS13 · Super Starter: V for Victory (42)
-- [ ] 2013-06-28 · BP02 · Battle Pack 2: War of the Giants (215)
-- [ ] 2013-07-01 · DL16 · Duelist League 16 participation cards (20)
-- [ ] 2013-07-09 · JUMP · Weekly Shonen Jump July 2013 membership promotional card (1)
-- [ ] 2013-07-12 · NUMH · Number Hunters (60)
 - [ ] 2013-08-03 · JOTL · Judgment of the Light Sneak Peek Participation Card (1)
 - [ ] 2013-08-08 · JOTL · Judgment of the Light (100)
 - [ ] 2013-08-30 · CT10 · 2013 Collectible Tins Wave 1 (9)

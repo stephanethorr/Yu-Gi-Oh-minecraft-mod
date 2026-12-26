@@ -13,6 +13,11 @@ sont refusés en duel. Les joueurs qui en ont sont prévenus à leur connexion.
 
 | Carte | Pourquoi |
 |---|---|
+| Redox, Dragon Ruler of Boulders | Se réinvoque sans fin depuis la main et le Cimetière ; interdit en vrai début 2014. |
+| Tidal, Dragon Ruler of Waterfalls | Même moteur que Redox : il étouffe la partie. |
+| Blaster, Dragon Ruler of Infernos | Même moteur, avec destruction à volonté. |
+| Tempest, Dragon Ruler of Storms | Même moteur, avec recherche. |
+| Spellbook of Judgment | Jusqu'à une main entière de Grimoires et un monstre gratuit à chaque tour : interdite en 2013. |
 | Change of Heart | Vol gratuit d'un monstre pour une attaque ou un Sacrifice : interdite dès 2004. |
 | Raigeki | Détruit tout le Terrain adverse sans contrepartie. |
 | Snatch Steal | Vol permanent pour 1000 LP par tour, que l'adversaire paie à peine. |
@@ -65,6 +70,11 @@ sont refusés en duel. Les joueurs qui en ont sont prévenus à leur connexion.
 
 | Carte | Pourquoi |
 |---|---|
+| Mind Drain | Coupe tous les effets activés en main : des Decks entiers ne jouent plus. |
+| Reactan, Dragon Ruler of Pebbles | Petit Dirigeant : appelle le grand depuis le Deck. |
+| Stream, Dragon Ruler of Droplets | Petit Dirigeant : même moteur. |
+| Burner, Dragon Ruler of Sparks | Petit Dirigeant : même moteur. |
+| Lightning, Dragon Ruler of Drafts | Petit Dirigeant : même moteur. |
 | Trishula, Dragon of the Ice Barrier (DT04) | À l'Invocation Synchro, bannit une carte de la main, du Terrain et du Cimetière adverses : trois cartes d'un coup. Interdite plus tard. |
 | Maxx "C" (STOR) | Piochez à chaque Invocation Spéciale adverse : l'adversaire arrête de jouer ou vous remplit la main. |
 | T.G. Hyper Librarian (WQ11) | Pioche à chaque Synchro de qui que ce soit : avec les Synchros en série, la pioche ne s'arrête plus. Limitée plus tard. |
