@@ -212,7 +212,7 @@ class AbyrETest {
         var dy = xyzWith(d, "Number 9: Dyson Sphere", 0, 0);
         var a = d.grave("Beaver Warrior", 0);
         var b = d.grave("Mystical Elf", 0);
-        var foe = d.monster("Blue-Eyes White Dragon", 1);
+        var foe = d.monster("Summoned Skull", 1);
         attack(d, foe, dy);
         fire(d, dy, a, b);
         d.passAll();
@@ -457,7 +457,7 @@ class AbyrETest {
     @Test
     void tornadoBringerEquipsFromFieldAndShieldsFromBattle() {
         var d = turn(3);
-        var u = xyzWith(d, "Number 39: Utopia", 0, 0);
+        var u = xyzWith(d, "Number 39: Utopia", 0, 1);
         var z = d.monster("ZW - Tornado Bringer", 0);
         d.activate(0, z, u);
         d.settle();
@@ -542,12 +542,13 @@ class AbyrETest {
         d.hand("Heraldic Beast Aberconway", 0);                 // VENT Niveau 4
         d.activate(0, e);
         d.settle();
+        var y = extra(d, "Number 56: Gold Rat", 0);
+        var w = List.of(d.monster("Kuriboh", 0), d.monster("Kuriboh", 0), d.monster("Kuriboh", 0));
+        assertFalse(tryProcedure(d, 0, y, w.get(0), w.get(1), w.get(2)), "Niveau 1 différent de 4");
         var a = d.monster("Heraldic Beast Leo", 0);
+        w.forEach(k -> d.e.state().moveCard(k, ZoneType.GRAVEYARD, 0, -1));
         var b = d.monster("Heraldic Beast Basilisk", 0);
         var x = extra(d, "Number 8: Heraldic King Genom-Heritage", 0);
-        var y = extra(d, "Number 56: Gold Rat", 0);
-        var w = List.of(d.monster("Petit Angel", 0), d.monster("Petit Angel", 0), d.monster("Petit Angel", 0));
-        assertFalse(tryProcedure(d, 0, y, w.get(0), w.get(1), w.get(2)), "Niveau 1 différent de 4");
         procedure(d, 0, x, a, b);
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, x));
     }
@@ -562,7 +563,7 @@ class AbyrETest {
         d.settle();
         d.advanceTo(5, Phase.MAIN1);
         var y = extra(d, "Number 56: Gold Rat", 0);
-        var w = List.of(d.monster("Petit Angel", 0), d.monster("Petit Angel", 0), d.monster("Petit Angel", 0));
+        var w = List.of(d.monster("Kuriboh", 0), d.monster("Kuriboh", 0), d.monster("Kuriboh", 0));
         assertTrue(tryProcedure(d, 0, y, w.get(0), w.get(1), w.get(2)));
     }
 
@@ -692,6 +693,8 @@ class AbyrETest {
         d.activate(0, mst, target);
         d.settle();
         assertEquals(ZoneType.SPELL_TRAP_ZONE, zone(d, target), "Jeu-Rapide annulé");
+        d.ok(0, new Action.NextPhase());
+        d.settle();
         var hole = d.hand("Dark Hole", 0);
         d.activate(0, hole);
         d.settle();
