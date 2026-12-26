@@ -674,6 +674,19 @@ class Lot10ETest {
     }
 
     @Test
+    void drillSynchronDrawsAgainstAFaceDownDefender() {
+        RealDuel d = turn(3);
+        d.monster("Drill Synchron", 0);
+        CardInstance warrior = d.monster("Gaia The Fierce Knight", 0), wall = d.monster("Beaver Warrior", 1, BattlePosition.FACE_DOWN_DEFENSE);
+        d.toBattle(3);
+        int hand = d.handSize(0);
+        attack(d, warrior, wall);
+        fire(d, d.onField(0, "Drill Synchron"));
+        d.settle();
+        assertEquals(hand + 1, d.handSize(0));
+    }
+
+    @Test
     void supayAndFireAntIgnoreTheOtherKindOfDeath() {
         RealDuel d = turn(3);
         CardInstance supay = d.monster("Supay", 0), ant = d.monster("Fire Ant Ascator", 0);

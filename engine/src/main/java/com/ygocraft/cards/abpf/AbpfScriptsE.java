@@ -101,13 +101,13 @@ final class AbpfScriptsE {
         add(r, 56286179L,
                 rule("drill", RestrictionKind.PIERCING, (ctx, c) -> monsterUp(c) && c.controller() == ctx.controller()
                         && ctx.race(c) == MonsterRace.WARRIOR),
+                // « with this effect » : position du monstre attaqué au calcul des dommages, pas à la déclaration
                 on("note", CONTINUOUS).onEvent((ctx, e) -> {
-                    if (!(e instanceof DuelEvent.AttackDeclared a)) return;
-                    CardInstance by = ctx.state().card(a.attackerUid()), t = a.targetUid() > 0 ? ctx.state().card(a.targetUid()) : null;
+                    if (!(e instanceof DuelEvent.PhaseChanged p) || p.timing() != DamageStepTiming.BEFORE_CALCULATION) return;
+                    CardInstance by = ctx.attacker(), t = ctx.attackTarget();
                     ctx.setCardCounter(ctx.source(), ATTACKED, by != null && t != null && by.controller() == ctx.controller()
                             && ctx.race(by) == MonsterRace.WARRIOR && !t.position().isAttack() ? by.uid + 1 : 0);
                 }),
-                // shortcut: la position du monstre attaqué est celle de la déclaration d'attaque
                 on("draw", TRIGGER).optional().oncePerTurn().drawsCards().allowedInDamageStep()
                         .when((ctx, e) -> e instanceof DuelEvent.BattleDamage d && d.player() == ctx.opponent() && monsterUp(ctx.source())
                                 && ctx.cardCounter(ctx.source(), ATTACKED) == d.sourceUid() + 1)

@@ -722,6 +722,15 @@ class Lot10DTest {
         d.settle();
         assertEquals(ZoneType.GRAVEYARD, z(d, av));
 
+        d = empty(2);                                                   // un Xyz n'a pas de Niveau à reprendre
+        av = d.grave("Infernity Avenger", 0);
+        mine = d.monster("Gem-Knight Pearl", 0);
+        a = d.monster("Blue-Eyes White Dragon", 1);
+        d.toBattle(2);
+        d.ok(1, new Action.DeclareAttack(a.uid, mine.uid));
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, z(d, av));
+
         d = empty(3);
         CardInstance r = d.monster("Infernity Randomizer", 0);
         d.activate(0, r);
