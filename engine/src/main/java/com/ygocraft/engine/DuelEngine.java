@@ -3229,7 +3229,12 @@ public final class DuelEngine {
             case PRE_DRAW -> normalDraw();
             case DRAW -> enterStandbyPhase();
             case STANDBY -> enterMainPhase1();
-            case BATTLE_START -> setPhase(Phase.BATTLE, BattleStep.BATTLE);
+            case BATTLE_START -> {
+                setPhase(Phase.BATTLE, BattleStep.BATTLE);
+                int[] a = queuedAttack;
+                queuedAttack = null;
+                if (a != null && a[0] == state.turnNumber()) declareAttack(state.turnPlayer(), a[1], a[2]);   // refusée si devenue illégale
+            }
             case ATTACK -> startDamageStep();
             case DAMAGE_START -> beforeDamageCalculation();
             case DAMAGE_CALC -> damageCalculation();
@@ -3240,8 +3245,24 @@ public final class DuelEngine {
 
     // ---------------------------------------------------------------- combat
 
+    private int[] queuedAttack;   // {tour, attaquant, cible} : glissé en Main Phase 1, déclarée à l'entrée en Battle Phase
+
     private String declareAttack(int player, int attackerUid, int targetUid) {
         if (player != state.turnPlayer()) return E_NOT_YOUR_TURN;
+        if (state.phase() == Phase.MAIN1) {
+            // jamais nextPhase() si la Battle Phase est interdite : il terminerait le tour
+            CardInstance m = state.card(attackerUid);
+            if (state.turnNumber() == 1 || noBattlePhaseTurn == state.turnNumber() || battlePhaseBarred()
+                    || skippedPhases.contains(player + ":" + Phase.BATTLE)) return E_WRONG_PHASE;
+            if (m == null || m.zone() != ZoneType.MONSTER_ZONE || m.controller() != player || !inAttackingPosition(m)
+                    || m.attacksThisTurn() >= attacksAllowed(m)) return E_CANNOT_ATTACK;
+            String illegal = attackError(player, m, targetUid);
+            if (illegal != null) return illegal;
+            String error = nextPhase(player);
+            if (error != null) return error;
+            if (state.phase() != Phase.BATTLE) return null;
+            if (state.battleStep() != BattleStep.BATTLE) { queuedAttack = new int[]{state.turnNumber(), attackerUid, targetUid}; return null; }
+        }
         if (state.phase() != Phase.BATTLE || state.battleStep() != BattleStep.BATTLE) return E_WRONG_PHASE;
         if (!state.chain().isEmpty() || responseWindow != null || pendingAttack != null) return E_CHAIN_OPEN;
         CardInstance atk = state.card(attackerUid);

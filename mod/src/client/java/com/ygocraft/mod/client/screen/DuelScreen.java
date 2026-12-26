@@ -2019,7 +2019,9 @@ public final class DuelScreen extends Screen {
                 }
             }
         }
-        if (c.zone() == ZoneType.MONSTER_ZONE && open && v.phase().startsWith("BATTLE")
+        // en Main Phase 1 aussi (sauf au 1er tour) : le serveur passe en Battle Phase puis déclare l'attaque
+        boolean canAttackNow = v.phase().startsWith("BATTLE") || v.phase().startsWith("MAIN1") && v.turnNumber() > 1 && v.turnPlayer() == me;
+        if (c.zone() == ZoneType.MONSTER_ZONE && open && canAttackNow
                 && (c.position() == com.ygocraft.engine.state.BattlePosition.FACE_UP_ATTACK || attacksInDefense(v, uid))) {
             List<CardView> theirs = v.cards().stream().filter(x -> x.zone() == ZoneType.MONSTER_ZONE && x.controller() != me).toList();
             for (CardView t : theirs) {
