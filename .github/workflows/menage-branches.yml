@@ -1,0 +1,39 @@
+name: Ménage des branches
+
+# Bouton « Run workflow » (onglet Actions). Garde toujours main. Par défaut, ne supprime que les branches déjà
+# entièrement fusionnées dans main (rien ne peut être perdu).
+on:
+  workflow_dispatch:
+    inputs:
+      vraiment:
+        description: "Supprimer (sinon : seulement afficher la liste)"
+        type: boolean
+        default: false
+      vieilles:
+        description: "Aussi les vieilles non fusionnées (import/ wip/ agent/ agent-lock)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  menage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Supprimer les branches inutiles
+        env:
+          VRAIMENT: ${{ inputs.vraiment }}
+          VIEILLES: ${{ inputs.vieilles }}
+        run: |
+          git fetch -q --prune origin '+refs/heads/*:refs/remotes/origin/*'
+          list() { git for-each-ref --format='%(refname:lstrip=3)' "$@" refs/remotes/origin | grep -vxE 'main|HEAD' || true; }
+          { list --merged=origin/main
+            if [ "$VIEILLES" = true ]; then list | grep -E '^(import|wip|agent)/|^agent-lock$' || true; fi
+          } | sort -u > branches.txt
+          echo "$(wc -l < branches.txt) branche(s) :"; cat branches.txt
+          [ "$VRAIMENT" = true ] || { echo "Rien supprimé (case « Supprimer » non cochée)."; exit 0; }
+          xargs -r -n 40 git push origin --delete < branches.txt
