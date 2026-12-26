@@ -5681,6 +5681,7 @@ public final class DuelEngine {
 
     /** ATK/DEF d'origine que la règle continue de {@code src} donne à {@code c}, sinon null. */
     private Integer originalFrom(CardInstance src, CardInstance c, boolean atk) {
+        if (phaseShielded(c, src)) return null;
         for (EffectDefinition e : effectsOf(src)) {
             if (e.scalingAura() == null || !e.scalingAura().original()) continue;
             var fn = atk ? e.scalingAura().atk() : e.scalingAura().def();

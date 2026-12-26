@@ -642,4 +642,20 @@ class AbyrDTest {
         assertEquals(ZoneType.GRAVEYARD, card(d, mine).zone());
         assertEquals(ZoneType.MONSTER_ZONE, card(d, back).zone());
     }
+
+    @Test
+    void theScreenMarksTheHandProceduresOnlyWhenPossible() {
+        RealDuel d = start();
+        CardInstance swallow = d.hand(F + "Swallow", 0), griffin = d.hand("Hazy Flame Griffin", 0);
+        assertFalse(marked(d, griffin));
+        d.monster("Kuriboh", 1);
+        assertTrue(marked(d, griffin));
+        for (int i = 0; i < 3; i++) field(d, TENSU, 0);
+        assertTrue(marked(d, swallow));
+    }
+
+    private static boolean marked(RealDuel d, CardInstance c) {
+        return d.e.viewFor(0).markersOf(c.uid).stream().anyMatch(m -> m.key().equals(DuelView.Marker.PROCEDURE))
+                && d.e.viewFor(0).markersOf(c.uid).stream().noneMatch(m -> m.key().equals(DuelView.Marker.PROCEDURE_BLOCKED));
+    }
 }
