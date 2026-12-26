@@ -886,6 +886,11 @@ public final class DuelEngine {
                 || hasOwnRule(c, EffectParts.RestrictionKind.PROCEDURE_TRIBUTES_EITHER_FIELD) ? DuelView.Marker.PICK_BOTH
                 : DuelView.Marker.PICK_OWN;
         out.add(new DuelView.Marker(c.uid, DuelView.Marker.PROCEDURE, pick));
+        // « sans matériel » : la condition EST la procédure
+        if (proc.banishCount() == 0 && proc.materials() instanceof EffectParts.NoMaterials
+                && !hasOwnRule(c, EffectParts.RestrictionKind.PROCEDURE_ALSO_FROM_DECK)
+                && !proc.materials().test(new Ctx(c, player, List.of()), List.of()))
+            out.add(new DuelView.Marker(c.uid, DuelView.Marker.PROCEDURE_BLOCKED, 0));
     }
 
     private String procedureSummon(int player, int extraUid, List<Integer> materialUids, int wantedZone) {

@@ -63,6 +63,8 @@ public record DuelView(int viewer, int turnNumber, int turnPlayer, String phase,
         public static final String ONE_TRIBUTE = "one_tribute";
         /** Main (ou Cimetière) du joueur : la carte a une procédure d'Invocation Spéciale ; {@code value} = {@code PICK_…}. */
         public static final String PROCEDURE = "procedure";
+        /** Avec {@link #PROCEDURE} : sa condition n'est pas remplie maintenant, l'écran ne montre ni bouton ni pastille. */
+        public static final String PROCEDURE_BLOCKED = "procedure_blocked";
         /** Monstres à désigner : aucun, les vôtres, ceux de l'adversaire (Lava Golem), ou les deux. */
         public static final int PICK_NOTHING = 0, PICK_OWN = 1, PICK_THEIRS = 2, PICK_BOTH = 3;
         /** Final Countdown (carte face recto, au Cimetière en général) : son joueur gagne à la fin du tour {@code value}. */

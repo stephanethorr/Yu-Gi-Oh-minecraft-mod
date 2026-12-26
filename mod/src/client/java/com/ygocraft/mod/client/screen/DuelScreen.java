@@ -350,7 +350,7 @@ public final class DuelScreen extends Screen {
         DuelView v = duel.view();
         if (v == null) return;
         int y = r.y() + 1;
-        for (DuelView.Marker m : v.markersOf(c.uid())) {
+        for (DuelView.Marker m : shownMarkers(v, c.uid())) {
             String s = shortMarker(m);
             float scale = Math.min(1f, (r.w() - 4) / (float) (font.width(s) + 6));
             int w = Math.round((font.width(s) + 6) * scale), h = Math.round(11 * scale);
@@ -364,6 +364,13 @@ public final class DuelScreen extends Screen {
             g.pose().popMatrix();
             y += h + 1;
         }
+    }
+
+    /** Marqueurs à montrer : une procédure bloquée pour l'instant n'existe pas pour le joueur. */
+    private static List<DuelView.Marker> shownMarkers(DuelView v, int uid) {
+        List<DuelView.Marker> all = v.markersOf(uid);
+        return all.stream().anyMatch(m -> m.key().equals(DuelView.Marker.PROCEDURE_BLOCKED))
+                ? all.stream().filter(m -> !m.key().startsWith(DuelView.Marker.PROCEDURE)).toList() : all;
     }
 
     private static String shortMarker(DuelView.Marker m) {
@@ -405,7 +412,7 @@ public final class DuelScreen extends Screen {
     private List<Component> markerLines(int uid) {
         DuelView v = duel.view();
         if (v == null) return List.of();
-        return v.markersOf(uid).stream().map(m -> (Component) Component.translatable("ygocraft.ui.marker." + m.key(), markerValue(m))).toList();
+        return shownMarkers(v, uid).stream().map(m -> (Component) Component.translatable("ygocraft.ui.marker." + m.key(), markerValue(m))).toList();
     }
 
     /** Valeur affichée : le nom du Type déclaré (The Regulation of Tribe…), sinon le nombre. */
@@ -422,7 +429,7 @@ public final class DuelScreen extends Screen {
     /** Pour les tests : marqueurs affichés sur une carte. */
     public List<String> testMarkers(int uid) {
         DuelView v = duel.view();
-        return v == null ? List.of() : v.markersOf(uid).stream().map(DuelScreen::shortMarker).toList();
+        return v == null ? List.of() : shownMarkers(v, uid).stream().map(DuelScreen::shortMarker).toList();
     }
     private void drawPiles(GuiGraphicsExtractor g, DuelView v, int me, int opp) {
         for (int p : new int[]{me, opp}) {
@@ -1552,7 +1559,7 @@ public final class DuelScreen extends Screen {
 
     /** Marqueur {@code PROCEDURE} de la carte : ses {@code PICK_…}, ou -1 sans procédure. */
     private static int procedurePick(DuelView v, int uid) {
-        return v.markersOf(uid).stream().filter(m -> m.key().equals(DuelView.Marker.PROCEDURE)).mapToInt(DuelView.Marker::value)
+        return shownMarkers(v, uid).stream().filter(m -> m.key().equals(DuelView.Marker.PROCEDURE)).mapToInt(DuelView.Marker::value)
                 .findFirst().orElse(-1);
     }
 
