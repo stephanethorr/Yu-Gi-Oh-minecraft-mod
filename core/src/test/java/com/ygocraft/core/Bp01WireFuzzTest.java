@@ -240,7 +240,7 @@ class Bp01WireFuzzTest {
 
     private static final String[] COMMON = {"Dark Hole", "Mystical Space Typhoon", "Raigeki Break", "Monster Reborn", "Book of Moon", "Mirror Force", "Pot of Greed", "Mystic Tomato"};
 
-    private static void play(int duels, long seed, String letter, String... help) {
+    static void play(int duels, long seed, String letter, String... help) {
         List<CardData> cards = lot(letter);
         List<CardData> main = cards.stream().filter(c -> !c.isExtraDeck()).toList();
         List<CardData> extra = new ArrayList<>(cards.stream().filter(CardData::isExtraDeck).toList());
@@ -259,10 +259,4 @@ class Bp01WireFuzzTest {
 
     @Test
     void lotE() { play(150, 1_100_000, "E", "Vylon Cube", "Vylon Prism", "Vylon Sphere", "Vylon Sigma", "Vylon Epsilon", "Gishki Beast", "Gishki Ariel", "Gishki Aquamirror", "Gusto Egul", "Gusto Gulldo", "Gusto Thunbolt", "Daigusto Gulldos"); }
-
-    @Test
-    void lotF() { play(150, 1_200_000, "F", "Constellar Kaus", "Constellar Sheratan", "Evilswarm Ketos", "Evilswarm Zahak", "Evilswarm Heliotrope", "Des Koala", "Infernity Beetle", "Infernity Necromancer", "7 Colored Fish", "Summoned Skull"); }
-
-    @Test
-    void lotG() { play(150, 1_300_000, "G", "The Six Samurai - Yaichi", "The Six Samurai - Kamon", "Legendary Six Samurai - Kizan", "Crimson Ninja", "Armed Dragon LV3", "Atlantean Dragoons", "Atlantean Heavy Infantry", "Mermaid Archer", "Batteryman AA", "Sonic Bird"); }
 }
