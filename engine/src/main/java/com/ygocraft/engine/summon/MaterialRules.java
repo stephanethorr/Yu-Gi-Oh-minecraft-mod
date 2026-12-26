@@ -542,7 +542,7 @@ public final class MaterialRules {
 
     /** « 2 Level 4 monsters », « 3+ Level 5 LIGHT monsters », « 2 or more Level 4 Dragon-Type monsters ». */
     private static final java.util.regex.Pattern XYZ_LINE = java.util.regex.Pattern.compile(
-            "^(\\d+)(\\+| or more)? Level (\\d+) (?:([A-Za-z -]+?) )?[Mm]onsters(?=[ \\t]*(?:\\r|\\n|$)| /| \\()");
+            "^(\\d+)(\\+| or more)? Level (\\d+) (?:(\"[^\"]+\"|[A-Za-z -]+?) )?[Mm]onsters(?=[ \\t]*(?:\\r|\\n|$)| /| \\()");
 
     /**
      * Matériels Xyz décrits par le texte : {@code count} monstres de Niveau {@code level} ({@code orMore} : au moins autant),
@@ -561,7 +561,7 @@ public final class MaterialRules {
         var m = XYZ_LINE.matcher(xyz.text());
         if (!m.find()) return null;
         String q = m.group(4) == null ? "" : m.group(4).replace("-Type", "");
-        if (!q.isEmpty() && !q.equals("Normal") && attribute(q) == null && race(q) == null) return null;
+        if (!q.isEmpty() && !q.startsWith("\"") && !q.equals("Normal") && attribute(q) == null && race(q) == null) return null;
         return new XyzLine(Integer.parseInt(m.group(1)), m.group(2) != null, Integer.parseInt(m.group(3)), q);
     }
 
@@ -593,6 +593,10 @@ public final class MaterialRules {
         if (levels.stream().anyMatch(l -> l != line.level())) return false;
         String q = line.qualifier();
         if (q.isEmpty()) return true;
+        if (q.startsWith("\"")) {                                 // « 2 Level 4 "lswarm" monsters » : partie du nom
+            String x = q.substring(1, q.length() - 1);
+            return materials.stream().allMatch(m -> m.name().contains(x));
+        }
         var a = attribute(q);
         if (q.equals("Normal")) return materials.stream().allMatch(m -> m.monster().frame() == MonsterFrame.NORMAL);
         return materials.stream().allMatch(m -> a != null ? m.monster().attribute() == a : m.monster().race() == race(q));
