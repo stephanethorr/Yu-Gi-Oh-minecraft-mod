@@ -141,8 +141,7 @@ public final class StblScriptsG {
                     if (ctx.isStillValidTarget(t) && up(t)) ctx.modifyStatsUntil(t, -1000, 0, EffectContext.Until.END_OF_TURN);
                 }));
 
-        // Psi-Blocker — shortcut: une carte « inutilisable » ne s'active, ne s'Invoque, n'attaque ni n'active d'effet ;
-        // ses effets continus déjà sur le Terrain restent.
+        // Psi-Blocker — une carte « inutilisable » ne s'active, ne s'Invoque, n'attaque ni n'applique d'effet.
         card(r, 29417188L, on("blocker", IGNITION).oncePerTurn()
                 .condition(ctx -> up(ctx.source()))
                 .cost(Cost.declaring("ygocraft.select.declare_name",
@@ -152,7 +151,8 @@ public final class StblScriptsG {
                     CardFilter named = (c2, c) -> Filters.hasName(c, name);
                     int last = ctx.state().turnNumber() + 1;
                     for (RestrictionKind k : List.of(RestrictionKind.PROHIBITED, RestrictionKind.CANNOT_BE_ACTIVATED,
-                            RestrictionKind.MONSTER_EFFECTS_CANNOT_BE_ACTIVATED, RestrictionKind.CANNOT_ATTACK))
+                            RestrictionKind.MONSTER_EFFECTS_CANNOT_BE_ACTIVATED, RestrictionKind.CANNOT_ATTACK,
+                            RestrictionKind.NEGATE_EFFECTS_THIS_TURN))       // effets continus déjà sur le Terrain compris
                         ctx.restrictUntilEndOfTurn(k, named, last);
                 }));
 

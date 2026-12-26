@@ -435,4 +435,19 @@ class StblCTest {
         assertEquals(1, d.handSize(0));
         assertTrue(d.e.state().player(0).hand().getFirst().data.name().startsWith("Malefic"));
     }
+
+    @Test
+    void brisoteStillCountsADestroyedBlackwingThatLeftTheGraveyard() {
+        RealDuel d = start(3);
+        CardInstance brisote = d.hand("Blackwing - Brisote the Tailwind", 0);
+        CardInstance a = d.monster("Blackwing - Bora the Spear", 0);
+        d.monster("Blackwing - Gale the Whirlwind", 0);
+        d.activate(0, d.hand("Dark Hole", 0));
+        d.settle();
+        d.e.state().moveCard(a, ZoneType.BANISHED, 0, -1);
+        procedure(d, 0, brisote);
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, brisote));
+    }
+
 }

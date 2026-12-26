@@ -694,4 +694,25 @@ class ExvcFCardsTest {
         assertTrue(now(d, buster).position().isAttack());
         assertEquals(2500, d.atk(host));
     }
+
+    @Test
+    void outOfTheBlueIsDestroyedAsSoonAsTheTargetingLinkResolves() {
+        RealDuel d = turn(4);
+        CardInstance blue = field(d, "Out of the Blue", 0);
+        CardInstance wall = d.monster("Beaver Warrior", 0), target = d.grave("Summoned Skull", 1);
+        CardInstance book = d.setCard("Book of Moon", 0), reborn = d.hand("Monster Reborn", 1);
+        d.activate(1, d.hand("Pot of Greed", 1));
+        d.settle();
+        d.activate(1, reborn, target);
+        d.windowFor(0);
+        d.activate(0, book, wall);
+        d.settle();
+        int destroyed = -1, last = -1;
+        for (int i = 0; i < d.log.size(); i++) {
+            if (d.log.get(i) instanceof com.ygocraft.engine.event.DuelEvent.CardDestroyed c && c.uid() == blue.uid) destroyed = i;
+            if (d.log.get(i) instanceof com.ygocraft.engine.event.DuelEvent.ChainResolved) last = i;
+        }
+        assertTrue(destroyed >= 0 && destroyed < last, "détruite pendant la chaîne, pas après");
+    }
+
 }

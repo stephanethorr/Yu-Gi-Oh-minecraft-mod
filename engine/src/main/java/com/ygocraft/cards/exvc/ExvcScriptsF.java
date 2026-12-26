@@ -289,17 +289,14 @@ final class ExvcScriptsF {
                             && ctx.respondingTo().targetUids().stream().map(ctx.state()::card)
                             .anyMatch(t -> t != null && graveCard.test(ctx, t)))
                         ctx.setCardCounter(ctx.source(), "seen", a.number());
+                    // détruite dès que l'effet qui ciblait le Cimetière s'est résolu (EDOPro : EVENT_CHAIN_SOLVED)
+                    if (e instanceof DuelEvent.ChainLinkResolved done && ctx.source().zone().isOnField() && ctx.source().isFaceUp()
+                            && ctx.cardCounter(ctx.source(), "seen") == done.number()) {
+                        ctx.setCardCounter(ctx.source(), "seen", 0);
+                        ctx.setCardCounter(ctx.source(), "self", 1);
+                        if (!ctx.destroy(ctx.source())) ctx.setCardCounter(ctx.source(), "self", 0);
+                    }
                 }),
-                on("vanish", TRIGGER)
-                        .when((ctx, e) -> e instanceof DuelEvent.ChainLinkAdded a && a.player() == ctx.opponent()
-                                && ctx.source().zone().isOnField() && ctx.source().isFaceUp()
-                                && ctx.cardCounter(ctx.source(), "seen") == a.number())
-                        .resolve(ctx -> {
-                            if (!ctx.source().zone().isOnField()) return;
-                            ctx.setCardCounter(ctx.source(), "seen", 0);
-                            ctx.setCardCounter(ctx.source(), "self", 1);
-                            if (!ctx.destroy(ctx.source())) ctx.setCardCounter(ctx.source(), "self", 0);
-                        }),
                 on("shuffle", TRIGGER)
                         .when((ctx, e) -> fieldToGrave(ctx, e) && ctx.previousCardCounter(ctx.source(), "self") == 1)
                         .resolve(ctx -> {

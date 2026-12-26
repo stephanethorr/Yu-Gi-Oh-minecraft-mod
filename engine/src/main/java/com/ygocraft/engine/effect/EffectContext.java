@@ -985,6 +985,15 @@ public interface EffectContext {
     /** La carte était face recto quand elle a quitté le Terrain pour la dernière fois (Serpentine Princess). */
     boolean wasFaceUpWhenItLeftTheField(CardInstance c);
 
+    /** Syntoniseur, y compris « traité comme Syntoniseur ». */
+    boolean isTuner(CardInstance c);
+
+    /** Ne peut pas être détruit au combat (Desperate Tag). */
+    boolean indestructibleByBattle(CardInstance c);
+
+    /** Monstres face recto de cet effet-ci (contrôleur) détruits sur le Terrain ce tour, Jetons et bannis compris (Brisote). */
+    List<CardInstance> faceUpDestroyedThisTurn();
+
     /** Contrôleur de cette carte quand elle a quitté le Terrain si elle était alors équipée à un monstre, sinon -1 (Morale Boost). */
     int equipControllerWhenItLeftTheField(CardInstance c);
 

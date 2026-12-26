@@ -29,18 +29,6 @@ script (Extra Deck compris). Les tests `<Set>ScriptCoverageTest` comptent mainte
         débloquées, docs/CARD_FIDELITY.md mis à jour (objectif : aucun écart connu).
         Quand TOUTE l'extension est finie (bilan, pas après un lot) : refaire la liste conseillée (voir AGENT_START §6 bis).
 
-## Écarts ouverts du moteur
-
-- Desperate Tag : proposé pendant le calcul, la destruction est prédite d'après les ATK. Rhinotaurus compte les destructions au combat du tour entier.
-- Jurrac Ptera renvoie l'attaquant sans maillon de chaîne. Mine Mole ne voit que les retraits par un effet en chaîne.
-- Mist Valley Apex Avian ne cible que du face recto.
-- Psi-Blocker ne bloque pas les effets continus déjà sur le Terrain. Boost Warrior / Barrier Resonator ignorent les « traités comme Syntoniseur ».
-- Chaos Hunter ne bloque pas les bannissements liés à une destruction ; les coûts « bannir depuis le Terrain » des autres cartes ne le vérifient pas.
-- Dragunity Javelin passe par le Cimetière puis s'équipe. Brisote ne compte que les Blackwing détruits encore au Cimetière.
-- Jetons Valse / Malus : fiche client fixe (ATK 0, Type). Les bots n'Invoquent jamais Naturia Exterio. La défausse de Dianaira n'est pas déclarée.
-- Out of the Blue se détruit après la chaîne. Le perçant de Meklord Army of Wisel vaut aussi pour une 2e attaque.
-- Mystical Refpanel : seulement les Magies qui déclarent dommages, soin ou pioche pour un seul joueur.
-
 ## Jamais essayé à la main en jeu (compilé et couvert par la CI seulement)
 
 La liste est dans `mod/src/main/resources/ygocraft/test_decks.json` (commande `/decktest give <joueur>`, CLAUDE.md règle 18).

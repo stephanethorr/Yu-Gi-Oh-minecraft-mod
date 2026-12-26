@@ -24,11 +24,7 @@ final class StorScriptsC {
     private static boolean blackwing(CardInstance c) { return c.data.isMonster() && Filters.isArchetype(c, "Blackwing"); }
 
     private static int blackwingsDestroyed(EffectContext ctx) {
-        // shortcut: seules celles restées au Cimetière sont comptées (pas un Jeton ni une carte bannie ensuite)
-        return (int) ctx.state().allCards().stream()
-                .filter(c -> c.zone() == ZoneType.GRAVEYARD && blackwing(c) && ctx.destroyedOnFieldThisTurn(c)
-                        && ctx.wasFaceUpWhenItLeftTheField(c) && ctx.controllerWhenItLeftTheField(c) == ctx.controller())
-                .count();
+        return (int) ctx.faceUpDestroyedThisTurn().stream().filter(d -> Filters.isArchetype(d, "Blackwing")).count();
     }
 
     static void register(CardScriptRegistry r) {

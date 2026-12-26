@@ -305,4 +305,16 @@ class StblBMonsterTest {
         d.settle();
         assertEquals(1, d.where(1, ZoneType.MONSTER_ZONE, c -> true).size(), "ne peut plus payer en bannissant");
     }
+
+    @Test
+    void chaosHunterStopsTheOpponentBanishingWhatTheyDestroyByBattle() {
+        RealDuel d = turn(2);
+        d.monster("Chaos Hunter", 0);
+        CardInstance mine = d.monster("Beaver Warrior", 0), fiend = d.monster("Lesser Fiend", 1);
+        d.toBattle(2);
+        d.ok(1, new Action.DeclareAttack(fiend.uid, mine.uid));
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, now(d, mine).zone(), "Lesser Fiend ne peut pas bannir");
+    }
+
 }

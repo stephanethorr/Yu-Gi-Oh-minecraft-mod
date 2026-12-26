@@ -13,6 +13,14 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
   nom Necrovalley ; Infernity Avenger lit le Niveau imprimé ; Drill Synchron juge la position à la déclaration ; Underground Arachnid
   détruit l'Équipement sans demander ; Machine Assembly Line ignore les Jetons Machine détruits ; Wattgiraffe / Wattfox ne bloquent pas
   les Pièges à Déclenchement ; Black Potan ne voit que les Syntoniseurs d'origine ; Magic Hole Golem fixe « seul à attaquer » à la résolution.
+- Moteur (les détruits au combat partent au calcul des dommages, pas à la fin de la Damage Step) : Evigishki Merrowgeist détache et
+  mélange sans maillon de chaîne ; Jurrac Ptera renvoie l'attaquant sans maillon ; Madolche Puddingcess détruite au combat active
+  depuis le Cimetière ou le Deck (Skill Drain ne l'annule pas).
+- Mine Mole ne voit que les retraits par un effet en chaîne. Les coûts « bannir depuis le Terrain » ne vérifient pas tous Chaos Hunter.
+- Dragunity Javelin passe par le Cimetière puis s'équipe (pas de remplacement avec choix). La défausse de Dianaira n'est pas déclarée.
+- Jetons Valse / Malus : fiche client fixe (ATK 0, Type). Les bots n'Invoquent jamais Naturia Exterio.
+- Meklord Army of Wisel : perçant jusqu'à l'End Phase (comme EDOPro ; le texte dit « pendant ce combat »).
+- Mystical Refpanel : seulement les Magies qui déclarent dommages, soin ou pioche pour un seul joueur.
 
 Aucun (étape 22f). Corrigés depuis l'audit :
 

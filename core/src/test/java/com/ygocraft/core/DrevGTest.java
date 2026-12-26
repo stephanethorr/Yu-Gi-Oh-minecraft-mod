@@ -553,4 +553,44 @@ class DrevGTest {
             return new DuelDeck(ids, extra);
         });
     }
+
+    @Test
+    void desperateTagIsNotOfferedForAMonsterThatCannotBeDestroyedByBattle() {
+        RealDuel d = clean(4);
+        CardInstance tag = field(d, "Desperate Tag", 0), reaper = d.monster("Spirit Reaper", 0);
+        d.hand("Dash Warrior", 0);
+        CardInstance foe = d.monster("Blue-Eyes White Dragon", 1);
+        attack(d, foe, reaper);
+        for (int i = 0; i < 20 && !(d.decision() instanceof com.ygocraft.engine.decision.PendingDecision.OpenGameState); i++) {
+            assertFalse(d.canUse(0, tag));
+            d.settleOneForTest();
+        }
+    }
+
+
+    @Test
+    void rhinotaurusDoesNotCountAnEarlierBattlePhase() {
+        RealDuel d = clean(3);
+        CardInstance rhino = d.monster("Rhinotaurus", 0), a = d.monster("Blue-Eyes White Dragon", 0);
+        CardInstance x = d.monster("Kuriboh", 1), y = d.monster("Kuriboh", 1), z = d.monster("Kuriboh", 1);
+        CardInstance swords = d.hand("Swords of Revealing Light", 1);
+        d.e.state().moveCard(swords, ZoneType.SPELL_TRAP_ZONE, 1, 0);
+        swords.setFaceUp(true);
+        CardInstance report = d.monster("Weather Report", 0, com.ygocraft.engine.state.BattlePosition.FACE_DOWN_DEFENSE);
+        d.ok(0, new Action.FlipSummon(report.uid));
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, swords));
+        attack(d, a, x);
+        d.settle();
+        attack(d, rhino, y);
+        d.settle();
+        for (int i = 0; i < 6 && d.e.state().phase() == com.ygocraft.engine.phase.Phase.BATTLE; i++) {
+            if (d.submit(0, new Action.DeclareAttack(rhino.uid, z.uid)).accepted()) break;   // 2e Battle Phase
+            d.ok(0, new Action.NextPhase());
+            d.settle();
+        }
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, z), "rhino attaque de nouveau en 2e Battle Phase");
+    }
+
 }

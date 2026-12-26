@@ -3355,7 +3355,8 @@ public final class DuelEngine {
             boolean negated = killer != null && victimNegatedBy(c, killer);
             boolean banished = killer != null && restricted(killer, EffectParts.RestrictionKind.BANISH_BATTLE_VICTIMS)   // Lesser Fiend
                     || hasOwnRule(c, EffectParts.RestrictionKind.DEPARTED_BANISH) || marked(banishOnDestroy, c);
-            banished &= !noBanishing();
+            banished &= !banishForbidden(killer != null && restricted(killer, EffectParts.RestrictionKind.BANISH_BATTLE_VICTIMS)
+                    ? killer.controller() : c.controller());                          // Chaos Hunter chez l'adversaire de qui bannit
             BattlePosition lastPosition = c.position();
             if (killer != null && killer.controller() != c.controller() && isSynchro(c))
                 synchroKills.add(state.turnNumber() + ":" + killer.controller());
@@ -3917,6 +3918,12 @@ public final class DuelEngine {
         if (triggerScan >= events.size()) return;
         List<DuelEvent> happened = List.copyOf(events.subList(triggerScan, events.size()));
         triggerScan = events.size();
+        for (DuelEvent ev : happened)          // Brisote : relevé même si la carte n'est pas (ou plus) au Cimetière
+            if (ev instanceof DuelEvent.CardDestroyed cd && state.card(cd.uid()) != null) {
+                CardInstance c = state.card(cd.uid());
+                if (!c.zone().isOnField() && c.data.isMonster() && new Ctx(c, c.owner, List.of()).wasFaceUpWhenItLeftTheField(c))
+                    turnFaceUpDestroyed.add(new Object[]{c, leftFieldController.getOrDefault(c, c.owner)});
+            }
         for (DuelEvent ev : happened)
             if (ev instanceof DuelEvent.SentByEffect s && state.card(s.uid()) != null)
                 sentByEffect.put(s.uid(), new int[]{state.card(s.uid()).incarnation(), state.turnNumber(), s.byPlayer(), s.from().ordinal()});
@@ -4192,6 +4199,7 @@ public final class DuelEngine {
         if (p == Phase.MAIN1) mainPhase1Untouched = true;
         if (p != Phase.BATTLE || step == BattleStep.START) { battleAttackers.clear(); directDeclarations.clear(); }
         if (p != Phase.BATTLE) revertTempMods(EffectContext.Until.END_OF_BATTLE_PHASE);
+        if (p == Phase.BATTLE && state.phase() != Phase.BATTLE) battlePhaseLosses = battleLosses.size();
         state.setPhase(p);
         state.setBattleStep(step);
         if (step != BattleStep.BATTLE) replayAttacker = -1;     // le rejeu ne survit pas à un changement d'étape
@@ -4239,10 +4247,14 @@ public final class DuelEngine {
 
     /** {monstre, contrôleur} de chaque monstre détruit au combat ce tour-ci, où qu'il soit maintenant (Human-Wave Tactics). */
     private final List<Object[]> battleLosses = new ArrayList<>();
+    private int battlePhaseLosses;                                     // taille de battleLosses au début de la Battle Phase
+    private final List<Object[]> turnFaceUpDestroyed = new ArrayList<>();   // {CardData, contrôleur}
 
     private void startTurn(int player) {
         battleKills.clear();
         battleLosses.clear();
+        battlePhaseLosses = 0;
+        turnFaceUpDestroyed.clear();
         attackedTargets.clear();
         if (skippedTurns.remove(player)) {                    // « skip your next turn » : l'adversaire rejoue
             events.add(new DuelEvent.TurnSkipped(player));
@@ -6275,7 +6287,7 @@ public final class DuelEngine {
         }
 
         @Override public boolean destroyAndBanish(CardInstance c) {
-            return destroyTo(c, restricted(c, EffectParts.RestrictionKind.CANNOT_BE_BANISHED) || noBanishing() ? ZoneType.GRAVEYARD : ZoneType.BANISHED);
+            return destroyTo(c, restricted(c, EffectParts.RestrictionKind.CANNOT_BE_BANISHED) || banishForbidden(controller) ? ZoneType.GRAVEYARD : ZoneType.BANISHED);
         }
 
         @Override public boolean destroyToDeckTop(CardInstance c) { return destroyTo(c, ZoneType.DECK); }
@@ -6617,7 +6629,7 @@ public final class DuelEngine {
                     .filter(c -> c != null && c.owner == controller && c.zone() == ZoneType.GRAVEYARD).toList();
         }
 
-        @Override public int battleLossCount(int player) { return (int) battleLosses.stream().filter(l -> (int) l[1] == player).count(); }
+        @Override public int battleLossCount(int player) { return (int) battleLosses.stream().skip(battlePhaseLosses).filter(l -> (int) l[1] == player).count(); }
 
         @Override public List<CardInstance> battleLossesThisTurn() {
             return battleLosses.stream().filter(l -> (int) l[1] == controller).map(l -> (CardInstance) l[0]).toList();
@@ -7128,6 +7140,14 @@ public final class DuelEngine {
         @Override public int equipsWhenItLeftTheField(CardInstance c) { return leftFieldEquips.getOrDefault(c, 0); }
         @Override public int equipHolderWhenItLeftTheField(CardInstance c) { return leftFieldHolder.getOrDefault(c, -1); }
 
+        @Override public boolean isTuner(CardInstance c) {
+            return c.data.isMonster() && (c.data.monster().isTuner() || restricted(c, EffectParts.RestrictionKind.TREATED_AS_TUNER)
+                    || counter(c, EffectContext.TUNER_COUNTER) > 0);
+        }
+        @Override public boolean indestructibleByBattle(CardInstance c) { return restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_BATTLE); }
+        @Override public List<CardInstance> faceUpDestroyedThisTurn() {
+            return turnFaceUpDestroyed.stream().filter(d -> (int) d[1] == controller).map(d -> (CardInstance) d[0]).toList();
+        }
         @Override public boolean leftTheFieldEquipped(CardInstance c) { return leftFieldEquipped.containsKey(c) && !leftFieldLostTarget.contains(c); }
         @Override public int controllerWhenItLeftTheField(CardInstance c) { return leftFieldController.getOrDefault(c, c.owner); }
 

@@ -395,4 +395,30 @@ class StblGStorTest {
         sheep.setPosition(com.ygocraft.engine.state.BattlePosition.FACE_UP_ATTACK);
         assertEquals(1000, d.atk(sheep));
     }
+
+    @Test
+    void psiBlockerAlsoStopsAContinuousEffectAlreadyOnTheField() {
+        RealDuel d = turn(1);
+        CardInstance psi = d.monster("Psi-Blocker", 0), boost = d.monster("Boost Warrior", 1);
+        CardInstance warrior = d.monster("Junk Warrior", 1);
+        assertEquals(2600, d.atk(warrior));
+        d.activate(0, psi);
+        var q = (com.ygocraft.engine.decision.PendingDecision.SelectCards) d.decision();
+        d.ok(0, new Action.Select(java.util.List.of(q.optionKeys().indexOf("card:" + RealDuel.card("Boost Warrior").id()))));
+        d.settle();
+        assertEquals(2300, d.atk(warrior), "plus de +300");
+    }
+
+    @Test
+    void barrierResonatorTargetsAMonsterTreatedAsTuner() {
+        RealDuel d = turn(2);
+        CardInstance t = d.monster("Tuned Magician", 0), res = d.hand("Barrier Resonator", 0), foe = d.monster("Sabersaurus", 1);
+        d.toBattle(2);
+        d.ok(1, new Action.DeclareAttack(foe.uid, t.uid));
+        d.untilOffered(0, res);
+        d.activate(0, res, t);
+        d.settle();
+        assertEquals(8000, d.lp(0));
+    }
+
 }
