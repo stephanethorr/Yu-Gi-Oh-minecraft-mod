@@ -136,7 +136,7 @@ final class NumhScriptsH {
                         }).build()));
 
         // Coach King Giantrainer — détachez 1 : piochez, montrez ; monstre = 800. Trois fois par tour, pas de Battle Phase.
-        r.register(SimpleScript.of(30741334L, EffectDefinition.builder("drill", EffectType.IGNITION).drawsCards()
+        r.register(SimpleScript.of(30741334L, EffectDefinition.builder("coach_drill", EffectType.IGNITION).drawsCards()
                 .inflictsDamage((ctx, p) -> p == ctx.opponent())
                 .condition(ctx -> up(ctx.source()) && ctx.state().phase() == Phase.MAIN1
                         && !ctx.state().player(ctx.controller()).deck().isEmpty()

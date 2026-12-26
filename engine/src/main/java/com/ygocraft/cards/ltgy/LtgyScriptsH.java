@@ -114,7 +114,7 @@ final class LtgyScriptsH {
 
     private static void xyz(CardScriptRegistry r) {
         // Constellar Omega — détachez 1 : vos « Constellar » présents ignorent les Magies / Pièges ce tour.
-        r.register(SimpleScript.of(26329679L, EffectDefinition.builder("shield", EffectType.QUICK).oncePerTurn()
+        r.register(SimpleScript.of(26329679L, EffectDefinition.builder("star_shield", EffectType.QUICK).oncePerTurn()
                 .condition(ctx -> up(ctx.source()))
                 .cost(Cost.detach(1))
                 .resolve(ctx -> {
@@ -158,7 +158,7 @@ final class LtgyScriptsH {
                 .resolve(ctx -> {
                     List<CardInstance> found = hand(ctx, warriors);
                     if (!up(ctx.source()) || found.isEmpty() || ctx.state().player(ctx.controller()).freeSpellTrapZone() < 0) return;
-                    CardInstance m = ctx.select("ygocraft.select.equip", found, 1, 1).getFirst();
+                    CardInstance m = ctx.select("ygocraft.select.equip_from_hand", found, 1, 1).getFirst();
                     int atk = ctx.originalAtk(m);
                     if (ctx.equipMonster(m, ctx.source())) ctx.adjustEquipBonus(ctx.state().card(m.uid), atk, 0);
                 }).build()));
@@ -168,7 +168,7 @@ final class LtgyScriptsH {
 
     private static void monsters(CardScriptRegistry r) {
         // Blizzard Falcon — ATK supérieure à l'ATK d'origine : 1500 dommages (une fois tant qu'il est face recto).
-        r.register(SimpleScript.of(43694481L, EffectDefinition.builder("dive", EffectType.IGNITION).hardOncePerTurn()
+        r.register(SimpleScript.of(43694481L, EffectDefinition.builder("falcon_dive", EffectType.IGNITION).hardOncePerTurn()
                 .inflictsDamage((ctx, p) -> p == ctx.opponent())
                 .condition(ctx -> up(ctx.source()) && !ctx.usedWhileFaceUp("dive")
                         && ctx.effectiveAtk(ctx.source()) > ctx.originalAtk(ctx.source()))
@@ -211,7 +211,8 @@ final class LtgyScriptsH {
         CardFilter windDeck = winds;
         r.register(SimpleScript.of(27632240L, EffectDefinition.builder("gust", EffectType.TRIGGER).oncePerTurn()
                 .when((ctx, e) -> e instanceof DuelEvent.CardMoved m && m.from() == ZoneType.MONSTER_ZONE && m.uid() != ctx.source().uid
-                        && (m.to() == ZoneType.HAND || m.to() == ZoneType.DECK) && up(ctx.source()))
+                        && (m.to() == ZoneType.HAND || m.to() == ZoneType.DECK) && up(ctx.source())
+                        && ctx.state().card(m.uid()) != null && !ctx.state().card(m.uid()).isToken())
                 .resolve(ctx -> {
                     if (!up(ctx.source())) return;
                     List<CardInstance> found = ctx.state().player(ctx.controller()).deck().stream().filter(c -> windDeck.test(ctx, c)).toList();

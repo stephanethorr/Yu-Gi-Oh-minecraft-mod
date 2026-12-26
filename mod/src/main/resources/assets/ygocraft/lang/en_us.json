@@ -1735,5 +1735,20 @@
   "ygocraft.ui.action.activate.vixen_ashes": "Banish 3",
   "ygocraft.ui.action.activate.valkyrie_revive": "Revive Warrior",
   "ygocraft.ui.action.activate.arf_return": "Equip a Knight",
-  "ygocraft.ui.action.activate.cali_return": "Equip a Knight"
+  "ygocraft.ui.action.activate.cali_return": "Equip a Knight",
+  "ygocraft.ui.action.activate.star_shield": "Guard Constellar",
+  "ygocraft.ui.action.activate.cheer": "Draw",
+  "ygocraft.ui.action.activate.finale": "Burn",
+  "ygocraft.ui.action.activate.farewell": "Draw",
+  "ygocraft.ui.action.activate.falcon_dive": "1500 damage",
+  "ygocraft.ui.action.activate.hush": "Silence",
+  "ygocraft.ui.action.activate.arrive": "Summon",
+  "ygocraft.ui.action.activate.gust": "Send WIND",
+  "ygocraft.ui.action.activate.shrink": "Level 1",
+  "ygocraft.ui.action.activate.clasp": "Search",
+  "ygocraft.ui.action.activate.tribute_hand": "Discard",
+  "ygocraft.ui.action.activate.salvo": "Damage",
+  "ygocraft.ui.action.activate.sermon": "Turn & negate",
+  "ygocraft.ui.action.activate.coach_drill": "Draw & show",
+  "ygocraft.ui.action.activate.brace": "Brace"
 }
