@@ -934,6 +934,8 @@ public final class EffectParts {
         /** Carte face recto : « you can detach 1 Xyz Material from a monster you control instead » (Xyz Territory). */
         MAY_DETACH_ANY_INSTEAD,
         MAY_DETACH_INSTEAD,
+        /** « If this card would be destroyed BY BATTLE, you can detach 1 Xyz Material instead » (Comics Hero King Arthur). */
+        MAY_DETACH_INSTEAD_IN_BATTLE,
         /** « if this card would be destroyed, you can send 1 [filtre] card from your hand to the GY instead » (Lady of D.) : sans défausse */
         MAY_SEND_INSTEAD,
         /** les effets des monstres face recto concernés sont annulés tant que la carte est face recto (Brain Golem) */

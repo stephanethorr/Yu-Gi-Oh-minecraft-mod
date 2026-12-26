@@ -50,7 +50,9 @@ public sealed interface DuelEvent {
     /** Pièce lancée par {@code player} : {@code heads} = Face. */
     record CoinTossed(int player, boolean heads) implements DuelEvent {}
     /** Activation du maillon {@code chainLink} annulée (Contre-Piège). */
-    record ActivationNegated(int chainLink, int uid, int by) implements DuelEvent {}   // by : joueur dont l'effet annule, -1 sinon
+    record ActivationNegated(int chainLink, int uid, int by, int activator) implements DuelEvent {
+        public ActivationNegated(int chainLink, int uid, int by) { this(chainLink, uid, by, -1); }   // activator : joueur qui activait la CARTE, -1 = un effet ou inconnu
+    }   // by : joueur dont l'effet annule, -1 sinon
     /** Invocation du monstre {@code uid} annulée. */
     record SummonNegated(int uid) implements DuelEvent {}
     /**

@@ -782,6 +782,12 @@ public interface EffectContext {
     /** Ce joueur a déjà Invoqué un monstre ce tour-ci, de n'importe quelle façon (pas une Pose). */
     boolean hasSummonedThisTurn(int player);
 
+    /** Nombre de monstres que ce joueur a Invoqués ce tour (réussies : ni Pose ni Invocation annulée). */
+    int successfulSummonsThisTurn(int player);
+
+    /** « It is unaffected by other cards' effects » : tant qu'elle reste cette carte sur le Terrain (Trifortressops). */
+    void shieldFromOtherCards(CardInstance c);
+
     /**
      * « A, then B » quand B demande un choix qui dépend de A (Helping Robo for Combat : piocher, puis remettre une carte de
      * la main) : {@code next} est résolu juste après cette résolution, comme sa suite (ses choix sont posés à ce moment).
@@ -861,6 +867,7 @@ public interface EffectContext {
      * tour (même si elle change de zone sur le Terrain ; oublié quand elle quitte le Terrain).
      */
     /** Clé de {@link #usedThisTurn} posée quand un Matériel a été détaché à la place de la destruction. */
+    String DETACHED_INSTEAD_UNIT = "detached_instead";
     String DETACH_INSTEAD_USED = "detach_instead";
 
     boolean usedThisTurn(String key);

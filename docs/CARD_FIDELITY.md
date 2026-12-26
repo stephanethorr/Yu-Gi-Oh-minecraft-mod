@@ -16,6 +16,10 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
 - Evigishki Merrowgeist : détache et mélange sans maillon de chaîne. Pourquoi : le moteur retire les détruits au combat au
   calcul des dommages (pas à la fin de la Damage Step) ; un maillon arriverait après le Cimetière et ne serait plus « au lieu de ».
 - Naturia Exterio : les bots ne l'Invoquent jamais en pratique (il faut 2 Synchros précis + une Fusion ; la carte elle-même est exacte).
+- Mermail Abyssbalaen : son coût (« discard … to the Graveyard ») reste payable quand les cartes iraient au Banni (Macro Cosmos,
+  Dimensional Fissure). Pourquoi : le moteur n'a pas de question « cette carte peut-elle atteindre le Cimetière ? ».
+- Ice Beast Zerofyne : une carte annulée puis retournée face verso et re-révélée avant votre Standby Phase reste annulée.
+  Pourquoi : un retournement ne change pas l'incarnation de la carte.
 
 Aucun (étape 22f). Corrigés depuis l'audit :
 
