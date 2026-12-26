@@ -60,6 +60,8 @@ public sealed interface DuelEvent {
      * Carte envoyée de la main (défausse) ou du Deck au Cimetière par un effet contrôlé par {@code byPlayer}, ou détruite
      * sur le Terrain ({@code from} = sa zone) et envoyée au Cimetière par un tel effet.
      */
+    /** Renvoyée du Terrain ou du Cimetière à la main ou au Deck par un effet ({@code controller} : avant le retour). */
+    record ReturnedByEffect(int uid, ZoneType from, int controller, boolean faceUp) implements DuelEvent {}
     record SentByEffect(int uid, ZoneType from, int byPlayer) implements DuelEvent {}
     /** Le contrôle du monstre {@code uid} passe de {@code from} à {@code to}. */
     record ControlChanged(int uid, int from, int to) implements DuelEvent {}

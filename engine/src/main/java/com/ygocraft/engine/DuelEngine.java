@@ -442,7 +442,7 @@ public final class DuelEngine {
         if (c == null || c.zone() != ZoneType.MONSTER_ZONE || c.controller() != player || !c.isFaceUp() || !dormant(c))
             return E_INVALID_CARD;
         if (prohibited(c)) return E_PROHIBITED;
-        if (summonForbidden(false, player) || summonLocked(player) || restricted(c, EffectParts.RestrictionKind.NO_NORMAL_SUMMON)
+        if (summonForbidden(false, player) || summonLocked(player) || levelLocked(c, player) || restricted(c, EffectParts.RestrictionKind.NO_NORMAL_SUMMON)
                 || opponentForbids(player, EffectParts.RestrictionKind.OPPONENT_CANNOT_SUMMON_OR_SET_MONSTERS)
                 || controllerRule(player, EffectParts.RestrictionKind.CONTROLLER_CANNOT_NORMAL_SUMMON_OR_SET))
             return E_SUMMON_FORBIDDEN;
@@ -521,6 +521,7 @@ public final class DuelEngine {
             return E_INVALID_CARD;
         if (prohibited(c)) return E_PROHIBITED;
         if ((!set || faceDownForbidden()) && summonForbidden(false, player)) return E_SUMMON_FORBIDDEN;
+        if (!set && levelLocked(c, player)) return E_SUMMON_FORBIDDEN;
         if (summonLocked(player) || opponentForbids(player, EffectParts.RestrictionKind.OPPONENT_CANNOT_SUMMON_OR_SET_MONSTERS))
             return E_SUMMON_FORBIDDEN;                                           // Non Aggression Area, Judgment of the Pharaoh (Pose comprise)
         if (set && cannotSet(player)) return E_SUMMON_FORBIDDEN;                 // Searchlightman
@@ -1471,9 +1472,16 @@ public final class DuelEngine {
         return false;
     }
 
+    private final List<int[]> levelLocks = new ArrayList<>();           // {joueur, tour, Niveau minimum interdit}
+
+    private boolean levelLocked(CardInstance m, int player) {
+        for (int[] l : levelLocks) if (l[0] == player && l[1] == state.turnNumber() && effectiveLevel(m) >= l[2]) return true;
+        return false;
+    }
+
     /** Statues-Barrières, Vanity's Ruler : ce monstre ne peut pas être Invoqué Spécialement par ce joueur. */
     private boolean summonBlocked(CardInstance monster, int player) {
-        if (restricted(monster, EffectParts.RestrictionKind.SPECIAL_SUMMON_BLOCKED)) return true;
+        if (levelLocked(monster, player) || restricted(monster, EffectParts.RestrictionKind.SPECIAL_SUMMON_BLOCKED)) return true;
         for (CardInstance src : state.allCards()) {
             if (src == consideredGone || !src.zone().isOnField() || !src.isFaceUp() || src.controller() == player) continue;
             for (EffectDefinition e : effectsOf(src))
@@ -1700,7 +1708,7 @@ public final class DuelEngine {
         if (e.oncePerTurn() && softOptUsed.contains(c.uid + ":" + e.key())) return false;
         if (e.key().startsWith(BORROWED) && softOptUsed.contains(c.uid + ":" + BORROWED)) return false;
         if (lockedNames.contains(player + ":" + c.data.name())) return false;      // ex. après Sangan / Witch of the Black Forest
-        if (e.hardOncePerTurn() && hardOptUsed.contains(player + ":" + c.data.id() + ":" + e.key())) return false;
+        if (e.hardOncePerTurn() && hardOptUsed.contains(hardKey(player, c, e))) return false;
 
         if (discardNow()) return false;
         boolean openState = state.chain().isEmpty() && responseWindow == null && pendingTriggers.isEmpty();
@@ -1917,7 +1925,7 @@ public final class DuelEngine {
         // 2) OPT, 3) coût (avant « ; »), 4) maillon
         if (e.oncePerTurn()) softOptUsed.add(c.uid + ":" + e.key());
         if (e.key().startsWith(BORROWED)) softOptUsed.add(c.uid + ":" + BORROWED);
-        if (e.hardOncePerTurn()) hardOptUsed.add(player + ":" + c.data.id() + ":" + e.key());
+        if (e.hardOncePerTurn()) hardOptUsed.add(hardKey(player, c, e));
         List<CardInstance> targets = a.targetUids().stream().map(state::card).toList();
         List<Integer> incarnations = a.targetUids().stream().map(u -> state.card(u).incarnation()).toList();
         activatingFromGraveyard = c.zone() == ZoneType.GRAVEYARD;                      // The End of Anubis : lieu d'ACTIVATION
@@ -1976,7 +1984,7 @@ public final class DuelEngine {
         events.add(new DuelEvent.ChainLinkAdded(link.number(), c.uid, e.key(), player));
         activations.removeIf(a -> a.turn() != state.turnNumber());
         activations.add(new EffectContext.Activation(state.turnNumber(), player, c.uid,
-                e.type() == EffectType.CARD_ACTIVATION && (c.data.isSpell() || c.data.isTrap())));
+                e.type() == EffectType.CARD_ACTIVATION && (c.data.isSpell() || c.data.isTrap()), c.data, false));
         chainLinks = link.number();
         chainRepeatedName |= chainNames.contains(c.data.name());
         chainNames.add(c.data.name());
@@ -3900,6 +3908,23 @@ public final class DuelEngine {
      * (Terrain, Cimetière, bannie…) dont un effet réagit à cet événement le met en attente ; les déclencheurs
      * simultanés sont ensuite ordonnés par SEGOC. Un même effet d'une même carte n'est déclenché qu'une fois par action.
      */
+    private static String hardKey(int player, CardInstance c, EffectDefinition e) {
+        int hash = e.key().indexOf('#');
+        return player + ":" + c.data.id() + ":" + (hash < 0 ? e.key() : e.key().substring(0, hash));
+    }
+
+    /** L'activation du maillon est annulée : elle ne compte plus (« you have activated », « You can only activate 1 per turn »). */
+    private void activationNegated(ChainLink link) {
+        for (int i = activations.size() - 1; i >= 0; i--) {
+            var a = activations.get(i);
+            if (a.uid() != link.source().uid || a.negated()) continue;
+            activations.set(i, new EffectContext.Activation(a.turn(), a.player(), a.uid(), a.card(), a.data(), true));
+            break;
+        }
+        if (link.effect().type() == EffectType.CARD_ACTIVATION && link.effect().hardOncePerTurn())
+            hardOptUsed.remove(hardKey(link.controller(), link.source(), link.effect()));
+    }
+
     private final int[] lastSummonTurn = {-1, -1};                      // dernier tour où chaque joueur a Invoqué (Gateway to Dark World)
 
     private final Map<Integer, int[]> seenLevels = new HashMap<>();     // uid → {incarnation, Niveau}
@@ -3996,7 +4021,7 @@ public final class DuelEngine {
                 if (!queued.isEmpty() && queued.contains(c.uid + ":" + e.key())) continue;   // chaîne construite seulement si utile (fuzz)
                 if (effectsNegated(c) || flipEffectsNegated(c) || prohibited(c) || monsterEffectsBlocked(c)) continue;  // ex. Piège Continu sous Jinzo ; carte interdite (Prohibition)
                 if (e.oncePerTurn() && softOptUsed.contains(c.uid + ":" + e.key())) continue;
-                if (e.hardOncePerTurn() && hardOptUsed.contains(c.controller() + ":" + c.data.id() + ":" + e.key())) continue;
+                if (e.hardOncePerTurn() && hardOptUsed.contains(hardKey(c.controller(), c, e))) continue;
                 Ctx ctx = new Ctx(c, c.controller(), List.of());
                 int who = c.controller();
                 boolean fired = false;
@@ -5224,6 +5249,9 @@ public final class DuelEngine {
         tempRaces.remove(c.uid);
         finalAtk.remove(c.uid);
         finalDef.remove(c.uid);
+        cardCounters.remove(c.uid + ":" + EffectContext.LEVEL_COUNTER);
+        cardCounters.remove(c.uid + ":" + LEVEL_FIXED_KEY);
+        cardCounters.keySet().removeIf(k -> k.startsWith(c.uid + ":eot:"));
         for (int[] eq : equipBonus.values()) if (eq[0] == c.uid) { eq[1] = 0; eq[2] = 0; }
         c.clearStatModifiers();
     }
@@ -6584,6 +6612,7 @@ public final class DuelEngine {
             CardInstance moved = state.lend(c, ZoneType.DECK, player);
             carryLeaveInfo(c, moved);                                                  // nouvelle instance dans le Deck
             events.add(new DuelEvent.CardMoved(moved.uid, from, ZoneType.DECK));
+            returnedByEffect(moved, from);
             state.shuffleDeck(player, rng);
             return moved;
         }
@@ -7659,6 +7688,7 @@ public final class DuelEngine {
             boolean monster = c.data.isMonster() && from == ZoneType.MONSTER_ZONE;
             boolean hidden = from == ZoneType.DECK || (from == ZoneType.EXTRA_DECK && !c.isFaceUp());
             moveCard(c, ZoneType.HAND, -1);
+            if (c.zone() == ZoneType.HAND) returnedByEffect(c, from);
             if (from == ZoneType.DECK && c.zone() == ZoneType.HAND) addedFromDeck.put(c.uid, new Object[]{c.incarnation(), source.data});
             if (monster && !paying && c.zone() == ZoneType.HAND)        // Major Riot : qui a renvoyé quoi
                 for (int i = events.size() - 1; i >= 0; i--)
@@ -7669,6 +7699,13 @@ public final class DuelEngine {
             // recherche dans une zone cachée : la carte est montrée à l'adversaire
             if (hidden)
                 events.add(new DuelEvent.CardRevealed(c.controller(), c.uid, c.data.id()));
+        }
+
+        /** Events « returned by a card effect » (Madolche Ticket) : pas les coûts. */
+        private void returnedByEffect(CardInstance c, ZoneType from) {
+            if (paying || from != ZoneType.GRAVEYARD && !from.isOnField()) return;
+            boolean faceUp = from == ZoneType.GRAVEYARD || wasFaceUpWhenItLeftTheField(c);
+            events.add(new DuelEvent.ReturnedByEffect(c.uid, from, from.isOnField() ? controllerWhenItLeftTheField(c) : c.owner, faceUp));
         }
 
         @Override public void draw(int player, int count) {
@@ -7782,6 +7819,7 @@ public final class DuelEngine {
             CardInstance moved = state.moveCard(c, ZoneType.DECK, c.owner, -1);       // -1 = dessous du deck
             carryLeaveInfo(c, moved);                                                  // nouvelle instance dans le Deck
             events.add(new DuelEvent.CardMoved(moved.uid, from, ZoneType.DECK));
+            returnedByEffect(moved, from);
         }
 
         @Override public void endBattlePhase() {
@@ -7877,6 +7915,7 @@ public final class DuelEngine {
         @Override public void negateActivation(ChainLink link) {
             if (link == null || activationUnnegatable(link)) return;
             negatedLinks.add(link.number());
+            activationNegated(link);
             events.add(new DuelEvent.ActivationNegated(link.number(), link.source().uid, resolving == null ? -1 : resolving.controller()));
             if (link.source().zone().isOnField()) destroy(link.source());
         }
@@ -7884,6 +7923,7 @@ public final class DuelEngine {
         @Override public boolean negateActivationOnly(ChainLink link) {
             if (link == null || activationUnnegatable(link)) return false;
             negatedLinks.add(link.number());
+            activationNegated(link);
             events.add(new DuelEvent.ActivationNegated(link.number(), link.source().uid, resolving == null ? -1 : resolving.controller()));
             return true;
         }
@@ -8077,6 +8117,7 @@ public final class DuelEngine {
             CardInstance moved = state.moveCard(c, ZoneType.DECK, c.owner, 0);          // 0 = dessus du deck
             carryLeaveInfo(c, moved);                                                  // nouvelle instance dans le Deck
             events.add(new DuelEvent.CardMoved(moved.uid, from, ZoneType.DECK));
+            returnedByEffect(moved, from);
         }
 
 
@@ -8233,8 +8274,9 @@ public final class DuelEngine {
         private EffectDefinition copiableActivation(CardInstance trap) {
             if (trap == null) return null;
             for (EffectDefinition e : effectsOf(trap))
-                if (e.type() == EffectType.CARD_ACTIVATION && e.cost() == EffectParts.Cost.NONE && !e.targeting().afterCost()
-                        && e.condition().test(this) && e.targeting().isSatisfiable(this)) return e;
+                if (e.type() == EffectType.CARD_ACTIVATION && !e.targeting().afterCost()
+                        && (trap.data.isSpell() || e.cost() == EffectParts.Cost.NONE && e.condition().test(this))
+                        && e.targeting().isSatisfiable(this)) return e;
             return null;
         }
 
@@ -8615,6 +8657,11 @@ public final class DuelEngine {
         @Override public void forbidSummonsDuringNextTurnOf(int player) {
             silentMutation = true;
             summonLocks.add(new int[]{player, state.turnNumber(), -1});
+        }
+
+        @Override public void forbidSummonsOfLevel(int player, int minLevel, int turnNumber) {
+            silentMutation = true;
+            levelLocks.add(new int[]{player, turnNumber, minLevel});
         }
 
         @Override public int normalSummonCount(int player) { return normalSummonCount[player]; }
