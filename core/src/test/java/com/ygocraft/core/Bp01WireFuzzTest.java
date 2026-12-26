@@ -231,7 +231,7 @@ class Bp01WireFuzzTest {
     /** Les cartes d'une worklist de lot. */
     static List<CardData> lot(String letter) {
         try {
-            return Files.readAllLines(Path.of("../docs/worklists/lot-" + letter + ".md")).stream()
+            return Files.readAllLines(Path.of("src/test/resources/bp01/lot-" + letter + ".md")).stream()
                     .filter(l -> l.startsWith("- ")).map(l -> BY_ID.get(Long.parseLong(l.substring(2, l.indexOf(' ', 2))))).toList();
         } catch (Exception e) {
             throw new IllegalStateException(e);
