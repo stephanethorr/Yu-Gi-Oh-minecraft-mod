@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "LTGYSP",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-26",
+  "cards": [
+    {
+      "id": 76902476,
+      "set_number": "LTGY-ENSP1",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Mecha Phantom Beast Turtletracer",
+        "fr": "Bête Fantôme Méca Investortue"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "machine",
+      "level": 3,
+      "atk": 500,
+      "def": 2000,
+      "text": {
+        "en": "This card's Level is increased by the total Levels of all \"Mecha Phantom Beast Tokens\" you control. While you control a Token, this card cannot be destroyed by battle or card effects. Each turn, the first \"Mecha Phantom Beast Token\" you control that would be destroyed by battle, is not destroyed.",
+        "fr": "Le Niveau de cette carte est augmenté de la somme des Niveaux de tous les \"Jeton Bête Fantôme Méca\" que vous contrôlez. Tant que vous contrôlez un Jeton, cette carte ne peut être détruite ni au combat ni par des effets de carte. Chaque tour, le premier \"Jeton Bête Fantôme Méca\" que vous contrôlez qui va être détruit au combat n'est pas détruit."
+      },
+      "image": {
+        "id": 76902476
+      }
+    }
+  ]
+}

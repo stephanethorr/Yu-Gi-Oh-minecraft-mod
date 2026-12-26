@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "YZ03",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-26",
+  "cards": [
+    {
+      "id": 73445448,
+      "set_number": "YZ03-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Number 22: Zombiestein",
+        "fr": "Numéro 22 : Zombiestein"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "zombie",
+      "rank": 8,
+      "atk": 4500,
+      "def": 1000,
+      "text": {
+        "en": "2 Level 8 DARK monsters\nMust be Xyz Summoned and cannot be Special Summoned by other ways. Once per turn, during either player's turn: You can detach 1 Xyz Material from this card and send 1 card from your hand to the Graveyard, then target 1 face-up card your opponent controls; change this card to Defense Position, and if you do, that face-up card has its effects negated until the end of this turn.",
+        "fr": "2 monstres TÉNÈBRES de Niveau 8\nUniquement Invocable par Xyz et non Invocable Spécialement autrement. Une fois par tour, durant le tour de chaque joueur : vous pouvez détacher 1 Matériel Xyz de cette carte et envoyer 1 carte depuis votre main au Cimetière, puis ciblez 1 carte face recto contrôlée par votre adversaire ; changez cette carte en Position de Défense, et si vous le faites, la carte face recto a ses effets annulés jusqu'à la fin de ce tour."
+      },
+      "image": {
+        "id": 73445448
+      }
+    }
+  ]
+}

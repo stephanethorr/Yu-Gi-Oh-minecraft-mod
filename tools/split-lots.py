@@ -21,14 +21,14 @@ def near(l):
     w=words(l.split('): ',1)[1]); score=lambda v:sum(1/df.get(x,1)**.5 for x in w&v)/(sum(1/df.get(x,1)**.5 for x in w|v) or 1)
     i=max(done,key=lambda i:score(done[i][1]))
     return f'{l}  ≈ {done[i][0]} ({where[i]})' if score(done[i][1])>.12 else l
-groups={'A':['Mermail','Abyss-','Abyss','Shark','Fishborg','Umi'],
-'B':['Spellbook','Prophecy','Madolche'],
-'C':['Constellar','lswarm','Infestation','Tin '],
-'D':['Fire Formation','Fire Fist','Hazy','Fire King'],
-'E':['Heraldic','Heraldry','Number','ZW ','Utopia'],
-'F':['Gagaga','Heroic','Photon','Galaxy','Dododo','Gogogo'],
-'G':['Noble','Gishki','Gem-Knight','Snow'],
-'H':['Elemental','D.D.','Blackwing','Duston']}
+groups={'A':['Mecha Phantom Beast','Kaiju','Dianthus'],
+'B':["Battlin' Boxer",'Gimmick Puppet','Box of Friends'],
+'C':['Fire Fist','Fire Formation','Brotherhood'],
+'D':['Mermail','Shark','Atlantean','Abyss','Umi'],
+'E':['Chronomaly','Number','Heraldic','ZW ','Utopia'],
+'F':['Spellbook','Madolche','Noble','Gishki','Prophecy'],
+'G':['Dragon Ruler','Harpie','Elemental Lord','Dragon'],
+'H':['Constellar','lswarm','Heroic','Gagaga','Bujin']}
 names={k:[] for k in groups}; rest=[]
 for l in L:
     n=l.split(' (')[0]

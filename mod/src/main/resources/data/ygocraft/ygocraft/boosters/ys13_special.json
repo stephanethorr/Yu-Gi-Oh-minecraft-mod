@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Super Starter: V for Victory"
+  },
+  "category": "special",
+  "price": 1000,
+  "sets": [
+    "YS13"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [],
+  "cover_card": 56840427,
+  "image_url": "https://images.ygoprodeck.com/images/sets/YS13.jpg"
+}

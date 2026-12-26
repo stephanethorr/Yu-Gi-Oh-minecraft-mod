@@ -1,0 +1,337 @@
+{
+  "format": 1,
+  "set": "YS13P",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-26",
+  "cards": [
+    {
+      "id": 66970002,
+      "set_number": "YS13-ENV01",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Number C39: Utopia Ray V",
+        "fr": "Numéro C39 : Rayon Utopie V"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "rank": 5,
+      "atk": 2600,
+      "def": 2000,
+      "text": {
+        "en": "3 Level 5 monsters\nWhen this card in its owner's possession is destroyed by an opponent's card (either by battle or by card effect): You can target 1 Xyz Monster in your Graveyard; return that target to the Extra Deck. If this card has a \"Utopia\" monster as an Xyz Material, it gains this effect.\n● Once per turn: You can detach 1 Xyz Material from this card, then target 1 monster your opponent controls; destroy that monster, and if you do, inflict damage to your opponent equal to the destroyed monster's ATK on the field.",
+        "fr": "3 monstres de Niveau 5\nLorsque cette carte en possession de son propriétaire est détruite par une carte de l'adversaire : vous pouvez cibler 1 Monstre Xyz dans votre Cimetière ; renvoyez la cible à l'Extra Deck. Si cette carte a un monstre \"Utopie\" comme Matériel, elle gagne cet effet.\n●Une fois par tour : vous pouvez détacher 1 Matériel de cette carte, puis ciblez 1 monstre contrôlé par votre adversaire ; détruisez le monstre, et s'il était face recto, infligez des dommages à votre adversaire égaux à l'ATK que le monstre détruit avait sur le Terrain."
+      },
+      "image": {
+        "id": 66970002
+      }
+    },
+    {
+      "id": 92365601,
+      "set_number": "YS13-ENV02",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Rank-Up-Magic Limited Barian's Force",
+        "fr": "Force de Barian Restreinte Magie-Rang-Plus"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 Rank 4 Xyz Monster you control; Special Summon from your Extra Deck, 1 \"Number C\" monster that is 1 Rank higher than that monster you control, by using it as the Xyz Material. (This Special Summon is treated as an Xyz Summon. Xyz Materials attached to that target also become Xyz Materials on the Summoned monster.)",
+        "fr": "Ciblez 1 Monstre Xyz de Rang 4 que vous contrôlez ; Invoquez Spécialement 1 monstre \"Numéro C\" qui a 1 Rang de plus que le monstre que vous contrôlez depuis votre Extra Deck, en l'utilisant comme le Matériel Xyz. (Cette Invocation Spéciale est traitée comme une Invocation Xyz. Les Matériels Xyz attachés à la cible deviennent aussi des Matériels Xyz du monstre Invoqué.)"
+      },
+      "image": {
+        "id": 92365601
+      }
+    },
+    {
+      "id": 29353756,
+      "set_number": "YS13-ENV03",
+      "rarity": "common",
+      "name": {
+        "en": "ZW - Eagle Claw",
+        "fr": "ZW - Serres d'Aigle"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 5,
+      "atk": 2000,
+      "def": 1200,
+      "text": {
+        "en": "If your opponent's Life Points are at least 2000 higher than yours, you can Special Summon this card (from your hand). You can target 1 \"Utopia\" monster you control; equip this monster on the field to that target. It gains 2000 ATK. Once per turn, while this card is equipped to a monster, when a Trap Card or Trap effect that was activated on your opponent's side of the field resolves, negate the effects of that card. You can only control 1 \"ZW - Eagle Claw\".",
+        "fr": "Si votre adversaire a min. 2000 LP de plus que vous, vous pouvez Invoquer Spécialement cette carte (depuis votre main). Vous pouvez cibler 1 monstre \"Utopie\" que vous contrôlez ; équipez ce monstre sur le Terrain à la cible. Il gagne 2000 ATK. Une fois par tour, tant que cette carte est équipée à un monstre, annulez la première Carte Piège ou effet de Piège activé sur le Terrain de votre adversaire, lorsqu'il est résolu. Vous ne pouvez contrôler qu'1 \"ZW - Serres d'Aigle\"."
+      },
+      "image": {
+        "id": 29353756
+      }
+    },
+    {
+      "id": 65758454,
+      "set_number": "YS13-ENV04",
+      "rarity": "common",
+      "name": {
+        "en": "Ganbara Lancer",
+        "fr": "Lancier Ganbara"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 5,
+      "atk": 1000,
+      "def": 2000,
+      "text": {
+        "en": "When this card is Normal Summoned: You can Special Summon 1 \"Ganbara Lancer\" from your hand or Graveyard in face-up Defense Position.",
+        "fr": "Lorsque cette carte est Invoquée Normalement : vous pouvez Invoquer Spécialement 1 \"Lancier Ganbara\" depuis votre main ou Cimetière en Position de Défense face recto."
+      },
+      "image": {
+        "id": 65758454
+      }
+    },
+    {
+      "id": 92142169,
+      "set_number": "YS13-ENV05",
+      "rarity": "common",
+      "name": {
+        "en": "Bite Bug",
+        "fr": "Insecte Mordant"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "insect",
+      "level": 3,
+      "atk": 300,
+      "def": 1000,
+      "text": {
+        "en": "If your opponent controls a face-up Xyz Monster, you can Special Summon this card (from your hand). When you do: Target 1 monster your opponent controls; that monster loses 300 ATK.",
+        "fr": "Si votre adversaire contrôle un Monstre Xyz face recto, vous pouvez Invoquer Spécialement cette carte (depuis votre main). Lorsque vous le faites : ciblez 1 monstre contrôlé par votre adversaire ; le monstre perd 300 ATK."
+      },
+      "image": {
+        "id": 92142169
+      }
+    },
+    {
+      "id": 28637168,
+      "set_number": "YS13-ENV06",
+      "rarity": "common",
+      "name": {
+        "en": "Crane Crane",
+        "fr": "Grue Grue"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "winged_beast",
+      "level": 3,
+      "atk": 300,
+      "def": 900,
+      "text": {
+        "en": "When this card is Normal Summoned: You can target 1 Level 3 monster in your GY; Special Summon that target, but it has its effects negated. You can only use this effect of \"Crane Crane\" once per turn.",
+        "fr": "Lorsque cette carte est Invoquée Normalement : vous pouvez cibler 1 monstre de Niveau 3 dans votre Cimetière ; Invoquez Spécialement la cible, mais elle a ses effets annulés. Vous ne pouvez utiliser cet effet de \"Grue Grue\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 28637168
+      }
+    },
+    {
+      "id": 54635862,
+      "set_number": "YS13-ENV07",
+      "rarity": "common",
+      "name": {
+        "en": "Gentlemander",
+        "fr": "Gentlemandre"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "reptile",
+      "level": 4,
+      "atk": 1200,
+      "def": 1000,
+      "text": {
+        "en": "When an opponent's monster declares an attack: You can Special Summon this card from your hand. Your opponent's monsters cannot attack any monsters, except this one.",
+        "fr": "Lorsqu'un monstre de l'adversaire déclare une attaque : vous pouvez Invoquer Spécialement cette carte depuis votre main. Les monstres de votre adversaire ne peuvent pas attaquer de monstres (celui-ci exclu)."
+      },
+      "image": {
+        "id": 54635862
+      }
+    },
+    {
+      "id": 47506081,
+      "set_number": "YS13-ENV08",
+      "rarity": "common",
+      "name": {
+        "en": "Grenosaurus",
+        "fr": "Grénosaure"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "dinosaur",
+      "rank": 3,
+      "atk": 2000,
+      "def": 1900,
+      "text": {
+        "en": "2 Level 3 monsters\nWhen this card destroys an opponent's monster by battle and sends it to the Graveyard: You can detach 1 Xyz Material from this card; inflict 1000 damage to your opponent.",
+        "fr": "2 monstres de Niveau 3\nLorsque cette carte détruit un monstre de votre adversaire au combat et l'envoie au Cimetière : vous pouvez détacher 1 Matériel Xyz de cette carte ; infligez 1000 points de dommages à votre adversaire."
+      },
+      "image": {
+        "id": 47506081
+      }
+    },
+    {
+      "id": 81330115,
+      "set_number": "YS13-ENV09",
+      "rarity": "common",
+      "name": {
+        "en": "Number 30: Acid Golem of Destruction",
+        "fr": "Numéro 30 : Golem Acide de Destruction"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "rock",
+      "rank": 3,
+      "atk": 3000,
+      "def": 3000,
+      "text": {
+        "en": "2 Level 3 monsters\nDuring your Standby Phase: Detach 1 Xyz Material from this card or take 2000 damage. You cannot Special Summon any monsters. While this card has no Xyz Materials, it cannot attack.",
+        "fr": "2 monstres de Niveau 3\nDurant votre Standby Phase : détachez 1 Matériel Xyz de cette carte ou recevez 2000 points de dommages. Vous ne pouvez pas Invoquer Spécialement de monstres. Tant que cette carte n'a pas de Matériel Xyz, elle ne peut pas attaquer."
+      },
+      "image": {
+        "id": 81330115
+      }
+    },
+    {
+      "id": 97170107,
+      "set_number": "YS13-ENV10",
+      "rarity": "common",
+      "name": {
+        "en": "Shining Elf",
+        "fr": "Elfe Étincelant"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "spellcaster",
+      "rank": 2,
+      "atk": 1600,
+      "def": 1000,
+      "text": {
+        "en": "2 Level 2 monsters\nWhen your opponent Normal or Special Summons a monster(s) (except during the Damage Step): You can detach 1 Xyz Material from this card; that monster(s) loses 500 ATK.",
+        "fr": "2 monstres de Niveau 2\nLorsque votre adversaire Invoque Normalement ou Spécialement un ou plusieurs monstres (sauf durant la Damage Step) : vous pouvez détacher 1 Matériel Xyz de cette carte ; ces monstres perdent 500 ATK."
+      },
+      "image": {
+        "id": 97170107
+      }
+    },
+    {
+      "id": 9161357,
+      "set_number": "YS13-ENV11",
+      "rarity": "common",
+      "name": {
+        "en": "Number 6: Chronomaly Atlandis",
+        "fr": "Numéro 6 : Atlandis Chronomal"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "rank": 6,
+      "atk": 2600,
+      "def": 3000,
+      "text": {
+        "en": "2 Level 6 monsters\nWhen this card is Xyz Summoned: You can target 1 \"Number\" monster in your Graveyard; equip that target to this card. This card gains ATK equal to half the ATK of that equipped monster. Once per turn: You can detach 1 Xyz Material from this card, then send the monster equipped by this effect to the Graveyard; halve your opponent's Life Points. You cannot conduct your Battle Phase the turn you activate this effect.",
+        "fr": "2 monstres de Niveau 6\nLorsque cette carte est Invoquée par Xyz : vous pouvez cibler 1 monstre \"Numéro\" dans votre Cimetière ; équipez la cible à cette carte. Cette carte gagne une ATK égale à la moitié de l'ATK du monstre équipé. Une fois par tour : vous pouvez détacher 1 Matériel Xyz de cette carte, puis envoyez le monstre équipé par cet effet au Cimetière ; divisez par deux les Life Points de votre adversaire. Vous ne pouvez pas mener votre Battle Phase le tour où vous activez cet effet."
+      },
+      "image": {
+        "id": 9161357
+      }
+    },
+    {
+      "id": 5318639,
+      "set_number": "YS13-ENV12",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Mystical Space Typhoon",
+        "fr": "Typhon d'Espace Mystique"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Target 1 Spell/Trap on the field; destroy that target.",
+        "fr": "Ciblez 1 Magie/Piège sur le Terrain ; détruisez la cible."
+      },
+      "image": {
+        "id": 5318639
+      }
+    },
+    {
+      "id": 72302403,
+      "set_number": "YS13-ENV13",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Swords of Revealing Light",
+        "fr": "Épées de Révélation de la Lumière"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "After this card's activation, it remains on the field, but you must destroy it during the End Phase of your opponent's 3rd turn. When this card is activated: If your opponent controls a face-down monster, flip all monsters they control face-up. While this card is face-up on the field, your opponent's monsters cannot declare an attack.",
+        "fr": "Après activation de cette carte, elle reste sur le Terrain, mais vous devez la détruire durant la End Phase du 3e tour de votre adversaire. Lorsque cette carte est activée : si votre adversaire contrôle un monstre face verso, retournez face recto tous les monstres qu'il contrôle. Tant que cette carte est face recto sur le Terrain, les monstres de votre adversaire ne peuvent pas déclarer d'attaque."
+      },
+      "image": {
+        "id": 72302403
+      }
+    },
+    {
+      "id": 44095762,
+      "set_number": "YS13-ENV14",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Mirror Force",
+        "fr": "Force de Miroir"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When an opponent's monster declares an attack: Destroy all your opponent's Attack Position monsters.",
+        "fr": "Lorsqu'un monstre de l'adversaire déclare une attaque : détruisez tous les monstres en Position d'Attaque de votre adversaire."
+      },
+      "image": {
+        "id": 44095762
+      }
+    },
+    {
+      "id": 62279055,
+      "set_number": "YS13-ENV15",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Magic Cylinder",
+        "fr": "Cylindre Magique"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When an opponent's monster declares an attack: Target the attacking monster; negate the attack, and if you do, inflict damage to your opponent equal to its ATK.",
+        "fr": "Lorsqu'un monstre de l'adversaire déclare une attaque : ciblez le monstre attaquant ; annulez l'attaque, et si vous le faites, infligez des dommages à votre adversaire égaux à son ATK."
+      },
+      "image": {
+        "id": 62279055
+      }
+    }
+  ]
+}

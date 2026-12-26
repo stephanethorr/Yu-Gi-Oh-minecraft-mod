@@ -1,0 +1,1399 @@
+{
+  "format": 1,
+  "set": "NUMH",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-26",
+  "cards": [
+    {
+      "id": 94766498,
+      "set_number": "NUMH-EN001",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Chronomaly Aztec Mask Golem",
+        "fr": "Golem au Masque Aztèque Chronomal"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 4,
+      "atk": 1500,
+      "def": 1000,
+      "text": {
+        "en": "During your turn, if you have activated a \"Chronomaly\" Spell Card previously this turn, you can Special Summon this card (from your hand). You can only control 1 \"Chronomaly Aztec Mask Golem\".",
+        "fr": "Durant votre tour, si vous avez activé auparavant une Carte Magie \"Chronomal\" ce tour, vous pouvez Invoquer Spécialement cette carte (depuis votre main). Vous ne pouvez contrôler qu'1 \"Golem au Masque Aztèque Chronomal\"."
+      },
+      "image": {
+        "id": 94766498
+      }
+    },
+    {
+      "id": 20154092,
+      "set_number": "NUMH-EN002",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Chronomaly Cabrera Trebuchet",
+        "fr": "Trébuchet de Cabreara Chronomal"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 4,
+      "atk": 0,
+      "def": 1800,
+      "text": {
+        "en": "Once per turn: You can Tribute 1 other \"Chronomaly\" monster, then target 1 face-up monster your opponent controls; its ATK becomes 0 until the End Phase.",
+        "fr": "Une fois par tour : vous pouvez Sacrifier 1 autre monstre \"Chronomal\", puis ciblez 1 monstre face recto contrôlé par votre adversaire ; jusqu'à la End Phase, son ATK devient 0."
+      },
+      "image": {
+        "id": 20154092
+      }
+    },
+    {
+      "id": 67559101,
+      "set_number": "NUMH-EN003",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Chronomaly Mud Golem",
+        "fr": "Golem de Boue Chronomal"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 4,
+      "atk": 1700,
+      "def": 1000,
+      "text": {
+        "en": "If a \"Chronomaly\" monster you control attacks a Defense Position monster, inflict piercing battle damage to your opponent.",
+        "fr": "Si un monstre \"Chronomal\" que vous contrôlez attaque un monstre en Position de Défense, infligez des dommages de combat perçants à votre adversaire."
+      },
+      "image": {
+        "id": 67559101
+      }
+    },
+    {
+      "id": 93543806,
+      "set_number": "NUMH-EN004",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Chronomaly Sol Monolith",
+        "fr": "Monolithe Solaire Chronomal"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 6,
+      "atk": 600,
+      "def": 600,
+      "text": {
+        "en": "Once per turn: You can target 1 \"Chronomaly\" monster you control; its Level becomes 6. You cannot Special Summon any monsters during the turn you activate this effect, except \"Chronomaly\" monsters.",
+        "fr": "Une fois par tour : vous pouvez cibler 1 monstre \"Chronomal\" que vous contrôlez ; son Niveau devient 6. Vous ne pouvez pas Invoquer Spécialement de monstres (monstres \"Chronomal\" exclus) pendant le tour où vous activez cet effet."
+      },
+      "image": {
+        "id": 93543806
+      }
+    },
+    {
+      "id": 20032555,
+      "set_number": "NUMH-EN005",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Gimmick Puppet Egg Head",
+        "fr": "Poupée Truquée Tête d'Œuf"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 4,
+      "atk": 1600,
+      "def": 1200,
+      "text": {
+        "en": "You can only use the effect of \"Gimmick Puppet Egg Head\" once per turn. You can discard 1 \"Gimmick Puppet\" monster, then activate 1 of these effects;\n● Inflict 800 damage to your opponent.\n● This card's Level becomes 8 until the End Phase.",
+        "fr": "Vous ne pouvez utiliser l'effet de \"Poupée Truquée Tête d'Œuf\" qu'une fois par tour. Vous pouvez défausser 1 monstre \"Poupée Truquée\", puis activez 1 de ces effets ;\n●Infligez 800 points de dommages à votre adversaire.\n●Jusqu'à la End Phase, le Niveau de cette carte devient 8."
+      },
+      "image": {
+        "id": 20032555
+      }
+    },
+    {
+      "id": 56427559,
+      "set_number": "NUMH-EN006",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Gimmick Puppet Gear Changer",
+        "fr": "Poupée Truquée Changeuse de Vitesse"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 1,
+      "atk": 100,
+      "def": 100,
+      "text": {
+        "en": "Cannot be Special Summoned from the Deck. Once per turn: You can target 1 \"Gimmick Puppet\" monster you control, except this card; this card's Level becomes the Level of that monster.",
+        "fr": "Non Invocable Spécialement depuis le Deck. Une fois par tour : vous pouvez cibler 1 monstre \"Poupée Truquée\" que vous contrôlez (cette carte exclue) ; le Niveau de cette carte devient le Niveau du monstre."
+      },
+      "image": {
+        "id": 56427559
+      }
+    },
+    {
+      "id": 92821268,
+      "set_number": "NUMH-EN007",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Gimmick Puppet Twilight Joker",
+        "fr": "Poupée Truquée Arlequin du Crépuscule"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "machine",
+      "level": 8,
+      "atk": 800,
+      "def": 1600,
+      "text": {
+        "en": "When a \"Gimmick Puppet\" monster you control is destroyed by battle and sent to your Graveyard: You can banish that monster; Special Summon this card from your hand. You can only use the effect of \"Gimmick Puppet Twilight Joker\" once per turn.",
+        "fr": "Lorsqu'un monstre \"Poupée Truquée\" que vous contrôlez est détruit au combat et envoyé à votre Cimetière : vous pouvez bannir le monstre ; Invoquez Spécialement cette carte depuis votre main. Vous ne pouvez utiliser l'effet de \"Poupée Truquée Arlequin du Crépuscule\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 92821268
+      }
+    },
+    {
+      "id": 29216967,
+      "set_number": "NUMH-EN008",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Gimmick Puppet Scissor Arms",
+        "fr": "Poupée Truquée aux Bras Ciseaux"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "machine",
+      "level": 4,
+      "atk": 1200,
+      "def": 600,
+      "text": {
+        "en": "When this card is Normal Summoned: You can send 1 \"Gimmick Puppet\" monster from your Deck to the Graveyard.",
+        "fr": "Lorsque cette carte est Invoquée Normalement : vous pouvez envoyer 1 monstre \"Poupée Truquée\" depuis votre Deck au Cimetière."
+      },
+      "image": {
+        "id": 29216967
+      }
+    },
+    {
+      "id": 55204071,
+      "set_number": "NUMH-EN009",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Gimmick Puppet Nightmare",
+        "fr": "Poupée Truquée Cauchemardesque"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "machine",
+      "level": 8,
+      "atk": 1000,
+      "def": 2000,
+      "text": {
+        "en": "You can Special Summon this card (from your hand) by Tributing 1 face-up Xyz Monster you control. You can only Special Summon \"Gimmick Puppet Nightmare\" once per turn this way. When you do: You can Special Summon 1 \"Gimmick Puppet Nightmare\" from your hand or Graveyard. If this card is Special Summoned, you cannot Special Summon any monsters for the rest of this turn, except \"Gimmick Puppet\" monsters.",
+        "fr": "Vous pouvez Invoquer Spécialement cette carte (depuis votre main) en Sacrifiant 1 Monstre Xyz face recto que vous contrôlez. Vous ne pouvez Invoquer Spécialement \"Poupée Truquée Cauchemardesque\" qu'une fois par tour de cette façon. Lorsque vous le faites : vous pouvez Invoquer Spécialement 1 \"Poupée Truquée Cauchemardesque\" depuis votre main ou Cimetière. Si cette carte est Invoquée Spécialement, vous ne pouvez pas Invoquer Spécialement de monstres (monstres \"Poupée Truquée\" exclus) le reste de ce tour."
+      },
+      "image": {
+        "id": 55204071
+      }
+    },
+    {
+      "id": 92609670,
+      "set_number": "NUMH-EN010",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Heroic Challenger - Ambush Soldier",
+        "fr": "Challenger Héroïque - Soldat Embusqué"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 1,
+      "atk": 0,
+      "def": 0,
+      "text": {
+        "en": "During your Standby Phase: You can Tribute this card; Special Summon up to 2 \"Heroic Challenger\" monsters from your hand and/or Graveyard, except \"Heroic Challenger - Ambush Soldier\". You can only use this effect of \"Heroic Challenger - Ambush Soldier\" once per turn. When you do: You can banish this card from your Graveyard; make all \"Heroic Challenger\" monsters you currently control become Level 1.",
+        "fr": "Durant votre Standby Phase : vous pouvez Sacrifier cette carte ; Invoquez Spécialement max. 2 monstres \"Challenger Héroïque\" (\"Challenger Héroïque - Soldat Embusqué\" exclu) depuis votre main et/ou Cimetière. Vous ne pouvez utiliser cet effet de \"Challenger Héroïque - Soldat Embusqué\" qu'une fois par tour. Lorsque vous le faites : vous pouvez bannir cette carte depuis votre Cimetière ; le Niveau de tous les monstres \"Challenger Héroïque\" que vous contrôlez actuellement devient 1."
+      },
+      "image": {
+        "id": 92609670
+      }
+    },
+    {
+      "id": 28194325,
+      "set_number": "NUMH-EN011",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Heroic Challenger - Clasp Sword",
+        "fr": "Challenger Héroïque - Épée Pliante"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 1,
+      "atk": 300,
+      "def": 100,
+      "text": {
+        "en": "When this card is Special Summoned by the effect of a \"Heroic Challenger\" monster: You can add 1 \"Heroic Challenger\" monster from your Deck to your hand. You can only use the effect of \"Heroic Challenger - Clasp Sword\" once per turn.",
+        "fr": "Lorsque cette carte est Invoquée Spécialement par l'effet d'un monstre \"Challenger Héroïque\" : vous pouvez ajouter 1 monstre \"Challenger Héroïque\" depuis votre Deck à votre main. Vous ne pouvez utiliser l'effet de \"Challenger Héroïque - Épée Pliante\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 28194325
+      }
+    },
+    {
+      "id": 54582424,
+      "set_number": "NUMH-EN012",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Blue Mountain Butterspy",
+        "fr": "Espillon Ulysse"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 4,
+      "atk": 0,
+      "def": 1700,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. When you Normal Summon a Warrior monster: You can Special Summon this card from your hand. Cannot be used as Synchro Material.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Lorsque vous Invoquez Normalement un monstre Guerrier : vous pouvez Invoquer Spécialement cette carte depuis votre main. Non utilisable comme Matériel Synchro."
+      },
+      "image": {
+        "id": 54582424
+      }
+    },
+    {
+      "id": 81587028,
+      "set_number": "NUMH-EN013",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Box of Friends",
+        "fr": "Boîte d'Amis"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "level": 1,
+      "atk": 0,
+      "def": 0,
+      "text": {
+        "en": "If this card is destroyed and sent to the GY: You can Special Summon from your Deck, 2 Normal Monsters with different names whose ATK or DEF is 0, in face-up Defense Position, but they cannot be used as Synchro Material, also they are destroyed during your next End Phase. You can only use this effect of \"Box of Friends\" once per turn.",
+        "fr": "Si cette carte est détruite et envoyée au Cimetière : vous pouvez Invoquer Spécialement 2 Monstres Normaux avec 0 ATK ou DEF et de noms différents depuis votre Deck en Position de Défense, mais ils ne peuvent pas être utilisés comme Matériel Synchro, et aussi, ils sont détruits durant votre prochaine End Phase. Vous ne pouvez utiliser cet effet de \"Boîte d'Amis\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 81587028
+      }
+    },
+    {
+      "id": 27971137,
+      "set_number": "NUMH-EN014",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Zombowwow",
+        "fr": "Zombouaf"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "zombie",
+      "level": 2,
+      "atk": 1000,
+      "def": 1000,
+      "text": {
+        "en": "When this card declares an attack, it gains 500 ATK. If this card on the field is destroyed and sent to the Graveyard: You can Special Summon 1 Level 1 monster with 0 ATK and DEF from your Deck. Its effects are negated, also it is destroyed during your next End Phase.",
+        "fr": "Lorsque cette carte déclare une attaque, elle gagne 500 ATK. Si cette carte sur le Terrain est détruite et envoyée au Cimetière : vous pouvez Invoquer Spécialement 1 monstre de Niveau 1 avec 0 ATK/DEF depuis votre Deck. Ses effets sont annulés, et aussi durant votre prochaine End Phase, il est détruit."
+      },
+      "image": {
+        "id": 27971137
+      }
+    },
+    {
+      "id": 19012345,
+      "set_number": "NUMH-EN015",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Gash the Dust Lord",
+        "fr": "Gash le Seigneur Poussière"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1000,
+      "def": 1200,
+      "text": {
+        "en": "When this card inflicts battle damage to your opponent: Increase the Level of this card by 1 (max. 12).",
+        "fr": "Lorsque cette carte inflige des dommages de combat à votre adversaire : augmentez le Niveau de cette carte de 1 (max. 12)."
+      },
+      "image": {
+        "id": 19012345
+      }
+    },
+    {
+      "id": 97896503,
+      "set_number": "NUMH-EN016",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Zubaba Knight",
+        "fr": "Chevalier Zubaba"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 3,
+      "atk": 1600,
+      "def": 900,
+      "text": {
+        "en": "At the start of the Damage Step, if this card attacks a face-up Defense Position monster: Destroy that monster.",
+        "fr": "Au début de la Damage Step, si cette carte attaque un monstre en Position de Défense face recto : détruisez le monstre."
+      },
+      "image": {
+        "id": 97896503
+      }
+    },
+    {
+      "id": 62476815,
+      "set_number": "NUMH-EN017",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Gogogo Golem",
+        "fr": "Golem Gogogo"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 4,
+      "atk": 1800,
+      "def": 1500,
+      "text": {
+        "en": "Once per turn, this Defense Position card cannot be destroyed by battle.",
+        "fr": "Une fois par tour, cette carte en Position de Défense ne peut pas être détruite au combat."
+      },
+      "image": {
+        "id": 62476815
+      }
+    },
+    {
+      "id": 94656263,
+      "set_number": "NUMH-EN018",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Kagetokage",
+        "fr": "Kagetokage"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "reptile",
+      "level": 4,
+      "atk": 1100,
+      "def": 1500,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must first be Special Summoned by its own effect. When you Normal Summon a Level 4 monster: You can Special Summon this card from your hand. Cannot be used as Synchro Material.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Doit d'abord être Invoquée Spécialement par son propre effet. Lorsque vous Invoquez Normalement un monstre de Niveau 4 : vous pouvez Invoquer Spécialement cette carte depuis votre main. Non utilisable comme Matériel Synchro."
+      },
+      "image": {
+        "id": 94656263
+      }
+    },
+    {
+      "id": 40817915,
+      "set_number": "NUMH-EN019",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Kurivolt",
+        "fr": "Kurivolt"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "thunder",
+      "level": 1,
+      "atk": 300,
+      "def": 200,
+      "text": {
+        "en": "You can target 1 Xyz Monster that has material; detach 1 material from it, and if you do, Special Summon 1 \"Kurivolt\" from your Deck. Cannot be used as Synchro Material.",
+        "fr": "Vous pouvez cibler 1 Monstre Xyz avec du Matériel ; détachez-lui 1 Matériel, et si vous le faites, Invoquez Spécialement 1 \"Kurivolt\" depuis votre Deck. Non utilisable comme Matériel Synchro."
+      },
+      "image": {
+        "id": 40817915
+      }
+    },
+    {
+      "id": 39695323,
+      "set_number": "NUMH-EN020",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Gogogo Giant",
+        "fr": "Géant Gogogo"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 4,
+      "atk": 2000,
+      "def": 0,
+      "text": {
+        "en": "When this card is Normal Summoned: You can target 1 \"Gogogo\" monster in your GY; Special Summon that target in Defense Position, then change this card to Defense Position. If this card attacks, it is changed to Defense Position at the end of the Battle Phase.",
+        "fr": "Lorsque cette carte est Invoquée Normalement : vous pouvez cibler 1 monstre \"Gogogo\" dans votre Cimetière ; Invoquez Spécialement la cible en Position de Défense, puis changez cette carte en Position de Défense. Si cette carte attaque, elle est changée en Position de Défense à la fin de la Battle Phase."
+      },
+      "image": {
+        "id": 39695323
+      }
+    },
+    {
+      "id": 12423762,
+      "set_number": "NUMH-EN021",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Gagaga Gardna",
+        "fr": "Gardna Gagaga"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1500,
+      "def": 2000,
+      "text": {
+        "en": "When an opponent's monster declares a direct attack: You can Special Summon this card from your hand. When this card is targeted for an attack: You can discard 1 card; this card cannot be destroyed by that battle.",
+        "fr": "Lorsqu'un monstre de votre adversaire déclare une attaque directe : vous pouvez Invoquer Spécialement cette carte depuis votre main. Lorsque cette carte est ciblée par une attaque : vous pouvez défausser 1 carte ; cette carte ne peut pas être détruite par ce combat."
+      },
+      "image": {
+        "id": 12423762
+      }
+    },
+    {
+      "id": 28990150,
+      "set_number": "NUMH-EN022",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Photon Cerberus",
+        "fr": "Cerbère Photon"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "beast",
+      "level": 3,
+      "atk": 1300,
+      "def": 600,
+      "text": {
+        "en": "During the turn this card was Normal Summoned, neither player can activate Trap Cards while this card is face-up on the field.",
+        "fr": "Durant le tour où cette carte a été Invoquée Normalement, tant que cette carte est face recto sur le Terrain, aucun joueur ne peut activer de Cartes Piège."
+      },
+      "image": {
+        "id": 28990150
+      }
+    },
+    {
+      "id": 38973775,
+      "set_number": "NUMH-EN023",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Photon Lizard",
+        "fr": "Lézard Photon"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 3,
+      "atk": 900,
+      "def": 1200,
+      "text": {
+        "en": "You can Tribute this card; add 1 Level 4 or lower \"Photon\" monster from your Deck to your hand. You can only use this effect of \"Photon Lizard\" once per turn.",
+        "fr": "Vous pouvez Sacrifier cette carte ; ajoutez 1 monstre \"Photon\" (\"Photon Morphtronique\" exclu) de max. Niveau 4 depuis votre Deck à votre main. Vous ne pouvez utiliser cet effet de \"Lézard Photon\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 38973775
+      }
+    },
+    {
+      "id": 79850798,
+      "set_number": "NUMH-EN024",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Rocket Arrow Express",
+        "fr": "Flèche Roquette Express"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 10,
+      "atk": 5000,
+      "def": 0,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must be Special Summoned (from your hand) by controlling no cards, and cannot be Special Summoned by other ways. You cannot conduct your Battle Phase the turn you Special Summon this card. You cannot activate cards or effects, or Set any cards. During each of your Standby Phases, destroy this card unless you send your entire hand to the Graveyard (min.1).",
+        "fr": "Ni Invocable Normalement ni Posable. Uniquement Invocable Spécialement (depuis votre main) en ne contrôlant aucune carte et non Invocable Spécialement autrement. Vous ne pouvez pas mener votre Battle Phase le tour où vous Invoquez Spécialement cette carte. Vous ne pouvez ni activer de cartes ou d'effets ni Poser de cartes. Durant chacune de vos Standby Phases, détruisez cette carte sauf si vous envoyez toute votre main au Cimetière (min. 1)."
+      },
+      "image": {
+        "id": 79850798
+      }
+    },
+    {
+      "id": 55550921,
+      "set_number": "NUMH-EN025",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Battle Warrior",
+        "fr": "Guerrier de Bataille"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 3,
+      "atk": 700,
+      "def": 1000,
+      "text": {
+        "en": "A warrior that fights with his bare hands!!!",
+        "fr": "Un guerrier qui combat à mains nues !!!"
+      },
+      "image": {
+        "id": 55550921
+      }
+    },
+    {
+      "id": 54366836,
+      "set_number": "NUMH-EN026",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Number 54: Lion Heart",
+        "fr": "Numéro 54 : Cœur de Lion"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "rank": 1,
+      "atk": 100,
+      "def": 100,
+      "text": {
+        "en": "3 Level 1 monsters\nThis face-up Attack Position card cannot be destroyed by battle. When you take battle damage from battles involving this card: Inflict damage to your opponent equal to the amount of battle damage you took. If this card battles an opponent's monster, during damage calculation (in either player's turn): You can detach 1 Xyz Material from this card; your opponent takes any battle damage you would have taken from that battle.",
+        "fr": "3 monstres de Niveau 1\nCette carte en Position d'Attaque face recto ne peut pas être détruite au combat. Lorsque vous recevez des dommages de combat de combats impliquant cette carte : infligez des dommages à votre adversaire égaux au montant des dommages de combat que vous avez reçus. Si cette carte combat un monstre de votre adversaire, durant le calcul des dommages (du tour de chaque joueur) : vous pouvez détacher 1 Matériel Xyz de cette carte ; votre adversaire reçoit tous les dommages de combat que vous auriez dû recevoir de ce combat."
+      },
+      "image": {
+        "id": 54366836
+      }
+    },
+    {
+      "id": 88120966,
+      "set_number": "NUMH-EN027",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Number 15: Gimmick Puppet Giant Grinder",
+        "fr": "Numéro 15 : Poupée Truquée Broyeur Géant"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "machine",
+      "rank": 8,
+      "atk": 1500,
+      "def": 2500,
+      "text": {
+        "en": "2 Level 8 monsters\nUp to twice per turn, during your Main Phase 1: You can detach 1 Xyz Material from this card, then target 1 Special Summoned monster your opponent controls; destroy it, then if it was an Xyz Monster, inflict damage to your opponent equal to its original ATK.",
+        "fr": "2 monstres de Niveau 8\nMax. deux fois par tour, durant votre Main Phase 1 : vous pouvez détacher 1 Matériel de cette carte, puis ciblez 1 monstre Invoqué Spécialement contrôlé par votre adversaire ; détruisez-le, puis si c'était un Monstre Xyz, infligez des dommages à votre adversaire égaux à son ATK d'origine."
+      },
+      "image": {
+        "id": 88120966
+      }
+    },
+    {
+      "id": 80764541,
+      "set_number": "NUMH-EN028",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Number 44: Sky Pegasus",
+        "fr": "Numéro 44 : Pégase Céleste"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "beast",
+      "rank": 4,
+      "atk": 1800,
+      "def": 1600,
+      "text": {
+        "en": "2 Level 4 monsters\nOnce per turn: You can detach 1 Xyz Material from this card, then target 1 face-up monster your opponent controls; destroy it, unless your opponent pays 1000 LP to negate this effect.",
+        "fr": "2 monstres de Niveau 4\nUne fois par tour : vous pouvez détacher 1 Matériel Xyz de cette carte, puis ciblez 1 monstre face recto contrôlé par votre adversaire ; détruisez-le, sauf si votre adversaire paye 1000 LP pour annuler cet effet."
+      },
+      "image": {
+        "id": 80764541
+      }
+    },
+    {
+      "id": 16259549,
+      "set_number": "NUMH-EN029",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Number 49: Fortune Tune",
+        "fr": "Numéro 49 : Mélodie de Chance"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "winged_beast",
+      "rank": 3,
+      "atk": 400,
+      "def": 900,
+      "text": {
+        "en": "2 Level 3 monsters\nDuring each of your Standby Phases: Gain 500 Life Points. This card cannot be targeted by card effects. If this face-up card would be destroyed, you can detach 1 Xyz Material from this card instead. When this card is sent from the field to the Graveyard: Target 2 Level 3 monsters in your Graveyard; shuffle them both into the Deck, and if you do, return this card from your Graveyard to the Extra Deck. You can only use this effect of \"Number 49: Fortune Tune\" once per turn.",
+        "fr": "2 monstres de Niveau 3\nAucun joueur ne peut cibler cette carte sur le Terrain avec des effets de carte. Si cette carte va être détruite au combat ou par un effet de carte, vous pouvez détacher 1 Matériel de cette carte à la place. Une fois par tour, durant votre Standby Phase : gagnez 500 LP. Si cette carte est envoyée depuis le Terrain au Cimetière : ciblez 2 monstres de Niveau 3 dans votre Cimetière ; mélangez-les tous les deux dans le Deck, et si vous le faites, renvoyez cette carte depuis votre Cimetière à l'Extra Deck. Vous ne pouvez utiliser cet effet de \"Numéro 49 : Mélodie de Chance\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 16259549
+      }
+    },
+    {
+      "id": 53244294,
+      "set_number": "NUMH-EN030",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Number 57: Tri-Head Dust Dragon",
+        "fr": "Numéro 57 : Dragon Poussière à Trois Têtes"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "dragon",
+      "rank": 4,
+      "atk": 100,
+      "def": 2600,
+      "text": {
+        "en": "3 Level 4 monsters\nWhen this card is Special Summoned: You can target 1 monster your opponent controls; this card gains ATK equal to that monster's current ATK. If your opponent controls more cards than you do: You can detach 1 Xyz Material from this card, then choose 1 unused Main Monster Zone or Spell & Trap Zone; while this card is face-up on the field, that zone cannot be used.",
+        "fr": "3 monstres de Niveau 4\nLorsque cette carte est Invoquée Spécialement : vous pouvez cibler 1 monstre contrôlé par votre adversaire ; cette carte gagne une ATK égale à l'ATK actuelle du monstre. Si votre adversaire contrôle plus de cartes que vous : vous pouvez détacher 1 Matériel Xyz de cette carte, puis choisissez 1 Zone Carte Monstre ou Zone Carte Magie & Piège inutilisée; tant que cette carte est face recto sur le Terrain, cette Zone Carte ne peut pas être utilisée."
+      },
+      "image": {
+        "id": 53244294
+      }
+    },
+    {
+      "id": 89642993,
+      "set_number": "NUMH-EN031",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Number 63: Shamoji Soldier",
+        "fr": "Numéro 63 : Soldat Shamoji"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "rank": 1,
+      "atk": 0,
+      "def": 2000,
+      "text": {
+        "en": "2 Level 1 monsters\nYou can only use the effect of \"Number 63: Shamoji Soldier\" once per turn. You can detach 1 Xyz Material from this card, then activate 1 of these effects;\n● At the start of your opponent's next Standby Phase, each player draws 1 card.\n● Each player gains 1000 Life Points.",
+        "fr": "2 monstres de Niveau 1\nVous ne pouvez utiliser l'effet de \"Numéro 63 : Soldat Shamoji\" qu'une fois par tour. Vous pouvez détacher 1 Matériel Xyz de cette carte, puis activez 1 de ces effets ;\n●Au début de la prochaine Standby Phase de votre adversaire, chaque joueur pioche 1 carte.\n●Chaque joueur gagne 1000 Life Points."
+      },
+      "image": {
+        "id": 89642993
+      }
+    },
+    {
+      "id": 16037007,
+      "set_number": "NUMH-EN032",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Number 74: Master of Blades",
+        "fr": "Numéro 74 : Maître des Lames"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "psychic",
+      "rank": 7,
+      "atk": 2700,
+      "def": 2100,
+      "text": {
+        "en": "2 Level 7 monsters\nDuring either player's turn, when a card or effect is activated that targets this face-up card: You can detach 1 Xyz Material from this card; negate the activation, and if you do, destroy that card, then you can destroy 1 card on the field.",
+        "fr": "2 monstres de Niveau 7\nLorsqu'une carte ou un effet qui cible cette carte face recto est activé (Effet Rapide) : vous pouvez détacher 1 Matériel de cette carte ; annulez l'activation, et si vous le faites, détruisez la carte, puis vous pouvez détruire 1 carte sur le Terrain."
+      },
+      "image": {
+        "id": 16037007
+      }
+    },
+    {
+      "id": 42421606,
+      "set_number": "NUMH-EN033",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Number 85: Crazy Box",
+        "fr": "Numéro 85 : Boîte Folle"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "rank": 4,
+      "atk": 3000,
+      "def": 300,
+      "text": {
+        "en": "2 Level 4 monsters\nThis card cannot attack. Once per turn: You can detach 1 Xyz Material from this card; roll a six-sided die and apply the result.\n1: Halve your Life Points. 2: Draw 1 card.\n3: Your opponent discards 1 card.\n4: Negate the effects of 1 face-up card on the field until the end of this turn.\n5: Destroy 1 card on the field. 6: Destroy this card.",
+        "fr": "2 monstres de Niveau 4\nCette carte ne peut pas attaquer. Une fois par tour : vous pouvez détacher 1 Matériel Xyz de cette carte ; lancez un dé à six faces et appliquez le résultat.\n1 : Divisez par deux vos Life Points.\n2 : Piochez 1 carte.\n3 : Votre adversaire défausse 1 carte.\n4 : Jusqu'à la fin de ce tour, annulez les effets d'1 carte face recto sur le Terrain.\n5 : Détruisez 1 carte sur le Terrain.\n6 : Détruisez cette carte."
+      },
+      "image": {
+        "id": 42421606
+      }
+    },
+    {
+      "id": 89516305,
+      "set_number": "NUMH-EN034",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Number 87: Queen of the Night",
+        "fr": "Numéro 87 : Reine de la Nuit"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "plant",
+      "rank": 8,
+      "atk": 3200,
+      "def": 2800,
+      "text": {
+        "en": "3 Level 8 monsters\nOnce per turn, during either player's turn: You can detach 1 Xyz Material from this card, then activate 1 of these effects.\n● Target 1 Set Spell/Trap Card your opponent controls; while this card is face-up on the field, that Set card cannot be activated.\n● Target 1 Plant-Type monster on the field; change that target to face-down Defense Position.\n● Target 1 face-up monster on the field; that target gains 300 ATK.",
+        "fr": "3 monstres de Niveau 8\nUne fois par tour (Effet Rapide) : vous pouvez détacher 1 Matériel de cette carte, puis activez 1 de ces effets.\n●Ciblez 1 Magie/Piège Posé contrôlé par votre adversaire ; tant que cette carte est face recto sur le Terrain, la carte Posée ne peut pas être activée.\n●Ciblez 1 monstre Plante sur le Terrain ; changez la cible en Position de Défense face verso.\n●Ciblez 1 monstre face recto sur le Terrain ; la cible gagne 300 ATK."
+      },
+      "image": {
+        "id": 89516305
+      }
+    },
+    {
+      "id": 15914410,
+      "set_number": "NUMH-EN035",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Mechquipped Angineer",
+        "fr": "Angénieur Mechquipé"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "rank": 3,
+      "atk": 1800,
+      "def": 1000,
+      "text": {
+        "en": "2 Level 3 monsters\nOnce per turn, during either player's turn: You can detach 1 Xyz Material from this card, then target 1 face-up Attack Position monster you control; change it to face-up Defense Position, and if you do, it cannot be destroyed by battle or by card effects this turn.",
+        "fr": "2 monstres de Niveau 3\nUne fois par tour, durant le tour de chaque joueur : vous pouvez détacher 1 Matériel Xyz de cette carte, puis ciblez 1 monstre en Position d'Attaque face recto que vous contrôlez ; changez-le en Position de Défense face recto, et si vous le faites, il ne peut être détruit ni au combat ni par des effets de carte ce tour."
+      },
+      "image": {
+        "id": 15914410
+      }
+    },
+    {
+      "id": 41309158,
+      "set_number": "NUMH-EN036",
+      "rarity": "super_rare",
+      "name": {
+        "en": "CXyz Mechquipped Djinn Angeneral",
+        "fr": "Génie Angénéral Mechquipé CXyz"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fairy",
+      "rank": 4,
+      "atk": 2600,
+      "def": 1600,
+      "text": {
+        "en": "3 Level 4 monsters\nWhen this card is Xyz Summoned: You can target 1 Defense Position monster on the field; change that target to face-up Attack Position. If this card has \"Mechquipped Angineer\" as an Xyz Material, it gains this effect.\n● When this card inflicts battle damage to your opponent: You can detach 1 Xyz Material from this card; inflict 1000 damage to your opponent.",
+        "fr": "3 monstres de Niveau 4\nLorsque cette carte est Invoquée par Xyz : vous pouvez cibler 1 monstre en Position de Défense sur le Terrain ; changez la cible en Position d'Attaque face recto. Si cette carte a \"Angénieur Mechquipé\" comme Matériel Xyz, elle gagne cet effet.\n●Lorsque cette carte inflige des dommages de combat à votre adversaire : vous pouvez détacher 1 Matériel Xyz de cette carte ; infligez 1000 points de dommages à votre adversaire."
+      },
+      "image": {
+        "id": 41309158
+      }
+    },
+    {
+      "id": 30741334,
+      "set_number": "NUMH-EN037",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Coach King Giantrainer",
+        "fr": "Roi Géantraîneur"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "warrior",
+      "rank": 8,
+      "atk": 2800,
+      "def": 2000,
+      "text": {
+        "en": "3 Level 8 monsters\nYou can detach 1 Xyz Material from this card; draw 1 card and show it, then if it was a monster, inflict 800 damage to your opponent. You cannot conduct your Battle Phase the turn you activate this effect. You can only use this effect of \"Coach King Giantrainer\" up to thrice per turn.",
+        "fr": "3 monstres de Niveau 8\nVous pouvez détacher 1 Matériel Xyz de cette carte ; piochez 1 carte et montrez-la, puis si c'était un monstre, infligez 800 points de dommages à votre adversaire. Vous ne pouvez pas mener votre Battle Phase le tour où vous activez cet effet. Vous ne pouvez utiliser cet effet de \"Roi Géantraîneur\" que max. trois fois par tour."
+      },
+      "image": {
+        "id": 30741334
+      }
+    },
+    {
+      "id": 88754763,
+      "set_number": "NUMH-EN038",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "CXyz Coach Lord Ultimatrainer",
+        "fr": "Seigneur Ultimentraîneur CXyz"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "warrior",
+      "rank": 9,
+      "atk": 3800,
+      "def": 2300,
+      "text": {
+        "en": "4 Level 9 monsters\nThis card cannot be targeted by card effects. If this card has an Xyz Monster as an Xyz Material, it gains this effect.\n● Once per turn: You can detach 1 Xyz Material from this card; draw 1 card and reveal it, then if it was a monster, inflict 800 damage to your opponent.",
+        "fr": "4 monstres de Niveau 9\nCette carte ne peut être ciblée par des effets de carte. Si cette carte a un Monstre Xyz comme Matériel Xyz, elle gagne cet effet.\n●Une fois par tour : vous pouvez détacher 1 Matériel Xyz de cette carte ; piochez 1 carte et révélez-la, puis si c'était un monstre, infligez 800 points de dommages à votre adversaire."
+      },
+      "image": {
+        "id": 88754763
+      }
+    },
+    {
+      "id": 14152862,
+      "set_number": "NUMH-EN039",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Norito the Moral Leader",
+        "fr": "Norito l'Autorité Morale"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "rank": 6,
+      "atk": 2700,
+      "def": 2000,
+      "text": {
+        "en": "2 Level 6 Spellcaster monsters\r\nOnce per turn, when your opponent activates a Spell/Trap Card (Quick Effect): You can detach 1 material from this card; negate the activation, and if you do, destroy it.",
+        "fr": "2 monstres Magicien de Niveau 6\nUne fois par tour, lorsque votre adversaire active une Carte Magie/Piège (Effet Rapide) : vous pouvez détacher 1 Matériel de cette carte ; annulez l'activation, et si vous le faites, détruisez-la."
+      },
+      "image": {
+        "id": 14152862
+      }
+    },
+    {
+      "id": 41147577,
+      "set_number": "NUMH-EN040",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "CXyz Simon the Great Moral Leader",
+        "fr": "Simon la Grande Autorité Morale CXyz"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "rank": 7,
+      "atk": 3000,
+      "def": 2500,
+      "text": {
+        "en": "3 Level 7 monsters\nThis card is unaffected by other monster effects. If this card has \"Norito the Moral Leader\" as an Xyz Material, it gains this effect.\n● Once per turn, during either player's turn: You can detach 1 Xyz Material from this card, then target 1 monster your opponent controls; change its battle position, and if you do, negate its effects until the end of this turn.",
+        "fr": "3 monstres de Niveau 7\nCette carte n'est pas affectée par d'autres effets de monstre. Si cette carte a \"Norito l'Autorité Morale\" comme Matériel Xyz, elle gagne cet effet.\n●Une fois par tour, durant le tour de chaque joueur : vous pouvez détacher 1 Matériel Xyz de cette carte, puis ciblez 1 monstre contrôlé par votre adversaire ; changez sa position de combat, et si vous le faites, annulez ses effets jusqu'à la fin de ce tour."
+      },
+      "image": {
+        "id": 41147577
+      }
+    },
+    {
+      "id": 77631175,
+      "set_number": "NUMH-EN041",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Comics Hero King Arthur",
+        "fr": "Héros de BD Roi Arthur"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "rank": 4,
+      "atk": 2400,
+      "def": 1200,
+      "text": {
+        "en": "2 Level 4 Warrior-Type monsters\nIf this card would be destroyed by battle, you can detach 1 Xyz Material from this card instead. When you do: It gains 500 ATK, and if it does, inflict 500 damage to your opponent.",
+        "fr": "2 monstres de Type Guerrier de Niveau 4\nSi cette carte va être détruite au combat, vous pouvez détacher 1 Matériel Xyz de cette carte à la place. Lorsque vous le faites : elle gagne 500 ATK, et si elle le fait, infligez 500 points de dommages à votre adversaire."
+      },
+      "image": {
+        "id": 77631175
+      }
+    },
+    {
+      "id": 13030280,
+      "set_number": "NUMH-EN042",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "CXyz Comics Hero Legend Arthur",
+        "fr": "Légendaire Héros de BD Arthur CXyz"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "rank": 5,
+      "atk": 3000,
+      "def": 2400,
+      "text": {
+        "en": "3 Level 5 monsters\nOnce per turn, this card cannot be destroyed by battle. If this card has \"Comics Hero King Arthur\" as an Xyz Material, it gains this effect.\n● When this card destroys a monster by battle and sends it to the Graveyard: You can detach 1 Xyz Material from this card; banish the destroyed monster, and if you do, inflict damage to your opponent equal to its original ATK.",
+        "fr": "3 monstres de Niveau 5\nUne fois par tour, cette carte ne peut pas être détruite au combat. Si cette carte a \"Héros de BD Roi Arthur\" comme Matériel Xyz, elle gagne cet effet.\n●Lorsque cette carte détruit un monstre au combat et l'envoie au Cimetière : vous pouvez détacher 1 Matériel Xyz de cette carte ; bannissez le monstre détruit, et si vous le faites, infligez des dommages à votre adversaire égaux à son ATK d'origine."
+      },
+      "image": {
+        "id": 13030280
+      }
+    },
+    {
+      "id": 40424929,
+      "set_number": "NUMH-EN043",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Battlecruiser Dianthus",
+        "fr": "Cuirassé Dianthus"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "plant",
+      "rank": 3,
+      "atk": 2100,
+      "def": 1800,
+      "text": {
+        "en": "3 Level 3 monsters\nYou can detach 1 Xyz Material from this card; inflict 200 damage to your opponent for each card in their hand. You can only use the effect of \"Battlecruiser Dianthus\" once per turn.",
+        "fr": "3 monstres de Niveau 3\nVous pouvez détacher 1 Matériel Xyz de cette carte ; infligez 200 points de dommages à votre adversaire pour chaque carte dans sa main. Vous ne pouvez utiliser l'effet de \"Cuirassé Dianthus\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 40424929
+      }
+    },
+    {
+      "id": 76419637,
+      "set_number": "NUMH-EN044",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "CXyz Battleship Cherry Blossom",
+        "fr": "Vaisseau de Guerre Fleur de Cerisier CXyz"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "plant",
+      "rank": 4,
+      "atk": 2400,
+      "def": 2000,
+      "text": {
+        "en": "4 Level 4 monsters\nOnce per turn, during your opponent's End Phase, if your opponent has more cards in their hand than you do: They discard 1 card. If this card has \"Battlecruiser Dianthus\" as an Xyz Material, it gains this effect.\n● You can detach 1 Xyz Material from this card; inflict 300 damage to your opponent for each card on the field. You can only use this effect of \"CXyz Battleship Cherry Blossom\" once per turn.",
+        "fr": "4 monstres de Niveau 4\nUne fois par tour, durant la End Phase de votre adversaire, si votre adversaire a plus de cartes dans sa main que vous : il défausse 1 carte. Si cette carte a \"Cuirassé Dianthus\" comme Matériel Xyz, elle gagne cet effet.\n●Vous pouvez détacher 1 Matériel Xyz de cette carte ; infligez 300 points de dommages à votre adversaire pour chaque carte sur le Terrain. Vous ne pouvez utiliser cet effet de \"Vaisseau de Guerre Fleur de Cerisier CXyz\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 76419637
+      }
+    },
+    {
+      "id": 3814632,
+      "set_number": "NUMH-EN045",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Skypalace Gangaridai",
+        "fr": "Palais Céleste Gangaridai"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "machine",
+      "rank": 10,
+      "atk": 3400,
+      "def": 3000,
+      "text": {
+        "en": "2 Level 10 monsters\nYou can detach 1 Xyz Material from this card, then target 1 card your opponent controls; destroy that target, and if you do, inflict 1000 damage to your opponent. You can only use the effect of \"Skypalace Gangaridai\" once per turn. This card cannot attack the turn you activate this effect.",
+        "fr": "2 monstres de Niveau 10\nVous pouvez détacher 1 Matériel de cette carte, puis ciblez 1 carte contrôlée par votre adversaire ; détruisez la cible, et si vous le faites, infligez 1000 points de dommages à votre adversaire. Vous ne pouvez utiliser l'effet de \"Palais Céleste Gangaridai\" qu'une fois par tour. Ne peut pas attaquer le tour où vous activez cet effet."
+      },
+      "image": {
+        "id": 3814632
+      }
+    },
+    {
+      "id": 49202331,
+      "set_number": "NUMH-EN046",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "CXyz Skypalace Babylon",
+        "fr": "Palais Céleste Babylone CXyz"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "machine",
+      "rank": 11,
+      "atk": 3800,
+      "def": 4000,
+      "text": {
+        "en": "3 Level 11 monsters\nWhen this card destroys a monster by battle and sends it to the Graveyard: Inflict damage to your opponent equal to half the original ATK of the destroyed monster in the Graveyard. If this card has \"Skypalace Gangaridai\" as an Xyz Material, it gains this effect.\n● Once per turn, if this card destroys a monster by battle: You can detach 1 Xyz Material from this card; it can make a second attack in a row.",
+        "fr": "3 monstres de Niveau 11\nLorsque cette carte détruit un monstre au combat et l'envoie au Cimetière : infligez des dommages à votre adversaire égaux à la moitié de l'ATK d'origine du monstre détruit dans le Cimetière. Si cette carte a \"Palais Céleste Gangaridai\" comme Matériel Xyz, elle gagne cet effet.\n●Une fois par tour, si cette carte détruit un monstre au combat : vous pouvez détacher 1 Matériel Xyz de cette carte ; elle peut attaquer une seconde fois à la suite."
+      },
+      "image": {
+        "id": 49202331
+      }
+    },
+    {
+      "id": 75797046,
+      "set_number": "NUMH-EN047",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Photon Alexandra Queen",
+        "fr": "Reine Alexandra Photon"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "rank": 4,
+      "atk": 2400,
+      "def": 1200,
+      "text": {
+        "en": "2 Level 4 \"Butterspy\" monsters\nYou can detach 1 Xyz Material from this card; return all monsters on the field to the hand, then inflict 300 damage to each player for each card returned to their hand.",
+        "fr": "2 monstres \"Espillon\" de Niveau 4\nVous pouvez détacher 1 Matériel Xyz de cette carte ; renvoyez tous les monstres sur le Terrain à la main, puis infligez 300 points de dommages à chaque joueur pour chaque carte renvoyée dans leur main."
+      },
+      "image": {
+        "id": 75797046
+      }
+    },
+    {
+      "id": 2191144,
+      "set_number": "NUMH-EN048",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Night Papilloperative",
+        "fr": "Papillopérative de Nuit"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "rank": 4,
+      "atk": 2600,
+      "def": 2000,
+      "text": {
+        "en": "3 Level 4 monsters\n Once per turn: You can detach 1 Xyz Material from this card; this card gains 300 ATK for each Xyz Material attached to a monster on the field.",
+        "fr": "3 monstres de Niveau 4\nUne fois par tour : vous pouvez détacher 1 Matériel Xyz de cette carte ; cette carte gagne 300 ATK pour chaque Matériel Xyz attaché à un monstre sur le Terrain."
+      },
+      "image": {
+        "id": 2191144
+      }
+    },
+    {
+      "id": 38180759,
+      "set_number": "NUMH-EN049",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Unformed Void",
+        "fr": "Néant Informe"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "aqua",
+      "rank": 4,
+      "atk": 0,
+      "def": 0,
+      "text": {
+        "en": "3 Level 4 monsters\nOnce per turn, during your opponent's Main Phase: You can detach 1 Xyz Material from this card; this card gains ATK and DEF equal to the total ATK of all face-up Xyz Monsters your opponent currently controls (this is a Quick Effect).",
+        "fr": "3 monstres de Niveau 4\nUne fois par tour, durant la Main Phase de votre adversaire : vous pouvez détacher 1 Matériel Xyz de cette carte ; cette carte gagne une ATK/DEF égales à la somme des ATK de tous les Monstres Xyz face recto actuellement contrôlés par votre adversaire (ceci est un Effet Rapide)."
+      },
+      "image": {
+        "id": 38180759
+      }
+    },
+    {
+      "id": 75574498,
+      "set_number": "NUMH-EN050",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Princess Cologne",
+        "fr": "Princesse Cologne"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "rank": 4,
+      "atk": 500,
+      "def": 2200,
+      "text": {
+        "en": "2 Level 4 monsters\nWhen this card is Xyz Summoned: You can target 1 \"Box of Friends\" in your Graveyard; Special Summon that target. If you control another monster, your opponent cannot target this card with cards, effects, or for attacks. If a face-up Normal Monster(s) you control is destroyed by battle or by card effect and sent to the Graveyard: You can detach 1 Xyz Material from this card; Special Summon 1 Normal Monster from your Deck or Graveyard in face-up Defense Position.",
+        "fr": "2 monstres de Niveau 4\nLorsque cette carte est Invoquée par Xyz : vous pouvez cibler 1 \"Boîte d'Amis\" dans votre Cimetière ; Invoquez Spécialement la cible. Si vous contrôlez un autre monstre, les monstres de votre adversaire ne peuvent pas cibler cette carte avec une attaque, et aussi, votre adversaire ne peut pas cibler cette carte avec des effets de carte. Si un ou plusieurs Monstres Normaux face recto que vous contrôlez sont détruits au combat ou par un effet de carte, et envoyés au Cimetière : vous pouvez détacher 1 Matériel de cette carte ; Invoquez Spécialement 1 Monstre Normal depuis votre Deck ou Cimetière en Position de Défense."
+      },
+      "image": {
+        "id": 75574498
+      }
+    },
+    {
+      "id": 12533811,
+      "set_number": "NUMH-EN051",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Baby Tiragon",
+        "fr": "Bébé Tiragon"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "dragon",
+      "rank": 1,
+      "atk": 900,
+      "def": 900,
+      "text": {
+        "en": "3 Level 1 monsters\nDuring your Main Phase 1: You can detach 1 Xyz Material from this card, then target 1 Level 1 monster you control; it can attack your opponent directly.",
+        "fr": "3 monstres de Niveau 1\nDurant votre Main Phase 1 : vous pouvez détacher 1 Matériel Xyz de cette carte, puis ciblez 1 monstre de Niveau 1 que vous contrôlez ; il peut attaquer directement votre adversaire."
+      },
+      "image": {
+        "id": 12533811
+      }
+    },
+    {
+      "id": 65393205,
+      "set_number": "NUMH-EN052",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Chakra",
+        "fr": "Chakra"
+      },
+      "kind": "monster",
+      "frame": "ritual",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 7,
+      "atk": 2450,
+      "def": 2000,
+      "text": {
+        "en": "You can Ritual Summon this card with \"Resurrection of Chakra\".",
+        "fr": "Vous pouvez Invoquer Rituellement cette carte avec \"Résurrection de Chakra\"."
+      },
+      "image": {
+        "id": 65393205
+      }
+    },
+    {
+      "id": 39399168,
+      "set_number": "NUMH-EN053",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Resurrection of Chakra",
+        "fr": "Résurrection de Chakra"
+      },
+      "kind": "spell",
+      "spell_type": "ritual",
+      "text": {
+        "en": "This card is used to Ritual Summon \"Chakra\". You must also Tribute monsters from your hand or field whose total Levels equal 7 or more.",
+        "fr": "Cette carte est utilisée pour Invoquer Rituellement \"Chakra\". Vous devez aussi Sacrifier des monstres depuis votre main ou Terrain dont le Niveau total est égal à min. 7."
+      },
+      "image": {
+        "id": 39399168
+      }
+    },
+    {
+      "id": 1969506,
+      "set_number": "NUMH-EN054",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Puppet Ritual",
+        "fr": "Rituel de Marionnette"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "If your opponent's Life Points are at least 2000 higher than yours: You can target 2 Level 8 \"Gimmick Puppet\" monsters in your Graveyard; Special Summon those targets. You can only activate 1 \"Puppet Ritual\" per turn. You cannot conduct your Battle Phase the turn you activate this card.",
+        "fr": "Si votre adversaire a min. 2000 Life Points de plus que vous : vous pouvez cibler 2 monstres \"Poupée Truquée\" de Niveau 8 dans votre Cimetière ; Invoquez Spécialement les cibles. Vous ne pouvez activer qu'1 \"Rituel de Marionnette\" par tour. Vous ne pouvez pas mener votre Battle Phase le tour où vous activez cette carte."
+      },
+      "image": {
+        "id": 1969506
+      }
+    },
+    {
+      "id": 37364101,
+      "set_number": "NUMH-EN055",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Stoic Challenge",
+        "fr": "Défi Stoïque"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "You can only control 1 \"Stoic Challenge\". Equip only to a face-up Xyz Monster that has Xyz Material. It gains 600 ATK for each Xyz Material attached to a monster you control, and any battle damage your opponent takes from battles involving it and their monster is doubled, but its effects cannot be activated. During your opponent's End Phase: Send this card to the Graveyard. When this card leaves the field, destroy the equipped monster.",
+        "fr": "Vous ne pouvez contrôler qu'1 \"Défi Stoïque\". Équipable uniquement à un Monstre Xyz face recto avec du Matériel Xyz. Il gagne 600 ATK pour chaque Matériel Xyz attaché à un monstre que vous contrôlez, et tous les dommages de combat reçus par votre adversaire des combats impliquant le monstre équipé et son monstre sont doublés, mais leurs effets ne peuvent pas être activés. Durant la End Phase de votre adversaire : envoyez cette carte au Cimetière. Lorsque cette carte quitte le Terrain, détruisez le monstre équipé."
+      },
+      "image": {
+        "id": 37364101
+      }
+    },
+    {
+      "id": 74852810,
+      "set_number": "NUMH-EN056",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Overlay Capture",
+        "fr": "Capture Habillée"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 face-up Xyz Monster your opponent controls that has Xyz Material and 1 face-up Xyz Monster you control; detach all Xyz Materials from the opponent's monster, and if you do, attach this card to your monster as an Xyz Material.",
+        "fr": "Ciblez 1 Monstre Xyz face recto avec du Matériel Xyz contrôlé par votre adversaire et 1 Monstre Xyz face recto que vous contrôlez ; détachez tous les Matériels Xyz du monstre de votre adversaire, et si vous le faites, attachez cette carte à votre monstre comme Matériel Xyz."
+      },
+      "image": {
+        "id": 74852810
+      }
+    },
+    {
+      "id": 3492538,
+      "set_number": "NUMH-EN057",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Insect Armor with Laser Cannon",
+        "fr": "Armure d'Insecte avec Canon Laser"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Equip only to an Insect monster. It gains 700 ATK.",
+        "fr": "Équipable uniquement à un monstre Insecte. Il gagne 700 ATK."
+      },
+      "image": {
+        "id": 3492538
+      }
+    },
+    {
+      "id": 847915,
+      "set_number": "NUMH-EN058",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Number Wall",
+        "fr": "Mur Numéro"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Activate only if you control a \"Number\" monster. \"Number\" monsters on the field cannot be destroyed by card effects, and cannot be destroyed by battle except with another \"Number\" monster. When a \"Number\" monster you control is destroyed, destroy this card.",
+        "fr": "Activable uniquement si vous contrôlez un monstre \"Numéro\". Les monstres \"Numéro\" sur le Terrain ne peuvent pas être détruits par des effets de carte, et ne peuvent pas être détruits au combat sauf avec un autre monstre \"Numéro\". Lorsqu'un monstre \"Numéro\" que vous contrôlez est détruit, détruisez cette carte."
+      },
+      "image": {
+        "id": 847915
+      }
+    },
+    {
+      "id": 37241623,
+      "set_number": "NUMH-EN059",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Heraldry Record",
+        "fr": "Récit Héraldique"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "When an effect of your opponent's Xyz Monster is activated by detaching its own Xyz Material(s): Negate the activation, and if you do, destroy it.",
+        "fr": "Lorsqu'un effet d'un Monstre Xyz de votre adversaire est activé en détachant un ou plusieurs de ses propres Matériels Xyz : annulez l'activation, et si vous le faites, détruisez-le."
+      },
+      "image": {
+        "id": 37241623
+      }
+    },
+    {
+      "id": 63630268,
+      "set_number": "NUMH-EN060",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Butterspy Protection",
+        "fr": "Protection Espillon"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 face-up Attack Position monster on the field; change it to face-up Defense Position, also any damage you take for the rest of this turn is halved.",
+        "fr": "Ciblez 1 monstre en Position d'Attaque face recto sur le Terrain ; changez-le en Position de Défense face recto, et aussi, les dommages que vous recevez pour le reste de ce tour sont divisés par deux."
+      },
+      "image": {
+        "id": 63630268
+      }
+    }
+  ]
+}

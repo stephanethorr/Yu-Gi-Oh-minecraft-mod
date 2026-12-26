@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "AP02",
+  "name": {
+    "en": "Astral Pack Two"
+  },
+  "release_date": "2013-04-19",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 25,
+  "cards": "ygocraft:cards/ap02.json",
+  "boosters": [
+    "ygocraft:ap02_special"
+  ],
+  "cover_card": 74311226
+}

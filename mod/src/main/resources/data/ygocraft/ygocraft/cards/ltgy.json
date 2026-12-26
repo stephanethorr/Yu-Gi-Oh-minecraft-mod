@@ -1,0 +1,2245 @@
+{
+  "format": 1,
+  "set": "LTGY",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-26",
+  "cards": [
+    {
+      "id": 76902476,
+      "set_number": "LTGY-EN000",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Mecha Phantom Beast Turtletracer",
+        "fr": "Bête Fantôme Méca Investortue"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "machine",
+      "level": 3,
+      "atk": 500,
+      "def": 2000,
+      "text": {
+        "en": "This card's Level is increased by the total Levels of all \"Mecha Phantom Beast Tokens\" you control. While you control a Token, this card cannot be destroyed by battle or card effects. Each turn, the first \"Mecha Phantom Beast Token\" you control that would be destroyed by battle, is not destroyed.",
+        "fr": "Le Niveau de cette carte est augmenté de la somme des Niveaux de tous les \"Jeton Bête Fantôme Méca\" que vous contrôlez. Tant que vous contrôlez un Jeton, cette carte ne peut être détruite ni au combat ni par des effets de carte. Chaque tour, le premier \"Jeton Bête Fantôme Méca\" que vous contrôlez qui va être détruit au combat n'est pas détruit."
+      },
+      "image": {
+        "id": 76902476
+      }
+    },
+    {
+      "id": 83272895,
+      "set_number": "LTGY-EN001",
+      "rarity": "common",
+      "name": {
+        "en": "Bachibachibachi",
+        "fr": "Bachibachibachi"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "insect",
+      "level": 3,
+      "atk": 800,
+      "def": 800,
+      "text": {
+        "en": "An Xyz Monster that was Summoned using this card on the field as Xyz Material gains this effect.\n● If this card attacks a Defense Position monster, inflict piercing battle damage to your opponent.",
+        "fr": "Un Monstre Xyz qui a été Invoqué en utilisant cette carte sur le Terrain comme Matériel Xyz gagne cet effet.\n ●Si cette carte attaque un monstre en Position de Défense, infligez des dommages de combat perçants à votre adversaire."
+      },
+      "image": {
+        "id": 83272895
+      }
+    },
+    {
+      "id": 19667590,
+      "set_number": "LTGY-EN002",
+      "rarity": "rare",
+      "name": {
+        "en": "Gogogo Gigas",
+        "fr": "Gigas Gogogo"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 4,
+      "atk": 0,
+      "def": 2200,
+      "text": {
+        "en": "While this card is in your Graveyard, if you Special Summon a \"Gogogo\" monster(s) (except during the Damage Step): You can Special Summon this card from your Graveyard in face-up Defense Position. You cannot conduct your Battle Phase the turn you activate this effect. You can only use the effect of \"Gogogo Gigas\" once per turn.",
+        "fr": "Tant que cette carte est dans votre Cimetière, si vous Invoquez Spécialement un ou plusieurs monstres \"Gogogo\" (sauf durant la Damage Step) : vous pouvez Invoquer Spécialement cette carte depuis votre Cimetière en Position de Défense face recto. Vous ne pouvez pas mener votre Battle Phase le tour où vous activez cet effet. Vous ne pouvez utiliser l'effet de \"Gigas Gogogo\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 19667590
+      }
+    },
+    {
+      "id": 45651298,
+      "set_number": "LTGY-EN003",
+      "rarity": "common",
+      "name": {
+        "en": "Mimimic",
+        "fr": "Mimimic"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 3,
+      "atk": 300,
+      "def": 300,
+      "text": {
+        "en": "If your opponent controls a monster and you control a Level 3 monster, you can Special Summon this card (from your hand). You can only Special Summon \"Mimimic\" once per turn this way.",
+        "fr": "Si votre adversaire contrôle un monstre et que vous contrôlez un monstre de Niveau 3, vous pouvez Invoquer Spécialement cette carte (depuis votre main). Vous ne pouvez Invoquer Spécialement \"Mimimic\" qu'une fois par tour de cette façon."
+      },
+      "image": {
+        "id": 45651298
+      }
+    },
+    {
+      "id": 82050203,
+      "set_number": "LTGY-EN004",
+      "rarity": "common",
+      "name": {
+        "en": "Dotedotengu",
+        "fr": "Dotedotengu"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "fiend",
+      "level": 3,
+      "atk": 0,
+      "def": 800,
+      "text": {
+        "en": "If this card in your possession is sent to your Graveyard by an opponent's card effect: You can target 1 card your opponent controls; return it to the hand.",
+        "fr": "Si cette carte en votre possession est envoyée à votre Cimetière par un effet de carte de votre adversaire : vous pouvez cibler 1 carte contrôlée par votre adversaire ; renvoyez-la à la main."
+      },
+      "image": {
+        "id": 82050203
+      }
+    },
+    {
+      "id": 18444902,
+      "set_number": "LTGY-EN005",
+      "rarity": "common",
+      "name": {
+        "en": "Tatakawa Knight",
+        "fr": "Chevalier Tatakawa"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1500,
+      "def": 0,
+      "text": {
+        "en": "If the activation of your Spell/Trap Card is negated by your opponent's card effect: You can send this card from your hand to the Graveyard; inflict 1500 damage to your opponent.",
+        "fr": "Si l'activation de votre Carte Magie/Piège est annulée par un effet de carte de votre adversaire : vous pouvez envoyer cette carte depuis votre main au Cimetière ; infligez 1500 points de dommages à votre adversaire."
+      },
+      "image": {
+        "id": 18444902
+      }
+    },
+    {
+      "id": 45939611,
+      "set_number": "LTGY-EN006",
+      "rarity": "common",
+      "name": {
+        "en": "Little Fairy",
+        "fr": "Petite Fée"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 3,
+      "atk": 800,
+      "def": 800,
+      "text": {
+        "en": "Up to twice per turn: You can send 1 card from your hand to the Graveyard; increase this card's Level by 1.",
+        "fr": "Max. deux fois par tour : vous pouvez envoyer 1 carte depuis votre main au Cimetière ; augmentez le Niveau de cette carte de 1."
+      },
+      "image": {
+        "id": 45939611
+      }
+    },
+    {
+      "id": 71923655,
+      "set_number": "LTGY-EN007",
+      "rarity": "common",
+      "name": {
+        "en": "Sharkraken",
+        "fr": "Requin Kraken"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "fish",
+      "level": 6,
+      "atk": 2400,
+      "def": 2100,
+      "text": {
+        "en": "You can Special Summon this card (from your hand) by Tributing 1 WATER monster.",
+        "fr": "Vous pouvez Invoquer Spécialement cette carte (depuis votre main) en Sacrifiant 1 monstre EAU."
+      },
+      "image": {
+        "id": 71923655
+      }
+    },
+    {
+      "id": 18322364,
+      "set_number": "LTGY-EN008",
+      "rarity": "rare",
+      "name": {
+        "en": "Big Whale",
+        "fr": "Grande Baleine"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "fish",
+      "level": 9,
+      "atk": 1000,
+      "def": 3000,
+      "text": {
+        "en": "When this card is Tribute Summoned: You can Tribute this card; Special Summon 3 Level 3 WATER monsters from your Deck. Their effects are negated.",
+        "fr": "Lorsque cette carte est Invoquée par Sacrifice : vous pouvez Sacrifier cette carte ; Invoquez Spécialement 3 monstres EAU de Niveau 3 depuis votre Deck. Leurs effets sont annulés."
+      },
+      "image": {
+        "id": 18322364
+      }
+    },
+    {
+      "id": 44717069,
+      "set_number": "LTGY-EN009",
+      "rarity": "common",
+      "name": {
+        "en": "Starfish",
+        "fr": "Étoile de Mer"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 3,
+      "atk": 300,
+      "def": 300,
+      "text": {
+        "en": "Once per turn: You can increase the Levels of all \"Starfish\" you currently control by 1.",
+        "fr": "Une fois par tour : vous pouvez augmenter le Niveau de tous les \"Étoile de Mer\" que vous contrôlez actuellement de 1."
+      },
+      "image": {
+        "id": 44717069
+      }
+    },
+    {
+      "id": 70101178,
+      "set_number": "LTGY-EN010",
+      "rarity": "common",
+      "name": {
+        "en": "Panther Shark",
+        "fr": "Requin Panthère"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "fish",
+      "level": 5,
+      "atk": 1100,
+      "def": 2000,
+      "text": {
+        "en": "If your opponent controls 2 or more monsters, you can Normal Summon this card without Tributing. If you control \"Eagle Shark\", you can Special Summon this card (from your hand). You can only control 1 \"Panther Shark\".",
+        "fr": "Si votre adversaire contrôle min. 2 monstres, vous pouvez Invoquer Normalement cette carte sans Sacrifice. Si vous contrôlez \"Requin Aigle\", vous pouvez Invoquer Spécialement cette carte (depuis votre main). Vous ne pouvez contrôler qu'1 \"Requin Panthère\"."
+      },
+      "image": {
+        "id": 70101178
+      }
+    },
+    {
+      "id": 7500772,
+      "set_number": "LTGY-EN011",
+      "rarity": "common",
+      "name": {
+        "en": "Eagle Shark",
+        "fr": "Requin Aigle"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "fish",
+      "level": 5,
+      "atk": 1000,
+      "def": 1800,
+      "text": {
+        "en": "If your opponent controls 2 or more monsters, you can Normal Summon this card without Tributing. If you control \"Panther Shark\", you can Special Summon this card (from your hand). You can only control 1 \"Eagle Shark\".",
+        "fr": "Si votre adversaire contrôle min. 2 monstres, vous pouvez Invoquer Normalement cette carte sans Sacrifice. Si vous contrôlez \"Requin Panthère\", vous pouvez Invoquer Spécialement cette carte (depuis votre main). Vous ne pouvez contrôler qu'1 \"Requin Aigle\"."
+      },
+      "image": {
+        "id": 7500772
+      }
+    },
+    {
+      "id": 43694481,
+      "set_number": "LTGY-EN012",
+      "rarity": "common",
+      "name": {
+        "en": "Blizzard Falcon",
+        "fr": "Faucon Blizzard"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "winged_beast",
+      "level": 4,
+      "atk": 1500,
+      "def": 1500,
+      "text": {
+        "en": "If this card's current ATK is higher than its original ATK: You can inflict 1500 damage to your opponent. This effect can only be used once while this card is face-up on the field. You can only use the effect of \"Blizzard Falcon\" once per turn.",
+        "fr": "Si l'ATK actuelle de cette carte est supérieure à son ATK d'origine : vous pouvez infliger 1500 points de dommages à votre adversaire. Cet effet ne peut être utilisé qu'une fois tant que cette carte est face recto sur le Terrain. Vous ne pouvez utiliser l'effet de \"Faucon Blizzard\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 43694481
+      }
+    },
+    {
+      "id": 70089580,
+      "set_number": "LTGY-EN013",
+      "rarity": "common",
+      "name": {
+        "en": "Aurora Wing",
+        "fr": "Aile Aurore"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "winged_beast",
+      "level": 4,
+      "atk": 1200,
+      "def": 1600,
+      "text": {
+        "en": "When this card is destroyed by battle and sent to the Graveyard: You can Special Summon this card in face-up Attack Position. You can only use the effect of \"Aurora Wing\" once per turn.",
+        "fr": "Lorsque cette carte est détruite au combat et envoyée au Cimetière : vous pouvez Invoquer Spécialement cette carte en Position d'Attaque face recto. Vous ne pouvez utiliser l'effet de \"Aile Aurore\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 70089580
+      }
+    },
+    {
+      "id": 6483224,
+      "set_number": "LTGY-EN014",
+      "rarity": "common",
+      "name": {
+        "en": "Radius, the Half-Moon Dragon",
+        "fr": "Rayon, le Dragon de la Demi-Lune"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 4,
+      "atk": 1400,
+      "def": 1200,
+      "text": {
+        "en": "If your opponent controls a face-up Xyz Monster, you can Special Summon this card (from your hand). If you do, this card's Level becomes 8.",
+        "fr": "Si votre adversaire contrôle un Monstre Xyz face recto, vous pouvez Invoquer Spécialement cette carte (depuis votre main). Si vous le faites, le Niveau de cette carte devient 8."
+      },
+      "image": {
+        "id": 6483224
+      }
+    },
+    {
+      "id": 32872833,
+      "set_number": "LTGY-EN015",
+      "rarity": "common",
+      "name": {
+        "en": "Parsec, the Interstellar Dragon",
+        "fr": "Parsec, Dragon Interstellaire"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 8,
+      "atk": 800,
+      "def": 800,
+      "text": {
+        "en": "If you control a Level 8 monster, you can Normal Summon this card without Tributing.",
+        "fr": "Si vous contrôlez un monstre de Niveau 8, vous pouvez Invoquer Normalement cette carte sans Sacrifices."
+      },
+      "image": {
+        "id": 32872833
+      }
+    },
+    {
+      "id": 79867938,
+      "set_number": "LTGY-EN016",
+      "rarity": "common",
+      "name": {
+        "en": "Battlin' Boxer Headgeared",
+        "fr": "Boxeur Indomptable avec Casque"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1000,
+      "def": 1800,
+      "text": {
+        "en": "When this card is Normal Summoned: You can send 1 \"Battlin' Boxer\" monster from your Deck to the Graveyard. Once per turn, this face-up Attack Position card cannot be destroyed by battle.",
+        "fr": "Lorsque cette carte est Invoquée Normalement : vous pouvez envoyer 1 monstre \"Boxeur Indomptable\" depuis votre Deck au Cimetière. Une fois par tour, cette carte en Position d'Attaque face recto ne peut pas être détruite au combat."
+      },
+      "image": {
+        "id": 79867938
+      }
+    },
+    {
+      "id": 5361647,
+      "set_number": "LTGY-EN017",
+      "rarity": "common",
+      "name": {
+        "en": "Battlin' Boxer Glassjaw",
+        "fr": "Boxeur Indomptable avec Protège-Dents"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "warrior",
+      "level": 4,
+      "atk": 2000,
+      "def": 0,
+      "text": {
+        "en": "When this card is targeted for an attack: Destroy this card. When this card is sent to the Graveyard by a card effect: You can target 1 \"Battlin' Boxer\" monster in your Graveyard, except \"Battlin' Boxer Glassjaw\"; add that target to your hand.",
+        "fr": "Lorsque cette carte est ciblée par une attaque : détruisez cette carte. Lorsque cette carte est envoyée au Cimetière par un effet de carte : vous pouvez cibler 1 monstre \"Boxeur Indomptable\" (\"Boxeur Indomptable avec Protège-Dents\" exclu) dans votre Cimetière ; ajoutez la cible à votre main."
+      },
+      "image": {
+        "id": 5361647
+      }
+    },
+    {
+      "id": 32750341,
+      "set_number": "LTGY-EN018",
+      "rarity": "common",
+      "name": {
+        "en": "Battlin' Boxer Sparrer",
+        "fr": "Boxeur Indomptable d'Entraînement"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1200,
+      "def": 1400,
+      "text": {
+        "en": "If you control a \"Battlin' Boxer\" monster, you can Special Summon this card (from your hand). If you do, you cannot conduct your Battle Phase for the rest of this turn.",
+        "fr": "Si vous contrôlez un monstre \"Boxeur Indomptable\", vous pouvez Invoquer Spécialement cette carte (depuis votre main). Si vous le faites, le reste de ce tour, vous ne pouvez pas mener votre Battle Phase."
+      },
+      "image": {
+        "id": 32750341
+      }
+    },
+    {
+      "id": 68144350,
+      "set_number": "LTGY-EN019",
+      "rarity": "common",
+      "name": {
+        "en": "Battlin' Boxer Switchitter",
+        "fr": "Boxeur Indomptable Ambidextre"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1500,
+      "def": 1400,
+      "text": {
+        "en": "When this card is Normal Summoned: You can target 1 \"Battlin' Boxer\" monster in your Graveyard; Special Summon that target. You cannot Special Summon any monsters during the turn you activate this effect, except \"Battlin' Boxer\" monsters.",
+        "fr": "Lorsque cette carte est Invoquée Normalement : vous pouvez cibler 1 monstre \"Boxeur Indomptable\" dans votre Cimetière ; Invoquez Spécialement la cible. Vous ne pouvez pas Invoquer Spécialement de monstres (monstres \"Boxeur Indomptable\" exclus) durant le tour où vous activez cet effet."
+      },
+      "image": {
+        "id": 68144350
+      }
+    },
+    {
+      "id": 4549095,
+      "set_number": "LTGY-EN020",
+      "rarity": "common",
+      "name": {
+        "en": "Battlin' Boxer Counterpunch",
+        "fr": "Boxeur Indomptable Contre Coup de Poing"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "warrior",
+      "level": 3,
+      "atk": 0,
+      "def": 1100,
+      "text": {
+        "en": "During the Damage Step of either player's turn, when a \"Battlin' Boxer\" monster you control is attacking or being attacked: You can banish this card from your hand or Graveyard; that monster gains 1000 ATK, until the end of this turn. You can only use the effect of \"Battlin' Boxer Counterpunch\" once per turn.",
+        "fr": "Durant la Damage Step de chaque joueur, lorsqu'un monstre \"Boxeur Indomptable\" que vous contrôlez attaque ou est attaqué : vous pouvez bannir cette carte depuis votre main ou Cimetière ; jusqu'à la fin de ce tour, le monstre gagne 1000 ATK. Vous ne pouvez utiliser l'effet de \"Boxeur Indomptable Contre Coup de Poing\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 4549095
+      }
+    },
+    {
+      "id": 31533704,
+      "set_number": "LTGY-EN021",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Mecha Phantom Beast Megaraptor",
+        "fr": "Bête Fantôme Méca Mégaraptor"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "machine",
+      "level": 4,
+      "atk": 1900,
+      "def": 1000,
+      "text": {
+        "en": "When a Token(s) is Special Summoned to your side of the field: Special Summon 1 \"Mecha Phantom Beast Token\" (Machine-Type/WIND/Level 3/ATK 0/DEF 0). You can only use this effect of \"Mecha Phantom Beast Megaraptor\" once per turn. This card's Level is increased by the total Levels of all \"Mecha Phantom Beast Tokens\" you control. While you control a Token, this card cannot be destroyed by battle or card effects. Once per turn: You can Tribute 1 Token; add 1 \"Mecha Phantom Beast\" monster from your Deck to your hand.",
+        "fr": "Lorsqu'un ou plusieurs Jetons sont Invoqués Spécialement sur votre Terrain : Invoquez Spécialement 1 \"Jeton Bête Fantôme Méca\" (Type Machine/VENT/Niveau 3/ATK 0/DEF 0). Vous ne pouvez utiliser cet effet de \"Bête Fantôme Méca Mégaraptor\" qu'une fois par tour. Le Niveau de cette carte est augmenté de la somme des Niveaux de tous les \"Jeton Bête Fantôme Méca\" que vous contrôlez. Tant que vous contrôlez un Jeton, cette carte ne peut être détruite ni au combat ni par des effets de carte. Une fois par tour : vous pouvez Sacrifier 1 Jeton ; ajoutez 1 monstre \"Bête Fantôme Méca\" depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 31533704
+      }
+    },
+    {
+      "id": 67922702,
+      "set_number": "LTGY-EN022",
+      "rarity": "rare",
+      "name": {
+        "en": "Mecha Phantom Beast Tetherwolf",
+        "fr": "Bête Fantôme Méca Louplonge"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "machine",
+      "level": 4,
+      "atk": 1700,
+      "def": 1200,
+      "text": {
+        "en": "If this card is Normal Summoned: Special Summon 1 \"Mecha Phantom Beast Token\" (Machine/WIND/Level 3/ATK 0/DEF 0). This card's Level is increased by the total Levels of all \"Mecha Phantom Beast Tokens\" you control. While you control a Token, this card cannot be destroyed by battle or card effects. Once per battle, during the Damage Step, when this card battles an opponent's monster (Quick Effect): You can Tribute 1 Token; this card gains 800 ATK, until the end of this turn.",
+        "fr": "Si cette carte est Invoquée Normalement : Invoquez Spécialement 1 \"Jeton Bête Fantôme Méca\" (Machine/VENT/Niveau 3/ATK 0/DEF 0). Le Niveau de cette carte est augmenté de la somme des Niveaux de tous les \"Jeton Bête Fantôme Méca\" que vous contrôlez. Tant que vous contrôlez un Jeton, cette carte ne peut être détruite ni au combat ni par des effets de carte. Une fois par combat, durant la Damage Step, lorsque cette carte combat un monstre de l'adversaire (Effet Rapide) : vous pouvez Sacrifier 1 Jeton ; jusqu'à la fin de ce tour, cette carte gagne 800 ATK."
+      },
+      "image": {
+        "id": 67922702
+      }
+    },
+    {
+      "id": 4417407,
+      "set_number": "LTGY-EN023",
+      "rarity": "common",
+      "name": {
+        "en": "Mecha Phantom Beast Blackfalcon",
+        "fr": "Bête Fantôme Méca Fauconoir"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "machine",
+      "level": 4,
+      "atk": 1200,
+      "def": 1700,
+      "text": {
+        "en": "When this card declares an attack: Special Summon 1 \"Mecha Phantom Beast Token\" (Machine-Type/WIND/Level 3/ATK 0/DEF 0). This card's Level is increased by the total Levels of all \"Mecha Phantom Beast Tokens\" you control. While you control a Token, this card cannot be destroyed by battle or card effects. Once per turn, during either player's turn: You can Tribute 1 Token, then target 1 monster your opponent controls; change that target to face-up Defense Position.",
+        "fr": "Lorsque cette carte déclare une attaque : Invoquez Spécialement 1 \"Jeton Bête Fantôme Méca\" (Type Machine/VENT/Niveau 3/ATK 0/DEF 0). Le Niveau de cette carte est augmenté de la somme des Niveaux de tous les \"Jeton Bête Fantôme Méca\" que vous contrôlez. Tant que vous contrôlez un Jeton, cette carte ne peut être détruite ni au combat ni par des effets de carte. Une fois par tour, durant le tour de chaque joueur : vous pouvez Sacrifier 1 Jeton, puis ciblez 1 monstre contrôlé par votre adversaire ; changez la cible en Position de Défense face recto."
+      },
+      "image": {
+        "id": 4417407
+      }
+    },
+    {
+      "id": 30811116,
+      "set_number": "LTGY-EN024",
+      "rarity": "common",
+      "name": {
+        "en": "Mecha Phantom Beast Stealthray",
+        "fr": "Bête Fantôme Méca Raiefurtive"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "machine",
+      "level": 3,
+      "atk": 100,
+      "def": 2100,
+      "text": {
+        "en": "When this card inflicts battle damage to your opponent: Special Summon 1 \"Mecha Phantom Beast Token\" (Machine-Type/WIND/Level 3/ATK 0/DEF 0). This card's Level is increased by the total Levels of all \"Mecha Phantom Beast Tokens\" you control. While you control a Token, this card cannot be destroyed by battle or card effects. Once per turn: You can Tribute 1 Token, then target 1 Spell/Trap Card on the field; destroy that target.",
+        "fr": "Lorsque cette carte inflige des dommages de combat à votre adversaire : Invoquez Spécialement 1 \"Jeton Bête Fantôme Méca\" (Type Machine/VENT/Niveau 3/ATK 0/DEF 0). Le Niveau de cette carte est augmenté de la somme des Niveaux de tous les \"Jeton Bête Fantôme Méca\" que vous contrôlez. Tant que vous contrôlez un Jeton, cette carte ne peut être détruite ni au combat ni par des effets de carte. Une fois par tour : vous pouvez Sacrifier 1 Jeton, puis ciblez 1 Carte Magie/Piège sur le Terrain ; détruisez la cible."
+      },
+      "image": {
+        "id": 30811116
+      }
+    },
+    {
+      "id": 66200210,
+      "set_number": "LTGY-EN025",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Mecha Phantom Beast Hamstrat",
+        "fr": "Bête Fantôme Méca Hamstrat"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "machine",
+      "level": 3,
+      "atk": 1100,
+      "def": 1600,
+      "text": {
+        "en": "When this card is flipped face-up: Special Summon 2 \"Mecha Phantom Beast Tokens\" (Machine-Type/WIND/Level 3/ATK 0/DEF 0). This card's Level is increased by the total Levels of all \"Mecha Phantom Beast Tokens\" you control. While you control a Token, this card cannot be destroyed by battle or card effects. You can Tribute 1 Token, then target 1 \"Mecha Phantom Beast\" monster in your Graveyard; Special Summon that target. You can only use this effect of \"Mecha Phantom Beast Hamstrat\" once per turn.",
+        "fr": "Lorsque cette carte est retournée face recto : Invoquez Spécialement 2 \"Jeton Bête Fantôme Méca\" (Type Machine/VENT/Niveau 3/ATK 0/DEF 0). Le Niveau de cette carte est augmenté de la somme des Niveaux de tous les \"Jeton Bête Fantôme Méca\" que vous contrôlez. Tant que vous contrôlez un Jeton, cette carte ne peut être détruite ni au combat ni par des effets de carte. Vous pouvez Sacrifier 1 Jeton, puis ciblez 1 monstre \"Bête Fantôme Méca\" dans votre Cimetière ; Invoquez Spécialement la cible. Vous ne pouvez utiliser cet effet de \"Bête Fantôme Méca Hamstrat\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 66200210
+      }
+    },
+    {
+      "id": 93294869,
+      "set_number": "LTGY-EN026",
+      "rarity": "common",
+      "name": {
+        "en": "Brotherhood of the Fire Fist - Wolf",
+        "fr": "Confrérie du Poing de Feu - Loup"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "beast_warrior",
+      "level": 3,
+      "atk": 0,
+      "def": 1900,
+      "text": {
+        "en": "If this card is flipped face-up: You can Set 1 \"Fire Formation\" Trap Card directly from your Deck, then, if this card was Flip Summoned, you can also Set 1 \"Fire Formation\" Spell Card directly from your Deck.",
+        "fr": "Si cette carte est retournée face recto : vous pouvez Poser 1 Carte Piège \"Formation Feu\" directement depuis votre Deck, puis, si cette carte a été Invoquée par Flip, vous pouvez aussi Poser 1 Carte Magie \"Formation Feu\" directement depuis votre Deck."
+      },
+      "image": {
+        "id": 93294869
+      }
+    },
+    {
+      "id": 39699564,
+      "set_number": "LTGY-EN027",
+      "rarity": "common",
+      "name": {
+        "en": "Brotherhood of the Fire Fist - Leopard",
+        "fr": "Confrérie du Poing de Feu - Léopard"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "beast_warrior",
+      "level": 3,
+      "atk": 0,
+      "def": 200,
+      "text": {
+        "en": "During your Main Phase, if this card was Normal or Special Summoned this turn: You can Tribute 1 \"Fire Fist\" monster; Set 1 \"Fire Formation\" Spell/Trap Card directly from your Deck. You can only use the effect of \"Brotherhood of the Fire Fist - Leopard\" once per turn.",
+        "fr": "Durant votre Main Phase, si cette carte a été Invoquée Normalement ou Spécialement ce tour : vous pouvez Sacrifier 1 monstre \"Poing de Feu\" ; Posez 1 Carte Magie/Piège \"Formation Feu\" directement depuis votre Deck. Vous ne pouvez utiliser l'effet de \"Confrérie du Poing de Feu - Léopard\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 39699564
+      }
+    },
+    {
+      "id": 66084673,
+      "set_number": "LTGY-EN028",
+      "rarity": "rare",
+      "name": {
+        "en": "Brotherhood of the Fire Fist - Rhino",
+        "fr": "Confrérie du Poing de Feu - Rhino"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "beast_warrior",
+      "level": 4,
+      "atk": 1700,
+      "def": 1400,
+      "text": {
+        "en": "If a \"Fire Fist\" monster you control attacks or is attacked, during damage calculation (in either player's turn): You can send 1 face-up \"Fire Formation\" Spell/Trap Card you control and 1 \"Fire Fist\" monster from your hand to the Graveyard once per battle; your attacking/attacked monster gains ATK equal to the original ATK of the monster sent to the Graveyard, during damage calculation only.",
+        "fr": "Si un monstre \"Poing de Feu\" que vous contrôlez attaque ou est attaqué, durant le calcul des dommages (du tour de chaque joueur) : une fois par combat, vous pouvez envoyer 1 Carte Magie/Piège \"Formation Feu\" face recto que vous contrôlez et 1 monstre \"Poing de Feu\" depuis votre main au Cimetière ; durant le calcul des dommages uniquement, votre monstre attaquant/attaqué gagne une ATK égale à l'ATK d'origine du monstre envoyé au Cimetière."
+      },
+      "image": {
+        "id": 66084673
+      }
+    },
+    {
+      "id": 92572371,
+      "set_number": "LTGY-EN029",
+      "rarity": "rare",
+      "name": {
+        "en": "Brotherhood of the Fire Fist - Buffalo",
+        "fr": "Confrérie du Poing de Feu - Buffle"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "beast_warrior",
+      "level": 4,
+      "atk": 1700,
+      "def": 1000,
+      "text": {
+        "en": "If this card is in your Graveyard: You can send a total of 2 \"Fire Fist\" / \"Fire Formation\" cards from your hand and/or face-up on your side of the field to the Graveyard; Special Summon this card from your Graveyard. You can only use the effect of \"Brotherhood of the Fire Fist - Buffalo\" once per turn.",
+        "fr": "Si cette carte est dans votre Cimetière : vous pouvez envoyer un total de 2 cartes \"Poing de Feu\" / \"Formation Feu\" depuis votre main et/ou Terrain face recto au Cimetière ; Invoquez Spécialement cette carte depuis votre Cimetière. Vous ne pouvez utiliser l'effet de \"Confrérie du Poing de Feu - Buffle\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 92572371
+      }
+    },
+    {
+      "id": 28577986,
+      "set_number": "LTGY-EN030",
+      "rarity": "common",
+      "name": {
+        "en": "Mermail Abyssocea",
+        "fr": "Sirènemure Abyssocea"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 3,
+      "atk": 1100,
+      "def": 1900,
+      "text": {
+        "en": "You can target 1 \"Mermail\" monster you control; Special Summon any number of Level 4 or lower \"Mermail\" monsters from your Deck whose combined Levels are less than or equal to the Level of that monster, then send that monster to the Graveyard. You can only use the effect of \"Mermail Abyssocea\" once per turn.",
+        "fr": "Vous pouvez cibler 1 monstre \"Sirènemure\" que vous contrôlez ; Invoquez Spécialement un nombre de votre choix de monstres \"Sirènemure\" de max. Niveau 4 depuis votre Deck dont la somme des Niveaux est inférieure ou égale au Niveau du monstre, puis envoyez le monstre au Cimetière. Vous ne pouvez utiliser l'effet de \"Sirènemure Abyssocea\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 28577986
+      }
+    },
+    {
+      "id": 65961085,
+      "set_number": "LTGY-EN031",
+      "rarity": "rare",
+      "name": {
+        "en": "Wheel of Prophecy",
+        "fr": "Roue de la Prophétie"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 8,
+      "atk": 2700,
+      "def": 1700,
+      "text": {
+        "en": "When this card is Special Summoned by the effect of a Spellcaster-Type monster: You can target any number of your banished \"Spellbook\" Spell Cards; shuffle them into the Deck, and if you do, return your other banished \"Spellbook\" Spell Cards to your Graveyard. You can only use the effect of \"Wheel of Prophecy\" once per turn.",
+        "fr": "Lorsque cette carte est Invoquée Spécialement par l'effet d'un monstre de Type Magicien : vous pouvez cibler un nombre de votre choix de vos Cartes Magie \"Livre de Magie\" bannies ; mélangez-les dans le Deck, et si vous le faites, renvoyez vos autres Cartes Magie \"Livre de Magie\" bannies à votre Cimetière. Vous ne pouvez utiliser l'effet de \"Roue de la Prophétie\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 65961085
+      }
+    },
+    {
+      "id": 91350799,
+      "set_number": "LTGY-EN032",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Madolche Hootcake",
+        "fr": "Ouhouteau Magidolce"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 3,
+      "atk": 1500,
+      "def": 1100,
+      "text": {
+        "en": "When this card in your possession is destroyed by your opponent's card (either by battle or by card effect) and sent to your Graveyard: Shuffle this card into the Deck. You can target 1 monster in your Graveyard; banish it, and if you do, Special Summon 1 \"Madolche\" monster from your Deck, except \"Madolche Hootcake\". You can only use this effect of \"Madolche Hootcake\" once per turn.",
+        "fr": "Si cette carte en votre possession est détruite par une carte de votre adversaire et envoyée à votre Cimetière : mélangez cette carte dans le Deck. Vous pouvez cibler 1 monstre dans votre Cimetière ; bannissez-le, et si vous le faites, Invoquez Spécialement 1 monstre \"Magidolce\" (\"Ouhouteau Magidolce\" exclu) depuis votre Deck. Vous ne pouvez utiliser cet effet de \"Ouhouteau Magidolce\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 91350799
+      }
+    },
+    {
+      "id": 28754338,
+      "set_number": "LTGY-EN033",
+      "rarity": "common",
+      "name": {
+        "en": "Legendary Atlantean Tridon",
+        "fr": "Tridon Légendaire de l'Atlantide"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "sea_serpent",
+      "level": 3,
+      "atk": 1600,
+      "def": 800,
+      "text": {
+        "en": "You can Tribute this card and 1 Sea Serpent-Type monster; Special Summon 1 \"Poseidra, the Atlantean Dragon\" from your hand or Deck, then all monsters your opponent currently controls lose 300 ATK.",
+        "fr": "Vous pouvez Sacrifier cette carte et 1 monstre de Type Serpent de Mer ; Invoquez Spécialement 1 \"Poseidra, le Dragon de l'Atlantide\" depuis votre main ou Deck, puis tous les monstres actuellement contrôlés par votre adversaire perdent 300 ATK."
+      },
+      "image": {
+        "id": 28754338
+      }
+    },
+    {
+      "id": 54149433,
+      "set_number": "LTGY-EN034",
+      "rarity": "common",
+      "name": {
+        "en": "Fire King Avatar Garunix",
+        "fr": "Avatar Roi du Feu Garunix"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "winged_beast",
+      "level": 3,
+      "atk": 700,
+      "def": 1700,
+      "text": {
+        "en": "If a face-up \"Fire King\" monster you control is destroyed by a card effect (except during the Damage Step): You can Special Summon this card from your hand. If this card in your possession is destroyed by your opponent's card (either by battle or by card effect) and sent to your Graveyard: You can Special Summon 1 \"Fire King Avatar\" monster from your Deck.",
+        "fr": "Si un monstre \"Roi du Feu\" face recto que vous contrôlez est détruit par un effet de carte (sauf durant la Damage Step) : vous pouvez Invoquer Spécialement cette carte depuis votre main. Si cette carte en votre possession est détruite par une carte de votre adversaire (au combat ou par un effet de carte) et envoyée à votre Cimetière : vous pouvez Invoquer Spécialement 1 monstre \"Avatar Roi du Feu\" depuis votre Deck."
+      },
+      "image": {
+        "id": 54149433
+      }
+    },
+    {
+      "id": 90238142,
+      "set_number": "LTGY-EN035",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Harpie Channeler",
+        "fr": "Médium Harpie"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 4,
+      "atk": 1400,
+      "def": 1300,
+      "text": {
+        "en": "You can discard 1 \"Harpie\" card; Special Summon 1 \"Harpie\" monster from your Deck in face-up Defense Position, except \"Harpie Channeler\". You can only use this effect of \"Harpie Channeler\" once per turn. While you control a Dragon-Type monster, this card's Level becomes 7. This card's name becomes \"Harpie Lady\" while it is on the field or in the Graveyard.",
+        "fr": "Vous pouvez défausser 1 carte \"Harpie\" ; Invoquez Spécialement 1 monstre \"Harpie\" (\"Médium Harpie\" exclu) depuis votre Deck en Position de Défense. Vous ne pouvez utiliser cet effet de \"Médium Harpie\" qu'une fois par tour. Tant que vous contrôlez un monstre Dragon, le Niveau de cette carte devient 7. Le nom de cette carte devient \"Dame Harpie\" tant qu'elle est sur le Terrain ou dans le Cimetière."
+      },
+      "image": {
+        "id": 90238142
+      }
+    },
+    {
+      "id": 27632240,
+      "set_number": "LTGY-EN036",
+      "rarity": "rare",
+      "name": {
+        "en": "Altitude Knight",
+        "fr": "Chevalier de l'Altitude"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1400,
+      "def": 1200,
+      "text": {
+        "en": "Once per turn, if another monster on the field returns to the hand or Main Deck: Send 1 WIND monster from your Deck to the Graveyard.",
+        "fr": "Une fois par tour, si un autre monstre sur le Terrain est renvoyé à la main ou Main Deck : envoyez 1 monstre VENT depuis votre Deck au Cimetière."
+      },
+      "image": {
+        "id": 27632240
+      }
+    },
+    {
+      "id": 53027855,
+      "set_number": "LTGY-EN037",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Windrose the Elemental Lord",
+        "fr": "Windrose le Seigneur Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 8,
+      "atk": 2800,
+      "def": 2200,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must be Special Summoned (from your hand) by having exactly 5 WIND monsters in your GY. If this card is Special Summoned: Destroy all Spells and Traps your opponent controls. You can only use this effect of \"Windrose the Elemental Lord\" once per turn. If this face-up card leaves the field, skip the Battle Phase of your next turn.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Uniquement Invocable Spécialement (depuis votre main) en ayant exactement 5 monstres VENT dans votre Cimetière. Si cette carte est Invoquée Spécialement : détruisez toutes les Magies/Pièges contrôlés par votre adversaire. Vous ne pouvez utiliser cet effet de \"Windrose le Seigneur Élémentaire\" qu'une fois par tour. Si cette carte face recto quitte le Terrain, sautez la Battle Phase de votre prochain tour."
+      },
+      "image": {
+        "id": 53027855
+      }
+    },
+    {
+      "id": 90411554,
+      "set_number": "LTGY-EN038",
+      "rarity": "rare",
+      "name": {
+        "en": "Redox, Dragon Ruler of Boulders",
+        "fr": "Redox, Maître Dragon des Rochers"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "dragon",
+      "level": 7,
+      "atk": 1600,
+      "def": 3000,
+      "text": {
+        "en": "If this card is in your hand or Graveyard: You can banish a total of 2 EARTH and/or Dragon-Type monsters from your hand and/or Graveyard, except this card; Special Summon this card. During your opponent's End Phase, if this card was Special Summoned: Return it to the hand. You can discard this card and 1 EARTH monster to the Graveyard, then target 1 monster in your Graveyard; Special Summon that target. If this card is banished: You can add 1 EARTH Dragon-Type monster from your Deck to your hand. You can only use 1 \"Redox, Dragon Ruler of Boulders\" effect per turn, and only once that turn.",
+        "fr": "Si cette carte est dans votre main ou Cimetière : vous pouvez bannir un total de 2 monstres TERRE et/ou de Type Dragon (cette carte exclue) depuis votre main et/ou Cimetière ; Invoquez Spécialement cette carte. Durant la End Phase de votre adversaire, si cette carte a été Invoquée Spécialement : renvoyez-la à la main. Vous pouvez défausser cette carte et 1 monstre TERRE au Cimetière, puis ciblez 1 monstre dans votre Cimetière ; Invoquez Spécialement la cible. Si cette carte est bannie : vous pouvez ajouter 1 monstre TERRE de Type Dragon depuis votre Deck à votre main. Vous ne pouvez utiliser qu'1 effet de \"Redox, Maître Dragon des Rochers\" par tour, et uniquement une fois le tour."
+      },
+      "image": {
+        "id": 90411554
+      }
+    },
+    {
+      "id": 26400609,
+      "set_number": "LTGY-EN039",
+      "rarity": "rare",
+      "name": {
+        "en": "Tidal, Dragon Ruler of Waterfalls",
+        "fr": "Tidal, Maître Dragon des Chutes d'Eau"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "dragon",
+      "level": 7,
+      "atk": 2600,
+      "def": 2000,
+      "text": {
+        "en": "If this card is in your hand or Graveyard: You can banish a total of 2 WATER and/or Dragon-Type monsters from your hand and/or Graveyard, except this card; Special Summon this card. During your opponent's End Phase, if this card was Special Summoned: Return it to the hand. You can discard this card and 1 WATER monster to the Graveyard; send 1 monster from your Deck to the Graveyard. If this card is banished: You can add 1 WATER Dragon-Type monster from your Deck to your hand. You can only use 1 \"Tidal, Dragon Ruler of Waterfalls\" effect per turn, and only once that turn.",
+        "fr": "Si cette carte est dans votre main ou Cimetière : vous pouvez bannir un total de 2 monstres EAU et/ou de Type Dragon (cette carte exclue) depuis votre main et/ou Cimetière ; Invoquez Spécialement cette carte. Durant la End Phase de votre adversaire, si cette carte a été Invoquée Spécialement : renvoyez-la à la main. Vous pouvez défausser cette carte et 1 monstre EAU au Cimetière ; envoyez 1 monstre depuis votre Deck au Cimetière. Si cette carte est bannie : vous pouvez ajouter 1 monstre EAU de Type Dragon depuis votre Deck à votre main. Vous ne pouvez utiliser qu'1 effet de \"Tidal, Maître Dragon des Chutes d'Eau\" par tour, et uniquement une fois le tour."
+      },
+      "image": {
+        "id": 26400609
+      }
+    },
+    {
+      "id": 53804307,
+      "set_number": "LTGY-EN040",
+      "rarity": "rare",
+      "name": {
+        "en": "Blaster, Dragon Ruler of Infernos",
+        "fr": "Blaster, Maître Dragon des Brasiers"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "dragon",
+      "level": 7,
+      "atk": 2800,
+      "def": 1800,
+      "text": {
+        "en": "If this card is in your hand or Graveyard: You can banish a total of 2 FIRE and/or Dragon-Type monsters from your hand and/or Graveyard, except this card; Special Summon this card. During your opponent's End Phase, if this card was Special Summoned: Return it to the hand. You can discard this card and 1 FIRE monster to the Graveyard, then target 1 card on the field; destroy that target. If this card is banished: You can add 1 FIRE Dragon-Type monster from your Deck to your hand. You can only use 1 \"Blaster, Dragon Ruler of Infernos\" effect per turn, and only once that turn.",
+        "fr": "Si cette carte est dans votre main ou Cimetière : vous pouvez bannir un total de 2 monstres FEU et/ou de Type Dragon (cette carte exclue) depuis votre main et/ou Cimetière ; Invoquez Spécialement cette carte. Durant la End Phase de votre adversaire, si cette carte a été Invoquée Spécialement : renvoyez-la à la main. Vous pouvez défausser cette carte et 1 monstre FEU au Cimetière, puis ciblez 1 carte sur le Terrain ; détruisez la cible. Si cette carte est bannie : vous pouvez ajouter 1 monstre FEU de Type Dragon depuis votre Deck à votre main. Vous ne pouvez utiliser qu'1 effet de \"Blaster, Maître Dragon des Brasiers\" par tour, et uniquement une fois le tour."
+      },
+      "image": {
+        "id": 53804307
+      }
+    },
+    {
+      "id": 89399912,
+      "set_number": "LTGY-EN041",
+      "rarity": "rare",
+      "name": {
+        "en": "Tempest, Dragon Ruler of Storms",
+        "fr": "Tempest, Maître Dragon des Tempêtes"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 7,
+      "atk": 2400,
+      "def": 2200,
+      "text": {
+        "en": "You can discard this card and 1 WIND monster to the GY; add 1 Dragon monster from your Deck to your hand. You can banish a total of 2 WIND and/or Dragon monsters from your hand and/or GY; Special Summon this card from your hand or GY. During your opponent's End Phase, if you control this Special Summoned card: Return it to the hand. If this card is banished: You can add 1 WIND Dragon monster from your Deck to your hand. You can only use 1 \"Tempest, Dragon Ruler of Storms\" effect per turn, and only once that turn.",
+        "fr": "Vous pouvez défausser cette carte et 1 monstre VENT au Cimetière ; ajoutez 1 monstre Dragon depuis votre Deck à votre main. Vous pouvez bannir un total de 2 monstres VENT et/ou Dragon depuis votre main et/ou Cimetière ; Invoquez Spécialement cette carte depuis votre main ou Cimetière. Durant la End Phase de votre adversaire, si vous contrôlez cette carte Invoquée Spécialement : renvoyez-la à la main. Si cette carte est bannie : vous pouvez ajouter 1 monstre VENT Dragon depuis votre Deck à votre main. Vous ne pouvez utiliser qu'1 effet de \"Tempest, Maître Dragon des Tempêtes\" par tour, et uniquement une fois le tour."
+      },
+      "image": {
+        "id": 89399912
+      }
+    },
+    {
+      "id": 25788011,
+      "set_number": "LTGY-EN042",
+      "rarity": "short_print",
+      "name": {
+        "en": "Risebell the Star Adjuster",
+        "fr": "Risebell l'Expert en Étoiles"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "psychic",
+      "level": 3,
+      "atk": 800,
+      "def": 800,
+      "text": {
+        "en": "When this card is Special Summoned: You can target 1 face-up monster on the field; increase its Level by up to 3 until the end of this turn.",
+        "fr": "Lorsque cette carte est Invoquée Spécialement : vous pouvez cibler 1 monstre face recto sur le Terrain ; jusqu'à la fin de ce tour, augmentez son Niveau de max. 3."
+      },
+      "image": {
+        "id": 25788011
+      }
+    },
+    {
+      "id": 52182715,
+      "set_number": "LTGY-EN043",
+      "rarity": "short_print",
+      "name": {
+        "en": "Green Duston",
+        "fr": "Poussièron Vert"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "fiend",
+      "level": 1,
+      "atk": 0,
+      "def": 1000,
+      "text": {
+        "en": "Cannot be used as a Fusion, Synchro, or Xyz Material for a Summon. While this card is face-up on the field, it cannot be Tributed. When this card on the field is destroyed: The controller targets 1 Spell/Trap Card they control; return that target to the hand. You can only control 1 face-up \"Green Duston\".",
+        "fr": "Non utilisable comme Matériel de Fusion, de Synchro ou Xyz pour une Invocation. Tant que cette carte est face recto sur le Terrain, elle ne peut pas être Sacrifiée. Lorsque cette carte sur le Terrain est détruite : le contrôleur cible 1 Carte Magie/Piège qu'il contrôle ; renvoyez la cible à la main. Vous ne pouvez contrôler qu'1 \"Poussièron Vert\" face recto."
+      },
+      "image": {
+        "id": 52182715
+      }
+    },
+    {
+      "id": 88177324,
+      "set_number": "LTGY-EN044",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Number 107: Galaxy-Eyes Tachyon Dragon",
+        "fr": "Numéro 107 : Dragon Tachyon aux Yeux Galactiques"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "rank": 8,
+      "atk": 3000,
+      "def": 2500,
+      "text": {
+        "en": "2 Level 8 monsters\r\nOnce per Battle Phase, at the start of your Battle Phase: You can detach 1 material from this card; all other face-up monsters currently on the field have their effects negated, also their ATK/DEF become their original ATK/DEF, and if you do any of these, during the Battle Phase this turn, each time an opponent's card effect resolves, this card gains 1000 ATK until the end of the Battle Phase, also, it can make a second attack during each Battle Phase this turn.",
+        "fr": "2 monstres de Niveau 8\nUne fois par Battle Phase, au début de votre Battle Phase : vous pouvez détacher 1 Matériel de cette carte ; annulez les effets de tous les autres monstres face recto actuellement sur le Terrain, et aussi, leur ATK/DEF deviennent leur ATK/DEF d'origine. Durant la Battle Phase, si vous avez activé cet effet ce tour, chaque fois qu'un effet de carte de l'adversaire est résolu, cette carte gagne 1000 ATK jusqu'à la fin de la Battle Phase, et aussi, elle peut faire une seconde attaque durant chaque Battle Phase ce tour."
+      },
+      "image": {
+        "id": 88177324
+      }
+    },
+    {
+      "id": 15561463,
+      "set_number": "LTGY-EN045",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Gauntlet Launcher",
+        "fr": "Gantelet Lanceur"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "rank": 6,
+      "atk": 2400,
+      "def": 2800,
+      "text": {
+        "en": "2 Level 6 monsters\nYou can detach 1 Xyz Material from this card, then target 1 monster your opponent controls; destroy it.",
+        "fr": "2 monstres de Niveau 6\nVous pouvez détacher 1 Matériel Xyz de cette carte, puis ciblez 1 monstre contrôlé par votre adversaire ; détruisez-le."
+      },
+      "image": {
+        "id": 15561463
+      }
+    },
+    {
+      "id": 51960178,
+      "set_number": "LTGY-EN046",
+      "rarity": "rare",
+      "name": {
+        "en": "Fairy Cheer Girl",
+        "fr": "Pom-Pom Fée"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "rank": 4,
+      "atk": 1900,
+      "def": 1500,
+      "text": {
+        "en": "2 Level 4 Fairy-Type monsters\nYou can detach 1 Xyz Material from this card; draw 1 card. You can only use this effect of \"Fairy Cheer Girl\" once per turn.",
+        "fr": "2 monstres de Type Elfe de Niveau 4\nVous pouvez détacher 1 Matériel Xyz de cette carte ; piochez 1 carte. Vous ne pouvez utiliser cet effet de \"Pom-Pom Fée\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 51960178
+      }
+    },
+    {
+      "id": 23454876,
+      "set_number": "LTGY-EN047",
+      "rarity": "rare",
+      "name": {
+        "en": "CXyz Dark Fairy Cheer Girl",
+        "fr": "Pom-Pom Fée des Ténèbres CXyz"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fairy",
+      "rank": 5,
+      "atk": 2500,
+      "def": 1900,
+      "text": {
+        "en": "3 Level 5 monsters\nWhen this card is sent from the field to the Graveyard: Draw 1 card. If this card has \"Fairy Cheer Girl\" as an Xyz Material, it gains this effect.\n● When this card destroys an opponent's monster by battle and remains on the field: You can detach 1 Xyz Material from this card; inflict 400 damage to your opponent for each card in your hand.",
+        "fr": "3 monstres de Niveau 5\nLorsque cette carte est envoyée depuis le Terrain au Cimetière : piochez 1 carte. Si cette carte a \"Pom-Pom Fée\" comme Matériel Xyz, elle gagne cet effet.\n ●Lorsque cette carte détruit un monstre de votre adversaire au combat et reste sur le Terrain : vous pouvez détacher 1 Matériel Xyz de cette carte ; infligez 400 points de dommages à votre adversaire pour chaque carte dans votre main."
+      },
+      "image": {
+        "id": 23454876
+      }
+    },
+    {
+      "id": 50449881,
+      "set_number": "LTGY-EN048",
+      "rarity": "common",
+      "name": {
+        "en": "Shark Fortress",
+        "fr": "Forteresse Requin"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fish",
+      "rank": 5,
+      "atk": 2400,
+      "def": 1800,
+      "text": {
+        "en": "2 Level 5 monsters\nYour opponent cannot target monsters for attacks, except this one. Once per turn: You can detach 1 Xyz Material from this card, then target 1 face-up monster you control; it can make a second attack during each Battle Phase this turn.",
+        "fr": "2 monstres de Niveau 5\nVotre adversaire ne peut pas cibler de monstres (celui-ci exclu) avec une attaque. Une fois par tour : vous pouvez détacher 1 Matériel Xyz de cette carte, puis ciblez 1 monstre face recto que vous contrôlez ; durant chaque Battle Phase ce tour, il peut attaquer une seconde fois."
+      },
+      "image": {
+        "id": 50449881
+      }
+    },
+    {
+      "id": 86848580,
+      "set_number": "LTGY-EN049",
+      "rarity": "rare",
+      "name": {
+        "en": "Ice Beast Zerofyne",
+        "fr": "Zérofyne, Bête des Glaces"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "winged_beast",
+      "rank": 4,
+      "atk": 2000,
+      "def": 2200,
+      "text": {
+        "en": "2 Level 4 Winged Beast-Type monsters\nOnce per turn: You can detach 1 Xyz Material from this card; negate the effects of all face-up cards your opponent currently controls, and if you do, this card gains 300 ATK for each face-up card currently on the field, except this card (these effects are applied until your next Standby Phase).",
+        "fr": "2 monstres de Type Bête Ailée de Niveau 4\nUne fois par tour : vous pouvez détacher 1 Matériel Xyz de cette carte ; annulez les effets de toutes les cartes face recto actuellement contrôlées par votre adversaire, et si vous le faites, cette carte gagne 300 ATK pour chaque carte face recto actuellement sur le Terrain (cette carte exclue, et ces effets sont appliqués jusqu'à votre prochaine Standby Phase)."
+      },
+      "image": {
+        "id": 86848580
+      }
+    },
+    {
+      "id": 23232295,
+      "set_number": "LTGY-EN050",
+      "rarity": "rare",
+      "name": {
+        "en": "Battlin' Boxer Lead Yoke",
+        "fr": "Boxeur Indomptable Enchaîneur"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "warrior",
+      "rank": 4,
+      "atk": 2200,
+      "def": 2000,
+      "text": {
+        "en": "2 Level 4 \"Battlin' Boxer\" monsters\nIf a \"Battlin' Boxer\" monster(s) you control would be destroyed by battle or by a card effect, you can detach 1 Xyz Material from this card instead of destroying 1 of those monsters. When an Xyz Material(s) is detached from this card: This card gains 800 ATK.",
+        "fr": "2 monstres \"Boxeur Indomptable\" de Niveau 4\nSi un ou plusieurs monstres \"Boxeur Indomptable\" que vous contrôlez vont être détruits au combat ou par un effet de carte, vous pouvez détacher 1 Matériel Xyz de cette carte au lieu de détruire 1 de ces monstres. Lorsqu'un ou plusieurs Matériels Xyz sont détachés de cette carte : cette carte gagne 800 ATK."
+      },
+      "image": {
+        "id": 23232295
+      }
+    },
+    {
+      "id": 59627393,
+      "set_number": "LTGY-EN051",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Number 105: Battlin' Boxer Star Cestus",
+        "fr": "Numéro 105 : Boxeur Indomptable Étoile Cestus"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "warrior",
+      "rank": 4,
+      "atk": 2500,
+      "def": 1600,
+      "text": {
+        "en": "3 Level 4 monsters\nDuring either player's Battle Step, if a \"Battlin' Boxer\" monster you control battles an opponent's monster: You can detach 1 Xyz Material from this card; negate the effects of the opponent's monster until the end of the turn, that monster you control cannot be destroyed by that battle, also your opponent takes any battle damage you would have taken from that battle.",
+        "fr": "3 monstres de Niveau 4\nDurant la Battle Step de chaque joueur, si un monstre \"Boxeur Indomptable\" que vous contrôlez combat un monstre de votre adversaire : vous pouvez détacher 1 Matériel Xyz de cette carte ; jusqu'à la fin du tour, annulez les effets du monstre de votre adversaire, le monstre que vous contrôlez ne peut pas être détruit par ce combat, et aussi, votre adversaire reçoit les dommages de combat que vous auriez dû recevoir de ce combat."
+      },
+      "image": {
+        "id": 59627393
+      }
+    },
+    {
+      "id": 85121942,
+      "set_number": "LTGY-EN052",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Number C105: Battlin' Boxer Comet Cestus",
+        "fr": "Numéro C105 : Boxeur Indomptable Comète Cestus"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "warrior",
+      "rank": 5,
+      "atk": 2800,
+      "def": 2000,
+      "text": {
+        "en": "4 Level 5 monsters\nWhen this card destroys an opponent's monster by battle and sends it to the Graveyard: Inflict damage to your opponent equal to half the destroyed monster's original ATK. If this card has \"Number 105: Battlin' Boxer Star Cestus\" as an Xyz Material, it gains this effect.\n● Once per turn: You can detach 1 Xyz Material from this card, then target 1 monster your opponent controls; destroy it, and if you do, inflict damage to your opponent equal to the destroyed monster's ATK on the field.",
+        "fr": "4 monstres de Niveau 5\nLorsque cette carte détruit un monstre de votre adversaire au combat et l'envoie au Cimetière : infligez des dommages à votre adversaire égaux à la moitié de l'ATK d'origine du monstre détruit. Si cette carte a \"Numéro 105 : Boxeur Indomptable Étoile Cestus\" comme Matériel Xyz, elle gagne cet effet.\n●Une fois par tour : vous pouvez détacher 1 Matériel Xyz de cette carte, puis ciblez 1 monstre contrôlé par votre adversaire ; détruisez-le, et si vous le faites, infligez des dommages à votre adversaire égaux à l'ATK du monstre détruit sur le Terrain."
+      },
+      "image": {
+        "id": 85121942
+      }
+    },
+    {
+      "id": 22110647,
+      "set_number": "LTGY-EN053",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Mecha Phantom Beast Dracossack",
+        "fr": "Bête Fantôme Méca Dracossac"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "machine",
+      "rank": 7,
+      "atk": 2600,
+      "def": 2200,
+      "text": {
+        "en": "2 Level 7 monsters\r\nOnce per turn: You can detach 1 material from this card; Special Summon 2 \"Mecha Phantom Beast Tokens\" (Machine/WIND/Level 3/ATK 0/DEF 0). While you control a Token, this card cannot be destroyed by battle or card effects. Once per turn: You can Tribute 1 \"Mecha Phantom Beast\" monster, then target 1 card on the field; destroy that target. This card cannot attack during the turn you activate this effect.",
+        "fr": "2 monstres de Niveau 7\nUne fois par tour : vous pouvez détacher 1 Matériel de cette carte ; Invoquez Spécialement 2 \"Jeton Bête Fantôme Méca\" (Machine/VENT/Niveau 3/ATK 0/DEF 0). Tant que vous contrôlez un Jeton, cette carte ne peut être détruite ni au combat ni par des effets de carte. Une fois par tour : vous pouvez Sacrifier 1 monstre \"Bête Fantôme Méca\", puis ciblez 1 carte sur le Terrain ; détruisez la cible. Cette carte ne peut pas attaquer durant le tour où vous activez cet effet."
+      },
+      "image": {
+        "id": 22110647
+      }
+    },
+    {
+      "id": 58504745,
+      "set_number": "LTGY-EN054",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Brotherhood of the Fire Fist - Cardinal",
+        "fr": "Confrérie du Poing de Feu - Cardinal"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "beast_warrior",
+      "rank": 4,
+      "atk": 1800,
+      "def": 2200,
+      "text": {
+        "en": "2 Level 4 \"Fire Fist\" monsters\r\nYou can detach 2 materials from this card, then target 2 \"Fire Fist\" / \"Fire Formation\" cards in your GY and/or face-up field, and 2 cards in your opponent's GY and/or face-up field; shuffle those targets into the Deck. You can only use this effect of \"Brotherhood of the Fire Fist - Cardinal\" once per turn.",
+        "fr": "2 monstres \"Poing de Feu\" de Niveau 4\nVous pouvez détacher 2 Matériels de cette carte, puis ciblez 2 cartes \"Poing de Feu\" / \"Formation Feu\" dans votre Cimetière et/ou Terrain face recto, et 2 cartes dans le Cimetière et/ou Terrain face recto de votre adversaire ; mélangez les cibles dans le Deck. Vous ne pouvez utiliser cet effet de \"Confrérie du Poing de Feu - Cardinal\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 58504745
+      }
+    },
+    {
+      "id": 85909450,
+      "set_number": "LTGY-EN055",
+      "rarity": "rare",
+      "name": {
+        "en": "Harpie's Pet Phantasmal Dragon",
+        "fr": "Dragon Fantomatique, Familier de Harpie"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dragon",
+      "rank": 4,
+      "atk": 2000,
+      "def": 2500,
+      "text": {
+        "en": "3 Level 4 WIND monsters\nThis card's effects can only be applied/resolved while it has Xyz Material. This card can attack your opponent directly. Your opponent cannot target any \"Harpie\" monsters with effects or for attacks. During each of your End Phases: Detach 1 Xyz Material from this card.",
+        "fr": "3 monstres VENT de Niveau 4\nLes effets de cette carte peuvent uniquement être appliqués/résolus tant qu'elle a du Matériel. Cette carte peut attaquer directement votre adversaire. Votre adversaire ne peut pas cibler de monstres \"Harpie\" avec des effets ou une attaque. Durant chacune de vos End Phases : détachez 1 Matériel de cette carte."
+      },
+      "image": {
+        "id": 85909450
+      }
+    },
+    {
+      "id": 11398059,
+      "set_number": "LTGY-EN056",
+      "rarity": "common",
+      "name": {
+        "en": "King of the Feral Imps",
+        "fr": "Roi des Lutins Sauvages"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "reptile",
+      "rank": 4,
+      "atk": 2300,
+      "def": 2000,
+      "text": {
+        "en": "2 Level 4 monsters\nOnce per turn: You can detach 1 Xyz Material from this card; add 1 Reptile-Type monster from your Deck to your hand.",
+        "fr": "2 monstres de Niveau 4\nUne fois par tour : vous pouvez détacher 1 Matériel de cette carte ; ajoutez 1 monstre Reptile depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 11398059
+      }
+    },
+    {
+      "id": 57782164,
+      "set_number": "LTGY-EN057",
+      "rarity": "common",
+      "name": {
+        "en": "Gagagawind",
+        "fr": "Gagagavent"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Special Summon 1 \"Gagaga\" monster from your hand as a Level 4 monster.",
+        "fr": "Invoquez Spécialement 1 monstre \"Gagaga\" depuis votre main comme un monstre de Niveau 4."
+      },
+      "image": {
+        "id": 57782164
+      }
+    },
+    {
+      "id": 84877802,
+      "set_number": "LTGY-EN058",
+      "rarity": "common",
+      "name": {
+        "en": "Magnum Shield",
+        "fr": "Bouclier Magnum"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Equip only to a Warrior-Type monster. Apply this effect, depending on its battle position.\n● Attack Position: It gains ATK equal to its original DEF.\n● Defense Position: It gains DEF equal to its original ATK.",
+        "fr": "Équipable uniquement à un monstre de Type Guerrier. Appliquez cet effet, selon sa position de combat.\n●Position d'Attaque : Il gagne une ATK égale à sa DEF d'origine.\n●Position de Défense : Il gagne une DEF égale à son ATK d'origine."
+      },
+      "image": {
+        "id": 84877802
+      }
+    },
+    {
+      "id": 10275411,
+      "set_number": "LTGY-EN059",
+      "rarity": "rare",
+      "name": {
+        "en": "Xyz Revenge",
+        "fr": "Revanche Xyz"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "If your opponent controls a face-up Xyz Monster that has Xyz Material: Target 1 Xyz monster in your Graveyard; Special Summon it, then detach 1 Xyz Material from a monster your opponent controls and attach it to that monster as an Xyz Material. You can only activate 1 \"Xyz Revenge\" per turn.",
+        "fr": "Si votre adversaire contrôle un Monstre Xyz face recto avec du Matériel Xyz : ciblez 1 Monstre Xyz dans votre Cimetière ; Invoquez-le Spécialement, puis détachez 1 Matériel Xyz d'un monstre contrôlé par votre adversaire et attachez-le au monstre comme Matériel Xyz. Vous ne pouvez activer qu'1 \"Revanche Xyz\" par tour."
+      },
+      "image": {
+        "id": 10275411
+      }
+    },
+    {
+      "id": 47660516,
+      "set_number": "LTGY-EN060",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Rank-Up-Magic Barian's Force",
+        "fr": "Force de Barian Magie-Rang-Plus"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 face-up Xyz Monster you control; Special Summon from your Extra Deck, 1 \"Number C\" or \"CXyz\" monster with the same Type as that monster you control but 1 Rank higher, by using it as the Xyz Material. (This Special Summon is treated as an Xyz Summon. Xyz Materials attached to it also become Xyz Materials on the Summoned monster.) Then, if possible, detach 1 Xyz Material from a monster your opponent controls and attach it to the Summoned monster as an Xyz Material.",
+        "fr": "Ciblez 1 Monstre Xyz face recto que vous contrôlez ; Invoquez Spécialement 1 monstre \"Numéro C\" ou \"CXyz\" du même Type que le monstre que vous contrôlez mais avec 1 Rang de plus depuis votre Extra Deck, en l'utilisant comme le Matériel Xyz. (Cette Invocation Spéciale est traitée comme une Invocation Xyz. Les Matériels Xyz attachés au monstre deviennent aussi des Matériels Xyz du monstre Invoqué.) Puis, si possible, détachez 1 Matériel Xyz d'un monstre contrôlé par votre adversaire et attachez-le au monstre Invoqué comme Matériel Xyz."
+      },
+      "image": {
+        "id": 47660516
+      }
+    },
+    {
+      "id": 83054225,
+      "set_number": "LTGY-EN061",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Scramble!! Scramble!!",
+        "fr": "Décollage d'Urgence !"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "If your opponent's monsters on the field outnumber your non-Token monsters on the field: Tribute any number of \"Mecha Phantom Beast Tokens\"; Special Summon an equal number of \"Mecha Phantom Beast\" monsters from your Deck. Shuffle them into the Deck during the End Phase. You can only activate 1 \"Scramble!! Scramble!!\" per turn.",
+        "fr": "Si le nombre de monstres de votre adversaire sur le Terrain est supérieur à celui de vos monstres non-Jeton sur le Terrain : Sacrifiez un nombre de votre choix de \"Jeton Bête Fantôme Méca\" ; Invoquez Spécialement un nombre égal de monstres \"Bête Fantôme Méca\" depuis votre Deck. Durant la End Phase, mélangez-les dans le Deck. Vous ne pouvez activer qu'1 \"Décollage d'Urgence !\" par tour."
+      },
+      "image": {
+        "id": 83054225
+      }
+    },
+    {
+      "id": 19059929,
+      "set_number": "LTGY-EN062",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Fire Formation - Gyokkou",
+        "fr": "Formation Feu - Gyokkou"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Activate this card by targeting 1 Set Spell/Trap Card your opponent controls. Your opponent cannot activate the targeted card in response to this card's activation. While this card is face-up on the field, that Set card cannot be activated. All Beast-Warrior-Type monsters you control gain 100 ATK.",
+        "fr": "Activez cette carte en ciblant 1 Magie/Piège Posé contrôlé par votre adversaire. Votre adversaire ne peut pas activer la carte ciblée en réponse à l'activation de cette carte. Tant que cette carte est face recto sur le Terrain, la carte Posée ne peut pas être activée. Tous les monstres Bête-Guerrier que vous contrôlez gagnent 100 ATK."
+      },
+      "image": {
+        "id": 19059929
+      }
+    },
+    {
+      "id": 46448938,
+      "set_number": "LTGY-EN063",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Spellbook of Judgment",
+        "fr": "Livre de Magie du Jugement"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "During the End Phase of the turn this card was activated, add \"Spellbook\" Spell Cards from your Deck to your hand, except \"Spellbook of Judgment\", up to the number of Spell Cards activated after this card's resolution, then, you can Special Summon from your Deck 1 Spellcaster-Type monster whose Level is less than or equal to the number of cards added to your hand by this effect. You can only activate 1 \"Spellbook of Judgment\" per turn.",
+        "fr": "Durant la End Phase du tour où cette carte a été activée, ajoutez un nombre de Cartes Magie \"Livre de Magie\" (\"Livre de Magie du Jugement\" exclu) depuis votre Deck à votre main, inférieur ou égal au nombre de Cartes Magie activées après la résolution de cette carte, puis, vous pouvez Invoquer Spécialement 1 monstre de Type Magicien depuis votre Deck dont le Niveau est inférieur ou égal au nombre de cartes ajoutées à votre main par cet effet. Vous ne pouvez activer qu'1 \"Livre de Magie du Jugement\" par tour."
+      },
+      "image": {
+        "id": 46448938
+      }
+    },
+    {
+      "id": 72932673,
+      "set_number": "LTGY-EN064",
+      "rarity": "common",
+      "name": {
+        "en": "Abyss-scale of the Mizuchi",
+        "fr": "Écaille-Abysses de Mizuchi"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Equip only to a \"Mermail\" monster. It gains 800 ATK. When a Spell effect that was activated on your opponent's side of the field resolves, negate that effect, then send this card to the Graveyard.",
+        "fr": "Équipable uniquement à un monstre \"Sirènemure\". Il gagne 800 ATK. Lorsqu'un effet de Magie qui a été activé sur le Terrain de votre adversaire est résolu, annulez l'effet, puis envoyez cette carte au Cimetière."
+      },
+      "image": {
+        "id": 72932673
+      }
+    },
+    {
+      "id": 19337371,
+      "set_number": "LTGY-EN065",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Hysteric Sign",
+        "fr": "Signe Hystérique"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "When this card is activated: Add 1 \"Elegant Egotist\" from your Deck or GY to your hand. During the End Phase, if this card is in the GY because it was sent there from the hand or field this turn: Add up to 3 \"Harpie\" cards with different names from each other from your Deck to your hand. You can only use 1 \"Hysteric Sign\" effect per turn, and only once that turn.",
+        "fr": "Lorsque cette carte est activée : ajoutez 1 \"Égotiste Élégant\" depuis votre Deck ou Cimetière à votre main. Durant la End Phase, si cette carte est dans le Cimetière parce qu'elle y a été envoyée depuis la main ou Terrain ce tour : ajoutez max. 3 cartes \"Harpie\" de noms différents les unes des autres depuis votre Deck à votre main. Vous ne pouvez utiliser qu'1 effet de \"Signe Hystérique\" par tour, et uniquement une fois le tour."
+      },
+      "image": {
+        "id": 19337371
+      }
+    },
+    {
+      "id": 45725480,
+      "set_number": "LTGY-EN066",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Sacred Sword of Seven Stars",
+        "fr": "Épée Sacrée des Sept Étoiles"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Banish 1 Level 7 monster from your hand or face-up from your side of the field; draw 2 cards. You can only activate 1 \"Sacred Sword of Seven Stars\" per turn.",
+        "fr": "Bannissez 1 monstre de Niveau 7 depuis votre main ou Terrain face recto ; piochez 2 cartes. Vous ne pouvez activer qu'1 \"Épée Sacrée des Sept Étoiles\" par tour."
+      },
+      "image": {
+        "id": 45725480
+      }
+    },
+    {
+      "id": 72710085,
+      "set_number": "LTGY-EN067",
+      "rarity": "common",
+      "name": {
+        "en": "Jewels of the Valiant",
+        "fr": "Joyaux du Vaillant"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "If exactly 1 monster is banished from your Graveyard (and no other cards are banished at the same time), except during the Damage Step: You can send, from your Deck to the Graveyard, 1 monster that has a different Attribute from that banished monster. You can only use the effect of \"Jewels of the Valiant\" once per turn.",
+        "fr": "Si exactement 1 monstre est banni depuis votre Cimetière (et qu'aucune autre carte n'est bannie en même temps), sauf durant la Damage Step : vous pouvez envoyer 1 monstre qui a un Attribut différent du monstre banni depuis votre Deck au Cimetière. Vous ne pouvez utiliser l'effet de \"Joyaux du Vaillant\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 72710085
+      }
+    },
+    {
+      "id": 18114794,
+      "set_number": "LTGY-EN068",
+      "rarity": "short_print",
+      "name": {
+        "en": "Summon Breaker",
+        "fr": "Briseur d'Invocation"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "During Main Phase 1, if the turn player successfully conducts their third Summon of a monster(s) this turn: It becomes the End Phase.",
+        "fr": "Durant la Main Phase 1, si le joueur du tour réussit sa troisième Invocation d'un ou plusieurs monstres ce tour : passez à la End Phase."
+      },
+      "image": {
+        "id": 18114794
+      }
+    },
+    {
+      "id": 44509898,
+      "set_number": "LTGY-EN069",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Pinpoint Guard",
+        "fr": "Garde Précis"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When an opponent's monster declares an attack: Target 1 Level 4 or lower monster in your Graveyard; Special Summon it in Defense Position. It cannot be destroyed by battle or card effects this turn.",
+        "fr": "Lorsqu'un monstre de votre adversaire déclare une attaque : ciblez 1 monstre de max. Niveau 4 dans votre Cimetière ; Invoquez-le Spécialement en Position de Défense. Ce tour, il ne peut être détruit ni au combat ni par des effets de carte."
+      },
+      "image": {
+        "id": 44509898
+      }
+    },
+    {
+      "id": 71098407,
+      "set_number": "LTGY-EN070",
+      "rarity": "common",
+      "name": {
+        "en": "Memory Loss",
+        "fr": "Perte de Mémoire"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When a face-up Attack Position monster your opponent controls just activated an effect (except during the Damage Step): Negate that effect, and if you do, change that monster to face-up Defense Position.",
+        "fr": "Lorsqu'un effet de monstre en Position d'Attaque contrôlé par votre adversaire est activé : annulez l'effet, et si vous le faites, changez le monstre en Position de Défense face recto."
+      },
+      "image": {
+        "id": 71098407
+      }
+    },
+    {
+      "id": 7092142,
+      "set_number": "LTGY-EN071",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Torrential Reborn",
+        "fr": "Renaissance Torrentielle"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When a face-up WATER monster you control is destroyed by battle or by a card effect and sent to the Graveyard: Special Summon the monsters destroyed and sent from the field to your Graveyard at that time, then inflict 500 damage to your opponent for each of those Special Summoned monsters. You can only activate 1 \"Torrential Reborn\" per turn.",
+        "fr": "Lorsqu'un monstre EAU face recto que vous contrôlez est détruit au combat ou par un effet de carte, et envoyé au Cimetière : Invoquez Spécialement les monstres détruits et envoyés depuis le Terrain à votre Cimetière à ce moment, puis infligez 500 points de dommages à votre adversaire pour chacun de ces monstres Invoqués Spécialement. Vous ne pouvez activer qu'1 \"Renaissance Torrentielle\" par tour."
+      },
+      "image": {
+        "id": 7092142
+      }
+    },
+    {
+      "id": 44487250,
+      "set_number": "LTGY-EN072",
+      "rarity": "common",
+      "name": {
+        "en": "Xyz Block",
+        "fr": "Blocage Xyz"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "When your opponent activates a monster effect: Detach 1 Xyz Material from a monster you control; negate the activation, and if you do, destroy that monster.",
+        "fr": "Lorsque votre adversaire active un effet de monstre : détachez 1 Matériel Xyz d'un monstre que vous contrôlez ; annulez l'activation, et si vous le faites, détruisez le monstre."
+      },
+      "image": {
+        "id": 44487250
+      }
+    },
+    {
+      "id": 70875955,
+      "set_number": "LTGY-EN073",
+      "rarity": "common",
+      "name": {
+        "en": "Aerial Recharge",
+        "fr": "Recharge Aérienne"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Once per turn: You can Special Summon 1 \"Mecha Phantom Beast Token\" (Machine-Type/WIND/Level 3/ATK 0/DEF 0). During each player's End Phase, Tribute 1 Token or \"Mecha Phantom Beast\" monster, or send this card to the Graveyard.",
+        "fr": "Une fois par tour : vous pouvez Invoquer Spécialement 1 \"Jeton Bête Fantôme Méca\" (Type Machine/VENT/Niveau 3/ATK 0/DEF 0). Durant la End Phase de chaque joueur, Sacrifiez 1 Jeton ou monstre \"Bête Fantôme Méca\", ou envoyez cette carte au Cimetière."
+      },
+      "image": {
+        "id": 70875955
+      }
+    },
+    {
+      "id": 6260554,
+      "set_number": "LTGY-EN074",
+      "rarity": "rare",
+      "name": {
+        "en": "Do a Barrel Roll",
+        "fr": "Un Coup de Tonneau"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "When a Spell Card, Trap Card, or monster effect is activated: Tribute all \"Mecha Phantom Beast Tokens\" you control; negate the activation, and if you do, destroy it.",
+        "fr": "Lorsqu'une Carte Magie/Piège ou un effet de monstre est activé : Sacrifiez tous les \"Jeton Bête Fantôme Méca\" que vous contrôlez ; annulez l'activation, et si vous le faites, détruisez-la/le."
+      },
+      "image": {
+        "id": 6260554
+      }
+    },
+    {
+      "id": 33665663,
+      "set_number": "LTGY-EN075",
+      "rarity": "common",
+      "name": {
+        "en": "Fire Formation - Kaiyo",
+        "fr": "Formation Feu - Kaiyo"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "During the turn this card is activated, if a Beast-Warrior-Type monster you control attacks a Defense Position monster, inflict piercing battle damage to your opponent. (This applies even if this card leaves the field.) All Beast-Warrior-Type monsters you control gain 300 ATK.",
+        "fr": "Durant le tour où cette carte est activée, si un monstre de Type Bête-Guerrier que vous contrôlez attaque un monstre en Position de Défense, infligez des dommages de combat perçants à votre adversaire. (Ceci est valide même si cette carte quitte le Terrain.) Tous les monstres de Type Bête-Guerrier que vous contrôlez gagnent 300 ATK."
+      },
+      "image": {
+        "id": 33665663
+      }
+    },
+    {
+      "id": 79759367,
+      "set_number": "LTGY-EN076",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Madolche Nights",
+        "fr": "Nuits Magidolce"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "When a monster effect is activated, if you have no monsters in your Graveyard: Negate the activation, then if you control \"Madolche Puddingcess\", shuffle 1 random card from your opponent's hand into the Deck.",
+        "fr": "Lorsque qu'un effet de monstre est activé, si vous n'avez aucun monstre dans votre Cimetière : annulez l'activation, puis si vous contrôlez \"Puddingcesse Magidolce\", mélangez 1 carte au hasard depuis la main de votre adversaire dans le Deck."
+      },
+      "image": {
+        "id": 79759367
+      }
+    },
+    {
+      "id": 6148016,
+      "set_number": "LTGY-EN077",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Geargiagear",
+        "fr": "Geargiagrenage"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Special Summon 2 \"Geargiano\" monsters from your Deck and increase their Levels by 1. You can only activate 1 \"Geargiagear\" per turn.",
+        "fr": "Invoquez Spécialement 2 monstres \"Geargiano\" depuis votre Deck et augmentez leur Niveau de 1. Vous ne pouvez activer qu'1 \"Geargiagrenage\" par tour."
+      },
+      "image": {
+        "id": 6148016
+      }
+    },
+    {
+      "id": 32542011,
+      "set_number": "LTGY-EN078",
+      "rarity": "common",
+      "name": {
+        "en": "High Tide on Fire Island",
+        "fr": "Marée Haute Île du Feu"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "If you control a Level 7 or higher WATER or FIRE monster: Apply the appropriate effects, in sequence, depending on the Attributes of monsters you control at that time.\n● WATER: Special Summon as many WATER monsters as possible that were sent to your Graveyard to activate monster effects this turn, then destroy 1 monster you control.\n● FIRE: Destroy 1 monster on the field, then if you have any cards in your hand, discard 1 card to the Graveyard.",
+        "fr": "Si vous contrôlez un monstre EAU ou FEU de min. Niveau 7 : appliquez les effets appropriés, dans l'ordre, selon les Attributs des monstres que vous contrôlez à ce moment.\n ●EAU : Invoquez Spécialement autant de monstres EAU que possible qui ont été envoyés à votre Cimetière pour activer des effets de monstre ce tour, puis détruisez 1 monstre que vous contrôlez.\n ●FEU : Détruisez 1 monstre sur le Terrain, puis si vous avez des cartes dans votre main, défaussez 1 carte au Cimetière."
+      },
+      "image": {
+        "id": 32542011
+      }
+    },
+    {
+      "id": 68937720,
+      "set_number": "LTGY-EN079",
+      "rarity": "common",
+      "name": {
+        "en": "Mind Drain",
+        "fr": "Absorption de l'Esprit"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Activate this card by paying 1000 LP. Effects of monsters in the hand cannot be activated.",
+        "fr": "Activez cette carte en payant 1000 LP. Aucun joueur ne peut activer les effets des monstres dans la main."
+      },
+      "image": {
+        "id": 68937720
+      }
+    },
+    {
+      "id": 5325424,
+      "set_number": "LTGY-EN080",
+      "rarity": "short_print",
+      "name": {
+        "en": "Dragoncarnation",
+        "fr": "Dragoncarnation"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 of your banished Dragon-Type monsters; add that target to your hand.",
+        "fr": "Ciblez 1 de vos monstres Type Dragon bannis ; ajoutez la cible à votre main."
+      },
+      "image": {
+        "id": 5325424
+      }
+    },
+    {
+      "id": 13391185,
+      "set_number": "LTGY-EN081",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Noble Knight Gwalchavad",
+        "fr": "Chevalier Noble Gwalchavad"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1500,
+      "def": 1800,
+      "text": {
+        "en": "This card is treated as a Normal Monster while face-up on the field. While equipped with a \"Noble Arms\" Equip Spell Card, this card becomes an Effect Monster with this effect.\n● You can target 1 \"Noble Knight\" monster in your Graveyard; add it to your hand, and if you do, destroy 1 \"Noble Arms\" Equip Spell Card you control. You can only use this effect of \"Noble Knight Gwalchavad\" once per turn.",
+        "fr": "Cette carte est traitée comme un Monstre Normal tant qu'elle est face recto sur le Terrain. Tant qu'elle est équipée avec une Carte Magie d'Équipement \"Armes Nobles\", cette carte devient un Monstre à Effet avec cet effet.\n●Vous pouvez cibler 1 monstre \"Chevalier Noble\" dans votre Cimetière ; ajoutez-le à votre main, et si vous le faites, détruisez 1 Carte Magie d'Équipement \"Armes Nobles\" que vous contrôlez. Vous ne pouvez utiliser cet effet de \"Chevalier Noble Gwalchavad\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 13391185
+      }
+    },
+    {
+      "id": 49785720,
+      "set_number": "LTGY-EN082",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Brotherhood of the Fire Fist - Coyote",
+        "fr": "Confrérie du Poing de Feu - Coyote"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "beast_warrior",
+      "level": 5,
+      "atk": 2000,
+      "def": 500,
+      "text": {
+        "en": "If you control a \"Fire Formation\" Spell/Trap Card, and no monsters, you can Special Summon this card (from your hand).",
+        "fr": "Si vous contrôlez une Magie/Piège \"Formation Feu\" et que vous ne contrôlez aucun monstre, vous pouvez Invoquer Spécialement cette carte (depuis votre main)."
+      },
+      "image": {
+        "id": 49785720
+      }
+    },
+    {
+      "id": 75180828,
+      "set_number": "LTGY-EN083",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Mermail Abyssbalaen",
+        "fr": "Sirènemure Abyssbalaen"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 7,
+      "atk": 2500,
+      "def": 2000,
+      "text": {
+        "en": "You can discard 4 other \"Mermail\" monsters to the Graveyard; Special Summon this card from your hand. When you do: Target cards your opponent controls, up to the number of \"Mermail\" monsters in your Graveyard (if possible); this card gains 500 ATK, and if it does, destroy those targets (if any). You can Tribute 1 other face-up Attack Position \"Mermail\" monster; this card gains the following effect this turn.\n● At the start of the Damage Step, if this card battles a Defense Position monster: Destroy that monster.",
+        "fr": "Vous pouvez défausser 4 autres monstres \"Sirènemure\" au Cimetière ; Invoquez Spécialement cette carte depuis votre main. Lorsque vous le faites : ciblez un nombre de votre choix de cartes contrôlées par votre adversaire inférieur ou égal au nombre de monstres \"Sirènemure\" dans votre Cimetière (si possible) ; cette carte gagne 500 ATK, et si elle le fait, détruisez les cibles (s'il y en a). Vous pouvez Sacrifier 1 autre monstre \"Sirènemure\" en Position d'Attaque face recto ; ce tour, cette carte gagne l'effet suivant.\n●Au début de la Damage Step, si cette carte combat un monstre en Position de Défense : détruisez le monstre."
+      },
+      "image": {
+        "id": 75180828
+      }
+    },
+    {
+      "id": 12275533,
+      "set_number": "LTGY-EN084",
+      "rarity": "rare",
+      "name": {
+        "en": "Trifortressops",
+        "fr": "Triforteressops"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "machine",
+      "level": 6,
+      "atk": 1600,
+      "def": 2800,
+      "text": {
+        "en": "During either player's turn, if your opponent Summoned 3 or more monsters this turn: You can Special Summon this card from your hand. If Summoned this way, it is unaffected by other cards' effects, but loses 500 DEF during each player's Standby Phase.",
+        "fr": "Durant le tour de chaque joueur, si votre adversaire a Invoqué min. 3 monstres ce tour : vous pouvez Invoquer Spécialement cette carte depuis votre main. Si elle est Invoquée de cette façon, elle n'est pas affectée par les effets d'autres cartes, mais elle perd 500 DEF durant la Standby Phase de chaque joueur."
+      },
+      "image": {
+        "id": 12275533
+      }
+    },
+    {
+      "id": 44663232,
+      "set_number": "LTGY-EN085",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Ghost Fairy Elfobia",
+        "fr": "Fée Fantôme Elfobia"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "psychic",
+      "level": 3,
+      "atk": 900,
+      "def": 500,
+      "text": {
+        "en": "Once per turn: You can reveal 1 WIND monster in your hand; until the end of your opponent's next Main Phase 1, monsters with a Level higher than the revealed monster cannot activate their effects.",
+        "fr": "Une fois par tour : vous pouvez révéler 1 monstre VENT dans votre main ; jusqu'à la fin de la prochaine Main Phase 1 de votre adversaire, les monstres de Niveau supérieur au monstre révélé ne peuvent pas activer leurs effets."
+      },
+      "image": {
+        "id": 44663232
+      }
+    },
+    {
+      "id": 71068247,
+      "set_number": "LTGY-EN086",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Totem Bird",
+        "fr": "Oiseau Totem"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "rank": 3,
+      "atk": 1900,
+      "def": 1400,
+      "text": {
+        "en": "2 Level 3 WIND monsters\nDuring either player's turn, when a Spell/Trap Card is activated: You can detach 2 Xyz Materials from this card; negate the activation, and if you do, destroy it. This card loses 300 ATK while it has no Xyz Materials.",
+        "fr": "2 monstres VENT de Niveau 3\nLorsqu'une Carte Magie/Piège est activée (Effet Rapide) : vous pouvez détacher 2 Matériels de cette carte ; annulez l'activation, et si vous le faites, détruisez-la. Cette carte perd 300 ATK tant qu'elle n'a pas de Matériel."
+      },
+      "image": {
+        "id": 71068247
+      }
+    },
+    {
+      "id": 7452945,
+      "set_number": "LTGY-EN087",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Noble Arms of Destiny",
+        "fr": "Armes Nobles de la Destinée"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "You can only control 1 \"Noble Arms of Destiny\". Equip only to a Warrior-Type monster. Once per turn, the equipped monster cannot be destroyed by battle or by card effects. If this face-up card on the field is destroyed and sent to the Graveyard: You can target 1 Warrior-Type \"Noble Knight\" monster you control; equip this card to that target. You can only use this effect of \"Noble Arms of Destiny\" once per turn.",
+        "fr": "Vous ne pouvez contrôler qu'1 \"Armes Nobles de la Destinée\". Équipable uniquement à un monstre de Type Guerrier. Une fois par tour, le monstre équipé ne peut être détruit ni au combat ni par des effets de carte. Si cette carte face recto sur le Terrain est détruite et envoyée au Cimetière : vous pouvez cibler 1 monstre \"Chevalier Noble\" de Type Guerrier que vous contrôlez ; équipez cette carte à la cible. Vous ne pouvez utiliser cet effet de \"Armes Nobles de la Destinée\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 7452945
+      }
+    },
+    {
+      "id": 43841694,
+      "set_number": "LTGY-EN088",
+      "rarity": "common",
+      "name": {
+        "en": "Spellbook of Miracles",
+        "fr": "Livre de Magie des Miracles"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 Spellcaster-Type Xyz Monster in your Graveyard and up to 2 of your banished \"Spellbook\" Spell Cards; Special Summon that monster, and if you do, attach the targeted \"Spellbook\" Spell Card(s) to it as Xyz Material. You can only activate 1 \"Spellbook of Miracles\" per turn.",
+        "fr": "Ciblez 1 Monstre Xyz de Type Magicien dans votre Cimetière et max. 2 de vos Cartes Magie \"Livre de Magie\" bannies ; Invoquez Spécialement le monstre, et si vous le faites, attachez-lui les Cartes Magie \"Livre de Magie\" ciblées comme Matériels Xyz. Vous ne pouvez activer qu'1 \"Livre de Magie des Miracles\" par tour."
+      },
+      "image": {
+        "id": 43841694
+      }
+    },
+    {
+      "id": 70946699,
+      "set_number": "LTGY-EN089",
+      "rarity": "common",
+      "name": {
+        "en": "Five Brothers Explosion",
+        "fr": "Explosion de la Confrérie des Cinq"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "When this card is activated: Gain 500 LP for each Continuous Spell/Trap Card you control. If this face-up card you control is sent to your Graveyard by your opponent's card effect: Inflict 500 damage to your opponent for each Continuous Spell/Trap Card in your Graveyard.",
+        "fr": "Lorsque cette carte est activée : gagnez 500 LP pour chaque Carte Magie Continue/Piège Continu que vous contrôlez. Si cette carte face recto que vous contrôlez est envoyée à votre Cimetière par un effet de carte de votre adversaire : infligez 500 points de dommages à votre adversaire pour chaque Carte Magie Continue/Piège Continu dans votre Cimetière."
+      },
+      "image": {
+        "id": 70946699
+      }
+    },
+    {
+      "id": 17932494,
+      "set_number": "LTGY-EN090",
+      "rarity": "common",
+      "name": {
+        "en": "Sonic Warrior",
+        "fr": "Guerrier Sonique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "warrior",
+      "level": 2,
+      "atk": 1000,
+      "def": 0,
+      "text": {
+        "en": "If this card is sent to the Graveyard: All Level 2 or lower monsters you currently control gain 500 ATK.",
+        "fr": "Si cette carte est envoyée au Cimetière : tous les monstres de max. Niveau 2 que vous contrôlez actuellement gagnent 500 ATK."
+      },
+      "image": {
+        "id": 17932494
+      }
+    },
+    {
+      "id": 26329679,
+      "set_number": "LTGY-EN091",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Constellar Omega",
+        "fr": "Oméga de la Constellée"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "beast_warrior",
+      "rank": 4,
+      "atk": 2400,
+      "def": 500,
+      "text": {
+        "en": "2 Level 4 LIGHT monsters\r\nOnce per turn (Quick Effect): You can detach 1 material from this card; \"Constellar\" monsters you currently control are unaffected by Spell/Trap effects this turn.",
+        "fr": "2 monstres LUMIÈRE de Niveau 4\nUne fois par tour, durant le tour de chaque joueur : vous pouvez détacher 1 Matériel Xyz de cette carte ; ce tour, tous les monstres \"Constellée\" que vous contrôlez actuellement ne sont pas affectés par des effets de Magie/Piège."
+      },
+      "image": {
+        "id": 26329679
+      }
+    },
+    {
+      "id": 2407234,
+      "set_number": "LTGY-EN092",
+      "rarity": "rare",
+      "name": {
+        "en": "Number 69: Heraldry Crest",
+        "fr": "Numéro 69 : Emblème Héraldique"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "psychic",
+      "rank": 4,
+      "atk": 2600,
+      "def": 1400,
+      "text": {
+        "en": "3 Level 4 monsters\nWhen this card is Special Summoned: Negate the effects of all other face-up Xyz Monsters currently on the field. You can target 1 other face-up Xyz Monster on the field; until the End Phase, this card's name and original effect become the same as that monster. You can only use this effect of \"Number 69: Heraldry Crest\" once per turn.",
+        "fr": "3 monstres de Niveau 4\nLorsque cette carte est Invoquée Spécialement : annulez les effets de tous les autres Monstres Xyz face recto actuellement sur le Terrain. Vous pouvez cibler 1 autre Monstre Xyz face recto sur le Terrain ; jusqu'à la End Phase, le nom et l'effet d'origine de cette carte deviennent les mêmes que ceux du monstre. Vous ne pouvez utiliser cet effet de \"Numéro 69 : Emblème Héraldique\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 2407234
+      }
+    },
+    {
+      "id": 78358521,
+      "set_number": "LTGY-EN093",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Constellar Sombre",
+        "fr": "Sombrero de la Constellée"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 4,
+      "atk": 1550,
+      "def": 1600,
+      "text": {
+        "en": "You can only use each effect of \"Constellar Sombre\" once per turn. While this card is in the Graveyard, if it was sent there this turn, you can Normal Summon 1 \"Constellar\" monster for 1 less Tribute.\nYou can banish 1 \"Constellar\" monster from your Graveyard, then target 1 \"Constellar\" monster in your Graveyard; add that target to your hand, also, this card gains the following effect.\n● This turn: You can activate this effect; Normal Summon 1 \"Constellar\" monster.",
+        "fr": "Vous ne pouvez utiliser chaque effet de \"Sombrero de la Constellée\" qu'une fois par tour. Tant que cette carte est dans le Cimetière, si elle y a été envoyée ce tour, vous pouvez Invoquer Normalement 1 monstre \"Constellée\" avec 1 Sacrifice en moins.\nVous pouvez bannir 1 monstre \"Constellée\" depuis votre Cimetière, puis ciblez 1 monstre \"Constellée\" dans votre Cimetière ; ajoutez la cible à votre main, et aussi, cette carte gagne l'effet suivant.\n●Ce tour : vous pouvez activer cet effet ; Invoquez Normalement 1 monstre \"Constellée\"."
+      },
+      "image": {
+        "id": 78358521
+      }
+    },
+    {
+      "id": 4756629,
+      "set_number": "LTGY-EN094",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Evilswarm Kerykeion",
+        "fr": "Kerykeion Colonie du Mal"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1600,
+      "def": 1550,
+      "text": {
+        "en": "You can only use each effect of \"Evilswarm Kerykeion\" once per turn. While this card is in the Graveyard, if it was sent there this turn, you can Normal Summon 1 \"lswarm\" monster for 1 less Tribute.\nYou can banish 1 \"lswarm\" monster from your Graveyard, then target 1 \"lswarm\" monster in your Graveyard; add that target to your hand, also, this card gains the following effect.\n● This turn: You can activate this effect; Normal Summon 1 \"lswarm\" monster.",
+        "fr": "Vous ne pouvez utiliser chaque effet de \"Kerykeion Colonie du Mal\" qu'une fois par tour. Tant que cette carte est dans le Cimetière, si elle y a été envoyée ce tour, vous pouvez Invoquer Normalement 1 monstre \"Colonie\" avec 1 Sacrifice en moins.\nVous pouvez bannir 1 monstre \"Colonie\" depuis votre Cimetière, puis ciblez 1 monstre \"Colonie\" dans votre Cimetière ; ajoutez la cible à votre main, et aussi, cette carte gagne l'effet suivant.\n●Ce tour : vous pouvez activer cet effet ; Invoquez Normalement 1 monstre \"Colonie\"."
+      },
+      "image": {
+        "id": 4756629
+      }
+    },
+    {
+      "id": 91020571,
+      "set_number": "LTGY-EN095",
+      "rarity": "common",
+      "name": {
+        "en": "Reactan, Dragon Ruler of Pebbles",
+        "fr": "Reactan, Maître Dragon des Pierres"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "dragon",
+      "level": 4,
+      "atk": 1800,
+      "def": 1200,
+      "text": {
+        "en": "You can discard this card AND 1 Dragon-Type or EARTH monster; Special Summon 1 \"Redox, Dragon Ruler of Boulders\" from your Deck. It cannot attack this turn. You can only use the effect of \"Reactan, Dragon Ruler of Pebbles\" once per turn.",
+        "fr": "Vous pouvez défausser cette carte ET 1 monstre de Type Dragon ou TERRE ; Invoquez Spécialement 1 \"Redox, Maître Dragon des Rochers\" depuis votre Deck. Il ne peut pas attaquer ce tour. Vous ne pouvez utiliser l'effet de \"Reactan, Maître Dragon des Pierres\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 91020571
+      }
+    },
+    {
+      "id": 27415516,
+      "set_number": "LTGY-EN096",
+      "rarity": "common",
+      "name": {
+        "en": "Stream, Dragon Ruler of Droplets",
+        "fr": "Stream, Maître Dragon des Gouttes"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "dragon",
+      "level": 4,
+      "atk": 1600,
+      "def": 2000,
+      "text": {
+        "en": "You can discard this card AND 1 Dragon-Type or WATER monster; Special Summon 1 \"Tidal, Dragon Ruler of Waterfalls\" from your Deck. It cannot attack this turn. You can only use the effect of \"Stream, Dragon Ruler of Droplets\" once per turn.",
+        "fr": "Vous pouvez défausser cette carte ET 1 monstre de Type Dragon ou EAU ; Invoquez Spécialement 1 \"Tidal, Maître Dragon des Chutes d'Eau\" depuis votre Deck. Il ne peut pas attaquer ce tour. Vous ne pouvez utiliser l'effet de \"Stream, Maître Dragon des Gouttes\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 27415516
+      }
+    },
+    {
+      "id": 53797637,
+      "set_number": "LTGY-EN097",
+      "rarity": "common",
+      "name": {
+        "en": "Burner, Dragon Ruler of Sparks",
+        "fr": "Burner, Maître Dragon des Étincelles"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "dragon",
+      "level": 3,
+      "atk": 1000,
+      "def": 200,
+      "text": {
+        "en": "You can discard this card AND 1 Dragon-Type or FIRE monster; Special Summon 1 \"Blaster, Dragon Ruler of Infernos\" from your Deck. It cannot attack this turn. You can only use the effect of \"Burner, Dragon Ruler of Sparks\" once per turn.",
+        "fr": "Vous pouvez défausser cette carte ET 1 monstre de Type Dragon ou FEU ; Invoquez Spécialement 1 \"Blaster, Maître Dragon des Brasiers\" depuis votre Deck. Il ne peut pas attaquer ce tour. Vous ne pouvez utiliser l'effet de \"Burner, Maître Dragon des Étincelles\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 53797637
+      }
+    },
+    {
+      "id": 89185742,
+      "set_number": "LTGY-EN098",
+      "rarity": "common",
+      "name": {
+        "en": "Lightning, Dragon Ruler of Drafts",
+        "fr": "Lightning, Maître Dragon des Courants d'Air"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 3,
+      "atk": 500,
+      "def": 1800,
+      "text": {
+        "en": "You can discard this card and 1 Dragon or WIND monster; Special Summon 1 \"Tempest, Dragon Ruler of Storms\" from your Deck, but it cannot attack this turn. You can only use this effect of \"Lightning, Dragon Ruler of Drafts\" once per turn.",
+        "fr": "Vous pouvez défausser cette carte et 1 monstre Dragon ou VENT ; Invoquez Spécialement 1 \"Tempest, Maître Dragon des Tempêtes\" depuis votre Deck, mais il ne peut pas attaquer ce tour. Vous ne pouvez utiliser cet effet de \"Lightning, Maître Dragon des Courants d'Air\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 89185742
+      }
+    },
+    {
+      "id": 54813225,
+      "set_number": "LTGY-EN099",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Duck Fighter",
+        "fr": "Jet Canard"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "machine",
+      "level": 3,
+      "atk": 1300,
+      "def": 1400,
+      "text": {
+        "en": "If this card is in your hand or Graveyard: You can Tribute Tokens whose total Levels equal 3 or more; Special Summon this card. You can only use the effect of \"Duck Fighter\" once per turn.",
+        "fr": "Si cette carte est dans votre main ou Cimetière : vous pouvez Sacrifier des Jetons dont le Niveau total est égal à min. 3 ; Invoquez Spécialement cette carte. Vous ne pouvez utiliser l'effet de \"Jet Canard\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 54813225
+      }
+    }
+  ]
+}

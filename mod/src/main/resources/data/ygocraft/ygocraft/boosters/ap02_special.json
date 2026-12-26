@@ -1,0 +1,29 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Astral Pack Two"
+  },
+  "category": "special",
+  "price": 80,
+  "sets": [
+    "AP02"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 2,
+      "weights": {
+        "common": 1
+      }
+    },
+    {
+      "count": 1,
+      "weights": {
+        "super_rare": 6,
+        "ultra_rare": 3
+      }
+    }
+  ],
+  "cover_card": 74311226,
+  "image_url": "https://images.ygoprodeck.com/images/sets/AP02.jpg"
+}

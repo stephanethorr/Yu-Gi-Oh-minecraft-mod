@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "NUMH",
+  "name": {
+    "en": "Number Hunters"
+  },
+  "release_date": "2013-07-12",
+  "region": "TCG",
+  "category": "classic",
+  "card_count": 60,
+  "cards": "ygocraft:cards/numh.json",
+  "boosters": [
+    "ygocraft:numh_classic"
+  ],
+  "cover_card": 92609670
+}

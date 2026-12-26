@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "HA07",
+  "name": {
+    "en": "Hidden Arsenal 7: Knight of Stars"
+  },
+  "release_date": "2013-04-26",
+  "region": "TCG",
+  "category": "classic",
+  "card_count": 70,
+  "cards": "ygocraft:cards/ha07.json",
+  "boosters": [
+    "ygocraft:ha07_classic"
+  ],
+  "cover_card": 14759024
+}

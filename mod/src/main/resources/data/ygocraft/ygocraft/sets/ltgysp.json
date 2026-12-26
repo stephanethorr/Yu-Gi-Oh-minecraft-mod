@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "LTGYSP",
+  "name": {
+    "en": "Lord of the Tachyon Galaxy Sneak Peek Participation Card"
+  },
+  "release_date": "2013-05-11",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/ltgysp.json",
+  "boosters": [
+    "ygocraft:ltgysp_special"
+  ],
+  "cover_card": 76902476
+}

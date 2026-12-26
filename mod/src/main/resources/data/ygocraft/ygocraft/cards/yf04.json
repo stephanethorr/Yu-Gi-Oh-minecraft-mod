@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "YF04",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-26",
+  "cards": [
+    {
+      "id": 17377751,
+      "set_number": "YF04-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Blackwing - Gram the Shining Star",
+        "fr": "Aile Noire - Gram l'Étoile Brillante"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "winged_beast",
+      "level": 5,
+      "atk": 2200,
+      "def": 1500,
+      "text": {
+        "en": "1 Tuner + 1 or more non-Tuner monsters\nMust first be Synchro Summoned. When this card is Synchro Summoned: You can Special Summon 1 Level 4 or lower non-Tuner \"Blackwing\" monster from your hand, but its effects are negated.",
+        "fr": "1 Syntoniseur + 1 monstre non-Syntoniseur ou plus\nDoit d'abord être Invoquée par Synchronisation. Lorsque cette carte est Invoquée par Synchronisation : vous pouvez Invoquer Spécialement 1 monstre non-Syntoniseur \"Aile Noire\" de max. Niveau 4 depuis votre main, mais ses effets sont annulés."
+      },
+      "image": {
+        "id": 17377751
+      }
+    }
+  ]
+}

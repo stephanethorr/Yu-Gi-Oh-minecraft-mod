@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "J13JUL",
+  "name": {
+    "en": "Weekly Shonen Jump July 2013 membership promotional card"
+  },
+  "release_date": "2013-07-09",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/j13jul.json",
+  "boosters": [
+    "ygocraft:j13jul_special"
+  ],
+  "cover_card": 31563350
+}

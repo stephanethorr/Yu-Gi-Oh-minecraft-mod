@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "YF04",
+  "name": {
+    "en": "Yu-Gi-Oh! 5D's Volume 4 promotional card"
+  },
+  "release_date": "2013-04-02",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/yf04.json",
+  "boosters": [
+    "ygocraft:yf04_special"
+  ],
+  "cover_card": 17377751
+}

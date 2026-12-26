@@ -1,0 +1,539 @@
+{
+  "format": 1,
+  "set": "AP02",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-26",
+  "cards": [
+    {
+      "id": 74311226,
+      "set_number": "AP02-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Atlantean Dragoons",
+        "fr": "Cavalerie Dragon de l'Atlantide"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "sea_serpent",
+      "level": 4,
+      "atk": 1800,
+      "def": 0,
+      "text": {
+        "en": "All Level 3 or lower Sea Serpent-Type monsters you control can attack your opponent directly. When this card is sent to the Graveyard to activate a WATER monster's effect: Add 1 Sea Serpent-Type monster from your Deck to your hand, except \"Atlantean Dragoons\".",
+        "fr": "Tous vos monstres Serpent de Mer de max. Niveau 3 peuvent attaquer directement. Si cette carte est envoyée au Cimetière pour activer un effet de monstre EAU : ajoutez 1 monstre Serpent de Mer (\"Cavalerie Dragon de l'Atlantide\" exclu) depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 74311226
+      }
+    },
+    {
+      "id": 28150174,
+      "set_number": "AP02-EN002",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Photon Papilloperative",
+        "fr": "Papillopérative Photon"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "rank": 4,
+      "atk": 2100,
+      "def": 1800,
+      "text": {
+        "en": "2 Level 4 monsters\nOnce per turn: You can detach 1 Xyz Material from this card, then target 1 Defense Position monster on the field; change it to face-up Attack Position, and if you do, it loses 600 ATK.",
+        "fr": "2 monstres de Niveau 4\nUne fois par tour : vous pouvez détacher 1 Matériel Xyz de cette carte, puis ciblez 1 monstre en Position de Défense sur le Terrain ; changez-le en Position d'Attaque face recto, et si vous le faites, il perd 600 ATK."
+      },
+      "image": {
+        "id": 28150174
+      }
+    },
+    {
+      "id": 25123082,
+      "set_number": "AP02-EN003",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Spellbook of Power",
+        "fr": "Livre de Magie de la Puissance"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 Spellcaster monster you control; this turn, it gains 1000 ATK. And if it does, each time it destroys an opponent's monster by battle this turn: You can add 1 \"Spellbook\" Spell from your Deck to your hand. You can only activate 1 \"Spellbook of Power\" per turn.",
+        "fr": "Ciblez 1 monstre Magicien que vous contrôlez ; ce tour, il gagne 1000 ATK. Et s'il le fait, chaque fois qu'il détruit un monstre de l'adversaire au combat ce tour : vous pouvez ajouter 1 Magie \"Livre de Magie\" depuis votre Deck à votre main. Vous ne pouvez activer qu'1 \"Livre de Magie de la Puissance\" par tour."
+      },
+      "image": {
+        "id": 25123082
+      }
+    },
+    {
+      "id": 25206027,
+      "set_number": "AP02-EN004",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Interplanetarypurplythorny Dragon",
+        "fr": "Dragon Interplanétaireviolépineux"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "level": 5,
+      "atk": 2200,
+      "def": 1100,
+      "text": {
+        "en": "If a monster you control is destroyed by battle or card effect and sent to the Graveyard: You can Special Summon this card from your hand.",
+        "fr": "Si un monstre que vous contrôlez est détruit au combat ou par un effet de carte, et envoyé au Cimetière : vous pouvez Invoquer Spécialement cette carte depuis votre main."
+      },
+      "image": {
+        "id": 25206027
+      }
+    },
+    {
+      "id": 47030842,
+      "set_number": "AP02-EN005",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Geargiaccelerator",
+        "fr": "Geargiaccélérateur"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 4,
+      "atk": 1400,
+      "def": 800,
+      "text": {
+        "en": "If you control a \"Geargia\" monster, you can Special Summon this card (from your hand) in Defense Position. When this card is sent from the field to the Graveyard: You can target 1 \"Geargia\" monster in your Graveyard, except \"Geargiaccelerator\"; add that target to your hand.",
+        "fr": "Si vous contrôlez un monstre \"Geargia\", vous pouvez Invoquer Spécialement cette carte (depuis votre main) en Position de Défense. Lorsque cette carte est envoyée depuis le Terrain au Cimetière : vous pouvez cibler 1 monstre \"Geargia\" (\"Geargiaccélérateur\" exclu) dans votre Cimetière ; ajoutez la cible à votre main."
+      },
+      "image": {
+        "id": 47030842
+      }
+    },
+    {
+      "id": 37104630,
+      "set_number": "AP02-EN006",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Atlantean Heavy Infantry",
+        "fr": "Infanterie Lourde de l'Atlantide"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "sea_serpent",
+      "level": 2,
+      "atk": 0,
+      "def": 1600,
+      "text": {
+        "en": "During your Main Phase, you can Normal Summon 1 Level 4 or lower Sea Serpent-Type monster in addition to your Normal Summon/Set. (You can only gain this effect once per turn.) When this card is sent to the Graveyard to activate a WATER monster's effect: Target 1 face-up card your opponent controls; destroy that target.",
+        "fr": "Durant votre Main Phase, vous pouvez Invoquer Normalement 1 monstre de Type Serpent de Mer de max. Niveau 4 en plus de votre Invocation Normale/Pose. (Vous ne pouvez gagner cet effet qu'une fois par tour.) Lorsque cette carte est envoyée au Cimetière pour activer un effet de monstre EAU : ciblez 1 carte face recto contrôlée par votre adversaire ; détruisez la cible."
+      },
+      "image": {
+        "id": 37104630
+      }
+    },
+    {
+      "id": 84650463,
+      "set_number": "AP02-EN007",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Slushy",
+        "fr": "Barbotine"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 2,
+      "atk": 0,
+      "def": 0,
+      "text": {
+        "en": "When this card is Normal Summoned: You can send 1 \"Slushy\" from your Deck to the GY. If you have 3 copies of \"Slushy\" total, either banished and/or in your GY (combined): You can banish this card from your GY, then target 1 Level 5 or higher Sea Serpent monster in your GY; Special Summon that target. You can only use this effect of \"Slushy\" once per turn.",
+        "fr": "Lorsque cette carte est Invoquée Normalement : vous pouvez envoyer 1 \"Barbotine\" depuis votre Deck au Cimetière. Si vous avez 3 exemplaires de \"Barbotine\" en tout, bannis et/ou dans votre Cimetière : vous pouvez bannir cette carte depuis votre Cimetière, puis ciblez 1 monstre Serpent de Mer de min. Niveau 5 dans votre Cimetière ; Invoquez Spécialement la cible. Vous ne pouvez utiliser cet effet de \"Barbotine\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 84650463
+      }
+    },
+    {
+      "id": 17475251,
+      "set_number": "AP02-EN008",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Brotherhood of the Fire Fist - Hawk",
+        "fr": "Confrérie du Poing de Feu - Faucon"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "beast_warrior",
+      "level": 3,
+      "atk": 200,
+      "def": 1500,
+      "text": {
+        "en": "If this card in its owner's possession is destroyed by an opponent's card (either by battle or by card effect): You can Set 1 \"Fire Formation\" Spell Card directly from your Deck. While you control a \"Fire Formation\" Spell/Trap Card, all \"Fire Fist\" monsters you control gain 500 ATK and DEF.",
+        "fr": "Si cette carte en possession de son propriétaire est détruite par une carte de votre adversaire (au combat ou par un effet de carte) : vous pouvez Poser 1 Carte Magie \"Formation Feu\" directement depuis votre Deck. Tant que vous contrôlez une Carte Magie/Piège \"Formation Feu\", tous les monstres \"Poing de Feu\" que vous contrôlez gagnent 500 ATK/DEF."
+      },
+      "image": {
+        "id": 17475251
+      }
+    },
+    {
+      "id": 44860890,
+      "set_number": "AP02-EN009",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Brotherhood of the Fire Fist - Raven",
+        "fr": "Confrérie du Poing de Feu - Corbeau"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "beast_warrior",
+      "level": 3,
+      "atk": 200,
+      "def": 1800,
+      "text": {
+        "en": "If this card is sent from the field to the GY: You can Set 1 \"Fire Formation\" Spell directly from your Deck. \"Fire Formation\" Spells/Traps you control cannot be destroyed by your opponent's card effects.",
+        "fr": "Si cette carte est envoyée depuis le Terrain au Cimetière : vous pouvez Poser 1 Magie \"Formation Feu\" directement depuis votre Deck. Les Magies/Pièges \"Formation Feu\" que vous contrôlez ne peuvent pas être détruits par des effets de carte de votre adversaire."
+      },
+      "image": {
+        "id": 44860890
+      }
+    },
+    {
+      "id": 75782277,
+      "set_number": "AP02-EN010",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Harpies' Hunting Ground",
+        "fr": "Terrain de Chasse des Harpies"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "All Winged Beast monsters gain 200 ATK/DEF. If any \"Harpie Lady\" or \"Harpie Lady Sisters\" is Normal or Special Summoned: The player who conducted the Summon targets 1 Spell/Trap on the field; that player destroys that target.",
+        "fr": "Tous les monstres Bête Ailée gagnent 200 ATK/DEF. Si \"Dame Harpie\" ou \"Sœurs de Harpie\" sont Invoqués Normalement ou Spécialement : le joueur qui a mené l'Invocation cible 1 Magie/Piège sur le Terrain ; le joueur détruit la cible."
+      },
+      "image": {
+        "id": 75782277
+      }
+    },
+    {
+      "id": 33846209,
+      "set_number": "AP02-EN011",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Gemini Spark",
+        "fr": "Tempête d'Électricité Gémeau"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Tribute 1 face-up Level 4 Gemini monster, then target 1 card on the field; destroy it, and if you do, draw 1 card.",
+        "fr": "Sacrifiez 1 monstre Gémeau de Niveau 4 face recto, puis ciblez 1 carte sur le Terrain ; détruisez-la, et si vous le faites, piochez 1 carte."
+      },
+      "image": {
+        "id": 33846209
+      }
+    },
+    {
+      "id": 6540606,
+      "set_number": "AP02-EN012",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Spiritual Water Art - Aoi",
+        "fr": "Aoi, Artiste de l'Eau Spirituelle"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Tribute 1 WATER monster; look at your opponent's hand, then send 1 card from their hand to the Graveyard.",
+        "fr": "Sacrifiez 1 monstre EAU ; regardez la main de votre adversaire, puis envoyez 1 carte depuis sa main au Cimetière."
+      },
+      "image": {
+        "id": 6540606
+      }
+    },
+    {
+      "id": 59616123,
+      "set_number": "AP02-EN013",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Trap Stun",
+        "fr": "Paralysateur de Piège"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Negate all other Trap effects on the field this turn.",
+        "fr": "Ce tour, annulez tous les autres effets de Piège sur le Terrain."
+      },
+      "image": {
+        "id": 59616123
+      }
+    },
+    {
+      "id": 30532390,
+      "set_number": "AP02-EN014",
+      "rarity": "short_print",
+      "name": {
+        "en": "Sky Scout",
+        "fr": "Éclaireur du Ciel"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 4,
+      "atk": 1800,
+      "def": 600,
+      "text": {
+        "en": "With eyes like a hawk and a flying speed exceeding Mach 5, this monster is a master of the sky.",
+        "fr": "Grâce à ses yeux perçants et sa vitesse de vol dépassant Mach 5, ce monstre est le maître du ciel."
+      },
+      "image": {
+        "id": 30532390
+      }
+    },
+    {
+      "id": 3370104,
+      "set_number": "AP02-EN015",
+      "rarity": "common",
+      "name": {
+        "en": "Cyber Phoenix",
+        "fr": "Cyber Phœnix"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "machine",
+      "level": 4,
+      "atk": 1200,
+      "def": 1600,
+      "text": {
+        "en": "While this card is in Attack Position, negate any Spell/Trap effects that target 1 Machine monster you control (and no other cards). When this card is destroyed by battle and sent to the GY: You can draw 1 card.",
+        "fr": "Tant que cette carte est en Position d'Attaque, annulez les effets de Magie/Piège qui ciblent 1 monstre Machine que vous contrôlez (et aucune autre carte). Lorsque cette carte est détruite au combat et envoyée au Cimetière : vous pouvez piocher 1 carte."
+      },
+      "image": {
+        "id": 3370104
+      }
+    },
+    {
+      "id": 47297616,
+      "set_number": "AP02-EN016",
+      "rarity": "common",
+      "name": {
+        "en": "Light and Darkness Dragon",
+        "fr": "Dragon de la Lumière et des Ténèbres"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 8,
+      "atk": 2800,
+      "def": 2400,
+      "text": {
+        "en": "Cannot be Special Summoned. While face-up on the field, this card is also DARK-Attribute. Once per Chain, during either player's turn, when a Spell Card, Trap Card, or monster effect is activated: This card loses exactly 500 ATK and DEF and that activation is negated. When this card is destroyed and sent to the Graveyard: Target 1 monster in your Graveyard (if possible); destroy all cards you control, also Special Summon that monster (if any).",
+        "fr": "Non Invocable Spécialement. Tant que cette carte est face recto sur le Terrain, elle est aussi TÉNÈBRES. Une fois par Chaîne, durant le tour de chaque joueur, lorsqu'une Carte Magie/Piège ou un effet de monstre est activé : cette carte perd exactement 500 ATK/DEF et l'activation est annulée. Lorsque cette carte est détruite et envoyée au Cimetière : ciblez 1 monstre dans votre Cimetière (si possible) ; détruisez toutes les cartes que vous contrôlez, et aussi, Invoquez Spécialement le monstre (s'il y en a un)."
+      },
+      "image": {
+        "id": 47297616
+      }
+    },
+    {
+      "id": 26732909,
+      "set_number": "AP02-EN017",
+      "rarity": "common",
+      "name": {
+        "en": "Justice of Prophecy",
+        "fr": "Justice de la Prophétie"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "spellcaster",
+      "level": 3,
+      "atk": 1600,
+      "def": 800,
+      "text": {
+        "en": "During your End Phase, if you have activated a \"Spellbook\" Spell Card previously this turn: You can banish this card from the field; add both 1 Level 5 or higher LIGHT or DARK Spellcaster-Type monster and 1 \"Spellbook\" Spell Card from your Deck to your hand. You can only use the effect of \"Justice of Prophecy\" once per turn.",
+        "fr": "Durant votre End Phase, si vous avez activé auparavant une Carte Magie \"Livre de Magie\" ce tour : vous pouvez bannir cette carte depuis le Terrain ; ajoutez 1 monstre LUMIÈRE ou TÉNÈBRES de Type Magicien de min. Niveau 5 et 1 Carte Magie \"Livre de Magie\" depuis votre Deck à votre main. Vous ne pouvez utiliser l'effet de \"Justice de la Prophétie\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 26732909
+      }
+    },
+    {
+      "id": 6840573,
+      "set_number": "AP02-EN018",
+      "rarity": "short_print",
+      "name": {
+        "en": "Barox",
+        "fr": "Barox"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        98818516,
+        15303296
+      ],
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 5,
+      "atk": 1380,
+      "def": 1530,
+      "text": {
+        "en": "\"Frenzied Panda\" + \"Ryu-Kishin\"",
+        "fr": "\"Panda Fou\" + \"Ryu-Kishin\""
+      },
+      "image": {
+        "id": 6840573
+      }
+    },
+    {
+      "id": 67169062,
+      "set_number": "AP02-EN019",
+      "rarity": "common",
+      "name": {
+        "en": "Pot of Avarice",
+        "fr": "Pot d'Avarice"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 5 monsters in your GY; shuffle all 5 into the Deck, then draw 2 cards.",
+        "fr": "Ciblez 5 monstres dans votre Cimetière ; mélangez-les tous les 5 dans le Deck, puis piochez 2 cartes."
+      },
+      "image": {
+        "id": 67169062
+      }
+    },
+    {
+      "id": 1845204,
+      "set_number": "AP02-EN020",
+      "rarity": "common",
+      "name": {
+        "en": "Instant Fusion",
+        "fr": "Fusion Instantanée"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Pay 1000 LP; Special Summon 1 Level 5 or lower Fusion Monster from your Extra Deck, but it cannot attack, also it is destroyed during the End Phase. (This is treated as a Fusion Summon.) You can only activate 1 \"Instant Fusion\" per turn.",
+        "fr": "Payez 1000 LP ; Invoquez Spécialement 1 Monstre Fusion de max. Niveau 5 depuis votre Extra Deck, mais il ne peut pas attaquer, et aussi, il est détruit durant la End Phase. (Ceci est traité comme une Invocation Fusion.) Vous ne pouvez activer qu'1 \"Fusion Instantanée\" par tour."
+      },
+      "image": {
+        "id": 1845204
+      }
+    },
+    {
+      "id": 99995595,
+      "set_number": "AP02-EN021",
+      "rarity": "common",
+      "name": {
+        "en": "Recycling Batteries",
+        "fr": "Batteries de Recyclage"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 2 Thunder-Type monsters with 1500 or less ATK in your Graveyard; add those targets to your hand.",
+        "fr": "Ciblez 2 monstres de Type Tonnerre avec max. 1500 ATK dans votre Cimetière ; ajoutez les cibles à votre main."
+      },
+      "image": {
+        "id": 99995595
+      }
+    },
+    {
+      "id": 31828916,
+      "set_number": "AP02-EN022",
+      "rarity": "common",
+      "name": {
+        "en": "Machina Armored Unit",
+        "fr": "Unité Cuirassée Méchabot"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Once per turn, when a Machine monster is destroyed by battle and sent to your GY: You can Special Summon 1 Machine monster from your Deck that has the same Attribute and less ATK than that destroyed monster in the GY.",
+        "fr": "Une fois par tour, lorsqu'un monstre Machine est détruit au combat et envoyé à votre Cimetière : vous pouvez Invoquer Spécialement 1 monstre Machine depuis votre Deck qui a le même Attribut et une ATK inférieure à celle du monstre détruit dans le Cimetière."
+      },
+      "image": {
+        "id": 31828916
+      }
+    },
+    {
+      "id": 9354555,
+      "set_number": "AP02-EN023",
+      "rarity": "common",
+      "name": {
+        "en": "Photon Veil",
+        "fr": "Voile Photon"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Shuffle 3 LIGHT monsters from your hand into the Deck, then add 1 to 3 Level 4 or lower LIGHT monsters from your Deck to your hand. If you add 2 or more monsters, they must have the same name.",
+        "fr": "Mélangez 3 monstres LUMIÈRE depuis votre main dans le Deck, puis ajoutez 1, 2 ou 3 monstres LUMIÈRE de max. Niveau 4 depuis votre Deck à votre main. Si vous ajoutez min. 2 monstres, ils doivent avoir le même nom."
+      },
+      "image": {
+        "id": 9354555
+      }
+    },
+    {
+      "id": 77778835,
+      "set_number": "AP02-EN024",
+      "rarity": "common",
+      "name": {
+        "en": "Hysteric Party",
+        "fr": "Clique Hystérique"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Activate this card by discarding 1 card; Special Summon as many copies of \"Harpie Lady\" as possible from your Graveyard. When this face-up card leaves the field, destroy those monsters.",
+        "fr": "Activez cette carte en défaussant 1 carte ; Invoquez Spécialement autant d'exemplaires de \"Dame Harpie\" que possible depuis votre Cimetière. Lorsque cette carte face recto quitte le Terrain, détruisez ces monstres."
+      },
+      "image": {
+        "id": 77778835
+      }
+    },
+    {
+      "id": 14342283,
+      "set_number": "AP02-EN025",
+      "rarity": "common",
+      "name": {
+        "en": "Token Stampede",
+        "fr": "Ruée de Jetons"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "All Tokens in Attack Position gain 1000 ATK, also they cannot be destroyed by battle.",
+        "fr": "Tous les Jetons en Position d'Attaque gagnent 1000 ATK, et aussi, ils ne peuvent pas être détruits au combat."
+      },
+      "image": {
+        "id": 14342283
+      }
+    }
+  ]
+}

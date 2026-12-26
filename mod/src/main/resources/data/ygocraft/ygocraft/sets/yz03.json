@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "YZ03",
+  "name": {
+    "en": "Yu-Gi-Oh! ZEXAL Volume 3 promotional card"
+  },
+  "release_date": "2013-06-04",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/yz03.json",
+  "boosters": [
+    "ygocraft:yz03_special"
+  ],
+  "cover_card": 73445448
+}

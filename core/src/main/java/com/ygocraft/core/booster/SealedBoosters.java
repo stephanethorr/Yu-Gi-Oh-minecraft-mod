@@ -438,7 +438,17 @@ public final class SealedBoosters {
             new Bundled("ygocraft:dt07b_classic", "Duel Terminal 7b"),
             new Bundled("ygocraft:sdok_special", "Onslaught of the Fire Kings Structure Deck"),
             new Bundled("ygocraft:ztin_special", "Zexal Collection Tin"),
-            new Bundled("ygocraft:ja1303_special", "Weekly Shonen Jump March 2013 membership promotional card"));
+            new Bundled("ygocraft:ja1303_special", "Weekly Shonen Jump March 2013 membership promotional card"),
+            new Bundled("ygocraft:yf04_special", "Yu-Gi-Oh! 5D's Volume 4 promotional card"),
+            new Bundled("ygocraft:ap02_special", "Astral Pack Two"),
+            new Bundled("ygocraft:ha07_classic", "Hidden Arsenal 7: Knight of Stars"),
+            new Bundled("ygocraft:ltgysp_special", "Lord of the Tachyon Galaxy Sneak Peek Participation Card"),
+            new Bundled("ygocraft:ltgy_classic", "Lord of the Tachyon Galaxy"),
+            new Bundled("ygocraft:yz03_special", "Yu-Gi-Oh! ZEXAL Volume 3 promotional card"),
+            new Bundled("ygocraft:ys13p_special", "Super Starter Power-Up Pack"),
+            new Bundled("ygocraft:ys13_special", "Super Starter: V for Victory"),
+            new Bundled("ygocraft:j13jul_special", "Weekly Shonen Jump July 2013 membership promotional card"),
+            new Bundled("ygocraft:numh_classic", "Number Hunters"));
 
     /** Boosters qui peuvent sortir d'un coffre : non désactivés et avec au moins une carte débloquée, triés par id. */
     public static List<BoosterDefinition> available(Collection<BoosterDefinition> boosters, BoosterOpener opener, Set<String> disabled) {

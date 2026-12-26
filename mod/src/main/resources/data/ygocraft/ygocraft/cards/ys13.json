@@ -1,0 +1,897 @@
+{
+  "format": 1,
+  "set": "YS13",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-26",
+  "cards": [
+    {
+      "id": 38999506,
+      "set_number": "YS13-EN001",
+      "rarity": "common",
+      "name": {
+        "en": "Cosmo Queen",
+        "fr": "Cosmoreine"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 8,
+      "atk": 2900,
+      "def": 2450,
+      "text": {
+        "en": "Queen of the galaxies and mistress of the stars.",
+        "fr": "Reine des galaxies et maître des étoiles."
+      },
+      "image": {
+        "id": 38999506
+      }
+    },
+    {
+      "id": 14214060,
+      "set_number": "YS13-EN002",
+      "rarity": "common",
+      "name": {
+        "en": "Trance the Magic Swordsman",
+        "fr": "Transe le Spadassin Magique"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "spellcaster",
+      "level": 6,
+      "atk": 2600,
+      "def": 200,
+      "text": {
+        "en": "A peculiar magician with considerable abilities. Supposedly, he's just returned from a trip to outer space.",
+        "fr": "Un magicien unique aux pouvoirs considérables. Apparemment, il vient tout juste de rentrer d'un voyage dans l'espace."
+      },
+      "image": {
+        "id": 14214060
+      }
+    },
+    {
+      "id": 50930991,
+      "set_number": "YS13-EN003",
+      "rarity": "common",
+      "name": {
+        "en": "Neo the Magic Swordsman",
+        "fr": "Néo le Spadassin Magique"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1700,
+      "def": 1000,
+      "text": {
+        "en": "A dimensional drifter who not only practices sorcery, but is also a sword and martial arts master.",
+        "fr": "Voyageur dimensionnel qui non seulement pratique la sorcellerie, mais qui est aussi maître en arts martiaux et au maniement de l'épée."
+      },
+      "image": {
+        "id": 50930991
+      }
+    },
+    {
+      "id": 15025844,
+      "set_number": "YS13-EN004",
+      "rarity": "common",
+      "name": {
+        "en": "Mystical Elf",
+        "fr": "Elfe Mystique"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 800,
+      "def": 2000,
+      "text": {
+        "en": "A delicate elf that lacks offense, but has a terrific defense backed by mystical power.",
+        "fr": "Une délicate elfe qui manque d'offensive, mais dont la fantastique défense est renforcée par un pouvoir mystique."
+      },
+      "image": {
+        "id": 15025844
+      }
+    },
+    {
+      "id": 44430454,
+      "set_number": "YS13-EN005",
+      "rarity": "common",
+      "name": {
+        "en": "Chamberlain of the Six Samurai",
+        "fr": "Chambellan des Six Samouraïs"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 3,
+      "atk": 200,
+      "def": 2000,
+      "text": {
+        "en": "The Six Samurai are supported from the shadows by this silent and mysterious warrior. His past is unknown to them, but his countless scars are proof of his experience.",
+        "fr": "Ce silencieux et mystérieux guerrier est l'éminence grise qui aide en secret les Six Samouraïs. Personne ne connaît son passé, mais ses nombreuses cicatrices sont la preuve de son immense expérience."
+      },
+      "image": {
+        "id": 44430454
+      }
+    },
+    {
+      "id": 94203886,
+      "set_number": "YS13-EN006",
+      "rarity": "common",
+      "name": {
+        "en": "Gagaga Child",
+        "fr": "Enfant Gagaga"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 2,
+      "atk": 800,
+      "def": 1200,
+      "text": {
+        "en": "If you control a \"Gagaga\" monster other than \"Gagaga Child\", you can Special Summon this card (from your hand). When you do: You can target 1 \"Gagaga\" monster you control with a different Level than this card; this card's Level becomes the Level of that monster. You cannot conduct your Battle Phase the turn you activate this effect.",
+        "fr": "Si vous contrôlez un monstre \"Gagaga\" (\"Enfant Gagaga\" exclu), vous pouvez Invoquer Spécialement cette carte (depuis votre main). Lorsque vous le faites : vous pouvez cibler 1 monstre \"Gagaga\" que vous contrôlez de Niveau différent de cette carte ; le Niveau de cette carte devient le Niveau du monstre. Vous ne pouvez pas mener votre Battle Phase le tour où vous activez cet effet."
+      },
+      "image": {
+        "id": 94203886
+      }
+    },
+    {
+      "id": 30608985,
+      "set_number": "YS13-EN007",
+      "rarity": "common",
+      "name": {
+        "en": "Magical Undertaker",
+        "fr": "Croque-Mort Magique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 2,
+      "atk": 400,
+      "def": 400,
+      "text": {
+        "en": "FLIP: You can target 1 Level 4 or lower Spellcaster monster in your GY; Special Summon that target.",
+        "fr": "FLIP : Vous pouvez cibler 1 monstre Magicien de max. Niveau 4 dans votre Cimetière ; Invoquez Spécialement la cible."
+      },
+      "image": {
+        "id": 30608985
+      }
+    },
+    {
+      "id": 67692580,
+      "set_number": "YS13-EN008",
+      "rarity": "common",
+      "name": {
+        "en": "Caligo Claw Crow",
+        "fr": "Corbeau à Griffes Caligo"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "winged_beast",
+      "level": 2,
+      "atk": 900,
+      "def": 600,
+      "text": {
+        "en": "If you control a DARK monster, you can Special Summon this card (from your hand). You can only Special Summon \"Caligo Claw Crow\" once per turn this way.",
+        "fr": "Si vous contrôlez un monstre TÉNÈBRES, vous pouvez Invoquer Spécialement cette carte (depuis votre main). Vous ne pouvez Invoquer Spécialement \"Corbeau à Griffes Caligo\" qu'une fois par tour de cette façon."
+      },
+      "image": {
+        "id": 67692580
+      }
+    },
+    {
+      "id": 26082117,
+      "set_number": "YS13-EN009",
+      "rarity": "common",
+      "name": {
+        "en": "Gagaga Magician",
+        "fr": "Magicien Gagaga"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1500,
+      "def": 1000,
+      "text": {
+        "en": "Once per turn: You can declare a Level from 1 to 8; this card becomes that Level until the End Phase. You can only control 1 \"Gagaga Magician\". This card cannot be used as a Synchro Material Monster.",
+        "fr": "Une fois par tour : vous pouvez déclarer un Niveau de 1 à 8 ; jusqu'à la End Phase, cette carte devient de ce Niveau. Vous ne pouvez contrôler qu'1 \"Magicien Gagaga\". Cette carte ne peut pas être utilisée comme Monstre-Matériel de Synchro."
+      },
+      "image": {
+        "id": 26082117
+      }
+    },
+    {
+      "id": 3606728,
+      "set_number": "YS13-EN010",
+      "rarity": "common",
+      "name": {
+        "en": "Gagaga Girl",
+        "fr": "Fille Gagaga"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 3,
+      "atk": 1000,
+      "def": 800,
+      "text": {
+        "en": "You can target 1 \"Gagaga Magician\" you control; this card's Level becomes the Level of that monster. An Xyz Monster that was Summoned using only this card and other \"Gagaga\" monsters as Xyz Material gains this effect.\n● When it is Xyz Summoned: You can target 1 Special Summoned monster your opponent controls; its ATK becomes 0.",
+        "fr": "Vous pouvez cibler 1 \"Magicien Gagaga\" que vous contrôlez ; le Niveau de cette carte devient le Niveau du monstre. Un Monstre Xyz Invoqué en utilisant uniquement cette carte et d'autres monstres \"Gagaga\" comme Matériel Xyz gagne cet effet.\n ●Lorsqu'il est Invoqué par Xyz : vous pouvez cibler 1 monstre Invoqué Spécialement contrôlé par votre adversaire ; son ATK devient 0."
+      },
+      "image": {
+        "id": 3606728
+      }
+    },
+    {
+      "id": 12423762,
+      "set_number": "YS13-EN011",
+      "rarity": "common",
+      "name": {
+        "en": "Gagaga Gardna",
+        "fr": "Gardna Gagaga"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1500,
+      "def": 2000,
+      "text": {
+        "en": "When an opponent's monster declares a direct attack: You can Special Summon this card from your hand. When this card is targeted for an attack: You can discard 1 card; this card cannot be destroyed by that battle.",
+        "fr": "Lorsqu'un monstre de votre adversaire déclare une attaque directe : vous pouvez Invoquer Spécialement cette carte depuis votre main. Lorsque cette carte est ciblée par une attaque : vous pouvez défausser 1 carte ; cette carte ne peut pas être détruite par ce combat."
+      },
+      "image": {
+        "id": 12423762
+      }
+    },
+    {
+      "id": 97896503,
+      "set_number": "YS13-EN012",
+      "rarity": "common",
+      "name": {
+        "en": "Zubaba Knight",
+        "fr": "Chevalier Zubaba"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 3,
+      "atk": 1600,
+      "def": 900,
+      "text": {
+        "en": "At the start of the Damage Step, if this card attacks a face-up Defense Position monster: Destroy that monster.",
+        "fr": "Au début de la Damage Step, si cette carte attaque un monstre en Position de Défense face recto : détruisez le monstre."
+      },
+      "image": {
+        "id": 97896503
+      }
+    },
+    {
+      "id": 24291651,
+      "set_number": "YS13-EN013",
+      "rarity": "common",
+      "name": {
+        "en": "Ganbara Knight",
+        "fr": "Chevalier Ganbara"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 4,
+      "atk": 0,
+      "def": 1800,
+      "text": {
+        "en": "When this face-up Attack Position card is targeted for an attack: You can change it to Defense Position.",
+        "fr": "Lorsque cette carte en Position d'Attaque face recto est ciblée par une attaque : vous pouvez la changer en Position de Défense."
+      },
+      "image": {
+        "id": 24291651
+      }
+    },
+    {
+      "id": 98865920,
+      "set_number": "YS13-EN014",
+      "rarity": "common",
+      "name": {
+        "en": "Achacha Archer",
+        "fr": "Archer Achacha"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "warrior",
+      "level": 3,
+      "atk": 1200,
+      "def": 600,
+      "text": {
+        "en": "When this card is Normal or Flip Summoned: Inflict 500 damage to your opponent.",
+        "fr": "Lorsque cette carte est Invoquée Normalement ou par Flip : infligez 500 points de dommages à votre adversaire."
+      },
+      "image": {
+        "id": 98865920
+      }
+    },
+    {
+      "id": 25259669,
+      "set_number": "YS13-EN015",
+      "rarity": "common",
+      "name": {
+        "en": "Goblindbergh",
+        "fr": "Gobelindbergh"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1400,
+      "def": 0,
+      "text": {
+        "en": "When this card is Normal Summoned: You can Special Summon 1 Level 4 or lower monster from your hand, also, after that, change this card to Defense Position.",
+        "fr": "Lorsque cette carte est Invoquée Normalement : vous pouvez Invoquer Spécialement 1 monstre de max. Niveau 4 depuis votre main, et aussi, après ça, changez cette carte en Position de Défense."
+      },
+      "image": {
+        "id": 25259669
+      }
+    },
+    {
+      "id": 94656263,
+      "set_number": "YS13-EN016",
+      "rarity": "common",
+      "name": {
+        "en": "Kagetokage",
+        "fr": "Kagetokage"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "reptile",
+      "level": 4,
+      "atk": 1100,
+      "def": 1500,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must first be Special Summoned by its own effect. When you Normal Summon a Level 4 monster: You can Special Summon this card from your hand. Cannot be used as Synchro Material.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Doit d'abord être Invoquée Spécialement par son propre effet. Lorsque vous Invoquez Normalement un monstre de Niveau 4 : vous pouvez Invoquer Spécialement cette carte depuis votre main. Non utilisable comme Matériel Synchro."
+      },
+      "image": {
+        "id": 94656263
+      }
+    },
+    {
+      "id": 86039057,
+      "set_number": "YS13-EN017",
+      "rarity": "common",
+      "name": {
+        "en": "Tasuke Knight",
+        "fr": "Chevalier Tasuke"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1700,
+      "def": 100,
+      "text": {
+        "en": "When an opponent's monster declares an attack, while you have no cards in your hand and this card is in your Graveyard: You can Special Summon this card from your Graveyard, then end the Battle Phase. You can only use this effect of \"Tasuke Knight\" once per Duel.",
+        "fr": "Lorsqu'un monstre de votre adversaire déclare une attaque, tant que vous n'avez aucune carte dans votre main et que cette carte est dans votre Cimetière : vous pouvez Invoquer Spécialement cette carte depuis votre Cimetière, puis terminez la Battle Phase. Vous ne pouvez utiliser cet effet de \"Chevalier Tasuke\" qu'une fois par Duel."
+      },
+      "image": {
+        "id": 86039057
+      }
+    },
+    {
+      "id": 76080032,
+      "set_number": "YS13-EN018",
+      "rarity": "common",
+      "name": {
+        "en": "ZW - Unicorn Spear",
+        "fr": "ZW - Lance Unicorne"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "beast",
+      "level": 4,
+      "atk": 1900,
+      "def": 0,
+      "text": {
+        "en": "You can target 1 \"Number C39: Utopia Ray\" you control; equip this card from your hand to that target. It gains 1900 ATK. If the equipped monster battles an opponent's monster, the opponent's monster's effect is negated during the Battle Phase only. You can only control 1 \"ZW - Unicorn Spear\".",
+        "fr": "Vous pouvez cibler 1 \"Numéro C39 : Rayon Utopie\" que vous contrôlez ; équipez cette carte depuis votre main à la cible. Il gagne 1900 ATK. Si le monstre équipé combat un monstre de votre adversaire, durant la Battle Phase uniquement, les effets du monstre de votre adversaire sont annulés. Vous ne pouvez contrôler qu'1 \"ZW - Lance Unicorne\"."
+      },
+      "image": {
+        "id": 76080032
+      }
+    },
+    {
+      "id": 2460565,
+      "set_number": "YS13-EN019",
+      "rarity": "common",
+      "name": {
+        "en": "Marauding Captain",
+        "fr": "Capitaine en Maraude"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 3,
+      "atk": 1200,
+      "def": 400,
+      "text": {
+        "en": "Your opponent cannot target Warrior monsters for attacks, except this one. When this card is Normal Summoned: You can Special Summon 1 Level 4 or lower monster from your hand.",
+        "fr": "Votre adversaire ne peut pas cibler de monstres Guerrier (celui-ci exclu) avec une attaque. Lorsque cette carte est Invoquée Normalement : vous pouvez Invoquer Spécialement 1 monstre de max. Niveau 4 depuis votre main."
+      },
+      "image": {
+        "id": 2460565
+      }
+    },
+    {
+      "id": 45141844,
+      "set_number": "YS13-EN020",
+      "rarity": "common",
+      "name": {
+        "en": "Old Vindictive Magician",
+        "fr": "Vieux Magicien Vindicatif"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 2,
+      "atk": 450,
+      "def": 600,
+      "text": {
+        "en": "FLIP: Target 1 monster your opponent controls; destroy that target.",
+        "fr": "FLIP : Ciblez 1 monstre contrôlé par votre adversaire ; détruisez la cible."
+      },
+      "image": {
+        "id": 45141844
+      }
+    },
+    {
+      "id": 93087299,
+      "set_number": "YS13-EN021",
+      "rarity": "common",
+      "name": {
+        "en": "Swords of Burning Light",
+        "fr": "Épées de Lumière Brûlante"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "While you control no monsters, monsters your opponent controls cannot declare attacks. If you control a monster, or if your opponent has 5 or more cards in their hand, destroy this card.",
+        "fr": "Tant que vous ne contrôlez aucun monstre, les monstres contrôlés par votre adversaire ne peuvent pas déclarer d'attaque. Si vous contrôlez un monstre ou si votre adversaire a min. 5 cartes dans sa main, détruisez cette carte."
+      },
+      "image": {
+        "id": 93087299
+      }
+    },
+    {
+      "id": 22346472,
+      "set_number": "YS13-EN022",
+      "rarity": "common",
+      "name": {
+        "en": "Blustering Winds",
+        "fr": "Vent Époustouflant"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 face-up monster you control; it gains 1000 ATK and DEF until your next Standby Phase.",
+        "fr": "Ciblez 1 monstre face recto que vous contrôlez ; jusqu'à votre prochaine Standby Phase, il gagne 1000 ATK/DEF."
+      },
+      "image": {
+        "id": 22346472
+      }
+    },
+    {
+      "id": 67775894,
+      "set_number": "YS13-EN023",
+      "rarity": "common",
+      "name": {
+        "en": "Wonder Wand",
+        "fr": "Baguette Magique"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Equip only to a Spellcaster monster. It gains 500 ATK. If you control the equipped monster and this card: You can send both to the GY; draw 2 cards.",
+        "fr": "Équipable uniquement à un monstre Magicien. Il gagne 500 ATK. Si vous contrôlez le monstre équipé et cette carte : vous pouvez les envoyer tous les deux au Cimetière ; piochez 2 cartes."
+      },
+      "image": {
+        "id": 67775894
+      }
+    },
+    {
+      "id": 94770493,
+      "set_number": "YS13-EN024",
+      "rarity": "common",
+      "name": {
+        "en": "Double or Nothing!",
+        "fr": "Quitte ou Double !"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "When a monster's attack is negated: Target that monster; it can make a second attack during this Battle Phase, and if it does, its ATK is doubled during the Damage Step only.",
+        "fr": "Lorsqu'une attaque de monstre est annulée : ciblez le monstre ; il peut faire une seconde attaque durant cette Battle Phase, et s'il le fait, son ATK est doublée durant la Damage Step uniquement."
+      },
+      "image": {
+        "id": 94770493
+      }
+    },
+    {
+      "id": 73178098,
+      "set_number": "YS13-EN025",
+      "rarity": "common",
+      "name": {
+        "en": "Ego Boost",
+        "fr": "Boost d'Ego"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "When a monster declares an attack: Target 1 face-up monster on the field; it gains 1000 ATK until the end of the Battle Phase.",
+        "fr": "Lorsqu'un monstre déclare une attaque : ciblez 1 monstre face recto sur le Terrain ; jusqu'à la fin de la Battle Phase, il gagne 1000 ATK."
+      },
+      "image": {
+        "id": 73178098
+      }
+    },
+    {
+      "id": 90673413,
+      "set_number": "YS13-EN026",
+      "rarity": "common",
+      "name": {
+        "en": "Gagagarevenge",
+        "fr": "Gagagarevanche"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Target 1 \"Gagaga\" monster in your Graveyard; Special Summon it and equip it with this card. When this card leaves the field, destroy the equipped monster. When this card is sent to the Graveyard because the equipped monster was used as an Xyz Material: All Xyz Monsters you currently control gain 300 ATK.",
+        "fr": "Ciblez 1 monstre \"Gagaga\" dans votre Cimetière ; Invoquez-le Spécialement et équipez-le avec cette carte. Lorsque cette carte quitte le Terrain, détruisez le monstre équipé. Lorsque cette carte est envoyée au Cimetière parce que le monstre équipé a été utilisé comme Matériel Xyz : tous les Monstres Xyz que vous contrôlez actuellement gagnent 300 ATK."
+      },
+      "image": {
+        "id": 90673413
+      }
+    },
+    {
+      "id": 13032689,
+      "set_number": "YS13-EN027",
+      "rarity": "common",
+      "name": {
+        "en": "Xyz Unit",
+        "fr": "Unité Xyz"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Equip only to a face-up Xyz Monster. It gains ATK equal to its Rank x 200. If the equipped monster you control would detach its Xyz Material to activate its effect: You can detach this card as 1 of the Xyz Materials.",
+        "fr": "Équipable uniquement à un Monstre Xyz face recto. Il gagne une ATK égale à son Rang x 200. Si le monstre équipé que vous contrôlez va détacher son Matériel pour activer son effet : vous pouvez détacher cette carte comme 1 de ses Matériels."
+      },
+      "image": {
+        "id": 13032689
+      }
+    },
+    {
+      "id": 403847,
+      "set_number": "YS13-EN028",
+      "rarity": "common",
+      "name": {
+        "en": "The A. Forces",
+        "fr": "Les Forces A."
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "All Warrior-Type monsters you control gain 200 ATK for each Warrior or Spellcaster-Type monster you control.",
+        "fr": "Tous les monstres de Type Guerrier que vous contrôlez gagnent 200 ATK pour chaque monstre de Type Guerrier ou Magicien que vous contrôlez."
+      },
+      "image": {
+        "id": 403847
+      }
+    },
+    {
+      "id": 32807846,
+      "set_number": "YS13-EN029",
+      "rarity": "common",
+      "name": {
+        "en": "Reinforcement of the Army",
+        "fr": "Renfort de l'Armée"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Add 1 Level 4 or lower Warrior monster from your Deck to your hand.",
+        "fr": "Ajoutez 1 monstre Guerrier de max. Niveau 4 depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 32807846
+      }
+    },
+    {
+      "id": 95281259,
+      "set_number": "YS13-EN030",
+      "rarity": "common",
+      "name": {
+        "en": "The Warrior Returning Alive",
+        "fr": "Le Guerrier Réincarné"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 Warrior-Type monster in your Graveyard; add that target to your hand.",
+        "fr": "Ciblez 1 monstre Guerrier dans votre Cimetière ; ajoutez la cible à votre main."
+      },
+      "image": {
+        "id": 95281259
+      }
+    },
+    {
+      "id": 30585393,
+      "set_number": "YS13-EN031",
+      "rarity": "common",
+      "name": {
+        "en": "Puzzle Reborn",
+        "fr": "Renaissance Puzzle"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "If exactly 1 monster you control (and no other cards) is destroyed by a card effect: Target that monster; Special Summon that target.",
+        "fr": "Si exactement 1 monstre que vous contrôlez (et aucune autre carte) est détruit par un effet de carte : ciblez le monstre ; Invoquez Spécialement la cible."
+      },
+      "image": {
+        "id": 30585393
+      }
+    },
+    {
+      "id": 18446701,
+      "set_number": "YS13-EN032",
+      "rarity": "common",
+      "name": {
+        "en": "Gagagashield",
+        "fr": "Gagagabouclier"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 Spellcaster monster you control; equip this card to that target. Twice per turn, it cannot be destroyed by battle or card effects.",
+        "fr": "Ciblez 1 monstre Magicien que vous contrôlez ; équipez cette carte à la cible. Deux fois par tour, il ne peut être détruit ni au combat ni par des effets de carte."
+      },
+      "image": {
+        "id": 18446701
+      }
+    },
+    {
+      "id": 21843307,
+      "set_number": "YS13-EN033",
+      "rarity": "common",
+      "name": {
+        "en": "Copy Knight",
+        "fr": "Chevalier Copieur"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "When a Level 4 or lower Warrior-Type monster is Normal Summoned to your side of the field: Special Summon this card as a Normal Monster with the same name and Level as the Normal Summoned monster (Warrior-Type/LIGHT/ATK 0/DEF 0). (This card is also still a Trap Card.)",
+        "fr": "Lorsqu'un monstre Guerrier de max. Niveau 4 est Invoqué Normalement sur votre Terrain : Invoquez Spécialement cette carte comme un Monstre Normal du même nom et Niveau que le monstre Invoqué Normalement (Guerrier/LUMIÈRE/ATK 0/DEF 0). (Cette carte est toujours aussi un Piège.)"
+      },
+      "image": {
+        "id": 21843307
+      }
+    },
+    {
+      "id": 86778566,
+      "set_number": "YS13-EN034",
+      "rarity": "common",
+      "name": {
+        "en": "Impenetrable Attack",
+        "fr": "Attaque Impénétrable"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "During the Battle Phase, activate 1 of these effects.\n● Target 1 monster on the field; it cannot be destroyed by battle or by card effects during this Battle Phase.\n● You take no battle damage during this Battle Phase.",
+        "fr": "Durant la Battle Phase, activez 1 de ces effets.\n ●Ciblez 1 monstre sur le Terrain ; durant cette Battle Phase, il ne peut être détruit ni au combat ni par des effets de carte.\n ●Durant cette Battle Phase, vous ne recevez aucun dommage de combat."
+      },
+      "image": {
+        "id": 86778566
+      }
+    },
+    {
+      "id": 59070329,
+      "set_number": "YS13-EN035",
+      "rarity": "common",
+      "name": {
+        "en": "Utopian Aura",
+        "fr": "Aura d'Utopie"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Detach 1 Xyz Material from a monster you control; the face-up Xyz Monsters you currently control cannot be destroyed by card effects until the End Phase.",
+        "fr": "Détachez 1 Matériel d'un monstre que vous contrôlez ; jusqu'à la fin de ce tour, les Monstres Xyz face recto que vous contrôlez actuellement ne peuvent pas être détruits par des effets de carte."
+      },
+      "image": {
+        "id": 59070329
+      }
+    },
+    {
+      "id": 58628539,
+      "set_number": "YS13-EN036",
+      "rarity": "common",
+      "name": {
+        "en": "Xyz Effect",
+        "fr": "Effet Xyz"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When you Xyz Summon a monster: You can target 1 card on the field; destroy it.",
+        "fr": "Lorsque vous Invoquez par Xyz un monstre : vous pouvez cibler 1 carte sur le Terrain ; détruisez-la."
+      },
+      "image": {
+        "id": 58628539
+      }
+    },
+    {
+      "id": 29267084,
+      "set_number": "YS13-EN037",
+      "rarity": "common",
+      "name": {
+        "en": "Shadow Spell",
+        "fr": "Sortilège de l'ombre"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Activate this card by targeting 1 face-up monster your opponent controls; it loses 700 ATK, also it cannot attack or change its battle position. When it leaves the field, destroy this card.",
+        "fr": "Activez cette carte en ciblant 1 monstre face recto contrôlé par votre adversaire ; il perd 700 ATK, et aussi, il ne peut ni attaquer ni changer sa position de combat. Lorsqu'il quitte le Terrain, détruisez cette carte."
+      },
+      "image": {
+        "id": 29267084
+      }
+    },
+    {
+      "id": 60082869,
+      "set_number": "YS13-EN038",
+      "rarity": "common",
+      "name": {
+        "en": "Dust Tornado",
+        "fr": "Tornade de Poussière"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 Spell/Trap your opponent controls; destroy that target, then you can Set 1 Spell/Trap from your hand.",
+        "fr": "Ciblez 1 Magie/Piège contrôlé par votre adversaire ; détruisez la cible, puis vous pouvez Poser 1 Magie/Piège depuis votre main."
+      },
+      "image": {
+        "id": 60082869
+      }
+    },
+    {
+      "id": 97077563,
+      "set_number": "YS13-EN039",
+      "rarity": "common",
+      "name": {
+        "en": "Call of the Haunted",
+        "fr": "Appel de l'Être Hanté"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Activate this card by targeting 1 monster in your GY; Special Summon that target in Attack Position. When this card leaves the field, destroy that monster. When that monster is destroyed, destroy this card.",
+        "fr": "Activez cette carte en ciblant 1 monstre dans votre Cimetière ; Invoquez Spécialement la cible en Position d'Attaque. Lorsque cette carte quitte le Terrain, détruisez le monstre. Lorsque le monstre est détruit, détruisez cette carte."
+      },
+      "image": {
+        "id": 97077563
+      }
+    },
+    {
+      "id": 77538567,
+      "set_number": "YS13-EN040",
+      "rarity": "common",
+      "name": {
+        "en": "Dark Bribe",
+        "fr": "Pot-de-Vin du Temple Maudit"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "When your opponent activates a Spell/Trap Card: Your opponent draws 1 card, also negate the Spell/Trap activation, and if you do, destroy it.",
+        "fr": "Lorsque votre adversaire active une Carte Magie/Piège : votre adversaire pioche 1 carte, et aussi, annulez l'activation de la Magie/Piège, et si vous le faites, détruisez-la."
+      },
+      "image": {
+        "id": 77538567
+      }
+    },
+    {
+      "id": 84013238,
+      "set_number": "YS13-EN041",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Number 39: Utopia"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "rank": 4,
+      "atk": 2500,
+      "def": 2000,
+      "text": {
+        "en": "2 Level 4 monsters\r\nWhen a monster declares an attack: You can detach 1 material from this card; negate the attack. If this card is targeted for an attack, while it has no material: Destroy this card."
+      },
+      "image": {
+        "id": 84013238
+      }
+    },
+    {
+      "id": 56840427,
+      "set_number": "YS13-EN042",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Number C39: Utopia Ray",
+        "fr": "Numéro C39 : Rayon Utopie"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "rank": 4,
+      "atk": 2500,
+      "def": 2000,
+      "text": {
+        "en": "3 Level 4 LIGHT monsters\nYou can also Xyz Summon this card by using a \"Number 39: Utopia\" you control as the Xyz Material. (Xyz Materials attached to that monster also become Xyz Materials on this card.) You can detach 1 Xyz Material from this card; it gains 500 ATK and 1 monster your opponent controls loses 1000 ATK, until the End Phase. You must have 1000 Life Points or less to activate and to resolve this effect.",
+        "fr": "3 monstres LUMIÈRE de Niveau 4\nVous pouvez aussi Invoquer par Xyz cette carte en utilisant \"Numéro 39 : Utopie\" que vous contrôlez comme Matériel. (Transférez ses Matériels à cette carte.) Vous pouvez détacher 1 Matériel de cette carte ; elle gagne 500 ATK jusqu'à la fin de ce tour, et si elle le fait, 1 monstre contrôlé par votre adversaire perd 1000 ATK jusqu'à la fin de ce tour. Vous devez avoir max. 1000 LP pour activer et résoudre cet effet."
+      },
+      "image": {
+        "id": 56840427
+      }
+    }
+  ]
+}

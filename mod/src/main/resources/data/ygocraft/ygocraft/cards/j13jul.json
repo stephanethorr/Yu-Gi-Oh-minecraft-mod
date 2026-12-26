@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "J13JUL",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-26",
+  "cards": [
+    {
+      "id": 31563350,
+      "set_number": "JUMP-EN065",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Zubaba General",
+        "fr": "Général Zubaba"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "rank": 4,
+      "atk": 2000,
+      "def": 1000,
+      "text": {
+        "en": "2 Level 4 monsters\nOnce per turn: You can detach 1 Xyz Material from this card; equip 1 Warrior-Type monster from your hand to this card. This card gains ATK equal to the combined ATK of the monsters equipped to it by this effect.",
+        "fr": "2 monstres de Niveau 4\nUne fois par tour : vous pouvez détacher 1 Matériel Xyz de cette carte ; équipez 1 monstre de Type Guerrier depuis votre main à cette carte. Cette carte gagne une ATK égale à la somme des ATK des monstres qui lui sont équipés par cet effet."
+      },
+      "image": {
+        "id": 31563350
+      }
+    }
+  ]
+}
