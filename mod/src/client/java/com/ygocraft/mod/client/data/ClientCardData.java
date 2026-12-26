@@ -395,6 +395,7 @@ public final class ClientCardData {
         token(15394084L, "Nordic Beast Token", "Jeton Bête Nordique", "EARTH", "beast", 3, 0, 0);
         token(40844553L, "Einherjar Token", "Jeton Einherjar", "EARTH", "warrior", 4, 1000, 1000);
         token(70391589L, "Siphon Token", "Jeton Siphon", "DARK", "spellcaster", 1, 0, 0);
+        token(7392746L, "Chewbone Jr. Token", "Jeton Mâchos Junior", "EARTH", "zombie", 1, 100, 300);
     }
 
     /** Empreintes des fichiers connus (pour ne demander au serveur que ce qui manque). */
