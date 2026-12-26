@@ -187,7 +187,7 @@ final class AnprScriptsH {
                 effectH("grave_boost", QUICK).allowedInDamageStep()
                         .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && myTurn(ctx) && ctx.damageNotYetCalculated()
                                 && !ctx.sentToGraveyardThisTurn(ctx.source()) && ctx.canBanishFromGraveyard())
-                        .cost(Cost.of(EffectContext::canBanishFromGraveyard, ctx -> ctx.banish(ctx.source())))
+                        .cost(Cost.banishing(Cost.of(EffectContext::canBanishFromGraveyard, ctx -> ctx.banish(ctx.source()))))
                         .target(Targeting.exactly(1, AnprScriptsH::ownMonster))
                         .resolve(ctx -> boost(ctx, 800)));
 

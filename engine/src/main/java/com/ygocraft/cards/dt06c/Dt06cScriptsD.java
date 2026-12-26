@@ -144,10 +144,10 @@ final class Dt06cScriptsD {
                 on("grave_boost", EffectType.TRIGGER).optional().allowedInDamageStep()
                         .when((ctx, e) -> e instanceof DuelEvent.CardMoved m && m.uid() == ctx.source().uid && m.to() == ZoneType.GRAVEYARD
                                 && ctx.source().zone() == ZoneType.GRAVEYARD && ctx.previousCardCounter(ctx.source(), "particle") > 0)
-                        .cost(Cost.of(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && ctx.canBanish(), ctx -> {
+                        .cost(Cost.banishing(Cost.of(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && ctx.canBanish(), ctx -> {
                             ctx.setCostValue(ctx.previousCardCounter(ctx.source(), "particle") - 1);
                             ctx.banish(ctx.source());
-                        }))
+                        })))
                         .target(Targeting.exactly(1, (ctx, c) -> {
                             int made = ctx.source().zone() == ZoneType.GRAVEYARD ? ctx.previousCardCounter(ctx.source(), "particle") - 1 : ctx.costValue();
                             CardInstance fusion = made < 0 ? null : ctx.state().card(made);

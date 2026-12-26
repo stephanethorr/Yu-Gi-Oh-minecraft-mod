@@ -120,6 +120,7 @@ class LodBatchBTest {
         d.grave("Celtic Guardian", 0);
         d.grave("Celtic Guardian", 0);
         d.grave("Beaver Warrior", 1);
+        d.grave("Beaver Warrior", 1);
         d.activate(0, demolition, "demolish");                            // tour 1 (le vôtre) : 500 LP payés
         d.settle();
         assertEquals(7500, d.lp(0));
@@ -136,7 +137,7 @@ class LodBatchBTest {
     }
 
     @Test
-    void soulDemolitionEachPlayerBanishesFromTheirOwnGraveyardTurnPlayerFirst() {
+    void soulDemolitionEachPlayerChoosesInTheOpponentsGraveyardTurnPlayerFirstAtActivation() {
         RealDuel d = new RealDuel();
         CardInstance demolition = d.setCard("Soul Demolition", 0);
         d.activate(0, demolition);
@@ -146,16 +147,14 @@ class LodBatchBTest {
         CardInstance theirs = d.grave("Blue-Eyes White Dragon", 1);
         d.grave("Pot of Greed", 1);                                       // pas un monstre
         d.activate(0, demolition, "demolish");
-        d.passAll();
         PendingDecision.SelectCards first = question(d);
-        assertEquals("ygocraft.select.soul_demolition", first.promptKey());
         assertEquals(0, first.player(), "le joueur du tour choisit d'abord");
-        assertEquals(List.of(mine.uid), first.candidates());
-        d.ok(0, new Action.Select(List.of(mine.uid)));
+        assertEquals(List.of(theirs.uid), first.candidates(), "dans le Cimetière ADVERSE");
+        d.ok(0, new Action.Select(List.of(theirs.uid)));
         PendingDecision.SelectCards second = question(d);
         assertEquals(1, second.player());
-        assertEquals(List.of(theirs.uid), second.candidates(), "seulement les monstres de SON Cimetière");
-        d.ok(1, new Action.Select(List.of(theirs.uid)));
+        assertEquals(List.of(mine.uid), second.candidates());
+        d.ok(1, new Action.Select(List.of(mine.uid)));
         d.settle();
         assertEquals(ZoneType.BANISHED, mine.zone());
         assertEquals(ZoneType.BANISHED, theirs.zone());
@@ -163,23 +162,17 @@ class LodBatchBTest {
     }
 
     @Test
-    void soulDemolitionNeedsAFaceUpFiendAndAMonsterInAGraveyard() {
+    void soulDemolitionNeedsAFaceUpFiendAndAMonsterInBothGraveyards() {
         RealDuel d = new RealDuel();
         CardInstance demolition = d.setCard("Soul Demolition", 0);
         d.activate(0, demolition);
         d.settle();
         d.grave("Celtic Guardian", 1);
-        d.monster("Summoned Skull", 0, BattlePosition.FACE_DOWN_DEFENSE);
-        assertTrue(d.offer(0, demolition, "demolish").isEmpty(), "Démon face verso : son Type n'est pas connu");
         d.monster("Feral Imp", 0);
+        assertTrue(d.offer(0, demolition, "demolish").isEmpty(), "il en faut dans les deux Cimetières");
+        d.grave("Celtic Guardian", 0);
         assertTrue(d.offer(0, demolition, "demolish").isPresent());
-        d.activate(0, demolition, "demolish");
-        d.settle();                                                       // seul l'adversaire a un monstre à bannir
-        assertTrue(d.where(1, ZoneType.GRAVEYARD, c -> true).isEmpty());
-        assertTrue(d.offer(0, demolition, "demolish").isEmpty(), "plus aucun monstre dans les Cimetières");
     }
-
-    // ------------------------------------------------------------------ The Dragon's Bead
 
     @Test
     void dragonsBeadNegatesATrapThatTargetsADragon() {

@@ -87,6 +87,8 @@ class TdgsMonsterTest {
         d.settle();
         assertEquals(8000 - 1300, d.lp(1));
         assertEquals(ATK, now(d, wall).position());
+        CardInstance other = d.monster("Beaver Warrior", 1);
+        assertFalse(d.submit(0, new Action.DeclareAttack(nitro.uid, other.uid)).accepted(), "2e attaque : ce monstre seulement");
         assertTrue(d.submit(0, new Action.DeclareAttack(nitro.uid, wall.uid)).accepted());
     }
 
@@ -352,8 +354,8 @@ class TdgsMonsterTest {
         d.untilOffered(0, commander);
         d.activate(0, commander);
         for (int i = 0; i < 10 && d.decision() instanceof PendingDecision.SelectCards s; i++) d.ok(s.player(), new Action.Select(List.of(s.candidates().getLast())));
+        assertEquals(7500, d.lp(0), "500 LP payés à l'activation, avant la résolution");
         d.settle();
-        assertTrue(d.lp(0) <= 7900, "des LP payés");
         assertTrue(d.atk(skull) < 1400 || zone(d, skull) == ZoneType.GRAVEYARD);
     }
 

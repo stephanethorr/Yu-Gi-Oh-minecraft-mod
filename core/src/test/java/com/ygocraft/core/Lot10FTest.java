@@ -292,6 +292,22 @@ class Lot10FTest {
     }
 
     @Test
+    void assemblyLineCountsADestroyedMachineToken() {
+        RealDuel d = turn(3);
+        CardInstance line = d.hand("Machine Assembly Line", 0);
+        CardInstance token = d.e.state().createToken(com.ygocraft.engine.card.CardData.monster(1L, "Machine Token",
+                new com.ygocraft.engine.card.MonsterData(com.ygocraft.engine.card.MonsterFrame.NORMAL, java.util.Set.of(),
+                        com.ygocraft.engine.card.Attribute.EARTH, com.ygocraft.engine.card.MonsterRace.MACHINE, 1, 0, 0), "t"), 0, 0);
+        token.setPosition(com.ygocraft.engine.state.BattlePosition.FACE_UP_ATTACK);
+        token.setFaceUp(true);
+        d.activate(0, line);
+        d.settle();
+        d.activate(0, d.hand("Dark Hole", 0));
+        d.settle();
+        assertEquals("2", String.valueOf(d.e.viewFor(0).markersOf(line.uid).getFirst().value()));
+    }
+
+    @Test
     void assemblyLineSpecialSummonsAMachineUpToItsCounterLevel() {
         RealDuel d = turn(3);
         CardInstance line = d.hand("Machine Assembly Line", 0);

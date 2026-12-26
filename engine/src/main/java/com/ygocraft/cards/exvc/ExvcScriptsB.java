@@ -199,8 +199,11 @@ public final class ExvcScriptsB {
                         .cost(Cost.of(ctx -> true, ctx -> ctx.setCostValue(ctx.attacker() == null ? -1 : ctx.attacker().uid)))
                         .resolve(ctx -> {
                             int uid = ctx.costValue();
-                            // shortcut: vaut aussi pour une 2e attaque du même monstre ce tour ; à limiter au combat si un Meklord attaque 2 fois.
-                            ctx.restrictThisTurn(RestrictionKind.PIERCING, (x, c) -> c.uid == uid && x.attacker() == c);
+                            CardInstance by = ctx.state().card(uid);
+                            if (by == null) return;
+                            int attack = by.attacksThisTurn();                  // « during that battle » : cette attaque seulement
+                            ctx.restrictThisTurn(RestrictionKind.PIERCING,
+                                    (x, c) -> c.uid == uid && x.attacker() == c && c.attacksThisTurn() == attack);
                         }));
 
         // Meklord Army of Skiel

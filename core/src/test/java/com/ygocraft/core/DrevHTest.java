@@ -705,4 +705,15 @@ class DrevHTest {
         assertEquals(ZoneType.GRAVEYARD, zone(d, mono));
         assertEquals(ZoneType.BANISHED, zone(d, fusion));
     }
+    @Test
+    void mineMoleIsBanishedByAnOpposingEffectThatDoesNotStartAChain() {
+        RealDuel d = turn(1);
+        d.monster("Mine Mole", 0);
+        CardInstance second = d.hand("Mine Mole", 0);
+        d.monster("Kotodama", 1);
+        d.ok(0, new Action.NormalSummon(second.uid, java.util.List.of(), 1));
+        d.settle();
+        assertEquals(ZoneType.BANISHED, second.zone());
+    }
+
 }

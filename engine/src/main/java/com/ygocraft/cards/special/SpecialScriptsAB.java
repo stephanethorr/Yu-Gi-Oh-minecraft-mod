@@ -145,7 +145,7 @@ final class SpecialScriptsAB {
         // Destiny HERO - Malicious — bannissez-le du Cimetière : Invoquez un autre Malicious du Deck.
         r.register(SimpleScript.of(9411399L, EffectDefinition.builder("grave_malice", IGNITION).specialSummons()
                 .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && room(ctx) && !malicious(ctx).isEmpty())
-                .cost(Cost.of(EffectContext::canBanishFromGraveyard, ctx -> ctx.banish(ctx.source())))
+                .cost(Cost.banishing(Cost.of(EffectContext::canBanishFromGraveyard, ctx -> ctx.banish(ctx.source()))))
                 .resolve(ctx -> summonFromDeck(ctx, malicious(ctx))).build()));
 
         // Destiny Draw — défaussez 1 Destiny HERO : piochez 2 cartes.

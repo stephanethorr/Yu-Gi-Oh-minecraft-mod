@@ -283,7 +283,7 @@ final class CblzScriptsH {
                 on("grave_negate", QUICK)
                         .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && ctx.state().turnPlayer() == ctx.controller()
                                 && !ctx.sentToGraveyardThisTurn(ctx.source()) && ctx.canBanishFromGraveyard())
-                        .cost(Cost.of(EffectContext::canBanishFromGraveyard, ctx -> ctx.banish(ctx.source())))
+                        .cost(Cost.banishing(Cost.of(EffectContext::canBanishFromGraveyard, ctx -> ctx.banish(ctx.source()))))
                         .target(Targeting.exactly(1, CblzScriptsH::negatable))
                         .resolve(CblzScriptsH::breakthrough).build());
 

@@ -224,7 +224,7 @@ final class AbpfScriptsA {
         List<EffectDefinition> ruin = new ArrayList<>(MrlScripts.ritualSpell(52913738L, m -> m.name().equals("Garlandolf, King of Destruction"), false).effects());
         ruin.add(on("grave_ruin", IGNITION)
                 .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD)
-                .cost(Cost.of(ctx -> true, ctx -> ctx.banish(ctx.source())))
+                .cost(Cost.banishing(Cost.of(ctx -> true, ctx -> ctx.banish(ctx.source()))))
                 .resolve(ctx -> ctx.restrictThisTurn(RestrictionKind.BATTLE_VICTIMS_TO_DECK_TOP, AbpfScriptsA::myRitual)).build());
         r.register(new SimpleScript(52913738L, ruin));
 

@@ -62,10 +62,10 @@ final class CblzScriptsF {
                 .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && ctx.state().phase() == Phase.BATTLE
                         && ctx.state().battleStep() == BattleStep.BATTLE && ctx.attacker() != null && ctx.canBanishFromGraveyard()
                         && !ctx.usedOncePerDuel("bacon"))
-                .cost(Cost.of(ctx -> !ctx.usedOncePerDuel("bacon") && ctx.canBanishFromGraveyard(), ctx -> {
+                .cost(Cost.banishing(Cost.of(ctx -> !ctx.usedOncePerDuel("bacon") && ctx.canBanishFromGraveyard(), ctx -> {
                     ctx.markUsedOncePerDuel("bacon");
                     ctx.banish(ctx.source());
-                }))
+                })))
                 .resolve(EffectContext::negateAttack).build()));
 
         // Garbage Ogre — envoyez-le de la main : cherchez « Garbage Lord ».

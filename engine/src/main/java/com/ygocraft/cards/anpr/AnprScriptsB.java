@@ -190,7 +190,7 @@ final class AnprScriptsB {
                 .destroysTargets().threatensMonsters(MonsterThreat.TARGETED_MONSTER)
                 .when((ctx, e) -> ctx.source().zone() == ZoneType.GRAVEYARD && loneSynchro(ctx) != null)
                 .condition(ctx -> ctx.canBanishFromGraveyard())
-                .cost(Cost.of(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD, ctx -> ctx.banish(ctx.source())))
+                .cost(Cost.banishing(Cost.of(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD, ctx -> ctx.banish(ctx.source()))))
                 .target(Targeting.exactly(1, (ctx, c) -> c == loneSynchro(ctx)))
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);

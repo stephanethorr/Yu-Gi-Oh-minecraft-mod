@@ -34,6 +34,14 @@ public final class EffectParts {
         /** Ce coût Sacrifie une carte (impayable sous Mask of Restrict). */
         default boolean tributes() { return false; }
 
+        /** Coût sans choix qui bannit une carte : impayable si le joueur ne peut pas bannir (Chaos Hunter, Imperial Iron Wall). */
+        static Cost banishing(Cost inner) {
+            return new Cost() {
+                public boolean canPay(EffectContext ctx) { return ctx.canBanish() && inner.canPay(ctx); }
+                public void pay(EffectContext ctx) { inner.pay(ctx); }
+            };
+        }
+
         /** Coût sans choix qui Sacrifie une carte (« Tribute this card ») : impayable si la carte ne peut pas être Sacrifiée. */
         static Cost tributing(Cost inner) {
             return new Cost() {
@@ -102,9 +110,12 @@ public final class EffectParts {
                            int count,
                            java.util.function.BiConsumer<EffectContext, java.util.List<com.ygocraft.engine.state.CardInstance>> payWith) {
             boolean discarding = promptKey.equals("ygocraft.select.discard_cost");
+            boolean banishing = promptKey.startsWith("ygocraft.select.banish");     // par convention, les coûts qui bannissent
             boolean tributing = promptKey.startsWith("ygocraft.select.tribute");   // par convention, tous les choix de Sacrifice
             java.util.function.Function<EffectContext, java.util.List<com.ygocraft.engine.state.CardInstance>> cards = !tributing
-                    ? candidates : ctx -> tributable(ctx, candidates, count);
+                    ? !banishing ? candidates : ctx -> ctx.canBanish() ? candidates.apply(ctx)
+                            : candidates.apply(ctx).stream().filter(com.ygocraft.engine.state.CardInstance::isToken).toList()
+                    : ctx -> tributable(ctx, candidates, count);
             return new Cost() {
                 public boolean canPay(EffectContext ctx) {
                     if (discarding && ctx.isRuleActive(RestrictionKind.NO_DISCARD_COSTS)) return false;   // Goblin of Greed
@@ -280,6 +291,14 @@ public final class EffectParts {
     /** Déclaration à l'activation : une option parmi {@code optionKeys} (clés de traduction ou « card:ID »). */
     public record Declaration(String promptKey, java.util.List<String> optionKeys) {}
 
+    /** Voir {@link Targeting#eachPlayer}. */
+    public record PerPlayer(java.util.function.BiFunction<EffectContext, Integer, java.util.List<com.ygocraft.engine.state.CardInstance>> choices)
+            implements CardFilter {
+        @Override public boolean test(EffectContext ctx, com.ygocraft.engine.state.CardInstance c) {
+            return choices.apply(ctx, 0).contains(c) || choices.apply(ctx, 1).contains(c);
+        }
+    }
+
     /** Filtre de carte (cibles, effets de zone, auras). */
     @FunctionalInterface
     public interface CardFilter {
@@ -330,6 +349,14 @@ public final class EffectParts {
         public Targeting now(EffectContext ctx) { return source == null ? this : source.apply(ctx); }
 
         public boolean setAllowed(EffectContext ctx, List<CardInstance> chosen) { return setRule == null || setRule.test(ctx, chosen); }
+
+        /**
+         * « Each player targets 1 … » : chacun choisit la sienne à l'activation (après le coût), le joueur du tour d'abord ; un
+         * joueur sans candidate est sauté (exiger les deux = à mettre dans la condition). Cibles lues à la résolution.
+         */
+        public static Targeting eachPlayer(java.util.function.BiFunction<EffectContext, Integer, List<CardInstance>> choices) {
+            return new Targeting(0, 0, new PerPlayer(choices), null, true, null);
+        }
 
         public static Targeting exactly(int n, CardFilter f) { return new Targeting(n, n, f); }
         public static Targeting upTo(int n, CardFilter f) { return new Targeting(1, n, f); }
@@ -1037,7 +1064,11 @@ public final class EffectParts {
         /** les monstres face recto concernés sont de Type Plante (Ivy Shackles) */
         TREATED_AS_PLANT,
         /** « if this card would be destroyed, destroy the monster equipped to it instead » : le filtre désigne la carte équipée sacrifiée (Mermaid Archer) */
+        /** « If this face-up card is destroyed while in the Monster Zone, you can equip it to [filtre] instead » : demandé (Dragunity Javelin). */
+        MAY_EQUIP_SELF_INSTEAD,
         DESTROYS_EQUIP_INSTEAD,
+        /** idem, au combat seulement et « you can » : demandé (Underground Arachnid) */
+        OPTIONAL_DESTROYS_EQUIP_INSTEAD_IN_BATTLE,
         /** « You can Normal Summon 1 [filtre] monster in addition to your Normal Summon/Set » (Brain Research Lab), pour son contrôleur */
         EXTRA_NORMAL_SUMMON,
         /** activer un effet d'un monstre concerné : un Compteur sur la source peut remplacer le paiement de LP (Brain Research Lab) */

@@ -114,7 +114,7 @@ final class TshdScriptsA {
         EffectDefinition recall = on("dawn_recall", TRIGGER).optional()
                 .when((ctx, e) -> ctx.source().zone() == ZoneType.GRAVEYARD && e instanceof DuelEvent.Summoned s && s.type() == SummonType.RITUAL
                         && ctx.state().card(s.uid()) != null && ctx.cardCounter(ctx.state().card(s.uid()), "dawn") == ctx.source().uid + 1)
-                .cost(Cost.of(ctx -> true, ctx -> ctx.banish(ctx.source())))
+                .cost(Cost.banishing(Cost.of(ctx -> true, ctx -> ctx.banish(ctx.source()))))
                 .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller() && c.data.isMonster()
                         && ctx.state().monstersOnField().stream().anyMatch(m -> ctx.cardCounter(m, "dawn") == ctx.source().uid + 1
                         && ctx.tributedForSummonOf(c, m))))

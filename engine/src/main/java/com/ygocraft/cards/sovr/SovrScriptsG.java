@@ -435,7 +435,7 @@ final class SovrScriptsG {
         List<EffectDefinition> grace = new ArrayList<>(MrlScripts.ritualSpell(60234913L, 61757117L).effects());
         grace.add(EffectDefinition.builder("grave_grace", IGNITION)
                 .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && !ritualsUp(ctx).isEmpty())
-                .cost(Cost.of(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && ctx.canBanishFromGraveyard(), ctx -> ctx.banish(ctx.source())))
+                .cost(Cost.banishing(Cost.of(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && ctx.canBanishFromGraveyard(), ctx -> ctx.banish(ctx.source()))))
                 .resolve(ctx -> {
                     List<CardInstance> list = ritualsUp(ctx);
                     if (list.isEmpty()) return;

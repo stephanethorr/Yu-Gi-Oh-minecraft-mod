@@ -419,8 +419,8 @@ final class StblScriptsA {
                         }),
                 on("grave_tune", IGNITION)
                         .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD)
-                        .cost(Cost.declaring(Cost.of(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && ctx.canBanishFromGraveyard(),
-                                ctx -> ctx.banish(ctx.source())), "ygocraft.select.declare_attribute", ctx -> attributeKeys()))
+                        .cost(Cost.declaring(Cost.banishing(Cost.of(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && ctx.canBanishFromGraveyard(),
+                                ctx -> ctx.banish(ctx.source()))), "ygocraft.select.declare_attribute", ctx -> attributeKeys()))
                         .target(Targeting.exactly(1, (ctx, c) -> symphonic(c) && c.controller() == ctx.controller()))
                         .resolve(ctx -> {
                             if (ctx.isStillValidTarget(ctx.target(0))) ctx.changeAttribute(ctx.target(0), ATTRIBUTES[ctx.costValue()], false);

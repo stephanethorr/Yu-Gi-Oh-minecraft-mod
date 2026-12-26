@@ -30,6 +30,21 @@ class StblDWattTest {
     static int damage(RealDuel d, int p) { return 8000 - d.lp(p); }
 
     @Test
+    void wattgiraffeSilencesTriggeringTrapsToo() {
+        RealDuel d = main();
+        CardInstance giraffe = d.monster("Wattgiraffe", 0), statue = d.setCard("Statue of the Wicked", 1);
+        d.toBattle(3);
+        d.ok(0, new Action.DeclareAttack(giraffe.uid, Action.DeclareAttack.DIRECT));
+        d.settle();
+        d.ok(0, new Action.NextPhase());
+        d.settle();
+        d.activate(0, d.hand("Mystical Space Typhoon", 0), statue);
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, statue));
+        assertTrue(d.e.state().player(1).monsters().isEmpty(), "pas de Jeton : l'adversaire ne peut rien activer");
+    }
+
+    @Test
     void wattkiwiShieldsOnlyAttackingWatts() {
         RealDuel d = main();
         d.monster("Wattkiwi", 0);

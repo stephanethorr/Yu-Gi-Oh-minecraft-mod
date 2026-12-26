@@ -443,6 +443,17 @@ class ReduHTest {
     }
 
     @Test
+    void reboundIgnoresTheOtherEffectOfACardThatAlsoReturnsToTheHand() {
+        RealDuel d = new RealDuel();
+        CardInstance trap = d.setCard("Rebound", 1), victim = d.monster("Battle Ox", 1);
+        d.advanceTo(3, Phase.MAIN1);
+        CardInstance night = d.monster("Night Assailant", 0, BattlePosition.FACE_DOWN_DEFENSE);
+        d.ok(0, new Action.FlipSummon(night.uid));
+        d.ok(0, new Action.Activate(night.uid, "flip", java.util.List.of(victim.uid)));
+        d.assertNeverOffered(1, trap);
+    }
+
+    @Test
     void reboundIgnoresOtherEffectsAndDrawsWhenDestroyedSet() {
         RealDuel d = turn(1);
         CardInstance trap = d.setCard("Rebound", 1);

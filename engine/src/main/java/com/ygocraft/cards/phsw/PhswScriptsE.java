@@ -109,7 +109,7 @@ final class PhswScriptsE {
                         .resolve(ctx -> ctx.halveDamageThisTurn(ctx.controller())).build(),
                 on("grave_diet", EffectType.QUICK).allowedInDamageStep()
                         .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && ctx.canBanishFromGraveyard())
-                        .cost(Cost.of(c -> true, ctx -> ctx.banish(ctx.source())))
+                        .cost(Cost.banishing(Cost.of(c -> true, ctx -> ctx.banish(ctx.source()))))
                         .resolve(ctx -> ctx.halveEffectDamageThisTurn(ctx.controller())).build()));
 
         // Murmur of the Forest

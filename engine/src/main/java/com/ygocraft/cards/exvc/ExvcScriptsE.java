@@ -210,7 +210,7 @@ final class ExvcScriptsE {
         // Necro Defender
         add(r, 77700347L, on("grave_guard", IGNITION)
                 .condition(ExvcScriptsE::inGrave)
-                .cost(EffectParts.Cost.of(ctx -> ctx.canBanishFromGraveyard(), ctx -> ctx.banish(ctx.source())))
+                .cost(EffectParts.Cost.banishing(EffectParts.Cost.of(ctx -> ctx.canBanishFromGraveyard(), ctx -> ctx.banish(ctx.source()))))
                 .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.MONSTER_ZONE && c.controller() == ctx.controller()))
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);

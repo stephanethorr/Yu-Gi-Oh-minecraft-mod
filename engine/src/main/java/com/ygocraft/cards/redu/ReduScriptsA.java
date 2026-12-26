@@ -128,7 +128,7 @@ final class ReduScriptsA {
         // Chronomaly Colossal Head — depuis le Cimetière : passe 1 monstre de Niveau 3+ en Attaque en Défense.
         r.register(SimpleScript.of(52158283L, on("grave_stare", EffectType.IGNITION).hardOncePerTurn()
                 .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && ctx.canBanishFromGraveyard())
-                .cost(Cost.of(ctx -> true, ctx -> ctx.banish(ctx.source())))
+                .cost(Cost.banishing(Cost.of(ctx -> true, ctx -> ctx.banish(ctx.source()))))
                 .target(Targeting.exactly(1, (ctx, c) -> up(c) && c.position().isAttack() && !c.data.monster().isXyz() && ctx.level(c) >= 3))
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);

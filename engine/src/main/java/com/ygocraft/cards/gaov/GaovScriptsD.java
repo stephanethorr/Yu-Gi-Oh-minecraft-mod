@@ -139,7 +139,7 @@ final class GaovScriptsD {
         // Buten
         r.register(SimpleScript.of(83991690L, on("grave_tune", EffectType.IGNITION)
                 .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && ctx.canBanishFromGraveyard())
-                .cost(Cost.of(c -> c.source().zone() == ZoneType.GRAVEYARD && c.canBanishFromGraveyard(), ctx -> ctx.banish(ctx.source())))
+                .cost(Cost.banishing(Cost.of(c -> c.source().zone() == ZoneType.GRAVEYARD && c.canBanishFromGraveyard(), ctx -> ctx.banish(ctx.source()))))
                 .target(Targeting.exactly(1, (ctx, c) -> up(c) && c.controller() == ctx.controller() && ctx.levelAtMost(c, 4)
                         && ctx.hasAttribute(c, Attribute.LIGHT) && ctx.race(c) == MonsterRace.FAIRY))
                 .resolve(ctx -> {

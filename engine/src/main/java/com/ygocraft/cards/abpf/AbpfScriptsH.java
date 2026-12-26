@@ -1,5 +1,6 @@
 package com.ygocraft.cards.abpf;
 
+import com.ygocraft.engine.effect.EffectParts;
 import com.ygocraft.cards.mfc.MfcScripts;
 import com.ygocraft.cards.mrd.MrdScripts;
 import com.ygocraft.engine.action.Action;
@@ -88,17 +89,20 @@ final class AbpfScriptsH {
                 }).build()));
 
         // Magic Hole Golem
-        // shortcut: « seul ce monstre attaque » est posé à la résolution (pas si l'effet est annulé) ; à revoir si les rulings l'exigent.
+        // « only the selected monster can attack » : serment posé à l'activation (même si l'effet est annulé), en Main Phase 1 (EDOPro)
         r.register(SimpleScript.of(82458280L, EffectDefinition.builder("hole", EffectType.IGNITION).oncePerTurn()
+                .condition(ctx -> ctx.state().phase() == com.ygocraft.engine.phase.Phase.MAIN1)
                 .target(Targeting.exactly(1, Filters.faceUpMonster().and(Filters.controlledByYou())))
+                .cost(EffectParts.Cost.of(EffectParts.Condition.ALWAYS, ctx -> {
+                    int mine = ctx.controller();
+                    CardFilter chosen = same(ctx.target(0));
+                    ctx.restrictThisTurn(RestrictionKind.CANNOT_ATTACK, (c2, c) -> c.controller() == mine && !chosen.test(c2, c));
+                }))
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);
                     if (!ctx.isStillValidTarget(t) || !t.isFaceUp()) return;
-                    int life = t.incarnation(), mine = ctx.controller();
-                    CardFilter chosen = (c2, c) -> c == t && c.incarnation() == life;
                     ctx.modifyStatsUntil(t, -(ctx.effectiveAtk(t) / 2), 0, EffectContext.Until.END_OF_TURN);
-                    ctx.restrictThisTurn(RestrictionKind.CAN_ATTACK_DIRECTLY, chosen);
-                    ctx.restrictThisTurn(RestrictionKind.CANNOT_ATTACK, (c2, c) -> c.controller() == mine && !chosen.test(c2, c));
+                    ctx.restrictThisTurn(RestrictionKind.CAN_ATTACK_DIRECTLY, same(t));
                 }).build()));
 
         // Power Invader
@@ -118,10 +122,9 @@ final class AbpfScriptsH {
                 continuous("pierce").restriction(RestrictionKind.PIERCING, Filters.self()).build()));
 
         // Black Potan
-        // shortcut: seuls les Syntoniseurs d'origine comptent (ni « traité comme Syntoniseur » ni Jeton détruit) ; à étendre si une carte le montre.
         r.register(SimpleScript.of(76218643L,
                 continuous("sturdy").restriction(RestrictionKind.CANNOT_BE_DESTROYED_BY_BATTLE, (ctx, c) -> c == ctx.source()
-                        && me(ctx).monsters().stream().anyMatch(m -> m.isFaceUp() && m.data.monster().isTuner())).build(),
+                        && me(ctx).monsters().stream().anyMatch(m -> m.isFaceUp() && ctx.isTuner(m))).build(),
                 trigger("tuner_left").recoversLp(DamageThreat.CONTROLLER)
                         .when((ctx, e) -> faceUp(ctx.source()) && e instanceof DuelEvent.CardMoved m && m.from().isOnField()
                                 && !m.to().isOnField() && tunerLeft(ctx, ctx.state().card(m.uid())))
@@ -328,8 +331,13 @@ final class AbpfScriptsH {
     }
 
     private static boolean tunerLeft(EffectContext ctx, CardInstance c) {
-        return c != null && c.data.isMonster() && c.data.monster().isTuner() && ctx.wasFaceUpWhenItLeftTheField(c)
+        return c != null && c.data.isMonster() && ctx.wasTunerWhenItLeftTheField(c) && ctx.wasFaceUpWhenItLeftTheField(c)
                 && ctx.controllerWhenItLeftTheField(c) == ctx.controller();
+    }
+
+    private static CardFilter same(CardInstance t) {
+        int life = t.incarnation();
+        return (c2, c) -> c == t && c.incarnation() == life;
     }
 
     private static List<CardInstance> counterHolders(EffectContext ctx) {

@@ -247,7 +247,7 @@ final class PhswScriptsC {
                     CardInstance t = ctx.state().card(a.targetUid());
                     return t != null && monsterUp(t) && t.controller() == ctx.controller() && aquatic(ctx.race(t));
                 })
-                .cost(Cost.of(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && ctx.canBanishFromGraveyard(), ctx -> ctx.banish(ctx.source())))
+                .cost(Cost.banishing(Cost.of(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && ctx.canBanishFromGraveyard(), ctx -> ctx.banish(ctx.source()))))
                 .target(Targeting.exactly(1, (ctx, c) -> c == ctx.attacker()))
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);

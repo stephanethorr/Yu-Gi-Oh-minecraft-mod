@@ -276,8 +276,7 @@ final class TshdScriptsD {
                     ctx.shuffleDeck(ctx.controller());
                 }));
 
-        // Infernity Avenger — le Niveau repris est celui imprimé sur le monstre détruit
-        // shortcut: un Niveau modifié au moment de la destruction n'est pas repris ; à lire à la sortie du Terrain si besoin.
+        // Infernity Avenger — Niveau du monstre détruit, lu au Cimetière (comme EDOPro)
         add(r, 85475641L, on("avenge", TRIGGER).optional().canMissTiming().allowedInDamageStep().specialSummons()
                 .when((ctx, e) -> ctx.source().zone() == ZoneType.GRAVEYARD && !avenged(ctx, List.of(e)).isEmpty())
                 .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && emptyHand(ctx) && me(ctx).freeMonsterZone() >= 0
@@ -425,7 +424,7 @@ final class TshdScriptsD {
     /** Infernity Avenger : monstres à moi, autres que lui, détruits au combat par un monstre adverse. */
     private static List<CardInstance> avenged(EffectContext ctx, List<DuelEvent> events) {
         return myBattleLosses(ctx, events).stream()
-                .filter(c -> c.data.isMonster() && !Filters.hasName(c, "Infernity Avenger")).toList();
+                .filter(c -> c.data.isMonster() && c.data.monster().level() > 0 && !Filters.hasName(c, "Infernity Avenger")).toList();   // un Xyz n'a pas de Niveau
     }
 
     private static void others(CardScriptRegistry r) {

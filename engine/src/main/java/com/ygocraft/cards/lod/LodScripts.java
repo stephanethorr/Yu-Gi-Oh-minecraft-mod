@@ -352,18 +352,14 @@ public final class LodScripts {
         // joueur du tour choisit en premier ; effet rapide réutilisable ; Spirit Elimination remplace par le Terrain.)
         add(r, new SimpleScript(76297408L, List.of(EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
                 EffectDefinition.builder("demolish", EffectType.QUICK)
-                        .condition(ctx -> controlsFaceUp(ctx, MonsterRace.FIEND)
-                                && (!ctx.banishableGraveyardMonstersOf(0, EffectParts.CardFilter.ANY).isEmpty()
-                                || !ctx.banishableGraveyardMonstersOf(1, EffectParts.CardFilter.ANY).isEmpty()))
+                        .condition(ctx -> controlsFaceUp(ctx, MonsterRace.FIEND) && !demolishable(ctx, 0).isEmpty() && !demolishable(ctx, 1).isEmpty())
                         .cost(EffectParts.Cost.of(ctx -> lifePoints(ctx) >= 500, ctx -> ctx.payLifePoints(500)))
+                        // « Both players select 1 Monster Card from their OPPONENT'S Graveyard »
+                        .target(EffectParts.Targeting.eachPlayer(LodScripts::demolishable))
                         .resolve(ctx -> {
-                            int first = ctx.state().turnPlayer();
-                            List<CardInstance> chosen = new ArrayList<>();
-                            for (int p : new int[]{first, 1 - first}) {
-                                List<CardInstance> own = ctx.banishableGraveyardMonstersOf(p, EffectParts.CardFilter.ANY);
-                                if (!own.isEmpty()) chosen.addAll(ctx.select(p, "ygocraft.select.soul_demolition", own, 1, 1));
+                            for (CardInstance c : ctx.targets()) {
+                                if ( c.zone() == ZoneType.GRAVEYARD && ctx.isStillValidTarget(c)) ctx.banish(c);
                             }
-                            chosen.forEach(ctx::banish);
                         }).build())));
 
         // The Dragon's Bead — Discard 1 card from your hand. Negate the effect of a Trap Card that targets 1 face-up
@@ -1364,4 +1360,10 @@ public final class LodScripts {
         return SimpleScript.of(id, EffectDefinition.builder("activate", CARD_ACTIVATION)
                 .condition(cond).target(targeting).resolve(res).build());
     }
+
+    /** Monstres du Cimetière adverse de {@code p} que Soul Demolition peut bannir. */
+    private static List<CardInstance> demolishable(com.ygocraft.engine.effect.EffectContext ctx, int p) {
+        return ctx.banishableGraveyardMonstersOf(1 - p, EffectParts.CardFilter.ANY);
+    }
+
 }

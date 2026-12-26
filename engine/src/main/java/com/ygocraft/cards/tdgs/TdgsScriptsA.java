@@ -115,7 +115,7 @@ final class TdgsScriptsA {
                         .resolve(ctx -> {
                             if (!ctx.isStillValidTarget(ctx.target(0)) || !monsterUp(ctx.source())) return;
                             ctx.changePosition(ctx.target(0), BattlePosition.FACE_UP_ATTACK);
-                            ctx.allowAttackAgain(ctx.source());           // shortcut: la 2e attaque n'est pas imposée sur ce monstre
+                            ctx.attackAgainOnly(ctx.source(), ctx.target(0));   // « on that monster »
                         }));
 
         // Goyo Guardian — reprend le monstre détruit au combat, en Défense.
@@ -228,7 +228,7 @@ final class TdgsScriptsA {
                 on("grave_shield", QUICK).allowedInDamageStep()
                         .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && ctx.state().battleStep() == BattleStep.DAMAGE
                                 && ctx.damageNotYetCalculated() && ctx.attacker() != null && ctx.canBanishFromGraveyard())
-                        .cost(Cost.of(ctx -> ctx.canBanishFromGraveyard(), ctx -> ctx.banish(ctx.source())))
+                        .cost(Cost.banishing(Cost.of(ctx -> ctx.canBanishFromGraveyard(), ctx -> ctx.banish(ctx.source()))))
                         .resolve(ctx -> {
                             if (ctx.attacker() == null) return;
                             int attack = ctx.attacker().uid, me = ctx.controller(), turn = ctx.state().turnNumber();
@@ -339,14 +339,14 @@ final class TdgsScriptsA {
                 on("drain", QUICK).allowedInDamageStep()
                         .condition(ctx -> ctx.state().battleStep() == BattleStep.DAMAGE && ctx.damageNotYetCalculated()
                                 && psychicFoe(ctx) != null && me(ctx).lifePoints() > 100)
-                        .cost(Cost.declaring("ygocraft.select.lp_amount",
+                        .cost(Cost.declaring(Cost.of(EffectParts.Condition.ALWAYS, ctx -> ctx.payLifePoints(100 * (ctx.costValue() + 1))),
+                                "ygocraft.select.lp_amount",
                                 ctx -> java.util.stream.IntStream.rangeClosed(1, 5).filter(i -> me(ctx).lifePoints() > i * 100)
                                         .mapToObj(i -> "ygocraft.option.lp" + i).toList()))
                         .resolve(ctx -> {
                             CardInstance foe = psychicFoe(ctx);
                             int n = 100 * (ctx.costValue() + 1);
-                            if (foe == null || me(ctx).lifePoints() <= n) return;
-                            ctx.payLifePoints(n);                                   // shortcut: les LP sont payés à la résolution
+                            if (foe == null) return;
                             ctx.modifyStatsUntil(foe, -n, -n, EffectContext.Until.END_OF_TURN);
                         }));
 

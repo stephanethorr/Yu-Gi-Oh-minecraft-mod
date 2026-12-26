@@ -214,7 +214,7 @@ final class AbyrScriptsG {
                         })).build(),
                 on("grave_slushy", IGNITION).hardOncePerTurn().specialSummons()
                         .condition(ctx -> me(ctx).freeMonsterZone() >= 0 && slushies(ctx) == 3)
-                        .cost(Cost.of(ctx -> ctx.canBanishFromGraveyard(), ctx -> ctx.banish(ctx.source())))
+                        .cost(Cost.banishing(Cost.of(ctx -> ctx.canBanishFromGraveyard(), ctx -> ctx.banish(ctx.source()))))
                         .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller()
                                 && c.data.isMonster() && ctx.race(c) == MonsterRace.SEA_SERPENT && c.data.monster().level() >= 5
                                 && ctx.canBeSpecialSummoned(c)))

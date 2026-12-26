@@ -124,7 +124,7 @@ final class TaevScriptsD {
         // Necro Gardna : bannie du Cimetière au tour adverse, annule sa prochaine attaque.
         add(r, 4906301L, EffectDefinition.builder("grave_gardna", QUICK)
                 .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && ctx.state().turnPlayer() == ctx.opponent())
-                .cost(Cost.of(ctx -> ctx.canBanishFromGraveyard(), ctx -> ctx.banish(ctx.source())))
+                .cost(Cost.banishing(Cost.of(ctx -> ctx.canBanishFromGraveyard(), ctx -> ctx.banish(ctx.source()))))
                 .resolve(ctx -> {
                     if (ctx.attacker() != null) ctx.negateAttack();           // activée sur l'attaque : c'est celle-là
                     else ctx.negateNextAttackThisTurn();

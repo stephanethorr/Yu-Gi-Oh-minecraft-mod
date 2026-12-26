@@ -86,10 +86,21 @@ class StblCDragunityTest {
         CardInstance javelin = d.monster("Dragunity Javelin", 0), dux = d.monster("Dragunity Dux", 0),
                 fissure = d.hand("Fissure", 1);
         d.activate(1, fissure);
-        fire(d, javelin, dux);
-        d.settle();
-        assertEquals(ZoneType.SPELL_TRAP_ZONE, zone(d, javelin));
+        d.passThenPick(dux);
+        assertEquals(ZoneType.SPELL_TRAP_ZONE, zone(d, javelin), "équipée sans passer par le Cimetière");
         assertEquals(dux.uid, now(d, javelin).equippedToUid());
+    }
+
+    @Test
+    void javelinMayDeclineAndGoToTheGraveyard() {
+        RealDuel d = start(2);
+        CardInstance javelin = d.monster("Dragunity Javelin", 0);
+        d.monster("Dragunity Dux", 0);
+        d.activate(1, d.hand("Fissure", 1));
+        d.passAll();
+        d.choose();
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, javelin));
     }
 
     @Test

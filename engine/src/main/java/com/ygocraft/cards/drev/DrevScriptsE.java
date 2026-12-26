@@ -186,13 +186,18 @@ public final class DrevScriptsE {
                 (ctx, c) -> monsterUp(c) && c.controller() == ctx.controller() && jurrac(c),
                 ctx -> 200 * (int) me(ctx).graveyard().stream().filter(DrevScriptsE::jurrac).count(), ctx -> 0));
 
-        // Jurrac Ptera
-        add(r, 45711266L, on("sweep", CONTINUOUS).afterBeingAttacked((ctx, attacker) -> {
-            if (attacker.zone() != ZoneType.MONSTER_ZONE) return;
-            int level = ctx.level(attacker);
-            ctx.returnToHand(attacker);
-            if (attacker.zone() != ZoneType.MONSTER_ZONE && monsterUp(ctx.source())) ctx.modifyStats(ctx.source(), 0, 100 * level);
-        }));
+        // Jurrac Ptera — attaqué : après le calcul (maillon obligatoire, même détruit), l'attaquant retourne dans la main.
+        add(r, 45711266L, on("sweep", TRIGGER).allowedInDamageStep()
+                .when((ctx, e) -> e instanceof DuelEvent.PhaseChanged p && p.timing() == DamageStepTiming.AFTER_CALCULATION
+                        && ctx.lastBattle() != null && ctx.lastBattle()[1] == ctx.source().uid)
+                .resolve(ctx -> {
+                    CardInstance self = ctx.source(), attacker = ctx.state().card(ctx.lastBattle()[0]);
+                    if (self.zone() != ZoneType.MONSTER_ZONE && ctx.wasNegatedWhenItLeftTheField(self)) return;
+                    if (attacker == null || attacker.zone() != ZoneType.MONSTER_ZONE) return;
+                    int level = ctx.level(attacker);
+                    ctx.returnToHand(attacker);
+                    if (attacker.zone() != ZoneType.MONSTER_ZONE && monsterUp(self)) ctx.modifyStats(self, 0, 100 * level);
+                }));
 
         // Jurrac Iguanon
         add(r, 71106375L, on("sweep", TRIGGER).optional().allowedInDamageStep()

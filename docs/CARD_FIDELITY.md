@@ -8,21 +8,9 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
 ## Écarts restants (connus)
 
 - ABYR (toutes cartes) : après une chaîne activée en réponse à une déclaration d'attaque, le moteur ne rouvre pas de fenêtre avant le Damage Step (un 2e effet rapide de la même Battle Step n'est proposé qu'à l'étape de dégâts) ; seul Number 9: Dyson Sphere la redemande après avoir absorbé.
-- TDGS : Nitro Warrior (la 2e attaque n'est pas imposée sur le monstre redressé), Psychic Commander (LP payés à la résolution).
-- ABPF / TSHD / spéciaux : Djinn (effet greffé sur le Rituel, tombe si
-  annulé) ; Worm Gulse ne compte pas son propre retournement ; Jeton Koa'ki Meiru d'id inventé ; Gravekeeper's Priestess ne donne que le
-  nom Necrovalley ; Infernity Avenger lit le Niveau imprimé ; Drill Synchron juge la position à la déclaration ; Underground Arachnid
-  détruit l'Équipement sans demander ; Machine Assembly Line ignore les Jetons Machine détruits ; Wattgiraffe / Wattfox ne bloquent pas
-  les Pièges à Déclenchement ; Black Potan ne voit que les Syntoniseurs d'origine ; Magic Hole Golem fixe « seul à attaquer » à la résolution.
-- Moteur (les détruits au combat partent au calcul des dommages, pas à la fin de la Damage Step) : Evigishki Merrowgeist détache et
-  mélange sans maillon de chaîne ; Jurrac Ptera renvoie l'attaquant sans maillon ; Madolche Puddingcess détruite au combat active
-  depuis le Cimetière ou le Deck (Skill Drain ne l'annule pas).
-- Mine Mole ne voit que les retraits par un effet en chaîne. Les coûts « bannir depuis le Terrain » ne vérifient pas tous Chaos Hunter.
-- Dragunity Javelin passe par le Cimetière puis s'équipe (pas de remplacement avec choix). La défausse de Dianaira n'est pas déclarée.
-- Jetons Valse / Malus : fiche client fixe (ATK 0, Type). Les bots n'Invoquent jamais Naturia Exterio.
-- Meklord Army of Wisel : perçant jusqu'à l'End Phase (comme EDOPro ; le texte dit « pendant ce combat »).
-- Rebound reconnaît « renvoie en main » au texte et aux cibles (une carte à plusieurs effets peut le laisser répondre à tort).
-- Mystical Refpanel : seulement les Magies qui déclarent dommages, soin ou pioche pour un seul joueur.
+- Evigishki Merrowgeist : détache et mélange sans maillon de chaîne. Pourquoi : le moteur retire les détruits au combat au
+  calcul des dommages (pas à la fin de la Damage Step) ; un maillon arriverait après le Cimetière et ne serait plus « au lieu de ».
+- Naturia Exterio : les bots ne l'Invoquent jamais en pratique (il faut 2 Synchros précis + une Fusion ; la carte elle-même est exacte).
 
 Aucun (étape 22f). Corrigés depuis l'audit :
 
@@ -67,11 +55,8 @@ Mécaniques ajoutées au moteur pour MRL :
 Corrigé en chemin : un déclencheur optionnel dont le coût est impayable (ex. Axe of Despair sans monstre à Sacrifier)
 n'est plus proposé.
 
-## Écarts restants (connus)
-
-**Spear Cretin**, **The Shallow Grave**, **Soul Demolition** : chaque joueur choisit son monstre à la résolution (EDOPro : les deux le ciblent à l'activation).
-**Tailor of the Fickle** choisit l'Équipement puis son nouveau monstre à la résolution (EDOPro : deux cibles dépendantes). **Kotodama** détruit sans chaîne (effet continu, comme EDOPro), par un observateur qui
-voit tout un lot d'événements à la fois (`EffectParts.EventListener.batch`) ; `FidelityGapsTest`.
+Kotodama détruit sans chaîne (effet continu, comme EDOPro), par un observateur qui voit tout un lot d'événements à la fois
+(`EffectParts.EventListener.batch`) ; « chaque joueur cible 1 carte » = `Targeting.eachPlayer`.
 
 # Vocabulaire des cartes (audit du 2026-12-01, étape 24b-bis)
 

@@ -61,7 +61,7 @@ final class OrcsScriptsB {
                         && ctx.source().zone() == ZoneType.GRAVEYARD && ctx.state().turnPlayer() == ctx.opponent())
                 .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && ctx.canBanishFromGraveyard()
                         && me(ctx).graveyard().stream().anyMatch(c -> c != ctx.source() && ninja(c)))
-                .cost(Cost.of(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD, ctx -> ctx.banish(ctx.source())))
+                .cost(Cost.banishing(Cost.of(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD, ctx -> ctx.banish(ctx.source()))))
                 .target(Targeting.exactly(1, (ctx, c) -> c == ctx.attacker()))
                 .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.negateAttack(); }));
 

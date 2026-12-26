@@ -263,18 +263,8 @@ final class StblScriptsC {
         // Dragunity Brandistock
         add(r, 54455664L, whileEquipped("twice", RestrictionKind.SECOND_ATTACK));
 
-        // Dragunity Javelin — shortcut: passe par le Cimetière puis s'équipe (pas de remplacement avec choix dans le moteur)
-        add(r, 80549379L, on("javelin", TRIGGER).optional().allowedInDamageStep()
-                .when((ctx, e) -> e instanceof DuelEvent.CardMoved m && m.uid() == ctx.source().uid && m.from() == ZoneType.MONSTER_ZONE
-                        && m.to() == ZoneType.GRAVEYARD && ctx.wasFaceUpWhenItLeftTheField(ctx.source())
-                        && ctx.destroyedOnFieldThisTurn(ctx.source()))
-                .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && me(ctx).freeSpellTrapZone() >= 0)
-                .target(Targeting.exactly(1, (ctx, c) -> monsterUp(c) && c.controller() == ctx.controller() && beast.test(ctx, c)))
-                .resolve(ctx -> {
-                    CardInstance t = ctx.target(0);
-                    if (ctx.source().zone() == ZoneType.GRAVEYARD && ctx.isStillValidTarget(t) && t.isFaceUp())
-                        ctx.equipMonster(ctx.source(), t);
-                }));
+        // Dragunity Javelin — détruit sur le Terrain : peut s'équiper à un « Dragunity » Bête Ailée au lieu d'aller au Cimetière.
+        add(r, 80549379L, on("javelin", CONTINUOUS).restriction(RestrictionKind.MAY_EQUIP_SELF_INSTEAD, (ctx, c) -> beast.test(ctx, c)));
 
         // Dragunity Knight - Trident
         add(r, 80159717L, on("trident", IGNITION).oncePerTurn()

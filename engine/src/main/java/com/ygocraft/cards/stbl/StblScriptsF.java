@@ -409,7 +409,7 @@ final class StblScriptsF {
                                 .forEach(c -> ctx.changeLevelThisTurn(c, -2))),
                 on("grave_yokai", IGNITION)
                         .condition(ctx -> inGrave(ctx) && !ctx.sentToGraveyardThisTurn(ctx.source()) && ctx.canBanishFromGraveyard())
-                        .cost(Cost.of(StblScriptsF::inGrave, ctx -> ctx.banish(ctx.source())))
+                        .cost(Cost.banishing(Cost.of(StblScriptsF::inGrave, ctx -> ctx.banish(ctx.source()))))
                         .target(Targeting.exactly(1, (ctx, c) -> monsterUp(c) && ctx.level(c) > 0))
                         .resolve(ctx -> {
                             CardInstance t = ctx.target(0);

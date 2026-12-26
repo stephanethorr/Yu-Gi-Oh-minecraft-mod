@@ -200,7 +200,7 @@ final class DrevScriptsG {
         // A/D Changer — You can banish this card from your Graveyard, then target 1 monster on the field; change its battle position.
         card(r, 96146814L, on("grave_change", IGNITION)
                 .condition(ctx -> inGrave(ctx) && ctx.canBanishFromGraveyard())
-                .cost(Cost.of(ctx -> ctx.canBanishFromGraveyard(), ctx -> ctx.banish(ctx.source())))
+                .cost(Cost.banishing(Cost.of(ctx -> ctx.canBanishFromGraveyard(), ctx -> ctx.banish(ctx.source()))))
                 .target(Targeting.exactly(1, Filters.monsterOnField()))
                 .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) switchPosition(ctx, ctx.target(0)); }));
 
@@ -359,7 +359,7 @@ final class DrevScriptsG {
                         }),
                 on("grave_call", IGNITION).specialSummons()
                         .condition(ctx -> inGrave(ctx) && room(ctx) && ctx.canBanishFromGraveyard() && !smallFiends(ctx).isEmpty())
-                        .cost(Cost.of(ctx -> ctx.canBanishFromGraveyard(), ctx -> ctx.banish(ctx.source())))
+                        .cost(Cost.banishing(Cost.of(ctx -> ctx.canBanishFromGraveyard(), ctx -> ctx.banish(ctx.source()))))
                         .resolve(ctx -> {
                             List<CardInstance> list = smallFiends(ctx);
                             if (list.isEmpty() || !room(ctx)) return;

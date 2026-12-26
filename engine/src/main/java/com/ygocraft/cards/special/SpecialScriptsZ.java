@@ -45,8 +45,8 @@ final class SpecialScriptsZ {
         // Phantom Beast Thunder-Pegasus — attaque adverse : bannissez-le du Cimetière, votre monstre attaqué survit sans dommages.
         r.register(SimpleScript.of(34961968L, EffectDefinition.builder("grave_guard", TRIGGER).optional().canMissTiming()
                 .when((ctx, e) -> e instanceof DuelEvent.AttackDeclared && ctx.source().zone() == ZoneType.GRAVEYARD && guarded(ctx) != null)
-                .cost(EffectParts.Cost.of(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && ctx.canBanishFromGraveyard(),
-                        ctx -> ctx.banish(ctx.source())))
+                .cost(EffectParts.Cost.banishing(EffectParts.Cost.of(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && ctx.canBanishFromGraveyard(),
+                        ctx -> ctx.banish(ctx.source()))))
                 .resolve(ctx -> {
                     CardInstance mine = guarded(ctx), attacker = ctx.attacker();
                     if (mine == null || attacker == null) return;
