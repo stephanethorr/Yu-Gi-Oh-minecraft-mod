@@ -9500,6 +9500,7 @@ public final class DuelEngine {
         @Override public void lockCardName(int player, String cardName) { silentMutation = true; lockedNames.add(player + ":" + cardName); }
         @Override public void lockCardNameForDuel(int player, String cardName) { silentMutation = true; duelLockedNames.add(player + ":" + cardName); }
         @Override public boolean specialSummonedFromDeckThisTurn(int player) { return deckSummonTurn[player] == state.turnNumber(); }
+        @Override public boolean summonRestricted(CardInstance c) { return summonBlocked(c, controller); }
 
         @Override public void keepOnFieldForOpponentTurns(CardInstance card, int opponentTurns) {
             if (card.zone().isOnField()) lingering.put(card.uid, opponentTurns);
