@@ -196,6 +196,7 @@ final class NumhScriptsE {
 
         // Number 74: Master of Blades
         r.register(SimpleScript.of(16037007L, on("parry", EffectType.QUICK).allowedInDamageStep()
+                .threatensMonsters(MonsterThreat.ANY_MONSTER).destroysSpellTraps(ctx -> true)
                 .condition(ctx -> up(ctx.source()) && ctx.respondingTo() != null
                         && ctx.respondingTo().targetUids().contains(ctx.source().uid))
                 .cost(Cost.detach(1))
@@ -216,6 +217,7 @@ final class NumhScriptsE {
         r.register(SimpleScript.of(42421606L,
                 on("sealed", EffectType.CONTINUOUS).restriction(RestrictionKind.CANNOT_ATTACK, Filters.self()).build(),
                 on("spin", EffectType.IGNITION).oncePerTurn().drawsCards().makesDiscard()
+                        .threatensMonsters(MonsterThreat.ANY_MONSTER).destroysSpellTraps(ctx -> true)
                         .condition(ctx -> up(ctx.source()))
                         .cost(Cost.detach(1))
                         .resolve(ctx -> {

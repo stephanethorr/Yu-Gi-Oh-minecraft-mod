@@ -229,4 +229,45 @@ class LtgyETest {
         d.settle();
         assertEquals(hand + 1, d.e.state().player(1).hand().size(), "une seule fois par tour");
     }
+
+    // ---------------- cas limites
+
+    @Test
+    void barianForceFizzlesIfTheTargetIsGone() {
+        RealDuel d = turn(3);
+        CardInstance base = xyz(d, "Number 39: Utopia", 0, 2);
+        CardInstance up = extra(d, "Number C39: Utopia Ray V", 0);
+        CardInstance force = d.hand("Rank-Up-Magic Barian's Force", 0);
+        CardInstance book = d.setCard("Book of Moon", 1);
+        d.activate(0, force, base);
+        d.activate(1, book, base);
+        d.settle();
+        assertEquals(ZoneType.EXTRA_DECK, zone(d, up));
+        assertEquals(2, units(d, base));
+    }
+
+    @Test
+    void eagleClawDoesNotTouchItsControllersTraps() {
+        RealDuel d = turn(3);
+        CardInstance utopia = xyz(d, "Number 39: Utopia", 0, 0);
+        CardInstance claw = d.monster("ZW - Eagle Claw", 0);
+        d.activate(0, claw, utopia);
+        d.settle();
+        CardInstance greed = d.setCard("Jar of Greed", 0);
+        int hand = d.e.state().player(0).hand().size();
+        d.activate(0, greed);
+        d.settle();
+        assertEquals(hand + 1, d.e.state().player(0).hand().size());
+    }
+
+    @Test
+    void heraldryCrestCopiesAnEffectItCanThenUse() {
+        RealDuel d = turn(3);
+        CardInstance pegasus = xyz(d, "Number 44: Sky Pegasus", 1, 2);
+        CardInstance crest = xyz(d, "Number 69: Heraldry Crest", 0, 1);
+        d.monster("Gogogo Golem", 1);
+        d.activate(0, crest, "mimic", pegasus);
+        d.settle();
+        assertTrue(d.offer(0, crest, "gale").isPresent(), "effet copié proposé");
+    }
 }

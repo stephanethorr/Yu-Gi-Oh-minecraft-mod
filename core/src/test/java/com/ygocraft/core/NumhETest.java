@@ -312,6 +312,46 @@ class NumhETest {
         assertNotNull(rival);
     }
 
+    @Test
+    void solMonolithCannotBeUsedAfterAnotherSpecialSummon() {
+        RealDuel d = turn(3);
+        CardInstance sol = d.monster("Chronomaly Sol Monolith", 0);
+        d.monster("Chronomaly Colossal Head", 0);
+        CardInstance golem = d.grave("Gogogo Golem", 0);
+        CardInstance reborn = d.hand("Monster Reborn", 0);
+        d.activate(0, reborn, golem);
+        d.settle();
+        assertFalse(d.canUse(0, sol));
+    }
+
+    @Test
+    void queenLockEndsWhenSheLeaves() {
+        RealDuel d = turn(3);
+        CardInstance q = xyz(d, "Number 87: Queen of the Night", 0, 1);
+        CardInstance set = d.setCard("Jar of Greed", 1);
+        d.activate(0, q, "lock", set);
+        d.settle();
+        d.e.state().moveCard(q, ZoneType.GRAVEYARD, 0, -1);
+        d.monster("Gogogo Golem", 0);
+        d.activate(0, d.hand("Dark Hole", 0));
+        assertTrue(d.e.activatable(1).stream().anyMatch(a -> a.uid() == set.uid));
+    }
+
+    @Test
+    void numberWallBreaksWhenYourNumberIsDestroyedByAnotherNumber() {
+        RealDuel d = turn(3);
+        CardInstance wall = d.setCard("Number Wall", 0);
+        CardInstance mine = xyz(d, "Number 63: Shamoji Soldier", 0, 1);
+        CardInstance rival = xyz(d, "Number 39: Utopia", 1, 1);
+        d.activate(0, wall);
+        d.settle();
+        d.advanceTo(4, com.ygocraft.engine.phase.Phase.MAIN1);
+        attack(d, rival, mine);
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, mine));
+        assertEquals(ZoneType.GRAVEYARD, zone(d, wall));
+    }
+
     /** Coût : choisit le Matériel à détacher (le premier). */
     private static void unit(RealDuel d) {
         if (d.decision() instanceof PendingDecision.SelectCards s && s.promptKey().equals("ygocraft.select.detach"))
