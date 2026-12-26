@@ -293,7 +293,7 @@ final class ExvcScriptsA {
                 .target(Targeting.exactly(3, tgInGrave()))
                 .resolve(ctx -> {
                     if (!ctx.targets().stream().allMatch(ctx::isStillValidTarget)) return;
-                    List<CardInstance> three = List.copyOf(ctx.targets());
+                    List<CardInstance> three = new java.util.ArrayList<>(ctx.targets());
                     three.forEach(c -> ctx.shuffleIntoDeckOf(c, c.owner));
                     ctx.then();
                     ctx.draw(ctx.controller(), 2);

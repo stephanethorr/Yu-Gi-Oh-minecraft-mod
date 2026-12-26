@@ -652,7 +652,7 @@ public final class MfcScripts {
                                 && chosen.stream().filter(c -> c.controller() == ctx.opponent()).count() <= 2))
                 .condition(ctx -> ctx.state().player(ctx.opponent()).monsters().size() >= 2)
                 .resolve(ctx -> {
-                    for (CardInstance t : List.copyOf(ctx.targets()))
+                    for (CardInstance t : new java.util.ArrayList<>(ctx.targets()))
                         if (t != null && ctx.isStillValidTarget(t)) ctx.returnToHand(t);
                 }).build()));
 

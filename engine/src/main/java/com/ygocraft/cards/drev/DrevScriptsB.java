@@ -261,7 +261,7 @@ final class DrevScriptsB {
                         && ctx.destroyedOnFieldThisTurn(ctx.source()))
                 .target(Targeting.exactly(2, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller() && genex(c)))
                 .resolve(ctx -> {
-                    for (CardInstance t : List.copyOf(ctx.targets()))
+                    for (CardInstance t : new java.util.ArrayList<>(ctx.targets()))
                         if (ctx.isStillValidTarget(t)) ctx.shuffleIntoDeckOf(t, t.owner);
                 }));
 

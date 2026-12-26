@@ -178,7 +178,7 @@ final class CsocScriptsB {
                 .target(Targeting.exactly(2, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller()
                         && psychic(ctx, c) && ctx.canBanishFromGraveyard()))
                 .resolve(ctx -> {
-                    List<CardInstance> both = List.copyOf(ctx.targets());
+                    List<CardInstance> both = new java.util.ArrayList<>(ctx.targets());
                     if (!both.stream().allMatch(ctx::isStillValidTarget) || !ctx.canBanishFromGraveyard()) return;
                     both.forEach(ctx::banish);
                     ctx.draw(ctx.controller(), 2);
