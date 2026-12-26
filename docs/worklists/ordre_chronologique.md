@@ -5,39 +5,30 @@ Produit spécial sans aucune carte nouvelle à sa date : ne pas le créer, retir
 Consigne du propriétaire (2026-12-23) : UNE SEULE liste (lots parallèles : tranches contiguës). Prendre toujours la PREMIÈRE ligne, spéciale ou classique, dans
 l'ordre de sortie TCG ; ne jamais avancer les classiques d'un côté et les spéciaux de l'autre. Une ligne validée (CI verte) est SUPPRIMÉE.
 
-Déjà dans le mod : tout ce qui est sorti jusqu'au 2012-05-08 (Galactic Overlord).
+Déjà dans le mod : tout ce qui est sorti jusqu'au 2012-10-26 (Collectible Tins 2012 Wave 2).
 
-Source : API YGOPRODeck (`cardsets.php`, relevé du 2026-12-24, complété le même jour), nombre de cartes entre parenthèses. Prix et règles : `CLAUDE.md`, règle 16.
+Source : API YGOPRODeck (`cardsets.php`, relevé du 2026-12-26), nombre de cartes entre parenthèses. Prix et règles : `CLAUDE.md`, règle 16.
 Avant une ligne, vérifier qu'elle n'est pas déjà importée sous un autre nom ou un autre code. Plusieurs petites lignes voisines = un seul lot.
 Liste finie : relever les produits suivants de la même façon et continuer.
 
 ## Liste
 
-- [ ] 2012-05-24 · BP01 · Battle Pack: Epic Dawn (220)
-- [ ] 2012-05-25 · DT06 · Duel Terminal 6b (50)
-- [ ] 2012-05-29 · BATT · Battle Pack Tournament Prize Cards (20)
-- [ ] 2012-05-30 · JUMP · Weekly Shonen Jump Alpha April 2012 membership promotional card (1)
-- [ ] 2012-06-01 · DL14 · Duelist League 14 participation cards (20)
-- [ ] 2012-06-01 · TU08 · Turbo Pack: Booster Eight (21)
-- [ ] 2012-06-05 · YZ01 · Yu-Gi-Oh! ZEXAL Volume 1 promotional card (1)
-- [ ] 2012-06-07 · GLD5 · Gold Series: Haunted Mine (55)
-- [ ] 2012-06-12 · RYMP · Ra Yellow Mega Pack: Special Edition (1)
-- [ ] 2012-06-21 · SDWA · Samurai Warlords Structure Deck (41)
-- [ ] 2012-07-24 · HA06 · Hidden Arsenal 6: Omega Xyz (60)
-- [ ] 2012-08-10 · CT09 · Collectible Tins 2012 Wave 1 (9)
-- [ ] 2012-08-18 · REDU · Return of the Duelist Sneak Peek Participation Card (1)
-- [ ] 2012-08-24 · REDU · Return of the Duelist (100)
-- [ ] 2012-08-27 · JUMP · Weekly Shonen Jump Alpha July 2012 membership promotional card (1)
-- [ ] 2012-09-01 · YCSW · Yu-Gi-Oh! Championship Series 2012 Prize Card (1)
-- [ ] 2012-09-21 · REDU · Return of the Duelist: Special Edition (2)
-- [ ] 2012-09-27 · LC03 · Legendary Collection 3: Yugi's World (4)
-- [ ] 2012-09-28 · DT07 · Duel Terminal 7 (1)
-- [ ] 2012-09-28 · DT07 · Duel Terminal 7a (51)
-- [ ] 2012-09-29 · LCYW · Legendary Collection 3: Yugi's World Mega Pack (306)
-- [ ] 2012-10-02 · YF03 · Yu-Gi-Oh! 5D's Volume 3 promotional card (1)
-- [ ] 2012-10-11 · SDRE · Realm of the Sea Emperor Structure Deck (39)
-- [ ] 2012-10-12 · JUMP · Weekly Shonen Jump Alpha September 2012 membership promotional card (1)
-- [ ] 2012-10-26 · CT09 · Collectible Tins 2012 Wave 2 (9)
+- [ ] 2012-11-03 · ABYR · Abyss Rising Sneak Peek Participation Card (1)
+- [ ] 2012-11-09 · ABYR · Abyss Rising (100)
+- [ ] 2012-11-23 · AP01 · Astral Pack One (25)
+- [ ] 2012-12-04 · YZ02 · Yu-Gi-Oh! ZEXAL Volume 2 promotional card (1)
+- [ ] 2012-12-05 · ABYR · Abyss Rising: Special Edition (2)
+- [ ] 2012-12-15 · DL15 · Duelist League 15 participation cards (20)
+- [ ] 2012-12-25 · JUMP · Weekly Shonen Jump Alpha December 2012 membership promotional card (1)
+- [ ] 2013-01-18 · CT09 · Collectible Tins 2012 Wave 2.5 (5)
+- [ ] 2013-01-19 · CBLZ · Cosmo Blazer Sneak Peek Participation Card (1)
+- [ ] 2013-01-25 · CBLZ · Cosmo Blazer (100)
+- [ ] 2013-02-01 · DT07 · Duel Terminal 7b (49)
+- [ ] 2013-02-08 · SDOK · Onslaught of the Fire Kings Structure Deck (39)
+- [ ] 2013-03-01 · SP13 · Star Pack 2013 (50)
+- [ ] 2013-03-07 · ZTIN · Zexal Collection Tin (24)
+- [ ] 2013-03-15 · JUMP · Weekly Shonen Jump March 2013 membership promotional card (1)
+- [ ] 2013-03-21 · CBLZ · Cosmo Blazer: Special Edition (2)
 
 Synchros : une procédure « "X" + 1 or more non-Tuner monsters » est lue dans le texte (`MaterialRules.synchro`) ; toute autre
 condition de matériels (Type, Attribut, 2+ non-Syntoniseurs, Syntoniseur d'archétype) est à y ajouter avec son test.
