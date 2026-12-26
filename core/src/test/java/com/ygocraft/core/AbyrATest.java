@@ -88,9 +88,7 @@ class AbyrATest {
         CardInstance twin = d.grave("Mermail Abyssgunde", 0);
         CardInstance warrior = d.monster("Abyss Warrior", 0), target = d.grave("Kuriboh", 1);
         d.activate(0, warrior, target);
-        pick(d, gunde);                                     // coût : défausse Gunde
-        d.passAll();
-        option(d, 0);                                        // Warrior : dessus du Deck
+        pick(d, gunde);                                     // coût : Gunde se chaîne au-dessus de Warrior
         d.toTrigger(gunde);
         var t = (PendingDecision.PlaceTrigger) d.decision();
         assertTrue(t.trigger().targetCandidates().contains(pike.uid));
@@ -400,16 +398,20 @@ class AbyrATest {
         CardInstance dweller = xyz(d, "Abyss Dweller", 0, FISH, ELF), fish = d.monster(FISH, 0);
         assertEquals(2300, d.atk(fish));
         assertEquals(2200, d.atk(dweller));
-        CardInstance planter = d.grave("Fishborg Planter", 1), launcher = d.grave("Fishborg Launcher", 1);
+        d.advanceTo(2, Phase.MAIN1);
+        CardInstance planter = d.grave("Fishborg Planter", 1);
+        assertTrue(d.canUse(1, planter));
+        d.activate(1, d.hand("Pot of Greed", 1));
+        d.windowFor(0);
         d.activate(0, dweller);
         CardInstance water = now(d, dweller).overlayUnits().stream().filter(u -> u.data.name().equals(FISH)).findFirst().orElseThrow();
         pick(d, water);
         d.passAll();
         assertEquals(1800, d.atk(fish), "plus de Matériel EAU");
-        d.advanceTo(1, Phase.MAIN1);
-        d.ok(0, new Action.NextPhase());
-        assertFalse(d.canUse(1, planter));
-        assertFalse(d.canUse(1, launcher));
+        assertFalse(d.canUse(1, planter), "effets au Cimetière scellés");
+        d.advanceTo(3, Phase.MAIN1);
+        d.advanceTo(4, Phase.MAIN1);
+        assertTrue(d.canUse(1, planter), "seulement ce tour");
     }
 
     @Test
@@ -443,18 +445,16 @@ class AbyrATest {
     @Test
     void fishborgLauncherIsOnlySynchroMaterialForWater() {
         var launcher = RealDuel.card("Fishborg Launcher");
-        var spirit = RealDuel.card("Water Spirit");
-        var rules = java.util.List.of(launcher, RealDuel.card("Deep Sea Diva"));
-        var tuner = rules.stream().filter(c -> c.monster().isTuner()).count();
-        assertTrue(tuner >= 1 && spirit != null);
+        var rules = java.util.List.of(launcher, RealDuel.card("Root Water"));        // Niveau 1 + 3
         var synchros = RealDuel.catalog().all().stream().filter(c -> c.isMonster()
-                && c.monster().frame() == com.ygocraft.engine.card.MonsterFrame.SYNCHRO && c.monster().level() == 3
-                && c.text().contains("1 Tuner + 1 or more non-Tuner")).toList();
+                && c.monster().frame() == com.ygocraft.engine.card.MonsterFrame.SYNCHRO && (c.text().startsWith("1 Tuner + 1 or more non-Tuner monsters")
+                        || c.name().startsWith("Brionac"))).toList();
         for (var s : synchros) {
-            boolean ok = com.ygocraft.engine.summon.MaterialRules.synchro(s, rules, rules.stream().map(c -> c.monster().level()).toList());
+            boolean ok = com.ygocraft.engine.summon.MaterialRules.synchro(s, rules, List.of(1, s.monster().level() - 1));
             assertEquals(s.monster().attribute() == com.ygocraft.engine.card.Attribute.WATER, ok, s.name());
         }
-        assertFalse(synchros.isEmpty());
+        assertTrue(synchros.stream().anyMatch(s -> s.monster().attribute() != com.ygocraft.engine.card.Attribute.WATER), "échantillon non EAU");
+        assertTrue(synchros.stream().anyMatch(s -> s.monster().attribute() == com.ygocraft.engine.card.Attribute.WATER), "échantillon EAU");
     }
 
     @Test
