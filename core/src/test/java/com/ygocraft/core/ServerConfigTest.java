@@ -86,6 +86,11 @@ class ServerConfigTest {
             assertEquals(0, c.banlist().maxCopies(48179391L, 3), "The Seal of Orichalcos");
             assertEquals(1, c.banlist().maxCopies(34086406L, 3), "Lavalval Chain");
             assertEquals(1, c.banlist().maxCopies(73599290L, 3), "Soul Drain");
+            assertEquals(0, c.banlist().maxCopies(91279700L, 3), "Evilswarm Ophion");
+            assertEquals(1, c.banlist().maxCopies(21044178L, 3), "Abyss Dweller");
+            assertEquals(1, c.banlist().maxCopies(97997309L, 3), "Spellbook of Fate");
+            assertEquals(1, c.banlist().maxCopies(96381979L, 3), "Brotherhood of the Fire Fist - Tiger King");
+            assertEquals(1, c.banlist().maxCopies(95352218L, 3), "Unification");
             assertEquals(0, c.banlist().maxCopies(5851097L, 3), "Vanity's Emptiness interdite (blocage)");
             assertEquals(0, c.banlist().maxCopies(93016201L, 3), "Royal Oppression interdite (blocage)");
             assertEquals(0, c.banlist().maxCopies(23516703L, 3), "Summon Limit interdite (blocage)");

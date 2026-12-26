@@ -1,6 +1,6 @@
-# Liste conseillée — jusqu'à Photon Shockwave (LOB → Return of the Duelist, avec les produits jusqu'à octobre 2012)
+# Liste conseillée — jusqu'à Cosmo Blazer (avec les produits jusqu'à mars 2013)
 
-Liste refaite à la fin de chaque extension terminée (dernière relecture : BP01, DT06b, DT07, HA06, REDU et les produits jusqu'à octobre 2012 ; seules les cartes nouvelles ont été relues). Elle part des listes officielles de l’époque
+Liste refaite à la fin de chaque extension terminée (dernière relecture : ABYR, CBLZ, DT07b, SDOK et les produits jusqu'à mars 2013 ; seules les cartes nouvelles ont été relues). Elle part des listes officielles de l’époque
 (2004-2006) et les adapte avec ce qu'on sait aujourd'hui de la force des cartes. Il y a moins de cartes qu'à l'époque,
 donc chaque carte qui pioche, retire ou vole pèse plus lourd. Elle s'applique toute seule (voir la fin du fichier).
 
@@ -59,6 +59,7 @@ sont refusés en duel. Les joueurs qui en ont sont prévenus à leur connexion.
 | Mask of Restrict | Blocage : Interdit tous les Sacrifices : les decks de gros monstres ne jouent plus. |
 | Number 16: Shock Master | Déclare chaque tour Monstre, Magie ou Piège que l'adversaire ne peut plus utiliser : blocage. Interdit plus tard. |
 | The Seal of Orichalcos | Impossible à détruire une première fois par tour, +500 et protège vos monstres : presque impossible à contrer. Interdit en tournoi. |
+| Evilswarm Ophion | Tant qu'il a un Matériel, plus personne n'Invoque Spécialement un monstre de Niveau 5 ou plus : des Decks entiers ne jouent plus (blocage). |
 
 ## Limitées (1 exemplaire)
 
@@ -168,6 +169,10 @@ sont refusés en duel. Les joueurs qui en ont sont prévenus à leur connexion.
 | Cold Wave | Blocage : Coupe des effets, des Magies, des Pièges, la recherche ou le Cimetière : un seul exemplaire. |
 | Lavalval Chain | Envoie n'importe quelle carte du Deck au Cimetière ou la met dessus : moteur de combos. Interdite plus tard. |
 | Soul Drain | Coupe les effets du Cimetière et des bannies : des Decks entiers ne jouent plus. |
+| Abyss Dweller | Coupe d'un détachement tous les effets du Cimetière adverse pour le tour (blocage partiel). |
+| Spellbook of Fate | Jeu-Rapide qui renvoie, retourne ou bannit n'importe quelle carte, et se récupère : limitée aussi en vrai en 2013. |
+| Brotherhood of the Fire Fist - Tiger King | Annule tous les monstres à effet non Bête-Guerrier jusqu'à la fin du tour adverse (blocage). |
+| Unification | À chaque Standby Phase, le joueur du tour perd tous ses monstres d'un autre Niveau : bloque les Decks à plusieurs Niveaux. |
 
 ## Semi-limitées (2 exemplaires)
 
