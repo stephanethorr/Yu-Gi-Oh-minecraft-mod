@@ -43,6 +43,8 @@ public sealed interface DuelEvent {
     record AttackNegated(int attackerUid, int targetUid) implements DuelEvent {}
     /** Carte défaussée pour la limite de main (End Phase). */
     record CardDiscarded(int uid, int player) implements DuelEvent {}
+    /** Un Matériel Xyz a été détaché (coût ou effet) du monstre {@code xyzUid} (Battlin' Boxer Lead Yoke). */
+    record MaterialDetached(int xyzUid) implements DuelEvent {}
     /** Monstre Pendule activé comme Échelle (zone Pendule 0 ou 4). */
     record PendulumScaleActivated(int uid, int player, int zone) implements DuelEvent {}
     /** Pièce lancée par {@code player} : {@code heads} = Face. */

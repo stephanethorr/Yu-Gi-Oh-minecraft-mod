@@ -919,6 +919,11 @@ public final class EffectParts {
         DESTROYS_INSTEAD_OF_SELF,
         /** « If a [filtre] monster you control would be destroyed, you can destroy this card instead » (Desert Protector) : demandé. */
         OPTIONAL_DESTROYED_INSTEAD,
+        /**
+         * « you can detach 1 Xyz Material from this card instead of destroying 1 of those monsters » (Lead Yoke) : les monstres
+         * concernés (la source comprise) sont sauvés par un Matériel de la source, un seul par destruction simultanée.
+         */
+        GUARDS_BY_DETACHING,
         /** « If this face-up card would be destroyed, you can detach 1 Xyz Material from this card instead » : demandé. */
         /** les monstres concernés peuvent détacher 1 de LEURS Matériels à la place d'une destruction, règle donnée par une autre carte (Maestroke) */
         GRANTS_DETACH_INSTEAD,

@@ -1735,5 +1735,6 @@
   "ygocraft.ui.action.activate.vixen_ashes": "Bannir 3",
   "ygocraft.ui.action.activate.valkyrie_revive": "Ranimer Guerrier",
   "ygocraft.ui.action.activate.arf_return": "Rééquiper",
-  "ygocraft.ui.action.activate.cali_return": "Rééquiper"
+  "ygocraft.ui.action.activate.cali_return": "Rééquiper",
+  "ygocraft.select.detach_save": "Quel monstre sauver en détachant 1 Matériel Xyz ? (aucun possible)"
 }

@@ -3828,6 +3828,14 @@ public final class DuelEngine {
         return false;
     }
 
+    private boolean detachGuards(CardInstance guard, CardInstance m) {
+        if (!guard.isFaceUp() || effectsNegated(guard)) return false;
+        for (EffectDefinition e : effectsOf(guard))
+            if (e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.GUARDS_BY_DETACHING
+                    && e.restriction().affected().test(new Ctx(guard, guard.controller(), List.of()), m)) return true;
+        return false;
+    }
+
     private void payGuard(CardInstance sub, CardInstance victim) {
         if (guards(sub, victim)) new Ctx(sub, sub.controller(), List.of()).paying().payLifePoints(500);
     }
@@ -3987,6 +3995,9 @@ public final class DuelEngine {
             }
         for (CardInstance guard : state.player(m.controller()).monsters())
             if (guard != m && !destroyGroup.contains(guard) && (guards(guard, m) || optionalGuard(guard, m))) out.add(guard);
+        if (destroyGroup.size() <= 1)                                       // Lead Yoke (groupe : voir detachToSave)
+            for (CardInstance guard : state.player(m.controller()).monsters())
+                if (!guard.overlayUnits().isEmpty() && detachGuards(guard, m)) out.addAll(guard.overlayUnits());
         for (CardInstance guard : state.player(m.controller()).spellTraps())        // Pyramid of Wonders
             if (guard.isFaceUp() && hasOwnRule(guard, EffectParts.RestrictionKind.SENT_INSTEAD_OF_LONE_MONSTER) && optionalGuard(guard, m)
                     && !out.contains(guard)) out.add(guard);
@@ -4263,6 +4274,7 @@ public final class DuelEngine {
                 turnSummons.put(s.uid(), new int[]{state.card(s.uid()).incarnation(), state.turnNumber(), s.type().isSpecial() ? 1 : 0});
                 lastSummonTurn[s.player()] = state.turnNumber();
                 countSummon(s.player());
+                if (s.type().isSpecial()) specialSummons.add(new Object[]{state.turnNumber(), s.player(), state.card(s.uid()).data});
                 if (s.type().isSpecial()) specialSummonTurn[s.player()] = state.turnNumber();
                 if (s.type().isSpecial() && s.type() != SummonType.XYZ) nonXyzSummonTurn[s.player()] = state.turnNumber();
                 if (s.type() == SummonType.NORMAL || s.type() == SummonType.TRIBUTE) {
@@ -4445,6 +4457,7 @@ public final class DuelEngine {
     private boolean mainPhase1Untouched = true;                  // Cold Wave : « at the start of Main Phase 1 »
     private int spellTrapLockPlayer = -1, spellTrapLockTurn = -1; // Cold Wave : jusqu'au prochain tour de ce joueur
     private final List<Object[]> standbyReturns = new ArrayList<>(); // {carte, incarnation, joueur, Standby restantes}
+    private final List<Object[]> specialSummons = new ArrayList<>(); // {tour, joueur, CardData}
     private final Map<Integer, int[]> turnSummons = new HashMap<>(); // uid → {incarnation, tour, 1 si Spéciale}
     private final Map<DuelEvent, int[]> fieldToHand = new java.util.IdentityHashMap<>(); // → {auteur de l'effet, ancien contrôleur}
     private final Set<DuelEvent> effectDraws = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
@@ -4918,6 +4931,10 @@ public final class DuelEngine {
         if (asSpell) { to = ZoneType.SPELL_TRAP_ZONE; controller = c.owner; sequence = state.player(c.owner).freeSpellTrapZone(); }
         if (from.isOnField() && (!to.isOnField() || asSpell)) onLeaveField(c);
         boolean wasGemini = c.geminiUnlocked() && from.isOnField();
+        if (from == ZoneType.OVERLAY)
+            for (int p = 0; p < 2; p++)
+                for (CardInstance xyz : state.player(p).monsters())
+                    if (xyz.overlayUnits().contains(c)) events.add(new DuelEvent.MaterialDetached(xyz.uid));
         lastMoved = state.moveCard(c, to, controller, sequence);
         if (wasGemini) cardCounters.put(c.uid + ":was_gemini", new int[]{c.incarnation(), 1});   // Gemini Trap Hole
         if (shuffleOnLeave && c.zone() == ZoneType.DECK) state.shuffleDeck(c.owner, rng);
@@ -6778,7 +6795,31 @@ public final class DuelEngine {
             exposed.removeAll(savedBySpellCounters(exposed.stream()
                     .filter(c -> !restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_EFFECT)).toList()));
             exposed.removeIf(c -> restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_EFFECT));   // Energy Bravery part aussi
-            try { exposed.forEach(this::destroy); } finally { destroyGroup = outer; }
+            try {
+                if (exposed.size() > 1) detachToSave(exposed);
+                exposed.forEach(this::destroy);
+            } finally { destroyGroup = outer; }
+        }
+
+        /** Lead Yoke, destruction simultanée : on choisit AVANT toute destruction lequel des monstres un Matériel sauve. */
+        private void detachToSave(List<CardInstance> doomed) {
+            for (int p = 0; p < 2; p++)
+                for (CardInstance guard : List.copyOf(state.player(p).monsters())) {
+                    if (guard.overlayUnits().isEmpty()) continue;
+                    List<CardInstance> saved = doomed.stream().filter(m -> detachGuards(guard, m)
+                            && !restricted(m, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_EFFECT)).toList();
+                    if (saved.isEmpty()) continue;
+                    boolean ask = answers instanceof ArrayList && events.size() == eventsAtStart && !silentMutation;
+                    // shortcut: après une modification du duel on ne peut plus demander : le 1er monstre est sauvé d'office
+                    CardInstance m = !ask ? saved.getFirst()
+                            : select(p, "ygocraft.select.detach_save", saved, 0, 1).stream().findFirst().orElse(null);
+                    if (m == null) continue;
+                    List<CardInstance> units = guard.overlayUnits();
+                    CardInstance unit = !ask || units.size() == 1 ? units.getFirst()
+                            : select(p, "ygocraft.select.detach_effect", units, 1, 1).getFirst();
+                    DuelEngine.this.moveCard(unit, ZoneType.GRAVEYARD, -1);
+                    doomed.remove(m);
+                }
         }
 
         @Override public boolean destroyAndBanish(CardInstance c) {
@@ -7174,6 +7215,11 @@ public final class DuelEngine {
             } finally {
                 consideredGone = null;
             }
+        }
+
+        @Override public List<com.ygocraft.engine.card.CardData> specialSummonsThisTurn(int player) {
+            return specialSummons.stream().filter(s -> (int) s[0] == state.turnNumber() && (int) s[1] == player)
+                    .map(s -> (com.ygocraft.engine.card.CardData) s[2]).toList();
         }
 
         @Override public boolean wasSpecialSummoned(CardInstance c) {

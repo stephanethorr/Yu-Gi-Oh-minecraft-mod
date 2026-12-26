@@ -1735,5 +1735,6 @@
   "ygocraft.ui.action.activate.vixen_ashes": "Banish 3",
   "ygocraft.ui.action.activate.valkyrie_revive": "Revive Warrior",
   "ygocraft.ui.action.activate.arf_return": "Equip a Knight",
-  "ygocraft.ui.action.activate.cali_return": "Equip a Knight"
+  "ygocraft.ui.action.activate.cali_return": "Equip a Knight",
+  "ygocraft.select.detach_save": "Which monster do you save by detaching 1 Xyz Material? (none = none)"
 }
