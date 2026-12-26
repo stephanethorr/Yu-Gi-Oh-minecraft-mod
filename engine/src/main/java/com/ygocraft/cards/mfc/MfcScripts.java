@@ -968,7 +968,7 @@ public final class MfcScripts {
     }
 
     /** « If the equipped monster destroys an opponent's monster by battle » (Union équipée par son effet). */
-    private static boolean holderDestroyedByBattle(EffectContext ctx, DuelEvent e) {
+    public static boolean holderDestroyedByBattle(EffectContext ctx, DuelEvent e) {
         CardInstance h = ctx.unionHolder(ctx.source());
         return h != null && e instanceof DuelEvent.CardDestroyed d && d.byBattle()
                 && ctx.destroyedByBattleThisTurn(h).stream().anyMatch(v -> v.uid == d.uid() && v != h);

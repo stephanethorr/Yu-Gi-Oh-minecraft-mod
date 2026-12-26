@@ -6430,6 +6430,7 @@ public final class DuelEngine {
                     && !(source.data.isMonster() && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_TARGETED_BY_MONSTERS))
                     && !(source.data.isMonster() && c.controller() != controller && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_TARGETED_BY_OPPONENT_MONSTERS))
                     && !(source.data.isTrap() && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_TARGETED_BY_TRAPS))
+                    && !(source.data.isTrap() && c.controller() != controller && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_TARGETED_BY_OPPONENT_TRAPS))
                     && !(source.data.isMonster() && source.data.monster().frame() == com.ygocraft.engine.card.MonsterFrame.SYNCHRO
                     && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_TARGETED_BY_SYNCHRO))
                     && (c.controller() == controller || !restricted(c, EffectParts.RestrictionKind.CANNOT_BE_TARGETED_BY_OPPONENT)
@@ -8700,6 +8701,11 @@ public final class DuelEngine {
             return true;
         }
 
+        @Override public boolean ritualSummonWithoutTributes(CardInstance ritual) {
+            if (ritual.zone() != ZoneType.HAND || ritual.controller() != controller || prohibited(ritual) || !ritualAllowed(ritual)) return false;
+            return procedureSummon(ritual, List.of(), SummonType.RITUAL);
+        }
+
         private boolean ritualAnywhere;
 
         @Override public boolean ritualSummonFromEitherField(CardInstance ritual, List<CardInstance> tributes) {
@@ -8888,6 +8894,18 @@ public final class DuelEngine {
             try {
                 if (!marked) c.markProperlySummoned();
                 return canBeSpecialSummoned(c);
+            } finally {
+                properSummonInProgress = null;
+                if (!marked) c.clearProperlySummoned();
+            }
+        }
+
+        @Override public boolean specialSummonIgnoringConditions(CardInstance c, int ctrl, BattlePosition pos) {
+            boolean marked = c.properlySummoned();
+            properSummonInProgress = c;
+            try {
+                if (!marked) c.markProperlySummoned();
+                return specialSummon(c, ctrl, pos);
             } finally {
                 properSummonInProgress = null;
                 if (!marked) c.clearProperlySummoned();
