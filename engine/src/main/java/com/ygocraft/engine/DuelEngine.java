@@ -905,15 +905,24 @@ public final class DuelEngine {
                 || hasOwnRule(c, EffectParts.RestrictionKind.PROCEDURE_TRIBUTES_EITHER_FIELD) ? DuelView.Marker.PICK_BOTH
                 : DuelView.Marker.PICK_OWN;
         out.add(new DuelView.Marker(c.uid, DuelView.Marker.PROCEDURE, pick));
-        // grisé : nom interdit (Lion Emperor), cartes à payer ou 4 Compteurs Glace absents, ou, « sans matériel », condition fausse
+        // grisé : procédure impossible, ou 4 Compteurs Glace absents (Snowdust Dragon)
         Ctx ice = new Ctx(c, player, List.of());
-        if (summonBlocked(c, player) || hasOwnRule(c, EffectParts.RestrictionKind.PROCEDURE_REMOVES_4_ICE_COUNTERS)
+        if (hasOwnRule(c, EffectParts.RestrictionKind.PROCEDURE_REMOVES_4_ICE_COUNTERS)
                 && state.allCards().stream().filter(x -> x.zone().isOnField()).mapToInt(x -> ice.cardCounter(x, EffectContext.ICE_COUNTER)).sum() < 4
-                || (proc.banishCount() > 0 ? banishingProcedure(player, c, proc, true) != null
-                : proc.materials() instanceof EffectParts.NoMaterials
-                && !hasOwnRule(c, EffectParts.RestrictionKind.PROCEDURE_ALSO_FROM_DECK)
-                && !proc.materials().test(new Ctx(c, player, List.of()), List.of())))
+                || procedureImpossible(c, player, proc))
             out.add(new DuelView.Marker(c.uid, DuelView.Marker.PROCEDURE_BLOCKED, 0));
+    }
+
+    /** Ce que {@link #handProcedure} refuserait quels que soient les matériels : l'écran ne doit alors rien proposer. */
+    private boolean procedureImpossible(CardInstance m, int player, EffectParts.SummonProcedure proc) {
+        if (hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_ALSO_FROM_DECK)) return false;   // paire demandée par le moteur
+        int side = proc.toOpponentField() ? DuelState.opponentOf(player) : player;
+        if (prohibited(m) || summonBlocked(m, player) || summonForbidden(true, player) || !summonConditionMet(m, player)
+                || uniqueCopyControlled(m, player) || warlordsForbid(m, side)) return true;
+        if (proc.banishCount() > 0) return banishingProcedure(player, m, proc, true) != null;
+        // « sans matériel » : la condition EST la procédure
+        return proc.materials() instanceof EffectParts.NoMaterials
+                && (!proc.materials().test(new Ctx(m, player, List.of()), List.of()) || !procedureZone(side, 0));
     }
 
     private String procedureSummon(int player, int extraUid, List<Integer> materialUids, int wantedZone) {

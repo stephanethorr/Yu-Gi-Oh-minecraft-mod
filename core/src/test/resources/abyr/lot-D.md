@@ -1,0 +1,30 @@
+- 17475251 [cblz] Brotherhood of the Fire Fist - Hawk 
+- 44860890 [cblz] Brotherhood of the Fire Fist - Raven 
+- 70355994 [cblz] Brotherhood of the Fire Fist - Gorilla 
+- 6353603 [cblz] Brotherhood of the Fire Fist - Bear 
+- 43748308 [cblz] Brotherhood of the Fire Fist - Dragon 
+- 75132317 [cblz] Brotherhood of the Fire Fist - Snake 
+- 2521011 [cblz] Brotherhood of the Fire Fist - Swallow 
+- 38525760 [cblz] Hazy Flame Cerbereus 
+- 74010769 [cblz] Hazy Flame Griffin 
+- 1409474 [cblz] Hazy Flame Sphynx 
+- 37803172 [cblz] Hazy Flame Peryton 
+- 96381979 [cblz] Brotherhood of the Fire Fist - Tiger King 
+- 23776077 [cblz] Hazy Flame Basiltrice 
+- 10719350 [cblz] Fire Formation - Tensu 
+- 57103969 [cblz] Fire Formation - Tenki 
+- 83108603 [cblz] Hazy Pillar 
+- 44920699 [cblz] Fire Formation - Tensen 
+- 70329348 [cblz] Fire Formation - Tenken 
+- 6713443 [cblz] Ultimate Fire Formation - Seito 
+- 43708041 [cblz] Hazy Glory 
+- 96051150 [cblz] Hazy Flame Mantikor 
+- 74168099 [cblz] Brotherhood of the Fire Fist - Horse Prince 
+- 1662004 [cblz] Brotherhood of the Fire Fist - Spirit 
+- 37057743 [cblz] Brotherhood of the Fire Fist - Lion Emperor 
+- 23015896 [sdok] Fire King High Avatar Garunix 
+- 69000994 [sdok] Fire King Avatar Barong 
+- 96594609 [sdok] Fire King Avatar Kirin 
+- 31303283 [sdok] Hazy Flame Hyppogrif 
+- 22993208 [sdok] Onslaught of the Fire Kings 
+- 59388357 [sdok] Circle of the Fire Kings 

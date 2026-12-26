@@ -419,7 +419,7 @@ final class Dt07bScriptsC {
                         .resolve(ctx -> ctx.inflictDamage(ctx.opponent(), 1000 * ctx.costValue())));
 
         // One-Shot Wand — Magicien équipé +800 ; après son combat : détruisez-la et piochez 1.
-        CardFilter caster = (ctx, c) -> ctx.race(c) == MonsterRace.SPELLCASTER;
+        CardFilter caster = Filters.faceUpMonster().and(Filters.race(MonsterRace.SPELLCASTER));
         r.register(SimpleScript.of(36042825L,
                 MrdScripts.equipActivation(caster, 800, 0),
                 LobScripts.equipOnlyTo(caster),

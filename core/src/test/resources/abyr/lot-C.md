@@ -1,0 +1,38 @@
+- 18063928 [dt07b] Tin Goldfish 
+- 44635489 [dt07b] Constellar Siat 
+- 70624184 [dt07b] Constellar Rasalhague 
+- 17129783 [dt07b] Constellar Leonis 
+- 43513897 [dt07b] Constellar Acubens 
+- 16906241 [dt07b] Constellar Alrescha 
+- 42391240 [dt07b] Constellar Antares 
+- 79785958 [dt07b] Evilswarm Castor 
+- 5284653 [dt07b] Evilswarm Obliviwisp 
+- 42679662 [dt07b] Evilswarm Azzathoth 
+- 78663366 [dt07b] Evilswarm Thunderbird 
+- 4058065 [dt07b] Evilswarm Salamandra 
+- 31456110 [dt07b] Evilswarm Golem 
+- 77841719 [dt07b] Evilswarm Coppelia 
+- 66506689 [dt07b] Tin Archduke 
+- 2091298 [dt07b] Constellar Praesepe 
+- 38495396 [dt07b] Constellar Ptolemy M7 
+- 65884091 [dt07b] Evilswarm Thanatos 
+- 91279700 [dt07b] Evilswarm Ophion 
+- 38273745 [dt07b] Evilswarm Ouroboros 
+- 90156158 [dt07b] Constellar Star Cradle 
+- 27541267 [dt07b] Infestation Pandemic 
+- 63545861 [dt07b] Constellar Meteor 
+- 90934570 [dt07b] Infestation Terminus 
+- 61344030 [ztin] Starliege Paladynamo 
+- 22653490 [cblz] Lightning Chidori 
+- 31975743 [abyr] Ape Magician 
+- 11501629 [cblz] Kickfire 
+- 36088082 [abyr] Bull Blader 
+- 23269426 [abyr] Final Gesture 
+- 57036718 [ztin] Zubaba Buster 
+- 82386016 [cblz] The Big Cattle Drive 
+- 59834564 [cblz] Bonfire Colossus 
+- 36042825 [abyr] One-Shot Wand 
+- 19870120 [cblz] March of the Monarchs 
+- 43791861 [dt07b] Phoenix Beast Gairuda 
+- 97526666 [abyr] Planet Pathfinder 
+- 95642274 [abyr] The Humble Sentry 

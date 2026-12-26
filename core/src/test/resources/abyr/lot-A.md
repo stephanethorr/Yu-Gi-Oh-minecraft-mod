@@ -1,0 +1,36 @@
+- 23899727 [abyr] Mermail Abysslinde 
+- 69293721 [abyr] Mermail Abyssgunde 
+- 96682430 [abyr] Mermail Abysshilde 
+- 22076135 [abyr] Mermail Abyssturge 
+- 58471134 [abyr] Mermail Abysspike 
+- 95466842 [abyr] Mermail Abysslung 
+- 21954587 [abyr] Mermail Abyssmegalo 
+- 88409165 [abyr] Abyss Warrior 
+- 51282878 [abyr] Fishborg Planter 
+- 49221191 [abyr] Number C32: Shark Drake Veiss 
+- 74371660 [abyr] Mermail Abyssgaios 
+- 8719957 [abyr] Abyss-scale of the Kraken 
+- 34103656 [abyr] Lemuria, the Forgotten City 
+- 34707034 [abyr] Abyss-squall 
+- 60202749 [abyr] Abyss-sphere 
+- 97697447 [abyr] Abyss-strom 
+- 21767650 [abyr] Mermail Abyssmander 
+- 21044178 [abyr] Abyss Dweller 
+- 30464153 [abyr] Uminotaurus 
+- 66853752 [abyr] Fishborg Launcher 
+- 440556 [abyr] Bahamut Shark 
+- 70655556 [cblz] Spear Shark 
+- 17643265 [cblz] Double Shark 
+- 10532969 [cblz] Hyper-Ancient Shark Megalodon 
+- 74298287 [cblz] Mermail Abyssdine 
+- 282886 [cblz] Mermail Abyssnose 
+- 37781520 [cblz] Mermail Abyssleed 
+- 59170782 [cblz] Mermail Abysstrite 
+- 19596712 [cblz] Abyss-scale of Cetus 
+- 79206750 [cblz] Abyss-scorn 
+- 22446869 [cblz] Mermail Abyssteus 
+- 83715234 [abyr] Attack the Moon! 
+- 59957503 [abyr] Cash Back 
+- 82263578 [cblz] After the Storm 
+- 5479217 [cblz] Jurrac Impact 
+- 9053187 [abyr] Gagagigo the Risen 
