@@ -1674,5 +1674,11 @@
   "ygocraft.option.opponent_hand": "Main adverse (au hasard)",
   "ygocraft.select.rebound": "Envoyer une carte de où ?",
   "ygocraft.select.material": "Choisissez le monstre à attacher comme Matériel",
-  "ygocraft.ui.action.activate.convert": "Attacher"
+  "ygocraft.ui.action.activate.convert": "Attacher",
+  "ygocraft.select.duston_mine": "House Duston : Duston de VOTRE côté",
+  "ygocraft.select.duston_foe": "House Duston : Duston du côté ADVERSE",
+  "ygocraft.select.duston_more": "Invoquer une autre paire de Duston ?",
+  "ygocraft.select.reveal_xyz": "Révélez un Monstre Xyz de votre Extra Deck",
+  "ygocraft.ui.action.activate.grave_negate": "Annuler effets",
+  "ygocraft.ui.action.activate.charge": "+400 ATK"
 }
