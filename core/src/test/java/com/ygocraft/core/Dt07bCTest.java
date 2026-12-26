@@ -490,6 +490,36 @@ class Dt07bCTest {
     }
 
     @Test
+    void negatedActivationLiftsTheTurnRestriction() {
+        RealDuel d = d();
+        CardInstance a = d.grave("Constellar Algiedi", 0), b = d.grave("Constellar Acubens", 0);
+        CardInstance solemn = d.setCard("Solemn Judgment", 1), cradle = d.hand("Constellar Star Cradle", 0);
+        d.activate(0, cradle, a, b);
+        d.windowFor(1);
+        d.activate(1, solemn);
+        d.passAll();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, a), "activation annulée");
+        d.ok(0, new Action.NextPhase());
+        d.settle();
+        assertEquals(Phase.BATTLE, d.e.state().phase());
+    }
+
+    @Test
+    void kickfireCountsAFireToken() {
+        RealDuel d = d();
+        CardInstance fire = d.setCard("Kickfire", 0);
+        d.activate(0, fire);
+        d.passAll();
+        CardInstance token = d.e.state().createToken(com.ygocraft.engine.card.CardData.monster(23116809L, "Fireball Token",
+                new com.ygocraft.engine.card.MonsterData(com.ygocraft.engine.card.MonsterFrame.NORMAL, java.util.Set.of(),
+                        com.ygocraft.engine.card.Attribute.FIRE, com.ygocraft.engine.card.MonsterRace.PYRO, 1, 100, 100), ""), 0, 0);
+        token.setPosition(com.ygocraft.engine.state.BattlePosition.FACE_UP_ATTACK);
+        d.activate(0, d.hand("Dark Hole", 0));
+        d.passAll();
+        assertEquals(1, d.e.viewFor(0).markersOf(fire.uid).stream().filter(m -> m.key().equals("shown_counter")).mapToInt(m -> m.value()).sum());
+    }
+
+    @Test
     void pandemicProtectsFaceUpLswarmFromSpellsAndTraps() {
         RealDuel d = d();
         CardInstance castor = d.monster("Evilswarm Castor", 0), other = d.monster(FILLER, 0);

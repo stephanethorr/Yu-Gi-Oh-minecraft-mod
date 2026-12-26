@@ -1992,9 +1992,13 @@ public final class DuelEngine {
         }
 
         activatingFromMonsterZone = c.data.isMonster() && c.zone() == ZoneType.MONSTER_ZONE && e.type() != EffectType.CARD_ACTIVATION;
+        int lpBefore = lpPaidThisTurn[player];                               // Cash Back : taxes d'activation comprises
         // 0) Chain Energy : 500 LP par carte activée depuis la main (vérifié dans canActivate)
         if (c.zone() == ZoneType.HAND && !isTrigger) payHandTax(player, c, false);
-        if (e.type() == EffectType.CARD_ACTIVATION && spellTax(c) > 0) changeLp(player, -spellTax(c));   // Clear World
+        if (e.type() == EffectType.CARD_ACTIVATION && spellTax(c) > 0) {                 // Clear World
+            lpPaidThisTurn[player] += spellTax(c);
+            changeLp(player, -spellTax(c));
+        }
         if (!taxSpells.isEmpty()) {
             taxSpells.forEach(x -> moveCard(x, ZoneType.GRAVEYARD, -1));
             new Ctx(c, player, List.of()).paying().shuffleDeck(player);
@@ -2028,9 +2032,11 @@ public final class DuelEngine {
         if (declared >= 0) payCtx.costValue = declared;       // lisible pendant le paiement (Wall of Revealing Light)
         lpToCounter = useCounter ? lab : null;
         activationZone = c.zone();                            // avant le coût, qui peut faire partir la carte
-        int lpBefore = lpPaidThisTurn[player];
+        int restrictionsBefore = floatingRestrictions.size(), noBattleBefore = noBattlePhaseTurn;
         if (choice != null) e.cost().pay(payCtx, costChosen); else e.cost().pay(payCtx);
         activationPaidLp = lpPaidThisTurn[player] > lpBefore;
+        activationOath = new Object[]{List.copyOf(floatingRestrictions.subList(restrictionsBefore, floatingRestrictions.size())),
+                noBattlePhaseTurn != noBattleBefore ? noBattleBefore : null};
         lpToCounter = null;
         if (declared >= 0) {
             payCtx.costValue = declared;
@@ -2065,6 +2071,8 @@ public final class DuelEngine {
         costValues.put(link.number(), costValue);
         if (activationPaidLp) lpCostLinks.add(link.number()); else lpCostLinks.remove(link.number());
         activationPaidLp = false;
+        if (activationOath != null) oaths.put(link.number(), activationOath); else oaths.remove(link.number());
+        activationOath = null;
         CardInstance now = state.card(c.uid);
         linkOrigins.put(link.number(), new Object[]{activationZone == null ? c.zone() : activationZone, now == null ? -1 : now.incarnation()});
         activationZone = null;
@@ -2269,6 +2277,8 @@ public final class DuelEngine {
     private boolean activatingFromGraveyard;
     private final Set<Integer> handLinks = new HashSet<>();        // n° de maillons : cartes activées depuis la main
     private final Set<Integer> lpCostLinks = new HashSet<>();      // n° de maillons activés en payant des LP (Cash Back)
+    private final Map<Integer, Object[]> oaths = new HashMap<>();      // n° de maillon → {restrictions posées au coût, noBattlePhaseTurn d'avant ou null}
+    private Object[] activationOath;
     private final Map<Integer, Object[]> linkOrigins = new HashMap<>();   // n° de maillon → {zone d'activation, incarnation après le coût}
     private boolean activationPaidLp;
     private ZoneType activationZone;
@@ -2939,6 +2949,7 @@ public final class DuelEngine {
         graveyardLinks.clear();
         handLinks.clear();
         lpCostLinks.clear();
+        oaths.clear();
         linkOrigins.clear();
         fieldMonsterLinks.clear();
         trapShields.clear();
@@ -4045,6 +4056,11 @@ public final class DuelEngine {
 
     /** L'activation du maillon est annulée : elle ne compte plus (« you have activated », « You can only activate 1 per turn »). */
     private void activationNegated(ChainLink link) {
+        Object[] oath = oaths.remove(link.number());           // « le tour où vous activez » : levé avec l'activation
+        if (oath != null) {
+            floatingRestrictions.removeAll((List<?>) oath[0]);
+            if (oath[1] != null) noBattlePhaseTurn = (int) oath[1];
+        }
         for (int i = activations.size() - 1; i >= 0; i--) {
             var a = activations.get(i);
             if (a.uid() != link.source().uid || a.negated()) continue;
@@ -5204,6 +5220,7 @@ public final class DuelEngine {
         int t = handTax(c, summon);
         if (t == 0) return true;
         if (state.player(player).lifePoints() <= t) return false;
+        lpPaidThisTurn[player] += t;
         changeLp(player, -t);
         return true;
     }
