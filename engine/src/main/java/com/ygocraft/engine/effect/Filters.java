@@ -115,6 +115,11 @@ public final class Filters {
     }
 
     /** Nom exact, ou « This card's name is always treated as "X" » (Harpie Lady 1/2/3). */
+    /** « "Hole" Normal Trap Card » (Trap Hole, Bottomless Trap Hole…). */
+    public static boolean isHoleTrap(com.ygocraft.engine.card.CardData d) {
+        return d.isTrap() && d.trapType() == com.ygocraft.engine.card.TrapType.NORMAL && d.name().contains("Hole");
+    }
+
     public static boolean hasName(com.ygocraft.engine.state.CardInstance c, String name) {
         if (c.data.name().equals(name) && c.nameOverride() == null) return true;
         String t = c.data.text();

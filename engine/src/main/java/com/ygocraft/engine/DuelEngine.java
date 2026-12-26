@@ -528,6 +528,9 @@ public final class DuelEngine {
         if (!set && (restricted(c, EffectParts.RestrictionKind.NO_NORMAL_SUMMON)                           // Narrow Pass
                 || hasOwnRule(c, EffectParts.RestrictionKind.NO_NORMAL_SUMMON))) return E_SUMMON_FORBIDDEN;   // « (but can be Normal Set) »
         if (!set && !summonConditionMet(c, player)) return E_SUMMON_FORBIDDEN;     // Guardians (la Pose reste permise)
+        if (!set) for (EffectDefinition e : effectsOf(c))                         // Masked Chameleon
+            if (e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.NORMAL_SUMMON_REQUIRES
+                    && !e.restriction().affected().test(new Ctx(c, player, List.of()), c)) return E_SUMMON_FORBIDDEN;
         if (!byEffect && state.player(player).normalSummonUsed() && (set || extraSummonSource(player, c) == null && !extraNamed(player, c))) return E_ALREADY_SUMMONED;
         if (controllerRule(player, EffectParts.RestrictionKind.CONTROLLER_CANNOT_NORMAL_SUMMON_OR_SET)) return E_SUMMON_FORBIDDEN;   // Boss Rush
         if (normalSummonBanned(player, set, false)) return E_SUMMON_FORBIDDEN;                                  // Spell Gear, Tour of Doom
@@ -1638,6 +1641,9 @@ public final class DuelEngine {
     private boolean summonBlocked(CardInstance monster, int player) {
         if (levelLocked(monster, player) || summonBanned(monster, player, EffectParts.RestrictionKind.CONTROLLER_CANNOT_SPECIAL_SUMMON_MATCHING)) return true;
         if (restricted(monster, EffectParts.RestrictionKind.SPECIAL_SUMMON_BLOCKED)) return true;
+        if (monster.zone() != ZoneType.EXTRA_DECK) for (Object[] f : floatingRestrictions)          // Masked Chameleon
+            if (f[1] == EffectParts.RestrictionKind.CONTROLLER_CANNOT_SPECIAL_SUMMON_NON_EXTRA && (int) f[4] == player
+                    && (int) f[0] >= state.turnNumber() && (resolving == null || resolving.source() != f[3])) return true;
         // Message in a Bottle : seulement par Invocation Xyz (sauf son propre effet)
         if (!(monster.zone() == ZoneType.EXTRA_DECK && monster.data.monster().isXyz())) for (Object[] f : floatingRestrictions)
             if (f[1] == EffectParts.RestrictionKind.CONTROLLER_SPECIAL_SUMMONS_ONLY_XYZ && (int) f[4] == player && (int) f[0] >= state.turnNumber()
@@ -1653,6 +1659,7 @@ public final class DuelEngine {
 
     private final int[] nonXyzSummonTurn = {-1, -1};                    // Message in a Bottle
     private final int[] specialSummonTurn = {-1, -1};                   // Scary Moth : dernier tour d'Invocation Spéciale
+    private final List<int[]> specialSummonOrigins = new ArrayList<>();  // {tour, joueur, uid, hors Extra Deck}
 
     /** Scary Moth : déjà Invoqué Spécialement ce tour (y compris dans un maillon précédent de la chaîne en cours). */
     private boolean specialSummonedAlready(int player) {
@@ -1923,7 +1930,8 @@ public final class DuelEngine {
                 if (!state.chain().isEmpty() && hasOwnRule(state.chain().top().source(), EffectParts.RestrictionKind.NO_CARD_ACTIVATIONS_IN_RESPONSE)) return false;   // Uria
                 if (c.data.isTrap()) {
                     if (c.zone() == ZoneType.HAND) {                                 // Jetroid
-                        if (!trapsFromHand(player) && !e.activateFromHand() || state.player(player).freeSpellTrapZone() < 0) return false;
+                        if (!trapsFromHand(player) && !e.activateFromHand() && !restricted(c, EffectParts.RestrictionKind.TRAPS_ACTIVATE_FROM_HAND)
+                                || state.player(player).freeSpellTrapZone() < 0) return false;
                     } else if (c.zone() != ZoneType.SPELL_TRAP_ZONE || c.turnPlaced() >= state.turnNumber()
                             && !restricted(c, EffectParts.RestrictionKind.ACTIVATES_THE_TURN_SET)
                             && !ownRuleAllows(c, EffectParts.RestrictionKind.ACTIVATES_THE_TURN_SET, c)) return false;   // Dimension Slice
@@ -2828,7 +2836,17 @@ public final class DuelEngine {
     }
 
     /** Propriété de la carte elle-même (où qu'elle soit) : « cannot be negated ». */
-    private boolean cannotBeNegated(CardInstance c) { return hasOwnRule(c, EffectParts.RestrictionKind.CANNOT_BE_NEGATED) || negationProof(c); }
+    private boolean cannotBeNegated(CardInstance c) {
+        return hasOwnRule(c, EffectParts.RestrictionKind.CANNOT_BE_NEGATED) || negationProof(c)
+                || c.data.isTrap() && c.data.trapType() == com.ygocraft.engine.card.TrapType.NORMAL
+                && restricted(c, EffectParts.RestrictionKind.NORMAL_TRAPS_CANNOT_BE_NEGATED);
+    }
+
+    /** Traptrix : ce monstre ignore le Piège Normal « Hole » {@code by}. */
+    private boolean ignoresHoleTrap(CardInstance by, CardInstance target) {
+        return by != null && com.ygocraft.engine.effect.Filters.isHoleTrap(by.data)
+                && restricted(target, EffectParts.RestrictionKind.UNAFFECTED_BY_HOLE_TRAPS);
+    }
 
     /** Activation impossible à annuler : la carte elle-même, ou un effet de monstre LUMIÈRE sous Constellar Belt. */
     private boolean activationUnnegatable(ChainLink link) {
@@ -4384,6 +4402,10 @@ public final class DuelEngine {
                 successCount[s.player()]++;
                 if (occasionSeen.add(s.player())) occasionCount[s.player()]++;
                 if (s.type().isSpecial()) specialSummonTurn[s.player()] = state.turnNumber();
+                if (s.type().isSpecial()) {
+                    Object[] from = arrivedFrom.get(s.uid());
+                    specialSummonOrigins.add(new int[]{state.turnNumber(), s.player(), s.uid(), from != null && from[0] == ZoneType.EXTRA_DECK ? 0 : 1});
+                }
                 if (s.type().isSpecial() && s.type() != SummonType.XYZ) nonXyzSummonTurn[s.player()] = state.turnNumber();
                 if (s.type() == SummonType.NORMAL || s.type() == SummonType.TRIBUTE) {
                     normalSummonCount[s.player()]++;
@@ -5724,7 +5746,7 @@ public final class DuelEngine {
         for (Object[] f : floatingRestrictions)                  // « this turn » (A Feint Plan), même source partie
             if ((int) f[0] >= state.turnNumber() && f[1] == kind && !shieldedFrom(target, (CardInstance) f[3])
                     && ((EffectParts.CardFilter) f[2]).test(new Ctx((CardInstance) f[3], (int) f[4], List.of()), target)
-                    && !ignoresTrapRule((CardInstance) f[3], target, kind) && !ignoresSpellRule((CardInstance) f[3], (int) f[4], target, kind)) n++;
+                    && !ignoresTrapRule((CardInstance) f[3], target, kind) && !ignoresHoleTrap((CardInstance) f[3], target) && !ignoresSpellRule((CardInstance) f[3], (int) f[4], target, kind)) n++;
         if (!anyDeclares(kind)) return n;
         for (CardInstance src : state.allCards()) {
             if (!src.zone().isOnField() || !src.isFaceUp() || !mayDeclare(src, kind)) continue;
@@ -6947,7 +6969,9 @@ public final class DuelEngine {
         private boolean shielded(CardInstance target) {
             // shortcut: les restrictions continues de monstres adverses (pas leurs auras d'ATK/DEF) touchent encore ce monstre ; à revoir si une carte du pool le montre.
             return !paying && !negatingSummon && source != null && target.zone() == ZoneType.MONSTER_ZONE && (shieldedFrom(target, source)
-                    || ignoresSpell(source, controller, target) || ignoresMonster(source, controller, target));
+                    || ignoresSpell(source, controller, target) || ignoresMonster(source, controller, target) || ignoresHoleTrap(source, target)
+                    || resolving != null && source.data.isMonster() && resolving.targetUids().contains(target.uid)
+                    && restricted(target, EffectParts.RestrictionKind.UNAFFECTED_BY_TARGETING_MONSTER_EFFECTS));
         }
 
         @Override public boolean destroy(CardInstance c) { return destroyTo(c, ZoneType.GRAVEYARD); }
@@ -8494,6 +8518,12 @@ public final class DuelEngine {
         }
 
         @Override public boolean specialSummonedThisTurn(int player) { return specialSummonTurn[player] == state.turnNumber(); }
+        @Override public boolean otherSpecialSummonedThisTurn(int player, CardInstance except) {
+            return specialSummonOrigins.stream().anyMatch(s -> s[0] == state.turnNumber() && s[1] == player && s[2] != except.uid);
+        }
+        @Override public boolean specialSummonedOutsideExtraThisTurn(int player) {
+            return specialSummonOrigins.stream().anyMatch(s -> s[0] == state.turnNumber() && s[1] == player && s[3] == 1);
+        }
 
         @Override public void negateGraveyardActivationsThisTurn() { silentMutation = true; graveActivationNegationTurn = state.turnNumber(); }
 
@@ -8754,7 +8784,8 @@ public final class DuelEngine {
         }
 
         @Override public boolean negateEffect(ChainLink link) {
-            if (link == null || activationUnnegatable(link)) return false;
+            if (link == null || activationUnnegatable(link) || link.source().zone() == ZoneType.MONSTER_ZONE
+                    && ignoresHoleTrap(source, link.source())) return false;
             silentMutation = true;
             negatedEffectLinks.add(link.number());
             return true;

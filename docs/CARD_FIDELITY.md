@@ -7,6 +7,9 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
 
 ## Écarts restants (connus)
 
+- Confronting the "C" : l'immunité n'agit que pendant la résolution de l'effet de monstre qui la cible. Un effet différé
+  né de ce ciblage (ex. destruction de la cible en End Phase) la toucherait encore. Pourquoi : le moteur ne garde pas
+  les cibles d'un effet après sa résolution.
 - Battlin' Boxer Lead Yoke : si la destruction arrive après qu'un effet a déjà modifié le duel (« A, puis détruisez »), le Matériel
   est détaché sans demander. Pourquoi : le moteur ne peut plus poser de question à ce moment (même limite que les Unions).
 - Evigishki Merrowgeist : détache et mélange sans maillon de chaîne. Pourquoi : le moteur retire les détruits au combat au

@@ -935,6 +935,18 @@ public final class EffectParts {
         GRANTS_DETACH_INSTEAD,
         /** l'activation d'un effet de monstre LUMIÈRE ne peut pas être annulée (Constellar Belt) ; filtre non utilisé */
         LIGHT_ACTIVATIONS_CANNOT_BE_NEGATED,
+        /** le monstre concerné ignore les effets des Pièges Normaux « Hole » (Traptrix) */
+        UNAFFECTED_BY_HOLE_TRAPS,
+        /** les Pièges Normaux concernés peuvent être activés depuis la main (Traptrix Atrax) */
+        TRAPS_ACTIVATE_FROM_HAND,
+        /** activation et effet des Pièges Normaux concernés impossibles à annuler (Traptrix Atrax) */
+        NORMAL_TRAPS_CANNOT_BE_NEGATED,
+        /** le monstre concerné ignore les effets de monstre qui le ciblent (Confronting the "C") */
+        UNAFFECTED_BY_TARGETING_MONSTER_EFFECTS,
+        /** les Invocations Spéciales hors de l'Extra Deck sont interdites, sauf par l'effet de la carte source (Masked Chameleon) */
+        CONTROLLER_CANNOT_SPECIAL_SUMMON_NON_EXTRA,
+        /** règle de la carte elle-même : Invocation Normale seulement si le filtre est vrai (Pose et Flip permis ; Masked Chameleon) */
+        NORMAL_SUMMON_REQUIRES,
         /** Carte face recto : « you can detach 1 Xyz Material from a monster you control instead » (Xyz Territory). */
         MAY_DETACH_ANY_INSTEAD,
         MAY_DETACH_INSTEAD,
