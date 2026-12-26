@@ -4252,7 +4252,8 @@ public final class DuelEngine {
      */
     private static String hardKey(int player, CardInstance c, EffectDefinition e) {
         int hash = e.key().indexOf('#');   // « groupe#effet » : limite partagée, depuis la main comme depuis le Cimetière (« grave_ »)
-        return player + ":" + c.data.id() + ":" + (hash < 0 ? e.key() : e.key().substring(e.key().startsWith("grave_") ? 6 : 0, hash));
+        String group = hash < 0 ? e.key() : e.key().substring(0, hash);
+        return player + ":" + c.data.id() + ":" + (group.startsWith("grave_") ? group.substring(6) : group);
     }
 
     /** L'activation du maillon est annulée : elle ne compte plus (« you have activated », « You can only activate 1 per turn »). */
