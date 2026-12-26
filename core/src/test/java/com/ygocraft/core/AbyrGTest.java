@@ -25,7 +25,7 @@ class AbyrGTest {
         CardInstance fromHand = d.hand("Ignoble Knight of Black Laundsallyn", 0);
         assertFalse(d.canUse(0, fromHand), "aucun Monstre Normal LUMIÈRE");
         CardInstance elf = d.monster("Mystical Elf", 0);
-        d.activate(0, fromHand, "rise");
+        d.activate(0, fromHand, "knight_rise");
         pick(d, elf);
         option(d, 0);
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, fromHand));
@@ -40,12 +40,12 @@ class AbyrGTest {
         RealDuel d = turn(1);
         CardInstance knight = d.grave("Ignoble Knight of Black Laundsallyn", 0);
         CardInstance elf = d.monster("Mystical Elf", 0);
-        d.activate(0, knight, "grave_rise");
+        d.activate(0, knight, "grave_knight_rise");
         pick(d, elf);
         option(d, 0);
         CardInstance sword = onDeck(d, "Noble Arms - Caliburn", 0);
         CardInstance gawayn = d.monster("Noble Knight Gawayn", 0);
-        d.activate(0, d.e.state().card(knight.uid), "arm");
+        d.activate(0, d.e.state().card(knight.uid), "knight_arm");
         d.passThenPick(gawayn, sword);
         assertEquals(ZoneType.GRAVEYARD, zone(d, gawayn));
         assertEquals(ZoneType.HAND, zone(d, sword));
@@ -160,14 +160,14 @@ class AbyrGTest {
         CardInstance knight = d.monster("Noble Knight Gawayn", 0), artorigus = d.monster("Noble Knight Artorigus", 0);
         CardInstance sword = d.equip("Noble Arms - Arfeudutyr", 0, knight);
         CardInstance trap = d.setCard("Trap Hole", 1);
-        d.activate(0, sword, "pierce_set", trap);
+        d.activate(0, sword, "arf_pierce", trap);
         d.settle();
         assertEquals(ZoneType.GRAVEYARD, zone(d, trap));
         assertEquals(1900 - 500, d.atk(knight));
         CardInstance mst = d.hand("Mystical Space Typhoon", 0);
         d.activate(0, mst, sword);
         d.passAll();
-        fire(d, d.e.state().card(sword.uid), "return", artorigus);
+        fire(d, d.e.state().card(sword.uid), "arf_return", artorigus);
         d.settle();
         assertEquals(artorigus.uid, d.e.state().card(sword.uid).equippedToUid());
         assertEquals(1400, d.atk(knight), "la perte d'ATK reste après le départ de la carte");
@@ -181,14 +181,14 @@ class AbyrGTest {
         CardInstance copy = onDeck(d, "Slushy", 0);
         CardInstance slushy = d.hand("Slushy", 0);
         normal(d, 0, slushy);
-        fire(d, slushy, "send");
+        fire(d, slushy, "slushy_send");
         d.settle();
         assertEquals(ZoneType.GRAVEYARD, zone(d, copy));
         CardInstance big = d.grave("Levia-Dragon - Daedalus", 0);
         d.grave("Slushy", 0);
         assertFalse(d.canUse(0, copy), "2 Slushy seulement");
         d.banished("Slushy", 0);
-        d.activate(0, copy, "grave_call", big);
+        d.activate(0, copy, "grave_slushy", big);
         d.settle();
         assertEquals(ZoneType.BANISHED, zone(d, copy));
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, big));
@@ -236,7 +236,7 @@ class AbyrGTest {
         d.toBattle(3);
         assertFalse(d.submit(0, new Action.DeclareAttack(big.uid, Action.DeclareAttack.DIRECT)).accepted());
         CardInstance r1 = d.grave("Gishki Reliever", 0), r2 = d.grave("Gishki Reliever", 0);
-        d.activate(0, bring, "bubble", r1, r2);
+        d.activate(0, bring, "bubble_revive", r1, r2);
         d.passAll();
         option(d, 0);
         option(d, 1);
@@ -254,7 +254,7 @@ class AbyrGTest {
         d.settle();
         d.grave("Gishki Reliever", 0);
         d.grave("Gishki Vanity", 0);
-        assertTrue(d.offer(0, bring, "bubble").isEmpty());
+        assertTrue(d.offer(0, bring, "bubble_revive").isEmpty());
     }
 
     // ---------------------------------------------------------------- Memory of an Adversary

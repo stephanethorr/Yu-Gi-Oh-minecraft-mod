@@ -57,8 +57,8 @@ final class CblzScriptsG {
         add(r, 23562407L,
                 on("activate", CARD_ACTIVATION).condition(CblzScriptsG::noOtherCaliburn).target(activate.targeting()).resolve(activate.resolution()).build(),
                 LobScripts.equipOnlyTo(Filters.race(MonsterRace.WARRIOR)),
-                on("heal", IGNITION).oncePerTurn().resolve(ctx -> ctx.gainLifePoints(ctx.controller(), 500)).build(),
-                on("return", TRIGGER).optional().hardOncePerTurn().allowedInDamageStep()
+                on("cali_heal", IGNITION).oncePerTurn().resolve(ctx -> ctx.gainLifePoints(ctx.controller(), 500)).build(),
+                on("cali_return", TRIGGER).optional().hardOncePerTurn().allowedInDamageStep()
                         .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.uid() == ctx.source().uid
                                 && ctx.source().zone() == ZoneType.GRAVEYARD && ctx.wasFaceUpWhenItLeftTheField(ctx.source()))
                         .condition(ctx -> me(ctx).freeSpellTrapZone() >= 0 && noOtherCaliburn(ctx))
@@ -93,7 +93,7 @@ final class CblzScriptsG {
 
         // Artorigus, King of the Noble Knights
         add(r, 21223277L,
-                on("arsenal", TRIGGER).optional()
+                on("art_arsenal", TRIGGER).optional()
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && s.type() == SummonType.XYZ)
                         .condition(ctx -> me(ctx).freeSpellTrapZone() >= 0)
                         .target(Targeting.upTo(3, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller() && arms(c)
@@ -106,7 +106,7 @@ final class CblzScriptsG {
                             if (!monsterUp(ctx.source()) || back.size() > freeSpellTrapZones(ctx)) return;
                             back.forEach(c -> ctx.equipWithoutActivating(c, ctx.source()));
                         }).build(),
-                on("cleave", IGNITION).oncePerTurn().destroysSpellTraps(ctx -> true)
+                on("art_cleave", IGNITION).oncePerTurn().destroysSpellTraps(ctx -> true)
                         .condition(ctx -> armsEquipped(ctx) > 0 && !backrow(ctx).isEmpty())
                         .cost(Cost.detach(1))
                         .resolve(ctx -> {
@@ -118,7 +118,7 @@ final class CblzScriptsG {
         add(r, 18426196L,
                 on("charge", CONTINUOUS).scalingAura(Filters.self(),
                         ctx -> ctx.state().damageTiming() != null && ctx.attacker() == ctx.source() ? -300 : 0, ctx -> 0).build(),
-                on("martyr", TRIGGER).optional().allowedInDamageStep()
+                on("joan_martyr", TRIGGER).optional().allowedInDamageStep()
                         .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.uid() == ctx.source().uid
                                 && ctx.source().zone() == ZoneType.GRAVEYARD && ctx.source().owner == ctx.controller()
                                 && ctx.destroyedBy(ctx.source()) == ctx.opponent()
@@ -175,7 +175,7 @@ final class CblzScriptsG {
                 && !Filters.hasName(c, "Valkyrian Knight");
         add(r, 99348756L,
                 rule("rampart", RestrictionKind.CANNOT_BE_ATTACKED, guarded),
-                on("valhalla", TRIGGER).optional().specialSummons().allowedInDamageStep()
+                on("valkyrie_revive", TRIGGER).optional().specialSummons().allowedInDamageStep()
                         .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.uid() == ctx.source().uid && d.byBattle()
                                 && ctx.source().zone() == ZoneType.GRAVEYARD)
                         .condition(ctx -> me(ctx).freeMonsterZone() >= 0 && !fodder(ctx).isEmpty())
@@ -227,11 +227,11 @@ final class CblzScriptsG {
                             ctx.setCardCounter(ctx.source(), "gate_uid", uid + 1);
                             ctx.setCardCounter(ctx.source(), "gate_life", gone.incarnation());
                         }).build(),
-                on("close", TRIGGER).optional()
+                on("gate_close", TRIGGER).optional()
                         .when((ctx, e) -> e instanceof DuelEvent.AttackDeclared a && a.targetUid() < 0 && ctx.source().isFaceUp()
                                 && ctx.state().card(a.attackerUid()) != null && ctx.state().card(a.attackerUid()).controller() == ctx.opponent())
                         .resolve(ctx -> { if (ctx.source().zone() == ZoneType.SPELL_TRAP_ZONE) ctx.sendToGraveyard(ctx.source()); }).build(),
-                on("open", TRIGGER).optional().specialSummons().allowedInDamageStep()
+                on("gate_open", TRIGGER).optional().specialSummons().allowedInDamageStep()
                         .when((ctx, e) -> e instanceof DuelEvent.CardMoved m && m.uid() == ctx.source().uid && m.to() == ZoneType.GRAVEYARD
                                 && ctx.previousCardCounter(ctx.source(), "gate_uid") > 0)
                         .condition(ctx -> me(ctx).freeMonsterZone() >= 0 && held(ctx) != null)
@@ -242,12 +242,12 @@ final class CblzScriptsG {
 
         // Infernal Flame Vixen
         add(r, 58712976L,
-                on("flare", IGNITION).oncePerTurn()
+                on("vixen_flare", IGNITION).oncePerTurn()
                         .condition(ctx -> monsterUp(ctx.source()))
                         .cost(Cost.detach(1))
                         .resolve(ctx -> { if (monsterUp(ctx.source()))
                             ctx.modifyStatsUntil(ctx.source(), 500, 0, EffectContext.Until.END_OF_NEXT_TURN); }).build(),
-                on("ashes", TRIGGER).allowedInDamageStep()
+                on("vixen_ashes", TRIGGER).allowedInDamageStep()
                         .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.uid() == ctx.source().uid
                                 && ctx.atkWhenItLeftTheField(ctx.source()) >= 2500)
                         .target(Targeting.exactly(3, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.data.isMonster()))

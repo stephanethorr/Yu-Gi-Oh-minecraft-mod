@@ -65,9 +65,9 @@ final class AbyrScriptsG {
     private static void laundsallyn(CardScriptRegistry r) {
         add(r, 95772051L,
                 rule("unique", RestrictionKind.UNIQUE_FACE_UP, (ctx, c) -> false),
-                rise("rise").fromHand().build(),
-                rise("grave_rise").build(),
-                on("arm", IGNITION).hardOncePerTurn()
+                rise("knight_rise").fromHand().build(),
+                rise("grave_knight_rise").build(),
+                on("knight_arm", IGNITION).hardOncePerTurn()
                         .condition(ctx -> monsterUp(ctx.source()) && me(ctx).deck().stream().anyMatch(c -> Filters.isArchetype(c, "Noble Arms")))
                         .cost(Cost.choose("ygocraft.select.tribute_cost", ctx -> me(ctx).monsters().stream()
                                         .filter(c -> Filters.isArchetype(c, "Noble Knight") && ctx.canBeTributed(c)).toList(), 1,
@@ -173,7 +173,7 @@ final class AbyrScriptsG {
         add(r, 83438826L,
                 on("activate", CARD_ACTIVATION).condition(AbyrScriptsG::noOtherArfeudutyr).target(activate.targeting()).resolve(activate.resolution()).build(),
                 LobScripts.equipOnlyTo(Filters.race(MonsterRace.WARRIOR)),
-                on("pierce_set", IGNITION).oncePerTurn().destroysTargets().threatensMonsters(MonsterThreat.TARGETED_MONSTER)
+                on("arf_pierce", IGNITION).oncePerTurn().destroysTargets().threatensMonsters(MonsterThreat.TARGETED_MONSTER)
                         .destroysSpellTraps(ctx -> true)
                         .condition(ctx -> {
                             CardInstance holder = ctx.equippedMonster(ctx.source());
@@ -187,7 +187,7 @@ final class AbyrScriptsG {
                             ctx.modifyStats(holder, -500, 0);
                             if (ctx.isStillValidTarget(t) && !t.isFaceUp() && t.controller() == ctx.opponent()) ctx.destroy(t);
                         }).build(),
-                on("return", TRIGGER).optional().hardOncePerTurn().allowedInDamageStep()
+                on("arf_return", TRIGGER).optional().hardOncePerTurn().allowedInDamageStep()
                         .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.uid() == ctx.source().uid
                                 && ctx.source().zone() == ZoneType.GRAVEYARD && ctx.wasFaceUpWhenItLeftTheField(ctx.source()))
                         .condition(ctx -> me(ctx).freeSpellTrapZone() >= 0 && noOtherArfeudutyr(ctx))
@@ -204,7 +204,7 @@ final class AbyrScriptsG {
     private static void others(CardScriptRegistry r) {
         // Slushy
         add(r, 84650463L,
-                on("send", TRIGGER).optional()
+                on("slushy_send", TRIGGER).optional()
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid
                                 && (s.type() == SummonType.NORMAL || s.type() == SummonType.TRIBUTE))
                         .condition(ctx -> me(ctx).deck().stream().anyMatch(c -> Filters.hasName(c, "Slushy")))
@@ -212,7 +212,7 @@ final class AbyrScriptsG {
                             ctx.sendToGraveyard(c);
                             ctx.shuffleDeck(ctx.controller());
                         })).build(),
-                on("grave_call", IGNITION).hardOncePerTurn().specialSummons()
+                on("grave_slushy", IGNITION).hardOncePerTurn().specialSummons()
                         .condition(ctx -> me(ctx).freeMonsterZone() >= 0 && slushies(ctx) == 3)
                         .cost(Cost.of(ctx -> ctx.canBanishFromGraveyard(), ctx -> ctx.banish(ctx.source())))
                         .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller()
@@ -236,7 +236,7 @@ final class AbyrScriptsG {
         add(r, 58531587L,
                 on("activate", CARD_ACTIVATION).build(),
                 rule("no_direct", RestrictionKind.CANNOT_ATTACK_DIRECTLY, (ctx, c) -> c.data.isMonster() && ctx.level(c) >= 4),
-                on("bubble", QUICK).specialSummons()
+                on("bubble_revive", QUICK).specialSummons()
                         .condition(ctx -> ctx.source().isFaceUp() && ctx.state().turnPlayer() == ctx.controller()
                                 && me(ctx).freeMonsterZone() >= 0 && me(ctx).monsters().size() <= 3)
                         .cost(Cost.of(ctx -> true, ctx -> ctx.sendToGraveyard(ctx.source())))
