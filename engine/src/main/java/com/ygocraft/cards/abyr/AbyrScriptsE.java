@@ -43,7 +43,7 @@ final class AbyrScriptsE {
         // Heraldic Beast Aberconway
         add(r, 60316373L, on("grave_recall", EffectType.IGNITION).hardOncePerTurn()
                 .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && ctx.canBanishFromGraveyard() && twin(ctx) != null)
-                .cost(Cost.of(ctx -> twin(ctx) != null, ctx -> ctx.banish(twin(ctx))))
+                .cost(Cost.banishing(Cost.of(ctx -> twin(ctx) != null, ctx -> ctx.banish(twin(ctx)))))
                 .target(new Targeting(1, 1, (ctx, c) -> myGrave(ctx, c) && c.data.isMonster() && heraldicBeast(c), null, true, null))
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);
@@ -81,7 +81,7 @@ final class AbyrScriptsE {
         // Heraldic Beast Twin-Headed Eagle
         add(r, 19310321L, on("grave_attach", EffectType.IGNITION).hardOncePerTurn()
                 .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && ctx.canBanishFromGraveyard())
-                .cost(Cost.of(ctx -> true, ctx -> ctx.banish(ctx.source())))
+                .cost(Cost.banishing(Cost.of(ctx -> true, ctx -> ctx.banish(ctx.source()))))
                 .target(new Targeting(3, 3, (ctx, c) -> c != ctx.source() && (emptyXyz(ctx, c)
                         || myGrave(ctx, c) && c.data.isMonster() && heraldicBeast(c)))
                         .withSetRule((ctx, s) -> s.stream().filter(c -> c.zone() == ZoneType.MONSTER_ZONE).count() == 1 && s.size() == 3))
@@ -95,7 +95,7 @@ final class AbyrScriptsE {
         // Heraldic Beast Unicorn
         add(r, 45705025L, on("grave_revive", EffectType.IGNITION).hardOncePerTurn().specialSummons()
                 .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && ctx.canBanishFromGraveyard() && room(ctx))
-                .cost(Cost.of(ctx -> true, ctx -> ctx.banish(ctx.source())))
+                .cost(Cost.banishing(Cost.of(ctx -> true, ctx -> ctx.banish(ctx.source()))))
                 .target(Targeting.exactly(1, (ctx, c) -> c != ctx.source() && myGrave(ctx, c) && c.data.isMonster() && c.data.monster().isXyz()
                         && c.data.monster().race() == MonsterRace.PSYCHIC && ctx.canBeSpecialSummoned(c)))
                 .resolve(ctx -> {
@@ -466,7 +466,7 @@ final class AbyrScriptsE {
         add(r, 18988391L, on("grave_fertilize", EffectType.IGNITION).hardOncePerTurn()
                 .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && ctx.canBanishFromGraveyard()
                         && ctx.state().turnPlayer() == ctx.controller())
-                .cost(Cost.of(ctx -> true, ctx -> ctx.banish(ctx.source())))
+                .cost(Cost.banishing(Cost.of(ctx -> true, ctx -> ctx.banish(ctx.source()))))
                 .resolve(EffectContext::reduceNextNormalSummonTributes));
 
         // Dice-nied — le dé est lancé à chaque Invocation Spéciale adverse (aussi si activé à ce moment-là).

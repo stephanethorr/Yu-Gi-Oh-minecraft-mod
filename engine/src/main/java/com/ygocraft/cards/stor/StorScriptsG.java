@@ -370,7 +370,7 @@ final class StorScriptsG {
                         }),
                 on("grave_guard", IGNITION)
                         .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && ctx.canBanishFromGraveyard())
-                        .cost(Cost.of(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD, ctx -> ctx.banish(ctx.source())))
+                        .cost(Cost.banishing(Cost.of(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD, ctx -> ctx.banish(ctx.source()))))
                         .target(Targeting.exactly(1, (ctx, c) -> up(c) && c.controller() == ctx.controller()
                                 && c.data.monster().frame() == com.ygocraft.engine.card.MonsterFrame.SYNCHRO
                                 && ctx.race(c) == MonsterRace.DRAGON))

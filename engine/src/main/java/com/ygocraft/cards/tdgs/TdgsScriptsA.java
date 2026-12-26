@@ -228,7 +228,7 @@ final class TdgsScriptsA {
                 on("grave_shield", QUICK).allowedInDamageStep()
                         .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && ctx.state().battleStep() == BattleStep.DAMAGE
                                 && ctx.damageNotYetCalculated() && ctx.attacker() != null && ctx.canBanishFromGraveyard())
-                        .cost(Cost.of(ctx -> ctx.canBanishFromGraveyard(), ctx -> ctx.banish(ctx.source())))
+                        .cost(Cost.banishing(Cost.of(ctx -> ctx.canBanishFromGraveyard(), ctx -> ctx.banish(ctx.source()))))
                         .resolve(ctx -> {
                             if (ctx.attacker() == null) return;
                             int attack = ctx.attacker().uid, me = ctx.controller(), turn = ctx.state().turnNumber();

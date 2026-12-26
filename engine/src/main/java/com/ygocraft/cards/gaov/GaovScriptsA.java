@@ -141,7 +141,7 @@ final class GaovScriptsA {
         CardFilter myXyz = (ctx, c) -> monsterUp(c) && c.controller() == ctx.controller() && c.data.monster().isXyz();
         r.register(SimpleScript.of(81816475L, on("grave_eat", IGNITION)
                 .condition(ctx -> !units(ctx, ctx.opponent()).isEmpty() && ctx.state().allCards().stream().anyMatch(c -> myXyz.test(ctx, c)))
-                .cost(Cost.of(ctx -> ctx.canBanishFromGraveyard(), ctx -> ctx.banish(ctx.source())))
+                .cost(Cost.banishing(Cost.of(ctx -> ctx.canBanishFromGraveyard(), ctx -> ctx.banish(ctx.source()))))
                 .resolve(ctx -> {
                     List<CardInstance> theirUnits = units(ctx, ctx.opponent());
                     List<CardInstance> mine = ctx.state().player(ctx.controller()).monsters().stream().filter(c -> myXyz.test(ctx, c)).toList();

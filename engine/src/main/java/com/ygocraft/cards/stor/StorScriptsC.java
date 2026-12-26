@@ -32,8 +32,8 @@ final class StorScriptsC {
         add(r, 16516630L, on("grave_boreas", IGNITION)
                 .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && ctx.state().phase() == Phase.MAIN1
                         && ctx.canBanishFromGraveyard())
-                .cost(Cost.of(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && ctx.canBanishFromGraveyard(),
-                        ctx -> ctx.banish(ctx.source())))
+                .cost(Cost.banishing(Cost.of(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && ctx.canBanishFromGraveyard(),
+                        ctx -> ctx.banish(ctx.source()))))
                 .target(Targeting.exactly(1, (ctx, c) -> monsterUp(c) && c.controller() == ctx.controller() && blackwing(c)))
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);
@@ -72,8 +72,8 @@ final class StorScriptsC {
         add(r, 88305978L, on("grave_calima", QUICK).specialSummons()
                 .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && ctx.state().turnPlayer() != ctx.controller()
                         && ctx.state().phase() == Phase.BATTLE && me(ctx).monsters().isEmpty() && ctx.canBanishFromGraveyard())
-                .cost(Cost.of(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && ctx.canBanishFromGraveyard(),
-                        ctx -> ctx.banish(ctx.source())))
+                .cost(Cost.banishing(Cost.of(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && ctx.canBanishFromGraveyard(),
+                        ctx -> ctx.banish(ctx.source()))))
                 .target(Targeting.exactly(1, synchro))
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);

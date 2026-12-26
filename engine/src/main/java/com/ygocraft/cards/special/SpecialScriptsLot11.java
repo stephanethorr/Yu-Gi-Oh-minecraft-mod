@@ -185,8 +185,8 @@ final class SpecialScriptsLot11 {
                 .when((ctx, e) -> endPhase(e) && ctx.source().zone() == ZoneType.GRAVEYARD
                         && ctx.state().turnPlayer() == ctx.controller()
                         && !ctx.state().player(ctx.controller()).normalSummonUsed() && !redEyes(ctx).isEmpty())
-                .cost(Cost.of(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && ctx.canBanishFromGraveyard(),
-                        ctx -> ctx.banish(ctx.source())))
+                .cost(Cost.banishing(Cost.of(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && ctx.canBanishFromGraveyard(),
+                        ctx -> ctx.banish(ctx.source()))))
                 .resolve(ctx -> {
                     List<CardInstance> options = redEyes(ctx);
                     if (options.isEmpty() || ctx.state().player(ctx.controller()).freeMonsterZone() < 0) return;

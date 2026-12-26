@@ -156,8 +156,8 @@ final class StorScriptsH {
     private static void symphonic(CardScriptRegistry r) {
         CardFilter anySymphonic = Filters.faceUpMonster().and((ctx, c) -> Filters.isArchetype(c, SYMPHONIC));
         CardFilter mySymphonic = anySymphonic.and(Filters.controlledByYou());
-        Cost banishSelf = Cost.of(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && ctx.canBanishFromGraveyard(),
-                ctx -> ctx.banish(ctx.source()));
+        Cost banishSelf = Cost.banishing(Cost.of(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && ctx.canBanishFromGraveyard(),
+                ctx -> ctx.banish(ctx.source())));
 
         // Symphonic Warrior Basses — Once per turn, you can select 1 face-up "Symphonic Warrior" monster on the field. Increase
         // its Level by the number of cards in your hand; this increase lasts until the End Phase. You can remove from play this

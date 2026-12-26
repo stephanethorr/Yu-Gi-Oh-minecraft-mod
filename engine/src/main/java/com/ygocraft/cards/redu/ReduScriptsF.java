@@ -90,7 +90,7 @@ final class ReduScriptsF {
         r.register(SimpleScript.of(17502671L, on("grave_rally", EffectType.IGNITION).specialSummons()
                 .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && ctx.state().player(ctx.controller()).hand().isEmpty()
                         && ctx.state().player(ctx.controller()).monsters().size() <= 3)
-                .cost(Cost.of(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && ctx.canBanishFromGraveyard(), ctx -> ctx.banish(ctx.source())))
+                .cost(Cost.banishing(Cost.of(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && ctx.canBanishFromGraveyard(), ctx -> ctx.banish(ctx.source()))))
                 .target(Targeting.exactly(2, infernity))
                 .resolve(ctx -> {
                     List<CardInstance> back = ctx.targets().stream().filter(t -> ctx.isStillValidTarget(t) && ctx.canBeSpecialSummoned(t)).toList();

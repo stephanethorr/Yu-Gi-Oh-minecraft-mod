@@ -317,4 +317,13 @@ class StblBMonsterTest {
         assertEquals(ZoneType.GRAVEYARD, now(d, mine).zone(), "Lesser Fiend ne peut pas bannir");
     }
 
+    @Test
+    void chaosHunterMakesABanishFromFieldCostUnpayable() {
+        RealDuel d = turn(2);
+        CardInstance gainer = d.monster("Evil HERO Infernal Gainer", 1);
+        d.monster("Lesser Fiend", 1);
+        assertTrue(d.canUse(1, gainer));
+        d.monster("Chaos Hunter", 0);
+        assertFalse(d.canUse(1, gainer));
+    }
 }

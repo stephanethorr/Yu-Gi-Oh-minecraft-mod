@@ -189,7 +189,7 @@ final class Dt05ScriptsD {
         // Kayenn, the Master Magma Blacksmith
         r.register(SimpleScript.of(51554871L, on("grave_forge", IGNITION)
                 .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && !upLavals(ctx).isEmpty())
-                .cost(Cost.of(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && ctx.canBanishFromGraveyard(), ctx -> ctx.banish(ctx.source())))
+                .cost(Cost.banishing(Cost.of(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && ctx.canBanishFromGraveyard(), ctx -> ctx.banish(ctx.source()))))
                 .resolve(ctx -> upLavals(ctx).forEach(c -> ctx.modifyStats(c, 400, 0))).build()));
 
         // Laval Burner

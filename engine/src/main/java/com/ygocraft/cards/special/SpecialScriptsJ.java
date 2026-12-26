@@ -89,7 +89,7 @@ final class SpecialScriptsJ {
         r.register(SimpleScript.of(52624755L, EffectDefinition.builder("encore", TRIGGER).optional().canMissTiming().specialSummons()
                 .when((ctx, e) -> e instanceof DuelEvent.CardMoved m && m.uid() == ctx.source().uid && m.to() == ZoneType.GRAVEYARD)
                 .condition(ctx -> hasZone(ctx) && !petens(ctx).isEmpty())
-                .cost(Cost.of(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && ctx.canBanishFromGraveyard(), ctx -> ctx.banish(ctx.source())))
+                .cost(Cost.banishing(Cost.of(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && ctx.canBanishFromGraveyard(), ctx -> ctx.banish(ctx.source()))))
                 .resolve(ctx -> {
                     List<CardInstance> found = petens(ctx);
                     if (found.isEmpty() || !hasZone(ctx)) return;

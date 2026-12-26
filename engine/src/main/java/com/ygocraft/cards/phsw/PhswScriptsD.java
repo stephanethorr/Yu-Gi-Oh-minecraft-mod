@@ -87,7 +87,7 @@ final class PhswScriptsD {
                 on("rescue", EffectType.IGNITION).hardOncePerTurn().specialSummons()
                         .condition(ctx -> up(ctx.source()) && !rabbitPairs(ctx).isEmpty()
                                 && ctx.freeMonsterZoneCodes().stream().filter(z -> z / 5 == ctx.controller()).count() >= 1)
-                        .cost(Cost.of(ctx -> up(ctx.source()), ctx -> ctx.banish(ctx.source())))
+                        .cost(Cost.banishing(Cost.of(ctx -> up(ctx.source()), ctx -> ctx.banish(ctx.source()))))
                         .resolve(ctx -> {
                             List<CardInstance> options = rabbitPairs(ctx);
                             if (options.isEmpty() || ctx.freeMonsterZoneCodes().stream().filter(z -> z / 5 == ctx.controller()).count() < 2) return;

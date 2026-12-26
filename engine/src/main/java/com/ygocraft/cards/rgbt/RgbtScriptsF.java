@@ -135,7 +135,7 @@ public final class RgbtScriptsF {
                         .resolve(ctx -> ctx.inflictDamage(ctx.opponent(), 1000)),
                 on("return", EffectType.IGNITION)
                         .condition(ctx -> ctx.source().zone() == ZoneType.MONSTER_ZONE && ctx.source().isFaceUp())
-                        .cost(Cost.of(ctx -> ctx.source().zone() == ZoneType.MONSTER_ZONE, ctx -> ctx.banish(ctx.source())))
+                        .cost(Cost.banishing(Cost.of(ctx -> ctx.source().zone() == ZoneType.MONSTER_ZONE, ctx -> ctx.banish(ctx.source()))))
                         .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.BANISHED && c.isFaceUp() && flame.test(ctx, c)))
                         .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.sendToGraveyard(ctx.target(0)); }));
     }

@@ -77,7 +77,7 @@ final class GlasScriptsC {
                         .condition(ctx -> up(ctx.source()))
                         .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp()
                                 && c.controller() == ctx.controller() && c != ctx.source() && fiend(ctx, c)))
-                        .cost(Cost.of(ctx -> up(ctx.source()), ctx -> ctx.banish(ctx.source())))
+                        .cost(Cost.banishing(Cost.of(ctx -> up(ctx.source()), ctx -> ctx.banish(ctx.source()))))
                         .resolve(ctx -> {
                             if (ctx.isStillValidTarget(ctx.target(0))) ctx.setCardCounter(ctx.target(0), SECOND_ATTACK_COUNTER, 1);
                             CardInstance self = ctx.source();

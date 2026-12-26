@@ -299,7 +299,7 @@ final class AbyrScriptsA {
         // Mermail Abyssmander
         add(r, 21767650L, on("grave_mander", IGNITION)
                 .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && !levelledMermails(ctx).isEmpty())
-                .cost(Cost.declaring(Cost.of(EffectContext::canBanishFromGraveyard, ctx -> ctx.banish(ctx.source())),
+                .cost(Cost.declaring(Cost.banishing(Cost.of(EffectContext::canBanishFromGraveyard, ctx -> ctx.banish(ctx.source()))),
                         "ygocraft.select.level_gain", ctx -> List.of("ygocraft.option.level_one", "ygocraft.option.level_two")))
                 .resolve(ctx -> levelledMermails(ctx).forEach(c -> ctx.setCardCounter(c, EffectContext.LEVEL_COUNTER,
                         ctx.cardCounter(c, EffectContext.LEVEL_COUNTER) + 1 + ctx.costValue()))));

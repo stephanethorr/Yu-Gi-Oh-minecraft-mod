@@ -61,7 +61,7 @@ final class AbyrScriptsB {
                 .condition(ctx -> ctx.canBanish() && !justiceMonsters(ctx).isEmpty() && !deck(ctx, AbyrScriptsB::bookSpell).isEmpty()
                         && ctx.activationsThisTurn().stream().anyMatch(a -> a.card() && !a.negated()
                                 && a.player() == ctx.controller() && a.data().isSpell() && a.data().name().contains("Spellbook")))
-                .cost(Cost.of(ctx -> up(ctx.source()), ctx -> ctx.banish(ctx.source())))
+                .cost(Cost.banishing(Cost.of(ctx -> up(ctx.source()), ctx -> ctx.banish(ctx.source()))))
                 .resolve(ctx -> {
                     var monsters = justiceMonsters(ctx);
                     var spells = deck(ctx, AbyrScriptsB::bookSpell);

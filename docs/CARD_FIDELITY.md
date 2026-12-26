@@ -9,10 +9,8 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
 
 - Evigishki Merrowgeist : détache et mélange sans maillon de chaîne. Pourquoi : le moteur retire les détruits au combat au
   calcul des dommages (pas à la fin de la Damage Step) ; un maillon arriverait après le Cimetière et ne serait plus « au lieu de ».
-- Mine Mole ne voit que les retraits par un effet en chaîne. Les coûts « bannir depuis le Terrain » ne vérifient pas tous Chaos Hunter.
 - Dragunity Javelin passe par le Cimetière puis s'équipe (pas de remplacement avec choix). La défausse de Dianaira n'est pas déclarée.
 - Jetons Valse / Malus : fiche client fixe (ATK 0, Type). Les bots n'Invoquent jamais Naturia Exterio.
-- Meklord Army of Wisel : perçant jusqu'à l'End Phase (comme EDOPro ; le texte dit « pendant ce combat »).
 - Rebound reconnaît « renvoie en main » au texte et aux cibles (une carte à plusieurs effets peut le laisser répondre à tort).
 - Mystical Refpanel : seulement les Magies qui déclarent dommages, soin ou pioche pour un seul joueur.
 

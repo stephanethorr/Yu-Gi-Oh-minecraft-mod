@@ -324,7 +324,7 @@ final class SpecialScriptsLot10 {
         // Mezuki — bannissez-le du Cimetière : Invoquez 1 Zombie de votre Cimetière.
         r.register(SimpleScript.of(92826944L, EffectDefinition.builder("grave_raise", IGNITION).specialSummons()
                 .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && room(ctx))
-                .cost(Cost.of(EffectContext::canBanishFromGraveyard, ctx -> ctx.banish(ctx.source())))
+                .cost(Cost.banishing(Cost.of(EffectContext::canBanishFromGraveyard, ctx -> ctx.banish(ctx.source()))))
                 .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.controller() == ctx.controller()
                         && c != ctx.source() && c.data.isMonster() && ctx.race(c) == MonsterRace.ZOMBIE && ctx.canBeSpecialSummoned(c)))
                 .resolve(ctx -> {

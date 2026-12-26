@@ -2251,6 +2251,14 @@ public final class DuelEngine {
     }
 
     private ChainLink resolving;                              // maillon en cours de résolution (suspendu sur un choix)
+    private int effectActor = -1;                             // joueur dont un effet SANS chaîne agit (observateurs, différés)
+
+    private void asEffectOf(int player, Runnable effect) {
+        int before = effectActor;
+        effectActor = player;
+        effect.run();
+        effectActor = before;
+    }
     private ChainLink continuation;                           // Double Spell : effet copié, résolu juste après son maillon
     private Runnable continuationCost;                        // … et son coût, payé juste avant
     private final Set<Integer> checkingCopies = new HashSet<>();   // Double Spell : Magies en cours de vérification (pas de boucle)
@@ -3487,7 +3495,10 @@ public final class DuelEngine {
         if (def != null)                                    // « un monstre qui attaque cette carte… » (Electric Lizard, Steel Scorpion)
             for (EffectDefinition e : effectsOf(def))
                 if (e.afterBeingAttacked() != null && def.isFaceUp())
-                    e.afterBeingAttacked().apply(new Ctx(def, def.controller(), List.of()), atk);
+                    {
+                    CardInstance by = atk;
+                    asEffectOf(def.controller(), () -> e.afterBeingAttacked().apply(new Ctx(def, def.controller(), List.of()), by));
+                }
         setTiming(DamageStepTiming.AFTER_CALCULATION);
         // FLIP d'un monstre retourné par l'attaque puis détruit : annulé par Twin-Headed Wolf / Dark Ruler Ha Des
         if (flipped && !(destroyed.contains(def) && victimNegatedBy(def, atk))) queueFlipTriggers(def);
@@ -3641,7 +3652,7 @@ public final class DuelEngine {
                 CardInstance c = (CardInstance) w[0];
                 if (c.uid != cd.uid()) continue;
                 destructionWatches.remove(w);
-                ((EffectParts.Resolution) w[4]).resolve(new Ctx((CardInstance) w[2], (int) w[3], List.of(c)));
+                asEffectOf((int) w[3], () -> ((EffectParts.Resolution) w[4]).resolve(new Ctx((CardInstance) w[2], (int) w[3], List.of(c))));
             }
         }
         destructionWatches.removeIf(w -> ((CardInstance) w[0]).zone() != ZoneType.MONSTER_ZONE
@@ -3660,7 +3671,9 @@ public final class DuelEngine {
         happening = happened;                       // l'observateur peut lire tout le lot (Maxx "C" : une pioche par lot)
         for (Object[] w : List.copyOf(eventWatches)) {
             Ctx ctx = new Ctx((CardInstance) w[1], (int) w[2], List.of());
-            if (happened.stream().anyMatch(ev -> ((java.util.function.BiPredicate<EffectContext, DuelEvent>) w[3]).test(ctx, ev))) eventWatches.remove(w);
+            asEffectOf(ctx.controller, () -> {
+                if (happened.stream().anyMatch(ev -> ((java.util.function.BiPredicate<EffectContext, DuelEvent>) w[3]).test(ctx, ev))) eventWatches.remove(w);
+            });
         }
         happening = before;
     }
@@ -3671,7 +3684,7 @@ public final class DuelEngine {
         for (Object[] w : List.copyOf(battleWatches)) {
             if (w[0] != c) continue;
             battleWatches.remove(w);
-            ((EffectParts.Resolution) w[4]).resolve(new Ctx((CardInstance) w[2], (int) w[3], List.of()));
+            asEffectOf((int) w[3], () -> ((EffectParts.Resolution) w[4]).resolve(new Ctx((CardInstance) w[2], (int) w[3], List.of())));
         }
         battleWatches.removeIf(w -> ((CardInstance) w[0]).incarnation() != (int) w[1]);   // parti autrement : oublié
     }
@@ -4192,7 +4205,8 @@ public final class DuelEngine {
                 if (e.listener() == null || negated && !e.listener().evenIfNegated()) continue;
                 if (inGrave && !e.listener().alsoJustSentToGraveyard()) continue;
                 Ctx ctx = new Ctx(c, c.controller(), List.of());
-                e.listener().onAll(ctx, happened);
+                List<DuelEvent> batch = happened;
+                asEffectOf(ctx.controller, () -> e.listener().onAll(ctx, batch));
             }
         }
         happened = withLevelIncreases(happened);
@@ -4400,7 +4414,7 @@ public final class DuelEngine {
                 h[0] = (int) h[0] - 1;
                 if ((int) h[0] >= state.turnNumber()) return;
                 phaseHooks.remove(h);
-                ((EffectParts.Resolution) h[4]).resolve(new Ctx((CardInstance) h[2], (int) h[3], List.of()));
+                asEffectOf((int) h[3], () -> ((EffectParts.Resolution) h[4]).resolve(new Ctx((CardInstance) h[2], (int) h[3], List.of())));
             }});
         }
         return out;
@@ -4729,7 +4743,7 @@ public final class DuelEngine {
             if ((int) w[0] != player) continue;
             if ((int) w[1] < state.turnNumber()) { drawWatchers.remove(w); continue; }
             @SuppressWarnings("unchecked") var f = (java.util.function.BiConsumer<EffectContext, CardInstance>) w[3];
-            f.accept(new Ctx((CardInstance) w[2], (int) w[4], List.of()), top);
+            asEffectOf((int) w[4], () -> f.accept(new Ctx((CardInstance) w[2], (int) w[4], List.of()), top));
         }
         return true;
     }
@@ -4743,7 +4757,8 @@ public final class DuelEngine {
     /** « If this face-up card would leave the field, banish it instead » (EDOPro : LEAVE_FIELD_REDIRECT, même effets annulés). */
     private boolean banishedIfItLeaves(CardInstance c, ZoneType to) {
         if (c.zone().isOnField() && !to.isOnField() && marked(banishOnLeave, c)) return true;
-        if (c.zone().isOnField() && !to.isOnField() && resolving != null && resolving.controller() != c.controller()     // Mine Mole
+        if (c.zone().isOnField() && !to.isOnField() && (resolving != null ? resolving.controller() != c.controller()     // Mine Mole
+                : effectActor >= 0 && effectActor != c.controller())
                 && c.isFaceUp() && hasOwnRule(c, EffectParts.RestrictionKind.BANISHED_WHEN_REMOVED_BY_OPPONENT) && !effectsNegated(c)) return true;
         return c.zone().isOnField() && !to.isOnField() && c.isFaceUp() && (restricted(c, EffectParts.RestrictionKind.BANISHED_WHEN_IT_LEAVES)
                 || effectsOf(c).stream().anyMatch(e -> e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.BANISHED_WHEN_IT_LEAVES));
@@ -4937,7 +4952,7 @@ public final class DuelEngine {
             if (!when.equals(h[1]) || (int) h[0] > state.turnNumber()) continue;    // tour suivant : on garde
             phaseHooks.remove(h);
             if ((int) h[0] != state.turnNumber()) continue;
-            ((EffectParts.Resolution) h[4]).resolve(new Ctx((CardInstance) h[2], (int) h[3], List.of()));
+            asEffectOf((int) h[3], () -> ((EffectParts.Resolution) h[4]).resolve(new Ctx((CardInstance) h[2], (int) h[3], List.of())));
         }
     }
 

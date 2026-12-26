@@ -55,7 +55,7 @@ final class DrevScriptsH {
                 .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && ctx.state().turnPlayer() == ctx.opponent()
                         && ctx.respondingTo() != null && ctx.respondingTo().controller() == ctx.opponent()
                         && (ctx.wouldInflictDamage(ctx.respondingTo(), 0) || ctx.wouldInflictDamage(ctx.respondingTo(), 1)))
-                .cost(Cost.of(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && ctx.canBanishFromGraveyard(), ctx -> ctx.banish(ctx.source())))
+                .cost(Cost.banishing(Cost.of(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && ctx.canBanishFromGraveyard(), ctx -> ctx.banish(ctx.source()))))
                 .resolve(ctx -> { if (ctx.respondingTo() != null) ctx.damageBecomesLp(ctx.respondingTo()); }));
 
         // Stronghold Guardian — pendant la Damage Step, envoyée depuis la main : +1500 DEF à votre monstre en Défense attaqué.

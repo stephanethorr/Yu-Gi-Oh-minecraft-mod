@@ -34,6 +34,14 @@ public final class EffectParts {
         /** Ce coût Sacrifie une carte (impayable sous Mask of Restrict). */
         default boolean tributes() { return false; }
 
+        /** Coût sans choix qui bannit une carte : impayable si le joueur ne peut pas bannir (Chaos Hunter, Imperial Iron Wall). */
+        static Cost banishing(Cost inner) {
+            return new Cost() {
+                public boolean canPay(EffectContext ctx) { return ctx.canBanish() && inner.canPay(ctx); }
+                public void pay(EffectContext ctx) { inner.pay(ctx); }
+            };
+        }
+
         /** Coût sans choix qui Sacrifie une carte (« Tribute this card ») : impayable si la carte ne peut pas être Sacrifiée. */
         static Cost tributing(Cost inner) {
             return new Cost() {
@@ -102,9 +110,12 @@ public final class EffectParts {
                            int count,
                            java.util.function.BiConsumer<EffectContext, java.util.List<com.ygocraft.engine.state.CardInstance>> payWith) {
             boolean discarding = promptKey.equals("ygocraft.select.discard_cost");
+            boolean banishing = promptKey.startsWith("ygocraft.select.banish");     // par convention, les coûts qui bannissent
             boolean tributing = promptKey.startsWith("ygocraft.select.tribute");   // par convention, tous les choix de Sacrifice
             java.util.function.Function<EffectContext, java.util.List<com.ygocraft.engine.state.CardInstance>> cards = !tributing
-                    ? candidates : ctx -> tributable(ctx, candidates, count);
+                    ? !banishing ? candidates : ctx -> ctx.canBanish() ? candidates.apply(ctx)
+                            : candidates.apply(ctx).stream().filter(com.ygocraft.engine.state.CardInstance::isToken).toList()
+                    : ctx -> tributable(ctx, candidates, count);
             return new Cost() {
                 public boolean canPay(EffectContext ctx) {
                     if (discarding && ctx.isRuleActive(RestrictionKind.NO_DISCARD_COSTS)) return false;   // Goblin of Greed
