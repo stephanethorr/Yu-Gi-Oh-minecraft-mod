@@ -149,7 +149,7 @@ final class LtgyScriptsD {
                 on("surface", EffectType.IGNITION).fromHand().specialSummons()
                         .condition(ctx -> ctx.source().zone() == ZoneType.HAND && !ctx.freeMonsterZoneCodes().isEmpty()
                                 && ctx.canBeSpecialSummoned(ctx.source()) && otherMermails(ctx).size() >= 4)
-                        .cost(Cost.choose("ygocraft.select.discard", LtgyScriptsD::otherMermails, 4,
+                        .cost(Cost.choose("ygocraft.select.discard_mermails", LtgyScriptsD::otherMermails, 4,
                                 (ctx, four) -> four.forEach(ctx::discard)))
                         .resolve(ctx -> {
                             CardInstance me = ctx.source();
@@ -161,7 +161,7 @@ final class LtgyScriptsD {
                         .destroysSpellTraps(ctx -> true)
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid
                                 && ctx.cardCounter(ctx.source(), "balaen") > 0)
-                        .target(new Targeting(0, 0, (ctx, c) -> false, null, false, ctx -> {
+                        .target(new Targeting(0, 0, (ctx, c) -> false, null, true, ctx -> {
                             int max = Math.min((int) ctx.state().player(ctx.controller()).graveyard().stream().filter(LtgyScriptsD::mermail).count(),
                                     (int) ctx.state().allCards().stream().filter(c -> c.zone().isOnField() && c.controller() == ctx.opponent()
                                             && ctx.canBeTargeted(c)).count());

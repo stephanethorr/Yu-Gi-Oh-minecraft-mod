@@ -316,6 +316,7 @@
   "ygocraft.select.tribute_forced": "Choose 1 of your monsters to Tribute",
   "ygocraft.select.big_eye": "Choose the order of the top cards of your Deck (first = top)",
   "ygocraft.select.discard_cost": "Cost: choose the card to discard",
+  "ygocraft.select.discard_mermails": "Cost: discard 4 other \"Mermail\" monsters",
   "ygocraft.select.hand_to_send": "Cost: choose the card from your hand to send to the Graveyard",
   "ygocraft.select.dragged_down": "Choose the card from your opponent's hand to discard",
   "ygocraft.select.return_to_hand": "Choose the monster to return to the hand",

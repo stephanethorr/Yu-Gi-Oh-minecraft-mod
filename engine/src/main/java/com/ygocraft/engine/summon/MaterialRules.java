@@ -175,7 +175,7 @@ public final class MaterialRules {
     private static final java.util.Map<String, MonsterRace> RACES = new java.util.TreeMap<>(String.CASE_INSENSITIVE_ORDER);
     static { for (MonsterRace r : MonsterRace.values()) RACES.put(r.name().replace('_', '-'), r); }
 
-    private static MonsterRace race(String word) { return word == null ? null : RACES.get(word); }
+    private static MonsterRace race(String word) { return word == null ? null : RACES.get(word.replace(' ', '-')); }
 
     private static final java.util.regex.Pattern GENERIC = java.util.regex.Pattern.compile("^\"[^\n]*\" \\+ 1(?: ([A-Za-z -]+?)(?:-Type)? monster(?!s)|\\+ ([A-Za-z -]+?) monsters)");
 
