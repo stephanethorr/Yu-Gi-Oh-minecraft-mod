@@ -378,6 +378,7 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
 
             graveyardTargetsAndDirectAttack(ctx);
             consultDuringChoices(ctx);
+            newCardsSection(ctx);
 
             // ---------------------------------------------------------------- boutique de boosters
             ctx.setScreen(() -> null);
@@ -2823,5 +2824,100 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
                 YgoClientNetworking.DUEL.bottomPlayer(), title, false, java.util.stream.IntStream.range(0, keys.size())
                 .mapToObj(i -> new com.ygocraft.engine.decision.PendingDecision.ActivatableEffect(i, "opt:" + keys.get(i), 1, 1, java.util.List.of()))
                 .toList(), 60);
+    }
+    /**
+     * Cartes récentes vues par un joueur : effet du Cimetière, deux boutons, longue liste d'options, Matériels Xyz,
+     * Invocation depuis la main, longs textes. Chaque bouton attendu doit exister ; les captures 80_ montrent la lisibilité.
+     */
+    private static void newCardsSection(ClientGameTestContext ctx) {
+        var gy = ZoneType.GRAVEYARD;
+        var mz = ZoneType.MONSTER_ZONE;
+        var hand = ZoneType.HAND;
+        int me = YgoClientNetworking.DUEL.bottomPlayer(), opp = 1 - me;
+        long general = 17502671L, destroyer = 56174248L, excalibur = 60645181L, galaxy = 66523544L, baaple = 49374988L,
+                uniflora = 36318200L, beaver = 32452818L, slifer = 10000020L;
+        var cards = new java.util.ArrayList<>(List.of(
+                fakeCard(9301, general, me, gy, 0), fakeCard(9302, destroyer, me, gy, 1), fakeCard(9303, beaver, me, gy, 2),
+                fakeCard(9311, excalibur, me, mz, 1), fakeCard(9312, galaxy, me, mz, 3), fakeCard(9313, beaver, opp, mz, 2),
+                fakeCard(9314, slifer, me, mz, 4),
+                new CardView(9321, beaver, me, ZoneType.OVERLAY, 9311, null, true, 0, 0),
+                new CardView(9322, general, me, ZoneType.OVERLAY, 9311, null, true, 0, 0),
+                fakeCard(9331, baaple, me, hand, -1), fakeCard(9332, uniflora, me, hand, -1), fakeCard(9333, destroyer, me, hand, -1),
+                fakeCard(9341, excalibur, me, ZoneType.EXTRA_DECK, 0)));
+        var base = YgoClientNetworking.DUEL.view();
+        var markers = List.of(new com.ygocraft.engine.state.DuelView.Marker(9332, com.ygocraft.engine.state.DuelView.Marker.PROCEDURE,
+                        com.ygocraft.engine.state.DuelView.Marker.PICK_OWN),
+                new com.ygocraft.engine.state.DuelView.Marker(9302, com.ygocraft.engine.state.DuelView.Marker.PROCEDURE,
+                        com.ygocraft.engine.state.DuelView.Marker.PICK_OWN),
+                new com.ygocraft.engine.state.DuelView.Marker(9311, com.ygocraft.engine.state.DuelView.Marker.MATERIALS, 2));
+        ctx.runOnClient(mc -> {
+            screen(mc).testClearOverlays();
+            YgoClientNetworking.DUEL.apply(new com.ygocraft.core.protocol.Message.DuelSnapshot(YgoClientNetworking.DUEL.duelId(),
+                    YgoClientNetworking.DUEL.seq(), new com.ygocraft.engine.state.DuelView(base.viewer(), 3, me, "MAIN1",
+                    List.of(8000, 8000), List.of(3, 1), List.of(30, 30), List.of(1, 0), cards, List.of(), markers), List.of()));
+        });
+        var sent = ctx.computeOnClient(mc -> screen(mc).testCaptureSends());
+        var effects = List.of(choice(9301, "activate", 0), choice(9311, "gust#draw", 0), choice(9311, "gust#revive", 0),
+                choice(9312, "activate", 0));
+        ask(ctx, 3001, PromptKind.OPEN, null, effects);
+        ctx.waitTicks(40);                                  // illustrations
+
+        // effet du Cimetière : clic sur la carte dans la pile, puis bouton en bas à gauche
+        ctx.runOnClient(mc -> screen(mc).testClickZone(true, gy));
+        ctx.waitTicks(5);
+        ctx.runOnClient(mc -> screen(mc).testClickSelect(9301));
+        ctx.waitTicks(10);
+        ctx.takeScreenshot("80_cimetiere_pile");
+        ctx.runOnClient(mc -> screen(mc).testClosePile());
+        ctx.waitTicks(10);
+        ctx.takeScreenshot("80_cimetiere_bouton_en_bas");
+
+        // carte à deux boutons, avec ses Matériels
+        ctx.runOnClient(mc -> screen(mc).testClickCard(9311));
+        ctx.waitTicks(10);
+        ctx.takeScreenshot("80_deux_boutons_xyz");
+        var keys = ctx.computeOnClient(mc -> screen(mc).testButtonKeys());
+        for (String k : List.of("ygocraft.ui.action.activate.gust#draw", "ygocraft.ui.action.activate.gust#revive",
+                "ygocraft.ui.action.materials", "ygocraft.ui.action.position"))
+            if (!keys.contains(k)) throw new AssertionError("Bouton absent : " + k + " (" + keys + ")");
+        press(ctx, "ygocraft.ui.action.materials");
+        ctx.runOnClient(mc -> screen(mc).testClickSelect(9322));
+        ctx.waitTicks(10);
+        ctx.takeScreenshot("80_materiels_xyz");
+        ctx.runOnClient(mc -> screen(mc).testClosePile());
+
+        // Invocation par procédure depuis la main ; long nom et long texte
+        ctx.runOnClient(mc -> screen(mc).testClickCard(9332));
+        ctx.waitTicks(10);
+        ctx.takeScreenshot("80_invocation_depuis_la_main");
+        press(ctx, "ygocraft.ui.action.special_summon");
+        ctx.waitTicks(10);
+        ctx.takeScreenshot("80_procedure_choix");
+        press(ctx, "ygocraft.ui.cancel");
+        for (int uid : new int[]{9331, 9314, 9312}) {
+            ctx.runOnClient(mc -> screen(mc).testClickCard(uid));
+            ctx.waitTicks(20);
+            ctx.takeScreenshot("80_texte_long_" + uid);
+        }
+        expectSent(sent, 0);
+
+        // longues listes d'options : noms de cartes (dont les plus longs) et attributs
+        ctx.runOnClient(mc -> YgoClientNetworking.DUEL.apply(optionPrompt(3002, "ygocraft.select.declare_name",
+                java.util.stream.Stream.of(general, destroyer, excalibur, galaxy, baaple, uniflora, beaver, slifer, 29515122L,
+                        56910167L, 9161357L, 1828513L).map(id -> "card:" + id).toList())));
+        ctx.waitTicks(10);
+        ctx.takeScreenshot("80_declarer_un_nom");
+        ctx.runOnClient(mc -> screen(mc).testClickFirstOption());
+        ctx.runOnClient(mc -> YgoClientNetworking.DUEL.apply(optionPrompt(3003, "ygocraft.select.declare_type", java.util.Arrays
+                .stream(com.ygocraft.engine.card.MonsterRace.values())
+                .map(r -> "ygocraft.race." + r.name().toLowerCase(java.util.Locale.ROOT)).toList())));
+        ctx.waitTicks(10);
+        ctx.takeScreenshot("80_declarer_un_type");
+        ctx.runOnClient(mc -> screen(mc).testClickFirstOption());
+        // choix de résolution à titre long
+        ask(ctx, 3004, PromptKind.SELECT, "ygocraft.select.painful_choice",
+                List.of(choice(9331, Long.toString(baaple), 1), choice(9332, Long.toString(uniflora), 1)));
+        ctx.takeScreenshot("80_titre_long");
+        ctx.runOnClient(mc -> screen(mc).testClearOverlays());
     }
 }
