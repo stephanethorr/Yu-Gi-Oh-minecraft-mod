@@ -1510,6 +1510,12 @@ public interface EffectContext {
     /** « Halve all damage you take this turn » : combat et effets. */
     void halveDamageThisTurn(int player);
 
+    /** « any battle damage you take this turn is halved ». */
+    void halveBattleDamageThisTurn(int player);
+
+    /** « make a second attack on the same monster in a row » : comme {@link #attackAgainOnly}, perdue si autre chose attaque avant. */
+    void chainAttack(CardInstance attacker, CardInstance target);
+
     /** Ce joueur n'active plus rien jusqu'au retour à l'état libre (Evo-Karma, après une Invocation). */
     void muteUntilOpenState(int player);
 

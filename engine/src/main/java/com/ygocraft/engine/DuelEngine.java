@@ -2427,6 +2427,8 @@ public final class DuelEngine {
     private final List<Object[]> tempMods = new ArrayList<>();          // {carte, incarnation, atk (ou ATK d'origine remplacée), def, échéance, tour}
     private final boolean[] noBattleDamage = new boolean[2];
     private final boolean[] halvedBattleDamage = new boolean[2];
+    private final int[] halvedBattleTurn = {-1, -1};                                 // tour (Star Seraph Sentry)
+    private int chainAttacker = -1;                                                   // Chimera Clad : « in a row »
     private final int[] halvedAllDamage = {-1, -1};                                  // tour (Damage Diet)
     private final int[] nextBattleDamageZero = new int[2];      // Mistral : tour où le prochain dommage de combat vaut 0
     private final int[] firstVictimSaved = new int[2];          // Silverwind : dernier tour où ce joueur a sauvé un monstre
@@ -3345,6 +3347,11 @@ public final class DuelEngine {
         }
         if (replay && reflectAttack == attackSerial) reflectAttack++;    // attaque rejouée : Dimension Wall s'applique encore
         replayAttacker = -1;
+        if (chainAttacker >= 0 && chainAttacker != attackerUid) {       // « in a row » : un autre a attaqué, c'est perdu
+            extraAttacks.remove(chainAttacker);
+            attackOnly.remove(chainAttacker);
+        }
+        chainAttacker = -1;
         events.add(new DuelEvent.AttackDeclared(attackerUid, targetUid));
         pendingAttack = new int[]{attackerUid, targetUid, oppMonsters.size()};
         negatedAttacker = null;
@@ -3985,6 +3992,15 @@ public final class DuelEngine {
             if (hasOwnRule(victim, EffectParts.RestrictionKind.MAY_DETACH_INSTEAD_IN_BATTLE))      // « When you do » (King Arthur)
                 new Ctx(victim, victim.controller(), List.of()).setCardCounter(victim, EffectContext.DETACHED_INSTEAD_UNIT, sub.uid + 1);
             moveCard(sub, ZoneType.GRAVEYARD, -1);
+            if (hasOwnRule(victim, EffectParts.RestrictionKind.MAY_DETACH_ALL_INSTEAD)) {
+                new ArrayList<>(victim.overlayUnits()).forEach(u -> moveCard(u, ZoneType.GRAVEYARD, -1));
+                new Ctx(victim, victim.controller(), List.of()).halveBattleDamageThisTurn(victim.controller());
+            }
+            return;
+        }
+        if (sub.zone().isOnField() && hasOwnRule(victim, EffectParts.RestrictionKind.MAY_SEND_TARGET_INSTEAD)
+                && ownRuleAllows(victim, EffectParts.RestrictionKind.MAY_SEND_TARGET_INSTEAD, sub)) {
+            moveCard(sub, ZoneType.GRAVEYARD, -1);
             return;
         }
         if (sub.zone() == ZoneType.HAND && hasOwnRule(victim, EffectParts.RestrictionKind.MAY_SEND_INSTEAD)) {
@@ -4088,6 +4104,8 @@ public final class DuelEngine {
                 || hasOwnRule(m, EffectParts.RestrictionKind.MAY_DISCARD_INSTEAD)
                 || hasOwnRule(m, EffectParts.RestrictionKind.MAY_SEND_INSTEAD)
                 || hasOwnRule(m, EffectParts.RestrictionKind.MAY_DETACH_INSTEAD)
+                || hasOwnRule(m, EffectParts.RestrictionKind.MAY_DETACH_ALL_INSTEAD)
+                || hasOwnRule(m, EffectParts.RestrictionKind.MAY_SEND_TARGET_INSTEAD)
                 || hasOwnRule(m, EffectParts.RestrictionKind.MAY_DETACH_INSTEAD_IN_BATTLE)
                 || hasOwnRule(m, EffectParts.RestrictionKind.MAY_DETACH_ANY_INSTEAD)
                 || hasOwnRule(m, EffectParts.RestrictionKind.MAY_TRIBUTE_INSTEAD)) && !effectsNegated(m)
@@ -4135,8 +4153,16 @@ public final class DuelEngine {
                         && new Ctx(m, m.controller(), List.of()).canBeTributed(other)) out.add(other);
         if (m.isFaceUp() && !effectsNegated(m) && hasOwnRule(m, EffectParts.RestrictionKind.MAY_DETACH_INSTEAD))
             out.addAll(m.overlayUnits());                                     // Gachi Gachi Gantetsu : un Matériel à la place
+        else if (m.isFaceUp() && !effectsNegated(m) && hasOwnRule(m, EffectParts.RestrictionKind.MAY_DETACH_ALL_INSTEAD)
+                && !m.overlayUnits().isEmpty())
+            out.add(m.overlayUnits().getFirst());                             // tous partent : une seule question
         else if (battle && m.isFaceUp() && !effectsNegated(m) && hasOwnRule(m, EffectParts.RestrictionKind.MAY_DETACH_INSTEAD_IN_BATTLE))
             out.addAll(m.overlayUnits());
+        if (m.isFaceUp() && !effectsNegated(m) && hasOwnRule(m, EffectParts.RestrictionKind.MAY_SEND_TARGET_INSTEAD))   // Master Key Beetle
+            for (CardInstance other : state.allCards())
+                if (other != m && other.zone().isOnField() && other.controller() == m.controller()   // une cible protégée reste « envoyable »
+                        && (!destroyGroup.contains(other) || restricted(other, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_EFFECT))
+                        && ownRuleAllows(m, EffectParts.RestrictionKind.MAY_SEND_TARGET_INSTEAD, other)) out.add(other);
         if (mayDecline(m))                                                    // Slingen, Power Tool Dragon
             for (EffectDefinition e : effectsOf(m)) {
                 if (e.restriction() == null || e.restriction().kind() != EffectParts.RestrictionKind.MAY_DESTROY_INSTEAD) continue;
@@ -4256,7 +4282,7 @@ public final class DuelEngine {
         if (ur != null && player != ur.controller() && restricted(ur, EffectParts.RestrictionKind.OPPONENT_TAKES_NO_DAMAGE_FROM)) return;
         if (damageBlocked(player, state.card(sourceUid), true)) return;                                          // Spirit Barrier
         if (damageToLp(player, false)) { if (amount > 0 && !noBattleDamage[player]) changeLp(player, amount); return; }   // Rainbow Life
-        if (halvedBattleDamage[player] || halvedAllDamage[player] == state.turnNumber()) amount /= 2;
+        if (halvedBattleDamage[player] || halvedBattleTurn[player] == state.turnNumber() || halvedAllDamage[player] == state.turnNumber()) amount /= 2;
         if (amount <= 0 || noBattleDamage[player]) return;                 // ex. Kuriboh
         if (nextBattleDamageZero[player] == state.turnNumber()) { nextBattleDamageZero[player] = 0; return; }   // Mistral
         if (pendingAttack != null && sourceUid == pendingAttack[0]
@@ -6010,7 +6036,7 @@ public final class DuelEngine {
             if (battlerRule(p, EffectParts.RestrictionKind.REFLECT_BATTLE_DAMAGE) || reflecting(p)) { out[1 - p] += out[p]; out[p] = 0; }   // Swords Woman, Dimension Wall
         for (int p = 0; p < 2; p++) if (battlerRule(p, EffectParts.RestrictionKind.NO_BATTLE_DAMAGE_IN_ITS_BATTLES)) out[p] = 0;   // Fighter
         if (noBattleDamageForAnyone()) { out[0] = 0; out[1] = 0; }                                             // Dragon Shield
-        for (int p = 0; p < 2; p++) if (halvedBattleDamage[p] || halvedAllDamage[p] == state.turnNumber()) out[p] /= 2;
+        for (int p = 0; p < 2; p++) if (halvedBattleDamage[p] || halvedBattleTurn[p] == state.turnNumber() || halvedAllDamage[p] == state.turnNumber()) out[p] /= 2;
         for (int p = 0; p < 2; p++) if (noBattleDamage[p] || nextBattleDamageZero[p] == state.turnNumber()) out[p] = 0;   // Kuriboh…
         if (damageBlocked(defender, atk, true)) out[defender] = 0;                // Spirit Barrier, Hallowed Life Barrier
         if (def != null && damageBlocked(attacker, def, true)) out[attacker] = 0;
@@ -9463,6 +9489,13 @@ public final class DuelEngine {
             if (c.zone() != ZoneType.MONSTER_ZONE && c.zone() != ZoneType.GRAVEYARD) return;
             silentMutation = true;
             negatedVictims.put(c.uid, c.incarnation());
+        }
+
+        @Override public void halveBattleDamageThisTurn(int player) { silentMutation = true; halvedBattleTurn[player] = state.turnNumber(); }
+
+        @Override public void chainAttack(CardInstance attacker, CardInstance target) {
+            attackAgainOnly(attacker, target);
+            chainAttacker = attacker.uid;
         }
 
         @Override public void halveDamageThisTurn(int player) {

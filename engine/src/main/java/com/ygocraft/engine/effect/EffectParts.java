@@ -954,6 +954,10 @@ public final class EffectParts {
         /** Carte face recto : « you can detach 1 Xyz Material from a monster you control instead » (Xyz Territory). */
         MAY_DETACH_ANY_INSTEAD,
         MAY_DETACH_INSTEAD,
+        /** « If this card would be destroyed, you can detach ALL of its Xyz Materials instead ; dommages de combat du tour divisés par deux » (Star Seraph Sentry). */
+        MAY_DETACH_ALL_INSTEAD,
+        /** « you can send one of its targets to the GY instead » (Master Key Beetle) : le filtre désigne les cartes visées. */
+        MAY_SEND_TARGET_INSTEAD,
         /** « If this card would be destroyed BY BATTLE, you can detach 1 Xyz Material instead » (Comics Hero King Arthur). */
         MAY_DETACH_INSTEAD_IN_BATTLE,
         /** « if this card would be destroyed, you can send 1 [filtre] card from your hand to the GY instead » (Lady of D.) : sans défausse */
