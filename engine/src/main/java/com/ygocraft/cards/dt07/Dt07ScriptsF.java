@@ -106,7 +106,7 @@ final class Dt07ScriptsF {
         // Infestation Infection — remettez 1 « lswarm » dans le Deck, ajoutez-en 1.
         r.register(SimpleScript.of(35419032L,
                 on("activate", EffectType.CARD_ACTIVATION).build(),
-                on("infect", EffectType.IGNITION).oncePerTurn()
+                on("infect", EffectType.QUICK).oncePerTurn()
                         .condition(ctx -> ctx.source().zone() == ZoneType.SPELL_TRAP_ZONE && ctx.source().isFaceUp())
                         .cost(Cost.choose("ygocraft.select.shuffle_into_deck", Dt07ScriptsF::infectable, 1,
                                 (ctx, chosen) -> chosen.forEach(c -> ctx.shuffleIntoDeckOf(c, c.owner))))

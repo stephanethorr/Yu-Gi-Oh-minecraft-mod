@@ -343,4 +343,21 @@ class Dt06cETest {
         d.advanceTo(5, Phase.MAIN1);
         assertFalse(d.canUse(0, t2), "avec un monstre : impossible");
     }
+
+    @Test
+    void emiliaStopsNegatingTrapsAtTheEndPhase() {
+        RealDuel d = main();
+        CardInstance avance = d.monster("Gishki Avance", 0);
+        CardInstance emilia = d.hand("Gishki Emilia", 0);
+        CardInstance brk = d.setCard("Raigeki Break", 1), fee = d.hand("Beaver Warrior", 1);
+        d.ok(0, new Action.NormalSummon(emilia.uid, List.of(), Action.ANY_ZONE));
+        d.settle();
+        d.advanceTo(d.e.state().turnNumber(), Phase.END);
+        d.windowFor(1);
+        d.activate(1, brk, avance);
+        d.passThenPick(fee);
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, avance), "les Pièges fonctionnent de nouveau à l'End Phase");
+    }
+
 }

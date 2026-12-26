@@ -524,4 +524,16 @@ class ReduATest {
         d.endTurn();
         assertEquals(1200, d.atk(a));
     }
+
+    @Test
+    void doubleLanceIsNoSynchroMaterial() {
+        var d = turn(3);
+        var tuner = d.monster("Junk Synchron", 0);
+        var lance = d.monster("Heroic Challenger - Double Lance", 0);
+        var w = d.monster("Gene-Warped Warwolf", 0);
+        var rose = extra(d, "Black Rose Dragon", 0);
+        assertFalse(tryXyz(d, rose, tuner, lance), "Double Lance refusé en Synchro");
+        assertTrue(tryXyz(d, rose, tuner, w));
+    }
+
 }

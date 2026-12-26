@@ -291,4 +291,21 @@ class Dt06cDTest {
         d.settle();
         assertEquals(ZoneType.GRAVEYARD, zone(d, apophis));
     }
+
+    @Test
+    void dustflameBlastInATeamDuelBanishesTheTeamsSharedGraveyard() {
+        var e = new com.ygocraft.engine.DuelEngine(RealDuel.catalog(), RealDuel.scripts(), com.ygocraft.engine.DuelConfig.STANDARD, 9L);
+        e.startTag(java.util.List.of(RealDuel.fillerDeck(), RealDuel.fillerDeck()),
+                java.util.List.of(RealDuel.fillerDeck(), RealDuel.fillerDeck()), 0);
+        RealDuel d = new RealDuel(e);
+        CardInstance blast = d.setCard("Dustflame Blast", 0), mine = d.grave("Laval Miller", 0);
+        CardInstance partner = e.state().createCard(RealDuel.card("Laval Burner"), 0, 1, ZoneType.GRAVEYARD);
+        CardInstance a = d.monster("Gem-Knight Garnet", 1);
+        d.activate(0, blast);
+        d.passAll();
+        pick(d, a);
+        assertEquals(ZoneType.BANISHED, mine.zone());
+        assertEquals(ZoneType.BANISHED, partner.zone(), "le Cimetière est celui de l'équipe");
+    }
+
 }

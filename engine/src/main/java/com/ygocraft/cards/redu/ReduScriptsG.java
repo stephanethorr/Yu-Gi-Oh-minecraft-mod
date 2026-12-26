@@ -82,7 +82,10 @@ final class ReduScriptsG {
         // Daigusto Emeral
         add(r, 581014L,
                 on("gust#draw", IGNITION).drawsCards()
-                        .condition(ctx -> !ctx.usedThisTurn("gust"))
+                        // un seul Matériel peut être détaché, donc un seul peut compter parmi les 3
+                        .condition(ctx -> !ctx.usedThisTurn("gust")
+                                && ctx.state().player(ctx.controller()).graveyard().stream().filter(c -> c.data.isMonster()).count()
+                                + (ctx.source().overlayUnits().stream().anyMatch(c -> c.data.isMonster() && c.owner == ctx.controller()) ? 1 : 0) >= 3)
                         .cost(used(1, "gust"))
                         .target(Targeting.exactly(3, (ctx, c) -> graveOrDetachable(ctx, c) && c.data.isMonster()).chosenAfterCost())
                         .resolve(ctx -> {

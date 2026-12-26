@@ -510,4 +510,13 @@ class ReduGTest {
             return new com.ygocraft.engine.DuelDeck(main, Arrays.stream(extras).map(x -> RealDuel.card(x).id()).toList());
         });
     }
+
+    @Test
+    void emeralCountsOnlyOneDetachableMaterialAmongTheThree() {
+        RealDuel d = turn(3);
+        CardInstance x = xyz(d, "Daigusto Emeral", 0, "Mad Dog of Darkness", "Soul Tiger");
+        d.grave("Mahunder", 0);
+        assertTrue(d.offer(0, x, "gust#draw").isEmpty(), "1 au Cimetière + 1 détaché = 2");
+    }
+
 }

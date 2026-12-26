@@ -506,4 +506,19 @@ class Bp01FTest {
         assertEquals(6000, d.lp(1));
         assertFalse(d.canUse(0, g));
     }
+
+    @Test
+    void infestationInfectionIsAQuickEffect() {
+        RealDuel d = main(2);                              // tour de l'adversaire
+        CardInstance trap = field(d, "Infestation Infection", 0);
+        d.hand("Evilswarm Ketos", 0);
+        d.deck("Evilswarm Zahak", 0);
+        d.activate(1, d.hand("Pot of Greed", 1));
+        d.windowFor(0);
+        assertTrue(d.canUse(0, trap), "effet rapide, sur le tour adverse");
+        d.activate(0, trap);
+        d.settle();
+        assertEquals(1, d.e.state().player(0).hand().size());
+    }
+
 }

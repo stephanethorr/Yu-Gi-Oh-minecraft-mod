@@ -528,4 +528,15 @@ class ReduCTest {
             return new DuelDeck(deck, java.util.Collections.nCopies(3, RealDuel.card("Gear Gigant X").id()));
         });
     }
+
+    @Test
+    void aStolenPuddingcessDestroyedUnderTheOpponentStaysInTheGraveyard() {
+        RealDuel d = turn(3);
+        CardInstance p = d.monster("Madolche Puddingcess", 0);
+        d.e.state().moveCard(p, ZoneType.MONSTER_ZONE, 1, d.e.state().player(1).freeMonsterZone());
+        d.activate(0, d.hand("Smashing Ground", 0));
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, p.zone(), "elle n'était pas en votre possession");
+    }
+
 }

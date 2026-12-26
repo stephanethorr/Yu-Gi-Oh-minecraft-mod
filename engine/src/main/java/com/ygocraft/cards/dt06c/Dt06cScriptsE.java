@@ -19,6 +19,7 @@ import com.ygocraft.engine.effect.Filters;
 import com.ygocraft.engine.effect.SimpleScript;
 import com.ygocraft.engine.event.DuelEvent;
 import com.ygocraft.engine.phase.DamageStepTiming;
+import com.ygocraft.engine.phase.Phase;
 import com.ygocraft.engine.state.BattlePosition;
 import com.ygocraft.engine.state.CardInstance;
 import com.ygocraft.engine.state.PlayerState;
@@ -156,13 +157,12 @@ final class Dt06cScriptsE {
                         .resolve(ctx -> search(ctx, gishkiRitual)));
 
         // Gishki Emilia — Esprit ; Invoquée Normalement / retournée : annule les effets des Pièges sur le Terrain.
-        // shortcut: « jusqu'à l'End Phase » = le reste du tour.
         r.register(new SimpleScript(73551138L, LodScripts.spirit(on("lull", TRIGGER)
                 .when((ctx, e) -> normalOrFlipped(ctx, e))
                 .condition(ctx -> otherGishki(ctx))
                 .resolve(ctx -> {
                     if (otherGishki(ctx)) ctx.restrictThisTurn(RestrictionKind.NEGATE_EFFECTS_THIS_TURN,
-                            (x, c) -> c.data.isTrap() && c.zone().isOnField());
+                            (x, c) -> x.state().phase() != Phase.END && c.data.isTrap() && c.zone().isOnField());   // jusqu'à l'End Phase
                 }).build())));
 
         // Gishki Mollusk — envoyée au Cimetière par un effet : les 3 du dessus, toutes dessus ou toutes dessous.
