@@ -128,6 +128,8 @@ class ProcedureSummonTest {
         ok(e.submit(0, new Action.Activate(detach.uid, "activate", List.of())));
         ok(e.submit(1, new Action.Pass()));
         ok(e.submit(0, new Action.Pass()));
+        ok(e.submit(0, new Action.Select(List.of(a.uid))));                   // le joueur choisit le Matériel
+        assertEquals(ZoneType.GRAVEYARD, a.zone());
         assertEquals(1, x.overlayUnits().size());
         assertEquals(1, e.state().player(0).graveyard().stream().filter(g -> g.data.id() == L4.id() || g.data.id() == L4B.id()).count());
 

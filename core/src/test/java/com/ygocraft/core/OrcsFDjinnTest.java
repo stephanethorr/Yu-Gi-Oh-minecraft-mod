@@ -109,7 +109,8 @@ class OrcsFDjinnTest {
         d.e.state().card(theirs.uid).overlayUnits().forEach(u -> assertNotNull(u));
         d.e.state().moveCard(theirs, ZoneType.MONSTER_ZONE, 1, d.e.state().player(1).freeMonsterZone());
         d.activate(0, mine, theirs);
-        detachThen(d, mine);
+        d.passThenPick(d.e.state().card(mine.uid).overlayUnits().getFirst(),        // coût, puis le Matériel adverse
+                d.e.state().card(theirs.uid).overlayUnits().get(1));
         d.settle();
         assertEquals(1, units(d, theirs));
         assertEquals(2200, d.atk(mine));
