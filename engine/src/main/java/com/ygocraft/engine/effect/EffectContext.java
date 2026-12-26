@@ -1036,6 +1036,8 @@ public interface EffectContext {
 
     /** Syntoniseur, y compris « traité comme Syntoniseur ». */
     boolean isTuner(CardInstance c);
+    /** Syntoniseur (d'origine ou « traité comme ») au moment où il a quitté le Terrain. */
+    boolean wasTunerWhenItLeftTheField(CardInstance c);
 
     /** Ne peut pas être détruit au combat (Desperate Tag). */
     boolean indestructibleByBattle(CardInstance c);

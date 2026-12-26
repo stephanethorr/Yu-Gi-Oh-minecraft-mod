@@ -2270,6 +2270,7 @@ public final class DuelEngine {
     private final Map<CardInstance, Integer> leftFieldAtk = new java.util.IdentityHashMap<>();   // Infernal Flame Vixen
     private final Map<CardInstance, Integer> leftFieldController = new java.util.IdentityHashMap<>();  // Ojama Trio
     private final Map<CardInstance, MonsterRace> leftFieldRace = new HashMap<>();   // Type au départ du Terrain (Alien Brain)
+    private final Set<CardInstance> leftFieldTuner = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());   // Black Potan
     private final Map<Integer, int[]> turnOtherGraves = new HashMap<>();   // envoyée au Cimetière d'ailleurs que d'une zone Monstre : uid → {incarnation, tour}
     private final Map<Integer, int[]> destroyers = new HashMap<>();   // uid → {incarnation après la destruction, joueur} (Balloon Lizard)
     private final Map<Integer, int[]> turnMonsterGraves = new HashMap<>();   // uid → {incarnation au Cimetière, tour, contrôleur, propriétaire} (A Deal with Dark Ruler)
@@ -5192,6 +5193,7 @@ public final class DuelEngine {
         if (leftFieldController.containsKey(c)) leftFieldController.put(moved, leftFieldController.get(c));
         if (leftFieldRace.containsKey(c)) leftFieldRace.put(moved, leftFieldRace.get(c));
         if (leftFieldAtk.containsKey(c)) leftFieldAtk.put(moved, leftFieldAtk.get(c));
+        if (leftFieldTuner.contains(c)) leftFieldTuner.add(moved);
     }
 
     private void onLeaveField(CardInstance c) {
@@ -5204,6 +5206,7 @@ public final class DuelEngine {
         leftFieldController.put(c, c.controller());
         if (c.data.isMonster()) {
             leftFieldRace.put(c, raceOf(c));
+            if (new Ctx(c, c.controller(), List.of()).isTuner(c)) leftFieldTuner.add(c); else leftFieldTuner.remove(c);
             leftFieldAtk.put(c, c.isFaceUp() ? effectiveAtk(c) : 0);
             leftFieldEquips.put(c, (int) java.util.stream.IntStream.range(0, 2).mapToObj(state::player).flatMap(p -> p.spellTraps().stream())
                     .filter(e -> Integer.valueOf(c.uid).equals(e.equippedToUid())).count());
@@ -7568,6 +7571,7 @@ public final class DuelEngine {
             return c.data.isMonster() && (c.data.monster().isTuner() || restricted(c, EffectParts.RestrictionKind.TREATED_AS_TUNER)
                     || counter(c, EffectContext.TUNER_COUNTER) > 0);
         }
+        @Override public boolean wasTunerWhenItLeftTheField(CardInstance c) { return leftFieldTuner.contains(c); }
         @Override public boolean indestructibleByBattle(CardInstance c) { return restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_BATTLE); }
         @Override public List<CardInstance> faceUpDestroyedThisTurn() {
             return turnFaceUpDestroyed.stream().filter(d -> (int) d[1] == controller).map(d -> (CardInstance) d[0]).toList();

@@ -7,7 +7,6 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
 
 ## Écarts restants (connus)
 
-- ABPF / TSHD / spéciaux : Black Potan ne voit que les Syntoniseurs d'origine ; Magic Hole Golem fixe « seul à attaquer » à la résolution.
 - Moteur (les détruits au combat partent au calcul des dommages, pas à la fin de la Damage Step) : Evigishki Merrowgeist détache et
   mélange sans maillon de chaîne ; Jurrac Ptera renvoie l'attaquant sans maillon ; Madolche Puddingcess détruite au combat active
   depuis le Cimetière ou le Deck (Skill Drain ne l'annule pas).

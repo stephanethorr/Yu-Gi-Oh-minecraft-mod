@@ -157,6 +157,18 @@ class Lot10HTest {
         assertEquals(2300, d.atk(a));
     }
 
+    @Test
+    void magicHoleGolemOathHoldsEvenIfTheChosenMonsterLeavesBeforeResolution() {
+        RealDuel d = turn(3);
+        CardInstance golem = d.monster("Magic Hole Golem", 0), a = d.monster("Gaia The Fierce Knight", 0), other = d.monster("Celtic Guardian", 0);
+        CardInstance foe = d.monster("Summoned Skull", 1), moon = d.setCard("Book of Moon", 1);
+        d.activate(0, golem, a);
+        d.activate(1, moon, a);
+        d.settle();
+        d.toBattle(3);
+        assertFalse(tryDeclare(d, 0, other, foe), "serment : seul le monstre choisi peut attaquer");
+    }
+
     // ------------------------------------------------------------------ Power Invader
 
     @Test
@@ -241,6 +253,19 @@ class Lot10HTest {
         declare(d, 1, foe, potan);
         d.settle();
         assertEquals(ZoneType.GRAVEYARD, z(d, potan));
+    }
+
+    @Test
+    void blackPotanSeesAMonsterTreatedAsATuner() {
+        RealDuel d = new RealDuel();
+        d.advanceTo(3, Phase.MAIN1);
+        d.monster("Black Potan", 0);
+        CardInstance elf = d.monster("Mystical Elf", 0);
+        d.activate(0, d.hand("Lightwave Tuning", 0), elf);
+        d.settle();
+        d.activate(0, d.hand("Tribute to the Doomed", 0), elf);
+        d.settle();
+        assertEquals(8800, d.lp(0));
     }
 
     // ------------------------------------------------------------------ Pot of Benevolence
