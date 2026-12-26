@@ -1736,5 +1736,10 @@
   "ygocraft.ui.action.activate.valkyrie_revive": "Ranimer Guerrier",
   "ygocraft.ui.action.activate.arf_return": "Rééquiper",
   "ygocraft.ui.action.activate.cali_return": "Rééquiper",
-  "ygocraft.select.aerial_recharge": "Sacrifiez un Jeton ou une Bête Fantôme Méca (aucun : Ravitaillement au Cimetière)"
+  "ygocraft.select.aerial_recharge": "Sacrifiez un Jeton ou une Bête Fantôme Méca (aucun : Ravitaillement au Cimetière)",
+  "ygocraft.ui.action.activate.refuel": "Appeler Jeton",
+  "ygocraft.ui.action.activate.hatch": "Appeler 2 Jetons",
+  "ygocraft.ui.action.activate.bomb": "Détruire",
+  "ygocraft.ui.action.activate.grave_drop": "L'Invoquer",
+  "ygocraft.ui.action.activate.grave_drop#hand": "L'Invoquer"
 }

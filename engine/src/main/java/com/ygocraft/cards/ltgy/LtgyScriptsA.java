@@ -225,9 +225,13 @@ final class LtgyScriptsA {
                     var found = deckBeasts(ctx).stream().filter(ctx::canBeSpecialSummoned).toList();
                     int n = ctx.costValue();
                     if (found.size() < n || freeZones(ctx) < n) return;
+                    var picked = ctx.select("ygocraft.select.special_summon", found, n, n);
+                    var positions = picked.stream().map(ctx::choosePosition).toList();       // toutes les questions avant d'Invoquer
                     var summoned = new java.util.ArrayList<int[]>();
-                    for (CardInstance c : ctx.select("ygocraft.select.special_summon", found, n, n))
-                        if (ctx.specialSummon(c, ctx.controller(), ctx.choosePosition(c))) summoned.add(new int[]{c.uid, c.incarnation()});
+                    for (int i = 0; i < picked.size(); i++) {
+                        CardInstance c = picked.get(i);
+                        if (ctx.specialSummon(c, ctx.controller(), positions.get(i))) summoned.add(new int[]{c.uid, c.incarnation()});
+                    }
                     ctx.shuffleDeck(ctx.controller());
                     ctx.atNextEndPhase(end -> summoned.forEach(s -> {
                         CardInstance c = end.state().card(s[0]);
