@@ -494,6 +494,8 @@ public final class EffectParts {
         TRAPS_FROM_HAND_WHEN_ATTACKED,
         /** les cartes concernées (monstres en main ou sur le Terrain) gagnent 1 Niveau (Synchro Boost) */
         LEVEL_PLUS_ONE,
+        /** « This card's Level becomes 7 » tant que la condition tient (Harpie Channeler). */
+        LEVEL_BECOMES_SEVEN,
         /** les cartes concernées (monstres en main ou sur le Terrain) perdent 1 Niveau, minimum 1 (A Legendary Ocean) */
         LEVEL_MINUS_ONE,
         /** les deux Decks sont retournés : la carte du dessus est visible et on pioche par l'autre bout (Convulsion of Nature) ; filtre non utilisé */

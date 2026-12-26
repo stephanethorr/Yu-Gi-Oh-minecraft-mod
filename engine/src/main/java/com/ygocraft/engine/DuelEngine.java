@@ -4177,8 +4177,8 @@ public final class DuelEngine {
      * simultanés sont ensuite ordonnés par SEGOC. Un même effet d'une même carte n'est déclenché qu'une fois par action.
      */
     private static String hardKey(int player, CardInstance c, EffectDefinition e) {
-        int hash = e.key().indexOf('#');
-        return player + ":" + c.data.id() + ":" + (hash < 0 ? e.key() : e.key().substring(0, hash));
+        int hash = e.key().indexOf('#');   // « groupe#effet » : limite partagée, depuis la main comme depuis le Cimetière (« grave_ »)
+        return player + ":" + c.data.id() + ":" + (hash < 0 ? e.key() : e.key().substring(e.key().startsWith("grave_") ? 6 : 0, hash));
     }
 
     /** L'activation du maillon est annulée : elle ne compte plus (« you have activated », « You can only activate 1 per turn »). */
@@ -6407,6 +6407,7 @@ public final class DuelEngine {
         if (fixed != null && fixed[0] == c.incarnation()) base = fixed[1];
         int[] set = levelThisTurn.get(c.uid);
         if (set != null && set[0] == state.turnNumber()) base = set[1];
+        if (c.zone() == ZoneType.MONSTER_ZONE && restricted(c, EffectParts.RestrictionKind.LEVEL_BECOMES_SEVEN)) base = 7;
         if (c.zone() == ZoneType.MONSTER_ZONE) base += counter(c, EffectContext.LEVEL_COUNTER);      // Greed Quasar, Level Retuner
         int[] loss = levelLoss.get(c.uid);
         if (loss != null && loss[0] == c.incarnation() && c.zone() == ZoneType.MONSTER_ZONE) base -= loss[1];
