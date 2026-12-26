@@ -74,4 +74,18 @@ class CrossChecksTest {
         }
         assertEquals(Set.of(), missing);
     }
+
+    /** Une clé en double écrase la première : deux cartes au même id d'effet afficheraient le même libellé. */
+    @Test
+    void langFilesHaveNoDuplicateKeys() throws Exception {
+        Pattern key = Pattern.compile("(?m)^\\s*\"([^\"]+)\"\\s*:");
+        for (String lang : List.of("en_us", "fr_fr")) {
+            var seen = new java.util.HashSet<String>();
+            Matcher m = key.matcher(Files.readString(
+                    Path.of("../mod/src/main/resources/assets/ygocraft/lang/" + lang + ".json")));
+            var twice = new java.util.ArrayList<String>();
+            while (m.find()) if (!seen.add(m.group(1))) twice.add(m.group(1));
+            assertEquals(List.of(), twice, lang);
+        }
+    }
 }

@@ -198,7 +198,7 @@ class Bp01WireFuzzTest {
                 boolean procedure = v.markersOf(c.uid()).stream().anyMatch(m -> m.key().equals(DuelView.Marker.PROCEDURE))
                         && v.markersOf(c.uid()).stream().noneMatch(m -> m.key().equals(DuelView.Marker.PROCEDURE_BLOCKED));
                 if (main && procedure && (c.zone() == ZoneType.HAND || c.zone() == ZoneType.GRAVEYARD)) {
-                    for (int i = 0; i < 200; i++) if (send(seat, new Action.ProcedureSummon(c.uid(), some(board, 0, 5), Action.ANY_ZONE))) return true;
+                    for (int i = 0; i < 200; i++) if (send(seat, new Action.ProcedureSummon(c.uid(), some(mine.stream().filter(x -> x.zone() == ZoneType.MONSTER_ZONE).map(CardView::uid).toList(), 0, 5), Action.ANY_ZONE))) return true;
                     PROBLEMS.add("seed " + seed + " : Invocation proposée mais refusée : " + d.name() + " (" + c.zone() + ") " + rejected);
                 }
                 else if (main && c.zone() == ZoneType.EXTRA_DECK && !board.isEmpty()) {

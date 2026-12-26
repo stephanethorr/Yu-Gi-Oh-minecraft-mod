@@ -171,7 +171,7 @@ final class AbyrScriptsE {
     private static void numbers(CardScriptRegistry r) {
         // Number 9: Dyson Sphere
         add(r, 1992816L,
-                on("shell", EffectType.QUICK).allowedInDamageStep()
+                on("sphere", EffectType.QUICK).allowedInDamageStep()
                         .condition(ctx -> up(ctx.source()) && ctx.state().turnPlayer() == ctx.opponent()
                                 && ctx.state().battleStep() != BattleStep.DAMAGE && ctx.overlayCount(ctx.source()) > 0
                                 && ctx.attackTarget() == ctx.source() && ctx.cardCounter(ctx.source(), "shell") != attackId(ctx))

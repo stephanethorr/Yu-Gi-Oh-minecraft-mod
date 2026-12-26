@@ -211,6 +211,9 @@ moins fort (moins de cartes : pioche, vol et retrait pèsent plus lourd). Mettre
    « Extensions relues sans changement » pour ce qui reste à 3) ;
 3. `ServerConfigTest` : une assertion par carte ajoutée ; `everyRecommendedCardIsExplainedInTheDoc` vérifie le reste.
 
+- Bouton d'Invocation d'une procédure : `procedureImpossible` doit refuser ce que `handProcedure` refuserait (conditions ET matériels) ; le fuzz protocole le vérifie.
+- Jetons (chef) : ne jamais `cat` un gros doc ni deux docs ensemble ; `docs/AGENT_API.md` se cherche par `grep -i` ; un agent = 20 cartes au plus (son contexte est relu à chaque appel).
+
 ## 6. Fin de session
 
 Une case finie = code poussé, case cochée, ligne ajoutée au journal, `CARD_FIDELITY.md` mis à jour pour les

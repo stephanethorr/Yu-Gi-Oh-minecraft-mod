@@ -927,8 +927,22 @@ public final class DuelEngine {
                 || uniqueCopyControlled(m, player) || warlordsForbid(m, side)) return true;
         if (proc.banishCount() > 0) return banishingProcedure(player, m, proc, true) != null;
         // « sans matériel » : la condition EST la procédure
-        return proc.materials() instanceof EffectParts.NoMaterials
-                && (!proc.materials().test(new Ctx(m, player, List.of()), List.of()) || !procedureZone(side, 0));
+        if (proc.materials() instanceof EffectParts.NoMaterials)
+            return !proc.materials().test(new Ctx(m, player, List.of()), List.of()) || !procedureZone(side, 0);
+        if (hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_ONLY_FROM_DECK)) return false;
+        // avec matériels : aucun choix de monstres ne convient (Galaxy-Eyes sans 2 Sacrifices à 2000 ATK)
+        boolean anySide = hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_REMOVES_2_A_COUNTERS)
+                || hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_REMOVES_4_ICE_COUNTERS)
+                || hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_TRIBUTES_EITHER_FIELD);
+        List<CardInstance> pool = state.allCards().stream()
+                .filter(c -> c.zone() == ZoneType.MONSTER_ZONE && (anySide || c.controller() == side)).toList();
+        Ctx ctx = new Ctx(m, player, List.of());
+        for (int mask = 0; mask < 1 << pool.size(); mask++) {
+            List<CardInstance> mats = new ArrayList<>();
+            for (int i = 0; i < pool.size(); i++) if ((mask >> i & 1) != 0) mats.add(pool.get(i));
+            if (proc.materials().test(ctx, mats)) return false;
+        }
+        return true;
     }
 
     private String procedureSummon(int player, int extraUid, List<Integer> materialUids, int wantedZone) {

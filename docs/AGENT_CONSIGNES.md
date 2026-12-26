@@ -2,13 +2,15 @@
 
 Branche `lot/<lettre>-<set>` partie de `origin/lot/base-<set>`. Lis CLAUDE.md, docs/AGENT_START.md (§3, §5, recettes),
 ton `docs/worklists/lot-<lettre>.md` et
-`docs/AGENT_API.md` (signatures des aides). Dans AGENT_START, les recettes se cherchent par `grep`, pas en relisant tout. Active le skill ponytail. PAS d'autres agents.
+`docs/AGENT_API.md` : signatures des aides, une par ligne, à chercher par `grep -i`, jamais lu en entier. Dans AGENT_START, les recettes se cherchent par `grep`, pas en relisant tout. Active le skill ponytail. PAS d'autres agents.
 Dans ton `lot-<lettre>.md`, « ≈ Carte (fichier:ligne) » = le script existant au texte le plus proche : pars de lui.
 
 **Économie de tokens (la limite de 5 h a déjà coupé 8 agents, travail perdu)** : commit + push de ta branche tout de
 suite, puis toutes les 5 cartes. Ne lis jamais un gros fichier en entier (RealDuel, TdgsKit, FocusFuzzTest, DuelEngine,
 EffectContext, AGENT_START) : `grep` puis `sed -n` de 30 lignes au plus ; sorties coupées (`tail`, `grep`, jamais plus de
 200 lignes) ; suite complète une seule fois, à la fin.
+Chaque aller-retour relit tout ton contexte : groupe les commandes et les lectures d'un même besoin dans un seul appel.
+`git diff --stat` avant tout diff ; CARD_FIDELITY (130 Ko) : `grep`, ou `sed -n 1,20p` pour ajouter un écart.
 
 - Scripts : UNIQUEMENT dans tes fichiers `*Scripts<lettre>.java` de `engine/.../cards/<sets importés>` (le paquet ne
   compte pas : une carte de produit spécial va dans un des tiens).
