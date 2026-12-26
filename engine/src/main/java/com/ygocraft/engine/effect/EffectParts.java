@@ -198,10 +198,41 @@ public final class EffectParts {
         /** « Tribute this card » (monstre face recto sur le Terrain, Sacrifiable), à réutiliser au lieu d'une aide privée. */
         /** « Detach {@code n} Xyz Material(s) from this card » : le joueur choisit lesquels. */
         static Cost detach(int n) {
-            return choose("ygocraft.select.detach", Cost::detachable, n, (ctx, chosen) -> chosen.forEach(c -> {
-                if (c.zone() == com.ygocraft.engine.state.ZoneType.OVERLAY) ctx.detachMaterial(c);
-                else ctx.sendToGraveyard(c);
-            }));
+            Cost base = choose("ygocraft.select.detach", Cost::detachable, n, (ctx, chosen) -> {
+                chosen.stream().map(c -> lender(ctx, c)).filter(java.util.Objects::nonNull).findFirst()
+                        .ifPresent(f -> ctx.setCardCounter(f, LENT_TURN, ctx.state().turnNumber()));
+                chosen.forEach(c -> {
+                    if (c.zone() == com.ygocraft.engine.state.ZoneType.OVERLAY) ctx.detachMaterial(c);
+                    else ctx.sendToGraveyard(c);
+                });
+            });
+            return new Cost() {
+                public boolean canPay(EffectContext ctx) {
+                    long own = detachable(ctx).stream().filter(c -> lender(ctx, c) == null).count();
+                    return own + (detachable(ctx).size() > own ? 1 : 0) >= n;
+                }
+                public boolean chosenAllowed(EffectContext ctx, java.util.List<com.ygocraft.engine.state.CardInstance> chosen) {
+                    return chosen.stream().filter(c -> lender(ctx, c) != null).count() <= 1;      // Freezadon : 1 seul Matériel remplacé
+                }
+                public void pay(EffectContext ctx) { base.pay(ctx); }
+                public CostChoice choice(EffectContext ctx) { return base.choice(ctx); }
+                public void pay(EffectContext ctx, java.util.List<com.ygocraft.engine.state.CardInstance> chosen) { base.pay(ctx, chosen); }
+            };
+        }
+
+        /** Compteur d'un Number 19: Freezadon : tour où il a déjà prêté un Matériel. */
+        String LENT_TURN = "freezadon_turn";
+
+        /** Le Freezadon dont {@code unit} est un Matériel prêté à la source (un autre Xyz), sinon null. */
+        private static com.ygocraft.engine.state.CardInstance lender(EffectContext ctx, com.ygocraft.engine.state.CardInstance unit) {
+            var xyz = ctx.source();
+            return ctx.state().allCards().stream().filter(f -> f != xyz && f.overlayUnits().contains(unit) && lends(ctx, f)).findFirst().orElse(null);
+        }
+
+        private static boolean lends(EffectContext ctx, com.ygocraft.engine.state.CardInstance f) {
+            return f.zone() == com.ygocraft.engine.state.ZoneType.MONSTER_ZONE && f.isFaceUp() && f.controller() == ctx.source().controller()
+                    && f.data.text().contains("you can detach 1 Xyz Material from this card instead of 1 of those Xyz Materials")
+                    && !ctx.effectsNegated(f) && ctx.cardCounter(f, LENT_TURN) != ctx.state().turnNumber();
         }
 
         /** {@link #detach} puis (avant le détachement) un autre paiement. */
@@ -209,6 +240,9 @@ public final class EffectParts {
             Cost inner = detach(n);
             return new Cost() {
                 public boolean canPay(EffectContext ctx) { return inner.canPay(ctx) && canPay.test(ctx); }
+                public boolean chosenAllowed(EffectContext ctx, java.util.List<com.ygocraft.engine.state.CardInstance> chosen) {
+                    return inner.chosenAllowed(ctx, chosen);
+                }
                 public void pay(EffectContext ctx) { inner.pay(ctx); }
                 public CostChoice choice(EffectContext ctx) { return inner.choice(ctx); }
                 public void pay(EffectContext ctx, java.util.List<com.ygocraft.engine.state.CardInstance> chosen) {
@@ -225,6 +259,8 @@ public final class EffectParts {
             var all = new java.util.ArrayList<>(xyz.overlayUnits());
             ctx.state().allCards().stream().filter(c -> Integer.valueOf(xyz.uid).equals(c.equippedToUid()) && c.isFaceUp() && c.controller() == xyz.controller()
                     && c.data.text().contains("detach this card as 1 of the Xyz Materials") && !ctx.effectsNegated(c)).forEach(all::add);
+            if (xyz.data.monster().isXyz())                                                 // Number 19: Freezadon
+                ctx.state().allCards().stream().filter(f -> f != xyz && lends(ctx, f)).forEach(f -> all.addAll(f.overlayUnits()));
             return all;
         }
 
@@ -656,6 +692,10 @@ public final class EffectParts {
         DESTROYED_INSTEAD_IN_BATTLE,
         /** Même chose pour une destruction au combat OU par un effet de carte (Y-Dragon Head, Z-Metal Tank) */
         DESTROYED_INSTEAD,
+        /** « If a monster equipped with this card would be destroyed by a card effect, destroy this card instead » (ZW - Lightning Blade) */
+        DESTROYED_INSTEAD_BY_EFFECT,
+        /** les monstres concernés ne peuvent pas servir de Matériel Xyz (Mystical Fairy Elfuria) ; seulement via restrictUntilEndOfTurn */
+        CANNOT_BE_XYZ_MATERIAL,
         /**
          * Monstre Union de l'ancienne règle : « 1 monster can only be equipped with 1 Union Monster at a time » (il ne
          * s'équipe pas à un monstre qui a déjà une Union, et aucune autre Union ne s'équipe au sien) ; filtre non utilisé

@@ -1674,5 +1674,13 @@
   "ygocraft.option.opponent_hand": "Their hand (random)",
   "ygocraft.select.rebound": "Send a card from where?",
   "ygocraft.select.material": "Choose the monster to attach as material",
-  "ygocraft.ui.action.activate.convert": "Attach"
+  "ygocraft.ui.action.activate.convert": "Attach",
+  "ygocraft.ui.action.activate.shell": "Negate attack",
+  "ygocraft.ui.action.activate.pierce": "Direct attack",
+  "ygocraft.ui.action.activate.search": "Search",
+  "ygocraft.ui.action.activate.equip_hand": "Equip",
+  "ygocraft.ui.marker.shown_string": "String Counters: %s",
+  "ygocraft.ui.marker.shown_destiny": "Destiny Counters: %s",
+  "ygocraft.duel.end.puppet_leo": "Number 88: 3 Destiny Counters, its player wins!",
+  "ygocraft.select.hand_to_deck": "Choose 1 card from your hand to shuffle into your Deck"
 }

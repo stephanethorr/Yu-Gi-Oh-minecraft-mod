@@ -1674,5 +1674,13 @@
   "ygocraft.option.opponent_hand": "Main adverse (au hasard)",
   "ygocraft.select.rebound": "Envoyer une carte de où ?",
   "ygocraft.select.material": "Choisissez le monstre à attacher comme Matériel",
-  "ygocraft.ui.action.activate.convert": "Attacher"
+  "ygocraft.ui.action.activate.convert": "Attacher",
+  "ygocraft.ui.action.activate.shell": "Annuler attaque",
+  "ygocraft.ui.action.activate.pierce": "Attaque directe",
+  "ygocraft.ui.action.activate.search": "Chercher",
+  "ygocraft.ui.action.activate.equip_hand": "Équiper",
+  "ygocraft.ui.marker.shown_string": "Compteurs Fil : %s",
+  "ygocraft.ui.marker.shown_destiny": "Compteurs Destinée : %s",
+  "ygocraft.duel.end.puppet_leo": "Numéro 88 : 3 Compteurs Destinée, son joueur gagne !",
+  "ygocraft.select.hand_to_deck": "Choisissez 1 carte de votre main à mélanger dans votre Deck"
 }
