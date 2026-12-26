@@ -1034,11 +1034,16 @@ public final class DuelEngine {
 
     /** Invocation Xyz avec des matériels du Terrain (déjà validés). */
     private void placeXyz(int player, CardInstance m, List<CardInstance> mats, int zone) {
+        placeXyz(player, m, mats, zone, false);
+    }
+
+    /** {@code rankUp} : les Matériels du monstre remplacé suivent, quel que soit le texte du nouveau (Rank-Up-Magic). */
+    private void placeXyz(int player, CardInstance m, List<CardInstance> mats, int zone, boolean rankUp) {
         // les matériels quittent le terrain AVANT l'arrivée du Xyz, puis lui sont attachés
         List<CardInstance> held = new ArrayList<>();
         boolean onTop = xyzOnTop(m, mats);                          // Utopia Ray : les matériels du monstre remplacé suivent
         // Xyz par-dessus un Xyz (Gaia Dragon) : ses Matériels passent au nouveau
-        boolean transfer = mats.size() == 1 && com.ygocraft.engine.summon.MaterialRules.xyzOver(m.data, mats.getFirst().data);
+        boolean transfer = rankUp || mats.size() == 1 && com.ygocraft.engine.summon.MaterialRules.xyzOver(m.data, mats.getFirst().data);
         for (CardInstance c : mats) {
             for (CardInstance u : List.copyOf(c.overlayUnits())) {
                 if (!onTop && !transfer) moveCard(u, ZoneType.GRAVEYARD, -1);    // matériels d'un Xyz utilisé
@@ -2524,6 +2529,11 @@ public final class DuelEngine {
                 && restricted(src, EffectParts.RestrictionKind.NEGATE_ACTIVATIONS_ANYWHERE)) effectNegated = true;
         if (!fizzled && !effectNegated && !cannotBeNegated(src) && graveyardEffectNegated(link)) effectNegated = true;          // The End of Anubis
         if (!fizzled && !effectNegated && !cannotBeNegated(src) && opponentNegates(link, EffectParts.RestrictionKind.NEGATE_OPPONENT_ACTIVATIONS)) effectNegated = true;   // Cyber Blader
+        if (!fizzled && !effectNegated && !cannotBeNegated(src) && src.data.isTrap() && src.zone() == ZoneType.SPELL_TRAP_ZONE
+                && anyDeclares(EffectParts.RestrictionKind.NEGATE_ONE_OPPONENT_TRAP_PER_TURN) && negatesTrapOnce(link)) {
+            effectNegated = true;                                                            // ZW - Eagle Claw
+            events.add(new DuelEvent.ActivationNegated(link.number(), src.uid, 1 - link.controller()));
+        }
         if (!fizzled && !effectNegated && !cannotBeNegated(src) && anyDeclares(EffectParts.RestrictionKind.NEGATES_RESOLVING_THEN_SENT))
             effectNegated = negatedByScale(src);                                             // Abyss-scale : annule puis part au Cimetière
         if (!fizzled && !cannotBeNegated(src) && opponentNegates(link, EffectParts.RestrictionKind.NEGATE_AND_DESTROY_OPPONENT_ACTIVATIONS)) {   // The Fabled Unicore
@@ -2610,6 +2620,19 @@ public final class DuelEngine {
             for (EffectDefinition e : effectsOf(c))
                 if (e.restriction() != null && e.restriction().kind() == kind
                         && !effectsNegated(c) && e.restriction().affected().test(new Ctx(c, c.controller(), List.of()), c)) return true;
+        }
+        return false;
+    }
+
+    private boolean negatesTrapOnce(ChainLink link) {
+        var kind = EffectParts.RestrictionKind.NEGATE_ONE_OPPONENT_TRAP_PER_TURN;
+        for (CardInstance c : List.copyOf(state.allCards())) {
+            if (c.controller() == link.controller() || !c.zone().isOnField() || !c.isFaceUp() || !mayDeclare(c, kind)
+                    || softOptUsed.contains(c.uid + ":trap_talons")) continue;
+            for (EffectDefinition e : effectsOf(c))
+                if (e.restriction() != null && e.restriction().kind() == kind && !effectsNegated(c)
+                        && e.restriction().affected().test(new Ctx(c, c.controller(), List.of()), c))
+                    return softOptUsed.add(c.uid + ":trap_talons");
         }
         return false;
     }
@@ -7378,6 +7401,22 @@ public final class DuelEngine {
             placeProcedureMonster(xyz, zones.getFirst(), controller, SummonType.XYZ);
             xyz.setPosition(position);
             attachMaterial(material, xyz);
+            return true;
+        }
+
+        @Override public boolean rankUpSummonable(CardInstance xyz, CardInstance base) {
+            return xyzAllowed(xyz) && xyz.data.monster().isXyz() && base.zone() == ZoneType.MONSTER_ZONE && base.isFaceUp()
+                    && base.controller() == controller && base.data.monster().isXyz() && !base.isToken()
+                    && xyzUsable(List.of(base)) && xyzMaterialsAllowed(xyz, List.of(base))
+                    && !com.ygocraft.engine.summon.ExtraDeckZones.allowed(state, controller, xyz.data, false, Set.of(base.uid)).isEmpty();
+        }
+
+        @Override public boolean rankUpSummon(CardInstance xyz, CardInstance base, BattlePosition position) {
+            if (!rankUpSummonable(xyz, base)) return false;
+            silentMutation = true;
+            placeXyz(controller, xyz, List.of(base),
+                    com.ygocraft.engine.summon.ExtraDeckZones.allowed(state, controller, xyz.data, false, Set.of(base.uid)).getFirst(), true);
+            xyz.setPosition(position);
             return true;
         }
 

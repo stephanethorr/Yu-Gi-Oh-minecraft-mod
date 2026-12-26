@@ -624,6 +624,10 @@ public interface EffectContext {
     boolean xyzSummon(CardInstance xyz, List<CardInstance> materials, BattlePosition position);
     /** Invocation Xyz depuis l'Extra Deck avec une carte du Cimetière comme Matériel (Number 53: Heart-eartH). */
     boolean xyzSummonOver(CardInstance xyz, CardInstance material, BattlePosition position);
+    /** « Special Summon from your Extra Deck … by using it as the Xyz Material » (Rank-Up-Magic) possible sur {@code base}. */
+    boolean rankUpSummonable(CardInstance xyz, CardInstance base);
+    /** Invocation Xyz de {@code xyz} par-dessus {@code base} : la base et ses Matériels deviennent ses Matériels. */
+    boolean rankUpSummon(CardInstance xyz, CardInstance base, BattlePosition position);
     /** « You can Normal Summon 1 monster this turn for 1 less Tribute » (Amarylease). */
     void reduceNextNormalSummonTributes();
     /** Nombre de Matériels Xyz que la carte avait quand elle a quitté le Terrain. */
