@@ -526,4 +526,79 @@ class AbyrBTest {
         assertEquals(ZoneType.GRAVEYARD, zone(d, set));
         assertFalse(d.canUse(0, archer));
     }
+
+    // ---- primitives
+
+    @Test void activationAnnuleeRendLUnParTour() {
+        RealDuel d = start();
+        CardInstance power = d.banished("Spellbook of Power", 0);
+        CardInstance one = d.hand("Spellbook of Eternity", 0), two = d.hand("Spellbook of Eternity", 0);
+        CardInstance jammer = d.setCard("Magic Jammer", 1);
+        d.hand("Beaver Warrior", 1);
+        d.activate(0, one, power);
+        d.windowFor(1);
+        d.activate(1, jammer);
+        d.settle();
+        assertEquals(ZoneType.BANISHED, zone(d, power));
+        d.activate(0, two, power);
+        d.settle();
+        assertEquals(ZoneType.HAND, zone(d, power));
+    }
+
+    @Test void chateauOffreLaMainAvecTiaramisu() {
+        RealDuel d = start();
+        field(d, "Madolche Chateau", 0);
+        CardInstance queen = extra(d, "Madolche Queen Tiaramisu", 0);
+        CardInstance a = d.monster("Madolche Butlerusk", 0), b = d.monster("Madolche Magileine", 0);
+        d.ok(0, new Action.ProcedureSummon(queen.uid, List.of(a.uid, b.uid), Action.ANY_ZONE));
+        d.settle();
+        CardInstance baaple = d.grave("Madolche Baaple", 0);
+        CardInstance foe = d.monster("Summoned Skull", 1);
+        d.activate(0, queen, baaple);
+        d.choose(a);
+        d.passAll();
+        var q = untilQuestion(d);
+        assertEquals("ygocraft.select.madolche_return", q.promptKey());
+        d.ok(0, new Action.Select(List.of(1)));
+        d.passAll();
+        d.choose(foe);
+        d.settle();
+        assertEquals(ZoneType.HAND, zone(d, baaple));
+        assertEquals(1, d.where(1, ZoneType.DECK, c -> c.data.name().equals("Summoned Skull")).size());
+    }
+
+    @Test void ticketApresFuiteDeMadolche() {
+        RealDuel d = start();
+        field(d, "Madolche Ticket", 0);
+        CardInstance mew = d.monster("Madolche Mewfeuille", 0);
+        CardInstance wanted = d.deck("Madolche Baaple", 0);
+        CardInstance foe = d.monster("Summoned Skull", 1);
+        d.toBattle(3);
+        d.ok(0, new Action.DeclareAttack(mew.uid, foe.uid));
+        d.settle();
+        assertEquals(1, d.where(0, ZoneType.HAND, c -> c.data.name().startsWith("Madolche")).size(), "cherchée après le mélange");
+    }
+
+    @Test void ticketPasPourUnCout() {
+        RealDuel d = start();
+        field(d, "Madolche Ticket", 0);
+        d.deck("Madolche Baaple", 0);
+        d.monster("Madolche Mewfeuille", 0);
+        d.endTurn();
+        assertTrue(d.where(0, ZoneType.HAND, c -> c.data.name().startsWith("Madolche")).isEmpty());
+    }
+
+    @Test void palooza_retourneEtRevient_plusMelange() {
+        RealDuel d = start();
+        CardInstance mew = d.hand("Madolche Mewfeuille", 0);
+        CardInstance cr = d.monster("Madolche Cruffssant", 0);
+        d.activate(0, d.setCard("Madolchepalooza", 0));
+        d.passAll();
+        d.choose(mew);
+        d.settle();
+        d.activate(0, cr, now(d, mew));
+        d.settle();
+        d.endTurn();
+        assertEquals(ZoneType.HAND, zone(d, mew), "revenue en main : n'est plus mélangée");
+    }
 }

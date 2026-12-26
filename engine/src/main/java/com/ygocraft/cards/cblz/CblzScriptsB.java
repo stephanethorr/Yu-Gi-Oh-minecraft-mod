@@ -80,6 +80,7 @@ final class CblzScriptsB {
         r.register(SimpleScript.of(58058134L,
                 on("lazy", EffectType.CONTINUOUS).restriction(RestrictionKind.ONCE_PER_TURN_BATTLE_INDESTRUCTIBLE, Filters.self()).build(),
                 on("swat", EffectType.QUICK).allowedInDamageStep()
+                        .threatensMonsters(com.ygocraft.engine.effect.EffectParts.MonsterThreat.ANY_MONSTER).destroysSpellTraps(ctx -> true)
                         .condition(ctx -> up(ctx.source()) && ctx.respondingTo() != null
                                 && ctx.respondingTo().targetUids().contains(ctx.source().uid))
                         .cost(Cost.detach(1))
