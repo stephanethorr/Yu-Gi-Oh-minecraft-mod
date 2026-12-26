@@ -290,6 +290,7 @@ public final class MfcScripts {
             java.util.Map.entry(62154416L, 1),   // Frequency Magician (5DS1)
             java.util.Map.entry(71413901L, 1),   // Breaker the Magical Warrior
             java.util.Map.entry(73665146L, 5),   // Silent Magician LV4
+            java.util.Map.entry(56321639L, Integer.MAX_VALUE),   // Spellbook Star Hall
             java.util.Map.entry(PITCH_BLACK_POWER_STONE, 3),
             java.util.Map.entry(60258960L, Integer.MAX_VALUE),   // Legendary Flame Lord (DCR, sans maximum)
             java.util.Map.entry(31924889L, Integer.MAX_VALUE),   // Arcanite Magician (CRMS)

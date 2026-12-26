@@ -25,7 +25,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /** Return of the Duelist, lot C : Madolche, Geargia, et cartes diverses (dont Backup Warrior de BP01). */
-final class ReduScriptsC {
+public final class ReduScriptsC {
     private ReduScriptsC() {}
 
     private static final String MADOLCHE = "Madolche", GEARGIA = "Geargia";
@@ -276,7 +276,7 @@ final class ReduScriptsC {
     }
 
     /** « Détruite par une carte adverse et envoyée à votre Cimetière : mélangez-la dans le Deck » (obligatoire). */
-    private static EffectDefinition flee() {
+    public static EffectDefinition flee() {
         return on("flee", EffectType.TRIGGER)
                 .when((ctx, e) -> {
                     CardInstance self = ctx.source();
@@ -288,10 +288,19 @@ final class ReduScriptsC {
 
     /** Retour au Deck par l'effet d'un monstre « Madolche » : avec le Château, la main est permise. */
     private static void toDeck(EffectContext ctx, CardInstance c) {
+        toDeck(ctx, c, wantsHand(ctx, c));
+    }
+
+    /** Madolche Chateau : poser la question AVANT toute modification de la résolution. */
+    public static boolean wantsHand(EffectContext ctx, CardInstance c) {
         boolean chateau = ctx.state().allCards().stream().anyMatch(f -> f.zone() == ZoneType.FIELD_ZONE && f.isFaceUp()
                 && f.controller() == c.owner && Filters.hasName(f, "Madolche Chateau") && !ctx.effectsNegated(f));
-        if (chateau && ctx.chooseOption(c.owner, "ygocraft.select.madolche_return",
-                List.of("ygocraft.option.to_deck", "ygocraft.option.to_hand")) == 1) ctx.returnToHand(c);
+        return chateau && c.data.isMonster() && ctx.chooseOption(c.owner, "ygocraft.select.madolche_return",
+                List.of("ygocraft.option.to_deck", "ygocraft.option.to_hand")) == 1;
+    }
+
+    public static void toDeck(EffectContext ctx, CardInstance c, boolean hand) {
+        if (hand) ctx.returnToHand(c);
         else ctx.shuffleIntoDeckOf(c, c.owner);
     }
 

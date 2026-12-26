@@ -391,6 +391,7 @@ public final class ProtocolCodec {
             case DuelEvent.Equipped q -> w.varInt(30).varInt(q.equipUid()).varInt(q.monsterUid());
             case DuelEvent.Declared q -> w.varInt(31).varInt(q.player()).string(q.optionKey());
             case DuelEvent.LevelIncreased l -> w.varInt(32).varInt(l.uid());
+            case DuelEvent.ReturnedByEffect x -> w.varInt(34).varInt(x.uid()).enumOrNull(x.from()).varInt(x.controller()).bool(x.faceUp());
         }
     }
 
@@ -430,6 +431,7 @@ public final class ProtocolCodec {
             case 30 -> new DuelEvent.Equipped(r.varInt(), r.varInt());
             case 31 -> new DuelEvent.Declared(r.varInt(), r.string());
             case 32 -> new DuelEvent.LevelIncreased(r.varInt());
+            case 34 -> new DuelEvent.ReturnedByEffect(r.varInt(), r.enumValue(ZoneType.class), r.varInt(), r.bool());
             default -> throw new ProtocolException("unknown event");
         };
     }

@@ -31,7 +31,7 @@ public interface EffectContext {
     default CardInstance target(int i) { return targets().get(i); }
 
     /** Une activation de ce tour (même annulée ensuite). {@code card} : activation d'une carte Magie/Piège (pas l'effet d'une carte). */
-    record Activation(int turn, int player, int uid, boolean card) {}
+    record Activation(int turn, int player, int uid, boolean card, com.ygocraft.engine.card.CardData data, boolean negated) {}
 
     /** Toutes les activations de ce tour, dans l'ordre, que la source ait été en jeu ou non (Naturia Spiderfang, Rosewhip). */
     List<Activation> activationsThisTurn();
@@ -1176,6 +1176,8 @@ public interface EffectContext {
 
     /** Nombre d'Invocations Normales (Sacrifices compris, pas les Poses) faites par ce joueur depuis le début du duel. */
     int normalSummonCount(int player);
+    /** Ce tour-là, {@code player} ne peut ni Invoquer Normalement ni Spécialement de monstre de ce Niveau ou plus (Crimson Blader). */
+    void forbidSummonsOfLevel(int player, int minLevel, int turnNumber);
     /** Invocations Normales (ou par Sacrifice) par {@code player} ce tour d'un monstre nommé {@code name}. */
     int normalSummonsNamed(int player, String name);
 
