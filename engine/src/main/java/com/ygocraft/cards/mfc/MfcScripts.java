@@ -1688,10 +1688,12 @@ public final class MfcScripts {
                 .resolve(r).build();
     }
 
+    private static final java.util.Map<Long, String> CARD_KEYS = new java.util.concurrent.ConcurrentHashMap<>();
+
     /** « Declare 1 card name » à l'activation (après {@code inner}), parmi tous les noms du jeu ; index lu avec {@code ctx.costValue()}. */
     public static EffectParts.Cost declareName(EffectParts.Cost inner) {
         return EffectParts.Cost.declaring(inner, "ygocraft.select.declare_name",
-                ctx -> ctx.allCardNames().stream().map(c -> "card:" + c.id()).toList());
+                ctx -> ctx.allCardNames().stream().map(c -> CARD_KEYS.computeIfAbsent(c.id(), id -> "card:" + id)).toList());
     }
 
     /** Coût « Défaussez 1 carte » (une autre carte que celle-ci). */

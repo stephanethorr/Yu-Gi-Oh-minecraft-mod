@@ -3980,7 +3980,7 @@ public final class DuelEngine {
                     && !hasOwnRule(c, EffectParts.RestrictionKind.TRIGGERS_FROM_DECK)) continue;                  // Theinen
             for (EffectDefinition e : effectsOf(c)) {
                 if (e.type() != EffectType.TRIGGER || e.triggerWhen() == null) continue;
-                if (queued.contains(c.uid + ":" + e.key())) continue;
+                if (!queued.isEmpty() && queued.contains(c.uid + ":" + e.key())) continue;   // chaîne construite seulement si utile (fuzz)
                 if (effectsNegated(c) || flipEffectsNegated(c) || prohibited(c) || monsterEffectsBlocked(c)) continue;  // ex. Piège Continu sous Jinzo ; carte interdite (Prohibition)
                 if (e.oncePerTurn() && softOptUsed.contains(c.uid + ":" + e.key())) continue;
                 if (e.hardOncePerTurn() && hardOptUsed.contains(c.controller() + ":" + c.data.id() + ":" + e.key())) continue;
@@ -3988,8 +3988,8 @@ public final class DuelEngine {
                 int who = c.controller();
                 boolean fired = false;
                 int summonedBy = -1;
-                normalSummonTriggers.remove(c.uid + ":" + e.key());
-                specialSummonTriggers.remove(c.uid + ":" + e.key());
+                if (!normalSummonTriggers.isEmpty()) normalSummonTriggers.remove(c.uid + ":" + e.key());
+                if (!specialSummonTriggers.isEmpty()) specialSummonTriggers.remove(c.uid + ":" + e.key());
                 for (int i = 0; i < happened.size() && !fired; i++) {
                     if (happened.get(i) instanceof DuelEvent.Summoned q && silencedSummons.contains(q.uid()) && q.uid() != c.uid) continue;
                     if (silencedFlipSummons.contains(c.uid) && (happened.get(i) instanceof DuelEvent.Summoned s && s.uid() == c.uid
