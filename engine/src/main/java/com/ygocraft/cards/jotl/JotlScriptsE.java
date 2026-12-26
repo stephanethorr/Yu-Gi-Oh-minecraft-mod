@@ -43,7 +43,7 @@ final class JotlScriptsE {
                     if (m == null || !(e instanceof DuelEvent.AttackDeclared a)) return;
                     ctx.setCardCounter(ctx.source(), "foe", a.attackerUid() == m.uid && a.targetUid() >= 0 ? a.targetUid() + 1 : 0);
                 }).build(),
-                on("strike", TRIGGER).optional().allowedInDamageStep()
+                on("chimera_chain", TRIGGER).optional().allowedInDamageStep()
                         .when((ctx, e) -> e instanceof DuelEvent.PhaseChanged p && p.timing() == DamageStepTiming.END && survivor(ctx) != null)
                         .resolve(ctx -> {
                             CardInstance t = survivor(ctx);
@@ -55,7 +55,7 @@ final class JotlScriptsE {
 
         // V Salamander
         r.register(SimpleScript.of(33725002L,
-                on("recall", TRIGGER).optional().specialSummons()
+                on("utopia_revive", TRIGGER).optional().specialSummons()
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && s.type() == SummonType.NORMAL)
                         .condition(ctx -> ctx.state().player(ctx.controller()).freeMonsterZone() >= 0)
                         .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller()
@@ -292,7 +292,7 @@ final class JotlScriptsE {
                         .restriction(RestrictionKind.NO_RESPONSE_TO_ITS_ACTIVATION, (ctx, c) -> false).build()));
 
         // Fencing Fire Ferret
-        r.register(SimpleScript.of(97396380L, on("parry", TRIGGER).allowedInDamageStep()
+        r.register(SimpleScript.of(97396380L, on("ferret_blaze", TRIGGER).allowedInDamageStep()
                 .destroysTargets().threatensMonsters(MonsterThreat.TARGETED_MONSTER).inflictsDamage(DamageThreat.OPPONENT)
                 .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.uid() == ctx.source().uid
                         && ctx.source().zone() == ZoneType.GRAVEYARD)
