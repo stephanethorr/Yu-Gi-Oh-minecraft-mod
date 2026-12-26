@@ -1,0 +1,1141 @@
+{
+  "format": 1,
+  "set": "DT07B",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-26",
+  "cards": [
+    {
+      "id": 80208158,
+      "set_number": "DT07-EN051",
+      "rarity": "rare",
+      "name": {
+        "en": "D.D. Esper Star Sparrow",
+        "fr": "Moineau des Étoiles Esper D.D."
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 10,
+      "atk": 3000,
+      "def": 1500,
+      "text": {
+        "en": "There can only be 1 \"D.D. Esper Star Sparrow\" on the field. Your opponent cannot target other monsters you control with effects or for attacks. When an opponent's monster declares a direct attack while this card is in your Graveyard: You can Special Summon this card from your Graveyard in face-up Defense Position. If Summoned this way, banish it when it leaves the field.",
+        "fr": "Il ne peut y avoir qu'1 \"Moineau des Étoiles Esper D.D.\" sur le Terrain. Votre adversaire ne peut pas cibler d'autres monstres que vous contrôlez avec des effets ou une attaque. Lorsqu'un monstre de votre adversaire déclare une attaque directe tant que cette carte est dans votre Cimetière : vous pouvez Invoquer Spécialement cette carte depuis votre Cimetière en Position de Défense face recto. Si elle est Invoquée de cette façon, bannissez-la lorsqu'elle quitte le Terrain."
+      },
+      "image": {
+        "id": 80208158
+      }
+    },
+    {
+      "id": 16796157,
+      "set_number": "DT07-EN052",
+      "rarity": "rare",
+      "name": {
+        "en": "Beast-Warrior Puma",
+        "fr": "Puma Bête-Guerrier"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "beast_warrior",
+      "level": 4,
+      "atk": 1600,
+      "def": 1000,
+      "text": {
+        "en": "You can Tribute this card; add 1 \"D.D. Esper Star Sparrow\" from your Deck or Graveyard to your hand.",
+        "fr": "Vous pouvez Sacrifier cette carte ; ajoutez 1 \"Moineau des Étoiles Esper D.D.\" depuis votre Deck ou Cimetière à votre main."
+      },
+      "image": {
+        "id": 16796157
+      }
+    },
+    {
+      "id": 43791861,
+      "set_number": "DT07-EN053",
+      "rarity": "rare",
+      "name": {
+        "en": "Phoenix Beast Gairuda",
+        "fr": "Gairuda, Bête Phénix"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 6,
+      "atk": 2500,
+      "def": 1200,
+      "text": {
+        "en": "If this card attacks an opponent's monster, this card gains 300 ATK during the Damage Step only.",
+        "fr": "Si cette carte attaque un monstre de votre adversaire, durant la Damage Step uniquement, cette carte gagne 300 ATK."
+      },
+      "image": {
+        "id": 43791861
+      }
+    },
+    {
+      "id": 79185500,
+      "set_number": "DT07-EN054",
+      "rarity": "rare",
+      "name": {
+        "en": "Ironhammer the Giant",
+        "fr": "Marteaufer le Géant"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 8,
+      "atk": 900,
+      "def": 3500,
+      "text": {
+        "en": "If you control \"D.D. Esper Star Sparrow\", \"Beast-Warrior Puma\" and \"Phoenix Beast Gairuda\", you can Special Summon this card (from your hand). While this card is face-up on the field, it cannot change its battle position. Once per turn: You can target 1 monster you control; it can attack your opponent directly this turn.",
+        "fr": "Si vous contrôlez \"Moineau des Étoiles Esper D.D.\", \"Puma Bête-Guerrier\" et \"Gairuda, Bête Phénix\", vous pouvez Invoquer Spécialement cette carte (depuis votre main). Tant que cette carte est face recto sur le Terrain, elle ne peut pas changer sa position de combat. Une fois par tour : vous pouvez cibler 1 monstre que vous contrôlez ; ce tour, il peut attaquer directement votre adversaire."
+      },
+      "image": {
+        "id": 79185500
+      }
+    },
+    {
+      "id": 15574615,
+      "set_number": "DT07-EN055",
+      "rarity": "rare",
+      "name": {
+        "en": "D.D. Jet Iron",
+        "fr": "Jet de Fer D.D."
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "level": 10,
+      "atk": 4000,
+      "def": 0,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must first be Special Summoned (from your hand) by sending 1 \"D.D. Esper Star Sparrow\", \"Beast-Warrior Puma\", \"Phoenix Beast Gairuda\", and \"Ironhammer the Giant\" from your hand and/or face-up from your side of the field to the Graveyard. You can Tribute this card to target 1 \"D.D. Esper Star Sparrow\", \"Beast-Warrior Puma\", \"Phoenix Beast Gairuda\" and \"Ironhammer the Giant\" in your Graveyard; Special Summon those targets.",
+        "fr": "Ni Invocable Normalement ni Posable. Doit d'abord être Invoquée Spécialement (depuis votre main) en envoyant 1 \"Moineau des Étoiles Esper D.D.\", \"Puma Bête-Guerrier\", \"Gairuda, Bête Phénix\", et \"Marteaufer le Géant\" depuis votre main et/ou face recto sur votre Terrain au Cimetière. Vous pouvez Sacrifier cette carte pour cibler 1 \"Moineau des Étoiles Esper D.D.\", \"Puma Bête-Guerrier\", \"Gairuda, Bête Phénix\" et \"Marteaufer le Géant\" dans votre Cimetière ; Invoquez Spécialement les cibles."
+      },
+      "image": {
+        "id": 15574615
+      }
+    },
+    {
+      "id": 42969214,
+      "set_number": "DT07-EN056",
+      "rarity": "rare",
+      "name": {
+        "en": "Aye-Iron",
+        "fr": "Fer-Aye"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 4,
+      "atk": 1600,
+      "def": 1800,
+      "text": {
+        "en": "Once per turn: You can have this card gain 400 ATK. This card cannot attack the turn you activate this effect.",
+        "fr": "Une fois par tour : vous pouvez augmenter l'ATK de cette carte de 400. Cette carte ne peut pas attaquer le tour où vous activez cet effet."
+      },
+      "image": {
+        "id": 42969214
+      }
+    },
+    {
+      "id": 18063928,
+      "set_number": "DT07-EN057",
+      "rarity": "rare",
+      "name": {
+        "en": "Tin Goldfish",
+        "fr": "Poisson Rouge Étain"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "machine",
+      "level": 4,
+      "atk": 800,
+      "def": 2000,
+      "text": {
+        "en": "When this card is Normal Summoned: You can Special Summon 1 Level 4 monster from your hand.",
+        "fr": "Lorsque cette carte est Invoquée Normalement : vous pouvez Invoquer Spécialement 1 monstre de Niveau 4 depuis votre main."
+      },
+      "image": {
+        "id": 18063928
+      }
+    },
+    {
+      "id": 45458027,
+      "set_number": "DT07-EN058",
+      "rarity": "rare",
+      "name": {
+        "en": "Gearspring Spirit",
+        "fr": "Esprit à Ressorts"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "machine",
+      "level": 8,
+      "atk": 100,
+      "def": 100,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must first be Special Summoned (from your hand) by having only Machine-Type monsters in your Graveyard (min. 1). Once per turn: You can target 1 face-up monster your opponent controls; its ATK becomes 0 until the End Phase.",
+        "fr": "Ni Invocable Normalement ni Posable. Doit d'abord être Invoquée Spécialement (depuis votre main) en ayant uniquement des monstres de Type Machine dans votre Cimetière (min. 1). Une fois par tour : vous pouvez cibler 1 monstre face recto contrôlé par votre adversaire ; jusqu'à la End Phase, son ATK devient 0."
+      },
+      "image": {
+        "id": 45458027
+      }
+    },
+    {
+      "id": 44178886,
+      "set_number": "DT07-EN059",
+      "rarity": "rare",
+      "name": {
+        "en": "Ehren, Lightsworn Monk",
+        "fr": "Ehren le Moine, Seigneur Lumière"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1600,
+      "def": 1000,
+      "text": {
+        "en": "If this card attacks a Defense Position monster, before damage calculation: Shuffle that monster into the Deck. Once per turn, during your End Phase: Send the top 3 cards of your Deck to the Graveyard.",
+        "fr": "Si cette carte attaque un monstre en Position de Défense, avant le calcul des dommages : mélangez le monstre dans le Deck. Une fois par tour, durant votre End Phase : envoyez les 3 cartes du dessus de votre Deck au Cimetière."
+      },
+      "image": {
+        "id": 44178886
+      }
+    },
+    {
+      "id": 99177923,
+      "set_number": "DT07-EN060",
+      "rarity": "rare",
+      "name": {
+        "en": "Infernity Archfiend",
+        "fr": "Archdémon Enfernité"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1800,
+      "def": 1200,
+      "text": {
+        "en": "When you draw this card, if you have no other cards in your hand: You can reveal this card; Special Summon this card from your hand. When this card is Special Summoned: You can add 1 \"Infernity\" card from your Deck to your hand. You must have no cards in your hand to activate and to resolve this effect.",
+        "fr": "Lorsque vous piochez cette carte, si vous n'avez aucune autre carte dans votre main : vous pouvez révéler cette carte ; Invoquez Spécialement cette carte depuis votre main. Lorsque cette carte est Invoquée Spécialement : vous pouvez ajouter 1 carte \"Enfernité\" depuis votre Deck à votre main. Vous ne devez avoir aucune carte dans votre main pour activer et résoudre cet effet."
+      },
+      "image": {
+        "id": 99177923
+      }
+    },
+    {
+      "id": 64734090,
+      "set_number": "DT07-EN061",
+      "rarity": "rare",
+      "name": {
+        "en": "Gem-Turtle",
+        "fr": "Tortue-Gemmes"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 4,
+      "atk": 0,
+      "def": 2000,
+      "text": {
+        "en": "FLIP: You can add 1 \"Gem-Knight Fusion\" from your Deck to your hand.",
+        "fr": "FLIP : Vous pouvez ajouter 1 \"Fusion Chevalier-Gemmes\" depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 64734090
+      }
+    },
+    {
+      "id": 36227804,
+      "set_number": "DT07-EN062",
+      "rarity": "rare",
+      "name": {
+        "en": "Gishki Beast",
+        "fr": "Bête Gishki"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "beast",
+      "level": 4,
+      "atk": 1500,
+      "def": 1300,
+      "text": {
+        "en": "When this card is Normal Summoned: You can target 1 Level 4 or lower \"Gishki\" monster in your Graveyard; Special Summon that target in face-up Defense Position.",
+        "fr": "Lorsque cette carte est Invoquée Normalement : vous pouvez cibler 1 monstre \"Gishki\" de max. Niveau 4 dans votre Cimetière ; Invoquez Spécialement la cible en Position de Défense face recto."
+      },
+      "image": {
+        "id": 36227804
+      }
+    },
+    {
+      "id": 81846636,
+      "set_number": "DT07-EN063",
+      "rarity": "rare",
+      "name": {
+        "en": "Gem-Knight Lazuli",
+        "fr": "Lazuli, Chevalier-Gemmes"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 1,
+      "atk": 600,
+      "def": 100,
+      "text": {
+        "en": "If this card is sent to the Graveyard by a card effect: You can target 1 Normal Monster in your Graveyard; add that target to your hand.",
+        "fr": "Si cette carte est envoyée au Cimetière par un effet de carte : vous pouvez cibler 1 Monstre Normal dans votre Cimetière ; ajoutez la cible à votre main."
+      },
+      "image": {
+        "id": 81846636
+      }
+    },
+    {
+      "id": 17241370,
+      "set_number": "DT07-EN064",
+      "rarity": "rare",
+      "name": {
+        "en": "Gishki Natalia",
+        "fr": "Natalia Gishki"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "spirit"
+      ],
+      "attribute": "WATER",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1800,
+      "def": 900,
+      "text": {
+        "en": "Cannot be Special Summoned. During the End Phase of the turn this card was Normal Summoned or flipped face-up: Return it to the hand. When this card is Normal Summoned or flipped face-up: You can target 1 \"Gishki\" monster in your Graveyard; return that target to the top of the Deck.",
+        "fr": "Non Invocable Spécialement. Durant la End Phase du tour où cette carte a été Invoquée Normalement ou retournée face recto : renvoyez-la à la main. Lorsque cette carte est Invoquée Normalement ou retournée face recto : vous pouvez cibler 1 monstre \"Gishki\" dans votre Cimetière ; renvoyez la cible au-dessus du Deck."
+      },
+      "image": {
+        "id": 17241370
+      }
+    },
+    {
+      "id": 44635489,
+      "set_number": "DT07-EN065",
+      "rarity": "rare",
+      "name": {
+        "en": "Constellar Siat",
+        "fr": "Siat de la Constellée"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 1,
+      "atk": 100,
+      "def": 1600,
+      "text": {
+        "en": "If your opponent controls a monster and you control no monsters, you can Special Summon this card (from your hand). Once per turn: You can target 1 \"Constellar\" monster you control or in your Graveyard; this card's Level becomes the current Level of that monster. This card cannot be used as an Xyz Material for an Xyz Summon, except for the Xyz Summon of a \"Constellar\" monster.",
+        "fr": "Si votre adversaire contrôle un monstre et que vous n'en contrôlez aucun, vous pouvez Invoquer Spécialement cette carte (depuis votre main). Une fois par tour : vous pouvez cibler 1 monstre \"Constellée\" que vous contrôlez ou dans votre Cimetière ; le Niveau de cette carte devient le Niveau actuel du monstre. Cette carte ne peut pas être utilisée comme Matériel Xyz pour une Invocation Xyz, sauf pour l'Invocation Xyz d'un monstre \"Constellée\"."
+      },
+      "image": {
+        "id": 44635489
+      }
+    },
+    {
+      "id": 70624184,
+      "set_number": "DT07-EN066",
+      "rarity": "rare",
+      "name": {
+        "en": "Constellar Rasalhague",
+        "fr": "Ras Alhague de la Constellée"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "level": 2,
+      "atk": 900,
+      "def": 100,
+      "text": {
+        "en": "You can Tribute this card; Special Summon 1 \"Constellar\" monster from your hand or Graveyard in face-up Defense Position, except \"Constellar Rasalhague\".",
+        "fr": "Vous pouvez Sacrifier cette carte ; Invoquez Spécialement 1 monstre \"Constellée\" (\"Ras Alhague de la Constellée\" exclu) depuis votre main ou Cimetière en Position de Défense face recto."
+      },
+      "image": {
+        "id": 70624184
+      }
+    },
+    {
+      "id": 17129783,
+      "set_number": "DT07-EN067",
+      "rarity": "rare",
+      "name": {
+        "en": "Constellar Leonis",
+        "fr": "Leonis de la Constellée"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "beast",
+      "level": 3,
+      "atk": 1000,
+      "def": 1800,
+      "text": {
+        "en": "During your Main Phase, you can Normal Summon 1 \"Constellar\" monster in addition to your Normal Summon/Set. (You can only gain this effect once per turn.)",
+        "fr": "Durant votre Main Phase, vous pouvez Invoquer Normalement 1 monstre \"Constellée\" en plus de votre Invocation Normale/Pose. (Vous ne pouvez gagner cet effet qu'une fois par tour.)"
+      },
+      "image": {
+        "id": 17129783
+      }
+    },
+    {
+      "id": 43513897,
+      "set_number": "DT07-EN068",
+      "rarity": "rare",
+      "name": {
+        "en": "Constellar Acubens",
+        "fr": "Acubens de la Constellée"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "level": 4,
+      "atk": 800,
+      "def": 2000,
+      "text": {
+        "en": "When this card is Normal or Special Summoned: All \"Constellar\" monsters you currently control gain 500 ATK.",
+        "fr": "Lorsque cette carte est Invoquée Normalement ou Spécialement : tous les monstres \"Constellée\" que vous contrôlez actuellement gagnent 500 ATK."
+      },
+      "image": {
+        "id": 43513897
+      }
+    },
+    {
+      "id": 16906241,
+      "set_number": "DT07-EN070",
+      "rarity": "rare",
+      "name": {
+        "en": "Constellar Alrescha",
+        "fr": "Alrescha de la Constellée"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 6,
+      "atk": 2200,
+      "def": 1200,
+      "text": {
+        "en": "When this card is Normal Summoned: You can Special Summon 1 \"Constellar\" monster from your hand in face-up Defense Position.",
+        "fr": "Lorsque cette carte est Invoquée Normalement : vous pouvez Invoquer Spécialement 1 monstre \"Constellée\" depuis votre main en Position de Défense face recto."
+      },
+      "image": {
+        "id": 16906241
+      }
+    },
+    {
+      "id": 42391240,
+      "set_number": "DT07-EN071",
+      "rarity": "rare",
+      "name": {
+        "en": "Constellar Antares",
+        "fr": "Antarès de la Constellée"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "level": 6,
+      "atk": 2400,
+      "def": 900,
+      "text": {
+        "en": "When this card is Normal or Special Summoned: You can target 1 \"Constellar\" monster in your Graveyard; add that target to your hand.",
+        "fr": "Lorsque cette carte est Invoquée Normalement ou Spécialement : vous pouvez cibler 1 monstre \"Constellée\" dans votre Cimetière ; ajoutez la cible à votre main."
+      },
+      "image": {
+        "id": 42391240
+      }
+    },
+    {
+      "id": 79785958,
+      "set_number": "DT07-EN072",
+      "rarity": "rare",
+      "name": {
+        "en": "Evilswarm Castor",
+        "fr": "Castor Colonie du Mal"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1750,
+      "def": 550,
+      "text": {
+        "en": "During the turn this card was Normal Summoned, you can Normal Summon 1 \"lswarm\" monster in addition to your Normal Summon/Set. (You can only gain this effect once per turn.)",
+        "fr": "Durant le tour où cette carte a été Invoquée Normalement, vous pouvez Invoquer Normalement 1 monstre \"Colonie\" en plus de votre Invocation Normale/Pose. (Vous ne pouvez gagner cet effet qu'une fois par tour.)"
+      },
+      "image": {
+        "id": 79785958
+      }
+    },
+    {
+      "id": 5284653,
+      "set_number": "DT07-EN073",
+      "rarity": "rare",
+      "name": {
+        "en": "Evilswarm Obliviwisp",
+        "fr": "Obliviwisp Colonie du Mal"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "pyro",
+      "level": 4,
+      "atk": 450,
+      "def": 2050,
+      "text": {
+        "en": "If this card battles a monster, after damage calculation: Negate the effects of that monster (including in the Graveyard).",
+        "fr": "Si cette carte combat un monstre, après le calcul des dommages : annulez les effets du monstre (y compris dans le Cimetière)."
+      },
+      "image": {
+        "id": 5284653
+      }
+    },
+    {
+      "id": 42679662,
+      "set_number": "DT07-EN074",
+      "rarity": "rare",
+      "name": {
+        "en": "Evilswarm Azzathoth",
+        "fr": "Azzathoth Colonie du Mal"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "DARK",
+      "race": "reptile",
+      "level": 4,
+      "atk": 750,
+      "def": 1950,
+      "text": {
+        "en": "FLIP: Target 1 Special Summoned monster on the field; shuffle that target into the Deck.",
+        "fr": "FLIP : Ciblez 1 monstre Invoqué Spécialement sur le Terrain ; mélangez la cible dans le Deck."
+      },
+      "image": {
+        "id": 42679662
+      }
+    },
+    {
+      "id": 78663366,
+      "set_number": "DT07-EN075",
+      "rarity": "rare",
+      "name": {
+        "en": "Evilswarm Thunderbird",
+        "fr": "Oiseau-Tonnerre Colonie du Mal"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "thunder",
+      "level": 4,
+      "atk": 1650,
+      "def": 1050,
+      "text": {
+        "en": "During either player's turn, when a card or effect is activated (except during the Damage Step): You can banish this card you control. During the next Standby Phase, return this card banished by this effect to the field, and if you do, it gains 300 ATK. You can only use this effect of \"Evilswarm Thunderbird\" once per turn.",
+        "fr": "Durant le tour de chaque joueur, lorsqu'une carte ou un effet est activé (sauf durant la Damage Step) : vous pouvez bannir cette carte que vous contrôlez. Durant la prochaine Standby Phase, renvoyez cette carte bannie par cet effet sur le Terrain, et si vous le faites, elle gagne 300 ATK. Vous ne pouvez utiliser cet effet de \"Oiseau-Tonnerre Colonie du Mal\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 78663366
+      }
+    },
+    {
+      "id": 4058065,
+      "set_number": "DT07-EN076",
+      "rarity": "rare",
+      "name": {
+        "en": "Evilswarm Salamandra",
+        "fr": "Salamandra Colonie du Mal"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dinosaur",
+      "level": 4,
+      "atk": 1850,
+      "def": 950,
+      "text": {
+        "en": "Up to twice per turn: You can banish 1 monster from your Graveyard; this card gains 300 ATK until the end of your opponent's turn.",
+        "fr": "Max. deux fois par tour : vous pouvez bannir 1 monstre depuis votre Cimetière ; jusqu'à la fin du tour de votre adversaire, cette carte gagne 300 ATK."
+      },
+      "image": {
+        "id": 4058065
+      }
+    },
+    {
+      "id": 31456110,
+      "set_number": "DT07-EN077",
+      "rarity": "rare",
+      "name": {
+        "en": "Evilswarm Golem",
+        "fr": "Golem Colonie du Mal"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "rock",
+      "level": 5,
+      "atk": 2150,
+      "def": 1250,
+      "text": {
+        "en": "Once per turn: You can target 1 Level 5 or higher non-DARK monster on the field; destroy that target.",
+        "fr": "Une fois par tour : vous pouvez cibler 1 monstre non-TÉNÈBRES de min. Niveau 5 sur le Terrain ; détruisez la cible."
+      },
+      "image": {
+        "id": 31456110
+      }
+    },
+    {
+      "id": 77841719,
+      "set_number": "DT07-EN078",
+      "rarity": "rare",
+      "name": {
+        "en": "Evilswarm Coppelia",
+        "fr": "Coppelia Colonie du Mal"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "machine",
+      "level": 6,
+      "atk": 2450,
+      "def": 2050,
+      "text": {
+        "en": "Cannot be Special Summoned. When this card leaves the field because of your opponent's card (either by battle or by card effect): You can target 1 face-up monster your opponent controls; take control of that target until your next End Phase.",
+        "fr": "Non Invocable Spécialement. Lorsque cette carte quitte le Terrain à cause d'une carte de votre adversaire (au combat ou par un effet de carte) : vous pouvez cibler 1 monstre face recto contrôlé par votre adversaire ; jusqu'à votre prochaine End Phase, prenez le contrôle de la cible."
+      },
+      "image": {
+        "id": 77841719
+      }
+    },
+    {
+      "id": 4335427,
+      "set_number": "DT07-EN079",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Sophia, Goddess of Rebirth",
+        "fr": "Sophia, Déesse de la Renaissance"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fairy",
+      "level": 11,
+      "atk": 3600,
+      "def": 3400,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must be Special Summoned (from your hand) by banishing 1 face-up Ritual, Fusion, Synchro, and Xyz Monster from anywhere on the field, and cannot be Special Summoned by other ways. This card's Special Summon cannot be negated. When this card is Special Summoned: Banish all other cards from both players' hands, fields, and Graveyards. Cards and effects cannot be activated in response to this effect's activation.",
+        "fr": "Ni Invocable Normalement ni Posable. Uniquement Invocable Spécialement (depuis votre main) en bannissant 1 Monstre Rituel, de Fusion, Synchro et Xyz face recto depuis le Terrain, et non Invocable Spécialement autrement. L'Invocation Spéciale de cette carte ne peut pas être annulée. Lorsque cette carte est Invoquée Spécialement : bannissez toutes les autres cartes depuis la main, Terrain et Cimetière de chaque joueur. Les cartes et effets ne peuvent pas être activés en réponse à l'activation de cet effet."
+      },
+      "image": {
+        "id": 4335427
+      }
+    },
+    {
+      "id": 30334522,
+      "set_number": "DT07-EN080",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Gishki Psychelone",
+        "fr": "Psychelone Gishki"
+      },
+      "kind": "monster",
+      "frame": "ritual",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "fiend",
+      "level": 4,
+      "atk": 2150,
+      "def": 1650,
+      "text": {
+        "en": "You can Ritual Summon this card with any \"Gishki\" Ritual Spell Card. Once per turn: You can declare 1 Monster Type and Attribute; look at 1 random card in your opponent's hand, and if it is a monster of the declared Type and Attribute, shuffle it into the Deck. Otherwise, return it to the hand.",
+        "fr": "Vous pouvez Invoquer Rituellement cette carte avec une Carte Magie Rituelle \"Gishki\". Une fois par tour : vous pouvez déclarer 1 Type de Monstre et Attribut ; regardez 1 carte au hasard dans la main de votre adversaire, et si c'est un monstre du Type et Attribut déclarés, mélangez-la dans le Deck. Sinon, renvoyez-la à la main."
+      },
+      "image": {
+        "id": 30334522
+      }
+    },
+    {
+      "id": 66729231,
+      "set_number": "DT07-EN081",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Gishki Zielgigas",
+        "fr": "Zielgigas Gishki"
+      },
+      "kind": "monster",
+      "frame": "ritual",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 10,
+      "atk": 3200,
+      "def": 0,
+      "text": {
+        "en": "You can Ritual Summon this card with any \"Gishki\" Ritual Spell Card. Once per turn: You can pay 1000 Life Points; draw 1 card, and if you do, reveal it, then, if it was a \"Gishki\" monster, shuffle 1 card from the field into the Deck.",
+        "fr": "Vous pouvez Invoquer Rituellement cette carte avec une Carte Magie Rituelle \"Gishki\". Une fois par tour : vous pouvez payer 1000 Life Points ; piochez 1 carte, et si vous le faites, révélez-la, puis, si c'était un monstre \"Gishki\", mélangez 1 carte depuis le Terrain dans le Deck."
+      },
+      "image": {
+        "id": 66729231
+      }
+    },
+    {
+      "id": 3113836,
+      "set_number": "DT07-EN082",
+      "rarity": "rare",
+      "name": {
+        "en": "Gem-Knight Seraphinite",
+        "fr": "Séraphinite, Chevalier-Gemmes"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "fairy",
+      "level": 5,
+      "atk": 2300,
+      "def": 1400,
+      "text": {
+        "en": "1 \"Gem-Knight\" monster + 1 LIGHT monster\r\nMust first be Fusion Summoned with the above Fusion Materials. During your Main Phase, you can Normal Summon/Set 1 monster in addition to your Normal Summon/Set. (You can only gain this effect once per turn.)",
+        "fr": "1 monstre \"Chevalier-Gemmes\" + 1 monstre LUMIÈRE\nDoit d'abord être Invoquée par Fusion avec les Matériels Fusion ci-dessus. Durant votre Main Phase, vous pouvez Invoquer/Poser Normalement 1 monstre en plus de votre Invocation/Pose Normale. (Vous ne pouvez gagner cet effet qu'une fois par tour.)"
+      },
+      "image": {
+        "id": 3113836
+      }
+    },
+    {
+      "id": 39512984,
+      "set_number": "DT07-EN083",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Gem-Knight Master Diamond",
+        "fr": "Maître Diamant, Chevalier-Gemmes"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 9,
+      "atk": 2900,
+      "def": 2500,
+      "text": {
+        "en": "3 \"Gem-Knight\" monsters\nMust first be Fusion Summoned. This card gains 100 ATK for each \"Gem-\" monster in your Graveyard. Once per turn: You can banish 1 Level 7 or lower \"Gem-Knight\" Fusion Monster from your Graveyard; until the End Phase, this card's name becomes that monster's, and replace this effect with that monster's original effects.",
+        "fr": "3 monstres \"Chevalier-Gemmes\"\nDoit d'abord être Invoquée par Fusion. Cette carte gagne 100 ATK pour chaque monstre \"-Gemmes\" dans votre Cimetière. Une fois par tour : vous pouvez bannir 1 Monstre de Fusion \"Chevalier-Gemmes\" de max. Niveau 7 depuis votre Cimetière ; jusqu'à la End Phase, le nom de cette carte devient le même que celui du monstre, et remplacez cet effet par les effets d'origine du monstre."
+      },
+      "image": {
+        "id": 39512984
+      }
+    },
+    {
+      "id": 5014629,
+      "set_number": "DT07-EN084",
+      "rarity": "rare",
+      "name": {
+        "en": "Submersible Carrier Aero Shark",
+        "fr": "Porte-Submersibles Aéro Requin"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "fish",
+      "rank": 3,
+      "atk": 1900,
+      "def": 1000,
+      "text": {
+        "en": "2 Level 3 monsters\nOnce per turn: You can detach 1 Xyz Material from this card; inflict 100 damage to your opponent for each of your banished monsters.",
+        "fr": "2 monstres de Niveau 3\nUne fois par tour : vous pouvez détacher 1 Matériel Xyz de cette carte ; infligez 100 points de dommages à votre adversaire pour chacun de vos monstres bannis."
+      },
+      "image": {
+        "id": 5014629
+      }
+    },
+    {
+      "id": 48928529,
+      "set_number": "DT07-EN085",
+      "rarity": "rare",
+      "name": {
+        "en": "Number 83: Galaxy Queen",
+        "fr": "Numéro 83 : Reine Galactique"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "rank": 1,
+      "atk": 500,
+      "def": 500,
+      "text": {
+        "en": "3 Level 1 monsters\nOnce per turn: You can detach 1 Xyz Material from this card; until the opponent's next End Phase, the monsters you currently control cannot be destroyed by battle, and if they attack a Defense Position monster, inflict piercing battle damage to your opponent.",
+        "fr": "3 monstres de Niveau 1\nUne fois par tour : vous pouvez détacher 1 Matériel Xyz de cette carte ; jusqu'à la prochaine End Phase de votre adversaire, les monstres que vous contrôlez actuellement ne peuvent pas être détruits au combat, et s'ils attaquent un monstre en Position de Défense, infligez des dommages de combat perçants à votre adversaire."
+      },
+      "image": {
+        "id": 48928529
+      }
+    },
+    {
+      "id": 11411223,
+      "set_number": "DT07-EN086",
+      "rarity": "rare",
+      "name": {
+        "en": "Number 10: Illumiknight",
+        "fr": "Numéro 10 : Illumiknight"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "rank": 4,
+      "atk": 2400,
+      "def": 2400,
+      "text": {
+        "en": "3 Level 4 monsters\nOnce per turn: You can detach 1 Xyz Material from this card; send 1 card from your hand to the Graveyard, and if you do, draw 1 card.",
+        "fr": "3 monstres de Niveau 4\nUne fois par tour : vous pouvez détacher 1 Matériel Xyz de cette carte ; envoyez 1 carte depuis votre main au Cimetière, et si vous le faites, piochez 1 carte."
+      },
+      "image": {
+        "id": 11411223
+      }
+    },
+    {
+      "id": 66506689,
+      "set_number": "DT07-EN087",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Tin Archduke",
+        "fr": "Archiduc Étain"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "rank": 4,
+      "atk": 2200,
+      "def": 1200,
+      "text": {
+        "en": "3 Level 4 monsters\nOnce per turn, during either player's turn: You can detach 1 Xyz Material from this card, then target 1 monster your opponent controls; change its battle position. (Flip monsters' effects are not activated.)",
+        "fr": "3 monstres de Niveau 4\nUne fois par tour, durant le tour de chaque joueur : vous pouvez détacher 1 Matériel Xyz de cette carte, puis ciblez 1 monstre contrôlé par votre adversaire ; changez sa position de combat. (Les effets de monstres Flip ne sont pas activés.)"
+      },
+      "image": {
+        "id": 66506689
+      }
+    },
+    {
+      "id": 2091298,
+      "set_number": "DT07-EN088",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Constellar Praesepe",
+        "fr": "Praesepe de la Constellée"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "rank": 4,
+      "atk": 2400,
+      "def": 800,
+      "text": {
+        "en": "2 Level 4 \"Constellar\" monsters\nOnce per turn, during the Damage Step of either player's turn, when a \"Constellar\" monster you control is attacking or being attacked: You can detach 1 Xyz Material from this card; that monster gains 1000 ATK, until the End Phase.",
+        "fr": "2 monstres \"Constellée\" de Niveau 4\nUne fois par tour, durant la Damage Step de chaque joueur, lorsqu'un monstre \"Constellée\" que vous contrôlez attaque ou est attaqué : vous pouvez détacher 1 Matériel Xyz de cette carte ; jusqu'à la End Phase, le monstre gagne 1000 ATK."
+      },
+      "image": {
+        "id": 2091298
+      }
+    },
+    {
+      "id": 38495396,
+      "set_number": "DT07-EN089",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Constellar Ptolemy M7",
+        "fr": "Ptolemy M7 de la Constellée"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "rank": 6,
+      "atk": 2700,
+      "def": 2000,
+      "text": {
+        "en": "2 Level 6 monsters\nYou can also Xyz Summon this card by using a \"Constellar\" Xyz Monster you control as the Xyz Material, other than \"Constellar Ptolemy M7\". (Xyz Materials attached to that monster also become Xyz Materials on this card.) If Summoned this way, the following effect cannot be activated this turn. Once per turn: You can detach 1 Xyz Material from this card, then target 1 monster on the field or in either player's Graveyard; return that target to the hand.",
+        "fr": "2 monstres de Niveau 6\nVous pouvez aussi Invoquer par Xyz cette carte en utilisant un Monstre Xyz \"Constellée\" (\"Ptolemy M7 de la Constellée\" exclu) que vous contrôlez comme Matériel. (Transférez ses Matériels à cette carte.) Si elle est Invoquée de cette façon, l'effet suivant ne peut pas être activé ce tour. Une fois par tour : vous pouvez détacher 1 Matériel de cette carte, puis ciblez 1 monstre sur le Terrain ou dans l'un des Cimetières ; renvoyez la cible à la main."
+      },
+      "image": {
+        "id": 38495396
+      }
+    },
+    {
+      "id": 65884091,
+      "set_number": "DT07-EN090",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Evilswarm Thanatos",
+        "fr": "Thanatos Colonie du Mal"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "rank": 4,
+      "atk": 2350,
+      "def": 1350,
+      "text": {
+        "en": "2 Level 4 DARK monsters\r\nOnce per turn (Quick Effect): You can detach 1 material from this card; this face-up card is unaffected by other monster effects this turn.",
+        "fr": "2 monstres TÉNÈBRES de Niveau 4\nUne fois par tour (Effet Rapide) : vous pouvez détacher 1 Matériel de cette carte ; ce tour, cette carte face recto n'est pas affectée par d'autres effets de monstre."
+      },
+      "image": {
+        "id": 65884091
+      }
+    },
+    {
+      "id": 91279700,
+      "set_number": "DT07-EN091",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Evilswarm Ophion",
+        "fr": "Ophion Colonie du Mal"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "rank": 4,
+      "atk": 2550,
+      "def": 1650,
+      "text": {
+        "en": "2 Level 4 \"lswarm\" monsters\nWhile this card has Xyz Material, Level 5 or higher monsters cannot be Special Summoned. Once per turn: You can detach 1 Xyz Material from this card; add 1 \"Infestation\" Spell/Trap Card from your Deck to your hand.",
+        "fr": "2 monstres \"Colonie\" de Niveau 4\nTant que cette carte a du Matériel Xyz, les monstres de min. Niveau 5 ne peuvent pas être Invoqués Spécialement. Une fois par tour : vous pouvez détacher 1 Matériel Xyz de cette carte ; ajoutez 1 Carte Magie/Piège \"Infestation\" depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 91279700
+      }
+    },
+    {
+      "id": 38273745,
+      "set_number": "DT07-EN092",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Evilswarm Ouroboros",
+        "fr": "Ouroboros Colonie du Mal"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "rank": 4,
+      "atk": 2750,
+      "def": 1950,
+      "text": {
+        "en": "3 Level 4 monsters\nOnce per turn: You can detach 1 Xyz Material from this card, then activate 1 of these effects. Each effect can only be used once while this card is face-up on the field.\n● Target 1 card your opponent controls; return that target to the hand.\n● Send 1 random card from your opponent's hand to the Graveyard.\n● Target 1 card in your opponent's Graveyard; banish that target.",
+        "fr": "3 monstres de Niveau 4\nUne fois par tour : vous pouvez détacher 1 Matériel Xyz de cette carte, puis activez 1 de ces effets. Chaque effet ne peut être utilisé qu'une fois tant que cette carte est face recto sur le Terrain.\n●Ciblez 1 carte contrôlée par votre adversaire ; renvoyez la cible à la main.\n●Envoyez 1 carte au hasard depuis la main de votre adversaire au Cimetière.\n●Ciblez 1 carte dans le Cimetière de votre adversaire ; bannissez la cible."
+      },
+      "image": {
+        "id": 38273745
+      }
+    },
+    {
+      "id": 64662453,
+      "set_number": "DT07-EN093",
+      "rarity": "rare",
+      "name": {
+        "en": "Iron Call",
+        "fr": "Appel de Fer"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "If you control a Machine monster: Target 1 Level 4 or lower Machine monster in your GY; Special Summon that target, but its effects are negated, also destroy it during the End Phase.",
+        "fr": "Si vous contrôlez un monstre Machine : ciblez 1 monstre Machine de max. Niveau 4 dans votre Cimetière ; Invoquez Spécialement la cible, mais ses effets sont annulés, et aussi, détruisez-la durant la End Phase."
+      },
+      "image": {
+        "id": 64662453
+      }
+    },
+    {
+      "id": 74845897,
+      "set_number": "DT07-EN094",
+      "rarity": "rare",
+      "name": {
+        "en": "Rekindling",
+        "fr": "Explosion Infernale"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Special Summon from your GY as many FIRE monsters as possible with 200 DEF, but banish them during the End Phase of this turn.",
+        "fr": "Invoquez Spécialement autant de monstres FEU que possible avec une DEF de 200 depuis votre Cimetière, mais bannissez-les durant la End Phase de ce tour."
+      },
+      "image": {
+        "id": 74845897
+      }
+    },
+    {
+      "id": 90156158,
+      "set_number": "DT07-EN095",
+      "rarity": "rare",
+      "name": {
+        "en": "Constellar Star Cradle",
+        "fr": "Berceau d'Étoiles de la Constellée"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 2 \"Constellar\" monsters in your Graveyard; add those targets to your hand. You cannot conduct your Battle Phase the turn you activate this card.",
+        "fr": "Ciblez 2 monstres \"Constellée\" dans votre Cimetière ; ajoutez les cibles à votre main. Vous ne pouvez pas mener votre Battle Phase le tour où vous activez cette carte."
+      },
+      "image": {
+        "id": 90156158
+      }
+    },
+    {
+      "id": 27541267,
+      "set_number": "DT07-EN096",
+      "rarity": "rare",
+      "name": {
+        "en": "Infestation Pandemic",
+        "fr": "Pandémie d'Infestation"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "All face-up \"lswarm\" monsters you currently control are unaffected by other Spell/Trap effects this turn.",
+        "fr": "Ce tour, tous les monstres \"Colonie\" face recto que vous contrôlez actuellement ne sont pas affectés par d'autres effets de Magie/Piège."
+      },
+      "image": {
+        "id": 27541267
+      }
+    },
+    {
+      "id": 53341729,
+      "set_number": "DT07-EN097",
+      "rarity": "rare",
+      "name": {
+        "en": "Light-Imprisoning Mirror",
+        "fr": "Miroir Absorbant de Lumière"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Negate all LIGHT monster effects activated on the field or in the Graveyard.",
+        "fr": "Annulez tous les effets de monstre LUMIÈRE activés sur le Terrain ou dans le Cimetière."
+      },
+      "image": {
+        "id": 53341729
+      }
+    },
+    {
+      "id": 99735427,
+      "set_number": "DT07-EN098",
+      "rarity": "rare",
+      "name": {
+        "en": "Shadow-Imprisoning Mirror",
+        "fr": "Miroir Absorbant des Ténèbres"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Negate all DARK monster effects activated on the field or in the Graveyard.",
+        "fr": "Annulez tous les effets de monstre TÉNÈBRES activés sur le Terrain ou dans le Cimetière."
+      },
+      "image": {
+        "id": 99735427
+      }
+    },
+    {
+      "id": 63545861,
+      "set_number": "DT07-EN099",
+      "rarity": "rare",
+      "name": {
+        "en": "Constellar Meteor",
+        "fr": "Météore de la Constellée"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "During the turn this card is activated, if an opponent's monster battles a \"Constellar\" monster, and the opponent's monster is not destroyed, shuffle it into the Deck at the end of the Damage Step.",
+        "fr": "Durant le tour où cette carte est activée, si un monstre de votre adversaire combat un monstre \"Constellée\", et que le monstre de votre adversaire n'est pas détruit, à la fin de la Damage Step, mélangez-le dans le Deck."
+      },
+      "image": {
+        "id": 63545861
+      }
+    },
+    {
+      "id": 90934570,
+      "set_number": "DT07-EN100",
+      "rarity": "rare",
+      "name": {
+        "en": "Infestation Terminus",
+        "fr": "Terminus d'Infestation"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 \"lswarm\" monster you control and 2 cards your opponent controls; banish the first target, and if you do, return the second targets to the hand.",
+        "fr": "Ciblez 1 monstre \"Colonie\" que vous contrôlez et 2 cartes contrôlées par votre adversaire ; bannissez la première cible, et si vous le faites, renvoyez les secondes cibles à la main."
+      },
+      "image": {
+        "id": 90934570
+      }
+    }
+  ]
+}

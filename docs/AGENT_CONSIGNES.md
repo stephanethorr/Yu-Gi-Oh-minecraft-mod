@@ -2,6 +2,7 @@
 
 Branche `lot/<lettre>-<set>` partie de `origin/lot/base-<set>`. Lis CLAUDE.md, docs/AGENT_START.md (§3, §5, recettes),
 docs/ARCHITECTURE.md, ton `docs/worklists/lot-<lettre>.md`. Active le skill ponytail. PAS d'autres agents.
+Dans ton `lot-<lettre>.md`, « ≈ Carte (fichier:ligne) » = le script existant au texte le plus proche : pars de lui.
 
 - Scripts : UNIQUEMENT dans tes fichiers `*Scripts<lettre>.java` de `engine/.../cards/<sets importés>` (le paquet ne
   compte pas : une carte de produit spécial va dans un des tiens).
@@ -19,6 +20,11 @@ docs/ARCHITECTURE.md, ton `docs/worklists/lot-<lettre>.md`. Active le skill pony
   (connus) » au début de `docs/CARD_FIDELITY.md`, ET dans ton rapport. Un écart non écrit est un bug.
 - Tests côté joueur : effet proposé seulement quand il faut, cibles, texte du bouton et des questions (fr/en), main ET
   Cimetière, rien de caché visible (modèle : `WireDuelTest`).
+- ÉCRAN (priorité du propriétaire) : teste chaque effet comme un joueur et dis comment il se voit : quel effet est
+  proposé, quelles cibles brillent, quel libellé de bouton, depuis la main ET le Cimetière. Un effet du Cimetière
+  s'active en cliquant la carte ET avec le bouton en bas à gauche (vérifie les deux chemins). Pas de phrase ajoutée dans
+  `ClientCardData` ; procédures = marqueurs `PROCEDURE` / `PROCEDURE_BLOCKED` (nouveau marqueur = glyphe + en_us + fr_fr).
+- Fuzz du lot dans SA classe (`<Set><lettre>FuzzTest`, moins de 60 s). Un test ne lit jamais `docs/worklists`.
 - Avant de pousser : suite complète `tools/local-test.sh --parallel` (seule, en arrière-plan, timeout 7200000) verte, hormis
   les cartes des autres lots tolérées par pending-scripts ; `tools/mod-compile.sh` si `mod/` change.
   PATH=/usr/lib/jvm/java-25-openjdk-amd64/bin (apt-get install openjdk-25-jdk-headless junit5 si absent). Commit avant une longue suite.

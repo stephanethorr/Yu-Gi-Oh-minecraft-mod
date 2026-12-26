@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "ABYRP",
+  "name": {
+    "en": "Abyss Rising Sneak Peek Participation Card"
+  },
+  "release_date": "2012-11-03",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/abyrp.json",
+  "boosters": [
+    "ygocraft:abyrp_special"
+  ],
+  "cover_card": 95772051
+}

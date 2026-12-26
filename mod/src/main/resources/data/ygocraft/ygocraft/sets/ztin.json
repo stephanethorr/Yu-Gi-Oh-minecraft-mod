@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "ZTIN",
+  "name": {
+    "en": "Zexal Collection Tin"
+  },
+  "release_date": "2013-03-07",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 24,
+  "cards": "ygocraft:cards/ztin.json",
+  "boosters": [
+    "ygocraft:ztin_special"
+  ],
+  "cover_card": 29669359
+}

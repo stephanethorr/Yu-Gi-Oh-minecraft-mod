@@ -1,0 +1,551 @@
+{
+  "format": 1,
+  "set": "AP01",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-26",
+  "cards": [
+    {
+      "id": 34853266,
+      "set_number": "AP01-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Tsukuyomi",
+        "fr": "Tsukuyomi"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "spirit"
+      ],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1100,
+      "def": 1400,
+      "text": {
+        "en": "Cannot be Special Summoned. If this card is Normal Summoned or flipped face-up: Target 1 face-up monster on the field; change that target to face-down Defense Position. Once per turn, during the End Phase, if this card was Normal Summoned or flipped face-up this turn: Return it to the hand.",
+        "fr": "Non Invocable Spécialement. Si cette carte est Invoquée Normalement ou retournée face recto : ciblez 1 monstre face recto sur le Terrain ; changez la cible en Position de Défense face verso. Une fois par tour, durant la End Phase, si cette carte a été Invoquée Normalement ou retournée face recto ce tour : renvoyez-la à la main."
+      },
+      "image": {
+        "id": 34853266
+      }
+    },
+    {
+      "id": 14943837,
+      "set_number": "AP01-EN002",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Debris Dragon",
+        "fr": "Dragon des Ruines"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 4,
+      "atk": 1000,
+      "def": 2000,
+      "text": {
+        "en": "When this card is Normal Summoned: You can target 1 monster with 500 or less ATK in your GY; Special Summon that target in Attack Position, but negate its effects. Cannot be used as Synchro Material, except for the Synchro Summon of a Dragon monster. The other Synchro Material(s) cannot be Level 4.",
+        "fr": "Lorsque cette carte est Invoquée Normalement : vous pouvez cibler 1 monstre avec max. 500 ATK dans votre Cimetière ; Invoquez Spécialement la cible en Position d'Attaque, mais annulez ses effets. Non utilisable comme Matériel Synchro, sauf pour l'Invocation Synchro d'un monstre Dragon. Les autres Matériels Synchro ne peuvent pas être de Niveau 4."
+      },
+      "image": {
+        "id": 14943837
+      }
+    },
+    {
+      "id": 65367484,
+      "set_number": "AP01-EN003",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Photon Thrasher",
+        "fr": "Lanceur Photon"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 4,
+      "atk": 2100,
+      "def": 0,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must first be Special Summoned (from your hand) while you control no monsters. Cannot attack if you control another monster.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Doit d'abord être Invoquée Spécialement (depuis votre main) tant que vous ne contrôlez aucun monstre. Ne peut pas attaquer si vous contrôlez un autre monstre."
+      },
+      "image": {
+        "id": 65367484
+      }
+    },
+    {
+      "id": 23297235,
+      "set_number": "AP01-EN004",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Flamvell Firedog",
+        "fr": "Cerbère de la Cloche de Feu"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "beast",
+      "level": 4,
+      "atk": 1900,
+      "def": 200,
+      "text": {
+        "en": "When this card destroys an opponent's monster by battle and sends it to the GY: You can Special Summon 1 FIRE monster with 200 or less DEF from your Deck, except \"Flamvell Firedog\".",
+        "fr": "Lorsque cette carte détruit un monstre de l'adversaire au combat et l'envoie au Cimetière : vous pouvez Invoquer Spécialement 1 monstre FEU avec max. 200 DEF (\"Cerbère de la Cloche de Feu\" exclu) depuis votre Deck."
+      },
+      "image": {
+        "id": 23297235
+      }
+    },
+    {
+      "id": 4904812,
+      "set_number": "AP01-EN005",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Genex Undine",
+        "fr": "Fée Aquatique Genex"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 3,
+      "atk": 1200,
+      "def": 600,
+      "text": {
+        "en": "When this card is Normal Summoned: You can send 1 WATER monster from your Deck to the Graveyard; add 1 \"Genex Controller\" from your Deck to your hand.",
+        "fr": "Lorsque cette carte est Invoquée Normalement : vous pouvez envoyer 1 monstre EAU depuis votre Deck au Cimetière ; ajoutez 1 \"Contrôleur Genex\" depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 4904812
+      }
+    },
+    {
+      "id": 1498130,
+      "set_number": "AP01-EN006",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Kagemusha of the Six Samurai",
+        "fr": "Kagemusha des Six Samouraïs"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 2,
+      "atk": 400,
+      "def": 1800,
+      "text": {
+        "en": "During either player's turn, when exactly 1 face-up \"Six Samurai\" monster you control is targeted by a Spell Card, Trap Card, or card effect that could have targeted this card: You can activate this effect; that Spell/Trap/effect now targets this face-up card on the field, instead.",
+        "fr": "Durant le tour de chaque joueur, lorsqu'exactement 1 monstre \"Six Samouraïs\" face recto que vous contrôlez est ciblé par une Carte Magie/Piège ou un effet de carte qui aurait pu cibler cette carte : vous pouvez activer cet effet ; la Magie/Piège/effet cible désormais cette carte face recto sur le Terrain à la place."
+      },
+      "image": {
+        "id": 1498130
+      }
+    },
+    {
+      "id": 21790410,
+      "set_number": "AP01-EN007",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Inzektor Centipede",
+        "fr": "Inzektor Mille-Pattes"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "insect",
+      "level": 3,
+      "atk": 1600,
+      "def": 1200,
+      "text": {
+        "en": "Once per turn: You can equip 1 \"Inzektor\" monster from your hand or Graveyard to this card. If an Equip Card(s) is sent to your Graveyard while equipped to this card (except during the Damage Step): You can add 1 \"Inzektor\" card from your Deck to your hand. While this card is equipped to a monster, that monster's Level is increased by 3.",
+        "fr": "Une fois par tour : vous pouvez équiper 1 monstre \"Inzektor\" depuis votre main ou Cimetière à cette carte. Si une ou plusieurs Cartes d'Équipement sont envoyées à votre Cimetière tant qu'elles sont équipées à cette carte (sauf durant la Damage Step) : vous pouvez ajouter 1 carte \"Inzektor\" depuis votre Deck à votre main. Tant que cette carte est équipée à un monstre, le Niveau du monstre est augmenté de 3."
+      },
+      "image": {
+        "id": 21790410
+      }
+    },
+    {
+      "id": 77901552,
+      "set_number": "AP01-EN008",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Hieratic Dragon of Tefnuit",
+        "fr": "Dragon Hiératique de Tefnuit"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 6,
+      "atk": 2100,
+      "def": 1400,
+      "text": {
+        "en": "If only your opponent controls a monster, you can Special Summon this card (from your hand). This card cannot attack during the turn it is Special Summoned this way. When this card is Tributed: Special Summon 1 Dragon Normal Monster from your hand, Deck, or GY, but make its ATK/DEF 0.",
+        "fr": "Si uniquement votre adversaire contrôle un monstre, vous pouvez Invoquer Spécialement cette carte (depuis votre main). Ne peut pas attaquer durant le tour où elle est Invoquée Spécialement de cette façon. Lorsque cette carte est Sacrifiée : Invoquez Spécialement 1 Monstre Normal Dragon depuis votre main, Deck ou Cimetière, et faites devenir 0 son ATK/DEF."
+      },
+      "image": {
+        "id": 77901552
+      }
+    },
+    {
+      "id": 73628505,
+      "set_number": "AP01-EN009",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Terraforming",
+        "fr": "Terra Formation"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Add 1 Field Spell from your Deck to your hand.",
+        "fr": "Ajoutez 1 Magie de Terrain depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 73628505
+      }
+    },
+    {
+      "id": 22123627,
+      "set_number": "AP01-EN010",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Moray of Greed",
+        "fr": "Murène de Cupidité"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Shuffle 2 WATER monsters from your hand into the Deck, then draw 3 cards.",
+        "fr": "Mélangez 2 monstres EAU depuis votre main dans le Deck, puis piochez 3 cartes."
+      },
+      "image": {
+        "id": 22123627
+      }
+    },
+    {
+      "id": 21143940,
+      "set_number": "AP01-EN011",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Mask Change",
+        "fr": "Changement de Masque"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Target 1 \"HERO\" monster you control; send it to the GY, also, after that, if it left the field by this effect, Special Summon 1 \"Masked HERO\" monster from your Extra Deck with the same Attribute that the sent monster had when it was on the field (its original Attribute, if face-down).",
+        "fr": "Ciblez 1 monstre \"HÉROS\" que vous contrôlez ; envoyez-le au Cimetière, et aussi, après ça, s'il a quitté le Terrain par cet effet, Invoquez Spécialement 1 monstre \"HÉROS Masqué\" du même Attribut que le monstre envoyé avait lorsqu'il était sur le Terrain (son Attribut d'origine, si face verso) depuis votre Extra Deck."
+      },
+      "image": {
+        "id": 21143940
+      }
+    },
+    {
+      "id": 52105192,
+      "set_number": "AP01-EN012",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Hidden Armory",
+        "fr": "Arsenal Secret"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Send the top card of your Deck to the GY; add 1 Equip Spell from your Deck or GY to your hand. You cannot Normal Summon/Set the turn you activate this card.",
+        "fr": "Envoyez la carte du dessus de votre Deck au Cimetière ; ajoutez 1 Magie d'Équipement depuis votre Deck ou Cimetière à votre main. Vous ne pouvez pas Invoquer/Poser Normalement le tour où vous activez cette carte."
+      },
+      "image": {
+        "id": 52105192
+      }
+    },
+    {
+      "id": 33017655,
+      "set_number": "AP01-EN013",
+      "rarity": "super_rare",
+      "name": {
+        "en": "The Gates of Dark World",
+        "fr": "Portail du Monde Ténébreux"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "All Fiend-Type monsters gain 300 ATK and DEF. Once per turn: You can banish 1 Fiend-Type monster from your Graveyard; discard 1 Fiend-Type monster, then draw 1 card.",
+        "fr": "Tous les monstres de Type Démon gagnent 300 ATK/DEF. Une fois par tour : vous pouvez bannir 1 monstre de Type Démon depuis votre Cimetière ; défaussez 1 monstre de Type Démon, puis piochez 1 carte."
+      },
+      "image": {
+        "id": 33017655
+      }
+    },
+    {
+      "id": 22873798,
+      "set_number": "AP01-EN014",
+      "rarity": "common",
+      "name": {
+        "en": "Hyena",
+        "fr": "Hyène"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 3,
+      "atk": 1000,
+      "def": 300,
+      "text": {
+        "en": "When this card is destroyed by battle and sent to the Graveyard: You can Special Summon any number of \"Hyenas\" from your Deck.",
+        "fr": "Lorsque cette carte est détruite au combat et envoyée au Cimetière : vous pouvez Invoquer Spécialement un nombre de votre choix de \"Hyène\" depuis votre Deck."
+      },
+      "image": {
+        "id": 22873798
+      }
+    },
+    {
+      "id": 64262809,
+      "set_number": "AP01-EN015",
+      "rarity": "common",
+      "name": {
+        "en": "Dragon Ice",
+        "fr": "Dragon de Glace"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "dragon",
+      "level": 5,
+      "atk": 1800,
+      "def": 2200,
+      "text": {
+        "en": "When your opponent Special Summons a monster (except during the Damage Step): You can discard 1 card; Special Summon this card from your hand or Graveyard. There can only be 1 \"Dragon Ice\" on the field.",
+        "fr": "Lorsque votre adversaire Invoque Spécialement un monstre (sauf durant la Damage Step) : vous pouvez défausser 1 carte ; Invoquez Spécialement cette carte depuis votre main ou Cimetière. Il ne peut y avoir qu'1 \"Dragon de Glace\" sur le Terrain."
+      },
+      "image": {
+        "id": 64262809
+      }
+    },
+    {
+      "id": 32393580,
+      "set_number": "AP01-EN016",
+      "rarity": "common",
+      "name": {
+        "en": "Cyber Shark",
+        "fr": "Requin Cyber"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "fish",
+      "level": 5,
+      "atk": 2100,
+      "def": 2000,
+      "text": {
+        "en": "If you control a WATER monster, you can Normal Summon this card without Tributing.",
+        "fr": "Si vous contrôlez un monstre EAU, vous pouvez Invoquer Normalement cette carte sans Sacrifice."
+      },
+      "image": {
+        "id": 32393580
+      }
+    },
+    {
+      "id": 18964575,
+      "set_number": "AP01-EN017",
+      "rarity": "common",
+      "name": {
+        "en": "Swift Scarecrow",
+        "fr": "Attaque de l'Épouvantail"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 1,
+      "atk": 0,
+      "def": 0,
+      "text": {
+        "en": "When an opponent's monster declares a direct attack (Quick Effect): You can discard this card; negate the attack, then end the Battle Phase.",
+        "fr": "Lorsqu'un monstre de l'adversaire déclare une attaque directe (Effet Rapide) : vous pouvez défausser cette carte ; annulez l'attaque, puis terminez la Battle Phase."
+      },
+      "image": {
+        "id": 18964575
+      }
+    },
+    {
+      "id": 41077745,
+      "set_number": "AP01-EN018",
+      "rarity": "common",
+      "name": {
+        "en": "Elemental HERO Ice Edge",
+        "fr": "Ice Edge, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "warrior",
+      "level": 3,
+      "atk": 800,
+      "def": 900,
+      "text": {
+        "en": "When this card inflicts battle damage to your opponent by a direct attack: You can target 1 Set card in your opponent's Spell & Trap Card Zone; destroy that target. Once per turn, during your Main Phase 1: You can discard 1 card; this card can attack your opponent directly this turn.",
+        "fr": "Lorsque cette carte inflige des dommages de combat à votre adversaire par une attaque directe : vous pouvez cibler 1 carte Posée dans la Zone Carte Magie & Piège de votre adversaire ; détruisez la cible. Une fois par tour, durant votre Main Phase 1 : vous pouvez défausser 1 carte ; cette carte peut attaquer directement votre adversaire ce tour."
+      },
+      "image": {
+        "id": 41077745
+      }
+    },
+    {
+      "id": 32751480,
+      "set_number": "AP01-EN019",
+      "rarity": "short_print",
+      "name": {
+        "en": "Mystical Sand",
+        "fr": "Sable Mystique"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        13039848,
+        93221206
+      ],
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 6,
+      "atk": 2100,
+      "def": 1700,
+      "text": {
+        "en": "\"Giant Soldier of Stone\" + \"Ancient Elf\"",
+        "fr": "\"Soldat Géant de Pierre\" + \"Elfe Ancien\""
+      },
+      "image": {
+        "id": 32751480
+      }
+    },
+    {
+      "id": 69112325,
+      "set_number": "AP01-EN020",
+      "rarity": "common",
+      "name": {
+        "en": "Spiritual Forest",
+        "fr": "Forêt Sprituelle"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Each turn, the first face-up Beast, Beast-Warrior, or Plant-Type monster you control that would be destroyed by battle, is not destroyed.",
+        "fr": "La première fois que chaque monstre Bête, Bête-Guerrier ou Plante que vous contrôlez va être détruit au combat chaque tour, il n'est pas détruit."
+      },
+      "image": {
+        "id": 69112325
+      }
+    },
+    {
+      "id": 78082039,
+      "set_number": "AP01-EN021",
+      "rarity": "common",
+      "name": {
+        "en": "Closed Forest",
+        "fr": "Forêt Interdite"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "All Beast-Type monsters you control gain 100 ATK for each monster in your Graveyard. Field Spell Cards cannot be activated. Field Spell Cards cannot be activated during the turn this card is destroyed.",
+        "fr": "Tous les monstres de Type Bête que vous contrôlez gagnent 100 ATK pour chaque monstre dans votre Cimetière. Les Cartes Magie de Terrain ne peuvent pas être activées. Les Cartes Magie de Terrain ne peuvent pas être activées durant le tour où cette carte est détruite."
+      },
+      "image": {
+        "id": 78082039
+      }
+    },
+    {
+      "id": 4215636,
+      "set_number": "AP01-EN022",
+      "rarity": "common",
+      "name": {
+        "en": "Shrine of Mist Valley",
+        "fr": "Temple de la Vallée de Brume"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "Once per turn, when a WIND monster(s) is destroyed by a card effect and sent to your Graveyard (except during the Damage Step): You can Special Summon 1 Level 3 or lower WIND monster from your hand or Deck. Its effects are negated.",
+        "fr": "Une fois par tour, lorsqu'un ou plusieurs monstres VENT sont détruits par un effet de carte et envoyés à votre Cimetière (sauf durant la Damage Step) : vous pouvez Invoquer Spécialement 1 monstre VENT de max. Niveau 3 depuis votre main ou Deck. Ses effets sont annulés."
+      },
+      "image": {
+        "id": 4215636
+      }
+    },
+    {
+      "id": 91781589,
+      "set_number": "AP01-EN023",
+      "rarity": "common",
+      "name": {
+        "en": "Thunder of Ruler",
+        "fr": "Tonnerre du Maître"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "During your opponent's Standby Phase: You can activate this card; there is no Battle Phase this turn.",
+        "fr": "Durant la Standby Phase de votre adversaire : vous pouvez activer cette carte ; il n'y a pas de Battle Phase ce tour."
+      },
+      "image": {
+        "id": 91781589
+      }
+    },
+    {
+      "id": 1781310,
+      "set_number": "AP01-EN024",
+      "rarity": "common",
+      "name": {
+        "en": "Fuh-Rin-Ka-Zan",
+        "fr": "Fuh-Rin-Ka-Zan"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When there are face-up WIND, WATER, FIRE and EARTH monster(s) on the field: Apply 1 of these effects.\n● Destroy all monsters your opponent controls.\n● Destroy all Spell and Trap Cards your opponent controls.\n● Discard 2 random cards from your opponent's hand.\n● Draw 2 cards.",
+        "fr": "Lorsqu'il y a des monstres VENT, EAU, FEU et TERRE face recto sur le Terrain : appliquez 1 de ces effets.\n ●Détruisez tous les monstres contrôlés par votre adversaire.\n ●Détruisez toutes les Cartes Magie/Piège contrôlées par votre adversaire.\n ●Défaussez 2 cartes au hasard à votre adversaire.\n ●Piochez 2 cartes."
+      },
+      "image": {
+        "id": 1781310
+      }
+    },
+    {
+      "id": 37053871,
+      "set_number": "AP01-EN025",
+      "rarity": "common",
+      "name": {
+        "en": "Astral Barrier",
+        "fr": "Barrière Astrale"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "If your opponent's monster attacks a monster you control: You can make the attack a direct attack instead.",
+        "fr": "Si un monstre de votre adversaire attaque un monstre que vous contrôlez : vous pouvez changer l'attaque en attaque directe à la place."
+      },
+      "image": {
+        "id": 37053871
+      }
+    }
+  ]
+}

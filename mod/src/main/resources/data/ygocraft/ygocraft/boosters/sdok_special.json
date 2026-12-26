@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Onslaught of the Fire Kings Structure Deck"
+  },
+  "category": "special",
+  "price": 1000,
+  "sets": [
+    "SDOK"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [],
+  "cover_card": 23015896,
+  "image_url": "https://images.ygoprodeck.com/images/sets/SDOK.jpg"
+}

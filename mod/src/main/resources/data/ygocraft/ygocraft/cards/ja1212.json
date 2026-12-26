@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "JA1212",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-26",
+  "cards": [
+    {
+      "id": 75433814,
+      "set_number": "JUMP-EN063",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Number 40: Gimmick Puppet of Strings",
+        "fr": "Numéro 40 : Poupée Truquée de Cordes"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "machine",
+      "rank": 8,
+      "atk": 3000,
+      "def": 2000,
+      "text": {
+        "en": "2 Level 8 monsters\nOnce per turn: You can detach 1 material from this card; place 1 String Counter on each face-up monster on the field, except this card. Once per turn, during the next End Phase of the opponent of the player who placed a String Counter(s) by this effect: Destroy the monsters with String Counters, and if you do, inflict 500 damage to your opponent for each monster destroyed.",
+        "fr": "2 monstres de Niveau 8\nUne fois par tour : vous pouvez détacher 1 Matériel de cette carte ; placez 1 Compteur Corde sur chaque monstre face recto sur le Terrain (cette carte exclue). Une fois par tour, durant la prochaine End Phase de l'adversaire du joueur qui a placé un ou plusieurs Compteurs Corde par cet effet : détruisez les monstres avec des Compteurs Corde, et si vous le faites, infligez 500 points de dommages à votre adversaire pour chaque monstre détruit."
+      },
+      "image": {
+        "id": 75433814
+      }
+    }
+  ]
+}

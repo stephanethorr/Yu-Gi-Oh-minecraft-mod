@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "ABYR",
+  "name": {
+    "en": "Abyss Rising"
+  },
+  "release_date": "2012-11-09",
+  "region": "TCG",
+  "category": "classic",
+  "card_count": 100,
+  "cards": "ygocraft:cards/abyr.json",
+  "boosters": [
+    "ygocraft:abyr_classic"
+  ],
+  "cover_card": 21954587
+}

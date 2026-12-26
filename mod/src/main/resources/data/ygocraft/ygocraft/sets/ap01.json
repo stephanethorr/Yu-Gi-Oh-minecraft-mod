@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "AP01",
+  "name": {
+    "en": "Astral Pack One"
+  },
+  "release_date": "2012-11-23",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 25,
+  "cards": "ygocraft:cards/ap01.json",
+  "boosters": [
+    "ygocraft:ap01_special"
+  ],
+  "cover_card": 34853266
+}

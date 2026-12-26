@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "YZ02",
+  "name": {
+    "en": "Yu-Gi-Oh! ZEXAL Volume 2 promotional card"
+  },
+  "release_date": "2012-12-04",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/yz02.json",
+  "boosters": [
+    "ygocraft:yz02_special"
+  ],
+  "cover_card": 51735257
+}

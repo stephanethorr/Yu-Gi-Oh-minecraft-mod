@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Weekly Shonen Jump March 2013 membership promotional card"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "JA1303"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "ultra_rare": 3
+      }
+    }
+  ],
+  "cover_card": 48995978,
+  "image_url": "https://images.ygoprodeck.com/images/sets/JUMP.jpg"
+}

@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "JA1303",
+  "name": {
+    "en": "Weekly Shonen Jump March 2013 membership promotional card"
+  },
+  "release_date": "2013-03-15",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/ja1303.json",
+  "boosters": [
+    "ygocraft:ja1303_special"
+  ],
+  "cover_card": 48995978
+}

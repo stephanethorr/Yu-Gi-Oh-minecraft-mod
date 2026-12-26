@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "SDOK",
+  "name": {
+    "en": "Onslaught of the Fire Kings Structure Deck"
+  },
+  "release_date": "2013-02-08",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 39,
+  "cards": "ygocraft:cards/sdok.json",
+  "boosters": [
+    "ygocraft:sdok_special"
+  ],
+  "cover_card": 23015896
+}

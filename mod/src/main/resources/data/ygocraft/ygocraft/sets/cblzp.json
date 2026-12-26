@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "CBLZP",
+  "name": {
+    "en": "Cosmo Blazer Sneak Peek Participation Card"
+  },
+  "release_date": "2013-01-19",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/cblzp.json",
+  "boosters": [
+    "ygocraft:cblzp_special"
+  ],
+  "cover_card": 23562407
+}

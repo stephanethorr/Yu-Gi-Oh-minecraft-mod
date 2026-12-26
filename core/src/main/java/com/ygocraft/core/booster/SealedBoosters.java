@@ -427,7 +427,18 @@ public final class SealedBoosters {
             new Bundled("ygocraft:lcyw_special", "Legendary Collection 3: Yugi's World Mega Pack"),
             new Bundled("ygocraft:yf03_special", "Yu-Gi-Oh! 5D's Volume 3 promotional card"),
             new Bundled("ygocraft:sdre_special", "Realm of the Sea Emperor Structure Deck"),
-            new Bundled("ygocraft:j1209_special", "Weekly Shonen Jump Alpha September 2012 membership promotional card"));
+            new Bundled("ygocraft:j1209_special", "Weekly Shonen Jump Alpha September 2012 membership promotional card"),
+            new Bundled("ygocraft:abyrp_special", "Abyss Rising Sneak Peek Participation Card"),
+            new Bundled("ygocraft:abyr_classic", "Abyss Rising"),
+            new Bundled("ygocraft:ap01_special", "Astral Pack One"),
+            new Bundled("ygocraft:yz02_special", "Yu-Gi-Oh! ZEXAL Volume 2 promotional card"),
+            new Bundled("ygocraft:ja1212_special", "Weekly Shonen Jump Alpha December 2012 membership promotional card"),
+            new Bundled("ygocraft:cblzp_special", "Cosmo Blazer Sneak Peek Participation Card"),
+            new Bundled("ygocraft:cblz_classic", "Cosmo Blazer"),
+            new Bundled("ygocraft:dt07b_classic", "Duel Terminal 7b"),
+            new Bundled("ygocraft:sdok_special", "Onslaught of the Fire Kings Structure Deck"),
+            new Bundled("ygocraft:ztin_special", "Zexal Collection Tin"),
+            new Bundled("ygocraft:ja1303_special", "Weekly Shonen Jump March 2013 membership promotional card"));
 
     /** Boosters qui peuvent sortir d'un coffre : non désactivés et avec au moins une carte débloquée, triés par id. */
     public static List<BoosterDefinition> available(Collection<BoosterDefinition> boosters, BoosterOpener opener, Set<String> disabled) {

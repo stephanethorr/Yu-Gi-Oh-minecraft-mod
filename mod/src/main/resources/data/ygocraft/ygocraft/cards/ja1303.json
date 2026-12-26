@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "JA1303",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-26",
+  "cards": [
+    {
+      "id": 48995978,
+      "set_number": "JUMP-EN064",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Number 88: Gimmick Puppet of Leo",
+        "fr": "Numéro 88 : Poupée Truquée de Lion"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "machine",
+      "rank": 8,
+      "atk": 3200,
+      "def": 2300,
+      "text": {
+        "en": "3 Level 8 monsters\nOnce per turn, if you have no cards in your Spell & Trap Card Zone: You can detach 1 Xyz Material from this card, and if you do, place 1 Destiny Counter on this card. You cannot conduct your Battle Phase the turn you activate this effect. When 3 Destiny Counters are on this card, you win the Duel.",
+        "fr": "3 monstres de Niveau 8\nUne fois par tour, si vous n'avez aucune carte dans votre Zone Carte Magie & Piège : vous pouvez détacher 1 Matériel Xyz de cette carte, et si vous le faites, placez 1 Compteur Destinée sur cette carte. Vous ne pouvez pas mener votre Battle Phase le tour où vous activez cet effet. Lorsque 3 Compteurs Destinée sont sur cette carte, vous gagnez le Duel."
+      },
+      "image": {
+        "id": 48995978
+      }
+    }
+  ]
+}

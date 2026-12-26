@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "ABYRP",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-26",
+  "cards": [
+    {
+      "id": 95772051,
+      "set_number": "ABYR-ENSP1",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Ignoble Knight of Black Laundsallyn",
+        "fr": "Chevalier Noble Infâme de Laundsallyn Noir"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 5,
+      "atk": 2000,
+      "def": 800,
+      "text": {
+        "en": "You can send 1 face-up LIGHT Normal Monster you control to the Graveyard; Special Summon this card from your hand or Graveyard. You can Tribute 1 \"Noble Knight\" monster; add 1 \"Noble Arms\" card from your Deck to your hand. You can only use this effect of \"Ignoble Knight of Black Laundsallyn\" once per turn. You can only control 1 \"Ignoble Knight of Black Laundsallyn\".",
+        "fr": "Vous pouvez envoyer 1 Monstre Normal LUMIÈRE face recto que vous contrôlez au Cimetière ; Invoquez Spécialement cette carte depuis votre main ou Cimetière. Vous pouvez Sacrifier 1 monstre \"Chevalier Noble\" ; ajoutez 1 carte \"Armes Nobles\" depuis votre Deck à votre main. Vous ne pouvez utiliser cet effet de \"Chevalier Noble Infâme de Laundsallyn Noir\" qu'une fois par tour. Vous ne pouvez contrôler qu'1 \"Chevalier Noble Infâme de Laundsallyn Noir\"."
+      },
+      "image": {
+        "id": 95772051
+      }
+    }
+  ]
+}

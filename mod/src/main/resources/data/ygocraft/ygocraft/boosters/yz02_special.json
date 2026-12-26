@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Yu-Gi-Oh! ZEXAL Volume 2 promotional card"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "YZ02"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "ultra_rare": 3
+      }
+    }
+  ],
+  "cover_card": 51735257,
+  "image_url": "https://images.ygoprodeck.com/images/sets/YZ02.jpg"
+}

@@ -1,16 +1,34 @@
 #!/usr/bin/env python3
 """Découpe les cartes à scripter en tranches par archétype : tools/split-lots.py cartes.txt (sortie de import-lot.py)
 → docs/worklists/lot-A.md … lot-H.md. Adapter `groups` aux archétypes du lot ; le reste est réparti par longueur de texte."""
-import re, sys
+import glob, json, os, re, sys
 L=open(sys.argv[1]).read().splitlines()
-groups={'A':['Chronomaly','Heroic','ZW','Gagaga','Galaxy','Photon','Overlay','Xyz Soul'],
-'B':['Spellbook','Prophecy'],
-'C':['Madolche','Geargi','Gear Gigant'],
-'D':['Gem-Knight','Laval','Molten Conduction'],
-'E':['Gishki','Aquamirror','Gusto','Vylon'],
-'F':['Constellar','lswarm','Infestation'],
-'G':['Atlantean','Sea Serpent','hunder','Six Samurai','Ninja','Ninjitsu'],
-'H':['Elemental Lord','Noble']}
+os.chdir(os.path.dirname(os.path.abspath(__file__))+'/..') if not os.path.isabs(sys.argv[1]) else None
+# carte déjà scriptée au texte le plus proche (mots rares partagés) : évite à l'agent de chercher son modèle
+where={}
+for f in glob.glob('engine/src/main/java/com/ygocraft/cards/**/*.java',recursive=True):
+    for n,line in enumerate(open(f,encoding='utf-8'),1):
+        for i in re.findall(r'\b(\d{4,})L\b',line): where.setdefault(int(i),f.split('/cards/')[1]+':'+str(n))
+words=lambda t:set(re.findall(r'[a-z]{3,}',t.lower()))
+done={}
+for f in glob.glob('mod/src/main/resources/data/ygocraft/ygocraft/cards/*.json'):
+    for c in json.load(open(f,encoding='utf-8'))['cards']:
+        if c['id'] in where: done[c['id']]=(c['name']['en'],words(c['text']['en']))
+df={}
+for n,w in done.values():
+    for x in w: df[x]=df.get(x,0)+1
+def near(l):
+    w=words(l.split('): ',1)[1]); score=lambda v:sum(1/df.get(x,1)**.5 for x in w&v)/(sum(1/df.get(x,1)**.5 for x in w|v) or 1)
+    i=max(done,key=lambda i:score(done[i][1]))
+    return f'{l}  ≈ {done[i][0]} ({where[i]})' if score(done[i][1])>.12 else l
+groups={'A':['Mermail','Abyss-','Abyss','Shark','Fishborg','Umi'],
+'B':['Spellbook','Prophecy','Madolche'],
+'C':['Constellar','lswarm','Infestation','Tin '],
+'D':['Fire Formation','Fire Fist','Hazy','Fire King'],
+'E':['Heraldic','Heraldry','Number','ZW ','Utopia'],
+'F':['Gagaga','Heroic','Photon','Galaxy','Dododo','Gogogo'],
+'G':['Noble','Gishki','Gem-Knight','Snow'],
+'H':['Elemental','D.D.','Blackwing','Duston']}
 names={k:[] for k in groups}; rest=[]
 for l in L:
     n=l.split(' (')[0]
@@ -30,4 +48,4 @@ for _ in range(200):
     names[hi].remove(free[-1]); names[lo].append(free[-1])
 for k,v in names.items():
     n=len(v); print(k,n,size(k))
-    open(f'docs/worklists/lot-{k}.md','w').write(f'# Lot {k} : {n} cartes (id [set] nom (type) : texte)\n\n'+''.join(f'- {x}\n' for x in v))
+    open(f'docs/worklists/lot-{k}.md','w').write(f'# Lot {k} : {n} cartes (id [set] nom (type) : texte)\n\n'+''.join(f'- {near(x)}\n' for x in v))
