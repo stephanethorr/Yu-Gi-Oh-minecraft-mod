@@ -57,6 +57,8 @@ public record DuelView(int viewer, int turnNumber, int turnPlayer, String phase,
         /** Monstre Xyz : nombre de Matériels attachés (ci-dessus) ; Gemini : voir ci-dessous. */
         public static final String GEMINI_ACTIVE = "gemini_active";
         public static final String NO_TRIBUTE = "no_tribute";
+        /** Carte de la main : Invocation / Pose par Sacrifice avec 1 Sacrifice de moins (Simorgh, Geartown). */
+        public static final String ONE_FEWER_TRIBUTE = "one_fewer_tribute";
         /** Main (ou Cimetière) du joueur : la carte a une procédure d'Invocation Spéciale ; {@code value} = {@code PICK_…}. */
         public static final String PROCEDURE = "procedure";
         /** Monstres à désigner : aucun, les vôtres, ceux de l'adversaire (Lava Golem), ou les deux. */

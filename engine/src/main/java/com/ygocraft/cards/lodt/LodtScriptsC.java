@@ -294,7 +294,7 @@ final class LodtScriptsC {
                 })).build(),
                 EffectDefinition.builder("formation", TRIGGER).optional()
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.player() == ctx.controller()
-                                && (s.type() != SummonType.FLIP) && (ctx.state().phase() == Phase.MAIN1 || ctx.state().phase() == Phase.MAIN2)
+                                && (s.type() != SummonType.FLIP) && ctx.state().turnPlayer() == ctx.controller() && (ctx.state().phase() == Phase.MAIN1 || ctx.state().phase() == Phase.MAIN2)
                                 && up(ctx.source()) && ctx.cardCounter(ctx.source(), DCOUNTER) >= 2 && !named(ctx, s.uid()).isEmpty())
                         .cost(Cost.of(ctx -> ctx.cardCounter(ctx.source(), DCOUNTER) >= 2, ctx -> {
                             for (DuelEvent e : ctx.recentEvents())

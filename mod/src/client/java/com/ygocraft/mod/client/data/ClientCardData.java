@@ -144,9 +144,7 @@ public final class ClientCardData {
     }
 
     /** Fusilier Dragon : peut être Invoqué / Posé Normalement sans Sacrifice (le serveur le revérifie). */
-    public static synchronized boolean maySummonWithoutTributes(long id) {
-        return englishText(id).contains("Normal Summon/Set this card without Tributing");
-    }
+    public static synchronized boolean maySummonWithoutTributes(long id) { return com.ygocraft.core.catalog.TributeText.maySummonWithoutTributes(englishText(id)); }
 
     /** Xyz aussi Invocable avec 1 seul monstre nommé comme Matériel (Number C39: Utopia Ray). */
     public static synchronized boolean xyzOnTop(long id) { return englishText(id).contains("You can also Xyz Summon this card by using"); }

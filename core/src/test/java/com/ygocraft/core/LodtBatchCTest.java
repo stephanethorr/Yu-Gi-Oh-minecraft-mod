@@ -189,6 +189,24 @@ class LodtBatchCTest {
     }
 
     @Test
+    void dFormationIgnoresTheOpponentsMainPhase() {                       // « during your Main Phase »
+        RealDuel d = new RealDuel();
+        CardInstance form = active(d, "D - Formation", 0), a = d.monster("Destiny HERO - Dread Servant", 0);
+        d.monster("Destiny HERO - Dread Servant", 0);
+        CardInstance haunted = d.setCard("Call of the Haunted", 0);
+        d.activate(0, d.hand("Dark Hole", 0));
+        d.settle();
+        d.deck("Destiny HERO - Dread Servant", 0);
+        d.endTurn();
+        d.ok(1, new com.ygocraft.engine.action.Action.NormalSummon(d.hand("Beaver Warrior", 1).uid, java.util.List.of()));
+        d.windowFor(0);
+        d.activate(0, haunted, a);
+        d.passAll();
+        org.junit.jupiter.api.Assertions.assertFalse(d.decision() instanceof com.ygocraft.engine.decision.PendingDecision.PlaceTrigger, "proposée au tour adverse");
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, a));
+    }
+
+    @Test
     void dFortuneEndsTheBattlePhase() {
         RealDuel d = new RealDuel();
         CardInstance fortune = d.setCard("D - Fortune", 0), hero = d.grave("Destiny HERO - Dread Servant", 0), skull = d.monster("Summoned Skull", 1);

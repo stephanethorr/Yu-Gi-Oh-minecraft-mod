@@ -1576,6 +1576,18 @@ public final class DuelEngine {
         return p != null && !p.alsoNormalSummonable();
     }
 
+    private void addProcedureMarker(List<DuelView.Marker> out, CardInstance c) {
+        EffectParts.SummonProcedure proc = c.data.isMonster() && !c.data.isExtraDeck() ? summonProcedureOf(c.data) : null;
+        if (proc == null || proc == EffectParts.SummonProcedure.NONE) return;
+        int pick = proc.banishCount() > 0 || proc.materials() instanceof EffectParts.NoMaterials
+                || hasOwnRule(c, EffectParts.RestrictionKind.PROCEDURE_ALSO_FROM_DECK)
+                || hasOwnRule(c, EffectParts.RestrictionKind.PROCEDURE_ONLY_FROM_DECK) ? DuelView.Marker.PICK_NONE
+                : hasOwnRule(c, EffectParts.RestrictionKind.PROCEDURE_REMOVES_2_A_COUNTERS)
+                || hasOwnRule(c, EffectParts.RestrictionKind.PROCEDURE_TRIBUTES_EITHER_FIELD) ? DuelView.Marker.PICK_ANY_MONSTERS
+                : proc.toOpponentField() ? DuelView.Marker.PICK_OPPONENT_MONSTERS : DuelView.Marker.PICK_OWN_MONSTERS;
+        out.add(new DuelView.Marker(c.uid, DuelView.Marker.PROCEDURE, pick));
+    }
+
     private EffectParts.SummonProcedure summonProcedureOf(CardData data) {
         for (EffectDefinition e : scripts.effectsOf(data.id())) if (e.summonProcedure() != null) return e.summonProcedure();
         return null;
@@ -6052,6 +6064,9 @@ public final class DuelEngine {
                     || ownRuleAllows(h, EffectParts.RestrictionKind.MAY_SUMMON_OR_SET_WITHOUT_TRIBUTES_IF, h)
                     || SummonRules.tributesRequired(effectiveLevel(h)) > 0 && graveWaiver(h) != null) out.add(new DuelView.Marker(h.uid, DuelView.Marker.NO_TRIBUTE, 1));
         if (viewer != DuelView.SPECTATOR) {
+            for (CardInstance h : state.player(viewer).hand())
+                if (h.data.isMonster() && restricted(h, EffectParts.RestrictionKind.ONE_FEWER_TRIBUTE))
+                    out.add(new DuelView.Marker(h.uid, DuelView.Marker.ONE_FEWER_TRIBUTE, 1));
             for (CardInstance h : state.player(viewer).hand()) procedureMarker(out, h, viewer);
             for (CardInstance g : state.player(viewer).graveyard())                                        // Endymion, Machina Fortress
                 if (hasOwnRule(g, EffectParts.RestrictionKind.PROCEDURE_ALSO_FROM_GRAVEYARD)) procedureMarker(out, g, viewer);
