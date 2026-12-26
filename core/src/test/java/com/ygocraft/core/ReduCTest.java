@@ -198,6 +198,24 @@ class ReduCTest {
     }
 
     @Test
+    void puddingcessUnderSkillDrainStaysNegatedAfterDyingInBattle() {
+        RealDuel d = turn(3);
+        CardInstance drain = d.setCard("Skill Drain", 1), p = d.monster("Madolche Puddingcess", 0);
+        CardInstance big = d.monster("Blue-Eyes White Dragon", 1), back = d.setCard("Mirror Force", 1);
+        d.advanceTo(4, Phase.MAIN1);
+        d.activate(1, drain);
+        d.settle();
+        d.toBattle(4);
+        d.ok(1, new Action.DeclareAttack(big.uid, p.uid));
+        for (int i = 0; i < 60 && !(d.decision() instanceof PendingDecision.OpenGameState); i++) {
+            if (d.decision() instanceof PendingDecision.PlaceTrigger t && t.trigger().uid() == p.uid && t.trigger().effectKey().equals("flambe"))
+                fire(d, p, big);
+            else d.settleOneForTest();
+        }
+        assertEquals(ZoneType.MONSTER_ZONE, big.zone(), "annulée : rien n'est détruit");
+    }
+
+    @Test
     void puddingcessDoesNothingOnADirectAttack() {
         RealDuel d = turn(3);
         CardInstance p = d.monster("Madolche Puddingcess", 0);

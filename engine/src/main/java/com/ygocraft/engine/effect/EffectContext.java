@@ -1038,6 +1038,8 @@ public interface EffectContext {
     boolean isTuner(CardInstance c);
     /** Syntoniseur (d'origine ou « traité comme ») au moment où il a quitté le Terrain. */
     boolean wasTunerWhenItLeftTheField(CardInstance c);
+    /** Ses effets étaient annulés (Skill Drain) au moment où il a quitté le Terrain : ceux activés après restent annulés. */
+    boolean wasNegatedWhenItLeftTheField(CardInstance c);
 
     /** Ne peut pas être détruit au combat (Desperate Tag). */
     boolean indestructibleByBattle(CardInstance c);

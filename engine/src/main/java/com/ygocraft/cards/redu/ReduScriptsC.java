@@ -76,12 +76,15 @@ public final class ReduScriptsC {
 
         r.register(SimpleScript.of(74641045L, flee(),
                 on("sweet", EffectType.CONTINUOUS).scalingAura(Filters.self(), ReduScriptsC::puddingBonus, ReduScriptsC::puddingBonus).build(),
-                // shortcut: le monstre détruit au combat a déjà quitté le Terrain ; l'effet reste proposé depuis le Cimetière
+                // détruite au combat, elle active après avoir quitté le Terrain : annulée si elle l'était sur le Terrain
                 on("flambe", EffectType.TRIGGER).optional().canMissTiming().allowedInDamageStep().destroysTargets()
                         .threatensMonsters(MonsterThreat.TARGETED_MONSTER).destroysSpellTraps(ctx -> true)
                         .when((ctx, e) -> calculated(e) && foughtMonster(ctx))
                         .target(Targeting.exactly(1, (ctx, c) -> c.zone().isOnField() && c.controller() == ctx.opponent()))
-                        .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0)); }).build()));
+                        .resolve(ctx -> {
+                            if (ctx.source().zone() != ZoneType.MONSTER_ZONE && ctx.wasNegatedWhenItLeftTheField(ctx.source())) return;
+                            if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0));
+                        }).build()));
 
         // Madolche Chateau : +500 à tous les « Madolche » ; le choix « main au lieu du Deck » est dans toDeck().
         r.register(SimpleScript.of(14001430L,
