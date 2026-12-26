@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3]      # classes réparties sur quatre machines (tools/durations.txt)
+        shard: [0, 1, 2, 3, 4]   # classes réparties sur cinq machines (tools/durations.txt)
     timeout-minutes: 150          # un test qui boucle doit finir par échouer (la limite par défaut est de 6 h)
     steps:
       - uses: actions/checkout@v4
@@ -36,7 +36,7 @@ jobs:
 
       - name: Tests (moteur + core, sans Minecraft)
         # --configure-on-demand : ne configure pas :mod (Loom), inutile ici
-        run: gradle :engine:test :core:test :tools:test -Pshard=${{ matrix.shard }}/4 --configure-on-demand --stacktrace
+        run: gradle :engine:test :core:test :tools:test -Pshard=${{ matrix.shard }}/5 --configure-on-demand --stacktrace
 
   mod:
     runs-on: ubuntu-latest
