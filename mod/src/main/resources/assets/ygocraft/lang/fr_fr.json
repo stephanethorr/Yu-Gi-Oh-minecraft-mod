@@ -1715,5 +1715,11 @@
   "ygocraft.ui.action.activate.overdrive": "ATK 2000",
   "ygocraft.ui.action.activate.deliver": "Récupérer",
   "ygocraft.ui.action.activate.shell": "Aucun dommage",
-  "ygocraft.ui.action.activate.grave_fetch": "Revenir en main"
+  "ygocraft.ui.action.activate.grave_fetch": "Revenir en main",
+  "ygocraft.select.duston_mine": "House Duston : Duston de VOTRE côté",
+  "ygocraft.select.duston_foe": "House Duston : Duston du côté ADVERSE",
+  "ygocraft.select.duston_more": "Invoquer une autre paire de Duston ?",
+  "ygocraft.select.reveal_xyz": "Révélez un Monstre Xyz de votre Extra Deck",
+  "ygocraft.ui.action.activate.grave_negate": "Annuler effets",
+  "ygocraft.ui.action.activate.charge": "+400 ATK"
 }

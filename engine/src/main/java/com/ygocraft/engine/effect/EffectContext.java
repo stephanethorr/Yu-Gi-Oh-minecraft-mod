@@ -1379,6 +1379,10 @@ public interface EffectContext {
 
     /** Ce monstre ne peut pas servir de Matériel Synchro tant qu'il reste sur le Terrain. */
     void forbidSynchroMaterial(CardInstance monster);
+    /** « Cannot be used as Xyz Material, except for the Xyz Summon of a [Attribut] monster », tant qu'il reste là (Xyz Remora). */
+    void restrictXyzMaterialTo(CardInstance monster, com.ygocraft.engine.card.Attribute xyzAttribute);
+    /** Ce joueur a-t-il déjà Invoqué Spécialement ce tour autrement que par Invocation Xyz (Message in a Bottle) ? */
+    boolean nonXyzSpecialSummonedThisTurn(int player);
     /** Ne sert de Matériel Synchro que pour un Synchro de cet archétype, tant qu'il reste là (Vylon Element). */
     void restrictSynchroMaterialTo(CardInstance monster, String archetype);
     /** Ce tour, si {@code attacker} attaque, son adversaire ne peut cibler aucun monstre jusqu'à la fin du Damage Step (Force Resonator). */

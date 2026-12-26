@@ -1123,6 +1123,20 @@ public final class EffectParts {
         SYNCHRO_NON_TUNERS_FROM_HAND,
         /** au lieu d'être détruite, on peut bannir 1 Magie d'Équipement de son Cimetière (Life Stream Dragon) ; filtre non utilisé */
         EQUIP_GRAVE_BANISH_SUBSTITUTE,
+        /** règle de la carte : aucune de ses Invocations ne peut être annulée (Sophia) ; filtre non utilisé */
+        SUMMON_CANNOT_BE_NEGATED,
+        /** les monstres concernés ne peuvent pas être détruits par les effets des monstres de l'adversaire (Soltite) */
+        CANNOT_BE_DESTROYED_BY_OPPONENT_MONSTERS,
+        /** règle de la carte : comme Matériel Xyz, peut aussi compter comme Niveau 5 (Star Drawing) ; filtre non utilisé */
+        MAY_BE_LEVEL_5_FOR_XYZ,
+        /** ce tour, le joueur ne peut Invoquer Spécialement que par Invocation Xyz (Message in a Bottle) ; filtre non utilisé */
+        CONTROLLER_SPECIAL_SUMMONS_ONLY_XYZ,
+        /** règle de la carte : quittant le Terrain face recto, son contrôleur passe la Battle Phase de son prochain tour (Seigneurs Élémentaires) */
+        SKIPS_NEXT_BATTLE_PHASE_WHEN_IT_LEAVES,
+        /** procédure depuis la main en détachant des Matériels Xyz de vos monstres (Xyz Remora) ; filtre non utilisé */
+        PROCEDURE_DETACHES,
+        /** procédure qui bannit des monstres face recto de l'un ou l'autre Terrain (Sophia) ; filtre non utilisé */
+        PROCEDURE_BANISHES_EITHER_FIELD,
         /** règle de la carte : son Invocation Normale ne peut pas être annulée (Dodger Dragon) */
         NORMAL_SUMMON_CANNOT_BE_NEGATED,
         /** l'adversaire du contrôleur n'active une Magie qu'en envoyant aussi 1 Magie de son Deck au Cimetière (Tyrant's Tantrum) */
