@@ -1216,6 +1216,8 @@ public final class EffectParts {
         PROCEDURE_BANISHES_FROM_EXTRA,
         /** « You can Special Summon this card from your hand in face-up Defense Position » (Boost Warrior) */
         PROCEDURE_IN_DEFENSE,
+        /** Une fois par tour, annule l'effet d'un Piège activé sur le Terrain adverse quand il se résout (ZW - Eagle Claw). */
+        NEGATE_ONE_OPPONENT_TRAP_PER_TURN,
         NO_SPELL_TRAP_RESPONSE_TO_THIS_EFFECT
     }
 
