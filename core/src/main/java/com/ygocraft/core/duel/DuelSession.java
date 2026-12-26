@@ -213,8 +213,19 @@ public final class DuelSession {
         if (msg.expectedSeq() != seq) return List.of(new Outbound(from, new ActionRejected(id, seq, E_STALE)));
         if (!from.equals(activeMember(seat))) return List.of(new Outbound(from, new ActionRejected(id, seq, E_PARTNER_ACTIVE)));
 
+        PendingDecision asked = engine.pendingDecision();
         SubmitResult r = engine.submit(seat, msg.action());
-        if (!r.accepted()) return List.of(new Outbound(from, new ActionRejected(id, seq, r.errorKey())));
+        if (!r.accepted()) {
+            ActionRejected no = new ActionRejected(id, seq, r.errorKey());
+            // un choix refusé (l'écran l'a déjà fermé) ou un coût refusé (activation annulée) : on renvoie l'invite réelle
+            if (!(msg.action() instanceof Action.Select || msg.action() instanceof Action.Discard)
+                    && asked.equals(engine.pendingDecision())) return List.of(new Outbound(from, no));
+            long deadline = deadlineTick;                                  // sans rallonger le temps de réflexion
+            List<Outbound> out = new ArrayList<>(broadcast(List.of(), nowTick));
+            deadlineTick = deadline;
+            out.add(new Outbound(from, no));                               // après l'invite, pour que l'erreur reste affichée
+            return out;
+        }
         strikes[seat] = 0;
         return broadcast(r.events(), nowTick);
     }

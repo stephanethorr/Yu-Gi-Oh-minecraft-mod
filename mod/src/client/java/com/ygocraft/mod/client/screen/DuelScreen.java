@@ -61,6 +61,7 @@ public final class DuelScreen extends Screen {
     private final Map<Integer, Rect> cardRects = new LinkedHashMap<>();
     private final List<UiButton> buttons = new ArrayList<>();
     private DuelLayout layout;
+    private int actionTop;                      // haut des boutons d'action (le détail s'arrête au-dessus)
 
     private int selectedUid = -1, hoveredUid = -1;
     private Mode mode = Mode.IDLE;
@@ -131,6 +132,7 @@ public final class DuelScreen extends Screen {
         settings = com.ygocraft.mod.client.ClientConfig.current();
         super.extractRenderState(g, mouseX, mouseY, partialTick);
         ClientImages.get().tickRenderThread();          // uploads GPU bornés (quelques images par image)
+        if (layout != null && actionTop == 0) actionTop = layout.actionArea.y();
         buttons.clear();
         inlineIcons.clear();
         optionPrompt = null;
@@ -161,6 +163,7 @@ public final class DuelScreen extends Screen {
         drawChain(g, v);
         drawHistory(g, v);
         drawDetail(g);
+        actionTop = layout.actionArea.y();
         drawPromptAndActions(g, v, me);
         if (optionPrompt != null && optionFolded()) {
             Rect box = layout.promptBox;
@@ -694,17 +697,17 @@ public final class DuelScreen extends Screen {
         CardInfo info = info(cardId);
         if (info == null) return;
         if (uid != detailUid) { detailUid = uid; detailScroll = 0; }        // nouvelle carte : on revient en haut
-        Rect p = layout.detailPanel;
+        Rect p = detailRect();
         g.fill(p.x(), p.y(), p.x() + p.w(), p.y() + p.h(), PANEL);
         g.enableScissor(p.x(), p.y(), p.x() + p.w(), p.y() + p.h());     // le texte ne déborde jamais du panneau
         int top = p.y() - detailScroll;                                     // tout le contenu défile (molette)
         int textW = p.w() - 12;
-        int artH = Math.min(p.w() - 8, p.h() / 3);
-        ClientImages.CardTexture art = ClientImages.art(cardId);
+        int artH = p.h() < 130 ? 0 : Math.min(p.w() - 8, p.h() / 3);   // panneau bas : le texte avant l'illustration
+        ClientImages.CardTexture art = artH == 0 ? null : ClientImages.art(cardId);
         if (art != null) {
             int w = Math.min(p.w() - 8, artH * art.width() / Math.max(1, art.height()));
             blitScaled(g, art, p.x() + (p.w() - w) / 2, top + 4, w, artH);
-        } else {
+        } else if (artH > 0) {
             g.fill(p.x() + 4, top + 4, p.x() + p.w() - 4, top + 4 + artH, frameColor(info));   // repli pendant le téléchargement
         }
         // monstre face recto sur le Terrain : valeurs actuelles (Mirage Token, DNA Surgery, Niveau modifié…)
@@ -715,7 +718,7 @@ public final class DuelScreen extends Screen {
         String shownRace = live != null && live.race() != null ? live.race().name().toLowerCase(java.util.Locale.ROOT) : info.race();
         boolean asMonster = info.isMonster() || live != null && live.attribute() != null;   // Piège-Monstre (Embodiment of Apophis)
         if (asMonster) {                                                    // ATK / DEF en bandeau sur l'illustration : visibles sans défiler
-            int by = top + 4 + artH - 12;
+            int by = top + (artH == 0 ? 2 : 4 + artH - 12);
             g.fill(p.x() + 4, by, p.x() + p.w() - 4, by + 12, 0xD0000000);
             Component stats = Component.literal("ATK ").withColor(0xFF8A5C).append(Component.literal(String.valueOf(shownAtk)).withColor(0xFFFFFF))
                     .append(Component.literal("  DEF ").withColor(0x6CB8FF)).append(Component.literal(String.valueOf(shownDef)).withColor(0xFFFFFF));
@@ -726,11 +729,11 @@ public final class DuelScreen extends Screen {
             g.centeredText(font, stats, 0, 0, TEXT);
             g.pose().popMatrix();
         }
-        int y = top + 8 + artH;
+        int y = top + (artH > 0 ? 8 + artH : asMonster ? 17 : 4);
         y = wrap(g, Component.literal(info.name()), p.x() + 4, y, textW, GOLD) + 2;
         Component type = asMonster
-                ? Component.translatable("ygocraft.ui.level", live != null ? currentLevel(live, info) : info.level()).append(" " + shownAttribute + " "
-                        + shownRace + " [" + info.subtype() + "]").append(info.tuner()
+                ? Component.translatable("xyz".equals(info.subtype()) ? "ygocraft.ui.rank" : "ygocraft.ui.level", live != null ? currentLevel(live, info) : info.level()).append(" ").append(CardDetailPanel.trait("attribute", shownAttribute)).append(" ")
+                        .append(CardDetailPanel.trait("race", shownRace)).append(" [" + info.subtype() + "]").append(info.tuner()
                         ? Component.literal(" ").append(Component.translatable("ygocraft.ability.tuner")) : Component.empty())
                 : Component.literal(info.kind() + " (" + info.subtype() + ")");
         y = wrap(g, type, p.x() + 4, y, textW, DIM) + 2;
@@ -749,6 +752,11 @@ public final class DuelScreen extends Screen {
         }
     }
 
+    private Rect detailRect() {
+        Rect d = layout.detailPanel;
+        return new Rect(d.x(), d.y(), d.w(), panelOpen() ? d.h() : Math.min(d.h(), actionTop - 4 - d.y()));   // panneau ouvert : boutons masqués
+    }
+
     /** Molette sur le panneau de détail : fait défiler le texte de la carte. */
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
@@ -756,7 +764,7 @@ public final class DuelScreen extends Screen {
             optionScroll = (int) Math.max(0, Math.min(optionMaxScroll, optionScroll - Math.signum(scrollY) * 2));
             return true;
         }
-        if (layout != null && layout.detailPanel.contains(mouseX, mouseY) && detailMaxScroll > 0) {
+        if (layout != null && detailRect().contains(mouseX, mouseY) && detailMaxScroll > 0) {
             detailScroll = (int) Math.max(0, Math.min(detailMaxScroll, detailScroll - scrollY * 12));
             return true;
         }
@@ -942,7 +950,8 @@ public final class DuelScreen extends Screen {
         optionSearch.extractRenderState(g, mx, my, partialTick);
         List<ActivatableEffect> shown = shownOptions();
         List<OptionIcon> icons = new ArrayList<>();
-        int top = py + 40, rowH = 18, cols = Math.max(1, (pw - 20) / 130), colW = (pw - 20) / cols;
+        boolean names = !shown.isEmpty() && shown.getFirst().effectKey().startsWith("opt:card:");
+        int top = py + 40, rowH = names ? 20 : 18, cols = Math.max(1, (pw - 20) / (names ? 190 : 130)), colW = (pw - 20) / cols;
         int rows = Math.max(1, (ph - 66) / rowH);
         optionMaxScroll = Math.max(0, (shown.size() + cols - 1) / cols - rows);
         optionScroll = Math.max(0, Math.min(optionScroll, optionMaxScroll));
@@ -950,9 +959,7 @@ public final class DuelScreen extends Screen {
         for (int i = optionScroll * cols; i < Math.min(shown.size(), (optionScroll + rows) * cols); i++) {
             ActivatableEffect e = shown.get(i);
             Rect r = new Rect(px + 10 + (i % cols) * colW, top + (i / cols - optionScroll) * rowH, colW - 4, rowH - 2);
-            String full = optionLabel(e.effectKey().substring(4)).getString();
-            String text = font.width(full) <= r.w() - 6 ? full : font.plainSubstrByWidth(full, r.w() - 12) + "\u2026";
-            buttons.add(new UiButton(r, Component.literal(text), () -> { answeredSeq = seqNow; send(new Action.Select(List.of(e.uid()))); }));
+            buttons.add(new UiButton(r, optionLabel(e.effectKey().substring(4)), () -> { answeredSeq = seqNow; send(new Action.Select(List.of(e.uid()))); }));
             icons.add(new OptionIcon(r, e.effectKey().substring(4)));
         }
         buttons.add(new UiButton(new Rect(width / 2 - 60, py + ph - 22, 120, 16),
@@ -1023,25 +1030,26 @@ public final class DuelScreen extends Screen {
     /** Boutons contextuels pour la carte sélectionnée (le serveur reste seul juge). */
     private void drawCardActions(GuiGraphicsExtractor g, DuelView v, int me, DuelPrompt prompt) {
         List<UiButton> acts = new ArrayList<>();
+        List<UiButton> global = new ArrayList<>();          // après ceux de la carte choisie
         boolean myOpenTurn = prompt.kind() == PromptKind.OPEN;
         String phase = v.phase();
         // actions globales : Invocation Pendule (2 Échelles en place), Extra Deck
         if (myOpenTurn && phase.startsWith("MAIN") && pendulumScales(v, me) == 2)
-            acts.add(action("ygocraft.ui.action.pendulum", () -> beginPendulum(v, me)));
+            global.add(action("ygocraft.ui.action.pendulum", () -> beginPendulum(v, me)));
         if (myOpenTurn && phase.startsWith("MAIN") && maySynchro(v, me))
-            acts.add(action("ygocraft.ui.action.synchro", this::openExtraDeck));
+            global.add(action("ygocraft.ui.action.synchro", this::openExtraDeck));
         if (myOpenTurn && phase.startsWith("MAIN") && mayXyz(v, me))
-            acts.add(action("ygocraft.ui.action.xyz", this::openExtraDeck));
+            global.add(action("ygocraft.ui.action.xyz", this::openExtraDeck));
         if (myOpenTurn && phase.startsWith("MAIN")) for (CardView gy : v.cards()) {      // Endymion depuis le Cimetière
             CardInfo known = gy.hidden() || gy.zone() != ZoneType.GRAVEYARD || gy.controller() != me ? null : info(gy.cardId());
-            if (known != null && procedurePick(v, gy.uid()) >= 0) acts.add(new UiButton(new Rect(0, 0, 0, 0),
+            if (known != null && procedurePick(v, gy.uid()) >= 0) global.add(new UiButton(new Rect(0, 0, 0, 0),
                     Component.translatable("ygocraft.ui.action.summon_from_gy", known.name()),
                     () -> beginHandProcedure(gy.uid(), v, me)));
         }
         if (myOpenTurn) for (ActivatableEffect e : prompt.activatable()) {        // Magie utilisable depuis le Cimetière (Diamond Dude)
             CardView spell = duel.card(e.uid());
             CardInfo known = spell == null || spell.hidden() || spell.zone() != ZoneType.GRAVEYARD ? null : info(spell.cardId());
-            if (known != null) acts.add(new UiButton(new Rect(0, 0, 0, 0), Component.translatable("ygocraft.ui.action.activate_from_gy", known.name()), () -> activate(e)));
+            if (known != null && e.uid() != selectedUid) global.add(new UiButton(new Rect(0, 0, 0, 0), Component.translatable("ygocraft.ui.action.activate_from_gy", known.name()), () -> activate(e)));
         }
         CardView c = selectedUid < 0 ? null : duel.card(selectedUid);
         if (c != null && c.controller() == me) {
@@ -1095,10 +1103,13 @@ public final class DuelScreen extends Screen {
             if (!units.isEmpty()) acts.add(action("ygocraft.ui.action.materials",
                     () -> showPile(units, Component.translatable("ygocraft.ui.pile.materials", units.size()))));
         }
+        acts.addAll(global);
         Rect a = layout.actionArea;
-        int y = a.y();
-        for (UiButton b : acts) {
-            if (y + 16 > a.y() + a.h()) break;
+        // plus de 4 boutons : la colonne grandit vers le haut, sur le bas du panneau de détail
+        int rows = Math.min(acts.size(), (a.y() + a.h() - layout.detailPanel.y() - 40) / 18);
+        int y = Math.min(a.y(), a.y() + a.h() - rows * 18);
+        actionTop = y;
+        for (UiButton b : acts.subList(0, Math.max(0, rows))) {
             buttons.add(new UiButton(new Rect(a.x() + 4, y, a.w() - 8, 16), b.label(), b.onClick()));
             y += 18;
         }
@@ -1277,8 +1288,26 @@ public final class DuelScreen extends Screen {
             Rect r = b.rect();
             g.fill(r.x(), r.y(), r.x() + r.w(), r.y() + r.h(), r.contains(mouseX, mouseY) ? BUTTON_HOVER : BUTTON);
             g.outline(r.x(), r.y(), r.w(), r.h(), 0xFF6A7FA8);
-            g.centeredText(font, b.label(), r.x() + r.w() / 2, r.y() + (r.h() - 8) / 2, TEXT);
+            fitLabel(g, b.label(), r, TEXT);
         }
+    }
+
+    /** Libellé d'un bouton : réduit, sur deux lignes s'il le faut, jamais hors du bouton. */
+    private void fitLabel(GuiGraphicsExtractor g, Component label, Rect r, int color) {
+        int room = r.w() - 4;
+        if (font.width(label) <= room) {
+            g.centeredText(font, label, r.x() + r.w() / 2, r.y() + (r.h() - 8) / 2, color);
+            return;
+        }
+        float s = 0.75f;
+        var lines = font.split(label, (int) (room / s));
+        while (lines.size() > 2 && s > 0.5f) lines = font.split(label, (int) (room / (s -= 0.05f)));
+        int shown = Math.min(2, lines.size());
+        g.pose().pushMatrix();
+        g.pose().translate(r.x() + r.w() / 2f, r.y() + (r.h() - (shown * 9 - 1) * s) / 2f);
+        g.pose().scale(s, s);
+        for (int i = 0; i < shown; i++) g.centeredText(font, lines.get(i), 0, i * 9, color);
+        g.pose().popMatrix();
     }
 
     private long endShownAt;
@@ -1588,6 +1617,7 @@ public final class DuelScreen extends Screen {
         g.centeredText(font, title, width / 2, py + 8, GOLD);
         CardView first = selectShown.isEmpty() ? null : duel.card(selectShown.keySet().iterator().next());
         boolean extraDeck = first != null && first.zone() == ZoneType.EXTRA_DECK;
+        extraDeck |= first != null && first.zone() == ZoneType.OVERLAY;          // Matériels : pas d'ordre d'envoi
         g.centeredText(font, viewing ? Component.translatable(extraDeck ? "ygocraft.ui.pile.hint_extra" : "ygocraft.ui.pile.hint")
                 : Component.translatable("ygocraft.ui.pick.select", picks.size(), pickMax), width / 2, py + 22, DIM);
         int i = 0;

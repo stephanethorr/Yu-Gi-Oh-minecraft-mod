@@ -463,7 +463,7 @@ public final class DuelEngine {
             if (used != null && used == state.turnNumber()) continue;
             CardInstance first = normalSlot[player] != null && (int) normalSlot[player][1] == state.turnNumber() ? (CardInstance) normalSlot[player][0] : null;
             if (ownRuleAllows(src, EffectParts.RestrictionKind.EXTRA_NORMAL_SUMMON, c)
-                    || first != null && ownRuleAllows(src, EffectParts.RestrictionKind.EXTRA_NORMAL_SUMMON, first)) return src;
+                    || first != null && first != src && ownRuleAllows(src, EffectParts.RestrictionKind.EXTRA_NORMAL_SUMMON, first)) return src;
         }
         return null;
     }
@@ -878,6 +878,10 @@ public final class DuelEngine {
     private void procedureMarker(List<DuelView.Marker> out, CardInstance c, int player) {
         EffectParts.SummonProcedure proc = summonProcedureOf(c.data);
         if (proc == null || proc.materials() == null || hasOwnRule(c, EffectParts.RestrictionKind.PROCEDURE_ONLY_FROM_DECK)) return;
+        // « sans matériel » : la condition EST la procédure, pas de bouton tant qu'elle n'est pas remplie
+        if (proc.banishCount() == 0 && proc.materials() instanceof EffectParts.NoMaterials
+                && !hasOwnRule(c, EffectParts.RestrictionKind.PROCEDURE_ALSO_FROM_DECK)
+                && !proc.materials().test(new Ctx(c, player, List.of()), List.of())) return;
         int pick = proc.banishCount() > 0 || proc.materials() instanceof EffectParts.NoMaterials          // le moteur demande, ou rien
                 || hasOwnRule(c, EffectParts.RestrictionKind.PROCEDURE_ALSO_FROM_DECK)
                 || proc.materials().test(new Ctx(c, player, List.of()), List.of()) ? DuelView.Marker.PICK_NOTHING
@@ -4526,6 +4530,15 @@ public final class DuelEngine {
 
     private void moveCard(CardInstance c, ZoneType to, int sequence, int controller) {
         ZoneType from = c.zone();
+        if (from == ZoneType.SPELL_TRAP_ZONE && to == ZoneType.MONSTER_ZONE) {   // Carte Équipement redevenue monstre (Vylon Polytope)
+            int[] worn = equipBonus.remove(c.uid);
+            if (worn != null) {
+                CardInstance holder = state.card(worn[0]);
+                if (holder != null && holder.zone() == ZoneType.MONSTER_ZONE) holder.addStatModifier(-worn[1], -worn[2]);
+                unionState.remove(c.uid);
+            }
+            c.setEquippedTo(null);
+        }
         // « mélangée dans le Deck quand elle quitte le Terrain » (Gladiator Beast Darius)
         int[] leave = cardCounters.get(c.uid + ":" + SHUFFLE_ON_LEAVE);
         boolean wall = !to.isOnField() && to != ZoneType.OVERLAY && !c.isToken() && noBanishing();
@@ -4703,6 +4716,8 @@ public final class DuelEngine {
         if (mirrored(c) != null) return attributeOf(mirrored(c));
         if (!c.data.isMonster()) return null;   // Magie/Piège (au Cimetière, Sacrifiée…) : aucun Attribut
         com.ygocraft.engine.card.Attribute out = c.data.monster().attribute();
+        if ((c.zone() == ZoneType.GRAVEYARD || c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp())
+                && restricted(c, EffectParts.RestrictionKind.BECOMES_DARK)) return com.ygocraft.engine.card.Attribute.DARK;   // Advanced Dark
         if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp()) return out;
         int best = -1;
         if (!attributeStamps.isEmpty()) for (CardInstance src : state.allCards()) {
@@ -5569,6 +5584,11 @@ public final class DuelEngine {
         if (e.targeting().afterCost()) return new ActivatableEffect(c.uid, e.key(), 0, 0, List.of());   // demandées après le coût
         List<Integer> cands = e.targeting().required()
                 ? e.targeting().candidates(ctx).stream().map(x -> x.uid).toList() : List.of();
+        if (e.targeting().setRule() != null && e.targeting().min() == 2 && e.targeting().max() == 2) {
+            List<Integer> all = cands;              // ne surligner que les cartes qui ont un partenaire possible (Vylon Stigma)
+            cands = all.stream().filter(a -> all.stream().anyMatch(b -> !a.equals(b)
+                    && e.targeting().setAllowed(ctx, List.of(state.card(a), state.card(b))))).toList();
+        }
         return new ActivatableEffect(c.uid, e.key(), e.targeting().min(), e.targeting().max(), cands);
     }
 
@@ -8216,6 +8236,11 @@ public final class DuelEngine {
         @Override public EffectParts.Targeting trapTargeting(CardInstance trap) {
             EffectDefinition e = copiableActivation(trap);
             return e == null ? EffectParts.Targeting.NONE : e.targeting();
+        }
+
+        @Override public boolean trapThreatensDamage(CardInstance trap, int player) {
+            EffectDefinition e = trap == null ? null : copiableActivation(trap);
+            return e != null && e.damageThreat() != null && e.damageThreat().test(this, player);
         }
 
         @Override public boolean copyTrap(CardInstance trap) {

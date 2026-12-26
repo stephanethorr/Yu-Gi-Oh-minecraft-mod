@@ -557,6 +557,7 @@
   "ygocraft.ui.zone.field": "Terrain",
   "ygocraft.ui.zone.extra": "Extra",
   "ygocraft.ui.level": "Niv. %s",
+  "ygocraft.ui.rank": "Rang %s",
   "ygocraft.ui.duel.title": "Duel",
   "ygocraft.ui.duel.loading": "Préparation du duel…",
   "ygocraft.ui.turn": "Tour %s",
@@ -1668,5 +1669,9 @@
   "ygocraft.ui.action.activate.gust#draw": "Recycler+piocher",
   "ygocraft.ui.action.activate.gust#revive": "Ranimer",
   "ygocraft.ui.action.activate.grave_rise": "Depuis Cimet.",
-  "ygocraft.ui.action.activate.hand_rise": "Depuis la main"
+  "ygocraft.ui.action.activate.hand_rise": "Depuis la main",
+  "ygocraft.option.opponent_hand": "Main adverse (au hasard)",
+  "ygocraft.select.rebound": "Envoyer une carte de où ?",
+  "ygocraft.select.material": "Choisissez le monstre à attacher comme Matériel",
+  "ygocraft.ui.action.activate.convert": "Attacher"
 }

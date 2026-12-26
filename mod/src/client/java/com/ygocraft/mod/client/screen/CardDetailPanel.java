@@ -43,8 +43,8 @@ public final class CardDetailPanel {
             y = wrap(g, font, Component.literal("ATK ").withColor(0xFF8A5C).append(Component.literal(info.atk() + "  ").withColor(0xFFFFFF))
                     .append(Component.literal("DEF ").withColor(0x6CB8FF)).append(Component.literal(String.valueOf(info.def())).withColor(0xFFFFFF)),
                     x, y, w, TEXT) + 2;
-            y = wrap(g, font, Component.translatable("ygocraft.ui.level", info.level()).append(" " + info.attribute() + " " + info.race()
-                    + " [" + info.subtype() + "]").append(info.tuner()
+            y = wrap(g, font, Component.translatable("ygocraft.ui.level", info.level()).append(" ").append(trait("attribute", info.attribute())).append(" ")
+                    .append(trait("race", info.race())).append(" [" + info.subtype() + "]").append(info.tuner()
                     ? Component.literal(" ").append(Component.translatable("ygocraft.ability.tuner")) : Component.empty()), x, y, w, DIM) + 2;
         } else {
             y = wrap(g, font, Component.literal(info.kind() + " (" + info.subtype() + ")"), x, y, w, DIM) + 2;
@@ -58,5 +58,10 @@ public final class CardDetailPanel {
     private static int wrap(GuiGraphicsExtractor g, Font font, Component text, int x, int y, int width, int color) {
         g.textWithWordWrap(font, text, x, y, width, color);
         return y + font.split(text, width).size() * font.lineHeight;
+    }
+
+    /** Attribut ou Type traduit (jamais « beast_warrior » brut à l'écran). */
+    static net.minecraft.network.chat.MutableComponent trait(String kind, String value) {
+        return Component.translatable("ygocraft." + kind + "." + value.toLowerCase(java.util.Locale.ROOT));
     }
 }

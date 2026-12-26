@@ -1094,6 +1094,75 @@
         "Mystical Space Typhoon": 3,
         "Giant Rat": 3
       }
+    },
+    {
+      "name": "Test 22 - Return of the Duelist",
+      "try": [
+        "Château Madolche puis fais détruire Mewfeuille : une question demande Deck ou main.",
+        "Spellbook of Life : choisis le monstre à bannir, puis la cible ; le Niveau du monstre monte.",
+        "Catapult Zone : quand ton monstre va être détruit au combat, choisis un monstre Roche du Deck à la place.",
+        "Chronomaly Colossal Head au Cimetière : clique dessus ET essaie le bouton en bas à gauche.",
+        "Atlandis : détache pour diviser les LP adverses ; vérifie le bouton.",
+        "Silver Sentinel : bouton pour le Poser depuis la main."
+      ],
+      "cards": {
+        "Madolche Chateau": 2,
+        "Madolche Mewfeuille": 3,
+        "Madolche Magileine": 2,
+        "Spellbook of Life": 2,
+        "Spellbook Magician of Prophecy": 3,
+        "Catapult Zone": 2,
+        "Block Golem": 2,
+        "Chronomaly Colossal Head": 3,
+        "Geargiarsenal": 2,
+        "Geargiarmor": 2,
+        "Silver Sentinel": 2,
+        "Xyz Soul": 2,
+        "Gagagarevenge": 1,
+        "Pot of Greed": 1,
+        "Upstart Goblin": 3,
+        "Vorse Raider": 3,
+        "Alexandrite Dragon": 3,
+        "Luster Dragon": 2,
+        "Number 6: Chronomaly Atlandis": 1,
+        "Gear Gigant X": 2,
+        "Alchemic Magician": 1,
+        "Sword Breaker": 1
+      }
+    },
+    {
+      "name": "Test 23 - Duel Terminal 7 et structures",
+      "try": [
+        "Poseidra : Invocation depuis la main ET depuis le Cimetière.",
+        "Daigusto Emeral : deux effets, deux boutons distincts.",
+        "Number 91 Thunder Spark Dragon : deux boutons (3 ou 5 Matériels).",
+        "Lavalval Chain : deux options à choisir après avoir détaché.",
+        "Constellar Pollux : Invocation Normale en plus après lui.",
+        "Infernity General au Cimetière, main vide : effet proposé depuis le Cimetière."
+      ],
+      "cards": {
+        "Poseidra, the Atlantean Dragon": 3,
+        "Atlantean Dragoons": 3,
+        "Atlantean Marksman": 2,
+        "Atlantean Heavy Infantry": 2,
+        "Constellar Pollux": 3,
+        "Constellar Algiedi": 3,
+        "Constellar Kaus": 2,
+        "Infernity General": 2,
+        "Pahunder": 2,
+        "Mahunder": 2,
+        "Gem-Knight Sardonyx": 2,
+        "Pot of Greed": 1,
+        "Upstart Goblin": 3,
+        "Monster Reborn": 1,
+        "Vorse Raider": 3,
+        "Alexandrite Dragon": 3,
+        "Luster Dragon": 3,
+        "Daigusto Emeral": 1,
+        "Number 91: Thunder Spark Dragon": 1,
+        "Lavalval Chain": 1,
+        "Constellar Pleiades": 1
+      }
     }
   ]
 }
