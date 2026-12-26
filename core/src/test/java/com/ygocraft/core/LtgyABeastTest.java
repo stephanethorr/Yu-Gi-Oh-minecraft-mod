@@ -248,8 +248,8 @@ class LtgyABeastTest {
         d.activate(0, r, "refuel");
         d.settle();
         assertEquals(1, tokens(d, 0));
-        d.advanceTo(3, Phase.END);
-        for (int i = 0; i < 5 && !(d.decision() instanceof PendingDecision.SelectCards); i++) d.settleOneForTest();
+        d.ok(0, new Action.NextPhase());
+        d.toQuestion();
         d.choose(d.e.state().player(0).monsters().getFirst());
         d.advanceTo(4, Phase.MAIN1);
         assertEquals(0, tokens(d, 0));

@@ -45,6 +45,8 @@ public final class CardInstance {
     private Integer equippedToUid;
     private boolean properlySummoned;     // Invoqué correctement (Fusion, Rituel…) : condition pour le ressusciter
     private int incarnation;
+    private int turnedDown;              // Magie/Piège remise face verso sur le Terrain (n'est plus « la même » pour Zerofyne)
+    public int turnedDown() { return turnedDown; }
     private boolean geminiUnlocked;       // Gemini Invoqué Normalement une 2e fois : perdu en quittant le Terrain ou face verso
     private boolean equipAwakened;        // Gemini équipé de Supervise
     final List<CardInstance> overlay = new ArrayList<>();   // unités de matériel Xyz attachées à cette carte
@@ -166,7 +168,10 @@ public final class CardInstance {
     }
     /** Déguise la carte en monstre ; elle reprend sa vraie nature dès qu'elle quitte la zone Monstre. */
     public void disguise(CardData as) { this.data = as; copying = false; }
-    public void setFaceUp(boolean faceUp) { this.faceUp = faceUp; }
+    public void setFaceUp(boolean faceUp) {
+        if (this.faceUp && !faceUp && zone.isOnField()) turnedDown++;
+        this.faceUp = faceUp;
+    }
     public void setTurnPlaced(int turn) { this.turnPlaced = turn; }
     public void markSummonedThisTurn() { this.summonedThisTurn = true; }
     public void markPositionChanged() { this.positionChangedThisTurn = true; }

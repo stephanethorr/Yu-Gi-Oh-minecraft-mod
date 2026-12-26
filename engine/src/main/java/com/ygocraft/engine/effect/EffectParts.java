@@ -1330,6 +1330,14 @@ public final class EffectParts {
      * Observateur sans chaîne : appelé pour chaque événement pendant que {@code ctx.source()} est face recto sur le Terrain
      * et que ses effets ne sont pas annulés (compteurs : Great Dezard, Mucus Yolk). Ne doit rien demander aux joueurs.
      */
+    /**
+     * Entretien obligatoire « durant chaque End Phase, … » : fait au début de la End Phase SANS maillon (on ne peut pas y
+     * répondre), questions comprises, et même si les effets de la carte sont annulés (EDOPro : REASON_RULE, CANNOT_DISABLE).
+     */
+    public record EndPhaseDuty(Resolution duty) implements EventListener {
+        @Override public void on(EffectContext ctx, com.ygocraft.engine.event.DuelEvent e) { }
+    }
+
     public interface EventListener {
         void on(EffectContext ctx, com.ygocraft.engine.event.DuelEvent e);
 

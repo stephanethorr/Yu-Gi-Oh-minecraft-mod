@@ -177,7 +177,8 @@ final class LtgyScriptsD {
                                     && c.zone().isOnField() && c.controller() == ctx.opponent()).toList());
                         }),
                 on("gorge", EffectType.IGNITION)
-                        .condition(ctx -> up(ctx.source()) && !baits(ctx).isEmpty())
+                        .condition(ctx -> up(ctx.source()) && ctx.state().phase() == Phase.MAIN1
+                                && ctx.cardCounter(ctx.source(), "edge") != ctx.state().turnNumber() && !baits(ctx).isEmpty())
                         .cost(Cost.choose("ygocraft.select.tribute", LtgyScriptsD::baits, 1, (ctx, one) -> one.forEach(ctx::tribute)))
                         .resolve(ctx -> {
                             if (up(ctx.source())) ctx.setCardCounter(ctx.source(), "edge", ctx.state().turnNumber());
@@ -203,7 +204,8 @@ final class LtgyScriptsD {
     }
 
     private static List<CardInstance> otherMermails(EffectContext ctx) {
-        return ctx.state().player(ctx.controller()).hand().stream().filter(c -> c != ctx.source() && mermail(c)).toList();
+        return ctx.state().player(ctx.controller()).hand().stream()
+                .filter(c -> c != ctx.source() && mermail(c) && ctx.canReachGraveyard(c)).toList();   // « to the Graveyard »
     }
 
     private static List<CardInstance> baits(EffectContext ctx) {
@@ -228,12 +230,13 @@ final class LtgyScriptsD {
                 .condition(ctx -> up(ctx.source()) && !frozen(ctx).isEmpty())
                 .cost(Cost.detach(1))
                 .resolve(ctx -> {
-                    List<int[]> marked = frozen(ctx).stream().map(c -> new int[]{c.uid, c.incarnation()}).toList();
+                    List<int[]> marked = frozen(ctx).stream().map(c -> new int[]{c.uid, c.incarnation(), c.turnedDown()}).toList();
                     if (marked.isEmpty()) return;
                     int me = ctx.controller(), cast = ctx.state().turnNumber();
                     ctx.restrictUntilEndOfTurn(RestrictionKind.NEGATE_EFFECTS_THIS_TURN, (x, c) -> c.isFaceUp()
                             && !(x.state().turnNumber() > cast && x.state().turnPlayer() == me && x.state().phase() != Phase.DRAW)
-                            && marked.stream().anyMatch(m -> m[0] == c.uid && m[1] == c.incarnation()), cast + 2);
+                            && marked.stream().anyMatch(m -> m[0] == c.uid && m[1] == c.incarnation()
+                                    && m[2] == c.turnedDown()), cast + 2);
                     CardInstance self = ctx.source();
                     if (!up(self)) return;
                     ctx.then();

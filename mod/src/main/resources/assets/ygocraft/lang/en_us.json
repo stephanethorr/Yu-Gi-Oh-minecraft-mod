@@ -1747,7 +1747,7 @@
   "ygocraft.ui.action.activate.refuel": "Call a Token",
   "ygocraft.ui.action.activate.hatch": "Call 2 Tokens",
   "ygocraft.ui.action.activate.bomb": "Destroy a card",
-  "ygocraft.ui.action.activate.grave_drop": "Summon it",
+  "ygocraft.ui.action.activate.grave_drop#grave": "Summon it",
   "ygocraft.ui.action.activate.grave_drop#hand": "Summon it",
   "ygocraft.select.detach_save": "Which monster do you save by detaching 1 Xyz Material? (none = none)",
   "ygocraft.ui.action.activate.egg#damage": "800 damage",

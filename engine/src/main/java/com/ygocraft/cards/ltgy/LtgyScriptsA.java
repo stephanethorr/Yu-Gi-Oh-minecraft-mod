@@ -10,6 +10,7 @@ import com.ygocraft.engine.card.TrapType;
 import com.ygocraft.engine.effect.CardScriptRegistry;
 import com.ygocraft.engine.effect.EffectContext;
 import com.ygocraft.engine.effect.EffectDefinition;
+import com.ygocraft.engine.effect.EffectParts;
 import com.ygocraft.engine.effect.EffectParts.Cost;
 import com.ygocraft.engine.effect.EffectParts.DamageThreat;
 import com.ygocraft.engine.effect.EffectParts.MonsterThreat;
@@ -243,21 +244,16 @@ final class LtgyScriptsA {
         // Aerial Recharge
         add(r, 70875955L,
                 on("activate", CARD_ACTIVATION),
-                on("refuel", IGNITION).oncePerTurn().specialSummons()
+                on("refuel", QUICK).oncePerTurn().specialSummons()
                         .condition(ctx -> ctx.source().zone() == ZoneType.SPELL_TRAP_ZONE && ctx.source().isFaceUp() && freeZones(ctx) > 0)
                         .resolve(LtgyScriptsA::token),
-                on("upkeep", TRIGGER)
-                        .when((ctx, e) -> e instanceof DuelEvent.PhaseChanged p && p.phase() == Phase.END
-                                && ctx.source().zone() == ZoneType.SPELL_TRAP_ZONE && ctx.source().isFaceUp())
-                        .resolve(ctx -> {
-                            if (ctx.source().zone() != ZoneType.SPELL_TRAP_ZONE) return;
-                            var fuel = mine(ctx).stream()
-                                    .filter(c -> (c.isToken() || c.isFaceUp() && beast(c)) && ctx.canBeTributed(c)).toList();
-                            var picked = fuel.isEmpty() ? List.<CardInstance>of()
-                                    : ctx.select("ygocraft.select.aerial_recharge", fuel, 0, 1);
-                            if (picked.isEmpty()) ctx.sendToGraveyard(ctx.source());
-                            else ctx.tribute(picked.getFirst());
-                        }));
+                on("upkeep", CONTINUOUS).onEvent(new EffectParts.EndPhaseDuty(ctx -> {
+                    var fuel = mine(ctx).stream()
+                            .filter(c -> (c.isToken() || c.isFaceUp() && beast(c)) && ctx.canBeTributed(c)).toList();
+                    var picked = fuel.isEmpty() ? List.<CardInstance>of() : ctx.select("ygocraft.select.aerial_recharge", fuel, 0, 1);
+                    if (picked.isEmpty()) ctx.sendToGraveyard(ctx.source());
+                    else ctx.tribute(picked.getFirst());
+                })));
 
         // Do a Barrel Roll
         add(r, 6260554L, on("activate", CARD_ACTIVATION).threatensMonsters(MonsterThreat.NEGATED_MONSTER)
@@ -315,7 +311,7 @@ final class LtgyScriptsA {
                 }));
 
         // Duck Fighter — depuis la main ou le Cimetière, une seule fois par tour en tout.
-        add(r, 54813225L, duck("grave_drop#hand", ZoneType.HAND).fromHand(), duck("grave_drop", ZoneType.GRAVEYARD));
+        add(r, 54813225L, duck("grave_drop#hand", ZoneType.HAND).fromHand(), duck("grave_drop#grave", ZoneType.GRAVEYARD));
 
         // Memory Loss
         add(r, 71098407L, on("activate", CARD_ACTIVATION).threatensMonsters(MonsterThreat.NEGATED_MONSTER)
