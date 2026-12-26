@@ -493,4 +493,61 @@ class JotlFTest {
         assertTrue(onField(d, tuner));
         assertEquals(ZoneType.DECK, zone(d, small), "Niveau 2 : pas assez haut");
     }
+
+    // ------------------------------------------------------------ cas limites
+
+    @Test
+    void emperorTributeSummonedKeepsItsStatsAndSurvives() {
+        RealDuel d = duel();
+        CardInstance emp = d.hand("Archfiend Emperor, the First Lord of Horror", 0);
+        normal(d, 0, emp, d.monster("Sangan", 0), d.monster("Luster Dragon", 0));
+        d.settle();
+        assertEquals(3000, d.atk(emp));
+        d.endTurn();
+        assertTrue(onField(d, emp));
+    }
+
+    @Test
+    void balmungDestroyedByBattleDoesNothing() {
+        RealDuel d = duel(4);
+        CardInstance balmung = d.monster("Underworld Fighter Balmung", 0);
+        CardInstance low = d.grave("Junk Synchron", 0);
+        attack(d, d.monster("Blue-Eyes White Dragon", 1), balmung);
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, low));
+    }
+
+    @Test
+    void onlyOneFaceUpYellowDuston() {
+        RealDuel d = duel();
+        d.monster("Yellow Duston", 0);
+        assertFalse(tryNormal(d, 0, d.hand("Yellow Duston", 0)));
+    }
+
+    @Test
+    void palabyrinthNeedsAnotherFiendAndASameLevelArchfiend() {
+        RealDuel d = duel();
+        CardInstance field = field(d, "Archfiend Palabyrinth", 0);
+        d.monster("Archfiend Soldier", 0);
+        d.deck("Archfiend Soldier", 0);
+        assertFalse(d.canUse(0, field), "aucun autre Démon");
+        d.monster("Summoned Skull", 0);
+        assertTrue(d.canUse(0, field));
+    }
+
+    @Test
+    void cursedSealStillLocksTheNameOnLaterTurns() {
+        RealDuel d = duel();
+        CardInstance seal = d.setCard("Cursed Seal of the Forbidden Spell", 1);
+        d.hand("Raigeki", 1);
+        CardInstance hole = d.hand("Dark Hole", 0);
+        d.monster("Luster Dragon", 0);
+        d.activate(0, hole);
+        d.windowFor(1);
+        d.activate(1, seal);
+        d.settle();
+        d.endTurn();
+        d.endTurn();
+        assertFalse(d.canUse(0, d.hand("Dark Hole", 0)));
+    }
 }
