@@ -1636,5 +1636,10 @@
   "ygocraft.select.tetrogre_discard": "Discard 1 card to negate the effect?",
   "ygocraft.option.souza_slay": "Destroy the monster it battles",
   "ygocraft.option.souza_trap": "Trap effects cannot destroy it",
-  "ygocraft.select.level": "Declare a Level"
+  "ygocraft.select.level": "Declare a Level",
+  "ygocraft.option.to_deck": "Deck",
+  "ygocraft.option.summon": "Summon",
+  "ygocraft.select.madolche_return": "Madolche Chateau: Deck or hand?",
+  "ygocraft.select.revival_golem": "Revival Golem: which effect?",
+  "ygocraft.select.destroy_card": "Choose the card to destroy"
 }

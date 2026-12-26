@@ -1636,5 +1636,10 @@
   "ygocraft.select.tetrogre_discard": "Défausser 1 carte pour annuler l'effet ?",
   "ygocraft.option.souza_slay": "Détruit le monstre combattu",
   "ygocraft.option.souza_trap": "Indestructible par les Pièges",
-  "ygocraft.select.level": "Déclarez un Niveau"
+  "ygocraft.select.level": "Déclarez un Niveau",
+  "ygocraft.option.to_deck": "Deck",
+  "ygocraft.option.summon": "Invoquer",
+  "ygocraft.select.madolche_return": "Château Magidolce : Deck ou main ?",
+  "ygocraft.select.revival_golem": "Golem de Résurrection : quel effet ?",
+  "ygocraft.select.destroy_card": "Choisissez la carte à détruire"
 }
