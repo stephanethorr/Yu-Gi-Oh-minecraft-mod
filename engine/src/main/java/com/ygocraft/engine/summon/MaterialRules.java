@@ -473,7 +473,7 @@ public final class MaterialRules {
             CardData m = materials.get(i);
             String need = typed.group(tuning.get(i) ? 1 : 2);
             if ("Gemini".equals(need)) { if (!m.isGemini()) return false; }
-            else if (need != null && !m.monster().attribute().name().equals(need) && !m.monster().race().name().equalsIgnoreCase(need.replace('-', '_').replace(' ', '_')) && !also.test(i, need))
+            else if (need != null && !(need.equals("Normal") && m.isNormalMonster()) && !m.monster().attribute().name().equals(need) && !m.monster().race().name().equalsIgnoreCase(need.replace('-', '_').replace(' ', '_')) && !also.test(i, need))
                 return false;
         }
         if (EXACTLY_ONE_NON_TUNER.matcher(synchro.text()).find() && materials.size() != 2) return false;
