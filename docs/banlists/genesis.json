@@ -1,9 +1,21 @@
 {
-  "_comment": "Liste spéciale « avant les Synchros » : toutes les cartes sorties jusqu'à The Duelist Genesis (2008-09-02) inclus. PAS appliquée par le mod. Pour s'en servir : copier le bloc \"banlist\" dans config/ygocraft/server.json avec use_recommended à false. Raisons : genesis.md.",
+  "_comment": "server.json complet, liste spéciale jusqu'à The Duelist Genesis (2008-09-02). À copier dans config/ygocraft/server.json, puis /ygo reloadconfig. Raisons : genesis.md.",
+  "config_version": 1,
+  "unlock": {
+    "_comment": "mode 'fixed' : la date du format reste current_date. mode 'progressive' : on part de current_date et on avance de step_months mois tous les days_per_step jours réels. Le mod note seul le jour de départ (progressive.start_real_date) ; supprimez-le pour repartir d'aujourd'hui.",
+    "mode": "fixed",
+    "current_date": "2008-09-02",
+    "progressive": {
+      "days_per_step": 14,
+      "step_months": 3
+    },
+    "force_unlock": [],
+    "force_lock": []
+  },
   "banlist": {
-    "_forbidden_names": "Change of Heart, Raigeki, Snatch Steal, The Forceful Sentry, Confiscation, Painful Choice, Delinquent Duo, Yata-Garasu, Cyber Jar, Fiber Jar, Last Turn, Card of Safe Return, Thousand-Eyes Restrict, Imperial Order, Mirage of Nightmare, Magical Scientist, Chaos Emperor Dragon - Envoy of the End, Black Luster Soldier - Envoy of the Beginning, Self-Destruct Button, Butterfly Dagger - Elma, Cyber-Stein, Tyler the Great Warrior, Chimaera, the Master of Beasts, Emperor of Lightning, Get Your Game On!, Level Limit - Area B, Gravity Bind, Ordeal of a Traveler, Messenger of Peace, Wall of Revealing Light, D.D. Borderline, The Regulation of Tribe, Royal Oppression, Summon Limit, Deck Lockdown, Anti-Spell Fragrance, Skill Drain, Time Seal, Drop Off, Mask of Restrict, Pot of Greed, Graceful Charity, Harpie's Feather Duster, Dark Armed Dragon, Dark Magician of Chaos, Dimension Fusion, Metamorphosis, Makyura the Destructor, Victory Dragon, Destiny HERO - Disk Commander",
-    "_limited_names": "Allure of Darkness, Dark Hole, Monster Reborn, Mirror Force, Call of the Haunted, Premature Burial, Heavy Storm, Mystical Space Typhoon, Swords of Revealing Light, Jinzo, Torrential Tribute, Magic Cylinder, Solemn Judgment, Ceasefire, Witch of the Black Forest, Sangan, Magician of Faith, Exiled Force, Injection Fairy Lily, Upstart Goblin, Morphing Jar #2, Cannon Soldier, Ring of Destruction, Reckless Greed, Spirit Reaper, Trap Dustshoot, Lava Golem, Breaker the Magical Warrior, Tribe-Infecting Virus, Sasuke Samurai #2, Chaos Sorcerer, Brain Control, Treeborn Frog, Future Fusion, Card Destruction, Limiter Removal, Last Will, Exodia the Forbidden One, Right Leg of the Forbidden One, Left Leg of the Forbidden One, Right Arm of the Forbidden One, Left Arm of the Forbidden One, Crush Card Virus, Elemental HERO Stratos, Judgment Dragon, Nightmare's Steelcage, Swords of Concealing Light, Nightmare Wheel, Spellbinding Circle, Shadow Spell, Array of Revealing Light, Threatening Roar, Scrap-Iron Scarecrow, Ground Collapse, Rivalry of Warlords, Non-Fusion Area, Power Filter, Tour of Doom, Vanity's Fiend, Vanity's Ruler, Fossil Dyna Pachycephalo, Barrier Statue of the Abyss, Barrier Statue of the Drought, Barrier Statue of the Heavens, Barrier Statue of the Inferno, Barrier Statue of the Stormwinds, Barrier Statue of the Torrent, Dimensional Fissure, Macro Cosmos, Light-Imprisoning Mirror, Shadow-Imprisoning Mirror, Royal Command, Sanguine Swamp, Spell Canceller, Cold Wave, Sinister Serpent, Tsukuyomi, Mind Control, Mass Driver, Catapult Turtle, Magical Explosion, Chain Strike, Final Countdown, Reversal Quiz, Rescue Cat, Goyo Guardian, Substitoad, Gold Sarcophagus, Foolish Burial, Instant Fusion, Return from the Different Dimension, Overload Fusion, Night Assailant, Light and Darkness Dragon, Horus the Black Flame Dragon LV8, Royal Decree, Necrovalley, Marshmallon, Deck Devastation Virus, Eradicator Epidemic Virus",
-    "_semi_limited_names": "Nobleman of Crossout, Reinforcement of the Army, Marauding Captain, Giant Trunade, Dust Tornado, Twin-Headed Behemoth, Book of Moon, Reasoning, Don Zaloog, Gravekeeper's Spy, Different Dimension Capsule, Dice Jar, Ojama Trio, Enemy Controller, Cyber Dragon, Pot of Avarice, Card Trooper, Honest, Charge of the Light Brigade, Trade-In, Destiny Draw, Dark Grepher, Mind Crush, The Dark Door",
+    "_comment": "use_recommended : la liste conseillée livrée avec le mod (mise à jour à chaque extension ; raisons : docs/banlists/recommandee.md) est appliquée en plus des listes ci-dessous ; false = seulement vos listes. IDs de cartes ; les cartes restent possédables et peuvent tomber des boosters, elles sont refusées en validation de deck / duel. Modifiable à la main, puis /ygo reloadconfig.",
+    "use_recommended": false,
+    "enforce_in_duels": true,
     "forbidden": [
       4031928,
       12580477,
@@ -183,6 +195,205 @@
       14536035,
       15800838,
       30606547
-    ]
+    ],
+    "_exemple_ids": "Interdire une carte précise : \"forbidden\": [12580477]  (Raigeki). 1 exemplaire : \"limited\" ; 2 : \"semi_limited\". L'ID est le numéro à 8 chiffres en bas à gauche de la carte.",
+    "_comment_ban_rules": "ban_rules : interdit des catégories entières. Chaque { } est une règle ; une carte est interdite si elle remplit TOUS les critères d'UNE règle. Une liste [ ] = l'une des valeurs. Copiez des règles de _exemples_ban_rules dans ban_rules, puis /ygo reloadconfig. Une règle avec une faute est ignorée en entier (voir la console).",
+    "ban_rules": [],
+    "_exemples_ban_rules": [
+      {
+        "_": "tous les monstres Synchro et Xyz",
+        "frame": [
+          "synchro",
+          "xyz"
+        ]
+      },
+      {
+        "_": "Fusion, Rituel, Lien, Pendule : normal, effect, ritual, fusion, synchro, xyz, pendulum, link",
+        "frame": "link"
+      },
+      {
+        "_": "tous les Dragons (aqua, beast, beast_warrior, dinosaur, dragon, fairy, fiend, fish, insect, machine, plant, pyro, reptile, rock, sea_serpent, spellcaster, thunder, warrior, winged_beast, zombie…)",
+        "race": "dragon"
+      },
+      {
+        "_": "Attributs : light, dark, earth, water, fire, wind, divine",
+        "attribute": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "_": "capacités : flip, toon, spirit, union, gemini, tuner, pendulum",
+        "ability": [
+          "toon",
+          "spirit"
+        ]
+      },
+      {
+        "_": "ATK de 3000 ou plus (ATK « ? » jamais concernée)",
+        "atk_min": 3000
+      },
+      {
+        "_": "ATK de 500 ou moins",
+        "atk_max": 500
+      },
+      {
+        "_": "DEF de 2500 ou plus",
+        "def_min": 2500
+      },
+      {
+        "_": "DEF de 200 ou moins",
+        "def_max": 200
+      },
+      {
+        "_": "7 étoiles ou plus",
+        "level_min": 7
+      },
+      {
+        "_": "1 ou 2 étoiles",
+        "level_max": 2
+      },
+      {
+        "_": "Xyz de Rang 4 à 6 : rank_min / rank_max",
+        "rank_min": 4,
+        "rank_max": 6
+      },
+      {
+        "_": "Lien-3 ou plus : link_min / link_max",
+        "link_min": 3
+      },
+      {
+        "_": "toutes les Magies (monster, spell, trap)",
+        "kind": "spell"
+      },
+      {
+        "_": "Magies : normal, quick_play, continuous, equip, field, ritual",
+        "spell_type": [
+          "field",
+          "equip"
+        ]
+      },
+      {
+        "_": "Pièges : normal, continuous, counter",
+        "trap_type": "counter"
+      },
+      {
+        "_": "cartes dont le nom ANGLAIS contient ce texte",
+        "name_contains": "Toon"
+      },
+      {
+        "_": "quelques cartes précises",
+        "ids": [
+          12580477,
+          53129443
+        ]
+      },
+      {
+        "_": "combiné : les Dragons LUMIÈRE de 2000 ATK ou plus seulement",
+        "race": "dragon",
+        "attribute": "light",
+        "atk_min": 2000
+      }
+    ],
+    "_forbidden_names": "Change of Heart, Raigeki, Snatch Steal, The Forceful Sentry, Confiscation, Painful Choice, Delinquent Duo, Yata-Garasu, Cyber Jar, Fiber Jar, Last Turn, Card of Safe Return, Thousand-Eyes Restrict, Imperial Order, Mirage of Nightmare, Magical Scientist, Chaos Emperor Dragon - Envoy of the End, Black Luster Soldier - Envoy of the Beginning, Self-Destruct Button, Butterfly Dagger - Elma, Cyber-Stein, Tyler the Great Warrior, Chimaera, the Master of Beasts, Emperor of Lightning, Get Your Game On!, Level Limit - Area B, Gravity Bind, Ordeal of a Traveler, Messenger of Peace, Wall of Revealing Light, D.D. Borderline, The Regulation of Tribe, Royal Oppression, Summon Limit, Deck Lockdown, Anti-Spell Fragrance, Skill Drain, Time Seal, Drop Off, Mask of Restrict, Pot of Greed, Graceful Charity, Harpie's Feather Duster, Dark Armed Dragon, Dark Magician of Chaos, Dimension Fusion, Metamorphosis, Makyura the Destructor, Victory Dragon, Destiny HERO - Disk Commander",
+    "_limited_names": "Allure of Darkness, Dark Hole, Monster Reborn, Mirror Force, Call of the Haunted, Premature Burial, Heavy Storm, Mystical Space Typhoon, Swords of Revealing Light, Jinzo, Torrential Tribute, Magic Cylinder, Solemn Judgment, Ceasefire, Witch of the Black Forest, Sangan, Magician of Faith, Exiled Force, Injection Fairy Lily, Upstart Goblin, Morphing Jar #2, Cannon Soldier, Ring of Destruction, Reckless Greed, Spirit Reaper, Trap Dustshoot, Lava Golem, Breaker the Magical Warrior, Tribe-Infecting Virus, Sasuke Samurai #2, Chaos Sorcerer, Brain Control, Treeborn Frog, Future Fusion, Card Destruction, Limiter Removal, Last Will, Exodia the Forbidden One, Right Leg of the Forbidden One, Left Leg of the Forbidden One, Right Arm of the Forbidden One, Left Arm of the Forbidden One, Crush Card Virus, Elemental HERO Stratos, Judgment Dragon, Nightmare's Steelcage, Swords of Concealing Light, Nightmare Wheel, Spellbinding Circle, Shadow Spell, Array of Revealing Light, Threatening Roar, Scrap-Iron Scarecrow, Ground Collapse, Rivalry of Warlords, Non-Fusion Area, Power Filter, Tour of Doom, Vanity's Fiend, Vanity's Ruler, Fossil Dyna Pachycephalo, Barrier Statue of the Abyss, Barrier Statue of the Drought, Barrier Statue of the Heavens, Barrier Statue of the Inferno, Barrier Statue of the Stormwinds, Barrier Statue of the Torrent, Dimensional Fissure, Macro Cosmos, Light-Imprisoning Mirror, Shadow-Imprisoning Mirror, Royal Command, Sanguine Swamp, Spell Canceller, Cold Wave, Sinister Serpent, Tsukuyomi, Mind Control, Mass Driver, Catapult Turtle, Magical Explosion, Chain Strike, Final Countdown, Reversal Quiz, Rescue Cat, Goyo Guardian, Substitoad, Gold Sarcophagus, Foolish Burial, Instant Fusion, Return from the Different Dimension, Overload Fusion, Night Assailant, Light and Darkness Dragon, Horus the Black Flame Dragon LV8, Royal Decree, Necrovalley, Marshmallon, Deck Devastation Virus, Eradicator Epidemic Virus",
+    "_semi_limited_names": "Nobleman of Crossout, Reinforcement of the Army, Marauding Captain, Giant Trunade, Dust Tornado, Twin-Headed Behemoth, Book of Moon, Reasoning, Don Zaloog, Gravekeeper's Spy, Different Dimension Capsule, Dice Jar, Ojama Trio, Enemy Controller, Cyber Dragon, Pot of Avarice, Card Trooper, Honest, Charge of the Light Brigade, Trade-In, Destiny Draw, Dark Grepher, Mind Crush, The Dark Door"
+  },
+  "deck_rules": {
+    "min_main": 40,
+    "max_main": 60,
+    "max_extra": 15,
+    "max_side": 15,
+    "max_copies": 3,
+    "require_unlocked_cards": true
+  },
+  "economy": {
+    "currency_name": {
+      "en": "Duel Points",
+      "fr": "Points de Duel"
+    },
+    "starting_balance": 500,
+    "welcome_boosters": 3,
+    "win_reward": 100,
+    "loss_reward": 30,
+    "daily_login_reward": 50,
+    "max_balance": 1000000,
+    "_money_bags_comment": "Sacs d'argent dans les coffres (non fabricables) : probabilité par coffre (0 à 1) et montant min / max.",
+    "money_bags": {
+      "small": {
+        "chance": 0.2,
+        "min": 25,
+        "max": 50
+      },
+      "medium": {
+        "chance": 0.07,
+        "min": 100,
+        "max": 200
+      },
+      "large": {
+        "chance": 0.02,
+        "min": 400,
+        "max": 800
+      }
+    }
+  },
+  "boosters": {
+    "shop_enabled": true,
+    "allowed_categories": [
+      "classic"
+    ],
+    "disabled": [],
+    "_chest_comment": "Probabilité (0 à 1) de trouver un booster scellé (d'une extension débloquée) dans chaque coffre généré.",
+    "chest_booster_chance": 0.55,
+    "price_overrides": {
+      "ygocraft:lob_classic": 100
+    }
+  },
+  "trading": {
+    "enabled": true,
+    "max_range_blocks": 16,
+    "confirm_lock_seconds": 3,
+    "allow_currency": true
+  },
+  "duel": {
+    "starting_lp": 8000,
+    "starting_hand": 5,
+    "turn_timeout_seconds": 180,
+    "response_timeout_seconds": 30,
+    "duel_disk_max_range": 15,
+    "leave_grace_seconds": 10,
+    "spectator_range": 32,
+    "_auto_pass": "true = si un joueur ne peut répondre à rien, le serveur passe pour lui immédiatement (plus fluide). false = il doit cliquer Passer (ne révèle pas qu'il n'avait rien).",
+    "auto_pass_no_response": true,
+    "_comment_loaner": "allow_loaner_decks = un joueur sans deck actif reçoit un deck de prêt aléatoire ; false = il doit en choisir un dans le Classeur.",
+    "allow_loaner_decks": true,
+    "_comment_reconnect": "reconnect_grace_seconds = temps laissé à un duelliste déconnecté pour revenir avant l'abandon.",
+    "reconnect_grace_seconds": 60
+  },
+  "images": {
+    "_comment": "Envoyé aux clients au handshake. {id} = passcode. Mettre l'URL d'un miroir perso pour ne pas solliciter l'API publique.",
+    "full": "https://images.ygoprodeck.com/images/cards_cropped/{id}.jpg",
+    "small": "https://images.ygoprodeck.com/images/cards_small/{id}.jpg",
+    "max_requests_per_second": 10,
+    "_fallback_comment": "Secours : si un joueur n'arrive pas à télécharger une image, le serveur la lui envoie depuis sa copie (dossier ygocraft-images). /ygo admin images download remplit cette copie à l'avance.",
+    "server_fallback": true
+  },
+  "duelists": {
+    "_comment": "Duellistes errants (PNJ, clic droit = duel contre le bot). Chaque village en a toujours entre village_min et village_max (4 au plus) ; ailleurs, dans toutes les dimensions, un duelliste apparaît parfois près d'un joueur (wild_chance toutes les wild_interval_seconds), sans dépasser wild_cap_per_zone duellistes errants dans un rayon de zone_radius blocs. Ils repartent quand aucun joueur n'est à moins de despawn_distance blocs.",
+    "enabled": true,
+    "village_min": 2,
+    "village_max": 4,
+    "wild_cap_per_zone": 2,
+    "zone_radius": 64,
+    "wild_interval_seconds": 30,
+    "wild_chance": 0.25,
+    "despawn_distance": 96,
+    "_comment_rewards": "Battre un duelliste errant rapporte des Points de duel selon son niveau (win_reward x 0,25 / 0,5 / 1 / 1,5) et parfois un booster scellé (Confirmé 5 %, Expert 15 %, Maître 35 %). Toute victoire compte, même courte ; au plus reward_daily_cap victoires récompensées par joueur et par jour. Les bots d'entraînement (/ygo duel bot, Table de duel) ne rapportent rien.",
+    "reward_daily_cap": 10
+  },
+  "client_requirement": {
+    "_comment": "required = un joueur sans le mod (ou avec un protocole différent) est refusé à la connexion, avec ce lien.",
+    "required": true,
+    "download_url": "https://github.com/stephanethorr/Yu-Gi-Oh-minecraft-mod/releases"
   }
 }
