@@ -4286,6 +4286,7 @@ public final class DuelEngine {
         if (triggerScan >= events.size()) return;
         List<DuelEvent> happened = List.copyOf(events.subList(triggerScan, events.size()));
         triggerScan = events.size();
+        Set<Integer> occasionSeen = new HashSet<>();
         for (DuelEvent ev : happened)          // Star Drawing : le Xyz gagne les effets « xyz_gain… » de ses Matériels, avant les déclencheurs
             if (ev instanceof DuelEvent.Summoned s && s.type() == SummonType.XYZ && state.card(s.uid()) != null) grantMaterialEffects(state.card(s.uid()), happened);
         for (DuelEvent ev : happened)          // Brisote : relevé même si la carte n'est pas (ou plus) au Cimetière
@@ -4317,8 +4318,9 @@ public final class DuelEngine {
                 lastSummonTurn[s.player()] = state.turnNumber();
                 countSummon(s.player());
                 if (s.type().isSpecial()) specialSummons.add(new Object[]{state.turnNumber(), s.player(), state.card(s.uid()).data});
-                if (successTurn[s.player()] != state.turnNumber()) { successTurn[s.player()] = state.turnNumber(); successCount[s.player()] = 0; }
+                if (successTurn[s.player()] != state.turnNumber()) { successTurn[s.player()] = state.turnNumber(); successCount[s.player()] = 0; occasionCount[s.player()] = 0; }
                 successCount[s.player()]++;
+                if (occasionSeen.add(s.player())) occasionCount[s.player()]++;
                 if (s.type().isSpecial()) specialSummonTurn[s.player()] = state.turnNumber();
                 if (s.type().isSpecial() && s.type() != SummonType.XYZ) nonXyzSummonTurn[s.player()] = state.turnNumber();
                 if (s.type() == SummonType.NORMAL || s.type() == SummonType.TRIBUTE) {
@@ -4622,7 +4624,7 @@ public final class DuelEngine {
     }
     private final int[][] summonsThisTurn = new int[2][2];   // {tour, nombre d'Invocations}
 
-    private final int[] successTurn = new int[2], successCount = new int[2];   // Invocations réussies (Trifortressops)
+    private final int[] successTurn = new int[2], successCount = new int[2], occasionCount = new int[2];   // Invocations réussies (Trifortressops)
 
     private void countSummon(int player) {
         if (summonsThisTurn[player][0] != state.turnNumber()) summonsThisTurn[player] = new int[]{state.turnNumber(), 0};
@@ -7428,6 +7430,8 @@ public final class DuelEngine {
         }
 
         @Override public int successfulSummonsThisTurn(int player) { return successTurn[player] == state.turnNumber() ? successCount[player] : 0; }
+
+        @Override public int summonOccasionsThisTurn(int player) { return successTurn[player] == state.turnNumber() ? occasionCount[player] : 0; }
 
         @Override public boolean hasSummonedThisTurn(int player) { return lastSummonTurn[player] == state.turnNumber(); }
 

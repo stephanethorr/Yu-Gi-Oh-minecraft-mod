@@ -789,6 +789,9 @@ public interface EffectContext {
     /** Nombre de monstres que ce joueur a Invoqués ce tour (réussies : ni Pose ni Invocation annulée). */
     int successfulSummonsThisTurn(int player);
 
+    /** Comme {@link #successfulSummonsThisTurn}, mais des monstres Invoqués en même temps comptent pour UNE Invocation (Summon Breaker). */
+    int summonOccasionsThisTurn(int player);
+
     /** « It is unaffected by other cards' effects » : tant qu'elle reste cette carte sur le Terrain (Trifortressops). */
     void shieldFromOtherCards(CardInstance c);
 

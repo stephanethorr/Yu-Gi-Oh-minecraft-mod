@@ -49,6 +49,7 @@ final class LtgyScriptsA {
     static void register(CardScriptRegistry r) {
         phantomBeasts(r);
         others(r);
+        chef(r);
     }
 
     // ---- aides ----
@@ -402,5 +403,39 @@ final class LtgyScriptsA {
                     if (ctx.source().zone() == from && freeZones(ctx) > 0)
                         ctx.specialSummon(ctx.source(), ctx.controller(), ctx.choosePosition(ctx.source()));
                 });
+    }
+
+    /** Cartes gardées par le chef. */
+    private static void chef(CardScriptRegistry r) {
+        // Insect Armor with Laser Cannon : Insecte, +700 ATK.
+        r.register(com.ygocraft.cards.lob.LobScripts.equip(3492538L, MonsterRace.INSECT, 700, 0));
+        // Summon Breaker : à la 3e Invocation réussie du joueur du tour en Main Phase 1, on passe à l'End Phase.
+        r.register(SimpleScript.of(18114794L,
+                EffectDefinition.builder("activate", EffectType.CARD_ACTIVATION).resolve(ctx -> {}).build(),
+                EffectDefinition.builder("break", EffectType.TRIGGER)
+                        .when((ctx, e) -> e instanceof DuelEvent.Summoned s && ctx.state().phase() == Phase.MAIN1
+                                && s.player() == ctx.state().turnPlayer() && ctx.summonOccasionsThisTurn(s.player()) == 3
+                                && ctx.source().zone().isOnField() && ctx.source().isFaceUp())
+                        .resolve(ctx -> ctx.endPhaseNow()).build()));
+        // Geargiagear : 2 « Geargiano » du Deck, Niveau +1 ; 1 activation par tour.
+        r.register(SimpleScript.of(6148016L, EffectDefinition.builder("activate", EffectType.CARD_ACTIVATION)
+                .hardOncePerTurn().specialSummons()
+                .condition(ctx -> two(ctx) && geargianos(ctx).size() >= 2)
+                .resolve(ctx -> {
+                    if (!two(ctx) || geargianos(ctx).size() < 2) return;
+                    for (CardInstance c : ctx.select("ygocraft.select.summon", geargianos(ctx), 2, 2)) {
+                        ctx.specialSummon(c, ctx.controller(), BattlePosition.FACE_UP_ATTACK);
+                        ctx.lowerLevelOnField(c, -1);
+                    }
+                }).build()));
+    }
+
+    private static boolean two(EffectContext ctx) {
+        return ctx.freeMonsterZoneCodes().stream().filter(z -> z / 5 == ctx.controller()).count() >= 2;
+    }
+
+    private static List<CardInstance> geargianos(EffectContext ctx) {
+        return ctx.state().player(ctx.controller()).deck().stream()
+                .filter(c -> c.data.isMonster() && c.data.name().contains("Geargiano")).toList();
     }
 }

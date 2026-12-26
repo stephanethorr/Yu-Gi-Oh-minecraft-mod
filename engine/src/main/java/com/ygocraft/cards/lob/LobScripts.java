@@ -296,12 +296,14 @@ public final class LobScripts {
     }
 
     /** Équipement : cible 1 monstre face recto du Type ; s'équipe et donne +300 ATK/DEF ; détruit si le Type change. */
-    private static SimpleScript equip(long id, MonsterRace race) {
+    private static SimpleScript equip(long id, MonsterRace race) { return equip(id, race, 300, 300); }
+
+    public static SimpleScript equip(long id, MonsterRace race, int atk, int def) {
         return new SimpleScript(id, List.of(EffectDefinition.builder("activate", CARD_ACTIVATION)
                 .target(Targeting.exactly(1, Filters.faceUpMonster().and(Filters.race(race))))
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);
-                    if (ctx.isStillValidTarget(t) && t.isFaceUp()) ctx.equip(ctx.source(), t, 300, 300);
+                    if (ctx.isStillValidTarget(t) && t.isFaceUp()) ctx.equip(ctx.source(), t, atk, def);
                 }).build(), equipOnlyTo(Filters.race(race))));
     }
 
