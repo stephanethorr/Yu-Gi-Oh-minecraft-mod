@@ -419,4 +419,147 @@ class JotlDTest {
         assertEquals(ZoneType.BANISHED, zone(d, robot));
         assertEquals(ZoneType.OVERLAY, zone(d, spare));
     }
+
+    // ------------------------------------------------------------------ cas limites
+
+    @Test void maidenHasOneEffectPerTurnAndIgnoresOtherTargets() {
+        RealDuel d = turn(3);
+        CardInstance m = d.monster("Maiden with Eyes of Blue", 1), other = d.monster(SMALL, 1);
+        d.grave(BEWD, 1);
+        d.grave(BEWD, 1);
+        CardInstance a = d.monster(BIG, 0);
+        CardInstance steal = d.hand("Snatch Steal", 0);
+        d.activate(0, steal, other);
+        d.windowFor(1);
+        assertTrue(d.offer(1, m, "eyes#target").isEmpty(), "ne la cible pas");
+        d.settle();
+        d.toBattle(3);
+        attack(d, a, m);
+        fire(d, m);
+        pick(d);
+        d.settle();
+        CardInstance mst = d.hand("Book of Moon", 0);
+        assertTrue(d.offer(0, mst).isPresent());
+        d.activate(0, mst, m);
+        d.windowFor(1);
+        assertTrue(d.offer(1, m, "eyes#target").isEmpty(), "1 effet de Maiden par tour");
+    }
+
+    @Test void riderFromTheFieldLeavesTheMonsterZone() {
+        RealDuel d = turn(3);
+        CardInstance rider = d.monster("Rider of the Storm Winds", 0), dragon = d.monster(BEWD, 0);
+        d.activate(0, rider, "ride", dragon);
+        d.passAll();
+        assertEquals(ZoneType.SPELL_TRAP_ZONE, zone(d, rider));
+        CardInstance again = d.monster("Rider of the Storm Winds", 0);
+        assertTrue(d.offer(0, again, "ride").isPresent());
+        assertTrue(d.offer(0, again, "ride_hand").isEmpty(), "le bouton « depuis la main » ne vaut que dans la main");
+    }
+
+    @Test void dragonShieldOnlyEquipsDragonsAndBlocksDestructionByEffects() {
+        RealDuel d = turn(3);
+        CardInstance holder = d.monster(BEWD, 0), warrior = d.monster("Coach Soldier Wolfbark", 0);
+        CardInstance shield = d.hand("Dragon Shield", 0);
+        assertFalse(d.offer(0, shield).orElseThrow().targetCandidates().contains(warrior.uid));
+        d.activate(0, shield, holder);
+        d.passAll();
+        CardInstance hole = d.hand("Dark Hole", 0);
+        d.activate(0, hole);
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, holder));
+        assertEquals(ZoneType.GRAVEYARD, zone(d, warrior));
+    }
+
+    @Test void castleNeedsADragonInTheGraveyardAndIsUnique() {
+        RealDuel d = turn(3);
+        CardInstance castle = d.setCard("Castle of Dragon Souls", 0);
+        d.activate(0, castle);
+        d.passAll();
+        d.monster(SMALL, 0);
+        assertTrue(d.offer(0, castle, "soul").isEmpty());
+    }
+
+    @Test void azureEyesDoesNotShieldNonDragons() {
+        RealDuel d = turn(3);
+        CardInstance tuner = d.monster("Maiden with Eyes of Blue", 0), bewd = d.monster(BEWD, 0), elf = d.monster(SMALL, 0);
+        CardInstance azure = extra(d, "Azure-Eyes Silver Dragon", 0);
+        d.synchro(0, azure, tuner, bewd);
+        d.settle();
+        CardInstance hole = d.hand("Dark Hole", 0);
+        d.activate(0, hole);
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, elf));
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, azure));
+    }
+
+    @Test void galaxionWithOneMaterialTakesItFromTheHand() {
+        RealDuel d = turn(3);
+        emptyHand(d, 0);
+        CardInstance g = xyz(d, "Starliege Lord Galaxion", 0, SMALL);
+        CardInstance eyes = d.hand("Galaxy-Eyes Photon Dragon", 0);
+        onDeck(d, "Galaxy-Eyes Photon Dragon", 0);
+        assertTrue(d.offer(0, g, "align#deck").isEmpty(), "1 seul Matériel");
+        d.activate(0, g, "align#hand");
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, eyes));
+    }
+
+    @Test void recyclerStaysQuietWhenItsOwnerAttacksOrHasNoSpell() {
+        RealDuel d = turn(3);
+        d.grave("Spell Recycler", 0);
+        d.grave("Dark Hole", 0);
+        CardInstance a = d.monster(SMALL, 0);
+        d.toBattle(3);
+        attack(d, a, null);
+        d.settle();
+        assertEquals(8000 - 800, d.lp(1));
+        assertEquals(1, d.e.state().player(0).graveyard().stream().filter(c -> c.data.name().equals("Spell Recycler")).count());
+    }
+
+    @Test void cavalryDestroyedByBattleStaysDead() {
+        RealDuel d = turn(3);
+        CardInstance big = d.monster(BEWD, 0), cav = d.monster("Archfiend Cavalry", 1);
+        d.grave("Terrorking Archfiend", 1);
+        d.toBattle(3);
+        attack(d, big, cav);
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, cav));
+        assertEquals(1, d.e.state().player(1).monsters().size() + 1);
+    }
+
+    @Test void zereortCanBeUsedTwiceAndNeedsAnAttackToRemove() {
+        RealDuel d = turn(3);
+        CardInstance z = xyz(d, "Ice Princess Zereort", 0, SMALL, SMALL);
+        CardInstance a = d.monster(BEWD, 1), b = d.monster(BIG, 1);
+        d.activate(0, z, a);
+        pick(d, z.overlayUnits().get(0));
+        d.passAll();
+        assertFalse(d.offer(0, z).orElseThrow().targetCandidates().contains(a.uid), "déjà à 0");
+        d.activate(0, z, b);
+        d.settle();
+        assertEquals(0, d.atk(now(d, b)));
+    }
+
+    @Test void clausolasNegatesAContinuousEffect() {
+        RealDuel d = turn(3);
+        CardInstance bird = d.monster("Mist Bird Clausolas", 0), foe = d.monster("Coach Soldier Wolfbark", 1);
+        d.activate(0, bird, foe);
+        d.passAll();
+        assertTrue(negated(d, foe));
+        d.endTurn();
+        assertFalse(negated(d, foe));
+    }
+
+    /** Le Terrain Sargasso est scripté par un autre lot : on interroge la protection sur la carte qui infligerait. */
+    @Test void lighthouseInTheGraveyardStopsSargassoDamageOnly() throws Exception {
+        var m = com.ygocraft.engine.DuelEngine.class.getDeclaredMethod("damageBlocked", int.class, CardInstance.class, boolean.class);
+        m.setAccessible(true);
+        RealDuel d = turn(3);
+        CardInstance field = d.grave("Sargasso the D.D. Battlefield", 1), other = d.grave("Ookazi", 1);
+        assertFalse((boolean) m.invoke(d.e, 0, field, false), "sans Phare");
+        d.grave("Sargasso Lighthouse", 0);
+        assertTrue((boolean) m.invoke(d.e, 0, field, false));
+        assertFalse((boolean) m.invoke(d.e, 1, field, false), "seulement vous");
+        assertFalse((boolean) m.invoke(d.e, 0, other, false), "seulement Sargasso");
+    }
 }

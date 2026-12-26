@@ -303,7 +303,7 @@ final class JotlScriptsD {
         CardFilter allMonsters = (ctx, c) -> c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp() && moonHolder(ctx) != null;
         add(r, 14005031L,
                 on("activate", EffectType.CARD_ACTIVATION)
-                        .target(Targeting.exactly(1, (ctx, c) -> up(c) && c.controller() == ctx.controller() && c.data.monster().isXyz()
+                        .target(Targeting.exactly(1, (ctx, c) -> up(c) && c.controller() == ctx.controller() && c.data.isMonster() && c.data.monster().isXyz()
                                 && ctx.hasAttribute(c, Attribute.WIND) && ctx.overlayCount(c) == 0))
                         .resolve(ctx -> {
                             CardInstance t = ctx.target(0);
