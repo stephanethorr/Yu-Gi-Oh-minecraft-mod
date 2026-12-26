@@ -20,7 +20,8 @@ BANLIST : interdis les pires cartes qui empêchent de jouer, limite les autres. 
 (docs/banlists/genesis.md + server.json) reste arrêtée à The Duelist Genesis.
 
 TESTS : un maximum. Au moins un par carte plus les cas limites ; chaque bug = un test ; fuzz des nouvelles cartes et
-croisé entre lots. Après les agents de cartes, lance des agents « joueur », « écran » et « fidélité » sur la branche fusionnée.
+croisé entre lots. Après les agents de cartes, lance UN SEUL agent de vérification (rôles « joueur », « écran » et « fidélité »)
+sur la branche fusionnée. Garde 6 à 8 agents de cartes et des lots de la même taille.
 Suite complète verte et tools/mod-compile.sh avant tout push sur main. Jamais de push forcé.
 TOKENS : un agent = 20 cartes au plus ; grep sur docs/AGENT_API.md ; ne lis jamais un gros fichier entier.
 
