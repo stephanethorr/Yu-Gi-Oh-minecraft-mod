@@ -1925,7 +1925,10 @@ public final class DuelEngine {
         Ctx payCtx = new Ctx(c, player, targets).activationCost();
         if (declared >= 0) payCtx.costValue = declared;       // lisible pendant le paiement (Wall of Revealing Light)
         lpToCounter = useCounter ? lab : null;
+        activationZone = c.zone();                            // avant le coût, qui peut faire partir la carte
+        int lpBefore = lpPaidThisTurn[player];
         if (choice != null) e.cost().pay(payCtx, costChosen); else e.cost().pay(payCtx);
+        activationPaidLp = lpPaidThisTurn[player] > lpBefore;
         lpToCounter = null;
         if (declared >= 0) {
             payCtx.costValue = declared;
@@ -1958,6 +1961,11 @@ public final class DuelEngine {
                           int costValue, int damageAfterUse, boolean isTrigger, List<DuelEvent> costEvents) {
         ChainLink link = new ChainLink(state.chain().nextNumber(), c, e, player, e.speedFor(c.data), targetUids, incarnations);
         costValues.put(link.number(), costValue);
+        if (activationPaidLp) lpCostLinks.add(link.number()); else lpCostLinks.remove(link.number());
+        activationPaidLp = false;
+        CardInstance now = state.card(c.uid);
+        linkOrigins.put(link.number(), new Object[]{activationZone == null ? c.zone() : activationZone, now == null ? -1 : now.incarnation()});
+        activationZone = null;
         if (activatingFromGraveyard) graveyardLinks.add(link.number());
         activatingFromGraveyard = false;
         if (activatingFromHand) handLinks.add(link.number());
@@ -2156,6 +2164,10 @@ public final class DuelEngine {
     private final Set<Integer> negatedLinks = new HashSet<>();         // n° de maillons annulés (Contre-Pièges)
     private boolean activatingFromGraveyard;
     private final Set<Integer> handLinks = new HashSet<>();        // n° de maillons : cartes activées depuis la main
+    private final Set<Integer> lpCostLinks = new HashSet<>();      // n° de maillons activés en payant des LP (Cash Back)
+    private final Map<Integer, Object[]> linkOrigins = new HashMap<>();   // n° de maillon → {zone d'activation, incarnation après le coût}
+    private boolean activationPaidLp;
+    private ZoneType activationZone;
     private boolean activatingFromHand;
     private final Set<Integer> graveyardLinks = new HashSet<>();   // n° de maillons activés depuis le Cimetière
     private final Set<Integer> negatedEffectLinks = new HashSet<>();   // n° de maillons dont l'EFFET est annulé (Jar Robber)
@@ -2289,6 +2301,8 @@ public final class DuelEngine {
                 && restricted(src, EffectParts.RestrictionKind.NEGATE_ACTIVATIONS_ANYWHERE)) effectNegated = true;
         if (!fizzled && !effectNegated && !cannotBeNegated(src) && graveyardEffectNegated(link)) effectNegated = true;          // The End of Anubis
         if (!fizzled && !effectNegated && !cannotBeNegated(src) && opponentNegates(link, EffectParts.RestrictionKind.NEGATE_OPPONENT_ACTIVATIONS)) effectNegated = true;   // Cyber Blader
+        if (!fizzled && !effectNegated && !cannotBeNegated(src) && anyDeclares(EffectParts.RestrictionKind.NEGATES_RESOLVING_THEN_SENT))
+            effectNegated = negatedByScale(src);                                             // Abyss-scale : annule puis part au Cimetière
         if (!fizzled && !cannotBeNegated(src) && opponentNegates(link, EffectParts.RestrictionKind.NEGATE_AND_DESTROY_OPPONENT_ACTIVATIONS)) {   // The Fabled Unicore
             effectNegated = true;
             events.add(new DuelEvent.ActivationNegated(link.number(), src.uid, 1 - link.controller()));
@@ -2810,6 +2824,8 @@ public final class DuelEngine {
         negatedEffectLinks.clear();
         graveyardLinks.clear();
         handLinks.clear();
+        lpCostLinks.clear();
+        linkOrigins.clear();
         fieldMonsterLinks.clear();
         trapShields.clear();
         damageRedirects.clear();
@@ -4591,6 +4607,20 @@ public final class DuelEngine {
             handSenders.put(c.uid, new Object[]{c.incarnation(), resolving.source().data});
         if (to == ZoneType.MONSTER_ZONE && from != to) arrivedFrom.put(c.uid, new Object[]{from, c.incarnation()});
         if (!zoneBlocks.isEmpty()) refreshBlockedZones();
+    }
+
+    /** La 1re carte face recto dont la règle {@code NEGATES_RESOLVING_THEN_SENT} vise ce maillon part au Cimetière et l'annule. */
+    private boolean negatedByScale(CardInstance src) {
+        for (CardInstance scale : List.copyOf(state.allCards())) {
+            if (!scale.zone().isOnField() || !scale.isFaceUp() || !mayDeclare(scale, EffectParts.RestrictionKind.NEGATES_RESOLVING_THEN_SENT)) continue;
+            for (EffectDefinition e : effectsOf(scale)) {
+                if (e.restriction() == null || e.restriction().kind() != EffectParts.RestrictionKind.NEGATES_RESOLVING_THEN_SENT
+                        || effectsNegated(scale) || !e.restriction().affected().test(new Ctx(scale, scale.controller(), List.of()), src)) continue;
+                new Ctx(scale, scale.controller(), List.of()).sendToGraveyard(scale);
+                return true;
+            }
+        }
+        return false;
     }
 
     private static boolean isSynchro(CardInstance c) {
@@ -7894,6 +7924,16 @@ public final class DuelEngine {
         }
 
         @Override public boolean activatedFromHand(ChainLink link) { return handLinks.contains(link.number()); }
+        @Override public boolean paidLifePoints(ChainLink link) { return lpCostLinks.contains(link.number()); }
+        @Override public ZoneType activationZone(ChainLink link) {
+            Object[] o = linkOrigins.get(link.number());
+            return o == null ? link.source().zone() : (ZoneType) o[0];
+        }
+        @Override public CardInstance sourceStillThere(ChainLink link) {
+            CardInstance c = state.card(link.source().uid);
+            Object[] o = linkOrigins.get(link.number());
+            return c != null && (o == null || (int) o[1] == c.incarnation()) ? c : null;
+        }
         @Override public boolean activatedFromGraveyard(ChainLink link) { return graveyardLinks.contains(link.number()); }
         @Override public boolean activatedFromMonsterZone(ChainLink link) { return fieldMonsterLinks.contains(link.number()); }
 

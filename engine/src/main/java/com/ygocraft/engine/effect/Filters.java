@@ -70,7 +70,7 @@ public final class Filters {
     public static CardFilter self() { return (ctx, c) -> c == ctx.source(); }
 
     /** « Umi », ou une carte dont le nom est toujours traité comme « Umi » (A Legendary Ocean). */
-    public static boolean isUmi(com.ygocraft.engine.state.CardInstance c) { return c.data.id() == 22702055L || c.data.id() == 295517L; }
+    public static boolean isUmi(com.ygocraft.engine.state.CardInstance c) { return c.data.id() == 22702055L || c.data.id() == 295517L || c.data.id() == 34103656L; }
 
     /** Carte « X » : nom qui contient X, ou « always treated as a(n) "X" card » ; « not treated as » l'exclut (Violet Crystal). */
     public static boolean isArchetype(com.ygocraft.engine.state.CardInstance c, String x) {

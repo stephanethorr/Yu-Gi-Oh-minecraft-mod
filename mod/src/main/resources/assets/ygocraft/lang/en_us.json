@@ -1674,5 +1674,11 @@
   "ygocraft.option.opponent_hand": "Their hand (random)",
   "ygocraft.select.rebound": "Send a card from where?",
   "ygocraft.select.material": "Choose the monster to attach as material",
-  "ygocraft.ui.action.activate.convert": "Attach"
+  "ygocraft.ui.action.activate.convert": "Attach",
+  "ygocraft.select.detach_and_banish": "Choose 1 material to detach and 1 monster in your GY to banish",
+  "ygocraft.select.level_gain": "Increase the Levels of your \"Mermail\" monsters by how much?",
+  "ygocraft.ui.action.activate.surge": "Attack twice",
+  "ygocraft.ui.action.activate.rise_levels": "Raise Levels",
+  "ygocraft.ui.action.activate.rise_hand": "Summon itself",
+  "ygocraft.ui.action.activate.raid_hand": "Hit the hand"
 }
