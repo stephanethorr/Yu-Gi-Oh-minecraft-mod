@@ -16,9 +16,7 @@ import com.ygocraft.engine.state.BattlePosition;
 import com.ygocraft.engine.state.CardInstance;
 import com.ygocraft.engine.state.ZoneType;
 
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.stream.Stream;
 
 /** Lord of the Tachyon Galaxy (et produits spéciaux du lot), lot E. */
@@ -44,13 +42,12 @@ final class LtgyScriptsE {
                     if (!up(me)) return;
                     int life = me.incarnation(), turn = ctx.state().turnNumber(), foe = ctx.opponent();
                     ctx.allowAttacks(me, 2);
-                    Map<Integer, Integer> activators = new HashMap<>();           // carte -> joueur du dernier maillon
                     ctx.watchEvents(turn, (c2, e) -> {
                         CardInstance self = c2.source();
                         if (self.incarnation() != life || !up(self)) return true;
-                        if (e instanceof DuelEvent.ChainLinkAdded a) activators.put(a.uid(), a.player());
-                        else if (e instanceof DuelEvent.ChainLinkResolved d && !d.fizzled() && c2.state().phase() == Phase.BATTLE
-                                && Integer.valueOf(foe).equals(activators.get(d.uid())))
+                        if (e instanceof DuelEvent.ChainLinkResolved d && !d.fizzled() && c2.state().phase() == Phase.BATTLE
+                                && c2.activationsThisTurn().stream().filter(a -> a.uid() == d.uid())
+                                .reduce((x, y) -> y).map(a -> a.player() == foe).orElse(false))
                             c2.modifyStatsUntil(self, 1000, 0, EffectContext.Until.END_OF_BATTLE_PHASE);
                         return false;
                     });
@@ -85,8 +82,12 @@ final class LtgyScriptsE {
                 on("only_xyz", EffectType.CONTINUOUS).restriction(RestrictionKind.SPECIAL_SUMMONED_ONLY_BY, (ctx, by) -> false).build(),
                 on("curse", EffectType.QUICK).oncePerTurn()
                         .condition(ctx -> up(ctx.source()) && ctx.source().position().isAttack())
-                        .cost(Cost.detachAnd(1, ctx -> !hand(ctx).isEmpty(),
-                                ctx -> ctx.sendToGraveyard(ctx.select("ygocraft.select.send_hand_cost", hand(ctx), 1, 1).getFirst())))
+                        .cost(Cost.chooseSet("ygocraft.select.detach_and_send",
+                                ctx -> Stream.concat(ctx.source().overlayUnits().stream(), hand(ctx).stream()).toList(), 2,
+                                ctx -> !ctx.source().overlayUnits().isEmpty() && !hand(ctx).isEmpty(),
+                                (ctx, chosen) -> chosen.stream().filter(c -> c.zone() == ZoneType.OVERLAY).count() == 1,
+                                (ctx, chosen) -> chosen.stream().sorted((x, y) -> Boolean.compare(x.zone() == ZoneType.OVERLAY, y.zone() == ZoneType.OVERLAY))
+                                        .forEach(c -> { if (c.zone() == ZoneType.OVERLAY) ctx.detachMaterial(c); else ctx.sendToGraveyard(c); })))
                         .target(Targeting.exactly(1, (ctx, c) -> c.zone().isOnField() && c.isFaceUp() && c.controller() == ctx.opponent()))
                         .resolve(ctx -> {
                             CardInstance me = ctx.source(), t = ctx.target(0);
@@ -159,10 +160,13 @@ final class LtgyScriptsE {
                     List<CardInstance> found = upgrades(ctx, t, upgrade);
                     if (found.isEmpty()) return;
                     CardInstance x = ctx.select("ygocraft.select.special_summon", found, 1, 1).getFirst();
-                    if (!ctx.rankUpSummon(x, t, ctx.choosePosition(x)) || !steal || !up(x)) return;
-                    List<CardInstance> units = ctx.state().player(ctx.opponent()).monsters().stream()
-                            .flatMap(m -> m.overlayUnits().stream()).toList();
-                    if (!units.isEmpty()) ctx.attachMaterial(ctx.select("ygocraft.select.steal_material", units, 1, 1).getFirst(), x);
+                    if (!ctx.rankUpSummon(x, t, ctx.choosePosition(x)) || !steal) return;
+                    ctx.andThen(next -> {                               // la question vient après l'Invocation
+                        List<CardInstance> units = next.state().player(next.opponent()).monsters().stream()
+                                .flatMap(m -> m.overlayUnits().stream()).toList();
+                        if (up(x) && !units.isEmpty())
+                            next.attachMaterial(next.select("ygocraft.select.steal_material", units, 1, 1).getFirst(), x);
+                    });
                 }).build();
     }
 

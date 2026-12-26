@@ -1752,7 +1752,7 @@
   "ygocraft.ui.action.activate.regal": "+300 ATK",
   "ygocraft.ui.action.activate.tachyon": "Tachyon power",
   "ygocraft.ui.action.activate.legacy": "Return an Xyz",
-  "ygocraft.select.send_hand_cost": "Cost: send 1 card from your hand to the GY",
+  "ygocraft.select.detach_and_send": "Cost: detach 1 material and send 1 card from your hand",
   "ygocraft.select.steal_material": "Choose the opponent's Xyz Material to take",
   "ygocraft.select.pay_to_negate": "Pay 1000 LP to negate this effect?",
   "ygocraft.select.block_any_zone": "Choose an unused zone to block",

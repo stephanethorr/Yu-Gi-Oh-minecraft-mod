@@ -204,10 +204,12 @@ final class NumhScriptsE {
                     if (link == null || !ctx.negateActivationOnly(link)) return;
                     CardInstance c = link.source();
                     if (ctx.state().card(c.uid) != c || c.zone() == ZoneType.GRAVEYARD || !ctx.destroyAnywhere(c)) return;
-                    List<CardInstance> field = fieldCards(ctx);
-                    if (field.isEmpty()) return;
-                    var chosen = ctx.select("ygocraft.select.destroy_optional", field, 0, 1);
-                    if (!chosen.isEmpty()) { ctx.then(); ctx.destroy(chosen.getFirst()); }
+                    ctx.andThen(next -> {                              // la question vient après la destruction
+                        List<CardInstance> field = fieldCards(next);
+                        if (field.isEmpty()) return;
+                        var chosen = next.select("ygocraft.select.destroy_optional", field, 0, 1);
+                        if (!chosen.isEmpty()) next.destroy(chosen.getFirst());
+                    });
                 }).build()));
 
         // Number 85: Crazy Box

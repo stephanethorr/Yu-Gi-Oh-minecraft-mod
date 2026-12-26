@@ -1752,7 +1752,7 @@
   "ygocraft.ui.action.activate.regal": "+300 ATK",
   "ygocraft.ui.action.activate.tachyon": "Pouvoir Tachyon",
   "ygocraft.ui.action.activate.legacy": "Récupérer un Xyz",
-  "ygocraft.select.send_hand_cost": "Coût : envoyez 1 carte de votre main au Cimetière",
+  "ygocraft.select.detach_and_send": "Coût : 1 Matériel à détacher et 1 carte de votre main",
   "ygocraft.select.steal_material": "Choisissez le Matériel adverse à prendre",
   "ygocraft.select.pay_to_negate": "Payer 1000 LP pour annuler cet effet ?",
   "ygocraft.select.block_any_zone": "Choisissez une zone libre à bloquer",
