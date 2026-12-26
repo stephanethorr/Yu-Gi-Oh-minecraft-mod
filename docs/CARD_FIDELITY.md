@@ -7,6 +7,8 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
 
 ## Écarts restants (connus)
 
+- Aerial Recharge : l'entretien d'End Phase passe par un maillon de chaîne (on peut donc y répondre), alors qu'il n'en forme pas
+  un en vrai. Pourquoi : le moteur ne peut pas poser de question hors maillon à l'End Phase (comme Imperial Order en Standby).
 - Evigishki Merrowgeist : détache et mélange sans maillon de chaîne. Pourquoi : le moteur retire les détruits au combat au
   calcul des dommages (pas à la fin de la Damage Step) ; un maillon arriverait après le Cimetière et ne serait plus « au lieu de ».
 - Naturia Exterio : les bots ne l'Invoquent jamais en pratique (il faut 2 Synchros précis + une Fusion ; la carte elle-même est exacte).

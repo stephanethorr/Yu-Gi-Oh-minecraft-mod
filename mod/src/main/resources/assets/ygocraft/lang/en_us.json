@@ -1735,5 +1735,11 @@
   "ygocraft.ui.action.activate.vixen_ashes": "Banish 3",
   "ygocraft.ui.action.activate.valkyrie_revive": "Revive Warrior",
   "ygocraft.ui.action.activate.arf_return": "Equip a Knight",
-  "ygocraft.ui.action.activate.cali_return": "Equip a Knight"
+  "ygocraft.ui.action.activate.cali_return": "Equip a Knight",
+  "ygocraft.select.aerial_recharge": "Tribute a Token or Mecha Phantom Beast (none: send Aerial Recharge to the GY)",
+  "ygocraft.ui.action.activate.refuel": "Call a Token",
+  "ygocraft.ui.action.activate.hatch": "Call 2 Tokens",
+  "ygocraft.ui.action.activate.bomb": "Destroy a card",
+  "ygocraft.ui.action.activate.grave_drop": "Summon it",
+  "ygocraft.ui.action.activate.grave_drop#hand": "Summon it"
 }
