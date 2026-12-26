@@ -127,10 +127,12 @@ final class CblzScriptsF {
                             if (deck.isEmpty() || !ctx.source().zone().isOnField()) return;
                             CardInstance bottom = deck.getLast();
                             ctx.reveal(bottom);
-                            if (ctx.chooseOption(ctx.controller(), "ygocraft.select.goblin_circus",
-                                    List.of("ygocraft.option.deck_top", "ygocraft.option.banish_face_down")) == 1 && ctx.canBanish())
-                                ctx.banishFaceDown(bottom);
-                            else ctx.sendToDeckTop(bottom);
+                            ctx.andThen(next -> {
+                                if (next.chooseOption(next.controller(), "ygocraft.select.goblin_circus",
+                                        List.of("ygocraft.option.deck_top", "ygocraft.option.banish_face_down")) == 1 && next.canBanish())
+                                    next.banishFaceDown(bottom);
+                                else next.sendToDeckTop(bottom);
+                            });
                         }).build()));
     }
 

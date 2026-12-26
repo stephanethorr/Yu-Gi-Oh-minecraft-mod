@@ -2822,6 +2822,7 @@ public final class DuelEngine {
         damageNegations.clear();
         doubledDamageLinks.clear();
         drawDiscards.clear();
+        graveLockVictims.clear();
         costValues.clear();
         recentEvents = List.copyOf(events);
         checkStateBased();
@@ -3171,6 +3172,12 @@ public final class DuelEngine {
         }
         pendingAttack = null;
         punch = null;
+        graveLockVictims.clear();
+        if (graveLockAttack != null && graveLockAttack[1] == attackSerial)      // Dododo Warrior : les détruits de ce combat
+            for (int uid : lastBattle) {                                        // déclenchent ici après la Damage Step
+                CardInstance v = state.card(uid);
+                if (v != null && v.zone() == ZoneType.GRAVEYARD && v.controller() != graveLockAttack[0]) graveLockVictims.add(uid);
+            }
         state.setDamageTiming(null);
         state.setBattleStep(BattleStep.BATTLE);
         events.add(new DuelEvent.PhaseChanged(Phase.BATTLE, BattleStep.BATTLE, null));
@@ -5262,6 +5269,8 @@ public final class DuelEngine {
         if (graveActivationNegationTurn == state.turnNumber() && graveyardLinks.contains(link.number())) return true;   // Silent Graveyard
         if (graveLockAttack != null && pendingAttack != null && graveLockAttack[1] == attackSerial
                 && graveLockAttack[0] != link.controller() && graveyardLinks.contains(link.number())) return true;       // Dododo Warrior
+        if (link.effect().type() == EffectType.TRIGGER && graveyardLinks.contains(link.number())
+                && graveLockVictims.contains(link.source().uid)) return true;
         if (!ruleActive(EffectParts.RestrictionKind.NEGATE_GRAVEYARD_EFFECTS)) return false;
         if (graveyardLinks.contains(link.number())) return true;
         for (int i = 0; i < link.targetUids().size(); i++) {
@@ -5799,6 +5808,7 @@ public final class DuelEngine {
 
     private int[] immuneAttack;       // Dododo Bot : {uid, attackSerial}
     private int[] graveLockAttack;    // Dododo Warrior : {contrôleur de l'attaquant, attackSerial}
+    private final Set<Integer> graveLockVictims = new HashSet<>();
 
     /** Insensible aux autres cartes pendant son attaque, jusqu'à la fin de la Damage Step. */
     private boolean immuneNow(CardInstance c) {
