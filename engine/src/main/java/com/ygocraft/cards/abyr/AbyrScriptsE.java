@@ -112,7 +112,7 @@ final class AbyrScriptsE {
                             && (s.type() == SummonType.NORMAL || s.type() == SummonType.TRIBUTE))
                         ctx.setCardCounter(ctx.source(), "leo_turn", ctx.state().turnNumber());
                 })),
-                on("fade", EffectType.TRIGGER)
+                on("fade", EffectType.TRIGGER).threatensMonsters()
                         .when((ctx, e) -> endPhase(e) && up(ctx.source())
                                 && ctx.cardCounter(ctx.source(), "leo_turn") == ctx.state().turnNumber())
                         .resolve(ctx -> { if (up(ctx.source())) ctx.destroy(ctx.source()); }),

@@ -315,8 +315,7 @@ final class ReduScriptsG {
 
     /** « Detach N » qui consomme aussi la « une fois par tour » partagée entre les deux effets. */
     private static Cost used(int n, String key) {
-        return Cost.choose("ygocraft.select.detach", ctx -> ctx.source().overlayUnits(), n,
-                (ctx, s) -> { ctx.markUsedThisTurn(key); s.forEach(ctx::detachMaterial); });
+        return Cost.detachAnd(n, ctx -> true, ctx -> ctx.markUsedThisTurn(key));
     }
 
     private static boolean mine(EffectContext ctx, CardInstance c) {
