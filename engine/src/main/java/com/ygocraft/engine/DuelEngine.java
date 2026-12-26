@@ -5728,7 +5728,7 @@ public final class DuelEngine {
         for (Object[] f : floatingRestrictions)                  // « this turn » (A Feint Plan), même source partie
             if ((int) f[0] >= state.turnNumber() && f[1] == kind && !shieldedFrom(target, (CardInstance) f[3])
                     && ((EffectParts.CardFilter) f[2]).test(new Ctx((CardInstance) f[3], (int) f[4], List.of()), target)
-                    && !ignoresTrapRule((CardInstance) f[3], target, kind) && !ignoresSpellRule((CardInstance) f[3], (int) f[4], target, kind)) n++;
+                    && !ignoresTrapRule((CardInstance) f[3], target, kind) && !ignoresHoleTrap((CardInstance) f[3], target) && !ignoresSpellRule((CardInstance) f[3], (int) f[4], target, kind)) n++;
         if (!anyDeclares(kind)) return n;
         for (CardInstance src : state.allCards()) {
             if (!src.zone().isOnField() || !src.isFaceUp() || !mayDeclare(src, kind)) continue;

@@ -68,7 +68,7 @@ final class JotlScriptsB {
         // Traptrix Myrmeleo
         r.register(SimpleScript.of(91812341L, holeImmune(),
                 on("hole", EffectType.TRIGGER).optional()
-                        .when((ctx, e) -> summoned(ctx, e) && normal((DuelEvent.Summoned) e))
+                        .when((ctx, e) -> summoned(ctx, e) && normalOrTribute((DuelEvent.Summoned) e))
                         .condition(ctx -> !holesInDeck(ctx).isEmpty())
                         .resolve(ctx -> {
                             var holes = holesInDeck(ctx);
@@ -92,7 +92,7 @@ final class JotlScriptsB {
                         (ctx, c) -> c.controller() == ctx.controller() && c.data.isTrap() && c.data.trapType() == TrapType.NORMAL).build()));
 
         // Traptrix Trap Hole Nightmare
-        r.register(SimpleScript.of(29616929L, on("activate", EffectType.CARD_ACTIVATION).destroysTargets()
+        r.register(SimpleScript.of(29616929L, on("activate", EffectType.CARD_ACTIVATION).destroysTargets().threatensMonsters(MonsterThreat.ANY_MONSTER)
                 .condition(ctx -> nightmareSource(ctx) != null)
                 .resolve(ctx -> {
                     var link = ctx.respondingTo();
@@ -108,11 +108,11 @@ final class JotlScriptsB {
     }
 
     private static List<CardInstance> holesInDeck(EffectContext ctx) {
-        return deck(ctx, c -> Filters.isHoleTrap(c.data));
+        return deckCards(ctx, c -> Filters.isHoleTrap(c.data));
     }
 
     private static List<CardInstance> traptrixInDeck(EffectContext ctx) {
-        return deck(ctx, c -> c.data.isMonster() && Filters.isArchetype(c, "Traptrix") && !Filters.hasName(c, "Traptrix Nepenthes"));
+        return deckCards(ctx, c -> c.data.isMonster() && Filters.isArchetype(c, "Traptrix") && !Filters.hasName(c, "Traptrix Nepenthes"));
     }
 
     private static CardInstance nightmareSource(EffectContext ctx) {
@@ -184,6 +184,7 @@ final class JotlScriptsB {
         CardFilter buried = (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller() && c.data.isMonster();
         r.register(SimpleScript.of(14466224L,
                 on("only", EffectType.CONTINUOUS).restriction(RestrictionKind.SPECIAL_SUMMONED_ONLY_PROPERLY, (ctx, c) -> false).build(),
+                on("where", EffectType.CONTINUOUS).restriction(RestrictionKind.PROCEDURE_BANISHES_HAND_FIELD_GRAVEYARD, (ctx, c) -> false).build(),
                 on("procedure", EffectType.CONTINUOUS).cannotNormalSummon().procedure(SummonProcedure.banishingEach(mine, mine, buried)).build(),
                 on("swallow", EffectType.IGNITION).oncePerTurn().threatensMonsters(MonsterThreat.TARGETED_MONSTER)
                         .condition(ctx -> up(ctx.source()) && swallowed(ctx).isEmpty()
@@ -201,7 +202,7 @@ final class JotlScriptsB {
         // Super Defense Robot Elephan — « pas de Matériel Xyz sauf pour un Xyz Machine » : texte lu par MaterialRules.
         r.register(SimpleScript.of(45496268L,
                 on("call", EffectType.TRIGGER).optional().specialSummons()
-                        .when((ctx, e) -> summoned(ctx, e) && normal((DuelEvent.Summoned) e))
+                        .when((ctx, e) -> summoned(ctx, e) && normalOrTribute((DuelEvent.Summoned) e))
                         .condition(ctx -> !robotsInHand(ctx).isEmpty() && ctx.state().player(ctx.controller()).freeMonsterZone() >= 0)
                         .resolve(ctx -> {
                             var found = robotsInHand(ctx);
@@ -223,7 +224,7 @@ final class JotlScriptsB {
                 on("shy", EffectType.CONTINUOUS).restriction(RestrictionKind.NORMAL_SUMMON_REQUIRES,
                         (ctx, c) -> ctx.state().player(ctx.controller()).monsters().stream().noneMatch(m -> m.isFaceUp() && ctx.level(m) >= 5)).build(),
                 on("revive", EffectType.TRIGGER).optional().specialSummons()
-                        .when((ctx, e) -> summoned(ctx, e) && normal((DuelEvent.Summoned) e))
+                        .when((ctx, e) -> summoned(ctx, e) && normalOrTribute((DuelEvent.Summoned) e))
                         .condition(ctx -> ctx.state().player(ctx.controller()).freeMonsterZone() >= 0)
                         .cost(Cost.of(ctx -> !ctx.specialSummonedOutsideExtraThisTurn(ctx.controller()),
                                 ctx -> ctx.restrictThisTurn(RestrictionKind.CONTROLLER_CANNOT_SPECIAL_SUMMON_NON_EXTRA, CardFilter.ANY)))
@@ -244,8 +245,8 @@ final class JotlScriptsB {
                 on("weak", EffectType.CONTINUOUS).originalStats(
                         ctx -> ctx.cardCounter(ctx.source(), UNTRIBUTED) == 1 ? 1300 : ctx.source().originalAtk(),
                         ctx -> ctx.source().originalDef()).build(),
-                on("drill", EffectType.IGNITION).oncePerTurn().condition(ctx -> up(ctx.source()) && !recruits(ctx).isEmpty())
-                        .resolve(ctx -> recruits(ctx).forEach(c -> ctx.setLevelThisTurn(c, 8))).build()));
+                on("drill", EffectType.IGNITION).oncePerTurn().condition(ctx -> up(ctx.source()) && !beastRecruits(ctx).isEmpty())
+                        .resolve(ctx -> beastRecruits(ctx).forEach(c -> ctx.setLevelThisTurn(c, 8))).build()));
 
         // Corrupted Keys
         r.register(SimpleScript.of(67949763L, on("activate", EffectType.CARD_ACTIVATION).specialSummons()
@@ -310,7 +311,7 @@ final class JotlScriptsB {
                 .build()));
 
         // Sixth Sense
-        r.register(SimpleScript.of(3280747L, on("activate", EffectType.CARD_ACTIVATION)
+        r.register(SimpleScript.of(3280747L, on("activate", EffectType.CARD_ACTIVATION).drawsCards()
                 .condition(ctx -> ctx.state().player(ctx.controller()).deck().size() >= 6)
                 .resolve(ctx -> {
                     var numbers = new ArrayList<>(List.of(1, 2, 3, 4, 5, 6));
@@ -379,11 +380,11 @@ final class JotlScriptsB {
         return e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid;
     }
 
-    private static boolean normal(DuelEvent.Summoned s) { return s.type() == SummonType.NORMAL || s.type() == SummonType.TRIBUTE; }
+    private static boolean normalOrTribute(DuelEvent.Summoned s) { return s.type() == SummonType.NORMAL || s.type() == SummonType.TRIBUTE; }
 
     private static boolean xyzSummon(DuelEvent e) { return e instanceof DuelEvent.Summoned s && s.type() == SummonType.XYZ; }
 
-    private static List<CardInstance> deck(EffectContext ctx, java.util.function.Predicate<CardInstance> f) {
+    private static List<CardInstance> deckCards(EffectContext ctx, java.util.function.Predicate<CardInstance> f) {
         return ctx.state().player(ctx.controller()).deck().stream().filter(f).toList();
     }
 
@@ -443,7 +444,7 @@ final class JotlScriptsB {
         return ctx.state().player(ctx.controller()).hand().stream().filter(c -> robot(c) && ctx.canBeSpecialSummoned(c)).toList();
     }
 
-    private static List<CardInstance> recruits(EffectContext ctx) {
+    private static List<CardInstance> beastRecruits(EffectContext ctx) {
         return ctx.state().player(ctx.controller()).monsters().stream()
                 .filter(c -> c.data.isMonster() && ctx.race(c) == MonsterRace.BEAST_WARRIOR && ctx.level(c) == 4).toList();
     }
