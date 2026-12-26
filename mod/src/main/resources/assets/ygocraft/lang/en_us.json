@@ -1674,5 +1674,8 @@
   "ygocraft.option.opponent_hand": "Their hand (random)",
   "ygocraft.select.rebound": "Send a card from where?",
   "ygocraft.select.material": "Choose the monster to attach as material",
-  "ygocraft.ui.action.activate.convert": "Attach"
+  "ygocraft.ui.action.activate.convert": "Attach",
+  "ygocraft.ui.action.activate.ouro#banish": "Banish from GY",
+  "ygocraft.ui.action.activate.ouro#bounce": "Bounce a card",
+  "ygocraft.ui.action.activate.ouro#hand": "Random hand card"
 }

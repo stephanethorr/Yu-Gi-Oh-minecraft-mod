@@ -509,13 +509,16 @@ final class Dt07bScriptsC {
                         .when((ctx, e) -> e instanceof DuelEvent.PhaseChanged p && p.timing() == DamageStepTiming.END
                                 && up(ctx.source()) && ctx.cardCounter(ctx.source(), "zubaba") == 1)
                         .resolve(ctx -> {
-                            ctx.setCardCounter(ctx.source(), "zubaba", 0);
                             List<CardInstance> up = ctx.state().monstersOnField().stream().filter(CardInstance::isFaceUp).toList();
-                            if (up.isEmpty()) return;
+                            if (up.isEmpty()) {
+                                ctx.setCardCounter(ctx.source(), "zubaba", 0);
+                                return;
+                            }
                             int low = up.stream().mapToInt(ctx::effectiveAtk).min().orElse(0);
                             List<CardInstance> weakest = up.stream().filter(c -> ctx.effectiveAtk(c) == low).toList();
                             CardInstance t = weakest.size() == 1 ? weakest.getFirst()
                                     : ctx.select("ygocraft.select.destroy", weakest, 1, 1).getFirst();
+                            ctx.setCardCounter(ctx.source(), "zubaba", 0);
                             if (ctx.destroy(t) && t != ctx.source() && up(ctx.source())) ctx.modifyStats(ctx.source(), -800, 0);
                         }));
 

@@ -1674,5 +1674,8 @@
   "ygocraft.option.opponent_hand": "Main adverse (au hasard)",
   "ygocraft.select.rebound": "Envoyer une carte de où ?",
   "ygocraft.select.material": "Choisissez le monstre à attacher comme Matériel",
-  "ygocraft.ui.action.activate.convert": "Attacher"
+  "ygocraft.ui.action.activate.convert": "Attacher",
+  "ygocraft.ui.action.activate.ouro#banish": "Bannir au Cim.",
+  "ygocraft.ui.action.activate.ouro#bounce": "Renvoyer en main",
+  "ygocraft.ui.action.activate.ouro#hand": "Carte au hasard"
 }
