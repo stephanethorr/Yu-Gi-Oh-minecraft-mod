@@ -7,6 +7,8 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
 
 ## Écarts restants (connus)
 
+- ABYR/CBLZ lot F : Dododo Bot ignore les autres cartes dès sa déclaration d'attaque, mais garde les modificateurs et règles
+  déjà appliqués avant ; Heroic Advance redirige puis suit la Damage Step normale (des effets peuvent encore s'y activer).
 - TDGS : Nitro Warrior (la 2e attaque n'est pas imposée sur le monstre redressé), Psychic Commander (LP payés à la résolution).
 - ABPF / TSHD / spéciaux : Djinn (effet greffé sur le Rituel, tombe si
   annulé) ; Worm Gulse ne compte pas son propre retournement ; Jeton Koa'ki Meiru d'id inventé ; Gravekeeper's Priestess ne donne que le

@@ -92,6 +92,29 @@ class AbyrFTest {
         assertEquals(3500, d.atk(utopia));
     }
 
+    @Test
+    void extraSwordStillCountsWhenDetachedBeforeItResolves() {
+        RealDuel d = main();
+        CardInstance sword = d.monster("Heroic Challenger - Extra Sword", 0), b = d.monster("Beaver Warrior", 0);
+        CardInstance utopia = extra(d, "Number 39: Utopia", 0);
+        summonXyz(d, 0, utopia, sword, b);
+        for (int i = 0; i < 10 && d.e.state().chain().isEmpty(); i++) d.settleOneForTest();
+        d.e.state().moveCard(now(d, sword), ZoneType.GRAVEYARD, 0, -1);
+        d.settle();
+        assertEquals(3500, d.atk(utopia));
+    }
+
+    @Test
+    void extraSwordGainIsNegatedBySkillDrain() {
+        RealDuel d = main();
+        field(d, "Skill Drain", 1);
+        CardInstance sword = d.monster("Heroic Challenger - Extra Sword", 0), b = d.monster("Beaver Warrior", 0);
+        CardInstance utopia = extra(d, "Number 39: Utopia", 0);
+        summonXyz(d, 0, utopia, sword, b);
+        d.settle();
+        assertEquals(2500, d.atk(utopia));
+    }
+
     // ------------------------------------------------------------------ Night Watchman
 
     @Test

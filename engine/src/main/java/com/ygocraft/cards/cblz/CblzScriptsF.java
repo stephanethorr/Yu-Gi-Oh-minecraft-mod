@@ -161,7 +161,8 @@ final class CblzScriptsF {
         // Gagagaback — un « Gagaga » détruit au combat ce tour : ranime les détruits au combat en Défense, 600 dommages chacun.
         r.register(SimpleScript.of(82052602L, on("activate", EffectType.CARD_ACTIVATION).hardOncePerTurn().specialSummons()
                 .allowedInDamageStep().inflictsDamage((ctx, p) -> p == ctx.controller())
-                .condition(ctx -> ctx.battleLossesThisTurn().stream().anyMatch(CblzScriptsF::gagagaName) && room(ctx) && !fallen(ctx).isEmpty())
+                .condition(ctx -> ctx.battleLossesThisTurn().stream().anyMatch(c -> gagagaName(c) && c.zone() != ZoneType.BANISHED)
+                        && room(ctx) && !fallen(ctx).isEmpty())
                 .resolve(ctx -> {
                     var found = fallen(ctx);
                     var me = ctx.state().player(ctx.controller());
@@ -247,6 +248,23 @@ final class CblzScriptsF {
                 .resolve(ctx -> ctx.inflictDamage(ctx.opponent(), 3000)).build()));
     }
 
+    private static EffectDefinition.Builder knight(String key) {
+        return on(key, EffectType.TRIGGER).specialSummons()
+                .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && s.type() == SummonType.NORMAL
+                        && ctx.cardCounter(ctx.source(), DuelEngine.NO_TRIBUTE_KEY) > 0)
+                .resolve(ctx -> {
+                    if (!up(ctx.source())) return;
+                    ctx.modifyStatsUntil(ctx.source(), -1000, 0, EffectContext.Until.END_OF_TURN);
+                    if (!ctx.targets().isEmpty() && ctx.isStillValidTarget(ctx.target(0)) && room(ctx))
+                        ctx.specialSummon(ctx.target(0), ctx.controller(), BattlePosition.FACE_UP_DEFENSE);
+                });
+    }
+
+    private static List<CardInstance> dragons(EffectContext ctx) {
+        return ctx.state().player(ctx.controller()).graveyard().stream().filter(c -> c.data.isMonster()
+                && Filters.hasName(c, "Galaxy-Eyes Photon Dragon") && ctx.canBeSpecialSummoned(c, BattlePosition.FACE_UP_DEFENSE)).toList();
+    }
+
     private static void galaxyCards(CardScriptRegistry r) {
         // Galaxy Wizard — +4 Niveaux jusqu'à la fin du tour ; Sacrifiez-le : cherchez une carte « Galaxy ».
         r.register(SimpleScript.of(98555327L,
@@ -263,17 +281,10 @@ final class CblzScriptsF {
                 on("free", EffectType.CONTINUOUS).restriction(RestrictionKind.MAY_NORMAL_SUMMON_WITHOUT_TRIBUTES_IF,
                         (ctx, c) -> ctx.state().player(ctx.controller()).monsters().stream()
                                 .anyMatch(m -> m.isFaceUp() && (photon(m) || galaxy(m)))).build(),
-                on("knight", EffectType.TRIGGER).specialSummons()
-                        .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && s.type() == SummonType.NORMAL
-                                && ctx.cardCounter(ctx.source(), DuelEngine.NO_TRIBUTE_KEY) > 0)
-                        .target(new Targeting(0, 1, (ctx, c) -> myGrave(ctx, c) && Filters.hasName(c, "Galaxy-Eyes Photon Dragon")
-                                && ctx.canBeSpecialSummoned(c, BattlePosition.FACE_UP_DEFENSE)))
-                        .resolve(ctx -> {
-                            if (!up(ctx.source())) return;
-                            ctx.modifyStatsUntil(ctx.source(), -1000, 0, EffectContext.Until.END_OF_TURN);
-                            if (!ctx.targets().isEmpty() && ctx.isStillValidTarget(ctx.target(0)) && room(ctx))
-                                ctx.specialSummon(ctx.target(0), ctx.controller(), BattlePosition.FACE_UP_DEFENSE);
-                        }).build()));
+                // « Target … (if possible) » : cible obligatoire s'il y en a une, sinon le second effet
+                knight("knight").condition(ctx -> !dragons(ctx).isEmpty())
+                        .target(Targeting.exactly(1, (ctx, c) -> dragons(ctx).contains(c))).build(),
+                knight("knight_alone").condition(ctx -> dragons(ctx).isEmpty()).build()));
 
         // Accellight — sans monstre : un « Photon » / « Galaxy » de Niveau 4 ou moins du Deck ; ni Invocation Normale ni Pose.
         r.register(SimpleScript.of(34838437L, on("activate", EffectType.CARD_ACTIVATION).hardOncePerTurn().specialSummons()

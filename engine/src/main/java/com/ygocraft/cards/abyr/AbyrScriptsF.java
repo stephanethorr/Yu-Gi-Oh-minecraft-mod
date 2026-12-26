@@ -59,9 +59,13 @@ final class AbyrScriptsF {
         r.register(SimpleScript.of(34143852L, on("sword", EffectType.TRIGGER)
                 .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.type() == com.ygocraft.engine.summon.SummonType.XYZ
                         && ctx.source().zone() == ZoneType.OVERLAY && holds(ctx, s.uid()))
-                .resolve(ctx -> ctx.state().player(ctx.controller()).monsters().stream()
-                        .filter(x -> x.isFaceUp() && x.overlayUnits().contains(ctx.source()) && !ctx.effectsNegated(x))
-                        .forEach(x -> ctx.modifyStats(x, 1000, 0))).build()));
+                // le Xyz est noté à l'activation : la carte peut être détachée avant la résolution, il a déjà l'effet
+                .cost(Cost.of(ctx -> true, ctx -> ctx.setCostValue(ctx.state().player(ctx.controller()).monsters().stream()
+                        .filter(x -> x.overlayUnits().contains(ctx.source())).mapToInt(x -> x.uid).findFirst().orElse(-1))))
+                .resolve(ctx -> {
+                    CardInstance x = ctx.costValue() < 0 ? null : ctx.state().card(ctx.costValue());
+                    if (x != null && up(x) && !ctx.effectsNegated(x)) ctx.modifyStats(x, 1000, 0);
+                }).build()));
 
         // Heroic Challenger - Night Watchman — avant le calcul des dommages : détruit le monstre en Défense qu'il attaque.
         r.register(SimpleScript.of(61132951L, on("watch", EffectType.TRIGGER).optional().allowedInDamageStep()
