@@ -971,6 +971,8 @@
   "ygocraft.ui.marker.one_tribute": "Invocable avec 1 Sacrifice",
   "ygocraft.ui.marker.procedure": "Peut s'Invoquer Spécialement d'elle-même",
   "ygocraft.ui.marker.procedure_blocked": "Invocation Spéciale impossible pour le moment",
+  "ygocraft.ui.marker.no_summon_button": "Invocation Normale impossible pour le moment",
+  "ygocraft.ui.marker.no_set_button": "Pose Normale impossible pour le moment",
   "ygocraft.ui.marker.no_tribute": "Invocable Normalement sans Sacrifice",
   "ygocraft.select.banish_field": "Choisissez vos monstres du Terrain à bannir",
   "ygocraft.ui.action.activate.grave_recover": "Reprendre",

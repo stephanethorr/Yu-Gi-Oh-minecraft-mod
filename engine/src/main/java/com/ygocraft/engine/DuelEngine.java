@@ -3019,10 +3019,11 @@ public final class DuelEngine {
         }
         // chaîne résolue pendant une fenêtre de phase, de Damage Step ou d'attaque (Battle Step) : on reste dans la même
         // étape, le joueur du tour reprend la priorité (la fenêtre se rouvre si quelqu'un peut encore répondre)
-        if (flow != Flow.NONE && responseWindow != null && (flow != Flow.ATTACK || pendingAttack != null)) {
+        if (flow != Flow.NONE && responseWindow != null && (flow != Flow.ATTACK || pendingAttack != null && !forcedBattle)) {
             Flow f = flow;
             String w = f == Flow.ATTACK ? "attack:" + pendingAttack[0] : responseWindow;
             if (!openWindow(w, state.turnPlayer(), f)) continueFlow(f);
+            else if (f == Flow.ATTACK && pendingTriggers.isEmpty()) giveAttackPriority(state.turnPlayer());
             return;
         }
         boolean open = flow == Flow.NONE && pendingAttack == null
@@ -3185,10 +3186,17 @@ public final class DuelEngine {
         }
         flow = Flow.ATTACK;
         openResponseWindow("attack:" + attackerUid);
-        state.setPriority(player);                                       // EDOPro : le joueur du tour a la priorité d'abord (Spirit Ryu)
-        if (activatable(player).isEmpty()) state.setPriority(DuelState.opponentOf(player));
-        else windowPassesNeeded = 2;                                     // lui, puis l'adversaire
+        giveAttackPriority(player);
         return null;
+    }
+
+    /** Fenêtre d'attaque : le joueur du tour d'abord s'il peut répondre (puis l'adversaire), sinon l'adversaire seul. */
+    private void giveAttackPriority(int turn) {
+        state.setPriority(turn);
+        if (activatable(turn).isEmpty()) {
+            state.setPriority(DuelState.opponentOf(turn));
+            windowPassesNeeded = 1;
+        } else windowPassesNeeded = 2;
     }
 
     private int[] pendingAttackCost;                                        // {attaquant, joueur, cible} : carte du coût d'attaque demandée
