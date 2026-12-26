@@ -7056,7 +7056,7 @@ public final class DuelEngine {
             if (from.isOnField()) onLeaveField(c);
             CardInstance moved = state.lend(c, ZoneType.DECK, player);
             carryLeaveInfo(c, moved);                                                  // nouvelle instance dans le Deck
-            events.add(new DuelEvent.CardMoved(moved.uid, from, ZoneType.DECK));
+            events.add(new DuelEvent.CardMoved(moved.uid, from, moved.zone()));   // Extra Deck pour une Synchro
             returnedByEffect(moved, from);
             state.shuffleDeck(player, rng);
             return moved;
@@ -8326,7 +8326,7 @@ public final class DuelEngine {
             if (from.isOnField()) onLeaveField(c);
             CardInstance moved = state.moveCard(c, ZoneType.DECK, c.owner, -1);       // -1 = dessous du deck
             carryLeaveInfo(c, moved);                                                  // nouvelle instance dans le Deck
-            events.add(new DuelEvent.CardMoved(moved.uid, from, ZoneType.DECK));
+            events.add(new DuelEvent.CardMoved(moved.uid, from, moved.zone()));   // Extra Deck pour une Synchro
             returnedByEffect(moved, from);
         }
 
@@ -8640,7 +8640,7 @@ public final class DuelEngine {
             if (from.isOnField()) onLeaveField(c);
             CardInstance moved = state.moveCard(c, ZoneType.DECK, c.owner, 0);          // 0 = dessus du deck
             carryLeaveInfo(c, moved);                                                  // nouvelle instance dans le Deck
-            events.add(new DuelEvent.CardMoved(moved.uid, from, ZoneType.DECK));
+            events.add(new DuelEvent.CardMoved(moved.uid, from, moved.zone()));   // Extra Deck pour une Synchro
             returnedByEffect(moved, from);
         }
 

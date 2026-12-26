@@ -166,6 +166,8 @@ public final class DuelState {
             c.place(ZoneType.BANISHED, c.owner, -1);
             return c;
         }
+        // Fusion / Synchro / Xyz / Lien : jamais en main ni dans le Deck, quel que soit le chemin → Extra Deck du propriétaire
+        if (isPrivateList(to) && c.data.isExtraDeck()) { to = ZoneType.EXTRA_DECK; home = c.owner; }
         if (to == ZoneType.DECK) {
             byUid.remove(c.uid);
             all = null;
