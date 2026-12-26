@@ -404,7 +404,9 @@ final class AbyrScriptsB {
                     ctx.setCostValue(ctx.level(chosen.getFirst()));
                     ctx.discard(chosen.getFirst());
                 }))
-                .target(Targeting.exactly(1, (ctx, c) -> up(c) && c.controller() == ctx.opponent() && ctx.level(c) == ctx.costValue())
+                .target(Targeting.exactly(1, (ctx, c) -> up(c) && c.controller() == ctx.opponent() && (ctx.costValue() > 0
+                                ? ctx.level(c) == ctx.costValue()                              // avant le coût : un Niveau défaussable
+                                : pollutantCosts(ctx).stream().anyMatch(h -> ctx.level(h) == ctx.level(c))))
                         .chosenAfterCost())
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);

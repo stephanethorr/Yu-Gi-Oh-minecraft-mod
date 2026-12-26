@@ -74,7 +74,8 @@ class AbyrBTest {
         assertFalse(now(d, hermit).isFaceUp());
         d.endTurn();
         d.endTurn();
-        d.ok(0, new Action.ChangePosition(hermit.uid));
+        d.ok(0, new Action.FlipSummon(hermit.uid));
+        d.settle();
         assertEquals(3, d.e.effectiveLevel(now(d, hermit)));
         assertEquals(1200, d.atk(hermit));
     }
@@ -103,8 +104,7 @@ class AbyrBTest {
         d.deck("Spellbook of Power", 0);
         d.deck("Spellbook of Secrets", 0);
         d.activate(0, d.hand("Spellbook of Secrets", 0));
-        d.passThenPick();
-        d.ok(0, new Action.EndTurn());
+        d.settle();
         fire(d, justice);
         d.settle();
         assertEquals(ZoneType.BANISHED, zone(d, justice));
@@ -179,7 +179,6 @@ class AbyrBTest {
         d.activate(0, fool);
         d.passThenPick(fifth);
         assertEquals(ZoneType.GRAVEYARD, zone(d, fifth));
-        d.ok(0, new Action.EndTurn());
         fire(d, fool);
         d.passAll();
         if (d.decision() instanceof PendingDecision.SelectCards) pick(d, d.where(0, ZoneType.DECK, c -> c.data.name().equals("Dark Magician")).getFirst());
@@ -194,7 +193,7 @@ class AbyrBTest {
         d.deck("Spellbook of Secrets", 0);
         d.deck("Dark Magician", 0);
         d.activate(0, fool);
-        d.passThenPick();
+        d.settle();
         d.endTurn();
         assertNull(d.onField(0, "Dark Magician"));
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, fool));
@@ -240,6 +239,7 @@ class AbyrBTest {
         for (CardInstance c : List.copyOf(d.e.state().player(0).deck())) d.e.state().moveCard(c, ZoneType.BANISHED, 0, -1);
         for (int i = 0; i < 6; i++) d.deck("Spellbook of Power", 0);
         d.activate(0, empress);
+        d.choose(a);
         d.passAll();
         var q = untilQuestion(d);
         assertEquals("ygocraft.select.destroy", q.promptKey());
@@ -333,7 +333,7 @@ class AbyrBTest {
         toUpkeep(d);
         fire(d, tower);
         d.passThenPick(power);
-        assertEquals(1, d.where(0, ZoneType.HAND, c -> true).size(), "1 carte piochée");
+        assertEquals(2, d.where(0, ZoneType.HAND, c -> true).size(), "pioche normale + 1 carte de la Tour");
         assertEquals("Spellbook of Power", d.e.state().player(0).deck().getLast().data.name());
         d.grave("Spellbook of Secrets", 0);
         d.deck("Stoic of Prophecy", 0);
@@ -386,9 +386,12 @@ class AbyrBTest {
         d.endTurn();
         d.ok(1, new Action.NextPhase());
         d.ok(1, new Action.DeclareAttack(foe.uid, m.uid));
-        for (int i = 0; i < 20 && !(d.decision() instanceof PendingDecision.PlaceTrigger); i++) d.settleOneForTest();
-        fire(d, m, ticket);
-        d.settle();
+        for (int i = 0; i < 30 && d.e.state().turnNumber() == 4; i++) {
+            if (d.decision() instanceof PendingDecision.PlaceTrigger t && t.trigger().effectKey().equals("flip"))
+                d.ok(0, new Action.Activate(m.uid, "flip", List.of(ticket.uid)));
+            else if (d.decision() instanceof PendingDecision.OpenGameState) break;
+            else d.settleOneForTest();
+        }
         assertEquals(ZoneType.HAND, zone(d, ticket));
         assertEquals(1, d.where(0, ZoneType.DECK, c -> c.data.name().equals("Madolche Marmalmaide")).size(), "mélangée dans le Deck");
     }
@@ -400,8 +403,9 @@ class AbyrBTest {
         d.deck("Madolche Ticket", 0);
         CardInstance pal = d.setCard("Madolchepalooza", 0);
         d.activate(0, pal);
-        d.passThenPick(m);
-        d.settleOneForTest();
+        d.passAll();
+        d.choose(m);
+        for (int i = 0; i < 6 && !(d.decision() instanceof PendingDecision.PlaceTrigger); i++) d.settleOneForTest();
         fire(d, m);
         d.settle();
         assertEquals(1, d.where(0, ZoneType.HAND, c -> c.data.name().equals("Madolche Ticket")).size());
@@ -443,12 +447,13 @@ class AbyrBTest {
         CardInstance g1 = d.grave("Madolche Baaple", 0), g2 = d.grave("Madolche Ticket", 0);
         CardInstance foe1 = d.monster("Summoned Skull", 1), foe2 = d.setCard("Mirror Force", 1);
         d.activate(0, queen, g1, g2);
+        d.choose(a);
         d.passAll();
         var q = untilQuestion(d);
         d.ok(q.player(), new Action.Select(List.of(foe1.uid, foe2.uid)));
         d.settle();
         assertEquals(0, d.where(1, ZoneType.MONSTER_ZONE, c -> true).size() + d.where(1, ZoneType.SPELL_TRAP_ZONE, c -> true).size());
-        assertEquals(0, d.where(0, ZoneType.GRAVEYARD, c -> c.data.name().startsWith("Madolche")).size());
+        assertEquals(List.of("Madolche Butlerusk"), d.where(0, ZoneType.GRAVEYARD, c -> c.data.name().startsWith("Madolche")).stream().map(c -> c.data.name()).toList(), "il ne reste que le Matériel détaché");
     }
 
     // ---- divers
@@ -474,20 +479,13 @@ class AbyrBTest {
 
     @Test void porteTannhauser() {
         RealDuel d = start();
-        CardInstance a = d.monster("Stoic of Prophecy", 0), b = d.monster("Lord of D.", 0), c = d.monster("Beaver Warrior", 0);
+        CardInstance a = d.monster("Stoic of Prophecy", 0), b = d.monster("Mystical Elf", 0), c = d.monster("Beaver Warrior", 0);
         CardInstance gate = d.hand("Tannhauser Gate", 0);
-        if (d.e.effectiveAtk(b) > 1000) {
-            d.e.state().moveCard(b, ZoneType.GRAVEYARD, 0, -1);
-            b = d.monster("Mystical Elf", 0);
-        }
-        if (d.e.effectiveAtk(b) > 1000) {
-            d.e.state().moveCard(b, ZoneType.GRAVEYARD, 0, -1);
-            b = d.monster("Stoic of Prophecy", 0);
-        }
+        assertFalse(d.offer(0, gate).orElseThrow().targetCandidates().contains(c.uid), "ATK > 1000");
         d.activate(0, gate, a, b);
         d.settle();
-        assertEquals(2, d.e.effectiveLevel(now(d, a)));
-        assertEquals(2, d.e.effectiveLevel(now(d, b)));
+        assertEquals(5, d.e.effectiveLevel(now(d, a)));
+        assertEquals(5, d.e.effectiveLevel(now(d, b)));
     }
 
     @Test void espritPolluant() {
