@@ -95,12 +95,14 @@ final class LtgyScriptsC {
                     if (deck(ctx, trap).isEmpty() || !freeBack(ctx)) return;
                     setFromDeck(ctx, trap);
                     if (ctx.costValue() != 1) return;
-                    List<CardInstance> spells = deck(ctx, spell);
-                    if (spells.isEmpty() || !freeBack(ctx)) return;
-                    List<CardInstance> picked = ctx.select("ygocraft.select.set_st_from_deck", spells, 0, 1);
-                    if (picked.isEmpty()) return;
-                    ctx.setFromHand(picked.getFirst());
-                    ctx.shuffleDeck(ctx.controller());
+                    ctx.andThen(next -> {
+                        List<CardInstance> spells = deck(next, spell);
+                        if (spells.isEmpty() || !freeBack(next)) return;
+                        List<CardInstance> picked = next.select("ygocraft.select.set_st_from_deck", spells, 0, 1);
+                        if (picked.isEmpty()) return;
+                        next.setFromHand(picked.getFirst());
+                        next.shuffleDeck(next.controller());
+                    });
                 }));
 
         // Leopard
@@ -116,14 +118,17 @@ final class LtgyScriptsC {
                 .condition(ctx -> ctx.state().damageTiming() == DamageStepTiming.BEFORE_CALCULATION && battler(ctx) != null
                         && ctx.cardCounter(ctx.source(), "rhino") != battleKey(ctx)
                         && !myFormations(ctx).isEmpty() && !rhinoFodder(ctx).isEmpty())
-                .cost(Cost.of(ctx -> !myFormations(ctx).isEmpty() && !rhinoFodder(ctx).isEmpty(), ctx -> {
-                    ctx.setCardCounter(ctx.source(), "rhino", battleKey(ctx));
-                    CardInstance form = ctx.select("ygocraft.select.send_to_graveyard", myFormations(ctx), 1, 1).getFirst();
-                    CardInstance beast = ctx.select("ygocraft.select.send_to_graveyard", rhinoFodder(ctx), 1, 1).getFirst();
-                    ctx.setCostValue(ctx.originalAtk(beast));
-                    ctx.sendToGraveyard(form);
-                    ctx.sendToGraveyard(beast);
-                }))
+                .cost(Cost.chooseSet("ygocraft.select.send_to_graveyard", ctx -> {
+                            List<CardInstance> out = new ArrayList<>(myFormations(ctx));
+                            out.addAll(rhinoFodder(ctx));
+                            return out;
+                        }, 2, ctx -> !myFormations(ctx).isEmpty() && !rhinoFodder(ctx).isEmpty(),
+                        (ctx, l) -> l.stream().filter(c -> c.zone() == ZoneType.HAND).count() == 1,   // 1 de la main + 1 Formation
+                        (ctx, l) -> {
+                            ctx.setCardCounter(ctx.source(), "rhino", battleKey(ctx));
+                            for (CardInstance c : l) if (c.zone() == ZoneType.HAND) ctx.setCostValue(ctx.originalAtk(c));
+                            l.forEach(ctx::sendToGraveyard);
+                        }))
                 .resolve(ctx -> {
                     CardInstance b = battler(ctx);
                     if (b != null) ctx.modifyStatsUntil(b, ctx.costValue(), 0, EffectContext.Until.END_OF_DAMAGE_STEP);
@@ -149,10 +154,13 @@ final class LtgyScriptsC {
         CardFilter mine = (ctx, c) -> side(ctx, c, ctx.controller()) && (fist(c) || formation(c));
         CardFilter theirs = (ctx, c) -> side(ctx, c, ctx.opponent());
         card(r, 58504745L, on("recall", EffectType.IGNITION).hardOncePerTurn()
-                .condition(ctx -> monsterUp(ctx.source()))
+                .condition(ctx -> monsterUp(ctx.source())
+                        && ctx.state().allCards().stream().filter(c -> theirs.test(ctx, c) && ctx.canBeTargeted(c)).count() >= 2
+                        && ctx.state().allCards().stream().filter(c -> mine.test(ctx, c) && ctx.canBeTargeted(c)).count()
+                        + ctx.source().overlayUnits().stream().filter(c -> fist(c) || formation(c)).count() >= 2)   // détachées : ciblables
                 .cost(Cost.detach(2))
                 .target(Targeting.exactly(4, mine.or(theirs)).withSetRule((ctx, s) -> s.stream().filter(c -> mine.test(ctx, c)).count() == 2
-                        && s.stream().filter(c -> theirs.test(ctx, c)).count() == 2))
+                        && s.stream().filter(c -> theirs.test(ctx, c)).count() == 2).chosenAfterCost())
                 .resolve(ctx -> {
                     for (CardInstance c : ctx.targets()) if (ctx.isStillValidTarget(c)) ctx.shuffleIntoDeckOf(c, c.owner);
                 }));
@@ -325,11 +333,13 @@ final class LtgyScriptsC {
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);
                     if (!ctx.isStillValidTarget(t) || !room(ctx) || !ctx.specialSummon(t, ctx.controller(), ctx.choosePosition(t))) return;
-                    CardInstance back = ctx.state().card(t.uid);
-                    List<CardInstance> units = ctx.state().player(ctx.opponent()).monsters().stream()
-                            .flatMap(m -> m.overlayUnits().stream()).toList();
-                    if (back == null || units.isEmpty()) return;
-                    ctx.moveMaterial(back, ctx.select("ygocraft.select.detach_from_opponent", units, 1, 1).getFirst());
+                    ctx.andThen(next -> {
+                        CardInstance back = next.state().card(t.uid);
+                        List<CardInstance> units = next.state().player(next.opponent()).monsters().stream()
+                                .flatMap(m -> m.overlayUnits().stream()).toList();
+                        if (back == null || back.zone() != ZoneType.MONSTER_ZONE || units.isEmpty()) return;
+                        next.moveMaterial(back, next.select("ygocraft.select.detach_from_opponent", units, 1, 1).getFirst());
+                    });
                 }));
 
         // Aurora Wing

@@ -46,12 +46,13 @@ final class NumhScriptsC {
         card(r, 37364101L,
                 on("unique", EffectType.CONTINUOUS).restriction(RestrictionKind.UNIQUE_FACE_UP, (ctx, c) -> false),
                 on("activate", EffectType.CARD_ACTIVATION)
+                        .condition(ctx -> ctx.state().player(ctx.controller()).spellTraps().stream()
+                                .noneMatch(c -> c != ctx.source() && c.isFaceUp() && c.data.id() == ctx.source().data.id()))
                         .target(Targeting.exactly(1, armed))
                         .resolve(ctx -> {
                             CardInstance t = ctx.target(0);
                             if (ctx.isStillValidTarget(t) && armed.test(ctx, t)) {
                                 ctx.equip(ctx.source(), t, 0, 0);
-                                ctx.setCardCounter(ctx.source(), "stoic", t.uid + 1);
                             }
                         }),
                 on("equip_only", EffectType.CONTINUOUS).restriction(RestrictionKind.DESTROYED_UNLESS, (ctx, c) -> {
@@ -68,9 +69,9 @@ final class NumhScriptsC {
                         .resolve(ctx -> { if (ctx.source().zone().isOnField()) ctx.sendToGraveyard(ctx.source()); }),
                 on("left", EffectType.TRIGGER)
                         .when((ctx, e) -> e instanceof DuelEvent.CardMoved m && m.uid() == ctx.source().uid && m.from().isOnField()
-                                && !m.to().isOnField() && ctx.cardCounter(ctx.source(), "stoic") > 0)
+                                && !m.to().isOnField() && ctx.equipHolderWhenItLeftTheField(ctx.source()) >= 0)
                         .resolve(ctx -> {
-                            CardInstance held = ctx.state().card(ctx.cardCounter(ctx.source(), "stoic") - 1);
+                            CardInstance held = ctx.state().card(ctx.equipHolderWhenItLeftTheField(ctx.source()));
                             if (held != null && held.zone() == ZoneType.MONSTER_ZONE) ctx.destroy(held);
                         }));
 
