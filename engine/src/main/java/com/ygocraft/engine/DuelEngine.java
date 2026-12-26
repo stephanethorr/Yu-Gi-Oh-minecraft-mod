@@ -5184,7 +5184,8 @@ public final class DuelEngine {
 
     /** Règles lues par {@link #ignoresSpell} lui-même : jamais filtrées (récursion). */
     private static final Set<EffectParts.RestrictionKind> SPELL_IMMUNITIES = java.util.EnumSet.of(EffectParts.RestrictionKind.UNAFFECTED_BY_SPELLS,
-            EffectParts.RestrictionKind.UNAFFECTED_BY_OPPONENT_SPELLS, EffectParts.RestrictionKind.UNAFFECTED_BY_SOURCE_OPPONENT_SPELLS);
+            EffectParts.RestrictionKind.UNAFFECTED_BY_OPPONENT_SPELLS, EffectParts.RestrictionKind.UNAFFECTED_BY_SOURCE_OPPONENT_SPELLS,
+            EffectParts.RestrictionKind.UNAFFECTED_BY_TRAPS_AURA);   // Infestation Pandemic : sa propre immunité aux Magies ne l'annule pas
 
     /** Horus LV6, The Legendary Fisherman… : la règle d'une Magie (Swords of Revealing Light) ne concerne pas un monstre insensible aux Magies. */
     private boolean ignoresSpellRule(CardInstance spell, int spellController, CardInstance target, EffectParts.RestrictionKind kind) {

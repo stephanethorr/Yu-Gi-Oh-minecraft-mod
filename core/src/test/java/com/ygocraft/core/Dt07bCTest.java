@@ -750,4 +750,77 @@ class Dt07bCTest {
         assertEquals(1, d.handSize(0));
         assertTrue(d.e.state().player(0).deck().stream().anyMatch(c -> c.data.name().equals("Dark Hole")));
     }
+
+    // ------------------------------------------------------------------ cas limites
+
+    @Test
+    void coppeliaAlsoRespondsToAnOpposingBounce() {
+        RealDuel d = d();
+        CardInstance cop = d.monster("Evilswarm Coppelia", 0), thief = d.monster("Gene-Warped Warwolf", 1);
+        CardInstance bounce = d.setCard("Compulsory Evacuation Device", 1);
+        d.advanceTo(4, Phase.MAIN1);
+        d.activate(1, bounce, cop);
+        d.passAll();
+        assertEquals(ZoneType.HAND, zone(d, cop));
+        trig(d, d.e.state().card(cop.uid), thief);
+        assertEquals(0, now(d, thief).controller());
+    }
+
+    @Test
+    void thunderbirdUsedInTheStandbyPhaseWaitsForTheNextOne() {
+        RealDuel d = d();
+        CardInstance bird = d.monster("Evilswarm Thunderbird", 0);
+        CardInstance mst = d.setCard("Mystical Space Typhoon", 1), other = d.setCard("Dark Hole", 0);
+        d.advanceTo(3, Phase.MAIN1);
+        for (int i = 0; i < 200 && !(d.e.state().turnNumber() == 4 && d.e.state().phase() == Phase.STANDBY); i++) {
+            if (d.decision() instanceof PendingDecision.OpenGameState) d.ok(d.e.state().turnPlayer(), new Action.NextPhase());
+            else d.settleOneForTest();
+        }
+        assertEquals(Phase.STANDBY, d.e.state().phase());
+        d.untilOffered(1, mst);
+        d.activate(1, mst, other);
+        d.untilOffered(0, bird);
+        d.activate(0, bird);
+        d.passAll();
+        d.advanceTo(4, Phase.MAIN1);
+        assertEquals(ZoneType.BANISHED, zone(d, bird), "pas à la Standby Phase en cours");
+        d.advanceTo(5, Phase.MAIN1);
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, bird));
+    }
+
+    @Test
+    void pandemicAlsoStopsTraps() {
+        RealDuel d = d();
+        CardInstance castor = d.monster("Evilswarm Castor", 0), foe = d.monster(FILLER, 1);
+        CardInstance armor = d.setCard("Sakuretsu Armor", 1), pandemic = d.setCard("Infestation Pandemic", 0);
+        d.toBattle(3);
+        d.ok(0, new Action.DeclareAttack(castor.uid, foe.uid));
+        d.untilOffered(1, armor);
+        d.activate(1, armor, castor);
+        d.untilOffered(0, pandemic);
+        d.activate(0, pandemic);
+        settle(d);
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, castor));
+        assertEquals(ZoneType.GRAVEYARD, zone(d, foe), "l'attaque a bien eu lieu");
+    }
+
+    @Test
+    void cattleDriveAlsoStopsYourSetTraps() {
+        RealDuel d = d();
+        d.monster(FILLER, 0);
+        CardInstance trap = d.setCard("Compulsory Evacuation Device", 0);
+        use(d, d.hand("The Big Cattle Drive", 0));
+        assertFalse(offered(d, trap));
+        d.advanceTo(4, Phase.MAIN1);
+        d.untilOffered(0, trap);
+    }
+
+    @Test
+    void finalGestureTwinIsNegated() {
+        RealDuel d = d();
+        CardInstance twin = d.grave("Sangan", 0), sangan = d.monster("Sangan", 0);
+        use(d, d.hand("Final Gesture", 0), sangan);
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, twin));
+        assertTrue(negated(d, now(d, twin)));
+    }
 }
