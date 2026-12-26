@@ -1569,23 +1569,10 @@ public final class DuelEngine {
                 || (special && ruleActive(EffectParts.RestrictionKind.NO_SPECIAL_SUMMONS));
     }
 
-    /** Procédure d'Invocation (« Cannot be Normal Summoned ») déclarée par le script de cette carte, sinon null. */
     /** « Cannot be Normal Summoned/Set » (une procédure d'Invocation depuis la main qui n'est pas « en plus »). */
     private boolean cannotNormalSummon(CardData data) {
         EffectParts.SummonProcedure p = summonProcedureOf(data);
         return p != null && !p.alsoNormalSummonable();
-    }
-
-    private void addProcedureMarker(List<DuelView.Marker> out, CardInstance c) {
-        EffectParts.SummonProcedure proc = c.data.isMonster() && !c.data.isExtraDeck() ? summonProcedureOf(c.data) : null;
-        if (proc == null || proc == EffectParts.SummonProcedure.NONE) return;
-        int pick = proc.banishCount() > 0 || proc.materials() instanceof EffectParts.NoMaterials
-                || hasOwnRule(c, EffectParts.RestrictionKind.PROCEDURE_ALSO_FROM_DECK)
-                || hasOwnRule(c, EffectParts.RestrictionKind.PROCEDURE_ONLY_FROM_DECK) ? DuelView.Marker.PICK_NONE
-                : hasOwnRule(c, EffectParts.RestrictionKind.PROCEDURE_REMOVES_2_A_COUNTERS)
-                || hasOwnRule(c, EffectParts.RestrictionKind.PROCEDURE_TRIBUTES_EITHER_FIELD) ? DuelView.Marker.PICK_ANY_MONSTERS
-                : proc.toOpponentField() ? DuelView.Marker.PICK_OPPONENT_MONSTERS : DuelView.Marker.PICK_OWN_MONSTERS;
-        out.add(new DuelView.Marker(c.uid, DuelView.Marker.PROCEDURE, pick));
     }
 
     private EffectParts.SummonProcedure summonProcedureOf(CardData data) {

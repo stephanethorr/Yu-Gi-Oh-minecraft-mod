@@ -175,7 +175,7 @@ class GaovDCardsTest {
         d.grave("Kuriboh", 0);
         d.monster("Beaver Warrior", 0);                             // l'écran ne doit pas demander de matériel
         assertTrue(d.e.viewFor(0).markersOf(seph.uid).stream()
-                .anyMatch(m -> m.key().equals(com.ygocraft.engine.state.DuelView.Marker.NO_MATERIAL)));
+                .anyMatch(m -> m.key().equals(com.ygocraft.engine.state.DuelView.Marker.PROCEDURE)));
         procedure(d, 0, seph);
         d.settle();
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, seph));
