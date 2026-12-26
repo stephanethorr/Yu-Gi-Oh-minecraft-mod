@@ -49,3 +49,9 @@ Jetons et Pièges-Monstres disparus, cartes sans ATK/DEF, limites de zone ; text
 Xyz (recette : docs/AGENT_START.md) : des « "X" monsters » nommés en Matériels ne sont pas encore lus (`MaterialRules.xyzLine`) :
 étends-le avec un test qui Invoque chacun de tes Xyz. « Niveau N ou moins » = `ctx.levelAtMost(c, N)`, jamais `level() <= N`
 (un Xyz a le Niveau 0). « Special Summoned » par types : ne pas oublier XYZ. Teste les effets annulés APRÈS détachement.
+
+Pièges vus sur LTGY (les lire évite une relecture) :
+- « 1 par tour » partagé main / Cimetière : clés `grave_x#hand` et `grave_x#grave` (ou `grave_x`) ; jamais `x#hand` pour l'une et `grave_x#…` sous un autre nom.
+- Dans un `when`, `ctx.summonOccasionsThisTurn` compte les Invocations (simultanées = 1), `successfulSummonsThisTurn` les monstres.
+- Question de sélection : reprendre une clé `ygocraft.select.*` existante (`grep` dans fr_fr.json), `EffectLabelsTest` échoue sinon.
+- `ctx.endPhaseNow()` agit à la fin de la chaîne : dans un test, `d.passAll()` avant de vérifier (le tour peut être déjà fini).

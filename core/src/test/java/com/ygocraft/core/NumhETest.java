@@ -261,7 +261,7 @@ class NumhETest {
                 case 6 -> assertEquals(ZoneType.GRAVEYARD, zone(d, box));
                 default -> { }
             }
-            if (die != 6) assertTrue(d.e.state().card(box.uid).zone() != ZoneType.MONSTER_ZONE
+            if (die != 6 && die != 4) assertTrue(d.e.state().card(box.uid).zone() != ZoneType.MONSTER_ZONE   // 4 : elle a pu annuler ses propres effets
                     || !d.submit(0, new Action.DeclareAttack(box.uid, foe.uid)).accepted());
         }
         assertEquals(6, seen.size(), "toutes les faces jouées : " + seen);
