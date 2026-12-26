@@ -1752,7 +1752,7 @@
   "ygocraft.select.detach_save": "Quel monstre sauver en détachant 1 Matériel Xyz ? (aucun possible)",
   "ygocraft.ui.action.activate.egg#damage": "800 dommages",
   "ygocraft.ui.action.activate.egg#level": "Niveau 8",
-  "ygocraft.ui.action.activate.grave_punch": "+1000 ATK",
+  "ygocraft.ui.action.activate.grave_punch#grave": "+1000 ATK",
   "ygocraft.ui.action.activate.grave_punch#hand": "+1000 ATK",
   "ygocraft.ui.action.activate.star_shield": "Garde Constellée",
   "ygocraft.ui.action.activate.cheer": "Piocher",

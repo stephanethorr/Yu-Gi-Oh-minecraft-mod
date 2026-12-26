@@ -185,7 +185,7 @@ final class SpecialScriptsZ {
         // Masked Chopper — détruit un monstre adverse au combat : 2000 dommages.
         r.register(SimpleScript.of(87350908L, EffectDefinition.builder("chop", TRIGGER).inflictsDamage(EffectParts.DamageThreat.OPPONENT)
                 .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.byBattle() && ctx.source().zone() == ZoneType.MONSTER_ZONE
-                        && ctx.destroyedByBattleThisTurn(ctx.source()).stream().anyMatch(c -> c.uid == d.uid() && c.owner == ctx.opponent()))
+                        && ctx.destroyedByBattleThisTurn(ctx.source()).stream().anyMatch(c -> c.uid == d.uid() && ctx.controllerWhenItLeftTheField(c) == ctx.opponent()))
                 .resolve(ctx -> ctx.inflictDamage(ctx.opponent(), 2000)).build()));
     }
 

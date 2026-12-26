@@ -41,7 +41,7 @@ final class SpecialScriptsO {
                 EffectDefinition.builder("burn", TRIGGER).inflictsDamage(EffectParts.DamageThreat.OPPONENT)
                         .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.byBattle() && ctx.source().zone() == ZoneType.MONSTER_ZONE
                                 && ctx.destroyedByBattleThisTurn(ctx.source()).stream()
-                                        .anyMatch(c -> c.uid == d.uid() && c.owner == ctx.opponent() && c.zone() == ZoneType.GRAVEYARD))
+                                        .anyMatch(c -> c.uid == d.uid() && ctx.controllerWhenItLeftTheField(c) == ctx.opponent() && c.zone() == ZoneType.GRAVEYARD))
                         .resolve(ctx -> ctx.inflictDamage(ctx.opponent(), 500)).build(),
                 EffectDefinition.builder("spells", CONTINUOUS).onEvent((ctx, e) -> {
                     if (e instanceof DuelEvent.ChainLinkAdded a) {

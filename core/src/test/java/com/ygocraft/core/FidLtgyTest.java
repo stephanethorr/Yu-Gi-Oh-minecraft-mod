@@ -101,4 +101,29 @@ class FidLtgyTest {
         assertEquals(ZoneType.GRAVEYARD, zone(d, eq));
         assertEquals(ZoneType.GRAVEYARD, zone(d, host), "EDOPro : « destroy the equipped monster »");
     }
+
+    @Test
+    void counterpunchIsOncePerTurnFromHandAndGraveyardTogether() {
+        RealDuel d = turn(3);
+        CardInstance boxer = d.monster("Battlin' Boxer Headgeared", 0), foe = d.monster("Blue-Eyes White Dragon", 1);
+        CardInstance inGrave = d.grave("Battlin' Boxer Counterpunch", 0), inHand = d.hand("Battlin' Boxer Counterpunch", 0);
+        attack(d, boxer, foe);
+        d.untilOffered(0, inGrave);
+        assertTrue(d.canUse(0, inHand));
+        d.activate(0, inGrave);
+        d.settle();
+        assertFalse(d.canUse(0, inHand), "une fois par tour, main ou Cimetière");
+    }
+
+    @Test
+    void cheerGirlBurnsWhenTheDestroyedMonsterWasOnlyControlledByTheOpponent() {
+        RealDuel d = turn(3);
+        CardInstance girl = d.summonedMonster("CXyz Dark Fairy Cheer Girl", 0);
+        d.e.state().moveCard(d.hand("Fairy Cheer Girl", 0), ZoneType.OVERLAY, 0, girl.uid);
+        CardInstance mine = d.monster("Kuriboh", 0);
+        d.e.state().switchControl(mine, 1);                              // notre carte, contrôlée par l'adversaire
+        d.hand("Celtic Guardian", 0);
+        attack(d, girl, mine);
+        d.toTrigger(girl);
+    }
 }

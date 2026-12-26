@@ -1752,7 +1752,7 @@
   "ygocraft.select.detach_save": "Which monster do you save by detaching 1 Xyz Material? (none = none)",
   "ygocraft.ui.action.activate.egg#damage": "800 damage",
   "ygocraft.ui.action.activate.egg#level": "Level 8",
-  "ygocraft.ui.action.activate.grave_punch": "+1000 ATK",
+  "ygocraft.ui.action.activate.grave_punch#grave": "+1000 ATK",
   "ygocraft.ui.action.activate.grave_punch#hand": "+1000 ATK",
   "ygocraft.ui.action.activate.star_shield": "Guard Constellar",
   "ygocraft.ui.action.activate.cheer": "Draw",

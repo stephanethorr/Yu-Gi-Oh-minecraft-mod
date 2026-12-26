@@ -107,11 +107,11 @@ public final class SpecialScripts10C {
     /** Ce monstre face recto vient de détruire au combat un monstre adverse, envoyé au Cimetière. */
     public static boolean killed(EffectContext ctx, DuelEvent e) {
         return e instanceof DuelEvent.CardDestroyed d && d.byBattle() && monsterUp(ctx.source())
-                && ctx.destroyedByBattleThisTurn(ctx.source()).stream().anyMatch(c -> c.uid == d.uid() && c.owner == ctx.opponent() && c.zone() == ZoneType.GRAVEYARD);
+                && ctx.destroyedByBattleThisTurn(ctx.source()).stream().anyMatch(c -> c.uid == d.uid() && ctx.controllerWhenItLeftTheField(c) == ctx.opponent() && c.zone() == ZoneType.GRAVEYARD);
     }
 
     private static int lastVictimAtk(EffectContext ctx) {
-        return ctx.destroyedByBattleThisTurn(ctx.source()).stream().filter(c -> c.owner == ctx.opponent())
+        return ctx.destroyedByBattleThisTurn(ctx.source()).stream().filter(c -> ctx.controllerWhenItLeftTheField(c) == ctx.opponent())
                 .reduce((x, y) -> y).map(c -> Math.max(0, ctx.originalAtk(c))).orElse(0);
     }
 
