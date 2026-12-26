@@ -395,7 +395,7 @@ public final class EffectParts {
          */
         UNAFFECTED_BY_OPPONENT_SPELLS,
         /** le monstre concerné n'est pas affecté par les effets des monstres de l'adversaire de son contrôleur (Lone Wolf) */
-        UNAFFECTED_BY_OPPONENT_MONSTER_EFFECTS,
+        UNAFFECTED_BY_OPPONENT_MONSTER_EFFECTS, /** « unaffected by other monster effects » (Evilswarm Thanatos). */ UNAFFECTED_BY_OTHER_MONSTER_EFFECTS,
         /** à la fin de chaque Damage Step, le monstre qui a combattu un monstre concerné est détruit, sans chaîne (Kaminote Blow) */
         DESTROYS_BATTLE_OPPONENTS,
         /** le monstre concerné ne peut pas être choisi comme cible d'une attaque (seul : l'attaque directe reste possible) */

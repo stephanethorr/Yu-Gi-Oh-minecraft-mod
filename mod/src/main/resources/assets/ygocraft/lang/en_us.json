@@ -1688,5 +1688,8 @@
   "ygocraft.select.spellbook_master": "Reveal 1 \"Spellbook\" and target 1 Spell in your GY",
   "ygocraft.ui.action.activate.fate#bounce": "1: Return Set",
   "ygocraft.ui.action.activate.fate#flip": "2: Flip position",
-  "ygocraft.ui.action.activate.fate#banish": "3: Banish"
+  "ygocraft.ui.action.activate.fate#banish": "3: Banish",
+  "ygocraft.ui.action.activate.ouro#banish": "Banish from GY",
+  "ygocraft.ui.action.activate.ouro#bounce": "Bounce a card",
+  "ygocraft.ui.action.activate.ouro#hand": "Random hand card"
 }

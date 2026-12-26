@@ -11,6 +11,9 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
 - ABYR / CBLZ lot B : Spellbook of the Master choisit la Magie copiée avec la carte révélée (coût), sans la « cibler » pour le
   moteur ; Tannhauser Gate ne passe pas devant un « le Niveau devient N ce tour » posé avant ; Madolche Ticket ignore un
   retour fait hors `returnToHand` / mélange au Deck (ex. Piège-Monstre redevenu Posé).
+- ABYR / CBLZ, lot C : The Big Cattle Drive et Constellar Star Cradle gardent leur restriction même si leur activation est
+  annulée ; Kickfire ne compte pas un Jeton FEU détruit ; Evilswarm Coppelia ne voit pas un retrait adverse hors chaîne autre
+  qu'au combat (Sacrifice pour Lava Golem).
 - TDGS : Nitro Warrior (la 2e attaque n'est pas imposée sur le monstre redressé), Psychic Commander (LP payés à la résolution).
 - ABPF / TSHD / spéciaux : Djinn (effet greffé sur le Rituel, tombe si
   annulé) ; Worm Gulse ne compte pas son propre retournement ; Jeton Koa'ki Meiru d'id inventé ; Gravekeeper's Priestess ne donne que le

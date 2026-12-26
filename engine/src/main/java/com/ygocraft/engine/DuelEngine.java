@@ -956,6 +956,8 @@ public final class DuelEngine {
             }
             for (CardInstance c : mats) { state.moveCard(c, ZoneType.GRAVEYARD, c.owner, -1); held.add(c); }
             placeProcedureMonster(m, zone, player, type);
+            if (mats.size() == 1 && com.ygocraft.engine.summon.MaterialRules.xyzOverNamed(m.data, mats.getFirst().data))
+                cardCounters.put(m.uid + ":" + EffectContext.XYZ_ON_TOP, new int[]{m.incarnation(), state.turnNumber()});   // Ptolemy M7
             for (CardInstance c : held) {
                 state.moveCard(c, ZoneType.OVERLAY, player, m.uid);
                 events.add(new DuelEvent.CardMoved(c.uid, ZoneType.MONSTER_ZONE, ZoneType.OVERLAY));
@@ -4626,6 +4628,8 @@ public final class DuelEngine {
             monsterBanishers.put(c.uid, new int[]{c.incarnation(), resolving.controller()});
         if (from == ZoneType.MONSTER_ZONE && to != from && resolving != null)                  // Fortune Lady Light ; shortcut: « par un effet » = pendant un maillon, élargir si une carte hors chaîne l'exige
             leftByEffect.put(c.uid, c.incarnation());
+        if (from == ZoneType.MONSTER_ZONE && to != from && to != ZoneType.OVERLAY && resolving != null)
+            removedBy.put(c.uid, new int[]{c.incarnation(), resolving.controller()});          // Evilswarm Coppelia
         if (c.zone() == ZoneType.GRAVEYARD && from.isOnField() && resolving != null)          // Malice Doll of Demise
             graveSenders.put(c.uid, new Object[]{c.incarnation(), resolving.source().data});
         if (c.zone() == ZoneType.GRAVEYARD && from == ZoneType.HAND && resolving != null)     // Pinecono (envoyé par « Acorno »)
@@ -4663,6 +4667,7 @@ public final class DuelEngine {
     private final Map<Integer, Object[]> arrivedFrom = new HashMap<>(); // monstre du Terrain → {zone d'où il vient, incarnation}
     private final Map<Integer, Object[]> effectSummoners = new HashMap<>(); // uid → {incarnation, carte dont l'effet l'a Invoqué}
     private final Map<Integer, Integer> leftByEffect = new HashMap<>();   // sorti d'une Zone Monstre par un effet : uid → incarnation
+    private final Map<Integer, int[]> removedBy = new HashMap<>();   // uid -> {incarnation, joueur de l'effet qui l'a retiré}
     private final Map<Integer, int[]> monsterBanishers = new HashMap<>(); // uid banni → {incarnation, contrôleur de l'effet de monstre}
     private final Map<Integer, Object[]> costSenders = new HashMap<>();   // uid → {incarnation, carte dont le coût l'a envoyée au Cimetière}
     private final Map<Integer, Object[]> graveSenders = new HashMap<>(); // uid → {incarnation, carte dont l'effet l'a envoyée du Terrain au Cimetière}
@@ -5234,7 +5239,8 @@ public final class DuelEngine {
 
     /** Règles lues par {@link #ignoresSpell} lui-même : jamais filtrées (récursion). */
     private static final Set<EffectParts.RestrictionKind> SPELL_IMMUNITIES = java.util.EnumSet.of(EffectParts.RestrictionKind.UNAFFECTED_BY_SPELLS,
-            EffectParts.RestrictionKind.UNAFFECTED_BY_OPPONENT_SPELLS, EffectParts.RestrictionKind.UNAFFECTED_BY_SOURCE_OPPONENT_SPELLS);
+            EffectParts.RestrictionKind.UNAFFECTED_BY_OPPONENT_SPELLS, EffectParts.RestrictionKind.UNAFFECTED_BY_SOURCE_OPPONENT_SPELLS,
+            EffectParts.RestrictionKind.UNAFFECTED_BY_TRAPS_AURA);   // Infestation Pandemic : sa propre immunité aux Magies ne l'annule pas
 
     /** Horus LV6, The Legendary Fisherman… : la règle d'une Magie (Swords of Revealing Light) ne concerne pas un monstre insensible aux Magies. */
     private boolean ignoresSpellRule(CardInstance spell, int spellController, CardInstance target, EffectParts.RestrictionKind kind) {
@@ -5828,8 +5834,9 @@ public final class DuelEngine {
 
     /** Lone Wolf : le monstre ignore les effets des monstres de l'adversaire de son contrôleur. */
     private boolean ignoresMonster(CardInstance source, int sourceController, CardInstance target) {
-        return source.data.isMonster() && source != target && sourceController != target.controller()
-                && restricted(target, EffectParts.RestrictionKind.UNAFFECTED_BY_OPPONENT_MONSTER_EFFECTS);
+        return source.data.isMonster() && source != target && (sourceController != target.controller()
+                && restricted(target, EffectParts.RestrictionKind.UNAFFECTED_BY_OPPONENT_MONSTER_EFFECTS)
+                || restricted(target, EffectParts.RestrictionKind.UNAFFECTED_BY_OTHER_MONSTER_EFFECTS));      // Evilswarm Thanatos
     }
 
     /** Ce monstre face recto n'est pas affecté par les effets des Pièges (Skill Drain compris). */
@@ -9277,6 +9284,11 @@ public final class DuelEngine {
             if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp()) return;
             silentMutation = true;
             gainedEffects.computeIfAbsent(c.uid, k -> new ArrayList<>()).add(new long[]{c.incarnation(), state.turnNumber(), cardId, 1});
+        }
+
+        @Override public boolean removedByOpponentEffect(CardInstance c) {
+            int[] by = removedBy.get(c.uid);
+            return by != null && by[0] == c.incarnation() && by[1] != controller;
         }
 
         @Override public boolean leftFieldByEffect(CardInstance c) {

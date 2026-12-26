@@ -574,8 +574,23 @@ public final class MaterialRules {
     private static final java.util.regex.Pattern XYZ_OVER = java.util.regex.Pattern.compile(
             "You can also Xyz Summon this card by using a Rank (\\d+) or (\\d+) Xyz Monster you control as material");
 
+    /** « … by using a "Constellar" Xyz Monster you control as the Xyz Material, other than "…" » (Ptolemy M7). */
+    private static final java.util.regex.Pattern XYZ_OVER_NAMED = java.util.regex.Pattern.compile(
+            "You can also Xyz Summon this card by using a \"([^\"]+)\" Xyz Monster you control as the Xyz Material, other than \"([^\"]+)\"");
+
+    /** « cannot be used as an Xyz Material …, except for the Xyz Summon of a "Constellar" monster » (Constellar Siat). */
+    private static final java.util.regex.Pattern XYZ_ONLY_FOR =
+            java.util.regex.Pattern.compile("except for the Xyz Summon of a \"([^\"]+)\" monster");
+
+    public static boolean xyzOverNamed(CardData xyz, CardData material) {
+        var m = XYZ_OVER_NAMED.matcher(xyz.text());
+        return m.find() && material.isMonster() && material.monster().isXyz()
+                && material.name().contains(m.group(1)) && !material.name().equals(m.group(2));
+    }
+
     /** « … by using a Rank 5 or 6 Xyz Monster you control as material » (Gaia Dragon) : ce monstre seul suffit. */
     public static boolean xyzOver(CardData xyz, CardData material) {
+        if (xyzOverNamed(xyz, material)) return true;
         var m = XYZ_OVER.matcher(xyz.text());
         return m.find() && material.isMonster() && material.monster().isXyz()
                 && (material.monster().rank() == Integer.parseInt(m.group(1)) || material.monster().rank() == Integer.parseInt(m.group(2)));
@@ -591,6 +606,10 @@ public final class MaterialRules {
         XyzLine line = xyzLine(xyz);
         if (xyz.monster().race() != MonsterRace.WARRIOR && materials.stream()                        // Double Lance
                 .anyMatch(m -> m.text().contains("except for the Xyz Summon of a Warrior-Type monster"))) return false;
+        for (CardData mat : materials) {                                                            // Constellar Siat
+            var only = XYZ_ONLY_FOR.matcher(mat.text());
+            if (only.find() && !xyz.name().contains(only.group(1))) return false;
+        }
         if (line == null || !allMonsters(materials) || materials.size() < line.count()
                 || !line.orMore() && materials.size() != line.count()) return false;
         if (levels.stream().anyMatch(l -> l != line.level())) return false;

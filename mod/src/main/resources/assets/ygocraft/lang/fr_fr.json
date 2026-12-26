@@ -1688,5 +1688,8 @@
   "ygocraft.select.spellbook_master": "Révélez 1 « Livre de Magie » et ciblez 1 Magie du Cimetière",
   "ygocraft.ui.action.activate.fate#bounce": "1 : Renvoyer",
   "ygocraft.ui.action.activate.fate#flip": "2 : Position",
-  "ygocraft.ui.action.activate.fate#banish": "3 : Bannir"
+  "ygocraft.ui.action.activate.fate#banish": "3 : Bannir",
+  "ygocraft.ui.action.activate.ouro#banish": "Bannir au Cim.",
+  "ygocraft.ui.action.activate.ouro#bounce": "Renvoyer en main",
+  "ygocraft.ui.action.activate.ouro#hand": "Carte au hasard"
 }

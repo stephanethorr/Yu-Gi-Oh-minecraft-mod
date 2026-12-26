@@ -68,6 +68,10 @@ public interface EffectContext {
     /** Même chose pour le joueur {@code player} (ex. Painful Choice : l'adversaire choisit parmi 5 cartes montrées). */
     List<CardInstance> selectRevealed(int player, String promptKey, List<CardInstance> candidates, int min, int max);
     // ---- actions ----
+    /** Compteur posé sur un Xyz Invoqué par-dessus un autre ce tour-ci (valeur : le tour ; Constellar Ptolemy M7). */
+    String XYZ_ON_TOP = "xyz_on_top";
+    /** Ce monstre a quitté sa Zone Monstre par un effet de l'adversaire du joueur de cet effet (Evilswarm Coppelia). */
+    boolean removedByOpponentEffect(CardInstance c);
     boolean destroy(CardInstance c);
     /**
      * Détruit ces cartes en même temps (« destroy all cards … ») : une Union détruite avec son monstre ne peut pas être
