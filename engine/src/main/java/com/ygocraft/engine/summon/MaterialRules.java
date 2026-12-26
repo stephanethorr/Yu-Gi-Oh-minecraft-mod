@@ -481,7 +481,7 @@ public final class MaterialRules {
             CardData m = materials.get(i);
             String need = typed.group(tuning.get(i) ? 1 : 2);
             if ("Gemini".equals(need)) { if (!m.isGemini()) return false; }
-            else if (need != null && !m.monster().attribute().name().equals(need) && !m.monster().race().name().equalsIgnoreCase(need.replace('-', '_').replace(' ', '_')) && !also.test(i, need))
+            else if (need != null && !(need.equals("Normal") && m.isNormalMonster()) && !m.monster().attribute().name().equals(need) && !m.monster().race().name().equalsIgnoreCase(need.replace('-', '_').replace(' ', '_')) && !also.test(i, need))
                 return false;
         }
         var tunerAndFamily = TYPED_TUNER_NAMED_OTHERS.matcher(synchro.text());   // « 1 FIRE Tuner + … non-Tuner "Fire Fist" monsters »

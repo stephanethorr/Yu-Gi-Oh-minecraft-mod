@@ -591,6 +591,10 @@ public final class EffectParts {
         NO_SPELLS,
         /** son contrôleur ne subit aucun dommage de combat des combats où se trouve le monstre concerné (Amazoness Fighter) */
         NO_BATTLE_DAMAGE_IN_ITS_BATTLES,
+        /** aucun joueur ne subit de dommages de combat des combats où se trouve le monstre concerné (Dragon Shield) */
+        NO_BATTLE_DAMAGE_EITHER_PLAYER_IN_ITS_BATTLES,
+        /** tant que la carte est dans VOTRE Cimetière : aucun dommage d'effet infligé par les cartes filtrées (Sargasso Lighthouse) */
+        NO_EFFECT_DAMAGE_FROM_WHILE_IN_GRAVEYARD,
         /** les dommages de combat que subirait son contrôleur dans les combats du monstre concerné vont à l'adversaire (Amazoness Swords Woman) */
         REFLECT_BATTLE_DAMAGE,
         /** les dommages de combat que subit son contrôleur dans les combats du monstre concerné sont AUSSI infligés à l'adversaire */

@@ -984,6 +984,9 @@ public interface EffectContext {
     /** Trial and Tribulation : monstres (Jetons exclus) Sacrifiés par ce joueur ce tour-ci. */
     int monstersTributedThisTurn(int player);
 
+    /** Effet différé, appliqué une fois au début de la Battle Phase de CE tour (rien s'il n'y en a pas). */
+    void atStartOfBattlePhase(EffectParts.Resolution r);
+
     /** Effet différé, appliqué une fois à la fin de la Battle Phase de CE tour (ou au début de la Main Phase 2 / End Phase s'il n'y en a pas). */
     void atEndOfBattlePhase(EffectParts.Resolution r);
 

@@ -1201,7 +1201,7 @@ public final class DuelEngine {
         if (com.ygocraft.engine.summon.MaterialRules.synchro(m.data, mats.stream().map(c -> c.data.withName(com.ygocraft.engine.effect.Filters.nameOf(c))).toList(), levels,
                 mats.stream().map(c -> c.data.monster().isTuner() || restricted(c, EffectParts.RestrictionKind.TREATED_AS_TUNER)
                         || counter(c, EffectContext.TUNER_COUNTER) > 0).toList(),
-                (i, need) -> java.util.Arrays.stream(com.ygocraft.engine.card.Attribute.values())
+                (i, need) -> need.equals("Normal") && mats.get(i).isNormalMonster() || java.util.Arrays.stream(com.ygocraft.engine.card.Attribute.values())
                         .anyMatch(a -> a.name().equals(need) && new Ctx(mats.get(i), mats.get(i).controller(), List.of()).hasAttribute(mats.get(i), a))))
             return true;
         for (int i = from; i < mats.size(); i++) {
@@ -1894,7 +1894,7 @@ public final class DuelEngine {
                 && restricted(state.chain().top().source(), EffectParts.RestrictionKind.OPPONENT_CANNOT_RESPOND_TO_EFFECTS)) return false;   // Zektarrow
         // effet d'une carte annulée (sous Skill Drain, un monstre peut quand même activer son effet : annulé à la résolution)
         if (e.type() != EffectType.CARD_ACTIVATION && effectsNegatedBesidesSkillDrain(c)) return false;   // Skill Drain seul : encore activable
-        if (e.oncePerTurn() && softOptUsed.contains(c.uid + ":" + e.key())) return false;
+        if (e.oncePerTurn() && softOptUsed.contains(softKey(c, e))) return false;
         if (e.key().startsWith(BORROWED) && softOptUsed.contains(c.uid + ":" + BORROWED)) return false;
         if (lockedNames.contains(player + ":" + c.data.name())) return false;      // ex. après Sangan / Witch of the Black Forest
         if (e.hardOncePerTurn() && hardOptUsed.contains(hardKey(player, c, e))) return false;
@@ -2118,7 +2118,7 @@ public final class DuelEngine {
             faceUpClock.put(c.uid, new int[]{c.incarnation(), ++clock});
         }
         // 2) OPT, 3) coût (avant « ; »), 4) maillon
-        if (e.oncePerTurn()) softOptUsed.add(c.uid + ":" + e.key());
+        if (e.oncePerTurn()) softOptUsed.add(softKey(c, e));
         if (e.key().startsWith(BORROWED)) softOptUsed.add(c.uid + ":" + BORROWED);
         if (e.hardOncePerTurn()) hardOptUsed.add(hardKey(player, c, e));
         List<CardInstance> targets = a.targetUids().stream().map(state::card).toList();
@@ -4220,6 +4220,11 @@ public final class DuelEngine {
     }
 
     /** Le joueur {@code p} contrôle l'un des deux monstres du combat en cours, porteur de cette règle (Amazoness). */
+    private boolean noBattleDamageForAnyone() {
+        var kind = EffectParts.RestrictionKind.NO_BATTLE_DAMAGE_EITHER_PLAYER_IN_ITS_BATTLES;
+        return battlerRule(0, kind) || battlerRule(1, kind);
+    }
+
     private boolean battlerRule(int p, EffectParts.RestrictionKind kind) {
         if (pendingAttack == null) return false;
         CardInstance a = state.card(pendingAttack[0]);
@@ -4246,6 +4251,7 @@ public final class DuelEngine {
         if (battlerRule(player, EffectParts.RestrictionKind.REFLECT_BATTLE_DAMAGE)) player = DuelState.opponentOf(player);   // Amazoness Swords Woman
         else if (reflecting(player)) player = DuelState.opponentOf(player);                                                  // Dimension Wall
         if (battlerRule(player, EffectParts.RestrictionKind.NO_BATTLE_DAMAGE_IN_ITS_BATTLES)) return;                        // Amazoness Fighter
+        if (noBattleDamageForAnyone()) return;                                                  // Dragon Shield
         CardInstance ur = state.card(sourceUid);                                                // Machine Lord Ur
         if (ur != null && player != ur.controller() && restricted(ur, EffectParts.RestrictionKind.OPPONENT_TAKES_NO_DAMAGE_FROM)) return;
         if (damageBlocked(player, state.card(sourceUid), true)) return;                                          // Spirit Barrier
@@ -4307,6 +4313,12 @@ public final class DuelEngine {
      * (Terrain, Cimetière, bannie…) dont un effet réagit à cet événement le met en attente ; les déclencheurs
      * simultanés sont ensuite ordonnés par SEGOC. Un même effet d'une même carte n'est déclenché qu'une fois par action.
      */
+    /** « Once per turn » d'une carte : les effets « groupe#nom » le partagent. */
+    private static String softKey(CardInstance c, EffectDefinition e) {
+        int hash = e.key().indexOf('#');
+        return c.uid + ":" + (hash < 0 ? e.key() : e.key().substring(0, hash));
+    }
+
     private static String hardKey(int player, CardInstance c, EffectDefinition e) {
         int hash = e.key().indexOf('#');   // « groupe#effet » : limite partagée, depuis la main comme depuis le Cimetière (« grave_ »)
         String group = hash < 0 ? e.key() : e.key().substring(0, hash);
@@ -4459,7 +4471,7 @@ public final class DuelEngine {
                 if (!queued.isEmpty() && queued.contains(c.uid + ":" + e.key())) continue;   // chaîne construite seulement si utile (fuzz)
                 if (effectsNegated(c) || flipEffectsNegated(c) || prohibited(c) || monsterEffectsBlocked(c)) continue;  // ex. Piège Continu sous Jinzo ; carte interdite (Prohibition)
                 if ((c.data.isSpell() || c.data.isTrap()) && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_ACTIVATED)) continue;   // Wattgiraffe / Wattfox : déclencheurs aussi
-                if (e.oncePerTurn() && softOptUsed.contains(c.uid + ":" + e.key())) continue;
+                if (e.oncePerTurn() && softOptUsed.contains(softKey(c, e))) continue;
                 if (e.hardOncePerTurn() && hardOptUsed.contains(hardKey(c.controller(), c, e))) continue;
                 Ctx ctx = new Ctx(c, c.controller(), List.of());
                 int who = c.controller();
@@ -4678,6 +4690,7 @@ public final class DuelEngine {
         state.setBattleStep(step);
         if (step != BattleStep.BATTLE) replayAttacker = -1;     // le rejeu ne survit pas à un changement d'étape
         events.add(new DuelEvent.PhaseChanged(p, step, null));
+        if (p == Phase.BATTLE && step == BattleStep.START) runPhaseHooks("battle_start");
         if ((p == Phase.BATTLE && step == BattleStep.END) || p == Phase.MAIN2 || p == Phase.END) {
             if (resolving == null) runPhaseHooks("battle_end");
             else battleEndDue = true;          // Negate Attack : pas au milieu de sa résolution (Miracle Flipper), à la fin de la chaîne
@@ -5400,6 +5413,12 @@ public final class DuelEngine {
                 if (e.restriction() != null && blocksDamage(e.restriction().kind(), battle)
                         && e.restriction().affected().test(new Ctx(s, player, List.of()), src)) return true;
         }
+        if (!battle) for (CardInstance s : state.player(player).graveyard()) {
+            if (!mayDeclare(s, EffectParts.RestrictionKind.NO_EFFECT_DAMAGE_FROM_WHILE_IN_GRAVEYARD)) continue;
+            for (EffectDefinition e : effectsOf(s))
+                if (e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.NO_EFFECT_DAMAGE_FROM_WHILE_IN_GRAVEYARD
+                        && e.restriction().affected().test(new Ctx(s, player, List.of()), src)) return true;
+        }
         return false;
     }
 
@@ -5990,6 +6009,7 @@ public final class DuelEngine {
         for (int p = 0; p < 2; p++)
             if (battlerRule(p, EffectParts.RestrictionKind.REFLECT_BATTLE_DAMAGE) || reflecting(p)) { out[1 - p] += out[p]; out[p] = 0; }   // Swords Woman, Dimension Wall
         for (int p = 0; p < 2; p++) if (battlerRule(p, EffectParts.RestrictionKind.NO_BATTLE_DAMAGE_IN_ITS_BATTLES)) out[p] = 0;   // Fighter
+        if (noBattleDamageForAnyone()) { out[0] = 0; out[1] = 0; }                                             // Dragon Shield
         for (int p = 0; p < 2; p++) if (halvedBattleDamage[p] || halvedAllDamage[p] == state.turnNumber()) out[p] /= 2;
         for (int p = 0; p < 2; p++) if (noBattleDamage[p] || nextBattleDamageZero[p] == state.turnNumber()) out[p] = 0;   // Kuriboh…
         if (damageBlocked(defender, atk, true)) out[defender] = 0;                // Spirit Barrier, Hallowed Life Barrier
@@ -7166,6 +7186,10 @@ public final class DuelEngine {
             for (int[] t : turnTributesAndDiscards)
                 if (t[0] == state.turnNumber() && t[1] == player && t[2] == race.ordinal()) n++;
             return n;
+        }
+
+        @Override public void atStartOfBattlePhase(EffectParts.Resolution r) {
+            phaseHooks.add(new Object[]{state.turnNumber(), "battle_start", source, controller, r});
         }
 
         @Override public void atEndOfBattlePhase(EffectParts.Resolution r) {
