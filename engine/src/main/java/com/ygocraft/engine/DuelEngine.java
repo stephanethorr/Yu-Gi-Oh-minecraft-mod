@@ -4251,8 +4251,8 @@ public final class DuelEngine {
      * simultanés sont ensuite ordonnés par SEGOC. Un même effet d'une même carte n'est déclenché qu'une fois par action.
      */
     private static String hardKey(int player, CardInstance c, EffectDefinition e) {
-        int hash = e.key().indexOf('#');   // « groupe#effet » : limite partagée, depuis la main comme depuis le Cimetière (« grave_ »)
-        return player + ":" + c.data.id() + ":" + (hash < 0 ? e.key() : e.key().substring(e.key().startsWith("grave_") ? 6 : 0, hash));
+        int hash = e.key().indexOf('#');   // « groupe#effet » : limite partagée, Cimetière compris (« grave_ ») ; « x#hand » = le même effet que « x »
+        return player + ":" + c.data.id() + ":" + (hash < 0 ? e.key() : e.key().substring(e.key().startsWith("grave_") && !e.key().endsWith("#hand") ? 6 : 0, hash));
     }
 
     /** L'activation du maillon est annulée : elle ne compte plus (« you have activated », « You can only activate 1 per turn »). */

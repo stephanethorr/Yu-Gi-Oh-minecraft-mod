@@ -260,4 +260,20 @@ class LtgyPlayEffectsWireTest {
         assertEquals(ZoneType.MONSTER_ZONE, k.zone(gram), state(k));
         assertEquals(ZoneType.MONSTER_ZONE, k.zone(bw), state(k));
     }
+
+    @Test
+    void counterpunchFromHandAndGraveyardSharesItsOncePerTurn() {
+        Bp01WireKit k = Bp01WireKit.turn(3);
+        CardInstance boxer = k.mon("Battlin' Boxer Headgeared", 0), foe = k.mon("Summoned Skull", 1);
+        CardInstance first = k.hand("Battlin' Boxer Counterpunch", 0), second = k.grave("Battlin' Boxer Counterpunch", 0);
+        k.sync();
+        k.battle(3);
+        k.attack(boxer, foe);
+        for (int i = 0; i < 20 && !k.offered(0, first); i++) k.send(k.w.acting(), new Action.Pass());
+        k.act(0, first);
+        for (int i = 0; i < 20 && k.w.prompt[k.w.acting()].kind() == PromptKind.RESPOND; i++) {
+            assertFalse(k.offered(0, second), "une fois par tour, main ou Cimetière");
+            k.send(k.w.acting(), new Action.Pass());
+        }
+    }
 }
