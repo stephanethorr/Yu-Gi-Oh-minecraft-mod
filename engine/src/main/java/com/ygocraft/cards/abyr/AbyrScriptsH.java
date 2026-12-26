@@ -6,6 +6,7 @@ import com.ygocraft.cards.mrd.MrdScripts;
 import com.ygocraft.cards.rds.RdsScriptsC;
 import com.ygocraft.engine.card.MonsterRace;
 import com.ygocraft.engine.card.SpellSpeed;
+import com.ygocraft.engine.phase.DamageStepTiming;
 import com.ygocraft.engine.phase.Phase;
 import com.ygocraft.engine.card.Attribute;
 import com.ygocraft.engine.effect.CardScriptRegistry;
@@ -186,17 +187,17 @@ final class AbyrScriptsH {
 
         // House Duston
         add(r, 40343749L,
+                // « face-up at the start of the Damage Step » : noté là (l'observateur ne tourne que face recto)
                 on("noted", CONTINUOUS).onEvent((ctx, e) -> {
-                    if (e instanceof DuelEvent.AttackDeclared a && a.targetUid() == ctx.source().uid)
-                        ctx.setCardCounter(ctx.source(), "duston_up", ctx.source().isFaceUp() ? 1 : 0);
-                    else if (e instanceof DuelEvent.AttackDeclared a && a.attackerUid() == ctx.source().uid)
-                        ctx.setCardCounter(ctx.source(), "duston_up", 1);
+                    if (e instanceof DuelEvent.PhaseChanged p && p.timing() == DamageStepTiming.START
+                            && (ctx.attacker() == ctx.source() || ctx.attackTarget() == ctx.source()) && ctx.source().isFaceUp())
+                        ctx.setCardCounter(ctx.source(), "duston_up", ctx.state().turnNumber());
                 }).build(),
                 on("house", TRIGGER).optional().specialSummons().allowedInDamageStep()
                         .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.uid() == ctx.source().uid
                                 && ctx.source().zone() == ZoneType.GRAVEYARD && ctx.destroyedBy(ctx.source()) == ctx.opponent()
                                 && ctx.controllerWhenItLeftTheField(ctx.source()) == ctx.controller()
-                                && (d.byBattle() ? ctx.previousCardCounter(ctx.source(), "duston_up") == 1
+                                && (d.byBattle() ? ctx.previousCardCounter(ctx.source(), "duston_up") == ctx.state().turnNumber()
                                         : ctx.destroyedOnFieldThisTurn(ctx.source()) && ctx.wasFaceUpWhenItLeftTheField(ctx.source())))
                         .condition(ctx -> dustons(ctx).size() >= 2 && zonesOf(ctx, ctx.controller()) > 0 && zonesOf(ctx, ctx.opponent()) > 0)
                         .resolve(AbyrScriptsH::houseDuston).build());
@@ -317,10 +318,11 @@ final class AbyrScriptsH {
                             if (m != null) ctx.modifyStats(m, 400, 0);
                         }).build(),
                 on("jam", CONTINUOUS).onEvent((ctx, e) -> {
-                    if (!(e instanceof DuelEvent.AttackDeclared a)) return;
-                    CardInstance m = ctx.equippedMonster(ctx.source());
-                    if (m == null) return;
-                    int other = a.attackerUid() == m.uid ? a.targetUid() : a.targetUid() == m.uid ? a.attackerUid() : -1;
+                    boolean start = e instanceof DuelEvent.PhaseChanged p && p.timing() == DamageStepTiming.START;   // attaque détournée
+                    if (!start && !(e instanceof DuelEvent.AttackDeclared)) return;
+                    CardInstance m = ctx.equippedMonster(ctx.source()), atk = ctx.attacker(), def = ctx.attackTarget();
+                    if (m == null || atk == null || def == null) return;
+                    int other = atk == m ? def.uid : def == m ? atk.uid : -1;
                     CardInstance victim = other < 0 ? null : ctx.state().card(other);
                     if (victim != null && victim.controller() != ctx.controller()) ctx.negateEffectsThisBattlePhase(victim);
                 }).build());
