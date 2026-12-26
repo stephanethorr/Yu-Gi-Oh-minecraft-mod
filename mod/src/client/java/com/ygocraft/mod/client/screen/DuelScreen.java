@@ -385,6 +385,7 @@ public final class DuelScreen extends Screen {
             case DuelView.Marker.BORROWED_TRIBUTE -> "\u2620";
             case DuelView.Marker.BORROWED_MATERIAL -> "\u21C4";
             case DuelView.Marker.NO_TRIBUTE -> "0\u2605";
+            case DuelView.Marker.NO_NORMAL_SUMMON -> "\u2718";
             case DuelView.Marker.ONE_TRIBUTE -> "1\u2605";
             case DuelView.Marker.PROCEDURE -> "\u2191";
             case DuelView.Marker.PROCEDURE_BLOCKED -> "";
@@ -1078,7 +1079,8 @@ public final class DuelScreen extends Screen {
                 acts.add(action("ygocraft.ui.action.special_summon", () -> beginHandProcedure(c.uid(), v, me)));
             if (c.zone() == ZoneType.HAND && main && info.isMonster() && !info.needsSpecialProcedure() && !nomi) {
                 int tributes = tributesFor(c, info);
-                acts.add(action("ygocraft.ui.action.summon", () -> summon(c.uid(), fewerForSummon(c, tributes), false)));
+                if (duel.view().markersOf(c.uid()).stream().noneMatch(m -> m.key().equals(DuelView.Marker.NO_NORMAL_SUMMON)))
+                    acts.add(action("ygocraft.ui.action.summon", () -> summon(c.uid(), fewerForSummon(c, tributes), false)));
                 if (!ClientCardData.mustTributeThree(c.cardId())) acts.add(action("ygocraft.ui.action.set", () -> summon(c.uid(), tributes, true)));
             } else if (c.zone() == ZoneType.HAND && main && info.isMonster() && ClientCardData.normalSetOnly(c.cardId())) {
                 int tributes = tributesFor(c, info);   // « (but can be Normal Set) »

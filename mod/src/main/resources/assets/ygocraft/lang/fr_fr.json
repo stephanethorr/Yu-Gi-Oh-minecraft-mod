@@ -372,6 +372,7 @@
   "ygocraft.ui.pick.materials": "Matériels : %s / %s",
   "ygocraft.ui.pick.pendulum": "Monstres à Invoquer par Pendule : %s / %s",
   "ygocraft.ui.extra_deck": "Votre Extra Deck (Synchro / Xyz / Lien : choisissez-en un puis ses matériels)",
+  "ygocraft.ui.marker.no_normal_summon": "Ne peut pas être Invoqué Normalement ce tour",
   "ygocraft.ui.marker.turns_left": "Reste sur le Terrain encore %s tour(s) adverse(s)",
   "ygocraft.ui.marker.no_attack_until": "Ne peut pas attaquer jusqu'au tour %s inclus",
   "ygocraft.ui.marker.destroyed_on": "Sera détruit à la fin du tour %s",
