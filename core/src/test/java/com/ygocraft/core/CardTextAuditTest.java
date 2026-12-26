@@ -108,6 +108,7 @@ class CardTextAuditTest {
             Map.entry("96930127:and if you do, banish", "Chain Dog : « banish it when it leaves the field » (banishWhenItLeaves), pas un envoi immédiat"),
             Map.entry("91148083:and if you do, banish", "détruit le monstre donné, puis bannit les AUTRES cartes adverses"),
             Map.entry("66499018:and if you do, banish", "Flame Tiger : « banish it when it leaves the field » (banishWhenItLeaves)"),
+            Map.entry("60080151:and if you do, banish", "Memory of an Adversary : subit les dommages puis bannit l'attaquant (rien n'est détruit)"),
             Map.entry("91349449:and if you do, banish", "Lightray Sorcerer : mélange la cible 1 puis bannit la cible 2 (rien n'est détruit)"),
             Map.entry("99188141:and if you do, banish", "Huge Revolution : annule l'activation puis bannit la carte (rien n'est détruit)"),
             Map.entry("65703851:and if you do, banish", "Debunk : annule l'activation (negateActivationOnly) puis bannit la carte : rien n'est détruit"),

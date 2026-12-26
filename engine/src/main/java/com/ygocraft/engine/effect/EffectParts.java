@@ -432,6 +432,12 @@ public final class EffectParts {
         UNAFFECTED_BY_OPPONENT_SPELLS,
         /** le monstre concerné n'est pas affecté par les effets des monstres de l'adversaire de son contrôleur (Lone Wolf) */
         UNAFFECTED_BY_OPPONENT_MONSTER_EFFECTS, /** « unaffected by other monster effects » (Evilswarm Thanatos). */ UNAFFECTED_BY_OTHER_MONSTER_EFFECTS,
+        /** « No Summon of a [filtre] monster can be negated » (Spell Wall), flottante */
+        SUMMONS_CANNOT_BE_NEGATED,
+        /** « When a [filtre] monster is Summoned, your opponent cannot activate cards or effects » (Spell Wall), flottante */
+        OPPONENT_CANNOT_ANSWER_SUMMON,
+        /** « Special Summon this card (from your hand) by removing 4 Ice Counters from anywhere on the field » */
+        PROCEDURE_REMOVES_4_ICE_COUNTERS,
         /** à la fin de chaque Damage Step, le monstre qui a combattu un monstre concerné est détruit, sans chaîne (Kaminote Blow) */
         DESTROYS_BATTLE_OPPONENTS,
         /** le monstre concerné ne peut pas être choisi comme cible d'une attaque (seul : l'attaque directe reste possible) */

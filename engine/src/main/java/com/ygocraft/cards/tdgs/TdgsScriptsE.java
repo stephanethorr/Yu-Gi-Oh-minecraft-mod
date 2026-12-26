@@ -30,7 +30,7 @@ import static com.ygocraft.engine.effect.EffectType.*;
 final class TdgsScriptsE {
     private TdgsScriptsE() {}
 
-    private static final String SPELL_COUNTERS = "shown_counter", ICE = "ice", USED = "used_turn", PINNED = "pinned", HELD = "held";
+    private static final String SPELL_COUNTERS = "shown_counter", ICE = EffectContext.ICE_COUNTER, USED = "used_turn", PINNED = "pinned", HELD = "held";
 
     static final CardData TRICKY_TOKEN = CardData.monster(14778251L, "Tricky Token", new MonsterData(MonsterFrame.NORMAL, Set.of(),
             Attribute.WIND, MonsterRace.SPELLCASTER, 5, 2000, 1200), "");
