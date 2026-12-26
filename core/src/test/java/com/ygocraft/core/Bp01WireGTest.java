@@ -53,7 +53,7 @@ class Bp01WireGTest {
     }
 
     @Test
-    void blueDragonNinjaKeepsAskingAfterAWrongPair() {
+    void blueDragonNinjaCanBeRetriedAfterAWrongPair() {
         Bp01WireKit k = turn(1);
         CardInstance dragon = k.mon("Blue Dragon Ninja", 0), foe = k.mon("Sangan", 1);
         CardInstance ninja = k.hand("Crimson Ninja", 0), other = k.hand("Crimson Ninja", 0);
@@ -66,7 +66,10 @@ class Bp01WireGTest {
         k.w.receive(k.w.session.handle(k.w.seats[0], new com.ygocraft.core.protocol.Message.DuelActionMsg("wire", p.seq(),
                 new Action.Select(List.of(ninja.uid, other.uid))), 99).stream().filter(o ->
                 !(o.message() instanceof com.ygocraft.core.protocol.Message.ActionRejected)).toList());
-        k.pick(0, ninja, art);                             // la question tient après un refus
+        assertTrue(k.w.prompt[0].seq() > p.seq(), "le client reçoit une nouvelle invite (pas de blocage)");
+        assertEquals(PromptKind.OPEN, k.w.prompt[0].kind(), "activation annulée, rien payé");
+        k.act(0, dragon, foe);
+        k.pick(0, ninja, art);
         k.done();
         assertEquals(ZoneType.GRAVEYARD, k.zone(art));
         assertFalse(k.w.engine.canAttack(1, foe.uid, -1));

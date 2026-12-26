@@ -210,6 +210,13 @@ class Bp01WireETest {
         k.act(0, poly, penta);
         k.done();
         assertEquals(DEF, k.now(penta).position());
+        assertNull(k.now(penta).equippedToUid(), "redevenu monstre : plus équipé");
+        CardInstance hole = k.hand("Mystical Space Typhoon", 0), trap = k.set("Raigeki Break", 0), fee = k.hand("Beaver Warrior", 0);
+        k.sync();
+        k.act(0, trap, host);                               // l'ancien porteur part : le monstre reste
+        k.pick(0, fee);
+        k.done();
+        assertEquals(ZoneType.MONSTER_ZONE, k.zone(penta));
     }
 
     @Test

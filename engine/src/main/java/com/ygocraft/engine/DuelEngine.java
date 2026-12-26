@@ -878,8 +878,6 @@ public final class DuelEngine {
     private void procedureMarker(List<DuelView.Marker> out, CardInstance c, int player) {
         EffectParts.SummonProcedure proc = summonProcedureOf(c.data);
         if (proc == null || proc.materials() == null || hasOwnRule(c, EffectParts.RestrictionKind.PROCEDURE_ONLY_FROM_DECK)) return;
-        if (proc.materials() instanceof EffectParts.NoMaterials && proc.banishCount() == 0      // condition fausse : pas de bouton
-                && !proc.materials().test(new Ctx(c, player, List.of()), List.of())) return;
         int pick = proc.banishCount() > 0 || proc.materials() instanceof EffectParts.NoMaterials          // le moteur demande, ou rien
                 || hasOwnRule(c, EffectParts.RestrictionKind.PROCEDURE_ALSO_FROM_DECK)
                 || proc.materials().test(new Ctx(c, player, List.of()), List.of()) ? DuelView.Marker.PICK_NOTHING
@@ -2743,15 +2741,9 @@ public final class DuelEngine {
         if (pendingActivation != null) {                      // choix d'un coût / déclaration : on rejoue l'activation
             Object[] pa = pendingActivation;
             pendingActivation = null;
-            var answered = new ArrayList<>(activationAnswers);
             activationAnswers.add(List.copyOf(uids));
             String err = activate((Integer) pa[0], (Action.Activate) pa[1]);
-            if (err != null) {                                // choix refusé (ensemble non permis) : la question reste posée
-                activationAnswers.clear();
-                activationAnswers.addAll(answered);
-                pendingActivation = pa;
-                pendingSelect = s;
-            }
+            if (err != null) activationAnswers.clear();
             return err;
         }
         if (pendingHook) {                                    // réponse à un effet d'avant-pioche sans chaîne (Maharaghi)
@@ -4522,6 +4514,15 @@ public final class DuelEngine {
 
     private void moveCard(CardInstance c, ZoneType to, int sequence, int controller) {
         ZoneType from = c.zone();
+        if (from == ZoneType.SPELL_TRAP_ZONE && to == ZoneType.MONSTER_ZONE) {   // Carte Équipement redevenue monstre (Vylon Polytope)
+            int[] worn = equipBonus.remove(c.uid);
+            if (worn != null) {
+                CardInstance holder = state.card(worn[0]);
+                if (holder != null && holder.zone() == ZoneType.MONSTER_ZONE) holder.addStatModifier(-worn[1], -worn[2]);
+                unionState.remove(c.uid);
+            }
+            c.setEquippedTo(null);
+        }
         // « mélangée dans le Deck quand elle quitte le Terrain » (Gladiator Beast Darius)
         int[] leave = cardCounters.get(c.uid + ":" + SHUFFLE_ON_LEAVE);
         boolean wall = !to.isOnField() && to != ZoneType.OVERLAY && !c.isToken() && noBanishing();
@@ -8209,6 +8210,11 @@ public final class DuelEngine {
         @Override public EffectParts.Targeting trapTargeting(CardInstance trap) {
             EffectDefinition e = copiableActivation(trap);
             return e == null ? EffectParts.Targeting.NONE : e.targeting();
+        }
+
+        @Override public boolean trapThreatensDamage(CardInstance trap, int player) {
+            EffectDefinition e = trap == null ? null : copiableActivation(trap);
+            return e != null && e.damageThreat() != null && e.damageThreat().test(this, player);
         }
 
         @Override public boolean copyTrap(CardInstance trap) {

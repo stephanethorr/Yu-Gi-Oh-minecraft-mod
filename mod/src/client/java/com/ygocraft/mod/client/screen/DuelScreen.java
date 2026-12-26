@@ -800,7 +800,6 @@ public final class DuelScreen extends Screen {
             g.textWithWordWrap(font, Component.translatable("ygocraft.ui.spectating"), box.x() + 4, box.y() + 4, box.w() - 8, DIM);
             return;
         }
-        if (duel.consumeRefusal()) answeredSeq = -1;          // réponse refusée (mauvaise combinaison) : on redemande
         closeStalePick(prompt);
         // choix d'OPTION pendant la résolution (Attaque / Défense, Pile / Face…) : un bouton par option
         if (prompt != null && prompt.kind() == PromptKind.SELECT && !prompt.activatable().isEmpty()

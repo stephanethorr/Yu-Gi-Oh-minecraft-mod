@@ -160,6 +160,7 @@ class Bp01WireFuzzTest {
                     for (int i = 0; i < 400; i++) {
                         List<Integer> chosen = some(uids, min, max);
                         if (send(seat, p.kind() == PromptKind.SELECT ? new Action.Select(chosen) : new Action.Discard(chosen))) return true;
+                        if (prompt[seat].kind() != p.kind()) return true;           // choix refusé : action annulée
                     }
                     PROBLEMS.add("seed " + seed + " : question sans réponse acceptée " + rejected + " " + acts.stream().map(x -> name(seat, x.uid())).toList());
                     return false;

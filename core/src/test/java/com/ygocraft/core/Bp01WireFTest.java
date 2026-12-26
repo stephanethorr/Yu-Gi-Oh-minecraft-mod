@@ -163,11 +163,11 @@ class Bp01WireFTest {
     }
 
     @Test
-    void mandragoraOffersItsProcedureOnlyWhenOutnumbered() {
+    void mandragoraProcedureWorksOnlyWhenOutnumbered() {
         Bp01WireKit k = turn(1);
         CardInstance m = k.hand("Evilswarm Mandragora", 0);
         k.sync();
-        assertFalse(k.procedure(0, m), "pas plus de monstres en face");
+        assertFalse(k.w.engine.submit(0, new Action.ProcedureSummon(m.uid, List.of(), Action.ANY_ZONE)).accepted(), "pas plus de monstres en face");
         k.mon("Beaver Warrior", 1);
         k.sync();
         assertTrue(k.procedure(0, m));

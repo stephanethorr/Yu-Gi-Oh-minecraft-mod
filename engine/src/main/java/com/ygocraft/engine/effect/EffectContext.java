@@ -857,6 +857,9 @@ public interface EffectContext {
     boolean canCopyTrap(CardInstance trap);
     /** Cibles que demande l'activation de ce Piège. */
     EffectParts.Targeting trapTargeting(CardInstance trap);
+    /** L'activation du Piège {@code trap}, copiée, infligerait-elle des dommages à {@code player} (Fake Feather) ? */
+    boolean trapThreatensDamage(CardInstance trap, int player);
+
     /** La suite de cette résolution est celle de ce Piège (avec les cibles de ce maillon). */
     boolean copyTrap(CardInstance trap);
 

@@ -37,7 +37,6 @@ public final class ClientDuelState {
     private final Deque<DuelEvent> eventLog = new ArrayDeque<>();      // historique borné (tests, futur journal de duel)
     private final com.ygocraft.core.duel.DuelLog log = new com.ygocraft.core.duel.DuelLog();
     private String lastErrorKey;
-    private boolean refused;                  // dernière réponse refusée : l'écran rouvre le choix en cours
     private DuelClosed closed;
 
     /** @return true si l'écran doit se redessiner. */
@@ -83,7 +82,6 @@ public final class ClientDuelState {
             case ActionRejected r -> {
                 if (!r.duelId().equals(duelId)) return false;
                 lastErrorKey = r.errorKey();
-                refused = true;
                 return true;
             }
             case Message.CollectionPage page -> { return false; }   // géré par l'écran du Classeur
@@ -152,9 +150,6 @@ public final class ClientDuelState {
     public DuelPrompt prompt() { return prompt; }
     public CardView card(int uid) { return byUid.get(uid); }
     public String lastErrorKey() { return lastErrorKey; }
-
-    /** Vrai une seule fois après un refus du serveur. */
-    public boolean consumeRefusal() { boolean r = refused; refused = false; return r; }
     public DuelClosed closed() { return closed; }
 
     /** Historique affiché à côté du terrain. */
