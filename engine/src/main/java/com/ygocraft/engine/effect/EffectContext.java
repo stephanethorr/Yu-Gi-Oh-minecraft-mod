@@ -208,6 +208,9 @@ public interface EffectContext {
     /** Un autre monstre que {@code c} a déclaré une attaque pendant ce tour (même s'il est parti depuis). */
     boolean anotherMonsterAttackedThisTurn(CardInstance c);
 
+    /** « it is unaffected by other Spell/Trap effects » jusqu'à la fin du tour (la carte source continue de l'affecter). */
+    void unaffectedByOtherSpellTrapsThisTurn(CardInstance c);
+
     /** Un AUTRE monstre a-t-il déjà attaqué pendant cette Battle Phase ? */
     boolean anotherMonsterAttackedThisBattlePhase(CardInstance c);
     /** Ce monstre a-t-il été Invoqué ce tour-ci (n'importe quelle Invocation, pas une Pose) ? */

@@ -5696,6 +5696,14 @@ public final class DuelEngine {
         return phaseShielded(target, by) || by != target && (immuneNow(target) || foreverShielded(target));
     }
 
+    private final Map<Integer, Object[]> spellTrapShields = new HashMap<>();   // uid → {incarnation, tour, source} (Sonic Boom)
+
+    private Object[] otherSpellTrapShield(CardInstance c) {
+        Object[] s = spellTrapShields.get(c.uid);
+        return s != null && c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp() && (int) s[0] == c.incarnation()
+                && (int) s[1] == state.turnNumber() ? s : null;
+    }
+
     private final Map<Integer, Integer> foreverShields = new HashMap<>();   // uid → incarnation (Trifortressops)
 
     private boolean foreverShielded(CardInstance c) {
@@ -5736,6 +5744,8 @@ public final class DuelEngine {
 
     /** Tenkabito Shien : la règle d'un Piège (Gravity Bind…) ne concerne pas un monstre insensible aux Pièges. */
     private boolean ignoresTrapRule(CardInstance trap, CardInstance target, EffectParts.RestrictionKind kind) {
+        Object[] other = trap == null || !trap.data.isTrap() ? null : otherSpellTrapShield(target);
+        if (other != null && other[2] != trap) return true;
         return trap != null && trap != target && trap.data.isTrap() && target.zone() == ZoneType.MONSTER_ZONE && target.isFaceUp()
                 && kind != EffectParts.RestrictionKind.UNAFFECTED_BY_TRAPS && hasOwnRule(target, EffectParts.RestrictionKind.UNAFFECTED_BY_TRAPS)
                 && restricted(target, EffectParts.RestrictionKind.UNAFFECTED_BY_TRAPS);
@@ -6327,6 +6337,8 @@ public final class DuelEngine {
      */
     private boolean ignoresSpell(CardInstance spell, int spellController, CardInstance monster) {
         if (spell == monster) return false;
+        Object[] other = otherSpellTrapShield(monster);                       // Sonic Boom : tout sauf sa source
+        if (other != null) return other[2] != spell && (spell.data.isSpell() || spell.data.isTrap());
         if (spell.data.isTrap()) return ignoresTraps(monster);                 // Elemental HERO Wildheart
         if (!spell.data.isSpell()) return false;
         if (immuneNow(monster)) return true;
@@ -6356,7 +6368,7 @@ public final class DuelEngine {
 
     /** Ce monstre face recto n'est pas affecté par les effets des Pièges (Skill Drain compris). */
     private boolean ignoresTraps(CardInstance c) {
-        return c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp() && (immuneNow(c) || hasOwnRule(c, EffectParts.RestrictionKind.UNAFFECTED_BY_TRAPS)
+        return c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp() && (immuneNow(c) || otherSpellTrapShield(c) != null || hasOwnRule(c, EffectParts.RestrictionKind.UNAFFECTED_BY_TRAPS)
                 && !effectsNegatedBesidesSkillDrain(c) && !negatedThisTurnByFilter(c)
                 || trapAura(c));
     }
@@ -6920,6 +6932,12 @@ public final class DuelEngine {
         @Override public void shieldFromOtherCards(CardInstance c) {
             silentMutation = true;
             if (c.zone() == ZoneType.MONSTER_ZONE) foreverShields.put(c.uid, c.incarnation());
+        }
+
+        @Override public void unaffectedByOtherSpellTrapsThisTurn(CardInstance c) {
+            if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp() || shielded(c)) return;
+            silentMutation = true;
+            spellTrapShields.put(c.uid, new Object[]{c.incarnation(), state.turnNumber(), source});
         }
 
         @Override public void negateAndShieldThisPhase(CardInstance c) {

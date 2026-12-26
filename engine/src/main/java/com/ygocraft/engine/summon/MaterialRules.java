@@ -393,6 +393,8 @@ public final class MaterialRules {
 
     private static final java.util.regex.Pattern NAMED_TUNER = java.util.regex.Pattern.compile("^\"([^\"]+)\" \\+ (\\d)(?: or more|\\+) non-Tuner");
 
+    private static final java.util.regex.Pattern TYPED_TUNER_NAMED_OTHERS =
+            java.util.regex.Pattern.compile("^1 ([A-Za-z-]+?)(?:-Type)? Tuner \\+ \\d(?: or more|\\+) non-Tuner \"([^\"]+)\" monsters");
     private static final java.util.regex.Pattern NAMED_NON_TUNERS =
             java.util.regex.Pattern.compile("^(?:1 )?\"[^\"]+\"(?: Tuner)? \\+ \\d(?: or more|\\+) non-Tuner ([A-Za-z-]+?)(?:-Type)? monsters");
 
@@ -481,6 +483,13 @@ public final class MaterialRules {
             if ("Gemini".equals(need)) { if (!m.isGemini()) return false; }
             else if (need != null && !m.monster().attribute().name().equals(need) && !m.monster().race().name().equalsIgnoreCase(need.replace('-', '_').replace(' ', '_')) && !also.test(i, need))
                 return false;
+        }
+        var tunerAndFamily = TYPED_TUNER_NAMED_OTHERS.matcher(synchro.text());   // « 1 FIRE Tuner + … non-Tuner "Fire Fist" monsters »
+        if (tunerAndFamily.find()) for (int i = 0; i < materials.size(); i++) {
+            CardData m = materials.get(i);
+            String need = tunerAndFamily.group(1);
+            if (tuning.get(i) ? !m.monster().attribute().name().equals(need) && !m.monster().race().name().equalsIgnoreCase(need.replace('-', '_')) && !also.test(i, need)
+                    : !m.name().contains(tunerAndFamily.group(2))) return false;
         }
         if (EXACTLY_ONE_NON_TUNER.matcher(synchro.text()).find() && materials.size() != 2) return false;
         var plusOne = NAMED_PLUS_ONE_FAMILY.matcher(synchro.text());

@@ -140,7 +140,7 @@ final class JotlScriptsC {
         LtgyScriptsA.addBeast(r, 67489919L, false,
                 on("partners", CONTINUOUS).restriction(RestrictionKind.SYNCHRO_NON_TUNERS_FROM_HAND,
                         (ctx, c) -> c.data.monster().frame() == MonsterFrame.SYNCHRO || beast(c)),
-                on("from_grave", IGNITION).specialSummons()
+                on("grave_token", IGNITION).specialSummons()
                         .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && ctx.canBanishFromGraveyard()
                                 && !ctx.state().player(ctx.opponent()).monsters().isEmpty() && mine(ctx).isEmpty())
                         .cost(Cost.banishing(Cost.of(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && ctx.canBanishFromGraveyard(),
@@ -179,10 +179,10 @@ final class JotlScriptsC {
         LtgyScriptsA.addBeast(r, 16943770L, true,
                 on("recycle", IGNITION).oncePerTurn().specialSummons()
                         .condition(ctx -> up(ctx.source()) && freeZones(ctx) > 0)
-                        .cost(Cost.banishing(Cost.choose("ygocraft.select.banish_cost",
-                                ctx -> ctx.canBanishFromGraveyard() ? grave(ctx).stream()
+                        .cost(Cost.choose("ygocraft.select.banish_cost",
+                                ctx -> ctx.canBanish() && ctx.canBanishFromGraveyard() ? grave(ctx).stream()
                                         .filter(c -> beast(c) && !Filters.hasName(c, "Mecha Phantom Beast Aerosguin")).toList() : List.<CardInstance>of(),
-                                1, (ctx, chosen) -> chosen.forEach(ctx::banish))))
+                                1, (ctx, chosen) -> chosen.forEach(ctx::banish)))
                         .resolve(ctx -> { if (freeZones(ctx) > 0) token(ctx); }));
 
         // Concoruda
@@ -236,9 +236,8 @@ final class JotlScriptsC {
                     if (!ctx.isStillValidTarget(t) || !up(t)) return;
                     int uid = t.uid, life = t.incarnation(), me = ctx.controller();
                     CardFilter it = (x, c) -> c.uid == uid && c.incarnation() == life;
-                    ctx.restrictThisTurn(RestrictionKind.UNAFFECTED_BY_SPELLS, it);
-                    ctx.restrictThisTurn(RestrictionKind.UNAFFECTED_BY_TRAPS_AURA, it);
-                    ctx.modifyStatsUntil(t, 2 * ctx.originalAtk(t) - ctx.effectiveAtk(t), 0, EffectContext.Until.END_OF_TURN);
+                    ctx.setFinalAtkThisTurn(t, 2 * ctx.originalAtk(t));
+                    ctx.unaffectedByOtherSpellTrapsThisTurn(t);
                     ctx.restrictThisTurn(RestrictionKind.PIERCING, it);
                     ctx.atNextEndPhase(end -> end.state().player(me).monsters().stream()
                             .filter(c -> c.isFaceUp() && end.race(c) == MonsterRace.MACHINE).toList().forEach(end::destroy));
@@ -310,7 +309,7 @@ final class JotlScriptsC {
                             if (!(e instanceof DuelEvent.Summoned s) || !s.type().isSpecial() || !up(ctx.source())) return false;
                             CardInstance c = ctx.state().card(s.uid());
                             return c != null && c.owner == ctx.controller() && c.controller() == ctx.controller() && fist(c)
-                                    && ctx.recentEvents().stream().anyMatch(o -> o instanceof DuelEvent.CardMoved m && m.uid() == s.uid()
+                                    && ctx.triggerEvents().stream().anyMatch(o -> o instanceof DuelEvent.CardMoved m && m.uid() == s.uid()
                                     && m.from() == ZoneType.EXTRA_DECK);
                         }));
 
@@ -410,8 +409,12 @@ final class JotlScriptsC {
                 .resolve(ctx -> {
                     CardInstance me = ctx.source();
                     if (!up(me) || ctx.effectiveAtk(me) <= 0) return;
+                    var found = horrors(ctx);
+                    CardInstance pick = found.isEmpty() || freeZones(ctx) < 1 ? null
+                            : ctx.select("ygocraft.select.special_summon", found, 1, 1).getFirst();   // question avant de modifier le duel
+                    var position = pick == null ? null : ctx.choosePosition(pick);
                     ctx.modifyStats(me, -ctx.effectiveAtk(me), 0);
-                    if (ctx.effectiveAtk(me) == 0) summonOne(ctx, horrors(ctx));
+                    if (pick != null && ctx.effectiveAtk(me) == 0) ctx.specialSummon(pick, ctx.controller(), position);
                 }));
 
         // Fire Formation - Yoko
