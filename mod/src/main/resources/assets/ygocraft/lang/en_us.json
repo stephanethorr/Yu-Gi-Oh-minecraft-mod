@@ -1699,5 +1699,13 @@
   "ygocraft.ui.action.activate.roar": "Negate effects",
   "ygocraft.ui.action.activate.feed": "Attach material",
   "ygocraft.ui.action.activate.salvage": "Recover Hazy",
-  "ygocraft.ui.marker.one_fewer_tribute_summon": "1 fewer Tribute to Normal Summon"
+  "ygocraft.ui.marker.one_fewer_tribute_summon": "1 fewer Tribute to Normal Summon",
+  "ygocraft.ui.action.activate.shell": "Negate attack",
+  "ygocraft.ui.action.activate.pierce": "Direct attack",
+  "ygocraft.ui.action.activate.search": "Search",
+  "ygocraft.ui.action.activate.equip_hand": "Equip",
+  "ygocraft.ui.marker.shown_string": "String Counters: %s",
+  "ygocraft.ui.marker.shown_destiny": "Destiny Counters: %s",
+  "ygocraft.duel.end.puppet_leo": "Number 88: 3 Destiny Counters, its player wins!",
+  "ygocraft.select.hand_to_deck": "Choose 1 card from your hand to shuffle into your Deck"
 }

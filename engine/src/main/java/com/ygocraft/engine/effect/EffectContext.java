@@ -600,6 +600,18 @@ public interface EffectContext {
     List<List<CardInstance>> synchroMaterialSets(CardInstance synchro);
 
     /** Invocation Synchro pendant une résolution (Urgent Tuning) ; {@code materials} : un des {@link #synchroMaterialSets}. */
+    /** Invocation Xyz de {@code xyz} (Extra Deck) possible avec exactement ces monstres. */
+    boolean xyzSummonable(CardInstance xyz, List<CardInstance> materials);
+    /** « Immediately after this card resolves, Xyz Summon … using those monsters » (Advanced Heraldry Art). */
+    boolean xyzSummon(CardInstance xyz, List<CardInstance> materials, BattlePosition position);
+    /** Invocation Xyz depuis l'Extra Deck avec une carte du Cimetière comme Matériel (Number 53: Heart-eartH). */
+    boolean xyzSummonOver(CardInstance xyz, CardInstance material, BattlePosition position);
+    /** « You can Normal Summon 1 monster this turn for 1 less Tribute » (Amarylease). */
+    void reduceNextNormalSummonTributes();
+    /** Nombre de Matériels Xyz que la carte avait quand elle a quitté le Terrain. */
+    int materialsWhenItLeftTheField(CardInstance c);
+    /** La carte a été Invoquée Normalement / Spécialement ou Posée pendant ce tour (Number 92: Heart-eartH Dragon). */
+    boolean summonedOrSetThisTurn(CardInstance c);
     boolean synchroSummon(CardInstance synchro, List<CardInstance> materials, BattlePosition position);
 
     /** {@link #controller()} a détruit ce tour un monstre en Position de Défense de son adversaire (Lineage of Destruction). */
