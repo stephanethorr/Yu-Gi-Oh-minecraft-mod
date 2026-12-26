@@ -1736,5 +1736,9 @@
   "ygocraft.ui.action.activate.valkyrie_revive": "Revive Warrior",
   "ygocraft.ui.action.activate.arf_return": "Equip a Knight",
   "ygocraft.ui.action.activate.cali_return": "Equip a Knight",
-  "ygocraft.select.detach_save": "Which monster do you save by detaching 1 Xyz Material? (none = none)"
+  "ygocraft.select.detach_save": "Which monster do you save by detaching 1 Xyz Material? (none = none)",
+  "ygocraft.ui.action.activate.egg#damage": "800 damage",
+  "ygocraft.ui.action.activate.egg#level": "Level 8",
+  "ygocraft.ui.action.activate.grave_punch": "+1000 ATK",
+  "ygocraft.ui.action.activate.grave_punch#hand": "+1000 ATK"
 }

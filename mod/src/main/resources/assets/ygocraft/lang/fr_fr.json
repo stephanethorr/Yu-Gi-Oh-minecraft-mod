@@ -1736,5 +1736,9 @@
   "ygocraft.ui.action.activate.valkyrie_revive": "Ranimer Guerrier",
   "ygocraft.ui.action.activate.arf_return": "Rééquiper",
   "ygocraft.ui.action.activate.cali_return": "Rééquiper",
-  "ygocraft.select.detach_save": "Quel monstre sauver en détachant 1 Matériel Xyz ? (aucun possible)"
+  "ygocraft.select.detach_save": "Quel monstre sauver en détachant 1 Matériel Xyz ? (aucun possible)",
+  "ygocraft.ui.action.activate.egg#damage": "800 dommages",
+  "ygocraft.ui.action.activate.egg#level": "Niveau 8",
+  "ygocraft.ui.action.activate.grave_punch": "+1000 ATK",
+  "ygocraft.ui.action.activate.grave_punch#hand": "+1000 ATK"
 }
