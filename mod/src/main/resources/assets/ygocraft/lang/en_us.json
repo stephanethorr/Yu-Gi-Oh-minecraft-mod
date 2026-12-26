@@ -1691,5 +1691,13 @@
   "ygocraft.ui.action.activate.fate#banish": "3: Banish",
   "ygocraft.ui.action.activate.ouro#banish": "Banish from GY",
   "ygocraft.ui.action.activate.ouro#bounce": "Bounce a card",
-  "ygocraft.ui.action.activate.ouro#hand": "Random hand card"
+  "ygocraft.ui.action.activate.ouro#hand": "Random hand card",
+  "ygocraft.select.set_st_from_deck": "Choose the Spell/Trap to Set from your Deck",
+  "ygocraft.ui.action.activate.smash": "Destroy S/T",
+  "ygocraft.ui.action.activate.summon_fist": "Revive Fire Fist",
+  "ygocraft.ui.action.activate.coil": "Draw 1",
+  "ygocraft.ui.action.activate.roar": "Negate effects",
+  "ygocraft.ui.action.activate.feed": "Attach material",
+  "ygocraft.ui.action.activate.salvage": "Recover Hazy",
+  "ygocraft.ui.marker.one_fewer_tribute_summon": "1 fewer Tribute to Normal Summon"
 }

@@ -908,6 +908,12 @@ public final class EffectParts {
         CONTROLLER_CANNOT_TRIBUTE_SUMMON,
         /** les monstres concernés demandent 1 Sacrifice de moins à l'Invocation par Sacrifice, pour les deux joueurs (Simorgh) */
         ONE_FEWER_TRIBUTE,
+        /** 1 Sacrifice de moins pour l'Invocation Normale seulement (pas la Pose) ; les sources se cumulent (Hazy Pillar + Hazy Glory) */
+        ONE_FEWER_TRIBUTE_SUMMON,
+        /** « ce tour » : le joueur ne peut pas Invoquer Spécialement les monstres du filtre (Brotherhood of the Fire Fist - Horse Prince) */
+        CONTROLLER_CANNOT_SPECIAL_SUMMON_MATCHING,
+        /** « ce tour » : le joueur ne peut pas Invoquer Normalement (Pose permise) les monstres du filtre (Lion Emperor) */
+        CONTROLLER_CANNOT_NORMAL_SUMMON_MATCHING,
         /** chaque joueur Invoque au plus 2 fois par tour (Summon Limit) ; filtre non utilisé */
         SUMMON_LIMIT_TWO,
         /** les cartes ne vont en main depuis le Deck que par la pioche, aucune Invocation Spéciale depuis le Deck (Deck Lockdown) ; filtre non utilisé */
