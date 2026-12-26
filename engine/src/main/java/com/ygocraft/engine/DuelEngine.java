@@ -1184,6 +1184,10 @@ public final class DuelEngine {
 
     /** Bots : ces cibles conviennent-elles au choix « après le coût » en cours (règle d'ensemble) ? Vrai hors de ce choix. */
     public boolean pendingTargetsAllowed(List<Integer> uids) {
+        if (pendingBanishProcedureUid >= 0) {                 // « un de chaque » (The Atmosphere) : mêmes règles qu'à la réponse
+            CardInstance m = state.card(pendingBanishProcedureUid);
+            return summonProcedureOf(m.data).eachMatched(new Ctx(m, m.controller(), List.of()), uids.stream().map(state::card).toList());
+        }
         if (pendingAfterCost == null) return true;
         CardInstance c = (CardInstance) pendingAfterCost[0];
         EffectDefinition e = (EffectDefinition) pendingAfterCost[1];
@@ -1607,7 +1611,8 @@ public final class DuelEngine {
         if (!proc.banishEach().isEmpty() && !proc.eachMatched(ctx, options)) return E_MATERIALS;     // un de chaque
         if (probe) return null;
         pendingBanishProcedureUid = m.uid;
-        pendingSelect = new PendingDecision.SelectCards(player, detaches ? "ygocraft.select.detach" : proc.sends() ? "ygocraft.select.send_to_graveyard" : fromField || either ? "ygocraft.select.banish_field" : "ygocraft.select.banish_graveyard", options.stream().map(c -> c.uid).toList(),
+        pendingSelect = new PendingDecision.SelectCards(player, detaches ? "ygocraft.select.detach" : proc.sends() ? "ygocraft.select.send_to_graveyard" : fromField || either ? "ygocraft.select.banish_field"
+                : options.stream().anyMatch(c -> c.zone() != ZoneType.GRAVEYARD) ? "ygocraft.select.banish_materials" : "ygocraft.select.banish_graveyard", options.stream().map(c -> c.uid).toList(),
                 options.stream().map(c -> c.data.id()).toList(), all ? options.size() : proc.banishCount(), proc.banishMore() ? options.size() : proc.banishCount());
         return null;
     }
@@ -2367,6 +2372,9 @@ public final class DuelEngine {
     }
 
     private ChainLink resolving;                              // maillon en cours de résolution (suspendu sur un choix)
+    private Set<Long> deferredImmune = Set.of();              // cartes que l'effet différé en cours ne touche pas (Confronting the "C")
+
+    private static long lifeKey(CardInstance c) { return (long) c.uid << 32 | c.incarnation(); }
     private int effectActor = -1;                             // joueur dont un effet SANS chaîne agit (observateurs, différés)
 
     private void asEffectOf(int player, Runnable effect) {
@@ -7051,8 +7059,28 @@ public final class DuelEngine {
             // shortcut: les restrictions continues de monstres adverses (pas leurs auras d'ATK/DEF) touchent encore ce monstre ; à revoir si une carte du pool le montre.
             return !paying && !negatingSummon && source != null && target.zone() == ZoneType.MONSTER_ZONE && (shieldedFrom(target, source)
                     || ignoresSpell(source, controller, target) || ignoresMonster(source, controller, target) || ignoresHoleTrap(source, target)
-                    || resolving != null && source.data.isMonster() && resolving.targetUids().contains(target.uid)
-                    && restricted(target, EffectParts.RestrictionKind.UNAFFECTED_BY_TARGETING_MONSTER_EFFECTS));
+                    || targetImmune().contains(lifeKey(target)));
+        }
+
+        /** Monstres insensibles au ciblage visés par l'effet de monstre en cours, ou par celui qui a posé l'effet différé qui agit. */
+        private Set<Long> targetImmune() {
+            if (resolving == null || !resolving.source().data.isMonster()) return deferredImmune;
+            Set<Long> out = new HashSet<>(deferredImmune);
+            for (int uid : resolving.targetUids()) {
+                CardInstance t = state.card(uid);
+                if (t != null && restricted(t, EffectParts.RestrictionKind.UNAFFECTED_BY_TARGETING_MONSTER_EFFECTS)) out.add(lifeKey(t));
+            }
+            return out;
+        }
+
+        private EffectParts.Resolution deferred(EffectParts.Resolution r) {
+            Set<Long> immune = targetImmune();
+            if (immune.isEmpty()) return r;
+            return ctx -> {
+                Set<Long> outer = deferredImmune;
+                deferredImmune = immune;
+                try { r.resolve(ctx); } finally { deferredImmune = outer; }
+            };
         }
 
         @Override public boolean destroy(CardInstance c) { return destroyTo(c, ZoneType.GRAVEYARD); }
@@ -7230,19 +7258,19 @@ public final class DuelEngine {
         }
 
         @Override public void atStartOfBattlePhase(EffectParts.Resolution r) {
-            phaseHooks.add(new Object[]{state.turnNumber(), "battle_start", source, controller, r});
+            phaseHooks.add(new Object[]{state.turnNumber(), "battle_start", source, controller, deferred(r)});
         }
 
         @Override public void atEndOfBattlePhase(EffectParts.Resolution r) {
-            phaseHooks.add(new Object[]{state.turnNumber(), "battle_end", source, controller, r});
+            phaseHooks.add(new Object[]{state.turnNumber(), "battle_end", source, controller, deferred(r)});
         }
 
         @Override public void atEndPhaseOfTurn(int turnNumber, EffectParts.Resolution r) {
-            phaseHooks.add(new Object[]{turnNumber, "end_phase", source, controller, r});
+            phaseHooks.add(new Object[]{turnNumber, "end_phase", source, controller, deferred(r)});
         }
 
         @Override public void atEndPhase(EffectParts.Resolution r) {
-            phaseHooks.add(new Object[]{state.turnNumber(), "end_phase", source, controller, r});
+            phaseHooks.add(new Object[]{state.turnNumber(), "end_phase", source, controller, deferred(r)});
         }
 
         private boolean negatingSummon;                         // Invocation annulée : le monstre n'est pas encore protégé
@@ -8171,12 +8199,12 @@ public final class DuelEngine {
         @Override public void atNextEndPhase(EffectParts.Resolution r) {
             silentMutation = true;
             int turn = state.phase() == Phase.END ? state.turnNumber() + 1 : state.turnNumber();
-            phaseHooks.add(new Object[]{turn, "end_phase", source, controller, r});
+            phaseHooks.add(new Object[]{turn, "end_phase", source, controller, deferred(r)});
         }
 
         @Override public void atEndOfTurn(int turnNumber, EffectParts.Resolution r) {
             silentMutation = true;
-            phaseHooks.add(new Object[]{turnNumber, "turn_end", source, controller, r});
+            phaseHooks.add(new Object[]{turnNumber, "turn_end", source, controller, deferred(r)});
         }
 
         @Override public boolean returnToField(CardInstance c, int player, BattlePosition position) {
@@ -8250,7 +8278,9 @@ public final class DuelEngine {
 
         @Override public void restrictUntilEndOfTurn(EffectParts.RestrictionKind kind, EffectParts.CardFilter affected, int lastTurn) {
             silentMutation = true;
-            floatingRestrictions.add(new Object[]{Math.max(lastTurn, state.turnNumber()), kind, affected, source, controller});
+            Set<Long> immune = targetImmune();
+            EffectParts.CardFilter f = immune.isEmpty() ? affected : (x, c) -> !immune.contains(lifeKey(c)) && affected.test(x, c);
+            floatingRestrictions.add(new Object[]{Math.max(lastTurn, state.turnNumber()), kind, f, source, controller});
         }
 
         @Override public void preventAllDamageTo(int player, int lastTurn) {
@@ -9387,6 +9417,7 @@ public final class DuelEngine {
         }
 
         @Override public void destroyAtEndPhaseOfTurn(CardInstance c, int turnNumber) {
+            if (targetImmune().contains(lifeKey(c))) return;
             silentMutation = true;
             // un délai en tours (Steel Scorpion : « 2e tour adverse ») est un compte de tours que Pyro Clock peut avancer
             delayedDestroy.add(new Object[]{c, c.incarnation(), turnNumber, source, turnNumber > state.turnNumber()});

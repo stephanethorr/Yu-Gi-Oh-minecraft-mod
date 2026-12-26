@@ -391,7 +391,19 @@ public final class DuelBot {
             for (int i = 0; i < c.size() && i < 12; i++) if ((mask & 1 << i) != 0) set.add(c.get(i));
             if (set.size() >= x.min() && set.size() <= x.max() && engine.pendingTargetsAllowed(set)) return set;
         }
-        return c.subList(0, x.min());
+        List<Integer> any = c.size() > 12 ? acceptedSet(engine, c, new ArrayList<>(), 0, x.min()) : null;   // au-delà des 12 préférées
+        return any != null ? any : c.subList(0, x.min());
+    }
+
+    private static List<Integer> acceptedSet(DuelEngine engine, List<Integer> from, List<Integer> chosen, int start, int size) {
+        if (chosen.size() == size) return engine.pendingTargetsAllowed(chosen) ? chosen : null;
+        if (size > 3) return null;                       // shortcut: au-delà de 3 cartes la recherche complète coûte trop cher
+        for (int i = start; i < from.size(); i++) {
+            chosen.add(from.get(i));
+            if (acceptedSet(engine, from, chosen, i + 1, size) != null) return chosen;
+            chosen.removeLast();
+        }
+        return null;
     }
 
     private static boolean isCounter(CardInstance c) {

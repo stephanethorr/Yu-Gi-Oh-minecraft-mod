@@ -50,7 +50,7 @@ final class JotlScriptsB {
         // Traptrix Nepenthes
         r.register(SimpleScript.of(28201945L, holeImmune(),
                 on("lure", EffectType.TRIGGER).optional().hardOncePerTurn().specialSummons()
-                        .when((ctx, e) -> e instanceof DuelEvent.ChainLinkAdded l && l.player() == ctx.controller() && up(ctx.source())
+                        .when((ctx, e) -> e instanceof DuelEvent.ChainLinkAdded l && l.player() == ctx.controller() && up(ctx.source()) && ctx.state().damageTiming() == null
                                 && ctx.isTrapCardActivation(l) && Filters.isHoleTrap(ctx.state().card(l.uid()).data))
                         .condition(ctx -> !traptrixInDeck(ctx).isEmpty())
                         .resolve(ctx -> {
@@ -67,7 +67,7 @@ final class JotlScriptsB {
 
         // Traptrix Myrmeleo
         r.register(SimpleScript.of(91812341L, holeImmune(),
-                on("hole", EffectType.TRIGGER).optional()
+                on("hole", EffectType.TRIGGER).optional().canMissTiming()
                         .when((ctx, e) -> summoned(ctx, e) && normalOrTribute((DuelEvent.Summoned) e))
                         .condition(ctx -> !holesInDeck(ctx).isEmpty())
                         .resolve(ctx -> {
@@ -168,7 +168,8 @@ final class JotlScriptsB {
         // Madolche Chickolates
         r.register(SimpleScript.of(26570480L, ReduScriptsC.flee(),
                 on("glaze", EffectType.TRIGGER).optional().canMissTiming().oncePerTurn()
-                        .when((ctx, e) -> up(ctx.source()) && e instanceof DuelEvent.PositionChanged p && madolcheTurned(ctx, p))
+                        .when((ctx, e) -> up(ctx.source()) && ctx.state().damageTiming() == null && e instanceof DuelEvent.PositionChanged p
+                                && madolcheTurned(ctx, p))
                         .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.MONSTER_ZONE && canDefend(c)))
                         .resolve(ctx -> {
                             CardInstance t = ctx.target(0);
@@ -201,7 +202,7 @@ final class JotlScriptsB {
 
         // Super Defense Robot Elephan — « pas de Matériel Xyz sauf pour un Xyz Machine » : texte lu par MaterialRules.
         r.register(SimpleScript.of(45496268L,
-                on("call", EffectType.TRIGGER).optional().specialSummons()
+                on("call", EffectType.TRIGGER).optional().canMissTiming().specialSummons()
                         .when((ctx, e) -> summoned(ctx, e) && normalOrTribute((DuelEvent.Summoned) e))
                         .condition(ctx -> !robotsInHand(ctx).isEmpty() && ctx.state().player(ctx.controller()).freeMonsterZone() >= 0)
                         .resolve(ctx -> {
@@ -223,7 +224,7 @@ final class JotlScriptsB {
         r.register(SimpleScript.of(53573406L,
                 on("shy", EffectType.CONTINUOUS).restriction(RestrictionKind.NORMAL_SUMMON_REQUIRES,
                         (ctx, c) -> ctx.state().player(ctx.controller()).monsters().stream().noneMatch(m -> m.isFaceUp() && ctx.level(m) >= 5)).build(),
-                on("revive", EffectType.TRIGGER).optional().specialSummons()
+                on("revive", EffectType.TRIGGER).optional().canMissTiming().specialSummons()
                         .when((ctx, e) -> summoned(ctx, e) && normalOrTribute((DuelEvent.Summoned) e))
                         .condition(ctx -> ctx.state().player(ctx.controller()).freeMonsterZone() >= 0)
                         .cost(Cost.of(ctx -> !ctx.specialSummonedOutsideExtraThisTurn(ctx.controller()),
@@ -273,7 +274,8 @@ final class JotlScriptsB {
         r.register(SimpleScript.of(1249315L, on("call", EffectType.IGNITION).hardOncePerTurn()
                 .condition(ctx -> up(ctx.source()))
                 .cost(Cost.detach(1))
-                .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller() && c.data.isMonster()))
+                .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller() && c.data.isMonster())
+                        .chosenAfterCost())
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);
                     if (!ctx.isStillValidTarget(t)) return;
@@ -291,7 +293,7 @@ final class JotlScriptsB {
         r.register(SimpleScript.of(15721123L,
                 on("pounce", EffectType.TRIGGER).fromHand().optional().canMissTiming().specialSummons()
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.player() == ctx.opponent() && s.type().isSpecial()
-                                && ctx.state().card(s.uid()) != null && ctx.arrivedFrom(ctx.state().card(s.uid())) == ZoneType.EXTRA_DECK)
+                                && ctx.state().damageTiming() == null && ctx.state().card(s.uid()) != null && ctx.arrivedFrom(ctx.state().card(s.uid())) == ZoneType.EXTRA_DECK)
                         .condition(ctx -> ctx.source().zone() == ZoneType.HAND && ctx.state().player(ctx.controller()).freeMonsterZone() >= 0
                                 && ctx.canBeSpecialSummoned(ctx.source()))
                         .resolve(ctx -> {
@@ -446,6 +448,6 @@ final class JotlScriptsB {
 
     private static List<CardInstance> beastRecruits(EffectContext ctx) {
         return ctx.state().player(ctx.controller()).monsters().stream()
-                .filter(c -> c.data.isMonster() && ctx.race(c) == MonsterRace.BEAST_WARRIOR && ctx.level(c) == 4).toList();
+                .filter(c -> c.isFaceUp() && c.data.isMonster() && ctx.race(c) == MonsterRace.BEAST_WARRIOR && ctx.level(c) == 4).toList();
     }
 }

@@ -662,6 +662,7 @@
   "ygocraft.select.return_hand": "Choisissez les cartes à renvoyer à la main",
   "ygocraft.select.return_graveyard": "Choisissez les cartes à renvoyer au Cimetière",
   "ygocraft.select.recall": "Choisissez la carte à récupérer",
+  "ygocraft.select.banish_materials": "Choisissez les cartes à bannir pour l'Invocation",
   "ygocraft.select.banish_graveyard": "Choisissez les cartes de votre Cimetière à bannir",
   "ygocraft.duel.error.summon_forbidden": "Un effet interdit cette Invocation.",
   "ygocraft.select.special_summon_graveyard": "Vous pouvez choisir un monstre à Invoquer depuis votre Cimetière",

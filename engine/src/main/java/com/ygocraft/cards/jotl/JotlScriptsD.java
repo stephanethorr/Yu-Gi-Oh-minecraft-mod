@@ -158,7 +158,8 @@ final class JotlScriptsD {
                         .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.uid() == ctx.source().uid
                                 && ctx.source().zone() == ZoneType.GRAVEYARD && ctx.materialsWhenItLeftTheField(ctx.source()) > 0)
                         .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && room(ctx) && ctx.canBeSpecialSummoned(ctx.source()))
-                        .cost(Cost.choose("ygocraft.select.banish_cost", ctx -> ctx.state().player(ctx.controller()).graveyard().stream()
+                        .cost(Cost.choose("ygocraft.select.banish_cost", ctx -> !ctx.canBanishFromGraveyard() ? List.<CardInstance>of()
+                                : ctx.state().player(ctx.controller()).graveyard().stream()
                                 .filter(c -> robot.test(ctx, c)).toList(), 1, (ctx, l) -> l.forEach(ctx::banish)))
                         .resolve(ctx -> {
                             CardInstance me = ctx.source();
@@ -247,7 +248,8 @@ final class JotlScriptsD {
                 on("unique", EffectType.CONTINUOUS).restriction(RestrictionKind.UNIQUE_FACE_UP, Filters.self()),
                 on("soul", EffectType.QUICK).oncePerTurn().allowedInDamageStep()
                         .condition(ctx -> up(ctx.source()) && ctx.damageNotYetCalculated())
-                        .cost(Cost.choose("ygocraft.select.banish_cost", ctx -> ctx.state().player(ctx.controller()).graveyard().stream()
+                        .cost(Cost.choose("ygocraft.select.banish_cost", ctx -> !ctx.canBanishFromGraveyard() ? List.<CardInstance>of()
+                                : ctx.state().player(ctx.controller()).graveyard().stream()
                                 .filter(c -> c.data.isMonster() && ctx.race(c) == MonsterRace.DRAGON).toList(), 1,
                                 (ctx, l) -> l.forEach(ctx::banish)))
                         .target(Targeting.exactly(1, (ctx, c) -> up(c) && c.controller() == ctx.controller()))
@@ -256,7 +258,7 @@ final class JotlScriptsD {
                             if (up(ctx.source()) && ctx.isStillValidTarget(t) && up(t))
                                 ctx.modifyStatsUntil(t, 700, 0, EffectContext.Until.END_OF_TURN);
                         }),
-                on("revive_banished", EffectType.TRIGGER).optional().allowedInDamageStep().specialSummons()
+                on("revive_banished", EffectType.TRIGGER).optional().canMissTiming().allowedInDamageStep().specialSummons()
                         .when((ctx, e) -> e instanceof DuelEvent.CardMoved m && m.uid() == ctx.source().uid && m.from().isOnField()
                                 && m.to() == ZoneType.GRAVEYARD && ctx.wasFaceUpWhenItLeftTheField(ctx.source()))
                         .condition(JotlScriptsD::room)
@@ -288,7 +290,7 @@ final class JotlScriptsD {
                         .resolve(ctx -> { if (ctx.respondingTo() != null) ctx.negateDamage(ctx.respondingTo(), ctx.controller()); }),
                 on("shelter", EffectType.CONTINUOUS).restriction(RestrictionKind.NO_EFFECT_DAMAGE_FROM_WHILE_IN_GRAVEYARD,
                         (ctx, c) -> c.data.name().equals("Sargasso the D.D. Battlefield")),
-                on("beacon", EffectType.TRIGGER).optional().allowedInDamageStep()
+                on("beacon", EffectType.TRIGGER).optional().canMissTiming().allowedInDamageStep()
                         .when((ctx, e) -> e instanceof DuelEvent.CardMoved m && m.uid() == ctx.source().uid && m.from().isOnField()
                                 && m.to() == ZoneType.GRAVEYARD && !ctx.wasFaceUpWhenItLeftTheField(ctx.source()))
                         .condition(ctx -> !sargasso(ctx).isEmpty())

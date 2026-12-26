@@ -271,7 +271,7 @@ final class JotlScriptsF {
     }
 
     private static EffectDefinition scramble() {
-        return on("scramble", TRIGGER).optional().specialSummons()
+        return on("scramble", TRIGGER).optional().canMissTiming().specialSummons()
                 .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid
                         && (s.type() == SummonType.NORMAL || s.type() == SummonType.TRIBUTE))
                 .condition(ctx -> room(ctx) && !robotsInHand(ctx).isEmpty())
@@ -294,7 +294,7 @@ final class JotlScriptsF {
     private static void robots(CardScriptRegistry r) {
         // Super Defense Robot Lio
         add(r, 8091563L, scramble(),
-                on("redeploy", TRIGGER).optional().oncePerTurn().specialSummons()
+                on("redeploy", TRIGGER).optional().canMissTiming().oncePerTurn().specialSummons()
                         .when((ctx, e) -> {
                             if (!up(ctx.source()) || ctx.state().damageTiming() != null
                                     || !(e instanceof DuelEvent.CardMoved m && m.from() == ZoneType.GRAVEYARD && m.to() == ZoneType.HAND))
@@ -333,7 +333,7 @@ final class JotlScriptsF {
     private static void umbral(CardScriptRegistry r) {
         // Umbral Horror Will o' the Wisp
         add(r, 70546737L,
-                on("glow", TRIGGER).optional().allowedInDamageStep()
+                on("glow", TRIGGER).optional().canMissTiming().allowedInDamageStep()
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && s.type() != SummonType.FLIP)
                         .target(Targeting.exactly(1, (ctx, c) -> c != ctx.source() && c.data.isMonster() && Filters.isArchetype(c, HORROR)
                                 && c.controller() == ctx.controller() && (up(c) || c.zone() == ZoneType.GRAVEYARD)

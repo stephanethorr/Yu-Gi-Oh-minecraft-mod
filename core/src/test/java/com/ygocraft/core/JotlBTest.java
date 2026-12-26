@@ -401,9 +401,10 @@ class JotlBTest {
         d.e.state().moveCard(d.e.state().createCard(RealDuel.card("Kuriboh"), 0, ZoneType.HAND), ZoneType.OVERLAY, 0, herald.uid);
         CardInstance g = d.grave("Beaver Warrior", 0);
         int before = count(d, 0, ZoneType.DECK, "Beaver Warrior");
-        d.activate(0, herald, g);
-        d.settle();
-        if (d.decision() instanceof PendingDecision.SelectCards) pick(d, g);
+        CardInstance unit = herald.overlayUnits().getFirst();
+        d.activate(0, herald);                               // la cible se choisit après le détachement
+        pick(d, unit);
+        pick(d, g);
         d.settle();
         assertEquals(before + 1, count(d, 0, ZoneType.DECK, "Beaver Warrior"), "ajouté puis mélangé (seule carte en main)");
     }
