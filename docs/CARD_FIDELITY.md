@@ -7,6 +7,9 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
 
 ## Écarts restants (connus)
 
+- ABYR / CBLZ lot B : Spellbook of the Master choisit la Magie copiée avec la carte révélée (coût), sans la « cibler » pour le
+  moteur ; Tannhauser Gate ne passe pas devant un « le Niveau devient N ce tour » posé avant ; Madolche Ticket ignore un
+  retour fait hors `returnToHand` / mélange au Deck (ex. Piège-Monstre redevenu Posé).
 - TDGS : Nitro Warrior (la 2e attaque n'est pas imposée sur le monstre redressé), Psychic Commander (LP payés à la résolution).
 - ABPF / TSHD / spéciaux : Djinn (effet greffé sur le Rituel, tombe si
   annulé) ; Worm Gulse ne compte pas son propre retournement ; Jeton Koa'ki Meiru d'id inventé ; Gravekeeper's Priestess ne donne que le
