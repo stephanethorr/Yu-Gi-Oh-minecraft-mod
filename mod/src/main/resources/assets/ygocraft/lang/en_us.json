@@ -1636,5 +1636,10 @@
   "ygocraft.select.tetrogre_discard": "Discard 1 card to negate the effect?",
   "ygocraft.option.souza_slay": "Destroy the monster it battles",
   "ygocraft.option.souza_trap": "Trap effects cannot destroy it",
-  "ygocraft.select.level": "Declare a Level"
+  "ygocraft.select.level": "Declare a Level",
+  "ygocraft.select.mill_amount": "Choose how many cards to send from your Deck to the Graveyard",
+  "ygocraft.select.chain_effect": "Choose the effect",
+  "ygocraft.option.deck_to_grave": "Send to the GY",
+  "ygocraft.option.deck_to_top": "Place on top",
+  "ygocraft.select.destroy_cards": "Choose the cards to destroy"
 }

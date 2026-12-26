@@ -1636,5 +1636,10 @@
   "ygocraft.select.tetrogre_discard": "Défausser 1 carte pour annuler l'effet ?",
   "ygocraft.option.souza_slay": "Détruit le monstre combattu",
   "ygocraft.option.souza_trap": "Indestructible par les Pièges",
-  "ygocraft.select.level": "Déclarez un Niveau"
+  "ygocraft.select.level": "Déclarez un Niveau",
+  "ygocraft.select.mill_amount": "Choisissez combien de cartes envoyer de votre Deck au Cimetière",
+  "ygocraft.select.chain_effect": "Choisissez l'effet",
+  "ygocraft.option.deck_to_grave": "Au Cimetière",
+  "ygocraft.option.deck_to_top": "Sur le Deck",
+  "ygocraft.select.destroy_cards": "Choisissez les cartes à détruire"
 }

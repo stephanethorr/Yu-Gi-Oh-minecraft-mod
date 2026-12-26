@@ -1531,6 +1531,8 @@ public final class DuelEngine {
     }
 
     private boolean cannotSetSpellTraps(int player) {
+        for (Object[] f : floatingRestrictions)   // Cold Feet
+            if (f[1] == EffectParts.RestrictionKind.CONTROLLER_CANNOT_SET_SPELL_TRAPS && (int) f[4] == player && (int) f[0] >= state.turnNumber()) return true;
         return cannotSet(player) || opponentForbids(player, EffectParts.RestrictionKind.OPPONENT_CANNOT_SET_SPELL_TRAPS);
     }
 
