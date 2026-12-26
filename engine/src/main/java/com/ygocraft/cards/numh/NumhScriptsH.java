@@ -104,8 +104,8 @@ final class NumhScriptsH {
                         .when((ctx, e) -> e instanceof DuelEvent.PhaseChanged p && p.phase() == Phase.END && p.timing() == null
                                 && ctx.state().turnPlayer() == ctx.opponent() && up(ctx.source()) && moreCards(ctx))
                         .resolve(ctx -> {
-                            if (!moreCards(ctx)) return;
-                            var hand = ctx.state().player(ctx.opponent()).hand();
+                            var hand = ctx.state().player(ctx.opponent()).hand();   // « if » vérifié à l'activation seulement
+                            if (hand.isEmpty()) return;
                             ctx.discard(ctx.select(ctx.opponent(), "ygocraft.select.discard", List.copyOf(hand), 1, 1).getFirst());
                         }).build(),
                 EffectDefinition.builder("salvo", EffectType.IGNITION).hardOncePerTurn().inflictsDamage((ctx, p) -> p == ctx.opponent())
