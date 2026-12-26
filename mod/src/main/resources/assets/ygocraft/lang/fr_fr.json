@@ -1674,5 +1674,13 @@
   "ygocraft.option.opponent_hand": "Main adverse (au hasard)",
   "ygocraft.select.rebound": "Envoyer une carte de où ?",
   "ygocraft.select.material": "Choisissez le monstre à attacher comme Matériel",
-  "ygocraft.ui.action.activate.convert": "Attacher"
+  "ygocraft.ui.action.activate.convert": "Attacher",
+  "ygocraft.option.face_up_attack": "Attaque recto",
+  "ygocraft.option.face_down_defense": "Défense verso",
+  "ygocraft.select.declare_level_of": "Choisissez un monstre : son Niveau est déclaré",
+  "ygocraft.select.madolche_ticket": "Ajouter à la main ou Invoquer ?",
+  "ygocraft.select.spellbook_master": "Révélez 1 « Livre de Magie » et ciblez 1 Magie du Cimetière",
+  "ygocraft.ui.action.activate.fate#bounce": "1 : Renvoyer",
+  "ygocraft.ui.action.activate.fate#flip": "2 : Position",
+  "ygocraft.ui.action.activate.fate#banish": "3 : Bannir"
 }
