@@ -413,6 +413,7 @@ class StblGStorTest {
     void barrierResonatorTargetsAMonsterTreatedAsTuner() {
         RealDuel d = turn(2);
         CardInstance t = d.monster("Tuned Magician", 0), res = d.hand("Barrier Resonator", 0), foe = d.monster("Sabersaurus", 1);
+        t.unlockGemini();                                  // 2e Invocation : « traité comme Syntoniseur »
         d.toBattle(2);
         d.ok(1, new Action.DeclareAttack(foe.uid, t.uid));
         d.untilOffered(0, res);
