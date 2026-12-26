@@ -898,11 +898,20 @@ public final class DuelEngine {
                 || hasOwnRule(c, EffectParts.RestrictionKind.PROCEDURE_TRIBUTES_EITHER_FIELD) ? DuelView.Marker.PICK_BOTH
                 : DuelView.Marker.PICK_OWN;
         out.add(new DuelView.Marker(c.uid, DuelView.Marker.PROCEDURE, pick));
-        // « sans matériel » : la condition EST la procédure
-        if (proc.banishCount() == 0 && proc.materials() instanceof EffectParts.NoMaterials
-                && !hasOwnRule(c, EffectParts.RestrictionKind.PROCEDURE_ALSO_FROM_DECK)
-                && !proc.materials().test(new Ctx(c, player, List.of()), List.of()))
+        if (procedureImpossible(c, player, proc))
             out.add(new DuelView.Marker(c.uid, DuelView.Marker.PROCEDURE_BLOCKED, 0));
+    }
+
+    /** Ce que {@link #handProcedure} refuserait quels que soient les matériels : l'écran ne doit alors rien proposer. */
+    private boolean procedureImpossible(CardInstance m, int player, EffectParts.SummonProcedure proc) {
+        if (hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_ALSO_FROM_DECK)) return false;   // paire demandée par le moteur
+        int side = proc.toOpponentField() ? DuelState.opponentOf(player) : player;
+        if (prohibited(m) || summonBlocked(m, player) || summonForbidden(true, player) || !summonConditionMet(m, player)
+                || uniqueCopyControlled(m, player) || warlordsForbid(m, side)) return true;
+        if (proc.banishCount() > 0) return banishingProcedure(player, m, proc, true) != null;
+        // « sans matériel » : la condition EST la procédure
+        return proc.materials() instanceof EffectParts.NoMaterials
+                && (!proc.materials().test(new Ctx(m, player, List.of()), List.of()) || !procedureZone(side, 0));
     }
 
     private String procedureSummon(int player, int extraUid, List<Integer> materialUids, int wantedZone) {
@@ -1305,7 +1314,7 @@ public final class DuelEngine {
         if (summonForbidden(true, player)) return E_SUMMON_FORBIDDEN;
         if (!summonConditionMet(m, player)) return E_SUMMON_FORBIDDEN;           // Guardian Grarl
         if (uniqueCopyControlled(m, player)) return E_INVALID_CARD;              // Alien Overlord
-        if (proc.banishCount() > 0) return banishingProcedure(player, m, proc);
+        if (proc.banishCount() > 0) return banishingProcedure(player, m, proc, false);
         boolean sends = hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_ALSO_FROM_DECK), fromDeck = m.zone() == ZoneType.DECK;
         boolean deckOnly = hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_ONLY_FROM_DECK);
         if (deckOnly && !fromDeck) return E_INVALID_CARD;
@@ -1479,7 +1488,7 @@ public final class DuelEngine {
                 proc.materials().test(ctx, chosen.stream().filter(c -> c != x).toList()));
     }
 
-    private String banishingProcedure(int player, CardInstance m, EffectParts.SummonProcedure proc) {
+    private String banishingProcedure(int player, CardInstance m, EffectParts.SummonProcedure proc, boolean probe) {
         Ctx ctx = new Ctx(m, player, List.of());
         boolean fromField = hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_BANISHES_FROM_FIELD);          // Vampire Genesis
         boolean all = hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_BANISHES_ALL_FIELD_AND_GRAVEYARD);   // Ananta
@@ -1516,6 +1525,7 @@ public final class DuelEngine {
         if (!procedureZone(player, all || proc.banishMore() ? leaving : Math.min(leaving, proc.banishCount()))) return E_NO_ZONE;
         if (!canPayHandTax(player, m, true)) return E_HAND_TAX;
         if (!proc.banishEach().isEmpty() && !proc.eachMatched(ctx, options)) return E_MATERIALS;     // un de chaque
+        if (probe) return null;
         pendingBanishProcedureUid = m.uid;
         pendingSelect = new PendingDecision.SelectCards(player, detaches ? "ygocraft.select.detach" : proc.sends() ? "ygocraft.select.send_to_graveyard" : fromField || either ? "ygocraft.select.banish_field" : "ygocraft.select.banish_graveyard", options.stream().map(c -> c.uid).toList(),
                 options.stream().map(c -> c.data.id()).toList(), all ? options.size() : proc.banishCount(), proc.banishMore() ? options.size() : proc.banishCount());

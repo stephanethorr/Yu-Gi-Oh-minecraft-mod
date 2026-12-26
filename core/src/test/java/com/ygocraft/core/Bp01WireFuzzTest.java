@@ -48,6 +48,7 @@ class Bp01WireFuzzTest {
     }
 
     static void translated(String key, Object where) {
+        if (key.startsWith("number:") || key.startsWith("card:")) return;   // rendus tels quels par l'écran
         for (JsonObject l : LANGS) if (!l.has(key)) PROBLEMS.add("clé non traduite : " + key + " (" + where + ")");
     }
 
@@ -121,7 +122,7 @@ class Bp01WireFuzzTest {
             if (p.kind() == PromptKind.DISCARD) return;
             for (ActivatableEffect e : p.activatable()) {
                 for (int t : e.targetCandidates())
-                    if (!visible.contains(t)) PROBLEMS.add("seed " + seed + " : cible non surlignable (absente de la vue) pour " + name(seat, e.uid()) + " : " + engine.state().card(t));
+                    if (!visible.contains(t)) PROBLEMS.add("seed " + seed + " : cible non surlignable (absente de la vue) pour " + name(seat, e.uid()) + " : " + engine.state().card(t) + " " + engine.state().card(t).zone() + " j" + engine.state().card(t).controller() + " vu par " + seat + " " + p.kind() + " " + e.effectKey() + " " + v.phase());
                 if (p.activatable().stream().filter(x -> x.uid() == e.uid()).count() > 1) {
                     String key = e.effectKey().startsWith("borrowed_") ? "borrowed" : e.effectKey();
                     translated("ygocraft.ui.action.activate." + key, name(seat, e.uid()));
@@ -140,8 +141,12 @@ class Bp01WireFuzzTest {
         }
 
         boolean activate(int seat, ActivatableEffect e) {
-            for (int i = 0; i < 600; i++)
-                if (send(seat, new Action.Activate(e.uid(), e.effectKey(), some(e.targetCandidates(), e.minTargets(), e.maxTargets())))) return true;
+            for (int i = 0; i < 600; i++) {
+                List<Integer> t = some(e.targetCandidates(), e.minTargets(), e.maxTargets());
+                if (send(seat, new Action.Activate(e.uid(), e.effectKey(), t))) return true;
+                if (e.minTargets() == 1 && e.maxTargets() == 1)       // cible unique surlignée : elle doit passer
+                    PROBLEMS.add("seed " + seed + " : cible surlignée refusée : " + name(seat, e.uid()) + " " + e.effectKey() + " -> " + name(seat, t.getFirst()) + " " + rejected);
+            }
             PROBLEMS.add("seed " + seed + " : effet proposé mais toujours refusé : " + name(seat, e.uid()) + " " + e.effectKey() + " " + rejected);
             return false;
         }
@@ -189,8 +194,12 @@ class Bp01WireFuzzTest {
                 CardView c = mine.get(rng.nextInt(mine.size()));
                 CardData d = data(c);
                 Action a = null;
-                boolean procedure = v.markersOf(c.uid()).stream().anyMatch(m -> m.key().equals(DuelView.Marker.PROCEDURE));
-                if (main && procedure && (c.zone() == ZoneType.HAND || c.zone() == ZoneType.GRAVEYARD)) a = new Action.ProcedureSummon(c.uid(), some(board, 0, 5), Action.ANY_ZONE);
+                boolean procedure = v.markersOf(c.uid()).stream().anyMatch(m -> m.key().equals(DuelView.Marker.PROCEDURE))
+                        && v.markersOf(c.uid()).stream().noneMatch(m -> m.key().equals(DuelView.Marker.PROCEDURE_BLOCKED));
+                if (main && procedure && (c.zone() == ZoneType.HAND || c.zone() == ZoneType.GRAVEYARD)) {
+                    for (int i = 0; i < 200; i++) if (send(seat, new Action.ProcedureSummon(c.uid(), some(board, 0, 5), Action.ANY_ZONE))) return true;
+                    PROBLEMS.add("seed " + seed + " : Invocation proposée mais refusée : " + d.name() + " (" + c.zone() + ") " + rejected);
+                }
                 else if (main && c.zone() == ZoneType.EXTRA_DECK && !board.isEmpty()) {
                     for (int i = 0; i < 30; i++) if (send(seat, new Action.ProcedureSummon(c.uid(), some(board, 1, 5), Action.ANY_ZONE))) return true;
                 } else if (main && c.zone() == ZoneType.HAND && d.isMonster()) {
@@ -231,7 +240,8 @@ class Bp01WireFuzzTest {
     /** Les cartes d'une worklist de lot. */
     static List<CardData> lot(String letter) {
         try {
-            return Files.readAllLines(Path.of("src/test/resources/bp01/lot-" + letter + ".md")).stream()
+            String path = letter.contains("/") ? letter : "bp01/lot-" + letter;
+            return Files.readAllLines(Path.of("src/test/resources/" + path + ".md")).stream()
                     .filter(l -> l.startsWith("- ")).map(l -> BY_ID.get(Long.parseLong(l.substring(2, l.indexOf(' ', 2))))).toList();
         } catch (Exception e) {
             throw new IllegalStateException(e);

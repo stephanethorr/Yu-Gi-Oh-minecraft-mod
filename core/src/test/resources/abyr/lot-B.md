@@ -1,0 +1,32 @@
+- 54359696 [abyr] Stoic of Prophecy 
+- 90743290 [abyr] Hermit of Prophecy 
+- 26732909 [abyr] Justice of Prophecy 
+- 53136004 [abyr] Emperor of Prophecy 
+- 89521713 [abyr] Madolche Cruffssant 
+- 26016357 [abyr] Madolche Marmalmaide 
+- 52404456 [abyr] Madolche Messengelato 
+- 770365 [abyr] Empress of Prophecy 
+- 37164373 [abyr] Madolche Queen Tiaramisu 
+- 61592395 [abyr] Spellbook of Eternity 
+- 97997309 [abyr] Spellbook of Fate 
+- 33981008 [abyr] The Grand Spellbook Tower 
+- 60470713 [abyr] Madolche Ticket 
+- 23681456 [abyr] Madolchepalooza 
+- 20822520 [abyr] Spellbook Library of the Heliosphere 
+- 56321639 [abyr] Spellbook Star Hall 
+- 63175639 [cblz] Fool of Prophecy 
+- 9560338 [cblz] Reaper of Prophecy 
+- 56981417 [cblz] Spellbook of the Master 
+- 36569343 [cblz] Brushfire Knight 
+- 57836546 [cblz] Xyz Double Back 
+- 58058134 [cblz] Slacker Magician 
+- 45458027 [dt07b] Gearspring Spirit 
+- 45869829 [cblz] Quick Booster 
+- 80321197 [cblz] Crimson Blader 
+- 6691855 [cblz] Spikeshield with Chain 
+- 95352218 [abyr] Unification 
+- 88686573 [abyr] Nimble Angler 
+- 64662453 [dt07b] Iron Call 
+- 9831539 [abyr] Tannhauser Gate 
+- 69257165 [abyr] Mind Pollutant 
+- 83021423 [ztin] Chachaka Archer 
