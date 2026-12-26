@@ -16,7 +16,7 @@ javac --release 25 -nowarn -encoding UTF-8 -cp "$G$S$J$S$O/main" -d "$O/test" @"
 cd "$R/core" || exit 1
 if [ "$1" = --parallel ]; then   # toute la suite sur tous les cœurs : 36 paquets de classes équilibrés par durée (données et JIT partagés), un fuzz par JVM ; journaux dans $O/logs
   mkdir -p "$O/logs" "$O/xml"; L="$O/logs"; export O S G J L
-  one() { n="${1##*.}"; n="${n//[^A-Za-z0-9#]/_}"; java -Dfile.encoding=UTF-8 -Xmx2g -cp "$O/main$S$O/test$S$G$S$J" org.junit.platform.console.ConsoleLauncher --disable-banner --details=summary --reports-dir="$O/xml/$n" $1 > "$L/$n.log" 2>&1 || echo "ÉCHEC $n ($L/$n.log)"; }
+  one() { n="${1##*.}"; n="${n//[^A-Za-z0-9#]/_}"; java -Dfile.encoding=UTF-8 -Xmx2g -XX:+UseSerialGC -Xss4m -cp "$O/main$S$O/test$S$G$S$J" org.junit.platform.console.ConsoleLauncher --disable-banner --details=summary --reports-dir="$O/xml/$n" $1 > "$L/$n.log" 2>&1 || echo "ÉCHEC $n ($L/$n.log)"; }
   export -f one
   { for f in "$R"/core/src/test/java/com/ygocraft/core/FocusFuzz[0-9]*Test.java; do c="com.ygocraft.core.$(basename "$f" .java)"
       grep -A1 '^ *@Test' "$f" | sed -n 's/.*void \([A-Za-z0-9_]*\)(.*/--select-method='"$c"'#\1/p'; done
