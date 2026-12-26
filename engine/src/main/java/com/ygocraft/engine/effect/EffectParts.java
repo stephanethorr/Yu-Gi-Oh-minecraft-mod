@@ -675,6 +675,10 @@ public final class EffectParts {
         OPPONENT_DRAWS_ONLY_IN_DRAW_PHASE,
         /** les monstres concernés détruits au combat sont mélangés dans le Deck de leur propriétaire au lieu d'aller au Cimetière (Grave Protector) */
         BATTLE_VICTIMS_SHUFFLED_INTO_DECK,
+        /** son contrôleur peut détacher 1 Matériel pour mélanger dans le Deck le monstre adverse que la carte détruit au combat (Evigishki Merrowgeist) */
+        MAY_DETACH_TO_SHUFFLE_BATTLE_VICTIM,
+        /** une fois par tour, son contrôleur peut envoyer 1 carte de son Deck (qui passe le filtre) à la place d'un monstre détruit au combat (Catapult Zone) */
+        SEND_FROM_DECK_INSTEAD_IN_BATTLE,
         /** les monstres adverses détruits au combat par les monstres concernés peuvent aller au-dessus du Deck de leur propriétaire (Storm Caller) */
         BATTLE_VICTIMS_MAY_GO_TO_DECK_TOP,
         /** les effets activés depuis le Cimetière, ou qui ciblent une carte du Cimetière, sont annulés à leur résolution (The End of Anubis) ; filtre non utilisé */

@@ -1335,6 +1335,9 @@ public interface EffectContext {
     /** « its Level is reduced by N » tant que ce monstre reste sur le Terrain (Descending Lost Star). */
     void lowerLevelOnField(CardInstance c, int levels);
 
+    /** « The equipped monster's Level is increased by N » : tant que {@code equipCard} l'équipe (Spellbook of Life). */
+    void equippedLevelBonus(CardInstance equipCard, int levels);
+
     /** « Your opponent takes twice the effect damage you would have taken, instead » (Crimson Fire). */
     void redirectDoubleDamage(com.ygocraft.engine.chain.ChainLink link, int player);
 

@@ -1637,5 +1637,14 @@
   "ygocraft.option.souza_slay": "Détruit le monstre combattu",
   "ygocraft.option.souza_trap": "Indestructible par les Pièges",
   "ygocraft.select.level": "Déclarez un Niveau",
-  "ygocraft.select.xyz_soul_return": "Âme Xyz : renvoyer la cible dans l’Extra Deck ?"
+  "ygocraft.select.xyz_soul_return": "Âme Xyz : renvoyer la cible dans l’Extra Deck ?",
+  "ygocraft.select.spellbook_life": "Bannissez 1 Magicien de votre Cimetière et révélez 1 autre Magie « Livre de Magie »",
+  "ygocraft.select.library_reveal": "Révélez 1 Magie « Livre de Magie » de votre Deck",
+  "ygocraft.select.alchemic_cost": "Coût : choisissez 1 Matériel Xyz et 1 carte de votre main",
+  "ygocraft.select.set_from_deck": "Choisissez la Magie à Poser depuis votre Deck",
+  "ygocraft.select.detach_shuffle_victim": "Détacher 1 Matériel pour mélanger le monstre détruit dans le Deck ? (aucun = non)",
+  "ygocraft.ui.action.activate.wise_spells": "Anti-Magie",
+  "ygocraft.ui.action.activate.wise_traps": "Anti-Piège",
+  "ygocraft.ui.action.activate.wall_monster": "Protéger",
+  "ygocraft.ui.action.activate.wall_damage": "Aucun dommage"
 }

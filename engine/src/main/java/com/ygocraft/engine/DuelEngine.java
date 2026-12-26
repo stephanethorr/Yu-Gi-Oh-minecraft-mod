@@ -2625,6 +2625,12 @@ public final class DuelEngine {
             damageCalculation();
             return null;
         }
+        if (pendingShuffleVictim >= 0) {
+            shuffleChoice.put(pendingShuffleVictim, uids.isEmpty() ? -1 : uids.getFirst());
+            pendingShuffleVictim = -1;
+            damageCalculation();
+            return null;
+        }
         if (pendingUnionVictim >= 0) {                        // Union choisie pour protéger un monstre au combat
             unionChoice.put(pendingUnionVictim, uids.isEmpty() ? -1 : uids.getFirst());
             pendingUnionVictim = -1;
@@ -3258,6 +3264,17 @@ public final class DuelEngine {
                     List.of(v.uid), List.of(v.data.id()), 0, 1);
             return;
         }
+        // « detach 1 Xyz Material; shuffle the destroyed monster into the Deck » (Merrowgeist) : demandé avant toute modification
+        List<CardInstance> losers = battleLosers(atk, def);
+        for (CardInstance v : losers) {
+            CardInstance killer = v == atk ? def : atk;
+            if (killer == null || losers.contains(killer) || killer.controller() == v.controller() || shuffleChoice.containsKey(v.uid)
+                    || killer.overlayUnits().isEmpty() || !restricted(killer, EffectParts.RestrictionKind.MAY_DETACH_TO_SHUFFLE_BATTLE_VICTIM)) continue;
+            pendingShuffleVictim = v.uid;
+            pendingSelect = new PendingDecision.SelectCards(killer.controller(), "ygocraft.select.detach_shuffle_victim",
+                    killer.overlayUnits().stream().map(c -> c.uid).toList(), killer.overlayUnits().stream().map(c -> c.data.id()).toList(), 0, 1);
+            return;
+        }
         setTiming(DamageStepTiming.CALCULATION);
         lastBattle = def == null ? List.of(atk.uid) : List.of(atk.uid, def.uid);
         lastAttacker = atk.controller();
@@ -3338,6 +3355,11 @@ public final class DuelEngine {
             if (killer != null && !lastPosition.isAttack() && killer.controller() != c.controller())
                 defenseKills.add(state.turnNumber() + ":" + killer.controller());
             boolean toDeck = !banished && !stuckOnField(c) && restricted(c, EffectParts.RestrictionKind.BATTLE_VICTIMS_SHUFFLED_INTO_DECK);   // Grave Protector
+            CardInstance unit = killer == null ? null : state.card(shuffleChoice.getOrDefault(c.uid, -1));
+            if (!banished && !toDeck && !stuckOnField(c) && unit != null && unit.zone() == ZoneType.OVERLAY) {
+                moveCard(unit, ZoneType.GRAVEYARD, -1);
+                toDeck = true;
+            }
             boolean onTop = !banished && !toDeck && !stuckOnField(c) && (deckTopChoice.getOrDefault(c.uid, false)
                     || killer != null && restricted(killer, EffectParts.RestrictionKind.BATTLE_VICTIMS_TO_DECK_TOP));   // Ritual of Destruction
             boolean onBottom = !banished && !toDeck && !onTop && !stuckOnField(c) && killer != null
@@ -3358,6 +3380,7 @@ public final class DuelEngine {
         unionChoice.clear();
         battleSurvivors.clear();
         deckTopChoice.clear();
+        shuffleChoice.clear();
         for (Object[] h : afterCalculation)                                   // Fake Explosion
             if ((int) h[0] == attackSerial) laterEffects.add(new Object[]{h[1], h[2], h[3]});
         afterCalculation.clear();
@@ -3547,6 +3570,14 @@ public final class DuelEngine {
     /** Le substitut part : banni depuis le Cimetière, « envoyé » (Équipement facultatif) ou détruit. */
     private void useSubstitute(CardInstance sub, CardInstance victim, boolean may) {
         if (sub.zone() == ZoneType.GRAVEYARD) { moveCard(sub, ZoneType.BANISHED, -1); return; }
+        if (sub.zone() == ZoneType.DECK) {
+            for (CardInstance src : state.player(victim.controller()).spellTraps())
+                if (hasOwnRule(src, EffectParts.RestrictionKind.SEND_FROM_DECK_INSTEAD_IN_BATTLE)
+                        && softOptUsed.add(src.uid + ":deck_substitute")) break;
+            moveCard(sub, ZoneType.GRAVEYARD, -1);
+            state.shuffleDeck(sub.owner, rng);
+            return;
+        }
         if (sub.zone() == ZoneType.OVERLAY) {
             softOptUsed.add(victim.uid + ":shared:" + EffectContext.DETACH_INSTEAD_USED);      // Wind-Up Zenmaines
             moveCard(sub, ZoneType.GRAVEYARD, -1);
@@ -3583,7 +3614,8 @@ public final class DuelEngine {
 
     /** Tous les substituts sont « you can » : le joueur peut aussi n'en choisir aucun. */
     private boolean allOptional(CardInstance m, List<CardInstance> subs) {
-        return !subs.isEmpty() && subs.stream().allMatch(s -> s.zone() == ZoneType.GRAVEYARD || s.zone() == ZoneType.OVERLAY || optionalGuard(s, m));
+        return !subs.isEmpty() && subs.stream().allMatch(s -> s.zone() == ZoneType.GRAVEYARD || s.zone() == ZoneType.OVERLAY
+                || s.zone() == ZoneType.DECK || optionalGuard(s, m));
     }
 
     private CardInstance equipSubstitute(CardInstance m, boolean battle) {
@@ -3597,6 +3629,9 @@ public final class DuelEngine {
     private final Map<Integer, Integer> unionChoice = new HashMap<>();   // monstre → Union choisie pour le combat en cours
     private final Map<Integer, int[]> battleStats = new HashMap<>();   // uid → {ATK, DEF} au dernier calcul des dommages
     private final Map<Integer, Boolean> deckTopChoice = new HashMap<>(); // victime → au-dessus du Deck (combat en cours)
+    private final Map<Integer, Integer> shuffleChoice = new HashMap<>(); // victime → Matériel détaché pour la mélanger (-1 : refusé)
+    private int pendingShuffleVictim = -1;
+    private final Map<Integer, int[]> equipLevels = new HashMap<>();     // Équipement → {incarnation, Niveaux ajoutés au monstre équipé}
     private int pendingDeckTopVictim = -1;
     private int pendingUnionVictim = -1;                                    // monstre dont le joueur choisit l'Union (combat)
 
@@ -3721,6 +3756,14 @@ public final class DuelEngine {
                         if (g.data.isMonster() && !out.contains(g) && e.restriction().affected().test(k, g)) out.add(g);
                 }
             }
+        if (battle) for (CardInstance src : state.player(m.controller()).spellTraps()) {          // Catapult Zone : depuis le Deck
+            if (!src.isFaceUp() || effectsNegated(src) || softOptUsed.contains(src.uid + ":deck_substitute")) continue;
+            for (EffectDefinition e : effectsOf(src)) {
+                if (e.restriction() == null || e.restriction().kind() != EffectParts.RestrictionKind.SEND_FROM_DECK_INSTEAD_IN_BATTLE) continue;
+                for (CardInstance d : state.player(m.controller()).deck())
+                    if (e.restriction().affected().test(new Ctx(src, src.controller(), List.of()), d)) out.add(d);
+            }
+        }
         for (Map.Entry<Integer, int[]> en : equipBonus.entrySet()) {
             if (en.getValue()[0] != m.uid) continue;
             CardInstance eq = state.card(en.getKey());
@@ -5883,6 +5926,11 @@ public final class DuelEngine {
         if (c.zone() == ZoneType.MONSTER_ZONE) base += counter(c, EffectContext.LEVEL_COUNTER);      // Greed Quasar, Level Retuner
         int[] loss = levelLoss.get(c.uid);
         if (loss != null && loss[0] == c.incarnation() && c.zone() == ZoneType.MONSTER_ZONE) base -= loss[1];
+        if (c.zone() == ZoneType.MONSTER_ZONE) for (var bonus : equipLevels.entrySet()) {          // Spellbook of Life
+            CardInstance eq = state.card(bonus.getKey());
+            if (eq != null && eq.incarnation() == bonus.getValue()[0] && eq.isFaceUp() && Integer.valueOf(c.uid).equals(eq.equippedToUid())
+                    && !effectsNegated(eq)) base += bonus.getValue()[1];
+        }
         return Math.max(1, base + restrictions(c, EffectParts.RestrictionKind.LEVEL_PLUS_ONE)
                 - restrictions(c, EffectParts.RestrictionKind.LEVEL_MINUS_ONE)
                 - 2 * restrictions(c, EffectParts.RestrictionKind.LEVEL_MINUS_TWO));
@@ -7016,6 +7064,11 @@ public final class DuelEngine {
             silentMutation = true;
             int[] had = levelLoss.get(c.uid);
             levelLoss.put(c.uid, new int[]{c.incarnation(), levels + (had != null && had[0] == c.incarnation() ? had[1] : 0)});
+        }
+
+        @Override public void equippedLevelBonus(CardInstance equipCard, int levels) {
+            silentMutation = true;
+            equipLevels.put(equipCard.uid, new int[]{equipCard.incarnation(), levels});
         }
 
         @Override public void redirectDoubleDamage(ChainLink link, int player) {

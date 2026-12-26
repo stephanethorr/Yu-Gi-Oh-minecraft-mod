@@ -1637,5 +1637,14 @@
   "ygocraft.option.souza_slay": "Destroy the monster it battles",
   "ygocraft.option.souza_trap": "Trap effects cannot destroy it",
   "ygocraft.select.level": "Declare a Level",
-  "ygocraft.select.xyz_soul_return": "Xyz Soul: return the target to the Extra Deck?"
+  "ygocraft.select.xyz_soul_return": "Xyz Soul: return the target to the Extra Deck?",
+  "ygocraft.select.spellbook_life": "Banish 1 Spellcaster from your GY and reveal 1 other \"Spellbook\" Spell",
+  "ygocraft.select.library_reveal": "Reveal 1 \"Spellbook\" Spell from your Deck",
+  "ygocraft.select.alchemic_cost": "Cost: choose 1 Xyz Material and 1 card from your hand",
+  "ygocraft.select.set_from_deck": "Choose the Spell to Set from your Deck",
+  "ygocraft.select.detach_shuffle_victim": "Detach 1 Material to shuffle the destroyed monster into the Deck? (none = no)",
+  "ygocraft.ui.action.activate.wise_spells": "No Spell effects",
+  "ygocraft.ui.action.activate.wise_traps": "No Trap effects",
+  "ygocraft.ui.action.activate.wall_monster": "Protect monster",
+  "ygocraft.ui.action.activate.wall_damage": "No damage"
 }
