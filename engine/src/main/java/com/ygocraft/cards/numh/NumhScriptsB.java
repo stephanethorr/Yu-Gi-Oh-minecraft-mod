@@ -124,11 +124,12 @@ final class NumhScriptsB {
                 .target(Targeting.exactly(2, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller() && c.data.isMonster()
                         && puppet(c) && c.data.monster().level() == 8 && ctx.canBeSpecialSummoned(c)))
                 .resolve(ctx -> {
-                    for (int i = 0; i < 2; i++) {
-                        CardInstance t = ctx.target(i);
-                        if (ctx.isStillValidTarget(t) && ctx.state().player(ctx.controller()).freeMonsterZone() >= 0 && ctx.canBeSpecialSummoned(t))
-                            ctx.specialSummon(t, ctx.controller(), ctx.choosePosition(t));
-                    }
+                    var back = java.util.stream.IntStream.range(0, 2).mapToObj(ctx::target).filter(ctx::isStillValidTarget)
+                            .filter(ctx::canBeSpecialSummoned).toList();
+                    var positions = back.stream().map(ctx::choosePosition).toList();           // les questions avant toute Invocation
+                    for (int i = 0; i < back.size(); i++)
+                        if (ctx.state().player(ctx.controller()).freeMonsterZone() >= 0)
+                            ctx.specialSummon(back.get(i), ctx.controller(), positions.get(i));
                 }));
     }
 
