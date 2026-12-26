@@ -1651,5 +1651,10 @@
   "ygocraft.option.summon": "Invoquer",
   "ygocraft.select.madolche_return": "Château Magidolce : Deck ou main ?",
   "ygocraft.select.revival_golem": "Golem de Résurrection : quel effet ?",
-  "ygocraft.select.destroy_card": "Choisissez la carte à détruire"
+  "ygocraft.select.destroy_card": "Choisissez la carte à détruire",
+  "ygocraft.select.mill_amount": "Choisissez combien de cartes envoyer de votre Deck au Cimetière",
+  "ygocraft.select.chain_effect": "Choisissez l'effet",
+  "ygocraft.option.deck_to_grave": "Au Cimetière",
+  "ygocraft.option.deck_to_top": "Sur le Deck",
+  "ygocraft.select.destroy_cards": "Choisissez les cartes à détruire"
 }

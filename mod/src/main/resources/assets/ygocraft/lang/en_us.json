@@ -1651,5 +1651,10 @@
   "ygocraft.option.summon": "Summon",
   "ygocraft.select.madolche_return": "Madolche Chateau: Deck or hand?",
   "ygocraft.select.revival_golem": "Revival Golem: which effect?",
-  "ygocraft.select.destroy_card": "Choose the card to destroy"
+  "ygocraft.select.destroy_card": "Choose the card to destroy",
+  "ygocraft.select.mill_amount": "Choose how many cards to send from your Deck to the Graveyard",
+  "ygocraft.select.chain_effect": "Choose the effect",
+  "ygocraft.option.deck_to_grave": "Send to the GY",
+  "ygocraft.option.deck_to_top": "Place on top",
+  "ygocraft.select.destroy_cards": "Choose the cards to destroy"
 }
