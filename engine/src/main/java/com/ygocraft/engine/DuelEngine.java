@@ -3489,6 +3489,8 @@ public final class DuelEngine {
             tempMods.remove(m);
             if (c.zone() == ZoneType.MONSTER_ZONE && c.incarnation() == (Integer) m[1]) c.addStatModifier(-(Integer) m[2], -(Integer) m[3]);
         }
+        // Armades : ses interdictions durent jusqu'à la fin de la Damage Step, déclencheurs des monstres détruits compris
+        if (pendingAttack != null && anyDeclares(EffectParts.RestrictionKind.MONSTER_EFFECTS_CANNOT_BE_ACTIVATED)) collectTriggers();
         pendingAttack = null;
         punch = null;
         graveLockVictims.clear();

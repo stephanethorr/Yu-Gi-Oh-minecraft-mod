@@ -527,6 +527,7 @@ public final class MrdScripts {
         var p = ctx.state().player(ctx.controller());
         for (CardInstance c : p.hand()) if (Filters.hasName(c, "Harpie Lady") || c.data.id() == HARPIE_SISTERS) out.add(c);
         for (CardInstance c : p.deck()) if (Filters.hasName(c, "Harpie Lady") || c.data.id() == HARPIE_SISTERS) out.add(c);
+        out.removeIf(c -> !ctx.canBeSpecialSummoned(c));   // « cannot Special Summon from the Deck » (Phoenix Formation)
         return out;
     }
 

@@ -114,11 +114,12 @@ final class JotlScriptsF {
                     CardInstance t = ctx.target(0);
                     if (!ctx.isStillValidTarget(t)) return;
                     ctx.returnToHand(t);
-                    if (t.zone() != ZoneType.HAND || windHand(ctx).isEmpty()) return;
-                    if (ctx.chooseOption(ctx.controller(), "ygocraft.option.harpie_dancer",
-                            List.of("ygocraft.option.yes", "ygocraft.option.no")) != 0) return;
-                    ctx.then();
-                    ctx.normalSummonNow(c -> ctx.hasAttribute(c, Attribute.WIND), false);
+                    if (t.zone() != ZoneType.HAND) return;
+                    ctx.andThen(next -> {                       // choix faits après le retour en main
+                        if (windHand(next).isEmpty() || next.chooseOption(next.controller(), "ygocraft.option.harpie_dancer",
+                                List.of("ygocraft.option.yes", "ygocraft.option.no")) != 0) return;
+                        next.normalSummonNow(c -> next.hasAttribute(c, Attribute.WIND), false);
+                    });
                 }).build());
     }
 
@@ -194,14 +195,14 @@ final class JotlScriptsF {
                         })
                         .condition(ctx -> room(ctx) && ctx.canBeSpecialSummoned(ctx.source()))
                         .resolve(ctx -> { if (ctx.source().zone() == ZoneType.HAND) special(ctx, ctx.source()); }).build(),
-                on("pyre", TRIGGER).optional().hardOncePerTurn().allowedInDamageStep().destroysSpellTraps(ctx -> true)
+                on("pyre", TRIGGER).optional().hardOncePerTurn().allowedInDamageStep().threatensMonsters().destroysSpellTraps(ctx -> true)
                         .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.uid() == ctx.source().uid
                                 && ctx.source().zone() == ZoneType.GRAVEYARD)
                         .condition(ctx -> !handAndField(ctx).isEmpty())
                         .resolve(ctx -> {
                             List<CardInstance> mine = handAndField(ctx);
                             if (mine.isEmpty()) return;
-                            ctx.destroy(ctx.select("ygocraft.select.destroy_card", mine, 1, 1).getFirst());
+                            ctx.destroyAnywhere(ctx.select("ygocraft.select.destroy_card", mine, 1, 1).getFirst());
                         }).build());
 
         // Archfiend Heiress
@@ -213,7 +214,7 @@ final class JotlScriptsF {
                 .resolve(ctx -> search(ctx, heirs(ctx))).build());
 
         // Interceptomato
-        add(r, 19113101L, on("ward", QUICK)
+        add(r, 19113101L, on("grave_ward", QUICK)
                 .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && ctx.state().turnPlayer() == ctx.opponent()
                         && ctx.canBanishFromGraveyard())
                 .cost(Cost.of(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD, ctx -> ctx.banish(ctx.source())))
@@ -374,7 +375,9 @@ final class JotlScriptsF {
                         .resolve(ctx -> {
                             List<CardInstance> found = horrors(ctx);
                             if (ctx.freeMonsterZoneCodes().size() < 2 || found.size() < 2) return;
-                            for (CardInstance c : ctx.select("ygocraft.select.special_summon", found, 2, 2)) special(ctx, c);
+                            List<CardInstance> two = ctx.select("ygocraft.select.special_summon", found, 2, 2);
+                            List<BattlePosition> positions = two.stream().map(ctx::choosePosition).toList();   // avant toute Invocation
+                            for (int i = 0; i < 2; i++) ctx.specialSummon(two.get(i), ctx.controller(), positions.get(i));
                             ctx.shuffleDeck(ctx.controller());
                         }).build());
     }
@@ -451,13 +454,14 @@ final class JotlScriptsF {
                             CardInstance out = ctx.select("ygocraft.select.banish_field", fodder, 1, 1).getFirst();
                             ctx.banish(out);
                             if (out.zone() != ZoneType.BANISHED && !out.isToken()) return;
-                            ctx.then();
-                            List<CardInstance> found = palaceTargets(ctx, t);
-                            if (found.isEmpty() || !room(ctx)) return;
-                            CardInstance c = ctx.select("ygocraft.select.special_summon", found, 1, 1).getFirst();
-                            boolean fromDeck = c.zone() == ZoneType.DECK;
-                            special(ctx, c);
-                            if (fromDeck) ctx.shuffleDeck(ctx.controller());
+                            ctx.andThen(next -> {
+                                List<CardInstance> found = palaceTargets(next, t);
+                                if (found.isEmpty() || !room(next)) return;
+                                CardInstance c = next.select("ygocraft.select.special_summon", found, 1, 1).getFirst();
+                                boolean fromDeck = c.zone() == ZoneType.DECK;
+                                special(next, c);
+                                if (fromDeck) next.shuffleDeck(next.controller());
+                            });
                         }).build());
 
         // Single Purchase
