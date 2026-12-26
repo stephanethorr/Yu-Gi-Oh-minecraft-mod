@@ -381,6 +381,7 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             newCardsSection(ctx);
             abyrSection(ctx);
             ltgySection(ctx);
+            jotlSection(ctx);
 
             // ---------------------------------------------------------------- boutique de boosters
             ctx.setScreen(() -> null);
@@ -2903,6 +2904,56 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             ctx.takeScreenshot("81_abyr_choix_" + t[1]);
         }
         ask(ctx, 3110, PromptKind.OPEN, null, List.of());
+    }
+
+    /**
+     * Judgment of the Light : chaque effet du Cimetière se lance par le bouton de la colonne d'actions ET en cliquant la
+     * carte dans la pile ; question de The Atmosphere (Terrain + Cimetière). Captures 83_.
+     */
+    private static void jotlSection(ClientGameTestContext ctx) {
+        int me = YgoClientNetworking.DUEL.bottomPlayer(), opp = 1 - me;
+        // Quilin, Blue Impala, Fishborg Archer, Xyz Agent, Interceptomato, Turtle
+        long[] ids = {69723159L, 67489919L, 62023839L, 72502414L, 19113101L, 5818294L};
+        String[] keys = {"grave_destroy", "grave_token", "grave_volley", "grave_attach", "grave_ward", "grave_negate"};
+        var base = YgoClientNetworking.DUEL.view();
+        for (int i = 0; i < ids.length; i++) {
+            int uid = 9601 + i, seq = 3301 + i * 2;
+            var cards = List.of(fakeCard(uid, ids[i], me, ZoneType.GRAVEYARD, 0), fakeCard(9690, 15025844L, opp, ZoneType.MONSTER_ZONE, 2));
+            ctx.runOnClient(mc -> {
+                screen(mc).testClearOverlays();
+                screen(mc).testClosePile();
+                YgoClientNetworking.DUEL.apply(new com.ygocraft.core.protocol.Message.DuelSnapshot(YgoClientNetworking.DUEL.duelId(),
+                        YgoClientNetworking.DUEL.seq(), new com.ygocraft.engine.state.DuelView(base.viewer(), 3, me, "MAIN1",
+                        List.of(8000, 8000), List.of(0, 0), List.of(30, 30), List.of(1, 0), cards, List.of(), List.of()), List.of()));
+            });
+            ask(ctx, seq, i >= 4 ? PromptKind.RESPOND : PromptKind.OPEN, null, List.of(choice(uid, keys[i], 0)));
+            ctx.waitTicks(20);
+            ctx.takeScreenshot("83_jotl_bouton_" + keys[i]);
+            var shown = ctx.computeOnClient(mc -> screen(mc).testButtonKeys());
+            if (!shown.contains("ygocraft.ui.action.activate_from_gy")) throw new AssertionError(keys[i] + " : bouton du bas " + shown);
+            ctx.runOnClient(mc -> screen(mc).testOpenPile(true, ZoneType.GRAVEYARD));
+            ctx.waitTicks(10);
+            if (!ctx.computeOnClient(mc -> screen(mc).testClickSelect(uid))) throw new AssertionError(keys[i] + " : carte non cliquable dans la pile");
+            ctx.waitTicks(20);
+            ctx.takeScreenshot("83_jotl_clic_" + keys[i]);
+            var after = ctx.computeOnClient(mc -> screen(mc).testButtonKeys());
+            if (!after.contains("ygocraft.ui.action.activate")) throw new AssertionError(keys[i] + " : clic sur la carte " + after);
+        }
+        ask(ctx, 3400, PromptKind.OPEN, null, List.of());
+        ctx.runOnClient(mc -> screen(mc).testClosePile());
+        ctx.runOnClient(mc -> {
+            screen(mc).testClearOverlays();
+            var cards = List.of(fakeCard(9701, 15025844L, me, ZoneType.MONSTER_ZONE, 1), fakeCard(9702, 15025844L, me, ZoneType.MONSTER_ZONE, 3),
+                    fakeCard(9703, 15025844L, me, ZoneType.GRAVEYARD, 0));
+            YgoClientNetworking.DUEL.apply(new com.ygocraft.core.protocol.Message.DuelSnapshot(YgoClientNetworking.DUEL.duelId(),
+                    YgoClientNetworking.DUEL.seq(), new com.ygocraft.engine.state.DuelView(base.viewer(), 3, me, "MAIN1",
+                    List.of(8000, 8000), List.of(0, 0), List.of(30, 30), List.of(1, 0), cards, List.of(), List.of()), List.of()));
+        });
+        ask(ctx, 3401, PromptKind.SELECT, "ygocraft.select.banish_materials",
+                List.of(choice(9701, "15025844", 3), choice(9702, "15025844", 3), choice(9703, "15025844", 3)));
+        ctx.waitTicks(20);
+        ctx.takeScreenshot("83_jotl_atmosphere");
+        ask(ctx, 3402, PromptKind.OPEN, null, List.of());
     }
 
     /**
