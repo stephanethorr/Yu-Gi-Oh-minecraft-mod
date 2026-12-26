@@ -109,10 +109,10 @@ class LtgyBWireTest {
         k.sync();
         k.battle(3);
         k.attack(boxer, foe);
-        for (int i = 0; i < 20 && !k.offered(0, inHand, "punch#hand"); i++) k.send(k.w.acting(), new Action.Pass());
+        for (int i = 0; i < 20 && !k.offered(0, inHand, "grave_punch#hand"); i++) k.send(k.w.acting(), new Action.Pass());
         k.act(0, inGrave, "grave_punch#grave");
         for (int i = 0; i < 20 && k.w.prompt[k.w.acting()].kind() == com.ygocraft.core.protocol.Message.PromptKind.RESPOND; i++) {
-            assertFalse(k.offered(0, inHand, "punch#hand"), "déjà utilisé depuis le Cimetière");
+            assertFalse(k.offered(0, inHand, "grave_punch#hand"), "déjà utilisé depuis le Cimetière");
             k.send(k.w.acting(), new Action.Pass());
         }
     }
