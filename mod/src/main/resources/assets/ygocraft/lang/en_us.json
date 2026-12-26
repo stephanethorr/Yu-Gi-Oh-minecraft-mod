@@ -1636,5 +1636,9 @@
   "ygocraft.select.tetrogre_discard": "Discard 1 card to negate the effect?",
   "ygocraft.option.souza_slay": "Destroy the monster it battles",
   "ygocraft.option.souza_trap": "Trap effects cannot destroy it",
-  "ygocraft.select.level": "Declare a Level"
+  "ygocraft.select.level": "Declare a Level",
+  "ygocraft.option.opponent_hand": "Their hand (random)",
+  "ygocraft.select.rebound": "Send a card from where?",
+  "ygocraft.select.material": "Choose the monster to attach as material",
+  "ygocraft.ui.action.activate.convert": "Attach"
 }
