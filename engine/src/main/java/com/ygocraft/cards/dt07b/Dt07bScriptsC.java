@@ -680,6 +680,6 @@ final class Dt07bScriptsC {
     private static boolean blazeLost(EffectContext ctx, CardInstance c) {
         return c != null && c.data.isMonster() && c.data.monster().attribute() == Attribute.FIRE
                 && ctx.wasFaceUpWhenItLeftTheField(c) && ctx.controllerWhenItLeftTheField(c) == ctx.controller()
-                && ctx.arrivedFrom(c) == ZoneType.MONSTER_ZONE;
+                && ctx.leftFieldByEffect(c);      // parti d'une Zone Monstre
     }
 }
