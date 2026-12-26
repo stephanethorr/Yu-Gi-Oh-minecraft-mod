@@ -2864,6 +2864,10 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
         ask(ctx, 3101, PromptKind.OPEN, null, effects);
         ctx.waitTicks(40);
         ctx.takeScreenshot("81_abyr_huit_effets_du_cimetiere");
+        press(ctx, "ygocraft.ui.action.more_from_gy");                  // huit effets : les derniers passent par la pile
+        ctx.waitTicks(5);
+        ctx.takeScreenshot("81_abyr_plus_de_boutons");
+        ctx.runOnClient(mc -> screen(mc).testClosePile());
         ctx.runOnClient(mc -> screen(mc).testClickZone(true, gy));
         ctx.waitTicks(5);
         ctx.runOnClient(mc -> screen(mc).testClickSelect(9401));

@@ -1120,7 +1120,11 @@ public final class DuelScreen extends Screen {
         int rows = Math.min(acts.size(), (a.y() + a.h() - layout.detailPanel.y() - 40) / 18);
         int y = Math.min(a.y(), a.y() + a.h() - rows * 18);
         actionTop = y;
-        for (UiButton b : acts.subList(0, Math.max(0, rows))) {
+        List<UiButton> shown = new ArrayList<>(acts.subList(0, Math.max(0, rows)));
+        if (acts.size() > rows && rows > 0)        // trop d'effets du Cimetière : le dernier bouton ouvre la pile, où ils sont tous
+            shown.set(rows - 1, new UiButton(new Rect(0, 0, 0, 0), Component.translatable("ygocraft.ui.action.more_from_gy",
+                    acts.size() - rows + 1), () -> openPile(true, ZoneType.GRAVEYARD)));
+        for (UiButton b : shown) {
             buttons.add(new UiButton(new Rect(a.x() + 4, y, a.w() - 8, 16), b.label(), b.onClick()));
             y += 18;
         }
