@@ -181,7 +181,7 @@ class JotlCOtherTest {
         d.activate(0, a);
         d.settle();
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, a));
-        assertTrue(now(d, a).data.monster() == null || true);
+        assertTrue(now(d, a).data.monster().isTuner(), "Syntoniseur");
         assertFalse(d.canUse(0, b), "1 par tour");
     }
 
@@ -196,5 +196,25 @@ class JotlCOtherTest {
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, dragon));
         d.grave("Blue-Eyes White Dragon", 0);
         assertFalse(d.canUse(0, cry2));
+    }
+
+    @Test
+    void boarOnlyForFireSynchro() {
+        RealDuel d = turn(3);
+        CardInstance boar = d.monster(F + "Boar", 0), non = d.monster("Sabersaurus", 0), wind = extra(d, "Mecha Phantom Beast Concoruda", 0);
+        assertFalse(d.submit(0, SynchroTest.summonOf(wind, boar, non)).accepted());
+    }
+
+    @Test
+    void scoutAlsoWorksOnTributeSummonAndShapesisterIsATuner() {
+        RealDuel d = turn(3);
+        CardInstance s = d.setCard("Shapesister", 0), non = d.monster("Kaiser Sea Horse", 0);
+        d.activate(0, s);
+        d.settle();
+        assertTrue(now(d, s).data.monster().isTuner());
+        CardInstance synchro = extra(d, "Gaia Knight, the Force of Earth", 0);
+        d.synchro(0, synchro, s, non);
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, synchro));
     }
 }

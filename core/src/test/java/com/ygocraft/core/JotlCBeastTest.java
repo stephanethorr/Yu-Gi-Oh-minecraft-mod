@@ -38,7 +38,7 @@ class JotlCBeastTest {
         assertFalse(d.canUse(0, w), "seule : rien à Sacrifier");
         CardInstance t = token(d, 0);
         token(d, 0);
-        d.activate(0, w, "grow");
+        d.activate(0, w, "warbluran#grow");
         d.choose(t);
         d.settle();
         assertEquals(2, level(d, w));
@@ -119,7 +119,7 @@ class JotlCBeastTest {
         RealDuel d = turn(3);
         CardInstance h = d.monster(B + "Harrliard", 0), w = d.monster(B + "Warbluran", 0);
         CardInstance t = token(d, 0);
-        d.activate(0, w, "grow");
+        d.activate(0, w, "warbluran#grow");
         d.choose(t);
         d.settle();
         assertEquals(1, tokens(d, 0), "Jeton de Harrliard après le Sacrifice d'un Jeton");
@@ -213,5 +213,89 @@ class JotlCBeastTest {
         attack(d, other, null);
         d.settle();
         assertTrue(d.offer(0, boom).filter(o -> o.targetCandidates().contains(m.uid)).isEmpty());
+    }
+
+    @Test
+    void warbluranSharedOncePerTurnByName() {
+        RealDuel d = turn(3);
+        CardInstance w = d.monster(B + "Warbluran", 0), w2 = d.monster(B + "Warbluran", 0), a = token(d, 0);
+        d.activate(0, w, "warbluran#grow");
+        d.choose(a);
+        d.settle();
+        assertFalse(d.canUse(0, w2), "l'autre copie aussi est bloquée");
+        CardInstance b = token(d, 0), c = token(d, 0), syn = extra(d, B + "Concoruda", 0);
+        d.synchro(0, syn, w2, b, c);
+        d.settle();
+        assertEquals(0, tokens(d, 0), "déjà utilisé ce tour : pas de Jeton de Matériel");
+    }
+
+    @Test
+    void blueImpalaOnlyForMachineSynchro() {
+        RealDuel d = turn(3);
+        CardInstance impala = d.monster(B + "Blue Impala", 0), t = token(d, 0);
+        CardInstance horse = extra(d, "Brotherhood of the Fire Fist - Horse Prince", 0);
+        assertFalse(d.submit(0, SynchroTest.summonOf(horse, impala, t)).accepted());
+    }
+
+    @Test
+    void coltwingResolutionNeedsTheOtherBeastStill() {
+        RealDuel d = turn(3);
+        CardInstance other = d.monster(B + "Turtletracer", 0), colt = d.grave(B + "Coltwing", 0), reborn = d.hand("Monster Reborn", 0);
+        d.activate(0, reborn, colt);
+        d.toTrigger(colt);
+        var t = (com.ygocraft.engine.decision.PendingDecision.PlaceTrigger) d.decision();
+        d.ok(0, new Action.Activate(colt.uid, t.trigger().effectKey(), List.of()));
+        d.e.state().moveCard(other, ZoneType.GRAVEYARD, 0, -1);
+        d.settle();
+        assertEquals(0, tokens(d, 0));
+    }
+
+    @Test
+    void harrliardIgnoresTributeSummons() {
+        RealDuel d = turn(3);
+        d.monster(B + "Harrliard", 0);
+        CardInstance t = token(d, 0), big = d.hand("Summoned Skull", 0);
+        normal(d, 0, big, t);
+        d.settle();
+        assertEquals(0, tokens(d, 0));
+    }
+
+    @Test
+    void concorudaStaysQuietWhenDestroyedByItsOwner() {
+        RealDuel d = turn(3);
+        CardInstance c = d.monster(B + "Concoruda", 0), t = token(d, 0);
+        d.grave(B + "Coltwing", 0);
+        d.activate(0, d.hand("Dark Hole", 0));
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, c));
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, t));
+    }
+
+    @Test
+    void concorudaRecoversWhenDestroyedByBattle() {
+        RealDuel d = turn(3);
+        CardInstance c = d.monster(B + "Concoruda", 1), t = token(d, 1), g = d.grave(B + "Coltwing", 1);
+        CardInstance big = d.monster("Blue-Eyes White Dragon", 0);
+        attack(d, big, c);
+        fire(d, c, g);
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, g));
+        assertNotEquals(ZoneType.MONSTER_ZONE, zone(d, t));
+    }
+
+    @Test
+    void sonicBoomImmuneToOtherSpellsAndOnlyOnYourTurn() {
+        RealDuel d = turn(3);
+        CardInstance m = d.monster(B + "Coltwing", 0), foe = d.monster("Dark Magician", 1);
+        CardInstance boom = d.setCard("Sonic Boom", 0);
+        d.activate(0, boom, m);
+        d.settle();
+        d.activate(0, d.hand("Dark Hole", 0));
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, m));
+        assertEquals(ZoneType.GRAVEYARD, zone(d, foe));
+        RealDuel e = turn(4);
+        CardInstance mine = e.monster(B + "Coltwing", 0), trap = e.setCard("Sonic Boom", 0);
+        assertTrue(e.offer(0, trap).isEmpty(), "seulement pendant votre tour");
     }
 }

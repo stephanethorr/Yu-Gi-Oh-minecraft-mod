@@ -117,23 +117,18 @@ final class JotlScriptsC {
     private static void phantomBeasts(CardScriptRegistry r) {
         // Warbluran — 1 effet par tour, une seule fois ce tour (les deux effets partagent la clé).
         LtgyScriptsA.addBeast(r, 31480215L, false,
-                on("synchro", TRIGGER).specialSummons()
-                        .when((ctx, e) -> !ctx.usedThisTurn("warbluran")
-                                && synchroMaterialOf(ctx, e, m -> ctx.race(m) == MonsterRace.MACHINE))
-                        .cost(Cost.of(ctx -> !ctx.usedThisTurn("warbluran"), ctx -> ctx.markUsedThisTurn("warbluran")))
+                on("warbluran#synchro", TRIGGER).hardOncePerTurn().specialSummons()
+                        .when((ctx, e) -> synchroMaterialOf(ctx, e, m -> ctx.race(m) == MonsterRace.MACHINE))
                         .resolve(ctx -> {
                             if (freeZones(ctx) > 0) token(ctx);
                             ctx.restrictThisTurn(RestrictionKind.CONTROLLER_CANNOT_SPECIAL_SUMMON_MATCHING,
                                     (x, c) -> !x.hasAttribute(c, Attribute.WIND));
                         }),
-                on("grow", IGNITION)
-                        .condition(ctx -> up(ctx.source()) && !ctx.usedThisTurn("warbluran"))
+                on("warbluran#grow", IGNITION).hardOncePerTurn()
+                        .condition(ctx -> up(ctx.source()))
                         .cost(Cost.choose("ygocraft.select.tribute_cost",
                                 ctx -> mine(ctx).stream().filter(c -> c != ctx.source() && c.isFaceUp() && beast(c) && ctx.canBeTributed(c)).toList(), 1,
-                                (ctx, chosen) -> {
-                                    ctx.markUsedThisTurn("warbluran");
-                                    chosen.forEach(ctx::tribute);
-                                }))
+                                (ctx, chosen) -> chosen.forEach(ctx::tribute)))
                         .resolve(ctx -> { if (up(ctx.source())) SovrScriptsD.changeLevel(ctx, ctx.source(), 1); }));
 
         // Blue Impala — Matériels de la main (hand partner) ; le reste du texte est lu par MaterialRules.
@@ -420,7 +415,7 @@ final class JotlScriptsC {
         // Fire Formation - Yoko
         add(r, 36499284L,
                 on("activate", CARD_ACTIVATION)
-                        .destroysTargets().destroysSpellTraps(ctx -> true)
+                        .destroysTargets().destroysSpellTraps(ctx -> true).threatensMonsters(EffectParts.MonsterThreat.TARGETED_MONSTER).makesDiscard()
                         .target(new Targeting(0, 1, (ctx, c) -> faceUpOnField(c) && c.controller() == ctx.opponent()
                                 && !handBeastWarriors(ctx).isEmpty()))
                         .resolve(ctx -> {
