@@ -161,4 +161,24 @@ class JotlVTest {
         grab(d, c);
         assertFalse(JotlATest.negated(d, c));
     }
+
+    /** De bout en bout : le Terrain Sargasso joue vraiment, le phare au Cimetière protège son seul propriétaire. */
+    @org.junit.jupiter.params.ParameterizedTest
+    @org.junit.jupiter.params.provider.ValueSource(booleans = {true, false})
+    void sargassoTollAndTideWithTheLighthouseInTheGraveyard(boolean lighthouse) {
+        RealDuel d = turn(3);
+        field(d, "Sargasso the D.D. Battlefield", 1);
+        if (lighthouse) d.grave("Sargasso Lighthouse", 0);
+        CardInstance a = d.monster(ELF, 0), b = d.monster(ELF, 0);
+        CardInstance xyz = extra(d, "Number 106: Giant Hand", 0);
+        procedure(d, 0, xyz, a, b);
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, xyz));
+        assertEquals(lighthouse ? 8000 : 7500, d.lp(0), "péage de l'Invocation Xyz");
+        d.ok(0, new Action.NextPhase());
+        d.settle();
+        for (int i = 0; i < 6 && d.e.state().turnNumber() == 3; i++) { d.ok(0, new Action.NextPhase()); d.settle(); }
+        assertEquals(lighthouse ? 8000 : 7000, d.lp(0), "End Phase avec un Xyz");
+        assertEquals(8000, d.lp(1));
+    }
 }
