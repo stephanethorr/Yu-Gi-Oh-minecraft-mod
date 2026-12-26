@@ -419,7 +419,7 @@ final class LtgyScriptsA {
                 .condition(ctx -> two(ctx) && geargianos(ctx).size() >= 2)
                 .resolve(ctx -> {
                     if (!two(ctx) || geargianos(ctx).size() < 2) return;
-                    for (CardInstance c : ctx.select("ygocraft.select.summon", geargianos(ctx), 2, 2)) {
+                    for (CardInstance c : ctx.select("ygocraft.select.special_summon", geargianos(ctx), 2, 2)) {
                         ctx.specialSummon(c, ctx.controller(), BattlePosition.FACE_UP_ATTACK);
                         ctx.lowerLevelOnField(c, -1);
                     }
