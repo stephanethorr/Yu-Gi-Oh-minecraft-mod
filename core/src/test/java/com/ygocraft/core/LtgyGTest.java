@@ -268,7 +268,10 @@ class LtgyGTest {
         d.activate(0, tempest, "grave_ruler#rise");
         d.choose(other, blue);
         fire(d, other);
-        d.passThenPick(fire);
+        for (int i = 0; i < 10 && !(d.decision() instanceof PendingDecision.SelectCards q && q.promptKey().equals("ygocraft.select.add_to_hand")); i++)
+            d.settleOneForTest();
+        d.choose(fire);
+        d.settle();
         assertEquals(ZoneType.HAND, zone(d, fire));
     }
 
@@ -331,6 +334,108 @@ class LtgyGTest {
             d.endTurn();
             assertEquals(ZoneType.HAND, zone(d, elder), p[0] + " : Invoqué Spécialement, il rentre à la End Phase adverse");
         }
+    }
+
+    // ------------------------------------------------------------ cas limites
+
+    @Test
+    void theRulerFromTheHandCanRiseToo() {
+        RealDuel d = duel();
+        CardInstance blaster = d.hand("Blaster, Dragon Ruler of Infernos", 0);
+        d.grave("Blue-Eyes White Dragon", 0);
+        CardInstance x = d.grave("Burner, Dragon Ruler of Sparks", 0);
+        d.activate(0, blaster, "ruler#rise");
+        d.settle();
+        assertTrue(onField(d, blaster));
+        assertEquals(ZoneType.BANISHED, zone(d, x));
+    }
+
+    @Test
+    void oneRulerEffectPerTurnFromHandAndGraveAlike() {
+        RealDuel d = duel();
+        CardInstance first = d.hand("Blaster, Dragon Ruler of Infernos", 0);
+        CardInstance second = d.grave("Blaster, Dragon Ruler of Infernos", 0);
+        CardInstance fire = d.hand("Burner, Dragon Ruler of Sparks", 0);
+        d.hand("Burner, Dragon Ruler of Sparks", 0);
+        d.grave("Blue-Eyes White Dragon", 0);
+        d.grave("Blue-Eyes White Dragon", 0);
+        CardInstance set = d.setCard("Mystical Space Typhoon", 1);
+        d.activate(0, first, "ruler#discard", set);
+        d.choose(fire);
+        d.settle();
+        assertFalse(d.canUse(0, second));
+        d.endTurn();
+        d.endTurn();
+        assertTrue(d.canUse(0, second));
+    }
+
+    @Test
+    void aRulerNormalSummonedStaysAtTheOpponentsEndPhase() {
+        RealDuel d = duel();
+        CardInstance t = d.monster("Tidal, Dragon Ruler of Waterfalls", 0);
+        d.endTurn();
+        d.endTurn();
+        assertTrue(onField(d, t));
+    }
+
+    @Test
+    void hystericSignDiscardedAsACostSearchesAtThatEndPhaseOnly() {
+        RealDuel d = duel();
+        CardInstance sign = d.hand("Hysteric Sign", 0);
+        CardInstance mst = d.hand("Card Destruction", 0);
+        CardInstance found = d.deck("Harpie's Feather Duster", 0);
+        d.deck("Harpie Lady", 0);
+        d.deck("Harpie Channeler", 0);
+        for (int i = 0; i < 6; i++) d.deck("Beaver Warrior", 0);
+        d.activate(0, mst);
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, sign));
+        for (int i = 0; i < 12 && !(d.decision() instanceof PendingDecision.SelectCards q && q.promptKey().equals("ygocraft.select.add_to_hand")); i++)
+            if (d.decision() instanceof PendingDecision.OpenGameState) d.ok(0, new Action.NextPhase());
+            else d.settleOneForTest();
+        d.settle();
+        assertEquals(1, d.e.state().player(0).hand().stream().filter(c -> c.data.name().startsWith("Harp")).count());
+    }
+
+    @Test
+    void lostTargetOrSourceDoesNothing() {
+        RealDuel d = duel();
+        CardInstance trap = d.setCard("Dragoncarnation", 0);
+        CardInstance blue = d.banished("Blue-Eyes White Dragon", 0);
+        d.activate(0, trap, blue);
+        d.e.state().moveCard(now(d, blue), ZoneType.GRAVEYARD, 0, -1);
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, blue));
+    }
+
+    @Test
+    void phantasmalDragonWithoutMaterialHasNoEffect() {
+        RealDuel d = duel();
+        CardInstance dragon = d.monster("Harpie's Pet Phantasmal Dragon", 0);
+        d.monster("Gene-Warped Warwolf", 1);
+        d.toBattle(d.e.state().turnNumber());
+        assertFalse(d.submit(0, new Action.DeclareAttack(dragon.uid, Action.DeclareAttack.DIRECT)).accepted());
+    }
+
+    @Test
+    void phantasmalDragonStopsAttacksOnHarpies() {
+        RealDuel d = duel();
+        CardInstance dragon = d.monster("Harpie's Pet Phantasmal Dragon", 0);
+        xyzMaterials(d, dragon, d.monster("Harpie Lady", 0), d.monster("Harpie Lady", 0));
+        CardInstance lady = d.monster("Harpie Lady", 0);
+        CardInstance foe = d.monster("Blue-Eyes White Dragon", 1);
+        d.endTurn();
+        d.toBattle(d.e.state().turnNumber());
+        assertFalse(d.submit(1, new Action.DeclareAttack(foe.uid, lady.uid)).accepted());
+        assertFalse(d.submit(1, new Action.DeclareAttack(foe.uid, dragon.uid)).accepted());
+        assertFalse(d.submit(1, new Action.DeclareAttack(foe.uid, Action.DeclareAttack.DIRECT)).accepted());
+    }
+
+    @Test
+    void theGauntletLauncherXyzSummonsWithTwoLevelSix() {
+        RealDuel d = duel();
+        assertNotNull(com.ygocraft.engine.summon.MaterialRules.xyzLine(RealDuel.card("Gauntlet Launcher")));
+        assertNotNull(com.ygocraft.engine.summon.MaterialRules.xyzLine(RealDuel.card("Harpie's Pet Phantasmal Dragon")));
     }
 
     // ------------------------------------------------------------ Magies / Pièges

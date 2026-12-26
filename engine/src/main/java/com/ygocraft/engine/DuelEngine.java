@@ -4282,16 +4282,20 @@ public final class DuelEngine {
         runEventWatches(happened);
         // observateurs sans chaîne (Great Dezard, Mucus Yolk) : cartes face recto sur le Terrain, non annulées ; aussi celles
         // qui viennent d'aller du Terrain au Cimetière, pour les observateurs qui le demandent (Different Dimension Gate)
-        Set<Integer> justToGrave = new HashSet<>();
+        Set<Integer> justToGrave = new HashSet<>(), handToGrave = new HashSet<>();
         for (DuelEvent ev : happened)
-            if (ev instanceof DuelEvent.CardMoved m && m.from().isOnField() && m.to() == ZoneType.GRAVEYARD) justToGrave.add(m.uid());
+            if (ev instanceof DuelEvent.CardMoved m && m.to() == ZoneType.GRAVEYARD) {
+                if (m.from().isOnField()) justToGrave.add(m.uid());
+                else if (m.from() == ZoneType.HAND) handToGrave.add(m.uid());
+            }
         for (CardInstance c : List.copyOf(state.allCards())) {
-            boolean inGrave = c.zone() == ZoneType.GRAVEYARD && justToGrave.contains(c.uid);
+            boolean fromHand = c.zone() == ZoneType.GRAVEYARD && handToGrave.contains(c.uid);
+            boolean inGrave = fromHand || c.zone() == ZoneType.GRAVEYARD && justToGrave.contains(c.uid);
             if (!inGrave && (!c.zone().isOnField() || !c.isFaceUp())) continue;
             boolean negated = !inGrave && effectsNegated(c);
             for (EffectDefinition e : effectsOf(c)) {
                 if (e.listener() == null || negated && !e.listener().evenIfNegated()) continue;
-                if (inGrave && !e.listener().alsoJustSentToGraveyard()) continue;
+                if (inGrave && !(fromHand ? e.listener().alsoSentFromHand() : e.listener().alsoJustSentToGraveyard())) continue;
                 Ctx ctx = new Ctx(c, c.controller(), List.of());
                 List<DuelEvent> batch = happened;
                 asEffectOf(ctx.controller, () -> e.listener().onAll(ctx, batch));

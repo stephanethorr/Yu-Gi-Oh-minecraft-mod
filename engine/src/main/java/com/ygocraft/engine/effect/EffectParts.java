@@ -1342,6 +1342,17 @@ public final class EffectParts {
             };
         }
 
+        /** Comme {@link #alsoJustSentToGraveyard}, mais aussi depuis la main (Hysteric Sign : « sent there from the hand or field »). */
+        default boolean alsoSentFromHand() { return false; }
+
+        static EventListener alsoSentFromHandOrField(EventListener l) {
+            return new EventListener() {
+                public void on(EffectContext ctx, com.ygocraft.engine.event.DuelEvent e) { l.on(ctx, e); }
+                public boolean alsoJustSentToGraveyard() { return true; }
+                public boolean alsoSentFromHand() { return true; }
+            };
+        }
+
         /** Appelé aussi pour le lot où la carte vient d'aller du Terrain au Cimetière (EDOPro : EVENT_TO_GRAVE continu). */
         default boolean alsoJustSentToGraveyard() { return false; }
 

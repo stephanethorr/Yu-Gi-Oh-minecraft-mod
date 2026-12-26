@@ -290,7 +290,7 @@ final class LtgyScriptsG {
                             ctx.returnToHand(c);
                             if (fromDeck) ctx.shuffleDeck(ctx.controller());
                         }).build(),
-                on("sent", CONTINUOUS).onEvent(EventListener.alsoJustSentToGraveyard((ctx, e) -> {
+                on("sent", CONTINUOUS).onEvent(EventListener.alsoSentFromHandOrField((ctx, e) -> {
                     if (e instanceof DuelEvent.CardMoved m && m.uid() == ctx.source().uid && m.to() == ZoneType.GRAVEYARD
                             && (m.from() == ZoneType.HAND || m.from().isOnField()))
                         ctx.setCardCounter(ctx.source(), "sign", ctx.state().turnNumber());
