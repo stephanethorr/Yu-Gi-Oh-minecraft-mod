@@ -340,6 +340,8 @@ public final class EffectParts {
 
     /** Restriction continue (tant que la carte source est face recto sur le Terrain). */
     public enum RestrictionKind {
+        /** Carte face recto : annule à la résolution le 1er effet dont la source passe son filtre, puis part au Cimetière (Abyss-scale). */
+        NEGATES_RESOLVING_THEN_SENT,
         /** les monstres concernés ne peuvent pas être Invoqués par Flip (Photon Sanctuary) */
         NO_FLIP_SUMMON,
         /** la source ne peut pas être choisie comme cible d'attaque par les attaquants concernés (Geomancer of the Ice Barrier) */

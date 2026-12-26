@@ -538,6 +538,15 @@ public interface EffectContext {
     /** Ce maillon a-t-il été activé par un monstre depuis la Zone Monstre (même s'il l'a quittée en payant son coût) ? */
     boolean activatedFromMonsterZone(com.ygocraft.engine.chain.ChainLink link);
 
+    /** Le contrôleur a payé des LP comme coût de cette activation. */
+    boolean paidLifePoints(com.ygocraft.engine.chain.ChainLink link);
+
+    /** Zone de la carte quand cet effet a été activé (avant le coût). */
+    com.ygocraft.engine.state.ZoneType activationZone(com.ygocraft.engine.chain.ChainLink link);
+
+    /** La carte qui a activé ce maillon, ou null si elle a changé de zone depuis. */
+    CardInstance sourceStillThere(com.ygocraft.engine.chain.ChainLink link);
+
 
     /** Remet face verso à sa place une Magie / un Piège face recto dont l'activation est annulée : réactivable ce tour (Malfunction). */
     void setFaceDownAgain(CardInstance c);
