@@ -19,8 +19,11 @@ public final class MaterialRules {
     private MaterialRules() {}
 
     public static boolean neverFusionMaterial(CardData m) {
-        return m.text().contains("Cannot be used as Fusion Material") || m.text().contains("cannot be used as a Fusion Material");
+        return noExtraMaterial(m) || m.text().contains("Cannot be used as Fusion Material") || m.text().contains("cannot be used as a Fusion Material");
     }
+
+    /** « Cannot be used as a Fusion, Synchro, or Xyz Material » (Red Duston). */
+    private static boolean noExtraMaterial(CardData m) { return m.text().contains("used as a Fusion, Synchro, or Xyz Material"); }
 
     /** « Must be Special Summoned with "Dark Fusion" » : ni Polymerization ni autre carte Fusion ({@code darkFusionSummon} seulement). */
     public static boolean darkOnly(CardData fusion) {
@@ -480,7 +483,7 @@ public final class MaterialRules {
         var attr = ATTRIBUTE_NON_TUNERS.matcher(synchro.text());
         if (attr.find()) for (int i = 0; i < materials.size(); i++)
             if (!tuning.get(i) && !materials.get(i).monster().attribute().name().equals(attr.group(1)) && !also.test(i, attr.group(1))) return false;
-        if (materials.stream().anyMatch(m -> m.text().contains("face-up card on the field cannot be used as a Synchro Material")
+        if (materials.stream().anyMatch(m -> noExtraMaterial(m) || m.text().contains("face-up card on the field cannot be used as a Synchro Material")
                 || m.text().contains("Cannot be used as a Synchro Material.") || m.text().contains("Cannot be used as Synchro Material.")
                 || m.text().contains("cannot be used as a Synchro Material Monster."))) return false;
         var single = ONE_NON_TUNER.matcher(synchro.text());                 // « 1 Tuner + 1 Level 3 non-Tuner monster »
@@ -588,6 +591,7 @@ public final class MaterialRules {
     /** Même règle avec les Niveaux ACTUELS des matériels (0 = pas de Niveau : Xyz, Lien). */
     public static boolean xyz(CardData xyz, List<CardData> materials, List<Integer> levels) {
         XyzLine line = xyzLine(xyz);
+        if (materials.stream().anyMatch(MaterialRules::noExtraMaterial)) return false;
         if (xyz.monster().race() != MonsterRace.WARRIOR && materials.stream()                        // Double Lance
                 .anyMatch(m -> m.text().contains("except for the Xyz Summon of a Warrior-Type monster"))) return false;
         if (line == null || !allMonsters(materials) || materials.size() < line.count()

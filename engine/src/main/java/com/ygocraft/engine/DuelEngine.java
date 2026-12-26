@@ -110,6 +110,7 @@ public final class DuelEngine {
     private final Map<Integer, Integer> banishOnDestroy = new HashMap<>();
     private final Map<Integer, Object[]> synchroOnlyFor = new HashMap<>();   // uid → {incarnation, archétype}
     private final Map<Integer, Integer> noSynchroMaterial = new HashMap<>();
+    private final Map<Integer, Object[]> xyzOnlyFor = new HashMap<>();   // uid -> {incarnation, Attribut du seul Xyz permis}
     private final Map<Integer, int[]> targetingLocks = new HashMap<>();             // uid attaquant → {incarnation, tour} (Force Resonator)
     private int mutedPlayer = -1;                                                  // n'active rien jusqu'à l'état libre (Kogarashi)
     /** Dernier ajout du Deck à la main par un effet : uid → {incarnation, carte de l'effet}. */
@@ -1146,13 +1147,34 @@ public final class DuelEngine {
     /** « You can also Xyz Summon this card by using a "X" you control as the Xyz Material » (Number C39: Utopia Ray). */
     private boolean xyzOnTop(CardInstance m, List<CardInstance> mats) {
         String name = com.ygocraft.engine.summon.MaterialRules.xyzOnTopOf(m.data);
-        return name != null && mats.size() == 1 && mats.getFirst().data.name().equals(name);
+        return name != null && mats.size() == 1 && mats.getFirst().data.name().equals(name) && xyzMaterialsAllowed(m, mats);
+    }
+
+    /** Xyz Remora : « cannot be used as Xyz Material, except for the Xyz Summon of a WATER monster ». */
+    private boolean xyzMaterialsAllowed(CardInstance xyz, List<CardInstance> mats) {
+        return mats.stream().allMatch(c -> {
+            Object[] o = xyzOnlyFor.get(c.uid);
+            return o == null || (int) o[0] != c.incarnation() || xyz.data.monster().attribute() == o[1];
+        });
     }
 
     private boolean xyzFits(CardInstance m, List<CardInstance> mats) {
+        if (!xyzMaterialsAllowed(m, mats)) return false;
         if (mats.size() == 1 && com.ygocraft.engine.summon.MaterialRules.xyzOver(m.data, mats.getFirst().data)) return true;
-        return com.ygocraft.engine.summon.MaterialRules.xyz(m.data, mats.stream().map(c -> c.data).toList(),
-                mats.stream().map(this::effectiveLevel).toList());
+        return xyzLevels(m, mats, new ArrayList<>(mats.stream().map(this::effectiveLevel).toList()), 0);
+    }
+
+    /** Les Niveaux actuels ; Star Drawing peut aussi compter comme Niveau 5. */
+    private boolean xyzLevels(CardInstance m, List<CardInstance> mats, List<Integer> levels, int from) {
+        if (from == mats.size())
+            return com.ygocraft.engine.summon.MaterialRules.xyz(m.data, mats.stream().map(c -> c.data).toList(), levels);
+        if (xyzLevels(m, mats, levels, from + 1)) return true;
+        CardInstance c = mats.get(from);
+        if (!hasOwnRule(c, EffectParts.RestrictionKind.MAY_BE_LEVEL_5_FOR_XYZ) || effectsNegated(c)) return false;
+        int was = levels.set(from, 5);
+        boolean ok = xyzLevels(m, mats, levels, from + 1);
+        levels.set(from, was);
+        return ok;
     }
 
     public List<Action.ProcedureSummon> synchroOptions(int player) {
@@ -1429,7 +1451,12 @@ public final class DuelEngine {
         boolean fromDeck = hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_BANISHES_FROM_DECK);             // Malefic
         boolean anywhere = hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_BANISHES_HAND_FIELD_GRAVEYARD);   // Barbaros Ür
         boolean fromExtra = hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_BANISHES_FROM_EXTRA);           // Malefic Stardust
-        List<CardInstance> options = !proc.sends() && banishForbidden(player) ? List.of() : anywhere ? java.util.stream.Stream.concat(
+        boolean detaches = hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_DETACHES);                       // Xyz Remora
+        boolean either = hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_BANISHES_EITHER_FIELD);            // Sophia
+        List<CardInstance> options = detaches ? state.player(player).monsters().stream().flatMap(x -> x.overlayUnits().stream()).toList()
+                : !proc.sends() && banishForbidden(player) ? List.of()
+                : either ? state.monstersOnField().stream().filter(c -> c.isFaceUp() && proc.banishFilter().test(ctx, c)).toList()
+                : anywhere ? java.util.stream.Stream.concat(
                         java.util.stream.Stream.concat(state.player(player).hand().stream(), state.player(player).monsters().stream())
                                 .filter(c -> c != m && proc.banishFilter().test(ctx, c)),
                         ctx.banishableGraveyardMonsters(proc.banishFilter()).stream()).distinct().toList()
@@ -1454,7 +1481,7 @@ public final class DuelEngine {
         if (!canPayHandTax(player, m, true)) return E_HAND_TAX;
         if (!proc.banishEach().isEmpty() && !proc.eachMatched(ctx, options)) return E_MATERIALS;     // un de chaque
         pendingBanishProcedureUid = m.uid;
-        pendingSelect = new PendingDecision.SelectCards(player, proc.sends() ? "ygocraft.select.send_to_graveyard" : fromField ? "ygocraft.select.banish_field" : "ygocraft.select.banish_graveyard", options.stream().map(c -> c.uid).toList(),
+        pendingSelect = new PendingDecision.SelectCards(player, detaches ? "ygocraft.select.detach" : proc.sends() ? "ygocraft.select.send_to_graveyard" : fromField || either ? "ygocraft.select.banish_field" : "ygocraft.select.banish_graveyard", options.stream().map(c -> c.uid).toList(),
                 options.stream().map(c -> c.data.id()).toList(), all ? options.size() : proc.banishCount(), proc.banishMore() ? options.size() : proc.banishCount());
         return null;
     }
@@ -1474,6 +1501,10 @@ public final class DuelEngine {
     /** Statues-Barrières, Vanity's Ruler : ce monstre ne peut pas être Invoqué Spécialement par ce joueur. */
     private boolean summonBlocked(CardInstance monster, int player) {
         if (restricted(monster, EffectParts.RestrictionKind.SPECIAL_SUMMON_BLOCKED)) return true;
+        // Message in a Bottle : seulement par Invocation Xyz (sauf son propre effet)
+        if (!(monster.zone() == ZoneType.EXTRA_DECK && monster.data.monster().isXyz())) for (Object[] f : floatingRestrictions)
+            if (f[1] == EffectParts.RestrictionKind.CONTROLLER_SPECIAL_SUMMONS_ONLY_XYZ && (int) f[4] == player && (int) f[0] >= state.turnNumber()
+                    && (resolving == null || resolving.source() != f[3])) return true;
         for (CardInstance src : state.allCards()) {
             if (src == consideredGone || !src.zone().isOnField() || !src.isFaceUp() || src.controller() == player) continue;
             for (EffectDefinition e : effectsOf(src))
@@ -1483,6 +1514,7 @@ public final class DuelEngine {
         return false;
     }
 
+    private final int[] nonXyzSummonTurn = {-1, -1};                    // Message in a Bottle
     private final int[] specialSummonTurn = {-1, -1};                   // Scary Moth : dernier tour d'Invocation Spéciale
 
     /** Scary Moth : déjà Invoqué Spécialement ce tour (y compris dans un maillon précédent de la chaîne en cours). */
@@ -2706,6 +2738,7 @@ public final class DuelEngine {
                 CardInstance c = state.card(uid);
                 int position = c.position() == null ? 0 : c.position().ordinal();
                 if (hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_DISCARDS)) new Ctx(m, player, List.of()).paying().discard(c);
+                else if (hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_DETACHES)) new Ctx(m, player, List.of()).paying().detachMaterial(c);
                 else moveCard(c, proc.sends() ? ZoneType.GRAVEYARD : ZoneType.BANISHED, -1);
                 gone.add(new int[]{uid, c.incarnation(), position});
             }
@@ -3950,6 +3983,7 @@ public final class DuelEngine {
                 lastSummonTurn[s.player()] = state.turnNumber();
                 countSummon(s.player());
                 if (s.type().isSpecial()) specialSummonTurn[s.player()] = state.turnNumber();
+                if (s.type().isSpecial() && s.type() != SummonType.XYZ) nonXyzSummonTurn[s.player()] = state.turnNumber();
                 if (s.type() == SummonType.NORMAL || s.type() == SummonType.TRIBUTE) {
                     normalSummonCount[s.player()]++;
                     normalSummonNames.merge(s.player() + ":" + state.turnNumber() + ":" + state.card(s.uid()).data.name(), 1, Integer::sum);
@@ -4937,6 +4971,9 @@ public final class DuelEngine {
     private void onLeaveField(CardInstance c) {
         softOptUsed.removeIf(k -> k.startsWith(c.uid + ":"));        // « once per turn » : une nouvelle carte en revenant
         leftFieldFaceUp.put(c, c.isFaceUp());
+        if (c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp() && c.data.isMonster()           // Seigneurs Élémentaires : sans chaîne
+                && hasOwnRule(c, EffectParts.RestrictionKind.SKIPS_NEXT_BATTLE_PHASE_WHEN_IT_LEAVES))
+            new Ctx(c, c.controller(), List.of()).beforeNextDraw(c.controller(), later -> later.noBattlePhaseThisTurn());
         leftFieldController.put(c, c.controller());
         if (c.data.isMonster()) {
             leftFieldRace.put(c, raceOf(c));
@@ -6335,6 +6372,8 @@ public final class DuelEngine {
                     && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_TRAPS)) return false;       // Jade Knight
             if (resolving != null && resolving.source() != null && resolving.source().data.isMonster()
                     && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_MONSTERS)) return false;    // Ritual Cage
+            if (resolving != null && resolving.source() != null && resolving.source().data.isMonster() && resolving.controller() != c.controller()
+                    && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_OPPONENT_MONSTERS)) return false;    // Soltite
             if (!targets.contains(c) && resolving != null && resolving.source() != null
                     && (resolving.source().data.isSpell() || resolving.source().data.isTrap())
                     && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_UNTARGETED_SPELL_TRAP)) return false;
@@ -7614,6 +7653,13 @@ public final class DuelEngine {
             silentMutation = true;
             synchroGuards.put(c.uid, new int[]{c.incarnation(), -1, penalty});
         }
+        @Override public void restrictXyzMaterialTo(CardInstance m, com.ygocraft.engine.card.Attribute xyzAttribute) {
+            silentMutation = true;
+            xyzOnlyFor.put(m.uid, new Object[]{m.incarnation(), xyzAttribute});
+        }
+
+        @Override public boolean nonXyzSpecialSummonedThisTurn(int player) { return nonXyzSummonTurn[player] == state.turnNumber(); }
+
         @Override public void forbidSynchroMaterial(CardInstance m) { silentMutation = true; noSynchroMaterial.put(m.uid, m.incarnation()); }
         @Override public void restrictSynchroMaterialTo(CardInstance m, String archetype) {
             silentMutation = true;
@@ -7945,9 +7991,15 @@ public final class DuelEngine {
             state.reorderDeckTop(player, topFirst);
         }
 
+        /** Dodger Dragon (Invocation Normale) ; Sophia (toute Invocation). */
+        private boolean summonNegationProof(CardInstance monster) {
+            return hasOwnRule(monster, EffectParts.RestrictionKind.SUMMON_CANNOT_BE_NEGATED)
+                    || hasOwnRule(monster, EffectParts.RestrictionKind.NORMAL_SUMMON_CANNOT_BE_NEGATED) && beingNormalSummoned(monster);
+        }
+
         @Override public void negateSummon(CardInstance monster) {
             if (monster.zone() != ZoneType.MONSTER_ZONE) return;
-            if (hasOwnRule(monster, EffectParts.RestrictionKind.NORMAL_SUMMON_CANNOT_BE_NEGATED) && beingNormalSummoned(monster)) return;   // Dodger Dragon
+            if (summonNegationProof(monster)) return;
             events.add(new DuelEvent.SummonNegated(monster.uid));
             negatingSummon = true;
             destroy(monster);
@@ -7957,7 +8009,7 @@ public final class DuelEngine {
 
         @Override public void negateSummonToHand(CardInstance monster) {
             if (monster.zone() != ZoneType.MONSTER_ZONE) return;
-            if (hasOwnRule(monster, EffectParts.RestrictionKind.NORMAL_SUMMON_CANNOT_BE_NEGATED) && beingNormalSummoned(monster)) return;   // Dodger Dragon
+            if (summonNegationProof(monster)) return;
             events.add(new DuelEvent.SummonNegated(monster.uid));
             returnToHand(monster);
             monster.clearProperlySummoned();
@@ -9199,7 +9251,7 @@ public final class DuelEngine {
 
         @Override public void negateSummonAndBanish(CardInstance monster) {
             if (monster.zone() != ZoneType.MONSTER_ZONE) return;
-            if (hasOwnRule(monster, EffectParts.RestrictionKind.NORMAL_SUMMON_CANNOT_BE_NEGATED) && beingNormalSummoned(monster)) return;   // Dodger Dragon
+            if (summonNegationProof(monster)) return;
             events.add(new DuelEvent.SummonNegated(monster.uid));
             banish(monster);
             monster.clearProperlySummoned();
