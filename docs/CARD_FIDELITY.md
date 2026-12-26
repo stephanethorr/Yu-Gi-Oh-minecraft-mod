@@ -7,6 +7,7 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
 
 ## Écarts restants (connus)
 
+- ABYR (toutes cartes) : après une chaîne activée en réponse à une déclaration d'attaque, le moteur ne rouvre pas de fenêtre avant le Damage Step (un 2e effet rapide de la même Battle Step n'est proposé qu'à l'étape de dégâts) ; seul Number 9: Dyson Sphere la redemande après avoir absorbé.
 - ABYR : Cash Back ne voit que les LP payés comme coût de l'effet (pas les taxes d'activation : Chain Energy, Clear World, ni le coût d'une Magie/d'un Piège copié).
 - ABYR / CBLZ lot B : Spellbook of the Master choisit la Magie copiée avec la carte révélée (coût), sans la « cibler » pour le
   moteur ; Tannhauser Gate ne passe pas devant un « le Niveau devient N ce tour » posé avant ; Madolche Ticket ignore un

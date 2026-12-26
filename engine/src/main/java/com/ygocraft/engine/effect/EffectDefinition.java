@@ -289,7 +289,7 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
         }
         /** Comme {@link #handSpecialSummon} sans matériel, mais toujours en Attaque face recto (Ancient Gear). */
         public Builder handSpecialSummonInAttack(EffectParts.Condition condition) {
-            this.summonProcedure = new EffectParts.SummonProcedure((ctx, mats) -> mats.isEmpty() && condition.test(ctx), true, 0, null, false, false,
+            this.summonProcedure = new EffectParts.SummonProcedure(new EffectParts.NoMaterials(condition), true, 0, null, false, false,
                     java.util.List.of(), false, false, true);
             return this;
         }
