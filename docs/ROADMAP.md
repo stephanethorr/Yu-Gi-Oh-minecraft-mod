@@ -5,6 +5,8 @@ dans git (`git log`). Le journal garde ses 10 dernières lignes.
 
 ## À faire (dans l'ordre)
 
+CAP (consigne du propriétaire, 2026-12-26) : tous les produits jusqu'à l'arrivée des Pendules (exclue), ère Xyz comprise ; aucun Pendule ni Lien. Ensuite porter sur d'autres versions de Minecraft et sur NeoForge ; Pendules et Liens après.
+
 Lots parallèles (consigne du propriétaire, 2026-12-23) : un chef, jusqu'à 10 sessions, une branche/des fichiers/des codes par lot ; le chef fusionne, reteste tout et pousse sur `main`.
 
 PRIORITÉ (consigne du propriétaire, 2026-12-17) : AUCUNE nouvelle extension tant qu'une carte d'une extension déjà importée n'a pas de
