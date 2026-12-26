@@ -256,7 +256,7 @@ class JotlATest {
         RealDuel d = main();
         CardInstance eater = extra(d, "Star Eater", 0);
         CardInstance tuner = d.monster("Junk Synchron", 0), big = d.monster("Blue-Eyes White Dragon", 0);
-        CardInstance trap = d.setCard("Trap Hole", 1);
+        CardInstance trap = d.setCard("Torrential Tribute", 1);
         d.synchro(0, eater, tuner, big);
         assertFalse(d.canUse(1, trap), "aucune activation");
         assertTrue(onMonsterZone(d, eater));
@@ -357,5 +357,51 @@ class JotlATest {
         d.settle();
         assertEquals(ZoneType.BANISHED, zone(d, psy));
         assertEquals(ZoneType.BANISHED, zone(d, foe));
+    }
+
+    @Test
+    void controlForStarEaterSilenceAnOrdinarySynchroCanBeAnswered() {
+        RealDuel d = main();
+        CardInstance angel = extra(d, "Angel of Zera", 0);
+        CardInstance tuner = d.monster("Junk Synchron", 0), mat = d.monster(ELF, 0);
+        d.monster("Kuriboh", 0);
+        CardInstance trap = d.setCard("Torrential Tribute", 1);
+        d.synchro(0, angel, tuner, mat, d.where(0, ZoneType.MONSTER_ZONE, c -> c.data.name().equals("Kuriboh")).getFirst());
+        d.windowFor(1);
+        assertTrue(d.canUse(1, trap), "Niveau 8 : la fenêtre d'Invocation existe");
+    }
+
+    @Test
+    void turtleIsNotOfferedInTheDamageStepNorForOtherTargets() {
+        RealDuel d = main();
+        d.monster(YAMATO, 0);
+        CardInstance turtle = d.grave(TURTLE, 0), elf = d.monster(ELF, 0);
+        CardInstance trap = d.setCard("Compulsory Evacuation Device", 0);
+        d.activate(0, trap, elf);
+        d.windowFor(0);
+        assertFalse(d.canUse(0, turtle), "la cible n'est pas un Bujin");
+    }
+
+    @Test
+    void kujakujakuIsNotTriggeredByDestruction() {
+        RealDuel d = main();
+        d.monster("Kujakujaku", 0);
+        d.deck("Harpie Lady", 0);
+        d.activate(0, d.hand("Dark Hole", 0));
+        d.passAll();
+        assertTrue(d.decision() instanceof PendingDecision.OpenGameState);
+    }
+
+    @Test
+    void flyingCAnswersASpecialSummonButNotYourOwn() {
+        RealDuel d = main();
+        CardInstance bug = d.hand("Flying \"C\"", 0);
+        normal(d, 0, d.hand(ELF, 0));
+        d.passAll();
+        assertFalse(d.decision() instanceof PendingDecision.PlaceTrigger, "votre propre Invocation");
+        CardInstance reborn = d.hand("Monster Reborn", 0), dead = d.grave(ELF, 1);
+        d.activate(0, reborn, dead);
+        finish(d);
+        assertEquals(ZoneType.HAND, zone(d, bug), "Invocation par le joueur, même avec la carte adverse");
     }
 }

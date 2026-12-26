@@ -7480,7 +7480,7 @@ public final class DuelEngine {
 
         private boolean xyzAllowed(CardInstance c) {
             return c.zone() == ZoneType.EXTRA_DECK && c.owner == controller && !prohibited(c) && !summonForbidden(true, controller)
-                    && !summonBlocked(c, controller) && !warlordsForbid(c, controller);
+                    && !summonBlocked(c, controller) && !warlordsForbid(c, controller) && !xyzBarred(controller);
         }
 
         @Override public void reduceNextNormalSummonTributes() {
