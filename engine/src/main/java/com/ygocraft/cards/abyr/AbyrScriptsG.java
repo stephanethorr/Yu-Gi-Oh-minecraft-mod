@@ -246,8 +246,9 @@ final class AbyrScriptsG {
                         .resolve(ctx -> {
                             List<CardInstance> back = ctx.targets().stream().filter(ctx::isStillValidTarget).toList();
                             if (back.size() > 5 - me(ctx).monsters().size()) return;
-                            for (CardInstance c : back)
-                                if (ctx.specialSummon(c, ctx.controller(), ctx.choosePosition(c))) ctx.negateEffects(ctx.state().card(c.uid));
+                            List<BattlePosition> positions = back.stream().map(ctx::choosePosition).toList();     // demandées avant toute modification
+                            for (int i = 0; i < back.size(); i++)
+                                if (ctx.specialSummon(back.get(i), ctx.controller(), positions.get(i))) ctx.negateEffects(ctx.state().card(back.get(i).uid));
                         }).build());
 
         // Memory of an Adversary
@@ -256,6 +257,8 @@ final class AbyrScriptsG {
                 .resolve(ctx -> {
                     CardInstance a = ctx.attacker();
                     if (!monsterUp(a) || a.controller() != ctx.opponent()) return;
+                    // position choisie avant toute modification : l'effet différé de la End Phase ne peut pas poser de question
+                    BattlePosition position = ctx.choosePosition(a);
                     int before = me(ctx).lifePoints();
                     ctx.inflictDamage(ctx.controller(), ctx.effectiveAtk(a));
                     if (me(ctx).lifePoints() >= before) return;
@@ -268,7 +271,7 @@ final class AbyrScriptsG {
                         CardInstance back = c2.state().card(uid);
                         if (back != null && back.zone() == ZoneType.BANISHED && back.incarnation() == life && c2.canBeSpecialSummoned(back)
                                 && c2.state().player(c2.controller()).freeMonsterZone() >= 0)
-                            c2.specialSummon(back, c2.controller(), c2.choosePosition(back));
+                            c2.specialSummon(back, c2.controller(), position);
                     });
                 }).build());
 
@@ -285,7 +288,7 @@ final class AbyrScriptsG {
         // Mogmole
         add(r, 9861795L, on("burrow", TRIGGER).optional().specialSummons().allowedInDamageStep()
                 .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.uid() == ctx.source().uid
-                        && ctx.source().zone() == ZoneType.GRAVEYARD && ctx.arrivedFrom(ctx.source()).isOnField())
+                        && ctx.source().zone() == ZoneType.GRAVEYARD && ctx.destroyedOnFieldThisTurn(ctx.source()))
                 .condition(ctx -> !ctx.usedOncePerDuel("mogmole") && me(ctx).freeMonsterZone() >= 0
                         && ctx.canBeSpecialSummoned(ctx.source(), BattlePosition.FACE_UP_DEFENSE))
                 .cost(Cost.of(ctx -> true, ctx -> ctx.markUsedOncePerDuel("mogmole")))

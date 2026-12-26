@@ -15,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.*;
 /** Abyss Rising, lot G : un test de comportement par carte (et cas limites). */
 class AbyrGTest {
     private static int ice(RealDuel d, CardInstance c) { return d.e.viewFor(0).markersOf(c.uid).stream()
-            .filter(m -> m.kind().equals(ICE_COUNTER)).mapToInt(m -> m.value()).sum(); }
+            .filter(m -> m.key().equals(ICE_COUNTER)).mapToInt(m -> m.value()).sum(); }
 
     // ---------------------------------------------------------------- Laundsallyn
 
@@ -26,7 +26,8 @@ class AbyrGTest {
         assertFalse(d.canUse(0, fromHand), "aucun Monstre Normal LUMIÈRE");
         CardInstance elf = d.monster("Mystical Elf", 0);
         d.activate(0, fromHand, "rise");
-        d.passThenPick(elf);
+        pick(d, elf);
+        option(d, 0);
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, fromHand));
         assertEquals(ZoneType.GRAVEYARD, zone(d, elf));
         CardInstance inGrave = d.grave("Ignoble Knight of Black Laundsallyn", 0);
@@ -40,7 +41,8 @@ class AbyrGTest {
         CardInstance knight = d.grave("Ignoble Knight of Black Laundsallyn", 0);
         CardInstance elf = d.monster("Mystical Elf", 0);
         d.activate(0, knight, "grave_rise");
-        d.passThenPick(elf);
+        pick(d, elf);
+        option(d, 0);
         CardInstance sword = onDeck(d, "Noble Arms - Caliburn", 0);
         CardInstance gawayn = d.monster("Noble Knight Gawayn", 0);
         d.activate(0, d.e.state().card(knight.uid), "arm");
@@ -97,9 +99,10 @@ class AbyrGTest {
         d.e.state().createCard(RealDuel.card("Aqua Madoor"), 0, ZoneType.HAND);
         CardInstance foe = d.monster("Celtic Guardian", 1), ally = d.monster("Aqua Madoor", 0);
         CardInstance unit = d.hand("Tongyo", 0);
-        d.e.state().attach(unit, giant);
+        d.e.state().moveCard(unit, ZoneType.OVERLAY, 0, giant.uid);
         CardInstance w1 = d.hand("Gishki Reliever", 0), w2 = d.hand("7 Colored Fish", 0);
         d.activate(0, giant, "frost");
+        pick(d, unit);
         d.passAll();
         pick(d, w1, w2);
         pick(d, foe);
@@ -116,23 +119,26 @@ class AbyrGTest {
         RealDuel d = turn(1);
         CardInstance dragon = d.hand("Snowdust Dragon", 0);
         CardInstance a = d.monster("Celtic Guardian", 1), b = d.monster("Aqua Madoor", 0);
-        assertFalse(tryProcedure(d, 0, dragon, a, b));
-        d.e.state().card(a.uid);
-        CardInstance giant = d.monster("Snow Dragon", 0);
-        ctxIce(d, a, 3);
-        ctxIce(d, b, 2);
+        assertFalse(tryProcedure(d, 0, dragon, a, b), "aucun compteur");
+        for (int i = 0; i < 3; i++) snowfall(d);
+        assertEquals(3, ice(d, a));
         procedure(d, 0, dragon, a, b);
         d.settle();
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, dragon));
-        assertEquals(0, ice(d, b) + ice(d, a) - 1, "5 compteurs - 4");
-        assertFalse(d.e.activatable(0).isEmpty() && false);
-        d.advanceTo(2, Phase.BATTLE);
-        assertFalse(d.submit(1, new Action.DeclareAttack(a.uid, Action.DeclareAttack.DIRECT)).accepted(), "gelé : n'attaque pas");
+        assertEquals(2, ice(d, a) + ice(d, b), "6 compteurs - 4");
+        assertEquals(2, ice(d, b));
+        d.toBattle(3);
+        assertFalse(d.submit(0, new Action.DeclareAttack(b.uid, a.uid)).accepted(), "gelé : n'attaque pas");
+        assertFalse(d.submit(0, new Action.ChangePosition(b.uid)).accepted(), "gelé : ne change pas de position");
+        d.ok(0, new Action.DeclareAttack(dragon.uid, a.uid));
     }
 
-    /** Pose des Compteurs Glace comme le ferait une carte (mise en place). */
-    private static void ctxIce(RealDuel d, CardInstance c, int n) {
-        d.e.context(c).setCardCounter(c, ICE_COUNTER, n);
+    /** 1 Compteur Glace sur chaque monstre face recto : Snow Dragon détruit par Tribute to the Doomed. */
+    private static void snowfall(RealDuel d) {
+        CardInstance snow = d.monster("Snow Dragon", 0), doom = d.hand("Tribute to the Doomed", 0), cost = d.hand("Beaver Warrior", 0);
+        d.activate(0, doom, snow);
+        d.passThenPick(cost);
+        d.settle();
     }
 
     @Test
@@ -195,12 +201,14 @@ class AbyrGTest {
         RealDuel d = turn(2);
         CardInstance steel = d.monster("Giant Soldier of Steel", 0, DEF);
         CardInstance unit = d.hand("Tongyo", 0);
-        d.e.state().attach(unit, steel);
+        d.e.state().moveCard(unit, ZoneType.OVERLAY, 0, steel.uid);
         d.ok(1, new Action.NextPhase());
         d.windowFor(0);
         d.activate(0, steel, "guard");
         d.settle();
         assertEquals(3000, d.e.effectiveDef(d.e.state().card(steel.uid)));
+        d.ok(1, new Action.NextPhase());
+        d.settle();
         CardInstance ooka = d.hand("Ookazi", 1);
         d.activate(1, ooka);
         d.settle();
@@ -209,7 +217,11 @@ class AbyrGTest {
         normal(d, 1, exiled);
         d.settle();
         var offer = d.offer(1, exiled);
-        assertTrue(offer.isEmpty() || !offer.get().targetCandidates().contains(999999));
+        if (offer.isPresent() && offer.get().targetCandidates().contains(steel.uid)) {
+            d.activate(1, exiled, steel);
+            d.settle();
+        }
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, steel), "insensible aux effets des autres monstres");
     }
 
     // ---------------------------------------------------------------- Bubble Bringer
@@ -225,6 +237,9 @@ class AbyrGTest {
         assertFalse(d.submit(0, new Action.DeclareAttack(big.uid, Action.DeclareAttack.DIRECT)).accepted());
         CardInstance r1 = d.grave("Gishki Reliever", 0), r2 = d.grave("Gishki Reliever", 0);
         d.activate(0, bring, "bubble", r1, r2);
+        d.passAll();
+        option(d, 0);
+        option(d, 1);
         d.settle();
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, r1));
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, r2));
@@ -251,10 +266,12 @@ class AbyrGTest {
         attack(d, foe, null);
         d.windowFor(0);
         d.activate(0, trap);
+        d.passAll();
+        option(d, 0);
         d.settle();
         assertEquals(8000 - 2200, d.lp(0));
         assertEquals(ZoneType.BANISHED, zone(d, foe));
-        d.advanceTo(4, Phase.END);
+        d.advanceTo(5, Phase.MAIN1);
         d.settle();
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, foe));
         assertEquals(0, d.e.state().card(foe.uid).controller(), "revient chez moi");
@@ -312,6 +329,7 @@ class AbyrGTest {
         CardInstance reborn = d.hand("Monster Reborn", 0);
         d.activate(0, reborn, fish);
         d.passAll();
+        option(d, 0);
         fire(d, fish, "swim", ally);
         d.settle();
         assertEquals(5, d.e.effectiveLevel(d.e.state().card(ally.uid)));
