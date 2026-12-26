@@ -1674,5 +1674,6 @@
   "ygocraft.option.opponent_hand": "Their hand (random)",
   "ygocraft.select.rebound": "Send a card from where?",
   "ygocraft.select.material": "Choose the monster to attach as material",
-  "ygocraft.ui.action.activate.convert": "Attach"
+  "ygocraft.ui.action.activate.convert": "Attach",
+  "ygocraft.ui.marker.shown_ice": "Ice Counters: %s"
 }

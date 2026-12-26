@@ -884,6 +884,7 @@ public final class DuelEngine {
                 || proc.materials().test(new Ctx(c, player, List.of()), List.of()) ? DuelView.Marker.PICK_NOTHING
                 : proc.toOpponentField() ? DuelView.Marker.PICK_THEIRS
                 : hasOwnRule(c, EffectParts.RestrictionKind.PROCEDURE_REMOVES_2_A_COUNTERS)
+                || hasOwnRule(c, EffectParts.RestrictionKind.PROCEDURE_REMOVES_4_ICE_COUNTERS)
                 || hasOwnRule(c, EffectParts.RestrictionKind.PROCEDURE_TRIBUTES_EITHER_FIELD) ? DuelView.Marker.PICK_BOTH
                 : DuelView.Marker.PICK_OWN;
         out.add(new DuelView.Marker(c.uid, DuelView.Marker.PROCEDURE, pick));
@@ -1272,11 +1273,12 @@ public final class DuelEngine {
         boolean nsLock = hasOwnRule(m, EffectParts.RestrictionKind.NO_NORMAL_SUMMON_THE_TURN_SUMMONED);
         if (nsLock && state.player(player).normalSummonUsed()) return E_ALREADY_SUMMONED;
         boolean aCounters = hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_REMOVES_2_A_COUNTERS);
+        boolean ice = hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_REMOVES_4_ICE_COUNTERS);             // Snowdust Dragon
         boolean bothSides = hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_TRIBUTES_EITHER_FIELD);      // Reptilianne Vaskii
         List<CardInstance> mats = new ArrayList<>();
         for (int uid : materialUids) {
             CardInstance c = state.card(uid);
-            if (c == null || c.zone() != ZoneType.MONSTER_ZONE || c.controller() != side && !aCounters && !bothSides) return E_MATERIALS;
+            if (c == null || c.zone() != ZoneType.MONSTER_ZONE || c.controller() != side && !aCounters && !bothSides && !ice) return E_MATERIALS;
             mats.add(c);
         }
         if (!proc.materials().test(new Ctx(m, player, List.of()), mats)) return E_MATERIALS;
@@ -1308,6 +1310,7 @@ public final class DuelEngine {
             for (CardInstance c : mats)
                 paying.setCardCounter(c, EffectContext.A_COUNTER, paying.cardCounter(c, EffectContext.A_COUNTER) - (mats.size() == 1 ? 2 : 1));
         }
+        if (ice) removeIceCounters(m, player, mats, 4);
         placeProcedureMonster(m, zone, side, SummonType.SPECIAL);
         if (back) cardCounters.put(m.uid + ":returned", new int[]{m.incarnation(), 1});
         if (nsLock) state.player(player).setNormalSummonUsed(true);          // Lava Golem : plus d'Invocation Normale ce tour
@@ -1317,6 +1320,18 @@ public final class DuelEngine {
         if (fromDeck) state.shuffleDeck(player, rng);
         askProcedurePosition(player, m);
         return null;
+    }
+
+    /** Retire {@code n} Compteurs Glace des monstres choisis : 1 de chacun, puis le reste dans l'ordre du choix. */
+    private void removeIceCounters(CardInstance source, int player, List<CardInstance> from, int n) {
+        Ctx paying = new Ctx(source, player, List.of()).paying();
+        int left = n;
+        for (int pass = 0; pass < 2; pass++)
+            for (CardInstance c : from) {
+                int have = paying.cardCounter(c, EffectContext.ICE_COUNTER), take = Math.min(left, pass == 0 ? Math.min(1, have) : have);
+                paying.setCardCounter(c, EffectContext.ICE_COUNTER, have - take);
+                left -= take;
+            }
     }
 
     private static final String SPELL_COUNTER = "shown_spell";                  // MfcScripts.SPELL_COUNTER
@@ -1544,6 +1559,23 @@ public final class DuelEngine {
     }
 
     /** « Les effets de monstre ne peuvent pas être activés » : vaut aussi pour les déclencheurs et les FLIP. */
+    /** Spell Wall : Invocation d'un Magicien qui ne peut pas être annulée. */
+    private boolean summonCannotBeNegated(CardInstance m) { return restricted(m, EffectParts.RestrictionKind.SUMMONS_CANNOT_BE_NEGATED); }
+
+    /** Spell Wall : {@code player} ne peut rien activer à la suite de l'Invocation dont la fenêtre est ouverte. */
+    private boolean silencedByWall(int player) {
+        if (responseWindow == null || !responseWindow.startsWith("summon:")) return false;
+        CardInstance m = state.card(Integer.parseInt(responseWindow.substring(7)));
+        return m != null && wallAgainst(m, player);
+    }
+
+    private boolean wallAgainst(CardInstance summoned, int player) {
+        for (Object[] f : floatingRestrictions)
+            if ((int) f[0] >= state.turnNumber() && f[1] == EffectParts.RestrictionKind.OPPONENT_CANNOT_ANSWER_SUMMON && (int) f[4] != player
+                    && ((EffectParts.CardFilter) f[2]).test(new Ctx((CardInstance) f[3], (int) f[4], List.of()), summoned)) return true;
+        return false;
+    }
+
     private boolean monsterEffectsBlocked(CardInstance c) {
         return c.data.isMonster() && restricted(c, EffectParts.RestrictionKind.MONSTER_EFFECTS_CANNOT_BE_ACTIVATED);
     }
@@ -1702,6 +1734,7 @@ public final class DuelEngine {
         if (lockedNames.contains(player + ":" + c.data.name())) return false;      // ex. après Sangan / Witch of the Black Forest
         if (e.hardOncePerTurn() && hardOptUsed.contains(player + ":" + c.data.id() + ":" + e.key())) return false;
 
+        if (silencedByWall(player)) return false;
         if (discardNow()) return false;
         boolean openState = state.chain().isEmpty() && responseWindow == null && pendingTriggers.isEmpty();
         boolean hasPriority = openState ? player == state.turnPlayer() : player == state.priorityPlayer();
@@ -2129,6 +2162,7 @@ public final class DuelEngine {
     private final Map<CardInstance, Integer> leftFieldHolder = new java.util.IdentityHashMap<>();   // Équipement parti → uid du porteur
     private final Set<CardInstance> leftFieldLostTarget = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
     private boolean lostTargetRule;
+    private final Map<CardInstance, Integer> leftFieldAtk = new java.util.IdentityHashMap<>();   // Infernal Flame Vixen
     private final Map<CardInstance, Integer> leftFieldController = new java.util.IdentityHashMap<>();  // Ojama Trio
     private final Map<CardInstance, MonsterRace> leftFieldRace = new HashMap<>();   // Type au départ du Terrain (Alien Brain)
     private final Map<Integer, int[]> turnOtherGraves = new HashMap<>();   // envoyée au Cimetière d'ailleurs que d'une zone Monstre : uid → {incarnation, tour}
@@ -4005,6 +4039,8 @@ public final class DuelEngine {
                 if (!specialSummonTriggers.isEmpty()) specialSummonTriggers.remove(c.uid + ":" + e.key());
                 for (int i = 0; i < happened.size() && !fired; i++) {
                     if (happened.get(i) instanceof DuelEvent.Summoned q && silencedSummons.contains(q.uid()) && q.uid() != c.uid) continue;
+                    if (e.optional() && happened.get(i) instanceof DuelEvent.Summoned w && state.card(w.uid()) != null
+                            && wallAgainst(state.card(w.uid()), c.controller())) continue;          // Spell Wall
                     if (silencedFlipSummons.contains(c.uid) && (happened.get(i) instanceof DuelEvent.Summoned s && s.uid() == c.uid
                             || happened.get(i) instanceof DuelEvent.PositionChanged p && p.uid() == c.uid)) continue;
                     fired = e.triggerWhen().test(ctx, happened.get(i)) && !(e.optional() && e.canMissTiming() && missedTiming(happened, i, triggerScan - happened.size()));
@@ -4932,6 +4968,7 @@ public final class DuelEngine {
         if (leftFieldHolder.containsKey(c)) leftFieldHolder.put(moved, leftFieldHolder.get(c));
         if (leftFieldController.containsKey(c)) leftFieldController.put(moved, leftFieldController.get(c));
         if (leftFieldRace.containsKey(c)) leftFieldRace.put(moved, leftFieldRace.get(c));
+        if (leftFieldAtk.containsKey(c)) leftFieldAtk.put(moved, leftFieldAtk.get(c));
     }
 
     private void onLeaveField(CardInstance c) {
@@ -4940,6 +4977,7 @@ public final class DuelEngine {
         leftFieldController.put(c, c.controller());
         if (c.data.isMonster()) {
             leftFieldRace.put(c, raceOf(c));
+            leftFieldAtk.put(c, c.isFaceUp() ? effectiveAtk(c) : 0);
             leftFieldEquips.put(c, (int) java.util.stream.IntStream.range(0, 2).mapToObj(state::player).flatMap(p -> p.spellTraps().stream())
                     .filter(e -> Integer.valueOf(c.uid).equals(e.equippedToUid())).count());
         }
@@ -5220,6 +5258,7 @@ public final class DuelEngine {
     private void turnFaceDown(CardInstance c) {
         attributeChanges.remove(c.uid);                     // l'Attribut changé se perd face verso
         cardCounters.remove(c.uid + ":" + NEW_ATTRIBUTE);
+        cardCounters.remove(c.uid + ":" + EffectContext.ICE_COUNTER);
         tempMods.removeIf(m -> m[0] == c);
         tempRaces.remove(c.uid);
         finalAtk.remove(c.uid);
@@ -5443,6 +5482,11 @@ public final class DuelEngine {
         }
         removeUnsupportedCards();
         for (CardInstance m : state.monstersOnField()) {             // Supervise : le Gemini équipé est « réveillé »
+            if (m.isNormalOnField()) {                                // Noble Knight Medraut : équipé d'une « Noble Arms »
+                m.setEquipAwakened(state.allCards().stream().anyMatch(eq -> eq.isFaceUp() && eq.zone() == ZoneType.SPELL_TRAP_ZONE
+                        && eq.data.name().contains("Noble Arms") && equipBonus.containsKey(eq.uid) && equipBonus.get(eq.uid)[0] == m.uid));
+                continue;
+            }
             if (!m.isGemini()) continue;
             boolean awake = false;
             for (Map.Entry<Integer, int[]> en : equipBonus.entrySet()) {
@@ -5520,7 +5564,7 @@ public final class DuelEngine {
 
     /** Gemini sans ses effets : endormi, et aucun Raptinus sur le Terrain. */
     private boolean dormant(CardInstance c) {
-        return c.isDormantGemini() && (c.zone() != ZoneType.MONSTER_ZONE || !geminiAwakenedByRule());
+        return c.isDormantGemini() && (c.zone() != ZoneType.MONSTER_ZONE || !c.isGemini() || !geminiAwakenedByRule());
     }
 
     /** Effets de la carte : aucun si elle est déguisée en Monstre Normal (Magical Hats). */
@@ -5770,8 +5814,9 @@ public final class DuelEngine {
 
     /** Lone Wolf : le monstre ignore les effets des monstres de l'adversaire de son contrôleur. */
     private boolean ignoresMonster(CardInstance source, int sourceController, CardInstance target) {
-        return source.data.isMonster() && source != target && sourceController != target.controller()
-                && restricted(target, EffectParts.RestrictionKind.UNAFFECTED_BY_OPPONENT_MONSTER_EFFECTS);
+        if (!source.data.isMonster() || source == target) return false;
+        return sourceController != target.controller() && restricted(target, EffectParts.RestrictionKind.UNAFFECTED_BY_OPPONENT_MONSTER_EFFECTS)
+                || restricted(target, EffectParts.RestrictionKind.UNAFFECTED_BY_OTHER_MONSTER_EFFECTS);
     }
 
     /** Ce monstre face recto n'est pas affecté par les effets des Pièges (Skill Drain compris). */
@@ -6531,7 +6576,7 @@ public final class DuelEngine {
             silentMutation = true;
             for (CardInstance c : state.allCards())
                 if (c.zone().isOnField())
-                    for (String key : List.of(EffectContext.A_COUNTER, SHOWN_COUNTER + "counter", SHOWN_COUNTER + "spell", EffectContext.FOG_COUNTER))
+                    for (String key : List.of(EffectContext.A_COUNTER, SHOWN_COUNTER + "counter", SHOWN_COUNTER + "spell", EffectContext.FOG_COUNTER, EffectContext.ICE_COUNTER))
                         cardCounters.remove(c.uid + ":" + key);
         }
 
@@ -7173,6 +7218,8 @@ public final class DuelEngine {
             return turnFaceUpDestroyed.stream().filter(d -> (int) d[1] == controller).map(d -> (CardInstance) d[0]).toList();
         }
         @Override public boolean leftTheFieldEquipped(CardInstance c) { return leftFieldEquipped.containsKey(c) && !leftFieldLostTarget.contains(c); }
+        @Override public int atkWhenItLeftTheField(CardInstance c) { return leftFieldAtk.getOrDefault(c, 0); }
+
         @Override public int controllerWhenItLeftTheField(CardInstance c) { return leftFieldController.getOrDefault(c, c.owner); }
 
         @Override public boolean destroyedOnFieldThisTurn(CardInstance c) {
@@ -7947,7 +7994,7 @@ public final class DuelEngine {
 
         @Override public void negateSummon(CardInstance monster) {
             if (monster.zone() != ZoneType.MONSTER_ZONE) return;
-            if (hasOwnRule(monster, EffectParts.RestrictionKind.NORMAL_SUMMON_CANNOT_BE_NEGATED) && beingNormalSummoned(monster)) return;   // Dodger Dragon
+            if (summonCannotBeNegated(monster) || hasOwnRule(monster, EffectParts.RestrictionKind.NORMAL_SUMMON_CANNOT_BE_NEGATED) && beingNormalSummoned(monster)) return;   // Dodger Dragon
             events.add(new DuelEvent.SummonNegated(monster.uid));
             negatingSummon = true;
             destroy(monster);
@@ -7957,7 +8004,7 @@ public final class DuelEngine {
 
         @Override public void negateSummonToHand(CardInstance monster) {
             if (monster.zone() != ZoneType.MONSTER_ZONE) return;
-            if (hasOwnRule(monster, EffectParts.RestrictionKind.NORMAL_SUMMON_CANNOT_BE_NEGATED) && beingNormalSummoned(monster)) return;   // Dodger Dragon
+            if (summonCannotBeNegated(monster) || hasOwnRule(monster, EffectParts.RestrictionKind.NORMAL_SUMMON_CANNOT_BE_NEGATED) && beingNormalSummoned(monster)) return;   // Dodger Dragon
             events.add(new DuelEvent.SummonNegated(monster.uid));
             returnToHand(monster);
             monster.clearProperlySummoned();
@@ -9199,7 +9246,7 @@ public final class DuelEngine {
 
         @Override public void negateSummonAndBanish(CardInstance monster) {
             if (monster.zone() != ZoneType.MONSTER_ZONE) return;
-            if (hasOwnRule(monster, EffectParts.RestrictionKind.NORMAL_SUMMON_CANNOT_BE_NEGATED) && beingNormalSummoned(monster)) return;   // Dodger Dragon
+            if (summonCannotBeNegated(monster) || hasOwnRule(monster, EffectParts.RestrictionKind.NORMAL_SUMMON_CANNOT_BE_NEGATED) && beingNormalSummoned(monster)) return;   // Dodger Dragon
             events.add(new DuelEvent.SummonNegated(monster.uid));
             banish(monster);
             monster.clearProperlySummoned();

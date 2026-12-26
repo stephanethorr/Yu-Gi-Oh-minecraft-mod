@@ -1674,5 +1674,6 @@
   "ygocraft.option.opponent_hand": "Main adverse (au hasard)",
   "ygocraft.select.rebound": "Envoyer une carte de où ?",
   "ygocraft.select.material": "Choisissez le monstre à attacher comme Matériel",
-  "ygocraft.ui.action.activate.convert": "Attacher"
+  "ygocraft.ui.action.activate.convert": "Attacher",
+  "ygocraft.ui.marker.shown_ice": "Compteurs Glace : %s"
 }

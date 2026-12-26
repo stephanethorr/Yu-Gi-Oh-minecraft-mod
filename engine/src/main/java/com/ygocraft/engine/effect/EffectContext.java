@@ -20,6 +20,8 @@ public interface EffectContext {
     String VENOM_COUNTER = "shown_venom";
     /** Compteur = 1 : la carte est bannie quand elle quitte le Terrain (Assault Revival). */
     String BANISH_ON_LEAVE = "banish_on_leave";
+    /** Compteurs Glace (montrés aux joueurs). */
+    String ICE_COUNTER = "shown_ice";
 
     DuelState state();
     CardInstance source();
@@ -1016,6 +1018,9 @@ public interface EffectContext {
 
     /** Contrôleur de cette carte quand elle a quitté le Terrain pour la dernière fois (EDOPro {@code GetPreviousControler}). */
     int controllerWhenItLeftTheField(CardInstance c);
+
+    /** ATK que ce monstre avait sur le Terrain, face recto, quand il l'a quitté (0 sinon). */
+    int atkWhenItLeftTheField(CardInstance c);
 
     /**
      * Effet différé, appliqué une fois à la fin du tour {@code turnNumber} (après son End Phase), même si la carte source a

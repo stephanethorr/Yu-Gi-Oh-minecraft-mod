@@ -558,12 +558,17 @@ public final class MaterialRules {
         if (!isFrame(xyz, MonsterFrame.XYZ)) return null;
         if (xyz.text().isBlank())
             return new XyzLine(xyz.monster().materialCount() > 0 ? xyz.monster().materialCount() : 2, false, xyz.monster().rank(), "");
-        var m = XYZ_LINE.matcher(xyz.text());
+        var m = XYZ_LINE.matcher(TYPE_BEFORE_LEVEL.matcher(xyz.text()).replaceFirst("$1 Level $3 $2 "));
         if (!m.find()) return null;
         String q = m.group(4) == null ? "" : m.group(4).replace("-Type", "");
         if (!q.isEmpty() && !q.startsWith("\"") && !q.equals("Normal") && attribute(q) == null && race(q) == null) return null;
         return new XyzLine(Integer.parseInt(m.group(1)), m.group(2) != null, Integer.parseInt(m.group(3)), q);
     }
+
+    /** « 2 Pyro-Type Level 4 monsters » : le Type écrit avant le Niveau. */
+    private static final java.util.regex.Pattern TYPE_BEFORE_LEVEL = java.util.regex.Pattern.compile("^(\\d+) ([A-Za-z-]+-Type) Level (\\d+) ");
+    private static final java.util.regex.Pattern ONLY_FOR_XYZ_OF = java.util.regex.Pattern.compile(
+            "except (?:for )?the Xyz Summon of an? ([A-Za-z-]+?)(?:-Type)? monster");
 
     private static com.ygocraft.engine.card.Attribute attribute(String word) {
         for (var a : com.ygocraft.engine.card.Attribute.values()) if (a.name().equals(word)) return a;
@@ -588,15 +593,18 @@ public final class MaterialRules {
     /** Même règle avec les Niveaux ACTUELS des matériels (0 = pas de Niveau : Xyz, Lien). */
     public static boolean xyz(CardData xyz, List<CardData> materials, List<Integer> levels) {
         XyzLine line = xyzLine(xyz);
-        if (xyz.monster().race() != MonsterRace.WARRIOR && materials.stream()                        // Double Lance
-                .anyMatch(m -> m.text().contains("except for the Xyz Summon of a Warrior-Type monster"))) return false;
+        for (CardData m : materials) {                               // « … except for the Xyz Summon of a Warrior / DARK monster »
+            var only = ONLY_FOR_XYZ_OF.matcher(m.text());
+            if (only.find() && xyz.monster().attribute() != attribute(only.group(1)) && xyz.monster().race() != race(only.group(1))) return false;
+        }
         if (line == null || !allMonsters(materials) || materials.size() < line.count()
                 || !line.orMore() && materials.size() != line.count()) return false;
         if (levels.stream().anyMatch(l -> l != line.level())) return false;
         String q = line.qualifier();
         if (q.isEmpty()) return true;
         var a = attribute(q);
-        if (q.startsWith("\"")) return materials.stream().allMatch(m -> m.name().contains(q.substring(1, q.length() - 1)));   // « "Six Samurai" monsters »
+        if (q.startsWith("\"")) return materials.stream().allMatch(m -> m.name().contains(q.substring(1, q.length() - 1))
+                || q.equals("\"Noble Knight\"") && m.name().contains("Ignoble Knight"));   // « "Six Samurai" monsters »
         if (q.equals("Normal")) return materials.stream().allMatch(m -> m.monster().frame() == MonsterFrame.NORMAL);
         return materials.stream().allMatch(m -> a != null ? m.monster().attribute() == a : m.monster().race() == race(q));
     }
