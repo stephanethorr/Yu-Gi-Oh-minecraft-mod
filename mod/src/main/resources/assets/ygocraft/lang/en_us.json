@@ -667,6 +667,7 @@
   "ygocraft.select.special_summon_graveyard": "You may choose a monster to Summon from your Graveyard",
   "ygocraft.select.fusion_extra": "Choose a Fusion Monster from your Extra Deck",
   "ygocraft.select.defusion": "Also Summon the Fusion Materials?",
+  "ygocraft.select.masquerade_hand": "Send 1 random card from your opponent's hand to the GY and halve their LP?",
   "ygocraft.option.yes": "Yes",
   "ygocraft.option.no": "No",
   "ygocraft.ui.dice": "Die: %s",
