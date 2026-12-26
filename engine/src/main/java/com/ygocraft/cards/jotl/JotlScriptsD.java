@@ -55,11 +55,11 @@ final class JotlScriptsD {
                             if (!ctx.negateAttack() || !up(me)) return;
                             ctx.changePosition(me, me.position() == BattlePosition.FACE_UP_ATTACK
                                     ? BattlePosition.FACE_UP_DEFENSE : BattlePosition.FACE_UP_ATTACK);
-                            summonBlueEyes(ctx, 0);
+                            ctx.andThen(next -> summonBlueEyes(next, 0));
                         }));
 
         // Fishborg Archer — depuis le Cimetière, sans monstre chez vous.
-        add(r, 62023839L, on("volley", EffectType.IGNITION).hardOncePerTurn().specialSummons()
+        add(r, 62023839L, on("grave_volley", EffectType.IGNITION).hardOncePerTurn().specialSummons()
                 .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && ctx.state().player(ctx.controller()).monsters().isEmpty()
                         && ctx.canBeSpecialSummoned(ctx.source()))
                 .cost(Cost.choose("ygocraft.select.discard_cost", ctx -> ctx.state().player(ctx.controller()).hand().stream()
@@ -80,7 +80,7 @@ final class JotlScriptsD {
                 rider("ride_hand", vanillaDragon).fromHand().condition(ctx -> ctx.source().zone() == ZoneType.HAND),
                 on("pierce", EffectType.CONTINUOUS).restriction(RestrictionKind.PIERCING,
                         (ctx, c) -> c == ctx.equippedMonster(ctx.source())),
-                on("substitute", EffectType.CONTINUOUS).restriction(RestrictionKind.EQUIPPED_DESTROYED_INSTEAD,
+                on("substitute", EffectType.CONTINUOUS).restriction(RestrictionKind.DESTROYED_INSTEAD,
                         (ctx, c) -> c == ctx.equippedMonster(ctx.source())));
 
         // Spell Recycler — quand un monstre adverse attaque : depuis le Cimetière.
@@ -118,7 +118,7 @@ final class JotlScriptsD {
         // Archfiend Cavalry — détruite par un effet depuis le Terrain.
         add(r, 92039899L, on("charge", EffectType.TRIGGER).optional().allowedInDamageStep().specialSummons()
                 .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.uid() == ctx.source().uid && !d.byBattle()
-                        && ctx.source().zone() == ZoneType.GRAVEYARD && ctx.arrivedFrom(ctx.source()) == ZoneType.MONSTER_ZONE)
+                        && ctx.source().zone() == ZoneType.GRAVEYARD && ctx.destroyedOnFieldThisTurn(ctx.source()))
                 .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && room(ctx))
                 .target(Targeting.exactly(1, Filters.monsterInGraveyard().and(Filters.ownedByYou())
                         .and((ctx, c) -> Filters.isArchetype(c, "Archfiend") && !Filters.nameOf(c).equals("Archfiend Cavalry")
@@ -164,10 +164,11 @@ final class JotlScriptsD {
                             CardInstance me = ctx.source();
                             if (me.zone() != ZoneType.GRAVEYARD || !room(ctx)
                                     || !ctx.specialSummon(me, ctx.controller(), ctx.choosePosition(me))) return;
-                            List<CardInstance> spare = ctx.state().player(ctx.controller()).graveyard().stream()
-                                    .filter(c -> robot.test(ctx, c)).toList();
-                            if (spare.isEmpty()) return;
-                            ctx.select("ygocraft.select.material", spare, 0, 1).forEach(c -> { ctx.then(); ctx.attachMaterial(c, me); });
+                            ctx.andThen(next -> {
+                                List<CardInstance> spare = next.state().player(next.controller()).graveyard().stream()
+                                        .filter(c -> robot.test(next, c)).toList();
+                                next.select("ygocraft.select.material", spare, 0, 1).forEach(c -> { next.then(); next.attachMaterial(c, me); });
+                            });
                         }));
 
         // Starliege Lord Galaxion — 1 Matériel : Galaxy-Eyes de la main ; 2 : du Deck.
@@ -229,14 +230,13 @@ final class JotlScriptsD {
                 .resolve(ctx -> {
                     CardInstance first = sendDragon(ctx, dragon);
                     if (first == null) return;
-                    if (first.zone() == ZoneType.GRAVEYARD && first.isNormalMonster() && ctx.race(first) == MonsterRace.DRAGON
-                            && !dragonsInDeck(ctx, dragon).isEmpty()
-                            && ctx.chooseOption(ctx.controller(), "ygocraft.select.send_more",
-                                    List.of("ygocraft.option.no", "ygocraft.option.yes")) == 1) {
-                        ctx.then();
-                        sendDragon(ctx, dragon);
-                    }
-                    ctx.shuffleDeck(ctx.controller());
+                    if (first.zone() == ZoneType.GRAVEYARD && first.isNormalMonster() && ctx.race(first) == MonsterRace.DRAGON)
+                        ctx.andThen(next -> {
+                            List<CardInstance> more = dragonsInDeck(next, dragon);
+                            next.select("ygocraft.select.send_to_gy", more, 0, 1).forEach(c -> { next.then(); next.sendToGraveyard(c); });
+                            next.shuffleDeck(next.controller());
+                        });
+                    else ctx.shuffleDeck(ctx.controller());
                 }));
 
         // Castle of Dragon Souls
@@ -386,7 +386,7 @@ final class JotlScriptsD {
         if (pick.isEmpty()) return;
         CardInstance c = pick.getFirst();
         boolean fromDeck = c.zone() == ZoneType.DECK;
-        if (min == 0) ctx.then();
+        if (min == 0) ctx.then();   // « you can then »
         ctx.specialSummon(c, ctx.controller(), ctx.choosePosition(c));
         if (fromDeck) ctx.shuffleDeck(ctx.controller());
     }
