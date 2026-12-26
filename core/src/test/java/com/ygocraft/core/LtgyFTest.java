@@ -334,11 +334,14 @@ class LtgyFTest {
     @Test void heraldryInutileSansDetachement() {
         RealDuel d = start();
         CardInstance record = d.setCard("Heraldry Record", 0);
-        CardInstance knight = xyzWith(d, "Gachi Gachi Gantetsu", 1, "Beaver Warrior");
         d.ok(0, new Action.NextPhase());
         d.advanceTo(4, Phase.MAIN1);
+        CardInstance djinn = extra(d, "CXyz Mechquipped Djinn Angeneral", 1);
+        CardInstance wall = d.monster("Beaver Warrior", 0, BattlePosition.FACE_UP_DEFENSE);
+        d.ok(1, SynchroTest.summonOf(djinn, d.monster("Beaver Warrior", 1), d.monster("Beaver Warrior", 1), d.monster("Beaver Warrior", 1)));
+        fire(d, djinn, wall);
         d.assertNeverOffered(0, record);
-        assertNotNull(knight);
+        assertEquals(1, d.events(com.ygocraft.engine.event.DuelEvent.ChainLinkAdded.class).size(), "l'effet du Xyz a bien été activé");
     }
 
     // ---- Monstres
@@ -442,4 +445,114 @@ class LtgyFTest {
         assertEquals(800, d.atk(small));
         assertEquals(1200, d.atk(big));
     }
+
+    // ---- cas limites
+
+    @Test void highTideRamenesLesDefaussesDUnEffetDeMonstreSeulement() {
+        RealDuel d = start();
+        CardInstance tide = d.setCard("High Tide on Fire Island", 0);
+        CardInstance mega = d.hand("Mermail Abyssmegalo", 0);
+        CardInstance a = d.hand("Atlantean Heavy Infantry", 0);
+        CardInstance b = d.hand("Atlantean Dragoons", 0);
+        CardInstance old = d.grave("Atlantean Heavy Infantry", 0);
+        d.activate(0, mega);
+        d.settle();
+        CardInstance foe = d.monster("Summoned Skull", 1);
+        assertEquals(ZoneType.GRAVEYARD, zone(d, a));
+        d.untilOffered(0, tide);
+        d.activate(0, tide);
+        run(d, a);                                        // les 2 Invoquées sans choix, puis 1 de mes monstres détruit
+        assertEquals(ZoneType.GRAVEYARD, zone(d, old), "celle envoyée autrement reste");
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, b));
+        assertEquals(ZoneType.GRAVEYARD, zone(d, a));
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, foe), "pas de FEU : pas de 2e partie");
+    }
+
+    @Test void highTideImpossibleSansEffetUtile() {
+        RealDuel d = start();
+        CardInstance tide = d.setCard("High Tide on Fire Island", 0);
+        d.monster("Mermail Abyssteus", 0);
+        assertFalse(d.canUse(0, tide), "EAU sans rien à ramener");
+    }
+
+    @Test void jugementNeComptePasUneMagieAnnulee() {
+        RealDuel d = start();
+        CardInstance judgment = d.hand("Spellbook of Judgment", 0);
+        d.deck("Spellbook of Secrets", 0);
+        d.activate(0, judgment);
+        d.settle();
+        CardInstance norito = xyzWith(d, "Norito the Moral Leader", 1, "Beaver Warrior");
+        CardInstance pot = d.hand("Pot of Greed", 0);
+        d.activate(0, pot);
+        d.untilOffered(1, norito);
+        d.activate(1, norito);
+        d.settle();
+        d.advanceTo(4, Phase.MAIN1);
+        assertEquals(1, count(d, 0, ZoneType.DECK, "Spellbook of Secrets"), "Magie annulée : 0, rien à ajouter");
+    }
+
+    @Test void gigasIndisponibleApresLaBattlePhase() {
+        RealDuel d = start();
+        CardInstance gigas = d.grave("Gogogo Gigas", 0);
+        CardInstance golem = d.grave("Gogogo Golem", 0);
+        d.toBattle(3);
+        d.ok(0, new Action.NextPhase());
+        d.activate(0, d.hand("Monster Reborn", 0), golem);
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, gigas));
+    }
+
+    @Test void jewelsRienSiDeuxCartesBannies() {
+        RealDuel d = start();
+        field(d, "Jewels of the Valiant", 0);
+        CardInstance a = d.grave("Beaver Warrior", 0);
+        d.grave("Beaver Warrior", 0);
+        d.deck("Harpie Lady", 0);
+        CardInstance soul = d.hand("Soul Release", 0);
+        d.activate(0, soul, a, d.where(0, ZoneType.GRAVEYARD, c -> c.data.name().equals("Beaver Warrior")).get(1));
+        d.settle();
+        assertEquals(1, count(d, 0, ZoneType.DECK, "Harpie Lady"));
+    }
+
+    @Test void angeneralSansAngineerNInfligeRien() {
+        RealDuel d = start();
+        CardInstance djinn = xyzWith(d, "CXyz Mechquipped Djinn Angeneral", 0, "Beaver Warrior");
+        int lp = d.lp(1);
+        attack(d, djinn, null);
+        d.settle();
+        assertEquals(lp - 2600, d.lp(1));
+        assertEquals(1, now(d, djinn).overlayUnits().size());
+    }
+
+    @Test void noritoIgnoreUnEffetDeCarteDejaPosee() {
+        RealDuel d = start();
+        CardInstance norito = xyzWith(d, "Norito the Moral Leader", 0, "Beaver Warrior");
+        CardInstance imps = xyzWith(d, "King of the Feral Imps", 1, "Beaver Warrior", "Beaver Warrior");
+        d.deck("Sinister Serpent", 1);
+        d.ok(0, new Action.NextPhase());
+        d.advanceTo(4, Phase.MAIN1);
+        d.activate(1, imps);
+        d.assertNeverOffered(0, norito);
+    }
+
+    @Test void destinyProtegeAussiAuCombat() {
+        RealDuel d = start();
+        CardInstance knight = d.monster("Noble Knight Medraut", 0);
+        d.equip("Noble Arms of Destiny", 0, knight);
+        CardInstance skull = d.monster("Summoned Skull", 1);
+        attack(d, knight, skull);
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, knight));
+    }
+
+    @Test void bachibachiSurLeTerrainNePercePas() {
+        RealDuel d = start();
+        CardInstance bachi = d.monster("Bachibachibachi", 0);
+        CardInstance wall = d.monster("Kuriboh", 1, BattlePosition.FACE_UP_DEFENSE);
+        int lp = d.lp(1);
+        attack(d, bachi, wall);
+        d.settle();
+        assertEquals(lp, d.lp(1));
+    }
 }
+

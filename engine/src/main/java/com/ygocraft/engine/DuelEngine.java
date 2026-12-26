@@ -4223,10 +4223,12 @@ public final class DuelEngine {
         return out == null ? happened : out;
     }
 
-    private void grantMaterialEffects(CardInstance xyz) {
+    private void grantMaterialEffects(CardInstance xyz, List<DuelEvent> happened) {
         int n = 0;
         for (CardInstance unit : xyz.overlayUnits())
-            if (scripts.effectsOf(unit.data.id()).stream().anyMatch(e -> e.key().startsWith(XYZ_GAIN)))
+            // « using this card on the field » : pas un Matériel repris sous l'ancien Xyz (montée de Rang)
+            if (scripts.effectsOf(unit.data.id()).stream().anyMatch(e -> e.key().startsWith(XYZ_GAIN))
+                    && happened.stream().noneMatch(e -> e instanceof DuelEvent.CardMoved m && m.uid() == unit.uid && m.from() == ZoneType.OVERLAY))
                 gainedEffects.computeIfAbsent(xyz.uid, k -> new ArrayList<>())
                         .add(new long[]{xyz.incarnation(), -1, unit.data.id(), 0, n++});   // 5e case : un effet par Matériel
     }
@@ -4240,7 +4242,7 @@ public final class DuelEngine {
         List<DuelEvent> happened = List.copyOf(events.subList(triggerScan, events.size()));
         triggerScan = events.size();
         for (DuelEvent ev : happened)          // Star Drawing : le Xyz gagne les effets « xyz_gain… » de ses Matériels, avant les déclencheurs
-            if (ev instanceof DuelEvent.Summoned s && s.type() == SummonType.XYZ && state.card(s.uid()) != null) grantMaterialEffects(state.card(s.uid()));
+            if (ev instanceof DuelEvent.Summoned s && s.type() == SummonType.XYZ && state.card(s.uid()) != null) grantMaterialEffects(state.card(s.uid()), happened);
         for (DuelEvent ev : happened)          // Brisote : relevé même si la carte n'est pas (ou plus) au Cimetière
             if (ev instanceof DuelEvent.CardDestroyed cd && state.card(cd.uid()) != null) {
                 CardInstance c = state.card(cd.uid());
@@ -8174,6 +8176,8 @@ public final class DuelEngine {
 
         @Override public void sendToGraveyard(CardInstance c) {
             if (shielded(c)) return;
+            if (activationCost && Integer.valueOf(source.uid).equals(c.equippedToUid())            // Xyz Unit : « detach » prêté
+                    && c.data.text().contains("detach this card as 1 of the Xyz Materials")) detachingCost = true;
             ZoneType from = c.zone();
             moveCard(c, graveOrBanish(c), -1);
             costSent(c);

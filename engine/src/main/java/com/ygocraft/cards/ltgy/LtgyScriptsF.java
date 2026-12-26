@@ -324,7 +324,7 @@ final class LtgyScriptsF {
                 }).build()));
 
         // Heraldry Record
-        r.register(SimpleScript.of(37241623L, on("activate", EffectType.CARD_ACTIVATION).allowedInDamageStep().destroysSpellTraps(ctx -> false)
+        r.register(SimpleScript.of(37241623L, on("activate", EffectType.CARD_ACTIVATION).allowedInDamageStep().threatensMonsters(MonsterThreat.ANY_MONSTER)
                 .condition(ctx -> ctx.respondingTo() != null && ctx.respondingTo().controller() == ctx.opponent()
                         && ctx.respondingTo().source().data.isMonster() && ctx.respondingTo().source().data.monster().isXyz()
                         && ctx.detachedToActivate(ctx.respondingTo()))
@@ -332,7 +332,7 @@ final class LtgyScriptsF {
 
         // High Tide on Fire Island
         r.register(SimpleScript.of(32542011L, on("activate", EffectType.CARD_ACTIVATION).specialSummons()
-                .threatensMonsters(MonsterThreat.ANY_MONSTER)
+                .threatensMonsters(MonsterThreat.ANY_MONSTER).makesDiscard()
                 .condition(ctx -> me(ctx).monsters().stream().anyMatch(c -> c.isFaceUp() && ctx.level(c) >= 7
                         && (ctx.hasAttribute(c, Attribute.WATER) || ctx.hasAttribute(c, Attribute.FIRE)))
                         && (controls(ctx, Attribute.FIRE) || controls(ctx, Attribute.WATER) && me(ctx).freeMonsterZone() >= 0
@@ -407,9 +407,10 @@ final class LtgyScriptsF {
             List<CardInstance> back = tideReturns(ctx);
             int n = Math.min(ctx.freeMonsterZoneCodes().size(), back.size());
             if (n > 0) {
+                List<CardInstance> chosen = n < back.size() ? ctx.select("ygocraft.select.special_summon", back, n, n) : back;
+                List<BattlePosition> positions = chosen.stream().map(ctx::choosePosition).toList();   // tous les choix avant d'Invoquer
                 boolean any = false;
-                for (CardInstance c : n < back.size() ? ctx.select("ygocraft.select.special_summon", back, n, n) : back)
-                    any |= ctx.specialSummon(c, ctx.controller(), ctx.choosePosition(c));
+                for (int i = 0; i < chosen.size(); i++) any |= ctx.specialSummon(chosen.get(i), ctx.controller(), positions.get(i));
                 if (any) {
                     ctx.andThen(next -> {
                         next.destroy(next.select("ygocraft.select.destroy_card", new ArrayList<>(me(next).monsters()), 1, 1).getFirst());
