@@ -7,7 +7,6 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
 
 ## Écarts restants (connus)
 
-- ABYR (toutes cartes) : après une chaîne activée en réponse à une déclaration d'attaque, le moteur ne rouvre pas de fenêtre avant le Damage Step (un 2e effet rapide de la même Battle Step n'est proposé qu'à l'étape de dégâts) ; seul Number 9: Dyson Sphere la redemande après avoir absorbé.
 - Evigishki Merrowgeist : détache et mélange sans maillon de chaîne. Pourquoi : le moteur retire les détruits au combat au
   calcul des dommages (pas à la fin de la Damage Step) ; un maillon arriverait après le Cimetière et ne serait plus « au lieu de ».
 - Naturia Exterio : les bots ne l'Invoquent jamais en pratique (il faut 2 Synchros précis + une Fusion ; la carte elle-même est exacte).

@@ -185,7 +185,6 @@ final class AbyrScriptsE {
                             if (!up(ctx.source())) return;
                             ctx.targets().stream().filter(c -> ctx.isStillValidTarget(c) && c.zone() == ZoneType.GRAVEYARD).toList()
                                     .forEach(c -> ctx.attachMaterial(c, ctx.source()));
-                            ctx.reopenAttackWindow();
                         }),
                 on("pierce", EffectType.IGNITION)
                         .condition(ctx -> up(ctx.source()) && ctx.state().phase() == Phase.MAIN1 && outclassed(ctx))

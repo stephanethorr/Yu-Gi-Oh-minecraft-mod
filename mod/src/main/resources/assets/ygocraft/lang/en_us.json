@@ -967,6 +967,8 @@
   "ygocraft.ui.marker.one_tribute": "Can be Summoned with 1 Tribute",
   "ygocraft.ui.marker.procedure": "Can be Special Summoned by itself",
   "ygocraft.ui.marker.procedure_blocked": "Cannot be Special Summoned right now",
+  "ygocraft.ui.marker.no_summon_button": "Cannot be Normal Summoned right now",
+  "ygocraft.ui.marker.no_set_button": "Cannot be Set right now",
   "ygocraft.ui.marker.no_tribute": "Can be Normal Summoned without Tributing",
   "ygocraft.select.banish_field": "Choose the monsters you control to banish",
   "ygocraft.ui.action.activate.grave_recover": "Take back",

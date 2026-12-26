@@ -160,6 +160,7 @@ class PhswCTest {
         fire(d, junk, "rush");
         d.passAll();
         d.ok(0, new Action.Select(List.of(1)));   // Défense
+        d.passAll();                              // Battle Step : « guard » peut encore être activé ici
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, junk));
         d.ok(1, new Action.DeclareAttack(ox.uid, junk.uid));   // nouvelle attaque (« replay ») sur Junk Defender
         d.windowFor(0);

@@ -1,5 +1,6 @@
 package com.ygocraft.core;
 
+import com.ygocraft.engine.state.DuelView;
 import com.ygocraft.engine.action.Action;
 import com.ygocraft.engine.decision.PendingDecision;
 import com.ygocraft.engine.phase.Phase;
@@ -449,6 +450,9 @@ class CblzFTest {
         d.settle();
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, crusher));
         assertEquals(ZoneType.DECK, zone(d, big));
+        CardInstance beaverNo = d.hand("Beaver Warrior", 0);
+        for (String key : new String[]{DuelView.Marker.NO_SUMMON_BUTTON, DuelView.Marker.NO_SET_BUTTON})
+            assertTrue(d.e.viewFor(0).markersOf(beaverNo.uid).stream().anyMatch(m -> m.key().equals(key)), key);
         assertFalse(tryNormal(d, 0, d.hand("Beaver Warrior", 0)));
         assertFalse(d.submit(0, new Action.SetMonster(d.hand("Beaver Warrior", 0).uid, java.util.List.of())).accepted());
     }
