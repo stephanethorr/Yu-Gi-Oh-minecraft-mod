@@ -103,7 +103,7 @@ public final class IocScriptsF {
                     var link = ctx.respondingTo();
                     String name = link.source().data.name();
                     ctx.negateActivation(link);
-                    ctx.lockCardName(link.controller(), name);
+                    ctx.lockCardNameForDuel(link.controller(), name);
                 }).build()));
 
         // Trap Jammer — When your opponent activates a Trap Card during the Battle Phase: Negate the activation, and if you do, destroy it.

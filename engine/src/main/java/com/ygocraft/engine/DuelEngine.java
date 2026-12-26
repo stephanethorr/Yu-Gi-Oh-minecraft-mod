@@ -137,6 +137,8 @@ public final class DuelEngine {
     private final Set<String> softOptUsed = new HashSet<>();
     private final Set<String> hardOptUsed = new HashSet<>();
     private final Set<String> lockedNames = new HashSet<>();           // « joueur:nom » interdits d'activation ce tour
+    private final Set<String> duelLockedNames = new HashSet<>();       // idem jusqu'à la fin du Duel (Armageddon Designator)
+    private final int[] deckSummonTurn = {-1, -1};                     // dernier tour d'Invocation Spéciale depuis le Deck / l'Extra Deck
     private final Set<String> normalSummonTriggers = new HashSet<>();  // « uid:effet » déclenchés par une Invocation Normale
     private final Set<Integer> normalSummonLinks = new HashSet<>();    // maillons de ces effets
     private final Set<String> specialSummonTriggers = new HashSet<>(); // « uid:effet » déclenchés par une Invocation Spéciale (Swallow Flip)
@@ -1622,6 +1624,13 @@ public final class DuelEngine {
         return false;
     }
 
+    /** « You cannot activate cards, or the effects of cards, with that name » (ce tour ou pour le reste du Duel). */
+    private boolean nameLocked(int player, CardInstance c) {
+        if (lockedNames.isEmpty() && duelLockedNames.isEmpty()) return false;
+        String key = player + ":" + com.ygocraft.engine.effect.Filters.nameOf(c);
+        return lockedNames.contains(key) || duelLockedNames.contains(key);
+    }
+
     private boolean summonBlocked(CardInstance monster, int player) {
         if (levelLocked(monster, player) || summonBanned(monster, player, EffectParts.RestrictionKind.CONTROLLER_CANNOT_SPECIAL_SUMMON_MATCHING)) return true;
         if (restricted(monster, EffectParts.RestrictionKind.SPECIAL_SUMMON_BLOCKED)) return true;
@@ -1872,7 +1881,7 @@ public final class DuelEngine {
         if (e.type() != EffectType.CARD_ACTIVATION && effectsNegatedBesidesSkillDrain(c)) return false;   // Skill Drain seul : encore activable
         if (e.oncePerTurn() && softOptUsed.contains(c.uid + ":" + e.key())) return false;
         if (e.key().startsWith(BORROWED) && softOptUsed.contains(c.uid + ":" + BORROWED)) return false;
-        if (lockedNames.contains(player + ":" + c.data.name())) return false;      // ex. après Sangan / Witch of the Black Forest
+        if (nameLocked(player, c)) return false;      // ex. après Sangan / Witch of the Black Forest
         if (e.hardOncePerTurn() && hardOptUsed.contains(hardKey(player, c, e))) return false;
 
         if (silencedByWall(player)) return false;
@@ -4367,6 +4376,9 @@ public final class DuelEngine {
                 successCount[s.player()]++;
                 if (occasionSeen.add(s.player())) occasionCount[s.player()]++;
                 if (s.type().isSpecial()) specialSummonTurn[s.player()] = state.turnNumber();
+                Object[] origin = arrivedFrom.get(s.uid());
+                if (s.type().isSpecial() && origin != null && (origin[0] == ZoneType.DECK || origin[0] == ZoneType.EXTRA_DECK))
+                    deckSummonTurn[s.player()] = state.turnNumber();
                 if (s.type().isSpecial() && s.type() != SummonType.XYZ) nonXyzSummonTurn[s.player()] = state.turnNumber();
                 if (s.type() == SummonType.NORMAL || s.type() == SummonType.TRIBUTE) {
                     normalSummonCount[s.player()]++;
@@ -4418,6 +4430,7 @@ public final class DuelEngine {
                 if (e.type() != EffectType.TRIGGER || e.triggerWhen() == null) continue;
                 if (!queued.isEmpty() && queued.contains(c.uid + ":" + e.key())) continue;   // chaîne construite seulement si utile (fuzz)
                 if (effectsNegated(c) || flipEffectsNegated(c) || prohibited(c) || monsterEffectsBlocked(c)) continue;  // ex. Piège Continu sous Jinzo ; carte interdite (Prohibition)
+                if (nameLocked(c.controller(), c)) continue;                                               // Vulcan the Divine : déclencheurs aussi
                 if ((c.data.isSpell() || c.data.isTrap()) && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_ACTIVATED)) continue;   // Wattgiraffe / Wattfox : déclencheurs aussi
                 if (e.oncePerTurn() && softOptUsed.contains(c.uid + ":" + e.key())) continue;
                 if (e.hardOncePerTurn() && hardOptUsed.contains(hardKey(c.controller(), c, e))) continue;
@@ -9483,6 +9496,8 @@ public final class DuelEngine {
         }
 
         @Override public void lockCardName(int player, String cardName) { silentMutation = true; lockedNames.add(player + ":" + cardName); }
+        @Override public void lockCardNameForDuel(int player, String cardName) { silentMutation = true; duelLockedNames.add(player + ":" + cardName); }
+        @Override public boolean specialSummonedFromDeckThisTurn(int player) { return deckSummonTurn[player] == state.turnNumber(); }
 
         @Override public void keepOnFieldForOpponentTurns(CardInstance card, int opponentTurns) {
             if (card.zone().isOnField()) lingering.put(card.uid, opponentTurns);

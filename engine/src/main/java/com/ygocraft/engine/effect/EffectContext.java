@@ -498,6 +498,10 @@ public interface EffectContext {
 
     /** « Vous ne pouvez plus activer de cartes ni d'effets de ce nom pour le reste du tour. » */
     void lockCardName(int player, String cardName);
+    /** Comme {@link #lockCardName}, « for the rest of this Duel ». */
+    void lockCardNameForDuel(int player, String cardName);
+    /** Ce joueur a-t-il Invoqué Spécialement depuis son Deck ou son Extra Deck ce tour ? */
+    boolean specialSummonedFromDeckThisTurn(int player);
 
     // ---- actions ajoutées pour Metal Raiders (lot C) ----
 
