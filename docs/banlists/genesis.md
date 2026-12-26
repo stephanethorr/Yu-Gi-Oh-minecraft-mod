@@ -2,7 +2,7 @@
 
 Pour jouer avec TOUTES les cartes sorties jusqu'à The Duelist Genesis inclus (les premiers Synchros), et rien après.
 Elle n'est **pas** appliquée par le mod : la liste conseillée ([recommandee.md](recommandee.md)) reste celle du jeu.
-Pour s'en servir : remplacer `config/ygocraft/server.json` par [genesis.json](genesis.json) (renommé `server.json`),
+Pour s'en servir : remplacer `config/ygocraft/server.json` par [server.json](server.json),
 puis `/ygo reloadconfig` (date du format : 2008-09-02, liste conseillée désactivée).
 
 Elle interdit ou limite : les cartes trop fortes de base, celles déjà jugées trop fortes à l'époque, celles dont la force
