@@ -98,7 +98,7 @@ final class Dt07bScriptsG {
 
         // Gem-Knight Master Diamond
         add(r, 39512984L,
-                on("shine", CONTINUOUS).scalingAura(Filters.self(), ctx -> 100 * (int) me(ctx).graveyard().stream()
+                on("gem_glow", CONTINUOUS).scalingAura(Filters.self(), ctx -> 100 * (int) me(ctx).graveyard().stream()
                         .filter(c -> c.data.isMonster() && Filters.isArchetype(c, "Gem-")).count(), ctx -> 0).build(),
                 on("mimic", IGNITION).oncePerTurn()
                         .condition(ctx -> monsterUp(ctx.source()) && !ctx.banishableGraveyardMonsters(Dt07bScriptsG::gemFusion).isEmpty())
