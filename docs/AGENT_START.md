@@ -65,6 +65,10 @@ Lis `CLAUDE.md` en entier (court).
 - Préparer la base : importer, `tools/wire-set.sh <set> "Nom"` (crée 8 fichiers de lots branchés) et `tools/wire-set.sh --special <code> "Nom"` par produit, puis `tools/new-cards.py --pending <sets…>` (liste les cartes et les fait tolérer par les tests ; à vider à la fin). Fusion : `tools/keep-both.py` puis compiler ; les conflits du moteur sur une même ligne se résolvent à la main.
 - Chef : `tools/merge-lots.sh <set> h a c …` fusionne, résout les ajouts, compile après chaque lot (`tools/comp.sh` seul = tout compiler en 30 s).
 - Fusion : une méthode du moteur touchée par deux lots (partenaires de Synchro en main) se recombine à la main ; `materials` vide à l'import quand le matériel est un archétype (`FidGapsGTest` le signale).
+- Tests côté joueur (protocole réseau) : `Bp01WireKit` (mise en place, `offered`, cibles, réponses) et `WireDuelTest` ; un fuzz
+  joueur = copier `Bp01WireFuzzTest`, listes de cartes dans `core/src/test/resources/<lot>/` (jamais dans `docs/worklists`, supprimées).
+- Fin de lot : après les agents de cartes, lancer 2 agents « joueur », 1 « écran » (test client + captures) et 1 « fidélité »
+  (raccourcis signalés) sur la branche fusionnée : ils ont trouvé une quinzaine de bugs que les suites vertes des lots ne voyaient pas.
 - Tests de cartes : `TdgsKit` (`turn`, `attack`, `fire`, `pick`, `option`, `emptyHand`, `procedure`, `normal`) évite de réécrire la mise en place ; une erreur de bots sans pile = `JAVA_TOOL_OPTIONS=-XX:-OmitStackTraceInFastThrow`.
 - Lot complet en une commande : `tools/import-lot.py lot.txt > cartes.txt` (une ligne = arguments de SetImporter ; règle 16, câblage et pending-scripts compris). Découpe entre agents : regrouper par ARCHÉTYPE (les Duel Terminal en sont pleins), un `docs/worklists/lot-X.md` par agent + un fichier de consignes commité, prompts de 3 lignes, rapports de 20 lignes par message.
 - Suite locale : 10 classes par JVM environ (une JVM par classe coûtait ~1,5 s chacune) ; durées par classe dans `build/local-test/durations.txt`.
