@@ -1,6 +1,6 @@
-# Liste conseillée — jusqu'à Photon Shockwave (LOB → PHSW, avec les produits jusqu'à novembre 2011)
+# Liste conseillée — jusqu'à Photon Shockwave (LOB → Return of the Duelist, avec les produits jusqu'à octobre 2012)
 
-Liste refaite à la fin de chaque extension terminée (dernière relecture : YS11, GENF, DT05b, PHSW et les produits jusqu'à novembre 2011 ; seules les cartes nouvelles ont été relues). Elle part des listes officielles de l’époque
+Liste refaite à la fin de chaque extension terminée (dernière relecture : BP01, DT06b, DT07, HA06, REDU et les produits jusqu'à octobre 2012 ; seules les cartes nouvelles ont été relues). Elle part des listes officielles de l’époque
 (2004-2006) et les adapte avec ce qu'on sait aujourd'hui de la force des cartes. Il y a moins de cartes qu'à l'époque,
 donc chaque carte qui pioche, retire ou vole pèse plus lourd. Elle s'applique toute seule (voir la fin du fichier).
 
@@ -57,6 +57,8 @@ sont refusés en duel. Les joueurs qui en ont sont prévenus à leur connexion.
 | Time Seal | Blocage : L'adversaire saute sa pioche ; plusieurs à la suite l'empêchent de jouer. |
 | Drop Off | Blocage : Défausse la carte que l'adversaire vient de piocher. |
 | Mask of Restrict | Blocage : Interdit tous les Sacrifices : les decks de gros monstres ne jouent plus. |
+| Number 16: Shock Master | Déclare chaque tour Monstre, Magie ou Piège que l'adversaire ne peut plus utiliser : blocage. Interdit plus tard. |
+| The Seal of Orichalcos | Impossible à détruire une première fois par tour, +500 et protège vos monstres : presque impossible à contrer. Interdit en tournoi. |
 
 ## Limitées (1 exemplaire)
 
@@ -164,6 +166,8 @@ sont refusés en duel. Les joueurs qui en ont sont prévenus à leur connexion.
 | Thunder King Rai-Oh | Blocage : Coupe des effets, des Magies, des Pièges, la recherche ou le Cimetière : un seul exemplaire. |
 | Spell Canceller | Blocage : Coupe des effets, des Magies, des Pièges, la recherche ou le Cimetière : un seul exemplaire. |
 | Cold Wave | Blocage : Coupe des effets, des Magies, des Pièges, la recherche ou le Cimetière : un seul exemplaire. |
+| Lavalval Chain | Envoie n'importe quelle carte du Deck au Cimetière ou la met dessus : moteur de combos. Interdite plus tard. |
+| Soul Drain | Coupe les effets du Cimetière et des bannies : des Decks entiers ne jouent plus. |
 
 ## Semi-limitées (2 exemplaires)
 

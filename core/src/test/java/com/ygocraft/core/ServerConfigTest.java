@@ -82,6 +82,10 @@ class ServerConfigTest {
             assertEquals(0, c.banlist().maxCopies(60912752L, 3), "D.D. Borderline interdite (blocage)");
             assertEquals(0, c.banlist().maxCopies(18634367L, 3), "Red Screen interdite (blocage)");
             assertEquals(0, c.banlist().maxCopies(296499L, 3), "The Regulation of Tribe interdite (blocage)");
+            assertEquals(0, c.banlist().maxCopies(54719828L, 3), "Number 16: Shock Master");
+            assertEquals(0, c.banlist().maxCopies(48179391L, 3), "The Seal of Orichalcos");
+            assertEquals(1, c.banlist().maxCopies(34086406L, 3), "Lavalval Chain");
+            assertEquals(1, c.banlist().maxCopies(73599290L, 3), "Soul Drain");
             assertEquals(0, c.banlist().maxCopies(5851097L, 3), "Vanity's Emptiness interdite (blocage)");
             assertEquals(0, c.banlist().maxCopies(93016201L, 3), "Royal Oppression interdite (blocage)");
             assertEquals(0, c.banlist().maxCopies(23516703L, 3), "Summon Limit interdite (blocage)");

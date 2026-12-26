@@ -57,7 +57,7 @@ Lis `CLAUDE.md` en entier (court).
 ### Recettes de création de cartes (à enrichir à CHAQUE session, voir le point 4)
 
 - Lots en parallèle, sans rien réécrire : `tools/import-lot.py`, puis `tools/split-lots.py cartes.txt` (adapter `groups`), consignes toutes prêtes dans `docs/AGENT_CONSIGNES.md`, prompts de 3 lignes.
-- CI : la tâche « tests » tourne sur 3 machines (`-Pshard=i/3`, équilibrées par `tools/durations.txt`) ; recopier `build/local-test/durations.txt` dans ce fichier en fin de session.
+- CI : la tâche « tests » tourne sur 4 machines (`-Pshard=i/4`, équilibrées par `tools/durations.txt`) ; recopier `build/local-test/durations.txt` dans ce fichier en fin de session.
 - Écrans : bloquer le clic ne suffit pas, bloquer aussi le relâchement (`allowMouseRelease`) hors du panneau, sinon Minecraft jette la pile tenue.
 - Fusion de lots : `git merge` puis `tools/keep-both.py` (ne résout que les ajouts des deux côtés ; le reste à la main), compiler APRÈS CHAQUE lot, puis relancer les tests des lots déjà fusionnés (une fusion peut perdre un appel sans erreur de compilation). Deux lots peuvent coder la même mécanique sous deux noms (Djinn) : mettre les cartes d'une même famille dans le même lot.
 - CI : Gradle lance les CLASSES de test en parallèle, jamais les méthodes d'une classe : un fuzz lourd = sa propre classe (`FocusFuzz1-6Test`). `tools/local-test.sh --parallel` finit par la liste des 15 plus lentes (`build/local-test/durations.txt`).
