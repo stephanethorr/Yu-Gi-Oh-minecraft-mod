@@ -156,11 +156,13 @@ class AbyrHTest {
         normal(d, 0, ninja, food);
         d.passAll();
         fire(d, ninja, trap);
+        d.choose(cost);
         assertFalse(d.canUse(1, trap));
         d.passAll();
         option(d, 1);
         d.settle();
-        assertEquals(ZoneType.DECK, zone(d, trap));
+        assertTrue(d.e.state().player(1).deck().stream().anyMatch(c -> c.data.name().equals("Mirror Force")));
+        assertEquals("Mirror Force", d.e.state().player(1).deck().getLast().data.name(), "dessous du Deck");
         assertEquals(ZoneType.BANISHED, zone(d, cost));
     }
 
@@ -256,14 +258,15 @@ class AbyrHTest {
         CardInstance trap = d.setCard("Xyz Xtreme !!", 0);
         CardInstance reveal = extra(d, "Gem-Knight Pearl", 0);
         CardInstance theirs = extra(d, "Baby Tiragon", 1);
-        attack(d, d.monster("Summoned Skull", 1), mine);
+        attack(d, d.monster("Blue-Eyes White Dragon", 1), mine);
         d.untilOffered(0, trap);
         d.activate(0, trap);
         d.passAll();
         d.choose(reveal);
         d.choose(theirs);
         d.settle();
-        assertEquals(8000 - 100 - 1000, d.lp(0) , "Skull 2500 - 2600 = rien ; 1000 payés");
+        assertEquals(8000 - 400 - 1000, d.lp(0), "combat 400, coût 1000");
+        assertEquals(8000 - 1700, d.lp(1), "2600 - 900");
     }
 
     @Test
@@ -278,7 +281,7 @@ class AbyrHTest {
         d.passAll();
         d.choose(reveal);
         d.settle();
-        assertEquals(8000 - 2600, d.lp(1));
+        assertEquals(8000 - 2600, d.lp(1), "rien révélé : ATK de ma carte");
     }
 
     @Test
@@ -300,11 +303,11 @@ class AbyrHTest {
         RealDuel d = turn(3);
         CardInstance robot = d.monster("Cyber Dragon", 0);
         d.equip("Gravity Blaster", 0, robot);
-        CardInstance bug = d.monster("Man-Eater Bug", 1, DOWN);
-        attack(d, robot, bug);
+        CardInstance marsh = d.monster("Marshmallon", 1, DOWN);
+        attack(d, robot, marsh);
         d.passAll();
         d.settle();
-        assertEquals(ZoneType.MONSTER_ZONE, zone(d, robot));
+        assertEquals(ZoneType.GRAVEYARD, zone(d, marsh), "effet annulé : détruit au combat");
     }
 
     @Test
@@ -329,6 +332,7 @@ class AbyrHTest {
     void retortNeedsTheSameName() {
         RealDuel d = turn(2);
         d.grave("Raigeki", 0);
+        d.monster("Mystical Elf", 0);
         CardInstance trap = d.setCard("Retort", 0);
         d.activate(1, d.hand("Dark Hole", 1));
         d.assertNeverOffered(0, trap);

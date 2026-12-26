@@ -65,8 +65,10 @@ final class AbyrScriptsH {
 
     private static List<CardInstance> dustons(EffectContext ctx) {
         return java.util.stream.Stream.concat(me(ctx).hand().stream(), me(ctx).deck().stream())
-                .filter(c -> duston(c) && ctx.canBeSpecialSummoned(c)).toList();
+                .filter(c -> duston(c) && (ctx.canBeSpecialSummoned(c) || unique(c))).toList();
     }
+
+    private static boolean unique(CardInstance c) { return c.data.text().contains("only control 1 face-up"); }
 
     private static long zonesOf(EffectContext ctx, int player) {
         return ctx.freeMonsterZoneCodes().stream().filter(z -> z / 5 == player).count();
@@ -74,7 +76,7 @@ final class AbyrScriptsH {
 
     /** « You can only control 1 face-up … » : ce côté peut-il encore en recevoir une (déjà là, ou déjà choisie) ? */
     private static boolean dustonFits(EffectContext ctx, int side, CardInstance c, List<CardInstance> already) {
-        if (!c.data.text().contains("only control 1 face-up")) return true;
+        if (!unique(c)) return true;
         return java.util.stream.Stream.concat(ctx.state().player(side).monsters().stream().filter(CardInstance::isFaceUp), already.stream())
                 .noneMatch(x -> x.data.name().equals(c.data.name()));
     }
@@ -108,7 +110,7 @@ final class AbyrScriptsH {
     }
 
     private static boolean xyzUpTo(CardInstance c, int rank) {
-        return c.data.isMonster() && c.data.monster().isXyz() && c.data.monster().level() <= rank;
+        return c.data.isMonster() && c.data.monster().isXyz() && c.data.monster().rank() <= rank;
     }
 
     /** Le plus haut Rang d'un de mes Xyz que le combat vient de détruire (0 : aucun). */
@@ -118,7 +120,7 @@ final class AbyrScriptsH {
             if (e instanceof DuelEvent.CardDestroyed d && d.byBattle()) {
                 CardInstance c = ctx.state().card(d.uid());
                 if (c != null && c.data.isMonster() && c.data.monster().isXyz() && ctx.controllerWhenItLeftTheField(c) == ctx.controller())
-                    rank = Math.max(rank, c.data.monster().level());
+                    rank = Math.max(rank, c.data.monster().rank());
             }
         return rank;
     }
@@ -224,7 +226,7 @@ final class AbyrScriptsH {
                 }).build());
 
         // Thunder Sea Horse
-        add(r, 48049769L, on("call", IGNITION).hardOncePerTurn()
+        add(r, 48049769L, on("call", IGNITION).fromHand().hardOncePerTurn()
                 .condition(ctx -> ctx.source().zone() == ZoneType.HAND && !ctx.specialSummonedThisTurn(ctx.controller())
                         && !thunderPairs(ctx).isEmpty())
                 .cost(Cost.of(ctx -> !ctx.specialSummonedThisTurn(ctx.controller()), ctx -> {

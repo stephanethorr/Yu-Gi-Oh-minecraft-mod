@@ -38,6 +38,8 @@ class Dt07bHTest {
         d.passAll();
         d.settle();
         assertEquals(DEF, now(d, sparrow).position());
+        d.ok(1, new Action.NextPhase());
+        d.settle();
         d.activate(1, d.hand("Dark Hole", 1));
         d.passAll();
         d.settle();

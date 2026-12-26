@@ -109,21 +109,24 @@ class CblzHTest {
         assertFalse(d.submit(0, new Action.ChangePosition(f1.uid)).accepted());
         // Xyz d'un monstre EAU permis, sinon non
         var wind = extra(d, "Gem-Knight Pearl", 0);
-        assertFalse(d.e.xyzOptions(0).stream().anyMatch(o -> o.materialUids().contains(f1.uid) && o.cardUid() == wind.uid));
+        assertFalse(d.e.xyzOptions(0).stream().anyMatch(o -> o.materialUids().contains(f1.uid) && o.extraUid() == wind.uid));
         var water = extra(d, "Black Ray Lancer", 0);
-        assertFalse(d.e.xyzOptions(0).stream().anyMatch(o -> o.cardUid() == water.uid && o.materialUids().contains(f1.uid)
+        assertFalse(d.e.xyzOptions(0).stream().anyMatch(o -> o.extraUid() == water.uid && o.materialUids().contains(f1.uid)
                 && o.materialUids().size() > 3));
     }
 
     @Test
     void volcannonDestroysBothAndBurns() {
         RealDuel d = turn(1);
-        CardInstance a = d.monster("Cyber Dragon", 0), b = d.monster("UFO Turtle", 0);
+        CardInstance a = d.monster("Cyber Dragon", 0), b = d.monster("Solar Flare Dragon", 0);
         CardInstance v = extra(d, "Ignition Beast Volcannon", 0);
         CardInstance skull = d.monster("Summoned Skull", 1);
         CardInstance poly = d.hand("Polymerization", 0);
         d.activate(0, poly);
-        d.passThenPick(v, a, b);
+        d.passAll();
+        d.choose(v);
+        d.choose(a, b);
+        option(d, 0);
         fire(d, v, skull);
         d.passAll();
         d.settle();
@@ -196,25 +199,26 @@ class CblzHTest {
         CardInstance splash = d.setCard("Xyz Dimension Splash", 0);
         d.assertNeverOffered(0, splash);
         CardInstance a = d.deck("White Night Dragon", 0), b = d.deck("Ice Master", 0);
-        CardInstance sweep = d.hand("Cyber Dragon", 1);
         d.advanceTo(2, Phase.MAIN1);
-        CardInstance remove = d.hand("Galaxy Cyclone", 1);
-        d.e.state().moveCard(sweep, ZoneType.DECK, 1, -1);
-        d.e.state().moveCard(remove, ZoneType.DECK, 1, -1);
-        CardInstance dust = d.hand("Dust Tornado", 0);
-        d.e.state().moveCard(dust, ZoneType.DECK, 0, -1);
-        CardInstance banisher = d.hand("Gravekeeper's Cannonholder", 1);
-        d.e.state().moveCard(banisher, ZoneType.DECK, 1, -1);
-        d.e.state().moveCard(splash, ZoneType.BANISHED, 0, -1);
-        assertEquals(ZoneType.BANISHED, zone(d, splash));
+        d.activate(1, d.hand("Nobleman of Extermination", 1), splash);
+        d.passAll();
+        fire(d, splash);
+        d.passAll();
+        d.choose(a, b);
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, a));
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, b));
+        assertTrue(d.e.state().card(a.uid) != null);
+        d.advanceTo(3, Phase.MAIN1);
+        d.toBattle(3);
+        assertFalse(d.submit(0, new Action.DeclareAttack(a.uid, Action.DeclareAttack.DIRECT)).accepted());
     }
 
     @Test
     void breakthroughNegatesFromTheFieldThenFromTheGraveyardNextTurn() {
         RealDuel d = turn(1);
         CardInstance trap = d.setCard("Breakthrough Skill", 0);
-        CardInstance gravity = d.monster("Jinzo", 1);
-        d.windowFor(0);
+        CardInstance gravity = d.monster("Marauding Captain", 1);
         d.activate(0, trap, gravity);
         d.passAll();
         d.settle();
