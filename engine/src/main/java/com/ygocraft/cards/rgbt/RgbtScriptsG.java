@@ -116,7 +116,7 @@ final class RgbtScriptsG {
                 on("again", CONTINUOUS).onEvent((ctx, e) -> {
                     if (!(e instanceof DuelEvent.CardDestroyed d) || !d.byBattle() || d.uid() == ctx.source().uid) return;
                     CardInstance victim = ctx.state().card(d.uid());
-                    if (victim == null || !ctx.foughtInLastBattle(ctx.source()) || !ctx.foughtInLastBattle(victim)
+                    if (victim == null || !victim.data.isMonster() || !ctx.foughtInLastBattle(ctx.source()) || !ctx.foughtInLastBattle(victim)
                             || victim.data.monster().attribute() != Attribute.LIGHT || ctx.usedThisTurn("again")) return;
                     ctx.markUsedThisTurn("again");
                     ctx.allowAttackAgain(ctx.source());

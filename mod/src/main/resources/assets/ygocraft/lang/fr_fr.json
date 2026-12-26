@@ -1842,5 +1842,6 @@
   "ygocraft.ui.action.activate.grave_volley": "Revenir",
   "ygocraft.ui.action.activate.wolf_call": "Invoquer",
   "ygocraft.ui.action.activate.zereort_zero": "ATK à 0",
-  "ygocraft.ui.action.activate.mist": "ATK à 0"
+  "ygocraft.ui.action.activate.mist": "ATK à 0",
+  "ygocraft.option.harpie_dancer": "Invoquer Normalement un monstre VENT ?"
 }

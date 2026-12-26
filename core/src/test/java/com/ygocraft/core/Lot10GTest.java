@@ -65,14 +65,10 @@ class Lot10GTest {
     void roseFairySummonsItselfWhenSearchedButNotWhenNormallyDrawn() {
         RealDuel d = main(3);
         CardInstance fairy = top(d, "Rose Fairy", 0);
-        CardInstance charity = d.hand("Sangan", 0);
-        d.e.state().moveCard(charity, ZoneType.MONSTER_ZONE, 0, 0);
-        charity.setPosition(ATK);
-        d.hand("Beaver Warrior", 0);
-        d.activate(0, d.hand("Tribute to the Doomed", 0), charity);
-        pick(d, d.e.state().player(0).hand().getFirst());
-        d.toTrigger(charity);
-        d.ok(0, new Action.Activate(charity.uid, ((PendingDecision.PlaceTrigger) d.decision()).trigger().effectKey(), List.of()));
+        CardInstance vine = d.monster("Violet Witch", 0);      // pas Sangan : il interdit les effets du même nom ce tour
+        attack(d, vine, d.monster("Blue-Eyes White Dragon", 1));
+        fire(d, vine);
+        d.passAll();
         pick(d, fairy);
         fire(d, fairy);
         d.settle();
