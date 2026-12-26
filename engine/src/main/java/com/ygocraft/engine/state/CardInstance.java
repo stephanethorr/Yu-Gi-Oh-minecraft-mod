@@ -124,7 +124,7 @@ public final class CardInstance {
     }
     /** Noble Knight Medraut : Monstre Normal tant que face recto sur le Terrain, sauf équipé d'une « Noble Arms » (réveillé). */
     public boolean isNormalOnField() {
-        return data.isMonster() && data.text().startsWith("This card is treated as a Normal Monster while face-up on the field");
+        return data.isMonster() && !isGemini() && data.text().startsWith("This card is treated as a Normal Monster while face-up on the field.");
     }
     /** Monstre Normal là où la carte se trouve (imprimé, ou Gemini endormi). */
     public boolean isNormalMonster() { return data.isNormalMonster() || isDormantGemini(); }
