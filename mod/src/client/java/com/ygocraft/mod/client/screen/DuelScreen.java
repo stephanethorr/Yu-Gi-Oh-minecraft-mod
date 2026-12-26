@@ -368,9 +368,14 @@ public final class DuelScreen extends Screen {
 
     /** Marqueurs à montrer : une procédure bloquée pour l'instant n'existe pas pour le joueur. */
     private static List<DuelView.Marker> shownMarkers(DuelView v, int uid) {
-        List<DuelView.Marker> all = v.markersOf(uid);
+        List<DuelView.Marker> all = v.markersOf(uid).stream()                  // les boutons cachés ne se montrent pas
+                .filter(m -> !m.key().equals(DuelView.Marker.NO_SUMMON_BUTTON) && !m.key().equals(DuelView.Marker.NO_SET_BUTTON)).toList();
         return all.stream().anyMatch(m -> m.key().equals(DuelView.Marker.PROCEDURE_BLOCKED))
                 ? all.stream().filter(m -> !m.key().startsWith(DuelView.Marker.PROCEDURE)).toList() : all;
+    }
+
+    private boolean marked(int uid, String key) {
+        return duel.view().markersOf(uid).stream().anyMatch(m -> m.key().equals(key));
     }
 
     private static String shortMarker(DuelView.Marker m) {
@@ -1079,10 +1084,10 @@ public final class DuelScreen extends Screen {
                 acts.add(action("ygocraft.ui.action.special_summon", () -> beginHandProcedure(c.uid(), v, me)));
             if (c.zone() == ZoneType.HAND && main && info.isMonster() && !info.needsSpecialProcedure() && !nomi) {
                 int tributes = tributesFor(c, info);
-                if (duel.view().markersOf(c.uid()).stream().noneMatch(m -> m.key().equals(DuelView.Marker.NO_NORMAL_SUMMON)))
+                if (!marked(c.uid(), DuelView.Marker.NO_NORMAL_SUMMON) && !marked(c.uid(), DuelView.Marker.NO_SUMMON_BUTTON))
                     acts.add(action("ygocraft.ui.action.summon", () -> summon(c.uid(), fewerForSummon(c, tributes), false)));
-                if (!ClientCardData.mustTributeThree(c.cardId())) acts.add(action("ygocraft.ui.action.set", () -> summon(c.uid(), tributes, true)));
-            } else if (c.zone() == ZoneType.HAND && main && info.isMonster() && ClientCardData.normalSetOnly(c.cardId())) {
+                if (!ClientCardData.mustTributeThree(c.cardId()) && !marked(c.uid(), DuelView.Marker.NO_SET_BUTTON)) acts.add(action("ygocraft.ui.action.set", () -> summon(c.uid(), tributes, true)));
+            } else if (c.zone() == ZoneType.HAND && main && info.isMonster() && ClientCardData.normalSetOnly(c.cardId()) && !marked(c.uid(), DuelView.Marker.NO_SET_BUTTON)) {
                 int tributes = tributesFor(c, info);   // « (but can be Normal Set) »
                 acts.add(action("ygocraft.ui.action.set", () -> summon(c.uid(), tributes, true)));
             }
@@ -1091,7 +1096,8 @@ public final class DuelScreen extends Screen {
             if (c.zone() == ZoneType.HAND && main && !info.isMonster())
                 acts.add(action("ygocraft.ui.action.set", () -> send(new Action.SetSpellTrap(c.uid()))));
             if (c.zone() == ZoneType.MONSTER_ZONE && main && c.faceUp() && info.gemini()
-                    && duel.view().markersOf(c.uid()).stream().noneMatch(m -> m.key().equals(DuelView.Marker.GEMINI_ACTIVE)))
+                    && duel.view().markersOf(c.uid()).stream().noneMatch(m -> m.key().equals(DuelView.Marker.GEMINI_ACTIVE))
+                    && !marked(c.uid(), DuelView.Marker.NO_SUMMON_BUTTON))
                 acts.add(action("ygocraft.ui.action.gemini", () -> send(new Action.NormalSummon(c.uid(), List.of(), Action.ANY_ZONE))));
             if (c.zone() == ZoneType.MONSTER_ZONE && main) {
                 if (c.position() == BattlePosition.FACE_DOWN_DEFENSE)

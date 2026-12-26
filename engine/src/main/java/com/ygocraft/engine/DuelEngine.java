@@ -184,7 +184,6 @@ public final class DuelEngine {
     private final Map<Integer, int[]> battleShieldUsed = new HashMap<>();   // Gyroid : uid → {incarnation, tour} du bouclier utilisé
     /** Dimension Wall : n° de l'attaque dont les dommages de combat de {@code reflectPlayer} sont renvoyés. */
     private int attackSerial, reflectAttack = -1, reflectPlayer = -1, answeredAttack = -1;
-    private int reopenedAttack = -1;                                     // voir EffectContext.reopenAttackWindow
     private final Map<Integer, int[]> attackBans = new HashMap<>();     // uid → {incarnation, dernier tour sans attaque}
     private final Map<Integer, int[]> attackOnly = new HashMap<>();     // uid → {incarnation, tour, seule cible permise}
 
@@ -517,14 +516,8 @@ public final class DuelEngine {
         if (!byEffect) openResponseWindow("summon:" + c.uid);
     }
 
-    /**
-     * Pourquoi ce monstre de la main ne peut pas être Invoqué Normalement / Posé avec ces Sacrifices (null = possible).
-     * {@code byEffect} : Invocation supplémentaire donnée par un effet (Ultimate Offering), hors de la limite d'une par tour.
-     */
-    private String normalSummonError(int player, CardInstance c, List<Integer> tributeUids, boolean set, boolean byEffect) {
-        if (c == null || c.zone() != ZoneType.HAND || c.controller() != player || !SummonRules.canBeNormalSummoned(c.data)
-                || cannotNormalSummon(c.data))
-            return E_INVALID_CARD;
+    /** Ce qui interdit d'Invoquer / Poser ce monstre de la main quels que soient les Sacrifices (null = rien). */
+    private String normalSummonForbidden(int player, CardInstance c, boolean set, boolean byEffect) {
         if (prohibited(c)) return E_PROHIBITED;
         if ((!set || faceDownForbidden()) && summonForbidden(false, player)) return E_SUMMON_FORBIDDEN;
         if (!set && levelLocked(c, player)) return E_SUMMON_FORBIDDEN;
@@ -534,12 +527,26 @@ public final class DuelEngine {
         if (!set && (restricted(c, EffectParts.RestrictionKind.NO_NORMAL_SUMMON)                           // Narrow Pass
                 || hasOwnRule(c, EffectParts.RestrictionKind.NO_NORMAL_SUMMON))) return E_SUMMON_FORBIDDEN;   // « (but can be Normal Set) »
         if (!set && !summonConditionMet(c, player)) return E_SUMMON_FORBIDDEN;     // Guardians (la Pose reste permise)
+        if (!byEffect && state.player(player).normalSummonUsed() && (set || extraSummonSource(player, c) == null && !extraNamed(player, c))) return E_ALREADY_SUMMONED;
+        if (controllerRule(player, EffectParts.RestrictionKind.CONTROLLER_CANNOT_NORMAL_SUMMON_OR_SET)) return E_SUMMON_FORBIDDEN;   // Boss Rush
+        if (normalSummonBanned(player, set, false)) return E_SUMMON_FORBIDDEN;                                  // Spell Gear, Tour of Doom
+        if (!set && summonBanned(c, player, EffectParts.RestrictionKind.CONTROLLER_CANNOT_NORMAL_SUMMON_MATCHING)) return E_SUMMON_FORBIDDEN;
+        return null;
+    }
+
+    /**
+     * Pourquoi ce monstre de la main ne peut pas être Invoqué Normalement / Posé avec ces Sacrifices (null = possible).
+     * {@code byEffect} : Invocation supplémentaire donnée par un effet (Ultimate Offering), hors de la limite d'une par tour.
+     */
+    private String normalSummonError(int player, CardInstance c, List<Integer> tributeUids, boolean set, boolean byEffect) {
+        if (c == null || c.zone() != ZoneType.HAND || c.controller() != player || !SummonRules.canBeNormalSummoned(c.data)
+                || cannotNormalSummon(c.data))
+            return E_INVALID_CARD;
+        String forbidden = normalSummonForbidden(player, c, set, byEffect);
+        if (forbidden != null) return forbidden;
         PlayerState ps = state.player(player);
         if (hasOwnRule(c, EffectParts.RestrictionKind.NORMAL_SUMMON_ONLY_WITHOUT_MONSTERS) && !ps.monsters().isEmpty())
             return E_INVALID_CARD;                                                   // Cave Dragon
-        if (!byEffect && ps.normalSummonUsed() && (set || extraSummonSource(player, c) == null && !extraNamed(player, c))) return E_ALREADY_SUMMONED;
-        if (controllerRule(player, EffectParts.RestrictionKind.CONTROLLER_CANNOT_NORMAL_SUMMON_OR_SET)) return E_SUMMON_FORBIDDEN;   // Boss Rush
-        if (normalSummonBanned(player, set, false)) return E_SUMMON_FORBIDDEN;                                  // Spell Gear, Tour of Doom
         if (!tributeUids.isEmpty() && tributeSummonForbidden(c, player)) return E_SUMMON_FORBIDDEN;              // Arcana Force VI
         if (!set && uniqueCopyControlled(c, player)) return E_INVALID_CARD;       // Gravekeeper's Chief
         if (!set && warlordsForbid(c, player)) return E_SUMMON_FORBIDDEN;         // Rivalry of Warlords
@@ -549,7 +556,6 @@ public final class DuelEngine {
             if (tributeUids.size() < 2 || !tributeUids.stream().allMatch(t -> state.card(t) != null && ownRuleAllows(c, EffectParts.RestrictionKind.MUST_TRIBUTE_THREE, state.card(t))))
                 return E_TRIBUTES;
         }
-        if (!set && summonBanned(c, player, EffectParts.RestrictionKind.CONTROLLER_CANNOT_NORMAL_SUMMON_MATCHING)) return E_SUMMON_FORBIDDEN;
         if (hasOwnRule(c, EffectParts.RestrictionKind.NEEDS_THREE_TRIBUTES) && tributeUids.size() != 3) return E_TRIBUTES;
         int required = tributesNeeded(c, tributeUids, set);
         boolean castle = !set && required > 0 && tributeUids.size() == 1 && tributedInstead(state.card(tributeUids.getFirst()), c, player);
@@ -3005,24 +3011,19 @@ public final class DuelEngine {
         if (summoned != null && summoned.zone() == ZoneType.MONSTER_ZONE) {        // comme une Invocation Normale : l'adversaire répond
             String before = responseWindow;
             responseWindow = (summoned.isFaceUp() ? "summon:" : "set:") + summoned.uid;
-            windowPassesNeeded = flow == Flow.NONE || flow == Flow.ATTACK ? 1 : 2;
+            windowPassesNeeded = flow == Flow.NONE ? 1 : 2;
             state.setPriority(DuelState.opponentOf(summoned.controller()));
             state.setConsecutivePasses(0);
             if (!activatable(state.priorityPlayer()).isEmpty()) return;
             responseWindow = before;
         }
-        // chaîne résolue pendant une fenêtre de phase / de Damage Step : on reste dans la même étape,
-        // le joueur du tour reprend la priorité (la fenêtre se rouvre si quelqu'un peut encore répondre)
-        if (flow != Flow.NONE && flow != Flow.ATTACK && responseWindow != null) {
+        // chaîne résolue pendant une fenêtre de phase, de Damage Step ou d'attaque (Battle Step) : on reste dans la même
+        // étape, le joueur du tour reprend la priorité (la fenêtre se rouvre si quelqu'un peut encore répondre)
+        if (flow != Flow.NONE && responseWindow != null && (flow != Flow.ATTACK || pendingAttack != null)) {
             Flow f = flow;
-            String w = responseWindow;
+            String w = f == Flow.ATTACK ? "attack:" + pendingAttack[0] : responseWindow;
             if (!openWindow(w, state.turnPlayer(), f)) continueFlow(f);
             return;
-        }
-        if (reopenedAttack == attackSerial && flow == Flow.ATTACK && pendingAttack != null) {
-            reopenedAttack = -1;
-            openResponseWindow("attack:" + pendingAttack[0]);
-            if (!activatable(state.priorityPlayer()).isEmpty()) return;
         }
         boolean open = flow == Flow.NONE && pendingAttack == null
                 && (state.phase().isMain() || (state.phase() == Phase.BATTLE && state.battleStep() == BattleStep.BATTLE));
@@ -6501,6 +6502,14 @@ public final class DuelEngine {
                 if (h.data.isMonster() && summonBanned(h, viewer, EffectParts.RestrictionKind.CONTROLLER_CANNOT_NORMAL_SUMMON_MATCHING))
                     out.add(new DuelView.Marker(h.uid, DuelView.Marker.NO_NORMAL_SUMMON, 1));
             }
+            for (CardInstance h : state.player(viewer).hand()) {          // boutons Invoquer / Poser à cacher (Accellight…)
+                if (!h.data.isMonster()) continue;
+                if (normalSummonForbidden(viewer, h, false, false) != null) out.add(new DuelView.Marker(h.uid, DuelView.Marker.NO_SUMMON_BUTTON, 1));
+                if (normalSummonForbidden(viewer, h, true, false) != null) out.add(new DuelView.Marker(h.uid, DuelView.Marker.NO_SET_BUTTON, 1));
+            }
+            for (CardInstance m : state.player(viewer).monsters())                                          // Gemini : 2e Invocation
+                if (m.isFaceUp() && dormant(m) && geminiSummonError(viewer, m, false) != null)
+                    out.add(new DuelView.Marker(m.uid, DuelView.Marker.NO_SUMMON_BUTTON, 1));
             for (CardInstance g : state.player(viewer).graveyard())                                        // Endymion, Machina Fortress
                 if (hasOwnRule(g, EffectParts.RestrictionKind.PROCEDURE_ALSO_FROM_GRAVEYARD)) procedureMarker(out, g, viewer);
         }
@@ -7238,7 +7247,6 @@ public final class DuelEngine {
 
         @Override public boolean tributesAllowed() { return !ruleActive(EffectParts.RestrictionKind.NO_TRIBUTES); }
 
-        @Override public void reopenAttackWindow() { reopenedAttack = attackSerial; }
         @Override public boolean negateAttack() {
             if (pendingAttack == null) return false;
             CardInstance attacking = state.card(pendingAttack[0]);

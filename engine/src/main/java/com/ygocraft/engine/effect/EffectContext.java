@@ -179,9 +179,6 @@ public interface EffectContext {
     /** Annule l'attaque en cours. @return false s'il n'y en a plus */
     boolean negateAttack();
 
-    /** Après cette chaîne, rouvre la fenêtre de réponse à l'attaque en cours (Dyson Sphere : absorber PUIS annuler). */
-    void reopenAttackWindow();
-
     /** Monstre dont la dernière attaque de cette Battle Phase a été annulée (null sinon ; oublié à l'attaque suivante). */
     CardInstance negatedAttacker();
     /** Cible de cette attaque annulée, si c'était un monstre toujours là (Counterforce) ; null sinon. */
