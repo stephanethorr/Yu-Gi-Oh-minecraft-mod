@@ -192,7 +192,7 @@ final class Dt06cScriptsE {
                     List<CardInstance> seen = new ArrayList<>();
                     while (seen.size() < 2 && !hand.isEmpty()) seen.add(hand.remove(ctx.randomIndex(hand.size())));
                     if (seen.isEmpty()) return;
-                    CardInstance c = ctx.select("ygocraft.select.shuffle_into_deck", seen, 1, 1).getFirst();
+                    CardInstance c = ctx.selectRevealed("ygocraft.select.shuffle_into_deck", seen, 1, 1).getFirst();
                     ctx.shuffleIntoDeckOf(c, c.owner);
                 }));
 

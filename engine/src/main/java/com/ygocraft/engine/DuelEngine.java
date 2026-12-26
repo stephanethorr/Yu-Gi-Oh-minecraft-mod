@@ -463,7 +463,7 @@ public final class DuelEngine {
             if (used != null && used == state.turnNumber()) continue;
             CardInstance first = normalSlot[player] != null && (int) normalSlot[player][1] == state.turnNumber() ? (CardInstance) normalSlot[player][0] : null;
             if (ownRuleAllows(src, EffectParts.RestrictionKind.EXTRA_NORMAL_SUMMON, c)
-                    || first != null && ownRuleAllows(src, EffectParts.RestrictionKind.EXTRA_NORMAL_SUMMON, first)) return src;
+                    || first != null && first != src && ownRuleAllows(src, EffectParts.RestrictionKind.EXTRA_NORMAL_SUMMON, first)) return src;
         }
         return null;
     }
@@ -878,6 +878,8 @@ public final class DuelEngine {
     private void procedureMarker(List<DuelView.Marker> out, CardInstance c, int player) {
         EffectParts.SummonProcedure proc = summonProcedureOf(c.data);
         if (proc == null || proc.materials() == null || hasOwnRule(c, EffectParts.RestrictionKind.PROCEDURE_ONLY_FROM_DECK)) return;
+        if (proc.materials() instanceof EffectParts.NoMaterials && proc.banishCount() == 0      // condition fausse : pas de bouton
+                && !proc.materials().test(new Ctx(c, player, List.of()), List.of())) return;
         int pick = proc.banishCount() > 0 || proc.materials() instanceof EffectParts.NoMaterials          // le moteur demande, ou rien
                 || hasOwnRule(c, EffectParts.RestrictionKind.PROCEDURE_ALSO_FROM_DECK)
                 || proc.materials().test(new Ctx(c, player, List.of()), List.of()) ? DuelView.Marker.PICK_NOTHING
@@ -2741,9 +2743,15 @@ public final class DuelEngine {
         if (pendingActivation != null) {                      // choix d'un coût / déclaration : on rejoue l'activation
             Object[] pa = pendingActivation;
             pendingActivation = null;
+            var answered = new ArrayList<>(activationAnswers);
             activationAnswers.add(List.copyOf(uids));
             String err = activate((Integer) pa[0], (Action.Activate) pa[1]);
-            if (err != null) activationAnswers.clear();
+            if (err != null) {                                // choix refusé (ensemble non permis) : la question reste posée
+                activationAnswers.clear();
+                activationAnswers.addAll(answered);
+                pendingActivation = pa;
+                pendingSelect = s;
+            }
             return err;
         }
         if (pendingHook) {                                    // réponse à un effet d'avant-pioche sans chaîne (Maharaghi)
@@ -5557,6 +5565,11 @@ public final class DuelEngine {
         if (e.targeting().afterCost()) return new ActivatableEffect(c.uid, e.key(), 0, 0, List.of());   // demandées après le coût
         List<Integer> cands = e.targeting().required()
                 ? e.targeting().candidates(ctx).stream().map(x -> x.uid).toList() : List.of();
+        if (e.targeting().setRule() != null && e.targeting().min() == 2 && e.targeting().max() == 2) {
+            List<Integer> all = cands;              // ne surligner que les cartes qui ont un partenaire possible (Vylon Stigma)
+            cands = all.stream().filter(a -> all.stream().anyMatch(b -> !a.equals(b)
+                    && e.targeting().setAllowed(ctx, List.of(state.card(a), state.card(b))))).toList();
+        }
         return new ActivatableEffect(c.uid, e.key(), e.targeting().min(), e.targeting().max(), cands);
     }
 
