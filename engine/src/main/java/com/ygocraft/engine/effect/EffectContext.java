@@ -635,7 +635,7 @@ public interface EffectContext {
     /** Combat entre ces deux monstres hors déclaration d'attaque, dommages compris (Equip Shot). */
     void forcedBattle(CardInstance attacker, CardInstance target);
 
-    enum Until { END_OF_DAMAGE_STEP, END_OF_BATTLE_PHASE, END_OF_TURN, END_OF_NEXT_TURN,
+    enum Until { END_OF_DAMAGE_CALCULATION, END_OF_DAMAGE_STEP, END_OF_BATTLE_PHASE, END_OF_TURN, END_OF_NEXT_TURN,
         /** « until the end of the next Damage Step that monster attacks or is attacked » (Gauntlet Warrior) */
         END_OF_NEXT_BATTLE,
         /** « until your next Standby Phase » (Blustering Winds) : la Standby Phase suivante du joueur de l'effet. */

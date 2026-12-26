@@ -131,7 +131,7 @@ final class LtgyScriptsC {
                         }))
                 .resolve(ctx -> {
                     CardInstance b = battler(ctx);
-                    if (b != null) ctx.modifyStatsUntil(b, ctx.costValue(), 0, EffectContext.Until.END_OF_DAMAGE_STEP);
+                    if (b != null) ctx.modifyStatsUntil(b, ctx.costValue(), 0, EffectContext.Until.END_OF_DAMAGE_CALCULATION);
                 }));
 
         // Buffalo : depuis le Cimetière, envoie 2 cartes (main / Terrain face recto).
@@ -205,6 +205,9 @@ final class LtgyScriptsC {
 
     // ------------------------------------------------------------------ Fire Formation
 
+    /** La carte Posée visée, distinguée d'elle-même revenue sur le Terrain. */
+    private static int seal(CardInstance c) { return c.uid * 1000 + c.incarnation() % 1000 + 1; }
+
     private static void formations(CardScriptRegistry r) {
         CardFilter beast = (ctx, c) -> monsterUp(c) && c.controller() == ctx.controller() && ctx.race(c) == MonsterRace.BEAST_WARRIOR;
 
@@ -217,10 +220,10 @@ final class LtgyScriptsC {
                         .resolve(ctx -> {
                             CardInstance t = ctx.target(0);
                             if (up(ctx.source()) && ctx.isStillValidTarget(t) && !t.isFaceUp())
-                                ctx.setCardCounter(ctx.source(), "gyokkou", t.uid + 1);
+                                ctx.setCardCounter(ctx.source(), "gyokkou", seal(t));
                         }),
                 on("seal", EffectType.CONTINUOUS).restriction(RestrictionKind.CANNOT_BE_ACTIVATED,
-                        (ctx, c) -> up(ctx.source()) && !c.isFaceUp() && c.zone().isOnField() && ctx.cardCounter(ctx.source(), "gyokkou") == c.uid + 1),
+                        (ctx, c) -> up(ctx.source()) && !c.isFaceUp() && c.zone().isOnField() && ctx.cardCounter(ctx.source(), "gyokkou") == seal(c)),
                 on("rally", EffectType.CONTINUOUS).aura(new EffectParts.StatAura(beast, 100, 0)));
 
         // Kaiyo : perçant ce tour (même si elle part), +300 ATK.

@@ -67,7 +67,7 @@ final class NumhScriptsC {
                         .when((ctx, e) -> e instanceof DuelEvent.PhaseChanged p && p.phase() == Phase.END && p.step() == null && p.timing() == null
                                 && ctx.state().turnPlayer() == ctx.opponent() && ctx.source().zone().isOnField() && ctx.source().isFaceUp())
                         .resolve(ctx -> { if (ctx.source().zone().isOnField()) ctx.sendToGraveyard(ctx.source()); }),
-                on("left", EffectType.TRIGGER)
+                on("left", EffectType.TRIGGER).threatensMonsters()
                         .when((ctx, e) -> e instanceof DuelEvent.CardMoved m && m.uid() == ctx.source().uid && m.from().isOnField()
                                 && !m.to().isOnField() && ctx.equipHolderWhenItLeftTheField(ctx.source()) >= 0)
                         .resolve(ctx -> {

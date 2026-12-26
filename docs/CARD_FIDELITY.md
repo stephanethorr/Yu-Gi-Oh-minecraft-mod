@@ -7,6 +7,8 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
 
 ## Écarts restants (connus)
 
+- Stoic Challenge : si le monstre équipé perd tous ses Matériels, la carte est détruite puis détruit le monstre (lecture du texte).
+  Pourquoi : aucun ruling vérifié ; EDOPro pourrait épargner le monstre dans ce cas.
 - Evigishki Merrowgeist : détache et mélange sans maillon de chaîne. Pourquoi : le moteur retire les détruits au combat au
   calcul des dommages (pas à la fin de la Damage Step) ; un maillon arriverait après le Cimetière et ne serait plus « au lieu de ».
 - Naturia Exterio : les bots ne l'Invoquent jamais en pratique (il faut 2 Synchros précis + une Fusion ; la carte elle-même est exacte).

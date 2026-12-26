@@ -3399,6 +3399,7 @@ public final class DuelEngine {
         noBattleDamage[0] = false;
         noBattleDamage[1] = false;
         java.util.Arrays.fill(halvedBattleDamage, false);
+        revertTempMods(EffectContext.Until.END_OF_DAMAGE_CALCULATION);      // combat annulé avant le calcul
         revertTempMods(EffectContext.Until.END_OF_DAMAGE_STEP);
         if (pendingAttack != null) for (Object[] m : List.copyOf(tempMods)) {          // Gauntlet Warrior : ce monstre a combattu
             CardInstance c = (CardInstance) m[0];
@@ -3569,6 +3570,7 @@ public final class DuelEngine {
                     asEffectOf(def.controller(), () -> e.afterBeingAttacked().apply(new Ctx(def, def.controller(), List.of()), by));
                 }
         setTiming(DamageStepTiming.AFTER_CALCULATION);
+        revertTempMods(EffectContext.Until.END_OF_DAMAGE_CALCULATION);      // « during damage calculation only »
         // FLIP d'un monstre retourné par l'attaque puis détruit : annulé par Twin-Headed Wolf / Dark Ruler Ha Des
         if (flipped && !(destroyed.contains(def) && victimNegatedBy(def, atk))) queueFlipTriggers(def);
         setTiming(DamageStepTiming.END);
