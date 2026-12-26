@@ -37,6 +37,11 @@ public final class YgoCommands {
                 .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                 .then(Commands.literal("give").then(Commands.argument("targets", EntityArgument.players())
                         .executes(ctx -> giveTestDecks(ctx.getSource(), EntityArgument.getPlayers(ctx, "targets"))))));
+        d.register(Commands.literal("unduel")                              // débloquer un joueur resté « en duel » (= forfait)
+                .executes(ctx -> unduel(ctx.getSource(), ctx.getSource().getPlayerOrException()))
+                .then(Commands.argument("player", EntityArgument.player())
+                        .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                        .executes(ctx -> unduel(ctx.getSource(), EntityArgument.getPlayer(ctx, "player")))));
         d.register(Commands.literal("ygo")
                 .then(Commands.literal("duel")
                         .then(botCommand())
@@ -275,6 +280,10 @@ public final class YgoCommands {
     }
 
     /** {@code key == null} = succès silencieux ; sinon message traduisible (succès ou erreur selon le préfixe). */
+    private static int unduel(CommandSourceStack src, ServerPlayer target) {
+        return reply(src, DuelManager.get().unduel(target) ? "ygocraft.command.unduel.done" : "ygocraft.command.error.not_in_duel");
+    }
+
     private static int reply(CommandSourceStack src, String key) {
         if (key == null) return 1;
         if (key.contains(".error.")) {

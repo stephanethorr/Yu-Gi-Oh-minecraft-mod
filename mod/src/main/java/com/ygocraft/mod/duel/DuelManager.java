@@ -481,6 +481,36 @@ public final class DuelManager {
         if (s != null) dispatch(s.forfeit(player.getUUID(), player.level().getServer().getTickCount()));
     }
 
+    /**
+     * {@code /unduel} : sort ce joueur de son duel (forfait s'il le joue) et le libère même si le duel est cassé ou
+     * introuvable. {@code false} s'il n'était dans aucun duel.
+     */
+    public boolean unduel(ServerPlayer player) {
+        UUID u = player.getUUID();
+        challenges.remove(u);
+        String id = duelOf.get(u);
+        if (id == null) return false;
+        DuelSession s = duels.get(id);
+        try {
+            if (remoteViewers.contains(u)) stopRemote(u);
+            else if (s != null && s.seatOf(u) >= 0) {
+                forfeit(player);
+                if (!s.isClosed()) cancel(id, "unduel");
+                else if (duels.get(id) == s) {
+                    try { finishDuel(s); } finally { release(s); duels.remove(id); }
+                }
+            } else if (s != null) s.removeSpectator(u);
+        } catch (RuntimeException e) {                     // duel cassé : on libère quand même tout le monde
+            YgoCraftMod.LOG.error("Duel {} broken during /unduel", id, e);
+            if (s != null) { seatsOf.remove(id); release(s); duels.remove(id); }
+        }
+        duelOf.remove(u);
+        spectatorAnchor.remove(u);
+        reconnectDeadline.remove(u);
+        YgoNetworking.send(player, new Message.DuelClosed(id, -1, "ygocraft.duel.end." + DuelSession.REASON_CANCELLED));
+        return true;
+    }
+
     public String spectatePlayer(ServerPlayer viewer, ServerPlayer duelist) {
         String id = duelOf.get(duelist.getUUID());
         DuelSession s = id == null ? null : duels.get(id);
@@ -623,7 +653,8 @@ public final class DuelManager {
             if (now % 20 == 0) checkSpectators(s);             // spectateurs : rayon spectator_range
             dispatch(s.tick(now));
             if (s.isClosed()) {
-                finishDuel(s);
+                try { finishDuel(s); }           // une récompense qui échoue ne doit pas laisser les joueurs « en duel »
+                catch (RuntimeException e) { YgoCraftMod.LOG.error("Could not finish duel {}", s.id(), e); }
                 release(s);
                 duels.remove(s.id());
             }

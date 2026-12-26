@@ -699,6 +699,7 @@
   "ygocraft.command.error.busy": "One of the players is already in a duel.",
   "ygocraft.command.error.no_challenge": "No pending challenge.",
   "ygocraft.command.error.no_cards": "No cards loaded on the server (datapacks).",
+  "ygocraft.command.unduel.done": "Duel forfeited: the player is free.",
   "ygocraft.command.error.not_in_duel": "This player is not in a duel.",
   "ygocraft.binder.sort": "Sort: %s",
   "ygocraft.binder.sort.type": "Type",

@@ -699,6 +699,7 @@
   "ygocraft.command.error.busy": "Un des joueurs est déjà en duel.",
   "ygocraft.command.error.no_challenge": "Aucun défi en attente.",
   "ygocraft.command.error.no_cards": "Aucune carte chargée sur le serveur (datapacks).",
+  "ygocraft.command.unduel.done": "Duel abandonné : le joueur est libre.",
   "ygocraft.command.error.not_in_duel": "Ce joueur n'est pas en duel.",
   "ygocraft.binder.sort": "Tri : %s",
   "ygocraft.binder.sort.type": "Type",
