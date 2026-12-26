@@ -2741,9 +2741,15 @@ public final class DuelEngine {
         if (pendingActivation != null) {                      // choix d'un coût / déclaration : on rejoue l'activation
             Object[] pa = pendingActivation;
             pendingActivation = null;
+            List<List<Integer>> before = List.copyOf(activationAnswers);
             activationAnswers.add(List.copyOf(uids));
             String err = activate((Integer) pa[0], (Action.Activate) pa[1]);
             if (err != null) activationAnswers.clear();
+            if (E_BAD_SELECTION.equals(err)) {                // choix refusé (règle d'ensemble) : la même question reste posée
+                activationAnswers.addAll(before);
+                pendingActivation = pa;
+                pendingSelect = s;
+            }
             return err;
         }
         if (pendingHook) {                                    // réponse à un effet d'avant-pioche sans chaîne (Maharaghi)
