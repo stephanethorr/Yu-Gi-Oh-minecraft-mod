@@ -1727,7 +1727,7 @@ public final class DuelEngine {
     /** « Cannot be Normal Summoned/Set » (une procédure d'Invocation depuis la main qui n'est pas « en plus »). */
     private boolean cannotNormalSummon(CardData data) {
         EffectParts.SummonProcedure p = summonProcedureOf(data);
-        return p != null && !p.alsoNormalSummonable() || data.text().startsWith("Cannot be Normal Summoned");   // sans procédure aussi
+        return p != null && !p.alsoNormalSummonable() || data.text().startsWith("Cannot be Normal Summoned/Set");   // sans procédure aussi
     }
 
     private EffectParts.SummonProcedure summonProcedureOf(CardData data) {
