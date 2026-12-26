@@ -146,7 +146,7 @@ final class LtgyScriptsD {
 
         // Mermail Abyssbalaen — défaussez 4 autres « Mermail » ; puis, ciblage obligatoire, +500 ATK et destruction.
         add(r, 75180828L,
-                on("surface", EffectType.IGNITION).fromHand().specialSummons()
+                on("breach", EffectType.IGNITION).fromHand().specialSummons()
                         .condition(ctx -> ctx.source().zone() == ZoneType.HAND && !ctx.freeMonsterZoneCodes().isEmpty()
                                 && ctx.canBeSpecialSummoned(ctx.source()) && otherMermails(ctx).size() >= 4)
                         .cost(Cost.choose("ygocraft.select.discard_mermails", LtgyScriptsD::otherMermails, 4,
@@ -176,7 +176,7 @@ final class LtgyScriptsD {
                             ctx.destroyAll(ctx.targets().stream().filter(c -> c != null && ctx.isStillValidTarget(c)
                                     && c.zone().isOnField() && c.controller() == ctx.opponent()).toList());
                         }),
-                on("feed", EffectType.IGNITION)
+                on("gorge", EffectType.IGNITION)
                         .condition(ctx -> up(ctx.source()) && !baits(ctx).isEmpty())
                         .cost(Cost.choose("ygocraft.select.tribute", LtgyScriptsD::baits, 1, (ctx, one) -> one.forEach(ctx::tribute)))
                         .resolve(ctx -> {
