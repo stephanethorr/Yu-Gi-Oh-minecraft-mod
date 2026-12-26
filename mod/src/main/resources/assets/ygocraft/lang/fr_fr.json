@@ -1646,5 +1646,10 @@
   "ygocraft.ui.action.activate.wise_spells": "Anti-Magie",
   "ygocraft.ui.action.activate.wise_traps": "Anti-Piège",
   "ygocraft.ui.action.activate.wall_monster": "Protéger",
-  "ygocraft.ui.action.activate.wall_damage": "Aucun dommage"
+  "ygocraft.ui.action.activate.wall_damage": "Aucun dommage",
+  "ygocraft.option.to_deck": "Deck",
+  "ygocraft.option.summon": "Invoquer",
+  "ygocraft.select.madolche_return": "Château Magidolce : Deck ou main ?",
+  "ygocraft.select.revival_golem": "Golem de Résurrection : quel effet ?",
+  "ygocraft.select.destroy_card": "Choisissez la carte à détruire"
 }

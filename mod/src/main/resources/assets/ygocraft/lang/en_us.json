@@ -1646,5 +1646,10 @@
   "ygocraft.ui.action.activate.wise_spells": "No Spell effects",
   "ygocraft.ui.action.activate.wise_traps": "No Trap effects",
   "ygocraft.ui.action.activate.wall_monster": "Protect monster",
-  "ygocraft.ui.action.activate.wall_damage": "No damage"
+  "ygocraft.ui.action.activate.wall_damage": "No damage",
+  "ygocraft.option.to_deck": "Deck",
+  "ygocraft.option.summon": "Summon",
+  "ygocraft.select.madolche_return": "Madolche Chateau: Deck or hand?",
+  "ygocraft.select.revival_golem": "Revival Golem: which effect?",
+  "ygocraft.select.destroy_card": "Choose the card to destroy"
 }

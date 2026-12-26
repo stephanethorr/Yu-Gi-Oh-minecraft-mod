@@ -1870,6 +1870,9 @@ public final class DuelEngine {
 
         if (isTrigger) {
             pendingTriggers.poll();
+            if (e.hardOncePerTurn())      // « une fois par tour » par NOM : les autres copies déclenchées en même temps tombent
+                pendingTriggers.removeIf(t -> t.player() == player && t.key().equals(e.key())
+                        && state.card(t.uid()) != null && state.card(t.uid()).data.id() == c.data.id());
             int hash = e.key().indexOf('#');
             if (hash > 0) {          // « Activate 1 of these effects » : une clé « groupe#nom » ; en choisir une retire les autres de la carte
                 String group = e.key().substring(0, hash + 1);
