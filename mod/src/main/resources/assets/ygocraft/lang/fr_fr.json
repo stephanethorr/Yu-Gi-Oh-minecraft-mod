@@ -1749,5 +1749,20 @@
   "ygocraft.ui.action.activate.egg#damage": "800 dommages",
   "ygocraft.ui.action.activate.egg#level": "Niveau 8",
   "ygocraft.ui.action.activate.grave_punch": "+1000 ATK",
-  "ygocraft.ui.action.activate.grave_punch#hand": "+1000 ATK"
+  "ygocraft.ui.action.activate.grave_punch#hand": "+1000 ATK",
+  "ygocraft.ui.action.activate.star_shield": "Garde Constellée",
+  "ygocraft.ui.action.activate.cheer": "Piocher",
+  "ygocraft.ui.action.activate.finale": "Brûler",
+  "ygocraft.ui.action.activate.farewell": "Piocher",
+  "ygocraft.ui.action.activate.falcon_dive": "1500 dommages",
+  "ygocraft.ui.action.activate.hush": "Museler",
+  "ygocraft.ui.action.activate.arrive": "Invoquer",
+  "ygocraft.ui.action.activate.gust": "Envoyer VENT",
+  "ygocraft.ui.action.activate.shrink": "Niveau 1",
+  "ygocraft.ui.action.activate.clasp": "Chercher",
+  "ygocraft.ui.action.activate.tribute_hand": "Défausser",
+  "ygocraft.ui.action.activate.salvo": "Dommages",
+  "ygocraft.ui.action.activate.sermon": "Tourner+annuler",
+  "ygocraft.ui.action.activate.coach_drill": "Piocher",
+  "ygocraft.ui.action.activate.brace": "Protéger"
 }

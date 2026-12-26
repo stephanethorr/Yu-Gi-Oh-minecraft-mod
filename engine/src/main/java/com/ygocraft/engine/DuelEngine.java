@@ -606,6 +606,7 @@ public final class DuelEngine {
         if (restricted(c, EffectParts.RestrictionKind.ONE_FEWER_TRIBUTE) && --required == 0) return 0;          // Simorgh, Bird of Ancestry
         if (!set && (required -= Math.min(required, restrictions(c, EffectParts.RestrictionKind.ONE_FEWER_TRIBUTE_SUMMON))) == 0) return 0;
         if (!set && oneFewerTributeTurn[c.controller()] == state.turnNumber() && tributeUids.size() < required && --required == 0) return 0;   // Amarylease
+        if (!set && !ignoreGraveDiscount && required > 0 && tributeUids.size() < required && graveDiscount(c) != null && --required == 0) return 0;  // Constellar Sombre
         boolean notForSet = set && hasOwnRule(c, EffectParts.RestrictionKind.FEWER_TRIBUTES_NOT_FOR_SET);        // Majestic Mech
         // Moisture Creature : Invocation par Sacrifice possible avec 3 monstres au lieu de 2
         if (!set && required == 2 && tributeUids.size() == 3 && !notForSet && hasOwnRule(c, EffectParts.RestrictionKind.MAY_TRIBUTE_THREE)) required = 3;
@@ -624,6 +625,20 @@ public final class DuelEngine {
     }
 
     private static final String WAIVER_USED = "~waiver_used";
+    private final Map<String, Integer> graveDiscountTurns = new HashMap<>();   // « joueur:nom » → tour où la réduction a servi
+    private boolean ignoreGraveDiscount;
+
+    /** Carte envoyée ce tour au Cimetière qui ôte 1 Sacrifice à l'Invocation Normale de {@code c} (une fois par tour et par nom). */
+    private CardInstance graveDiscount(CardInstance c) {
+        if (!anyDeclares(EffectParts.RestrictionKind.GRAVEYARD_ONE_FEWER_TRIBUTE_THE_TURN_SENT)) return null;
+        for (CardInstance g : state.player(c.controller()).graveyard()) {
+            Integer used = graveDiscountTurns.get(c.controller() + ":" + g.data.id());
+            if (used != null && used == state.turnNumber()) continue;
+            if (new Ctx(g, c.controller(), List.of()).sentToGraveyardThisTurn(g)
+                    && ownRuleAllows(g, EffectParts.RestrictionKind.GRAVEYARD_ONE_FEWER_TRIBUTE_THE_TURN_SENT, c) && !effectsNegated(g)) return g;
+        }
+        return null;
+    }
 
     /** Carte du Cimetière (pas encore utilisée depuis qu'elle y est) qui dispense {@code c} de Sacrifices. */
     private CardInstance graveWaiver(CardInstance c) {
@@ -658,6 +673,13 @@ public final class DuelEngine {
         if (!set && tributeUids.size() < SummonRules.tributesRequired(effectiveLevel(c))) oneFewerTributeTurn[player] = -1;   // Amarylease : consommé
         PlayerState ps = state.player(player);
         int required = tributesNeeded(c, tributeUids, set);
+        if (!set && c != tributeFree) {          // la réduction du Cimetière n'est consommée que si elle a servi
+            ignoreGraveDiscount = true;
+            boolean needed = tributeUids.size() < tributesNeeded(c, tributeUids, false);
+            ignoreGraveDiscount = false;
+            CardInstance discount = needed ? graveDiscount(c) : null;
+            if (discount != null) graveDiscountTurns.put(player + ":" + discount.data.id(), state.turnNumber());
+        }
         boolean discardsHand = hasOwnRule(c, EffectParts.RestrictionKind.NORMAL_SUMMON_DISCARDS_HAND);
         boolean noTribute = !discardsHand && required == 0 && SummonRules.tributesRequired(effectiveLevel(c)) > 0
                 && (hasOwnRule(c, EffectParts.RestrictionKind.MAY_SUMMON_WITHOUT_TRIBUTES) || !set && tributeUids.isEmpty()
@@ -6655,6 +6677,7 @@ public final class DuelEngine {
             int turnNow = state.turnNumber();
             for (CardInstance h : state.player(viewer).hand())
                 if (h.data.isMonster() && (restricted(h, EffectParts.RestrictionKind.ONE_FEWER_TRIBUTE)
+                        || SummonRules.tributesRequired(effectiveLevel(h)) > 0 && graveDiscount(h) != null
                         || oneFewerTributeTurn[viewer] == turnNow && SummonRules.tributesRequired(effectiveLevel(h)) > 0))
                     out.add(new DuelView.Marker(h.uid, DuelView.Marker.ONE_FEWER_TRIBUTE, 1));
             for (CardInstance h : state.player(viewer).hand()) {
