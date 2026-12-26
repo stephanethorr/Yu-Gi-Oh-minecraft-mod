@@ -9099,6 +9099,8 @@ public final class DuelEngine {
         }
 
         @Override public void equip(CardInstance equipCard, CardInstance monster, int atkBonus, int defBonus) {
+            // détruite en chaîne avant sa résolution : elle n'équipe plus (sinon bonus fantôme, plantage quand elle retourne au Deck)
+            if (equipCard.zone() == ZoneType.GRAVEYARD || equipCard.zone() == ZoneType.BANISHED) return;
             silentMutation = true;
             equipCard.setEquippedTo(monster.uid);
             monster.addStatModifier(atkBonus, defBonus);
