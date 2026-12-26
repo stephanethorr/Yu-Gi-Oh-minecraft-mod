@@ -213,8 +213,16 @@ public final class DuelSession {
         if (msg.expectedSeq() != seq) return List.of(new Outbound(from, new ActionRejected(id, seq, E_STALE)));
         if (!from.equals(activeMember(seat))) return List.of(new Outbound(from, new ActionRejected(id, seq, E_PARTNER_ACTIVE)));
 
+        PendingDecision asked = engine.pendingDecision();
         SubmitResult r = engine.submit(seat, msg.action());
-        if (!r.accepted()) return List.of(new Outbound(from, new ActionRejected(id, seq, r.errorKey())));
+        if (!r.accepted()) {
+            ActionRejected no = new ActionRejected(id, seq, r.errorKey());
+            if (asked.equals(engine.pendingDecision())) return List.of(new Outbound(from, no));
+            // le refus a annulé l'activation en cours (coût refusé) : la question à l'écran n'existe plus
+            List<Outbound> out = new ArrayList<>(broadcast(List.of(), nowTick));
+            out.add(new Outbound(from, no));                        // après l'invite, pour que l'erreur reste affichée
+            return out;
+        }
         strikes[seat] = 0;
         return broadcast(r.events(), nowTick);
     }
