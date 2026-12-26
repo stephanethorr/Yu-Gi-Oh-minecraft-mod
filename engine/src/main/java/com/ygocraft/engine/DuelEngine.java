@@ -4222,8 +4222,8 @@ public final class DuelEngine {
      * simultanés sont ensuite ordonnés par SEGOC. Un même effet d'une même carte n'est déclenché qu'une fois par action.
      */
     private static String hardKey(int player, CardInstance c, EffectDefinition e) {
-        int hash = e.key().indexOf('#');
-        return player + ":" + c.data.id() + ":" + (hash < 0 ? e.key() : e.key().substring(0, hash));
+        int hash = e.key().indexOf('#');   // « groupe#effet » : limite partagée, depuis la main comme depuis le Cimetière (« grave_ »)
+        return player + ":" + c.data.id() + ":" + (hash < 0 ? e.key() : e.key().substring(e.key().startsWith("grave_") ? 6 : 0, hash));
     }
 
     /** L'activation du maillon est annulée : elle ne compte plus (« you have activated », « You can only activate 1 per turn »). */
@@ -4330,16 +4330,20 @@ public final class DuelEngine {
         runEventWatches(happened);
         // observateurs sans chaîne (Great Dezard, Mucus Yolk) : cartes face recto sur le Terrain, non annulées ; aussi celles
         // qui viennent d'aller du Terrain au Cimetière, pour les observateurs qui le demandent (Different Dimension Gate)
-        Set<Integer> justToGrave = new HashSet<>();
+        Set<Integer> justToGrave = new HashSet<>(), handToGrave = new HashSet<>();
         for (DuelEvent ev : happened)
-            if (ev instanceof DuelEvent.CardMoved m && m.from().isOnField() && m.to() == ZoneType.GRAVEYARD) justToGrave.add(m.uid());
+            if (ev instanceof DuelEvent.CardMoved m && m.to() == ZoneType.GRAVEYARD) {
+                if (m.from().isOnField()) justToGrave.add(m.uid());
+                else if (m.from() == ZoneType.HAND) handToGrave.add(m.uid());
+            }
         for (CardInstance c : List.copyOf(state.allCards())) {
-            boolean inGrave = c.zone() == ZoneType.GRAVEYARD && justToGrave.contains(c.uid);
+            boolean fromHand = c.zone() == ZoneType.GRAVEYARD && handToGrave.contains(c.uid);
+            boolean inGrave = fromHand || c.zone() == ZoneType.GRAVEYARD && justToGrave.contains(c.uid);
             if (!inGrave && (!c.zone().isOnField() || !c.isFaceUp())) continue;
             boolean negated = !inGrave && effectsNegated(c);
             for (EffectDefinition e : effectsOf(c)) {
                 if (e.listener() == null || negated && !e.listener().evenIfNegated()) continue;
-                if (inGrave && !e.listener().alsoJustSentToGraveyard()) continue;
+                if (inGrave && !(fromHand ? e.listener().alsoSentFromHand() : e.listener().alsoJustSentToGraveyard())) continue;
                 Ctx ctx = new Ctx(c, c.controller(), List.of());
                 List<DuelEvent> batch = happened;
                 asEffectOf(ctx.controller, () -> e.listener().onAll(ctx, batch));
@@ -6472,6 +6476,7 @@ public final class DuelEngine {
         if (fixed != null && fixed[0] == c.incarnation()) base = fixed[1];
         int[] set = levelThisTurn.get(c.uid);
         if (set != null && set[0] == state.turnNumber()) base = set[1];
+        if (c.zone() == ZoneType.MONSTER_ZONE && restricted(c, EffectParts.RestrictionKind.LEVEL_BECOMES_SEVEN)) base = 7;
         if (c.zone() == ZoneType.MONSTER_ZONE) base += counter(c, EffectContext.LEVEL_COUNTER);      // Greed Quasar, Level Retuner
         int[] loss = levelLoss.get(c.uid);
         if (loss != null && loss[0] == c.incarnation() && c.zone() == ZoneType.MONSTER_ZONE) base -= loss[1];

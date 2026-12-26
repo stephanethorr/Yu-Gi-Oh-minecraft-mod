@@ -496,6 +496,8 @@ public final class EffectParts {
         /** « This card's Level is increased by the total Levels of … you control » : filtre = les monstres additionnés (Mecha Phantom Beast). */
         LEVEL_PLUS_LEVELS_OF,
         LEVEL_PLUS_ONE,
+        /** « This card's Level becomes 7 » tant que la condition tient (Harpie Channeler). */
+        LEVEL_BECOMES_SEVEN,
         /** les cartes concernées (monstres en main ou sur le Terrain) perdent 1 Niveau, minimum 1 (A Legendary Ocean) */
         LEVEL_MINUS_ONE,
         /** les deux Decks sont retournés : la carte du dessus est visible et on pioche par l'autre bout (Convulsion of Nature) ; filtre non utilisé */
@@ -1348,6 +1350,17 @@ public final class EffectParts {
                 public void on(EffectContext ctx, com.ygocraft.engine.event.DuelEvent e) { l.on(ctx, e); }
                 public void onAll(EffectContext ctx, List<com.ygocraft.engine.event.DuelEvent> events) { l.onAll(ctx, events); }
                 public boolean evenIfNegated() { return true; }
+            };
+        }
+
+        /** Comme {@link #alsoJustSentToGraveyard}, mais aussi depuis la main (Hysteric Sign : « sent there from the hand or field »). */
+        default boolean alsoSentFromHand() { return false; }
+
+        static EventListener alsoSentFromHandOrField(EventListener l) {
+            return new EventListener() {
+                public void on(EffectContext ctx, com.ygocraft.engine.event.DuelEvent e) { l.on(ctx, e); }
+                public boolean alsoJustSentToGraveyard() { return true; }
+                public boolean alsoSentFromHand() { return true; }
             };
         }
 

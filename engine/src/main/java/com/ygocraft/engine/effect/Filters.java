@@ -89,7 +89,7 @@ public final class Filters {
     private static final java.util.regex.Pattern PAINTED_NAME =
             java.util.regex.Pattern.compile("^While this card is face-up on the field, its name is treated as \"([^\"]+)\"");
 
-    private static final java.util.regex.Pattern GRAVE_NAME = java.util.regex.Pattern.compile("name becomes \"([^\"]+)\" while (?:it is )?in the (?:Graveyard|GY)");
+    private static final java.util.regex.Pattern GRAVE_NAME = java.util.regex.Pattern.compile("name becomes \"([^\"]+)\" while (?:it is )?(?:on the field or )?in the (?:Graveyard|GY)");
 
     /**
      * Nom actuel : celui de la carte ou, face recto sur le Terrain, celui que son texte lui donne (« This card's name becomes
