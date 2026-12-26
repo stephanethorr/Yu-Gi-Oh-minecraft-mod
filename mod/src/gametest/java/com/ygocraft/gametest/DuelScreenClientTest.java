@@ -380,6 +380,7 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             consultDuringChoices(ctx);
             newCardsSection(ctx);
             abyrSection(ctx);
+            ltgySection(ctx);
 
             // ---------------------------------------------------------------- boutique de boosters
             ctx.setScreen(() -> null);
@@ -2902,6 +2903,44 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             ctx.takeScreenshot("81_abyr_choix_" + t[1]);
         }
         ask(ctx, 3110, PromptKind.OPEN, null, List.of());
+    }
+
+    /**
+     * Lord of the Tachyon Galaxy : effet du Cimetière pendant une réponse (Counterpunch), Jeton, deux boutons d'un Dragon
+     * Dirigeant en main, liste des zones à bloquer (Number 57). Captures 82_.
+     */
+    private static void ltgySection(ClientGameTestContext ctx) {
+        int me = YgoClientNetworking.DUEL.bottomPlayer();
+        long counterpunch = 4549095L, redox = 90411554L, token = 31533705L;
+        var cards = List.of(fakeCard(9501, counterpunch, me, ZoneType.GRAVEYARD, 0), fakeCard(9502, redox, me, ZoneType.HAND, -1),
+                fakeCard(9503, token, me, ZoneType.MONSTER_ZONE, 2));
+        var base = YgoClientNetworking.DUEL.view();
+        ctx.runOnClient(mc -> {
+            screen(mc).testClearOverlays();
+            YgoClientNetworking.DUEL.apply(new com.ygocraft.core.protocol.Message.DuelSnapshot(YgoClientNetworking.DUEL.duelId(),
+                    YgoClientNetworking.DUEL.seq(), new com.ygocraft.engine.state.DuelView(base.viewer(), 3, me, "BATTLE",
+                    List.of(8000, 8000), List.of(1, 0), List.of(30, 30), List.of(1, 0), cards, List.of(), List.of()), List.of()));
+        });
+        ask(ctx, 3201, PromptKind.RESPOND, null, List.of(choice(9501, "grave_punch", 0)));
+        ctx.waitTicks(20);
+        ctx.takeScreenshot("82_ltgy_cimetiere_en_reponse");
+        if (!ctx.computeOnClient(mc -> screen(mc).testButtonKeys()).contains("ygocraft.ui.action.activate_from_gy"))
+            throw new AssertionError("Counterpunch : pas de bouton du Cimetière en réponse : "
+                    + ctx.computeOnClient(mc -> screen(mc).testButtonKeys()));
+        ask(ctx, 3202, PromptKind.OPEN, null, List.of(choice(9502, "ruler#rise", 0), choice(9502, "ruler#discard", 0)));
+        ctx.runOnClient(mc -> screen(mc).testClickCard(9502));
+        ctx.waitTicks(20);
+        ctx.takeScreenshot("82_ltgy_dragon_deux_boutons");
+        var keys = ctx.computeOnClient(mc -> screen(mc).testButtonKeys());
+        if (!keys.contains("ygocraft.ui.action.activate.ruler#rise") || !keys.contains("ygocraft.ui.action.activate.ruler#discard"))
+            throw new AssertionError("Redox : " + keys);
+        var zones = new java.util.ArrayList<String>();
+        for (String side : new String[]{"mine", "theirs"}) for (int z = 1; z <= 5; z++) zones.add("ygocraft.option.zone." + side + "." + z);
+        for (String side : new String[]{"mine", "theirs"}) for (int z = 1; z <= 5; z++) zones.add("ygocraft.option.spell_zone." + side + "." + z);
+        ctx.runOnClient(mc -> YgoClientNetworking.DUEL.apply(optionPrompt(3203, "ygocraft.select.block_any_zone", zones)));
+        ctx.waitTicks(10);
+        ctx.takeScreenshot("82_ltgy_vingt_zones");
+        ask(ctx, 3204, PromptKind.OPEN, null, List.of());
     }
 
     /**
