@@ -61,4 +61,13 @@ class SealedBoostersTest {
         assertTrue(random > 2200 && random < 2800, "Booster aléatoire ≈ la moitié des boosters trouvés (2 choix) : " + random);
         assertTrue(SealedBoosters.pickForChest(available, 0.0, rng).isEmpty());
     }
+
+    @Test
+    void duelTerminalDuelistPacksAndHiddenArsenalStayOutOfChests() {
+        var found = SealedBoosters.BUNDLED.stream()
+                .map(b -> new com.ygocraft.core.booster.BoosterDefinition(b.id(), b.setName(), "classic", 100, java.util.List.of("X"), java.util.List.of()))
+                .filter(d -> !SealedBoosters.inChests(d)).map(d -> d.id()).toList();
+        assertTrue(found.containsAll(java.util.List.of("ygocraft:ha07_classic", "ygocraft:dp10_classic", "ygocraft:dt07_classic")), found.toString());
+        assertTrue(found.stream().allMatch(id -> id.matches("ygocraft:(dt|dp|ha).*")), "les extensions principales restent : " + found);
+    }
 }

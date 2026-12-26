@@ -450,6 +450,14 @@ public final class SealedBoosters {
             new Bundled("ygocraft:j13jul_special", "Weekly Shonen Jump July 2013 membership promotional card"),
             new Bundled("ygocraft:numh_classic", "Number Hunters"));
 
+    /**
+     * Ce qui peut se trouver tout seul (coffres, Booster aléatoire) : les extensions principales seulement, ni produit
+     * spécial, ni Duel Terminal, Duelist Pack ou Hidden Arsenal (consigne du propriétaire, 2026-12-26).
+     */
+    public static boolean inChests(BoosterDefinition def) {
+        return !def.isSpecial() && !def.id().matches("ygocraft:(dt|dp|ha)\\d.*");
+    }
+
     /** Boosters qui peuvent sortir d'un coffre : non désactivés et avec au moins une carte débloquée, triés par id. */
     public static List<BoosterDefinition> available(Collection<BoosterDefinition> boosters, BoosterOpener opener, Set<String> disabled) {
         List<BoosterDefinition> out = new ArrayList<>();
@@ -466,7 +474,7 @@ public final class SealedBoosters {
      * et le tirage filtre encore chaque carte par {@link BoosterOpener#pool}. Vide si aucun booster n'est disponible.
      */
     public static Optional<BoosterDefinition> randomBooster(List<BoosterDefinition> available) {
-        available = available.stream().filter(d -> !d.isSpecial()).toList();   // extensions seulement, jamais un produit spécial
+        available = available.stream().filter(SealedBoosters::inChests).toList();   // extensions seulement, jamais un produit spécial
         if (available.isEmpty()) return Optional.empty();
         BoosterDefinition model = available.stream().filter(BoosterDefinition::isClassic).findFirst().orElse(available.getFirst());
         Set<String> sets = new LinkedHashSet<>();
@@ -486,7 +494,7 @@ public final class SealedBoosters {
      * disponibles et le Booster aléatoire ; sinon (ou si rien n'est disponible) aucun.
      */
     public static Optional<String> pickForChest(List<BoosterDefinition> available, double chance, RandomGenerator rng) {
-        available = available.stream().filter(d -> !d.isSpecial()).toList();   // un deck complet ne se trouve pas dans un coffre
+        available = available.stream().filter(SealedBoosters::inChests).toList();   // un deck complet ne se trouve pas dans un coffre
         if (available.isEmpty() || rng.nextDouble() >= chance) return Optional.empty();
         int i = rng.nextInt(available.size() + 1);
         return Optional.of(i == available.size() ? RANDOM_ID : available.get(i).id());

@@ -41,6 +41,8 @@ Commandes : `./gradlew :engine:test :core:test` (rapide, sans Minecraft) ; `./gr
     - promo, tin, carte de jeu vidéo ou de championnat : 150, 1 carte au hasard du lot ;
     - gros booster de réimpression (Dark Beginning, Dark Revelation) : 100, 9 cartes comme un booster normal.
 
+    Duel Terminal, Duelist Pack et Hidden Arsenal ne sont pas non plus dans les coffres ni le Booster aléatoire (`SealedBoosters.inChests`).
+
     Onglet « Spéciales » ; jamais dans les coffres ni dans le Booster aléatoire ; code unique dans le mod ; une réimpression garde
     exactement le même texte que dans son extension. Produit d'un type nouveau : prends le prix du type le plus proche et
     signale-le au propriétaire.
