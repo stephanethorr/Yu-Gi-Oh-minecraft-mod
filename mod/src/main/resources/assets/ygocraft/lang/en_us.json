@@ -1674,5 +1674,13 @@
   "ygocraft.option.opponent_hand": "Their hand (random)",
   "ygocraft.select.rebound": "Send a card from where?",
   "ygocraft.select.material": "Choose the monster to attach as material",
-  "ygocraft.ui.action.activate.convert": "Attach"
+  "ygocraft.ui.action.activate.convert": "Attach",
+  "ygocraft.option.banish_face_down": "Banish face-down",
+  "ygocraft.select.goblin_circus": "Goblin Circus: what to do with the bottom card?",
+  "ygocraft.ui.action.activate.ascend": "Level +4",
+  "ygocraft.ui.action.activate.seek": "Search Galaxy",
+  "ygocraft.ui.action.activate.overdrive": "ATK 2000",
+  "ygocraft.ui.action.activate.deliver": "Recover monster",
+  "ygocraft.ui.action.activate.shell": "No damage",
+  "ygocraft.ui.action.activate.grave_fetch": "Back to hand"
 }

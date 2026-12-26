@@ -1674,5 +1674,13 @@
   "ygocraft.option.opponent_hand": "Main adverse (au hasard)",
   "ygocraft.select.rebound": "Envoyer une carte de où ?",
   "ygocraft.select.material": "Choisissez le monstre à attacher comme Matériel",
-  "ygocraft.ui.action.activate.convert": "Attacher"
+  "ygocraft.ui.action.activate.convert": "Attacher",
+  "ygocraft.option.banish_face_down": "Bannir face verso",
+  "ygocraft.select.goblin_circus": "Cirque Gobelin : que faire de la carte du dessous ?",
+  "ygocraft.ui.action.activate.ascend": "Niveau +4",
+  "ygocraft.ui.action.activate.seek": "Chercher Galaxy",
+  "ygocraft.ui.action.activate.overdrive": "ATK 2000",
+  "ygocraft.ui.action.activate.deliver": "Récupérer",
+  "ygocraft.ui.action.activate.shell": "Aucun dommage",
+  "ygocraft.ui.action.activate.grave_fetch": "Revenir en main"
 }

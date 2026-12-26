@@ -528,6 +528,14 @@ public interface EffectContext {
 
     /** Joueur dont un effet de monstre a banni cette carte (encore bannie), sinon -1 (Mirror of the Ice Barrier). */
     int banishedByMonsterEffectOf(CardInstance c);
+    /** Id de la carte dont l'effet (pas le coût) a banni {@code c}, qui l'est encore ; -1 sinon (Dimension Wanderer). */
+    long banishedByEffectOf(CardInstance c);
+    /** Jusqu'à la fin de la Damage Step de l'attaque en cours, {@code attacker} ignore les autres cartes (Dododo Bot). */
+    void unaffectedDuringThisAttack(CardInstance attacker);
+    /** Jusqu'à la fin de cette Damage Step, les effets activés depuis le Cimetière adverse sont annulés (Dododo Warrior). */
+    void negateOpponentGraveEffectsThisAttack();
+    /** Une Battle Phase a-t-elle déjà eu lieu ce tour ? */
+    boolean battlePhaseThisTurn();
 
     /** Cette carte a été activée depuis la main (et non depuis le Terrain où elle était Posée). */
     boolean activatedFromHand(com.ygocraft.engine.chain.ChainLink link);
