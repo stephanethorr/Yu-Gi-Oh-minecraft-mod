@@ -182,7 +182,11 @@ class Bp01JWireFuzzTest {
             case SELECT -> {
                 List<Integer> all = p.activatable().stream().map(ActivatableEffect::uid).toList();
                 ActivatableEffect f = p.activatable().getFirst();
-                for (int i = 0; i < 200; i++) if (g.send(s, new Action.Select(pick(all, f.minTargets(), f.maxTargets(), rng)))) return;
+                for (int i = 0; i < 200; i++) {
+                    int asked = p.seq();
+                    if (g.send(s, new Action.Select(pick(all, f.minTargets(), f.maxTargets(), rng)))) return;
+                    if (g.prompt[s].seq() != asked) return;          // activation annulée : nouvelle invite reçue
+                }
                 problems.add("seed " + seed + " : aucun choix accepté pour " + p.trigger() + " " + g.rejected);
                 g.send(s, new Action.Surrender());
             }

@@ -36,9 +36,9 @@ class Bp01JWireTest {
         return w.view[c.owner].markersOf(c.uid).stream().anyMatch(m -> m.key().equals(DuelView.Marker.PROCEDURE));
     }
 
-    /** Régression : un choix de coût refusé (règle d'ensemble) laissait la question à l'écran et plus rien n'était accepté. */
+    /** Régression : un choix de coût refusé annule l'activation, mais le client gardait la question : Duel bloqué. */
     @Test
-    void refusedSpellbookOfLifeChoiceCanBeRetried() {
+    void refusedSpellbookOfLifeChoiceGivesTheHandBack() {
         Wire w = wire();
         CardInstance life = w.setup.hand("Spellbook of Life", 0), secrets = w.setup.hand("Spellbook of Secrets", 0);
         CardInstance m1 = w.setup.grave("Dark Magician", 0), m2 = w.setup.grave("Magician's Valkyria", 0);
@@ -48,6 +48,9 @@ class Bp01JWireTest {
         var bad = new Action.Select(List.of(m1.uid, m2.uid));            // aucun Livre révélé
         var out = w.session.handle(w.seats[0], new com.ygocraft.core.protocol.Message.DuelActionMsg("wire", w.prompt[0].seq(), bad), w.tick++);
         assertTrue(out.stream().anyMatch(o -> o.message() instanceof com.ygocraft.core.protocol.Message.ActionRejected));
+        w.receive(out.stream().filter(o -> !(o.message() instanceof com.ygocraft.core.protocol.Message.ActionRejected)).toList());
+        assertEquals(PromptKind.OPEN, w.prompt[0].kind(), "nouvelle invite reçue");
+        w.activate(0, life);
         w.send(0, new Action.Select(List.of(secrets.uid, m2.uid)));
         passResponses(w);
         if (w.prompt[0].kind() == PromptKind.SELECT) w.send(0, new Action.Select(List.of(m1.uid)));
