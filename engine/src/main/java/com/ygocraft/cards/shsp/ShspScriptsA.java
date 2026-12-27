@@ -53,9 +53,10 @@ final class ShspScriptsA {
         // Ghostrick Lantern
         r.register(SimpleScript.of(54512827L, needsGhostrick(), hide(),
                 on("guard", EffectType.TRIGGER).optional().specialSummons()
-                        .when((ctx, e) -> e instanceof DuelEvent.AttackDeclared a && ctx.source().zone() == ZoneType.HAND
+                        .when((ctx, e) -> (e instanceof DuelEvent.AttackDeclared || e instanceof DuelEvent.AttackRedirected)
+                                && ctx.source().zone() == ZoneType.HAND
                                 && ctx.attacker() != null && ctx.attacker().controller() == ctx.opponent()
-                                && (a.targetUid() < 0 || ownGhostrick(ctx, ctx.attackTarget())))
+                                && (ctx.attackTarget() == null || ownGhostrick(ctx, ctx.attackTarget())))
                         .condition(ctx -> ctx.source().zone() == ZoneType.HAND && room(ctx) && ctx.canBeSpecialSummoned(ctx.source()))
                         .resolve(ctx -> {
                             if (ctx.negateAttack() && ctx.source().zone() == ZoneType.HAND && room(ctx)

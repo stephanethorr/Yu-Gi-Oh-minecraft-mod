@@ -1454,9 +1454,9 @@ public final class MfcScripts {
         // Emblem of Dragon Destroyer — Add 1 "Buster Blader" from your Deck or Graveyard to your hand. (Sous Necrovalley,
         // seulement depuis le Deck.)
         add(r, SimpleScript.of(6390406L, EffectDefinition.builder("activate", CARD_ACTIVATION)
-                .condition(ctx -> !named(ctx, BUSTER_BLADER, true).isEmpty())
+                .condition(ctx -> !named(ctx, BUSTER_BLADER, true).stream().filter(ctx::addable).toList().isEmpty())
                 .resolve(ctx -> {
-                    List<CardInstance> found = named(ctx, BUSTER_BLADER, true);
+                    List<CardInstance> found = named(ctx, BUSTER_BLADER, true).stream().filter(ctx::addable).toList();
                     if (found.isEmpty()) return;
                     CardInstance c = ctx.select("ygocraft.select.search_deck_or_graveyard", found, 1, 1).getFirst();
                     boolean fromDeck = c.zone() == ZoneType.DECK;

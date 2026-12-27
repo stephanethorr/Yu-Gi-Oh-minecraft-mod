@@ -441,7 +441,7 @@ final class ReduScriptsA {
     private static List<CardInstance> skullTargets(EffectContext ctx) {
         var me = ctx.state().player(ctx.controller());
         return java.util.stream.Stream.concat(me.deck().stream(), me.graveyard().stream())
-                .filter(c -> c.data.isMonster() && chrono(c) && !c.data.name().equals("Chronomaly Crystal Skull")).toList();
+                .filter(c -> c.data.isMonster() && chrono(c) && !c.data.name().equals("Chronomaly Crystal Skull") && ctx.addable(c)).toList();
     }
 
     private static List<CardInstance> stones(EffectContext ctx) {

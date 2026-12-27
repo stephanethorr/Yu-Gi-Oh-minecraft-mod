@@ -252,7 +252,8 @@ class AnprLotBTest {
         CardInstance food = d.grave("Koa'ki Meiru Doom", 0), food2 = d.grave("Koa'ki Meiru Boulder", 0);
         d.activate(0, d.hand("Dark Hole", 0));
         d.passAll();
-        pick(d, food);                                             // le 2e remplacement est automatique (duel déjà modifié)
+        pick(d, food);
+        pick(d, food2);                                            // le 2e est demandé aussi, bien que le duel ait changé
         d.settle();
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, ghoul));
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, drago));

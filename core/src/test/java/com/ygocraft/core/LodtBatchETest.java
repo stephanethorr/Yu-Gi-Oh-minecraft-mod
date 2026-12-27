@@ -395,8 +395,9 @@ class LodtBatchETest {
         CardInstance lock = active(d, "Deck Lockdown", 0), mole = d.deck("Neo-Spacian Grand Mole", 0), porter = d.monster("Cross Porter", 0),
                 hole = d.hand("Dark Hole", 0);
         d.activate(0, hole);
-        fire(d, porter, "search");
         d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, porter));
+        assertFalse(d.canUse(0, porter), "la recherche ne peut pas être activée");
         assertEquals(ZoneType.DECK, zone(d, mole));
         d.advanceTo(5, Phase.MAIN1);
         assertEquals(ZoneType.GRAVEYARD, zone(d, lock));

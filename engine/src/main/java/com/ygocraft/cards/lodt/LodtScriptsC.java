@@ -314,7 +314,7 @@ final class LodtScriptsC {
     /** Cartes du Deck / Cimetière du même nom que la carte {@code uid}. */
     private static List<CardInstance> named(EffectContext ctx, int uid) {
         CardInstance m = ctx.state().card(uid);
-        return m == null ? List.of() : deckOrGrave(ctx, c -> c != m && c.data.name().equals(m.data.name()));
+        return m == null ? List.of() : deckOrGrave(ctx, c -> c != m && c.data.name().equals(m.data.name())).stream().filter(ctx::addable).toList();
     }
 
     private static void jinzo(CardScriptRegistry r) {

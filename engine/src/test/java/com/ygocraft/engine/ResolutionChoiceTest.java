@@ -97,7 +97,7 @@ class ResolutionChoiceTest {
     }
 
     @Test
-    void hiddenCardsStayHiddenAndScriptsMustChooseFirst() {
+    void hiddenCardsStayHiddenAndAChoiceMayComeAfterAChange() {
         DuelEngine e = duel();
         CardInstance peek = toHand(e, 0, PEEK);
         activateAndResolve(e, peek);
@@ -110,7 +110,12 @@ class ResolutionChoiceTest {
         CardInstance bad = toHand(e2, 0, BAD_SCRIPT);
         ok(e2.submit(0, new Action.Activate(bad.uid, "activate", List.of())));
         ok(e2.submit(1, new Action.Pass()));
-        assertThrows(IllegalStateException.class, () -> e2.submit(0, new Action.Pass()),
-                "un script qui modifie le duel avant de demander un choix est refusé");
+        SubmitResult asked = e2.submit(0, new Action.Pass());
+        ok(asked);
+        PendingDecision.SelectCards late = assertInstanceOf(PendingDecision.SelectCards.class, asked.next());
+        assertEquals(DuelEngine.E_CHAIN_OPEN, e2.submit(0, new Action.Pass()).errorKey());
+        ok(e2.submit(late.player(), new Action.Select(late.candidates().subList(0, late.min()))));
+        assertEquals(ZoneType.GRAVEYARD, bad.zone(), "la résolution reprend là où elle s'était arrêtée, puis se termine");
+        assertInstanceOf(PendingDecision.OpenGameState.class, e2.pendingDecision());
     }
 }

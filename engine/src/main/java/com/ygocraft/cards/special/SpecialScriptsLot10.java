@@ -294,7 +294,7 @@ final class SpecialScriptsLot10 {
     }
 
     private static List<CardInstance> polymerizations(EffectContext ctx) {
-        return named(ctx, Stream.concat(me(ctx).deck().stream(), me(ctx).graveyard().stream()).toList(), "Polymerization");
+        return named(ctx, Stream.concat(me(ctx).deck().stream(), me(ctx).graveyard().stream()).filter(ctx::addable).toList(), "Polymerization");
     }
 
     private static List<CardInstance> roses(EffectContext ctx) {

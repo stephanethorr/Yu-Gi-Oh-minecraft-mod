@@ -29,6 +29,7 @@ import com.ygocraft.engine.state.ZoneType;
 import com.ygocraft.engine.summon.SummonRules;
 import com.ygocraft.engine.summon.SummonType;
 
+import java.util.concurrent.SynchronousQueue;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
@@ -368,9 +369,11 @@ public final class DuelEngine {
         // un choix de résolution est en attente : seuls ce choix (et l'abandon) sont possibles
         if (pendingSelect != null && !(action instanceof Action.Select) && !(action instanceof Action.Surrender))
             return SubmitResult.rejected(E_CHAIN_OPEN, pendingDecision());
-        events.clear();
-        stepBreaks.clear();
-        triggerScan = 0;
+        if (linkRun == null) {          // question tardive : les événements du maillon attendent sa fin (déclencheurs)
+            events.clear();
+            stepBreaks.clear();
+            triggerScan = 0;
+        }
         boolean inMain1 = state.phase() == Phase.MAIN1;
         boolean startOfMain1 = mainPhase1Untouched;
         String error = switch (action) {
@@ -391,12 +394,16 @@ public final class DuelEngine {
             case Action.PendulumSummon p -> pendulumSummon(player, p.uids());
         };
         if (error != null) {
-            events.clear();
-            stepBreaks.clear();
-            triggerScan = 0;
+            if (linkRun == null) {
+                events.clear();
+                stepBreaks.clear();
+                triggerScan = 0;
+            }
             return SubmitResult.rejected(error, pendingDecision());
         }
         if (inMain1 && startOfMain1) mainPhase1Untouched = false;     // une action acceptée pendant la Main Phase 1
+        if (linkRun != null && !state.isOver())             // au milieu d'une résolution : ni règles ni déclencheurs
+            return new SubmitResult(true, null, List.of(), pendingDecision());
         checkStateBased();
         if (!state.isOver()) collectTriggers();             // effets « Quand… / Si… » déclenchés par ces événements
         if (runLaterEffects()) {                            // Layard the Liberator : ce qu'ils ont fait peut déclencher d'autres effets
@@ -1829,7 +1836,7 @@ public final class DuelEngine {
 
     private int summonedRace(int uid) {
         CardInstance c = state.card(uid);                                   // Jeton déjà disparu : -1
-        var race = c == null || !c.data.isMonster() ? null : raceOf(c);
+        MonsterRace race = c == null || !c.data.isMonster() ? null : raceOf(c);   // déguisée (Magical Hats) : -1
         return race == null ? -1 : race.ordinal();
     }
 
@@ -2024,7 +2031,14 @@ public final class DuelEngine {
         int tax = deckSpellTax(player, c, e);
         if (tax > 0 && deckSpells(player).size() < tax) return false;                       // Tyrant's Tantrum
         Ctx ctx = new Ctx(c, player, List.of());
-        return e.condition().test(ctx) && payable(e, ctx) && e.targeting().isSatisfiable(ctx);
+        return !searchForbidden(c, e) && e.condition().test(ctx) && payable(e, ctx) && e.targeting().isSatisfiable(ctx);
+    }
+
+    /** Thunder King Rai-Oh, Mistake, Deck Lockdown : un effet qui cherche (hors déclenchement obligatoire) ne s'active pas. */
+    private boolean searchForbidden(CardInstance c, EffectDefinition e) {
+        Set<String> keys = com.ygocraft.engine.effect.SearchEffects.KEYS.get(c.data.id());
+        return keys != null && keys.contains(e.key()) && (!e.type().isTriggerLike() || e.optional())
+                && (ruleActive(EffectParts.RestrictionKind.NO_SEARCH) || ruleActive(EffectParts.RestrictionKind.DECK_LOCKED));
     }
 
     private CardInstance lpToCounter;                                        // coût en cours : LP remplacés par un Compteur
@@ -2509,9 +2523,65 @@ public final class DuelEngine {
     private void resolveChain() { continueResolving(); }
 
     /**
+     * Un maillon se résout sur son propre thread virtuel : tant que le duel n'est pas modifié, un choix se fait par rejeu
+     * (voir {@link #continueResolving}) ; après une modification, le thread ATTEND la réponse et reprend là où il en était.
+     * Le thread principal est bloqué tant que celui-ci travaille (jamais les deux à la fois) ; un duel abandonné en pleine
+     * question est ramassé avec son thread.
+     */
+    private static final class LinkRun {
+        final SynchronousQueue<Object> out = new SynchronousQueue<>();           // Boolean, question ou exception
+        final SynchronousQueue<List<Integer>> in = new SynchronousQueue<>();     // réponse du joueur
+        Thread thread;
+        boolean paused;                                                          // a déjà attendu : plus de rejeu possible
+
+        static <T> void put(SynchronousQueue<T> q, T value) {
+            try { q.put(value); } catch (InterruptedException e) { throw new IllegalStateException(e); }
+        }
+        static <T> T take(SynchronousQueue<T> q) {
+            try { return q.take(); } catch (InterruptedException e) { throw new IllegalStateException(e); }
+        }
+
+        /** Depuis le maillon : pose la question et attend la réponse. */
+        List<Integer> ask(PendingDecision.SelectCards request) {
+            paused = true;
+            put(out, request);
+            return take(in);
+        }
+    }
+
+    private LinkRun linkRun;                                    // maillon en cours d'exécution ou en attente d'une réponse
+
+    private boolean onLinkThread() { return linkRun != null && linkRun.thread == Thread.currentThread(); }
+
+    /** Lance (ou reprend avec {@code answer}) le maillon ; faux s'il attend un choix. */
+    private boolean runLink(ChainLink link, List<Integer> answer) {
+        LinkRun run = linkRun;
+        if (answer == null) {
+            run = linkRun = new LinkRun();
+            LinkRun r = run;
+            run.thread = Thread.ofVirtual().unstarted(() -> {
+                Object result;
+                try { result = resolveLink(link); } catch (Throwable t) { result = t; }
+                LinkRun.put(r.out, result);
+            });
+            run.thread.start();
+        } else LinkRun.put(run.in, answer);
+        Object result = LinkRun.take(run.out);
+        if (result instanceof PendingDecision.SelectCards question) {
+            pendingSelect = question;
+            return false;
+        }
+        linkRun = null;
+        if (result instanceof RuntimeException x) throw x;
+        if (result instanceof Error x) throw x;
+        return (Boolean) result;
+    }
+
+    /**
      * Résout la chaîne maillon par maillon. Si un effet demande un choix ({@link EffectContext#select}), la résolution
      * s'arrête ; quand le joueur a répondu, l'effet est REJOUÉ depuis le début avec les réponses déjà données.
-     * Un script doit donc faire ses choix AVANT de modifier le duel (vérifié : sinon IllegalStateException).
+     * Après une modification du duel on ne rejoue plus : le maillon attend la réponse sur place (voir {@link LinkRun}).
+     * Les scripts choisissent quand même AVANT de modifier, sauf si le texte dit le contraire.
      */
     private void continueResolving() {
         while (resolving != null || !state.chain().isEmpty()) {
@@ -2522,8 +2592,9 @@ public final class DuelEngine {
                 handLooksDone.clear();
                 monsterTaxDone.clear();
             }
-            if (askHandLook(resolving) || askMonsterTax(resolving)) return;
-            if (!resolveLink(resolving)) return;              // en attente d'un choix
+            List<Integer> answer = linkRun == null ? null : answers.removeLast();   // reprise après une question tardive
+            if (answer == null && (askHandLook(resolving) || askMonsterTax(resolving))) return;
+            if (!runLink(resolving, answer)) return;          // en attente d'un choix
             resolving = continuation;                         // Double Spell : la Magie copiée se résout dans la foulée
             continuation = null;
             answers = new ArrayList<>();
@@ -4655,7 +4726,7 @@ public final class DuelEngine {
                 }
                 if (who != c.controller()) ctx = new Ctx(c, who, List.of());
                 if (muted(who)) continue;   // Kogarashi, Star Eater
-                if (!fired || !e.condition().test(ctx) || !e.targeting().isSatisfiable(ctx) || !payable(e, ctx)) continue;   // coût impayable : pas d'activation
+                if (!fired || searchForbidden(c, e) || !e.condition().test(ctx) || !e.targeting().isSatisfiable(ctx) || !payable(e, ctx)) continue;   // coût impayable : pas d'activation
                 PendingTrigger pt = new PendingTrigger(c.uid, e.key(), who);
                 pendingTriggers.add(pt);
                 if (summonedBy >= 0) summonTriggers.put(pt, summonedBy); else summonTriggers.remove(pt);
@@ -5369,7 +5440,11 @@ public final class DuelEngine {
             CardInstance c = (CardInstance) r[0];
             int seq = (int) r[3], controller = (int) r[5];
             if (seq < 0) seq = state.player(controller).freeMonsterZone();          // Future Visions : n'importe quelle zone libre
-            if (c.incarnation() != (int) r[1] || seq < 0 || state.player(controller).monsterZone(seq) != null) continue;
+            if (c.incarnation() != (int) r[1]) continue;
+            if (seq < 0 || state.player(controller).monsterZone(seq) != null) {      // plus de zone libre : au Cimetière (règle)
+                if (c.zone() == ZoneType.BANISHED) moveCard(c, ZoneType.GRAVEYARD, -1);
+                continue;
+            }
             // un Piège-Monstre banni n'est plus un monstre. shortcut: il reste banni au lieu de revenir en Zone Magie/Piège
             if (!c.data.isMonster()) continue;
             moveCard(c, ZoneType.MONSTER_ZONE, seq, controller);
@@ -7135,22 +7210,37 @@ public final class DuelEngine {
             if (answerIndex < answers.size()) {                    // rejeu : réponse déjà donnée
                 return answers.get(answerIndex++).stream().map(state::card).toList();
             }
-            if (events.size() > eventsAtStart || silentMutation)
-                throw new IllegalStateException("script " + source.data.id() + ": select() after modifying the duel");
+            boolean late = lateQuestion("select");
             List<CardInstance> unique = candidates.stream().distinct().toList();   // un Piège-Monstre compte parmi les monstres ET les Pièges
             int lo = Math.min(min, unique.size()), hi = Math.min(max, unique.size());
             List<Integer> uids = unique.stream().map(c -> c.uid).toList();
             List<Long> shown = unique.stream().map(c -> revealed || visibleTo(player, c) ? c.data.id() : 0L).toList();
-            throw new NeedSelection(new PendingDecision.SelectCards(player, promptKey, uids, shown, lo, hi));
+            PendingDecision.SelectCards request = new PendingDecision.SelectCards(player, promptKey, uids, shown, lo, hi);
+            if (late) return linkRun.ask(request).stream().map(state::card).toList();
+            throw new NeedSelection(request);
+        }
+
+        /** Vrai : le duel a déjà changé, la question suspend le maillon ; faux : rejeu ; hors maillon, c'est une erreur. */
+        private boolean lateQuestion(String what) {
+            boolean dirty = events.size() > eventsAtStart || silentMutation;
+            if (onLinkThread()) return linkRun.paused || dirty || !(answers instanceof ArrayList);
+            if (dirty) throw new IllegalStateException("script " + source.data.id() + ": " + what + "() after modifying the duel");
+            return false;
+        }
+
+        /** Peut-on encore poser une question facultative (« you can … instead ») ? */
+        private boolean mayAsk() {
+            return onLinkThread() || answers instanceof ArrayList && events.size() == eventsAtStart && !silentMutation;
         }
 
 
         @Override public int chooseOption(int player, String promptKey, List<String> optionKeys) {
             if (optionKeys.size() <= 1) return 0;                                             // avant le rejeu : rien n'a été enregistré
             if (answerIndex < answers.size()) return answers.get(answerIndex++).getFirst();   // rejeu
-            if (events.size() > eventsAtStart || silentMutation)
-                throw new IllegalStateException("script " + source.data.id() + ": chooseOption() after modifying the duel");
-            throw new NeedSelection(PendingDecision.SelectCards.option(player, promptKey, optionKeys));
+            boolean late = lateQuestion("chooseOption");
+            PendingDecision.SelectCards request = PendingDecision.SelectCards.option(player, promptKey, optionKeys);
+            if (late) return linkRun.ask(request).getFirst();
+            throw new NeedSelection(request);
         }
         @Override public DuelState state() { return state; }
         @Override public CardInstance source() { return source; }
@@ -7262,10 +7352,8 @@ public final class DuelEngine {
 
         private final Set<Integer> askedInGroup = new HashSet<>();
 
-        // shortcut: après une modification du duel on ne peut plus demander : la carte est alors placée d'office
         private void askPlaceAsSpell(CardInstance c, boolean group) {
-            if (askedInGroup.contains(c.uid) || !mayBePlacedAsSpell(c) || !(answers instanceof ArrayList)
-                    || events.size() != eventsAtStart || silentMutation) return;
+            if (askedInGroup.contains(c.uid) || !mayBePlacedAsSpell(c) || !mayAsk()) return;
             boolean yes = !select(c.controller(), "ygocraft.select.place_as_spell", List.of(c), 0, 1).isEmpty();
             if (yes) spellDeclined.remove(c.uid); else spellDeclined.add(c.uid);
             if (group) askedInGroup.add(c.uid);
@@ -7279,8 +7367,7 @@ public final class DuelEngine {
                     List<CardInstance> saved = doomed.stream().filter(m -> detachGuards(guard, m)
                             && !restricted(m, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_EFFECT)).toList();
                     if (saved.isEmpty()) continue;
-                    boolean ask = answers instanceof ArrayList && events.size() == eventsAtStart && !silentMutation;
-                    // shortcut: après une modification du duel on ne peut plus demander : le 1er monstre est sauvé d'office
+                    boolean ask = mayAsk();                // hors maillon (règle, coût) : le 1er monstre est sauvé d'office
                     CardInstance m = !ask ? saved.getFirst()
                             : select(p, "ygocraft.select.detach_save", saved, 0, 1).stream().findFirst().orElse(null);
                     if (m == null) continue;
@@ -7339,8 +7426,7 @@ public final class DuelEngine {
             if (c.controller() != controller && c.isFaceUp() && !effectsNegated(c)                 // Clear Vice Dragon
                     && hasOwnRule(c, EffectParts.RestrictionKind.DISCARD_INSTEAD_OF_OPPONENT_EFFECT) && !state.player(c.controller()).hand().isEmpty()) {
                 List<CardInstance> hand = state.player(c.controller()).hand();
-                // shortcut: après une modification du duel on ne peut plus demander : la 1re carte de la main est défaussée d'office
-                CardInstance paid = answers instanceof ArrayList && events.size() == eventsAtStart && !silentMutation
+                CardInstance paid = mayAsk()
                         ? select(c.controller(), "ygocraft.select.discard_instead", hand, 0, 1).stream().findFirst().orElse(null) : hand.getFirst();
                 if (paid != null) { new Ctx(c, c.controller(), List.of()).paying().discard(paid); return false; }
             }
@@ -7355,9 +7441,7 @@ public final class DuelEngine {
             List<CardInstance> subs = equipSubstitutes(c, false);       // Y-Dragon Head : l'Union est détruite à sa place
             boolean may = mayDecline(c);                                        // « you can … instead »
             boolean optional = may || allOptional(c, subs);
-            boolean askUnion = !subs.isEmpty() && (subs.size() > 1 || optional) && answers instanceof ArrayList
-                    && events.size() == eventsAtStart && !silentMutation;
-            // shortcut: après une modification du duel on ne peut plus demander : un substitut « you can » est alors utilisé d'office
+            boolean askUnion = !subs.isEmpty() && (subs.size() > 1 || optional) && mayAsk();   // sinon (règle, coût) : d'office
             CardInstance sub = subs.isEmpty() ? null : subs.getFirst();
             if (askUnion)
                 sub = select(substituteChooser(c, subs), optional ? substitutePrompt(c, subs) : "ygocraft.select.union_substitute",
@@ -8671,6 +8755,7 @@ public final class DuelEngine {
             if (!canRetargetAttack(newTarget)) return false;
             silentMutation = true;
             pendingAttack[1] = newTarget.uid;
+            events.add(new DuelEvent.AttackRedirected(pendingAttack[0], newTarget.uid));
             // la cible est imposée : pas de rejeu parce que l'effet a lui-même déplacé des monstres (Magical Arm Shield)
             pendingAttack[2] = state.player(DuelState.opponentOf(state.card(pendingAttack[0]).controller())).monsters().size();
             return true;
@@ -8692,6 +8777,7 @@ public final class DuelEngine {
             silentMutation = true;
             if (!newTarget.isFaceUp()) changePosition(newTarget, BattlePosition.FACE_UP_DEFENSE);
             pendingAttack = new int[]{pendingAttack[0], newTarget.uid, pendingAttack[2]};
+            events.add(new DuelEvent.AttackRedirected(pendingAttack[0], newTarget.uid));
             return true;
         }
 
@@ -8699,6 +8785,7 @@ public final class DuelEngine {
             if (pendingAttack == null || pendingAttack[1] == Action.DeclareAttack.DIRECT) return false;
             silentMutation = true;
             pendingAttack[1] = Action.DeclareAttack.DIRECT;
+            events.add(new DuelEvent.AttackRedirected(pendingAttack[0], Action.DeclareAttack.DIRECT));
             return true;
         }
 
@@ -10378,12 +10465,16 @@ public final class DuelEngine {
             List<CardInstance> can = normalSummonableNow().stream().filter(which).toList();
             if (can.isEmpty()) return false;
             CardInstance c = select("ygocraft.select.normal_summon", can, 1, 1).getFirst();
+            if (!can.contains(c)) {                   // le duel a changé depuis la question (règles) : on la repose
+                answers.subList(--answerIndex, answers.size()).clear();
+                c = select("ygocraft.select.normal_summon", can, 1, 1).getFirst();
+            }
             List<List<Integer>> up = legalTributes(controller, c, false), down = legalTributes(controller, c, true);
             if (!maySet) { if (up.isEmpty()) return false; down = List.of(); }
             boolean set = up.isEmpty() || !down.isEmpty() && chooseOption(controller, "ygocraft.select.summon_or_set",
                     List.of("ygocraft.ui.action.summon", "ygocraft.ui.action.set")) == 1;
             List<List<Integer>> legal = set ? down : up;
-            if (legal.isEmpty()) return false;        // shortcut: réponse rejouée devenue illégale (Ultimate Offering enchaînée), vu par le fuzz
+            if (legal.isEmpty()) return false;
             List<Integer> tributes = legal.getFirst();
             if (legal.size() > 1) {
                 List<CardInstance> pool = legal.stream().flatMap(List::stream).distinct().map(state::card).toList();
@@ -10419,6 +10510,10 @@ public final class DuelEngine {
             try { placeNormalSummon(controller, c, List.of(), set, -1, true); } finally { tributeFree = null; }
             state.player(controller).setNormalSummonUsed(true);
             return true;
+        }
+
+        @Override public boolean addable(CardInstance c) {
+            return c.zone() != ZoneType.DECK || !ruleActive(EffectParts.RestrictionKind.NO_SEARCH) && !ruleActive(EffectParts.RestrictionKind.DECK_LOCKED);
         }
 
         @Override public int[] battleStats(int uid) { return battleStats.get(uid); }

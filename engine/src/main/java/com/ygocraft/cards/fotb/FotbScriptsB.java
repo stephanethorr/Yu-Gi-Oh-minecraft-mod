@@ -80,8 +80,8 @@ final class FotbScriptsB {
         // Volcanic Rocket : Invoquée, 1 « Blaze Accelerator » du Deck ou du Cimetière.
         add(r, SimpleScript.of(76459806L, EffectDefinition.builder("rocket", TRIGGER).optional()
                 .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid)
-                .condition(ctx -> !deckOrGrave(ctx, FotbScriptsB::accelerator).isEmpty())
-                .resolve(ctx -> search(ctx, deckOrGrave(ctx, FotbScriptsB::accelerator))).build()));
+                .condition(ctx -> deckOrGrave(ctx, FotbScriptsB::accelerator).stream().anyMatch(ctx::addable))
+                .resolve(ctx -> search(ctx, deckOrGrave(ctx, FotbScriptsB::accelerator).stream().filter(ctx::addable).toList())).build()));
         // Volcanic Doomfire : Invoquée en envoyant « Tri-Blaze Accelerator » ; l'adversaire doit l'attaquer ; rase ses monstres.
         add(r, SimpleScript.of(32543380L,
                 rule("only", RestrictionKind.SPECIAL_SUMMONED_ONLY_PROPERLY, (ctx, c) -> false),

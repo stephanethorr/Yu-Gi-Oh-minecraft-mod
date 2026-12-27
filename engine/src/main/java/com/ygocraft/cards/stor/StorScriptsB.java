@@ -488,7 +488,7 @@ final class StorScriptsB {
                             List<CardInstance> hidden = ctx.state().allCards().stream()
                                     .filter(c -> c.controller() == ctx.opponent()
                                             && (c.zone() == ZoneType.HAND || c.zone().isOnField() && !c.isFaceUp())).toList();
-                            if (!hidden.isEmpty()) ctx.selectRevealed("ygocraft.select.odins_eye", hidden, 0, 0);
+                            if (!hidden.isEmpty()) ctx.selectRevealed("ygocraft.select.odins_eye", hidden, 0, 1);
                             int life = t.incarnation();
                             ctx.restrictThisTurn(RestrictionKind.NEGATE_EFFECTS_THIS_TURN, (c2, c) -> c == t && c.incarnation() == life);
                         }));
