@@ -599,6 +599,12 @@ public final class MaterialRules {
     private static final java.util.regex.Pattern XYZ_OVER = java.util.regex.Pattern.compile(
             "You can also Xyz Summon this card by using a Rank (\\d+) or (\\d+) Xyz Monster you control as material");
 
+    /** « During your Main Phase 2, you can also … by using a Rank 3 or lower Xyz Monster » (Downerd Magician) : la phase est vérifiée par le moteur. */
+    private static final java.util.regex.Pattern XYZ_OVER_LOW = java.util.regex.Pattern.compile(
+            "During your Main Phase 2, you can also Xyz Summon this card by using a Rank (\\d+) or lower Xyz Monster");
+
+    public static boolean onlyInMainPhase2(CardData xyz) { return XYZ_OVER_LOW.matcher(xyz.text()).find(); }
+
     /** « … by using a "Constellar" Xyz Monster you control as the Xyz Material, other than "…" » (Ptolemy M7). */
     private static final java.util.regex.Pattern XYZ_OVER_NAMED = java.util.regex.Pattern.compile(
             "You can also Xyz Summon this card by using a \"([^\"]+)\" Xyz Monster you control as the Xyz Material, other than \"([^\"]+)\"");
@@ -621,6 +627,8 @@ public final class MaterialRules {
     /** Avec le Rang actuel du Matériel (réduit par Yellow-Bellied Oni). */
     public static boolean xyzOver(CardData xyz, CardData material, int rank) {
         if (xyzOverNamed(xyz, material)) return true;
+        var low = XYZ_OVER_LOW.matcher(xyz.text());
+        if (low.find()) return material.isMonster() && material.monster().isXyz() && rank <= Integer.parseInt(low.group(1));
         var m = XYZ_OVER.matcher(xyz.text());
         return m.find() && material.isMonster() && material.monster().isXyz()
                 && (rank == Integer.parseInt(m.group(1)) || rank == Integer.parseInt(m.group(2)));

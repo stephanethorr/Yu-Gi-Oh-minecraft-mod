@@ -1,5 +1,6 @@
 package com.ygocraft.engine.effect;
 
+import com.ygocraft.engine.card.CardData;
 import com.ygocraft.engine.event.DuelEvent;
 import com.ygocraft.engine.state.BattlePosition;
 import com.ygocraft.engine.state.CardInstance;
@@ -745,6 +746,17 @@ public interface EffectContext {
 
     /** « Its ATK becomes N » sans durée : tant que le monstre reste face recto sur le Terrain ; les bonus suivants s'ajoutent. */
     void setFinalAtk(CardInstance c, int value);
+    /** « … until your next Standby Phase » : ATK fixée, levée à la prochaine Standby Phase de {@link #controller()} (Photon Chargeman). */
+    void setFinalAtkUntilMyNextStandby(CardInstance c, int value);
+    /** Noms (anglais) des Cartes Magie d'Équipement que portait le monstre quand il a quitté le Terrain (Noble Knight Peredur). */
+    List<CardData> equipSpellsWhenItLeftTheField(CardInstance c);
+    /** Le monstre, sur le Terrain, a été Invoqué Spécialement depuis l'Extra Deck. */
+    boolean wasSummonedFromExtra(CardInstance c);
+    /**
+     * Stand-Off : tant que les deux monstres sont face recto en Position d'Attaque, ils ne sont pas détruits au combat, ne sont
+     * affectés par aucun autre effet, ne peuvent ni attaquer ni changer de Position.
+     */
+    void standOff(CardInstance a, CardInstance b);
 
     /** Le joueur ne subit pas de dommages de combat pour le combat en cours (ex. Kuriboh). */
     void preventBattleDamage(int player);

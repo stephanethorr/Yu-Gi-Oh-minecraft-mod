@@ -1927,5 +1927,8 @@
   "ygocraft.ui.action.activate.sylvan_seek": "Search Sylvan",
   "ygocraft.ui.action.activate.sylvan_reward": "Excavation",
   "ygocraft.ui.action.activate.peas": "Excavate",
-  "ygocraft.ui.action.activate.mountain": "Excavate (End)"
+  "ygocraft.ui.action.activate.mountain": "Excavate (End)",
+  "ygocraft.ui.action.activate.grave_ritual": "Ritual",
+  "ygocraft.ui.action.activate.grave_equip#hand": "Equip",
+  "ygocraft.ui.action.activate.grave_equip#grave": "Equip"
 }

@@ -79,6 +79,8 @@ final class ShspScriptsF {
         r.register(SimpleScript.of(15545291L,
                 on("one_tribute", EffectType.CONTINUOUS)
                         .restriction(RestrictionKind.MAY_TRIBUTE_ONE_IF, (ctx, c) -> ctx.wasTributeSummoned(c)).build(),
+                on("one_tribute_set", EffectType.CONTINUOUS)
+                        .restriction(RestrictionKind.MAY_SET_WITH_ONE_TRIBUTE_TOO, (ctx, c) -> false).build(),
                 on("quake", EffectType.TRIGGER).destroysTargets().drawsCards().threatensMonsters(EffectParts.MonsterThreat.TARGETED_MONSTER)
                         .when((ctx, e) -> tributeSummonedSelf(ctx, e) && anySetCard(ctx))
                         .target(Targeting.upTo(2, (ctx, c) -> c.zone().isOnField() && !c.isFaceUp()))

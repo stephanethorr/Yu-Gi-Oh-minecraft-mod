@@ -7,9 +7,6 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
 
 ## Écarts restants (connus)
 
-- Sinister Yorishiro : un monstre Posé face verso n'est pas protégé, bien que le texte dise « Summoned/Set ». Pourquoi : un monstre face verso n'a ni Type ni
-  Niveau pour les effets, et le script EDOPro exige la face recto ; aucun ruling propre à la carte consulté.
-
 Aucun (étape 22f). Corrigés depuis l'audit :
 
 - **Choix d'option** dans le duel (boutons) : position Attaque / Défense proposée pour toutes les Invocations
@@ -462,7 +459,7 @@ Lot A' (24f-2-bis, Kaiser Colosseum, Double Spell, Diffusion Wave-Motion) : `Mfc
 Choix et écarts connus (MFC, lot A') :
 
 - **Double Spell** : faute de zone Magie-Piège libre, une Magie Normale / Jeu-Rapide / Rituelle s'applique depuis le
-  Cimetière adverse (comme EDOPro) ; le « 1 par tour » éventuel de la Magie copiée n'est pas compté.
+  Cimetière adverse (comme EDOPro).
 
 My Body as a Shield (24f-2-ter) : `MfcBatchATerTest` (6 scénarios `RealDuel`).
 
@@ -740,8 +737,7 @@ Choix et écarts connus (DCR, 24g-2-ter) :
 - **Morale Boost** : déclencheurs (chaîne), comme EDOPro ; déplacer un Équipement (Tailor of the Fickle) compte comme
   équiper ; plusieurs Équipements qui partent ensemble : 1000 par joueur concerné, pas par carte (référence EDOPro). Si
   Morale Boost part en même temps, rien.
-- **Non-Spellcasting Area** : une Magie d'Équipement reste attachée sans donner son bonus ; une modification d'ATK faite
-  par une Magie AVANT que la carte soit face recto (Rush Recklessly…) reste.
+- **Non-Spellcasting Area** : une Magie d'Équipement reste attachée sans donner son bonus.
 
 Lot B (24g-3, 8 Pièges) : `DcrBatchBTest` (8 scénarios `RealDuel`) ; `DcrEngineRulesTest` pour la règle ajoutée au
 moteur. Scripts de référence EDOPro relus.
