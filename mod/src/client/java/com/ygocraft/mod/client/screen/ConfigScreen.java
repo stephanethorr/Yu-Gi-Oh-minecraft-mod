@@ -10,6 +10,7 @@ import com.ygocraft.core.config.ConfigEditor.Setting;
 import com.ygocraft.core.config.ConfigEditor.Type;
 import com.ygocraft.core.protocol.Message;
 import com.ygocraft.mod.client.ClientConfig;
+import com.ygocraft.mod.client.api.Theme;
 import com.ygocraft.mod.client.data.ClientCardData;
 import com.ygocraft.mod.client.duel.DuelLayout.Rect;
 import com.ygocraft.mod.client.network.YgoClientNetworking;
@@ -32,8 +33,7 @@ import java.util.Map;
  * « Enregistrer » ; le serveur revérifie le droit et chaque valeur.
  */
 public final class ConfigScreen extends Screen {
-    private static final int BG = 0xFF0E1118, PANEL = 0xF0141A28, TEXT = 0xFFFFFFFF, DIM = 0xFFA0A8B8, GOLD = 0xFFFFC83D,
-            ON = 0xFF2E7D4F, OFF = 0xFF5A2E2E, BUTTON = 0xFF2E3B55, BUTTON_HOVER = 0xFF41557D, BAD = 0xFFFF6B6B;
+    private static final int TEXT = Theme.TEXT, DIM = Theme.DIM, GOLD = Theme.GOLD, BAD = Theme.RED;
     private static final List<String> SECTIONS = ConfigEditor.SETTINGS.stream().map(Setting::section).distinct().toList();
     /** Critères d'une règle de banlist ; valeurs vides = à saisir (nombre, texte ou carte). */
     private static final Map<String, List<String>> CRITERIA = criteria();
@@ -153,10 +153,8 @@ public final class ConfigScreen extends Screen {
 
     private static Component label(Setting s) { return Component.translatable("ygocraft.config.s." + s.path()); }
 
-    private void button(GuiGraphicsExtractor g, Rect b, Component text, int color, int mouseX, int mouseY, Runnable click) {
-        g.fill(b.x(), b.y(), b.x() + b.w(), b.y() + b.h(), b.contains(mouseX, mouseY) ? BUTTON_HOVER : color);
-        g.outline(b.x(), b.y(), b.w(), b.h(), 0xFF6A7FA8);
-        g.centeredText(font, fit(text.getString(), b.w() - 4), b.x() + b.w() / 2, b.y() + (b.h() - 8) / 2, TEXT);
+    private void button(GuiGraphicsExtractor g, Rect b, Component text, Theme.Style style, int mouseX, int mouseY, Runnable click) {
+        Theme.button(g, font, b, text, style, true, b.contains(mouseX, mouseY));
         hits.add(new Hit(b, click));
     }
 
@@ -166,20 +164,21 @@ public final class ConfigScreen extends Screen {
 
     @Override
     public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
-        g.fill(0, 0, width, height, BG);
+        Theme.wall(g, width, height);
     }
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
         hits.clear();
         int pw = Math.min(400, width - 12), px = (width - pw) / 2;
-        g.centeredText(font, title, width / 2, 4, GOLD);
+        Theme.topBar(g, width, 14);
+        g.text(font, title, px, 3, GOLD, true);
         int tx = px, ty = 16;
         for (String s : SECTIONS) {
             Component name = Component.translatable("ygocraft.config.tab." + s);
             int w = font.width(name) + 10;
             if (tx + w > px + pw) { tx = px; ty += 15; }
-            button(g, new Rect(tx, ty, w, 13), name, s.equals(tab) ? ON : BUTTON, mouseX, mouseY, () -> selectTab(s));
+            button(g, new Rect(tx, ty, w, 13), name, s.equals(tab) ? Theme.Style.ON : Theme.Style.STD, mouseX, mouseY, () -> selectTab(s));
             tx += w + 2;
         }
         int top = ty + 17, bottom = height - 36, fixed = hits.size();
@@ -206,10 +205,14 @@ public final class ConfigScreen extends Screen {
         }
         int bw = Math.min(100, (pw - 8) / 2);
         button(g, new Rect(width / 2 - bw - 2, height - 21, bw, 17), Component.translatable("ygocraft.config.screen.save", edits.size()),
-                edits.isEmpty() ? BUTTON : ON, mouseX, mouseY, this::save);
+                edits.isEmpty() ? Theme.Style.STD : Theme.Style.MAIN, mouseX, mouseY, this::save);
         button(g, new Rect(width / 2 + 2, height - 21, bw, 17), Component.translatable("ygocraft.config.screen.cancel"),
-                BUTTON, mouseX, mouseY, this::onClose);
+                Theme.Style.STD, mouseX, mouseY, this::onClose);
+        Theme.scrollbar(g, px + pw + 2, top, bottom - top, scroll, bottom - top, bottom - top + maxScroll);
         super.extractRenderState(g, mouseX, mouseY, partialTick);
+        boxes.values().forEach(b -> Theme.field(g, b));
+        Theme.field(g, search);
+        Theme.field(g, value);
     }
 
     private boolean progressive() { return shown(current(ConfigEditor.setting("unlock.mode"))).equals("progressive"); }
@@ -243,7 +246,7 @@ public final class ConfigScreen extends Screen {
             Component name = Component.translatable("ygocraft.frame." + v.getAsString());
             button(g, new Rect(px + 6 + i % 3 * (w + 2), y + i / 3 * 17, w, 14),
                     Component.translatable(on ? "ygocraft.config.type.button_banned" : "ygocraft.config.type.button_allowed", name),
-                    on ? OFF : ON, mouseX, mouseY, () -> {
+                    on ? Theme.Style.DANGER : Theme.Style.ON, mouseX, mouseY, () -> {
                         JsonArray list = banned.deepCopy();
                         if (!list.remove(v)) list.add(v);
                         put(s, list);
@@ -254,27 +257,27 @@ public final class ConfigScreen extends Screen {
     private int drawSetting(GuiGraphicsExtractor g, Setting s, int px, int y, int pw, int mouseX, int mouseY, int top, int bottom) {
         var desc = font.split(Component.translatable("ygocraft.config.s." + s.path() + ".desc"), pw - 12);
         boolean types = s.type() == Type.TYPES;
-        int h = 20 + desc.size() * font.lineHeight + 2 + (types ? 34 : 0);
+        int h = 22 + desc.size() * font.lineHeight + 2 + (types ? 34 : 0);
         JsonElement now = current(s);
         boolean valid = ConfigEditor.isValid(s, now);
-        g.fill(px, y, px + pw, y + h, PANEL);
-        int cw = Math.min(130, pw / 2), cx = px + pw - cw - 46;
+        Theme.panel(g, new Rect(px, y, pw, h), false);
+        int cw = Math.min(130, pw / 2), cx = px + pw - cw - 48;
         g.text(font, fit(label(s).getString(), cx - px - 10), px + 6, y + 6,
                 !valid ? BAD : edits.containsKey(s.path()) ? GOLD : TEXT, false);
-        button(g, new Rect(px + pw - 43, y + 3, 40, 14), Component.translatable("ygocraft.config.screen.default"), BUTTON, mouseX, mouseY, () -> reset(s));
-        Rect c = new Rect(cx, y + 3, cw, 14);
+        button(g, new Rect(px + pw - 45, y + 4, 40, 14), Component.translatable("ygocraft.config.screen.default"), Theme.Style.STD, mouseX, mouseY, () -> reset(s));
+        Rect c = new Rect(cx, y + 4, cw, 14);
         if (s.type() == Type.BOOL) {
             boolean on = now != null && now.getAsBoolean();
-            button(g, c, Component.translatable(on ? "ygocraft.settings.on" : "ygocraft.settings.off"), on ? ON : OFF,
+            button(g, c, Component.translatable(on ? "ygocraft.settings.on" : "ygocraft.settings.off"), on ? Theme.Style.ON : Theme.Style.STD,
                     mouseX, mouseY, () -> put(s, new JsonPrimitive(!on)));
         } else if (s.type() == Type.CHOICE) {
-            button(g, c, Component.translatable("ygocraft.config.choice." + shown(now)), BUTTON, mouseX, mouseY,
+            button(g, c, Component.translatable("ygocraft.config.choice." + shown(now)), Theme.Style.STD, mouseX, mouseY,
                     () -> put(s, new JsonPrimitive(s.choices().get((s.choices().indexOf(shown(now)) + 1) % s.choices().size()))));
         } else if (types) {
             drawTypes(g, s, now, px, y + 20 + desc.size() * font.lineHeight + 2, pw, mouseX, mouseY);
         } else if (s.type().isList()) {
             button(g, c, Component.translatable(open.equals(s.path()) ? "ygocraft.config.screen.close" : "ygocraft.config.screen.edit",
-                    entries(s, now).size()), BUTTON, mouseX, mouseY, () -> toggle(s.path()));
+                    entries(s, now).size()), Theme.Style.STD, mouseX, mouseY, () -> toggle(s.path()));
         } else {
             place(boxes.get(s.path()), c.x(), c.y(), c.w(), top, bottom);
         }
@@ -291,9 +294,9 @@ public final class ConfigScreen extends Screen {
     }
 
     private int line(GuiGraphicsExtractor g, String text, String sign, int px, int y, int pw, int mouseX, int mouseY, Runnable click) {
-        g.fill(px + 8, y, px + pw, y + 14, PANEL);
+        Theme.inset(g, new Rect(px + 8, y, pw - 8, 14));
         g.text(font, fit(text, pw - 36), px + 12, y + 3, TEXT, false);
-        button(g, new Rect(px + pw - 19, y, 16, 14), Component.literal(sign), sign.equals("+") ? ON : OFF, mouseX, mouseY, click);
+        button(g, new Rect(px + pw - 19, y, 16, 14), Component.literal(sign), sign.equals("+") ? Theme.Style.MAIN : Theme.Style.DANGER, mouseX, mouseY, click);
         return y + 15;
     }
 
@@ -314,12 +317,12 @@ public final class ConfigScreen extends Screen {
         String key = List.copyOf(CRITERIA.keySet()).get(criterion);
         List<String> choices = CRITERIA.get(key);
         int half = (pw - 8 - 4) / 2;
-        button(g, new Rect(px + 8, y + 1, half, 14), Component.translatable("ygocraft.config.rule." + key), BUTTON, mouseX, mouseY,
+        button(g, new Rect(px + 8, y + 1, half, 14), Component.translatable("ygocraft.config.rule." + key), Theme.Style.STD, mouseX, mouseY,
                 () -> { criterion = (criterion + 1) % CRITERIA.size(); choice = 0; value.setValue(""); search.setValue(""); });
         Rect second = new Rect(px + 12 + half, y + 1, half, 14);
         if (!choices.isEmpty()) {
             String v = choices.get(choice % choices.size());
-            button(g, second, Component.literal(valueText(key, v)), BUTTON, mouseX, mouseY, () -> choice = (choice + 1) % choices.size());
+            button(g, second, Component.literal(valueText(key, v)), Theme.Style.STD, mouseX, mouseY, () -> choice = (choice + 1) % choices.size());
         } else if (key.equals("ids")) {
             place(search, second.x(), second.y(), second.w(), top, bottom);
         } else {
@@ -329,7 +332,7 @@ public final class ConfigScreen extends Screen {
         if (key.equals("ids")) {
             for (Entry r : cards()) y = line(g, r.label(), "+", px, y, pw, mouseX, mouseY, () -> criterion(key, r.value()));
         } else {
-            button(g, new Rect(px + 8, y, pw - 8, 14), Component.translatable("ygocraft.config.screen.add_criterion"), BUTTON,
+            button(g, new Rect(px + 8, y, pw - 8, 14), Component.translatable("ygocraft.config.screen.add_criterion"), Theme.Style.STD,
                     mouseX, mouseY, () -> {
                         String v = choices.isEmpty() ? value.getValue().trim() : choices.get(choice % choices.size());
                         if (v.isEmpty()) return;
@@ -346,7 +349,7 @@ public final class ConfigScreen extends Screen {
         }
         if (!rule.isEmpty()) y = line(g, ruleText(rule), "×", px, y, pw, mouseX, mouseY, () -> rule = new JsonObject());
         if (!rule.isEmpty()) {
-            button(g, new Rect(px + 8, y, pw - 8, 14), Component.translatable("ygocraft.config.screen.add_rule"), ON, mouseX, mouseY,
+            button(g, new Rect(px + 8, y, pw - 8, 14), Component.translatable("ygocraft.config.screen.add_rule"), Theme.Style.MAIN, mouseX, mouseY,
                     () -> { add(s, rule); rule = new JsonObject(); });
             y += 15;
         }

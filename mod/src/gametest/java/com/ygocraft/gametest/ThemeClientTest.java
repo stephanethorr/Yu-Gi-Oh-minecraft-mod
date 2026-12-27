@@ -16,6 +16,7 @@ import com.ygocraft.mod.client.challenge.ChallengeChoiceScreen;
 import com.ygocraft.mod.client.challenge.ChallengeOfferScreen;
 import com.ygocraft.mod.client.network.YgoClientNetworking;
 import com.ygocraft.mod.client.screen.BinderScreen;
+import com.ygocraft.mod.client.screen.ConfigScreen;
 import com.ygocraft.mod.client.screen.DiskScreen;
 import com.ygocraft.mod.client.screen.DuelScreen;
 import com.ygocraft.mod.client.screen.LobbyScreen;
@@ -59,6 +60,7 @@ public final class ThemeClientTest implements FabricClientGameTest {
                     String size = lang.substring(0, 2) + "_" + s[0] / s[2] + "x" + s[1] / s[2] + "_e" + s[2];
                     duel(ctx, size);
                     others(ctx, size);
+                    config(ctx, size);
                 }
             }
             ctx.runOnClient(mc -> ClientConfig.save(ClientConfig.current().withEffects(true)));
@@ -331,6 +333,21 @@ public final class ThemeClientTest implements FabricClientGameTest {
         cursor(ctx, key);
         ctx.getInput().pressMouse(0);
         ctx.waitTicks(6);
+    }
+
+    /** {@code /ygo config} : onglets, liste ouverte, règle de banlist. */
+    private static void config(ClientGameTestContext ctx, String size) {
+        String json = com.ygocraft.mod.config.ServerConfigLoader.defaultJson().toString();
+        show(ctx, "config", size, () -> new ConfigScreen(new Message.ConfigState(true, json, "v", List.of("lob", "mrd"), List.of("lob"), "", "")), mc -> {});
+        act(ctx, "config_duels", size, mc -> ((ConfigScreen) mc.gui.screen()).testTab("duel"));
+        act(ctx, "config_banlist", size, mc -> {
+            ((ConfigScreen) mc.gui.screen()).testTab("banlist");
+            ((ConfigScreen) mc.gui.screen()).testOpenList("banlist.forbidden", "");
+        });
+        ctx.runOnClient(mc -> ((ConfigScreen) mc.gui.screen()).testOpenList("banlist.ban_rules", ""));
+        ctx.waitTicks(3);
+        act(ctx, "config_regles", size, mc -> ((ConfigScreen) mc.gui.screen()).testScrollToBottom());
+        ctx.setScreen(() -> null);
     }
 
     // =========================================================================== autres écrans
