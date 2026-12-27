@@ -62,9 +62,6 @@ public final class Theme {
         return r.y() + 3 + h + 3;
     }
 
-    /** Bandeau de lapis en haut d'un écran entier (titre, solde, onglets). */
-    public static void topBar(GuiGraphicsExtractor g, int width, int h) { sprite(g, "header", -2, -2, width + 4, h + 2); }
-
     /** Bandeau d'une ligne en haut d'une stèle (mise en page fixe, titre dessiné par l'appelant en y + 5). */
     public static void band(GuiGraphicsExtractor g, Rect r) { sprite(g, "header", r.x() + 4, r.y() + 3, r.w() - 8, 13); }
 

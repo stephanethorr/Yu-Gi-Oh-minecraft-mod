@@ -91,7 +91,6 @@ public final class TradeScreen extends Screen {
         collectionSlots.clear();
         offerSlots.clear();
         Component title = Component.translatable("ygocraft.trade.title", state.partnerName());
-        Theme.topBar(g, width, 19);
         g.text(font, title, 12, 6, GOLD, true);
         WalletHud.amount(g, font, state.wallet(), 12 + font.width(title) + 20, 5, GOLD);   // pièce + solde
         if (!state.messageKey().isEmpty()) g.text(font, Component.translatable(state.messageKey()), 12, 21, RED, true);

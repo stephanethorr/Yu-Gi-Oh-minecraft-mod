@@ -171,7 +171,6 @@ public final class ConfigScreen extends Screen {
     public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
         hits.clear();
         int pw = Math.min(400, width - 12), px = (width - pw) / 2;
-        Theme.topBar(g, width, 14);
         g.text(font, title, px, 3, GOLD, true);
         int tx = px, ty = 16;
         for (String s : SECTIONS) {

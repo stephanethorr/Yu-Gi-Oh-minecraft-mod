@@ -258,7 +258,6 @@ public final class BinderScreen extends Screen {
         Runnable menu = null;                        // liste déroulante ouverte, dessinée en dernier
         String player = Minecraft.getInstance().getUser() == null ? "" : Minecraft.getInstance().getUser().getName();
         Component heading = Component.translatable("ygocraft.binder.heading", player);
-        Theme.topBar(g, width, 24);
         g.text(font, heading, 12, 9, GOLD, true);
         g.text(font, statsText(heading), 12 + font.width(heading) + 20, 9, TEXT, true);
 

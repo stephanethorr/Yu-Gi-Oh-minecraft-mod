@@ -111,7 +111,6 @@ public final class ShopScreen extends Screen {
         buttons.clear();
         cardHits.clear();
         Component title = Component.translatable("ygocraft.shop.title");
-        Theme.topBar(g, width, 20);
         g.text(font, title, 12, 6, GOLD, true);
         WalletHud.amount(g, font, state.wallet(), 12 + font.width(title) + 20, 5, GOLD);   // pièce + solde
         if (opening != null) drawOpening(g);
