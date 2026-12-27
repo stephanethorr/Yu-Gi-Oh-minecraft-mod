@@ -13,9 +13,14 @@ public record DeckProblem(Code code, long cardId, int expected, int actual) {
     public enum Code {
         UNKNOWN_CARD, MAIN_TOO_SMALL, MAIN_TOO_LARGE, EXTRA_TOO_LARGE, SIDE_TOO_LARGE,
         EXTRA_DECK_CARD_IN_MAIN, MAIN_DECK_CARD_IN_EXTRA, TOO_MANY_COPIES, FORBIDDEN,
-        BANLIST_LIMIT_EXCEEDED, NOT_ENOUGH_OWNED, NOT_UNLOCKED;
+        BANLIST_LIMIT_EXCEEDED, NOT_ENOUGH_OWNED, NOT_UNLOCKED, TYPE_BANNED;
 
         public String translationKey() { return "ygocraft.deck.problem." + name().toLowerCase(java.util.Locale.ROOT); }
+    }
+
+    /** {@link Code#TYPE_BANNED} : clé du nom du type interdit ({@code expected} = son {@code MonsterFrame}). */
+    public String typeKey() {
+        return "ygocraft.frame." + com.ygocraft.engine.card.MonsterFrame.values()[expected].name().toLowerCase(java.util.Locale.ROOT);
     }
 
     public static DeckProblem deck(Code code, int expected, int actual) { return new DeckProblem(code, 0, expected, actual); }

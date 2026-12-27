@@ -117,7 +117,7 @@ public final class ConfigScreen extends Screen {
     protected void init() {
         boxes.clear();
         for (Setting s : ConfigEditor.SETTINGS) {
-            if (s.type().isList() || s.type() == Type.BOOL || s.type() == Type.CHOICE) continue;
+            if (s.type().isList() || s.type() == Type.BOOL || s.type() == Type.CHOICE || s.type() == Type.TYPES) continue;
             EditBox box = box(label(s), 500);
             box.setResponder(text -> {
                 if (syncing) return;
@@ -232,9 +232,29 @@ public final class ConfigScreen extends Screen {
         return y + 4;
     }
 
+    /** Un interrupteur par type de monstres (2 rangées de 3) : rouge = interdit dans les decks. */
+    private void drawTypes(GuiGraphicsExtractor g, Setting s, JsonElement now, int px, int y, int pw, int mouseX, int mouseY) {
+        JsonArray banned = now instanceof JsonArray a ? a : new JsonArray();
+        var types = com.ygocraft.core.config.ServerConfig.BANNABLE_TYPES;
+        int w = (pw - 16) / 3;
+        for (int i = 0; i < types.size(); i++) {
+            var v = new JsonPrimitive(types.get(i).name().toLowerCase(Locale.ROOT));
+            boolean on = banned.contains(v);
+            Component name = Component.translatable("ygocraft.frame." + v.getAsString());
+            button(g, new Rect(px + 6 + i % 3 * (w + 2), y + i / 3 * 17, w, 14),
+                    Component.translatable(on ? "ygocraft.config.type.button_banned" : "ygocraft.config.type.button_allowed", name),
+                    on ? OFF : ON, mouseX, mouseY, () -> {
+                        JsonArray list = banned.deepCopy();
+                        if (!list.remove(v)) list.add(v);
+                        put(s, list);
+                    });
+        }
+    }
+
     private int drawSetting(GuiGraphicsExtractor g, Setting s, int px, int y, int pw, int mouseX, int mouseY, int top, int bottom) {
         var desc = font.split(Component.translatable("ygocraft.config.s." + s.path() + ".desc"), pw - 12);
-        int h = 20 + desc.size() * font.lineHeight + 2;
+        boolean types = s.type() == Type.TYPES;
+        int h = 20 + desc.size() * font.lineHeight + 2 + (types ? 34 : 0);
         JsonElement now = current(s);
         boolean valid = ConfigEditor.isValid(s, now);
         g.fill(px, y, px + pw, y + h, PANEL);
@@ -250,6 +270,8 @@ public final class ConfigScreen extends Screen {
         } else if (s.type() == Type.CHOICE) {
             button(g, c, Component.translatable("ygocraft.config.choice." + shown(now)), BUTTON, mouseX, mouseY,
                     () -> put(s, new JsonPrimitive(s.choices().get((s.choices().indexOf(shown(now)) + 1) % s.choices().size()))));
+        } else if (types) {
+            drawTypes(g, s, now, px, y + 20 + desc.size() * font.lineHeight + 2, pw, mouseX, mouseY);
         } else if (s.type().isList()) {
             button(g, c, Component.translatable(open.equals(s.path()) ? "ygocraft.config.screen.close" : "ygocraft.config.screen.edit",
                     entries(s, now).size()), BUTTON, mouseX, mouseY, () -> toggle(s.path()));

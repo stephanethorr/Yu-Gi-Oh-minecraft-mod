@@ -19,6 +19,7 @@
     "semi_limited": [],
     "_exemple_ids": "Interdire une carte précise : \"forbidden\": [12580477]  (Raigeki). 1 exemplaire : \"limited\" ; 2 : \"semi_limited\". L'ID est le numéro à 8 chiffres en bas à gauche de la carte.",
     "_comment_ban_rules": "ban_rules : interdit des catégories entières. Chaque { } est une règle ; une carte est interdite si elle remplit TOUS les critères d'UNE règle. Une liste [ ] = l'une des valeurs. Copiez des règles de _exemples_ban_rules dans ban_rules, puis /ygo reloadconfig. Une règle avec une faute est ignorée en entier (voir la console).",
+    "banned_types": [],
     "ban_rules": [],
     "_exemples_ban_rules": [
       { "_": "tous les monstres Synchro et Xyz", "frame": ["synchro", "xyz"] },

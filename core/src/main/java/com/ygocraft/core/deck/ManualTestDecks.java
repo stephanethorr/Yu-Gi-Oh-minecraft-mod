@@ -84,7 +84,7 @@ public final class ManualTestDecks {
         if (problems.isEmpty() || !deck.id().startsWith(ID_PREFIX) || !deck.side().isEmpty()) return;
         if (build(catalog, entries).stream().noneMatch(d -> d.copiesById().equals(deck.copiesById()))) return;
         problems.removeIf(p -> switch (p.code()) {
-            case NOT_UNLOCKED, FORBIDDEN, BANLIST_LIMIT_EXCEEDED -> true;
+            case NOT_UNLOCKED, FORBIDDEN, BANLIST_LIMIT_EXCEEDED, TYPE_BANNED -> true;
             default -> false;
         });
     }

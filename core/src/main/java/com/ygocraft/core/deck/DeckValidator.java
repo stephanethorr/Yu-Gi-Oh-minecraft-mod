@@ -39,6 +39,14 @@ public final class DeckValidator {
         this.unlock = unlock;
     }
 
+    private java.util.Set<com.ygocraft.engine.card.MonsterFrame> bannedTypes = java.util.Set.of();
+
+    /** Types de monstres interdits par le serveur : leurs cartes sont refusées avec le nom du type. */
+    public DeckValidator banTypes(java.util.Set<com.ygocraft.engine.card.MonsterFrame> types) {
+        bannedTypes = java.util.Set.copyOf(types);
+        return this;
+    }
+
     /** @param owned nombre d'exemplaires possédés par carte (collection du joueur) */
     public List<DeckProblem> validate(Deck deck, ToIntFunction<Long> owned) {
         List<DeckProblem> problems = new ArrayList<>();
@@ -69,7 +77,9 @@ public final class DeckValidator {
             if (copies > rules.maxCopies())
                 problems.add(DeckProblem.card(Code.TOO_MANY_COPIES, id, rules.maxCopies(), copies));
             int banMax = banlist.maxCopies(id, rules.maxCopies());
-            if (banMax == 0) problems.add(DeckProblem.card(Code.FORBIDDEN, id, 0, copies));
+            var type = com.ygocraft.core.config.ServerConfig.bannedType(catalog.find(id).get(), bannedTypes);
+            if (type != null) problems.add(DeckProblem.card(Code.TYPE_BANNED, id, type.ordinal(), copies));
+            else if (banMax == 0) problems.add(DeckProblem.card(Code.FORBIDDEN, id, 0, copies));
             else if (copies > banMax) problems.add(DeckProblem.card(Code.BANLIST_LIMIT_EXCEEDED, id, banMax, copies));
         }
 

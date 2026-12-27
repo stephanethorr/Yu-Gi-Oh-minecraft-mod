@@ -1,18 +1,23 @@
 package com.ygocraft.mod.config;
 
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.ygocraft.core.config.ConfigEditor;
 import com.ygocraft.core.protocol.Message;
+import com.ygocraft.engine.card.MonsterFrame;
 import com.ygocraft.mod.data.CardDataReloader;
 import com.ygocraft.mod.network.YgoNetworking;
 import net.minecraft.commands.Commands;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.List;
+import java.util.Locale;
 import java.util.concurrent.CompletableFuture;
 
 /** Côté serveur de {@code /ygo config} : droit opérateur vérifié à chaque fois, fichier lu et écrit hors du thread serveur. */
@@ -53,6 +58,43 @@ public final class ConfigService {
             YgoNetworking.send(player, msg);
         }));
     }
+
+    /** {@code /ygo config ban|unban <type>} (commande réservée aux opérateurs, console comprise). */
+    public static int banType(net.minecraft.commands.CommandSourceStack src, MonsterFrame type, boolean ban) {
+        MinecraftServer server = src.getServer();
+        String name = type.name().toLowerCase(Locale.ROOT);
+        CompletableFuture.supplyAsync(() -> {
+            try {
+                String json = Files.readString(ServerConfigLoader.path(), StandardCharsets.UTF_8);
+                JsonElement now = ConfigEditor.get(JsonParser.parseString(json).getAsJsonObject(), PATH);
+                JsonArray list = new JsonArray();
+                if (now != null && now.isJsonArray()) for (JsonElement e : now.getAsJsonArray())
+                    if (!e.getAsString().equalsIgnoreCase(name)) list.add(e);
+                if (ban) list.add(name);
+                JsonObject changes = new JsonObject();
+                changes.add(PATH, list);
+                return ConfigEditor.save(ServerConfigLoader.path(), ConfigEditor.version(json), changes, ServerConfigLoader.defaultJson());
+            } catch (Exception e) {
+                return new ConfigEditor.Result(ConfigEditor.Status.IO_ERROR, String.valueOf(e.getMessage()));
+            }
+        }).thenAccept(result -> server.execute(() -> {
+            if (result.status() != ConfigEditor.Status.SAVED) {
+                com.ygocraft.mod.YgoCraftMod.LOG.error("Could not save server.json: {} {}", result.status(), result.detail());
+                src.sendFailure(Component.translatable("ygocraft.config.error.write"));
+                return;
+            }
+            ServerConfigLoader.reloadAsync(server, key -> {
+                if (key.contains(".error.")) { src.sendFailure(Component.translatable(key)); return; }
+                src.sendSuccess(() -> Component.translatable(ban ? "ygocraft.config.type.banned" : "ygocraft.config.type.allowed",
+                        Component.translatable("ygocraft.frame." + name)), true);
+                if (!ServerConfigLoader.get().enforceBanlistInDuels())
+                    src.sendSuccess(() -> Component.translatable("ygocraft.config.type.not_enforced"), false);
+            });
+        }));
+        return 1;
+    }
+
+    private static final String PATH = "banlist.banned_types";
 
     public static void onSave(ServerPlayer player, Message.ConfigSave msg) {
         if (!allowed(player)) {
