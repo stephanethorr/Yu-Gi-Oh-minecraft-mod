@@ -346,10 +346,10 @@ final class ShspScriptsB {
 
     private static void vivid(EffectContext ctx, CardInstance guarded) {
         if (guarded == null || vividGuarded(ctx, guarded.uid) == null || !inHand(ctx)) return;
-        ctx.banishUntilNextStandbyFreeingZone(guarded, ctx.controller());
         CardInstance self = ctx.source();
-        if (guarded.zone() == ZoneType.BANISHED && inHand(ctx) && room(ctx))
-            ctx.specialSummon(self, ctx.controller(), ctx.choosePosition(self));
+        BattlePosition position = ctx.choosePosition(self);                  // toute question avant de toucher au Duel
+        ctx.banishUntilNextStandbyFreeingZone(guarded, ctx.controller());
+        if (guarded.zone() == ZoneType.BANISHED && inHand(ctx) && room(ctx)) ctx.specialSummon(self, ctx.controller(), position);
     }
 
     private static Cost discardSelf() {
