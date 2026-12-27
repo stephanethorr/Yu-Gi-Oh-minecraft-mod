@@ -863,6 +863,8 @@ public final class EffectParts {
         NEGATES_NEXT_ATTACK,
         /** ce monstre de la main, s'il est Invoqué Normalement, l'est sans Sacrifice ; seulement via restrictThisTurn (Ancient Gear Factory) */
         NORMAL_SUMMONED_WITHOUT_TRIBUTES,
+        /** comme NORMAL_SUMMONED_WITHOUT_TRIBUTES, mais pour une seule Invocation ce tour (Vampire Sorcerer) */
+        ONE_SUMMON_WITHOUT_TRIBUTES,
         /** depuis le Cimetière, une seule fois : les monstres concernés en main s'Invoquent Normalement sans Sacrifice (Necroshade) */
         GRAVEYARD_WAIVES_TRIBUTES,
         /** Au Cimetière, le tour où elle y est envoyée : 1 Invocation Normale du monstre du filtre avec 1 Sacrifice de moins (Constellar Sombre). */
@@ -1086,6 +1088,8 @@ public final class EffectParts {
          * cartes de SON contrôleur qui peuvent partir à sa place ; le joueur peut refuser (Slingen, Power Tool Dragon)
          */
         MAY_DESTROY_INSTEAD,
+        /** « If this card would be destroyed by a card effect, you can pay 500 LP instead » (Archfiend Giant), une fois tant que face recto : le filtre porte les conditions. */
+        MAY_PAY_500_INSTEAD_OF_EFFECT,
         /** Les effets (activés ou continus) des monstres face recto concernés sont annulés (Koa'ki Meiru Powerhand). */
         NEGATE_FIELD_EFFECTS_OF,
         /** Les effets activés des monstres concernés sont annulés, d'où qu'ils soient activés (Koa'ki Meiru Doom). */

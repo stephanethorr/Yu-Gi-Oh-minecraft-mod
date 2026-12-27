@@ -650,6 +650,8 @@ public interface EffectContext {
     boolean rankUpSummon(CardInstance xyz, CardInstance base, BattlePosition position);
     /** « You can Normal Summon 1 monster this turn for 1 less Tribute » (Amarylease). */
     void reduceNextNormalSummonTributes();
+    /** « 1 [filtre] monster you Normal Summon this turn can be Summoned without Tributing » : consommé par la 1re Invocation qui s'en sert. */
+    void oneSummonWithoutTributeThisTurn(EffectParts.CardFilter affected);
     /** Nombre de Matériels Xyz que la carte avait quand elle a quitté le Terrain. */
     int materialsWhenItLeftTheField(CardInstance c);
     /** La carte a été Invoquée Normalement / Spécialement ou Posée pendant ce tour (Number 92: Heart-eartH Dragon). */

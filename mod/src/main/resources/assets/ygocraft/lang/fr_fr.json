@@ -1852,5 +1852,7 @@
   "ygocraft.ui.action.activate.wolf_call": "Invoquer",
   "ygocraft.ui.action.activate.zereort_zero": "ATK à 0",
   "ygocraft.ui.action.activate.mist": "ATK à 0",
-  "ygocraft.option.harpie_dancer": "Invoquer Normalement un monstre VENT ?"
+  "ygocraft.option.harpie_dancer": "Invoquer Normalement un monstre VENT ?",
+  "ygocraft.select.pay_500_instead": "Payer 500 LP au lieu d'être détruite ?",
+  "ygocraft.select.declare_card_type": "Annoncez 1 type de carte"
 }

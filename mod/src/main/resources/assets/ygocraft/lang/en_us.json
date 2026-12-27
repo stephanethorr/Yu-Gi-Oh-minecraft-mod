@@ -1852,5 +1852,7 @@
   "ygocraft.ui.action.activate.wolf_call": "Summon",
   "ygocraft.ui.action.activate.zereort_zero": "ATK to 0",
   "ygocraft.ui.action.activate.mist": "ATK to 0",
-  "ygocraft.option.harpie_dancer": "Normal Summon a WIND monster?"
+  "ygocraft.option.harpie_dancer": "Normal Summon a WIND monster?",
+  "ygocraft.select.pay_500_instead": "Pay 500 LP instead of being destroyed?",
+  "ygocraft.select.declare_card_type": "Declare 1 card type"
 }
