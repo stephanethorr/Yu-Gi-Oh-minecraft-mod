@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "LVAL",
+  "name": {
+    "en": "Legacy of the Valiant"
+  },
+  "release_date": "2014-01-24",
+  "region": "TCG",
+  "category": "classic",
+  "card_count": 100,
+  "cards": "ygocraft:cards/lval.json",
+  "boosters": [
+    "ygocraft:lval_classic"
+  ],
+  "cover_card": 2830693
+}

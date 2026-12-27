@@ -23,10 +23,11 @@ def near(l):
     return f'{l}  ≈ {done[i][0]} ({where[i]})' if score(done[i][1])>.12 else l
 groups={'A':['Ghostrick'],
 'B':['Bujin'],
-'C':['Vampire','Malicevorous','Archfiend'],
-'D':['Noble Knight','Noble Arms',"Battlin' Boxer"],
-'E':['Mecha Phantom','Wyverburster','Collapserpent','Mythic','Number'],
-'F':['Secret Sect','Baby Raccoon','Xyz']}
+'C':["Gravekeeper",'Necrovalley'],
+'D':['Cyber Dragon','Cyber '],
+'E':['Chronomaly','Gimmick Puppet','Sylvan','Mystic Macrocarpa'],
+'F':['Utopia','ZW ','Number','Gagaga','Dododo'],
+'G':['Noble','Photon','Galaxy','Heraldr','Dragon Ritual']}
 names={k:[] for k in groups}; rest=[]
 for l in L:
     n=l.split(' (')[0]

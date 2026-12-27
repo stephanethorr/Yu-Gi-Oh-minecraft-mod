@@ -1,103 +1,136 @@
 # Cartes importées pas encore scriptées (travail à plusieurs) : tolérées par les tests. Vider à la fin.
-85463083 Ghostrick Ghoul
-83994433 Stardust Spark Dragon
-99902789 Chow Chow Chan
-35307484 Malicevorous Spoon
-61791132 Malicevorous Fork
-98780137 Malicevorous Knife
-24184846 Battlin' Boxer Rib Gardna
-61679541 Battlin' Boxer Rabbit Puncher
-97064649 Secret Sect Druid Wid
-24062258 Secret Sect Druid Dru
-50457953 Mythic Tree Dragon
-92841002 Mythic Water Dragon
-29330706 Armed Protector Dragon
-55735315 Soul Drain Dragon
-92729410 Baby Raccoon Ponpoko
-28118128 Baby Raccoon Tantan
-54512827 Ghostrick Lantern
-81907872 Ghostrick Specter
-27491571 Ghostrick Witch
-54490275 Ghostrick Yuki-onna
-80885284 Ghostrick Jiangshi
-16279989 Ghostrick Stein
-53678698 Bujin Mikazuchi
-89662736 Bujingi Crow
-16157341 Bujingi Ibis
-42551040 Bujingi Boar
-88940154 Bujingi Centipede
-15335853 Mecha Phantom Beast Sabre Hawk
-41329458 Mecha Phantom Beast Kalgriffin
-88728507 Vampire Sorcerer
-14212201 Shadow Vampire
-40607210 Vampire Grace
-17601919 Pumprincess the Princess of Ghosts
-53090623 Yellow-Bellied Oni
-80485722 Vampire Hunter
-16889337 Aratama
-43378076 Rasetsu
-89362180 Skelesaurus
-15767889 Knight Day Grepher
-42155488 Genomix Fighter
-78540593 Marina, Princess of Sunflowers
-15545291 Granmarg the Mega Monarch
-41039846 Swarm of Crows
-77428945 Terrene Toothed Tsuchinoko
-14812659 Risebell the Star Psycher
-40217358 Blue Duston
-77205367 Number C96: Dark Storm
-3790062 Number 65: Djinn Buster
-49195710 Number C65: King Overfiend
-76589815 Battlin' Boxer Cheat Commissioner
-2978414 Number 46: Dragluon
-39972129 Number 64: Ronin Raccoon Sandayu
-75367227 Ghostrick Alucard
-1855932 Bujintei Kagutsuchi
-38250531 Crimson Knight Vampire Bram
-64245689 Meliae of the Trees
-1639384 Divine Dragon Knight Felgrand
-37038993 Puralis, the Purple Pyrotile
-63422098 Giganticastle
-917796 Gagagatag
-36916401 Battlin' Boxing Spirits
-99795159 Ghostrick Mansion
-35183853 Bujin Regalia - The Mirror
-98672567 Pot of Dichotomy
-25067275 Swords at Dawn
-61466310 Return of the Monarchs
-98850929 Sacred Serpent's Wake
-24845628 Magicalized Duston Mop
-50243722 Burst Rebirth
-97738431 Numbers Overlay Boost
-23122036 Intrigue Shield
-50527144 Ghostrick Vanish
-86516889 Ghostrick Scare
-22900598 Vampire Takeover
-59305593 Mistake
-85893201 Chain Ignition
-22888900 Grisaille Prison
-58272005 Survival of the Fittest
-84677654 BIG Win!?
-11958188 Bujingi Raven
-58947797 Vampire Duke
-84341431 Archfiend Giant
-10736540 Lady of the Lake
-47120245 Noble Knight Borz
-83519853 Ignoble Knight of High Laundsallyn
-10613952 Sacred Noble Knight of King Artorigus
-46008667 Noble Arms - Excaliburn
-72497366 Sinister Yorishiro
-32995007 Celestial Wolf Lord, Blue Sirius
-60181553 Mira the Star-Bearer
-65737274 Dragard
-99234526 White Dragon Wyverburster
-35629124 Kidmodo Dragon
-25407643 Secret Sanctuary of the Spellcasters
-61901281 Black Dragon Collapserpent
-50789693 Armored Kappa
-97173708 Oh Tokenbaum!
-52575195 Vivid Knight
-68371799 Archfiend Commander
-47741109 Sylvan Snapdrassinagon
-31320433 Number 47: Nightmare Shark
-11682713 Sylvan Bladefender
+40941889 ZW - Asura Strike
+76436988 Gillagillancer
+2830693 Rainbow Kuriboh
+39229392 Overlay Sentinel
+75214390 Overlay Booster
+2618045 Photon Chargeman
+38007744 Chronomaly Moai Carrier
+65591858 Chronomaly Winged Sphinx
+1586457 Deep-Space Cruiser IX
+37984162 Gorgonic Golem
+64379261 Gorgonic Gargoyle
+90764875 Gorgonic Ghoul
+37168514 Gorgonic Cerberus
+63257623 Sylvan Peaskeeper
+99641328 Sylvan Komushroomo
+36046926 Sylvan Marshalleaf
+62434031 Sylvan Flowerknight
+99429730 Sylvan Guardioak
+25824484 Sylvan Hermitree
+61318483 Ghostrick Jackfrost
+98707192 Ghostrick Mary
+24101897 Ghostrick Nekomusume
+51196805 Ghostrick Skeleton
+97584500 Ghostrick Mummy
+23979249 Bujin Arasuda
+50474354 Bujingi Peacock
+86868952 Bujingi Swallow
+23857661 Bujingi Fox
+59251766 Bujingi Hare
+85646474 Gravekeeper's Nobleman
+22134079 Gravekeeper's Ambusher
+58139128 Gravekeeper's Shaman
+25524823 Gravekeeper's Oracle
+51912531 Mystic Macrocarpa Seed
+97317530 Kalantosa, Mystical Beast of the Forest
+24701235 Nikitama
+50896944 Black Brachios
+87294988 Chirubimé, Princess of Autumn Leaves
+23689697 Mobius the Mega Monarch
+50074392 Sirenorca
+86062400 Xyz Avenger
+12467005 Tackle Crusader
+59951714 Majiosheldon
+85346853 Paladin of Photon Dragon
+12744567 Number C101: Silent Honor DARK
+48739166 Number 101: Silent Honor ARK
+84124261 Number 39: Utopia Roots
+11522979 Number C69: Heraldry Crest of Horror
+47017574 Number C92: Heart-eartH Chaos Dragon
+84401683 Gorgonic Guardian
+10406322 Alsei, the Sylvan High Protector
+46895036 Ghostrick Dullahan
+73289035 Bujintei Tsukuyomi
+19684740 Fairy Knight Ingunar
+46772449 Evilswarm Exciton Knight
+72167543 Downerd Magician
+8561192 Leo, the Keeper of the Sacred Tree
+45950291 Rank-Up-Magic Astral Force
+71345905 Rank-Down-Magic Numeron Fall
+8339504 Xyz Shift
+34834619 Luminous Dragon Ritual
+70222318 Mount Sylvania
+7617062 Ghostrick Museum
+33611061 Bujinunity
+70000776 Hidden Temples of Necrovalley
+6595475 Onomatopaira
+32999573 Xyz Override
+65384188 Stand-Off
+1372887 Shared Ride
+38777931 Release, Reverse, Burst
+64161630 Purge Ray
+91650245 Sylvan Blessing
+37055344 Ghostrick-Go-Round
+63049052 Bujin Regalia - The Jewel
+90434657 Imperial Tombs of Necrovalley
+26822796 The Monarchs Awaken
+63227401 Skill Prisoner
+99311109 Oath of Companionship
+25700114 Duston Roller
+47077318 Sylvan Mikorange
+84472026 Ghostrick Yeti
+10860121 Bujingi Pavo
+46955770 Gravekeeper's Heretic
+73359475 Noble Knight Peredur
+19748583 Gwenhwyfar, Queen of Noble Arms
+46132282 Powered Inzektron
+72537897 Obedience Schooled
+8522996 The First Monarch
+72520073 Dark Artist
+85255550 Swordsman from a Distant Land
+96470883 Queen Angel of Roses
+23087070 Rose Witch
+75673220 Snapdragon
+77797992 Alpacaribou, Mystical Beast of the Forest
+53981499 Mighty Warrior
+57996334 Dododo Buster
+80208323 Interplanetarypurplythorny Beast
+15458892 Starship Spy Plane
+23893227 Cyber Dragon Core
+59281922 Cyber Dragon Drei
+86686671 Cyber Repair Plant
+12670770 Cyber Network
+58069384 Cyber Dragon Nova
+59036972 Mavelus
+10753491 Sylvan Cherubsprout
+55599882 Bujintervention
+92418590 Gimmick Puppet Dreary Doll
+39806198 Gimmick Puppet Magnet Doll
+5291803 Chronomaly Tula Guardian
+32696942 Big Belly Knight
+68084557 Power Tool Mecha Dragon
+4179255 Ancient Pixie Dragon
+67968069 Junk Puppet
+4357063 Chronomaly City Babylon
+30341772 Utopia Buster
+72837335 Chronomaly Gordian Knot
+8226374 Gimmick Puppet Humpty Dumpty
+34620088 Gimmick Puppet Shadow Feeler
+71015787 Silent Wobby
+7409792 Dynatherium
+8198620 Dragonecro Nethersoul Dragon
+34408491 Beelze of the Diabolic Dragons
+60992105 Blackfeather Darkrage Dragon
+6387204 Number C6: Chronomaly Chaos Atlandis
+33776843 Number C15: Gimmick Puppet Giant Hunter
+69170557 Number C40: Gimmick Puppet of Dark Strings
+6165656 Number C88: Gimmick Puppet Disaster Leo
+32559361 Number C9: Chaos Dyson Sphere
+69058960 Number 13: Embodiment of Crime
+95442074 Number 31: Embodiment of Punishment
+31437713 Number 82: Heartlandraco
+68836428 Tri-Edge Levia
+94220427 Rank-Up-Magic Argent Chaos Force
+21715135 Gagaga Academy Emergency Network
+67113830 Ghost of a Grudge

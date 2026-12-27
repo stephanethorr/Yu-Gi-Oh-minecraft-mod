@@ -464,7 +464,12 @@ public final class SealedBoosters {
             new Bundled("ygocraft:j1312_special", "Weekly Shonen Jump December 2013 membership promotional card"),
             new Bundled("ygocraft:priop_special", "Primal Origin Plus"),
             new Bundled("ygocraft:yz04_special", "Yu-Gi-Oh! ZEXAL Volume 4 promotional card"),
-            new Bundled("ygocraft:lvalsp_special", "Legacy of the Valiant Sneak Peek Participation Card"));
+            new Bundled("ygocraft:lvalsp_special", "Legacy of the Valiant Sneak Peek Participation Card"),
+            new Bundled("ygocraft:lval_classic", "Legacy of the Valiant"),
+            new Bundled("ygocraft:sdcr_special", "Cyber Dragon Revolution Structure Deck"),
+            new Bundled("ygocraft:ap04_special", "Astral Pack Four"),
+            new Bundled("ygocraft:lvde_special", "Legacy of the Valiant: Deluxe Edition"),
+            new Bundled("ygocraft:pgld_special", "Premium Gold"));
 
     /**
      * Ce qui peut se trouver tout seul (coffres, Booster aléatoire) : les extensions principales seulement, ni produit

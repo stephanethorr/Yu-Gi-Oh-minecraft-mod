@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Cyber Dragon Revolution Structure Deck"
+  },
+  "category": "special",
+  "price": 1000,
+  "sets": [
+    "SDCR"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [],
+  "cover_card": 74157028,
+  "image_url": "https://images.ygoprodeck.com/images/sets/SDCR.jpg"
+}

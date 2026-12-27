@@ -1,0 +1,583 @@
+{
+  "format": 1,
+  "set": "AP04",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-27",
+  "cards": [
+    {
+      "id": 15341821,
+      "set_number": "AP04-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Dandylion",
+        "fr": "Dandelion"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "plant",
+      "level": 3,
+      "atk": 300,
+      "def": 300,
+      "text": {
+        "en": "If this card is sent to the Graveyard: Special Summon 2 \"Fluff Tokens\" (Plant-Type/WIND/Level 1/ATK 0/DEF 0) in Defense Position. These Tokens cannot be Tributed for a Tribute Summon during the turn they are Special Summoned.",
+        "fr": "Si cette carte est envoyée au Cimetière : Invoquez Spécialement 2 \"Jeton Fluffy\" (Type Plante/VENT/Niveau 1/ATK 0/DEF 0) en Position de Défense. Ces Jetons ne peuvent pas être Sacrifiés pour une Invocation Sacrifice durant le tour où ils ont été Invoqués Spécialement."
+      },
+      "image": {
+        "id": 15341821
+      }
+    },
+    {
+      "id": 23434538,
+      "set_number": "AP04-EN002",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Maxx \"C\"",
+        "fr": "Cancrelat Maxx"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "insect",
+      "level": 2,
+      "atk": 500,
+      "def": 200,
+      "text": {
+        "en": "During either player's turn: You can send this card from your hand to the Graveyard; this turn, each time your opponent Special Summons a monster(s), immediately draw 1 card. You can only use 1 \"Maxx \"C\"\" per turn.",
+        "fr": "Durant le tour de chaque joueur : vous pouvez envoyer cette carte depuis votre main au Cimetière ; ce tour, chaque fois que votre adversaire Invoque Spécialement un ou plusieurs monstres, piochez immédiatement 1 carte. Vous ne pouvez utiliser qu'1 \"Cancrelat Maxx\" par tour."
+      },
+      "image": {
+        "id": 23434538
+      }
+    },
+    {
+      "id": 47355498,
+      "set_number": "AP04-EN003",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Necrovalley",
+        "fr": "Vallée Mortuaire"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "All \"Gravekeeper's\" monsters gain 500 ATK and DEF. Cards in the Graveyard cannot be banished. Negate any card effect that would move a card in the Graveyard to a different place. Negate any card effect that changes Types or Attributes in the Graveyard.",
+        "fr": "Tous les monstres \"Protecteurs du Tombeau\" gagnent 500 ATK/DEF. Les cartes dans le Cimetière ne peuvent pas être bannies. Annulez les effets de carte qui vont déplacer une carte dans le Cimetière à un autre endroit. Annulez les effets de carte qui changent les Types ou Attributs dans le Cimetière."
+      },
+      "image": {
+        "id": 47355498
+      }
+    },
+    {
+      "id": 2009101,
+      "set_number": "AP04-EN004",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Blackwing - Gale the Whirlwind",
+        "fr": "Aile Noire - Mistral le Tourbillon"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "DARK",
+      "race": "winged_beast",
+      "level": 3,
+      "atk": 1300,
+      "def": 400,
+      "text": {
+        "en": "If you control a \"Blackwing\" monster other than \"Blackwing - Gale the Whirlwind\", you can Special Summon this card (from your hand). Once per turn: You can target 1 face-up monster your opponent controls; that target's ATK and DEF become half its current ATK and DEF.",
+        "fr": "Si vous contrôlez un monstre \"Aile Noire\" (\"Aile Noire - Mistral le Tourbillon\" exclu), vous pouvez Invoquer Spécialement cette carte (depuis votre main). Une fois par tour : vous pouvez cibler 1 monstre face recto contrôlé par votre adversaire ; l'ATK/DEF de la cible deviennent la moitié de son ATK/DEF actuelles."
+      },
+      "image": {
+        "id": 2009101
+      }
+    },
+    {
+      "id": 85215458,
+      "set_number": "AP04-EN005",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Blackwing - Kalut the Moon Shadow",
+        "fr": "Aile Noire - Kalut l'Ombre de la Lune"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "winged_beast",
+      "level": 3,
+      "atk": 1400,
+      "def": 1000,
+      "text": {
+        "en": "During either player's Damage Step, when a \"Blackwing\" monster you control is attacking or being attacked: You can send this card from your hand to the Graveyard; that monster gains 1400 ATK until the end of this turn.",
+        "fr": "Durant la Damage Step de chaque joueur, lorsqu'un monstre \"Aile Noire\" que vous contrôlez attaque ou est attaqué : vous pouvez envoyer cette carte depuis votre main au Cimetière ; jusqu'à la fin de ce tour, le monstre gagne 1400 ATK."
+      },
+      "image": {
+        "id": 85215458
+      }
+    },
+    {
+      "id": 2980764,
+      "set_number": "AP04-EN006",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Consecrated Light",
+        "fr": "Lumière Sacrée"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 1,
+      "atk": 0,
+      "def": 0,
+      "text": {
+        "en": "Neither player can Normal or Special Summon DARK monsters or declare an attack with a DARK monster. This card cannot be destroyed by battle with a DARK monster, also you take no battle damage from that battle.",
+        "fr": "Aucun joueur ne peut ni Invoquer Normalement ou Spécialement de monstres TÉNÈBRES ni déclarer d'attaque avec un monstre TÉNÈBRES. Cette carte ne peut pas être détruite au combat avec un monstre TÉNÈBRES, et aussi, vous ne recevez aucun dommage de combat de ce combat."
+      },
+      "image": {
+        "id": 2980764
+      }
+    },
+    {
+      "id": 18964575,
+      "set_number": "AP04-EN007",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Swift Scarecrow",
+        "fr": "Attaque de l'Épouvantail"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 1,
+      "atk": 0,
+      "def": 0,
+      "text": {
+        "en": "When an opponent's monster declares a direct attack (Quick Effect): You can discard this card; negate the attack, then end the Battle Phase.",
+        "fr": "Lorsqu'un monstre de l'adversaire déclare une attaque directe (Effet Rapide) : vous pouvez défausser cette carte ; annulez l'attaque, puis terminez la Battle Phase."
+      },
+      "image": {
+        "id": 18964575
+      }
+    },
+    {
+      "id": 80321197,
+      "set_number": "AP04-EN008",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Crimson Blader",
+        "fr": "Épéiste Cramoisi"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "warrior",
+      "level": 8,
+      "atk": 2800,
+      "def": 2600,
+      "text": {
+        "en": "1 Tuner + 1 or more non-Tuner monsters\nIf this card destroys an opponent's monster by battle and sends it to the Graveyard: Your opponent cannot Normal or Special Summon Level 5 or higher monsters during their next turn.",
+        "fr": "1 Syntoniseur + 1 monstre non-Syntoniseur ou plus\nSi cette carte détruit un monstre de votre adversaire au combat et l'envoie au Cimetière : votre adversaire ne peut Invoquer ni Normalement ni Spécialement de monstres de min. Niveau 5 durant son prochain tour."
+      },
+      "image": {
+        "id": 80321197
+      }
+    },
+    {
+      "id": 63851864,
+      "set_number": "AP04-EN009",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Break! Draw!",
+        "fr": "Destruction et Pioche"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Equip only to a Machine monster. If the equipped monster destroys an opponent's monster by battle and sends it to the GY: Draw 1 card. Destroy this card during your 3rd End Phase after activation.",
+        "fr": "Équipable uniquement à un monstre Machine. Si le monstre équipé détruit un monstre de l'adversaire au combat et l'envoie au Cimetière : piochez 1 carte. Détruisez cette carte durant votre 3e End Phase après activation."
+      },
+      "image": {
+        "id": 63851864
+      }
+    },
+    {
+      "id": 88616795,
+      "set_number": "AP04-EN010",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Spellbook of Wisdom",
+        "fr": "Livre de Magie de la Sagesse"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Target 1 Spellcaster monster on the field, then activate 1 of these effects;\n● That face-up monster is unaffected by other Spell effects this turn.\n● That face-up monster is unaffected by Trap effects this turn.",
+        "fr": "Ciblez 1 monstre Magicien sur le Terrain, puis activez 1 de ces effets ;\n●Ce tour, le monstre face recto n'est pas affecté par d'autres effets de Magie.\n●Ce tour, le monstre face recto n'est pas affecté par des effets de Piège."
+      },
+      "image": {
+        "id": 88616795
+      }
+    },
+    {
+      "id": 61592395,
+      "set_number": "AP04-EN011",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Spellbook of Eternity",
+        "fr": "Livre de Magie de l'Éternité"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 of your banished \"Spellbook\" Spell Cards, except \"Spellbook of Eternity\"; add that target to your hand. You can only activate 1 \"Spellbook of Eternity\" per turn.",
+        "fr": "Ciblez 1 de vos Cartes Magie \"Livre de Magie\" bannies (\"Livre de Magie de l'Éternité\" exclu) ; ajoutez la cible à votre main. Vous ne pouvez activer qu'1 \"Livre de Magie de l'Éternité\" par tour."
+      },
+      "image": {
+        "id": 61592395
+      }
+    },
+    {
+      "id": 10719350,
+      "set_number": "AP04-EN012",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Fire Formation - Tensu",
+        "fr": "Formation Feu - Tensu"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "During your Main Phase, you can Normal Summon 1 Beast-Warrior monster in addition to your Normal Summon/Set. (You can only gain this effect once per turn.) All Beast-Warrior monsters you control gain 100 ATK.",
+        "fr": "Durant votre Main Phase, vous pouvez Invoquer Normalement 1 monstre Bête-Guerrier en plus de votre Invocation/Pose Normale. (Vous ne pouvez gagner cet effet qu'une fois par tour.) Tous les monstres Bête-Guerrier que vous contrôlez gagnent 100 ATK."
+      },
+      "image": {
+        "id": 10719350
+      }
+    },
+    {
+      "id": 73599290,
+      "set_number": "AP04-EN013",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Soul Drain",
+        "fr": "Absorption d'Âme"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Activate by paying 1000 LP. Monsters that are banished, as well as monsters in the GY, cannot activate their effects.",
+        "fr": "Activez en payant 1000 LP. Les monstres qui sont bannis, ainsi que les monstres dans le Cimetière, ne peuvent pas activer leurs effets."
+      },
+      "image": {
+        "id": 73599290
+      }
+    },
+    {
+      "id": 92944626,
+      "set_number": "AP04-EN014",
+      "rarity": "short_print",
+      "name": {
+        "en": "Wings of Wicked Flame",
+        "fr": "Ailes de la Flamme Malfaisante"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "pyro",
+      "level": 2,
+      "atk": 700,
+      "def": 600,
+      "text": {
+        "en": "Crimson wings of fire make this a very lethal creature.",
+        "fr": "Ses ailes de feu en font une créature vraiment redoutable."
+      },
+      "image": {
+        "id": 92944626
+      }
+    },
+    {
+      "id": 79106360,
+      "set_number": "AP04-EN015",
+      "rarity": "common",
+      "name": {
+        "en": "Morphing Jar #2",
+        "fr": "Morphojarre N°2"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 3,
+      "atk": 800,
+      "def": 700,
+      "text": {
+        "en": "FLIP: Shuffle all monsters on the field into the Deck. Then, each player excavates cards from the top of their Deck, until they excavate the same number of monsters they shuffled into their Main Deck. Special Summon all excavated Level 4 or lower monsters in face-down Defense Position, also send the remaining cards to the Graveyard.",
+        "fr": "FLIP : Mélangez tous les monstres sur le Terrain dans le Deck. Puis, chaque joueur dévoile des cartes du dessus de son Deck, jusqu'à dévoiler le même nombre de monstres qu'il a mélangés dans son Main Deck. Invoquez Spécialement tous les monstres de max. Niveau 4 dévoilés en Position de Défense face verso, et aussi, envoyez les cartes restantes au Cimetière."
+      },
+      "image": {
+        "id": 79106360
+      }
+    },
+    {
+      "id": 32362575,
+      "set_number": "AP04-EN016",
+      "rarity": "common",
+      "name": {
+        "en": "Magical Merchant",
+        "fr": "Marchand Ésotérique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "LIGHT",
+      "race": "insect",
+      "level": 1,
+      "atk": 200,
+      "def": 700,
+      "text": {
+        "en": "FLIP: Excavate cards from the top of your Deck until you excavate a Spell/Trap, then add that card to your hand, also send the remaining cards to the GY.",
+        "fr": "FLIP : Dévoilez des cartes du dessus de votre Deck jusqu'à dévoiler une Magie/Piège, puis ajoutez la carte à votre main, et aussi, envoyez les cartes restantes au Cimetière."
+      },
+      "image": {
+        "id": 32362575
+      }
+    },
+    {
+      "id": 48686504,
+      "set_number": "AP04-EN017",
+      "rarity": "common",
+      "name": {
+        "en": "Lonefire Blossom",
+        "fr": "Floraison de Feu"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "plant",
+      "level": 3,
+      "atk": 500,
+      "def": 1400,
+      "text": {
+        "en": "Once per turn: You can Tribute 1 face-up Plant monster; Special Summon 1 Plant monster from your Deck.",
+        "fr": "Une fois par tour : vous pouvez Sacrifier 1 monstre Plante face recto ; Invoquez Spécialement 1 monstre Plante depuis votre Deck."
+      },
+      "image": {
+        "id": 48686504
+      }
+    },
+    {
+      "id": 42009836,
+      "set_number": "AP04-EN018",
+      "rarity": "common",
+      "name": {
+        "en": "Fossil Dyna Pachycephalo",
+        "fr": "Fossile Dyna Pachycéphalosaure"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 4,
+      "atk": 1200,
+      "def": 1300,
+      "text": {
+        "en": "If this card is flipped face-up: Destroy all Special Summoned monsters on the field. Neither player can Special Summon monsters.",
+        "fr": "Si cette carte est retournée face recto : détruisez tous les monstres Invoqués Spécialement sur le Terrain. Aucun joueur ne peut Invoquer Spécialement de monstres."
+      },
+      "image": {
+        "id": 42009836
+      }
+    },
+    {
+      "id": 11819616,
+      "set_number": "AP04-EN019",
+      "rarity": "common",
+      "name": {
+        "en": "Tytannial, Princess of Camellias",
+        "fr": "Tytannial, Princesse des Camélias"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "plant",
+      "level": 8,
+      "atk": 2800,
+      "def": 2600,
+      "text": {
+        "en": "When a card or effect is activated that targets a card(s) on the field (Quick Effect): You can Tribute 1 face-up Plant monster; negate the activation, and if you do, destroy it.",
+        "fr": "Lorsqu'une carte ou un effet qui cible une ou plusieurs cartes sur le Terrain est activé (Effet Rapide) : vous pouvez Sacrifier 1 monstre Plante face recto ; annulez l'activation, et si vous le faites, détruisez-la."
+      },
+      "image": {
+        "id": 11819616
+      }
+    },
+    {
+      "id": 19139516,
+      "set_number": "AP04-EN020",
+      "rarity": "common",
+      "name": {
+        "en": "Scrap Beast",
+        "fr": "Bête de Ferraille"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 4,
+      "atk": 1600,
+      "def": 1300,
+      "text": {
+        "en": "If this face-up Defense Position card is targeted for an attack, at the end of the Battle Phase: Destroy this card. If this card is destroyed by the effect of a \"Scrap\" card and sent to the Graveyard: You can target 1 \"Scrap\" monster in your Graveyard, except \"Scrap Beast\"; add that target to your hand.",
+        "fr": "Si cette carte en Position de Défense face recto est ciblée par une attaque, à la fin de la Battle Phase : détruisez cette carte. Si cette carte est détruite par l'effet d'une carte \"Ferraille\" et envoyée au Cimetière : vous pouvez cibler 1 monstre \"Ferraille\" (\"Bête de Ferraille\" exclu) dans votre Cimetière ; ajoutez la cible à votre main."
+      },
+      "image": {
+        "id": 19139516
+      }
+    },
+    {
+      "id": 18631392,
+      "set_number": "AP04-EN021",
+      "rarity": "common",
+      "name": {
+        "en": "Ma'at",
+        "fr": "Ma'at"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 10,
+      "atk": -1,
+      "def": -1,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must be Special Summoned (from your hand) by sending 1 LIGHT Dragon-Type monster and 1 LIGHT Fairy-Type monster you control to the Graveyard, and cannot be Special Summoned by other ways. Once per turn: You can declare 3 card names; excavate the top 3 cards of your Deck, add any of them that you named to your hand, also send the remaining cards to the Graveyard. This card's ATK and DEF each become equal to the number of cards added to your hand by this effect x 1000.",
+        "fr": "Ni Invocable Normalement ni Posable. Uniquement Invocable Spécialement (depuis votre main) en envoyant 1 monstre LUMIÈRE de Type Dragon et 1 monstre LUMIÈRE de Type Elfe que vous contrôlez au Cimetière, et non Invocable Spécialement autrement. Une fois par tour : vous pouvez déclarer 3 noms de carte ; dévoilez les 3 cartes du dessus de votre Deck, ajoutez celles des noms déclarés à votre main, et aussi, envoyez les cartes restantes au Cimetière. L'ATK/DEF de cette carte deviennent égales au nombre de cartes ajoutées à votre main par cet effet x 1000."
+      },
+      "image": {
+        "id": 18631392
+      }
+    },
+    {
+      "id": 59036972,
+      "set_number": "AP04-EN022",
+      "rarity": "short_print",
+      "name": {
+        "en": "Mavelus",
+        "fr": "Mavelus"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        72842870,
+        92944626
+      ],
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 4,
+      "atk": 1300,
+      "def": 900,
+      "text": {
+        "en": "\"Tyhone\" + \"Wings of Wicked Flame\"",
+        "fr": "\"Tyhone\" + \"Ailes de la Flamme Malfaisante\""
+      },
+      "image": {
+        "id": 59036972
+      }
+    },
+    {
+      "id": 58577036,
+      "set_number": "AP04-EN023",
+      "rarity": "common",
+      "name": {
+        "en": "Reasoning",
+        "fr": "Raisonnement"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Your opponent declares a monster Level from 1 to 12. Excavate cards from the top of your Deck until you excavate a monster that can be Normal Summoned/Set, then, if that monster is the same Level as the one declared by your opponent, send all excavated cards to the GY. If not, Special Summon the excavated monster, also send the remaining cards to the GY.",
+        "fr": "Votre adversaire déclare un Niveau de monstre de 1 à 12. Dévoilez des cartes du dessus de votre Deck jusqu'à dévoiler un monstre qui est Invocable/Posable Normalement, puis, si le monstre est du même Niveau que celui déclaré par votre adversaire, envoyez toutes les cartes dévoilées au Cimetière. Sinon, Invoquez Spécialement le monstre dévoilé, et aussi, envoyez les cartes restantes au Cimetière."
+      },
+      "image": {
+        "id": 58577036
+      }
+    },
+    {
+      "id": 22796548,
+      "set_number": "AP04-EN024",
+      "rarity": "common",
+      "name": {
+        "en": "Archfiend's Oath",
+        "fr": "Serment de l'Archdémon"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Once per turn: You can pay 500 Life Points, then declare 1 card name; excavate the top card of your Deck, and if it is the declared card, add it to your hand. Otherwise, send it to the Graveyard.",
+        "fr": "Une fois par tour : vous pouvez payer 500 LP, puis déclarez 1 nom de carte ; dévoilez la carte du dessus de votre Deck, et si c'est la carte déclarée, ajoutez-la à votre main. Sinon, envoyez-la au Cimetière."
+      },
+      "image": {
+        "id": 22796548
+      }
+    },
+    {
+      "id": 71645242,
+      "set_number": "AP04-EN025",
+      "rarity": "common",
+      "name": {
+        "en": "Black Garden",
+        "fr": "Jardin Infernal"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "If a monster(s) is Normal or Special Summoned face-up, except by the effect of \"Black Garden\": Halve its ATK, then, the controller of that monster Special Summons 1 \"Rose Token\" (Plant/DARK/Level 2/ATK 800/DEF 800) to their opponent's field in Attack Position. (This ATK loss remains even if this card leaves the field.) You can target 1 monster in your GY with ATK equal to the total ATK of all Plant monsters on the field; destroy this card and as many Plant monsters on the field as possible, then, if you destroyed all of them, Special Summon that targeted monster.",
+        "fr": "Si un ou plusieurs monstres sont Invoqués Normalement ou Spécialement face recto, sauf par l'effet de \"Jardin Infernal\" : divisez par deux son ATK, puis, le contrôleur du monstre Invoque Spécialement 1 \"Jeton Rose\" (Plante/TÉNÈBRES/Niveau 2/ATK 800/DEF 800) sur le Terrain de son adversaire en Position d'Attaque. (Cette perte d'ATK reste même si cette carte quitte le Terrain.) Vous pouvez cibler 1 monstre dans votre Cimetière avec une ATK égale à la somme des ATK de tous les monstres Plante sur le Terrain ; détruisez cette carte et autant de monstres Plante sur le Terrain que possible, puis, si vous les avez tous détruits, Invoquez Spécialement le monstre ciblé."
+      },
+      "image": {
+        "id": 71645242
+      }
+    },
+    {
+      "id": 48445393,
+      "set_number": "AP04-EN026",
+      "rarity": "common",
+      "name": {
+        "en": "Scrapstorm",
+        "fr": "Orage de Ferraille"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Target 1 \"Scrap\" monster you control; send 1 \"Scrap\" monster from your Deck to the Graveyard, then draw 1 card, then destroy that monster.",
+        "fr": "Ciblez 1 monstre \"Ferraille\" que vous contrôlez ; envoyez 1 monstre \"Ferraille\" depuis votre Deck au Cimetière, puis piochez 1 carte, puis détruisez le monstre."
+      },
+      "image": {
+        "id": 48445393
+      }
+    }
+  ]
+}

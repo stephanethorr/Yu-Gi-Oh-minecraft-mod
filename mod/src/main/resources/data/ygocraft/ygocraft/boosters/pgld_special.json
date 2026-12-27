@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Premium Gold"
+  },
+  "category": "special",
+  "price": 100,
+  "sets": [
+    "PGLD"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 9,
+      "weights": {
+        "rare": 26,
+        "secret_rare": 1
+      }
+    }
+  ],
+  "cover_card": 92418590,
+  "image_url": "https://images.ygoprodeck.com/images/sets/PGLD.jpg"
+}
