@@ -7,6 +7,8 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
 
 ## Écarts restants (connus)
 
+- Granmarg the Mega Monarch : la pioche regarde l'Attribut imprimé du monstre Sacrifié (un Skelesaurus devenu TERRE ne la
+  donne pas). Pourquoi : le moteur ne mémorise pas l'Attribut au moment du Sacrifice.
 - Sinister Yorishiro : un monstre Posé face verso n'est pas protégé, bien que le texte dise « Summoned/Set ». Pourquoi : on suit le script EDOPro (cible face
   recto). Et si la destruction arrive après qu'un effet a déjà modifié le duel, le Piège est envoyé sans demander (même
   limite que Lead Yoke).
