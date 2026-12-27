@@ -1,5 +1,6 @@
 package com.ygocraft.mod.client.screen;
 
+import com.ygocraft.mod.client.api.Theme;
 import com.ygocraft.core.deck.DeckEditor;
 import com.ygocraft.core.deck.DeckProblem;
 import com.ygocraft.core.profile.CollectionQuery;
@@ -45,11 +46,9 @@ import java.util.Set;
  * retire un exemplaire. Tout est fait par le serveur ({@code DeckEdit} → {@code DeckState}).</p>
  */
 public final class BinderScreen extends Screen {
-    private static final int BG = 0xFF0E1118, PANEL = 0xE0101420, TEXT = 0xFFFFFFFF, DIM = 0xFFA0A8B8, GOLD = 0xFFFFC83D,
-            BUTTON = 0xFF2E3B55, BUTTON_HOVER = 0xFF41557D, BUTTON_ON = 0xFF8A6A1E, FILTER_BG = 0xFF141A28,
-            RED = 0xFFFF6B6B, GREEN = 0xFF7CE08A, SURPLUS = 0xFFFF9F40;
+    private static final int TEXT = Theme.TEXT, DIM = Theme.DIM, GOLD = Theme.GOLD, RED = Theme.RED, GREEN = Theme.GREEN, SURPLUS = 0xFFFF9F40;
     private static final int TAB_Y = 6, TAB_H = 14, DECK_ROW_H = 10;
-    private static final int COLS = 10, ROWS = 4, BAR_Y = 28, BAR_H = 16, CHIP_H = 11, ROW_STEP = 13;
+    private static final int COLS = 10, ROWS = 4, BAR_Y = 28, BAR_H = 16, CHIP_H = 11, FIELD_H = 15, MENU_ROW = 12;
     private static final CardKind[] KINDS = CardKind.values();
 
     /** {@code key} identifie le bouton (tests, vérification de mise en page). */
@@ -61,8 +60,10 @@ public final class BinderScreen extends Screen {
     private Rect searchRect = new Rect(0, 0, 0, 0);
     private boolean filtersOpen;
     private Rect filterPanel;
-    private int filterScroll, filterMaxScroll;
-    private List<UiButton> lastPlacedChips = List.of();     // toutes les pastilles du panneau (même hors écran), pour les tests
+    private String openMenu = "";                 // liste déroulante ouverte (critère de filtre, ou « Actions » du deck)
+    private Rect menuRect;                       // sa place à la dernière image
+    private int menuScroll, menuMaxScroll;
+    private final Map<String, String> menuOf = new LinkedHashMap<>();   // choix → sa liste, même fermée (tests)
     private final List<UiButton> buttons = new ArrayList<>();
     private final List<Rect> cellRects = new ArrayList<>();
     private int hovered = -1;
@@ -170,11 +171,19 @@ public final class BinderScreen extends Screen {
     public Message.DeckState deckState() { return decks; }
 
     /** Largeur du panneau de droite (détail de carte, ou gestionnaire de decks). */
-    private int sideWidth() { return deckMode ? Math.max(190, width * 3 / 10) : Math.max(140, width / 5); }
+    private int sideWidth() { return deckMode ? Math.max(cardColumn() > 0 ? 156 : 190, width * 3 / 10) : Math.max(140, width / 5); }
+
+    /** Éditeur : largeur de la colonne du milieu (carte survolée en grand) ; 0 = fenêtre trop petite, la fiche est une bulle. */
+    private int cardColumn() { return deckMode && width >= 470 ? Math.max(112, width / 4) : 0; }
 
     private Rect sidePanel() {
         int w = sideWidth();
         return new Rect(width - w - 12, 54, w, height - 54 - 34);
+    }
+
+    private Rect cardPanel() {
+        Rect side = sidePanel();
+        return new Rect(side.x() - 12 - cardColumn(), side.y(), cardColumn(), side.h());
     }
 
     private void deckEdit(Message.DeckOp op, String deckId, String name, long cardId, DeckEditor.Section section) {
@@ -197,13 +206,13 @@ public final class BinderScreen extends Screen {
         searchRect = new Rect(12, BAR_Y, sw, BAR_H);
         search = new EditBox(font, searchRect.x(), searchRect.y(), searchRect.w(), searchRect.h(),
                 Component.translatable("ygocraft.binder.search"));
-        search.setHint(Component.translatable("ygocraft.binder.search"));
+        search.setHint(Component.literal(font.plainSubstrByWidth(Component.translatable("ygocraft.binder.search").getString(), sw - 8)));
         search.setValue(filter.search());
         search.setResponder(text -> apply(filter.withSearch(text)));
         addRenderableWidget(search);
         if (deckMode) {
             Rect p = sidePanel();
-            nameRect = new Rect(p.x() + 20, p.y() + 4, p.w() - 40, 14);
+            nameRect = new Rect(p.x() + 23, p.y() + 5, p.w() - 29, 14);
             nameBox = new EditBox(font, nameRect.x(), nameRect.y(), nameRect.w(), nameRect.h(),
                     Component.translatable("ygocraft.deck.ui.name"));
             nameBox.setHint(Component.translatable("ygocraft.deck.ui.name"));
@@ -236,7 +245,7 @@ public final class BinderScreen extends Screen {
 
     @Override
     public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
-        g.fill(0, 0, width, height, BG);
+        Theme.wall(g, width, height);
     }
 
     @Override
@@ -245,10 +254,13 @@ public final class BinderScreen extends Screen {
         buttons.clear();
         cellRects.clear();
         banIcons.clear();
+        menuOf.clear();
+        Runnable menu = null;                        // liste déroulante ouverte, dessinée en dernier
         String player = Minecraft.getInstance().getUser() == null ? "" : Minecraft.getInstance().getUser().getName();
         Component heading = Component.translatable("ygocraft.binder.heading", player);
-        g.text(font, heading, 12, 10, GOLD, true);
-        g.text(font, statsText(heading), 12 + font.width(heading) + 20, 10, DIM, true);
+        Theme.topBar(g, width, 24);
+        g.text(font, heading, 12, 9, GOLD, true);
+        g.text(font, statsText(heading), 12 + font.width(heading) + 20, 9, TEXT, true);
 
         layoutTabs();
         if (deckMode && gallery) {                       // galerie de decks : pas de collection ni de barre de filtres
@@ -260,21 +272,28 @@ public final class BinderScreen extends Screen {
             return;
         }
         search.setVisible(true);
-        if (nameBox != null) nameBox.setVisible(true);
+        if (nameBox != null) nameBox.setVisible(!filtersOpen);
         layoutTopBar();
 
         // grille de cartes
         int detailW = sideWidth();
-        int gridX = 12, gridY = 54, gridW = width - detailW - 36, gridH = height - gridY - 34;
-        int cellW = Math.min(gridW / COLS, (int) (gridH / ROWS / (86.0 / 59.0)));
+        int gridX = 12, gridY = 54, gridW = width - detailW - 36 - (cardColumn() > 0 ? cardColumn() + 12 : 0), gridH = height - gridY - 34;
+        int cols = COLS, cellW = 0;                   // colonnes : autant qu'il en faut pour les plus grandes cartes possibles
+        for (int c = COLS; c >= 5; c--) {
+            int w = Math.min(gridW / c, (int) (gridH / ((CollectionQuery.PAGE_SIZE + c - 1) / c) / (86.0 / 59.0)));
+            if (w > cellW) { cellW = w; cols = c; }
+        }
         int cellH = (int) Math.round(cellW * 86.0 / 59.0);
         int gap = Math.max(2, cellW / 14);
         int cw = cellW - gap, ch = cellH - gap;
         hovered = -1;
+        Theme.inset(g, new Rect(gridX - 5, gridY - 5, gridW + 8, gridH + 9));
+        boolean covered = filtersOpen && filterPanel != null && filterPanel.contains(mouseX, mouseY)
+                || !openMenu.isEmpty() && menuRect != null && menuRect.contains(mouseX, mouseY);
         for (int i = 0; i < page.entries().size(); i++) {
-            Rect r = new Rect(gridX + (i % COLS) * cellW, gridY + (i / COLS) * cellH, cw, ch);
+            Rect r = new Rect(gridX + (i % cols) * cellW, gridY + (i / cols) * cellH, cw, ch);
             cellRects.add(r);
-            if (!filtersOpen && r.contains(mouseX, mouseY)) hovered = i;
+            if (!covered && r.contains(mouseX, mouseY)) hovered = i;
         }
         Map<Long, Integer> inDeck = new HashMap<>();
         if (deckMode && decks != null)
@@ -288,41 +307,51 @@ public final class BinderScreen extends Screen {
         int py = height - 26;
         buttons.add(new UiButton("prev", new Rect(gridX, py, 24, 18), Component.literal("<"), false,
                 () -> request(page.page() - 1)));
-        g.centeredText(font, Component.translatable("ygocraft.binder.page", page.page() + 1, page.pageCount(), page.matching()),
-                gridX + 120, py + 5, TEXT);
-        buttons.add(new UiButton("next", new Rect(gridX + 216, py, 24, 18), Component.literal(">"), false,
+        boolean compact = deckMode || width < 400;               // place pour les messages, ou pour « Vendre surplus »
+        int nav = compact ? 116 : 216;
+        g.centeredText(font, compact ? Component.literal((page.page() + 1) + " / " + page.pageCount())
+                : Component.translatable("ygocraft.binder.page", page.page() + 1, page.pageCount(), page.matching()), gridX + nav / 2 + 12, py + 5, TEXT);
+        buttons.add(new UiButton("next", new Rect(gridX + nav, py, 24, 18), Component.literal(">"), false,
                 () -> request(page.page() + 1)));
 
         if (deckMode) {
             hoveredDeckCard = testDeckRowCard;
-            drawDeckPanel(g, sidePanel(), mouseX, mouseY);
-            // bas d'écran : refus de la dernière opération, sinon nom de la carte survolée
-            int bx = gridX + 250, bw = Math.max(0, gridX + gridW - bx);
-            if (coverPick)                                     // mode « Choisir la couverture »
-                g.text(font, font.plainSubstrByWidth(Component.translatable("ygocraft.deck.ui.pick_cover").getString(), bw), bx, py + 5, GOLD, false);
-            else if (shownError != null && System.currentTimeMillis() < errorUntil)
-                g.text(font, font.plainSubstrByWidth(Component.translatable(shownError).getString(), bw), bx, py + 5, shownOk ? GREEN : RED, false);
+            menu = drawDeckPanel(g, sidePanel(), covered ? -1 : mouseX, covered ? -1 : mouseY);
+            // bas d'écran : message (couverture à choisir, refus, deck exporté), sinon nom de la carte survolée
+            Component line = null;
+            int color = GOLD;
+            if (coverPick) line = Component.translatable("ygocraft.deck.ui.pick_cover");
+            else if (shownError != null && System.currentTimeMillis() < errorUntil) {
+                line = Component.translatable(shownError);
+                color = shownOk ? GREEN : RED;
+            } else if (hoveredDeckCard != 0 && detailMaxScroll > 0) line = Component.translatable("ygocraft.deck.ui.shift_hint");
             else if (hovered >= 0 && info(page.entries().get(hovered).cardId()) != null)
-                g.text(font, font.plainSubstrByWidth(info(page.entries().get(hovered).cardId()).name(), bw), bx, py + 5, GOLD, false);
+                line = Component.literal(info(page.entries().get(hovered).cardId()).name());
+            int bx = gridX + nav + 32;
+            if (line != null) Theme.fitted(g, font, line, new Rect(bx, py + 5, width - 12 - bx, 18), color);
         } else {
             Rect detailRect = drawSellBar(g, sidePanel(), py);
             drawDetail(g, detailRect, hovered >= 0 ? page.entries().get(hovered).cardId() : focusCard);
         }
         drawButtons(g, buttons, mouseX, mouseY);
-        if (deckMode && !filtersOpen) {                  // éditeur de deck : bulle de détail de la carte survolée
+        if (deckMode && (!filtersOpen || cardColumn() > 0)) {      // éditeur de deck : fiche de la carte survolée, au milieu ou en bulle
             // carte survolée dans la grille, sinon dans la liste du deck (nom seul) : fiche complète (effet, niveau, ATK…)
             long pid = hovered >= 0 ? page.entries().get(hovered).cardId() : hoveredDeckCard != 0 ? hoveredDeckCard : testPopupCard;
-            if (pid != 0) {
-                int pw = Math.min(sideWidth(), gridW / 2 + 20);
+            if (cardColumn() > 0) drawDetail(g, cardPanel(), pid != 0 ? pid : lastHoveredId);   // la dernière reste affichée
+            else if (pid != 0) {
+                int pw = Math.min(sideWidth(), hovered >= 0 ? gridW / 2 + 20 : gridW + 3);
                 boolean onRight = hovered >= 0 && cellRects.get(hovered).x() + cellRects.get(hovered).w() / 2 > gridX + gridW / 2;
                 Rect pr = new Rect(onRight ? gridX : gridX + gridW - pw, gridY, pw, gridH);   // du côté opposé au curseur
                 g.nextStratum();
                 drawDetail(g, pr, pid);
-                g.outline(pr.x(), pr.y(), pr.w(), pr.h(), GOLD);
             }
         }
-        if (filtersOpen) { g.nextStratum(); drawFilterPanel(g, mouseX, mouseY); }   // nouvelle couche : recouvre aussi le texte
+        if (filtersOpen) { g.nextStratum(); menu = drawFilterPanel(g, mouseX, mouseY); }   // nouvelle couche : recouvre aussi le texte
         super.extractRenderState(g, mouseX, mouseY, partialTick);   // champ de recherche
+        Theme.field(g, search);
+        if (nameBox != null) Theme.field(g, nameBox);
+        menuRect = null;
+        if (menu != null) menu.run();
     }
 
     /**
@@ -347,7 +376,7 @@ public final class BinderScreen extends Screen {
                 : page.surplusCards() > 0 && owned <= 3 ? Component.translatable("ygocraft.binder.sell.hint") : null;
         if (owned <= 3 && status == null) return side;
         int sy = side.y() + side.h() - 18;
-        g.fill(side.x(), sy - 2, side.x() + side.w(), side.y() + side.h(), PANEL);
+        Theme.inset(g, new Rect(side.x(), sy - 1, side.w(), 20));
         int x = side.x() + side.w();
         if (owned > 3) {
             Component label = Component.translatable("ygocraft.binder.sell.one");
@@ -356,9 +385,10 @@ public final class BinderScreen extends Screen {
             buttons.add(new UiButton("sell:one", new Rect(x - w, sy, w, 18), label, false, () -> sell(id, false)));
             x -= w + 4;
         }
-        if (status != null && x - side.x() > 24)
-            g.text(font, font.plainSubstrByWidth(status.getString(), x - side.x() - 6), side.x() + 4, sy + 5,
-                    sellStatus != null && status == sellStatus ? (sellStatusError ? RED : GREEN) : DIM, false);
+        int room = x - side.x() - 8;
+        if (status != null && room > 20)
+            Theme.fitted(g, font, status, new Rect(side.x() + 4, font.width(status) <= room ? sy + 5 : sy + 1, room, 17),
+                    sellStatus != null && status == sellStatus ? (sellStatusError ? RED : GREEN) : DIM);
         return new Rect(side.x(), side.y(), side.w(), side.h() - 22);
     }
 
@@ -409,12 +439,20 @@ public final class BinderScreen extends Screen {
                 () -> apply(filter.withSort(keys[(filter.sort().ordinal() + 1) % keys.length], filter.descending())));
         int n = filter.activeCriteria() - (filter.kinds().isEmpty() ? 0 : 1);
         Component fl = n > 0 ? Component.translatable("ygocraft.binder.filters_n", n) : Component.translatable("ygocraft.binder.filters");
-        x = addRight(x, "filters", fl, filtersOpen || n > 0, () -> { filtersOpen = !filtersOpen; filterScroll = 0; });
-        for (int i = KINDS.length - 1; i >= 0; i--) {
-            CardKind k = KINDS[i];
-            x = addRight(x, "kind:" + k.name(), Component.translatable("ygocraft.binder.kind." + k.name().toLowerCase(Locale.ROOT)),
-                    filter.kinds().contains(k), () -> apply(filter.withKinds(toggle(filter.kinds(), k))));
-        }
+        x = addRight(x, "filters", fl, filtersOpen || n > 0, () -> { filtersOpen = !filtersOpen; openMenu = ""; });
+        List<UiButton> kinds = kindChips();
+        kindsInBar = x - kinds.stream().mapToInt(b -> b.rect().w() + 3).sum() > searchRect.x() + searchRect.w() + 6 + font.width("desc") + 8;
+        if (kindsInBar) for (UiButton b : kinds.reversed()) x = addRight(x, b.key(), b.label(), b.active(), b.onClick());
+    }
+
+    private boolean kindsInBar;                  // Monstres / Magies / Pièges : dans la barre, ou dans les filtres si elle est trop courte
+
+    private List<UiButton> kindChips() {
+        List<UiButton> out = new ArrayList<>();
+        for (CardKind k : KINDS)
+            out.add(chip("kind:" + k.name(), Component.translatable("ygocraft.binder.kind." + k.name().toLowerCase(Locale.ROOT)),
+                    filter.kinds().contains(k), () -> apply(filter.withKinds(toggle(filter.kinds(), k)))));
+        return out;
     }
 
     private int addRight(int right, String key, Component label, boolean active, Runnable onClick) {
@@ -426,32 +464,31 @@ public final class BinderScreen extends Screen {
     private void drawButtons(GuiGraphicsExtractor g, List<UiButton> list, int mouseX, int mouseY) {
         for (UiButton b : list) {
             Rect r = b.rect();
-            int bg = b.active() ? BUTTON_ON : r.contains(mouseX, mouseY) ? BUTTON_HOVER : BUTTON;
-            g.fill(r.x(), r.y(), r.x() + r.w(), r.y() + r.h(), bg);
-            g.outline(r.x(), r.y(), r.w(), r.h(), b.active() ? GOLD : 0xFF6A7FA8);
-            g.centeredText(font, b.label(), r.x() + r.w() / 2, r.y() + (r.h() - 8) / 2 + (r.h() < 14 ? 1 : 0), TEXT);
+            // confirmation d'une vente ou d'une suppression : ocre
+            Theme.Style style = b.key().equals("deck:rename") ? Theme.Style.MAIN : !b.active() ? Theme.Style.STD : b.key().equals("sell:all") || b.key().equals("deck:delete") ? Theme.Style.DANGER : Theme.Style.ON;
+            Theme.button(g, font, r, b.label(), style, true, r.contains(mouseX, mouseY));
         }
     }
 
     // =========================================================================== panneau de filtres
 
-    private record Section(String title, List<UiButton> chips) {}
+    /** Un critère = une liste déroulante. {@code any} remet le critère à zéro ; {@code multi} : plusieurs choix possibles. */
+    private record Section(String title, List<UiButton> chips, boolean multi, Runnable any) {}
 
-    /** Panneau par-dessus la grille et le détail : une ligne (ou plus) de pastilles par critère. */
-    private void drawFilterPanel(GuiGraphicsExtractor g, int mouseX, int mouseY) {
-        Rect p = new Rect(12, 50, width - 24, height - 50 - 32);
-        filterPanel = p;
-        g.fill(p.x(), p.y(), p.x() + p.w(), p.y() + p.h(), FILTER_BG);
-        g.outline(p.x(), p.y(), p.w(), p.h(), 0xFF6A7FA8);
-
+    /**
+     * Petit panneau sous le bouton « Filtres » : une liste déroulante par critère, les résultats restent visibles dessous.
+     * @return de quoi dessiner la liste ouverte (par-dessus tout le reste), ou {@code null}
+     */
+    private Runnable drawFilterPanel(GuiGraphicsExtractor g, int mouseX, int mouseY) {
         List<Section> sections = new ArrayList<>();
+        if (!kindsInBar) sections.add(new Section("ygocraft.binder.filter.kind", kindChips(), true, () -> apply(filter.withKinds(Set.of()))));
         List<UiButton> attrs = new ArrayList<>();
         for (Attribute a : Attribute.values()) {
             if (!page.availableAttributes().contains(a) && !filter.attributes().contains(a)) continue;
             attrs.add(chip("attr:" + a.name(), Component.translatable("ygocraft.attribute." + a.name().toLowerCase(Locale.ROOT)),
                     filter.attributes().contains(a), () -> apply(filter.withAttributes(toggle(filter.attributes(), a)))));
         }
-        sections.add(new Section("ygocraft.binder.filter.attribute", attrs));
+        sections.add(new Section("ygocraft.binder.filter.attribute", attrs, true, () -> apply(filter.withAttributes(Set.of()))));
         List<UiButton> levels = new ArrayList<>();
         for (int l = 0; l <= CollectionQuery.MAX_LEVEL; l++) {
             int lv = l;
@@ -459,131 +496,174 @@ public final class BinderScreen extends Screen {
             levels.add(chip("level:" + l, Component.literal(String.valueOf(l)), filter.levels().contains(l),
                     () -> apply(filter.withLevels(toggle(filter.levels(), lv)))));
         }
-        sections.add(new Section("ygocraft.binder.filter.level", levels));
+        sections.add(new Section("ygocraft.binder.filter.level", levels, true, () -> apply(filter.withLevels(Set.of()))));
         List<UiButton> races = new ArrayList<>();
         for (MonsterRace r : MonsterRace.values()) {
             if (!page.availableRaces().contains(r) && !filter.races().contains(r)) continue;
             races.add(chip("race:" + r.name(), Component.translatable("ygocraft.race." + r.name().toLowerCase(Locale.ROOT)),
                     filter.races().contains(r), () -> apply(filter.withRaces(toggle(filter.races(), r)))));
         }
-        sections.add(new Section("ygocraft.binder.filter.race", races));
+        sections.add(new Section("ygocraft.binder.filter.race", races, true, () -> apply(filter.withRaces(Set.of()))));
         List<UiButton> spells = new ArrayList<>();
         for (SpellType t : SpellType.values())
             spells.add(chip("spell:" + t.name(), Component.translatable("ygocraft.spell_type." + t.name().toLowerCase(Locale.ROOT)),
                     filter.spellTypes().contains(t), () -> apply(filter.withSpellTypes(toggle(filter.spellTypes(), t)))));
-        sections.add(new Section("ygocraft.binder.filter.spell", spells));
+        sections.add(new Section("ygocraft.binder.filter.spell", spells, true, () -> apply(filter.withSpellTypes(Set.of()))));
         List<UiButton> traps = new ArrayList<>();
         for (TrapType t : TrapType.values())
             traps.add(chip("trap:" + t.name(), Component.translatable("ygocraft.trap_type." + t.name().toLowerCase(Locale.ROOT)),
                     filter.trapTypes().contains(t), () -> apply(filter.withTrapTypes(toggle(filter.trapTypes(), t)))));
-        sections.add(new Section("ygocraft.binder.filter.trap", traps));
+        sections.add(new Section("ygocraft.binder.filter.trap", traps, true, () -> apply(filter.withTrapTypes(Set.of()))));
 
         // ---- critères avancés (proposés même si aucune carte ne les utilise encore)
         CollectionQuery.More more = filter.more();
         int[] stats = {0, 500, 1000, 1500, 2000, 2500, 3000};
         sections.add(new Section("ygocraft.binder.filter.atk_min", boundChips("atkmin", stats, more.atkMin(),
-                v -> apply(filter.withMore(more.withAtk(v, more.atkMax()))))));
+                v -> apply(filter.withMore(more.withAtk(v, more.atkMax())))), false, () -> apply(filter.withMore(more.withAtk(-1, more.atkMax())))));
         sections.add(new Section("ygocraft.binder.filter.atk_max", boundChips("atkmax", stats, more.atkMax(),
-                v -> apply(filter.withMore(more.withAtk(more.atkMin(), v))))));
+                v -> apply(filter.withMore(more.withAtk(more.atkMin(), v)))), false, () -> apply(filter.withMore(more.withAtk(more.atkMin(), -1)))));
         sections.add(new Section("ygocraft.binder.filter.def_min", boundChips("defmin", stats, more.defMin(),
-                v -> apply(filter.withMore(more.withDef(v, more.defMax()))))));
+                v -> apply(filter.withMore(more.withDef(v, more.defMax())))), false, () -> apply(filter.withMore(more.withDef(-1, more.defMax())))));
         sections.add(new Section("ygocraft.binder.filter.def_max", boundChips("defmax", stats, more.defMax(),
-                v -> apply(filter.withMore(more.withDef(more.defMin(), v))))));
+                v -> apply(filter.withMore(more.withDef(more.defMin(), v)))), false, () -> apply(filter.withMore(more.withDef(more.defMin(), -1)))));
         List<UiButton> frames = new ArrayList<>();
         for (MonsterFrame fr : MonsterFrame.values())
             frames.add(chip("frame:" + fr.name(), Component.translatable("ygocraft.frame." + fr.name().toLowerCase(Locale.ROOT)),
                     more.frames().contains(fr), () -> apply(filter.withMore(more.withFrames(toggle(more.frames(), fr))))));
-        sections.add(new Section("ygocraft.binder.filter.frame", frames));
+        sections.add(new Section("ygocraft.binder.filter.frame", frames, true, () -> apply(filter.withMore(more.withFrames(Set.of())))));
         List<UiButton> abilities = new ArrayList<>();
         for (MonsterAbility ab : MonsterAbility.values())
             abilities.add(chip("ability:" + ab.name(), Component.translatable("ygocraft.ability." + ab.name().toLowerCase(Locale.ROOT)),
                     more.abilities().contains(ab), () -> apply(filter.withMore(more.withAbilities(toggle(more.abilities(), ab))))));
-        sections.add(new Section("ygocraft.binder.filter.ability", abilities));
+        sections.add(new Section("ygocraft.binder.filter.ability", abilities, true, () -> apply(filter.withMore(more.withAbilities(Set.of())))));
         List<UiButton> links = new ArrayList<>();
         for (int l = 1; l <= 8; l++) {
             int lv = l;
             links.add(chip("link:" + l, Component.literal(String.valueOf(l)), more.linkRatings().contains(l),
                     () -> apply(filter.withMore(more.withLinkRatings(toggle(more.linkRatings(), lv))))));
         }
-        sections.add(new Section("ygocraft.binder.filter.link", links));
+        sections.add(new Section("ygocraft.binder.filter.link", links, true, () -> apply(filter.withMore(more.withLinkRatings(Set.of())))));
         List<UiButton> scales = new ArrayList<>();
         for (int s = 0; s <= 13; s++) {
             int sv = s;
             scales.add(chip("scale:" + s, Component.literal(String.valueOf(s)), more.scales().contains(s),
                     () -> apply(filter.withMore(more.withScales(toggle(more.scales(), sv))))));
         }
-        sections.add(new Section("ygocraft.binder.filter.scale", scales));
+        sections.add(new Section("ygocraft.binder.filter.scale", scales, true, () -> apply(filter.withMore(more.withScales(Set.of())))));
         List<UiButton> setChips = new ArrayList<>();
         java.util.TreeSet<String> setCodes = new java.util.TreeSet<>(page.availableSets());
         setCodes.addAll(more.sets());
         for (String code : setCodes)
             setChips.add(chip("set:" + code, Component.literal(code), more.sets().contains(code),
                     () -> apply(filter.withMore(more.withSets(toggle(more.sets(), code))))));
-        sections.add(new Section("ygocraft.binder.filter.set", setChips));
+        sections.add(new Section("ygocraft.binder.filter.set", setChips, true, () -> apply(filter.withMore(more.withSets(Set.of())))));
         List<UiButton> rarityChips = new ArrayList<>();
         java.util.TreeSet<String> rarities = new java.util.TreeSet<>(page.availableRarities());
         rarities.addAll(more.rarities());
         for (String r : rarities)
             rarityChips.add(chip("rarity:" + r, Component.translatable("ygocraft.rarity." + r), more.rarities().contains(r),
                     () -> apply(filter.withMore(more.withRarities(toggle(more.rarities(), r))))));
-        sections.add(new Section("ygocraft.binder.filter.rarity", rarityChips));
+        sections.add(new Section("ygocraft.binder.filter.rarity", rarityChips, true, () -> apply(filter.withMore(more.withRarities(Set.of())))));
         List<UiButton> copies = new ArrayList<>();
         for (int n : new int[]{2, 3})
             copies.add(chip("copies:" + n, Component.translatable("ygocraft.binder.filter.copies_n", n), more.minCopies() == n,
                     () -> apply(filter.withMore(more.withMinCopies(more.minCopies() == n ? 0 : n)))));
-        sections.add(new Section("ygocraft.binder.filter.copies", copies));
+        sections.add(new Section("ygocraft.binder.filter.copies", copies, false, () -> apply(filter.withMore(more.withMinCopies(0)))));
 
-        // mise en page en flux : titre de section à gauche (colonne fixe), pastilles à la suite, retour à la ligne
-        int labelW = 0;
-        for (Section s : sections) labelW = Math.max(labelW, font.width(Component.translatable(s.title())));
-        int left = p.x() + 6, chipsX = left + labelW + 6, right = p.x() + p.w() - 6;
-        int bar = CHIP_H + 8;                               // barre fixe en haut : « Réinitialiser »
-        int top = p.y() + bar + 4 - filterScroll, y = top;
-        List<UiButton> placed = new ArrayList<>();
-        List<int[]> titles = new ArrayList<>();
-        for (int si = 0; si < sections.size(); si++) {
-            Section s = sections.get(si);
-            titles.add(new int[]{si, y});
-            int x = chipsX;
-            if (s.chips().isEmpty()) { y += ROW_STEP + 3; continue; }
-            for (UiButton c : s.chips()) {
-                int w = c.rect().w();
-                if (x + w > right && x > chipsX) { x = chipsX; y += ROW_STEP; }
-                placed.add(new UiButton(c.key(), new Rect(x, y, w, CHIP_H), c.label(), c.active(), c.onClick()));
-                x += w + 3;
-            }
-            y += ROW_STEP + 3;
-        }
+        // deux ou trois colonnes de listes, juste sous la barre
+        int w = Math.min(width - 24, 480), cols = w >= 380 ? 3 : 2, rows = (sections.size() + cols - 1) / cols;
+        Rect p = new Rect(width - 12 - w, 48, w, 21 + rows * (FIELD_H + 3) + 5);
+        filterPanel = p;
+        buttons.removeIf(b -> overlaps(b.rect(), p));              // recouverts : pas cliquables à travers le panneau
+        Theme.panel(g, p, true);
+        Theme.sprite(g, "header", p.x() + 4, p.y() + 3, p.w() - 8, 15);
+        g.text(font, Component.translatable("ygocraft.binder.filter.active", filter.activeCriteria()), p.x() + 8, p.y() + 7, GOLD, true);
         Component clear = Component.translatable("ygocraft.binder.filter.clear");
-        int cw = font.width(clear) + 10;
-        filterMaxScroll = Math.max(0, y + filterScroll - (p.y() + p.h() - 6));
-
-        g.enableScissor(p.x() + 1, p.y() + bar, p.x() + p.w() - 1, p.y() + p.h() - 1);
-        for (int[] t : titles)
-            g.text(font, Component.translatable(sections.get(t[0]).title()), left, t[1] + 2, GOLD, false);
-        if (sections.get(2).chips().isEmpty())
-            g.text(font, Component.translatable("ygocraft.binder.filter.none"), chipsX, titles.get(2)[1] + 2, DIM, false);
-        // seules les pastilles visibles sont cliquables
-        lastPlacedChips = List.copyOf(placed);
-        List<UiButton> visible = placed.stream()
-                .filter(b -> b.rect().y() >= p.y() + bar && b.rect().y() + b.rect().h() <= p.y() + p.h()).toList();
-        drawButtons(g, visible, mouseX, mouseY);
-        g.disableScissor();
-        buttons.addAll(visible);
-        // barre fixe : nombre de critères actifs + « Réinitialiser » (toujours visible, quel que soit le défilement)
-        g.fill(p.x() + 1, p.y() + 1, p.x() + p.w() - 1, p.y() + bar - 2, 0xFF1B2233);
-        g.text(font, Component.translatable("ygocraft.binder.filter.active", filter.activeCriteria()), left, p.y() + 6, DIM, false);
-        UiButton clearButton = new UiButton("clear", new Rect(right - cw, p.y() + 3, cw, CHIP_H + 2), clear, false,
-                () -> apply(filter.cleared()));
+        int cw = font.width(clear) + 10, inner = p.w() - 14, fieldW = (inner - 3 * (cols - 1)) / cols;
+        UiButton clearButton = new UiButton("clear", new Rect(p.x() + p.w() - 7 - cw, p.y() + 4, cw, CHIP_H + 1), clear, false,
+                () -> { openMenu = ""; apply(filter.cleared()); });
         drawButtons(g, List.of(clearButton), mouseX, mouseY);
         buttons.add(clearButton);
+        Runnable menu = null;
+        for (int i = 0; i < sections.size(); i++) {
+            Section s = sections.get(i);
+            Rect r = new Rect(p.x() + 7 + i % cols * (fieldW + 3), p.y() + 21 + i / cols * (FIELD_H + 3), fieldW, FIELD_H);
+            for (UiButton c : s.chips()) menuOf.put(c.key(), s.title());
+            drawField(g, r, s, r.contains(mouseX, mouseY));
+            if (s.chips().isEmpty()) continue;
+            buttons.add(new UiButton("field:" + s.title(), r, Component.empty(), false, () -> toggleMenu(s.title())));
+            if (openMenu.equals(s.title())) menu = () -> drawMenu(g, r, options(s), true, mouseX, mouseY);
+        }
+        return menu;
     }
 
+    /** Liste déroulante fermée : critère à gauche, choix en cours à droite (en or s'il y en a un). */
+    private void drawField(GuiGraphicsExtractor g, Rect r, Section s, boolean hover) {
+        String chosen = String.join(", ", s.chips().stream().filter(UiButton::active).map(b -> b.label().getString()).toList());
+        boolean on = !chosen.isEmpty(), empty = s.chips().isEmpty();
+        Component title = Component.translatable(s.title());
+        Theme.inset(g, r);
+        g.outline(r.x(), r.y(), r.w(), r.h(), !empty && hover || on || openMenu.equals(s.title()) ? GOLD : 0xFF6B4E22);
+        g.text(font, title, r.x() + 4, r.y() + 4, DIM, false);
+        String value = on ? chosen : Component.translatable(empty ? "ygocraft.binder.filter.none" : "ygocraft.binder.filter.any").getString();
+        int room = r.w() - font.width(title) - 22;
+        if (font.width(value) > room) value = font.plainSubstrByWidth(value, room - font.width("…")) + "…";
+        g.text(font, value, r.x() + r.w() - 14 - font.width(value), r.y() + 4, on ? GOLD : empty ? 0xFF6E6052 : TEXT, false);
+        g.text(font, "\u25BC", r.x() + r.w() - 11, r.y() + 4, empty ? 0xFF6E6052 : GOLD, false);
+    }
 
-    /** Pastilles d'une borne (ATK/DEF min ou max) : « — » = sans borne, sinon une valeur ; un seul choix à la fois. */
+    /** Choix d'un critère, « Tous » en tête. Un seul choix possible : la liste se referme aussitôt. */
+    private List<UiButton> options(Section s) {
+        List<UiButton> out = new ArrayList<>();
+        out.add(chip("any:" + s.title(), Component.translatable("ygocraft.binder.filter.any"), s.chips().stream().noneMatch(UiButton::active),
+                () -> { openMenu = ""; s.any().run(); }));
+        for (UiButton c : s.chips())
+            out.add(s.multi() ? c : chip(c.key(), c.label(), c.active(), () -> { openMenu = ""; c.onClick().run(); }));
+        return out;
+    }
+
+    private void toggleMenu(String id) {
+        openMenu = openMenu.equals(id) ? "" : id;
+        menuScroll = 0;
+        confirmDelete = false;
+    }
+
+    /** Liste ouverte sous (ou sur) {@code anchor}, en plusieurs colonnes si elle est longue ; molette s'il n'y a pas la place. */
+    private void drawMenu(GuiGraphicsExtractor g, Rect anchor, List<UiButton> options, boolean checks, int mouseX, int mouseY) {
+        int n = options.size(), pad = checks ? 18 : 8, below = height - 4 - anchor.y() - anchor.h(), above = anchor.y() - 4;
+        boolean down = below >= n * MENU_ROW + 10 || below >= above;
+        int fit = Math.max(1, ((down ? below : above) - 10) / MENU_ROW);
+        int cell = options.stream().mapToInt(b -> font.width(b.label())).max().orElse(0) + pad;
+        int cols = Math.clamp((n + fit - 1) / fit, 1, Math.max(1, (width - 24) / cell)), rows = (n + cols - 1) / cols, shown = Math.min(rows, fit);
+        if (cols == 1) cell = Math.max(cell, anchor.w() - 10);
+        menuMaxScroll = rows - shown;
+        menuScroll = Math.clamp(menuScroll, 0, menuMaxScroll);
+        int w = cols * cell + 10 + (menuMaxScroll > 0 ? 5 : 0), h = shown * MENU_ROW + 10;
+        Rect r = new Rect(Math.clamp(anchor.x(), 4, Math.max(4, width - 4 - w)), down ? anchor.y() + anchor.h() : anchor.y() - h, w, h);
+        menuRect = r;
+        buttons.removeIf(b -> overlaps(b.rect(), r));
+        g.nextStratum();
+        Theme.panel(g, r, true);
+        for (int i = 0; i < n; i++) {
+            int row = i % rows - menuScroll;
+            if (row < 0 || row >= shown) continue;
+            UiButton o = options.get(i);
+            Rect c = new Rect(r.x() + 5 + i / rows * cell, r.y() + 5 + row * MENU_ROW, cell, MENU_ROW);
+            boolean hover = c.contains(mouseX, mouseY);
+            if (hover) g.fill(c.x(), c.y(), c.x() + c.w(), c.y() + c.h(), 0x40F2C14E);
+            if (checks) {
+                g.outline(c.x() + 3, c.y() + 2, 8, 8, o.active() || hover ? GOLD : Theme.GOLD_DARK);
+                if (o.active()) g.fill(c.x() + 5, c.y() + 4, c.x() + 9, c.y() + 8, GOLD);
+            }
+            g.text(font, o.label(), c.x() + pad - 4, c.y() + 2, o.active() && !checks ? RED : o.active() || hover ? GOLD : TEXT, false);
+            buttons.add(new UiButton(o.key(), c, o.label(), o.active(), o.onClick()));
+        }
+        Theme.scrollbar(g, r.x() + w - 8, r.y() + 5, shown * MENU_ROW, menuScroll, shown, rows);
+    }
+
+    /** Choix d'une borne (ATK/DEF min ou max) : un seul à la fois. */
     private List<UiButton> boundChips(String key, int[] values, int current, java.util.function.IntConsumer set) {
         List<UiButton> out = new ArrayList<>();
-        out.add(chip(key + ":any", Component.literal("—"), current < 0, () -> set.accept(-1)));
         for (int v : values) out.add(chip(key + ":" + v, Component.literal(String.valueOf(v)), current == v, () -> set.accept(v)));
         return out;
     }
@@ -607,33 +687,21 @@ public final class BinderScreen extends Screen {
             if (info != null) g.text(font, font.plainSubstrByWidth(info.name(), r.w() - 3), r.x() + 2, r.y() + 2, 0xFF000000, false);
         }
         String count = "x" + e.count();
-        int bw = font.width(count) + 6;
-        g.fill(r.x() + r.w() - bw - 1, r.y() + r.h() - 12, r.x() + r.w() - 1, r.y() + r.h() - 1, 0xD0000000);
-        g.text(font, count, r.x() + r.w() - bw + 2, r.y() + r.h() - 10, e.count() > 3 ? SURPLUS : e.count() == 3 ? GOLD : TEXT, false);
-        if (!deckMode && e.cardId() == focusCard) g.outline(r.x() - 1, r.y() - 1, r.w() + 2, r.h() + 2, GOLD);   // carte cliquée
+        Theme.tag(g, font, count, r.x() + r.w(), r.y() + r.h(), r.w() * 3 / 5, e.count() > 3 ? SURPLUS : e.count() == 3 ? GOLD : TEXT, true, 1);
+        if (!deckMode && e.cardId() == focusCard) Theme.frame(g, r, GOLD);   // carte cliquée
         int used = inDeck.getOrDefault(e.cardId(), 0);
         if (used > 0) {                                        // exemplaires déjà dans le deck édité
-            String u = String.valueOf(used);
-            int uw = font.width(u) + 6;
-            g.fill(r.x() + 1, r.y() + 1, r.x() + 1 + uw, r.y() + 12, used >= e.count() ? 0xE0803020 : 0xE0206030);
-            g.text(font, u, r.x() + 4, r.y() + 3, TEXT, false);
+            Theme.tag(g, font, String.valueOf(used), r.x(), r.y() + r.h(), r.w() * 2 / 5, used >= e.count() ? RED : 0xFF8FB4FF, false, 1);
         }
-        // liste du serveur, comme dans le vrai jeu : rond barré (interdite), « 1 » (limitée), « 2 » (semi-limitée) ;
-        // dessinée après le compteur du deck (en haut à gauche) pour ne jamais être recouverte
+        // liste du serveur, comme dans le vrai jeu : rond barré (interdite), « 1 » (limitée), « 2 » (semi-limitée)
         int ban = BanlistIcon.drawTopRight(g, font, e.cardId(), r.x(), r.y(), r.w(), BanlistIcon.sizeFor(r.w()));
         if (ban >= 0) banIcons.put("cell:" + e.cardId(), ban);
         if (hover) {
-            g.outline(r.x() - 1, r.y() - 1, r.w() + 2, r.h() + 2, 0xFFFFF2C0);
-            g.outline(r.x() - 3, r.y() - 3, r.w() + 6, r.h() + 6, 0x60FFC83D);
+            Theme.frame(g, r, 0xFFFFF2C0);
         }
     }
 
     // =========================================================================== onglet Decks
-
-    /**
-     * Gestionnaire de decks : choix du deck (◀ nom ▶, le nom est modifiable), actions, compteurs, problèmes du
-     * {@code DeckValidator}, puis la liste des cartes du deck (clic = retirer un exemplaire ; molette pour défiler).
-     */
 
     /**
      * Galerie de l'onglet Decks : une case par deck (carte de couverture, nom, Main / Extra / Side, validité, deck
@@ -642,23 +710,22 @@ public final class BinderScreen extends Screen {
     private void drawGallery(GuiGraphicsExtractor g, int mouseX, int mouseY) {
         deckRows.clear();
         int ax = 12, ay = 34, aw = width - 24, ah = height - ay - 10;
-        g.text(font, Component.translatable("ygocraft.deck.ui.my_decks"), ax, ay, GOLD, false);
+        g.text(font, Component.translatable("ygocraft.deck.ui.my_decks"), ax, ay, GOLD, true);
         // « Importer » (presse-papiers) en haut à droite de la galerie, et le dernier message
-        Component imp = Component.translatable("ygocraft.deck.ui.import_clipboard");
+        Component imp = Component.translatable(width < 400 ? "ygocraft.deck.ui.import" : "ygocraft.deck.ui.import_clipboard");
         Rect ib = new Rect(ax + aw - font.width(imp) - 12, ay - 3, font.width(imp) + 12, 13);
         boolean ih = ib.contains(mouseX, mouseY);
-        g.fill(ib.x(), ib.y(), ib.x() + ib.w(), ib.y() + ib.h(), ih ? 0xF0304060 : PANEL);
-        g.outline(ib.x(), ib.y(), ib.w(), ib.h(), ih ? GOLD : 0xFF6A7FA8);
-        g.text(font, imp, ib.x() + 6, ib.y() + 3, TEXT, false);
+        Theme.button(g, font, ib, imp, Theme.Style.STD, true, ih);
         deckRows.add(new UiButton("deck:import", ib, Component.empty(), false, this::importDeck));
         if (shownError != null && System.currentTimeMillis() < errorUntil) {
             Component msg = Component.translatable(shownError);
             int mx = ax + font.width(Component.translatable("ygocraft.deck.ui.my_decks")) + 12;
-            g.text(font, font.plainSubstrByWidth(msg.getString(), Math.max(0, ib.x() - mx - 6)), mx, ay, shownOk ? GREEN : RED, false);
+            int room = Math.max(20, ib.x() - mx - 6);
+            Theme.fitted(g, font, msg, new Rect(mx, font.width(msg) <= room ? ay : ay - 4, room, 14), shownOk ? GREEN : RED);
         }
         ay += 12; ah -= 12;
         List<Message.DeckSummary> list = decks == null ? List.of() : decks.decks();
-        int tileW = 92, cardW = 44, cardH = (int) Math.round(cardW * 86.0 / 59.0), tileH = cardH + 34, gap = 8;
+        int tileW = 92, cardW = 44, cardH = (int) Math.round(cardW * 86.0 / 59.0), tileH = cardH + 38, gap = 8;
         int cols = Math.max(2, (aw + gap) / (tileW + gap));
         int total = list.size() + 1, rows = (total + cols - 1) / cols;
         galleryMaxScroll = Math.max(0, rows * (tileH + gap) - ah);
@@ -669,11 +736,10 @@ public final class BinderScreen extends Screen {
             Rect t = new Rect(x0 + (i % cols) * (tileW + gap), ay + (i / cols) * (tileH + gap) - galleryScroll, tileW, tileH);
             if (t.y() + t.h() < ay || t.y() > ay + ah) continue;
             boolean hover = t.contains(mouseX, mouseY) && mouseY >= ay && mouseY <= ay + ah;
-            g.fill(t.x(), t.y(), t.x() + t.w(), t.y() + t.h(), hover ? 0xF0242C40 : PANEL);
-            Rect card = new Rect(t.x() + (tileW - cardW) / 2, t.y() + 4, cardW, cardH);
+            Theme.panel(g, t, hover || i < list.size() && list.get(i).id().equals(decks.activeDeckId()));
+            Rect card = new Rect(t.x() + (tileW - cardW) / 2, t.y() + 5, cardW, cardH);
             if (i == list.size()) {                                      // case « + Nouveau deck »
-                g.outline(t.x(), t.y(), t.w(), t.h(), hover ? GOLD : 0xFF6A7FA8);
-                g.fill(card.x(), card.y(), card.x() + card.w(), card.y() + card.h(), 0x40FFFFFF);
+                Theme.inset(g, card);
                 g.centeredText(font, Component.literal("+"), card.x() + card.w() / 2, card.y() + card.h() / 2 - 4, GOLD);
                 g.centeredText(font, Component.translatable("ygocraft.deck.ui.new_tile"), t.x() + tileW / 2, card.y() + cardH + 8, TEXT);
                 deckRows.add(new UiButton("deck:new", t, Component.empty(), false, () -> {
@@ -684,17 +750,14 @@ public final class BinderScreen extends Screen {
             }
             Message.DeckSummary d = list.get(i);
             boolean active = d.id().equals(decks.activeDeckId());
-            g.outline(t.x(), t.y(), t.w(), t.h(), active ? GOLD : hover ? 0xFFB0B8C8 : 0xFF3A4458);
             ClientImages.CardTexture tex = d.coverCardId() == 0 ? null : ClientImages.small(d.coverCardId());
             if (tex != null) g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, tex.id(), card.x(), card.y(), 0f, 0f,
                     card.w(), card.h(), tex.width(), tex.height(), tex.width(), tex.height());
             else g.fillGradient(card.x(), card.y(), card.x() + card.w(), card.y() + card.h(), 0xFF7A4A22, 0xFF3E200C);
             // bouton « deck actif » en haut à droite de la case : un clic suffit, sans ouvrir le deck
-            Rect star = new Rect(t.x() + t.w() - 15, t.y() + 2, 13, 13);
+            Rect star = new Rect(t.x() + t.w() - 18, t.y() + 5, 13, 13);
             boolean starHover = star.contains(mouseX, mouseY) && mouseY >= ay && mouseY <= ay + ah;
-            g.fill(star.x(), star.y(), star.x() + star.w(), star.y() + star.h(), active ? 0xC0403010 : starHover ? 0xF0304060 : 0xA0101420);
-            g.outline(star.x(), star.y(), star.w(), star.h(), active || starHover ? GOLD : 0xFF6A7FA8);
-            g.text(font, Component.literal(active ? "★" : "☆"), star.x() + 3, star.y() + 3, active || starHover ? GOLD : DIM, false);
+            Theme.button(g, font, star, Component.literal(active ? "★" : "☆"), active ? Theme.Style.ON : Theme.Style.STD, true, starHover);
             if (starHover && !active)
                 g.text(font, Component.translatable("ygocraft.deck.ui.make_active"), t.x() + 3, t.y() - 10, GOLD, true);
             if (!active) deckRows.add(new UiButton("deckactive:" + d.id(), star, Component.empty(), false,
@@ -711,99 +774,127 @@ public final class BinderScreen extends Screen {
         }
         g.disableScissor();
     }
-    private void drawDeckPanel(GuiGraphicsExtractor g, Rect p, int mouseX, int mouseY) {
-        g.fill(p.x(), p.y(), p.x() + p.w(), p.y() + p.h(), PANEL);
+
+    /**
+     * Éditeur : nom du deck (modifiable), deck actif, menu « Actions », problèmes du {@code DeckValidator}, puis les cartes du
+     * deck en images (clic = retirer un exemplaire ; molette pour défiler).
+     * @return de quoi dessiner le menu « Actions » ouvert (par-dessus tout le reste), ou {@code null}
+     */
+    private Runnable drawDeckPanel(GuiGraphicsExtractor g, Rect p, int mouseX, int mouseY) {
+        Theme.panel(g, p, false);
         deckRows.clear();
         deckLines.clear();
         deckList = null;
-        int left = p.x() + 4, right = p.x() + p.w() - 4;
-        List<Message.DeckSummary> list = decks == null ? List.of() : decks.decks();
+        int left = p.x() + 6, right = p.x() + p.w() - 6;
         Message.DeckSummary sel = decks == null ? null : decks.selected().orElse(null);
-        int n = list.size(), idx = sel == null ? -1 : list.indexOf(sel);
         // « < » : retour à la galerie de decks (la case « + Nouveau deck » y est aussi)
-        buttons.add(new UiButton("deck:back", new Rect(left, p.y() + 4, 14, 14), Component.literal("<"), false,
-                () -> { gallery = true; coverPick = false; }));
-        int y = p.y() + 22;
-
-        // actions (mise en page en flux)
-        List<UiButton> acts = new ArrayList<>();
-        if (sel != null) {
-            String id = sel.id();
-            acts.add(chip("deck:rename", Component.translatable("ygocraft.deck.ui.rename"), false,
-                    () -> deckEdit(Message.DeckOp.RENAME, id, nameText, 0, null)));
-            acts.add(chip("deck:duplicate", Component.translatable("ygocraft.deck.ui.duplicate"), false,
-                    () -> deckEdit(Message.DeckOp.DUPLICATE, id, "", 0, null)));
-            boolean confirming = confirmDelete;
-            acts.add(chip("deck:delete", Component.translatable(confirming ? "ygocraft.deck.ui.confirm_delete" : "ygocraft.deck.ui.delete"),
-                    confirming, () -> {
-                        if (confirming) deckEdit(Message.DeckOp.DELETE, id, "", 0, null);
-                        else confirmDelete = true;
-                    }));
-            boolean active = id.equals(decks.activeDeckId());
-            acts.add(chip("deck:active", Component.translatable(active ? "ygocraft.deck.ui.active" : "ygocraft.deck.ui.activate"),
-                    active, () -> deckEdit(Message.DeckOp.SET_ACTIVE, active ? "" : id, "", 0, null)));
-            acts.add(chip("deck:cover", Component.translatable("ygocraft.deck.ui.set_cover"), coverPick, () -> coverPick = !coverPick));
-            acts.add(chip("deck:export", Component.translatable("ygocraft.deck.ui.export"), false, () -> exportDeck(sel)));
-            acts.add(chip("deck:section", Component.translatable("ygocraft.deck.ui.add_to",
-                            Component.translatable(addToSide ? "ygocraft.deck.ui.section.side" : "ygocraft.deck.ui.section.main")),
-                    addToSide, () -> addToSide = !addToSide));
-        }
-        acts.add(chip("deck:import", Component.translatable("ygocraft.deck.ui.import"), false, this::importDeck));
-        int x = left;
-        for (UiButton c : acts) {
-            int w = c.rect().w();
-            if (x + w > right && x > left) { x = left; y += CHIP_H + 3; }
-            buttons.add(new UiButton(c.key(), new Rect(x, y, w, CHIP_H + 1), c.label(), c.active(), c.onClick()));
-            x += w + 3;
-        }
-        y += CHIP_H + 6;
-
+        buttons.add(new UiButton("deck:back", new Rect(left, p.y() + 5, 14, 14), Component.literal("<"), false,
+                () -> { gallery = true; coverPick = false; openMenu = ""; }));
+        int y = p.y() + 23;
         if (sel == null) {
-            g.textWithWordWrap(font, Component.translatable("ygocraft.deck.ui.none"), left, y, p.w() - 8, DIM);
-            return;
+            g.textWithWordWrap(font, Component.translatable("ygocraft.deck.ui.none"), left, y, p.w() - 12, DIM);
+            return null;
         }
-        g.text(font, Component.translatable("ygocraft.deck.ui.counts", sel.main(), sel.extra(), sel.side()), left, y, TEXT, false);
-        y += 11;
+        String id = sel.id();
+        List<UiButton> acts = new ArrayList<>();
+        acts.add(deckAction("rename", () -> deckEdit(Message.DeckOp.RENAME, id, nameText, 0, null)));
+        acts.add(deckAction("duplicate", () -> deckEdit(Message.DeckOp.DUPLICATE, id, "", 0, null)));
+        acts.add(chip("deck:cover", Component.translatable("ygocraft.deck.ui.set_cover"), false, () -> { openMenu = ""; coverPick = !coverPick; }));
+        acts.add(deckAction("export", () -> exportDeck(sel)));
+        acts.add(deckAction("import", this::importDeck));
+        boolean confirming = confirmDelete;                    // le menu reste ouvert pour la confirmation
+        acts.add(chip("deck:delete", Component.translatable(confirming ? "ygocraft.deck.ui.confirm_delete" : "ygocraft.deck.ui.delete"),
+                confirming, () -> {
+                    if (confirming) { openMenu = ""; deckEdit(Message.DeckOp.DELETE, id, "", 0, null); }
+                    else confirmDelete = true;
+                }));
+        for (UiButton a : acts) menuOf.put(a.key(), "deck");
+        Component more = Component.translatable("ygocraft.deck.ui.menu");
+        int mw = font.width(more) + 10, first = right - mw - 3 - left;
+        Rect menuButton = new Rect(right - mw, y, mw, 14);
+        buttons.add(new UiButton("deck:menu", menuButton, more, openMenu.equals("deck"), () -> toggleMenu("deck")));
+        boolean active = id.equals(decks.activeDeckId());
+        if (!nameText.isBlank() && !nameText.equals(sel.name()))   // nom modifié : le bouton propose de l'enregistrer
+            buttons.add(new UiButton("deck:rename", new Rect(left, y, first, 14), Component.translatable("ygocraft.deck.ui.rename"), false, acts.getFirst().onClick()));
+        else buttons.add(new UiButton("deck:active", new Rect(left, y, first, 14), Component.translatable(active ? "ygocraft.deck.ui.active" : "ygocraft.deck.ui.activate"),
+                active, () -> deckEdit(Message.DeckOp.SET_ACTIVE, active ? "" : id, "", 0, null)));
+        y += 17;
+        // où vont les cartes cliquées dans la collection, et validité du deck
+        UiButton section = chip("deck:section", Component.translatable("ygocraft.deck.ui.add_to",
+                Component.translatable(addToSide ? "ygocraft.deck.ui.section.side" : "ygocraft.deck.ui.section.main")), addToSide, () -> addToSide = !addToSide);
+        buttons.add(new UiButton(section.key(), new Rect(left, y, section.rect().w(), CHIP_H + 1), section.label(), addToSide, section.onClick()));
         List<DeckProblem> problems = decks.problems();
-        if (problems.isEmpty()) {
-            g.text(font, Component.translatable("ygocraft.deck.ui.valid"), left, y, GREEN, false);
-            y += 12;
-        } else {
-            g.text(font, Component.translatable("ygocraft.deck.ui.invalid", problems.size()), left, y, RED, false);
-            y += 10;
-            // problèmes : au plus ~35 % du panneau, et toujours assez de place pour 6 lignes de la liste du deck en
-            // dessous ; la suite est résumée par « … »
-            int maxY = Math.min(y + (int) (p.h() * 0.35), p.y() + p.h() - 2 - 6 * DECK_ROW_H - font.lineHeight - 3);
+        int sx = left + section.rect().w() + 5;
+        Theme.fitted(g, font, problems.isEmpty() ? Component.translatable("ygocraft.deck.ui.valid") : Component.translatable("ygocraft.deck.ui.invalid", problems.size()),
+                new Rect(sx, y + 2, right - sx, 9), problems.isEmpty() ? GREEN : RED);
+        y += 15;
+        Rect area0 = new Rect(p.x() + 5, y, p.w() - 10, 0);
+        int cardH = cardHeight((area0.w() - 7) / deckCols(area0) - 2);
+        if (!problems.isEmpty()) {
+            // problèmes : au plus ~35 % du panneau, et toujours la place d'une rangée de cartes en dessous ; la suite est
+            // résumée par « … » et se lit en entier au survol
+            int from = y, maxY = Math.min(y + (int) (p.h() * 0.35), p.y() + p.h() - 5 - cardH - 30 - font.lineHeight);
             for (DeckProblem pr : problems) {
                 Component text = problemText(pr);
-                int lines = font.split(text, p.w() - 14).size();
+                int lines = font.split(text, p.w() - 18).size();
                 if (y + lines * font.lineHeight > maxY) {           // plus de place : début du problème suivant + « … »
-                    g.text(font, font.plainSubstrByWidth(text.getString(), p.w() - 14 - font.width("…")) + "…", left + 4, y, 0xFFFFA0A0, false);
+                    g.text(font, font.plainSubstrByWidth(text.getString(), p.w() - 18 - font.width("…")) + "…", left + 4, y, 0xFFFFB09A, false);
                     y += font.lineHeight;
                     break;
                 }
-                g.textWithWordWrap(font, text, left + 4, y, p.w() - 14, 0xFFFFA0A0);
+                g.textWithWordWrap(font, text, left + 4, y, p.w() - 18, 0xFFFFB09A);
                 y += lines * font.lineHeight;
             }
+            if (mouseX >= left && mouseX < right && mouseY >= from && mouseY < y)
+                g.setComponentTooltipForNextFrame(font, problems.stream().map(this::problemText).toList(), mouseX, mouseY);
             y += 3;
         }
 
-        // liste des cartes du deck
-        Rect area = new Rect(p.x() + 2, y, p.w() - 4, p.y() + p.h() - 2 - y);
+        // cartes du deck
+        Rect area = new Rect(p.x() + 5, y, p.w() - 10, p.y() + p.h() - 5 - y);
         deckList = area;
-        g.fill(area.x(), area.y(), area.x() + area.w(), area.y() + area.h(), 0x60000000);
+        Theme.inset(g, area);
         if (decks.main().isEmpty() && decks.extra().isEmpty() && decks.side().isEmpty()) {
-            g.textWithWordWrap(font, Component.translatable("ygocraft.deck.ui.empty"), area.x() + 3, area.y() + 3, area.w() - 6, DIM);
-            return;
+            Theme.fitted(g, font, Component.translatable("ygocraft.deck.ui.empty"), new Rect(area.x() + 4, area.y() + 4, area.w() - 8, area.h() - 8), DIM);
+            return actionsMenu(g, menuButton, acts, mouseX, mouseY);
         }
-        g.enableScissor(area.x(), area.y(), area.x() + area.w(), area.y() + area.h());
+        g.enableScissor(area.x(), area.y() + 1, area.x() + area.w(), area.y() + area.h() - 1);
         int ry = area.y() + 2 - deckScroll;
         ry = drawSection(g, area, ry, "main", DeckEditor.Section.MAIN, decks.main(), mouseX, mouseY);
         ry = drawSection(g, area, ry, "extra", DeckEditor.Section.EXTRA, decks.extra(), mouseX, mouseY);
         ry = drawSection(g, area, ry, "side", DeckEditor.Section.SIDE, decks.side(), mouseX, mouseY);
         g.disableScissor();
         deckMaxScroll = Math.max(0, ry + deckScroll - (area.y() + area.h()));
+        Theme.scrollbar(g, area.x() + area.w() - 4, area.y() + 1, area.h() - 2, Math.min(deckScroll, deckMaxScroll), area.h(), area.h() + deckMaxScroll);
+        return actionsMenu(g, menuButton, acts, mouseX, mouseY);
     }
+
+    private Runnable actionsMenu(GuiGraphicsExtractor g, Rect anchor, List<UiButton> acts, int mouseX, int mouseY) {
+        return !openMenu.equals("deck") ? null : () -> {
+            var mc = Minecraft.getInstance();                      // vraie position : la souris est « ailleurs » pour ce que le menu recouvre
+            drawMenu(g, anchor, acts, false, (int) mc.mouseHandler.getScaledXPos(mc.getWindow()), (int) mc.mouseHandler.getScaledYPos(mc.getWindow()));
+        };
+    }
+
+    private UiButton deckAction(String key, Runnable run) {
+        return chip("deck:" + key, Component.translatable("ygocraft.deck.ui." + key), false, () -> { openMenu = ""; run.run(); });
+    }
+
+    /**
+     * Colonnes de cartes de l'éditeur : les plus grandes cartes (22 à 44 de large) qui montrent tout le deck sans défiler.
+     * Un Main Deck en cours compte pour 40 cartes, pour que la taille ne change pas à chaque ajout.
+     */
+    private int deckCols(Rect area) {
+        int w = area.w() - 7, cols = Math.max(1, w / 46);
+        for (; w / (cols + 1) - 2 >= 22; cols++) {
+            int step = cardHeight(w / cols - 2) + 2, h = 4;
+            for (int n : new int[]{Math.max(40, decks.main().size()), decks.extra().size(), decks.side().size()})
+                if (n > 0) h += DECK_ROW_H + 3 + (n + cols - 1) / cols * step;
+            if (h <= area.h()) break;
+        }
+        return cols;
+    }
+    private static int cardHeight(int w) { return Math.round(w * 86f / 59f); }
 
     private int drawSection(GuiGraphicsExtractor g, Rect area, int y, String name, DeckEditor.Section section, List<Long> ids,
                             int mouseX, int mouseY) {
@@ -811,48 +902,40 @@ public final class BinderScreen extends Screen {
         g.text(font, Component.translatable("ygocraft.deck.ui.header." + name, ids.size()), area.x() + 3, y, GOLD, false);
         deckLines.add("header:" + section.name() + ":" + ids.size());
         y += DECK_ROW_H + 1;
-        // triée par type : Monstres, Magies, Pièges (en-tête avec le nombre de cartes de chaque groupe dans le Main Deck)
+        // à la suite, dans l'ordre Monstres, Magies, Pièges ; tous les exemplaires sont montrés
         var groups = com.ygocraft.core.deck.DeckListGroups.group(ids, cid -> {
             CardInfo ci = info(cid);
             return ci == null ? null : new com.ygocraft.core.deck.DeckListGroups.Card(
                     com.ygocraft.core.deck.DeckListGroups.groupOf(ci.kind()), ci.level(), ci.name());
         });
+        int cols = deckCols(area), cw = (area.w() - 7) / cols - 2, ch = cardHeight(cw), i = 0;
         for (var grp : groups) {
-            if (section == DeckEditor.Section.MAIN) {
-                g.text(font, Component.translatable("ygocraft.deck.ui.group." + grp.group().name().toLowerCase(Locale.ROOT), grp.count()),
-                        area.x() + 6, y, 0xFFB8C4E0, false);
-                deckLines.add("group:" + grp.group().name() + ":" + grp.count());
-                y += DECK_ROW_H;
-            }
+            if (section == DeckEditor.Section.MAIN) deckLines.add("group:" + grp.group().name() + ":" + grp.count());
             for (var row : grp.rows()) {
                 long id = row.cardId();
-                Map.Entry<Long, Integer> e = Map.entry(id, row.copies());
-                deckLines.add("row:" + section.name() + ":" + id);
-                Rect r = new Rect(area.x() + 2, y, area.w() - 4, DECK_ROW_H);
-                boolean visible = r.y() >= area.y() && r.y() + r.h() <= area.y() + area.h();
-                if (visible) {
-                    boolean hover = r.contains(mouseX, mouseY);
-                    if (hover) { g.fill(r.x(), r.y(), r.x() + r.w(), r.y() + r.h(), 0x40FFFFFF); hoveredDeckCard = id; }
-                    CardInfo info = info(id);
-                    String label = e.getValue() + "× " + (info == null ? Long.toString(id) : info.name());
-                    int ban = ClientBanlist.limit(id);
-                    int iconRoom = ban >= 0 ? DECK_ROW_H + 2 : 0;         // icône de la liste au bout de la ligne
-                    g.text(font, font.plainSubstrByWidth(label, r.w() - 6 - iconRoom), r.x() + 3, r.y() + 1,
-                            hover ? GOLD : ban >= 0 && e.getValue() > ban ? RED : TEXT, false);
-                    if (ban >= 0) {
-                        BanlistIcon.draw(g, font, r.x() + r.w() - DECK_ROW_H, r.y() + 1, DECK_ROW_H - 1, ban);
-                        banIcons.put("row:" + section.name() + ":" + id, ban);
+                String key = "row:" + section.name() + ":" + id;
+                deckLines.add(key);
+                for (int n = 0; n < row.copies(); n++, i++) {
+                    Rect r = new Rect(area.x() + 3 + i % cols * (cw + 2), y + i / cols * (ch + 2), cw, ch);
+                    int top = Math.max(r.y(), area.y()), bottom = Math.min(r.y() + ch, area.y() + area.h());
+                    if (bottom <= top) continue;                   // hors de la liste : ni dessinée ni cliquable
+                    Rect seen = new Rect(r.x(), top, cw, bottom - top);
+                    com.ygocraft.mod.client.api.YgoClientApi.drawFullCard(g, id, r.x(), r.y(), cw, ch);
+                    int ban = BanlistIcon.drawTopRight(g, font, id, r.x(), r.y(), cw, BanlistIcon.sizeFor(cw));
+                    if (ban >= 0) banIcons.put(key, ban);
+                    if (seen.contains(mouseX, mouseY)) {
+                        Theme.frame(g, r, coverPick ? GOLD : 0xFFFFF2C0);
+                        hoveredDeckCard = id;
                     }
-                    deckRows.add(new UiButton("row:" + section.name() + ":" + id, r, Component.literal(label), false,
-                            () -> {
-                                if (coverPick) { coverPick = false; deckEdit(Message.DeckOp.SET_COVER, selectedId(), "", id, section); }
-                                else deckEdit(Message.DeckOp.REMOVE_CARD, selectedId(), "", id, section);
-                            }));
+                    deckRows.add(new UiButton(key, seen, Component.empty(), false, () -> {
+                        if (coverPick) { coverPick = false; deckEdit(Message.DeckOp.SET_COVER, selectedId(), "", id, section); }
+                        else deckEdit(Message.DeckOp.REMOVE_CARD, selectedId(), "", id, section);
+                    }));
                 }
-                y += DECK_ROW_H;
             }
         }
-        return y + 3;
+        y += (i + cols - 1) / cols * (ch + 2);
+        return y + 2;
     }
 
     /** Problème du {@code DeckValidator}, traduit côté client (nom de carte dans la langue du joueur). */
@@ -866,8 +949,8 @@ public final class BinderScreen extends Screen {
     /** Détail de la carte survolée (Classeur) ou cliquée (éditeur de deck) ; molette pour défiler. */
     private void drawDetail(GuiGraphicsExtractor g, Rect p, long id) {
         if (id == 0) {
-            g.fill(p.x(), p.y(), p.x() + p.w(), p.y() + p.h(), PANEL);
-            g.textWithWordWrap(font, Component.translatable("ygocraft.binder.hint"), p.x() + 6, p.y() + 6, p.w() - 12, DIM);
+            Theme.panel(g, p, false);
+            g.textWithWordWrap(font, Component.translatable("ygocraft.binder.hint"), p.x() + 7, p.y() + 7, p.w() - 14, DIM);
             return;
         }
         if (id != lastHoveredId) { lastHoveredId = id; detailScroll = 0; }
@@ -906,7 +989,13 @@ public final class BinderScreen extends Screen {
 
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-        // les pastilles du panneau (ajoutées en dernier) passent avant les boutons qu'il recouvre
+        // liste déroulante ouverte : un clic ailleurs la referme, sans rien toucher d'autre
+        if (!openMenu.isEmpty() && menuRect != null) {
+            boolean inside = menuRect.contains(event.x(), event.y());
+            if (!inside && buttons.stream().noneMatch(b -> b.rect().contains(event.x(), event.y())
+                    && (b.key().startsWith("field:") || List.of("deck:menu", "filters", "clear").contains(b.key())))) { openMenu = ""; return true; }
+            if (inside && buttons.stream().noneMatch(b -> b.rect().contains(event.x(), event.y()))) return true;
+        }
         for (UiButton b : List.copyOf(buttons).reversed()) {
             if (b.rect().contains(event.x(), event.y())) { b.onClick().run(); return true; }
         }
@@ -944,18 +1033,25 @@ public final class BinderScreen extends Screen {
             galleryScroll = (int) Math.max(0, Math.min(galleryMaxScroll, galleryScroll - scrollY * 16));
             return true;
         }
-        if (filtersOpen && filterPanel != null && filterPanel.contains(mouseX, mouseY)) {
-            filterScroll = (int) Math.max(0, Math.min(filterMaxScroll, filterScroll - scrollY * 12));
+        if (!openMenu.isEmpty()) {
+            menuScroll = Math.clamp(menuScroll + (scrollY < 0 ? 1 : -1), 0, menuMaxScroll);
             return true;
         }
+        if (filtersOpen && filterPanel != null && filterPanel.contains(mouseX, mouseY)) return true;
         if (deckMode) {
-            if (hovered >= 0 && detailMaxScroll > 0 && mouseX < width - sideWidth() - 24) {   // détail (bulle) de la carte survolée
+            if (hoveredDeckCard != 0 && minecraft.hasShiftDown()) {    // Maj + molette : texte de la carte du deck survolée
+                double step = scrollY != 0 ? scrollY : scrollX;           // Maj la rend parfois horizontale
+                detailScroll = (int) Math.clamp(detailScroll - step * 12, 0, detailMaxScroll);
+                return true;
+            }
+            boolean middle = cardColumn() > 0;                      // trois colonnes : la molette suit la colonne survolée
+            if (detailMaxScroll > 0 && (middle ? cardPanel().contains(mouseX, mouseY) : hovered >= 0 && mouseX < width - sideWidth() - 24)) {
                 detailScroll = (int) Math.max(0, Math.min(detailMaxScroll, detailScroll - scrollY * 12));
                 return true;
             }
             if (deckList != null && deckList.contains(mouseX, mouseY))
                 deckScroll = (int) Math.max(0, Math.min(deckMaxScroll, deckScroll - scrollY * 12));
-            if (mouseX > width - sideWidth() - 12) return true;
+            if (mouseX > (middle ? cardPanel().x() : width - sideWidth() - 12)) return true;
         } else if (detailMaxScroll > 0 && mouseX > width - sideWidth() - 12) {
             detailScroll = (int) Math.max(0, Math.min(detailMaxScroll, detailScroll - scrollY * 12));
             return true;
@@ -963,6 +1059,14 @@ public final class BinderScreen extends Screen {
         // molette sur la grille = page suivante / précédente
         request(page.page() + (scrollY < 0 ? 1 : -1));
         return true;
+    }
+
+    /** Échap referme d'abord la liste ouverte, puis les filtres, puis l'écran. */
+    @Override
+    public void onClose() {
+        if (!openMenu.isEmpty()) openMenu = "";
+        else if (filtersOpen) filtersOpen = false;
+        else super.onClose();
     }
 
     // =========================================================================== tests client
@@ -981,18 +1085,22 @@ public final class BinderScreen extends Screen {
         return testDeckRowCard;
     }
 
-    /** Pour les tests : fait défiler le panneau des filtres (borné au maximum utile). */
-    public void testScrollFilters(int px) { filterScroll = Math.max(0, Math.min(Math.max(filterMaxScroll, 0), px)); }
-
-    /** Pour les tests : fait défiler le panneau des filtres jusqu'à la pastille {@code key}. @return false si inconnue */
+    /** Tests client : ouvre la liste déroulante qui contient {@code key} (ou referme celle qui le cache). @return false si inconnu */
     public boolean testRevealFilter(String key) {
-        for (UiButton b : lastPlacedChips) {
-            if (!b.key().equals(key) || filterPanel == null) continue;
-            int delta = b.rect().y() - (filterPanel.y() + filterPanel.h() / 2);
-            filterScroll = Math.max(0, Math.min(filterMaxScroll, filterScroll + delta));
-            return true;
-        }
-        return false;
+        String menu = menuOf.getOrDefault(key, "");
+        boolean ok = !menu.isEmpty() || !openMenu.isEmpty();
+        openMenu = menu;
+        menuScroll = 0;
+        return ok;
+    }
+
+    /** Tests client : centre du bouton, du choix ou de la carte {@code key}, pour un vrai clic de souris ; {@code null} si absent. */
+    public int[] testCenter(String key) {
+        List<UiButton> all = new ArrayList<>(deckRows);
+        all.addAll(buttons);
+        for (int i = 0; i < cellRects.size(); i++) all.add(new UiButton("cell:" + i, cellRects.get(i), Component.empty(), false, null));
+        for (UiButton b : all.reversed()) if (b.key().equals(key)) return new int[]{b.rect().x() + b.rect().w() / 2, b.rect().y() + b.rect().h() / 2};
+        return null;
     }
 
     /** Tests client : clique sur le bouton ou la pastille {@code key} (ex. "sort", "filters", "attr:DARK"). */
@@ -1011,7 +1119,8 @@ public final class BinderScreen extends Screen {
 
     public List<String> testButtonKeys() {
         List<String> keys = new ArrayList<>(buttons.stream().map(UiButton::key).toList());
-        deckRows.forEach(b -> keys.add(b.key()));
+        deckRows.stream().map(UiButton::key).distinct().forEach(keys::add);
+        menuOf.keySet().forEach(k -> { if (!keys.contains(k)) keys.add(k); });
         return keys;
     }
 

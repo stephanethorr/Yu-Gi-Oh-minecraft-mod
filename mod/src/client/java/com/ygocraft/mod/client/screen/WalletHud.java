@@ -1,5 +1,6 @@
 package com.ygocraft.mod.client.screen;
 
+import com.ygocraft.mod.client.api.Theme;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -66,9 +67,9 @@ public final class WalletHud {
         boolean effects = Minecraft.getInstance().player != null && !Minecraft.getInstance().player.getActiveEffects().isEmpty();
         if (x + w > screen.width || effects) { x = box[0] + box[2] - w; y = box[1] - 16; }
         g.nextStratum();
-        g.fill(x, y, x + w, y + 14, 0xC0101018);
-        g.outline(x, y, w, 14, 0xFFB8902A);
-        amount(g, font, value, x + 3, y + 2, 0xFFF3D36B);
+        g.fill(x, y, x + w, y + 14, 0xE01C1512);
+        g.outline(x, y, w, 14, Theme.GOLD_DARK);
+        amount(g, font, value, x + 3, y + 2, Theme.GOLD);
     }
 
     /** x, y, largeur, hauteur du panneau de l'inventaire (le livre de recettes peut le décaler). */

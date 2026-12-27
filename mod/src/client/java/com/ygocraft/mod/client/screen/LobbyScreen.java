@@ -1,5 +1,6 @@
 package com.ygocraft.mod.client.screen;
 
+import com.ygocraft.mod.client.api.Theme;
 import com.ygocraft.core.protocol.Message;
 import com.ygocraft.mod.client.network.YgoClientNetworking;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -14,8 +15,7 @@ import java.util.List;
  * serveur ({@link Message.LobbyState}) ; l'écran n'envoie que des intentions ({@link Message.LobbyAction}).
  */
 public final class LobbyScreen extends Screen {
-    static final int PANEL = 0xF0141A28, BORDER = 0xFF6A4FA0, GOLD = 0xFFFFC83D, DIM = 0xFFA0A8B8, READY = 0xFF7CFC7C, TEAM_A = 0xFF6FB7FF,
-            TEAM_B = 0xFFFF8A80;
+    static final int DIM = Theme.DIM, READY = Theme.GREEN, TEAM_A = 0xFF8FB4FF, TEAM_B = 0xFFFF9A80;
     static final int W = 300;
 
     private Message.LobbyState state;
@@ -73,8 +73,8 @@ public final class LobbyScreen extends Screen {
         frame = new com.ygocraft.mod.client.duel.DuelLayout.Rect((width - w) / 2, Math.max(8, (height - y) / 2), w, y);
     }
 
-    private void add(String name, int x, int y, int w, Component label, Runnable press, boolean active) {
-        Button b = Button.builder(label, btn -> press.run()).bounds(x, y, w, BTN_H).build();
+    private void add(String name, int x, int y, int w, Component label, Runnable press, boolean active, Theme.Style style) {
+        Button b = Theme.widget(font, label, press, x, y, w, BTN_H, style);
         b.active = active;
         addRenderableWidget(b);
         boxes.add(new DiskFrame.Box(name, new com.ygocraft.mod.client.duel.DuelLayout.Rect(x, y, w, BTN_H), label));
@@ -87,9 +87,9 @@ public final class LobbyScreen extends Screen {
         int x = frame.x() + DiskFrame.PAD, inner = frame.w() - 2 * DiskFrame.PAD, half = (inner - 8) / 2, top = frame.y();
         Message.LobbyMember me = me();
         add("mode_1v1", x, top + DiskFrame.TITLE_H + 6, half, Component.translatable("ygocraft.lobby.mode_1v1"),
-                () -> act(Message.LobbyOp.MODE, 0), state.tag());
+                () -> act(Message.LobbyOp.MODE, 0), state.tag(), state.tag() ? Theme.Style.STD : Theme.Style.ON);
         add("mode_2v2", x + inner - half, top + DiskFrame.TITLE_H + 6, half, Component.translatable("ygocraft.lobby.mode_2v2"),
-                () -> act(Message.LobbyOp.MODE, 1), !state.tag());
+                () -> act(Message.LobbyOp.MODE, 1), !state.tag(), state.tag() ? Theme.Style.ON : Theme.Style.STD);
         if (state.tag()) {
             boxes.add(new DiskFrame.Box("equipes", new com.ygocraft.mod.client.duel.DuelLayout.Rect(x, top + membersY, inner, 3 * LINE)));
             if (!teamless().isEmpty())
@@ -99,7 +99,7 @@ public final class LobbyScreen extends Screen {
                 int t = team;
                 add("rejoindre_" + (team + 1), team == 0 ? x : x + inner - half, jy, half,
                         Component.translatable("ygocraft.lobby.join_team", team + 1), () -> act(Message.LobbyOp.TEAM, t),
-                        me != null && me.team() != team);
+                        me != null && me.team() != team, me != null && me.team() == team ? Theme.Style.ON : Theme.Style.STD);
             }
         } else {
             boxes.add(new DiskFrame.Box("membres", new com.ygocraft.mod.client.duel.DuelLayout.Rect(x, top + membersY, inner,
@@ -109,8 +109,9 @@ public final class LobbyScreen extends Screen {
         boolean ready = me != null && me.ready();
         int by = top + placesY + LINE + 4;
         add("pret", x, by, half, Component.translatable(ready ? "ygocraft.lobby.not_ready" : "ygocraft.lobby.ready"),
-                () -> act(Message.LobbyOp.READY, ready ? 0 : 1), me != null && me.team() >= 0);
-        add("quitter", x + inner - half, by, half, Component.translatable("ygocraft.lobby.leave"), this::onClose, true);
+                () -> act(Message.LobbyOp.READY, ready ? 0 : 1), me != null && me.team() >= 0,
+                ready ? Theme.Style.STD : Theme.Style.MAIN);
+        add("quitter", x + inner - half, by, half, Component.translatable("ygocraft.lobby.leave"), this::onClose, true, Theme.Style.DANGER);
     }
 
     /** Tests client : défauts de mise en page (chevauchements, débordements). */
@@ -139,6 +140,7 @@ public final class LobbyScreen extends Screen {
             int colW = (frame.w() - 2 * DiskFrame.PAD) / 2;
             for (int team = 0; team < 2; team++) {
                 int tx = x + DiskFrame.PAD + team * colW + colW / 2;
+                Theme.inset(g, new com.ygocraft.mod.client.duel.DuelLayout.Rect(tx - colW / 2 + (team == 0 ? 0 : 2), top + membersY - 3, colW - 2, 3 * LINE + 3));
                 g.centeredText(font, Component.translatable("ygocraft.lobby.team", team + 1), tx, top + membersY, team == 0 ? TEAM_A : TEAM_B);
                 int row = 0;
                 for (Message.LobbyMember m : members) if (m.team() == team && row < 2) drawMember(g, m, tx, top + membersY + LINE * ++row, colW - 6);
@@ -148,6 +150,7 @@ public final class LobbyScreen extends Screen {
                 g.centeredText(font, Component.literal(font.plainSubstrByWidth(Component.translatable("ygocraft.lobby.no_team", m.name()).getString(),
                         frame.w() - 2 * DiskFrame.PAD)), cx, top + freeY + LINE * row++, DIM);
         } else {
+            Theme.inset(g, new com.ygocraft.mod.client.duel.DuelLayout.Rect(x + DiskFrame.PAD, top + membersY - 4, frame.w() - 2 * DiskFrame.PAD, Math.max(2, members.size()) * 14 + 3));
             int row = 0;
             for (Message.LobbyMember m : members) drawMember(g, m, cx, top + membersY + 14 * row++, frame.w() - 2 * DiskFrame.PAD);
         }
@@ -160,6 +163,6 @@ public final class LobbyScreen extends Screen {
         boolean you = me() == m;
         Component label = Component.translatable(m.ready() ? "ygocraft.lobby.member_ready" : "ygocraft.lobby.member_waiting",
                 you ? Component.translatable("ygocraft.lobby.you", m.name()) : Component.literal(m.name()));
-        g.centeredText(font, Component.literal(font.plainSubstrByWidth(label.getString(), maxW)), cx, yy, m.ready() ? READY : 0xFFFFFFFF);
+        g.centeredText(font, Component.literal(font.plainSubstrByWidth(label.getString(), maxW)), cx, yy, m.ready() ? READY : Theme.TEXT);
     }
 }

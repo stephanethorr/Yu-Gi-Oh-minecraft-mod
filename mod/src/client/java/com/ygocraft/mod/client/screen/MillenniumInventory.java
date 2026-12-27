@@ -1,5 +1,6 @@
 package com.ygocraft.mod.client.screen;
 
+import com.ygocraft.mod.client.api.Theme;
 import com.ygocraft.core.millennium.Millennium;
 import com.ygocraft.core.millennium.Millennium.Item;
 import com.ygocraft.core.protocol.Message;
@@ -321,9 +322,8 @@ public final class MillenniumInventory {
         int[] first = questRow(0), last = questRow(revealed.size() - 1);
         int x = first[0], top = first[1] - 14, bottom = last[1] + last[3] + 3;
         g.nextStratum();
-        g.fill(x, top, x + PANEL_W, bottom, 0xF0120E16);
-        g.outline(x, top, PANEL_W, bottom - top, GOLD);
-        g.text(font, Component.translatable("ygocraft.millennium.quests"), x + 5, top + 3, 0xFFFFD54F, true);
+        Theme.panel(g, new com.ygocraft.mod.client.duel.DuelLayout.Rect(x - 2, top - 3, PANEL_W + 4, bottom - top + 6), true);
+        g.text(font, Component.translatable("ygocraft.millennium.quests"), x + 5, top + 3, Theme.GOLD, true);
         for (int row = 0; row < revealed.size(); row++) {
             Item item = revealed.get(row);
             int[] r = questRow(row);
@@ -332,9 +332,9 @@ public final class MillenniumInventory {
             g.fill(r[0] + 2, r[1], r[0] + r[2] - 2, r[1] + r[3], bg);
             g.item(new ItemStack(YgoItems.MILLENNIUM[item.ordinal()]), r[0] + 4, r[1] + 3);
             int tx = r[0] + 23, tw = r[2] - 26;
-            g.text(font, Component.translatable("item.ygocraft." + item.id), tx, r[1] + 1, done ? 0xFF9A9A9A : 0xFFFFE08A, false);
+            g.text(font, Component.translatable("item.ygocraft." + item.id), tx, r[1] + 1, done ? Theme.DIM : Theme.GOLD, false);
             small(g, font, Component.translatable("ygocraft.millennium.stat." + item.stat.name().toLowerCase(Locale.ROOT)),
-                    tx, r[1] + 10, 0xFFBFBFBF);
+                    tx, r[1] + 10, Theme.TEXT);
             // état (prêt / réclamé) ; aucune progression : les quêtes sont secrètes
             int bw = tw - 2, by = r[1] + r[3] - 6;
             g.fill(tx, by, tx + bw, by + 6, ready ? 0xFF3FA552 : 0xFF5E5E5E);
@@ -361,7 +361,7 @@ public final class MillenniumInventory {
         if (x + w + 8 > s.width) x = Math.max(2, mx - w - 16);
         if (y + h > s.height) y = s.height - h - 2;
         g.nextStratum();
-        g.fill(x, y, x + w + 8, y + h, 0xF0100A14);
+        g.fill(x, y, x + w + 8, y + h, INK);
         g.outline(x, y, w + 8, h, GOLD_DARK);
         for (int i = 0; i < lines.size(); i++) g.text(font, lines.get(i), x + 4, y + 4 + i * 10, 0xFFFFFFFF, true);
     }

@@ -1,14 +1,13 @@
 package com.ygocraft.mod.client.challenge;
 
 import com.ygocraft.core.protocol.Message;
+import com.ygocraft.mod.client.api.Theme;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
 /** Choix après la touche « Défier » : défier le joueur visé en duel, lui proposer un échange, ou annuler. */
 public final class ChallengeChoiceScreen extends Screen {
-    static final int PANEL = 0xF0141A28, BORDER = 0xFF6A4FA0, GOLD = 0xFFFFC83D, DIM = 0xFFA0A8B8;
     private final String targetName, targetUuid;
 
     public ChallengeChoiceScreen(String targetName, String targetUuid) {
@@ -34,13 +33,13 @@ public final class ChallengeChoiceScreen extends Screen {
         y += 18;
         Component duel = Component.translatable("ygocraft.challenge.duel"), trade = Component.translatable("ygocraft.challenge.trade"),
                 cancel = Component.translatable("gui.cancel");
-        addRenderableWidget(Button.builder(duel, b -> choose(Message.ChallengeKind.DUEL)).bounds(x, y, half, 20).build());
-        addRenderableWidget(Button.builder(trade, b -> choose(Message.ChallengeKind.TRADE)).bounds(x + inner - half, y, half, 20).build());
+        addRenderableWidget(Theme.widget(font, duel, () -> choose(Message.ChallengeKind.DUEL), x, y, half, 20, Theme.Style.MAIN));
+        addRenderableWidget(Theme.widget(font, trade, () -> choose(Message.ChallengeKind.TRADE), x + inner - half, y, half, 20, Theme.Style.STD));
         boxes.add(new com.ygocraft.mod.client.screen.DiskFrame.Box("duel", new com.ygocraft.mod.client.duel.DuelLayout.Rect(x, y, half, 20), duel));
         boxes.add(new com.ygocraft.mod.client.screen.DiskFrame.Box("echange", new com.ygocraft.mod.client.duel.DuelLayout.Rect(x + inner - half, y, half, 20), trade));
         y += 26;
         int cw = Math.min(inner, 100), cxx = frame.x() + (w - cw) / 2;
-        addRenderableWidget(Button.builder(cancel, b -> onClose()).bounds(cxx, y, cw, 20).build());
+        addRenderableWidget(Theme.widget(font, cancel, () -> onClose(), cxx, y, cw, 20, Theme.Style.STD));
         boxes.add(new com.ygocraft.mod.client.screen.DiskFrame.Box("annuler", new com.ygocraft.mod.client.duel.DuelLayout.Rect(cxx, y, cw, 20), cancel));
     }
 

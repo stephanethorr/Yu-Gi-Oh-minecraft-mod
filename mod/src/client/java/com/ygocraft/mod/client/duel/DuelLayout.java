@@ -27,7 +27,7 @@ public final class DuelLayout {
     public static final int EMZ_LEFT = 5, EMZ_RIGHT = 6;
 
     public DuelLayout(int width, int height) {
-        int sidePanel = Math.max(90, width / 5);
+        int sidePanel = Math.max(72, Math.min(Math.max(90, width / 5), (width - 176) / 2));   // petites fenêtres : les 9 colonnes de 16 px restent libres
         int fieldX = sidePanel + 8;
         int fieldW = width - 2 * sidePanel - 16;
         // Hauteur : main adverse (à moitié visible) + 4 rangées + rangée centrale (zones Monstre Extra + frise des phases)

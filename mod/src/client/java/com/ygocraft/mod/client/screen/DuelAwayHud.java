@@ -1,5 +1,6 @@
 package com.ygocraft.mod.client.screen;
 
+import com.ygocraft.mod.client.api.Theme;
 import com.ygocraft.core.protocol.Message;
 import com.ygocraft.engine.state.BattlePosition;
 import com.ygocraft.engine.state.CardView;
@@ -31,7 +32,7 @@ public final class DuelAwayHud {
         HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("ygocraft", "duel_away"), DuelAwayHud::render);
         // écran de duel ouvert (surtout avec le fond transparent) : la barre d'objets, les cœurs, la nourriture,
         // l'expérience et le chat de Minecraft ne passent plus par-dessus la main et le terrain
-        for (Identifier id : new Identifier[]{VanillaHudElements.HOTBAR, VanillaHudElements.HEALTH_BAR, VanillaHudElements.ARMOR_BAR,
+        for (Identifier id : new Identifier[]{VanillaHudElements.CROSSHAIR, VanillaHudElements.HOTBAR, VanillaHudElements.HEALTH_BAR, VanillaHudElements.ARMOR_BAR,
                 VanillaHudElements.FOOD_BAR, VanillaHudElements.AIR_BAR, VanillaHudElements.MOUNT_HEALTH, VanillaHudElements.INFO_BAR,
                 VanillaHudElements.EXPERIENCE_LEVEL, VanillaHudElements.HELD_ITEM_TOOLTIP, VanillaHudElements.MOB_EFFECTS,
                 VanillaHudElements.CHAT, VanillaHudElements.OVERLAY_MESSAGE, VanillaHudElements.BOSS_BAR, VanillaHudElements.SCOREBOARD})
@@ -79,9 +80,9 @@ public final class DuelAwayHud {
         Component bar = Component.translatable(mustAct ? "ygocraft.ui.away.your_turn" : "ygocraft.ui.away.bar", key);
         int bw = font.width(bar) + 12, bx = (sw - bw) / 2, by = 3;
         boolean blink = mustAct && (System.currentTimeMillis() / 400) % 2 == 0;
-        g.fill(bx, by, bx + bw, by + 12, 0x90000000);
-        g.outline(bx, by, bw, 12, blink ? 0xFFFFD54F : 0x80B8902A);
-        g.text(font, bar, bx + 6, by + 2, mustAct ? 0xFFFFD54F : 0xFFE8E8E8, true);
+        g.fill(bx, by, bx + bw, by + 12, 0xC01C1512);
+        g.outline(bx, by, bw, 12, blink ? Theme.GOLD : Theme.GOLD_DARK);
+        g.text(font, bar, bx + 6, by + 2, mustAct ? Theme.GOLD : Theme.TEXT, true);
         drawMiniField(g, font, v, duel.bottomPlayer(), sw / 2, by + 16);
     }
 
@@ -90,7 +91,7 @@ public final class DuelAwayHud {
         int cw = 11, ch = 16, gap = 2, cols = 5;
         int fw = cols * (cw + gap) - gap, x0 = cx - fw / 2;
         int rowH = ch + gap, fh = 4 * rowH + 4;
-        g.fill(x0 - 4, top, x0 + fw + 4, top + fh, 0x50000000);
+        Theme.sprite(g, "table_glass", x0 - 6, top, fw + 12, fh);
         int opp = 1 - me;
         ZoneType[] zones = {ZoneType.SPELL_TRAP_ZONE, ZoneType.MONSTER_ZONE, ZoneType.MONSTER_ZONE, ZoneType.SPELL_TRAP_ZONE};
         int[] owners = {opp, opp, me, me};
@@ -101,7 +102,7 @@ public final class DuelAwayHud {
                 // l'adversaire est vu de face : ses zones sont dans l'ordre inverse
                 int seq = owners[row] == opp ? cols - 1 - col : col;
                 CardView card = find(v, owners[row], zones[row], seq);
-                if (card == null) { g.outline(x, y, cw, ch, 0x40FFFFFF); continue; }
+                if (card == null) { g.outline(x, y, cw, ch, 0x60F3E3BD); continue; }
                 boolean defense = card.position() == BattlePosition.FACE_UP_DEFENSE || card.position() == BattlePosition.FACE_DOWN_DEFENSE;
                 int w = defense ? ch : cw, h = defense ? cw : ch;
                 int dx = x + (cw - w) / 2, dy = y + (ch - h) / 2;
