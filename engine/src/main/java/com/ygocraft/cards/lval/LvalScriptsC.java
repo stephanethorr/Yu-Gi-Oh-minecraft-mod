@@ -257,7 +257,7 @@ final class LvalScriptsC {
         add(r, 8198620L,
                 rule("unique", RestrictionKind.UNIQUE_FACE_UP, (ctx, c) -> false),
                 rule("shield", RestrictionKind.CANNOT_BE_DESTROYED_BY_BATTLE, (ctx, c) -> c == battlePartner(ctx)),
-                on("soul", TRIGGER).allowedInDamageStep()
+                on("soul", TRIGGER).allowedInDamageStep().specialSummons()
                         .when((ctx, e) -> e instanceof DuelEvent.PhaseChanged p && p.timing() == DamageStepTiming.END
                                 && hasOriginalLevel(battlePartner(ctx)))
                         .resolve(LvalScriptsC::soul));
