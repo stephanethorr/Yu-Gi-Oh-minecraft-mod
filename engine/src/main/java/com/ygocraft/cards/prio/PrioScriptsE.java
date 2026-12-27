@@ -333,7 +333,7 @@ final class PrioScriptsE {
                     Matcher m = NUMBER.matcher(c.data.name());
                     if (!m.matches() || !m.group(1).isEmpty()) return false;
                     int n = Integer.parseInt(m.group(2));
-                    if (n < 101 || n > 107 || !ctx.canBeSpecialSummoned(c)) return false;
+                    if (n < 101 || n > 107 || !(c.zone() == ZoneType.EXTRA_DECK ? ctx.canBeSpecialSummonedFromExtra(c) : ctx.canBeSpecialSummoned(c))) return false;
                     String upgrade = "Number C" + n + ":";
                     return extra(ctx).stream().anyMatch(x -> x != c && x.data.name().startsWith(upgrade));
                 }).toList();
@@ -359,7 +359,7 @@ final class PrioScriptsE {
 
     private static List<CardInstance> extraOfRank(EffectContext ctx, int sum) {
         return extra(ctx).stream().filter(x -> xyz(x) && !x.data.name().startsWith("Number ")
-                && (x.data.monster().rank() == sum || x.data.monster().rank() == sum - 1) && ctx.canBeSpecialSummoned(x)).toList();
+                && (x.data.monster().rank() == sum || x.data.monster().rank() == sum - 1) && ctx.canBeSpecialSummonedFromExtra(x)).toList();
     }
 
     private static List<CardInstance> universe(EffectContext ctx, CardInstance a, CardInstance b) {

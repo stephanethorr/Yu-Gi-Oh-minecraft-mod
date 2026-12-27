@@ -110,11 +110,7 @@ final class DrlgScriptsE {
                 .cost(Cost.of(ctx -> !ctx.specialSummonedThisTurn(ctx.controller()),
                         ctx -> ctx.restrictThisTurn(RestrictionKind.CONTROLLER_CANNOT_SPECIAL_SUMMON, EffectParts.CardFilter.ANY)))
                 .resolve(ctx -> {
-                    List<CardInstance> targets = new ArrayList<>();
-                    for (int i = 0; i < 30; i++) {
-                        CardInstance t = ctx.target(i);
-                        if (t != null && ctx.isStillValidTarget(t)) targets.add(t);
-                    }
+                    List<CardInstance> targets = ctx.targets().stream().filter(ctx::isStillValidTarget).toList();
                     if (targets.isEmpty() || ctx.state().player(ctx.controller()).freeMonsterZone() < 0) return;
                     List<CardInstance> found = thousandExtra(ctx, targets.getFirst().rank());
                     if (found.isEmpty()) return;
@@ -128,6 +124,7 @@ final class DrlgScriptsE {
                 on("must", CONTINUOUS).restriction(RestrictionKind.MANDATORY_CHAIN_RESPONSE, Filters.self()),
                 on("seal", QUICK).oncePerTurn().allowedInDamageStep()
                         .condition(ctx -> up(ctx.source()) && ctx.respondingTo() != null && ctx.activationZone(ctx.respondingTo()).isOnField()
+                                && ctx.state().chain().links().stream().noneMatch(l -> l.source() == ctx.source())
                                 && ctx.source().overlayUnits().stream().anyMatch(u -> u.data.name().startsWith("Number ")))
                         .resolve(ctx -> {
                             CardInstance me = ctx.source();
@@ -199,7 +196,7 @@ final class DrlgScriptsE {
 
     private static List<CardInstance> thousandExtra(EffectContext ctx, int rank) {
         return extra(ctx).stream().filter(x -> (x.data.name().matches("Number C\\d.*") || x.data.name().startsWith("CXyz"))
-                && x.rank() == rank + 1 && ctx.canBeSpecialSummoned(x)).toList();
+                && x.rank() == rank + 1 && ctx.canBeSpecialSummonedFromExtra(x)).toList();
     }
 
     private static boolean thousandPartners(EffectContext ctx, CardInstance c) {
