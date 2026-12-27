@@ -54,12 +54,15 @@ public final class BoosterOpener {
      */
     public TreeMap<Integer, List<CardPrinting>> poolIgnoringUnlock(BoosterDefinition def) { return pool(def, false); }
 
+    private static final int SMALL_PRODUCT = 6;   // cartes distinctes : promos et tins, pas les decks ni les boosters
+
     private java.util.Set<String> retired;
 
     /**
      * Produit spécial retiré de la vente (CLAUDE.md, règle 16) : toutes ses cartes s'obtiennent ailleurs, dans une
      * extension classique débloquée (même sortie après lui) ou un produit spécial sorti avant lui (une autre
-     * illustration = la même carte). Ses boosters déjà possédés s'ouvrent toujours.
+     * illustration = la même carte). Un petit produit dont tout est en extension classique est retiré à toute date.
+     * Ses boosters déjà possédés s'ouvrent toujours.
      */
     public boolean isRetired(BoosterDefinition def) {
         if (!def.isSpecial() || def.sets().isEmpty()) return false;
@@ -70,15 +73,20 @@ public final class BoosterOpener {
     private java.util.Set<String> retiredSets() {
         java.util.Set<String> out = new java.util.HashSet<>();
         java.util.Set<Long> obtainable = new java.util.HashSet<>(), sameDay = new java.util.HashSet<>();
+        java.util.Set<Long> classic = new java.util.HashSet<>();
         for (var set : catalog.sets())
-            if (set.isClassic() && unlock.isSetUnlocked(set)) obtainable.addAll(ruleIds(set.code()));
+            if (set.isClassic()) {
+                classic.addAll(ruleIds(set.code()));
+                if (unlock.isSetUnlocked(set)) obtainable.addAll(ruleIds(set.code()));
+            }
         java.time.LocalDate day = null;
         // par date ; un spécial gardé ne compte qu'à partir du lendemain (un retiré n'apporte rien de plus)
         for (var set : catalog.sets().stream().filter(s -> s.category().equals(BoosterDefinition.SPECIAL))
                 .sorted(Comparator.comparing(com.ygocraft.core.catalog.CardSetInfo::releaseDate)).toList()) {
             if (!set.releaseDate().equals(day)) { obtainable.addAll(sameDay); sameDay.clear(); day = set.releaseDate(); }
             List<Long> cards = ruleIds(set.code());
-            if (obtainable.containsAll(cards)) out.add(set.code());
+            // petit produit (promo, tin) dont tout est aussi en extension classique, même pas encore sortie : caché
+            if (obtainable.containsAll(cards) || cards.size() <= SMALL_PRODUCT && classic.containsAll(cards)) out.add(set.code());
             else sameDay.addAll(cards);
         }
         return out;
