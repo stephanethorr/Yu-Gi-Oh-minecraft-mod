@@ -154,7 +154,7 @@ public final class FusionScripts {
         // the activation, and if you do, destroy it. This card must be face-up on the field to activate and to resolve this
         // effect. Gains 500 ATK for each Dragon monster on the field and in the GY.
         r.register(new SimpleScript(98502113L, List.of(
-                EffectDefinition.builder("negate", EffectType.QUICK)
+                EffectDefinition.builder("negate", EffectType.QUICK).allowedInDamageStep()
                         .condition(ctx -> {
                             var link = ctx.respondingTo();
                             return faceUp(ctx.source()) && link != null && link.effect().type() == CARD_ACTIVATION && link.source().data.isSpell();

@@ -128,9 +128,7 @@ class SpecialBatchXTest {
         RealDuel d = SpecialBatchATest.main();
         CardInstance wave = d.setCard("Seismic Shockwave", 0), saber = d.monster("Sabersaurus", 0);
         d.advanceTo(2, Phase.MAIN1);
-        d.toBattle(2);
-        CardInstance big = d.monster("Blue-Eyes White Dragon", 1);
-        d.ok(1, new Action.DeclareAttack(big.uid, saber.uid));
+        d.activate(1, d.hand("Smashing Ground", 1));   // « except during the Damage Step » : pas au combat
         d.untilOffered(0, wave);
         d.activate(0, wave);
         d.passAll();

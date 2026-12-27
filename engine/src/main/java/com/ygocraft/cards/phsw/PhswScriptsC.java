@@ -168,7 +168,7 @@ final class PhswScriptsC {
                         && c.zone() == ZoneType.MONSTER_ZONE && c.controller() == ctx.controller()),
                 ExvcScriptsB.equipSynchro(),
                 ExvcScriptsB.equippedAtk(),
-                on("null", QUICK).oncePerTurn()
+                on("null", QUICK).allowedInDamageStep().oncePerTurn()
                         .condition(ctx -> {
                             var link = ctx.respondingTo();
                             return monsterUp(ctx.source()) && link != null && link.controller() == ctx.opponent()

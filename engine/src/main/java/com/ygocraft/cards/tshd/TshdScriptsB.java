@@ -70,7 +70,7 @@ final class TshdScriptsB {
     static void register(CardScriptRegistry r) {
         // Koa'ki Meiru Sandman — entretien Rocher ; l'adversaire active un Piège : Sacrifiez-le, annule et détruit.
         add(r, 49680980L, RgbtScriptsD.upkeepRace(MonsterRace.ROCK),
-                on("negate", QUICK)
+                on("negate", QUICK).allowedInDamageStep()
                         .condition(ctx -> monsterUp(ctx.source()) && ctx.respondingTo() != null && ctx.respondingTo().controller() == ctx.opponent()
                                 && ctx.respondingTo().source().data.isTrap() && ctx.respondingTo().effect().type() == CARD_ACTIVATION)
                         .cost(Cost.tributeSelf())

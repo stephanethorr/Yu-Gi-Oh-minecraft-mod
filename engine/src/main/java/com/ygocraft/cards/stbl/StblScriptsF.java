@@ -329,7 +329,7 @@ final class StblScriptsF {
     private static void others(CardScriptRegistry r) {
         // Koa'ki Meiru Wall
         add(r, 66816282L, RgbtScriptsD.upkeepRace(MonsterRace.ROCK),
-                on("negate", QUICK).destroysSpellTraps(ctx -> true)
+                on("negate", QUICK).allowedInDamageStep().destroysSpellTraps(ctx -> true)
                         .condition(ctx -> monsterUp(ctx.source()) && ctx.respondingTo() != null
                                 && ctx.respondingTo().controller() == ctx.opponent()
                                 && ctx.respondingTo().effect().type() == CARD_ACTIVATION && ctx.respondingTo().source().data.isSpell())

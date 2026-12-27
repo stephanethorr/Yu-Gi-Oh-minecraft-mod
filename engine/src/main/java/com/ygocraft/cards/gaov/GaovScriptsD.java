@@ -118,7 +118,7 @@ final class GaovScriptsD {
 
     private static void others(CardScriptRegistry r) {
         // Mini-Guts
-        r.register(SimpleScript.of(99004752L, on("activate", EffectType.CARD_ACTIVATION)
+        r.register(SimpleScript.of(99004752L, on("activate", EffectType.CARD_ACTIVATION).allowedInDamageStep()
                 .inflictsDamage(DamageThreat.OPPONENT)
                 .cost(Cost.choose("ygocraft.select.tribute_cost", ctx -> me(ctx).monsters().stream().filter(ctx::canBeTributed).toList(), 1,
                         (ctx, l) -> ctx.tribute(l.getFirst())))

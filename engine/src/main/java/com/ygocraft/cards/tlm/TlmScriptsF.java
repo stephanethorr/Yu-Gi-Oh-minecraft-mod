@@ -49,7 +49,7 @@ final class TlmScriptsF {
     static void register(CardScriptRegistry r) {
         // Hero Signal — When a monster you control is destroyed by battle and sent to the Graveyard: Special Summon 1 Level 4
         // or lower "Elemental HERO" monster from your hand or Deck.
-        add(r, SimpleScript.of(22020907L, EffectDefinition.builder("activate", CARD_ACTIVATION).specialSummons()
+        add(r, SimpleScript.of(22020907L, EffectDefinition.builder("activate", CARD_ACTIVATION).allowedInDamageStep().specialSummons()
                 .condition(ctx -> ctx.state().player(ctx.controller()).freeMonsterZone() >= 0 && !heroes(ctx).isEmpty()
                         && ctx.recentEvents().stream().anyMatch(e -> {
                             if (!(e instanceof DuelEvent.CardDestroyed d) || !d.byBattle()) return false;

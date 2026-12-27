@@ -387,7 +387,7 @@ final class SoiScriptsA {
 
         // Damage Condenser — When you take battle damage: Discard 1 card; Special Summon 1 monster from your Deck with ATK less
         // than or equal to the battle damage you took, in face-up Attack Position.
-        add(r, SimpleScript.of(28378427L, act().specialSummons().cost(DISCARD_1)
+        add(r, SimpleScript.of(28378427L, act().allowedInDamageStep().specialSummons().cost(DISCARD_1)
                 .condition(ctx -> me(ctx).freeMonsterZone() >= 0 && !condensed(ctx).isEmpty())
                 .resolve(ctx -> {
                     List<CardInstance> options = condensed(ctx);
@@ -456,7 +456,7 @@ final class SoiScriptsA {
 
         // Option Hunter — Activate only when a monster you control is destroyed by battle and sent to the Graveyard. Gain Life
         // Points equal to the original ATK of the destroyed monster.
-        add(r, SimpleScript.of(33248692L, act().recoversLp(DamageThreat.CONTROLLER)
+        add(r, SimpleScript.of(33248692L, act().allowedInDamageStep().recoversLp(DamageThreat.CONTROLLER)
                 .condition(ctx -> lostInBattle(ctx) != null)
                 .resolve(ctx -> {
                     CardInstance lost = lostInBattle(ctx);

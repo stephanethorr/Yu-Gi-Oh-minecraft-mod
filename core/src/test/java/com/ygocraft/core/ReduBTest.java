@@ -424,10 +424,13 @@ class ReduBTest {
             d.advanceTo(3, Phase.MAIN1);
             CardInstance victim = d.monster("Sangan", 1);
             attack(d, x, victim);
-            var q = untilQuestion(d);
-            assertEquals(0, q.player());
-            CardInstance unit = now(d, x).overlayUnits().getFirst();
-            d.ok(0, new Action.Select(yes ? List.of(unit.uid) : List.of()));
+            d.toTrigger(x);
+            var t = (PendingDecision.PlaceTrigger) d.decision();
+            assertEquals(0, t.player());
+            if (yes) {
+                d.ok(0, new Action.Activate(x.uid, t.trigger().effectKey(), List.of()));
+                pick(d, now(d, x).overlayUnits().getFirst());
+            } else d.ok(0, new Action.Pass());
             d.settle();
             assertEquals(yes ? 1 : 2, now(d, x).overlayUnits().size());
             assertEquals(yes ? 0 : 1, d.e.state().player(1).graveyard().stream().filter(c -> c.data.name().equals("Sangan")).count());

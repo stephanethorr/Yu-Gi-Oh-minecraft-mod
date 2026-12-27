@@ -15,6 +15,7 @@ import com.ygocraft.engine.effect.EffectDefinition;
 import com.ygocraft.engine.effect.EffectParts;
 import com.ygocraft.engine.effect.EffectType;
 import com.ygocraft.engine.event.DuelEvent;
+import com.ygocraft.engine.card.TrapType;
 import com.ygocraft.engine.phase.BattleStep;
 import com.ygocraft.engine.phase.DamageStepTiming;
 import com.ygocraft.engine.phase.Phase;
@@ -93,7 +94,7 @@ public final class DuelEngine {
     private int discardPending = -1;          // joueur qui doit défausser (limite de main), -1 = aucun
 
     /** Où reprendre le déroulement du tour quand la fenêtre de réponse courante se ferme. */
-    private enum Flow { NONE, PRE_DRAW, DRAW, STANDBY, BATTLE_START, ATTACK, DAMAGE_START, DAMAGE_CALC, BATTLE_END, END_PHASE }
+    private enum Flow { NONE, PRE_DRAW, DRAW, STANDBY, BATTLE_START, ATTACK, DAMAGE_START, DAMAGE_CALC, DAMAGE_DESTROY, DAMAGE_END, BATTLE_END, END_PHASE }
     private Flow flow = Flow.NONE;
 
     public static final int HAND_LIMIT = 6;
@@ -1926,7 +1927,9 @@ public final class DuelEngine {
             if (state.phase() != e.ignitionPhase() || player != state.turnPlayer() || !state.chain().isEmpty()
                     || !pendingTriggers.isEmpty()) return false;
         } else if (speed == SpellSpeed.ONE && !(openState && state.phase().isMain())) return false;
-        if (state.battleStep() == BattleStep.DAMAGE && !e.allowedInDamageStep()) return false;
+        if (doomed.contains(c.uid) && e.type() != EffectType.FLIP) return false;                // détruit au combat : n'active plus rien
+        if (state.battleStep() == BattleStep.DAMAGE && !e.allowedInDamageStep()
+                && !(c.data.isTrap() && c.data.trapType() == TrapType.COUNTER)) return false;   // un Contre-Piège le peut toujours
         if (!state.chain().isEmpty() && (c.data.isSpell() || c.data.isTrap()) && player != state.chain().top().controller()
                 && state.chain().top().effect().restriction() instanceof EffectParts.Restriction nst
                 && nst.kind() == EffectParts.RestrictionKind.NO_SPELL_TRAP_RESPONSE_TO_THIS_EFFECT) return false;   // Milla
@@ -2962,12 +2965,6 @@ public final class DuelEngine {
             damageCalculation();
             return null;
         }
-        if (pendingShuffleVictim >= 0) {
-            shuffleChoice.put(pendingShuffleVictim, uids.isEmpty() ? -1 : uids.getFirst());
-            pendingShuffleVictim = -1;
-            damageCalculation();
-            return null;
-        }
         if (pendingUnionVictim >= 0) {                        // Union choisie pour protéger un monstre au combat
             unionChoice.put(pendingUnionVictim, uids.isEmpty() ? -1 : uids.getFirst());
             pendingUnionVictim = -1;
@@ -3169,6 +3166,7 @@ public final class DuelEngine {
                 if (state.phase() == Phase.BATTLE) revertTempMods(EffectContext.Until.END_OF_BATTLE_PHASE);
                 pendingAttack = null;
                 pendingForcedAttacker = -1;
+                endDamageStep();                                 // détruits au combat encore sur le Terrain
                 state.setDamageTiming(null);
                 flow = Flow.NONE;
                 closeResponseWindow();
@@ -3292,6 +3290,8 @@ public final class DuelEngine {
             case ATTACK -> startDamageStep();
             case DAMAGE_START -> beforeDamageCalculation();
             case DAMAGE_CALC -> damageCalculation();
+            case DAMAGE_DESTROY -> endDamageStep();
+            case DAMAGE_END -> leaveDamageStep();
             case BATTLE_END -> leaveBattlePhase();
             case END_PHASE -> finishEndPhase();
         }
@@ -3514,6 +3514,11 @@ public final class DuelEngine {
     private int sealedAttack = -1;                                       // Confusion Chaff : n° de l'attaque sans activation possible
 
     /** Retour à l'Étape de Combat (fin d'une attaque, avec ou sans calcul des dommages). */
+    /** Sauf si un effet a déjà mis fin à la Battle Phase pendant la fin de la Damage Step. */
+    private void leaveDamageStep() {
+        if (state.battleStep() == BattleStep.DAMAGE) backToBattleStep();
+    }
+
     private void backToBattleStep() {
         battleSurvivors.clear();
         if (pendingAttack != null && state.battleStep() == BattleStep.DAMAGE) {      // Spear Dragon : fin du Damage Step
@@ -3659,17 +3664,6 @@ public final class DuelEngine {
                     List.of(v.uid), List.of(v.data.id()), 0, 1);
             return;
         }
-        // « detach 1 Xyz Material; shuffle the destroyed monster into the Deck » (Merrowgeist) : demandé avant toute modification
-        List<CardInstance> losers = battleLosers(atk, def);
-        for (CardInstance v : losers) {
-            CardInstance killer = v == atk ? def : atk;
-            if (killer == null || losers.contains(killer) || killer.controller() == v.controller() || shuffleChoice.containsKey(v.uid)
-                    || killer.overlayUnits().isEmpty() || !restricted(killer, EffectParts.RestrictionKind.MAY_DETACH_TO_SHUFFLE_BATTLE_VICTIM)) continue;
-            pendingShuffleVictim = v.uid;
-            pendingSelect = new PendingDecision.SelectCards(killer.controller(), "ygocraft.select.detach_shuffle_victim",
-                    killer.overlayUnits().stream().map(c -> c.uid).toList(), killer.overlayUnits().stream().map(c -> c.data.id()).toList(), 0, 1);
-            return;
-        }
         setTiming(DamageStepTiming.CALCULATION);
         lastBattle = def == null ? List.of(atk.uid) : List.of(atk.uid, def.uid);
         lastAttacker = atk.controller();
@@ -3704,17 +3698,44 @@ public final class DuelEngine {
                     CardInstance by = atk;
                     asEffectOf(def.controller(), () -> e.afterBeingAttacked().apply(new Ctx(def, def.controller(), List.of()), by));
                 }
-        setTiming(DamageStepTiming.AFTER_CALCULATION);
+        state.setDamageTiming(DamageStepTiming.AFTER_CALCULATION);      // événement émis après les destructions (voir plus bas)
         revertTempMods(EffectContext.Until.END_OF_DAMAGE_CALCULATION);      // « during damage calculation only »
         // FLIP d'un monstre retourné par l'attaque puis détruit : annulé par Twin-Headed Wolf / Dark Ruler Ha Des
         if (flipped && !(destroyed.contains(def) && victimNegatedBy(def, atk))) queueFlipTriggers(def);
-        setTiming(DamageStepTiming.END);
         destroyed.removeIf(this::survivesBattle);
+        // Après le calcul (EDOPro) : les détruits restent sur le Terrain, intouchables, le temps des déclencheurs de ce
+        // moment (FLIP, dommages, Merrowgeist) ; ils ne partent qu'à la fin de la Damage Step
+        Map<CardInstance, Integer> onField = new HashMap<>();
+        for (CardInstance c : destroyed) { onField.put(c, c.incarnation()); doomed.add(c.uid); }
+        pendingBattleDestructions = () -> destroyBattleLosers(atk, def, destroyed, onField, weaker);
+        if (!doomed.isEmpty()) events.add(new DuelEvent.PhaseChanged(Phase.BATTLE, BattleStep.DAMAGE, DamageStepTiming.DESTRUCTION_PENDING));
+        if (state.isOver() || !openWindow("after_calc", state.turnPlayer(), Flow.DAMAGE_DESTROY)) endDamageStep();
+    }
+
+    /** Détruits au combat encore sur le Terrain, entre le calcul des dommages et la fin de la Damage Step. */
+    private final Set<Integer> doomed = new HashSet<>();
+    private final Set<Integer> doomedToDeck = new HashSet<>();   // Evigishki Merrowgeist
+    private Runnable pendingBattleDestructions;
+
+    private void endDamageStep() {
+        Runnable r = pendingBattleDestructions;
+        pendingBattleDestructions = null;
+        if (r != null) r.run();
+    }
+
+    private void destroyBattleLosers(CardInstance atk, CardInstance def, List<CardInstance> destroyed,
+                                     Map<CardInstance, Integer> onField, boolean weaker) {
+        doomed.clear();
+        if (state.battleStep() == BattleStep.DAMAGE) {
+            // « après le calcul » : relevé avec la fin de la Damage Step (les scripts voient les détruits au Cimetière)
+            events.add(new DuelEvent.PhaseChanged(Phase.BATTLE, BattleStep.DAMAGE, DamageStepTiming.AFTER_CALCULATION));
+            setTiming(DamageStepTiming.END);
+        }
         // lus AVANT les destructions : « détruit le monstre qui combat le monstre équipé » vaut aussi si celui-ci meurt
         Ctx slaysDef = def == null ? null : restrictionSource(atk, EffectParts.RestrictionKind.DESTROYS_BATTLE_OPPONENTS);
         Ctx slaysAtk = def == null ? null : restrictionSource(def, EffectParts.RestrictionKind.DESTROYS_BATTLE_OPPONENTS);
         for (CardInstance c : destroyed) {
-            if (c.position() == null) continue;                    // déjà parti du Terrain (effet résolu pendant le combat)
+            if (c.position() == null || c.incarnation() != onField.get(c)) continue;   // déjà parti du Terrain (effet résolu pendant le combat)
             if (spendsCounterInstead(c, EffectParts.RestrictionKind.COUNTER_INSTEAD_OF_BATTLE_DESTRUCTION)) continue;   // Des Mosquito
             if (!savedBySpellCounters(List.of(c)).isEmpty()) continue;
             if (spendsGuardCounter(c)) continue;                                  // Card Guard
@@ -3755,11 +3776,7 @@ public final class DuelEngine {
             if (killer != null && !lastPosition.isAttack() && killer.controller() != c.controller())
                 defenseKills.add(state.turnNumber() + ":" + killer.controller());
             boolean toDeck = !banished && !stuckOnField(c) && restricted(c, EffectParts.RestrictionKind.BATTLE_VICTIMS_SHUFFLED_INTO_DECK);   // Grave Protector
-            CardInstance unit = killer == null ? null : state.card(shuffleChoice.getOrDefault(c.uid, -1));
-            if (!banished && !toDeck && !stuckOnField(c) && unit != null && unit.zone() == ZoneType.OVERLAY) {
-                moveCard(unit, ZoneType.GRAVEYARD, -1);
-                toDeck = true;
-            }
+            toDeck |= !banished && !stuckOnField(c) && doomedToDeck.contains(c.uid);   // Merrowgeist
             boolean onTop = !banished && !toDeck && !stuckOnField(c) && (deckTopChoice.getOrDefault(c.uid, false)
                     || killer != null && restricted(killer, EffectParts.RestrictionKind.BATTLE_VICTIMS_TO_DECK_TOP));   // Ritual of Destruction
             boolean onBottom = !banished && !toDeck && !onTop && !stuckOnField(c) && killer != null
@@ -3781,17 +3798,17 @@ public final class DuelEngine {
         unionChoice.clear();
         battleSurvivors.clear();
         deckTopChoice.clear();
-        shuffleChoice.clear();
+        doomedToDeck.clear();
         for (Object[] h : afterCalculation)                                   // Fake Explosion
             if ((int) h[0] == attackSerial) laterEffects.add(new Object[]{h[1], h[2], h[3]});
         afterCalculation.clear();
         if (punch != null && weaker) new Ctx(punch, punchController, List.of()).destroy(atk);
         else if (def != null) continuousPunch(atk, def);
         if (def != null) { destroyBattleOpponent(slaysDef, def); destroyBattleOpponent(slaysAtk, atk); }
-        backToBattleStep();
-        // après le combat (dommages subis, monstre détruit…) : fenêtre de réponse, ouverte seulement si un joueur peut
-        // activer quelque chose (ex. Numinous Healer, Michizure)
-        if (!state.isOver()) openWindow("after_battle", state.turnPlayer(), Flow.NONE);
+        // Fin de la Damage Step (EDOPro) : les déclencheurs nés du combat se placent et se résolvent AVANT d'en sortir
+        // (seuls les effets « allowedInDamageStep » peuvent répondre)
+        checkStateBased();                                    // ex. Équipements du détruit : au Cimetière avec lui
+        if (state.isOver() || !openWindow("after_battle", state.turnPlayer(), Flow.DAMAGE_END)) leaveDamageStep();
     }
 
     /**
@@ -3841,6 +3858,7 @@ public final class DuelEngine {
 
     /** Ce monstre ne peut pas être Sacrifié ({@code forTributeSummon} : pour une Invocation Sacrifice). Bots compris. */
     public boolean cannotBeTributed(CardInstance c, boolean forTributeSummon) {
+        if (doomed.contains(c.uid)) return true;
         if (restricted(c, EffectParts.RestrictionKind.CANNOT_BE_TRIBUTED)) return true;            // Grapple Blocker
         if (!forTributeSummon && c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp() && !effectsNegated(c)
                 && hasOwnRule(c, EffectParts.RestrictionKind.CANNOT_BE_TRIBUTED_BY_EFFECTS)) return true;   // Diabolos
@@ -4071,8 +4089,6 @@ public final class DuelEngine {
     private final Map<Integer, Integer> unionChoice = new HashMap<>();   // monstre → Union choisie pour le combat en cours
     private final Map<Integer, int[]> battleStats = new HashMap<>();   // uid → {ATK, DEF} au dernier calcul des dommages
     private final Map<Integer, Boolean> deckTopChoice = new HashMap<>(); // victime → au-dessus du Deck (combat en cours)
-    private final Map<Integer, Integer> shuffleChoice = new HashMap<>(); // victime → Matériel détaché pour la mélanger (-1 : refusé)
-    private int pendingShuffleVictim = -1;
     private final Map<Integer, int[]> equipLevels = new HashMap<>();     // Équipement → {incarnation, Niveaux ajoutés au monstre équipé}
     private int pendingDeckTopVictim = -1;
     private int pendingUnionVictim = -1;                                    // monstre dont le joueur choisit l'Union (combat)
@@ -4733,6 +4749,7 @@ public final class DuelEngine {
         if (p == Phase.MAIN1) mainPhase1Untouched = true;
         if (p != Phase.BATTLE || step == BattleStep.START) { battleAttackers.clear(); directDeclarations.clear(); }
         if (p != Phase.BATTLE) revertTempMods(EffectContext.Until.END_OF_BATTLE_PHASE);
+        state.setDamageTiming(null);                            // fin de la Battle Phase pendant la Damage Step
         if (p == Phase.BATTLE && state.phase() != Phase.BATTLE) battlePhaseLosses = battleLosses.size();
         if (p == Phase.BATTLE) battlePhaseTurn = state.turnNumber();
         state.setPhase(p);
@@ -7127,7 +7144,7 @@ public final class DuelEngine {
         @Override public boolean destroyToDeckTop(CardInstance c) { return destroyTo(c, ZoneType.DECK); }
 
         private boolean destroyTo(CardInstance c, ZoneType destination) {
-            if (!c.zone().isOnField() || shielded(c)) return false;
+            if (!c.zone().isOnField() || shielded(c) || doomed.contains(c.uid)) return false;
             if (destination == ZoneType.GRAVEYARD && marked(banishOnDestroy, c) && !noBanishing()) destination = ZoneType.BANISHED;
             if (source != null && source.uid == c.uid && restricted(c, EffectParts.RestrictionKind.NOT_DESTROYED_BY_OWN_EFFECT)) return false;   // Earthbound Linewalker
             if (restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_EFFECT) || counter(c, EffectContext.EFFECT_PROOF_COUNTER) > 0) return false;
@@ -7279,7 +7296,7 @@ public final class DuelEngine {
         Ctx paying() { paying = true; return this; }
 
         @Override public boolean canBeTargeted(CardInstance c) {
-            if (c.zone() == ZoneType.GRAVEYARD && necrovalleyAppliesTo(c) && !necroImmune()) return false;
+            if (doomed.contains(c.uid) || c.zone() == ZoneType.GRAVEYARD && necrovalleyAppliesTo(c) && !necroImmune()) return false;
             if (shieldedFromOpponentOfSource(c, controller)) return false;                // Metalsilver Armor
             if (c.data.isMonster() && targetingLocked(controller)) return false;          // Force Resonator
             if (!c.zone().isOnField()) return true;
@@ -7898,6 +7915,17 @@ public final class DuelEngine {
             pendingAttack[0] = c.uid;
             pendingAttack[2] = state.player(DuelState.opponentOf(c.controller())).monsters().size();   // Mutant Mindmaster : pas de rejeu
             return true;
+        }
+
+        @Override public CardInstance doomedVictimOf(CardInstance killer) {
+            if (doomed.contains(killer.uid) || !lastBattle.contains(killer.uid)) return null;
+            for (int uid : lastBattle)
+                if (uid != killer.uid && doomed.contains(uid) && state.card(uid).controller() != killer.controller()) return state.card(uid);
+            return null;
+        }
+
+        @Override public void shuffleDoomedIntoDeck(CardInstance victim) {
+            if (doomed.contains(victim.uid)) doomedToDeck.add(victim.uid);
         }
 
         @Override public void destroyWeakerAttackerAfterBattle() {
@@ -10147,6 +10175,7 @@ public final class DuelEngine {
             boolean set = up.isEmpty() || !down.isEmpty() && chooseOption(controller, "ygocraft.select.summon_or_set",
                     List.of("ygocraft.ui.action.summon", "ygocraft.ui.action.set")) == 1;
             List<List<Integer>> legal = set ? down : up;
+            if (legal.isEmpty()) return false;        // shortcut: réponse rejouée devenue illégale (Ultimate Offering enchaînée), vu par le fuzz
             List<Integer> tributes = legal.getFirst();
             if (legal.size() > 1) {
                 List<CardInstance> pool = legal.stream().flatMap(List::stream).distinct().map(state::card).toList();

@@ -205,7 +205,7 @@ final class SpecialScriptsR {
                                 .filter(CardInstance::isFaceUp).toList())).build())));
 
         // The Grave of Enkindling — chacun ressuscite un monstre en Défense, à position figée.
-        r.register(SimpleScript.of(84136000L, EffectDefinition.builder("activate", CARD_ACTIVATION).specialSummons()
+        r.register(SimpleScript.of(84136000L, EffectDefinition.builder("activate", CARD_ACTIVATION).allowedInDamageStep().specialSummons()
                 .condition(ctx -> ctx.recentEvents().stream().anyMatch(e -> e instanceof DuelEvent.CardDestroyed d && d.byBattle()
                         && ctx.state().card(d.uid()) != null && ctx.state().card(d.uid()).zone() == ZoneType.GRAVEYARD
                         && ctx.controllerWhenItLeftTheField(ctx.state().card(d.uid())) == ctx.controller())
