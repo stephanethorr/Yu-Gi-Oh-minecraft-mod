@@ -1880,5 +1880,10 @@
   "ygocraft.option.kappa_def": "+1000 DEF",
   "ygocraft.ui.action.activate.takeoff": "Special Summon",
   "ygocraft.ui.action.activate.drone": "Call a Token",
-  "ygocraft.ui.action.activate.seize": "Take control"
+  "ygocraft.ui.action.activate.seize": "Take control",
+  "ygocraft.select.place_as_spell": "You may place it as a Continuous Spell (instead of the Graveyard)",
+  "ygocraft.select.monarch": "Return of the Monarchs: which monster to search?",
+  "ygocraft.option.monarch_2400": "Monster with 2400 ATK / 1000 DEF",
+  "ygocraft.option.monarch_2800": "Monster with 2800 ATK / 1000 DEF",
+  "ygocraft.ui.marker.shown_pumpkin": "Pumpkin Counters: %s"
 }

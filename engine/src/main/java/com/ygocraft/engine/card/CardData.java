@@ -20,6 +20,10 @@ public record CardData(long id, String name, CardKind kind, MonsterData monster,
      */
     /** La même carte sous son nom actuel (Matériel renommé sur le Terrain). */
     public CardData withName(String n) { return n.equals(name) ? this : new CardData(id, n, kind, monster, spellType, trapType, text, art); }
+    /** Matériel dont le Type est remplacé pour une Invocation Synchro (Genomix Fighter). */
+    public CardData withRace(MonsterRace r) {
+        return monster == null || monster.race() == r ? this : new CardData(id, name, kind, monster.withRace(r), spellType, trapType, text, art);
+    }
     public CardData withArt(long version) { return new CardData(id, name, kind, monster, spellType, trapType, text, version); }
 
     public CardData {

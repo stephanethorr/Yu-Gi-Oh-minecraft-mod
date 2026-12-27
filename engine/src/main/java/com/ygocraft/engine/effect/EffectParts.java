@@ -995,6 +995,8 @@ public final class EffectParts {
         /** « Cannot be Tributed by card effects » (Diabolos, King of the Abyss). */
         CANNOT_BE_TRIBUTED_BY_EFFECTS,
         PLACED_AS_SPELL_WHEN_DESTROYED,
+        /** comme le précédent, mais le joueur choisit (Pumprincess) : demandé au combat et pendant une résolution, avant toute modification */
+        MAY_BE_PLACED_AS_SPELL_WHEN_DESTROYED,
         /** les monstres Gemini du Terrain comptent comme Monstres à Effet et ont leurs effets (Superalloy Beast Raptinus) ; filtre non utilisé */
         GEMINI_MONSTERS_HAVE_EFFECTS,
         /** les effets ACTIVÉS (Terrain ou Cimetière) des monstres concernés sont annulés (Light/Shadow-Imprisoning Mirror) */

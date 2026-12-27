@@ -328,6 +328,7 @@ public interface EffectContext {
     default List<CardInstance> excavate(int player, int n) {
         List<CardInstance> top = state().player(player).deck().stream().limit(n).toList();
         top.forEach(this::reveal);
+        markExcavated(top);
         return top;
     }
 
@@ -343,6 +344,14 @@ public interface EffectContext {
         return excavate(player, hit + 1);
     }
     void draw(int player, int count);
+    /** Appelé par {@link #excavate}. */
+    void markExcavated(List<CardInstance> cards);
+    /** « neither player can Synchro or Xyz Summon » jusqu'à la fin du tour {@code lastTurn}. */
+    void blockSynchroAndXyzSummons(int lastTurn);
+    /** Monstre Invoqué par Rituel ou Fusion, encore sur le Terrain. */
+    boolean wasRitualOrFusionSummoned(CardInstance c);
+    /** « excavated from the Deck and sent to the Graveyard by a card effect » (Sylvan) : vrai tant qu'elle reste dans ce Cimetière. */
+    boolean excavatedAndSent(CardInstance c);
     void inflictDamage(int player, int amount);
     void gainLifePoints(int player, int amount);
     boolean specialSummon(CardInstance c, int controller, BattlePosition position);
@@ -1444,6 +1453,8 @@ public interface EffectContext {
     String NO_SYNCHRO_COUNTER = "no_synchro";
     /** Compteur : traité comme Syntoniseur tant que le monstre reste face recto sur le Terrain (Natural Tune). */
     String TUNER_COUNTER = "tuner_mod";
+    /** Suivi du numéro de tour : {@code MonsterRace.ordinal()+1} ; tous les Matériels de ce Synchro sont de ce Type (Genomix Fighter). */
+    String SYNCHRO_RACE_COUNTER = "syn_race:";
     /** Compteur : ne peut pas être détruit par des effets de carte tant qu'il reste face recto (Hardened Armed Dragon). */
     String EFFECT_PROOF_COUNTER = "effect_proof";
 

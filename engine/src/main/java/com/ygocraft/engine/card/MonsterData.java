@@ -54,4 +54,8 @@ public record MonsterData(MonsterFrame frame, Set<MonsterAbility> abilities, Att
 
     /** « Niveau {@code n} ou moins » : jamais un Xyz ou un Lien, qui n'ont pas de Niveau (leur {@link #level} vaut 0). */
     public boolean levelAtMost(int n) { return hasLevel() && level <= n; }
+
+    public MonsterData withRace(MonsterRace r) {
+        return new MonsterData(frame, abilities, attribute, r, level, atk, def, rank, linkRating, linkArrows, pendulumScale, namedMaterials, materialCount);
+    }
 }
