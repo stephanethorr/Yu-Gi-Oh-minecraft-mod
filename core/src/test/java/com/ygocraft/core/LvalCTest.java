@@ -424,4 +424,77 @@ class LvalCTest {
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, plant));
         assertNotNull(skull);
     }
+
+    @Test
+    void oracleCannotTributeOneNonKeeper() {
+        RealDuel d = main();
+        CardInstance oracle = d.hand(ORACLE, 0), elf = d.monster(ELF, 0);
+        assertFalse(tryNormal(d, 0, oracle), "un seul Sacrifice non « Gravekeeper's »");
+        assertNotNull(elf);
+    }
+
+    @Test
+    void crusaderCanSetAMonsterInstead() {
+        RealDuel d = turn(3);
+        emptyHand(d, 0);
+        emptyHand(d, 1);
+        CardInstance crusader = d.monster("Tackle Crusader", 0), foe = d.monster("Summoned Skull", 1);
+        attack(d, crusader, foe);
+        fire(d, crusader, foe);
+        d.settle();
+        assertEquals(DOWN, now(d, foe).position());
+    }
+
+    @Test
+    void sharedRideOncePerTurn() {
+        RealDuel d = main();
+        CardInstance one = d.hand("Shared Ride", 0), two = d.hand("Shared Ride", 0);
+        d.activate(0, one);
+        d.settle();
+        assertFalse(offered(d, 0, two));
+    }
+
+    @Test
+    void dustonRollerForbidsTributingTheTarget() {
+        RealDuel d = main();
+        CardInstance roller = d.setCard("Duston Roller", 0), elf = d.monster(ELF, 0), skull = d.hand("Summoned Skull", 0);
+        d.endTurn();
+        d.endTurn();
+        d.activate(0, roller, elf);
+        d.settle();
+        assertFalse(tryNormal(d, 0, skull), "ne peut pas être Sacrifié ce tour");
+    }
+
+    @Test
+    void hereticStaysImmuneAgainstSkillDrain() {
+        RealDuel d = main();
+        field(d, VALLEY, 0);
+        CardInstance heretic = d.monster(HERETIC, 0);
+        d.monster(SPEAR, 0);
+        field(d, "Skill Drain", 1);
+        assertEquals(1800, d.atk(heretic));
+        d.activate(0, d.hand("Dark Hole", 0));
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, heretic));
+    }
+
+    @Test
+    void nethersoulIgnoresAMonsterWithoutALevel() {
+        RealDuel d = turn(3);
+        emptyHand(d, 0);
+        emptyHand(d, 1);
+        CardInstance dragon = d.monster("Dragonecro Nethersoul Dragon", 0), foe = d.monster("Gorgonic Guardian", 1, DEF);
+        attack(d, dragon, foe);
+        d.settle();
+        assertEquals(1600, d.atk(foe));
+        assertNull(d.onField(0, "Dark Soul Token"));
+    }
+
+    @Test
+    void majiosheldonCannotBeRevivedByMonsterReborn() {
+        RealDuel d = main();
+        CardInstance maj = d.grave("Majiosheldon", 0), reborn = d.hand("Monster Reborn", 0);
+        assertFalse(offered(d, 0, reborn), "seul son propre effet l'Invoque Spécialement");
+        assertNotNull(maj);
+    }
 }

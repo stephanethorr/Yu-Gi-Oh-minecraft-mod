@@ -145,7 +145,7 @@ final class LvalScriptsC {
                 rule("fragile", RestrictionKind.DESTROYED_UNLESS, (ctx, c) -> valleyAndKeeper(ctx)));
 
         // Imperial Tombs of Necrovalley
-        add(r, 90434657L, on("activate", ACTIVATE).hardOncePerTurn()
+        add(r, 90434657L, on("activate", ACTIVATE).hardOncePerTurn().threatensMonsters(com.ygocraft.engine.effect.EffectParts.MonsterThreat.NEGATED_MONSTER)
                 .condition(ctx -> ctx.respondingTo() != null && valleyAndKeeper(ctx)
                         && (ctx.respondingTo().effect().type() == ACTIVATE || ctx.respondingTo().source().data.isMonster()))
                 .resolve(ctx -> ctx.negateActivation(ctx.respondingTo())));
