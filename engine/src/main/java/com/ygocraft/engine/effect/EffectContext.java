@@ -1173,6 +1173,8 @@ public interface EffectContext {
 
     /** Nombre de Cartes Équipement attachées à ce monstre quand il a quitté le Terrain (Vylon Vanguard). */
     int equipsWhenItLeftTheField(CardInstance c);
+    /** Un monstre (face recto, traité comme Équipement) était équipé à {@code c} quand il a quitté le Terrain (Vampire Vamp). */
+    boolean hadMonsterEquipWhenItLeftTheField(CardInstance c);
 
     /** Contrôleur de cette carte quand elle a quitté le Terrain pour la dernière fois (EDOPro {@code GetPreviousControler}). */
     int controllerWhenItLeftTheField(CardInstance c);
@@ -1460,6 +1462,10 @@ public interface EffectContext {
 
     /** Nombre de monstres Sacrifiés pour l'Invocation (ou la Pose) Normale de ce monstre, 0 sinon (Moisture Creature). */
     int tributesForSummon(CardInstance c);
+    /** Monstres de la main qu'un effet peut faire Invoquer / Poser PAR SACRIFICE maintenant (Escalation of the Monarchs). */
+    List<CardInstance> tributeSummonableNow();
+    /** « Immediately after this effect resolves, Tribute Summon 1 monster » (Invocation ou Pose). */
+    boolean tributeSummonNow();
 
     /** Nombre de cartes bannies pour l'Invocation par procédure de ce monstre (même incarnation), 0 sinon (Megarock Dragon). */
     int banishedForSummon(CardInstance c);

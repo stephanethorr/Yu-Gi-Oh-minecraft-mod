@@ -591,6 +591,10 @@ public final class EffectParts {
         FACE_DOWN_NEGATES_TARGETING_SPELL,
         /** le contrôleur de la carte ne peut Invoquer aucun monstre, sauf les Jetons qu'elle crée (Jam Breeding Machine) */
         CONTROLLER_CANNOT_SUMMON,
+        /** le contrôleur ne peut pas Invoquer Normalement ; Pose, Flip et Spéciale restent (Guardian Dreadscythe) ; filtre non utilisé */
+        CONTROLLER_CANNOT_NORMAL_SUMMON,
+        /** une carte concernée qui devrait revenir du Terrain en main par l'effet d'une carte acceptée est bannie (Nopenguin) */
+        BANISHED_INSTEAD_OF_HAND_BY,
         /** aucune Invocation Spéciale (Jowgen the Spiritualist) ; filtre non utilisé */
         NO_SPECIAL_SUMMONS,
         /** aucune Invocation du tout, la Pose reste possible (The Last Warrior) ; filtre non utilisé */

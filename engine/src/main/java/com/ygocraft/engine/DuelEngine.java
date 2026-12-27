@@ -538,6 +538,7 @@ public final class DuelEngine {
         if (!set && (restricted(c, EffectParts.RestrictionKind.NO_NORMAL_SUMMON)                           // Narrow Pass
                 || hasOwnRule(c, EffectParts.RestrictionKind.NO_NORMAL_SUMMON))) return E_SUMMON_FORBIDDEN;   // « (but can be Normal Set) »
         if (!set && !summonConditionMet(c, player)) return E_SUMMON_FORBIDDEN;     // Guardians (la Pose reste permise)
+        if (!set && controllerRule(player, EffectParts.RestrictionKind.CONTROLLER_CANNOT_NORMAL_SUMMON)) return E_SUMMON_FORBIDDEN;
         if (!set) for (EffectDefinition e : effectsOf(c))                         // Masked Chameleon
             if (e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.NORMAL_SUMMON_REQUIRES
                     && !e.restriction().affected().test(new Ctx(c, player, List.of()), c)) return E_SUMMON_FORBIDDEN;
@@ -1771,7 +1772,9 @@ public final class DuelEngine {
         for (CardInstance src : state.allCards())
             if (src != consideredGone && src.controller() == player && src.zone().isOnField() && src.isFaceUp()
                     && (hasOwnRule(src, EffectParts.RestrictionKind.CONTROLLER_CANNOT_SUMMON)
-                    || special && hasOwnRule(src, EffectParts.RestrictionKind.CONTROLLER_CANNOT_SPECIAL_SUMMON))   // Acid Golem
+                    || special && hasOwnRule(src, EffectParts.RestrictionKind.CONTROLLER_CANNOT_SPECIAL_SUMMON)   // Acid Golem
+                    || special && hasOwnRule(src, EffectParts.RestrictionKind.CONTROLLER_CANNOT_SPECIAL_SUMMON_EXCEPT_SAME_NAME)   // Ra's Disciple
+                        && (resolving == null || !resolving.source().data.name().equals(src.data.name())))
                     && !effectsNegated(src)) return true;
         if (special) for (CardInstance m : state.monstersOnField()) {             // Djinn Releaser of Rituals
             int[] lock = cardCounters.get(m.uid + ":djinn_lock");
@@ -1827,6 +1830,14 @@ public final class DuelEngine {
     }
 
     /** Une carte face recto (non annulée) contrôlée par {@code player} porte cette règle. */
+    private boolean banishedByReturner(CardInstance c) {   // Nopenguin
+        if (!anyDeclares(EffectParts.RestrictionKind.BANISHED_INSTEAD_OF_HAND_BY)) return false;
+        for (CardInstance src : state.allCards())
+            if (src.zone().isOnField() && src.isFaceUp() && mayDeclare(src, EffectParts.RestrictionKind.BANISHED_INSTEAD_OF_HAND_BY)
+                    && !effectsNegated(src) && ownRuleAllows(src, EffectParts.RestrictionKind.BANISHED_INSTEAD_OF_HAND_BY, resolving.source())) return true;
+        return false;
+    }
+
     private boolean controllerRule(int player, EffectParts.RestrictionKind kind) {
         for (CardInstance src : state.allCards())
             if (src.controller() == player && src.zone().isOnField() && src.isFaceUp() && hasOwnRule(src, kind) && !effectsNegated(src)) return true;
@@ -2490,6 +2501,7 @@ public final class DuelEngine {
     private final Map<CardInstance, Integer> leftFieldEquips = new java.util.IdentityHashMap<>();     // monstre → nombre d'Équipements
     /** Équipement envoyé par la règle après le départ de son monstre (EDOPro : REASON_LOST_TARGET, plus de cible) (Elma). */
     private final Map<CardInstance, List<CardData>> leftFieldEquipSpells = new java.util.IdentityHashMap<>();   // monstre → ses Magies d'Équipement
+    private final Set<CardInstance> leftFieldEquippedMonsters = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
     private final Map<CardInstance, Integer> leftFieldHolder = new java.util.IdentityHashMap<>();   // Équipement parti → uid du porteur
     private final Set<CardInstance> leftFieldLostTarget = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
     private boolean lostTargetRule;
@@ -5367,6 +5379,7 @@ public final class DuelEngine {
         if (shuffleOnLeave) to = ZoneType.DECK;
         if (to == ZoneType.HAND && from.isOnField() && c.data.isMonster() && !c.data.isExtraDeck() && !wall
                 && restricted(c, EffectParts.RestrictionKind.BANISH_INSTEAD_OF_HAND)) to = ZoneType.BANISHED;
+        if (to == ZoneType.HAND && from.isOnField() && !wall && resolving != null && banishedByReturner(c)) to = ZoneType.BANISHED;
         // un monstre Pendule qui quitte le terrain pour le Cimetière va face recto dans l'Extra Deck de son propriétaire
         if (to == ZoneType.GRAVEYARD && from.isOnField() && c.data.isMonster() && c.data.monster().isPendulum()) to = ZoneType.EXTRA_DECK;
         if (!wall && (to == ZoneType.GRAVEYARD && restricted(c, EffectParts.RestrictionKind.BANISH_INSTEAD) || to != ZoneType.OVERLAY && banishedIfItLeaves(c, to)))
@@ -5819,6 +5832,7 @@ public final class DuelEngine {
         if (leftFieldLostTarget.contains(c)) leftFieldLostTarget.add(moved);
         if (leftFieldEquips.containsKey(c)) leftFieldEquips.put(moved, leftFieldEquips.get(c));
         if (leftFieldHolder.containsKey(c)) leftFieldHolder.put(moved, leftFieldHolder.get(c));
+        if (leftFieldEquippedMonsters.contains(c)) leftFieldEquippedMonsters.add(moved);
         if (leftFieldEquipSpells.containsKey(c)) leftFieldEquipSpells.put(moved, leftFieldEquipSpells.get(c));
         if (leftFieldController.containsKey(c)) leftFieldController.put(moved, leftFieldController.get(c));
         if (leftFieldRace.containsKey(c)) leftFieldRace.put(moved, leftFieldRace.get(c));
@@ -5846,6 +5860,9 @@ public final class DuelEngine {
                     .filter(e -> Integer.valueOf(c.uid).equals(e.equippedToUid())).count());
             leftFieldEquipSpells.put(c, java.util.stream.IntStream.range(0, 2).mapToObj(state::player).flatMap(p -> p.spellTraps().stream())
                     .filter(e -> Integer.valueOf(c.uid).equals(e.equippedToUid()) && e.isFaceUp() && e.data.isSpell()).map(e -> e.data).toList());
+            if (java.util.stream.IntStream.range(0, 2).mapToObj(state::player).flatMap(p -> p.spellTraps().stream())
+                    .anyMatch(e -> Integer.valueOf(c.uid).equals(e.equippedToUid()) && e.isFaceUp() && e.data.isMonster())) leftFieldEquippedMonsters.add(c);
+            else leftFieldEquippedMonsters.remove(c);
         }
         if (equipBonus.containsKey(c.uid)) leftFieldHolder.put(c, equipBonus.get(c.uid)[0]);
         else leftFieldHolder.remove(c);
@@ -8504,6 +8521,7 @@ public final class DuelEngine {
 
         @Override public int equipControllerWhenItLeftTheField(CardInstance c) { return leftFieldEquipped.getOrDefault(c, -1); }
         @Override public int equipsWhenItLeftTheField(CardInstance c) { return leftFieldEquips.getOrDefault(c, 0); }
+        @Override public boolean hadMonsterEquipWhenItLeftTheField(CardInstance c) { return leftFieldEquippedMonsters.contains(c); }
         @Override public int equipHolderWhenItLeftTheField(CardInstance c) { return leftFieldHolder.getOrDefault(c, -1); }
 
         @Override public boolean isTuner(CardInstance c) {
@@ -10706,8 +10724,21 @@ public final class DuelEngine {
                     || !legalTributes(controller, c, true).isEmpty()).toList();
         }
 
+        private List<List<Integer>> withTributes(List<List<Integer>> legal) { return legal.stream().filter(l -> !l.isEmpty()).toList(); }
+
+        @Override public List<CardInstance> tributeSummonableNow() {
+            return state.player(controller).hand().stream().filter(c -> !withTributes(legalTributes(controller, c, false)).isEmpty()
+                    || !withTributes(legalTributes(controller, c, true)).isEmpty()).toList();
+        }
+
+        @Override public boolean tributeSummonNow() { return normalSummonNow(c -> true, true, true); }
+
         @Override public boolean normalSummonNow(java.util.function.Predicate<CardInstance> which, boolean maySet) {
-            List<CardInstance> can = normalSummonableNow().stream().filter(which).toList();
+            return normalSummonNow(which, maySet, false);
+        }
+
+        private boolean normalSummonNow(java.util.function.Predicate<CardInstance> which, boolean maySet, boolean tributeOnly) {
+            List<CardInstance> can = (tributeOnly ? tributeSummonableNow() : normalSummonableNow()).stream().filter(which).toList();
             if (can.isEmpty()) return false;
             CardInstance c = select("ygocraft.select.normal_summon", can, 1, 1).getFirst();
             if (!can.contains(c)) {                   // le duel a changé depuis la question (règles) : on la repose
@@ -10715,6 +10746,7 @@ public final class DuelEngine {
                 c = select("ygocraft.select.normal_summon", can, 1, 1).getFirst();
             }
             List<List<Integer>> up = legalTributes(controller, c, false), down = legalTributes(controller, c, true);
+            if (tributeOnly) { up = withTributes(up); down = withTributes(down); }
             if (!maySet) { if (up.isEmpty()) return false; down = List.of(); }
             boolean set = up.isEmpty() || !down.isEmpty() && chooseOption(controller, "ygocraft.select.summon_or_set",
                     List.of("ygocraft.ui.action.summon", "ygocraft.ui.action.set")) == 1;
