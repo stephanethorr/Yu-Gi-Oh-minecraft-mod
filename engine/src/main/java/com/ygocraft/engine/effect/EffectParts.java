@@ -915,6 +915,10 @@ public final class EffectParts {
         TRIBUTABLE_ONLY_FOR,
         /** règle propre : ne peut pas être utilisé comme Matériel Synchro tant qu'il est face recto (Steelswarm Cell, Scout) */
         CANNOT_BE_SYNCHRO_MATERIAL,
+        /** Lady of the Lake : Matériel seulement pour les Synchros que le filtre accepte (non annulable). */
+        SYNCHRO_MATERIAL_ONLY_FOR,
+        /** Lady of the Lake : utilisée pour une Invocation Synchro, elle est bannie. */
+        BANISHED_AS_SYNCHRO_MATERIAL,
         /** règle de la carte : détruite au combat, ou envoyée par un effet de la main/du Deck au Cimetière, elle est bannie à la place */
         DEPARTED_BANISH,
         /** les dommages d'EFFET rendent des LP du même montant à la place (Prime Material Dragon) ; filtre non utilisé */

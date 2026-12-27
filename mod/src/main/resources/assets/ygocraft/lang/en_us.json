@@ -1866,5 +1866,16 @@
   "ygocraft.ui.action.activate.appear": "Summon itself",
   "ygocraft.ui.action.activate.drain": "Lower Rank",
   "ygocraft.select.pay_500_instead": "Pay 500 LP instead of being destroyed?",
-  "ygocraft.select.declare_card_type": "Declare 1 card type"
+  "ygocraft.select.declare_card_type": "Declare 1 card type",
+  "ygocraft.ui.action.activate.grave_dodge#hand": "Banish monster",
+  "ygocraft.ui.action.activate.grave_dodge#grave": "Banish monster",
+  "ygocraft.ui.action.activate.kappa_temper": "+1000 ATK/DEF",
+  "ygocraft.ui.action.activate.kappa_guard": "Protect",
+  "ygocraft.ui.action.activate.meliae_send": "Send Plant",
+  "ygocraft.ui.action.activate.meliae_call": "Summon Plant",
+  "ygocraft.ui.action.activate.grave_ascend": "Upgrade Xyz",
+  "ygocraft.select.set_opponent_spell": "Choose the Spell to Set on your side",
+  "ygocraft.select.borz_reveal": "Reveal 3 \"Noble Arms\" cards",
+  "ygocraft.select.kappa_stat": "Gain 1000 ATK or DEF?",
+  "ygocraft.option.kappa_def": "+1000 DEF"
 }
