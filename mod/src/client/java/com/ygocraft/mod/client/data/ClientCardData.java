@@ -344,6 +344,8 @@ public final class ClientCardData {
                 });
         // Après les fichiers de cartes : le texte cite la carte qui crée le Jeton (identifiant du Jeton - 1).
         token(31533705L, "Mecha Phantom Beast Token", "Jeton Bête Fantôme Méca", "WIND", "machine", 3, 0, 0);
+        token(1426715L, "Phantom Token", "Jeton Fantôme", "DARK", "fiend", 1, 500, 500);
+        token(32446631L, "Manipulator Token", "Jeton Manipulateur", "DARK", "fiend", 1, 0, 0);
         token(47658965L, "Laval Token", "Jeton Laval", "FIRE", "pyro", 1, 0, 0);
         token(30069399L, "Ivy Token", "Jeton Lierre", "EARTH", "plant", 1, 0, 0);
         token(38041941L, "Seed Token", "Jeton Graine", "EARTH", "plant", 1, 0, 0);

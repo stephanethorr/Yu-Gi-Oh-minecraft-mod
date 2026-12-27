@@ -1023,6 +1023,8 @@ public final class EffectParts {
         MAY_DETACH_INSTEAD,
         /** « If this card would be destroyed, you can detach ALL of its Xyz Materials instead ; dommages de combat du tour divisés par deux » (Star Seraph Sentry). */
         MAY_DETACH_ALL_INSTEAD,
+        /** « If this card would be destroyed, you can detach 2 Xyz Materials from this card instead » (Number C102: Archfiend Seraph). */
+        MAY_DETACH_TWO_INSTEAD,
         /** « you can send one of its targets to the GY instead » (Master Key Beetle) : le filtre désigne les cartes visées. */
         MAY_SEND_TARGET_INSTEAD,
         /** « If this card would be destroyed BY BATTLE, you can detach 1 Xyz Material instead » (Comics Hero King Arthur). */
