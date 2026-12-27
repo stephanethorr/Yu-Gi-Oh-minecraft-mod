@@ -49,6 +49,9 @@ public final class MaterialRules {
         if (trio.find()) return materials.size() == Integer.parseInt(trio.group(1))
                 && materials.stream().allMatch(x -> x.name().contains(trio.group(3))
                 && (trio.group(2) == null || x.monster().race() == race(trio.group(2))));
+        MonsterRace twin = sameNameRace(fusion);                          // Pair Cycroid
+        if (twin != null) return materials.size() == 2 && materials.stream().allMatch(x -> x.monster().race() == twin)
+                && materials.get(0).name().equals(materials.get(1).name());
         String pair = pairOf(fusion);
         if (pair != null) return materials.size() == 2 && materials.stream().allMatch(x -> x.name().contains(pair));
         if (fusion.text().startsWith("1 Gemini Monster + 1 Gemini Monster"))                 // Superalloy Beast Raptinus
@@ -175,6 +178,13 @@ public final class MaterialRules {
     private static final java.util.Map<String, MonsterRace> RACES = new java.util.TreeMap<>(String.CASE_INSENSITIVE_ORDER);
     static { for (MonsterRace r : MonsterRace.values()) RACES.put(r.name().replace('_', '-'), r); }
 
+    private static final java.util.regex.Pattern SAME_NAME = java.util.regex.Pattern.compile("^2 (\\S+?)-Type monsters with the same name");
+
+    private static MonsterRace sameNameRace(CardData fusion) {
+        var m = SAME_NAME.matcher(fusion.text());
+        return m.find() ? race(m.group(1)) : null;
+    }
+
     private static MonsterRace race(String word) { return word == null ? null : RACES.get(word.replace(' ', '-')); }
 
     private static final java.util.regex.Pattern GENERIC = java.util.regex.Pattern.compile("^\"[^\n]*\" \\+ 1(?: ([A-Za-z -]+?)(?:-Type)? monster(?!s)|\\+ ([A-Za-z -]+?) monsters)");
@@ -242,6 +252,7 @@ public final class MaterialRules {
         var group = N_OR_MORE_ARCHETYPE.matcher(fusion.text());
         if (group.find()) return m.isMonster() && inGroup(group, m);
         if (fusion.text().startsWith(DRAGON_SYNCHRO_AND_WARRIOR)) return m.isMonster() && (dragonSynchro(m) || m.monster().race() == MonsterRace.WARRIOR);
+        if (sameNameRace(fusion) != null) return m.isMonster() && m.monster().race() == sameNameRace(fusion);
         if (pairOf(fusion) != null) return m.isMonster() && m.name().contains(pairOf(fusion));
         var trio = NAMED_GROUP.matcher(fusion.text());
         if (trio.find()) return m.isMonster() && m.name().contains(trio.group(3))
@@ -305,7 +316,7 @@ public final class MaterialRules {
             List<CardData> pool = available.stream().filter(MaterialRules::divineMaterial).toList();
             return pool.size() >= 5 && divineRoles(pool);
         }
-        if (archetypeAndAttribute(fusion) != null || vanillaSynchroPair(fusion) || fusion.text().startsWith(DRAGON_SYNCHRO_AND_WARRIOR)) {
+        if (sameNameRace(fusion) != null || archetypeAndAttribute(fusion) != null || vanillaSynchroPair(fusion) || fusion.text().startsWith(DRAGON_SYNCHRO_AND_WARRIOR)) {
             for (CardData a : available) for (CardData b : available) if (a != b && fusion(fusion, List.of(a, b))) return true;
             return false;
         }

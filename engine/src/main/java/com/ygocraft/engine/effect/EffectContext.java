@@ -796,6 +796,9 @@ public interface EffectContext {
     boolean activateFieldSpell(CardInstance c);
     /** Les dommages de combat subis par {@code player} sont divisés par deux pour ce combat (Rainbow Ruins). */
     void halveBattleDamage(int player);
+
+    /** Forbidden Scripture : jusqu'à la fin de cette Damage Step, les autres effets du Terrain sont annulés et le calcul utilise l'ATK/DEF d'origine. */
+    void negateFieldAndUseOriginalStatsThisBattle();
     /** Cette carte a été Sacrifiée ce tour ; {@code byEffect} : seulement par un effet ou son coût (Lich Lord). */
     boolean tributedThisTurn(CardInstance c, boolean byEffect);
     /** La carte vient de quitter sa zone parce qu'elle a été Sacrifiée (et n'a pas rebougé depuis). */

@@ -1053,9 +1053,11 @@ public final class DuelEngine {
         } else {
             List<EffectParts.RestrictionKind> granted = type == SummonType.SYNCHRO ? materialGrants(mats) : List.of();
             if (type == SummonType.SYNCHRO) noteSynchroAttributes(m, mats);
+            boolean guarded = type == SummonType.SYNCHRO && materialProtects(mats, m);
             for (CardInstance c : mats) moveCard(c, ZoneType.GRAVEYARD, -1);
             if (type == SummonType.SYNCHRO) recordSynchroMaterials(m, mats);
             placeProcedureMonster(m, zone, player, type);
+            if (guarded) guardedSummons.put(m.uid, m.incarnation());
             if (type == SummonType.SYNCHRO) {
                 synchroSummoned.put(m.uid, m.incarnation());
                 applySynchroGrants(m, player, granted);
@@ -1076,6 +1078,7 @@ public final class DuelEngine {
     private void placeXyz(int player, CardInstance m, List<CardInstance> mats, int zone, boolean rankUp) {
         // les matériels quittent le terrain AVANT l'arrivée du Xyz, puis lui sont attachés
         List<CardInstance> held = new ArrayList<>();
+        boolean guarded = materialProtects(mats, m);
         boolean onTop = xyzOnTop(m, mats);                          // Utopia Ray : les matériels du monstre remplacé suivent
         // Xyz par-dessus un Xyz (Gaia Dragon) : ses Matériels passent au nouveau
         boolean transfer = rankUp || mats.size() == 1 && xyzOverNow(m.data, mats.getFirst().data, mats.getFirst().rank());
@@ -1089,6 +1092,7 @@ public final class DuelEngine {
         }
         for (CardInstance c : mats) { state.moveCard(c, ZoneType.GRAVEYARD, c.owner, -1); held.add(c); }
         placeProcedureMonster(m, zone, player, SummonType.XYZ);
+        if (guarded) guardedSummons.put(m.uid, m.incarnation());
         if (mats.size() == 1 && com.ygocraft.engine.summon.MaterialRules.xyzOverNamed(m.data, mats.getFirst().data))
             cardCounters.put(m.uid + ":" + EffectContext.XYZ_ON_TOP, new int[]{m.incarnation(), state.turnNumber()});   // Ptolemy M7
         for (CardInstance c : held) {
@@ -1804,7 +1808,23 @@ public final class DuelEngine {
 
     /** « Les effets de monstre ne peuvent pas être activés » : vaut aussi pour les déclencheurs et les FLIP. */
     /** Spell Wall : Invocation d'un Magicien qui ne peut pas être annulée. */
-    private boolean summonCannotBeNegated(CardInstance m) { return restricted(m, EffectParts.RestrictionKind.SUMMONS_CANNOT_BE_NEGATED); }
+    private boolean summonCannotBeNegated(CardInstance m) { return guardedSummon(m) || restricted(m, EffectParts.RestrictionKind.SUMMONS_CANNOT_BE_NEGATED); }
+
+    /** Noble Knight Eachtar : Invocations protégées par un Matériel (uid → incarnation). */
+    private final Map<Integer, Integer> guardedSummons = new HashMap<>();
+
+    private boolean guardedSummon(CardInstance m) { return Integer.valueOf(m.incarnation()).equals(guardedSummons.get(m.uid)); }
+
+    /** Matériels (relevés AVANT qu'ils partent) qui protègent l'Invocation de {@code summoned}. */
+    private boolean materialProtects(List<CardInstance> mats, CardInstance summoned) {
+        for (CardInstance c : mats) {
+            if (effectsNegated(c) || !hasOwnRule(c, EffectParts.RestrictionKind.MATERIAL_PROTECTS_SUMMON)) continue;
+            for (EffectDefinition e : effectsOf(c))
+                if (e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.MATERIAL_PROTECTS_SUMMON
+                        && e.restriction().affected().test(new Ctx(c, c.controller(), List.of()), summoned)) return true;
+        }
+        return false;
+    }
 
     /** Spell Wall : {@code player} ne peut rien activer à la suite de l'Invocation dont la fenêtre est ouverte. */
     private boolean silencedByWall(int player) {
@@ -1814,6 +1834,7 @@ public final class DuelEngine {
     }
 
     private boolean wallAgainst(CardInstance summoned, int player) {
+        if (guardedSummon(summoned) && summoned.controller() != player) return true;      // Noble Knight Eachtar
         for (Object[] f : floatingRestrictions)
             if ((int) f[0] >= state.turnNumber() && f[1] == EffectParts.RestrictionKind.OPPONENT_CANNOT_ANSWER_SUMMON && (int) f[4] != player
                     && ((EffectParts.CardFilter) f[2]).test(new Ctx((CardInstance) f[3], (int) f[4], List.of()), summoned)) return true;
@@ -1851,7 +1872,7 @@ public final class DuelEngine {
 
     private boolean summonsStopped(boolean special) {
         return ruleActive(EffectParts.RestrictionKind.NO_SUMMONS)
-                || state.phase() != Phase.END && floatingRestrictions.stream().anyMatch(f -> f[1] == EffectParts.RestrictionKind.NO_SUMMONS
+                || floatingRestrictions.stream().anyMatch(f -> (state.phase() != Phase.END || (int) f[0] > state.turnNumber()) && f[1] == EffectParts.RestrictionKind.NO_SUMMONS
                         && (int) f[0] >= state.turnNumber())                                    // Calming Magic
                 || (special && ruleActive(EffectParts.RestrictionKind.NO_SPECIAL_SUMMONS));
     }
@@ -5128,6 +5149,7 @@ public final class DuelEngine {
         boolean drawNow = normalDrawPending;
         normalDrawPending = false;
         if (drawNow && !draw(player)) return;
+        if (drawNow && !state.isOver() && controllerRule(player, EffectParts.RestrictionKind.NORMAL_DRAW_TWO) && !draw(player)) return;
         if (state.isOver()) return;
         if (openWindow("draw_phase", player, Flow.DRAW)) return;
         enterStandbyPhase();
@@ -6615,7 +6637,18 @@ public final class DuelEngine {
 
     // ---------------------------------------------------------------- stats continues
 
+    /** Forbidden Scripture : n° d'attaque où les autres effets du Terrain sont annulés, et la carte qui les annule. */
+    private int scriptureAttack = -1, scriptureUid = -1;
+
+    private boolean scriptureActive() { return pendingAttack != null && scriptureAttack == attackSerial && state.battleStep() == BattleStep.DAMAGE; }
+
+    private boolean originalStatsBattle(CardInstance c) {
+        return scriptureActive() && state.damageTiming() == DamageStepTiming.CALCULATION
+                && (pendingAttack[0] == c.uid || pendingAttack[1] == c.uid);
+    }
+
     public int effectiveAtk(CardInstance c) {
+        if (originalStatsBattle(c)) return originalAtk(c);
         return statsSwapped(c) ? unswappedDef(c) : unswappedAtk(c);
     }
 
@@ -6731,6 +6764,7 @@ public final class DuelEngine {
     }
 
     public int effectiveDef(CardInstance c) {
+        if (originalStatsBattle(c)) return originalStat(c, false);
         return statsSwapped(c) ? unswappedAtk(c) : unswappedDef(c);
     }
 
@@ -6883,6 +6917,7 @@ public final class DuelEngine {
         Integer victim = negatedVictims.get(c.uid);                     // Dark Ruler Ha Des, Twin-Headed Wolf
         if (victim != null && victim == c.incarnation()) return true;
         if (!c.zone().isOnField() || !c.isFaceUp()) return false;
+        if (scriptureActive() && c.uid != scriptureUid) return true;                      // Forbidden Scripture
         if (state.phase() == Phase.BATTLE) {                                              // Double Tool C&D
             int[] bp = cardCounters.get(c.uid + ":" + NEGATED_BATTLE_PHASE);
             if (bp != null && bp[0] == c.incarnation() && bp[1] == state.turnNumber()) return true;
@@ -8074,9 +8109,11 @@ public final class DuelEngine {
                     materials.stream().map(c -> c.uid).collect(java.util.stream.Collectors.toSet())).getFirst();
             List<EffectParts.RestrictionKind> granted = materialGrants(materials);
             noteSynchroAttributes(synchro, materials);
+            boolean guarded = materialProtects(materials, synchro);
             materials.forEach(c -> moveCard(c, ZoneType.GRAVEYARD, -1));
             recordSynchroMaterials(synchro, materials);
             placeProcedureMonster(synchro, zone, controller, SummonType.SYNCHRO);
+            if (guarded) guardedSummons.put(synchro.uid, synchro.incarnation());
             synchro.setPosition(position);
             synchroSummoned.put(synchro.uid, synchro.incarnation());
             applySynchroGrants(synchro, controller, granted);
@@ -8306,6 +8343,12 @@ public final class DuelEngine {
         }
 
         @Override public void reduceNextBattleDamageToZero(int player) { silentMutation = true; nextBattleDamageZero[player] = state.turnNumber(); }
+        @Override public void negateFieldAndUseOriginalStatsThisBattle() {
+            silentMutation = true;
+            scriptureAttack = attackSerial;
+            scriptureUid = source.uid;
+        }
+
         @Override public void halveBattleDamage(int player) { silentMutation = true; halvedBattleDamage[player] = true; }
 
         @Override public boolean leftByTribute(CardInstance c) {
@@ -9047,7 +9090,7 @@ public final class DuelEngine {
         @Override public void sendToGraveyard(CardInstance c) {
             if (shielded(c)) return;
             if (activationCost && Integer.valueOf(source.uid).equals(c.equippedToUid())            // Xyz Unit : « detach » prêté
-                    && c.data.text().contains("detach this card as 1 of the Xyz Materials")) detachingCost = true;
+                    && c.data.text().contains("as 1 of the Xyz Materials")) detachingCost = true;
             ZoneType from = c.zone();
             moveCard(c, graveOrBanish(c), -1);
             costSent(c);

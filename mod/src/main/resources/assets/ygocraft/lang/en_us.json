@@ -1941,5 +1941,9 @@
   "ygocraft.select.level_3to5": "Declare a Level (3 to 5)",
   "ygocraft.option.level_4": "Level 4",
   "ygocraft.option.level_5": "Level 5",
-  "ygocraft.select.detach_or_hand": "Detach Material(s) (or 1 hand card: Xyz Override)"
+  "ygocraft.select.detach_or_hand": "Detach Material(s) (or 1 hand card: Xyz Override)",
+  "ygocraft.select.discard_five": "Cost: choose 5 cards to discard",
+  "ygocraft.select.equip_noble_arms": "Equip a \"Noble Arms\" from your hand? (optional)",
+  "ygocraft.select.bujin_material": "Choose the \"Bujin\" monster to attach as material",
+  "ygocraft.ui.marker.shown_rising_sun": "Rising Sun Counters: %s"
 }
