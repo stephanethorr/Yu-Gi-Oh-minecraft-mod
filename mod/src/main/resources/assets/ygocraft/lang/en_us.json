@@ -1852,5 +1852,16 @@
   "ygocraft.ui.action.activate.wolf_call": "Summon",
   "ygocraft.ui.action.activate.zereort_zero": "ATK to 0",
   "ygocraft.ui.action.activate.mist": "ATK to 0",
-  "ygocraft.option.harpie_dancer": "Normal Summon a WIND monster?"
+  "ygocraft.option.harpie_dancer": "Normal Summon a WIND monster?",
+  "ygocraft.ui.action.activate.grave_dodge#hand": "Banish monster",
+  "ygocraft.ui.action.activate.grave_dodge#grave": "Banish monster",
+  "ygocraft.ui.action.activate.kappa_temper": "+1000 ATK/DEF",
+  "ygocraft.ui.action.activate.kappa_guard": "Protect",
+  "ygocraft.ui.action.activate.meliae_send": "Send Plant",
+  "ygocraft.ui.action.activate.meliae_call": "Summon Plant",
+  "ygocraft.ui.action.activate.grave_ascend": "Upgrade Xyz",
+  "ygocraft.select.set_opponent_spell": "Choose the Spell to Set on your side",
+  "ygocraft.select.borz_reveal": "Reveal 3 \"Noble Arms\" cards",
+  "ygocraft.select.kappa_stat": "Gain 1000 ATK or DEF?",
+  "ygocraft.option.kappa_def": "+1000 DEF"
 }

@@ -1852,5 +1852,16 @@
   "ygocraft.ui.action.activate.wolf_call": "Invoquer",
   "ygocraft.ui.action.activate.zereort_zero": "ATK à 0",
   "ygocraft.ui.action.activate.mist": "ATK à 0",
-  "ygocraft.option.harpie_dancer": "Invoquer Normalement un monstre VENT ?"
+  "ygocraft.option.harpie_dancer": "Invoquer Normalement un monstre VENT ?",
+  "ygocraft.ui.action.activate.grave_dodge#hand": "Bannir monstre",
+  "ygocraft.ui.action.activate.grave_dodge#grave": "Bannir monstre",
+  "ygocraft.ui.action.activate.kappa_temper": "+1000 ATK/DEF",
+  "ygocraft.ui.action.activate.kappa_guard": "Protéger",
+  "ygocraft.ui.action.activate.meliae_send": "Envoyer Plante",
+  "ygocraft.ui.action.activate.meliae_call": "Invoquer Plante",
+  "ygocraft.ui.action.activate.grave_ascend": "Évoluer un Xyz",
+  "ygocraft.select.set_opponent_spell": "Choisissez la Magie à Poser de votre côté",
+  "ygocraft.select.borz_reveal": "Révélez 3 cartes « Noble Arms »",
+  "ygocraft.select.kappa_stat": "Gagner 1000 ATK ou DEF ?",
+  "ygocraft.option.kappa_def": "+1000 DEF"
 }

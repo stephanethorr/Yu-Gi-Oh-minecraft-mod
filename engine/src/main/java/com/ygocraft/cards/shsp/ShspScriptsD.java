@@ -66,7 +66,7 @@ final class ShspScriptsD {
                         .resolve(ctx -> {
                             List<CardInstance> hand = List.copyOf(foe(ctx).hand());
                             if (hand.isEmpty()) return;
-                            ctx.selectRevealed("ygocraft.select.look_hand", hand, 0, 0);
+                            ctx.selectRevealed("ygocraft.select.look_hand", hand, 0, 1);           // toute la main (max 0 = rien montré)
                             List<CardInstance> spells = hand.stream().filter(c -> c.data.isSpell()
                                     && (c.data.spellType() == com.ygocraft.engine.card.SpellType.FIELD || me(ctx).freeSpellTrapZone() >= 0)).toList();
                             if (!spells.isEmpty())
@@ -115,16 +115,17 @@ final class ShspScriptsD {
                             if (ctx.isStillValidTarget(t) && me(ctx).freeMonsterZone() >= 0)
                                 ctx.specialSummon(t, ctx.controller(), ctx.choosePosition(t));
                         }),
-                on("grave_rise", EffectType.IGNITION).specialSummons()
+                on("grave_lake", EffectType.IGNITION).specialSummons()
                         .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && me(ctx).freeMonsterZone() >= 0
                                 && ctx.canBeSpecialSummoned(ctx.source()))
                         .target(Targeting.exactly(1, (ctx, c) -> up(c) && c.controller() == ctx.controller() && knight(c) && ctx.level(c) == 5))
                         .resolve(ctx -> {
                             CardInstance t = ctx.target(0), self = ctx.source();
                             if (!ctx.isStillValidTarget(t) || !up(t) || ctx.levelAtMost(t, 1)) return;
+                            boolean rise = self.zone() == ZoneType.GRAVEYARD && me(ctx).freeMonsterZone() >= 0 && ctx.canBeSpecialSummoned(self);
+                            BattlePosition pos = rise ? ctx.choosePosition(self) : null;      // la question avant de modifier
                             ctx.lowerLevelOnField(t, 1);
-                            if (self.zone() == ZoneType.GRAVEYARD && me(ctx).freeMonsterZone() >= 0 && ctx.canBeSpecialSummoned(self))
-                                ctx.specialSummon(self, ctx.controller(), ctx.choosePosition(self));
+                            if (rise) ctx.specialSummon(self, ctx.controller(), pos);
                         }));
 
         // Noble Knight Borz : Monstre Normal tant qu'il n'a pas de « Noble Arms » (le moteur ignore alors ces effets)
@@ -248,7 +249,7 @@ final class ShspScriptsD {
 
         // Armored Kappa
         add(r, 50789693L,
-                on("temper", EffectType.IGNITION).oncePerTurn()
+                on("kappa_temper", EffectType.IGNITION).oncePerTurn()
                         .condition(ctx -> up(ctx.source()))
                         .cost(Cost.detach(1))
                         .resolve(ctx -> {
@@ -257,7 +258,7 @@ final class ShspScriptsD {
                                     List.of("ygocraft.option.excelion_atk", "ygocraft.option.kappa_def")) == 0;
                             ctx.modifyStats(ctx.source(), atk ? 1000 : 0, atk ? 0 : 1000);
                         }),
-                on("shell", EffectType.QUICK)
+                on("kappa_guard", EffectType.QUICK)
                         .condition(ctx -> up(ctx.source()) && ctx.state().phase() == Phase.BATTLE
                                 && ctx.state().battleStep() == BattleStep.BATTLE && ctx.attacker() != null
                                 && !ctx.usedOncePerDuel("kappa_shell")
@@ -283,14 +284,14 @@ final class ShspScriptsD {
 
         // Meliae of the Trees : « 1 fois par tour, 1 de ces effets »
         add(r, 64245689L,
-                meliae("seed").condition(ctx -> up(ctx.source()) && !ctx.usedThisTurn("meliae") && !deckPlants(ctx).isEmpty())
+                meliae("meliae_send").condition(ctx -> up(ctx.source()) && !ctx.usedThisTurn("meliae") && !deckPlants(ctx).isEmpty())
                         .resolve(ctx -> {
                             var found = deckPlants(ctx);
                             if (found.isEmpty()) return;
                             ctx.sendToGraveyard(ctx.select("ygocraft.select.send_to_graveyard", found, 1, 1).getFirst());
                             ctx.shuffleDeck(ctx.controller());
                         }),
-                meliae("sprout").specialSummons()
+                meliae("meliae_call").specialSummons()
                         .condition(ctx -> up(ctx.source()) && !ctx.usedThisTurn("meliae") && me(ctx).freeMonsterZone() >= 0)
                         .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller()
                                 && c.data.isMonster() && ctx.race(c) == MonsterRace.PLANT
@@ -312,16 +313,11 @@ final class ShspScriptsD {
         // Oh Tokenbaum! : la valeur du coût code le Niveau (×10) et le nombre de Jetons
         add(r, 97173708L, on("activate", EffectType.CARD_ACTIVATION).specialSummons()
                 .condition(ctx -> tokenLevels(ctx).stream().anyMatch(level -> !revivable(ctx, level).isEmpty()))
-                .cost(Cost.chooseSet("ygocraft.select.tribute_cost", ctx -> tributableTokens(ctx), 5,
-                        ctx -> tokenLevels(ctx).stream().anyMatch(level -> !revivable(ctx, level).isEmpty()),
-                        (ctx, chosen) -> chosen.size() >= 2 && chosen.stream().map(ctx::level).distinct().count() == 1
-                                && !revivable(ctx, ctx.level(chosen.getFirst())).isEmpty(),
-                        (ctx, chosen) -> {
-                            ctx.setCostValue(ctx.level(chosen.getFirst()) * 10 + chosen.size());
-                            chosen.forEach(ctx::tribute);
-                        }))
-                .target(new Targeting(1, 5, (ctx, c) -> revivable(ctx, ctx.costValue() / 10).contains(c))
-                        .withSetRule((ctx, s) -> s.size() <= ctx.costValue() % 10 && s.size() <= freeMonsterZones(ctx))
+                .cost(tokenTribute())
+                .target(new Targeting(1, 5, (ctx, c) -> ctx.costValue() == 0          // avant le coût : tout Niveau payable
+                        ? tokenLevels(ctx).stream().anyMatch(l -> revivable(ctx, l).contains(c))
+                        : revivable(ctx, ctx.costValue() / 10).contains(c))
+                        .withSetRule((ctx, s) -> ctx.costValue() == 0 || s.size() <= ctx.costValue() % 10 && s.size() <= freeMonsterZones(ctx))
                         .chosenAfterCost())
                 .resolve(ctx -> {
                     List<CardInstance> back = ctx.targets().stream().filter(ctx::isStillValidTarget).toList();
@@ -341,6 +337,25 @@ final class ShspScriptsD {
     }
 
     // ------------------------------------------------------------------ aides
+
+    /** « Tribute 2 or more Tokens with the same Level » : de 2 à tous les Jetons, d'un seul Niveau. */
+    private static Cost tokenTribute() {
+        Cost pick = Cost.chooseUpTo("ygocraft.select.tribute_cost", ShspScriptsD::tributableTokens, 5, (ctx, chosen) -> {
+            ctx.setCostValue(ctx.level(chosen.getFirst()) * 10 + chosen.size());
+            chosen.forEach(ctx::tribute);
+        });
+        return new Cost() {
+            public boolean canPay(EffectContext ctx) { return tokenLevels(ctx).stream().anyMatch(l -> !revivable(ctx, l).isEmpty()); }
+            public void pay(EffectContext ctx) { pick.pay(ctx); }
+            public boolean tributes() { return true; }
+            public com.ygocraft.engine.effect.EffectParts.CostChoice choice(EffectContext ctx) { return pick.choice(ctx); }
+            public boolean chosenAllowed(EffectContext ctx, List<CardInstance> chosen) {
+                return chosen.size() >= 2 && chosen.stream().map(ctx::level).distinct().count() == 1
+                        && !revivable(ctx, ctx.level(chosen.getFirst())).isEmpty();
+            }
+            public void pay(EffectContext ctx, List<CardInstance> chosen) { pick.pay(ctx, chosen); }
+        };
+    }
 
     private static EffectDefinition.Builder meliae(String key) {
         return on(key, EffectType.IGNITION).cost(Cost.detachAnd(1, ctx -> !ctx.usedThisTurn("meliae"),
