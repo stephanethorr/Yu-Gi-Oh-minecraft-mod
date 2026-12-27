@@ -280,6 +280,8 @@ public interface EffectContext {
      * en attendant, dans la même position (ce n'est pas une Invocation).
      */
     void banishUntilNextStandby(CardInstance c, int player);
+    /** Comme {@link #banishUntilNextStandby}, sans réserver la zone : libre pour un autre monstre, retour dans une zone libre (Vivid Knight). */
+    void banishUntilNextStandbyFreeingZone(CardInstance c, int player);
     /** Cette pioche vient d'un effet (pas de la pioche normale de la Draw Phase). */
     boolean drawnByEffect(DuelEvent.CardDrawn e);
     /** Nombre de cartes que {@code player} a piochées par un effet pendant ce tour (Greed). */
@@ -994,6 +996,12 @@ public interface EffectContext {
 
     /** « During this phase, its effects are negated, also it is unaffected by the effects of cards other than this card » (Tenken). */
     void negateAndShieldThisPhase(CardInstance c);
+
+    /** « this turn, its effects are negated, but it is unaffected by other card effects » (Divine Dragon Knight Felgrand). */
+    void negateAndShieldThisTurn(CardInstance c);
+
+    /** « once during this turn, it cannot be destroyed by battle or card effects » : se cumulent (Stardust Spark Dragon). */
+    void addTurnShield(CardInstance c);
 
     /** After the Struggle : monstres encore sur le Terrain qui ont été l'attaquant ou la cible d'un calcul des dommages ce tour-ci. */
     List<CardInstance> involvedInDamageCalculationThisTurn();

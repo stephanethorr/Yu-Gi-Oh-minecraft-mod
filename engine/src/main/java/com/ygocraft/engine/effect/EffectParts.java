@@ -748,6 +748,10 @@ public final class EffectParts {
         DESTROYED_INSTEAD_BY_EFFECT,
         /** les monstres concernés ne peuvent pas servir de Matériel Xyz (Mystical Fairy Elfuria) ; seulement via restrictUntilEndOfTurn */
         CANNOT_BE_XYZ_MATERIAL,
+        /** les monstres concernés ne peuvent pas être Matériel de Fusion (Magicalized Duston Mop) */
+        CANNOT_BE_FUSION_MATERIAL,
+        /** règle propre d'un Gémeau éveillé : « This card becomes EARTH Dinosaur-Type » (Skelesaurus) ; filtre non utilisé */
+        BECOMES_EARTH_DINOSAUR,
         /**
          * Monstre Union de l'ancienne règle : « 1 monster can only be equipped with 1 Union Monster at a time » (il ne
          * s'équipe pas à un monstre qui a déjà une Union, et aucune autre Union ne s'équipe au sien) ; filtre non utilisé

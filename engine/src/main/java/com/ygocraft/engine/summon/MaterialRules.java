@@ -298,6 +298,7 @@ public final class MaterialRules {
     /** Les cartes {@code available} (main + Terrain) suffisent-elles à Invoquer ce monstre Fusion (substituts compris) ? */
     public static boolean fusionPossible(CardData fusion, List<CardData> available) {
         if (!isFrame(fusion, MonsterFrame.FUSION) || darkOnly(fusion) || fusion.text().startsWith("Must be Special Summoned with")) return false;
+        available = available.stream().filter(c -> !neverFusionMaterial(c)).toList();
         var group = N_OR_MORE_ARCHETYPE.matcher(fusion.text());
         if (group.find()) return available.stream().filter(c -> fusionMaterial(fusion, c)).count() >= Integer.parseInt(group.group(1));
         if (divine(fusion)) {
