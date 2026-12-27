@@ -46,7 +46,7 @@ public final class CardDetailPanel {
             y = wrap(g, font, Component.literal("ATK ").withColor(0xFF7A5C).append(Component.literal(info.atk() + "  ").withColor(Theme.TEXT & 0xFFFFFF))
                     .append(Component.literal("DEF ").withColor(0x6CB8FF)).append(Component.literal(String.valueOf(info.def())).withColor(Theme.TEXT & 0xFFFFFF)),
                     x, y, w, TEXT) + 2;
-            y = wrap(g, font, Component.translatable("ygocraft.ui.level", info.level()).append(" ").append(trait("attribute", info.attribute())).append(" ")
+            y = wrap(g, font, Component.translatable("xyz".equals(info.subtype()) ? "ygocraft.ui.rank" : "ygocraft.ui.level", info.level()).append(" ").append(trait("attribute", info.attribute())).append(" ")
                     .append(trait("race", info.race())).append(" [").append(subtype(info)).append("]").append(info.tuner()
                     ? Component.literal(" ").append(Component.translatable("ygocraft.ability.tuner")) : Component.empty()), x, y, w, DIM) + 2;
         } else {
