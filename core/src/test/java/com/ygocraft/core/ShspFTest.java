@@ -401,6 +401,25 @@ class ShspFTest {
 
     // ---- Granmarg
 
+    @Test void granmargLitLAttributAuMomentDuSacrifice() {
+        RealDuel d = start();
+        CardInstance fodder = d.monster("Kuriboh", 0);                 // TÉNÈBRES imprimé
+        CardInstance fodder2 = d.monster("Kuriboh", 0);
+        CardInstance dna = d.setCard("DNA Transplant", 0);
+        d.activate(0, dna);
+        d.passAll();
+        PgdBatchATest.option(d, "ygocraft.attribute.earth");
+        d.settle();
+        CardInstance g = d.hand("Granmarg the Mega Monarch", 0);
+        onDeck(d, "Beaver Warrior", 0);
+        int hand = d.handSize(0);
+        normal(d, 0, g, fodder, fodder2);
+        d.toTrigger(g);
+        fire(d, g);
+        d.passAll();
+        assertEquals(hand, d.handSize(0), "Granmarg joué, puis 1 carte piochée : Kuriboh était TERRE");
+    }
+
     @Test void granmargParUnSacrificeInvoqueParSacrificeEtPiocheAvecTerre() {
         RealDuel d = start();
         CardInstance first = d.hand("Summoned Skull", 0);

@@ -728,9 +728,10 @@ public final class DuelEngine {
             CardInstance tc = state.card(t);                    // retourné au Deck (Kristya) : uid changé
             recordTribute(tc, player);
             boolean theirs = tc.controller() != player;
+            var attr = tc.data.isMonster() ? attributeOf(tc) : null;      // lu sur le Terrain (Granmarg)
             moveCard(tc, ZoneType.GRAVEYARD, -1);
             if (theirs) removedBy.put(t, new int[]{tc.incarnation(), player});       // Coppelia : Sacrifié par l'adversaire (Soul Exchange)
-            tributedFor.put(t, new int[]{tc.incarnation(), c.uid});      // Skull Knight #2
+            tributedFor.put(t, new int[]{tc.incarnation(), c.uid, attr == null ? -1 : attr.ordinal()});      // Skull Knight #2
             if (tc.data.isMonster()) tributeSummonMaterials[player]++;
         }
         // zone choisie par le joueur (glisser-déposer) si elle est libre après les sacrifices, sinon la première libre
@@ -8408,6 +8409,12 @@ public final class DuelEngine {
         @Override public boolean tributedForSummonOf(CardInstance tributed, CardInstance summoned) {
             int[] t = tributedFor.get(tributed.uid);
             return t != null && t[0] == tributed.incarnation() && t[1] == summoned.uid;
+        }
+
+        @Override public com.ygocraft.engine.card.Attribute tributedAttribute(CardInstance tributed) {
+            int[] t = tributedFor.get(tributed.uid);
+            if (t != null && t.length > 2 && t[2] >= 0 && t[0] == tributed.incarnation()) return com.ygocraft.engine.card.Attribute.values()[t[2]];
+            return tributed.data.isMonster() ? tributed.data.monster().attribute() : null;
         }
 
         @Override public List<CardInstance> tributesOf(CardInstance summoned) {

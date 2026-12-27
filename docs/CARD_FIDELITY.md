@@ -9,8 +9,6 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
 
 - Sinister Yorishiro : un monstre Posé face verso n'est pas protégé, bien que le texte dise « Summoned/Set ». Pourquoi : un monstre face verso n'a ni Type ni
   Niveau pour les effets, et le script EDOPro exige la face recto ; aucun ruling propre à la carte consulté.
-- Granmarg the Mega Monarch : la pioche regarde l'Attribut imprimé du monstre Sacrifié (un Skelesaurus devenu TERRE ne la
-  donne pas). Pourquoi : le moteur ne mémorise pas l'Attribut au moment du Sacrifice.
 
 Aucun (étape 22f). Corrigés depuis l'audit :
 

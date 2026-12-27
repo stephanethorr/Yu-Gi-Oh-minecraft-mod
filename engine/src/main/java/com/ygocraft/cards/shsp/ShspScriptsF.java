@@ -112,7 +112,7 @@ final class ShspScriptsF {
     }
 
     private static void quake(EffectContext ctx) {
-        boolean draw = ctx.tributesOf(ctx.source()).stream().anyMatch(c -> c.data.monster().attribute() == Attribute.EARTH);
+        boolean draw = ctx.tributesOf(ctx.source()).stream().anyMatch(c -> ctx.tributedAttribute(c) == Attribute.EARTH);
         ctx.destroyAll(ctx.targets().stream().filter(c -> ctx.isStillValidTarget(c) && !c.isFaceUp()).toList());
         if (draw) {
             ctx.then();

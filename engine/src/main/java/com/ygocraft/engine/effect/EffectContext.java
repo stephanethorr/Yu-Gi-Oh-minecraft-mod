@@ -1072,6 +1072,9 @@ public interface EffectContext {
 
     /** {@code tributed} a été Sacrifié pour l'Invocation Sacrifice de {@code summoned} (Skull Knight #2). */
     boolean tributedForSummonOf(CardInstance tributed, CardInstance summoned);
+
+    /** Attribut qu'avait le monstre au moment du Sacrifice (DNA Transplant, Skelesaurus…). */
+    com.ygocraft.engine.card.Attribute tributedAttribute(CardInstance tributed);
     /** Monstres Sacrifiés pour l'Invocation par Sacrifice de {@code summoned} (Maju Garzett), dans l'ordre des uid. */
     List<CardInstance> tributesOf(CardInstance summoned);
 
