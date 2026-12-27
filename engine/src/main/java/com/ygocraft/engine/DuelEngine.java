@@ -1103,6 +1103,8 @@ public final class DuelEngine {
 
     private boolean synchroPlacesOk(CardInstance synchro, List<CardInstance> mats) {
         if (mats.stream().anyMatch(c -> marked(noSynchroMaterial, c) || restricted(c, EffectParts.RestrictionKind.CANNOT_BE_SYNCHRO_MATERIAL))) return false;
+        if (mats.stream().anyMatch(c -> hasOwnRule(c, EffectParts.RestrictionKind.SYNCHRO_MATERIAL_ONLY_FOR)
+                && !ownRuleAllows(c, EffectParts.RestrictionKind.SYNCHRO_MATERIAL_ONLY_FOR, synchro))) return false;
         if (mats.stream().anyMatch(c -> {                                        // Vylon Element : Synchro d'un archétype seulement
             Object[] o = synchroOnlyFor.get(c.uid);
             return o != null && (int) o[0] == c.incarnation() && !com.ygocraft.engine.effect.Filters.isArchetype(synchro, (String) o[1]); })) return false;
@@ -1139,6 +1141,9 @@ public final class DuelEngine {
 
     /** Effets que les Matériels donnent au Synchro (relevés avant qu'ils quittent le Terrain). */
     private List<EffectParts.RestrictionKind> materialGrants(List<CardInstance> mats) {
+        for (CardInstance c : mats)                                             // Lady of the Lake : relevé avant qu'ils partent
+            if (c.zone().isOnField() && !effectsNegated(c) && hasOwnRule(c, EffectParts.RestrictionKind.BANISHED_AS_SYNCHRO_MATERIAL))
+                banishOnLeave.put(c.uid, c.incarnation());
         List<EffectParts.RestrictionKind> out = new ArrayList<>();
         for (CardInstance c : mats)
             for (EffectParts.RestrictionKind k : List.of(EffectParts.RestrictionKind.SYNCHRO_BONUS_ATK_300,
@@ -10276,11 +10281,12 @@ public final class DuelEngine {
 
         @Override public void skipNextTurn(int player) { silentMutation = true; skippedTurns.add(player); }
 
-        @Override public boolean setFromHand(CardInstance c) {
+        @Override public boolean setFromHand(CardInstance c) { return setFromHandOnto(c, c.controller()); }
+
+        @Override public boolean setFromHandOnto(CardInstance c, int player) {
             if (c.zone() != ZoneType.HAND && c.zone() != ZoneType.DECK && c.zone() != ZoneType.BANISHED || c.data.isMonster() || spellTrapsLocked() || cannotSetSpellTraps(controller) || prohibited(c)
                     || hasOwnRule(c, EffectParts.RestrictionKind.PLACED_ONLY_BY_EFFECT)) return false;
-            PlayerState ps = state.player(c.controller());
-            int player = c.controller();
+            PlayerState ps = state.player(player);
             if (c.data.isSpell() && c.data.spellType() == SpellType.FIELD) {
                 if (ps.fieldZone() != null) moveCard(ps.fieldZone(), ZoneType.GRAVEYARD, -1);
                 moveCard(c, ZoneType.FIELD_ZONE, 0, player);

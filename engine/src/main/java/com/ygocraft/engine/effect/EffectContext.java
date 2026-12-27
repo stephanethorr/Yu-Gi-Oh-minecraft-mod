@@ -428,6 +428,8 @@ public interface EffectContext {
 
     /** Pose face verso une Magie/un Piège de la main (ex. Dust Tornado) ou du Deck (Ancient Gear Drill). @return false si aucune zone libre */
     boolean setFromHand(CardInstance c);
+    /** La même Pose sur le Terrain de {@code player} (Battlin' Boxer Cheat Commissioner : la Magie de l'adversaire). */
+    boolean setFromHandOnto(CardInstance c, int player);
 
     /** Change la position SANS activer l'effet FLIP d'un monstre retourné (« Flip Effects are not activated »). */
     void flipWithoutEffect(CardInstance c, BattlePosition position);
