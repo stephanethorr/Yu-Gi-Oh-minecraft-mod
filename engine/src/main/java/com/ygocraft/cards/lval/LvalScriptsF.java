@@ -115,7 +115,7 @@ final class LvalScriptsF {
                                 && ctx.attacker() != null && ctx.attacker().controller() == ctx.opponent())
                         .condition(ctx -> !opponentCards(ctx).isEmpty())
                         .threatensMonsters((ctx, below) -> !ctx.state().player(ctx.opponent()).monsters().isEmpty())
-                        .destroysSpellTraps(ctx -> !spellTrapsAndField(ctx, ctx.opponent()).isEmpty())
+                        .destroysSpellTraps(ctx -> !ctx.state().player(ctx.opponent()).spellTraps().isEmpty())
                         .resolve(ctx -> ctx.destroyAll(opponentCards(ctx))),
                 on("mimic", EffectType.IGNITION).oncePerTurn()
                         .condition(ctx -> up(ctx.source()) && holds(ctx, "Number 69: Heraldry Crest"))
@@ -282,7 +282,7 @@ final class LvalScriptsF {
         // Number 82: Heartlandraco
         add(r, 31437713L,
                 rule("veil", RestrictionKind.CANNOT_BE_ATTACK_TARGET, (ctx, c) -> c == ctx.source()
-                        && spellTrapsAndField(ctx, ctx.controller()).stream()
+                        && ctx.state().player(ctx.controller()).spellTraps().stream()
                                 .anyMatch(s -> s.isFaceUp() && s.data.isSpell())),
                 on("go_direct", EffectType.IGNITION).oncePerTurn()
                         .condition(ctx -> up(ctx.source()) && ctx.state().turnPlayer() == ctx.controller()
@@ -421,7 +421,8 @@ final class LvalScriptsF {
     }
 
     private static List<CardInstance> opponentCards(EffectContext ctx) {
-        return Stream.concat(ctx.state().player(ctx.opponent()).monsters().stream(), spellTrapsAndField(ctx, ctx.opponent()).stream()).toList();
+        var p = ctx.state().player(ctx.opponent());   // spellTraps() contient le Terrain et les Pièges-Monstres
+        return Stream.concat(p.monsters().stream(), p.spellTraps().stream()).distinct().toList();
     }
 
     private static List<CardInstance> faceUpOpponentCards(EffectContext ctx) {
@@ -429,13 +430,9 @@ final class LvalScriptsF {
     }
 
     private static List<CardInstance> setSpellTraps(EffectContext ctx) {
-        return spellTrapsAndField(ctx, ctx.opponent()).stream().filter(c -> !c.isFaceUp()).toList();
+        return ctx.state().player(ctx.opponent()).spellTraps().stream().filter(c -> !c.isFaceUp()).toList();
     }
 
-    private static List<CardInstance> spellTrapsAndField(EffectContext ctx, int player) {
-        var p = ctx.state().player(player);
-        return Stream.concat(p.spellTraps().stream(), Stream.ofNullable(p.fieldZone())).toList();
-    }
 
     /** « "Utopia" monster with a lower Rank … by using it as the Xyz Material ». */
     private static List<CardInstance> downgrades(EffectContext ctx, CardInstance base) {
