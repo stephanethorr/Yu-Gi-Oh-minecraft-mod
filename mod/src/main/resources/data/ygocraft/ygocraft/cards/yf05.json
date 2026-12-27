@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "YF05",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-27",
+  "cards": [
+    {
+      "id": 83994433,
+      "set_number": "YF05-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Stardust Spark Dragon",
+        "fr": "Dragon Étincelles Poussière d'Étoile"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 8,
+      "atk": 2500,
+      "def": 2000,
+      "text": {
+        "en": "1 Tuner + 1+ non-Tuner monsters\nOnce per turn (Quick Effect): You can target 1 face-up card you control; once during this turn, it cannot be destroyed by battle or card effects.",
+        "fr": "1 Syntoniseur + 1+ monstre non-Syntoniseur\nUne fois par tour (Effet Rapide) : vous pouvez cibler 1 carte face recto que vous contrôlez ; une fois durant ce tour, elle ne peut être détruite ni au combat ni par des effets de carte."
+      },
+      "image": {
+        "id": 83994433
+      }
+    }
+  ]
+}

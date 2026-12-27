@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "SHSPSP",
+  "name": {
+    "en": "Shadow Specters Sneak Peek Participation Card"
+  },
+  "release_date": "2013-11-02",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/shspsp.json",
+  "boosters": [
+    "ygocraft:shspsp_special"
+  ],
+  "cover_card": 85463083
+}

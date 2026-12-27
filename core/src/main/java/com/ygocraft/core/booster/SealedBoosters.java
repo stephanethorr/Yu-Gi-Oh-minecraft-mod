@@ -457,7 +457,14 @@ public final class SealedBoosters {
             new Bundled("ygocraft:jotlde_special", "Judgment of the Light: Deluxe Edition"),
             new Bundled("ygocraft:lc04_special", "Legendary Collection 4: Joey's World"),
             new Bundled("ygocraft:lcjw_special", "Legendary Collection 4: Joey's World Mega Pack"),
-            new Bundled("ygocraft:j13sep_special", "Weekly Shonen Jump September 2013 membership promotional card"));
+            new Bundled("ygocraft:j13sep_special", "Weekly Shonen Jump September 2013 membership promotional card"),
+            new Bundled("ygocraft:shspsp_special", "Shadow Specters Sneak Peek Participation Card"),
+            new Bundled("ygocraft:yf05_special", "Yu-Gi-Oh! 5D's Volume 5 promotional card"),
+            new Bundled("ygocraft:shsp_classic", "Shadow Specters"),
+            new Bundled("ygocraft:j1312_special", "Weekly Shonen Jump December 2013 membership promotional card"),
+            new Bundled("ygocraft:priop_special", "Primal Origin Plus"),
+            new Bundled("ygocraft:yz04_special", "Yu-Gi-Oh! ZEXAL Volume 4 promotional card"),
+            new Bundled("ygocraft:lvalsp_special", "Legacy of the Valiant Sneak Peek Participation Card"));
 
     /**
      * Ce qui peut se trouver tout seul (coffres, Booster aléatoire) : les extensions principales seulement, ni produit

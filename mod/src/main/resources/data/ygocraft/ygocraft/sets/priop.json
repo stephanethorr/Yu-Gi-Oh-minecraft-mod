@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "PRIOP",
+  "name": {
+    "en": "Primal Origin Plus"
+  },
+  "release_date": "2014-01-01",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/priop.json",
+  "boosters": [
+    "ygocraft:priop_special"
+  ],
+  "cover_card": 47741109
+}

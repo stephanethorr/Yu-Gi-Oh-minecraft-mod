@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "LVALSP",
+  "name": {
+    "en": "Legacy of the Valiant Sneak Peek Participation Card"
+  },
+  "release_date": "2014-01-18",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/lvalsp.json",
+  "boosters": [
+    "ygocraft:lvalsp_special"
+  ],
+  "cover_card": 11682713
+}

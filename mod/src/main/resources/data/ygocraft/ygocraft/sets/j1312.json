@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "J1312",
+  "name": {
+    "en": "Weekly Shonen Jump December 2013 membership promotional card"
+  },
+  "release_date": "2013-12-15",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/j1312.json",
+  "boosters": [
+    "ygocraft:j1312_special"
+  ],
+  "cover_card": 68371799
+}

@@ -1,0 +1,2269 @@
+{
+  "format": 1,
+  "set": "SHSP",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-27",
+  "cards": [
+    {
+      "id": 85463083,
+      "set_number": "SHSP-EN000",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Ghostrick Ghoul",
+        "fr": "Goule Fantôruse"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "zombie",
+      "level": 3,
+      "atk": 1100,
+      "def": 1200,
+      "text": {
+        "en": "Cannot be Normal Summoned, unless you control a \"Ghostrick\" monster. Once per turn: You can change this card to face-down Defense Position. Once per turn, during your Main Phase 1: You can target 1 \"Ghostrick\" monster you control; its ATK becomes equal to the combined original ATK of all \"Ghostrick\" monsters currently on the field, until the end of your opponent's next turn, but if it does, only that monster can attack this turn.",
+        "fr": "Non Invocable Normalement, sauf si vous contrôlez un monstre \"Fantôruse\". Une fois par tour : vous pouvez changer cette carte en Position de Défense face verso. Une fois par tour, durant votre Main Phase 1 : vous pouvez cibler 1 monstre \"Fantôruse\" que vous contrôlez ; jusqu'à la fin du prochain tour de votre adversaire, son ATK devient égale à la somme des ATK d'origine de tous les monstres \"Fantôruse\" actuellement sur le Terrain, mais si elle le devient, seul le monstre peut attaquer ce tour."
+      },
+      "image": {
+        "id": 85463083
+      }
+    },
+    {
+      "id": 62514770,
+      "set_number": "SHSP-EN001",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Labradorite Dragon",
+        "fr": "Dragon Labradorite"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "DARK",
+      "race": "dragon",
+      "level": 6,
+      "atk": 0,
+      "def": 2400,
+      "text": {
+        "en": "The ancients compared this prized creature to moonlight rippling across water. A bringer of harmony, reminder of past glories, able to soothe the hearts of even the most ambitious men.",
+        "fr": "Les anciens comparaient cette créature très prisée à un clair de lune ondulant à travers l'eau. Un porteur d'harmonie, rappelant les gloires passées, capable d'apaiser le cœur des hommes, même celui des plus ambitieux."
+      },
+      "image": {
+        "id": 62514770
+      }
+    },
+    {
+      "id": 99902789,
+      "set_number": "SHSP-EN002",
+      "rarity": "common",
+      "name": {
+        "en": "Chow Chow Chan",
+        "fr": "Chow Chow Chan"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 2,
+      "atk": 800,
+      "def": 800,
+      "text": {
+        "en": "When your opponent activates a Normal Trap Card in response to your monster's attack declaration targeting an opponent's monster: You can discard this card; negate the activation, and if you do, destroy that card (this is a Quick Effect).",
+        "fr": "Lorsque votre adversaire active une Carte Piège Normal en réponse à la déclaration d'attaque de votre monstre ciblant un monstre de votre adversaire : vous pouvez défausser cette carte ; annulez l'activation, et si vous le faites, détruisez la carte (ceci est un Effet Rapide)."
+      },
+      "image": {
+        "id": 99902789
+      }
+    },
+    {
+      "id": 35307484,
+      "set_number": "SHSP-EN003",
+      "rarity": "common",
+      "name": {
+        "en": "Malicevorous Spoon",
+        "fr": "Cuillère Malicevore"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 2,
+      "atk": 100,
+      "def": 500,
+      "text": {
+        "en": "When a \"Malicevorous\" monster with a different name is Normal or Special Summoned to your side of the field (except during the Damage Step): You can target 1 Level 2 Fiend-Type monster in your Graveyard; Special Summon that target. Its effects are negated. You can only use the effect of \"Malicevorous Spoon\" once per turn.",
+        "fr": "Lorsqu'un monstre \"Malicevore\" de nom différent est Invoqué Normalement ou Spécialement sur votre Terrain (sauf durant la Damage Step) : vous pouvez cibler 1 monstre de Type Démon de Niveau 2 dans votre Cimetière ; Invoquez Spécialement la cible. Ses effets sont annulés. Vous ne pouvez utiliser l'effet de \"Cuillère Malicevore\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 35307484
+      }
+    },
+    {
+      "id": 61791132,
+      "set_number": "SHSP-EN004",
+      "rarity": "common",
+      "name": {
+        "en": "Malicevorous Fork",
+        "fr": "Fourchette Malicevore"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 2,
+      "atk": 400,
+      "def": 400,
+      "text": {
+        "en": "You can send 1 other Fiend-Type monster from your hand to the Graveyard; Special Summon this card from your hand.",
+        "fr": "Vous pouvez envoyer 1 monstre de Type Démon (cette carte exclue) depuis votre main au Cimetière ; Invoquez Spécialement cette carte depuis votre main."
+      },
+      "image": {
+        "id": 61791132
+      }
+    },
+    {
+      "id": 98780137,
+      "set_number": "SHSP-EN005",
+      "rarity": "common",
+      "name": {
+        "en": "Malicevorous Knife",
+        "fr": "Couteau Malicevore"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 2,
+      "atk": 600,
+      "def": 100,
+      "text": {
+        "en": "When this card is Normal Summoned: You can target 1 \"Malicevorous\" monster in your Graveyard except \"Malicevorous Knife\"; Special Summon that target.",
+        "fr": "Lorsque cette carte est Invoquée Normalement : vous pouvez cibler 1 monstre \"Malicevore\" (\"Couteau Malicevore\" exclu) dans votre Cimetière ; Invoquez Spécialement la cible."
+      },
+      "image": {
+        "id": 98780137
+      }
+    },
+    {
+      "id": 24184846,
+      "set_number": "SHSP-EN006",
+      "rarity": "common",
+      "name": {
+        "en": "Battlin' Boxer Rib Gardna",
+        "fr": "Boxeur Indomptable Protecteur des Côtes"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "warrior",
+      "level": 3,
+      "atk": 100,
+      "def": 1400,
+      "text": {
+        "en": "During either player's turn: You can banish this card from your hand or Graveyard, then target 1 \"Battlin' Boxer\" monster you control; banish it until your next Standby Phase.",
+        "fr": "Durant le tour de chaque joueur : vous pouvez bannir cette carte depuis votre main ou Cimetière, puis ciblez 1 monstre \"Boxeur Indomptable\" que vous contrôlez ; jusqu'à votre prochaine Standby Phase, bannissez-le."
+      },
+      "image": {
+        "id": 24184846
+      }
+    },
+    {
+      "id": 61679541,
+      "set_number": "SHSP-EN007",
+      "rarity": "common",
+      "name": {
+        "en": "Battlin' Boxer Rabbit Puncher",
+        "fr": "Boxeur Indomptable au Coup du Lapin"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "warrior",
+      "level": 3,
+      "atk": 800,
+      "def": 1000,
+      "text": {
+        "en": "At the start of the Damage Step, if this card attacks a Defense Position monster: Destroy that monster.",
+        "fr": "Au début de la Damage Step, si cette carte attaque un monstre en Position de Défense : détruisez le monstre."
+      },
+      "image": {
+        "id": 61679541
+      }
+    },
+    {
+      "id": 97064649,
+      "set_number": "SHSP-EN008",
+      "rarity": "common",
+      "name": {
+        "en": "Secret Sect Druid Wid",
+        "fr": "Druide Wid Secte Secrète"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 0,
+      "def": 1800,
+      "text": {
+        "en": "If this card is sent from the field to the Graveyard: You can target 1 Continuous Spell Card in your Graveyard; Set that target. That Set card cannot be activated this turn. You can only use the effect of \"Secret Sect Druid Wid\" once per turn.",
+        "fr": "Si cette carte est envoyée depuis le Terrain au Cimetière : vous pouvez cibler 1 Carte Magie Continue dans votre Cimetière ; Posez la cible. La carte Posée ne peut pas être activée ce tour. Vous ne pouvez utiliser l'effet de \"Druide Wid Secte Secrète\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 97064649
+      }
+    },
+    {
+      "id": 24062258,
+      "set_number": "SHSP-EN009",
+      "rarity": "common",
+      "name": {
+        "en": "Secret Sect Druid Dru",
+        "fr": "Druide Dru Secte Secrète"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1800,
+      "def": 0,
+      "text": {
+        "en": "When this card is Normal Summoned: You can target 1 Level 4 DARK monster in your Graveyard with 0 ATK and/or DEF, except \"Secret Sect Druid Dru\"; Special Summon that target in face-up Defense Position. Its effects are negated. You can only use the effect of \"Secret Sect Druid Dru\" once per turn.",
+        "fr": "Lorsque cette carte est Invoquée Normalement : vous pouvez cibler 1 monstre TÉNÈBRES de Niveau 4 avec 0 ATK et/ou DEF (\"Druide Dru Secte Secrète\" exclu) dans votre Cimetière ; Invoquez Spécialement la cible en Position de Défense face recto. Ses effets sont annulés. Vous ne pouvez utiliser l'effet de \"Druide Dru Secte Secrète\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 24062258
+      }
+    },
+    {
+      "id": 50457953,
+      "set_number": "SHSP-EN010",
+      "rarity": "common",
+      "name": {
+        "en": "Mythic Tree Dragon",
+        "fr": "Dragon Mythique de l'Arbre"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "dragon",
+      "level": 4,
+      "atk": 100,
+      "def": 1400,
+      "text": {
+        "en": "Once per turn: You can target 1 WATER Dragon-Type monster you control; this card's Level becomes the current Level of that monster.",
+        "fr": "Une fois par tour : vous pouvez cibler 1 monstre EAU de Type Dragon que vous contrôlez ; le Niveau de cette carte devient du Niveau actuel du monstre."
+      },
+      "image": {
+        "id": 50457953
+      }
+    },
+    {
+      "id": 92841002,
+      "set_number": "SHSP-EN011",
+      "rarity": "common",
+      "name": {
+        "en": "Mythic Water Dragon",
+        "fr": "Dragon Mythique de l'Eau"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "dragon",
+      "level": 8,
+      "atk": 1000,
+      "def": 2000,
+      "text": {
+        "en": "If you control an EARTH monster, you can Special Summon this card (from your hand). You can only Special Summon \"Mythic Water Dragon\" once per turn this way.",
+        "fr": "Si vous contrôlez un monstre TERRE, vous pouvez Invoquer Spécialement cette carte (depuis votre main). Vous ne pouvez Invoquer Spécialement \"Dragon Mythique de l'Eau\" qu'une fois par tour de cette façon."
+      },
+      "image": {
+        "id": 92841002
+      }
+    },
+    {
+      "id": 29330706,
+      "set_number": "SHSP-EN012",
+      "rarity": "common",
+      "name": {
+        "en": "Armed Protector Dragon",
+        "fr": "Dragon Protecteur Cuirassé"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 8,
+      "atk": 2000,
+      "def": 2800,
+      "text": {
+        "en": "Face-up Equip Cards you control cannot be destroyed by card effects. This card gains 500 ATK for each Equip Card equipped to this card.",
+        "fr": "Les Cartes d'Équipement face recto que vous contrôlez ne peuvent pas être détruites par des effets de carte. Cette carte gagne 500 ATK pour chaque Carte d'Équipement équipée à cette carte."
+      },
+      "image": {
+        "id": 29330706
+      }
+    },
+    {
+      "id": 55735315,
+      "set_number": "SHSP-EN013",
+      "rarity": "common",
+      "name": {
+        "en": "Soul Drain Dragon",
+        "fr": "Dragon Absorption d'Âme"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 8,
+      "atk": 4000,
+      "def": 0,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must be Special Summoned by a Dragon-Type Xyz Monster's effect in your possession, and cannot be Special Summoned by other ways. When Special Summoned, if your Life Points are lower than your opponent's: This card gains ATK equal to your current Life Point deficit, and if it does, your opponent takes no further damage this turn. This card cannot attack your opponent directly.",
+        "fr": "Ni Invocable Normalement ni Posable. Uniquement Invocable Spécialement par l'effet d'un Monstre Xyz de Type Dragon en votre possession, et non Invocable Spécialement autrement. Lorsqu'elle est Invoquée Spécialement, si vos Life Points sont inférieurs à ceux de votre adversaire : cette carte gagne une ATK égale à votre déficit de Life Point actuel, et si elle le fait, votre adversaire ne reçoit pas de dommages complémentaires ce tour. Cette carte ne peut pas attaquer directement votre adversaire."
+      },
+      "image": {
+        "id": 55735315
+      }
+    },
+    {
+      "id": 92729410,
+      "set_number": "SHSP-EN014",
+      "rarity": "common",
+      "name": {
+        "en": "Baby Raccoon Ponpoko",
+        "fr": "Bébé Raton Laveur Ponpoko"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 2,
+      "atk": 800,
+      "def": 0,
+      "text": {
+        "en": "When this card is Normal Summoned: You can Special Summon 1 Level 2 Beast-Type monster from your Deck in face-down Defense Position, except \"Baby Raccoon Ponpoko\". You cannot Special Summon any monsters during the turn you activate this effect, except Beast-Type monsters.",
+        "fr": "Lorsque cette carte est Invoquée Normalement : vous pouvez Invoquer Spécialement 1 monstre de Type Bête de Niveau 2 (\"Bébé Raton Laveur Ponpoko\" exclu) depuis votre Deck en Position de Défense face verso. Vous ne pouvez pas Invoquer Spécialement de monstres (monstres de Type Bête exclus) durant le tour où vous activez cet effet."
+      },
+      "image": {
+        "id": 92729410
+      }
+    },
+    {
+      "id": 28118128,
+      "set_number": "SHSP-EN015",
+      "rarity": "common",
+      "name": {
+        "en": "Baby Raccoon Tantan",
+        "fr": "Bébé Raton Laveur Tantan"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 2,
+      "atk": 0,
+      "def": 800,
+      "text": {
+        "en": "FLIP: Special Summon 1 Level 2 Beast-Type monster from your Deck, except \"Baby Raccoon Tantan\".",
+        "fr": "FLIP : Invoquez Spécialement 1 monstre de Type Bête de Niveau 2 (\"Bébé Raton Laveur Tantan\" exclu) depuis votre Deck."
+      },
+      "image": {
+        "id": 28118128
+      }
+    },
+    {
+      "id": 54512827,
+      "set_number": "SHSP-EN016",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Ghostrick Lantern",
+        "fr": "Lanterne Fantôruse"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 1,
+      "atk": 800,
+      "def": 0,
+      "text": {
+        "en": "Cannot be Normal Summoned, unless you control a \"Ghostrick\" monster. Once per turn: You can change this card to face-down Defense Position. When an opponent's monster declares a direct attack, or when a \"Ghostrick\" monster you control is targeted for an attack: You can negate the attack, and if you do, Special Summon this card from your hand in face-down Defense Position.",
+        "fr": "Non Invocable Normalement, sauf si vous contrôlez un monstre \"Fantôruse\". Une fois par tour : vous pouvez changer cette carte en Position de Défense face verso. Lorsqu'un monstre de l'adversaire déclare une attaque directe, ou lorsqu'un monstre \"Fantôruse\" que vous contrôlez est ciblé par une attaque : vous pouvez annuler l'attaque, et si vous le faites, Invoquez Spécialement cette carte depuis votre main en Position de Défense face verso."
+      },
+      "image": {
+        "id": 54512827
+      }
+    },
+    {
+      "id": 81907872,
+      "set_number": "SHSP-EN017",
+      "rarity": "common",
+      "name": {
+        "en": "Ghostrick Specter",
+        "fr": "Spectre Fantôruse"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 1,
+      "atk": 600,
+      "def": 0,
+      "text": {
+        "en": "Cannot be Normal Summoned, unless you control a \"Ghostrick\" monster. Once per turn: You can change this card to face-down Defense Position. When a \"Ghostrick\" monster is destroyed by an opponent's card effect, or by battle with their attacking monster, and sent to your Graveyard: You can Special Summon this card from your hand in face-down Defense Position, and if you do, draw 1 card.",
+        "fr": "Non Invocable Normalement, sauf si vous contrôlez un monstre \"Fantôruse\". Une fois par tour : vous pouvez changer cette carte en Position de Défense face verso. Lorsqu'un monstre \"Fantôruse\" est détruit par un effet de carte de l'adversaire, ou au combat avec son monstre attaquant, et envoyé à votre Cimetière : vous pouvez Invoquer Spécialement cette carte depuis votre main en Position de Défense face verso, et si vous le faites, piochez 1 carte."
+      },
+      "image": {
+        "id": 81907872
+      }
+    },
+    {
+      "id": 27491571,
+      "set_number": "SHSP-EN018",
+      "rarity": "common",
+      "name": {
+        "en": "Ghostrick Witch",
+        "fr": "Sorcière Fantôruse"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 2,
+      "atk": 1200,
+      "def": 200,
+      "text": {
+        "en": "Cannot be Normal Summoned, unless you control a \"Ghostrick\" monster. Once per turn: You can change this card to face-down Defense Position. Once per turn: You can target 1 face-up monster your opponent controls; change it to face-down Defense Position.",
+        "fr": "Non Invocable Normalement, sauf si vous contrôlez un monstre \"Fantôruse\". Une fois par tour : vous pouvez changer cette carte en Position de Défense face verso. Une fois par tour : vous pouvez cibler 1 monstre face recto contrôlé par votre adversaire ; changez-le en Position de Défense face verso."
+      },
+      "image": {
+        "id": 27491571
+      }
+    },
+    {
+      "id": 54490275,
+      "set_number": "SHSP-EN019",
+      "rarity": "common",
+      "name": {
+        "en": "Ghostrick Yuki-onna",
+        "fr": "Yuki-Onna Fantôruse"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 2,
+      "atk": 1000,
+      "def": 800,
+      "text": {
+        "en": "Cannot be Normal Summoned, unless you control a \"Ghostrick\" monster. Once per turn: You can change this card to face-down Defense Position. When this card is destroyed by battle and sent to the Graveyard: You can change the monster that destroyed it to face-down Defense Position, and if you do, it cannot change its battle position.",
+        "fr": "Non Invocable Normalement, sauf si vous contrôlez un monstre \"Fantôruse\". Une fois par tour : vous pouvez changer cette carte en Position de Défense face verso. Lorsque cette carte est détruite au combat et envoyée au Cimetière : vous pouvez changer le monstre qui l'a détruite en Position de Défense face verso, et si vous le faites, il ne peut pas changer sa position de combat."
+      },
+      "image": {
+        "id": 54490275
+      }
+    },
+    {
+      "id": 80885284,
+      "set_number": "SHSP-EN020",
+      "rarity": "common",
+      "name": {
+        "en": "Ghostrick Jiangshi",
+        "fr": "Jiangshi Fantôruse"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "zombie",
+      "level": 3,
+      "atk": 400,
+      "def": 1800,
+      "text": {
+        "en": "Cannot be Normal Summoned, unless you control a \"Ghostrick\" monster. Once per turn: You can change this card to face-down Defense Position. When this card is flipped face-up: You can add from your Deck to your hand, 1 \"Ghostrick\" monster whose Level is less than or equal to the number of \"Ghostrick\" monsters you control. You can only use this effect of \"Ghostrick Jiangshi\" once per turn.",
+        "fr": "Non Invocable Normalement, sauf si vous contrôlez un monstre \"Fantôruse\". Une fois par tour : vous pouvez changer cette carte en Position de Défense face verso. Lorsque cette carte est retournée face recto : vous pouvez ajouter 1 monstre \"Fantôruse\" dont le Niveau est inférieur ou égal au nombre de monstres \"Fantôruse\" que vous contrôlez depuis votre Deck à votre main. Vous ne pouvez utiliser cet effet de \"Jiangshi Fantôruse\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 80885284
+      }
+    },
+    {
+      "id": 16279989,
+      "set_number": "SHSP-EN021",
+      "rarity": "common",
+      "name": {
+        "en": "Ghostrick Stein",
+        "fr": "Stein Fantôruse"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "zombie",
+      "level": 3,
+      "atk": 1600,
+      "def": 0,
+      "text": {
+        "en": "Cannot be Normal Summoned, unless you control a \"Ghostrick\" monster. Once per turn: You can change this card to face-down Defense Position. When this card inflicts battle damage to your opponent: You can add 1 \"Ghostrick\" Spell/Trap Card from your Deck to your hand. You can only use this effect of \"Ghostrick Stein\" once per turn.",
+        "fr": "Non Invocable Normalement, sauf si vous contrôlez un monstre \"Fantôruse\". Une fois par tour : vous pouvez changer cette carte en Position de Défense face verso. Lorsque cette carte inflige des dommages de combat à votre adversaire : vous pouvez ajouter 1 Carte Magie/Piège \"Fantôruse\" depuis votre Deck à votre main. Vous ne pouvez utiliser cet effet de \"Stein Fantôruse\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 16279989
+      }
+    },
+    {
+      "id": 53678698,
+      "set_number": "SHSP-EN022",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Bujin Mikazuchi",
+        "fr": "Bujin Mikazuchi"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "beast_warrior",
+      "level": 4,
+      "atk": 1900,
+      "def": 1500,
+      "text": {
+        "en": "When a Beast-Warrior-Type \"Bujin\" monster(s) you control is destroyed by battle or by card effect and sent to the Graveyard: You can Special Summon this card from your hand. Once per turn, during the End Phase, if a \"Bujin\" monster(s) was sent from your hand to your Graveyard this turn while you controlled this face-up card: You can add 1 \"Bujin\" Spell/Trap Card from your Deck to your hand. You can only control 1 \"Bujin Mikazuchi\".",
+        "fr": "Lorsqu'un ou plusieurs monstres \"Bujin\" de Type Bête-Guerrier que vous contrôlez sont détruits au combat ou par un effet de carte, et envoyés au Cimetière : vous pouvez Invoquer Spécialement cette carte depuis votre main. Une fois par tour, durant la End Phase, si un ou plusieurs monstres \"Bujin\" ont été envoyés depuis votre main à votre Cimetière ce tour tant que vous contrôliez cette carte face recto : vous pouvez ajouter 1 Carte Magie/Piège \"Bujin\" depuis votre Deck à votre main. Vous ne pouvez contrôler qu'1 \"Bujin Mikazuchi\"."
+      },
+      "image": {
+        "id": 53678698
+      }
+    },
+    {
+      "id": 89662736,
+      "set_number": "SHSP-EN023",
+      "rarity": "rare",
+      "name": {
+        "en": "Bujingi Crow",
+        "fr": "Bujingi Corneille"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "winged_beast",
+      "level": 4,
+      "atk": 1700,
+      "def": 800,
+      "text": {
+        "en": "When a Beast-Warrior-Type \"Bujin\" monster you control is targeted for an attack by an opponent's monster: You can send this card from your hand to the Graveyard; negate the attack, and if you do, inflict damage to your opponent equal to half the attacker's ATK. You can only use the effect of \"Bujingi Crow\" once per turn.",
+        "fr": "Lorsqu'un monstre \"Bujin\" de Type Bête-Guerrier que vous contrôlez est ciblé avec une attaque par un monstre de votre adversaire : vous pouvez envoyer cette carte depuis votre main au Cimetière ; annulez l'attaque, et si vous le faites, infligez des dommages à votre adversaire égaux à la moitié de l'ATK de l'attaquant. Vous ne pouvez utiliser l'effet de \"Bujingi Corneille\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 89662736
+      }
+    },
+    {
+      "id": 16157341,
+      "set_number": "SHSP-EN024",
+      "rarity": "common",
+      "name": {
+        "en": "Bujingi Ibis",
+        "fr": "Bujingi Ibis"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "winged_beast",
+      "level": 4,
+      "atk": 1600,
+      "def": 300,
+      "text": {
+        "en": "During your Main Phase 1: You can send this card from your hand to the Graveyard, then target 1 \"Bujin\" monster you control; this turn, if it attacks a Defense Position monster, inflict piercing battle damage to your opponent.",
+        "fr": "Durant votre Main Phase 1 : vous pouvez envoyer cette carte depuis votre main au Cimetière, puis ciblez 1 monstre \"Bujin\" que vous contrôlez ; ce tour, s'il attaque un monstre en Position de Défense, infligez des dommages de combat perçants à votre adversaire."
+      },
+      "image": {
+        "id": 16157341
+      }
+    },
+    {
+      "id": 42551040,
+      "set_number": "SHSP-EN025",
+      "rarity": "common",
+      "name": {
+        "en": "Bujingi Boar",
+        "fr": "Bujingi Sanglier"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "beast",
+      "level": 4,
+      "atk": 1100,
+      "def": 1900,
+      "text": {
+        "en": "If you control a \"Bujin\" monster: You can banish this card from your Graveyard, then target 1 face-up Attack Position monster your opponent controls; change it to face-up Defense Position, and if you do, its DEF becomes 0 until the end of this turn.",
+        "fr": "Si vous contrôlez un monstre \"Bujin\" : vous pouvez bannir cette carte depuis votre Cimetière, puis ciblez 1 monstre en Position d'Attaque face recto contrôlé par votre adversaire ; changez-le en Position de Défense face recto, et si vous le faites, jusqu'à la fin du tour, sa DEF devient 0."
+      },
+      "image": {
+        "id": 42551040
+      }
+    },
+    {
+      "id": 88940154,
+      "set_number": "SHSP-EN026",
+      "rarity": "common",
+      "name": {
+        "en": "Bujingi Centipede",
+        "fr": "Bujingi Mille-Pattes"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "beast",
+      "level": 4,
+      "atk": 1700,
+      "def": 500,
+      "text": {
+        "en": "If you control a Beast-Warrior-Type \"Bujin\" monster: You can banish this card from your Graveyard, then target 1 Spell/Trap Card your opponent controls; destroy that target. You can only use the effect of \"Bujingi Centipede\" once per turn.",
+        "fr": "Si vous contrôlez un monstre \"Bujin\" de Type Bête-Guerrier : vous pouvez bannir cette carte depuis votre Cimetière, puis ciblez 1 Carte Magie/Piège contrôlée par votre adversaire ; détruisez la cible. Vous ne pouvez utiliser l'effet de \"Bujingi Mille-Pattes\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 88940154
+      }
+    },
+    {
+      "id": 15335853,
+      "set_number": "SHSP-EN027",
+      "rarity": "common",
+      "name": {
+        "en": "Mecha Phantom Beast Sabre Hawk",
+        "fr": "Bête Fantôme Méca Safaucon"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "machine",
+      "level": 4,
+      "atk": 2100,
+      "def": 100,
+      "text": {
+        "en": "This card cannot attack your opponent directly. If you have a monster in your Graveyard that is not a \"Mecha Phantom Beast\" monster, this card cannot attack. This card's Level is increased by the total Levels of all \"Mecha Phantom Beast Tokens\" you control. While you control a Token, this card cannot be destroyed by battle or card effects. Once per turn: You can Tribute 1 Token, then target 1 card in either player's Graveyard; banish that target.",
+        "fr": "Cette carte ne peut pas attaquer directement votre adversaire. Si vous avez un monstre (monstres \"Bête Fantôme Méca\" exclus) dans votre Cimetière, cette carte ne peut pas attaquer. Le Niveau de cette carte est augmenté de la somme des Niveaux de tous les \"Jeton Bête Fantôme Méca\" que vous contrôlez. Tant que vous contrôlez un Jeton, cette carte ne peut être détruite ni au combat ni par des effets de carte. Une fois par tour : vous pouvez Sacrifier 1 Jeton, puis ciblez 1 carte dans l'un des Cimetières ; bannissez la cible."
+      },
+      "image": {
+        "id": 15335853
+      }
+    },
+    {
+      "id": 41329458,
+      "set_number": "SHSP-EN028",
+      "rarity": "rare",
+      "name": {
+        "en": "Mecha Phantom Beast Kalgriffin",
+        "fr": "Bête Fantôme Méca Kalgriffin"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "machine",
+      "level": 7,
+      "atk": 1000,
+      "def": 2500,
+      "text": {
+        "en": "You can Tribute 2 \"Mecha Phantom Beast\" monsters; Special Summon this card from your hand. You can only use this effect of \"Mecha Phantom Beast Kalgriffin\" once per turn. While you control a Token, this card cannot be destroyed by battle or card effects. Once per turn: You can discard 1 \"Mecha Phantom Beast\" monster; Special Summon 1 \"Mecha Phantom Beast Token\" (Machine-Type/WIND/Level 3/ATK 0/DEF 0).",
+        "fr": "Vous pouvez Sacrifier 2 monstres \"Bête Fantôme Méca\" ; Invoquez Spécialement cette carte depuis votre main. Vous ne pouvez utiliser cet effet de \"Bête Fantôme Méca Kalgriffin\" qu'une fois par tour. Tant que vous contrôlez un Jeton, cette carte ne peut être détruite ni au combat ni par des effets de carte. Une fois par tour : vous pouvez défausser 1 monstre \"Bête Fantôme Méca\" ; Invoquez Spécialement 1 \"Jeton Bête Fantôme Méca\" (Type Machine/VENT/Niveau 3/ATK 0/DEF 0)."
+      },
+      "image": {
+        "id": 41329458
+      }
+    },
+    {
+      "id": 88728507,
+      "set_number": "SHSP-EN029",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Vampire Sorcerer",
+        "fr": "Sorcier Vampire"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "zombie",
+      "level": 4,
+      "atk": 1500,
+      "def": 1500,
+      "text": {
+        "en": "If this card in your possession is sent to your GY by your opponent's card: You can add 1 DARK \"Vampire\" monster or 1 \"Vampire\" Spell/Trap from your Deck to your hand. You can banish this card from your GY; 1 DARK \"Vampire\" monster you Normal Summon this turn can be Summoned without Tributing.",
+        "fr": "Si cette carte en votre possession est envoyée à votre Cimetière par une carte de votre adversaire : vous pouvez ajouter 1 monstre \"Vampire\" TÉNÈBRES ou 1 Magie/Piège \"Vampire\" depuis votre Deck à votre main. Vous pouvez bannir cette carte depuis votre Cimetière ; 1 monstre \"Vampire\" TÉNÈBRES que vous Invoquez Normalement ce tour peut être Invoqué sans Sacrifice."
+      },
+      "image": {
+        "id": 88728507
+      }
+    },
+    {
+      "id": 14212201,
+      "set_number": "SHSP-EN030",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Shadow Vampire",
+        "fr": "Vampire de l'Ombre"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "zombie",
+      "level": 5,
+      "atk": 2000,
+      "def": 0,
+      "text": {
+        "en": "Cannot be used as material for an Xyz Summon, except for the Xyz Summon of a DARK monster. When this card is Normal Summoned: You can Special Summon 1 DARK \"Vampire\" monster from your hand or Deck, except \"Shadow Vampire\", but monsters you control cannot attack for the rest of this turn, except that Special Summoned monster.",
+        "fr": "Non utilisable comme Matériel pour une Invocation Xyz, sauf pour l'Invocation Xyz d'un monstre TÉNÈBRES. Lorsque cette carte est Invoquée Normalement : vous pouvez Invoquer Spécialement 1 monstre \"Vampire\" TÉNÈBRES (\"Vampire de l'Ombre\" exclu) depuis votre main ou Deck, mais les monstres que vous contrôlez (le monstre Invoqué Spécialement exclu) ne peuvent pas attaquer le reste de ce tour."
+      },
+      "image": {
+        "id": 14212201
+      }
+    },
+    {
+      "id": 40607210,
+      "set_number": "SHSP-EN031",
+      "rarity": "common",
+      "name": {
+        "en": "Vampire Grace",
+        "fr": "Grâce Vampire"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "zombie",
+      "level": 6,
+      "atk": 2000,
+      "def": 1200,
+      "text": {
+        "en": "When a Level 5 or higher Zombie-Type monster(s) is Special Summoned to your side of the field by the effect of a Zombie-Type monster while this card is in your Graveyard: You can pay 2000 LP; Special Summon this card from your Graveyard. You can only use this effect of \"Vampire Grace\" once per turn. Once per turn: You can declare 1 card type (Monster, Spell, or Trap); your opponent sends 1 card of that type from their Deck to the Graveyard.",
+        "fr": "Lorsqu'un ou plusieurs monstres Zombie de min. Niveau 5 sont Invoqués Spécialement sur votre Terrain par l'effet d'un monstre Zombie tant que cette carte est dans votre Cimetière : vous pouvez payer 2000 LP ; Invoquez Spécialement cette carte depuis votre Cimetière. Vous ne pouvez utiliser cet effet de \"Grâce Vampire\" qu'une fois par tour. Une fois par tour : vous pouvez déclarer 1 type de carte (Monstre, Magie ou Piège) ; votre adversaire envoie 1 carte de ce type depuis son Deck au Cimetière."
+      },
+      "image": {
+        "id": 40607210
+      }
+    },
+    {
+      "id": 17601919,
+      "set_number": "SHSP-EN032",
+      "rarity": "common",
+      "name": {
+        "en": "Pumprincess the Princess of Ghosts",
+        "fr": "Princesse des Fantômes"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "zombie",
+      "level": 3,
+      "atk": 900,
+      "def": 1000,
+      "text": {
+        "en": "If this face-up card is destroyed while in a Monster Zone, you can place it face-up in your Spell & Trap Zone as a Continuous Spell Card, instead of sending it to the Graveyard. While this card is treated as a Continuous Spell Card by this effect, during each player's Standby Phase: Place 1 Pumpkin Counter on this card. All monsters your opponent controls lose 100 ATK and DEF for each Pumpkin Counter on this card.",
+        "fr": "Si cette carte face recto est détruite tant qu'elle est dans une Zone Monstre, vous pouvez la placer face recto dans votre Zone Magie & Piège comme une Carte Magie Continue au lieu de l'envoyer au Cimetière. Tant que cette carte est traitée comme une Carte Magie Continue par cet effet, durant la Standby Phase de chaque joueur : placez 1 Compteur Citrouille sur cette carte. Tous les monstres contrôlés par votre adversaire perdent 100 ATK/DEF pour chaque Compteur Citrouille sur cette carte."
+      },
+      "image": {
+        "id": 17601919
+      }
+    },
+    {
+      "id": 53090623,
+      "set_number": "SHSP-EN033",
+      "rarity": "common",
+      "name": {
+        "en": "Yellow-Bellied Oni",
+        "fr": "Oni au Ventre Jaune"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "zombie",
+      "level": 4,
+      "atk": 1000,
+      "def": 1000,
+      "text": {
+        "en": "When you Xyz Summon a monster: You can Special Summon this card from your hand. Once per turn: You can detach 1 Xyz Material from a monster you control, then target 1 face-up Xyz Monster on the field; reduce its Rank by 1, and if you do, it loses 300 ATK.",
+        "fr": "Lorsque vous Invoquez par Xyz un monstre : vous pouvez Invoquer Spécialement cette carte depuis votre main. Une fois par tour : vous pouvez détacher 1 Matériel Xyz d'un monstre que vous contrôlez, puis ciblez 1 Monstre Xyz face recto sur le Terrain ; réduisez son Rang de 1, et si vous le faites, il perd 300 ATK."
+      },
+      "image": {
+        "id": 53090623
+      }
+    },
+    {
+      "id": 80485722,
+      "set_number": "SHSP-EN034",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Vampire Hunter",
+        "fr": "Chasseur Vampire"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1600,
+      "def": 1600,
+      "text": {
+        "en": "At the start of the Damage Step, if this card battles a DARK monster: Destroy that monster.",
+        "fr": "Au début de la Damage Step, si cette carte combat un monstre TÉNÈBRES : détruisez le monstre."
+      },
+      "image": {
+        "id": 80485722
+      }
+    },
+    {
+      "id": 16889337,
+      "set_number": "SHSP-EN035",
+      "rarity": "rare",
+      "name": {
+        "en": "Aratama",
+        "fr": "Aratama"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "spirit"
+      ],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 800,
+      "def": 1800,
+      "text": {
+        "en": "Cannot be Special Summoned. During the End Phase of the turn this card is Normal Summoned or flipped face-up: Return it to the hand. When this card is Normal Summoned or flipped face-up: You can add 1 Spirit monster from your Deck to your hand, except \"Aratama\".",
+        "fr": "Non Invocable Spécialement. Durant la End Phase du tour où cette carte est Invoquée Normalement ou retournée face recto : renvoyez-la à la main. Lorsque cette carte est Invoquée Normalement ou retournée face recto : vous pouvez ajouter 1 monstre Spirit (\"Aratama\" exclu) depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 16889337
+      }
+    },
+    {
+      "id": 43378076,
+      "set_number": "SHSP-EN036",
+      "rarity": "common",
+      "name": {
+        "en": "Rasetsu",
+        "fr": "Rasetsu"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "spirit"
+      ],
+      "attribute": "FIRE",
+      "race": "fairy",
+      "level": 4,
+      "atk": 1500,
+      "def": 1900,
+      "text": {
+        "en": "Cannot be Special Summoned. During the End Phase of the turn this card is Normal Summoned or flipped face-up: Return it to the hand. When this card is Normal Summoned or flipped face-up: You can reveal 1 Spirit monster from your hand, except \"Rasetsu\", then target 1 face-up Attack Position monster your opponent controls; return that target to the hand. You cannot Special Summon during the turn you activate this effect.",
+        "fr": "Non Invocable Spécialement. Durant la End Phase du tour où cette carte est Invoquée Normalement ou retournée face recto : renvoyez-la à la main. Lorsque cette carte est Invoquée Normalement ou retournée face recto : vous pouvez révéler 1 monstre Spirit (\"Rasetsu\" exclu) depuis votre main, puis ciblez 1 monstre en Position d'Attaque face recto contrôlé par votre adversaire ; renvoyez la cible à la main. Vous ne pouvez pas Invoquer Spécialement durant le tour où vous activez cet effet."
+      },
+      "image": {
+        "id": 43378076
+      }
+    },
+    {
+      "id": 89362180,
+      "set_number": "SHSP-EN037",
+      "rarity": "common",
+      "name": {
+        "en": "Skelesaurus",
+        "fr": "Squelesaure"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "gemini"
+      ],
+      "attribute": "DARK",
+      "race": "zombie",
+      "level": 4,
+      "atk": 1700,
+      "def": 1400,
+      "text": {
+        "en": "This card is treated as a Normal Monster while face-up on the field or in the Graveyard. While this card is a Normal Monster on the field, you can Normal Summon it to have it become an Effect Monster with these effects.\n● This card becomes EARTH Dinosaur-Type. When this card destroys an opponent's monster by battle and sends it to the Graveyard: You can Special Summon that monster to your field in Defense Position, and if you do, it becomes Zombie-Type.",
+        "fr": "Cette carte est traitée comme un Monstre Normal tant qu'elle est face recto sur le Terrain ou dans le Cimetière. Tant que cette carte est un Monstre Normal sur le Terrain, vous pouvez l'Invoquer Normalement pour qu'elle devienne un Monstre à Effet avec ces effets.\n●Cette carte devient TERRE de Type Dinosaure. Lorsque cette carte détruit un monstre de votre adversaire au combat et l'envoie au Cimetière : vous pouvez Invoquer Spécialement le monstre sur votre Terrain en Position de Défense, et si vous le faites, il devient de Type Zombie."
+      },
+      "image": {
+        "id": 89362180
+      }
+    },
+    {
+      "id": 15767889,
+      "set_number": "SHSP-EN038",
+      "rarity": "common",
+      "name": {
+        "en": "Knight Day Grepher",
+        "fr": "Day Grepher le Chevalier"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "gemini"
+      ],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1700,
+      "def": 1600,
+      "text": {
+        "en": "This card is treated as a Normal Monster while face-up on the field or in the Graveyard. While this card is a Normal Monster on the field, you can Normal Summon it to have it become an Effect Monster with this effect.\n● During your End Phase: You can target 1 Equip Spell Card in your Graveyard; add that target to your hand. You can only use this effect of \"Knight Day Grepher\" once per turn.",
+        "fr": "Cette carte est traitée comme un Monstre Normal tant qu'elle est face recto sur le Terrain ou dans le Cimetière. Tant que cette carte est un Monstre Normal sur le Terrain, vous pouvez l'Invoquer Normalement pour qu'elle devienne un Monstre à Effet avec cet effet.\n●Durant votre End Phase : vous pouvez cibler 1 Carte Magie d'Équipement dans votre Cimetière ; ajoutez la cible à votre main. Vous ne pouvez utiliser cet effet de \"Day Grepher le Chevalier\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 15767889
+      }
+    },
+    {
+      "id": 42155488,
+      "set_number": "SHSP-EN039",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Genomix Fighter",
+        "fr": "Combattant Génomix"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "WIND",
+      "race": "psychic",
+      "level": 6,
+      "atk": 2200,
+      "def": 1100,
+      "text": {
+        "en": "You can Normal Summon this card without Tributing, but its original ATK is halved and its Level becomes 3. Once per turn: You can declare 1 Monster Type; if this card is used as a Synchro Material Monster this turn, treat this card and the other Synchro Material Monsters as that Monster Type for that Synchro Summon. If you activate this effect, you cannot Normal or Special Summon monsters for the rest of this turn, except monsters with the declared Monster Type.",
+        "fr": "Vous pouvez Invoquer Normalement cette carte sans Sacrifice, mais son ATK d'origine est divisée par deux et son Niveau devient 3. Une fois par tour : vous pouvez déclarer 1 Type de Monstre ; si cette carte est utilisée comme un Monstre-Matériel de Synchro ce tour, traitez cette carte et les autres Monstres-Matériels de Synchro comme ce Type de Monstre pour l'Invocation Synchro. Si vous activez cet effet, le reste de ce tour, vous ne pouvez Invoquer ni Normalement ni Spécialement de monstres (monstres du Type de Monstre déclaré exclus)."
+      },
+      "image": {
+        "id": 42155488
+      }
+    },
+    {
+      "id": 78540593,
+      "set_number": "SHSP-EN040",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Marina, Princess of Sunflowers",
+        "fr": "Mariña, Princesse des Tournesols"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "plant",
+      "level": 8,
+      "atk": 2800,
+      "def": 1600,
+      "text": {
+        "en": "If exactly 1 other Plant-Type monster you control (and no other cards) is destroyed by battle or by card effect and sent to the Graveyard: You can target 1 card your opponent controls; destroy that target. This card must be face-up on the field to activate and to resolve this effect.",
+        "fr": "Si exactement 1 autre monstre Plante que vous contrôlez (et aucune autre carte) est détruit au combat ou par un effet de carte, et envoyé au Cimetière : vous pouvez cibler 1 carte contrôlée par votre adversaire ; détruisez la cible. Cette carte doit être face recto sur le Terrain pour activer et résoudre cet effet."
+      },
+      "image": {
+        "id": 78540593
+      }
+    },
+    {
+      "id": 15545291,
+      "set_number": "SHSP-EN041",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Granmarg the Mega Monarch",
+        "fr": "Grandmarg le Méga Monarque"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 8,
+      "atk": 2800,
+      "def": 1000,
+      "text": {
+        "en": "You can Tribute Summon this card by Tributing 1 Tribute Summoned monster. When this card is Tribute Summoned: Target up to 2 Set cards on the field; destroy those targets. If this card was Tribute Summoned by Tributing an EARTH monster, add this additional effect.\n● Also, draw 1 card after that.",
+        "fr": "Vous pouvez Invoquer par Sacrifice cette carte en Sacrifiant 1 monstre Invoqué par Sacrifice. Lorsque cette carte est Invoquée par Sacrifice : ciblez max. 2 cartes Posées sur le Terrain ; détruisez les cibles. Si cette carte a été Invoquée par Sacrifice en Sacrifiant un monstre TERRE, ajoutez cet effet supplémentaire.\n●Aussi, piochez 1 carte après ça."
+      },
+      "image": {
+        "id": 15545291
+      }
+    },
+    {
+      "id": 41039846,
+      "set_number": "SHSP-EN042",
+      "rarity": "rare",
+      "name": {
+        "en": "Swarm of Crows",
+        "fr": "Nuée de Corbeaux"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "winged_beast",
+      "level": 5,
+      "atk": 1200,
+      "def": 1800,
+      "text": {
+        "en": "Cannot be Special Summoned from the Deck. Once per turn: You can change this card to face-down Defense Position. When this card is Flip Summoned: Discard 1 random card from your opponent's hand.",
+        "fr": "Non Invocable Spécialement depuis le Deck. Une fois par tour : vous pouvez changer cette carte en Position de Défense face verso. Lorsque cette carte est Invoquée par Flip : défaussez 1 carte au hasard à votre adversaire."
+      },
+      "image": {
+        "id": 41039846
+      }
+    },
+    {
+      "id": 77428945,
+      "set_number": "SHSP-EN043",
+      "rarity": "common",
+      "name": {
+        "en": "Terrene Toothed Tsuchinoko",
+        "fr": "Tsuchinoko Denté de Terre"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "reptile",
+      "level": 3,
+      "atk": 1600,
+      "def": 500,
+      "text": {
+        "en": "When this card is Special Summoned: Change all other Special Summoned monsters on the field to face-down Defense Position. You can only use the effect of \"Terrene Toothed Tsuchinoko\" once per turn.",
+        "fr": "Lorsque cette carte est Invoquée Spécialement : changez tous les autres monstres Invoqués Spécialement sur le Terrain en Position de Défense face verso. Vous ne pouvez utiliser l'effet de \"Tsuchinoko Denté de Terre\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 77428945
+      }
+    },
+    {
+      "id": 14812659,
+      "set_number": "SHSP-EN044",
+      "rarity": "short_print",
+      "name": {
+        "en": "Risebell the Star Psycher",
+        "fr": "Risebell l'Influenceur des Étoiles"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "psychic",
+      "level": 4,
+      "atk": 1500,
+      "def": 1500,
+      "text": {
+        "en": "Once per turn, during either player's turn: You can target 1 face-up monster on the field; increase its Level by 1.",
+        "fr": "Une fois par tour, durant le tour de chaque joueur : vous pouvez cibler 1 monstre face recto sur le Terrain ; augmentez son Niveau de 1."
+      },
+      "image": {
+        "id": 14812659
+      }
+    },
+    {
+      "id": 40217358,
+      "set_number": "SHSP-EN045",
+      "rarity": "short_print",
+      "name": {
+        "en": "Blue Duston",
+        "fr": "Poussièron Bleu"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "fiend",
+      "level": 1,
+      "atk": 0,
+      "def": 1000,
+      "text": {
+        "en": "Cannot be used as a Fusion, Synchro, or Xyz Material for a Summon. While this card is face-up on the field, it cannot be Tributed. When this card on the field is destroyed: Banish 1 random card from its controller's hand, face-down, until the Standby Phase of the next turn. You can only control 1 face-up \"Blue Duston\".",
+        "fr": "Non utilisable comme Matériel de Fusion, de Synchro ou Xyz pour une Invocation. Tant que cette carte est face recto sur le Terrain, elle ne peut pas être Sacrifiée. Lorsque cette carte sur le Terrain est détruite : jusqu'à la Standby Phase du prochain tour, bannissez face verso 1 carte au hasard depuis la main de son contrôleur. Vous ne pouvez contrôler qu'1 \"Poussièron Bleu\" face recto."
+      },
+      "image": {
+        "id": 40217358
+      }
+    },
+    {
+      "id": 77205367,
+      "set_number": "SHSP-EN046",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Number C96: Dark Storm",
+        "fr": "Numéro C96 : Tempête Sombre"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "rank": 3,
+      "atk": 1000,
+      "def": 1000,
+      "text": {
+        "en": "4 Level 3 DARK monsters\nThis card cannot be destroyed by battle, also all battle damage you take from battles involving this card is also inflicted to your opponent. If this card has \"Number 96: Dark Mist\" as an Xyz Material, it gains this effect.\n● Once per battle, during either player's turn, when an attack is declared involving this card and an opponent's monster: You can detach 1 Xyz Material from this card; the ATK of the opponent's monster becomes 0, and if it does, this card gains ATK equal to the original ATK of the opponent's monster.",
+        "fr": "4 monstres TÉNÈBRES de Niveau 3\nCette carte ne peut pas être détruite au combat, et aussi, tous les dommages de combat que vous recevez des combats impliquant cette carte sont aussi infligés à votre adversaire. Si cette carte a \"Numéro 96 : Brume Sombre\" comme Matériel Xyz, elle gagne cet effet.\n●Une fois par combat, durant le tour de chaque joueur, lorsqu'une attaque impliquant cette carte et un monstre de votre adversaire est déclarée : vous pouvez détacher 1 Matériel Xyz de cette carte ; l'ATK du monstre de votre adversaire devient 0, et si elle le devient, cette carte gagne une ATK égale à l'ATK d'origine du monstre de votre adversaire."
+      },
+      "image": {
+        "id": 77205367
+      }
+    },
+    {
+      "id": 3790062,
+      "set_number": "SHSP-EN047",
+      "rarity": "rare",
+      "name": {
+        "en": "Number 65: Djinn Buster",
+        "fr": "Numéro 65 : Génie Destructeur"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "rank": 2,
+      "atk": 1300,
+      "def": 0,
+      "text": {
+        "en": "2 Level 2 DARK monsters\nDuring either player's turn, when an effect of an opponent's monster is activated: You can detach 2 Xyz Materials from this card; negate the activation, and if you do, inflict 500 damage to your opponent.",
+        "fr": "2 monstres TÉNÈBRES de Niveau 2\nDurant le tour de chaque joueur, lorsqu'un effet de monstre de votre adversaire est activé : vous pouvez détacher 2 Matériels Xyz de cette carte ; annulez l'activation, et si vous le faites, infligez 500 points de dommages à votre adversaire."
+      },
+      "image": {
+        "id": 3790062
+      }
+    },
+    {
+      "id": 49195710,
+      "set_number": "SHSP-EN048",
+      "rarity": "rare",
+      "name": {
+        "en": "Number C65: King Overfiend",
+        "fr": "Numéro C65 : Roi Supradémon"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "rank": 3,
+      "atk": 1600,
+      "def": 0,
+      "text": {
+        "en": "3 Level 3 DARK monsters\nOnce per turn: You can detach 1 Xyz Material from this card, then target 1 face-up monster your opponent controls; it loses 1000 ATK and DEF. While this card has \"Number 65: Djinn Buster\" as an Xyz Material, it gains this effect.\n● Effect Monsters your opponent controls cannot activate their effects.",
+        "fr": "3 monstres TÉNÈBRES de Niveau 3\nUne fois par tour : vous pouvez détacher 1 Matériel Xyz de cette carte, puis ciblez 1 monstre face recto contrôlé par votre adversaire ; il perd 1000 ATK/DEF. Tant que cette carte a \"Numéro 65 : Génie Destructeur\" comme Matériel Xyz, elle gagne cet effet.\n●Les Monstres à Effet contrôlés par votre adversaire ne peuvent pas activer leurs effets."
+      },
+      "image": {
+        "id": 49195710
+      }
+    },
+    {
+      "id": 76589815,
+      "set_number": "SHSP-EN049",
+      "rarity": "rare",
+      "name": {
+        "en": "Battlin' Boxer Cheat Commissioner",
+        "fr": "Boxeur Indomptable Commissaire Triche"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "warrior",
+      "rank": 3,
+      "atk": 0,
+      "def": 1300,
+      "text": {
+        "en": "2 Level 3 monsters\nAll monsters your opponent controls must attack, if able. While you control another \"Battlin' Boxer\" monster, your opponent cannot target this card for attacks. When an attack is declared involving another \"Battlin' Boxer\" monster you control: You can detach 2 Xyz Materials from this card; look at your opponent's hand, then Set 1 Spell Card from their hand to your side of the field.",
+        "fr": "2 monstres de Niveau 3\nTous les monstres contrôlés par votre adversaire doivent attaquer, si possible. Tant que vous contrôlez un autre monstre \"Boxeur Indomptable\", votre adversaire ne peut pas cibler cette carte avec une attaque. Lorsqu'une attaque impliquant un autre monstre \"Boxeur Indomptable\" que vous contrôlez est déclarée : vous pouvez détacher 2 Matériels Xyz de cette carte ; regardez la main de votre adversaire, puis Posez 1 Carte Magie depuis sa main sur votre Terrain."
+      },
+      "image": {
+        "id": 76589815
+      }
+    },
+    {
+      "id": 2978414,
+      "set_number": "SHSP-EN050",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Number 46: Dragluon",
+        "fr": "Numéro 46 : Dragluon"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "rank": 8,
+      "atk": 3000,
+      "def": 3000,
+      "text": {
+        "en": "2 Level 8 Dragon-Type monsters\nOnce per turn, if you control no other monsters: You can detach 1 Xyz Material from this card, then activate 1 of these effects.\n● Special Summon 1 Dragon-Type monster from your hand.\n● Target 1 Dragon-Type monster your opponent controls; take control of that target.\n● Dragon-Type monsters your opponent controls cannot activate their effects until the end of your opponent's turn.",
+        "fr": "2 monstres de Type Dragon de Niveau 8\nUne fois par tour, si vous ne contrôlez aucun autre monstre : vous pouvez détacher 1 Matériel Xyz de cette carte, puis activez 1 de ces effets.\n●Invoquez Spécialement 1 monstre de Type Dragon depuis votre main.\n●Ciblez 1 monstre de Type Dragon contrôlé par votre adversaire ; prenez le contrôle de la cible.\n●Jusqu'à la fin du tour de votre adversaire, les monstres de Type Dragon contrôlés par votre adversaire ne peuvent pas activer leurs effets."
+      },
+      "image": {
+        "id": 2978414
+      }
+    },
+    {
+      "id": 39972129,
+      "set_number": "SHSP-EN051",
+      "rarity": "rare",
+      "name": {
+        "en": "Number 64: Ronin Raccoon Sandayu",
+        "fr": "Numéro 64 : Ronin Raton Laveur Sandayu"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "rank": 2,
+      "atk": 1000,
+      "def": 1000,
+      "text": {
+        "en": "2 Level 2 Beast-Type monsters\r\nOnce per turn: You can detach 1 Xyz Material from this card; Special Summon 1 \"Kagemusha Raccoon Token\" (Beast-Type/EARTH/Level 1/ATK ?/DEF 0). (When Summoned, its ATK becomes equal to the current ATK of the monster on the field that has the highest ATK. Your choice, if tied.) While you control another Beast-Type monster, this card cannot be destroyed by battle or card effects.",
+        "fr": "2 monstres de Type Bête de Niveau 2\nUne fois par tour : vous pouvez détacher 1 Matériel Xyz de cette carte ; Invoquez Spécialement 1 \"Jeton Raton Laveur Kagemusha\" (Type Bête/TERRE/Niveau 1/ATK ?/DEF 0). (Lorsqu'il est Invoqué, son ATK devient égale à l'ATK actuelle du monstre sur le Terrain avec la plus haute ATK. En cas d'égalité, vous choisissez.) Tant que vous contrôlez un autre monstre de Type Bête, cette carte ne peut être détruite ni au combat ni par des effets de carte."
+      },
+      "image": {
+        "id": 39972129
+      }
+    },
+    {
+      "id": 75367227,
+      "set_number": "SHSP-EN052",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Ghostrick Alucard",
+        "fr": "Alucard Fantôruse"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "zombie",
+      "rank": 3,
+      "atk": 1800,
+      "def": 1600,
+      "text": {
+        "en": "2 Level 3 monsters\nMonsters your opponent controls cannot target face-up \"Ghostrick\" monsters, or any face-down Defense Position monsters, for attacks, except this one. You can detach 1 Xyz Material from this card, then target 1 Set card your opponent controls; destroy that target. You can only use this effect of \"Ghostrick Alucard\" once per turn. If this card is sent to the Graveyard: You can target 1 other \"Ghostrick\" card in your Graveyard; add that target to your hand.",
+        "fr": "2 monstres de Niveau 3\nLes monstres contrôlés par votre adversaire ne peuvent pas cibler de monstres \"Fantôruse\" face recto ou monstres en Position de Défense face verso (celui-ci exclu) avec une attaque. Vous pouvez détacher 1 Matériel Xyz de cette carte, puis ciblez 1 carte Posée contrôlée par votre adversaire ; détruisez la cible. Vous ne pouvez utiliser cet effet de \"Alucard Fantôruse\" qu'une fois par tour. Si cette carte est envoyée au Cimetière : vous pouvez cibler 1 autre carte \"Fantôruse\" dans votre Cimetière ; ajoutez la cible à votre main."
+      },
+      "image": {
+        "id": 75367227
+      }
+    },
+    {
+      "id": 1855932,
+      "set_number": "SHSP-EN053",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Bujintei Kagutsuchi",
+        "fr": "Bujintei Kagutsuchi"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "beast_warrior",
+      "rank": 4,
+      "atk": 2500,
+      "def": 2000,
+      "text": {
+        "en": "2 Level 4 Beast-Warrior-Type monsters\nWhen this card is Xyz Summoned: Send the top 5 cards of your Deck to the Graveyard (or your entire Deck, if less than 5), also this card gains 100 ATK for each \"Bujin\" card sent to the Graveyard by this effect. If a \"Bujin\" Beast-Warrior-Type monster(s) you control would be destroyed by battle or by card effect, you can detach 1 Xyz Material from this card instead of destroying 1 of those monsters. You can only control 1 \"Bujintei Kagutsuchi\".",
+        "fr": "2 monstres de Type Bête-Guerrier de Niveau 4\nLorsque cette carte est Invoquée par Xyz : envoyez les 5 cartes du dessus de votre Deck au Cimetière (ou tout votre Deck, si vous en avez moins de 5), et aussi, cette carte gagne 100 ATK pour chaque carte \"Bujin\" envoyée au Cimetière par cet effet. Si un ou plusieurs monstres \"Bujin\" de Type Bête-Guerrier que vous contrôlez vont être détruits au combat ou par un effet de carte, vous pouvez détacher 1 Matériel Xyz de cette carte au lieu de détruire 1 de ces monstres. Vous ne pouvez contrôler qu'1 \"Bujintei Kagutsuchi\"."
+      },
+      "image": {
+        "id": 1855932
+      }
+    },
+    {
+      "id": 38250531,
+      "set_number": "SHSP-EN054",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Crimson Knight Vampire Bram",
+        "fr": "Bram Chevalier Vampire Cramoisi"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "zombie",
+      "rank": 5,
+      "atk": 2500,
+      "def": 0,
+      "text": {
+        "en": "2 Level 5 Zombie monsters\r\nYou can detach 1 material from this card, then target 1 monster in your opponent's GY; Special Summon that target to your field, but only that monster can attack for the rest of this turn. You can only use this effect of \"Crimson Knight Vampire Bram\" once per turn. Once per turn, during the Standby Phase of the next turn after this card you controlled was destroyed by your opponent's card and sent to your GY: Special Summon this card in Defense Position.",
+        "fr": "2 monstres Zombie de Niveau 5\nVous pouvez détacher 1 Matériel de cette carte, puis ciblez 1 monstre dans le Cimetière de votre adversaire ; Invoquez Spécialement la cible sur votre Terrain, mais seul le monstre peut attaquer le reste de ce tour. Vous ne pouvez utiliser cet effet de \"Bram Chevalier Vampire Cramoisi\" qu'une fois par tour. Une fois par tour, durant la Standby Phase du prochain tour après que cette carte que vous contrôliez a été détruite par une carte de votre adversaire et envoyée à votre Cimetière : Invoquez Spécialement cette carte en Position de Défense."
+      },
+      "image": {
+        "id": 38250531
+      }
+    },
+    {
+      "id": 64245689,
+      "set_number": "SHSP-EN055",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Meliae of the Trees",
+        "fr": "Méliades des Arbres"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "plant",
+      "rank": 3,
+      "atk": 1700,
+      "def": 900,
+      "text": {
+        "en": "2 Level 3 EARTH monsters\nOnce per turn: You can detach 1 Xyz Material from this card, then activate 1 of these effects.\n● Send 1 Plant-Type monster from your Deck to the Graveyard.\n● Target 1 Plant-Type monster in your Graveyard; Special Summon that target in face-up Defense Position.",
+        "fr": "2 monstres TERRE de Niveau 3\nUne fois par tour : vous pouvez détacher 1 Matériel Xyz de cette carte, puis activez 1 de ces effets.\n● Envoyez 1 monstre de Type Plante depuis votre Deck au Cimetière.\n●Ciblez 1 monstre de Type Plante dans votre Cimetière ; Invoquez Spécialement la cible en Position de Défense face recto."
+      },
+      "image": {
+        "id": 64245689
+      }
+    },
+    {
+      "id": 1639384,
+      "set_number": "SHSP-EN056",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Divine Dragon Knight Felgrand",
+        "fr": "Chevalier Divin Grand Dragon d'Or"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "rank": 8,
+      "atk": 2800,
+      "def": 1800,
+      "text": {
+        "en": "2 Level 8 monsters\nOnce per turn, during either player's turn: You can detach 1 Xyz Material from this card, then target 1 face-up monster on the field; this turn, its effects are negated, but it is unaffected by other card effects.",
+        "fr": "2 monstres de Niveau 8\nUne fois par tour, durant le tour de chaque joueur : vous pouvez détacher 1 Matériel Xyz de cette carte, puis ciblez 1 monstre face recto sur le Terrain ; ce tour, ses effets sont annulés, mais il n'est pas affecté par d'autres effets de carte."
+      },
+      "image": {
+        "id": 1639384
+      }
+    },
+    {
+      "id": 37038993,
+      "set_number": "SHSP-EN057",
+      "rarity": "rare",
+      "name": {
+        "en": "Puralis, the Purple Pyrotile",
+        "fr": "Puralis, le Pyrotile Violet"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "FIRE",
+      "race": "reptile",
+      "level": 2,
+      "atk": 800,
+      "def": 1400,
+      "text": {
+        "en": "1 Tuner + 1 non-Tuner monster\nWhen this card is sent from the field to the Graveyard: All monsters your opponent currently controls lose 500 ATK.",
+        "fr": "1 Syntoniseur + 1 monstre non-Syntoniseur\nLorsque cette carte est envoyée depuis le Terrain au Cimetière : tous les monstres actuellement contrôlés par votre adversaire perdent 500 ATK."
+      },
+      "image": {
+        "id": 37038993
+      }
+    },
+    {
+      "id": 63422098,
+      "set_number": "SHSP-EN058",
+      "rarity": "rare",
+      "name": {
+        "en": "Giganticastle",
+        "fr": "Giganchâteau"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 9,
+      "atk": 2900,
+      "def": 2800,
+      "text": {
+        "en": "1 Tuner + 1 or more non-Tuner monsters\nThis card gains 200 ATK and DEF for each non-Tuner Synchro Material Monster used to Synchro Summon this card.",
+        "fr": "1 Syntoniseur + 1 monstre non-Syntoniseur ou plus\nCette carte gagne 200 ATK/DEF pour chaque Monstre-Matériel de Synchro non-Syntoniseur utilisé pour l'Invoquer par Synchronisation."
+      },
+      "image": {
+        "id": 63422098
+      }
+    },
+    {
+      "id": 917796,
+      "set_number": "SHSP-EN059",
+      "rarity": "common",
+      "name": {
+        "en": "Gagagatag",
+        "fr": "Gagagatag"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "All \"Gagaga\" monsters you currently control gain 500 ATK for each \"Gagaga\" monster you currently control, until your next Standby Phase. You can only activate 1 \"Gagagatag\" per turn.",
+        "fr": "Jusqu'à votre prochaine Standby Phase, tous les monstres \"Gagaga\" que vous contrôlez actuellement gagnent 500 ATK pour chaque monstre \"Gagaga\" que vous contrôlez actuellement. Vous ne pouvez activer qu'1 \"Gagagatag\" par tour."
+      },
+      "image": {
+        "id": 917796
+      }
+    },
+    {
+      "id": 36916401,
+      "set_number": "SHSP-EN060",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Battlin' Boxing Spirits",
+        "fr": "Courage de la Boxe Indomptable"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Send the top card of your Deck to the Graveyard, then target 1 \"Battlin' Boxer\" monster in your Graveyard; Special Summon that target in face-up Defense Position. You can only activate 1 \"Battlin' Boxing Spirits\" per turn.",
+        "fr": "Envoyez la carte du dessus de votre Deck au Cimetière, puis ciblez 1 monstre \"Boxeur Indomptable\" dans votre Cimetière ; Invoquez Spécialement la cible en Position de Défense face recto. Vous ne pouvez activer qu'1 \"Courage de la Boxe Indomptable\" par tour."
+      },
+      "image": {
+        "id": 36916401
+      }
+    },
+    {
+      "id": 63300440,
+      "set_number": "SHSP-EN061",
+      "rarity": "common",
+      "name": {
+        "en": "Dragon Shield",
+        "fr": "Bouclier Dragon"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Equip only to a Dragon-Type monster. It cannot be destroyed by battle or by card effects. Neither player takes any battle damage from attacks involving it.",
+        "fr": "Équipable uniquement à un monstre de Type Dragon. Il ne peut être détruit ni au combat ni par des effets de carte. Chaque joueur ne reçoit aucun dommage de combat des attaques l'impliquant."
+      },
+      "image": {
+        "id": 63300440
+      }
+    },
+    {
+      "id": 99795159,
+      "set_number": "SHSP-EN062",
+      "rarity": "common",
+      "name": {
+        "en": "Ghostrick Mansion",
+        "fr": "Manoir Fantôruse"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "Monsters cannot attack face-down Defense Position monsters, but can attack directly if all monsters their opponent controls are face-down Defense Position. All effect damage, and battle damage inflicted by monsters other than \"Ghostrick\" monsters, is halved.",
+        "fr": "Les monstres ne peuvent pas attaquer les monstres en Position de Défense face verso, mais ils peuvent attaquer directement si tous les monstres contrôlés par leur adversaire sont en Position de Défense face verso. Tous les dommages d'effet et dommages de combat infligés par des monstres (monstres \"Fantôruse\" exclus) sont divisés par deux."
+      },
+      "image": {
+        "id": 99795159
+      }
+    },
+    {
+      "id": 35183853,
+      "set_number": "SHSP-EN063",
+      "rarity": "rare",
+      "name": {
+        "en": "Bujin Regalia - The Mirror",
+        "fr": "Parure Bujin - Le Miroir"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "At the start of your Main Phase 1, if your opponent controls more monsters than you do and you control a Beast-Warrior-Type \"Bujin\" monster: Until the end of your opponent's next turn, Spell/Trap Cards, and their effects, cannot be activated.",
+        "fr": "Au début de votre Main Phase 1, si votre adversaire contrôle plus de monstres que vous et que vous contrôlez un monstre \"Bujin\" de Type Bête-Guerrier : jusqu'à la fin du prochain tour de votre adversaire, les Cartes Magie/Piège et leurs effets ne peuvent pas être activés."
+      },
+      "image": {
+        "id": 35183853
+      }
+    },
+    {
+      "id": 62188962,
+      "set_number": "SHSP-EN064",
+      "rarity": "common",
+      "name": {
+        "en": "Vampire Kingdom",
+        "fr": "Royaume Vampire"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "Zombie-Type monsters gain 500 ATK during damage calculation only. Once per turn, when a card(s) is sent from your opponent's Deck to the Graveyard: Target 1 card on the field; send 1 DARK \"Vampire\" monster from your hand or Deck to the Graveyard, and if you do, destroy that target.",
+        "fr": "Durant le calcul des dommages uniquement, les monstres Zombie gagnent 500 ATK. Une fois par tour, lorsqu'une ou plusieurs cartes sont envoyées depuis le Deck de votre adversaire au Cimetière : ciblez 1 carte sur le Terrain ; envoyez 1 monstre \"Vampire\" TÉNÈBRES depuis votre main ou Deck au Cimetière, et si vous le faites, détruisez la cible."
+      },
+      "image": {
+        "id": 62188962
+      }
+    },
+    {
+      "id": 98672567,
+      "set_number": "SHSP-EN065",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Pot of Dichotomy",
+        "fr": "Pot de Dichotomie"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "At the start of your Main Phase 1: Target 3 monsters with different Types in your Graveyard; Shuffle all 3 into the Deck, then draw 2 cards. You cannot conduct your Battle Phase the turn you activate this card.",
+        "fr": "Au début de votre Main Phase 1 : ciblez 3 monstres de Types différents dans votre Cimetière ; mélangez-les tous les 3 dans le Deck, puis piochez 2 cartes. Vous ne pouvez pas mener votre Battle Phase le tour où vous activez cette carte."
+      },
+      "image": {
+        "id": 98672567
+      }
+    },
+    {
+      "id": 25067275,
+      "set_number": "SHSP-EN066",
+      "rarity": "rare",
+      "name": {
+        "en": "Swords at Dawn",
+        "fr": "Épées à l'Aube"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Target 1 Equip Spell Card in your Graveyard and 1 appropriate monster on the field; equip the Equip Spell Card to that monster. Destroy that Equip Spell Card during the End Phase. If you activate this card, you cannot Special Summon for the rest of this turn. You can only activate 1 \"Swords at Dawn\" per turn.",
+        "fr": "Ciblez 1 Carte Magie d'Équipement dans votre Cimetière et 1 monstre approprié sur le Terrain ; équipez la Carte Magie d'Équipement au monstre. Durant la End Phase, détruisez la Carte Magie d'Équipement. Si vous activez cette carte, vous ne pouvez pas Invoquer Spécialement le reste de ce tour. Vous ne pouvez activer qu'1 \"Épées à l'Aube\" par tour."
+      },
+      "image": {
+        "id": 25067275
+      }
+    },
+    {
+      "id": 61466310,
+      "set_number": "SHSP-EN067",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Return of the Monarchs",
+        "fr": "Retour des Monarques"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "You cannot Special Summon monsters from the Extra Deck. When you Tribute Summon a monster: You can activate 1 of these effects;\n● Add, from your Deck to your hand, 1 monster with 2400 ATK and 1000 DEF with a different name from that Tribute Summoned monster.\n● Add, from your Deck to your hand, 1 monster with 2800 ATK and 1000 DEF with a different name from that Tribute Summoned monster.\nThe Tribute Summoned monster must be face-up on the field to activate and to resolve this effect. You can only use this effect of \"Return of the Monarchs\" once per turn.",
+        "fr": "Vous ne pouvez pas Invoquer Spécialement de monstres depuis l'Extra Deck. Lorsque vous Invoquez par Sacrifice un monstre : vous pouvez activer 1 de ces effets ;\n●Ajoutez 1 monstre avec 2400 ATK et 1000 DEF de nom différent du monstre Invoqué par Sacrifice depuis votre Deck à votre main.\n●Ajoutez 1 monstre avec 2800 ATK et 1000 DEF de nom différent du monstre Invoqué par Sacrifice depuis votre Deck à votre main.\nLe monstre Invoqué par Sacrifice doit être face recto sur le Terrain pour activer et résoudre cet effet. Vous ne pouvez utiliser cet effet de \"Retour des Monarques\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 61466310
+      }
+    },
+    {
+      "id": 98850929,
+      "set_number": "SHSP-EN068",
+      "rarity": "common",
+      "name": {
+        "en": "Sacred Serpent's Wake",
+        "fr": "Réveil du Serpent Sacré"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "You can only activate 1 \"Sacred Serpent's Wake\" per turn. If you control 2 or more different kinds of monsters (Ritual, Fusion, Synchro or Xyz): Activate 1 or more effects, depending on the number of different kinds you control, and resolve in sequence;\n● 2 or more: Target 1 monster in your Graveyard or 1 of your banished monsters; add that target to your hand.\n● 3 or more: Target 1 Trap Card in your Graveyard; add that target to your hand.\n● 4: Target 1 Spell Card in your Graveyard, except \"Sacred Serpent's Wake\"; add that target to your hand.",
+        "fr": "Vous ne pouvez activer qu'1 \"Réveil du Serpent Sacré\" par tour. Si vous contrôlez min. 2 différents genres de monstres (Rituel, Fusion, Synchro ou Xyz) : activez min. 1 effet, selon le nombre de genres différents que vous contrôlez et résolvez dans l'ordre ;\n●Min. 2 : Ciblez 1 monstre dans votre Cimetière ou 1 de vos monstres bannis ; ajoutez la cible à votre main.\n●Min. 3 : Ciblez 1 Carte Piège dans votre Cimetière ; ajoutez la cible à votre main.\n●4 : Ciblez 1 Carte Magie (\"Réveil du Serpent Sacré\" exclu) dans votre Cimetière ; ajoutez la cible à votre main."
+      },
+      "image": {
+        "id": 98850929
+      }
+    },
+    {
+      "id": 24845628,
+      "set_number": "SHSP-EN069",
+      "rarity": "short_print",
+      "name": {
+        "en": "Magicalized Duston Mop",
+        "fr": "Serpillière Magique Poussièron"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "You can only control 1 \"Magicalized Duston Mop\". The equipped monster cannot be Tributed, or be used as a Fusion, Synchro, or Xyz Material for a Summon. When this card you control is destroyed by an opponent's card effect and sent to your Graveyard: You can add 1 \"Duston\" monster from your Deck to your hand.",
+        "fr": "Vous ne pouvez contrôler qu'1 \"Serpillière Magique Poussièron\". Le monstre équipé ne peut ni être Sacrifié ni être utilisé comme Matériel de Fusion, de Synchro ou Xyz pour une Invocation. Lorsque cette carte que vous contrôlez est détruite par un effet de carte de votre adversaire et envoyée à votre Cimetière : vous pouvez ajouter 1 monstre \"Poussièron\" depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 24845628
+      }
+    },
+    {
+      "id": 50243722,
+      "set_number": "SHSP-EN070",
+      "rarity": "rare",
+      "name": {
+        "en": "Burst Rebirth",
+        "fr": "Renaissance Forcée"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Pay 2000 Life Points, then target 1 monster in your Graveyard; Special Summon that target in face-down Defense Position.",
+        "fr": "Payez 2000 Life Points, puis ciblez 1 monstre dans votre Cimetière ; Invoquez Spécialement la cible en Position de Défense face verso."
+      },
+      "image": {
+        "id": 50243722
+      }
+    },
+    {
+      "id": 97738431,
+      "set_number": "SHSP-EN071",
+      "rarity": "common",
+      "name": {
+        "en": "Numbers Overlay Boost",
+        "fr": "Augmentation Habillée Numéro"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 \"Number\" Xyz Monster you control that has no Xyz Materials; attach 2 monsters from your hand to that face-up Xyz Monster, as Xyz Materials.",
+        "fr": "Ciblez 1 Monstre Xyz \"Numéro\" sans Matériel Xyz que vous contrôlez ; attachez 2 monstres depuis votre main au Monstre Xyz face recto, comme Matériels Xyz."
+      },
+      "image": {
+        "id": 97738431
+      }
+    },
+    {
+      "id": 23122036,
+      "set_number": "SHSP-EN072",
+      "rarity": "common",
+      "name": {
+        "en": "Intrigue Shield",
+        "fr": "Bouclier Intrigue"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 face-up monster you control; equip this card to that target. Once per turn, while the equipped monster is in Attack Position, it cannot be destroyed by battle. You take no battle damage from attacks involving it.",
+        "fr": "Ciblez 1 monstre face recto que vous contrôlez ; équipez cette carte à la cible. Une fois par tour, tant que le monstre équipé est en Position d'Attaque, il ne peut pas être détruit au combat. Vous ne recevez aucun dommage de combat des attaques l'impliquant."
+      },
+      "image": {
+        "id": 23122036
+      }
+    },
+    {
+      "id": 50527144,
+      "set_number": "SHSP-EN073",
+      "rarity": "common",
+      "name": {
+        "en": "Ghostrick Vanish",
+        "fr": "Disparition Fantôruse"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Reveal 1 \"Ghostrick\" monster in your hand; this turn, \"Ghostrick\" cards you control, and face-down Defense Position monsters you control, cannot be targeted by, or be destroyed by, card effects.",
+        "fr": "Révélez 1 monstre \"Fantôruse\" dans votre main ; ce tour, les cartes \"Fantôruse\" que vous contrôlez et les monstres en Position de Défense face verso que vous contrôlez ne peuvent ni être ciblés ni être détruits par des effets de carte."
+      },
+      "image": {
+        "id": 50527144
+      }
+    },
+    {
+      "id": 86516889,
+      "set_number": "SHSP-EN074",
+      "rarity": "common",
+      "name": {
+        "en": "Ghostrick Scare",
+        "fr": "Frayeur Fantôruse"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target any number of face-down Defense Position monsters you control; change them to face-up Defense Position, count the number of \"Ghostrick\" monsters among them, and if you do, change up to that many face-up monsters your opponent controls to face-down Defense Position (min. 1).",
+        "fr": "Ciblez un nombre de votre choix de monstres en Position de Défense face verso que vous contrôlez ; changez-les en Position de Défense face recto, comptez le nombre de monstres \"Fantôruse\" parmi eux, et si vous le faites, changez max. autant de monstres face recto contrôlés par votre adversaire en Position de Défense face verso (min. 1)."
+      },
+      "image": {
+        "id": 86516889
+      }
+    },
+    {
+      "id": 22900598,
+      "set_number": "SHSP-EN075",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Vampire Takeover",
+        "fr": "Prise de Pouvoir Vampire"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "If you have no card in your Field Zone and all face-up monsters you control (min. 1) are Zombie-Type: Activate 1 \"Vampire Kingdom\" directly from your Deck, then, you can Special Summon 1 DARK \"Vampire\" monster from your Graveyard in face-up Defense Position. You can only activate 1 \"Vampire Takeover\" per turn.",
+        "fr": "Si vous n'avez aucune carte dans votre Zone Terrain et que tous les monstres face recto que vous contrôlez sont des monstres Zombie (min. 1) : activez 1 \"Royaume Vampire\" directement depuis votre Deck, puis, vous pouvez Invoquer Spécialement 1 monstre \"Vampire\" TÉNÈBRES depuis votre Cimetière en Position de Défense. Vous ne pouvez activer qu'1 \"Prise de Pouvoir Vampire\" par tour."
+      },
+      "image": {
+        "id": 22900598
+      }
+    },
+    {
+      "id": 59305593,
+      "set_number": "SHSP-EN076",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Mistake",
+        "fr": "Erreur"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Neither player can add cards from their Deck to their hand except by drawing them.",
+        "fr": "Aucun joueur ne peut ajouter de cartes depuis son Deck à sa main, sauf en les piochant."
+      },
+      "image": {
+        "id": 59305593
+      }
+    },
+    {
+      "id": 85893201,
+      "set_number": "SHSP-EN077",
+      "rarity": "common",
+      "name": {
+        "en": "Chain Ignition",
+        "fr": "Ignition de Chaîne"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Once per turn, if a monster(s) your opponent controls is destroyed by your opponent's card effect (except during the Damage Step): You can target 1 card on the field; destroy that target.",
+        "fr": "Une fois par tour, si un ou plusieurs monstres contrôlés par votre adversaire sont détruits par un effet de carte de votre adversaire (sauf durant la Damage Step) : vous pouvez cibler 1 carte sur le Terrain ; détruisez la cible."
+      },
+      "image": {
+        "id": 85893201
+      }
+    },
+    {
+      "id": 22888900,
+      "set_number": "SHSP-EN078",
+      "rarity": "rare",
+      "name": {
+        "en": "Grisaille Prison",
+        "fr": "Prison Grisaille"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "If you control a face-up monster that was Tribute, Ritual, or Fusion Summoned: Until the end of your opponent's next turn, neither player can Synchro or Xyz Summon, Synchro and Xyz Monsters cannot attack, also their effects are negated.",
+        "fr": "Si vous contrôlez un monstre face recto qui a été Invoqué par Sacrifice, Rituellement ou par Fusion : jusqu'à la fin du prochain tour de votre adversaire, aucun joueur ne peut Invoquer ni par Synchronisation ni par Xyz, les Monstres Synchro et Xyz ne peuvent pas attaquer, et aussi, leurs effets sont annulés."
+      },
+      "image": {
+        "id": 22888900
+      }
+    },
+    {
+      "id": 58272005,
+      "set_number": "SHSP-EN079",
+      "rarity": "common",
+      "name": {
+        "en": "Survival of the Fittest",
+        "fr": "Survie du Plus Fort"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 Dinosaur-Type monster you control; equip this card to that target. It gains 1000 ATK. When that attacking monster destroys an opponent's monster by battle and sends it to the Graveyard: You can activate this effect; the equipped monster can make a second attack on an opponent's monster in a row.",
+        "fr": "Ciblez 1 monstre de Type Dinosaure que vous contrôlez ; équipez cette carte à la cible. Il gagne 1000 ATK. Lorsque le monstre attaquant détruit un monstre de votre adversaire au combat et l'envoie au Cimetière : vous pouvez activer cet effet ; le monstre équipé peut faire une seconde attaque à la suite sur un monstre de votre adversaire."
+      },
+      "image": {
+        "id": 58272005
+      }
+    },
+    {
+      "id": 84677654,
+      "set_number": "SHSP-EN080",
+      "rarity": "short_print",
+      "name": {
+        "en": "BIG Win!?",
+        "fr": "GRAND Gain !?"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Declare a Level between 1 and 12; each player tosses a coin, and if both are Heads, the Levels of all face-up monsters you currently control become the declared Level. If both are tails, you lose Life Points equal to the declared Level x 500.",
+        "fr": "Déclarez un Niveau entre 1 et 12 ; chaque joueur lance une pièce, et si les résultats sont face, le Niveau de tous les monstres face recto que vous contrôlez actuellement devient du Niveau déclaré. Si les résultats sont pile, vous perdez des Life Points égaux au Niveau déclaré x 500."
+      },
+      "image": {
+        "id": 84677654
+      }
+    },
+    {
+      "id": 11958188,
+      "set_number": "SHSP-EN081",
+      "rarity": "rare",
+      "name": {
+        "en": "Bujingi Raven",
+        "fr": "Bujingi Corbeau"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "winged_beast",
+      "level": 4,
+      "atk": 1600,
+      "def": 900,
+      "text": {
+        "en": "When a \"Bujin\" monster you control is destroyed by battle with an opponent's monster and sent to your Graveyard: You can send this card from your hand to the Graveyard; destroy that opponent's monster.",
+        "fr": "Lorsqu'un monstre \"Bujin\" que vous contrôlez est détruit au combat avec un monstre de votre adversaire et envoyé à votre Cimetière : vous pouvez envoyer cette carte depuis votre main au Cimetière ; détruisez le monstre de votre adversaire."
+      },
+      "image": {
+        "id": 11958188
+      }
+    },
+    {
+      "id": 58947797,
+      "set_number": "SHSP-EN082",
+      "rarity": "rare",
+      "name": {
+        "en": "Vampire Duke",
+        "fr": "Duc Vampire"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "zombie",
+      "level": 5,
+      "atk": 2000,
+      "def": 0,
+      "text": {
+        "en": "When this card is Normal Summoned: You can target 1 DARK \"Vampire\" monster in your Graveyard; Special Summon that target in face-up Defense Position. When this card is Special Summoned: You can declare 1 card type (Monster, Spell, or Trap); your opponent sends 1 card of that type from their Deck to the Graveyard. You can only use this effect of \"Vampire Duke\" once per turn. This card cannot be used as an Xyz Material for an Xyz Summon, except for the Xyz Summon of a DARK monster.",
+        "fr": "Non utilisable comme Matériel pour une Invocation Xyz, sauf pour l'Invocation Xyz d'un monstre TÉNÈBRES. Lorsque cette carte est Invoquée Normalement : vous pouvez cibler 1 monstre \"Vampire\" TÉNÈBRES dans votre Cimetière ; Invoquez Spécialement la cible en Position de Défense. Lorsque cette carte est Invoquée Spécialement : vous pouvez déclarer 1 type de carte (Monstre, Magie ou Piège) ; votre adversaire envoie 1 carte de ce type depuis son Deck au Cimetière. Vous ne pouvez utiliser cet effet de \"Duc Vampire\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 58947797
+      }
+    },
+    {
+      "id": 84341431,
+      "set_number": "SHSP-EN083",
+      "rarity": "rare",
+      "name": {
+        "en": "Archfiend Giant",
+        "fr": "Géant Archdémon"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 6,
+      "atk": 2400,
+      "def": 1600,
+      "text": {
+        "en": "If this face-up card on the field would be destroyed by a card effect, you can pay 500 LP instead. This effect can only be used once while this card is face-up on the field. If this card is destroyed by a card effect and sent to the Graveyard: You can Special Summon 1 \"Archfiend\" monster from your hand.",
+        "fr": "Si cette carte face recto sur le Terrain va être détruite par un effet de carte, vous pouvez payer 500 LP à la place. Cet effet ne peut être utilisé qu'une fois tant que cette carte est face recto sur le Terrain. Si cette carte est détruite par un effet de carte et envoyée au Cimetière : vous pouvez Invoquer Spécialement 1 monstre \"Archdémon\" depuis votre main."
+      },
+      "image": {
+        "id": 84341431
+      }
+    },
+    {
+      "id": 10736540,
+      "set_number": "SHSP-EN084",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Lady of the Lake",
+        "fr": "Dame du Lac"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "LIGHT",
+      "race": "aqua",
+      "level": 1,
+      "atk": 200,
+      "def": 1800,
+      "text": {
+        "en": "Cannot be used as a Synchro Material, except for the Synchro Summon of a Warrior-Type monster. If this card is used for a Synchro Summon, banish it. When this card is Normal Summoned: You can target 1 \"Noble Knight\" Normal Monster in your Graveyard; Special Summon that target. If this card is in your Graveyard: You can target 1 Level 5 \"Noble Knight\" monster you control; reduce its Level by 1, and if you do, Special Summon this card from the Graveyard.",
+        "fr": "Non utilisable comme Matériel de Synchro, sauf pour l'Invocation Synchro d'un monstre de Type Guerrier. Si cette carte est utilisée pour une Invocation Synchro, bannissez-la. Lorsque cette carte est Invoquée Normalement : vous pouvez cibler 1 Monstre Normal \"Chevalier Noble\" dans votre Cimetière ; Invoquez Spécialement la cible. Si cette carte est dans votre Cimetière : vous pouvez cibler 1 monstre \"Chevalier Noble\" de Niveau 5 que vous contrôlez ; réduisez son Niveau de 1, et si vous le faites, Invoquez Spécialement cette carte depuis le Cimetière."
+      },
+      "image": {
+        "id": 10736540
+      }
+    },
+    {
+      "id": 47120245,
+      "set_number": "SHSP-EN085",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Noble Knight Borz",
+        "fr": "Borz le Chevalier Noble"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1700,
+      "def": 900,
+      "text": {
+        "en": "This card is treated as a Normal Monster while face-up on the field. While equipped with a \"Noble Arms\" Equip Spell Card, this card becomes an Effect Monster with these effects.\n● This card becomes DARK and its Level is increased by 1. During your Main Phase: You can reveal 3 \"Noble Arms\" cards from your Deck, have your opponent randomly add 1 of them to your hand, and send the rest to the Graveyard. You can only use this effect of \"Noble Knight Borz\" once per turn.",
+        "fr": "Cette carte est traitée comme un Monstre Normal tant qu'elle est face recto sur le Terrain. Tant qu'elle est équipée avec une Carte Magie d'Équipement \"Armes Nobles\", cette carte devient un Monstre à Effet avec ces effets.\n●Cette carte devient TÉNÈBRES et son Niveau est augmenté de 1. Durant votre Main Phase : vous pouvez révéler 3 cartes \"Armes Nobles\" depuis votre Deck, votre adversaire en ajoute 1 au hasard à votre main, et envoyez les cartes restantes au Cimetière. Vous ne pouvez utiliser cet effet de \"Borz le Chevalier Noble\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 47120245
+      }
+    },
+    {
+      "id": 83519853,
+      "set_number": "SHSP-EN086",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Ignoble Knight of High Laundsallyn",
+        "fr": "Chevalier Noble Infâme de Laundsallyn le Haut"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 5,
+      "atk": 2100,
+      "def": 900,
+      "text": {
+        "en": "1 Tuner + 1 or more non-Tuner \"Noble Knight\" monsters\nWhen this card is Synchro Summoned: You can equip 1 \"Noble Arms\" Equip Spell Card from your Deck to this card. At the end of the Battle Phase, if this card destroyed a monster by battle and sent it to the Graveyard: You can add 1 \"Noble Knight\" or \"Noble Arms\" card from your Deck to your hand. You can only control 1 \"Ignoble Knight of High Laundsallyn\".",
+        "fr": "1 Syntoniseur + 1 monstre non-Syntoniseur \"Chevalier Noble\" ou plus\nLorsque cette carte est Invoquée par Synchronisation : vous pouvez équiper 1 Carte Magie d'Équipement \"Armes Nobles\" depuis votre Deck à cette carte. À la fin de la Battle Phase, si cette carte a détruit un monstre au combat et l'a envoyé au Cimetière : vous pouvez ajouter 1 carte \"Chevalier Noble\" ou \"Armes Nobles\" depuis votre Deck à votre main. Vous ne pouvez contrôler qu'1 \"Chevalier Noble Infâme de Laundsallyn le Haut\"."
+      },
+      "image": {
+        "id": 83519853
+      }
+    },
+    {
+      "id": 10613952,
+      "set_number": "SHSP-EN087",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Sacred Noble Knight of King Artorigus",
+        "fr": "Chevalier Noble Sacré d'Artorigus le Roi"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "rank": 5,
+      "atk": 2200,
+      "def": 2200,
+      "text": {
+        "en": "2 Level 5 \"Noble Knight\" monsters\r\nWhen this card is Xyz Summoned: You can target up to 3 \"Noble Arms\" Equip Spell Cards with different names in your Graveyard; equip those targets to this card. Once per turn: You can detach 1 Xyz Material from this card, then target 1 other monster on the field; destroy that target. If this card is sent from the field to the Graveyard: You can target 1 Level 4 or higher \"Noble Knight\" monster in your Graveyard; Special Summon that target.",
+        "fr": "2 monstres \"Chevalier Noble\" de Niveau 5\nLorsque cette carte est Invoquée par Xyz : vous pouvez cibler max. 3 Cartes Magie d'Équipement \"Armes Nobles\" de noms différents dans votre Cimetière ; équipez les cibles à cette carte. Une fois par tour : vous pouvez détacher 1 Matériel Xyz de cette carte, puis ciblez 1 autre monstre sur le Terrain ; détruisez la cible. Si cette carte est envoyée depuis le Terrain au Cimetière : vous pouvez cibler 1 monstre \"Chevalier Noble\" de min. Niveau 4 dans votre Cimetière ; Invoquez Spécialement la cible."
+      },
+      "image": {
+        "id": 10613952
+      }
+    },
+    {
+      "id": 46008667,
+      "set_number": "SHSP-EN088",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Noble Arms - Excaliburn",
+        "fr": "Armes Nobles - Excaliburn"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Equip only to a \"Noble Knight\" monster. It cannot be targeted by an opponent's card effects. During your turn, except the turn this card was sent to the Graveyard: You can banish this card from your Graveyard, then target 1 \"Noble Knight\" Xyz Monster you control; Special Summon from your Extra Deck, 1 \"Noble Knight\" Xyz Monster with a different name, by using that target as the Xyz Material. (This Special Summon is treated as an Xyz Summon. Xyz Materials attached to it also become Xyz Materials on the Summoned monster.) You can only use this effect of \"Noble Arms - Excaliburn\" once per turn.",
+        "fr": "Équipable uniquement à un monstre \"Chevalier Noble\". Il ne peut pas être ciblé par des effets de carte de votre adversaire. Durant votre tour, sauf le tour où cette carte a été envoyée au Cimetière : vous pouvez bannir cette carte depuis votre Cimetière, puis ciblez 1 Monstre Xyz \"Chevalier Noble\" que vous contrôlez ; Invoquez Spécialement 1 Monstre Xyz \"Chevalier Noble\" de nom différent depuis votre Extra Deck, en utilisant la cible comme le Matériel Xyz. (Cette Invocation Spéciale est traitée comme une Invocation Xyz. Les Matériels Xyz attachés au monstre deviennent aussi des Matériels Xyz du monstre Invoqué.) Vous ne pouvez utiliser cet effet de \"Armes Nobles - Excaliburn\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 46008667
+      }
+    },
+    {
+      "id": 72497366,
+      "set_number": "SHSP-EN089",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Sinister Yorishiro",
+        "fr": "Sinistre Yorishiro"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Each turn, 1 Level 5 or higher Fiend monster you Normal Summon can be Summoned without Tributing. If exactly 1 Normal Summoned/Set Level 5 or higher Fiend monster (and no other cards) would be destroyed, you can send this card to the GY instead.",
+        "fr": "Chaque tour, 1 monstre Démon de min. Niveau 5 que vous Invoquez Normalement peut être Invoqué sans Sacrifice. Si exactement 1 monstre Démon de min. Niveau 5 Invoqué/Posé Normalement (et aucune autre carte) va être détruit, vous pouvez envoyer cette carte au Cimetière à la place."
+      },
+      "image": {
+        "id": 72497366
+      }
+    },
+    {
+      "id": 32995007,
+      "set_number": "SHSP-EN090",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Celestial Wolf Lord, Blue Sirius",
+        "fr": "Sirius Bleu, le Seigneur Loup Céleste"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "beast_warrior",
+      "level": 6,
+      "atk": 2400,
+      "def": 1500,
+      "text": {
+        "en": "1 Tuner + 1 or more non-Tuner monsters\nWhen this card on the field is destroyed and sent to the Graveyard: Target 1 face-up monster your opponent controls; it loses 2400 ATK.",
+        "fr": "1 Syntoniseur + 1 monstre non-Syntoniseur ou plus\nLorsque cette carte sur le Terrain est détruite et envoyée au Cimetière : ciblez 1 monstre face recto contrôlé par votre adversaire ; il perd 2400 ATK."
+      },
+      "image": {
+        "id": 32995007
+      }
+    },
+    {
+      "id": 60181553,
+      "set_number": "SHSP-EN091",
+      "rarity": "common",
+      "name": {
+        "en": "Mira the Star-Bearer",
+        "fr": "Mira le Porteur d'Étoiles"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "rank": 1,
+      "atk": 1100,
+      "def": 1000,
+      "text": {
+        "en": "3 Level 1 monsters\nIf this face-up card would be destroyed, you can detach 1 Xyz Material from this card instead. Level 4 or lower monsters you control cannot be destroyed by card effects.",
+        "fr": "3 monstres de Niveau 1\nSi cette carte face recto va être détruite, vous pouvez détacher 1 Matériel Xyz de cette carte à la place. Les monstres de max. Niveau 4 que vous contrôlez ne peuvent pas être détruits par des effets de carte."
+      },
+      "image": {
+        "id": 60181553
+      }
+    },
+    {
+      "id": 65737274,
+      "set_number": "SHSP-EN092",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Dragard",
+        "fr": "Dragard"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "level": 4,
+      "atk": 1300,
+      "def": 1900,
+      "text": {
+        "en": "When this card is Normal Summoned: You can target 1 Normal Monster with 1000 or less ATK in your Graveyard; Special Summon that target in face-up Defense Position. Once per turn: You can Tribute 1 Dragon-Type monster, then target 1 face-up monster you control; until the End Phase, its Level becomes 8, and if it does, it gains 800 ATK.",
+        "fr": "Lorsque cette carte est Invoquée Normalement : vous pouvez cibler 1 Monstre Normal avec max. 1000 ATK dans votre Cimetière ; Invoquez Spécialement la cible en Position de Défense face recto. Une fois par tour : vous pouvez Sacrifier 1 monstre de Type Dragon, puis ciblez 1 monstre face recto que vous contrôlez ; jusqu'à la End Phase, son Niveau devient 8, et s'il le fait, il gagne 800 ATK."
+      },
+      "image": {
+        "id": 65737274
+      }
+    },
+    {
+      "id": 99234526,
+      "set_number": "SHSP-EN093",
+      "rarity": "common",
+      "name": {
+        "en": "White Dragon Wyverburster",
+        "fr": "Dragon Blanc Destruvouivre"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 4,
+      "atk": 1700,
+      "def": 1800,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must be Special Summoned (from your hand) by banishing 1 DARK monster from your GY. You can only Special Summon \"White Dragon Wyverburster\" once per turn this way. If this card is sent from the field to the GY: You can add 1 \"Black Dragon Collapserpent\" from your Deck to your hand.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Uniquement Invocable Spécialement (depuis votre main) en bannissant 1 monstre TÉNÈBRES depuis votre Cimetière. Vous ne pouvez Invoquer Spécialement \"Dragon Blanc Destruvouivre\" qu'une fois par tour de cette façon. Si cette carte est envoyée depuis le Terrain au Cimetière : vous pouvez ajouter 1 \"Dragon Noir Effonserpent\" depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 99234526
+      }
+    },
+    {
+      "id": 35629124,
+      "set_number": "SHSP-EN094",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Kidmodo Dragon",
+        "fr": "Dragon Kidmodo"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "dragon",
+      "level": 3,
+      "atk": 100,
+      "def": 200,
+      "text": {
+        "en": "If this card is sent to the Graveyard: You can Special Summon 1 Dragon-Type monster from your hand. You cannot Special Summon monsters, except Dragon-Type monsters, nor conduct your Battle Phase, the turn you activate this effect. You can only use this effect of \"Kidmodo Dragon\" once per turn.",
+        "fr": "Si cette carte est envoyée au Cimetière : vous pouvez Invoquer Spécialement 1 monstre de Type Dragon depuis votre main. Vous ne pouvez ni Invoquer Spécialement de monstres (monstres de Type Dragon exclus) ni mener votre Battle Phase le tour où vous activez cet effet. Vous ne pouvez utiliser cet effet de \"Dragon Kidmodo\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 35629124
+      }
+    },
+    {
+      "id": 25407643,
+      "set_number": "SHSP-EN095",
+      "rarity": "rare",
+      "name": {
+        "en": "Secret Sanctuary of the Spellcasters",
+        "fr": "Sanctuaire Secret des Sorciers"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "When a monster(s) (except a Spellcaster-Type monster) is Normal or Special Summoned to your opponent's side of the field while you control another face-up Spell Card and your opponent does not control any face-up Spell Cards: That monster cannot attack or activate its effects this turn. (This applies even if this card leaves the field.) If you do not control any Spellcaster-Type monsters, destroy this card.",
+        "fr": "Lorsqu'un ou plusieurs monstres (monstres de Type Magicien exclus) sont Invoqués Normalement ou Spécialement sur le Terrain de votre adversaire tant que vous contrôlez une autre Carte Magie face recto et que votre adversaire ne contrôle aucune Carte Magie face recto : ce tour, le monstre ne peut ni attaquer ni activer ses effets. (Ceci est valide même si cette carte quitte le Terrain.) Si vous ne contrôlez aucun monstre de Type Magicien, détruisez cette carte."
+      },
+      "image": {
+        "id": 25407643
+      }
+    },
+    {
+      "id": 61901281,
+      "set_number": "SHSP-EN096",
+      "rarity": "common",
+      "name": {
+        "en": "Black Dragon Collapserpent",
+        "fr": "Dragon Noir Effonserpent"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "level": 4,
+      "atk": 1800,
+      "def": 1700,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must be Special Summoned (from your hand) by banishing 1 LIGHT monster from your GY. You can only Special Summon \"Black Dragon Collapserpent\" once per turn this way. If this card is sent from the field to the GY: You can add 1 \"White Dragon Wyverburster\" from your Deck to your hand.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Uniquement Invocable Spécialement (depuis votre main) en bannissant 1 monstre LUMIÈRE depuis votre Cimetière. Vous ne pouvez Invoquer Spécialement \"Dragon Noir Effonserpent\" qu'une fois par tour de cette façon. Si cette carte est envoyée depuis le Terrain au Cimetière : vous pouvez ajouter 1 \"Dragon Blanc Destruvouivre\" depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 61901281
+      }
+    },
+    {
+      "id": 50789693,
+      "set_number": "SHSP-EN097",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Armored Kappa",
+        "fr": "Kappa Cuirassé"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "psychic",
+      "rank": 2,
+      "atk": 400,
+      "def": 1000,
+      "text": {
+        "en": "2 Level 2 monsters\nOnce per turn: You can detach 1 Xyz Material from this card; this card gains 1000 ATK or DEF. During either player's Battle Step, while an attack involving your monster is occurring: You can discard 1 card; for the rest of this turn, monsters you control cannot be destroyed by battle, also you take no battle damage. You can only use this effect of \"Armored Kappa\" once per Duel.",
+        "fr": "2 monstres de Niveau 2\nUne fois par tour : vous pouvez détacher 1 Matériel Xyz de cette carte ; cette carte gagne 1000 ATK ou DEF. Durant la Battle Step de chaque joueur, tant qu'une attaque impliquant votre monstre a lieu : vous pouvez défausser 1 carte ; le reste de ce tour, les monstres que vous contrôlez ne peuvent pas être détruits au combat, et aussi, vous ne recevez aucun dommage de combat. Vous ne pouvez utiliser cet effet de \"Kappa Cuirassé\" qu'une fois par Duel."
+      },
+      "image": {
+        "id": 50789693
+      }
+    },
+    {
+      "id": 97173708,
+      "set_number": "SHSP-EN098",
+      "rarity": "rare",
+      "name": {
+        "en": "Oh Tokenbaum!",
+        "fr": "Oh Jetonbaum !"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Tribute 2 or more Tokens with the same Level, then target monsters in your GY with that same Level, up to the number of Tokens Tributed; Special Summon them, but their effects are negated, also destroy them during the End Phase.",
+        "fr": "Sacrifiez min. 2 Jetons du même Niveau, puis ciblez un nombre de monstres du même Niveau dans votre Cimetière inférieur ou égal au nombre de Jetons Sacrifiés ; Invoquez Spécialement les cibles. Leurs effets sont annulés. Durant la End Phase, détruisez-les."
+      },
+      "image": {
+        "id": 97173708
+      }
+    },
+    {
+      "id": 52575195,
+      "set_number": "SHSP-EN099",
+      "rarity": "rare",
+      "name": {
+        "en": "Vivid Knight",
+        "fr": "Chevalier Vif"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "beast_warrior",
+      "level": 4,
+      "atk": 1700,
+      "def": 800,
+      "text": {
+        "en": "During either player's turn (except during the Damage Step), when your opponent targets exactly 1 LIGHT Beast-Warrior-Type monster you control (and no other cards) for an attack, or with a card effect: Banish that monster you control until your next Standby Phase, and if you do, Special Summon this card from your hand.",
+        "fr": "Durant le tour de chaque joueur (sauf durant la Damage Step), lorsque votre adversaire cible exactement 1 monstre LUMIÈRE de Type Bête-Guerrier que vous contrôlez (et aucune autre carte) avec une attaque ou avec un effet de carte : jusqu'à votre prochaine Standby Phase, bannissez le monstre que vous contrôlez, et si vous le faites, Invoquez Spécialement cette carte depuis votre main."
+      },
+      "image": {
+        "id": 52575195
+      }
+    }
+  ]
+}

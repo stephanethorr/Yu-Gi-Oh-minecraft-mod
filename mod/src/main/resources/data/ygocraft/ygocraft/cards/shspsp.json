@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "SHSPSP",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-27",
+  "cards": [
+    {
+      "id": 85463083,
+      "set_number": "SHSP-ENSP1",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Ghostrick Ghoul",
+        "fr": "Goule Fantôruse"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "zombie",
+      "level": 3,
+      "atk": 1100,
+      "def": 1200,
+      "text": {
+        "en": "Cannot be Normal Summoned, unless you control a \"Ghostrick\" monster. Once per turn: You can change this card to face-down Defense Position. Once per turn, during your Main Phase 1: You can target 1 \"Ghostrick\" monster you control; its ATK becomes equal to the combined original ATK of all \"Ghostrick\" monsters currently on the field, until the end of your opponent's next turn, but if it does, only that monster can attack this turn.",
+        "fr": "Non Invocable Normalement, sauf si vous contrôlez un monstre \"Fantôruse\". Une fois par tour : vous pouvez changer cette carte en Position de Défense face verso. Une fois par tour, durant votre Main Phase 1 : vous pouvez cibler 1 monstre \"Fantôruse\" que vous contrôlez ; jusqu'à la fin du prochain tour de votre adversaire, son ATK devient égale à la somme des ATK d'origine de tous les monstres \"Fantôruse\" actuellement sur le Terrain, mais si elle le devient, seul le monstre peut attaquer ce tour."
+      },
+      "image": {
+        "id": 85463083
+      }
+    }
+  ]
+}

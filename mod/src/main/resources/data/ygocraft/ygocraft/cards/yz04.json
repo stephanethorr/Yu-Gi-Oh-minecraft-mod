@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "YZ04",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-27",
+  "cards": [
+    {
+      "id": 31320433,
+      "set_number": "YZ04-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Number 47: Nightmare Shark",
+        "fr": "Numéro 47 : Requin Cauchemar"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "sea_serpent",
+      "rank": 3,
+      "atk": 2000,
+      "def": 2000,
+      "text": {
+        "en": "2 Level 3 monsters\nWhen this card is Special Summoned: You can attach 1 Level 3 WATER monster from your hand or your side of the field to this card as an Xyz Material. Once per turn: You can detach 1 Xyz Material from this card, then target 1 WATER monster you control; this turn, that monster can attack your opponent directly, also other monsters cannot attack.",
+        "fr": "2 monstres de Niveau 3\nLorsque cette carte est Invoquée Spécialement : vous pouvez attacher 1 monstre EAU de Niveau 3 depuis votre main ou votre Terrain à cette carte comme Matériel Xyz. Une fois par tour : vous pouvez détacher 1 Matériel Xyz de cette carte, puis ciblez 1 monstre EAU que vous contrôlez ; ce tour, le monstre peut attaquer directement votre adversaire, et aussi, les autres monstres ne peuvent pas attaquer."
+      },
+      "image": {
+        "id": 31320433
+      }
+    }
+  ]
+}

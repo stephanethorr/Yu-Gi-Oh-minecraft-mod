@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Weekly Shonen Jump December 2013 membership promotional card"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "J1312"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "ultra_rare": 3
+      }
+    }
+  ],
+  "cover_card": 68371799,
+  "image_url": "https://images.ygoprodeck.com/images/sets/JUMP.jpg"
+}
