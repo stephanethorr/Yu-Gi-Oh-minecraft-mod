@@ -1887,8 +1887,15 @@
   "ygocraft.option.monarch_2400": "Monster with 2400 ATK / 1000 DEF",
   "ygocraft.option.monarch_2800": "Monster with 2800 ATK / 1000 DEF",
   "ygocraft.ui.marker.shown_pumpkin": "Pumpkin Counters: %s",
-  "ygocraft.option.oracle_atk": "Gain ATK",
-  "ygocraft.option.oracle_destroy": "Destroy Set",
-  "ygocraft.option.oracle_weaken": "-2000 ATK/DEF",
-  "ygocraft.option.done": "Done"
+  "ygocraft.option.done": "Done",
+  "ygocraft.option.oracle_1": "Gain ATK",
+  "ygocraft.option.oracle_2": "Destroy Set",
+  "ygocraft.option.oracle_3": "ATK + destroy",
+  "ygocraft.option.oracle_4": "-2000 ATK/DEF",
+  "ygocraft.option.oracle_5": "ATK + -2000",
+  "ygocraft.option.oracle_6": "Destroy + -2000",
+  "ygocraft.option.oracle_7": "All three",
+  "ygocraft.ui.action.activate.petrify": "ATK to 0",
+  "ygocraft.ui.action.activate.grave_drain": "Weaken",
+  "ygocraft.ui.action.activate.bottom": "To Deck bottom"
 }

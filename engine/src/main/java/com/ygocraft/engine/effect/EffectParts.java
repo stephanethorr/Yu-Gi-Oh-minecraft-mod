@@ -62,6 +62,9 @@ public final class EffectParts {
         /** Déclaration demandée à l'activation, après le choix du coût (null = aucune). Voir {@link #declaring}. */
         default Declaration declaration(EffectContext ctx) { return null; }
 
+        /** La valeur de coût posée par {@link #pay} remplace l'index de la déclaration à la résolution (Gravekeeper's Oracle). */
+        default boolean keepsCostValue() { return false; }
+
         /** Toutes les déclarations, dans l'ordre (plusieurs {@link #declaring} imbriqués : Abyssal Designator). */
         default java.util.List<Declaration> declarations(EffectContext ctx) {
             Declaration d = declaration(ctx);
@@ -74,6 +77,18 @@ public final class EffectParts {
          */
         static Cost declaring(String promptKey, java.util.function.Function<EffectContext, java.util.List<String>> options) {
             return declaring(of(Condition.ALWAYS, ctx -> { }), promptKey, options);   // déclaration seule, rien à payer
+        }
+
+        /** Déclaration dont {@code encode} traduit l'index choisi en la valeur lue à la résolution. */
+        static Cost declaringEncoded(String promptKey, java.util.function.Function<EffectContext, java.util.List<String>> options,
+                                     java.util.function.ToIntBiFunction<EffectContext, Integer> encode) {
+            Cost plain = declaring(promptKey, options);
+            return new Cost() {
+                public boolean canPay(EffectContext ctx) { return true; }
+                public void pay(EffectContext ctx) { ctx.setCostValue(encode.applyAsInt(ctx, ctx.costValue())); }
+                public Declaration declaration(EffectContext ctx) { return plain.declaration(ctx); }
+                public boolean keepsCostValue() { return true; }
+            };
         }
 
         static Cost declaring(Cost inner, String promptKey, java.util.function.Function<EffectContext, java.util.List<String>> options) {

@@ -25,7 +25,6 @@ import com.ygocraft.engine.state.CardInstance;
 import com.ygocraft.engine.state.ZoneType;
 import com.ygocraft.engine.summon.SummonType;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
@@ -133,8 +132,10 @@ final class LvalScriptsC {
                 on("oracle", TRIGGER).optional().canMissTiming()
                         .threatensMonsters(com.ygocraft.engine.effect.EffectParts.MonsterThreat.ANY_MONSTER)
                         .when((ctx, e) -> summonedSelf(ctx, e, SummonType.TRIBUTE))
-                        .condition(ctx -> keepersTributed(ctx) > 0 && !oracleChoices(ctx, 0).isEmpty())
-                        .cost(Cost.of(ctx -> true, LvalScriptsC::chooseOracle))
+                        .condition(ctx -> keepersTributed(ctx) > 0 && !oracleMasks(ctx).isEmpty())
+                        .cost(Cost.declaringEncoded("ygocraft.select.effect",
+                                ctx -> oracleMasks(ctx).stream().map(m -> "ygocraft.option.oracle_" + m).toList(),
+                                (ctx, choice) -> oracleMasks(ctx).get(choice)))
                         .resolve(LvalScriptsC::resolveOracle));
 
         // Hidden Temples of Necrovalley
@@ -172,30 +173,12 @@ final class LvalScriptsC {
         return (int) ctx.tributesOf(ctx.source()).stream().filter(c -> c.data.isMonster() && gk(c)).count();
     }
 
-    private static final String[] ORACLE = {"ygocraft.option.oracle_atk", "ygocraft.option.oracle_destroy", "ygocraft.option.oracle_weaken"};
-
-    /** Effets encore possibles (indices), hors ceux déjà dans {@code chosen} (masque). */
-    private static List<Integer> oracleChoices(EffectContext ctx, int chosen) {
-        List<Integer> out = new ArrayList<>();
-        if ((chosen & 1) == 0 && monsterUp(ctx.source())) out.add(0);
-        if ((chosen & 2) == 0 && theirs(ctx).stream().anyMatch(c -> !c.isFaceUp())) out.add(1);
-        if ((chosen & 4) == 0 && theirs(ctx).stream().anyMatch(CardInstance::isFaceUp)) out.add(2);
-        return out;
-    }
-
-    /** Choix à l'activation, jusqu'au nombre de « Gravekeeper's » Sacrifiés ; résolus dans l'ordre des puces. */
-    private static void chooseOracle(EffectContext ctx) {
-        int mask = 0, max = keepersTributed(ctx);
-        for (int i = 0; i < max; i++) {
-            List<Integer> left = oracleChoices(ctx, mask);
-            if (left.isEmpty()) break;
-            List<String> keys = new ArrayList<>(left.stream().map(n -> ORACLE[n]).toList());
-            if (i > 0) keys.add("ygocraft.option.done");
-            int choice = ctx.chooseOption(ctx.controller(), "ygocraft.select.effect", keys);
-            if (choice >= left.size()) break;
-            mask |= 1 << left.get(choice);
-        }
-        ctx.setCostValue(mask);
+    /** Ensembles d'effets déclarables (bits : 1 ATK, 2 détruire les posés, 4 -2000), au plus autant que de « Gravekeeper's » Sacrifiés. */
+    private static List<Integer> oracleMasks(EffectContext ctx) {
+        int possible = (monsterUp(ctx.source()) ? 1 : 0) | (theirs(ctx).stream().anyMatch(c -> !c.isFaceUp()) ? 2 : 0)
+                | (theirs(ctx).stream().anyMatch(CardInstance::isFaceUp) ? 4 : 0);
+        int max = keepersTributed(ctx);
+        return java.util.stream.IntStream.rangeClosed(1, 7).filter(m -> (m & ~possible) == 0 && Integer.bitCount(m) <= max).boxed().toList();
     }
 
     private static void resolveOracle(EffectContext ctx) {
@@ -239,12 +222,12 @@ final class LvalScriptsC {
 
         // Gorgonic Ghoul — deux fois par tour par nom
         add(r, 90764875L, on("ghoul", IGNITION).specialSummons().fromHand()
-                .condition(ctx -> ctx.source().zone() == ZoneType.HAND && room(ctx) && !ctx.usedThisTurn("ghoul2")
+                .condition(ctx -> ctx.source().zone() == ZoneType.HAND && room(ctx) && !ctx.usedOncePerDuel(ghoulKey(ctx, 2))
                         && ctx.state().allCards().stream().anyMatch(c -> c.zone().isOnField() && c.isFaceUp()
                                 && c.controller() == ctx.controller() && Filters.hasName(c, "Gorgonic Ghoul"))
                         && ctx.canBeSpecialSummoned(ctx.source()))
                 .cost(Cost.of(ctx -> ctx.state().player(ctx.controller()).lifePoints() > 300, ctx -> {
-                    ctx.markUsedThisTurn(ctx.usedThisTurn("ghoul1") ? "ghoul2" : "ghoul1");
+                    ctx.markUsedOncePerDuel(ghoulKey(ctx, ctx.usedOncePerDuel(ghoulKey(ctx, 1)) ? 2 : 1));
                     ctx.payLifePoints(300);
                 }))
                 .resolve(ctx -> {
@@ -259,6 +242,8 @@ final class LvalScriptsC {
                 .condition(ctx -> !rocksToChange(ctx).isEmpty())
                 .resolve(ctx -> rocksToChange(ctx).forEach(c -> ctx.setCardCounter(c, DuelEngine.LEVEL_FIXED_KEY, 3))));
     }
+
+    private static String ghoulKey(EffectContext ctx, int n) { return "ghoul" + n + ":" + ctx.state().turnNumber(); }
 
     private static List<CardInstance> rocksToChange(EffectContext ctx) {
         return mine(ctx).stream().filter(c -> c.isFaceUp() && ctx.race(c) == MonsterRace.ROCK && !c.data.monster().isXyz()
@@ -286,7 +271,7 @@ final class LvalScriptsC {
                     if (e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && ctx.summonedByOwnProcedure(ctx.source()))
                         ctx.markUsedOncePerDuel(way(ctx));
                 }),
-                on("boost", IGNITION)
+                on("grave_boost", IGNITION)
                         .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && !ctx.sentToGraveyardThisTurn(ctx.source())
                                 && ctx.canBanishFromGraveyard())
                         .cost(Cost.banishing(Cost.of(ctx -> true, ctx -> ctx.banish(ctx.source()))))
@@ -328,7 +313,7 @@ final class LvalScriptsC {
                             if (monsterUp(self) && self.position() == BattlePosition.FACE_UP_ATTACK)
                                 ctx.changePosition(self, BattlePosition.FACE_UP_DEFENSE);
                         }),
-                on("drain", IGNITION)
+                on("grave_drain", IGNITION)
                         .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && ctx.canBanishFromGraveyard()
                                 && mine(ctx).stream().anyMatch(c -> c.isFaceUp() && c.data.monster().isXyz() && ctx.overlayCount(c) > 0))
                         .cost(Cost.banishing(Cost.of(ctx -> true, ctx -> ctx.banish(ctx.source()))))

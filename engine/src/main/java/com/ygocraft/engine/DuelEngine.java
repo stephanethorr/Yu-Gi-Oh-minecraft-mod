@@ -2218,7 +2218,7 @@ public final class DuelEngine {
                 noBattlePhaseTurn != noBattleBefore ? noBattleBefore : null};
         lpToCounter = null;
         if (declared >= 0) {
-            payCtx.costValue = declared;
+            if (!e.cost().keepsCostValue()) payCtx.costValue = declared;
             for (String k : declaredKeys) events.add(new DuelEvent.Declared(player, k));
         }
         if (targetsAfterCost) {                               // coût payé : les cibles sont choisies maintenant
