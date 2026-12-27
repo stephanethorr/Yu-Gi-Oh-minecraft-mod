@@ -282,6 +282,9 @@ public interface EffectContext {
 
     /** Rend ces zones inutilisables tant que {@code card} reste là où elle est (face recto et non annulée sur le Terrain). */
     void blockMonsterZones(CardInstance card, List<Integer> codes);
+
+    /** Rend ces zones inutilisables tant que {@code while_} reste vraie ; une fois fausse, le blocage disparaît pour de bon. */
+    void blockMonsterZonesWhile(CardInstance card, List<Integer> codes, java.util.function.Predicate<com.ygocraft.engine.state.DuelState> while_);
     /**
      * Bannit un monstre jusqu'à la prochaine Standby Phase de {@code player} : il revient dans SA zone, inutilisable
      * en attendant, dans la même position (ce n'est pas une Invocation).
