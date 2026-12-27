@@ -392,8 +392,8 @@ class ShspBTest {
         RealDuel d = turn(3);
         CardInstance elf = d.monster(ELF, 0), mop = d.equip("Magicalized Duston Mop", 0, elf);
         onDeck(d, "Red Duston", 0);
-        CardInstance mst = d.setCard("Mystical Space Typhoon", 1);
-        d.windowFor(1);
+        d.advanceTo(4, Phase.MAIN1);
+        CardInstance mst = d.hand("Mystical Space Typhoon", 1);
         d.activate(1, mst, mop);
         fire(d, mop);
         d.settle();

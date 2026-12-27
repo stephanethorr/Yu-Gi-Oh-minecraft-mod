@@ -11,6 +11,7 @@ import com.ygocraft.engine.effect.EffectContext;
 import com.ygocraft.engine.effect.EffectDefinition;
 import com.ygocraft.engine.effect.EffectParts.CardFilter;
 import com.ygocraft.engine.effect.EffectParts.Cost;
+import com.ygocraft.engine.effect.EffectParts.DamageThreat;
 import com.ygocraft.engine.effect.EffectParts.MonsterThreat;
 import com.ygocraft.engine.effect.EffectParts.RestrictionKind;
 import com.ygocraft.engine.effect.EffectParts.Targeting;
@@ -67,7 +68,7 @@ final class ShspScriptsB {
                         }).build());
 
         // Bujingi Crow
-        add(r, 89662736L, on("crow", EffectType.TRIGGER).optional().fromHand().hardOncePerTurn()
+        add(r, 89662736L, on("crow", EffectType.TRIGGER).optional().fromHand().hardOncePerTurn().inflictsDamage(DamageThreat.OPPONENT)
                 .when((ctx, e) -> {
                     if (!inHand(ctx) || !(e instanceof DuelEvent.AttackDeclared a) || a.targetUid() == Action.DeclareAttack.DIRECT) return false;
                     CardInstance t = ctx.state().card(a.targetUid()), atk = ctx.state().card(a.attackerUid());
@@ -142,7 +143,7 @@ final class ShspScriptsB {
                         (x, c) -> c.data.isSpell() || c.data.isTrap(), ctx.state().turnNumber() + 1)).build());
 
         // Bujingi Raven
-        add(r, 11958188L, on("raven", EffectType.TRIGGER).optional().canMissTiming().fromHand().allowedInDamageStep().destroysTargets()
+        add(r, 11958188L, on("raven", EffectType.TRIGGER).optional().canMissTiming().fromHand().allowedInDamageStep().threatensMonsters(MonsterThreat.ANY_MONSTER)
                 .when((ctx, e) -> inHand(ctx) && e instanceof DuelEvent.CardDestroyed d && d.byBattle() && ravenFoe(ctx, d.uid()) != null)
                 .cost(discardSelf())
                 .resolve(ctx -> {
