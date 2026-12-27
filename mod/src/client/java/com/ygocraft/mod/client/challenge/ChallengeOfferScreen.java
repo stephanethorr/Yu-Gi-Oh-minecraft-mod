@@ -1,8 +1,8 @@
 package com.ygocraft.mod.client.challenge;
 
 import com.ygocraft.core.protocol.Message;
+import com.ygocraft.mod.client.api.Theme;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
@@ -43,8 +43,8 @@ public final class ChallengeOfferScreen extends Screen {
         boxes.add(new com.ygocraft.mod.client.screen.DiskFrame.Box("texte", new com.ygocraft.mod.client.duel.DuelLayout.Rect(x,
                 frame.y() + com.ygocraft.mod.client.screen.DiskFrame.TITLE_H + 8, inner, textH)));
         Component yes = Component.translatable("ygocraft.challenge.accept"), no = Component.translatable("ygocraft.challenge.refuse");
-        addRenderableWidget(Button.builder(yes, b -> answer(true)).bounds(x, by, half, 20).build());
-        addRenderableWidget(Button.builder(no, b -> answer(false)).bounds(x + inner - half, by, half, 20).build());
+        addRenderableWidget(Theme.widget(font, yes, () -> answer(true), x, by, half, 20, Theme.Style.MAIN));
+        addRenderableWidget(Theme.widget(font, no, () -> answer(false), x + inner - half, by, half, 20, Theme.Style.DANGER));
         boxes.add(new com.ygocraft.mod.client.screen.DiskFrame.Box("accepter", new com.ygocraft.mod.client.duel.DuelLayout.Rect(x, by, half, 20), yes));
         boxes.add(new com.ygocraft.mod.client.screen.DiskFrame.Box("refuser", new com.ygocraft.mod.client.duel.DuelLayout.Rect(x + inner - half, by, half, 20), no));
     }

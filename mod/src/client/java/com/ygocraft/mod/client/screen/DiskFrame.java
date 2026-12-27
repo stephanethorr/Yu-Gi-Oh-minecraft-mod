@@ -1,5 +1,6 @@
 package com.ygocraft.mod.client.screen;
 
+import com.ygocraft.mod.client.api.Theme;
 import com.ygocraft.mod.client.duel.DuelLayout.Rect;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -17,37 +18,16 @@ import java.util.List;
 public final class DiskFrame {
     private DiskFrame() {}
 
-    public static final int GOLD = 0xFFFFC83D, GOLD_DARK = 0xFF8A6A1E, DIM = 0xFFB4A8C8, TEXT = 0xFFFFFFFF,
-            VIOLET_TOP = 0xF22C1650, VIOLET_BOTTOM = 0xF2120A24, BAND_TOP = 0xFF4E2C86, BAND_BOTTOM = 0xFF2A1650,
-            TITLE_H = 20, PAD = 10;
+    public static final int DIM = Theme.DIM, TEXT = Theme.TEXT, TITLE_H = 20, PAD = 10;
 
     /** Largeur du cadre : {@code wanted}, ramenée à l'écran (8 px de marge de chaque côté). */
     public static int width(int screenWidth, int wanted) { return Math.max(120, Math.min(wanted, screenWidth - 16)); }
 
-    /** Dessine le cadre (fond, bordures, bandeau, ornements) et son titre. */
+    /** Dessine la stèle, son bandeau et son titre. */
     public static void draw(GuiGraphicsExtractor g, Font font, Rect r, Component title) {
-        int x = r.x(), y = r.y(), w = r.w(), h = r.h();
-        g.fill(x + 3, y + 3, x + w + 3, y + h + 3, 0x70000000);                       // ombre portée
-        g.fillGradient(x, y, x + w, y + h, VIOLET_TOP, VIOLET_BOTTOM);
-        g.outline(x, y, w, h, GOLD);
-        g.outline(x + 2, y + 2, w - 4, h - 4, GOLD_DARK);
-        g.fillGradient(x + 3, y + 3, x + w - 3, y + TITLE_H, BAND_TOP, BAND_BOTTOM);   // bandeau de titre
-        g.fill(x + 3, y + TITLE_H, x + w - 3, y + TITLE_H + 1, GOLD_DARK);
-        diamond(g, x, y);
-        diamond(g, x + w - 1, y);
-        diamond(g, x, y + h - 1);
-        diamond(g, x + w - 1, y + h - 1);
-        String t = font.plainSubstrByWidth(title.getString(), w - 24);
-        g.centeredText(font, Component.literal(t), x + w / 2, y + 7, GOLD);
-    }
-
-    /** Losange or de 7 px centré sur ({@code cx}, {@code cy}). */
-    static void diamond(GuiGraphicsExtractor g, int cx, int cy) {
-        for (int i = -3; i <= 3; i++) {
-            int half = 3 - Math.abs(i);
-            g.fill(cx - half, cy + i, cx + half + 1, cy + i + 1, i == 0 ? GOLD : GOLD_DARK);
-        }
-        g.fill(cx, cy, cx + 1, cy + 1, 0xFFFFF4C0);
+        Theme.panel(g, r, true);
+        Theme.sprite(g, "header", r.x() + 4, r.y() + 3, r.w() - 8, TITLE_H - 3);
+        g.text(font, font.plainSubstrByWidth(title.getString(), r.w() - 24), r.x() + PAD, r.y() + 7, Theme.GOLD, true);
     }
 
     /** Texte centré découpé en lignes de largeur {@code w}. @return y sous le texte */
@@ -87,6 +67,20 @@ public final class DiskFrame {
         }
         for (Box b : boxes)
             if (b.label() != null && font.width(b.label()) > b.rect().w() - 4) out.add("texte trop large : " + b.label().getString());
+        return out;
+    }
+
+    /** Tests client : boutons hors de l'écran ou qui se chevauchent (la fin d'un bouton peut toucher le suivant). */
+    static java.util.List<String> overlaps(int width, int height, java.util.List<Rect> rects, java.util.List<String> names) {
+        var out = new java.util.ArrayList<String>();
+        for (int i = 0; i < rects.size(); i++) {
+            Rect a = rects.get(i);
+            if (a.x() < 0 || a.y() < 0 || a.x() + a.w() > width || a.y() + a.h() > height) out.add(names.get(i) + " hors de l'écran");
+            for (int j = i + 1; j < rects.size(); j++) {
+                Rect b = rects.get(j);
+                if (a.x() < b.x() + b.w() && b.x() < a.x() + a.w() && a.y() < b.y() + b.h() && b.y() < a.y() + a.h()) out.add(names.get(i) + " chevauche " + names.get(j));
+            }
+        }
         return out;
     }
 }

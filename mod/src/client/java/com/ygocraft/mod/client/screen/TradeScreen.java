@@ -1,5 +1,6 @@
 package com.ygocraft.mod.client.screen;
 
+import com.ygocraft.mod.client.api.Theme;
 import com.ygocraft.core.protocol.Message;
 import com.ygocraft.core.protocol.Message.CollectionEntry;
 import com.ygocraft.core.protocol.Message.TradeOp;
@@ -25,11 +26,12 @@ import java.util.Map;
  * (possible seulement 3 s après la dernière modification). Le serveur décide de tout.
  */
 public final class TradeScreen extends Screen {
-    private static final int BG = 0xFF0E1118, PANEL = 0xF0141A28, TEXT = 0xFFFFFFFF, DIM = 0xFFA0A8B8, GOLD = 0xFFFFC83D,
-            RED = 0xFFFF5A5A, GREEN = 0xFF5ADB7A, BUTTON = 0xFF2E3B55, BUTTON_HOVER = 0xFF41557D, BUTTON_OFF = 0xFF262A33;
+    private static final int TEXT = Theme.TEXT, DIM = Theme.DIM, GOLD = Theme.GOLD, RED = Theme.RED, GREEN = Theme.GREEN;
     private static final int CARD_W = 34, CARD_H = 50, SMALL_W = 24, SMALL_H = 35;
 
-    private record UiButton(Rect rect, Component label, boolean enabled, Runnable onClick) {}
+    private record UiButton(Rect rect, Component label, boolean enabled, Theme.Style style, Runnable onClick) {
+        UiButton(Rect rect, Component label, boolean enabled, Runnable onClick) { this(rect, label, enabled, Theme.Style.STD, onClick); }
+    }
     private record CardSlot(Rect rect, long cardId) {}
 
     private Message.TradeState state;
@@ -79,7 +81,7 @@ public final class TradeScreen extends Screen {
 
     @Override
     public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
-        g.fill(0, 0, width, height, BG);
+        Theme.wall(g, width, height);
     }
 
     @Override
@@ -89,9 +91,10 @@ public final class TradeScreen extends Screen {
         collectionSlots.clear();
         offerSlots.clear();
         Component title = Component.translatable("ygocraft.trade.title", state.partnerName());
-        g.text(font, title, 12, 8, GOLD, true);
-        WalletHud.amount(g, font, state.wallet(), 12 + font.width(title) + 20, 7, GOLD);   // pièce + solde
-        if (!state.messageKey().isEmpty()) g.text(font, Component.translatable(state.messageKey()), 12, 20, RED, true);
+        Theme.topBar(g, width, 19);
+        g.text(font, title, 12, 6, GOLD, true);
+        WalletHud.amount(g, font, state.wallet(), 12 + font.width(title) + 20, 5, GOLD);   // pièce + solde
+        if (!state.messageKey().isEmpty()) g.text(font, Component.translatable(state.messageKey()), 12, 21, RED, true);
 
         int split = Math.max(200, width * 11 / 20);
         drawCollection(g, new Rect(8, 32, split - 14, height - 40), mouseX, mouseY);
@@ -105,19 +108,16 @@ public final class TradeScreen extends Screen {
 
         for (UiButton b : buttons) {
             Rect r = b.rect();
-            int bg = !b.enabled() ? BUTTON_OFF : r.contains(mouseX, mouseY) ? BUTTON_HOVER : BUTTON;
-            g.fill(r.x(), r.y(), r.x() + r.w(), r.y() + r.h(), bg);
-            g.outline(r.x(), r.y(), r.w(), r.h(), b.enabled() ? 0xFF6A7FA8 : 0xFF3A3F4A);
-            g.centeredText(font, b.label(), r.x() + r.w() / 2, r.y() + (r.h() - 8) / 2, b.enabled() ? TEXT : DIM);
+            Theme.button(g, font, r, b.label(), b.style(), b.enabled(), r.contains(mouseX, mouseY));
         }
         drawTooltip(g, mouseX, mouseY);
         super.extractRenderState(g, mouseX, mouseY, partialTick);
     }
 
     private void drawCollection(GuiGraphicsExtractor g, Rect p, int mx, int my) {
-        g.fill(p.x(), p.y(), p.x() + p.w(), p.y() + p.h(), PANEL);
-        g.outline(p.x(), p.y(), p.w(), p.h(), 0xFF3A4A6A);
-        g.text(font, Component.translatable("ygocraft.trade.collection"), p.x() + 6, p.y() + 5, GOLD, false);
+        Theme.panel(g, p, false);
+        Theme.band(g, p);
+        Theme.fitted(g, font, Component.translatable("ygocraft.trade.collection"), new Rect(p.x() + 7, p.y() + 5, p.w() - 14, 9), GOLD);
         int cols = Math.max(1, (p.w() - 12) / (CARD_W + 6)), rows = Math.max(1, (p.h() - 44) / (CARD_H + 14));
         int perPage = cols * rows, pages = Math.max(1, (state.myCollection().size() + perPage - 1) / perPage);
         page = Math.min(page, pages - 1);
@@ -142,12 +142,12 @@ public final class TradeScreen extends Screen {
 
     private void drawOffer(GuiGraphicsExtractor g, Rect p, Component title, List<CollectionEntry> cards, long currency,
                            int stage, boolean mine, int mx, int my) {
-        int border = stage == 2 ? GREEN : stage == 1 ? GOLD : 0xFF3A4A6A;
-        g.fill(p.x(), p.y(), p.x() + p.w(), p.y() + p.h(), PANEL);
-        g.outline(p.x(), p.y(), p.w(), p.h(), border);
-        g.text(font, font.plainSubstrByWidth(title.getString(), p.w() - 80), p.x() + 6, p.y() + 5, GOLD, false);
+        Theme.panel(g, p, stage > 0);
+        Theme.band(g, p);
+        if (stage == 2) g.outline(p.x(), p.y(), p.w(), p.h(), GREEN);
         Component st = Component.translatable("ygocraft.trade.stage." + stage);
-        g.text(font, st, p.x() + p.w() - font.width(st) - 6, p.y() + 5, stage == 2 ? GREEN : stage == 1 ? GOLD : DIM, false);
+        Theme.fitted(g, font, title, new Rect(p.x() + 7, p.y() + 5, p.w() - font.width(st) - 20, 9), GOLD);
+        g.text(font, st, p.x() + p.w() - font.width(st) - 7, p.y() + 5, stage == 2 ? GREEN : stage == 1 ? GOLD : DIM, false);
         // taille des miniatures adaptée à la hauteur du panneau (échelle d'interface élevée = petits panneaux)
         int sh = Math.max(14, Math.min(SMALL_H, p.h() - 18 - 22 - 10)), sw = Math.max(10, sh * 59 / 86);
         int cols = Math.max(1, (p.w() - 12) / (sw + 4));
@@ -155,7 +155,7 @@ public final class TradeScreen extends Screen {
         for (CollectionEntry e : cards) {
             Rect r = new Rect(p.x() + 6 + (i % cols) * (sw + 4), p.y() + 18 + (i / cols) * (sh + 12), sw, sh);
             if (r.y() + r.h() + 10 > p.y() + p.h() - 20) {           // plus de place : « +N » pour le reste
-                g.text(font, Component.literal("+" + (cards.size() - i)), p.x() + p.w() - 24, p.y() + 5 + 10, DIM, false);
+                Theme.tag(g, font, "+" + (cards.size() - i), p.x() + p.w() - 6, p.y() + p.h() - 20, 40, TEXT, true, 1);
                 break;
             }
             drawCard(g, e.cardId(), r);
@@ -167,15 +167,17 @@ public final class TradeScreen extends Screen {
         }
         int cy = p.y() + p.h() - 18;
         WalletHud.coin(g, p.x() + 6, cy + 2, 10);
-        g.text(font, Component.translatable("ygocraft.trade.currency", WalletHud.format(currency)), p.x() + 19, cy + 4, GOLD, false);
+        int step = mine ? Math.min(28, (p.w() - 40) / 4) : 0;            // petite fenêtre : boutons plus étroits, montant seul
+        Theme.fitted(g, font, mine && step < 28 ? Component.literal(WalletHud.format(currency)) : Component.translatable("ygocraft.trade.currency", WalletHud.format(currency)),
+                new Rect(p.x() + 18, cy + 3, p.w() - 23 - 4 * step, 9), GOLD);
         if (mine) {
             int[] deltas = {-100, -10, 10, 100};
-            int bx = p.x() + p.w() - 4 * 28 - 4;
+            int bx = p.x() + p.w() - 4 * step - 4;
             for (int d : deltas) {
                 long target = Math.max(0, Math.min(state.wallet(), currency + d));
-                buttons.add(new UiButton(new Rect(bx, cy, 27, 14), Component.literal((d > 0 ? "+" : "") + d), target != currency,
+                buttons.add(new UiButton(new Rect(bx, cy, step - 1, 14), Component.literal((d > 0 ? "+" : "") + d), target != currency,
                         () -> send(TradeOp.SET_CURRENCY, 0, target)));
-                bx += 28;
+                bx += step;
             }
         }
     }
@@ -186,16 +188,17 @@ public final class TradeScreen extends Screen {
         boolean bothReady = state.myStage() >= 1 && state.theirStage() >= 1;
         long lock = lockLeft();
         buttons.add(new UiButton(new Rect(p.x(), p.y() + 4, bw, 20),
-                Component.translatable(ready ? "ygocraft.trade.unready" : "ygocraft.trade.ready"), true,
+                Component.translatable(ready ? "ygocraft.trade.unready" : "ygocraft.trade.ready"), true, ready ? Theme.Style.STD : Theme.Style.MAIN,
                 () -> send(ready ? TradeOp.UNREADY : TradeOp.READY, 0, 0)));
         Component confirm = lock > 0 && bothReady
                 ? Component.translatable("ygocraft.trade.confirm_in", (lock + 999) / 1000)
                 : Component.translatable("ygocraft.trade.confirm");
         buttons.add(new UiButton(new Rect(p.x() + bw + 4, p.y() + 4, bw, 20), confirm,
-                bothReady && lock == 0 && state.myStage() < 2, () -> send(TradeOp.CONFIRM, 0, 0)));
-        buttons.add(new UiButton(new Rect(p.x() + 2 * (bw + 4), p.y() + 4, bw, 20), Component.translatable("ygocraft.trade.cancel"), true,
+                bothReady && lock == 0 && state.myStage() < 2, Theme.Style.MAIN, () -> send(TradeOp.CONFIRM, 0, 0)));
+        buttons.add(new UiButton(new Rect(p.x() + 2 * (bw + 4), p.y() + 4, bw, 20), Component.translatable("ygocraft.trade.cancel"), true, Theme.Style.DANGER,
                 this::onClose));
-        g.textWithWordWrap(font, Component.translatable("ygocraft.trade.hint"), p.x(), p.y() + 28, p.w(), DIM);
+        Theme.inset(g, new Rect(p.x(), p.y() + 27, p.w(), 21));
+        Theme.fitted(g, font, Component.translatable("ygocraft.trade.hint"), new Rect(p.x() + 4, p.y() + 29, p.w() - 8, 18), DIM);
     }
 
     private void drawTooltip(GuiGraphicsExtractor g, int mx, int my) {
@@ -209,7 +212,7 @@ public final class TradeScreen extends Screen {
             g.nextStratum();                                   // l'infobulle recouvre les textes derrière elle
             String name = info.name();
             int w = font.width(name) + 8, x = Math.min(mx + 10, width - w - 2), y = Math.max(2, my - 14);
-            g.fill(x, y, x + w, y + 14, 0xF0000000);
+            g.fill(x, y, x + w, y + 14, Theme.INK);
             g.outline(x, y, w, 14, GOLD);
             g.text(font, name, x + 4, y + 3, TEXT, false);
             return;
@@ -260,4 +263,9 @@ public final class TradeScreen extends Screen {
     public void testReady() { send(TradeOp.READY, 0, 0); }
 
     public void testConfirm() { send(TradeOp.CONFIRM, 0, 0); }
+
+    /** Tests client : boutons hors de l'écran ou qui se chevauchent. */
+    public List<String> testLayoutProblems() {
+        return DiskFrame.overlaps(width, height, buttons.stream().map(UiButton::rect).toList(), buttons.stream().map(b -> b.label().getString()).toList());
+    }
 }

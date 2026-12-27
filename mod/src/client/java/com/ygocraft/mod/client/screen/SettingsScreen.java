@@ -1,5 +1,6 @@
 package com.ygocraft.mod.client.screen;
 
+import com.ygocraft.mod.client.api.Theme;
 import com.ygocraft.core.settings.ClientSettings;
 import com.ygocraft.mod.client.ClientConfig;
 import com.ygocraft.mod.client.duel.DuelLayout.Rect;
@@ -18,10 +19,9 @@ import java.util.function.UnaryOperator;
  * Chaque clic est enregistré tout de suite ; « Terminé » revient à l'écran précédent (le Classeur).
  */
 public final class SettingsScreen extends Screen {
-    private static final int BG = 0xFF0E1118, PANEL = 0xF0141A28, TEXT = 0xFFFFFFFF, DIM = 0xFFA0A8B8, GOLD = 0xFFFFC83D,
-            ON = 0xFF2E7D4F, OFF = 0xFF5A2E2E, BUTTON = 0xFF2E3B55, BUTTON_HOVER = 0xFF41557D;
+    private static final int TEXT = Theme.TEXT, DIM = Theme.DIM, GOLD = Theme.GOLD;
 
-    private record Row(String key, String hintKey, Component value, int color, Runnable onClick) {}
+    private record Row(String key, String hintKey, Component value, Theme.Style style, Runnable onClick) {}
     private record Hit(Rect rect, Runnable onClick) {}
 
     private final Screen parent;
@@ -53,7 +53,7 @@ public final class SettingsScreen extends Screen {
         Component lang = ClientSettings.AUTO.equals(s.cardLanguage())
                 ? Component.translatable("ygocraft.settings.language.auto", ClientConfig.cardLanguage().toUpperCase(java.util.Locale.ROOT))
                 : Component.literal(s.cardLanguage().toUpperCase(java.util.Locale.ROOT));
-        rows.add(new Row("ygocraft.settings.card_language", "ygocraft.settings.card_language.hint", lang, BUTTON,
+        rows.add(new Row("ygocraft.settings.card_language", "ygocraft.settings.card_language.hint", lang, Theme.Style.STD,
                 () -> update(ClientSettings::nextCardLanguage)));
         rows.add(toggle("ygocraft.settings.custom_back", s.customBack(), () -> {
             update(c -> c.withCustomBack(!c.customBack()));
@@ -63,12 +63,12 @@ public final class SettingsScreen extends Screen {
     }
 
     private static Row toggle(String key, boolean on, Runnable click) {
-        return new Row(key, key + ".hint", Component.translatable(on ? "ygocraft.settings.on" : "ygocraft.settings.off"), on ? ON : OFF, click);
+        return new Row(key, key + ".hint", Component.translatable(on ? "ygocraft.settings.on" : "ygocraft.settings.off"), on ? Theme.Style.ON : Theme.Style.STD, click);
     }
 
     @Override
     public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
-        g.fill(0, 0, width, height, BG);
+        Theme.wall(g, width, height);
     }
 
     @Override
@@ -81,31 +81,29 @@ public final class SettingsScreen extends Screen {
         y += 16;
         for (Row r : rows()) {
             List<net.minecraft.util.FormattedCharSequence> hint = font.split(Component.translatable(r.hintKey()), pw - 100);
-            int rh = Math.max(22, 14 + hint.size() * font.lineHeight);
-            g.fill(px, y, px + pw, y + rh, PANEL);
+            int rh = Math.max(24, 19 + hint.size() * font.lineHeight);
+            Theme.panel(g, new Rect(px, y, pw, rh), false);
             g.text(font, Component.translatable(r.key()), px + 6, y + 4, TEXT, false);
             int hy = y + 14;
             for (var line : hint) { g.text(font, line, px + 6, hy, DIM, false); hy += font.lineHeight; }
             Rect b = new Rect(px + pw - 86, y + (rh - 16) / 2, 80, 16);
-            g.fill(b.x(), b.y(), b.x() + b.w(), b.y() + b.h(), b.contains(mouseX, mouseY) ? BUTTON_HOVER : r.color());
-            g.outline(b.x(), b.y(), b.w(), b.h(), 0xFF6A7FA8);
-            g.centeredText(font, r.value(), b.x() + b.w() / 2, b.y() + 4, TEXT);
+            Theme.button(g, font, b, r.value(), r.style(), true, b.contains(mouseX, mouseY));
             hits.add(new Hit(b, r.onClick()));
             y += rh + 4;
         }
         y = drawSleeves(g, px, y, pw, mouseX, mouseY);
         y = drawCustomBack(g, px, y, pw, mouseX, mouseY);
-        g.text(font, Component.translatable("ygocraft.settings.file", ClientConfig.file().getFileName().toString()), px, y + 2, DIM, false);
+        g.text(font, Component.translatable("ygocraft.settings.file", ClientConfig.file().getFileName().toString()), px, y + 2, DIM, true);
         g.disableScissor();
         maxScroll = Math.max(0, y + 14 + scroll - clipBottom);
         hits.removeIf(h -> h.rect().y() + h.rect().h() > clipBottom || h.rect().y() < 0);   // hors de la zone visible
         urlBox.visible = urlBox.getY() >= 0 && urlBox.getY() + 16 <= clipBottom;
         Rect done = new Rect(width / 2 - 50, height - 24, 100, 18);
-        g.fill(done.x(), done.y(), done.x() + done.w(), done.y() + done.h(), done.contains(mouseX, mouseY) ? BUTTON_HOVER : BUTTON);
-        g.outline(done.x(), done.y(), done.w(), done.h(), 0xFF6A7FA8);
-        g.centeredText(font, Component.translatable("ygocraft.settings.done"), done.x() + done.w() / 2, done.y() + 5, TEXT);
+        Theme.button(g, font, done, Component.translatable("ygocraft.settings.done"), Theme.Style.MAIN, true, done.contains(mouseX, mouseY));
+        Theme.scrollbar(g, px + pw + 4, 6, clipBottom - 12, scroll, clipBottom, clipBottom + maxScroll);
         hits.add(new Hit(done, this::onClose));
         super.extractRenderState(g, mouseX, mouseY, partialTick);
+        Theme.field(g, urlBox);
     }
 
 
@@ -134,15 +132,15 @@ public final class SettingsScreen extends Screen {
      */
     private int drawCustomBack(GuiGraphicsExtractor g, int px, int y, int pw, int mouseX, int mouseY) {
         int h = 64;
-        g.fill(px, y, px + pw, y + h, PANEL);
+        Theme.panel(g, new Rect(px, y, pw, h), false);
         g.text(font, Component.translatable("ygocraft.settings.custom_back.title"), px + 6, y + 4, TEXT, false);
         var preview = com.ygocraft.mod.client.image.ClientImages.cardBack();     // aperçu (et déclenche le chargement)
         if (preview != null)
             g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, preview.id(), px + pw - 24, y + 3, 0f, 0f, 16, 22,
                     preview.width(), preview.height(), preview.width(), preview.height());
         String status = com.ygocraft.mod.client.image.ClientImages.cardBackStatus();
-        g.text(font, Component.translatable("ygocraft.settings.custom_back.status." + status), px + 6, y + 15,
-                "failed".equals(status) ? 0xFFFF6B6B : DIM, false);
+        Theme.fitted(g, font, Component.translatable("ygocraft.settings.custom_back.status." + status), new Rect(px + 6, y + 15, pw - 34, 9),
+                "failed".equals(status) ? Theme.RED : DIM);
         int bw = (pw - 18) / 2;
         button(g, new Rect(px + 6, y + 26, bw, 14), Component.translatable("ygocraft.settings.custom_back.open_folder"), mouseX, mouseY,
                 SettingsScreen::openFolder);
@@ -158,9 +156,7 @@ public final class SettingsScreen extends Screen {
     }
 
     private void button(GuiGraphicsExtractor g, Rect b, Component label, int mouseX, int mouseY, Runnable click) {
-        g.fill(b.x(), b.y(), b.x() + b.w(), b.y() + b.h(), b.contains(mouseX, mouseY) ? BUTTON_HOVER : BUTTON);
-        g.outline(b.x(), b.y(), b.w(), b.h(), 0xFF6A7FA8);
-        g.centeredText(font, label, b.x() + b.w() / 2, b.y() + (b.h() - 8) / 2, TEXT);
+        Theme.button(g, font, b, label, Theme.Style.STD, true, b.contains(mouseX, mouseY));
         hits.add(new Hit(b, click));
     }
 
@@ -183,7 +179,7 @@ public final class SettingsScreen extends Screen {
         var all = com.ygocraft.core.settings.Sleeves.ALL;
         int cw = 16, ch = 23, gap = 4, perRow = Math.max(1, (pw - 12 + gap) / (cw + gap));
         int rows = (all.size() + perRow - 1) / perRow, h = 16 + rows * (ch + gap) + 4;
-        g.fill(px, y, px + pw, y + h, PANEL);
+        Theme.panel(g, new Rect(px, y, pw, h), false);
         g.text(font, Component.translatable("ygocraft.settings.sleeve"), px + 6, y + 4, TEXT, false);
         String current = ClientConfig.current().sleeve();
         for (int i = 0; i < all.size(); i++) {
@@ -191,7 +187,7 @@ public final class SettingsScreen extends Screen {
             Rect r = new Rect(px + 6 + (i % perRow) * (cw + gap), y + 16 + (i / perRow) * (ch + gap), cw, ch);
             SleeveRenderer.draw(g, new com.ygocraft.mod.client.duel.DuelLayout.Rect(r.x(), r.y(), r.w(), r.h()), id);
             if (id.equals(current)) g.outline(r.x() - 2, r.y() - 2, r.w() + 4, r.h() + 4, GOLD);
-            else if (r.contains(mouseX, mouseY)) g.outline(r.x() - 1, r.y() - 1, r.w() + 2, r.h() + 2, 0xFFB0B8C8);
+            else if (r.contains(mouseX, mouseY)) g.outline(r.x() - 1, r.y() - 1, r.w() + 2, r.h() + 2, Theme.TEXT);
             hits.add(new Hit(r, () -> chooseSleeve(id)));
         }
         return y + h + 4;

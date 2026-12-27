@@ -114,15 +114,18 @@ Réglages client (`ClientSettings`) : `responsePrompts`, `highlightPlayable` dé
 à l'adversaire qu'on n'avait rien. Ces réglages ne changent jamais les règles côté serveur.
 
 ## 6. Autres écrans (mêmes principes)
+* **Style commun** « Tombeau du Pharaon » : `client.api.Theme` (couleurs, murs, panneaux, boutons, champs, textes qui rétrécissent), textures
+  `gui/sprites/tomb/`. Tout écran, aussi ceux de YGO Academy, passe par lui ; aucune couleur ni cadre à part. `ThemeClientTest`
+  capture chaque écran en fr et en, de 320×240 à 1920×1080, et clique dans le Classeur avec la vraie souris.
 * `BinderScreen` (clic droit sur le Classeur) : grille paginée (le serveur envoie 40 cartes/page). Filtres cumulables
   calculés par le serveur (`CollectionQuery.Filter`, transmis tel quel dans `CollectionRequest`, masques de bits) :
   type de carte, attribut, niveau, type de monstre, sous-type de Magie/Piège + recherche par nom — OU à l'intérieur d'un
   critère, ET entre critères. Tri par type / nom / niveau / ATK / DEF / nombre, croissant ou décroissant (Magies/Pièges
   toujours en fin pour niveau/ATK/DEF). La page renvoie aussi les attributs / types / niveaux présents dans la collection
-  pour n'afficher que des pastilles utiles.
-  Onglet **Decks** (même écran) : le panneau de droite devient le gestionnaire (◀ nom modifiable ▶, Nouveau / Renommer /
-  Dupliquer / Supprimer avec confirmation / Utiliser en duel, Ajout au Main ou au Side), compteurs, problèmes du
-  `DeckValidator`, liste des cartes (clic = retirer un exemplaire). Clic sur une carte de la collection = l'ajouter
+  pour ne proposer que des choix utiles. Panneau « Filtres » : une liste déroulante par critère (`drawField` / `drawMenu`).
+  Onglet **Decks** (même écran) : le panneau de droite devient le gestionnaire (nom modifiable, Utiliser en duel, menu « Actions » :
+  Renommer / Dupliquer / Couverture / Exporter / Importer / Supprimer avec confirmation ; Ajout au Main ou au Side), problèmes du
+  `DeckValidator`, cartes en images à la suite dans l'ordre Monstres, Magies, Pièges (survol = fiche complète, clic = retirer un exemplaire). Clic sur une carte de la collection = l'ajouter
   (refus immédiat si plus d'exemplaires que possédés, > 3 copies ou section pleine). `/ygo duel` utilise le deck actif,
   revalidé à chaque duel (refus détaillé dans le chat s'il est invalide) ; sans deck actif → deck de prêt aléatoire.
 * `TradeScreen` (`/ygo trade <joueur>` puis [Accepter]) : collection à gauche (clic = offrir), mon offre / son offre + pièces à droite ; double confirmation « Prêt » puis « Confirmer », verrou de 3 s après toute modification ou mise en Prêt ; messages `TradeAction` (C2S 6) / `TradeState` (S2C 109). Fermer l’écran = annuler.

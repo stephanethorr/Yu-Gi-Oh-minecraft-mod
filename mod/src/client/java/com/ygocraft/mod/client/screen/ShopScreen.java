@@ -1,5 +1,6 @@
 package com.ygocraft.mod.client.screen;
 
+import com.ygocraft.mod.client.api.Theme;
 import com.ygocraft.core.protocol.Message;
 import com.ygocraft.mod.client.data.ClientCardData;
 import com.ygocraft.mod.client.duel.DuelLayout.Rect;
@@ -21,11 +22,12 @@ import java.util.List;
  * Le serveur décide de tout (solde, déblocage, tirage) ; l'écran ne fait qu'afficher.
  */
 public final class ShopScreen extends Screen {
-    private static final int BG = 0xFF0E1118, PANEL = 0xF0141A28, TEXT = 0xFFFFFFFF, DIM = 0xFFA0A8B8, GOLD = 0xFFFFC83D,
-            RED = 0xFFFF5A5A, BUTTON = 0xFF2E3B55, BUTTON_HOVER = 0xFF41557D, BUTTON_OFF = 0xFF262A33;
+    private static final int TEXT = Theme.TEXT, DIM = Theme.DIM, GOLD = Theme.GOLD, RED = Theme.RED;
     private static final long REVEAL_MS = 320, FLIP_MS = 160;
 
-    private record UiButton(Rect rect, Component label, boolean enabled, Runnable onClick) {}
+    private record UiButton(Rect rect, Component label, boolean enabled, Theme.Style style, Runnable onClick) {
+        UiButton(Rect rect, Component label, boolean enabled, Runnable onClick) { this(rect, label, enabled, Theme.Style.STD, onClick); }
+    }
 
     private Message.ShopState state;
     private Message.BoosterOpened opening;       // non nul = mode ouverture
@@ -85,11 +87,11 @@ public final class ShopScreen extends Screen {
         Component maxLabel = Component.translatable("ygocraft.shop.buy_max", max);
         int maxW = Math.max(52, font.width(maxLabel) + 8);
         int x = right - maxW;
-        buttons.add(new UiButton(new Rect(x, y, maxW, h), maxLabel, max >= 1, () -> buy(item.id(), Message.BuyBooster.MAX)));
+        buttons.add(new UiButton(new Rect(x, y, maxW, h), maxLabel, max >= 1, Theme.Style.MAIN, () -> buy(item.id(), Message.BuyBooster.MAX)));
         for (int i = specs.length - 1; i >= 0; i--) {
             int n = specs[i][0], w = specs[i][1];
             x -= w + 4;
-            buttons.add(new UiButton(new Rect(x, y, w, h), Component.literal("x" + n), max >= n, () -> buy(item.id(), n)));
+            buttons.add(new UiButton(new Rect(x, y, w, h), Component.literal("x" + n), max >= n, Theme.Style.MAIN, () -> buy(item.id(), n)));
         }
     }
 
@@ -97,7 +99,7 @@ public final class ShopScreen extends Screen {
 
     @Override
     public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
-        g.fill(0, 0, width, height, BG);
+        Theme.wall(g, width, height);
     }
 
     @Override
@@ -109,18 +111,16 @@ public final class ShopScreen extends Screen {
         buttons.clear();
         cardHits.clear();
         Component title = Component.translatable("ygocraft.shop.title");
-        g.text(font, title, 12, 10, GOLD, true);
-        WalletHud.amount(g, font, state.wallet(), 12 + font.width(title) + 20, 9, GOLD);   // pièce + solde
+        Theme.topBar(g, width, 20);
+        g.text(font, title, 12, 6, GOLD, true);
+        WalletHud.amount(g, font, state.wallet(), 12 + font.width(title) + 20, 5, GOLD);   // pièce + solde
         if (opening != null) drawOpening(g);
         else if (contents != null) drawContents(g);
         if (opening != null || contents != null) drawDetailPanel(g);
         else drawCatalog(g);
         for (UiButton b : buttons) {
             Rect r = b.rect();
-            int bg = !b.enabled() ? BUTTON_OFF : r.contains(mouseX, mouseY) ? BUTTON_HOVER : BUTTON;
-            g.fill(r.x(), r.y(), r.x() + r.w(), r.y() + r.h(), bg);
-            g.outline(r.x(), r.y(), r.w(), r.h(), b.enabled() ? 0xFF6A7FA8 : 0xFF3A3F4A);
-            g.centeredText(font, b.label(), r.x() + r.w() / 2, r.y() + (r.h() - 8) / 2, b.enabled() ? TEXT : DIM);
+            Theme.button(g, font, r, b.label(), b.style(), b.enabled(), r.contains(mouseX, mouseY));
         }
         super.extractRenderState(g, mouseX, mouseY, partialTick);
     }
@@ -153,8 +153,7 @@ public final class ShopScreen extends Screen {
             Rect t = new Rect(x, y, tileW, tileH);
             tileRects.put(item.id(), t);
             if (y + tileH < areaTop || y > areaBottom) continue;           // hors de la zone visible
-            g.fill(t.x(), t.y(), t.x() + t.w(), t.y() + t.h(), PANEL);
-            g.outline(t.x(), t.y(), t.w(), t.h(), 0xFF6A4FA0);
+            Theme.panel(g, t, false);
             int coverH = tileH - 12, coverW = (int) (coverH * 59.0 / 86.0);
             drawPack(g, item, new Rect(t.x() + 6, t.y() + 6, coverW, coverH));
             int tx = t.x() + coverW + 14, tw = t.w() - coverW - 20, ty = t.y() + 6;
@@ -170,7 +169,7 @@ public final class ShopScreen extends Screen {
                 int oy = ty + (i / 2) * 10;
                 if (oy + 8 > oddsBottom) break;
                 Component line = Component.translatable("ygocraft.rarity." + o.rarity()).append(" : " + (o.permille() / 10.0) + " %");
-                g.text(font, font.plainSubstrByWidth(line.getString(), colW - 4), tx + (i % 2) * colW, oy, rarityColor(o.rarity()), false);
+                Theme.fitted(g, font, line, new Rect(tx + (i % 2) * colW, oy, colW - 4, 9), rarityColor(o.rarity()));
             }
             int right = t.x() + t.w() - 6;
             if (item.locked()) {                               // extension pas encore débloquée : grisé + cadenas
@@ -190,19 +189,18 @@ public final class ShopScreen extends Screen {
         g.disableScissor();
         if (catalogMaxScroll > 0) {                            // barre de défilement (glissable)
             Rect bar = scrollBar(), thumb = scrollThumb();
-            g.fill(bar.x(), bar.y(), bar.x() + bar.w(), bar.y() + bar.h(), 0xFF1B2233);
+            Theme.inset(g, bar);
             boolean hot = draggingBar || thumb.contains(mouseX, mouseY);
-            g.fill(thumb.x(), thumb.y(), thumb.x() + thumb.w(), thumb.y() + thumb.h(), hot ? GOLD : 0xFF6A7FA8);
+            g.fill(thumb.x(), thumb.y(), thumb.x() + thumb.w(), thumb.y() + thumb.h(), hot ? GOLD : Theme.GOLD_DARK);
         }
     }
 
     private static final int TAB_W = 76;
 
-    /** Onglet de la boutique ; l'onglet ouvert est souligné. */
+    /** Onglet de la boutique ; l'onglet ouvert est enfoncé. */
     private void tab(GuiGraphicsExtractor g, int x, String key, boolean special) {
-        buttons.add(new UiButton(new Rect(x, 22, TAB_W, 16), Component.translatable(key), true,
+        buttons.add(new UiButton(new Rect(x, 22, TAB_W, 16), Component.translatable(key), true, specialTab == special ? Theme.Style.ON : Theme.Style.STD,
                 () -> { specialTab = special; catalogScroll = 0; }));
-        if (specialTab == special) g.fill(x, 38, x + TAB_W, 40, GOLD);
     }
 
     private Rect scrollBar() { return new Rect(width - 12 - 6, catalogArea.y(), 6, catalogArea.h()); }
@@ -233,7 +231,7 @@ public final class ShopScreen extends Screen {
      */
     private void drawLocked(GuiGraphicsExtractor g, Rect tile, Rect cover, int textX) {
         g.nextStratum();
-        g.fill(tile.x(), tile.y(), tile.x() + tile.w(), tile.y() + tile.h(), 0xB0181A20);
+        g.fill(tile.x(), tile.y(), tile.x() + tile.w(), tile.y() + tile.h(), 0xB01C1512);
         int unit = Math.max(2, Math.min(cover.w(), cover.h()) / 14);     // taille d'un « pixel » du cadenas
         drawPadlock(g, cover.x() + cover.w() / 2, cover.y() + cover.h() / 2, unit);
         g.text(font, Component.translatable("ygocraft.shop.locked"), textX, tile.y() + tile.h() - 36, 0xFFE0E0E0, true);
@@ -281,9 +279,11 @@ public final class ShopScreen extends Screen {
         long intro = fx && openingStart != 0 ? INTRO_MS : 0;
         if (elapsed < intro) { drawPackIntro(g, elapsed); return; }
         elapsed -= intro;
-        int cols = Math.min(cards.size(), 9);
-        int rows = (cards.size() + cols - 1) / cols;
-        int cardW = Math.min((width - 40 - panelW()) / cols - 8, (int) ((height - 110) / rows / (86.0 / 59.0)) - 4);
+        int cols = 1, cardW = 0;                               // le nombre de colonnes qui donne les plus grandes cartes
+        for (int c = 1; c <= Math.min(cards.size(), 9); c++) {
+            int w = Math.min((width - 40 - panelW()) / c - 8, (int) (((height - 80) / ((cards.size() + c - 1) / c) - 22) * 59.0 / 86.0));
+            if (w > cardW) { cardW = w; cols = c; }
+        }
         int cardH = (int) Math.round(cardW * 86.0 / 59.0);
         int gridW = cols * (cardW + 8) - 8, left = (width - panelW() - 8 - gridW) / 2, top = 40;
         com.ygocraft.core.booster.RevealTier loudest = com.ygocraft.core.booster.RevealTier.NONE;
@@ -383,11 +383,11 @@ public final class ShopScreen extends Screen {
             int n = lastCount == Message.BuyBooster.MAX ? max : lastCount;
             Component label = lastCount == 1 ? Component.translatable("ygocraft.shop.again", item.price())
                     : Component.translatable("ygocraft.shop.again_bulk", n, item.price() * n);
-            int w = Math.max(130, font.width(label) + 10);
-            buttons.add(new UiButton(new Rect(cx - 4 - w, by, w, 20), label, n >= 1 && max >= n,
+            int w = Math.min(cx - 10, Math.max(130, font.width(label) + 10));
+            buttons.add(new UiButton(new Rect(cx - 4 - w, by, w, 20), label, n >= 1 && max >= n, Theme.Style.MAIN,
                     () -> buy(item.id(), lastCount)));
         }
-        buttons.add(new UiButton(new Rect(item != null ? cx + 4 : cx - 65, by, 130, 20), Component.translatable("ygocraft.shop.back"), true,
+        buttons.add(new UiButton(new Rect(item != null ? cx + 4 : cx - 65, by, item != null ? Math.min(130, cx - 10) : 130, 20), Component.translatable("ygocraft.shop.back"), true,
                 () -> { opening = null; YgoClientNetworking.send(new Message.ShopRequest()); }));
     }
 
@@ -457,7 +457,7 @@ public final class ShopScreen extends Screen {
             Rect r = badges.get(i);
             String t = "×" + badgeOf.get(i).count();
             int bw = font.width(t) + 4;
-            g.fill(r.x() + r.w() - bw, r.y(), r.x() + r.w(), r.y() + 10, 0xE0101420);
+            g.fill(r.x() + r.w() - bw, r.y(), r.x() + r.w(), r.y() + 10, Theme.INK);
             g.text(font, t, r.x() + r.w() - bw + 2, r.y() + 1, GOLD, false);
         }
         openingFooter(g, elapsed > (n + 1) * BULK_REVEAL_MS);
@@ -494,7 +494,7 @@ public final class ShopScreen extends Screen {
         Message.ShopItem item = state.items().stream().filter(it -> it.id().equals(contents.boosterId())).findFirst().orElse(null);
         Component title = Component.translatable("ygocraft.shop.contents_title", item == null ? contents.boosterId() : displayName(item).getString(),
                 contents.cards().size());
-        g.text(font, title, 12, 26, GOLD, true);
+        g.text(font, title, 12, 25, GOLD, true);
         int gridW = width - 24 - panelW() - 8;
         int cols = Math.max(3, gridW / 44), cardW = gridW / cols - 6, cardH = (int) Math.round(cardW * 86.0 / 59.0);
         int rows = Math.max(1, (height - 40 - 60) / (cardH + 12));
@@ -525,13 +525,14 @@ public final class ShopScreen extends Screen {
         buttons.add(new UiButton(new Rect(12, by, 24, 20), Component.literal("<"), contentsPage > 0, () -> contentsPage--));
         g.centeredText(font, Component.literal((contentsPage + 1) + " / " + pages), 12 + 24 + 22, by + 6, DIM);
         buttons.add(new UiButton(new Rect(12 + 24 + 44, by, 24, 20), Component.literal(">"), contentsPage < pages - 1, () -> contentsPage++));
+        int bw = Math.min(100, (width - 126) / 2);
         if (item != null) {
             boolean affordable = state.wallet() >= item.price();
-            buttons.add(new UiButton(new Rect(width - 218, by, 100, 20),
-                    Component.translatable(affordable ? "ygocraft.shop.buy" : "ygocraft.shop.too_expensive"), affordable,
+            buttons.add(new UiButton(new Rect(width - 18 - 2 * bw, by, bw, 20),
+                    Component.translatable(affordable ? "ygocraft.shop.buy" : "ygocraft.shop.too_expensive"), affordable, Theme.Style.MAIN,
                     () -> { contents = null; buy(item.id()); }));
         }
-        buttons.add(new UiButton(new Rect(width - 112, by, 100, 20), Component.translatable("ygocraft.shop.back"), true,
+        buttons.add(new UiButton(new Rect(width - 12 - bw, by, bw, 20), Component.translatable("ygocraft.shop.back"), true,
                 () -> contents = null));
     }
 
@@ -543,8 +544,8 @@ public final class ShopScreen extends Screen {
         long id = focusedCard;
         for (CardHit h : cardHits) if (h.rect().contains(mouseX, mouseY)) id = h.cardId();
         if (id == 0) {
-            g.fill(p.x(), p.y(), p.x() + p.w(), p.y() + p.h(), CardDetailPanel.PANEL);
-            g.textWithWordWrap(font, Component.translatable("ygocraft.shop.detail_hint"), p.x() + 6, p.y() + 6, p.w() - 12, DIM);
+            Theme.panel(g, p, false);
+            g.textWithWordWrap(font, Component.translatable("ygocraft.shop.detail_hint"), p.x() + 7, p.y() + 7, p.w() - 14, DIM);
             return;
         }
         if (id != detailShown) { detailShown = id; detailScroll = 0; }
@@ -682,4 +683,9 @@ public final class ShopScreen extends Screen {
     public Message.BoosterContents contentsShown() { return contents; }
 
     public void testShowContents(String boosterId) { YgoClientNetworking.send(new Message.BoosterContentsRequest(boosterId)); }
+
+    /** Tests client : boutons hors de l'écran ou qui se chevauchent. */
+    public List<String> testLayoutProblems() {
+        return DiskFrame.overlaps(width, height, buttons.stream().map(UiButton::rect).toList(), buttons.stream().map(b -> b.label().getString()).toList());
+    }
 }
