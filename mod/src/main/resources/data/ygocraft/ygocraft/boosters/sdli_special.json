@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Realm of Light Structure Deck"
+  },
+  "category": "special",
+  "price": 1000,
+  "sets": [
+    "SDLI"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [],
+  "cover_card": 52665542,
+  "image_url": "https://images.ygoprodeck.com/images/sets/SDLI.jpg"
+}

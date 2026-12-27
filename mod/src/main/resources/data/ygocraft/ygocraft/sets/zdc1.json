@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "ZDC1",
+  "name": {
+    "en": "Yu-Gi-Oh! ZEXAL World Duel Carnival promotional cards"
+  },
+  "release_date": "2014-06-26",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 3,
+  "cards": "ygocraft:cards/zdc1.json",
+  "boosters": [
+    "ygocraft:zdc1_special"
+  ],
+  "cover_card": 24731453
+}

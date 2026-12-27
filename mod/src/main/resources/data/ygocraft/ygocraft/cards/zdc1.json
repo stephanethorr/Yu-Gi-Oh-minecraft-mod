@@ -1,0 +1,73 @@
+{
+  "format": 1,
+  "set": "ZDC1",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-27",
+  "cards": [
+    {
+      "id": 24731453,
+      "set_number": "ZDC1-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Snow Plow Hustle Rustle",
+        "fr": "Chasse-Neige Grande Vitesse"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 10,
+      "atk": 2500,
+      "def": 3000,
+      "text": {
+        "en": "When your opponent's monster declares a direct attack, while you control a card(s) in your Spell & Trap Zone: You can Special Summon this card from your hand, then destroy as many cards in your Spell & Trap Zone as possible, and if you do, inflict 200 damage to your opponent for each destroyed card. You cannot Special Summon any monsters, except Machine monsters.",
+        "fr": "Lorsqu'un monstre de votre adversaire déclare une attaque directe, tant que vous contrôlez une ou plusieurs cartes dans votre Zone Magie & Piège : vous pouvez Invoquer Spécialement cette carte depuis votre main, puis détruisez autant de cartes dans votre Zone Magie & Piège que possible, et si vous le faites, infligez 200 points de dommages à votre adversaire pour chaque carte détruite. Vous ne pouvez pas Invoquer Spécialement de monstres (monstres Machine exclus)."
+      },
+      "image": {
+        "id": 24731453
+      }
+    },
+    {
+      "id": 51126152,
+      "set_number": "ZDC1-EN002",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Night Express Knight",
+        "fr": "Chevalier Night Express"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 10,
+      "atk": 3000,
+      "def": 3000,
+      "text": {
+        "en": "Cannot be Special Summoned from the Deck. You can Normal Summon this card without Tributing, but its original ATK becomes 0.",
+        "fr": "Non Invocable Spécialement depuis le Deck. Vous pouvez Invoquer Normalement cette carte sans Sacrifices, mais son ATK d'origine devient 0."
+      },
+      "image": {
+        "id": 51126152
+      }
+    },
+    {
+      "id": 97520701,
+      "set_number": "ZDC1-EN003",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Special Schedule",
+        "fr": "Programme Spécial"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 Machine monster in your GY with 3000 or more ATK; Special Summon that target in Defense Position. If this Set card is sent from the field to the GY: You can target 1 Level 10 Machine monster in your GY; add that target to your hand. You can only activate 1 \"Special Schedule\" per turn.",
+        "fr": "Ciblez 1 monstre Machine avec min. 3000 ATK dans votre Cimetière ; Invoquez Spécialement la cible en Position de Défense. Si cette carte Posée est envoyée depuis le Terrain au Cimetière : vous pouvez cibler 1 monstre Machine de Niveau 10 dans votre Cimetière ; ajoutez la cible à votre main. Vous ne pouvez activer qu'1 \"Programme Spécial\" par tour."
+      },
+      "image": {
+        "id": 97520701
+      }
+    }
+  ]
+}

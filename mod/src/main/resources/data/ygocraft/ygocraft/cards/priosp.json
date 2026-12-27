@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "PRIOSP",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-27",
+  "cards": [
+    {
+      "id": 20292186,
+      "set_number": "PRIO-ENSP1",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Artifact Scythe",
+        "fr": "Faux - Artéfact"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 5,
+      "atk": 2200,
+      "def": 900,
+      "text": {
+        "en": "You can Set this card from your hand to your Spell & Trap Zone as a Spell. During your opponent's turn, if this Set card in the Spell & Trap Zone is destroyed and sent to your GY: Special Summon it. If this card is Special Summoned during your opponent's turn: Your opponent cannot Special Summon monsters from the Extra Deck for the rest of this turn.",
+        "fr": "Vous pouvez Poser cette carte depuis votre main dans votre Zone Magie & Piège comme une Magie. Durant le tour de votre adversaire, si cette carte Posée dans la Zone Magie & Piège est détruite et envoyée à votre Cimetière : Invoquez-la Spécialement. Si cette carte est Invoquée Spécialement durant le tour de votre adversaire : le reste de ce tour, votre adversaire ne peut pas Invoquer Spécialement de monstres depuis l'Extra Deck."
+      },
+      "image": {
+        "id": 20292186
+      }
+    }
+  ]
+}

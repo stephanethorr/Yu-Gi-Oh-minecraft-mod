@@ -1,0 +1,29 @@
+{
+  "format": 1,
+  "set": "YZ05",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-27",
+  "cards": [
+    {
+      "id": 75253697,
+      "set_number": "YZ05-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Number 72: Shogi Rook"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast_warrior",
+      "rank": 6,
+      "atk": 2500,
+      "def": 1200,
+      "text": {
+        "en": "2 Level 6 monsters\nOnce per turn: You can detach 2 Xyz Materials from this card, then target 1 face-up monster your opponent controls and 1 Set Spell/Trap Card your opponent controls; destroy them, but any battle damage your opponent takes is halved for the rest of this turn."
+      },
+      "image": {
+        "id": 75253697
+      }
+    }
+  ]
+}

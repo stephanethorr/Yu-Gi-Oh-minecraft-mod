@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "PRIOSP",
+  "name": {
+    "en": "Primal Origin Sneak Peek Participation Card"
+  },
+  "release_date": "2014-05-10",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/priosp.json",
+  "boosters": [
+    "ygocraft:priosp_special"
+  ],
+  "cover_card": 20292186
+}

@@ -1,0 +1,1091 @@
+{
+  "format": 1,
+  "set": "DRLG",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-27",
+  "cards": [
+    {
+      "id": 80019195,
+      "set_number": "DRLG-EN001",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Legendary Knight Timaeus",
+        "fr": "Chevalier Légendaire Timée"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 8,
+      "atk": 2800,
+      "def": 1800,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must be Special Summoned with \"Legend of Heart\". When this card is Special Summoned: You can target 1 face-up Spell/Trap on the field; banish that target. When this card is targeted for an attack: You can target 1 Spell in your GY; Set that target.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Uniquement Invocable Spécialement avec \"Légende du Cœur\". Lorsque cette carte est Invoquée Spécialement : vous pouvez cibler 1 Magie/Piège face recto sur le Terrain ; bannissez la cible. Lorsque cette carte est ciblée par une attaque : vous pouvez cibler 1 Magie dans votre Cimetière ; Posez la cible."
+      },
+      "image": {
+        "id": 80019195
+      }
+    },
+    {
+      "id": 16404809,
+      "set_number": "DRLG-EN002",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Kuribandit",
+        "fr": "Kuribandit"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 3,
+      "atk": 1000,
+      "def": 700,
+      "text": {
+        "en": "During the End Phase, if this card was Normal Summoned this turn: You can Tribute this card; excavate the top 5 cards of your Deck, you can add 1 excavated Spell/Trap to your hand, also send the remaining cards to the GY.",
+        "fr": "Durant la End Phase, si cette carte a été Invoquée Normalement ce tour : vous pouvez Sacrifier cette carte ; dévoilez les 5 cartes du dessus de votre Deck, vous pouvez ajouter 1 Magie/Piège dévoilé à votre main, et aussi, envoyez les cartes restantes au Cimetière."
+      },
+      "image": {
+        "id": 16404809
+      }
+    },
+    {
+      "id": 75380687,
+      "set_number": "DRLG-EN003",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Amulet Dragon",
+        "fr": "Dragon Amulette"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "level": 8,
+      "atk": 2900,
+      "def": 2500,
+      "text": {
+        "en": "\"Dark Magician\" + 1 Dragon monster\r\nMust be Fusion Summoned with the above Fusion Materials or with \"The Eye of Timaeus\". If this card is Special Summoned: Target any number of Spells in any GY(s) (min.1); banish those targets, and if you do, this card gains 100 ATK for each card banished by this effect. If this card is destroyed: You can target 1 Spellcaster monster in your GY; Special Summon that target.",
+        "fr": "\"Magicien Sombre\" + 1 monstre Dragon\nUniquement Invocable par Fusion avec les Matériels Fusion ci-dessus ou avec \"L'Œil de Timée\". Si cette carte est Invoquée Spécialement : ciblez un nombre de votre choix de Magies dans les Cimetières (min. 1) ; bannissez les cibles, et si vous le faites, cette carte gagne 100 ATK pour chaque carte bannie par cet effet. Si cette carte est détruite : vous pouvez cibler 1 monstre Magicien dans votre Cimetière ; Invoquez Spécialement la cible."
+      },
+      "image": {
+        "id": 75380687
+      }
+    },
+    {
+      "id": 43892409,
+      "set_number": "DRLG-EN004",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Dark Magician Girl the Dragon Knight"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "level": 7,
+      "atk": 2600,
+      "def": 1700,
+      "text": {
+        "en": "\"Dark Magician Girl\" + 1 Dragon monster\r\nMust be Fusion Summoned with the above Fusion Materials or with \"The Eye of Timaeus\". Once per turn (Quick Effect): You can send 1 card from your hand to the GY, then target 1 face-up card on the field; destroy that target."
+      },
+      "image": {
+        "id": 43892409
+      }
+    },
+    {
+      "id": 1784686,
+      "set_number": "DRLG-EN005",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "The Eye of Timaeus",
+        "fr": "L'Œil de Timée"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "(This card is also always treated as \"Legendary Dragon Timaeus\".)\nTarget 1 \"Dark Magician\" monster you control; Fusion Summon 1 Fusion Monster from your Extra Deck that lists that monster on the field as Fusion Material, using it as the Fusion Material. You can only activate 1 \"The Eye of Timaeus\" per turn.",
+        "fr": "(Cette carte est toujours aussi traitée comme \"Dragon Légendaire Timée\".)\nCiblez 1 monstre \"Magicien Sombre\" ou \"Magicienne des Ténèbres\" que vous contrôlez ; Invoquez par Fusion 1 Monstre Fusion qui mentionne le monstre sur le Terrain comme Matériel depuis votre Extra Deck, en l'utilisant comme le Matériel Fusion. Vous ne pouvez activer qu'1 \"L'Œil de Timée\" par tour."
+      },
+      "image": {
+        "id": 1784686
+      }
+    },
+    {
+      "id": 89397517,
+      "set_number": "DRLG-EN006",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Legend of Heart",
+        "fr": "Légende du Cœur"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Pay 2000 LP and Tribute 1 Warrior monster; banish up to 3 \"Legendary Dragon\" Spells with different names from your hand and/or GY, and if you do, Special Summon that many \"Legendary Knight\" monsters with different names from your hand, Deck, and/or GY. You can only activate 1 \"Legend of Heart\" per turn.",
+        "fr": "Payez 2000 LP et Sacrifiez 1 monstre Guerrier ; bannissez max. 3 Magies \"Dragon Légendaire\" de noms différents depuis votre main et/ou Cimetière, et si vous le faites, Invoquez Spécialement autant de monstres \"Chevalier Légendaire\" de noms différents depuis votre main, Deck et/ou Cimetière. Vous ne pouvez activer qu'1 \"Légende du Cœur\" par tour."
+      },
+      "image": {
+        "id": 89397517
+      }
+    },
+    {
+      "id": 15381252,
+      "set_number": "DRLG-EN007",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Berserker Soul",
+        "fr": "Âme du Guerrier Ancien"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "When a monster you control inflicts 1500 or less damage to your opponent by a direct attack: Discard your entire hand (min. 1); excavate the top card of your Deck, and if it is a Monster Card, send it to the Graveyard, and if you do that, inflict 500 damage to your opponent, then repeat this effect up to 7 more times or until you excavate a non-Monster Card. If a non-Monster Card is excavated, place it on the top of your Deck. You can only activate 1 \"Berserker Soul\" per turn.",
+        "fr": "Lorsqu'un monstre que vous contrôlez inflige max. 1500 points de dommages à votre adversaire par une attaque directe : défaussez toute votre main (min. 1) ; dévoilez la carte du dessus de votre Deck, et si c'est une Carte Monstre, envoyez-la au Cimetière, et si vous faites ça, infligez 500 points de dommages à votre adversaire, puis répétez cet effet max. 7 fois ou jusqu'à dévoiler une Carte non-Monstre. Si une Carte non-Monstre est dévoilée, placez-la au-dessus de votre Deck. Vous ne pouvez activer qu'1 \"Âme du Guerrier Ancien\" par tour."
+      },
+      "image": {
+        "id": 15381252
+      }
+    },
+    {
+      "id": 42776960,
+      "set_number": "DRLG-EN008",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Relay Soul",
+        "fr": "Relais d'Âme"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Special Summon 1 monster from your hand. While it is face-up on your side of the field, you take no damage. When it leaves the field, your opponent wins the Duel.",
+        "fr": "Invoquez Spécialement 1 monstre depuis votre main. Tant qu'il est face recto sur votre Terrain, vous ne recevez aucun dommage. Lorsqu'il quitte le Terrain, votre adversaire gagne le Duel."
+      },
+      "image": {
+        "id": 42776960
+      }
+    },
+    {
+      "id": 34022290,
+      "set_number": "DRLG-EN009",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Guardian Eatos",
+        "fr": "Gardien Eatos"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "fairy",
+      "level": 8,
+      "atk": 2500,
+      "def": 2000,
+      "text": {
+        "en": "If you have no monsters in your Graveyard, you can Special Summon this card (from your hand). You can send 1 of your Equip Spell Cards equipped to this card to the Graveyard, then target up to 3 monsters in your opponent's Graveyard; banish those targets, and if you do, this card gains 500 ATK for each monster banished by this effect, until the end of this turn.",
+        "fr": "Si vous n'avez aucun monstre dans votre Cimetière, vous pouvez Invoquer Spécialement cette carte (depuis votre main). Vous pouvez envoyer 1 de vos Magies d'Équipement équipées à cette carte au Cimetière, puis ciblez max. 3 monstres dans le Cimetière de votre adversaire ; bannissez les cibles, et si vous le faites, cette carte gagne 500 ATK pour chaque monstre banni par cet effet jusqu'à la fin de ce tour."
+      },
+      "image": {
+        "id": 34022290
+      }
+    },
+    {
+      "id": 18175965,
+      "set_number": "DRLG-EN010",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Guardian Dreadscythe",
+        "fr": "Gardien Assassin à la Faux"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 8,
+      "atk": 2500,
+      "def": 2000,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must be Special Summoned by its own effect, and cannot be Special Summoned by other ways. If a \"Guardian Eatos\" is destroyed by battle or card effect and sent to your Graveyard: You can Special Summon this card from your hand. When this card is Special Summoned: You can equip 1 \"Reaper Scythe - Dreadscythe\" from your Deck to this card. You cannot Normal or Special Summon monsters (but you can Normal Set). If this card is sent from the field to the Graveyard: Send 1 card from your hand to the Graveyard, and if you do, Special Summon this card from the Graveyard.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Uniquement Invocable Spécialement par son propre effet. Si \"Gardien Eatos\" est détruit au combat ou par un effet de carte, et envoyé à votre Cimetière : vous pouvez Invoquer Spécialement cette carte depuis votre main. Lorsque cette carte est Invoquée Spécialement : vous pouvez équiper 1 \"La Faux de la Grande Faucheuse\" depuis votre Deck à cette carte. Vous ne pouvez Invoquer ni Normalement ni Spécialement de monstres (mais vous pouvez Poser Normalement). Si cette carte est envoyée depuis le Terrain au Cimetière : envoyez 1 carte depuis votre main au Cimetière, et si vous le faites, Invoquez Spécialement cette carte depuis le Cimetière."
+      },
+      "image": {
+        "id": 18175965
+      }
+    },
+    {
+      "id": 55569674,
+      "set_number": "DRLG-EN011",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Celestial Sword - Eatos",
+        "fr": "Épée Céleste - Eatos"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "(This card is always treated as a \"Noble Arms\" card.)\nThe equipped monster gains 500 ATK. When this card is sent from the field to the Graveyard: You can target 1 \"Guardian Eatos\" you control; it gains 500 ATK for each banished monster.",
+        "fr": "(Cette carte est toujours traitée comme une carte \"Armes Nobles\".)\nLe monstre équipé gagne 500 ATK. Lorsque cette carte est envoyée depuis le Terrain au Cimetière : vous pouvez cibler 1 \"Gardien Eatos\" que vous contrôlez ; il gagne 500 ATK pour chaque monstre banni."
+      },
+      "image": {
+        "id": 55569674
+      }
+    },
+    {
+      "id": 81954378,
+      "set_number": "DRLG-EN012",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Reaper Scythe - Dreadscythe",
+        "fr": "La Faux de la Grande Faucheuse"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Equip only to \"Guardian Dreadscythe\". It gains 500 ATK for each monster in the Graveyards.",
+        "fr": "Équipable uniquement à \"Gardien Assassin à la Faux\". Il gagne 500 ATK pour chaque monstre dans les Cimetières."
+      },
+      "image": {
+        "id": 81954378
+      }
+    },
+    {
+      "id": 17052477,
+      "set_number": "DRLG-EN013",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Guarded Treasure",
+        "fr": "Trésor Protégé"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Activate this card by discarding 5 cards; draw 2 cards. While this card is on the field, draw 2 cards instead of 1 for your normal draw during your Draw Phase.",
+        "fr": "Activez cette carte en défaussant 5 cartes ; piochez 2 cartes. Tant que cette carte est sur le Terrain, piochez 2 cartes au lieu d'1 comme pioche normale durant votre Draw Phase."
+      },
+      "image": {
+        "id": 17052477
+      }
+    },
+    {
+      "id": 54447022,
+      "set_number": "DRLG-EN014",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Soul Charge",
+        "fr": "Charge de l'Âme"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target any number of monsters in your GY; Special Summon them, and if you do, you lose 1000 LP for each monster Special Summoned by this effect. You cannot conduct your Battle Phase the turn you activate this card. You can only activate 1 \"Soul Charge\" per turn.",
+        "fr": "Ciblez un nombre de votre choix de monstres dans votre Cimetière ; Invoquez-les Spécialement, et si vous le faites, vous perdez 1000 LP pour chaque monstre Invoqué Spécialement par cet effet. Vous ne pouvez pas mener votre Battle Phase le tour où vous activez cette carte. Vous ne pouvez activer qu'1 \"Charge de l'Âme\" par tour."
+      },
+      "image": {
+        "id": 54447022
+      }
+    },
+    {
+      "id": 80831721,
+      "set_number": "DRLG-EN015",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Sabatiel - The Philosopher's Stone",
+        "fr": "Sabatier - La Pierre Philosophale"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "If you have a \"Winged Kuriboh\" monster in your GY: Pay half your LP; add 1 \"Polymerization\" Spell or \"Fusion\" Spell from your Deck to your hand. If this card is in your GY: You can banish 3 copies of \"Sabatiel - The Philosopher's Stone\" from your GY, then target 1 monster on the field; it gains ATK equal to the ATK of the monster on the field with the highest ATK (your choice, if tied), until the end of this turn.",
+        "fr": "Si vous avez un monstre \"Kuriboh Ailé\" dans votre Cimetière : payez la moitié de vos LP ; ajoutez 1 Magie \"Polymérisation\" ou Magie \"Fusion\" depuis votre Deck à votre main. Si cette carte est dans votre Cimetière : vous pouvez bannir 3 exemplaires de \"Sabatier - La Pierre Philosophale\" depuis votre Cimetière, puis ciblez 1 monstre sur le Terrain ; jusqu'à la fin de ce tour, il gagne une ATK égale à l'ATK du monstre sur le Terrain avec la plus haute ATK (en cas d'égalité, vous choisissez)."
+      },
+      "image": {
+        "id": 80831721
+      }
+    },
+    {
+      "id": 17236839,
+      "set_number": "DRLG-EN016",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Flash Fusion",
+        "fr": "Fusion Flash"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Fusion Summon 1 Fusion Monster from your Extra Deck, using monsters you control as Fusion Material. Destroy it during the End Phase.",
+        "fr": "Invoquez par Fusion 1 Monstre Fusion depuis votre Extra Deck, en utilisant des monstres que vous contrôlez comme Matériel Fusion. Durant la End Phase, détruisez-le."
+      },
+      "image": {
+        "id": 17236839
+      }
+    },
+    {
+      "id": 43225434,
+      "set_number": "DRLG-EN017",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Battle Fusion",
+        "fr": "Fusion de Combat"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "When an attack is declared involving a Fusion Monster you control and an opponent's monster: That monster you control gains ATK equal to the ATK of the opponent's monster, until the end of the Damage Step. You can only activate 1 \"Battle Fusion\" per turn.",
+        "fr": "Lorsqu'une attaque impliquant un Monstre Fusion que vous contrôlez et un monstre de l'adversaire est déclarée : jusqu'à la fin de la Damage Step, le monstre que vous contrôlez gagne une ATK égale à l'ATK du monstre de votre adversaire. Vous ne pouvez activer qu'1 \"Fusion de Combat\" par tour."
+      },
+      "image": {
+        "id": 43225434
+      }
+    },
+    {
+      "id": 89719143,
+      "set_number": "DRLG-EN018",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Final Fusion",
+        "fr": "Ultime Fusion"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "During either player's Battle Step, when a Fusion Monster you control battles an opponent's Fusion Monster: Target both those Fusion Monsters; negate the attack, and if you do, each player takes damage equal to the combined ATK of both those Fusion Monsters.",
+        "fr": "Durant la Battle Step de chaque joueur, lorsqu'un Monstre Fusion que vous contrôlez combat un Monstre Fusion de l'adversaire : ciblez les deux Monstres Fusion ; annulez l'attaque, et si vous le faites, chaque joueur reçoit des dommages égaux à la somme des ATK des deux Monstres Fusion."
+      },
+      "image": {
+        "id": 89719143
+      }
+    },
+    {
+      "id": 16114248,
+      "set_number": "DRLG-EN019",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Pair Cycroid",
+        "fr": "Tanderoid"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 5,
+      "atk": 1600,
+      "def": 1200,
+      "text": {
+        "en": "2 Machine-Type monsters with the same name\nThis card can attack your opponent directly.",
+        "fr": "2 monstres Machine de même nom\nCette carte peut attaquer directement."
+      },
+      "image": {
+        "id": 16114248
+      }
+    },
+    {
+      "id": 42502956,
+      "set_number": "DRLG-EN020",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Ayers Rock Sunrise",
+        "fr": "Ayers le Rocher du Soleil Levant"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 Beast-Type monster in your Graveyard; Special Summon that target, and if you do, all face-up monsters your opponent currently controls lose 200 ATK for each Beast, Plant, and Winged Beast-Type monster currently in your Graveyard, until the end of this turn. You can only activate 1 \"Ayers Rock Sunrise\" per turn.",
+        "fr": "Ciblez 1 monstre Bête dans votre Cimetière ; Invoquez Spécialement la cible, et si vous le faites, tous les monstres face recto actuellement contrôlés par votre adversaire perdent 200 ATK pour chaque monstre Bête/Plante/Bête Ailée actuellement dans votre Cimetière, jusqu'à la fin de ce tour. Vous ne pouvez activer qu'1 \"Ayers le Rocher du Soleil Levant\" par tour."
+      },
+      "image": {
+        "id": 42502956
+      }
+    },
+    {
+      "id": 79997591,
+      "set_number": "DRLG-EN021",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Doble Passe",
+        "fr": "Paso Doble"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When an opponent's monster declares an attack on a face-up Attack Position monster you control: Make your opponent's attack a direct attack instead and inflict damage to your opponent equal to the ATK of the attack target you control. Also, that monster you control can attack your opponent directly during your next turn.",
+        "fr": "Lorsqu'un monstre de l'adversaire déclare une attaque sur un monstre en Position d'Attaque face recto que vous contrôlez : changez l'attaque de votre adversaire en une attaque directe à la place et infligez des dommages à votre adversaire égaux à l'ATK de la cible de l'attaque que vous contrôlez. Aussi, le monstre que vous contrôlez peut attaquer directement votre adversaire durant votre prochain tour."
+      },
+      "image": {
+        "id": 79997591
+      }
+    },
+    {
+      "id": 15981690,
+      "set_number": "DRLG-EN022",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Carboneddon",
+        "fr": "Carboneddon"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "dinosaur",
+      "level": 3,
+      "atk": 800,
+      "def": 600,
+      "text": {
+        "en": "If this card battles a FIRE monster, during damage calculation: This card gains 1000 ATK during damage calculation only. You can banish this card from your Graveyard; Special Summon, from your hand or Deck, 1 Level 7 or lower Dragon-Type Normal Monster in face-up Defense Position. You can only use this effect of \"Carboneddon\" once per turn.",
+        "fr": "Si cette carte combat un monstre FEU, durant le calcul des dommages : durant le calcul des dommages uniquement, cette carte gagne 1000 ATK. Vous pouvez bannir cette carte depuis votre Cimetière ; Invoquez Spécialement 1 Monstre Normal Dragon de max. Niveau 7 depuis votre main ou Deck en Position de Défense face recto. Vous ne pouvez utiliser cet effet de \"Carboneddon\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 15981690
+      }
+    },
+    {
+      "id": 41386308,
+      "set_number": "DRLG-EN023",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Mathematician",
+        "fr": "Mathématicien"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "spellcaster",
+      "level": 3,
+      "atk": 1500,
+      "def": 500,
+      "text": {
+        "en": "When this card is Normal Summoned: You can send 1 Level 4 or lower monster from your Deck to the GY. When this card is destroyed by battle and sent to the GY: You can draw 1 card.",
+        "fr": "Lorsque cette carte est Invoquée Normalement : vous pouvez envoyer 1 monstre de max. Niveau 4 depuis votre Deck au Cimetière. Lorsque cette carte est détruite au combat et envoyée au Cimetière : vous pouvez piocher 1 carte."
+      },
+      "image": {
+        "id": 41386308
+      }
+    },
+    {
+      "id": 74875003,
+      "set_number": "DRLG-EN024",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Ra's Disciple",
+        "fr": "Disciple de Râ"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 4,
+      "atk": 1100,
+      "def": 600,
+      "text": {
+        "en": "When this card is Summoned: You can Special Summon up to 2 \"Ra's Disciple\" from your hand and/or Deck. Cannot be Tributed, except for the Tribute Summon of \"Slifer the Sky Dragon\", \"Obelisk the Tormentor\", or \"The Winged Dragon of Ra\". You cannot Special Summon monsters, except by the effect of \"Ra's Disciple\".",
+        "fr": "Lorsque cette carte est Invoquée : vous pouvez Invoquer Spécialement max. 2 \"Disciple de Râ\" depuis votre main et/ou Deck. Non Sacrifiable, sauf pour l'Invocation Sacrifice de \"Slifer, le Dragon Céleste\", \"Obelisk, le Tourmenteur\" ou \"Le Dragon Ailé de Râ\". Vous ne pouvez pas Invoquer Spécialement de monstres, sauf par l'effet de \"Disciple de Râ\"."
+      },
+      "image": {
+        "id": 74875003
+      }
+    },
+    {
+      "id": 269012,
+      "set_number": "DRLG-EN025",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Mound of the Bound Creator",
+        "fr": "Chaînes d'Entrave du Dieu"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "Level 10 or higher monsters on the field cannot be targeted or destroyed by card effects. If a Level 10 or higher monster on the field destroys a monster by battle and sends it to the Graveyard: The player who controlled the destroyed monster takes 1000 damage. When this card on the field is destroyed by a card effect and sent to the Graveyard: You can add 1 DIVINE monster from your Deck to your hand.",
+        "fr": "Les monstres de min. Niveau 10 sur le Terrain ne peuvent être ni ciblés ni détruits par des effets de carte. Si un monstre de min. Niveau 10 détruit un monstre au combat et l'envoie au Cimetière : le joueur qui contrôlait le monstre détruit reçoit 1000 points de dommages. Lorsque cette carte sur le Terrain est détruite par un effet de carte et envoyée au Cimetière : vous pouvez ajouter 1 monstre DIVIN depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 269012
+      }
+    },
+    {
+      "id": 47264717,
+      "set_number": "DRLG-EN026",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Shooting Star",
+        "fr": "Étoile Filante"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "If a \"Stardust\" monster is on the field: Target 1 card on the field; destroy that target.",
+        "fr": "Si un monstre \"Poussière d'Étoile\" est sur le Terrain : ciblez 1 carte sur le Terrain ; détruisez la cible."
+      },
+      "image": {
+        "id": 47264717
+      }
+    },
+    {
+      "id": 73652465,
+      "set_number": "DRLG-EN027",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Blackwing - Oroshi the Squall",
+        "fr": "Aile Noire - Oroshi"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "DARK",
+      "race": "winged_beast",
+      "level": 1,
+      "atk": 400,
+      "def": 600,
+      "text": {
+        "en": "If you control a \"Blackwing\" monster other than \"Blackwing - Oroshi the Squall\", you can Special Summon this card (from your hand). You can only Special Summon \"Blackwing - Oroshi the Squall\" once per turn this way. If this card is sent to the GY as a Synchro Material: You can target 1 monster on the field; change that target's battle position.",
+        "fr": "Si vous contrôlez un monstre \"Aile Noire\" (\"Aile Noire - Oroshi\" exclu), vous pouvez Invoquer Spécialement cette carte (depuis votre main). Vous ne pouvez Invoquer Spécialement \"Aile Noire - Oroshi\" qu'une fois par tour de cette façon. Si cette carte est envoyée au Cimetière comme Matériel Synchro : vous pouvez cibler 1 monstre sur le Terrain ; changez la position de combat de la cible."
+      },
+      "image": {
+        "id": 73652465
+      }
+    },
+    {
+      "id": 9047460,
+      "set_number": "DRLG-EN028",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Blackwing - Steam the Cloak",
+        "fr": "Aile Noire - Vapeur de la Cape"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "DARK",
+      "race": "winged_beast",
+      "level": 3,
+      "atk": 800,
+      "def": 1200,
+      "text": {
+        "en": "If this face-up card leaves the field: Special Summon 1 \"Steam Token\" (Aqua-Type/WIND/Level 1/ATK 100/DEF 100). If this card is in your Graveyard: You can Tribute 1 monster; Special Summon this card from the Graveyard. You can only use this effect of \"Blackwing - Steam the Cloak\" once per Duel. If this card Summoned this way is used as a Synchro Material Monster, all other Synchro Material Monsters must be \"Blackwing\" monsters.",
+        "fr": "Si cette carte face recto quitte le Terrain : Invoquez Spécialement 1 \"Jeton Vapeur\" (Aqua/VENT/Niveau 1/ATK 100/DEF 100). Si cette carte est dans votre Cimetière : vous pouvez Sacrifier 1 monstre ; Invoquez Spécialement cette carte depuis le Cimetière. Vous ne pouvez utiliser cet effet de \"Aile Noire - Vapeur de la Cape\" qu'une fois par Duel. Si cette carte Invoquée de cette façon est utilisée comme Matériel Synchro, tous les autres Matériels Synchro doivent être des monstres \"Aile Noire\"."
+      },
+      "image": {
+        "id": 9047460
+      }
+    },
+    {
+      "id": 36442179,
+      "set_number": "DRLG-EN029",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Blackwing - Hurricane the Tornado",
+        "fr": "Aile Noire - Ouragan de la Tornade"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "DARK",
+      "race": "winged_beast",
+      "level": 1,
+      "atk": 0,
+      "def": 0,
+      "text": {
+        "en": "Once per turn: You can target 1 Synchro Monster on the field; this card's ATK becomes that monster's current ATK, until the end of this turn.",
+        "fr": "Une fois par tour : vous pouvez cibler 1 Monstre Synchro sur le Terrain ; jusqu'à la fin de ce tour, l'ATK de cette carte devient l'ATK actuelle du monstre."
+      },
+      "image": {
+        "id": 36442179
+      }
+    },
+    {
+      "id": 72930878,
+      "set_number": "DRLG-EN030",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Black Sonic",
+        "fr": "Noir Supersonique"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When an opponent's monster declares an attack on a \"Blackwing\" monster you control: Banish all face-up Attack Position monsters your opponent controls. If you control exactly 3 \"Blackwing\" monsters (and no other monsters), you can activate this card from your hand.",
+        "fr": "Lorsqu'un monstre de l'adversaire déclare une attaque sur un monstre \"Aile Noire\" que vous contrôlez : bannissez tous les monstres en Position d'Attaque face recto contrôlés par votre adversaire. Si vous contrôlez exactement 3 monstres \"Aile Noire\" (et aucun autre monstre), vous pouvez activer cette carte depuis votre main."
+      },
+      "image": {
+        "id": 72930878
+      }
+    },
+    {
+      "id": 9925982,
+      "set_number": "DRLG-EN031",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Black Wing Revenge",
+        "fr": "Vengeance des Ailes Noires"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When a Winged Beast-Type monster you control is destroyed by battle and sent to the Graveyard: Special Summon 2 \"Blackwing - Black Crest Tokens\" (Winged Beast-Type/DARK/Level 2/ATK 0/DEF 800).",
+        "fr": "Lorsqu'un monstre Bête Ailée que vous contrôlez est détruit au combat et envoyé au Cimetière : Invoquez Spécialement 2 \"Jeton Aile Noire - Emblème Noir\" (Bête Ailée/TÉNÈBRES/Niveau 2/ATK 0/DEF 800)."
+      },
+      "image": {
+        "id": 9925982
+      }
+    },
+    {
+      "id": 35329581,
+      "set_number": "DRLG-EN032",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Shadow Impulse",
+        "fr": "Impulsion de l'Ombre"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When a Synchro Monster(s) you control is destroyed by battle or by card effect and sent to the Graveyard: Target 1 of those Synchro Monsters; Special Summon from your Extra Deck, 1 Synchro Monster with the same Level and Type as that monster, but with a different name. You can only activate 1 \"Shadow Impulse\" per turn.",
+        "fr": "Lorsqu'un ou plusieurs Monstres Synchro que vous contrôlez sont détruits au combat ou par un effet de carte, et envoyés au Cimetière : ciblez 1 de ces Monstres Synchro ; Invoquez Spécialement 1 Monstre Synchro du même Niveau et Type que le monstre mais de nom différent depuis votre Extra Deck. Vous ne pouvez activer qu'1 \"Impulsion de l'Ombre\" par tour."
+      },
+      "image": {
+        "id": 35329581
+      }
+    },
+    {
+      "id": 72714226,
+      "set_number": "DRLG-EN033",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Assault Dog",
+        "fr": "Cerbère Explosif"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 4,
+      "atk": 1200,
+      "def": 800,
+      "text": {
+        "en": "When this card is destroyed by battle and sent to the Graveyard: You can Special Summon any number of \"Assault Dog\" from your Deck.",
+        "fr": "Lorsque cette carte est détruite au combat et envoyée au Cimetière : vous pouvez Invoquer Spécialement un nombre de votre choix de \"Cerbère Explosif\" depuis votre Deck."
+      },
+      "image": {
+        "id": 72714226
+      }
+    },
+    {
+      "id": 8102334,
+      "set_number": "DRLG-EN034",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Gate Blocker",
+        "fr": "Porte Bloqueur"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 4,
+      "atk": 100,
+      "def": 2000,
+      "text": {
+        "en": "Negate the effects of your opponent's Field Spells. Your opponent cannot place counters on cards on the field. Your opponent cannot target other monsters you control with card effects.",
+        "fr": "Annulez les effets des Magies de Terrain de votre adversaire. Votre adversaire ne peut pas placer de Compteurs sur les cartes sur le Terrain. Votre adversaire ne peut pas cibler d'autres monstres que vous contrôlez avec des effets de carte."
+      },
+      "image": {
+        "id": 8102334
+      }
+    },
+    {
+      "id": 34507039,
+      "set_number": "DRLG-EN035",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Wiretap",
+        "fr": "Mouchard Électronique"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "When a Trap Card is activated: Negate the activation, and if you do, shuffle that card into the Deck.",
+        "fr": "Lorsqu'un Piège est activé : annulez l'activation, et si vous le faites, mélangez la carte dans le Deck."
+      },
+      "image": {
+        "id": 34507039
+      }
+    },
+    {
+      "id": 61692648,
+      "set_number": "DRLG-EN036",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Lionhearted Locomotive",
+        "fr": "Locomotive au Cœur de Lion"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 4,
+      "atk": 2400,
+      "def": 2100,
+      "text": {
+        "en": "When this card declares an attack: Its ATK becomes half its original ATK until the end of the Damage Step.",
+        "fr": "Lorsque cette carte déclare une attaque : jusqu'à la fin de la Damage Step, son ATK devient la moitié de son ATK d'origine."
+      },
+      "image": {
+        "id": 61692648
+      }
+    },
+    {
+      "id": 7080743,
+      "set_number": "DRLG-EN037",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Express Train Trolley Olley",
+        "fr": "Train Express Trolley Olley"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 4,
+      "atk": 1800,
+      "def": 1000,
+      "text": {
+        "en": "An Xyz Monster that was Summoned using this card on the field as Xyz Material gains this effect.\n● If it is Xyz Summoned: It gains 800 ATK.",
+        "fr": "Un Monstre Xyz qui a été Invoqué en utilisant cette carte sur le Terrain comme Matériel gagne cet effet.\n●S'il est Invoqué par Xyz : il gagne 800 ATK."
+      },
+      "image": {
+        "id": 7080743
+      }
+    },
+    {
+      "id": 34475451,
+      "set_number": "DRLG-EN038",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Construction Train Signal Red",
+        "fr": "Train de Construction Signal Rouge"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 3,
+      "atk": 1000,
+      "def": 1300,
+      "text": {
+        "en": "When an opponent's monster declares an attack: You can Special Summon this card from your hand, and if you do, change the attack target to this card and proceed to damage calculation. This card cannot be destroyed by that battle.",
+        "fr": "Lorsqu'un monstre de l'adversaire déclare une attaque : vous pouvez Invoquer Spécialement cette carte depuis votre main, et si vous le faites, transférez la cible de l'attaque sur cette carte et passez au calcul des dommages. Cette carte ne peut pas être détruite par ce combat."
+      },
+      "image": {
+        "id": 34475451
+      }
+    },
+    {
+      "id": 60879050,
+      "set_number": "DRLG-EN039",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Train Connection",
+        "fr": "Correspondance"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Must be equipped to an EARTH Machine-Type monster, by banishing 2 Level 10 or higher Machine-Type monsters from your Graveyard, and cannot be equipped by other ways. The equipped monster's ATK becomes double its original ATK, also if it attacks a Defense Position monster, inflict piercing battle damage to your opponent. Other monsters you control cannot attack.",
+        "fr": "Uniquement équipable à un monstre TERRE Machine, en bannissant 2 monstres Machine de min. Niveau 10 depuis votre Cimetière. L'ATK du monstre équipé devient le double de son ATK d'origine, et aussi, s'il attaque un monstre en Position de Défense, infligez des dommages de combat perçants à votre adversaire. Les autres monstres que vous contrôlez ne peuvent pas attaquer."
+      },
+      "image": {
+        "id": 60879050
+      }
+    },
+    {
+      "id": 36076683,
+      "set_number": "DRLG-EN040",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Number 73: Abyss Splash",
+        "fr": "Numéro 73 : Splash des Abysses"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "warrior",
+      "rank": 5,
+      "atk": 2400,
+      "def": 1400,
+      "text": {
+        "en": "2 Level 5 WATER monsters\nOnce per turn, during either player's turn: You can detach 1 Xyz Material from this card; double this card's ATK until the end of your opponent's turn, also, any battle damage it inflicts to your opponent this turn is halved.",
+        "fr": "2 monstres EAU de Niveau 5\nUne fois par tour (Effet Rapide) : vous pouvez détacher 1 Matériel de cette carte ; doublez l'ATK de cette carte jusqu'à la fin du tour de votre adversaire, et aussi, les dommages de combat qu'elle inflige à votre adversaire ce tour sont divisés par deux."
+      },
+      "image": {
+        "id": 36076683
+      }
+    },
+    {
+      "id": 96864105,
+      "set_number": "DRLG-EN041",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Number C73: Abyss Supra Splash",
+        "fr": "Numéro C73 : Splash Supra des Abysses"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "warrior",
+      "rank": 6,
+      "atk": 3000,
+      "def": 2000,
+      "text": {
+        "en": "3 Level 6 monsters\nIf a monster you control battles an opponent's monster, during damage calculation (in either player's turn): You can detach 1 Xyz Material from this card once per battle; your battling monster gains ATK equal to the ATK of the opponent's monster it is battling, during that damage calculation only. If this card has \"Number 73: Abyss Splash\" as Xyz Material, it gains this effect.\n● This card cannot be destroyed by card effects.",
+        "fr": "3 monstres de Niveau 6\nSi un monstre que vous contrôlez combat un monstre de l'adversaire, durant le calcul des dommages (Effet Rapide) : une fois par combat, vous pouvez détacher 1 Matériel de cette carte ; durant ce calcul des dommages uniquement, votre monstre combattant gagne une ATK égale à l'ATK du monstre de l'adversaire qu'il combat. Si cette carte a \"Numéro 73 : Splash des Abysses\" comme Matériel, elle gagne cet effet.\n●Cette carte ne peut pas être détruite par des effets de carte."
+      },
+      "image": {
+        "id": 96864105
+      }
+    },
+    {
+      "id": 33252803,
+      "set_number": "DRLG-EN042",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Rank-Up-Magic Quick Chaos",
+        "fr": "Chaos Rapide Magie-Rang-Plus"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Target 1 \"Number\" Xyz Monster you control, except a \"Number C\" monster; Special Summon from your Extra Deck, 1 \"Number C\" monster with the same number in its name as that target, but 1 Rank higher, by using it as the Xyz Material. (This Special Summon is treated as an Xyz Summon. Xyz Materials attached to that target also become Xyz Materials on the Summoned monster.)",
+        "fr": "Ciblez 1 Monstre Xyz \"Numéro\" que vous contrôlez (monstres \"Numéro C\" exclus) ; Invoquez Spécialement 1 monstre \"Numéro C\" du même numéro dans son nom que la cible mais avec 1 Rang de plus depuis votre Extra Deck, en l'utilisant comme le Matériel Xyz. (Ceci est traité comme une Invocation Xyz. Transférez ses Matériels au monstre Invoqué.)"
+      },
+      "image": {
+        "id": 33252803
+      }
+    },
+    {
+      "id": 69757518,
+      "set_number": "DRLG-EN043",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Number C5: Chaos Chimera Dragon",
+        "fr": "Numéro C5 : Dragon Chimère du Chaos"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "rank": 6,
+      "atk": 0,
+      "def": 0,
+      "text": {
+        "en": "3 or more Level 6 monsters\nThis card gains 1000 ATK for each Xyz Material attached to it. If this card attacks, at the end of the Damage Step: You can detach 1 Xyz Material from this card; this card can attack an opponent's monster again in a row. At the end of the Battle Phase: You can pay half your Life Points, then target 2 cards in any Graveyard(s); place 1 of them on the top of the Deck, and if you do, attach the other to this card as an Xyz Material.",
+        "fr": "3+ monstres de Niveau 6\nGagne 1000 ATK pour chaque Matériel qui lui est attaché. Si cette carte attaque, à la fin de la Damage Step : vous pouvez détacher 1 Matériel de cette carte ; cette carte peut attaquer un monstre de l'adversaire une nouvelle fois à la suite. À la fin de la Battle Phase : vous pouvez payer la moitié de vos LP, puis ciblez 2 cartes dans les Cimetières ; placez 1 d'elles au-dessus du Deck, et si vous le faites, attachez l'autre à cette carte comme Matériel."
+      },
+      "image": {
+        "id": 69757518
+      }
+    },
+    {
+      "id": 96142517,
+      "set_number": "DRLG-EN044",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Rank-Up-Magic Admiration of the Thousands",
+        "fr": "Admiration des Milliers Magie-Rang-Plus"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 or more Xyz Monsters in each Graveyard, all of the same Rank; Special Summon from your Extra Deck, 1 \"Number C\" or \"CXyz\" monster that is 1 Rank higher than those monsters, and attach those monsters to it as Xyz Materials. You cannot Special Summon other monsters during the turn you activate this card. You can only activate 1 \"Rank-Up-Magic Admiration of the Thousands\" per turn.",
+        "fr": "Ciblez min. 1 Monstre Xyz de même Rang dans chaque Cimetière ; Invoquez Spécialement 1 monstre \"Numéro C\" ou \"CXyz\" qui a 1 Rang de plus que ces monstres depuis votre Extra Deck, et attachez-lui ces monstres comme Matériel. Vous ne pouvez pas Invoquer Spécialement d'autres monstres durant le tour où vous activez cette carte. Vous ne pouvez activer qu'1 \"Admiration des Milliers Magie-Rang-Plus\" par tour."
+      },
+      "image": {
+        "id": 96142517
+      }
+    },
+    {
+      "id": 22530212,
+      "set_number": "DRLG-EN045",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Magic Hand",
+        "fr": "Main Magique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 800,
+      "def": 1600,
+      "text": {
+        "en": "When your opponent adds a card(s) from their Deck to their hand, except by drawing them (except during the Damage Step): You can send that card(s) to the Graveyard, and if you do, inflict 800 damage to your opponent. This effect can only be used once while this card is face-up on the field.",
+        "fr": "Lorsque votre adversaire ajoute une ou plusieurs cartes depuis son Deck à sa main, sauf en les piochant (sauf durant la Damage Step) : vous pouvez envoyer ces cartes au Cimetière, et si vous le faites, infligez 800 points de dommages à votre adversaire. Cet effet ne peut être utilisé qu'une fois tant que cette carte est face recto sur le Terrain."
+      },
+      "image": {
+        "id": 22530212
+      }
+    },
+    {
+      "id": 68535320,
+      "set_number": "DRLG-EN046",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Fire Hand",
+        "fr": "Main de Feu"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "pyro",
+      "level": 4,
+      "atk": 1600,
+      "def": 1000,
+      "text": {
+        "en": "When this card in your possession is destroyed by your opponent's card (by battle or card effect) and sent to your Graveyard: You can target 1 monster they control; destroy that target, then you can Special Summon 1 \"Ice Hand\" from your Deck.",
+        "fr": "Lorsque cette carte en votre possession est détruite par une carte de votre adversaire et envoyée à votre Cimetière : vous pouvez cibler 1 monstre qu'il contrôle ; détruisez la cible, puis vous pouvez Invoquer Spécialement 1 \"Main de Glace\" depuis votre Deck."
+      },
+      "image": {
+        "id": 68535320
+      }
+    },
+    {
+      "id": 95929069,
+      "set_number": "DRLG-EN047",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Ice Hand",
+        "fr": "Main de Glace"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 4,
+      "atk": 1400,
+      "def": 1600,
+      "text": {
+        "en": "When this card in your possession is destroyed by your opponent's card (by battle or card effect) and sent to your Graveyard: You can target 1 Spell/Trap Card they control; destroy that target, then you can Special Summon 1 \"Fire Hand\" from your Deck.",
+        "fr": "Lorsque cette carte en votre possession est détruite par une carte de votre adversaire et envoyée à votre Cimetière : vous pouvez cibler 1 Magie/Piège qu'il contrôle ; détruisez la cible, puis vous pouvez Invoquer Spécialement 1 \"Main de Feu\" depuis votre Deck."
+      },
+      "image": {
+        "id": 95929069
+      }
+    },
+    {
+      "id": 21414674,
+      "set_number": "DRLG-EN048",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Prominence Hand",
+        "fr": "Main de la Proéminence"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "pyro",
+      "level": 4,
+      "atk": 600,
+      "def": 2000,
+      "text": {
+        "en": "If you control a \"Magic Hand\", \"Fire Hand\", or \"Ice Hand\", you can Special Summon this card (from your hand).",
+        "fr": "Si vous contrôlez \"Main Magique\", \"Main de Feu\" ou \"Main de Glace\", vous pouvez Invoquer Spécialement cette carte (depuis votre main)."
+      },
+      "image": {
+        "id": 21414674
+      }
+    },
+    {
+      "id": 55888045,
+      "set_number": "DRLG-EN049",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Number C106: Giant Red Hand",
+        "fr": "Numéro C106 : Main Rouge de Géant"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "rank": 5,
+      "atk": 2600,
+      "def": 2000,
+      "text": {
+        "en": "3 Level 5 monsters\nIf this card has a \"Number\" monster as an Xyz Material, it gains this effect.\n● Once per turn, during either player's turn, when a card or effect is activated on the field: Detach 1 Xyz Material from this card, and if you do, negate the effects of all other face-up cards currently on the field until the end of this turn.",
+        "fr": "3 monstres de Niveau 5\nSi cette carte a un monstre \"Numéro\" comme Matériel, elle gagne cet effet.\n●Une fois par tour, lorsqu'une carte ou un effet est activé sur le Terrain (Effet Rapide) : détachez 1 Matériel de cette carte, et si vous le faites, annulez les effets de toutes les autres cartes face recto actuellement sur le Terrain jusqu'à la fin de ce tour."
+      },
+      "image": {
+        "id": 55888045
+      }
+    },
+    {
+      "id": 68812773,
+      "set_number": "DRLG-EN050",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Lillybot",
+        "fr": "Lillybot"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "level": 4,
+      "atk": 500,
+      "def": 2000,
+      "text": {
+        "en": "When this card is Normal Summoned or flipped face-up: You can target 1 \"Orbital 7\" in your Graveyard; Special Summon that target in face-up Attack Position or face-down Defense Position. Once per turn: You can Tribute any number of Machine-Type monsters; Special Summon an equal number of \"Photon\" and/or \"Galaxy\" monsters from your hand.",
+        "fr": "Lorsque cette carte est Invoquée Normalement ou retournée face recto : vous pouvez cibler 1 \"Orbital 7\" dans votre Cimetière ; Invoquez Spécialement la cible en Position d'Attaque face recto ou Position de Défense face verso. Une fois par tour : vous pouvez Sacrifier un nombre de votre choix de monstres Machine ; Invoquez Spécialement un nombre égal de monstres \"Photon\" et/ou \"Galactique\" depuis votre main."
+      },
+      "image": {
+        "id": 68812773
+      }
+    },
+    {
+      "id": 94807487,
+      "set_number": "DRLG-EN051",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Rising Sun Slash",
+        "fr": "Coupure du Soleil Levant"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Equip only to a \"Utopia\" monster. It cannot be destroyed by card effects. Each time an attack is negated, place 1 Rising Sun Counter on this card. The equipped monster gains 500 ATK for each Rising Sun Counter on this card. If the equipped monster you control would detach its Xyz Material to activate its effect, you can treat this card as 1 of the Xyz Materials.",
+        "fr": "Équipable uniquement à un monstre \"Utopie\". Il ne peut pas être détruit par des effets de carte. Chaque fois qu'une attaque est annulée, placez 1 Compteur Soleil Levant sur cette carte. Le monstre équipé gagne 500 ATK pour chaque Compteur Soleil Levant sur cette carte. Si le monstre équipé que vous contrôlez va détacher son Matériel pour activer son effet, vous pouvez traiter cette carte comme 1 des Matériels."
+      },
+      "image": {
+        "id": 94807487
+      }
+    }
+  ]
+}
