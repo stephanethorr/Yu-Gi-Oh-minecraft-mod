@@ -261,7 +261,7 @@ final class LvalScriptsF {
                         .when((ctx, e) -> e instanceof DuelEvent.PhaseChanged p && p.timing() == DamageStepTiming.START && foeInBattle(ctx) != null)
                         .resolve(ctx -> {
                             CardInstance foe = foeInBattle(ctx);
-                            if (up(ctx.source()) && foe != null && !foe.isToken()) ctx.attachMaterial(foe, ctx.source());
+                            if (foe != null) ctx.attachMaterial(foe, ctx.source());
                         }),
                 on("dyson_burst", EffectType.IGNITION).oncePerTurn().inflictsDamage(DamageThreat.OPPONENT)
                         .condition(ctx -> up(ctx.source()) && !ctx.source().overlayUnits().isEmpty())
@@ -486,7 +486,7 @@ final class LvalScriptsF {
     private static CardInstance foeInBattle(EffectContext ctx) {
         CardInstance a = ctx.attacker(), d = ctx.attackTarget(), me = ctx.source();
         CardInstance foe = a == me ? d : d == me ? a : null;
-        return up(me) && foe != null && foe.controller() == ctx.opponent() ? foe : null;
+        return up(me) && foe != null && foe.controller() == ctx.opponent() && !foe.isToken() ? foe : null;
     }
 
     /** Monstres « Number » équipés par l'effet de Chaos Atlandis. */
