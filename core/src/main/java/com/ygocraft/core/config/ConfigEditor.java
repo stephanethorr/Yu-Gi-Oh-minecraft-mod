@@ -29,7 +29,7 @@ import java.util.Map;
 public final class ConfigEditor {
     private ConfigEditor() {}
 
-    public enum Type { BOOL, INT, DECIMAL, DATE, TEXT, URL, CHOICE, CATEGORIES, BOOSTERS, UNLOCKS, CARDS, RULES, PRICES;
+    public enum Type { BOOL, INT, DECIMAL, DATE, TEXT, URL, CHOICE, TYPES, CATEGORIES, BOOSTERS, UNLOCKS, CARDS, RULES, PRICES;
         public boolean isList() { return ordinal() >= CATEGORIES.ordinal(); }
     }
 
@@ -51,6 +51,7 @@ public final class ConfigEditor {
         num(s, 1, ANY, "unlock.progressive.days_per_step", "unlock.progressive.step_months");
         add(s, Type.UNLOCKS, "unlock.force_unlock", "unlock.force_lock");
         add(s, Type.BOOL, "banlist.use_recommended", "banlist.enforce_in_duels");
+        add(s, Type.TYPES, "banlist.banned_types");
         add(s, Type.CARDS, "banlist.forbidden", "banlist.limited", "banlist.semi_limited");
         add(s, Type.RULES, "banlist.ban_rules");
         num(s, 1, ANY, "deck_rules.min_main", "deck_rules.max_main");
@@ -136,6 +137,8 @@ public final class ConfigEditor {
                 case TEXT -> !text(v).isBlank() && text(v).length() <= 500;
                 case URL -> text(v).matches("https?://\\S+") && text(v).contains("{id}") && text(v).length() <= 500;
                 case CHOICE -> s.choices().contains(text(v));
+                case TYPES -> v.getAsJsonArray().asList().stream().allMatch(e -> ServerConfig.BANNABLE_TYPES.stream()
+                        .anyMatch(f -> f.name().equalsIgnoreCase(text(e))));
                 case CATEGORIES, BOOSTERS, UNLOCKS -> v.getAsJsonArray().asList().stream().allMatch(e -> text(e).matches("[a-z0-9_.:/-]{1,100}|[A-Za-z0-9_-]{1,32}"));
                 case CARDS -> v.getAsJsonArray().asList().stream().allMatch(e -> integer(e, 1, ANY));
                 case RULES -> v.getAsJsonArray().asList().stream().allMatch(e -> BanRule.parse(e.getAsJsonObject(), new ArrayList<>()) != null);

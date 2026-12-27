@@ -65,6 +65,13 @@ public final class ServerConfigParser {
             }
         }
 
+        var bannedTypes = java.util.EnumSet.noneOf(com.ygocraft.engine.card.MonsterFrame.class);
+        for (String type : strings(b, "banned_types")) {
+            var frame = ServerConfig.BANNABLE_TYPES.stream().filter(x -> x.name().equalsIgnoreCase(type)).findFirst();
+            if (frame.isPresent()) bannedTypes.add(frame.get());
+            else w.add("banlist.banned_types : type inconnu '" + type + "' (ritual, fusion, synchro, xyz, pendulum, link)");
+        }
+
         JsonObject d = obj(root, "deck_rules");
         DeckRules rules = new DeckRules(positive(d, "min_main", 40, w), positive(d, "max_main", 60, w),
                 nonNegative(d, "max_extra", 15, w), nonNegative(d, "max_side", 15, w), positive(d, "max_copies", 3, w),
@@ -109,7 +116,7 @@ public final class ServerConfigParser {
                 "https://github.com/stephanethorr/Yu-Gi-Oh-minecraft-mod/releases");
 
         return new Result(new ServerConfig(unlock, banlist, bool(b, "enforce_in_duels", true), List.copyOf(banRules), rules, economy,
-                boosters, duel, images, download, bool(obj(root, "client_requirement"), "required", true), duelists(obj(root, "duelists"), w)),
+                boosters, duel, images, download, bool(obj(root, "client_requirement"), "required", true), duelists(obj(root, "duelists"), w), bannedTypes),
                 List.copyOf(w));
     }
 

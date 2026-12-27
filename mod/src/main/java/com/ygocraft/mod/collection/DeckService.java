@@ -51,11 +51,12 @@ public final class DeckService {
     public static DeckValidator validator(java.util.UUID player, boolean ignoreBanlist) {
         ServerConfig cfg = ServerConfigLoader.get();
         Banlist banlist = ignoreBanlist ? Banlist.NONE : cfg.effectiveBanlist(CardDataReloader.catalog());
+        var types = ignoreBanlist ? java.util.Set.<com.ygocraft.engine.card.MonsterFrame>of() : cfg.effectiveBannedTypes();
         return new DeckValidator(CardDataReloader.catalog(), cfg.deckRules(), banlist, com.ygocraft.mod.config.ServerConfigLoader.unlockPolicy(),
                 (deck, problems) -> {
                     com.ygocraft.core.deck.ManualTestDecks.relax(deck, problems, CardDataReloader.catalog(), TEST_DECKS);
                     com.ygocraft.mod.api.YgoEvents.DECK_VALIDATE.invoker().validate(player, deck, problems);
-                });
+                }).banTypes(types);
     }
 
     public static void onEdit(ServerPlayer player, Message.DeckEdit edit) {
@@ -137,7 +138,8 @@ public final class DeckService {
             Component line = pr.cardId() == 0
                     ? Component.translatable(pr.code().translationKey(), pr.expected(), pr.actual())
                     : Component.translatable(pr.code().translationKey(), CardDataReloader.catalog().find(pr.cardId())
-                            .map(c -> c.name()).orElse(Long.toString(pr.cardId())), pr.expected(), pr.actual());
+                            .map(c -> c.name()).orElse(Long.toString(pr.cardId())),
+                            pr.code() == DeckProblem.Code.TYPE_BANNED ? Component.translatable(pr.typeKey()) : pr.expected(), pr.actual());
             lines.add(Component.literal(" • ").append(line));
         }
         return lines;

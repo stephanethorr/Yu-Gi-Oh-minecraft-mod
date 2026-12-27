@@ -62,7 +62,9 @@ public final class YgoCommands {
                         .executes(ctx -> {
                             com.ygocraft.mod.config.ConfigService.open(ctx.getSource().getPlayerOrException());
                             return 1;
-                        }))
+                        })
+                        .then(banTypeCommand("ban", true))
+                        .then(banTypeCommand("unban", false)))
                 .then(Commands.literal("deck")                             // partage de decks
                         .then(Commands.literal("share").then(Commands.argument("player", EntityArgument.player())
                                 .executes(ctx -> reply(ctx.getSource(), com.ygocraft.mod.collection.DeckShareService.share(
@@ -267,6 +269,15 @@ public final class YgoCommands {
             done++;
         }
         return done;
+    }
+
+    /** {@code /ygo config ban|unban <type>} : interdit ou réautorise un type de monstres dans les decks. */
+    private static com.mojang.brigadier.builder.LiteralArgumentBuilder<CommandSourceStack> banTypeCommand(String name, boolean ban) {
+        var node = Commands.literal(name);
+        for (var type : com.ygocraft.core.config.ServerConfig.BANNABLE_TYPES)
+            node.then(Commands.literal(type.name().toLowerCase(java.util.Locale.ROOT))
+                    .executes(ctx -> com.ygocraft.mod.config.ConfigService.banType(ctx.getSource(), type, ban)));
+        return node;
     }
 
     /** {@code /ygo duel bot [beginner|confirmed|expert|master]} : duel d'entraînement contre le bot (Confirmé par défaut). */

@@ -46,7 +46,7 @@ public final class DuelReadiness {
      */
     public static List<DeckProblem> banlistProblems(Result r) {
         if (r.status() != Status.INVALID) return List.of();
-        return r.problems().stream().filter(p -> p.code() == DeckProblem.Code.FORBIDDEN
+        return r.problems().stream().filter(p -> p.code() == DeckProblem.Code.FORBIDDEN || p.code() == DeckProblem.Code.TYPE_BANNED
                 || p.code() == DeckProblem.Code.BANLIST_LIMIT_EXCEEDED).toList();
     }
 }
