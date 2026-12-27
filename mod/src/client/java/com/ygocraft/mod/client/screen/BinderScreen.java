@@ -171,11 +171,19 @@ public final class BinderScreen extends Screen {
     public Message.DeckState deckState() { return decks; }
 
     /** Largeur du panneau de droite (détail de carte, ou gestionnaire de decks). */
-    private int sideWidth() { return deckMode ? Math.max(190, width * 3 / 10) : Math.max(140, width / 5); }
+    private int sideWidth() { return deckMode ? Math.max(cardColumn() > 0 ? 156 : 190, width * 3 / 10) : Math.max(140, width / 5); }
+
+    /** Éditeur : largeur de la colonne du milieu (carte survolée en grand) ; 0 = fenêtre trop petite, la fiche est une bulle. */
+    private int cardColumn() { return deckMode && width >= 470 ? Math.max(112, width / 4) : 0; }
 
     private Rect sidePanel() {
         int w = sideWidth();
         return new Rect(width - w - 12, 54, w, height - 54 - 34);
+    }
+
+    private Rect cardPanel() {
+        Rect side = sidePanel();
+        return new Rect(side.x() - 12 - cardColumn(), side.y(), cardColumn(), side.h());
     }
 
     private void deckEdit(Message.DeckOp op, String deckId, String name, long cardId, DeckEditor.Section section) {
@@ -269,7 +277,7 @@ public final class BinderScreen extends Screen {
 
         // grille de cartes
         int detailW = sideWidth();
-        int gridX = 12, gridY = 54, gridW = width - detailW - 36, gridH = height - gridY - 34;
+        int gridX = 12, gridY = 54, gridW = width - detailW - 36 - (cardColumn() > 0 ? cardColumn() + 12 : 0), gridH = height - gridY - 34;
         int cols = COLS, cellW = 0;                   // colonnes : autant qu'il en faut pour les plus grandes cartes possibles
         for (int c = COLS; c >= 5; c--) {
             int w = Math.min(gridW / c, (int) (gridH / ((CollectionQuery.PAGE_SIZE + c - 1) / c) / (86.0 / 59.0)));
@@ -326,10 +334,11 @@ public final class BinderScreen extends Screen {
             drawDetail(g, detailRect, hovered >= 0 ? page.entries().get(hovered).cardId() : focusCard);
         }
         drawButtons(g, buttons, mouseX, mouseY);
-        if (deckMode && !filtersOpen) {                  // éditeur de deck : bulle de détail de la carte survolée
+        if (deckMode && (!filtersOpen || cardColumn() > 0)) {      // éditeur de deck : fiche de la carte survolée, au milieu ou en bulle
             // carte survolée dans la grille, sinon dans la liste du deck (nom seul) : fiche complète (effet, niveau, ATK…)
             long pid = hovered >= 0 ? page.entries().get(hovered).cardId() : hoveredDeckCard != 0 ? hoveredDeckCard : testPopupCard;
-            if (pid != 0) {
+            if (cardColumn() > 0) drawDetail(g, cardPanel(), pid != 0 ? pid : lastHoveredId);   // la dernière reste affichée
+            else if (pid != 0) {
                 int pw = Math.min(sideWidth(), hovered >= 0 ? gridW / 2 + 20 : gridW + 3);
                 boolean onRight = hovered >= 0 && cellRects.get(hovered).x() + cellRects.get(hovered).w() / 2 > gridX + gridW / 2;
                 Rect pr = new Rect(onRight ? gridX : gridX + gridW - pw, gridY, pw, gridH);   // du côté opposé au curseur
@@ -1035,13 +1044,14 @@ public final class BinderScreen extends Screen {
                 detailScroll = (int) Math.clamp(detailScroll - step * 12, 0, detailMaxScroll);
                 return true;
             }
-            if (hovered >= 0 && detailMaxScroll > 0 && mouseX < width - sideWidth() - 24) {   // détail (bulle) de la carte survolée
+            boolean middle = cardColumn() > 0;                      // trois colonnes : la molette suit la colonne survolée
+            if (detailMaxScroll > 0 && (middle ? cardPanel().contains(mouseX, mouseY) : hovered >= 0 && mouseX < width - sideWidth() - 24)) {
                 detailScroll = (int) Math.max(0, Math.min(detailMaxScroll, detailScroll - scrollY * 12));
                 return true;
             }
             if (deckList != null && deckList.contains(mouseX, mouseY))
                 deckScroll = (int) Math.max(0, Math.min(deckMaxScroll, deckScroll - scrollY * 12));
-            if (mouseX > width - sideWidth() - 12) return true;
+            if (mouseX > (middle ? cardPanel().x() : width - sideWidth() - 12)) return true;
         } else if (detailMaxScroll > 0 && mouseX > width - sideWidth() - 12) {
             detailScroll = (int) Math.max(0, Math.min(detailMaxScroll, detailScroll - scrollY * 12));
             return true;

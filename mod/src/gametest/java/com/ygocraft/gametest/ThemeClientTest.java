@@ -37,7 +37,12 @@ import java.util.Set;
  */
 public final class ThemeClientTest implements FabricClientGameTest {
     /** Largeur, hauteur de la fenêtre, échelle d'interface. */
-    private static final int[][] SIZES = {{1280, 720, 3}, {1920, 1080, 1}, {1920, 1080, 2}, {1920, 1080, 4}, {640, 480, 2}};
+    /** Largeur, hauteur, échelle ; la CI ne garde que la plus petite fenêtre (là où tout se chevauche en premier). */
+    private static final boolean CI = System.getenv("CI") != null;
+    private static final int[][] SIZES = CI ? new int[][]{{640, 480, 2}}
+            : new int[][]{{1280, 720, 3}, {1920, 1080, 1}, {1920, 1080, 2}, {1920, 1080, 4}, {640, 480, 2}};
+    private static final int[][] MOUSE = CI ? new int[][]{{640, 480, 2}, {1920, 1080, 4}}
+            : new int[][]{{640, 480, 2}, {1280, 720, 3}, {1920, 1080, 4}, {1920, 1080, 2}};
     private static final long MAGICIAN = 46986414L, DRAGON = 89631139L, ELF = 91152256L, POT = 55144522L, FANG = 90357090L, BEAVER = 32452818L;
 
     private static boolean images;                                               // miniatures déjà téléchargées
@@ -48,7 +53,7 @@ public final class ThemeClientTest implements FabricClientGameTest {
             world.getConnection().waitForChunksRender();
             ctx.runOnClient(mc -> ClientConfig.save(ClientConfig.current().withEffects(false)));      // tout montré d'un coup
             cards(world);
-            for (int[] s : new int[][]{{640, 480, 2}, {1280, 720, 3}, {1920, 1080, 2}}) {
+            for (int[] s : MOUSE) {
                 window(ctx, s);
                 binderByMouse(ctx, world, s[0] / s[2] + "x" + s[1] / s[2]);
             }
