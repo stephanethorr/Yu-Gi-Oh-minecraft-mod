@@ -1794,7 +1794,8 @@ public final class DuelEngine {
 
     private int summonedRace(int uid) {
         CardInstance c = state.card(uid);                                   // Jeton déjà disparu : -1
-        return c == null || !c.data.isMonster() ? -1 : raceOf(c).ordinal();
+        var race = c == null || !c.data.isMonster() ? null : raceOf(c);
+        return race == null ? -1 : race.ordinal();
     }
 
     /** « Cannot be Normal Summoned/Set » (une procédure d'Invocation depuis la main qui n'est pas « en plus »). */
