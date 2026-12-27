@@ -341,6 +341,52 @@ class LvalDTest {
         d.assertNeverOffered(0, again);
     }
 
+    private static CardInstance override(RealDuel d) {
+        var field = d.hand("Xyz Override", 0);
+        d.activate(0, field);
+        d.settle();
+        return d.hand("Celtic Guardian", 0);
+    }
+
+    @Test
+    void overridePaysForVampireBram() {
+        var d = turn(3);
+        var card = override(d);
+        var bram = with(d, "Crimson Knight Vampire Bram", 0);
+        var theirs = d.grave("Summoned Skull", 1);
+        d.activate(0, bram, "thrall", theirs);
+        pick(d, card);
+        d.settle();
+        assertEquals(ZoneType.BANISHED, zone(d, card));
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, theirs));
+    }
+
+    @Test
+    void overridePaysForSharkDrakeVeiss() {
+        var d = turn(3);
+        var card = override(d);
+        var veiss = with(d, "Number C32: Shark Drake Veiss", 0);
+        var dead = d.grave("Summoned Skull", 0);
+        var foe = d.monster("Summoned Skull", 1);
+        setLifePoints(d, 0, 1000);
+        d.activate(0, veiss, foe);
+        pick(d, card, dead);
+        d.settle();
+        assertEquals(ZoneType.BANISHED, zone(d, card));
+        assertEquals(ZoneType.BANISHED, zone(d, dead));
+        assertEquals(0, d.atk(foe));
+    }
+
+    @Test
+    void overrideDoesNotPayTirasMaintenanceWhichIsNotACost() {
+        var d = turn(3);
+        var card = override(d);
+        var tiras = with(d, "Tiras, Keeper of Genesis", 0, "Summoned Skull");
+        d.endTurn();
+        assertTrue(now(d, tiras).overlayUnits().isEmpty());
+        assertEquals(ZoneType.HAND, zone(d, card));
+    }
+
     @Test
     void bigBellyBringsASmallMonsterWhenDetachedAsCost() {
         var d = turn(3);

@@ -7,8 +7,6 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
 
 ## Écarts restants (connus)
 
-- Xyz Override : la carte de la main ne peut pas remplacer le Matériel de Crimson Knight Vampire Bram, Tiras, Keeper of Genesis et Number C32: Shark Drake
-  Veiss. Pourquoi : leur coût de détachement est écrit à part (choix propre), pas avec `Cost.detach` ; il faudrait les y ramener.
 - Sinister Yorishiro : un monstre Posé face verso n'est pas protégé, bien que le texte dise « Summoned/Set ». Pourquoi : un monstre face verso n'a ni Type ni
   Niveau pour les effets, et le script EDOPro exige la face recto ; aucun ruling propre à la carte consulté.
 

@@ -1695,7 +1695,7 @@
   "ygocraft.select.rebound": "Envoyer une carte de où ?",
   "ygocraft.select.material": "Choisissez le monstre à attacher comme Matériel",
   "ygocraft.ui.action.activate.convert": "Attacher",
-  "ygocraft.select.detach_and_banish": "Choisissez 1 Matériel à détacher et 1 monstre de votre Cimetière à bannir",
+  "ygocraft.select.detach_and_banish": "Choisissez 1 Matériel à détacher et 1 monstre de votre Cimetière à bannir (ou 1 carte de la main : Xyz Override)",
   "ygocraft.select.level_gain": "Augmenter de combien le Niveau de vos monstres « Mermail » ?",
   "ygocraft.ui.action.activate.surge": "Attaquer 2 fois",
   "ygocraft.ui.action.activate.rise_levels": "Monter Niveaux",
