@@ -1709,7 +1709,7 @@
   "ygocraft.select.rebound": "Send a card from where?",
   "ygocraft.select.material": "Choose the monster to attach as material",
   "ygocraft.ui.action.activate.convert": "Attach",
-  "ygocraft.select.detach_and_banish": "Choose 1 material to detach and 1 monster in your GY to banish",
+  "ygocraft.select.detach_and_banish": "Choose 1 material to detach and 1 monster in your GY to banish (or 1 hand card: Xyz Override)",
   "ygocraft.select.level_gain": "Increase the Levels of your \"Mermail\" monsters by how much?",
   "ygocraft.ui.action.activate.surge": "Attack twice",
   "ygocraft.ui.action.activate.rise_levels": "Raise Levels",
@@ -1930,5 +1930,16 @@
   "ygocraft.ui.action.activate.mountain": "Excavate (End)",
   "ygocraft.ui.action.activate.grave_ritual": "Ritual",
   "ygocraft.ui.action.activate.grave_equip#hand": "Equip",
-  "ygocraft.ui.action.activate.grave_equip#grave": "Equip"
+  "ygocraft.ui.action.activate.grave_equip#grave": "Equip",
+  "ygocraft.ui.action.activate.repair#search": "Add from Deck",
+  "ygocraft.ui.action.activate.repair#shuffle": "Shuffle back",
+  "ygocraft.ui.action.activate.repair#both": "Both effects",
+  "ygocraft.ui.action.activate.activate_banish": "Activate+banish",
+  "ygocraft.ui.action.activate.drift": "Give to foe",
+  "ygocraft.ui.action.activate.grave_petrify": "Lock Set card",
+  "ygocraft.ui.action.activate.hunt": "Destroy",
+  "ygocraft.select.level_3to5": "Declare a Level (3 to 5)",
+  "ygocraft.option.level_4": "Level 4",
+  "ygocraft.option.level_5": "Level 5",
+  "ygocraft.select.detach_or_hand": "Detach Material(s) (or 1 hand card: Xyz Override)"
 }

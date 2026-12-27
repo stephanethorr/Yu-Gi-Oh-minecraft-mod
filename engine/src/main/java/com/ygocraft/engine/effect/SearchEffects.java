@@ -14,6 +14,8 @@ public final class SearchEffects {
     private static Map.Entry<Long, Set<String>> e(long id, String... keys) { return Map.entry(id, Set.of(keys)); }
 
     public static final Map<Long, Set<String>> KEYS = Map.ofEntries(
+            e(23893227L, "grave_core#search"),   // Cyber Dragon Core
+            e(86686671L, "repair#search", "repair#both"),   // Cyber Repair Plant
             e(14472500L, "gokipon"),   // Gokipon
             e(34460239L, "activate"),   // Generation Shift
             e(73628505L, "activate"),   // Terraforming

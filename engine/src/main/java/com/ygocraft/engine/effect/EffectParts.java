@@ -229,25 +229,45 @@ public final class EffectParts {
                         .ifPresent(f -> ctx.setCardCounter(f, LENT_TURN, ctx.state().turnNumber()));
                 chosen.forEach(c -> {
                     if (c.zone() == com.ygocraft.engine.state.ZoneType.OVERLAY) ctx.detachMaterial(c);
-                    else ctx.sendToGraveyard(c);
+                    else if (c.zone() == com.ygocraft.engine.state.ZoneType.HAND) {                  // Xyz Override
+                        overrides(ctx).findFirst().ifPresent(o -> ctx.setCardCounter(o, OVERRIDE_TURN + ctx.controller(), ctx.state().turnNumber()));
+                        ctx.banishFaceDown(c);
+                    } else ctx.sendToGraveyard(c);
                 });
             });
             return new Cost() {
                 public boolean canPay(EffectContext ctx) {
-                    long own = detachable(ctx).stream().filter(c -> lender(ctx, c) == null).count();
-                    return own + (detachable(ctx).size() > own ? 1 : 0) >= n;
+                    var all = detachable(ctx);
+                    long own = all.stream().filter(c -> lender(ctx, c) == null && c.zone() != com.ygocraft.engine.state.ZoneType.HAND).count();
+                    return own + (all.stream().anyMatch(c -> lender(ctx, c) != null) ? 1 : 0)
+                            + (all.stream().anyMatch(c -> c.zone() == com.ygocraft.engine.state.ZoneType.HAND) ? 1 : 0) >= n;
                 }
                 public boolean chosenAllowed(EffectContext ctx, java.util.List<com.ygocraft.engine.state.CardInstance> chosen) {
-                    return chosen.stream().filter(c -> lender(ctx, c) != null).count() <= 1;      // Freezadon : 1 seul Matériel remplacé
+                    return chosen.stream().filter(c -> lender(ctx, c) != null).count() <= 1       // Freezadon : 1 seul Matériel remplacé
+                            && chosen.stream().filter(c -> c.zone() == com.ygocraft.engine.state.ZoneType.HAND).count() <= 1;   // Xyz Override : idem
                 }
                 public void pay(EffectContext ctx) { base.pay(ctx); }
-                public CostChoice choice(EffectContext ctx) { return base.choice(ctx); }
+                public CostChoice choice(EffectContext ctx) {
+                    CostChoice c = base.choice(ctx);          // Xyz Override : la question le dit quand la main est proposée
+                    return c.candidates().stream().anyMatch(x -> x.zone() == com.ygocraft.engine.state.ZoneType.HAND)
+                            ? new CostChoice("ygocraft.select.detach_or_hand", c.candidates(), c.min(), c.max()) : c;
+                }
                 public void pay(EffectContext ctx, java.util.List<com.ygocraft.engine.state.CardInstance> chosen) { base.pay(ctx, chosen); }
             };
         }
 
         /** Compteur d'un Number 19: Freezadon : tour où il a déjà prêté un Matériel. */
         String LENT_TURN = "freezadon_turn";
+
+        /** Compteur d'Xyz Override (+ n° du joueur) : tour où ce joueur a déjà payé avec une carte de sa main. */
+        String OVERRIDE_TURN = "xyz_override_turn";
+
+        /** Les Xyz Override face recto et non annulés. */
+        private static java.util.stream.Stream<com.ygocraft.engine.state.CardInstance> overrides(EffectContext ctx) {
+            return java.util.stream.IntStream.range(0, 2).mapToObj(p -> ctx.state().player(p).fieldZone())
+                    .filter(f -> f != null && f.isFaceUp() && f.data.text().contains("banish 1 card from their hand face-down instead of detaching")
+                            && !ctx.effectsNegated(f));
+        }
 
         /** Le Freezadon dont {@code unit} est un Matériel prêté à la source (un autre Xyz), sinon null. */
         private static com.ygocraft.engine.state.CardInstance lender(EffectContext ctx, com.ygocraft.engine.state.CardInstance unit) {
@@ -287,6 +307,9 @@ public final class EffectParts {
                     && c.data.text().contains("detach this card as 1 of the Xyz Materials") && !ctx.effectsNegated(c)).forEach(all::add);
             if (xyz.data.monster().isXyz())                                                 // Number 19: Freezadon
                 ctx.state().allCards().stream().filter(f -> f != xyz && lends(ctx, f)).forEach(f -> all.addAll(f.overlayUnits()));
+            if (xyz.data.monster().isXyz() && overrides(ctx).findAny().isPresent()
+                    && overrides(ctx).noneMatch(o -> ctx.cardCounter(o, OVERRIDE_TURN + xyz.controller()) == ctx.state().turnNumber()))
+                all.addAll(ctx.state().player(xyz.controller()).hand());                     // Xyz Override : remplace 1 Matériel
             return all;
         }
 
@@ -831,6 +854,10 @@ public final class EffectParts {
         DOES_NOT_NEGATE_OWN_TRAPS,
         /** l'adversaire du contrôleur a une limite de main de 5 (Enervating Mist) ; filtre non utilisé */
         OPPONENT_HAND_LIMIT_FIVE,
+        /** « The hand size limit of this card's controller becomes 3 » (Silent Wobby) ; filtre non utilisé */
+        CONTROLLER_HAND_LIMIT_THREE,
+        /** la carte concernée ignore les effets des monstres Xyz (Xyz Avenger) */
+        UNAFFECTED_BY_XYZ_MONSTERS,
         /** le contrôleur ne subit pas les dommages de combat infligés par une carte concernée (Spirit Barrier) ; filtre testé sur la carte qui inflige */
         CONTROLLER_TAKES_NO_BATTLE_DAMAGE,
         /** le contrôleur ne subit aucun dommage (combat ou effet) infligé par une carte concernée (Hallowed Life Barrier) ; filtre testé sur la carte qui inflige */

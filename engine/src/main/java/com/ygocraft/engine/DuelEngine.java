@@ -1326,7 +1326,7 @@ public final class DuelEngine {
     }
 
     private boolean xyzFits(CardInstance m, List<CardInstance> mats) {
-        if (!xyzUsable(mats)) return false;
+        if (!xyzUsable(mats) || rankUpOnlyFrom(m.data) != null) return false;
         if (!xyzMaterialsAllowed(m, mats)) return false;
         if (mats.size() == 1 && xyzOverNow(m.data, mats.getFirst().data, mats.getFirst().rank())) return true;
         return xyzLevels(m, mats, new ArrayList<>(mats.stream().map(this::effectiveLevel).toList()), 0);
@@ -1821,6 +1821,8 @@ public final class DuelEngine {
     }
 
     private boolean monsterEffectsBlocked(CardInstance c) {
+        Integer silenced = silencedMonsters.get(c.uid);                 // Cyber Network
+        if (silenced != null && silenced == c.incarnation() && c.zone() == ZoneType.MONSTER_ZONE) return true;
         return c.data.isMonster() && restricted(c, EffectParts.RestrictionKind.MONSTER_EFFECTS_CANNOT_BE_ACTIVATED);
     }
 
@@ -5642,6 +5644,17 @@ public final class DuelEngine {
     }
 
     /** Prohibition : cette carte (hors du Terrain) ne peut pas être utilisée. */
+    private final Map<Integer, Integer> silencedMonsters = new HashMap<>();   // uid → incarnation (forbidActivation)
+
+    /** « Must be Special Summoned with a "Rank-Up-Magic" Spell Card targeting "X" » : X, sinon null (Number C88). */
+    private static String rankUpOnlyFrom(com.ygocraft.engine.card.CardData d) {
+        var m = d.text().contains("with a \"Rank-Up-Magic\"") ? RANK_UP_ONLY.matcher(d.text()) : null;
+        return m != null && m.find() ? m.group(1) : null;
+    }
+
+    private static final java.util.regex.Pattern RANK_UP_ONLY = java.util.regex.Pattern.compile(
+            "Must be Special Summoned with a \"Rank-Up-Magic\" Spell(?: Card)? targeting \"([^\"]+)\"");
+
     private boolean prohibited(CardInstance c) { return !c.zone().isOnField() && restricted(c, EffectParts.RestrictionKind.PROHIBITED); }
 
     private final List<Object[]> floatingRestrictions = new ArrayList<>();   // {dernier tour, type, filtre, source, contrôleur}
@@ -5735,7 +5748,8 @@ public final class DuelEngine {
 
     /** Limite de main effective (Enervating Mist : 5 pour l'adversaire de son contrôleur). */
     private int handLimit(int p) {
-        return ruleOfOpponentOf(p, EffectParts.RestrictionKind.OPPONENT_HAND_LIMIT_FIVE) ? Math.min(5, handLimit[p]) : handLimit[p];
+        int limit = ruleOfOpponentOf(p, EffectParts.RestrictionKind.OPPONENT_HAND_LIMIT_FIVE) ? Math.min(5, handLimit[p]) : handLimit[p];
+        return controllerRule(p, EffectParts.RestrictionKind.CONTROLLER_HAND_LIMIT_THREE) ? Math.min(3, limit) : limit;   // Silent Wobby
     }
 
     private boolean ruleOfOpponentOf(int player, EffectParts.RestrictionKind kind) {
@@ -6197,6 +6211,7 @@ public final class DuelEngine {
         finalDef.remove(c.uid);
         cardCounters.remove(c.uid + ":" + EffectContext.LEVEL_COUNTER);
         cardCounters.remove(c.uid + ":" + LEVEL_FIXED_KEY);
+        silencedMonsters.remove(c.uid);        // Cyber Network : perdu face verso (RESET_TURN_SET)
         cardCounters.keySet().removeIf(k -> k.startsWith(c.uid + ":eot:"));
         for (int[] eq : equipBonus.values()) if (eq[0] == c.uid) { eq[1] = 0; eq[2] = 0; }
         c.clearStatModifiers();
@@ -6777,6 +6792,8 @@ public final class DuelEngine {
     /** Lone Wolf : le monstre ignore les effets des monstres de l'adversaire de son contrôleur. */
     private boolean ignoresMonster(CardInstance source, int sourceController, CardInstance target) {
         if (source.data.isMonster() && source != target && immuneNow(target)) return true;
+        if (source.data.isMonster() && source.data.monster().isXyz() && source != target
+                && restricted(target, EffectParts.RestrictionKind.UNAFFECTED_BY_XYZ_MONSTERS)) return true;   // Xyz Avenger
         return source.data.isMonster() && source != target && (sourceController != target.controller()
                 && restricted(target, EffectParts.RestrictionKind.UNAFFECTED_BY_OPPONENT_MONSTER_EFFECTS)
                 || restricted(target, EffectParts.RestrictionKind.UNAFFECTED_BY_OTHER_MONSTER_EFFECTS));      // Evilswarm Thanatos
@@ -8008,6 +8025,9 @@ public final class DuelEngine {
         }
 
         @Override public boolean rankUpSummonable(CardInstance xyz, CardInstance base) {
+            String only = rankUpOnlyFrom(xyz.data);
+            if (only != null && !(source.data.isSpell() && source.data.name().contains("Rank-Up-Magic")
+                    && com.ygocraft.engine.effect.Filters.hasName(base, only))) return false;
             return xyzAllowed(xyz) && xyz.data.monster().isXyz() && base.zone() == ZoneType.MONSTER_ZONE && base.isFaceUp()
                     && base.controller() == controller && base.data.monster().isXyz() && !base.isToken()
                     && xyzUsable(List.of(base)) && xyzMaterialsAllowed(xyz, List.of(base))
@@ -10055,6 +10075,12 @@ public final class DuelEngine {
             if (c.zone() != ZoneType.MONSTER_ZONE) return;
             silentMutation = true;
             untributable.put(c.uid, new int[]{c.incarnation(), onlyForTributeSummon ? 1 : 2});
+        }
+
+        @Override public void forbidActivation(CardInstance c) {
+            if (c.zone() != ZoneType.MONSTER_ZONE) return;
+            silentMutation = true;
+            silencedMonsters.put(c.uid, c.incarnation());
         }
 
         @Override public void forbidTributeExceptSummon(CardInstance c) {

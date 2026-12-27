@@ -220,9 +220,8 @@ final class ShspScriptsC {
                 && ctx.canBeSpecialSummoned(c);
         card(r, 38250531L,
                 on("thrall", EffectType.IGNITION).hardOncePerTurn().specialSummons()
-                        .condition(ctx -> monsterUp(ctx.source()) && room(ctx) && !ctx.source().overlayUnits().isEmpty())
-                        .cost(Cost.choose("ygocraft.select.detach", ctx -> ctx.source().overlayUnits(), 1,
-                                (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard)))
+                        .condition(ctx -> monsterUp(ctx.source()) && room(ctx))
+                        .cost(Cost.detach(1))
                         .target(Targeting.exactly(1, theirs))
                         .resolve(ctx -> {
                             CardInstance t = ctx.target(0);

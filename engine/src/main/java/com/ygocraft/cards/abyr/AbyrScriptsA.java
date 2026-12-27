@@ -190,15 +190,16 @@ final class AbyrScriptsA {
                 }));
 
         // Number C32: Shark Drake Veiss — bannir 1 monstre du Cimetière et détacher 1 Matériel (un seul choix de 2 cartes).
+        Cost veiss = Cost.detach(1);                             // accepte aussi Freezadon et Xyz Override
         add(r, 49221191L, on("abyss", QUICK).allowedInDamageStep()
                 .condition(ctx -> monsterUp(ctx.source()) && me(ctx).lifePoints() <= 1000 && ctx.damageNotYetCalculated())
                 .cost(Cost.chooseSet("ygocraft.select.detach_and_banish",
-                        ctx -> Stream.concat(ctx.source().overlayUnits().stream(), ctx.banishableGraveyardMonsters((x, c) -> true).stream()).toList(), 2,
-                        ctx -> !ctx.source().overlayUnits().isEmpty() && !ctx.banishableGraveyardMonsters((x, c) -> true).isEmpty(),
-                        (ctx, chosen) -> chosen.stream().filter(c -> c.zone() == ZoneType.OVERLAY).count() == 1,
-                        (ctx, chosen) -> {
-                            for (CardInstance c : chosen.stream().sorted((a, b) -> Boolean.compare(a.zone() == ZoneType.OVERLAY, b.zone() == ZoneType.OVERLAY)).toList())
-                                if (c.zone() == ZoneType.OVERLAY) ctx.detachMaterial(c); else ctx.banish(c);
+                        ctx -> Stream.concat(veiss.choice(ctx).candidates().stream(), ctx.banishableGraveyardMonsters((x, c) -> true).stream()).toList(), 2,
+                        ctx -> veiss.canPay(ctx) && !ctx.banishableGraveyardMonsters((x, c) -> true).isEmpty(),
+                        (ctx, chosen) -> chosen.stream().filter(c -> c.zone() == ZoneType.GRAVEYARD).count() == 1,
+                        (ctx, chosen) -> {                      // le monstre d'abord : le Matériel détaché ne peut pas être banni
+                            chosen.stream().filter(c -> c.zone() == ZoneType.GRAVEYARD).toList().forEach(ctx::banish);
+                            veiss.pay(ctx, chosen.stream().filter(c -> c.zone() != ZoneType.GRAVEYARD && c.zone() != ZoneType.BANISHED).toList());
                         }))
                 .target(Targeting.exactly(1, (ctx, c) -> monsterUp(c) && (ctx.effectiveAtk(c) > 0 || ctx.effectiveDef(c) > 0)))
                 .resolve(ctx -> {
