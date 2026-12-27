@@ -1719,9 +1719,12 @@ public final class DuelEngine {
             if (f[1] == EffectParts.RestrictionKind.CONTROLLER_SPECIAL_SUMMONS_ONLY_XYZ && (int) f[4] == player && (int) f[0] >= state.turnNumber()
                     && (resolving == null || resolving.source() != f[3])) return true;
         for (CardInstance src : state.allCards()) {
-            if (src == consideredGone || !src.zone().isOnField() || !src.isFaceUp() || src.controller() == player) continue;
+            if (src == consideredGone || !src.zone().isOnField() || !src.isFaceUp()) continue;
+            // l'adversaire (OPPONENT_…) ou, pour une carte sur le Terrain, son propre contrôleur (The First Monarch)
+            var kind = src.controller() == player ? EffectParts.RestrictionKind.CONTROLLER_CANNOT_SPECIAL_SUMMON_MATCHING
+                    : EffectParts.RestrictionKind.OPPONENT_SPECIAL_SUMMON_BLOCKED;
             for (EffectDefinition e : effectsOf(src))
-                if (e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.OPPONENT_SPECIAL_SUMMON_BLOCKED
+                if (e.restriction() != null && e.restriction().kind() == kind
                         && !effectsNegated(src) && e.restriction().affected().test(new Ctx(src, src.controller(), List.of()), monster)) return true;
         }
         return false;
@@ -6379,7 +6382,7 @@ public final class DuelEngine {
         for (CardInstance m : state.monstersOnField()) {             // Supervise : le Gemini équipé est « réveillé »
             if (m.isNormalOnField()) {                                // Noble Knight Medraut : équipé d'une « Noble Arms »
                 m.setEquipAwakened(state.allCards().stream().anyMatch(eq -> eq.isFaceUp() && eq.zone() == ZoneType.SPELL_TRAP_ZONE
-                        && eq.data.name().contains("Noble Arms") && equipBonus.containsKey(eq.uid) && equipBonus.get(eq.uid)[0] == m.uid));
+                        && eq.data.isSpell() && eq.data.name().contains("Noble Arms") && equipBonus.containsKey(eq.uid) && equipBonus.get(eq.uid)[0] == m.uid));
                 continue;
             }
             if (!m.isGemini()) continue;

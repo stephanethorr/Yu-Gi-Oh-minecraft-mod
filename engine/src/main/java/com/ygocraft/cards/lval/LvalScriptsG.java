@@ -169,19 +169,8 @@ final class LvalScriptsG {
 
         // Gwenhwyfar, Queen of Noble Arms
         add(r, 19748583L,
-                on("equip", EffectType.IGNITION).hardOncePerTurn().fromHand()
-                        .condition(ctx -> (ctx.source().zone() == ZoneType.HAND || ctx.source().zone() == ZoneType.GRAVEYARD)
-                                && me(ctx).freeSpellTrapZone() >= 0)
-                        .target(Targeting.exactly(1, (ctx, c) -> up(c) && c.controller() == ctx.controller() && nobleKnight(c)))
-                        .resolve(ctx -> {
-                            CardInstance me = ctx.source(), t = ctx.target(0);
-                            if (me.zone() != ZoneType.HAND && me.zone() != ZoneType.GRAVEYARD) return;
-                            if (!ctx.isStillValidTarget(t) || !up(t) || t.controller() != ctx.controller() || me(ctx).freeSpellTrapZone() < 0) {
-                                ctx.sendToGraveyard(me);
-                                return;
-                            }
-                            ctx.equip(me, t, 300, 0);
-                        }).build(),
+                gwenEquip("grave_equip#hand", ZoneType.HAND).fromHand().build(),
+                gwenEquip("grave_equip#grave", ZoneType.GRAVEYARD).build(),
                 LobScripts.equipOnlyTo((ctx, c) -> nobleKnight(c)),
                 rule("guard", RestrictionKind.OPTIONAL_DESTROYED_INSTEAD_BY_EFFECT, (ctx, c) ->
                         ctx.source().zone() == ZoneType.SPELL_TRAP_ZONE && ctx.equippedMonster(ctx.source()) == c
@@ -195,6 +184,19 @@ final class LvalScriptsG {
                             ctx.then();
                             ctx.destroy(ctx.source());
                         }).build());
+    }
+
+    /** « equip this card from your hand or Graveyard » : une fois par tour pour les deux (clé « grave_equip »). */
+    private static EffectDefinition.Builder gwenEquip(String key, ZoneType from) {
+        return on(key, EffectType.IGNITION).hardOncePerTurn()
+                .condition(ctx -> ctx.source().zone() == from && me(ctx).freeSpellTrapZone() >= 0)
+                .target(Targeting.exactly(1, (ctx, c) -> up(c) && c.controller() == ctx.controller() && nobleKnight(c)))
+                .resolve(ctx -> {
+                    CardInstance me = ctx.source(), t = ctx.target(0);
+                    if (me.zone() != from) return;
+                    if (!ctx.isStillValidTarget(t) || !up(t) || t.controller() != ctx.controller()
+                            || !ctx.equipFromHand(me, t, 300, 0)) ctx.sendToGraveyard(me);
+                });
     }
 
     /** Le monstre adverse que combat le porteur DARK de Gwenhwyfar. */
@@ -225,7 +227,13 @@ final class LvalScriptsG {
     private static List<CardInstance> shiftTargets(EffectContext ctx, CardInstance t) {
         return extra(ctx, x -> xyz(x) && x.rank() == t.rank() && x.data.monster().race() == ctx.race(t)
                 && x.data.monster().attribute() == ctx.attribute(t) && !x.data.name().equals(t.data.name())
-                && ctx.canBeSpecialSummonedWithout(x, t));
+                && summonableOutsideXyz(x));
+    }
+
+    /** Invocation hors procédure depuis l'Extra Deck : pas les Xyz « Must (first) be Xyz Summoned » / « Cannot be Special Summoned ». */
+    private static boolean summonableOutsideXyz(CardInstance x) {
+        String text = x.data.text();
+        return !text.contains("be Xyz Summoned") && !text.contains("Cannot be Special Summoned");
     }
 
     private static List<CardInstance> shiftCosts(EffectContext ctx) {
@@ -262,14 +270,14 @@ final class LvalScriptsG {
         // Xyz Shift : le Type, l'Attribut et le Rang sont ceux du monstre Sacrifié (lus au coût).
         add(r, 8339504L, on("activate", EffectType.CARD_ACTIVATION).hardOncePerTurn().specialSummons()
                 .condition(ctx -> !shiftCosts(ctx).isEmpty())
-                .cost(Cost.tributing(Cost.choose("ygocraft.select.tribute_cost", LvalScriptsG::shiftCosts, 1, (ctx, l) -> {
+                .cost(Cost.choose("ygocraft.select.tribute_cost", LvalScriptsG::shiftCosts, 1, (ctx, l) -> {
                     CardInstance t = l.getFirst();
                     ctx.setCardCounter(ctx.source(), "shift_rank", t.rank());
                     ctx.setCardCounter(ctx.source(), "shift_race", ctx.race(t).ordinal());
                     ctx.setCardCounter(ctx.source(), "shift_attribute", ctx.attribute(t).ordinal());
                     ctx.setCardCounter(ctx.source(), "shift_card", t.uid);
                     ctx.tribute(t);
-                })))
+                }))
                 .resolve(ctx -> {
                     CardInstance gone = ctx.state().card(ctx.cardCounter(ctx.source(), "shift_card"));
                     int rank = ctx.cardCounter(ctx.source(), "shift_rank");
@@ -277,7 +285,7 @@ final class LvalScriptsG {
                     Attribute attribute = Attribute.values()[ctx.cardCounter(ctx.source(), "shift_attribute")];
                     List<CardInstance> found = extra(ctx, x -> xyz(x) && x.rank() == rank && x.data.monster().race() == race
                             && x.data.monster().attribute() == attribute && !x.data.name().equals(gone.data.name())
-                            && ctx.canBeSpecialSummoned(x));
+                            && summonableOutsideXyz(x));
                     if (found.isEmpty()) return;
                     CardInstance x = ctx.select("ygocraft.select.special_summon", found, 1, 1).getFirst();
                     if (!ctx.specialSummonFromExtra(x, ctx.choosePosition(x))) return;
