@@ -193,7 +193,10 @@ class LonBatchETest {
         ok(e.submit(1, new Action.DeclareAttack(attacker.uid, hidden.uid)));
         activateWhenPossible(e, 0, trap, List.of());
         for (int i = 0; i < 20 && e.pendingDecision() instanceof PendingDecision.RespondWindow w; i++) ok(e.submit(w.player(), new Action.Pass()));
-        assertEquals(ZoneType.GRAVEYARD, attacker.zone(), "détruit avant que l'effet FLIP ne soit placé");
+        if (e.pendingDecision() instanceof PendingDecision.PlaceTrigger t)        // FLIP résolu avant la fin de la Damage Step
+            ok(e.submit(t.player(), new Action.Activate(t.trigger().uid(), t.trigger().effectKey(), List.of(attacker.uid))));
+        for (int i = 0; i < 20 && e.pendingDecision() instanceof PendingDecision.RespondWindow w; i++) ok(e.submit(w.player(), new Action.Pass()));
+        assertEquals(ZoneType.GRAVEYARD, attacker.zone(), "détruit à la fin de la Damage Step");
         assertInstanceOf(PendingDecision.OpenGameState.class, e.pendingDecision(), "le duel continue");
         advanceTo(e, 3, Phase.MAIN1);
         faceUp(e, punch, 0, 4);

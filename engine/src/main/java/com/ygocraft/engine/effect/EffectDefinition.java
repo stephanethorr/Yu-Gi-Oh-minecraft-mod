@@ -103,6 +103,13 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
                 eitherPlayer, specialSummons, damageThreat, destroysTargets, recoveryThreat, listener, makesDiscard, monsterThreat, destroysSpellTraps, drawsCards);
     }
 
+    public EffectDefinition withAllowedInDamageStep() {
+        return new EffectDefinition(key, type, speedOverride, condition, cost, targeting, resolution, aura, restriction, winCondition,
+                triggerWhen, activateFromHand, scalingAura, oncePerTurn, hardOncePerTurn, optional, canMissTiming, true,
+                summonProcedure, ignitionPhase, attackCost, trapThreat, afterBeingAttacked, attackTax, battleSubstitute, handTax,
+                eitherPlayer, specialSummons, damageThreat, destroysTargets, recoveryThreat, listener, makesDiscard, monsterThreat, destroysSpellTraps, drawsCards);
+    }
+
     /** Le même effet sous une autre clé (effets empruntés à une autre carte). */
     public EffectDefinition withKey(String k) {
         return new EffectDefinition(k, type, speedOverride, condition, cost, targeting, resolution, aura, restriction, winCondition,

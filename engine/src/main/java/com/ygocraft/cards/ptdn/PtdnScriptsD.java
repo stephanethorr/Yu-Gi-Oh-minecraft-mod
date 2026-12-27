@@ -69,7 +69,7 @@ final class PtdnScriptsD {
                 .resolve(ctx -> ctx.restrictThisTurn(RestrictionKind.DAMAGE_BECOMES_LP, (c2, c) -> false)).build()));
 
         // Sinister Seeds
-        add(r, SimpleScript.of(60406591L, act().specialSummons()
+        add(r, SimpleScript.of(60406591L, act().allowedInDamageStep().specialSummons()
                 .condition(ctx -> seedCount(ctx) > 0 && room(ctx))
                 .cost(Cost.of(ctx -> seedCount(ctx) > 0, ctx -> ctx.setCostValue(seedCount(ctx))))
                 .resolve(ctx -> {

@@ -15,6 +15,7 @@ import com.ygocraft.engine.effect.EffectDefinition;
 import com.ygocraft.engine.effect.EffectParts;
 import com.ygocraft.engine.effect.EffectType;
 import com.ygocraft.engine.event.DuelEvent;
+import com.ygocraft.engine.card.TrapType;
 import com.ygocraft.engine.phase.BattleStep;
 import com.ygocraft.engine.phase.DamageStepTiming;
 import com.ygocraft.engine.phase.Phase;
@@ -1926,7 +1927,9 @@ public final class DuelEngine {
             if (state.phase() != e.ignitionPhase() || player != state.turnPlayer() || !state.chain().isEmpty()
                     || !pendingTriggers.isEmpty()) return false;
         } else if (speed == SpellSpeed.ONE && !(openState && state.phase().isMain())) return false;
-        if (state.battleStep() == BattleStep.DAMAGE && !e.allowedInDamageStep()) return false;
+        if (doomed.contains(c.uid) && e.type() != EffectType.FLIP) return false;                // détruit au combat : n'active plus rien
+        if (state.battleStep() == BattleStep.DAMAGE && !e.allowedInDamageStep()
+                && !(c.data.isTrap() && c.data.trapType() == TrapType.COUNTER)) return false;   // un Contre-Piège le peut toujours
         if (!state.chain().isEmpty() && (c.data.isSpell() || c.data.isTrap()) && player != state.chain().top().controller()
                 && state.chain().top().effect().restriction() instanceof EffectParts.Restriction nst
                 && nst.kind() == EffectParts.RestrictionKind.NO_SPELL_TRAP_RESPONSE_TO_THIS_EFFECT) return false;   // Milla
@@ -4537,6 +4540,7 @@ public final class DuelEngine {
                 if (!normalSummonTriggers.isEmpty()) normalSummonTriggers.remove(c.uid + ":" + e.key());
                 if (!specialSummonTriggers.isEmpty()) specialSummonTriggers.remove(c.uid + ":" + e.key());
                 for (int i = 0; i < happened.size() && !fired; i++) {
+                    if (happened.get(i) instanceof DuelEvent.PhaseChanged && doomed.contains(c.uid)) continue;   // détruit au combat
                     if (happened.get(i) instanceof DuelEvent.Summoned q && silencedSummons.contains(q.uid()) && q.uid() != c.uid) continue;
                     if (e.optional() && happened.get(i) instanceof DuelEvent.Summoned w && state.card(w.uid()) != null
                             && wallAgainst(state.card(w.uid()), c.controller())) continue;          // Spell Wall
@@ -7066,6 +7070,7 @@ public final class DuelEngine {
 
         private boolean shielded(CardInstance target) {
             // shortcut: les restrictions continues de monstres adverses (pas leurs auras d'ATK/DEF) touchent encore ce monstre ; à revoir si une carte du pool le montre.
+            if (!paying && doomed.contains(target.uid)) return true;      // détruit au combat : plus aucun effet ne le déplace
             return !paying && !negatingSummon && source != null && target.zone() == ZoneType.MONSTER_ZONE && (shieldedFrom(target, source)
                     || ignoresSpell(source, controller, target) || ignoresMonster(source, controller, target) || ignoresHoleTrap(source, target)
                     || targetImmune().contains(lifeKey(target)));
@@ -10167,6 +10172,7 @@ public final class DuelEngine {
             boolean set = up.isEmpty() || !down.isEmpty() && chooseOption(controller, "ygocraft.select.summon_or_set",
                     List.of("ygocraft.ui.action.summon", "ygocraft.ui.action.set")) == 1;
             List<List<Integer>> legal = set ? down : up;
+            if (legal.isEmpty()) return false;        // shortcut: réponse rejouée devenue illégale (Ultimate Offering enchaînée), vu par le fuzz
             List<Integer> tributes = legal.getFirst();
             if (legal.size() > 1) {
                 List<CardInstance> pool = legal.stream().flatMap(List::stream).distinct().map(state::card).toList();

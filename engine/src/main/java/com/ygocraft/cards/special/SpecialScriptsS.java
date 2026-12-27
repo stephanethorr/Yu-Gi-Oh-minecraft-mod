@@ -104,7 +104,7 @@ final class SpecialScriptsS {
                 }).build()));
 
         // Hero Spirit — un « Elemental HERO » perdu au combat ce tour : aucun dommage de combat d'un monstre adverse.
-        r.register(SimpleScript.of(81167171L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+        r.register(SimpleScript.of(81167171L, EffectDefinition.builder("activate", CARD_ACTIVATION).allowedInDamageStep()
                 .condition(ctx -> ctx.state().phase() == Phase.BATTLE && ctx.myMonstersDestroyedByBattleThisTurn().stream()
                         .anyMatch(c -> Filters.isArchetype(c, "Elemental HERO")) && !theirs(ctx).isEmpty())
                 .resolve(ctx -> {

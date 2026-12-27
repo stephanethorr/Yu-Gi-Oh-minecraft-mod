@@ -165,7 +165,7 @@ public final class SodScriptsA {
         add(r, new SimpleScript(48229808L, List.of(
                 EffectDefinition.builder("procedure", EffectType.CONTINUOUS).cannotNormalSummon().build(),
                 EffectDefinition.builder("only", EffectType.CONTINUOUS).restriction(RestrictionKind.SPECIAL_SUMMONED_ONLY_PROPERLY, (ctx, c) -> false).build(),
-                EffectDefinition.builder("negate", EffectType.QUICK)
+                EffectDefinition.builder("negate", EffectType.QUICK).allowedInDamageStep()
                         .condition(ctx -> faceUp(ctx.source()) && spellCardActivationBelow(ctx))
                         .resolve(ctx -> { if (faceUp(ctx.source())) ctx.negateActivation(ctx.respondingTo()); }).build())));
 

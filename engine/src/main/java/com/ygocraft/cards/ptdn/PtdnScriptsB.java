@@ -173,7 +173,7 @@ final class PtdnScriptsB {
                             }
                             ctx.shuffleDeck(ctx.controller());
                         }).build(),
-                EffectDefinition.builder("deny", QUICK).threatensMonsters()
+                EffectDefinition.builder("deny", QUICK).allowedInDamageStep().threatensMonsters()
                         .condition(ctx -> {
                             var l = ctx.respondingTo();
                             return up(ctx.source()) && l != null && l.targetUids().contains(ctx.source().uid);
@@ -293,7 +293,7 @@ final class PtdnScriptsB {
 
         // Prime Material Dragon
         add(r, SimpleScript.of(12298909L, rule("heal", RestrictionKind.EFFECT_DAMAGE_TO_RECOVERY, (ctx, c) -> false),
-                EffectDefinition.builder("shield", QUICK).threatensMonsters()
+                EffectDefinition.builder("shield", QUICK).allowedInDamageStep().threatensMonsters()
                         .condition(ctx -> up(ctx.source()) && ctx.respondingTo() != null && ctx.threatensMonsters(ctx.respondingTo()))
                         .cost(Cost.choose("ygocraft.select.send_to_graveyard", ctx -> me(ctx).hand(), 1, (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard)))
                         .resolve(ctx -> {

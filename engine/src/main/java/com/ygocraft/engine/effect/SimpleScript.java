@@ -23,6 +23,11 @@ public record SimpleScript(long cardId, List<EffectDefinition> effects) implemen
     }
 
     /** Le même script, l'effet {@code key} étant déclaré comme « effet qui fait gagner des LP » à {@code who}. */
+    public SimpleScript damageStep(String key) {
+        if (effects.stream().noneMatch(e -> e.key().equals(key))) throw new IllegalArgumentException(key);
+        return new SimpleScript(cardId, effects.stream().map(e -> e.key().equals(key) ? e.withAllowedInDamageStep() : e).toList());
+    }
+
     public SimpleScript recoversLp(String key, EffectParts.DamageThreat who) {
         if (effects.stream().noneMatch(e -> e.key().equals(key))) throw new IllegalArgumentException(key);
         return new SimpleScript(cardId, effects.stream().map(e -> e.key().equals(key) ? e.withRecoveryThreat(who) : e).toList());

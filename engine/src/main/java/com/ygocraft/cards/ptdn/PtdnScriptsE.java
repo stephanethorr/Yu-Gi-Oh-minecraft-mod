@@ -61,7 +61,7 @@ final class PtdnScriptsE {
                 }).build()));
 
         // Gemini Trap Hole : un Gemini traité comme Monstre à Effet est détruit au combat.
-        add(r, SimpleScript.of(67045174L, act().threatensMonsters()
+        add(r, SimpleScript.of(67045174L, act().allowedInDamageStep().threatensMonsters()
                 .condition(ctx -> ctx.recentEvents().stream().anyMatch(e -> e instanceof DuelEvent.CardDestroyed d && d.byBattle()
                         && ctx.state().card(d.uid()) != null && ctx.cardCounter(ctx.state().card(d.uid()), "was_gemini") == 1)
                         && !foe(ctx).monsters().isEmpty())

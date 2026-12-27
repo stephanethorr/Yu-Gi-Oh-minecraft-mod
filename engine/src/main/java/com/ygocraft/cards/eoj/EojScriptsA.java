@@ -278,7 +278,7 @@ final class EojScriptsA {
 
         // Destiny Signal — When a monster you control is destroyed by battle and sent to the GY: Special Summon 1 Level 4 or
         // lower "Destiny HERO" monster from your hand or Deck.
-        add(r, SimpleScript.of(35464895L, act().specialSummons()
+        add(r, SimpleScript.of(35464895L, act().allowedInDamageStep().specialSummons()
                 .condition(ctx -> room(ctx) && !smallDestiny(ctx).isEmpty() && ctx.recentEvents().stream().anyMatch(e -> {
                     if (!(e instanceof DuelEvent.CardDestroyed d) || !d.byBattle()) return false;
                     CardInstance c = ctx.state().card(d.uid());
@@ -288,7 +288,7 @@ final class EojScriptsA {
 
         // D - Time — When a face-up "Elemental HERO" monster you control leaves the field: Add 1 "Destiny HERO" monster from your
         // Deck to your hand whose Level is less than or equal to that "Elemental HERO" monster's original Level.
-        add(r, SimpleScript.of(99075257L, act().condition(ctx -> lostHero(ctx) != null && !destinyUpTo(ctx, lostHero(ctx).data.monster().level()).isEmpty())
+        add(r, SimpleScript.of(99075257L, act().allowedInDamageStep().condition(ctx -> lostHero(ctx) != null && !destinyUpTo(ctx, lostHero(ctx).data.monster().level()).isEmpty())
                 .cost(Cost.of(ctx -> true, ctx -> ctx.setCostValue(lostHero(ctx).data.monster().level())))
                 .resolve(ctx -> search(ctx, destinyUpTo(ctx, ctx.costValue()))).build()));
 

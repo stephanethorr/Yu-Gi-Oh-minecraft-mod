@@ -417,17 +417,13 @@ class RgbtHTest {
     @Test
     void mirrorOfOathsDestroysAMonsterSummonedFromTheDeckAndDraws() {
         RealDuel d = turn(2);
-        CardInstance mirror = d.setCard("Mirror of Oaths", 0), rat = d.monster("Giant Rat", 1);
-        CardInstance wolf = d.monster("Summoned Skull", 0);
-        d.toBattle(2);
-        attack(d, rat, wolf);
+        CardInstance mirror = d.setCard("Mirror of Oaths", 0), blossom = d.hand("Lonefire Blossom", 1);
+        CardInstance from = d.deck("Dandylion", 1);          // hors Damage Step : un Piège n'y répond pas
+        normal(d, 1, blossom);
         d.passAll();
-        fire(d, rat);
-        d.passAll();
-        var choice = (PendingDecision.SelectCards) d.decision();
-        CardInstance from = d.e.state().card(choice.candidates().getFirst());
-        pick(d, from);
-        for (int i = 0; i < 5 && d.decision() instanceof PendingDecision.SelectCards; i++) option(d, 0);
+        d.activate(1, blossom);
+        pick(d, blossom);                          // coût
+        for (int i = 0; i < 5 && d.decision() instanceof PendingDecision.SelectCards; i++) pick(d, from);
         int hand = d.handSize(0);
         d.untilOffered(0, mirror);
         d.activate(0, mirror);

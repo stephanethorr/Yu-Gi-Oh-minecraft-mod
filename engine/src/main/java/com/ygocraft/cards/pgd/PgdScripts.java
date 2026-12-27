@@ -1044,7 +1044,7 @@ public final class PgdScripts {
 
         // Rope of Life — When a monster(s) is destroyed by battle and sent to your GY: Discard your entire hand (min.1), then
         // target 1 of those monsters; Special Summon it, and if you do, it gains 800 ATK.
-        add(r, SimpleScript.of(93382620L, EffectDefinition.builder("activate", CARD_ACTIVATION).specialSummons()
+        add(r, SimpleScript.of(93382620L, EffectDefinition.builder("activate", CARD_ACTIVATION).allowedInDamageStep().specialSummons()
                 .condition(ctx -> ctx.state().player(ctx.controller()).freeMonsterZone() >= 0)
                 .cost(EffectParts.Cost.of(ctx -> ctx.state().player(ctx.controller()).hand().stream().anyMatch(c -> c != ctx.source()),
                         ctx -> List.copyOf(ctx.state().player(ctx.controller()).hand()).forEach(ctx::discard)))

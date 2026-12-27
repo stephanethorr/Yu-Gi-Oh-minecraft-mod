@@ -128,6 +128,8 @@ class AbyrCblzGapsTest {
         d.toBattle(3);
         attack(d, mine, foe);
         d.toTrigger(rivals);
+        fire(d, rivals);
+        d.settle();
         assertEquals(ZoneType.GRAVEYARD, zone(d, foe), "déjà détruit au combat : activé quand même");
     }
 }

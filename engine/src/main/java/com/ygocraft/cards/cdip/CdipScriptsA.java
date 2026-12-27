@@ -197,7 +197,7 @@ final class CdipScriptsA {
                 && c.isFaceUp() && c.controller() == ctx.controller() && c.data.name().startsWith("Allure Queen"))));
 
         // Byroad Sacrifice — votre monstre détruit au combat : Invoque « Cyber Ogre » de la main.
-        add(r, SimpleScript.of(36935434L, act().specialSummons()
+        add(r, SimpleScript.of(36935434L, act().allowedInDamageStep().specialSummons()
                 .condition(ctx -> me(ctx).freeMonsterZone() >= 0 && !ogres(ctx).isEmpty() && ctx.recentEvents().stream().anyMatch(e -> {
                     if (!(e instanceof DuelEvent.CardDestroyed d) || !d.byBattle()) return false;
                     CardInstance c = ctx.state().card(d.uid());

@@ -285,7 +285,7 @@ final class TaevScriptsB {
                 }).build());
 
         // Hero Counterattack : un « Elemental HERO » détruit, l'adversaire révèle une de vos cartes au hasard.
-        add(r, 19024706L, act().specialSummons().destroysTargets().threatensMonsters(MonsterThreat.ANY_MONSTER)
+        add(r, 19024706L, act().allowedInDamageStep().specialSummons().destroysTargets().threatensMonsters(MonsterThreat.ANY_MONSTER)
                 .condition(ctx -> !me(ctx).hand().isEmpty() && ctx.recentEvents().stream().anyMatch(e -> {
                     CardInstance c = e instanceof DuelEvent.CardDestroyed d && d.byBattle() ? ctx.state().card(d.uid()) : null;
                     return c != null && Filters.isArchetype(c, HERO) && ctx.controllerWhenItLeftTheField(c) == ctx.controller();

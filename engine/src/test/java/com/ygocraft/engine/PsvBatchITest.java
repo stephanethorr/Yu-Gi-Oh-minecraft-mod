@@ -112,6 +112,9 @@ class PsvBatchITest {
         for (int i = 0; i < 10 && e.state().player(0).lifePoints() == 8000; i++)
             if (e.pendingDecision() instanceof PendingDecision.RespondWindow w) ok(e.submit(w.player(), new Action.Pass()));
         assertEquals(8000 - 1501, e.state().player(0).lifePoints());
+        for (int i = 0; i < 10 && e.state().battleStep() == com.ygocraft.engine.phase.BattleStep.DAMAGE; i++)
+            if (e.pendingDecision() instanceof PendingDecision.RespondWindow w) ok(e.submit(w.player(), new Action.Pass()));
+        if (e.pendingDecision() instanceof PendingDecision.OpenGameState) ok(e.submit(1, new Action.NextPhase()));   // fin de la Battle Phase
         activateWhenPossible(e, 0, wall, List.of());
         drain(e);
         assertTrue(wall.isFaceUp());

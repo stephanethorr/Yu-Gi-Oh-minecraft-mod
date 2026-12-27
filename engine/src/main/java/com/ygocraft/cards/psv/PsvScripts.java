@@ -190,12 +190,12 @@ public final class PsvScripts {
         // Points by 1000 points. Also, increase your Life Points by 500 points for each "Numinous Healer" card in your
         // Graveyard.
         add(r, spell(NUMINOUS_HEALER, PsvScripts::justTookDamage, Targeting.NONE, ctx ->
-                ctx.gainLifePoints(ctx.controller(), 1000 + 500 * copiesInGraveyard(ctx, NUMINOUS_HEALER))).recoversLp("activate", com.ygocraft.engine.effect.EffectParts.DamageThreat.CONTROLLER));
+                ctx.gainLifePoints(ctx.controller(), 1000 + 500 * copiesInGraveyard(ctx, NUMINOUS_HEALER))).recoversLp("activate", com.ygocraft.engine.effect.EffectParts.DamageThreat.CONTROLLER).damageStep("activate"));
         // Attack and Receive — You can only activate this card when you take damage to your Life Points. Inflict 700 points
         // of damage to your opponent's Life Points. Also, inflict 300 points of damage to your opponent's Life Points for
         // each "Attack and Receive" card in your Graveyard.
         add(r, spell(ATTACK_AND_RECEIVE, PsvScripts::justTookDamage, Targeting.NONE, ctx ->
-                ctx.inflictDamage(ctx.opponent(), 700 + 300 * copiesInGraveyard(ctx, ATTACK_AND_RECEIVE))).inflictsDamage("activate", com.ygocraft.engine.effect.EffectParts.DamageThreat.OPPONENT));
+                ctx.inflictDamage(ctx.opponent(), 700 + 300 * copiesInGraveyard(ctx, ATTACK_AND_RECEIVE))).inflictsDamage("activate", com.ygocraft.engine.effect.EffectParts.DamageThreat.OPPONENT).damageStep("activate"));
         // Minor Goblin Official — You can only activate this card when your opponent's Life Points are 3000 or less.
         // Inflict 500 points of damage to your opponent's Life Points during each of his/her Standby Phases.
         add(r, new SimpleScript(1918087L, List.of(

@@ -97,10 +97,12 @@ class Bp01JWireTest {
         w.advanceTo(3, "BATTLE");
         w.send(0, new Action.DeclareAttack(geist.uid, foe.uid));
         for (int i = 0; i < 20 && w.prompt[w.acting()].kind() == PromptKind.RESPOND; i++) w.send(w.acting(), new Action.Pass());
-        var p = w.prompt[0];                                             // « vous pouvez » : 0 ou 1 Matériel à détacher
-        assertEquals("ygocraft.select.detach_shuffle_victim", p.trigger(), "" + p);
-        assertEquals(0, p.activatable().getFirst().minTargets());
-        w.send(0, new Action.Select(List.of(p.activatable().getFirst().uid())));
+        var p = w.prompt[0];                                             // « vous pouvez » : déclencheur, puis le Matériel
+        assertEquals(PromptKind.TRIGGER, p.kind(), "" + p);
+        assertTrue(p.optional());
+        w.send(0, new Action.Activate(geist.uid, "shuffle", List.of()));
+        var q = w.prompt[0];
+        w.send(0, new Action.Select(List.of(q.activatable().getFirst().uid())));
         w.settle();
         assertEquals(ZoneType.DECK, foe.zone());
     }
