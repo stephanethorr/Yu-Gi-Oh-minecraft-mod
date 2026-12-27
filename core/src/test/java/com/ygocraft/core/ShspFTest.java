@@ -437,6 +437,17 @@ class ShspFTest {
         assertEquals(1, d.handSize(0), "pioche 1");
     }
 
+    @Test void granmargSansCartePoseeSActiveQuandMemeEtPioche() {
+        RealDuel d = start();
+        CardInstance earth = d.monster("Beaver Warrior", 0);
+        CardInstance other = d.monster("Beaver Warrior", 0);
+        CardInstance g = d.hand("Granmarg the Mega Monarch", 0);
+        onDeck(d, "Kuriboh", 0);
+        normal(d, 0, g, earth, other);
+        d.settle();
+        assertEquals(1, d.handSize(0));
+    }
+
     // ---- Pumprincess
 
     @Test void pumprincessDevientMagieEtAffaiblit() {

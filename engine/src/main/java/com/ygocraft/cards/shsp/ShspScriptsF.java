@@ -80,19 +80,13 @@ final class ShspScriptsF {
                 on("one_tribute", EffectType.CONTINUOUS)
                         .restriction(RestrictionKind.MAY_TRIBUTE_ONE_IF, (ctx, c) -> ctx.wasTributeSummoned(c)).build(),
                 on("quake", EffectType.TRIGGER).destroysTargets().drawsCards().threatensMonsters(EffectParts.MonsterThreat.TARGETED_MONSTER)
-                        .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && s.type() == SummonType.TRIBUTE)
-                        // obligatoire : sans carte Posée, l'effet s'active quand même (et peut faire piocher)
-                        .target(new Targeting(0, 2, (ctx, c) -> c.zone().isOnField() && !c.isFaceUp())
-                                .withSetRule((ctx, chosen) -> !chosen.isEmpty()
-                                        || ctx.state().allCards().stream().noneMatch(c -> c.zone().isOnField() && !c.isFaceUp())))
-                        .resolve(ctx -> {
-                            boolean draw = ctx.tributesOf(ctx.source()).stream().anyMatch(c -> c.data.monster().attribute() == Attribute.EARTH);
-                            ctx.destroyAll(ctx.targets().stream().filter(c -> ctx.isStillValidTarget(c) && !c.isFaceUp()).toList());
-                            if (draw) {
-                                ctx.then();
-                                ctx.draw(ctx.controller(), 1);
-                            }
-                        }).build()));
+                        .when((ctx, e) -> tributeSummonedSelf(ctx, e) && anySetCard(ctx))
+                        .target(Targeting.upTo(2, (ctx, c) -> c.zone().isOnField() && !c.isFaceUp()))
+                        .resolve(ShspScriptsF::quake).build(),
+                // obligatoire : sans carte Posée, l'effet s'active quand même (et peut faire piocher)
+                on("quake_empty", EffectType.TRIGGER).drawsCards()
+                        .when((ctx, e) -> tributeSummonedSelf(ctx, e) && !anySetCard(ctx))
+                        .resolve(ShspScriptsF::quake).build()));
 
         // Pumprincess the Princess of Ghosts
         r.register(SimpleScript.of(17601919L,
@@ -107,6 +101,23 @@ final class ShspScriptsF {
                         (ctx, c) -> asSpell(ctx.source()) && c.zone() == ZoneType.MONSTER_ZONE && c.controller() != ctx.controller(),
                         ctx -> -100 * ctx.cardCounter(ctx.source(), PUMPKIN),
                         ctx -> -100 * ctx.cardCounter(ctx.source(), PUMPKIN)).build()));
+    }
+
+    private static boolean tributeSummonedSelf(EffectContext ctx, DuelEvent e) {
+        return e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && s.type() == SummonType.TRIBUTE;
+    }
+
+    private static boolean anySetCard(EffectContext ctx) {
+        return ctx.state().allCards().stream().anyMatch(c -> c.zone().isOnField() && !c.isFaceUp());
+    }
+
+    private static void quake(EffectContext ctx) {
+        boolean draw = ctx.tributesOf(ctx.source()).stream().anyMatch(c -> c.data.monster().attribute() == Attribute.EARTH);
+        ctx.destroyAll(ctx.targets().stream().filter(c -> ctx.isStillValidTarget(c) && !c.isFaceUp()).toList());
+        if (draw) {
+            ctx.then();
+            ctx.draw(ctx.controller(), 1);
+        }
     }
 
     // ------------------------------------------------------------------ Secret Sect Druids
