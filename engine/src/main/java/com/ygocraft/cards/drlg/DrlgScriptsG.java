@@ -138,14 +138,11 @@ final class DrlgScriptsG {
 
         // Legend of Heart
         r.register(SimpleScript.of(89397517L, on("activate", EffectType.CARD_ACTIVATION).hardOncePerTurn().specialSummons()
-                .condition(ctx -> !spellsFor(ctx).isEmpty() && !knightsFor(ctx).isEmpty())
-                .cost(Cost.of(ctx -> !ctx.isRuleActive(RestrictionKind.NO_TRIBUTES) && ctx.state().player(ctx.controller()).lifePoints() >= 2000
-                                && !warriors(ctx).isEmpty(),
-                        ctx -> {
-                            CardInstance w = ctx.select("ygocraft.select.tribute", warriors(ctx), 1, 1).getFirst();
-                            ctx.payLifePoints(2000);
-                            ctx.tribute(w);
-                        }))
+                .condition(ctx -> ctx.state().player(ctx.controller()).lifePoints() >= 2000 && !spellsFor(ctx).isEmpty() && !knightsFor(ctx).isEmpty())
+                .cost(Cost.choose("ygocraft.select.tribute", DrlgScriptsG::warriors, 1, (ctx, chosen) -> {
+                    ctx.payLifePoints(2000);
+                    ctx.tribute(chosen.getFirst());
+                }))
                 .resolve(ctx -> {
                     var spells = spellsFor(ctx);
                     var knights = knightsFor(ctx);

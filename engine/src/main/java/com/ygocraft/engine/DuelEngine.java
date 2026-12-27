@@ -1759,6 +1759,13 @@ public final class DuelEngine {
                         && (resolving == null || !resolving.source().data.name().equals(((CardInstance) f[3]).data.name()))));
     }
 
+    private CardInstance summonQuery;                         // carte dont l'effet demande « puis-je Invoquer ? » (hors résolution)
+
+    private boolean sameNameAsEffect(CardInstance src) {
+        CardInstance by = resolving != null ? resolving.source() : summonQuery;
+        return by != null && by.data.name().equals(src.data.name());
+    }
+
     private boolean summonForbidden(boolean special, int player) {
         if (special && summonLocked(player)) return true;
         if (summonLimitReached(player)) return true;
@@ -1774,7 +1781,7 @@ public final class DuelEngine {
                     && (hasOwnRule(src, EffectParts.RestrictionKind.CONTROLLER_CANNOT_SUMMON)
                     || special && hasOwnRule(src, EffectParts.RestrictionKind.CONTROLLER_CANNOT_SPECIAL_SUMMON)   // Acid Golem
                     || special && hasOwnRule(src, EffectParts.RestrictionKind.CONTROLLER_CANNOT_SPECIAL_SUMMON_EXCEPT_SAME_NAME)   // Ra's Disciple
-                        && (resolving == null || !resolving.source().data.name().equals(src.data.name())))
+                        && !sameNameAsEffect(src))
                     && !effectsNegated(src)) return true;
         if (special) for (CardInstance m : state.monstersOnField()) {             // Djinn Releaser of Rituals
             int[] lock = cardCounters.get(m.uid + ":djinn_lock");
@@ -10554,7 +10561,10 @@ public final class DuelEngine {
                     || (hasOwnRule(c, EffectParts.RestrictionKind.SPECIAL_SUMMON_FROM_GRAVEYARD_TRIBUTES_DRAGON)
                     && dragonsToTribute(controller).isEmpty())))
                     || (hasOwnRule(c, EffectParts.RestrictionKind.NOT_REVIVED_THE_TURN_SENT) && sentToGraveyardThisTurn(c)))) return false;
-            return c.data.isMonster() && !prohibited(c) && !summonForbidden(true, controller) && !summonBlocked(c, controller) && (!needsProcedure || c.properlySummoned());
+            summonQuery = source;
+            boolean forbidden = summonForbidden(true, controller);
+            summonQuery = null;
+            return c.data.isMonster() && !prohibited(c) && !forbidden && !summonBlocked(c, controller) && (!needsProcedure || c.properlySummoned());
         }
 
         /** Tyrant Dragon : Dragons que ce joueur peut Sacrifier (aucun sous Mask of Restrict). */
