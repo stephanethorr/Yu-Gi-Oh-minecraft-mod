@@ -17,6 +17,7 @@ public final class TributeText {
         return ONE_TRIBUTE.matcher(en).find()
                 || en.contains("Normal Summoned or Set with 1 Tribute") || en.contains("can be Normal Summoned with 1 Tribute")
                 || en.contains("Tribute Summon this card by Tributing 1 ") || en.contains("in face-up Attack Position by Tributing 1 ")
+                || en.contains("You can Tribute 3 monsters or 1 ")                                   // Gravekeeper's Oracle
                 || en.contains("You can Tribute 1 monster, or no monsters, to Normal Summon");       // Fog King
     }
 
