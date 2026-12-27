@@ -265,12 +265,17 @@ class Bp01JWireFuzzTest {
 
     @Test
     void playersDecidingFromViewAndPromptNeverGetStuckOrSeeHiddenCards() throws IOException {
+        play(1, Integer.getInteger("ygocraft.bp01j", 600) / 2);
+    }
+
+    /** Une moitié des graines par classe ({@code Bp01JWireFuzz2Test}) : 6 min sur un seul cœur de la CI. */
+    static void play(int first, int last) throws IOException {
+        problems.clear(); offered.clear(); procedures.clear(); rejectedKeys.clear();
         lang = new JsonObject[2];
         int i = 0;
         for (String l : List.of("en_us", "fr_fr"))
             lang[i++] = JsonParser.parseString(Files.readString(Path.of("../mod/src/main/resources/assets/ygocraft/lang/" + l + ".json"))).getAsJsonObject();
-        int duels = Integer.getInteger("ygocraft.bp01j", 600);
-        for (long seed = 1; seed <= duels && problems.size() < 40; seed++) {
+        for (long seed = first; seed <= last && problems.size() < 40; seed++) {
             SplittableRandom rng = new SplittableRandom(seed * 7919);
             int lot = (int) (seed % 4);
             int step = 0;

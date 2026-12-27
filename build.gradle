@@ -36,9 +36,9 @@ configure([project(':engine'), project(':core'), project(':tools')]) {
         maxParallelForks = Runtime.runtime.availableProcessors()
         maxHeapSize = "2g"   // le défaut de Gradle (512 Mo) ne suffit plus aux fuzz ; même limite que tools/local-test.sh
         jvmArgs '-Xms1g', '-Xmn600m', '-XX:+UseSerialGC', '-Xss4m'   // une JVM par cœur : les threads de GC se gênaient (suite locale 24 → 22 min)
-        // classes de plus de 60 s : pour comparer la CI classe par classe (la durée d'un run entier varie du simple au double)
+        // classes de plus de 5 s : relevées par tools/ci-durations.sh pour équilibrer les machines (tools/durations.txt)
         afterSuite { desc, result ->
-            if (desc.className && !desc.parent?.className && result.endTime - result.startTime > 60000)
+            if (desc.className && !desc.parent?.className && result.endTime - result.startTime > 5000)
                 println "LENT ${(result.endTime - result.startTime).intdiv(1000)} s ${desc.className}"
         }
     }

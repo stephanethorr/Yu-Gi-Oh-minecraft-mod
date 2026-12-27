@@ -28,7 +28,7 @@ class JotlVFuzzTest {
         }
     }
 
-    private static void run(int duels, long seed) throws Exception {
+    static void run(int duels, long seed) throws Exception {
         List<CardData> main = new ArrayList<>(), extra = new ArrayList<>();
         for (CardData c : jotl()) {
             CardData card = RealDuel.card(c.name());
@@ -53,8 +53,4 @@ class JotlVFuzzTest {
 
     @Test
     void botsPlayEveryLotTogether() throws Exception { run(500, 2_026_001); }
-
-    /** Deuxième série de graines. */
-    @Test
-    void botsPlayEveryLotTogetherAgain() throws Exception { run(500, 7_777_001); }
 }
