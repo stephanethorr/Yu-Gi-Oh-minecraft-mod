@@ -314,9 +314,11 @@ final class PrioScriptsD {
                                 if (c == null || c.zone() != ZoneType.GRAVEYARD || c.incarnation() != life) return true;
                                 if (!(e instanceof DuelEvent.PhaseChanged p && p.phase() == Phase.STANDBY
                                         && c2.state().turnPlayer() == player) || ++standbys[0] < 2) return false;
-                                if (c2.state().player(player).freeMonsterZone() >= 0 && c2.canBeSpecialSummoned(c)
-                                        && c2.specialSummon(c, player, c2.choosePosition(c)))
-                                    c2.setFinalAtk(c, 2 * c2.effectiveAtk(c));
+                                c2.applyOutsideChain(x -> {                          // la position se choisit : question hors chaîne
+                                    if (x.state().player(player).freeMonsterZone() >= 0 && x.canBeSpecialSummoned(c)
+                                            && x.specialSummon(c, player, x.choosePosition(c)))
+                                        x.setFinalAtk(c, 2 * x.effectiveAtk(c));
+                                });
                                 return true;
                             });
                         }));
@@ -392,8 +394,8 @@ final class PrioScriptsD {
         // Tachyon Chaos Hole
         add(r, 59650656L,
                 on("activate", EffectType.CARD_ACTIVATION).allowedInDamageStep().destroysSpellTraps(ctx -> true)
-                        .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && lostGalaxy(ctx, d))
-                        .condition(ctx -> ctx.triggerEvents().stream().anyMatch(e -> e instanceof DuelEvent.CardDestroyed d && lostGalaxy(ctx, d))
+                        .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && lostGalaxy(ctx, d, false))
+                        .condition(ctx -> ctx.triggerEvents().stream().anyMatch(e -> e instanceof DuelEvent.CardDestroyed d && lostGalaxy(ctx, d, true))
                                 && !theirFaceUp(ctx).isEmpty())
                         .resolve(ctx -> theirFaceUp(ctx).forEach(ctx::destroyAndBanish)),
                 on("grave_recall", EffectType.TRIGGER).optional().specialSummons()
@@ -466,11 +468,13 @@ final class PrioScriptsD {
                 && m.data.monster().isXyz() == x && (x ? m.rank() : ctx.level(m)) == n);
     }
 
-    private static boolean lostGalaxy(EffectContext ctx, DuelEvent.CardDestroyed d) {
+    /** {@code byOpponent} : la cause (SentByEffect) n'est pas lisible dès CardDestroyed, seulement à l'activation. */
+    private static boolean lostGalaxy(EffectContext ctx, DuelEvent.CardDestroyed d, boolean byOpponent) {
         CardInstance c = ctx.state().card(d.uid());
         return c != null && c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller() && xyz(c) && galaxy(c)
                 && ctx.controllerWhenItLeftTheField(c) == ctx.controller() && ctx.wasFaceUpWhenItLeftTheField(c)
-                && (d.byBattle() ? ctx.state().turnPlayer() == ctx.opponent() : ctx.destroyedOnFieldByOpponentThisTurn(c));
+                && (d.byBattle() ? ctx.state().turnPlayer() == ctx.opponent() : !byOpponent || ctx.triggerEvents().stream()
+                        .anyMatch(e -> e instanceof DuelEvent.SentByEffect s && s.uid() == c.uid && s.byPlayer() == ctx.opponent()));
     }
 
     private static List<CardInstance> theirFaceUp(EffectContext ctx) {
