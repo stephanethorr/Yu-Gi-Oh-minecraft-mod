@@ -1,6 +1,6 @@
 # Liste conseillée — jusqu'à Cosmo Blazer (avec les produits jusqu'à mars 2013)
 
-Liste refaite à la fin de chaque extension terminée (dernière relecture : JOTL et les produits jusqu'à septembre 2013 ; seules les cartes nouvelles ont été relues). Elle part des listes officielles de l’époque
+Liste refaite à la fin de chaque extension terminée (dernière relecture : SHSP et les promos jusqu'à janvier 2014 ; seules les cartes nouvelles ont été relues). Elle part des listes officielles de l’époque
 (2004-2006) et les adapte avec ce qu'on sait aujourd'hui de la force des cartes. Il y a moins de cartes qu'à l'époque,
 donc chaque carte qui pioche, retire ou vole pèse plus lourd. Elle s'applique toute seule (voir la fin du fichier).
 
@@ -211,6 +211,8 @@ sont refusés en duel. Les joueurs qui en ont sont prévenus à leur connexion.
 
 ## Extensions relues sans changement
 
+- **Shadow Specters et promos (jusqu'à janvier 2014)** : Ghostrick, Bujin, Vampires et Xyz demandent leurs matériels et leur
+  plateau ; Pot of Dichotomy coûte la Battle Phase. Rien d'interdit ni de limité.
 - **Duelist Revolution, Duel Terminal 2 et 3, Duelist Toolbox, Structure Deck Marik et promos (jusqu'à novembre 2010)** : légales à
   leur sortie ; Naturia Beast et Naturia Rosewhip, interdits bien plus tard, demandent des matériels Naturia précis : ils restent à 3.
 - **Absolute Powerforce, The Shining Darkness, Duel Terminal 1, Machina Mayhem et promos (2010)** : Obelisk demande 3 Sacrifices,

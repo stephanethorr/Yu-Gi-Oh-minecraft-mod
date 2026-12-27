@@ -5,7 +5,8 @@ dans git (`git log`). Le journal garde ses 10 dernières lignes.
 
 ## À faire (dans l'ordre)
 
-CAP (consigne du propriétaire, 2026-12-26) : tous les produits jusqu'à l'arrivée des Pendules (exclue), ère Xyz comprise ; aucun Pendule ni Lien. Ensuite porter sur d'autres versions de Minecraft et sur NeoForge ; Pendules et Liens après.
+CAP (consigne du propriétaire, 2026-12-27) : TOUTES les cartes, dans l'ordre de sortie, Pendules et Liens compris. Le portage (autres versions de
+Minecraft, NeoForge) vient seulement après.
 
 Lots parallèles (consigne du propriétaire, 2026-12-23) : un chef, jusqu'à 10 sessions, une branche/des fichiers/des codes par lot ; le chef fusionne, reteste tout et pousse sur `main`.
 
@@ -49,6 +50,7 @@ La liste est dans `mod/src/main/resources/ygocraft/test_decks.json` (commande `/
   compilé que par la CI GitHub.
 
 ## Journal
+- 2026-12-27 : 6 agents cloud (102 cartes) + vérification + écarts + refonte graphique « Tombeau du Pharaon » + types interdits (`/ygo config`) : SHSP → LVAL Sneak Peek ; non créés (règle 16) : CT10 vague 2, YSKR, YSYR, DL17, WGRT, BPW2 ; cap étendu à toutes les cartes. REPRISE : première ligne de `ordre_chronologique.md` (LVAL).
 - 2026-12-26 : 6 agents cloud (116 cartes) + 1 vérificateur : JOTL → promo JUMP 09/2013 (SDBE, AP03, LC04, LCJW) ; non créé (règle 16) : CT10 vague 1 ; Flying "C" limitée ; 1 écart de moteur nouveau (déclencheurs de combat). REPRISE : première ligne de `ordre_chronologique.md` (SHSP), après l'écart de la Damage Step.
 - 2026-12-26 : 8 agents cloud (165 cartes) + joueur / écran / fidélité : YF04 → Number Hunters (LTGY, HA07, AP02, YS13) ; non créés (règle 16) : BP02, DL16 ; Dragons Dirigeants (4 grands) et Spellbook of Judgment interdits, petits Dirigeants et Mind Drain limités ; attaque par glisser depuis la Main Phase 1 ; Duel Terminal / Duelist Pack / Hidden Arsenal hors des coffres. REPRISE : première ligne de `ordre_chronologique.md` (JOTL).
 - 2026-12-26 : 8 agents cloud (270 cartes) + joueur ×2 / écran / fidélité + écarts : ABYR → Cosmo Blazer (AP01, DT07b, SDOK, ZTIN, promos) ; non créés (règle 16) : ABYR SE, DL15, CT09 vague 2.5, SP13, CBLZ SE ; Ophion interdit, Abyss Dweller / Spellbook of Fate / Tiger King / Unification limités ; CI sur 5 machines. REPRISE : première ligne de `ordre_chronologique.md` (YF04).
@@ -58,4 +60,3 @@ La liste est dans `mod/src/main/resources/ygocraft/test_decks.json` (commande `/
 - 2026-12-25 : 8 agents cloud (146 cartes) : TU05 → YF01 (HA04, EXVC, DT05, DP11, SDLS, GLD4 et promos) ; non créés (règle 16) : JUMP 9-4, TU05, DT05 (2), DL12, JUMP 6/11 et 9-6 ; T.G. Hyper Librarian limité ; CI en 3 paquets ; fuzz plus rapide. REPRISE : YS11 (Xyz d'abord).
 - 2026-12-25 : 8 agents cloud (282 cartes) : STBL → DPC5 (STBL, DP10, DT04, STOR, SDDL et promos) ; non créés (règle 16) : TU04, XSPU, DL11, HA03, DEM1, MOV2, STOR SE ; Trishula, Maxx "C", Vanity's Emptiness limités ; objets du Millénium libres ; historique de duel ; `/ygo admin cards` limité au débloqué. REPRISE : première ligne de `ordre_chronologique.md` (JUMP Vol. 9 Issue 4).
 - 2026-12-25 : 8 agents cloud (236 cartes) : YCSW → CT07 vague 2 (DREV, DT02, DT03, 5DS3, SDMA et promos) ; non créés (règle 16) : GLD3, TU03, HA02, DREV SE, LC01, CT07 vague 1, JUMP 8-11. REPRISE : première ligne de `ordre_chronologique.md` (STBL).
-- 2026-12-24 : 8 agents cloud (247 cartes) : J801 → The Shining Darkness (ABPF, TSHD, DT01, SDMM) ; non créés (règle 16) : TWED, JMP Ultimate, TU02, YR01, ABPF SE, YR04 ; Infernity Launcher limité ; duels de bots 4 fois plus rapides. REPRISE : première ligne de `ordre_chronologique.md` (YCSW).

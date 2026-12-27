@@ -5,27 +5,13 @@ Produit spécial sans aucune carte nouvelle à sa date : ne pas le créer, retir
 Consigne du propriétaire (2026-12-23) : UNE SEULE liste (lots parallèles : tranches contiguës). Prendre toujours la PREMIÈRE ligne, spéciale ou classique, dans
 l'ordre de sortie TCG ; ne jamais avancer les classiques d'un côté et les spéciaux de l'autre. Une ligne validée (CI verte) est SUPPRIMÉE.
 
-Déjà dans le mod : tout ce qui est sorti jusqu'au 2013-10-24 (promo Weekly Shonen Jump de septembre 2013).
+Déjà dans le mod : tout ce qui est sorti jusqu'au 2014-01-18 (Legacy of the Valiant Sneak Peek).
 
 Source : API YGOPRODeck (`cardsets.php`, relevé du 2026-12-26), nombre de cartes entre parenthèses. Prix et règles : `CLAUDE.md`, règle 16.
 Avant une ligne, vérifier qu'elle n'est pas déjà importée sous un autre nom ou un autre code. Plusieurs petites lignes voisines = un seul lot.
 
 ## Liste
 
-- [ ] 2013-11-02 · SHSP · Shadow Specters Sneak Peek (1)
-- [ ] 2013-11-05 · YF05 · Yu-Gi-Oh! 5D's Volume 5 promo (1)
-- [ ] 2013-11-08 · SHSP · Shadow Specters (100)
-- [ ] 2013-11-22 · CT10 · 2013 Collectible Tins Wave 2 (9)
-- [ ] 2013-12-06 · YSKR · Starter Deck: Kaiba Reloaded (48)
-- [ ] 2013-12-06 · YSYR · Starter Deck: Yugi Reloaded (46)
-- [ ] 2013-12-13 · DL17 · Duelist League 17 (20)
-- [ ] 2013-12-13 · SHSP · Shadow Specters: Special Edition (2)
-- [ ] 2013-12-15 · JUMP · Weekly Shonen Jump December 2013 (1)
-- [ ] 2014-01-01 · PRIO · Primal Origin Plus (1)
-- [ ] 2014-01-07 · YZ04 · ZEXAL Volume 4 promo (1)
-- [ ] 2014-01-17 · WGRT · War of the Giants Reinforcements (104)
-- [ ] 2014-01-17 · BPW2 · War of the Giants: Round 2 (103)
-- [ ] 2014-01-18 · LVAL · Legacy of the Valiant Sneak Peek (1)
 - [ ] 2014-01-24 · LVAL · Legacy of the Valiant (100)
 - [ ] 2014-02-06 · SDCR · Cyber Dragon Revolution Structure Deck (38)
 - [ ] 2014-02-07 · AP04 · Astral Pack Four (26)
@@ -47,7 +33,8 @@ Avant une ligne, vérifier qu'elle n'est pas déjà importée sous un autre nom 
 - [ ] 2014-07-25 · AP05 · Astral Pack Five (26)
 - [ ] 2014-07-31 · BP03 · Battle Pack 3: Monster League (237)
 
-FIN DU CAP après BP03 : Duelist Alliance (2014-08) apporte les Pendules. Ensuite : portage (ROADMAP).
+Après BP03 : on CONTINUE (consigne du propriétaire, 2026-12-27) avec Duelist Alliance (2014-08, Pendules), puis tout le reste, Liens compris.
+Ajouter alors les lignes suivantes (API `cardsets.php`). Le portage ne vient qu'une fois toutes les cartes faites.
 
 Synchros : une procédure « "X" + 1 or more non-Tuner monsters » est lue dans le texte (`MaterialRules.synchro`) ; toute autre
 condition de matériels (Type, Attribut, 2+ non-Syntoniseurs, Syntoniseur d'archétype) est à y ajouter avec son test.
