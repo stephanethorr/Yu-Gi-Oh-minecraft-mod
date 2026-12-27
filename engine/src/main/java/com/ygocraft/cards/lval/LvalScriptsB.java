@@ -161,7 +161,9 @@ final class LvalScriptsB {
                 .resolve(ctx -> {
                     var back = unityGrave(ctx);
                     if (back.isEmpty()) return;
-                    back.forEach(c -> ctx.shuffleIntoDeckOf(c, c.owner));
+                    int gone = 0;
+                    for (CardInstance c : back) if (ctx.shuffleIntoDeckOf(c, c.owner) != null) gone++;
+                    if (gone == 0) return;
                     ctx.shuffleDeck(ctx.controller());
                     var hand = ctx.state().player(ctx.controller()).hand().stream().filter(c -> c != ctx.source()).toList();
                     if (hand.isEmpty()) return;
@@ -295,7 +297,8 @@ final class LvalScriptsB {
 
         // Dynatherium
         add(r, 7409792L,
-                on("procedure", EffectType.CONTINUOUS).handSpecialSummon(ctx -> true).build(),
+                on("procedure", EffectType.CONTINUOUS).handSpecialSummon(ctx -> !ctx.usedOncePerDuel(
+                        "procedure:" + ctx.source().data.id() + ":" + ctx.state().turnNumber())).build(),
                 rule("once", RestrictionKind.PROCEDURE_ONCE_PER_TURN, Filters.self()),
                 on("gift", EffectType.TRIGGER)
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid
