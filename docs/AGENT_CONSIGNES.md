@@ -10,7 +10,7 @@ Dans ton `lot-<lettre>.md`, « ≈ Carte (fichier:ligne) » = le script existant
 **Économie de tokens (la limite de 5 h a déjà coupé 8 agents, travail perdu)** : commit + push de ta branche tout de
 suite, puis toutes les 5 cartes. Ne lis jamais un gros fichier en entier (RealDuel, TdgsKit, FocusFuzzTest, DuelEngine,
 EffectContext, AGENT_START) : `grep` puis `sed -n` de 30 lignes au plus ; sorties coupées (`tail`, `grep`, jamais plus de
-200 lignes) ; suite complète une seule fois, à la fin.
+200 lignes) ; jamais la suite complète.
 Chaque aller-retour relit tout ton contexte : groupe les commandes et les lectures d'un même besoin dans un seul appel.
 `git diff --stat` avant tout diff ; CARD_FIDELITY (130 Ko) : `grep`, ou `sed -n 1,20p` pour ajouter un écart.
 
@@ -35,9 +35,10 @@ Chaque aller-retour relit tout ton contexte : groupe les commandes et les lectur
   s'active en cliquant la carte ET avec le bouton en bas à gauche (vérifie les deux chemins). Pas de phrase ajoutée dans
   `ClientCardData` ; procédures = marqueurs `PROCEDURE` / `PROCEDURE_BLOCKED` (nouveau marqueur = glyphe + en_us + fr_fr).
 - Fuzz du lot dans SA classe (`<Set><lettre>FuzzTest`, moins de 60 s). Un test ne lit jamais `docs/worklists`.
-- Avant de pousser : suite complète `tools/local-test.sh --parallel` (seule, en arrière-plan, timeout 7200000) verte, hormis
-  les cartes des autres lots tolérées par pending-scripts ; `tools/mod-compile.sh` si `mod/` change.
-  PATH=/usr/lib/jvm/java-25-openjdk-amd64/bin (apt-get install openjdk-25-jdk-headless junit5 si absent). Commit avant une longue suite.
+- Avant de pousser : PAS la suite complète (le chef et l'agent de vérification la lancent). Lance tes classes + les gardes
+  qui ont déjà cassé : `CardTextAuditTest`, `EffectLabelsTest`, `TokenDisplayTest`, `LobDataAndBotTest`
+  (`tools/local-test.sh --select-class …`) ; `tools/mod-compile.sh` si `mod/` change.
+  PATH=/usr/lib/jvm/java-25-openjdk-amd64/bin (apt-get install openjdk-25-jdk-headless junit5 si absent).
 - Ne touche PAS : ROADMAP, ordre_chronologique, banlist, test_decks.json, pending-scripts.txt. Ne pousse JAMAIS sur main,
   jamais de push forcé.
 - Fin : envoie au chef, par `send_message`, un rapport de 20 lignes max : fait, pas fait, raccourcis, fichiers communs
