@@ -89,7 +89,7 @@ final class PrioScriptsE {
                         .when((ctx, e) -> e instanceof DuelEvent.MaterialDetached d && d.xyzUid() == ctx.source().uid
                                 && up(ctx.source()) && ctx.source().overlayUnits().isEmpty())
                         .resolve(ctx -> ctx.inflictDamage(ctx.opponent(), 1500)),
-                on("judge", IGNITION).oncePerTurn()
+                on("zero_atk", IGNITION).oncePerTurn()
                         .condition(ctx -> up(ctx.source()) && hasMaterial(ctx.source(), SENTRY))
                         .cost(Cost.detach(1))
                         .target(Targeting.exactly(1, (ctx, c) -> up(c) && c.controller() == ctx.opponent() && ctx.effectiveAtk(c) > 0))
@@ -118,7 +118,7 @@ final class PrioScriptsE {
 
         // Number 43: Manipulator of Souls — s'équipe un « Number » du Cimetière ; indestructible ; quand vous gagnez des LP.
         add(r, 56051086L,
-                on("grab", IGNITION).oncePerTurn()
+                on("equip_number", IGNITION).oncePerTurn()
                         .condition(ctx -> up(ctx.source()) && ctx.state().player(ctx.controller()).freeSpellTrapZone() >= 0)
                         .cost(Cost.detach(1))
                         .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller()
@@ -208,7 +208,7 @@ final class PrioScriptsE {
                             int n = ctx.battleDamageTimesThisTurn(ctx.controller());
                             if (n > 0) ctx.gainLifePoints(ctx.controller(), 500 * n);
                         }),
-                on("ascend", QUICK).specialSummons()
+                on("rank_up_c", QUICK).specialSummons()
                         .condition(ctx -> ctx.source().zone() == ZoneType.SPELL_TRAP_ZONE && ctx.source().isFaceUp()
                                 && ctx.state().battleStep() == BattleStep.BATTLE && !throneUpgrades(ctx).isEmpty())
                         .cost(Cost.of(ctx -> ctx.source().zone() == ZoneType.SPELL_TRAP_ZONE, ctx -> ctx.sendToGraveyard(ctx.source())))

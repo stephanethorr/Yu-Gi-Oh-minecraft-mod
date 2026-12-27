@@ -1941,5 +1941,19 @@
   "ygocraft.select.level_3to5": "Annoncez un Niveau (3 à 5)",
   "ygocraft.option.level_4": "Niveau 4",
   "ygocraft.option.level_5": "Niveau 5",
-  "ygocraft.select.detach_or_hand": "Détachez (ou 1 carte de la main : Xyz Override)"
+  "ygocraft.select.detach_or_hand": "Détachez (ou 1 carte de la main : Xyz Override)",
+  "ygocraft.ui.action.activate.eat": "Bannir (Cim.)",
+  "ygocraft.ui.action.activate.eat_again": "Bannir (Cim.)",
+  "ygocraft.ui.action.activate.requiem": "Bannir",
+  "ygocraft.ui.action.activate.zero_atk": "ATK à 0, annuler",
+  "ygocraft.ui.action.activate.equip_number": "Équiper Number",
+  "ygocraft.ui.action.activate.rank_up_c": "Number C",
+  "ygocraft.ui.action.activate.negate_all": "Annuler tout",
+  "ygocraft.ui.action.activate.splash": "Doubler l'ATK",
+  "ygocraft.ui.action.activate.supra": "Gagner l'ATK",
+  "ygocraft.ui.action.activate.zero": "Détruire",
+  "ygocraft.ui.action.activate.finity": "Dommages",
+  "ygocraft.ui.action.activate.phantom": "Jeton",
+  "ygocraft.ui.action.activate.rook": "Détruire 2",
+  "ygocraft.ui.action.activate.spawn": "Jeton"
 }

@@ -267,7 +267,7 @@ class PrioETest {
         CardInstance big = d.monster("Gogogo Golem", 1);
         attack(d, big, base);
         d.untilOffered(0, throne);
-        d.activate(0, throne, "ascend");
+        d.activate(0, throne, "rank_up_c");
         d.settle();
         assertEquals(ZoneType.GRAVEYARD, zone(d, throne));
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, up));

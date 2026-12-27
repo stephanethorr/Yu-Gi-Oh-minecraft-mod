@@ -1941,5 +1941,19 @@
   "ygocraft.select.level_3to5": "Declare a Level (3 to 5)",
   "ygocraft.option.level_4": "Level 4",
   "ygocraft.option.level_5": "Level 5",
-  "ygocraft.select.detach_or_hand": "Detach Material(s) (or 1 hand card: Xyz Override)"
+  "ygocraft.select.detach_or_hand": "Detach Material(s) (or 1 hand card: Xyz Override)",
+  "ygocraft.ui.action.activate.eat": "Banish (GY)",
+  "ygocraft.ui.action.activate.eat_again": "Banish (GY)",
+  "ygocraft.ui.action.activate.requiem": "Banish",
+  "ygocraft.ui.action.activate.zero_atk": "ATK to 0, negate",
+  "ygocraft.ui.action.activate.equip_number": "Equip Number",
+  "ygocraft.ui.action.activate.rank_up_c": "Number C",
+  "ygocraft.ui.action.activate.negate_all": "Negate all",
+  "ygocraft.ui.action.activate.splash": "Double ATK",
+  "ygocraft.ui.action.activate.supra": "Gain ATK",
+  "ygocraft.ui.action.activate.zero": "Destroy",
+  "ygocraft.ui.action.activate.finity": "Damage",
+  "ygocraft.ui.action.activate.phantom": "Token",
+  "ygocraft.ui.action.activate.rook": "Destroy 2",
+  "ygocraft.ui.action.activate.spawn": "Token"
 }

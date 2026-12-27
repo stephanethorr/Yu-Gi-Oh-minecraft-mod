@@ -94,7 +94,7 @@ final class DrlgScriptsE {
                             List<CardInstance> both = new ArrayList<>();
                             for (CardInstance t : new CardInstance[]{ctx.target(0), ctx.target(1)}) if (ctx.isStillValidTarget(t)) both.add(t);
                             if (both.size() < 2) return;
-                            CardInstance top = ctx.select("ygocraft.select.to_deck_top", both, 1, 1).getFirst();
+                            CardInstance top = ctx.select("ygocraft.select.top_of_deck", both, 1, 1).getFirst();
                             CardInstance other = both.get(0) == top ? both.get(1) : both.get(0);
                             ctx.sendToDeckTop(top);
                             if (up(ctx.source())) ctx.attachMaterial(other, ctx.source());
@@ -122,7 +122,7 @@ final class DrlgScriptsE {
         // Number C106: Giant Red Hand — avec un « Number » en Matériel : à toute activation sur le Terrain (obligatoire), détachez 1 et annulez.
         add(r, 55888045L,
                 on("must", CONTINUOUS).restriction(RestrictionKind.MANDATORY_CHAIN_RESPONSE, Filters.self()),
-                on("seal", QUICK).oncePerTurn().allowedInDamageStep()
+                on("negate_all", QUICK).oncePerTurn().allowedInDamageStep()
                         .condition(ctx -> up(ctx.source()) && ctx.respondingTo() != null && ctx.activationZone(ctx.respondingTo()).isOnField()
                                 && ctx.state().chain().links().stream().noneMatch(l -> l.source() == ctx.source())
                                 && ctx.source().overlayUnits().stream().anyMatch(u -> u.data.name().startsWith("Number ")))
