@@ -2670,17 +2670,18 @@ public final class DuelEngine {
                 // cible choisie après le coût, mais le coût a fait partir la seule cible (Charmer envoyé : son monstre volé est rendu)
                 || (e.targeting().afterCost() && e.targeting().min() > 0 && link.targetUids().isEmpty());
         // effet d'une Magie/d'un Piège annulé sur le Terrain (Imperial Order, Jinzo…) : il ne se résout pas
-        boolean effectNegated = !fizzled && !cannotBeNegated(src) && (flipEffectsNegated(src) || (!src.data.isMonster() && effectsNegated(src))
+        boolean proof = cannotBeNegated(src) || unnegatable(link);
+        boolean effectNegated = !fizzled && !proof && (flipEffectsNegated(src) || (!src.data.isMonster() && effectsNegated(src))
                 || skillDrained(src)                                                  // monstre encore face recto sur le Terrain
                 || src.zone() == ZoneType.MONSTER_ZONE && negatedVictims.getOrDefault(src.uid, -1) == src.incarnation()   // negateEffects (Defenders Intersect)
                 || negatedEffectLinks.contains(link.number()));                       // Jar Robber
         // Magie / Piège qui cible une carte protégée (Freed, Frontier Wiseman, Tyrant Dragon) : effet annulé, carte détruite
-        if (!fizzled && !effectNegated && !cannotBeNegated(src) && targetsProtectedCard(link)) {
+        if (!fizzled && !effectNegated && !proof && targetsProtectedCard(link)) {
             effectNegated = true;
             events.add(new DuelEvent.ActivationNegated(link.number(), src.uid, -1, isCardActivation ? link.controller() : -1));
             if (src.zone().isOnField()) new Ctx(src, link.controller(), List.of()).destroy(src);
         }
-        CardInstance gardna = fizzled || effectNegated || cannotBeNegated(src) ? null : shieldedLinks.get(link.number());
+        CardInstance gardna = fizzled || effectNegated || proof ? null : shieldedLinks.get(link.number());
         if (gardna != null) {                                                        // Mid Shield Gardna
             effectNegated = true;
             events.add(new DuelEvent.ActivationNegated(link.number(), src.uid, -1, isCardActivation ? link.controller() : -1));
@@ -2688,25 +2689,25 @@ public final class DuelEngine {
             if (src.zone().isOnField()) g.sendToGraveyard(src);
             g.changePosition(gardna, BattlePosition.FACE_UP_DEFENSE);
         }
-        if (!fizzled && !effectNegated && !cannotBeNegated(src) && keptSpellNegated(link)) {   // Silent Swordsman LV3, Rare Metalmorph
+        if (!fizzled && !effectNegated && !proof && keptSpellNegated(link)) {   // Silent Swordsman LV3, Rare Metalmorph
             effectNegated = true;
             events.add(new DuelEvent.ActivationNegated(link.number(), src.uid, -1, isCardActivation ? link.controller() : -1));
         }
-        if (!fizzled && !effectNegated && !cannotBeNegated(src) && monsterEffectTargetsProtected(link)) effectNegated = true;   // Chaos Command Magician
-        if (!fizzled && !effectNegated && !cannotBeNegated(src) && src.data.isMonster() && (src.zone() == ZoneType.MONSTER_ZONE || src.zone() == ZoneType.GRAVEYARD)
+        if (!fizzled && !effectNegated && !proof && monsterEffectTargetsProtected(link)) effectNegated = true;   // Chaos Command Magician
+        if (!fizzled && !effectNegated && !proof && src.data.isMonster() && (src.zone() == ZoneType.MONSTER_ZONE || src.zone() == ZoneType.GRAVEYARD)
                 && restricted(src, EffectParts.RestrictionKind.NEGATE_ACTIVATED_MONSTER_EFFECTS)) effectNegated = true;
-        if (!fizzled && !effectNegated && !cannotBeNegated(src) && src.data.isMonster() && e.type() != EffectType.CARD_ACTIVATION
+        if (!fizzled && !effectNegated && !proof && src.data.isMonster() && e.type() != EffectType.CARD_ACTIVATION
                 && restricted(src, EffectParts.RestrictionKind.NEGATE_ACTIVATIONS_ANYWHERE)) effectNegated = true;
-        if (!fizzled && !effectNegated && !cannotBeNegated(src) && graveyardEffectNegated(link)) effectNegated = true;          // The End of Anubis
-        if (!fizzled && !effectNegated && !cannotBeNegated(src) && opponentNegates(link, EffectParts.RestrictionKind.NEGATE_OPPONENT_ACTIVATIONS)) effectNegated = true;   // Cyber Blader
-        if (!fizzled && !effectNegated && !cannotBeNegated(src) && src.data.isTrap() && src.zone() == ZoneType.SPELL_TRAP_ZONE
+        if (!fizzled && !effectNegated && !proof && graveyardEffectNegated(link)) effectNegated = true;          // The End of Anubis
+        if (!fizzled && !effectNegated && !proof && opponentNegates(link, EffectParts.RestrictionKind.NEGATE_OPPONENT_ACTIVATIONS)) effectNegated = true;   // Cyber Blader
+        if (!fizzled && !effectNegated && !proof && src.data.isTrap() && src.zone() == ZoneType.SPELL_TRAP_ZONE
                 && anyDeclares(EffectParts.RestrictionKind.NEGATE_ONE_OPPONENT_TRAP_PER_TURN) && negatesTrapOnce(link)) {
             effectNegated = true;                                                            // ZW - Eagle Claw
             events.add(new DuelEvent.ActivationNegated(link.number(), src.uid, 1 - link.controller()));
         }
-        if (!fizzled && !effectNegated && !cannotBeNegated(src) && anyDeclares(EffectParts.RestrictionKind.NEGATES_RESOLVING_THEN_SENT))
+        if (!fizzled && !effectNegated && !proof && anyDeclares(EffectParts.RestrictionKind.NEGATES_RESOLVING_THEN_SENT))
             effectNegated = negatedByScale(src);                                             // Abyss-scale : annule puis part au Cimetière
-        if (!fizzled && !cannotBeNegated(src) && opponentNegates(link, EffectParts.RestrictionKind.NEGATE_AND_DESTROY_OPPONENT_ACTIVATIONS)) {   // The Fabled Unicore
+        if (!fizzled && !proof && opponentNegates(link, EffectParts.RestrictionKind.NEGATE_AND_DESTROY_OPPONENT_ACTIVATIONS)) {   // The Fabled Unicore
             effectNegated = true;
             events.add(new DuelEvent.ActivationNegated(link.number(), src.uid, 1 - link.controller(), isCardActivation ? link.controller() : -1));
             if (src.zone().isOnField()) new Ctx(src, link.controller(), List.of()).destroy(src);
@@ -2993,10 +2994,13 @@ public final class DuelEngine {
                 && restricted(target, EffectParts.RestrictionKind.UNAFFECTED_BY_HOLE_TRAPS);
     }
 
+    /** « This activation and effect cannot be negated » : l'effet seul, par sa clé {@code sure_…}. */
+    private static boolean unnegatable(ChainLink link) { return link.effect().key().startsWith("sure_"); }
+
     /** Activation impossible à annuler : la carte elle-même, ou un effet de monstre LUMIÈRE sous Constellar Belt. */
     private boolean activationUnnegatable(ChainLink link) {
         CardInstance c = link.source();
-        return cannotBeNegated(c) || c.data.isMonster() && link.effect().type() != EffectType.CARD_ACTIVATION
+        return cannotBeNegated(c) || unnegatable(link) || c.data.isMonster() && link.effect().type() != EffectType.CARD_ACTIVATION
                 && c.data.monster().attribute() == com.ygocraft.engine.card.Attribute.LIGHT
                 && cardRestrictionActive(EffectParts.RestrictionKind.LIGHT_ACTIVATIONS_CANNOT_BE_NEGATED);
     }
