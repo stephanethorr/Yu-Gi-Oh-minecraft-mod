@@ -139,7 +139,7 @@ final class PrioScriptsC {
                     ctx.restrictUntilEndOfTurn(RestrictionKind.NO_SUMMONS, (x, c) -> false, last);
                     ctx.preventAllDamageTo(0, last);
                     ctx.preventAllDamageTo(1, last);
-                    ctx.atEndPhaseOfTurn(last, end -> {
+                    ctx.atEndPhaseOfTurn(last, hook -> hook.applyOutsideChain(end -> {   // les questions (Matériel, position) hors chaîne
                         List<CardInstance> grave = end.state().player(end.controller()).graveyard().stream()
                                 .filter(c -> c.data.isMonster() && bujin(c)).toList();
                         CardInstance material = grave.isEmpty() ? null
@@ -147,7 +147,7 @@ final class PrioScriptsC {
                         if (xyz.zone() != ZoneType.BANISHED || xyz.incarnation() != gone || !room(end)) return;
                         if (!end.specialSummon(xyz, end.controller(), end.choosePosition(xyz))) return;
                         if (material != null && material.zone() == ZoneType.GRAVEYARD) end.attachMaterial(material, xyz);
-                    });
+                    }));
                 }).build());
 
         // Bujingi Sinyou
@@ -326,8 +326,8 @@ final class PrioScriptsC {
         return on(key, IGNITION).hardOncePerTurn().specialSummons()
                 .condition(ctx -> ctx.source().zone() == from && room(ctx) && ctx.canBeSpecialSummoned(ctx.source())
                         && ctx.canBanishFromGraveyard() && knightsInGrave(ctx).size() >= 2)
-                .cost(Cost.banishing(Cost.choose("ygocraft.select.banish", PrioScriptsC::knightsInGrave, 2,
-                        (ctx, chosen) -> chosen.forEach(ctx::banish))))
+                .cost(Cost.choose("ygocraft.select.banish", PrioScriptsC::knightsInGrave, 2,
+                        (ctx, chosen) -> chosen.forEach(ctx::banish)))
                 .resolve(ctx -> {
                     CardInstance me = ctx.source();
                     if (me.zone() == from && room(ctx)) ctx.specialSummon(me, ctx.controller(), ctx.choosePosition(me));
