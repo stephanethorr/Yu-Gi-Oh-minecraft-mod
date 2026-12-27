@@ -7,13 +7,10 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
 
 ## Écarts restants (connus)
 
-- Damage Step (tout le catalogue) : les déclencheurs nés d'un combat (détruit au combat, etc.) se placent après la fin de
-  la Damage Step ; un « sauf pendant la Damage Step » ne bloque donc pas leurs suites (ex. Flying "C" contre un monstre
-  Invoqué par Brotherhood of the Fire Fist - Boar). Pourquoi : ordre du combat dans le moteur.
 - Battlin' Boxer Lead Yoke : si la destruction arrive après qu'un effet a déjà modifié le duel (« A, puis détruisez »), le Matériel
   est détaché sans demander. Pourquoi : le moteur ne peut plus poser de question à ce moment (même limite que les Unions).
-- Evigishki Merrowgeist : détache et mélange sans maillon de chaîne. Pourquoi : le moteur retire les détruits au combat au
-  calcul des dommages (pas à la fin de la Damage Step) ; un maillon arriverait après le Cimetière et ne serait plus « au lieu de ».
+- Ultimate Offering enchaînée deux fois : la réponse rejouée du 2e maillon peut ne plus être une Invocation légale ; rien ne
+  se passe (trouvé par le fuzz). Pourquoi : rejeu des réponses dans `normalSummonNow`.
 - Naturia Exterio : les bots ne l'Invoquent jamais en pratique (il faut 2 Synchros précis + une Fusion ; la carte elle-même est exacte).
 
 Aucun (étape 22f). Corrigés depuis l'audit :

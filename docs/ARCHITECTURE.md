@@ -89,6 +89,8 @@ engine/src/main/java/com/ygocraft/engine/
   calculation, After damage calculation, End of DS — avec la restriction : seules les cartes à
   Spell Speed ≥ 2 *modifiant ATK/DEF* ou les Contre-Pièges peuvent être activées (drapeau
   `EffectDefinition.allowedInDamageStep`).
+  Après le calcul, les détruits au combat restent sur le Terrain, intouchables, le temps des déclencheurs de ce moment ;
+  ils partent au Cimetière à la fin de la Damage Step, et leurs déclencheurs se résolvent encore dedans.
 * **Positions** : Recto ATK, Recto DEF, Verso DEF (+ Verso pour Magie/Piège posées).
 * **Invocations** : Normale (1/tour), Pose, Sacrifice (Niv. 5-6 = 1, Niv. 7+ = 2), Flip (Invocation
   par retournement), Spéciale (par effet ou procédure intrinsèque : Fusion via *Polymerization*,
