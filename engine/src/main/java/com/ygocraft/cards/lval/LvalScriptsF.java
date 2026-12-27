@@ -62,7 +62,7 @@ final class LvalScriptsF {
         add(r, 12744567L,
                 on("take_xyz", EffectType.IGNITION).oncePerTurn()
                         .condition(ctx -> up(ctx.source()))
-                        .target(Targeting.exactly(1, (ctx, c) -> up(c) && c.controller() == ctx.opponent()
+                        .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.MONSTER_ZONE && c.controller() == ctx.opponent()
                                 && ctx.wasSpecialSummoned(c) && !c.isToken()))
                         .resolve(ctx -> absorb(ctx)),
                 on("xyz_reborn", EffectType.TRIGGER).optional().specialSummons().allowedInDamageStep()
@@ -211,12 +211,12 @@ final class LvalScriptsF {
                 .resolve(ctx -> {
                     int rank = ctx.costValue() / 100;
                     var race = com.ygocraft.engine.card.MonsterRace.values()[ctx.costValue() % 100];
-                    ctx.atEndPhase(end -> {
+                    ctx.atEndPhase(hook -> hook.applyOutsideChain(end -> {
                         List<CardInstance> found = purged(end, race, rank);
                         if (found.isEmpty()) return;
                         CardInstance x = end.select("ygocraft.select.special_summon", found, 1, 1).getFirst();
-                        end.specialSummon(x, end.controller(), end.choosePosition(x));
-                    });
+                        end.specialSummonFromExtra(x, end.choosePosition(x));
+                    }));
                 }).build());
 
         // Dododo Buster
@@ -266,8 +266,7 @@ final class LvalScriptsF {
                         }),
                 on("dyson_nova", EffectType.IGNITION).oncePerTurn().inflictsDamage(DamageThreat.OPPONENT)
                         .condition(ctx -> up(ctx.source()) && holds(ctx, "Number 9: Dyson Sphere"))
-                        .cost(Cost.chooseSet("ygocraft.select.detach", ctx -> List.copyOf(ctx.source().overlayUnits()), 99,
-                                ctx -> !ctx.source().overlayUnits().isEmpty(), (ctx, chosen) -> !chosen.isEmpty(),
+                        .cost(Cost.chooseUpTo("ygocraft.select.detach", ctx -> List.copyOf(ctx.source().overlayUnits()), 99,
                                 (ctx, chosen) -> {
                                     ctx.setCostValue(chosen.size());
                                     chosen.forEach(ctx::detachMaterial);
@@ -340,20 +339,18 @@ final class LvalScriptsF {
                 on("atlandis_seal", EffectType.IGNITION).oncePerTurn()
                         .condition(ctx -> up(ctx.source()) && ctx.state().player(ctx.controller()).freeSpellTrapZone() >= 0)
                         .cost(Cost.of(ctx -> true, ctx -> ctx.preventAllDamageTo(ctx.opponent(), ctx.state().turnNumber())))
-                        .target(Targeting.exactly(1, (ctx, c) -> up(c) && c.controller() == ctx.opponent() && !c.isToken()))
+                        .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.MONSTER_ZONE && c.controller() == ctx.opponent() && !c.isToken()))
                         .resolve(ctx -> {
                             CardInstance me = ctx.source(), t = ctx.target(0);
-                            if (!up(me) || !ctx.isStillValidTarget(t) || !up(t) || !ctx.equipMonster(t, me)) return;
+                            if (!up(me) || !ctx.isStillValidTarget(t) || t.zone() != ZoneType.MONSTER_ZONE || !ctx.equipMonster(t, me)) return;
                             CardInstance eq = ctx.state().card(t.uid);
                             ctx.adjustEquipBonus(eq, 1000, 0);
                             ctx.setCardCounter(eq, SEAL, 1);
                         }),
                 on("atlandis_doom", EffectType.IGNITION)
                         .condition(ctx -> up(ctx.source()) && holds(ctx, "Number 6: Chronomaly Atlandis"))
-                        .cost(Cost.of(ctx -> ctx.overlayCount(ctx.source()) >= 3 && !sealed(ctx).isEmpty(), ctx -> {
-                            List<CardInstance> numbers = sealed(ctx);
-                            Cost.detach(3).pay(ctx);
-                            numbers.forEach(ctx::sendToGraveyard);
+                        .cost(Cost.detachAnd(3, ctx -> !sealed(ctx).isEmpty(), ctx -> {
+                            sealed(ctx).forEach(ctx::sendToGraveyard);
                             ctx.preventAllDamageTo(ctx.opponent(), ctx.state().turnNumber());
                         }))
                         .resolve(ctx -> ctx.setLifePoints(ctx.opponent(), 100)));
@@ -412,7 +409,7 @@ final class LvalScriptsF {
 
     private static void absorb(EffectContext ctx) {
         CardInstance me = ctx.source(), t = ctx.target(0);
-        if (up(me) && ctx.isStillValidTarget(t) && up(t) && !t.isToken()) ctx.attachMaterial(t, me);
+        if (up(me) && ctx.isStillValidTarget(t) && t.zone() == ZoneType.MONSTER_ZONE && !t.isToken()) ctx.attachMaterial(t, me);
     }
 
     private static boolean arkInGrave(EffectContext ctx) {
@@ -466,7 +463,7 @@ final class LvalScriptsF {
     private static List<CardInstance> purged(EffectContext ctx, com.ygocraft.engine.card.MonsterRace race, int rank) {
         return ctx.state().player(ctx.controller()).extraDeck().stream()
                 .filter(x -> x.data.isMonster() && x.data.monster().isXyz() && x.data.name().startsWith("Number")
-                        && x.rank() == rank - 1 && x.data.monster().race() == race && ctx.canBeSpecialSummoned(x))
+                        && x.rank() == rank - 1 && x.data.monster().race() == race && x.owner == ctx.controller())
                 .toList();
     }
 
