@@ -627,7 +627,8 @@ public final class DuelEngine {
         // Behemoth : Invocation / Pose avec 1 seul Sacrifice (qui ne vaut pas déjà 2) ; compteur TRIBUTES_KEY = 1
         if (required == 2 && tributeUids.size() == 1 && hasOwnRule(c, EffectParts.RestrictionKind.MAY_TRIBUTE_ONE) && !notForSet
                 && state.card(tributeUids.getFirst()) != null && tributeWorth(state.card(tributeUids.getFirst()), c) < 2) required = 1;
-        if (!set && required == 2 && tributeUids.size() == 1 && state.card(tributeUids.getFirst()) != null                  // Gangi'el
+        if ((!set || hasOwnRule(c, EffectParts.RestrictionKind.MAY_SET_WITH_ONE_TRIBUTE_TOO))
+                && required == 2 && tributeUids.size() == 1 && state.card(tributeUids.getFirst()) != null                  // Gangi'el
                 && ownRuleAllows(c, EffectParts.RestrictionKind.MAY_TRIBUTE_ONE_IF, state.card(tributeUids.getFirst()))) required = 1;
         // Fusilier Dragon : Invocation / Pose sans Sacrifice permise (le script lit le compteur NO_TRIBUTE_KEY)
         if (tributeUids.isEmpty() && !notForSet && hasOwnRule(c, EffectParts.RestrictionKind.MAY_SUMMON_WITHOUT_TRIBUTES)) required = 0;
@@ -1076,7 +1077,7 @@ public final class DuelEngine {
         List<CardInstance> held = new ArrayList<>();
         boolean onTop = xyzOnTop(m, mats);                          // Utopia Ray : les matériels du monstre remplacé suivent
         // Xyz par-dessus un Xyz (Gaia Dragon) : ses Matériels passent au nouveau
-        boolean transfer = rankUp || mats.size() == 1 && com.ygocraft.engine.summon.MaterialRules.xyzOver(m.data, mats.getFirst().data, mats.getFirst().rank());
+        boolean transfer = rankUp || mats.size() == 1 && xyzOverNow(m.data, mats.getFirst().data, mats.getFirst().rank());
         for (CardInstance c : mats) {
             for (CardInstance u : List.copyOf(c.overlayUnits())) {
                 if (!onTop && !transfer) moveCard(u, ZoneType.GRAVEYARD, -1);    // matériels d'un Xyz utilisé
@@ -1313,6 +1314,11 @@ public final class DuelEngine {
                 && hasOwnRule(c, EffectParts.RestrictionKind.CONTROLLER_CANNOT_XYZ_SUMMON));
     }
 
+    private boolean xyzOverNow(CardData xyz, CardData material, int rank) {
+        return (state.phase() == Phase.MAIN2 || !com.ygocraft.engine.summon.MaterialRules.onlyInMainPhase2(xyz))
+                && com.ygocraft.engine.summon.MaterialRules.xyzOver(xyz, material, rank);
+    }
+
     private boolean xyzUsable(List<CardInstance> mats) {
         return mats.stream().noneMatch(c -> restricted(c, EffectParts.RestrictionKind.CANNOT_BE_XYZ_MATERIAL));   // Elfuria
     }
@@ -1320,7 +1326,7 @@ public final class DuelEngine {
     private boolean xyzFits(CardInstance m, List<CardInstance> mats) {
         if (!xyzUsable(mats)) return false;
         if (!xyzMaterialsAllowed(m, mats)) return false;
-        if (mats.size() == 1 && com.ygocraft.engine.summon.MaterialRules.xyzOver(m.data, mats.getFirst().data, mats.getFirst().rank())) return true;
+        if (mats.size() == 1 && xyzOverNow(m.data, mats.getFirst().data, mats.getFirst().rank())) return true;
         return xyzLevels(m, mats, new ArrayList<>(mats.stream().map(this::effectiveLevel).toList()), 0);
     }
 
@@ -1742,6 +1748,10 @@ public final class DuelEngine {
         if (summonLimitReached(player)) return true;
         if (special && specialSummonedAlready(player)) return true;
         if (opponentForbids(player, EffectParts.RestrictionKind.OPPONENT_CANNOT_SUMMON_OR_SET_MONSTERS)) return true;
+        if (special) for (Object[] f : floatingRestrictions)          // Rank-Up-Magic Astral Force : sauf par une carte du même nom
+            if (f[1] == EffectParts.RestrictionKind.CONTROLLER_CANNOT_SPECIAL_SUMMON_EXCEPT_SAME_NAME && (int) f[4] == player
+                    && (int) f[0] >= state.turnNumber() && (resolving == null
+                    || !resolving.source().data.name().equals(((CardInstance) f[3]).data.name()))) return true;
         if (special && opponentForbids(player, EffectParts.RestrictionKind.OPPONENT_CANNOT_SPECIAL_SUMMON)) return true;   // Guard Dog
         if (special && floatingRestrictions.stream().anyMatch(f -> f[1] == EffectParts.RestrictionKind.CONTROLLER_CANNOT_SPECIAL_SUMMON
                 && (int) f[4] == player && (int) f[0] >= state.turnNumber()
@@ -2464,6 +2474,7 @@ public final class DuelEngine {
     private final Map<CardInstance, Integer> leftFieldEquipped = new java.util.IdentityHashMap<>();
     private final Map<CardInstance, Integer> leftFieldEquips = new java.util.IdentityHashMap<>();     // monstre → nombre d'Équipements
     /** Équipement envoyé par la règle après le départ de son monstre (EDOPro : REASON_LOST_TARGET, plus de cible) (Elma). */
+    private final Map<CardInstance, List<CardData>> leftFieldEquipSpells = new java.util.IdentityHashMap<>();   // monstre → ses Magies d'Équipement
     private final Map<CardInstance, Integer> leftFieldHolder = new java.util.IdentityHashMap<>();   // Équipement parti → uid du porteur
     private final Set<CardInstance> leftFieldLostTarget = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
     private boolean lostTargetRule;
@@ -4224,6 +4235,7 @@ public final class DuelEngine {
         if (!guard.isFaceUp() || effectsNegated(guard)) return false;
         for (EffectDefinition e : effectsOf(guard))
             if (e.restriction() != null && (e.restriction().kind() == EffectParts.RestrictionKind.OPTIONAL_DESTROYED_INSTEAD
+                    || e.restriction().kind() == EffectParts.RestrictionKind.OPTIONAL_DESTROYED_INSTEAD_BY_EFFECT
                     || e.restriction().kind() == EffectParts.RestrictionKind.SENT_INSTEAD_OF_LONE_MONSTER && destroyGroup.size() <= 1
                     || e.restriction().kind() == EffectParts.RestrictionKind.SENT_INSTEAD_OF_ONE_DESTRUCTION && destroyGroup.size() <= 1
                             && !bothBattlersDie())
@@ -4422,6 +4434,7 @@ public final class DuelEngine {
                 EffectParts.RestrictionKind k = e.restriction().kind();
                 if ((k == EffectParts.RestrictionKind.DESTROYED_INSTEAD || (battle && k == EffectParts.RestrictionKind.DESTROYED_INSTEAD_IN_BATTLE)
                         || k == EffectParts.RestrictionKind.OPTIONAL_DESTROYED_INSTEAD
+                        || (!battle && k == EffectParts.RestrictionKind.OPTIONAL_DESTROYED_INSTEAD_BY_EFFECT)
                         || (!battle && k == EffectParts.RestrictionKind.DESTROYED_INSTEAD_BY_EFFECT))
                         && e.restriction().affected().test(new Ctx(eq, eq.controller(), List.of()), m)) { out.add(eq); break; }
             }
@@ -4645,6 +4658,7 @@ public final class DuelEngine {
                 if (s.type().isSpecial()) specialSummonTurn[s.player()] = state.turnNumber();
                 if (s.type().isSpecial()) {
                     Object[] from = arrivedFrom.get(s.uid());
+                    if (from != null && from[0] == ZoneType.EXTRA_DECK) extraSummoned.put(s.uid(), state.card(s.uid()).incarnation());
                     specialSummonOrigins.add(new int[]{state.turnNumber(), s.player(), s.uid(), from != null && from[0] == ZoneType.EXTRA_DECK ? 0 : 1,
                             summonedRace(s.uid())});
                 }
@@ -5327,6 +5341,8 @@ public final class DuelEngine {
             sequence = 0;
             controller = c.owner;
         }
+        if (from == ZoneType.OVERLAY && to == ZoneType.GRAVEYARD && !banishForbidden(c.owner)
+                && hasOwnRule(c, EffectParts.RestrictionKind.BANISHED_INSTEAD_AS_MATERIAL)) to = ZoneType.BANISHED;
         boolean asSpell = to == ZoneType.GRAVEYARD && from == ZoneType.MONSTER_ZONE && c.isFaceUp() && destroyedJustNow(c)
                 && (hasOwnRule(c, EffectParts.RestrictionKind.PLACED_AS_SPELL_WHEN_DESTROYED)
                         || hasOwnRule(c, EffectParts.RestrictionKind.MAY_BE_PLACED_AS_SPELL_WHEN_DESTROYED) && !spellDeclined.remove(c.uid))
@@ -5750,6 +5766,7 @@ public final class DuelEngine {
         if (leftFieldLostTarget.contains(c)) leftFieldLostTarget.add(moved);
         if (leftFieldEquips.containsKey(c)) leftFieldEquips.put(moved, leftFieldEquips.get(c));
         if (leftFieldHolder.containsKey(c)) leftFieldHolder.put(moved, leftFieldHolder.get(c));
+        if (leftFieldEquipSpells.containsKey(c)) leftFieldEquipSpells.put(moved, leftFieldEquipSpells.get(c));
         if (leftFieldController.containsKey(c)) leftFieldController.put(moved, leftFieldController.get(c));
         if (leftFieldRace.containsKey(c)) leftFieldRace.put(moved, leftFieldRace.get(c));
         if (leftFieldWater.containsKey(c)) leftFieldWater.put(moved, leftFieldWater.get(c));
@@ -5774,6 +5791,8 @@ public final class DuelEngine {
             leftFieldAtk.put(c, c.isFaceUp() ? effectiveAtk(c) : 0);
             leftFieldEquips.put(c, (int) java.util.stream.IntStream.range(0, 2).mapToObj(state::player).flatMap(p -> p.spellTraps().stream())
                     .filter(e -> Integer.valueOf(c.uid).equals(e.equippedToUid())).count());
+            leftFieldEquipSpells.put(c, java.util.stream.IntStream.range(0, 2).mapToObj(state::player).flatMap(p -> p.spellTraps().stream())
+                    .filter(e -> Integer.valueOf(c.uid).equals(e.equippedToUid()) && e.isFaceUp() && e.data.isSpell()).map(e -> e.data).toList());
         }
         if (equipBonus.containsKey(c.uid)) leftFieldHolder.put(c, equipBonus.get(c.uid)[0]);
         else leftFieldHolder.remove(c);
@@ -6020,7 +6039,8 @@ public final class DuelEngine {
 
     /** {@code target} ignore la carte {@code by} : Tenken, ou Dododo Bot pendant son attaque. */
     private boolean shieldedFrom(CardInstance target, CardInstance by) {
-        return phaseShielded(target, by) || by != target && (immuneNow(target) || foreverShielded(target));
+        return phaseShielded(target, by) || by != target && (immuneNow(target) || foreverShielded(target)
+                || standOffs.containsKey(target.uid) && by.uid != standOffs.get(target.uid)[3] && standOffHolds(target));
     }
 
     private final Map<Integer, int[]> turnShields = new HashMap<>();         // uid → {incarnation, tour, restants}
@@ -6033,6 +6053,23 @@ public final class DuelEngine {
     }
 
     private final Map<Integer, Integer> foreverShields = new HashMap<>();   // uid → incarnation (Trifortressops)
+
+    private final Map<Integer, int[]> standOffs = new HashMap<>();          // uid → {incarnation, partenaire, son incarnation, source}
+    private final Map<Integer, Integer> extraSummoned = new HashMap<>();    // uid → incarnation, Invoqué depuis l'Extra Deck
+
+    private boolean standOffHolds(CardInstance c) {
+        int[] s = standOffs.get(c.uid);
+        if (s == null || s[0] != c.incarnation()) return false;
+        CardInstance o = state.card(s[1]);
+        if (o != null && o.incarnation() == s[2] && standing(c) && standing(o)) return true;
+        standOffs.remove(c.uid);
+        standOffs.remove(s[1]);
+        return false;
+    }
+
+    private static boolean standing(CardInstance c) {
+        return c.zone() == ZoneType.MONSTER_ZONE && c.position() == BattlePosition.FACE_UP_ATTACK;
+    }
 
     private boolean foreverShielded(CardInstance c) {
         Integer life = foreverShields.get(c.uid);
@@ -8182,7 +8219,7 @@ public final class DuelEngine {
 
         @Override public boolean specialSummonToken(CardData token, int player, BattlePosition position) {
             int zone = state.player(player).freeMonsterZone();
-            if (zone < 0 || summonsStopped(true) || controllerRule(player, EffectParts.RestrictionKind.CONTROLLER_CANNOT_SPECIAL_SUMMON)   // Acid Golem
+            if (zone < 0 || summonForbidden(true, player)
                     || summonBlocked(state.detached(token, player), player)) return false;
             CardInstance c = state.createToken(token, player, zone);
             c.setPosition(position);
@@ -9294,6 +9331,35 @@ public final class DuelEngine {
 
         @Override public boolean specialSummonedOtherRaceThisTurn(int player, com.ygocraft.engine.card.MonsterRace race) {
             return specialSummonOrigins.stream().anyMatch(s -> s[0] == state.turnNumber() && s[1] == player && s[4] != race.ordinal());
+        }
+
+        @Override public void setFinalAtkUntilMyNextStandby(CardInstance c, int value) {
+            if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp() || shielded(c)) return;
+            silentMutation = true;
+            setFinal(c, value, true, -1);
+            FinalStat mine = finalAtk.get(c.uid);
+            int turn = state.turnNumber(), me = controller;
+            watchEvents(turn + 4, (ctx, e) -> {
+                if (!(e instanceof DuelEvent.PhaseChanged p) || p.phase() != Phase.STANDBY || state.turnPlayer() != me
+                        || state.turnNumber() == turn) return false;
+                finalAtk.remove(c.uid, mine);
+                return true;
+            });
+        }
+
+        @Override public List<CardData> equipSpellsWhenItLeftTheField(CardInstance c) { return leftFieldEquipSpells.getOrDefault(c, List.of()); }
+
+        @Override public boolean wasSummonedFromExtra(CardInstance c) {
+            return c.zone() == ZoneType.MONSTER_ZONE && Integer.valueOf(c.incarnation()).equals(extraSummoned.get(c.uid));
+        }
+
+        @Override public void standOff(CardInstance a, CardInstance b) {
+            standOffs.put(a.uid, new int[]{a.incarnation(), b.uid, b.incarnation(), source.uid});
+            standOffs.put(b.uid, new int[]{b.incarnation(), a.uid, a.incarnation(), source.uid});
+            EffectParts.CardFilter held = (ctx, c) -> standOffHolds(c);
+            for (var kind : List.of(EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_BATTLE, EffectParts.RestrictionKind.CANNOT_ATTACK,
+                    EffectParts.RestrictionKind.CANNOT_CHANGE_POSITION))
+                restrictUntilEndOfTurn(kind, held, Integer.MAX_VALUE);
         }
 
         @Override public void setFinalAtk(CardInstance c, int value) {

@@ -1063,6 +1063,14 @@ public final class EffectParts {
         UNIQUE_ON_FIELD,
         /** « if this card would be destroyed, the … equipped to it is destroyed instead » (obligatoire) ; filtre : la carte équipée */
         EQUIPPED_DESTROYED_INSTEAD,
+        /** « If the equipped monster would be destroyed by a card effect, you can destroy this card instead » (Gwenhwyfar) : sur la carte équipée */
+        OPTIONAL_DESTROYED_INSTEAD_BY_EFFECT,
+        /** « If this card is an Xyz Material and would be sent to the Graveyard, banish it instead » (Gimmick Puppet Shadow Feeler) */
+        BANISHED_INSTEAD_AS_MATERIAL,
+        /** « You can Tribute Summon this card by Tributing 1 [filtre] » : la Pose face verso aussi (Monarques Méga) */
+        MAY_SET_WITH_ONE_TRIBUTE_TOO,
+        /** « You cannot Special Summon …, except by the effect of "X" » : tout exemplaire du même nom que la source (Rank-Up-Magic Astral Force) */
+        CONTROLLER_CANNOT_SPECIAL_SUMMON_EXCEPT_SAME_NAME,
         /** « There can only be 1 "X" monster on the field » : le filtre reconnaît les autres monstres X (Earthbound Immortal) */
         UNIQUE_ARCHETYPE_ON_FIELD,
         /** les ATK et DEF d'origine des monstres concernés sont échangées (Ojama Country) */
