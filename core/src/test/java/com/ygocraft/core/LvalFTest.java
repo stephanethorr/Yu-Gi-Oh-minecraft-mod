@@ -422,4 +422,60 @@ class LvalFTest {
         d.settle();
         assertEquals(1200, d.atk(beaver), "Sogen annulé malgré Skill Drain");
     }
+
+    // ---- écarts relevés contre les scripts EDOPro
+
+    @Test
+    void asuraGoesToGraveyardWhenItsTargetLeavesBeforeResolution() {
+        RealDuel d = fresh();
+        CardInstance asura = d.hand(ASURA, 0), utopia = xyz(d, UTOPIA, 0), hole = d.setCard("Raigeki Break", 1);
+        d.hand(FISH, 1);
+        d.activate(0, asura, "equip_hand", utopia);
+        d.activate(1, hole, utopia);
+        finish(d, d.e.state().player(1).hand().getFirst());
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, asura));
+    }
+
+    @Test
+    void purgeRayRespectsTheSummoningConditionOfTheNumber() {
+        RealDuel d = fresh();
+        CardInstance ray = d.setCard("Purge Ray", 0), base = xyz(d, "Number C69: Heraldry Crest of Horror", 0, FISH);
+        extra(d, "Number 22: Zombiestein", 0);
+        assertNotNull(base);
+        assertFalse(d.canUse(0, ray), "« cannot be Special Summoned by other ways »");
+    }
+
+    @Test
+    void utopiaBusterStillResolvesWithoutUtopia() {
+        RealDuel d = fresh();
+        CardInstance spell = d.hand("Utopia Buster", 0), utopia = xyz(d, UTOPIA, 0), brk = d.setCard("Raigeki Break", 1);
+        CardInstance foe = d.monster(ELF, 1);
+        d.hand(FISH, 1);
+        d.activate(0, spell);
+        d.activate(1, brk, utopia);
+        finish(d, d.e.state().player(1).hand().getFirst());
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, utopia));
+        assertEquals(ZoneType.GRAVEYARD, zone(d, foe));
+    }
+
+    @Test
+    void heartlandracoNeedsAPossibleBattlePhase() {
+        RealDuel d = new RealDuel();
+        d.advanceTo(1, Phase.MAIN1);
+        CardInstance heart = xyz(d, "Number 82: Heartlandraco", 0, FISH);
+        assertFalse(offered(d, 0, heart, "go_direct"), "1er tour : pas de Battle Phase");
+    }
+
+    @Test
+    void atlandisDoomIsNotOfferedAtExactly100() {
+        RealDuel d = fresh();
+        CardInstance atl = xyz(d, "Number C6: Chronomaly Chaos Atlandis", 0, "Number 6: Chronomaly Atlandis", FISH, FISH, FISH);
+        CardInstance num = xyz(d, UTOPIA, 1);
+        d.activate(0, atl, "atlandis_seal", num);
+        d.settle();
+        setLifePoints(d, 1, 100);
+        assertFalse(offered(d, 0, atl, "atlandis_doom"));
+    }
 }

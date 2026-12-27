@@ -157,6 +157,12 @@ public interface EffectContext {
     boolean destroyedOnFieldByOpponentThisTurn(CardInstance c);
     /** Invoque une carte de votre Extra Deck en ignorant sa procédure (elle n'est pas « correctement Invoquée »). */
     boolean specialSummonFromExtra(CardInstance c, BattlePosition position);
+    /** {@link #specialSummonFromExtra} est-il possible (interdictions et conditions d'Invocation de la carte) ? */
+    boolean canBeSpecialSummonedFromExtra(CardInstance c);
+    /** La Battle Phase de ce tour reste-t-elle possible (pas le 1er tour, ni sautée ou interdite) ? */
+    boolean canStillEnterBattlePhase();
+    /** Ce monstre peut-il déjà attaquer directement par une règle ou un effet ? */
+    boolean hasDirectAttack(CardInstance c);
     /** Cartes de votre Cimetière envoyées là comme Matériels d'une Invocation Fusion. */
     List<CardInstance> fusionMaterialsInGraveyard();
     /** Matériels de l'Invocation Fusion de ce monstre, si TOUS sont dans votre Cimetière (sinon liste vide). */

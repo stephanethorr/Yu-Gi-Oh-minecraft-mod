@@ -7803,9 +7803,25 @@ public final class DuelEngine {
             return s != null && sentToGraveyardByOpponentThisTurn(c) && s[3] == ZoneType.MONSTER_ZONE.ordinal();
         }
 
+        @Override public boolean canBeSpecialSummonedFromExtra(CardInstance c) {
+            return c.zone() == ZoneType.EXTRA_DECK && c.owner == controller && !prohibited(c) && !summonForbidden(true, controller)
+                    && !summonBlocked(c, controller) && !warlordsForbid(c, controller)
+                    // conditions propres à la carte (Number C88, Number 22) : la procédure ignorée ne les lève pas
+                    && specialSummonConditionMet(c, controller)
+                    && !(hasOwnRule(c, EffectParts.RestrictionKind.SPECIAL_SUMMONED_ONLY_BY)
+                            && !(source != c && ownRuleAllows(c, EffectParts.RestrictionKind.SPECIAL_SUMMONED_ONLY_BY, source)))
+                    && !hasOwnRule(c, EffectParts.RestrictionKind.SPECIAL_SUMMONED_ONLY_PROPERLY)
+                    && !com.ygocraft.engine.summon.ExtraDeckZones.allowed(state, controller, c.data, false).isEmpty();
+        }
+
+        @Override public boolean canStillEnterBattlePhase() {
+            return state.turnNumber() > 1 && noBattlePhaseTurn != state.turnNumber() && !battlePhaseBarred();
+        }
+
+        @Override public boolean hasDirectAttack(CardInstance c) { return restricted(c, EffectParts.RestrictionKind.CAN_ATTACK_DIRECTLY); }
+
         @Override public boolean specialSummonFromExtra(CardInstance c, BattlePosition position) {
-            if (c.zone() != ZoneType.EXTRA_DECK || c.owner != controller || prohibited(c) || summonForbidden(true, controller)
-                    || summonBlocked(c, controller) || warlordsForbid(c, controller)) return false;
+            if (!canBeSpecialSummonedFromExtra(c)) return false;
             List<Integer> allowed = com.ygocraft.engine.summon.ExtraDeckZones.allowed(state, controller, c.data, false);
             if (allowed.isEmpty()) return false;
             moveCard(c, ZoneType.MONSTER_ZONE, allowed.getFirst(), controller);

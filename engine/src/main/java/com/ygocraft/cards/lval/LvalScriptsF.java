@@ -36,12 +36,16 @@ final class LvalScriptsF {
         // ZW - Asura Strike
         add(r, 40941889L,
                 on("equip_hand", EffectType.IGNITION).fromHand()
-                        .condition(ctx -> ctx.source().zone() == ZoneType.HAND && alone(ctx))
+                        .condition(ctx -> ctx.source().zone() == ZoneType.HAND && alone(ctx)
+                                && ctx.state().player(ctx.controller()).freeSpellTrapZone() >= 0)
                         .target(Targeting.exactly(1, LvalScriptsF::utopia))
                         .resolve(ctx -> {
                             CardInstance t = ctx.target(0);
-                            if (ctx.source().zone() == ZoneType.HAND && ctx.isStillValidTarget(t) && utopia(ctx, t) && alone(ctx))
-                                ctx.equipFromHand(ctx.source(), t, 1000, 0);
+                            CardInstance me = ctx.source();
+                            if (me.zone() != ZoneType.HAND) return;
+                            if (ctx.isStillValidTarget(t) && utopia(ctx, t) && alone(ctx)
+                                    && ctx.state().player(ctx.controller()).freeSpellTrapZone() >= 0) ctx.equipFromHand(me, t, 1000, 0);
+                            else ctx.sendToGraveyard(me);
                         }).build(),
                 on("equip", EffectType.IGNITION)
                         .condition(ctx -> up(ctx.source()) && alone(ctx) && ctx.state().player(ctx.controller()).freeSpellTrapZone() >= 0)
@@ -88,10 +92,7 @@ final class LvalScriptsF {
                         .cost(Cost.detach(2))
                         .target(Targeting.exactly(1, (ctx, c) -> up(c) && c.controller() == ctx.opponent() && c.position().isAttack()
                                 && ctx.wasSpecialSummoned(c) && !c.isToken()))
-                        .resolve(ctx -> {
-                            CardInstance t = ctx.target(0);
-                            if (t != null && t.position().isAttack()) absorb(ctx);
-                        }),
+                        .resolve(ctx -> absorb(ctx)),
                 rule("shield", RestrictionKind.MAY_DETACH_INSTEAD, Filters.self()));
 
         // Number 39: Utopia Roots
@@ -139,6 +140,7 @@ final class LvalScriptsF {
                                 && d.amount() > 0 && d.sourceUid() >= 0 && ctx.state().card(d.sourceUid()) != null
                                 && ctx.state().card(d.sourceUid()).controller() == ctx.controller())
                         .resolve(ctx -> {
+                            if (!up(ctx.source())) return;
                             int gain = ctx.triggerEvents().stream().mapToInt(e -> e instanceof DuelEvent.BattleDamage d
                                     && d.player() == ctx.opponent() ? d.amount() : 0).sum();
                             if (gain > 0) ctx.gainLifePoints(ctx.controller(), gain);
@@ -204,7 +206,7 @@ final class LvalScriptsF {
         // Purge Ray
         add(r, 64161630L, on("activate", EffectType.CARD_ACTIVATION).specialSummons()
                 .cost(Cost.choose("ygocraft.select.tribute", ctx -> ctx.state().player(ctx.controller()).monsters().stream()
-                        .filter(c -> c.isFaceUp() && c.data.monster().isXyz() && ctx.canBeTributed(c)
+                        .filter(c -> c.data.monster().isXyz() && c.rank() > 1 && ctx.canBeTributed(c)
                                 && !purged(ctx, ctx.race(c), c.rank()).isEmpty()).toList(), 1, (ctx, l) -> {
                             CardInstance t = l.getFirst();
                             ctx.setCostValue(t.rank() * 100 + ctx.race(t).ordinal());
@@ -231,6 +233,7 @@ final class LvalScriptsF {
                 }),
                 on("revive", EffectType.TRIGGER).optional().specialSummons()
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && s.type() == SummonType.TRIBUTE)
+                        .condition(ctx -> ctx.state().player(ctx.controller()).roomForMonster(-1))
                         .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.controller() == ctx.controller()
                                 && c.data.isMonster() && c.data.name().contains("Dododo")
                                 && ctx.canBeSpecialSummoned(c, BattlePosition.FACE_UP_DEFENSE)))
@@ -245,7 +248,6 @@ final class LvalScriptsF {
                 .condition(ctx -> ctx.state().player(ctx.controller()).monsters().stream().anyMatch(c -> utopia(ctx, c))
                         && !weakest(ctx).isEmpty())
                 .resolve(ctx -> {
-                    if (ctx.state().player(ctx.controller()).monsters().stream().noneMatch(c -> utopia(ctx, c))) return;
                     List<CardInstance> low = weakest(ctx);
                     if (low.isEmpty()) return;
                     CardInstance t = low.size() == 1 ? low.getFirst() : ctx.select("ygocraft.select.destroy", low, 1, 1).getFirst();
@@ -286,7 +288,8 @@ final class LvalScriptsF {
                                 .anyMatch(s -> s.isFaceUp() && s.data.isSpell())),
                 on("go_direct", EffectType.IGNITION).oncePerTurn()
                         .condition(ctx -> up(ctx.source()) && ctx.state().turnPlayer() == ctx.controller()
-                                && ctx.state().phase() == Phase.MAIN1 && ctx.state().turnNumber() > 1)
+                                && ctx.state().phase() == Phase.MAIN1 && ctx.canStillEnterBattlePhase()
+                                && !ctx.hasDirectAttack(ctx.source()))
                         .cost(Cost.detach(1))
                         .resolve(ctx -> {
                             int me = ctx.source().uid, life = ctx.source().incarnation();
@@ -323,12 +326,12 @@ final class LvalScriptsF {
         add(r, 21715135L, on("activate", EffectType.CARD_ACTIVATION).hardOncePerTurn().specialSummons()
                 .condition(ctx -> ctx.state().player(ctx.controller()).monsters().isEmpty()
                         && !ctx.state().player(ctx.opponent()).monsters().isEmpty() && !gagaga(ctx).isEmpty()
+                        && ctx.state().player(ctx.controller()).roomForMonster(-1)
                         && !ctx.nonXyzSpecialSummonedThisTurn(ctx.controller()))
                 .cost(Cost.of(ctx -> !ctx.nonXyzSpecialSummonedThisTurn(ctx.controller()),
                         ctx -> ctx.restrictThisTurn(RestrictionKind.CONTROLLER_SPECIAL_SUMMONS_ONLY_XYZ, (x, c) -> false)))
                 .resolve(ctx -> {
                     var me = ctx.state().player(ctx.controller());
-                    if (!me.monsters().isEmpty() || ctx.state().player(ctx.opponent()).monsters().isEmpty()) return;
                     List<CardInstance> found = gagaga(ctx);
                     if (found.isEmpty() || !me.roomForMonster(-1)) return;
                     CardInstance x = ctx.select("ygocraft.select.special_summon", found, 1, 1).getFirst();
@@ -340,22 +343,25 @@ final class LvalScriptsF {
         add(r, 6387204L,
                 on("atlandis_seal", EffectType.IGNITION).oncePerTurn()
                         .condition(ctx -> up(ctx.source()) && ctx.state().player(ctx.controller()).freeSpellTrapZone() >= 0)
-                        .cost(Cost.of(ctx -> true, ctx -> ctx.preventAllDamageTo(ctx.opponent(), ctx.state().turnNumber())))
                         .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.MONSTER_ZONE && c.controller() == ctx.opponent() && !c.isToken()))
                         .resolve(ctx -> {
                             CardInstance me = ctx.source(), t = ctx.target(0);
+                            ctx.preventAllDamageTo(ctx.opponent(), ctx.state().turnNumber());
                             if (!up(me) || !ctx.isStillValidTarget(t) || t.zone() != ZoneType.MONSTER_ZONE || !ctx.equipMonster(t, me)) return;
                             CardInstance eq = ctx.state().card(t.uid);
                             ctx.adjustEquipBonus(eq, 1000, 0);
                             ctx.setCardCounter(eq, SEAL, 1);
                         }),
                 on("atlandis_doom", EffectType.IGNITION)
-                        .condition(ctx -> up(ctx.source()) && holds(ctx, "Number 6: Chronomaly Atlandis"))
+                        .condition(ctx -> up(ctx.source()) && holds(ctx, "Number 6: Chronomaly Atlandis")
+                                && ctx.state().player(ctx.opponent()).lifePoints() != 100)
                         .cost(Cost.detachAnd(3, ctx -> !sealed(ctx).isEmpty(), ctx -> {
                             sealed(ctx).forEach(ctx::sendToGraveyard);
-                            ctx.preventAllDamageTo(ctx.opponent(), ctx.state().turnNumber());
                         }))
-                        .resolve(ctx -> ctx.setLifePoints(ctx.opponent(), 100)));
+                        .resolve(ctx -> {
+                            ctx.setLifePoints(ctx.opponent(), 100);
+                            ctx.preventAllDamageTo(ctx.opponent(), ctx.state().turnNumber());
+                        }));
     }
 
     // ------------------------------------------------------------------ aides
@@ -372,11 +378,9 @@ final class LvalScriptsF {
                             var seen = ctx.state().player(ctx.opponent()).monsters().stream()
                                     .collect(Collectors.toMap(c -> c.uid, CardInstance::incarnation));
                             CardFilter them = (x, c) -> Integer.valueOf(c.incarnation()).equals(seen.get(c.uid));
+                            ctx.restrictThisTurn(RestrictionKind.MUST_ATTACK, them);
                             if (!up(me)) return;
                             int uid = me.uid, life = me.incarnation();
-                            // « must attack this card » : sans cette carte sur le Terrain, plus d'obligation
-                            ctx.restrictThisTurn(RestrictionKind.MUST_ATTACK, (x, c) -> them.test(x, c)
-                                    && x.state().card(uid) != null && x.state().card(uid).incarnation() == life);
                             ctx.restrictThisTurn(RestrictionKind.LURE, (x, c) -> c.uid == uid && c.incarnation() == life);
                             ctx.restrictThisTurn(RestrictionKind.LURED, them);
                         }),
@@ -464,7 +468,7 @@ final class LvalScriptsF {
     private static List<CardInstance> purged(EffectContext ctx, com.ygocraft.engine.card.MonsterRace race, int rank) {
         return ctx.state().player(ctx.controller()).extraDeck().stream()
                 .filter(x -> x.data.isMonster() && x.data.monster().isXyz() && x.data.name().startsWith("Number")
-                        && x.rank() == rank - 1 && x.data.monster().race() == race && x.owner == ctx.controller())
+                        && x.rank() == rank - 1 && x.data.monster().race() == race && ctx.canBeSpecialSummonedFromExtra(x))
                 .toList();
     }
 
