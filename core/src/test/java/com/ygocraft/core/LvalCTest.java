@@ -471,6 +471,7 @@ class LvalCTest {
         field(d, VALLEY, 0);
         CardInstance heretic = d.monster(HERETIC, 0);
         d.monster(SPEAR, 0);
+        assertEquals(1800, d.atk(heretic), "immunité acquise");
         field(d, "Skill Drain", 1);
         assertEquals(1800, d.atk(heretic));
         d.activate(0, d.hand("Dark Hole", 0));
@@ -496,5 +497,18 @@ class LvalCTest {
         CardInstance maj = d.grave("Majiosheldon", 0), reborn = d.hand("Monster Reborn", 0);
         assertFalse(offered(d, 0, reborn), "seul son propre effet l'Invoque Spécialement");
         assertNotNull(maj);
+    }
+
+    @Test
+    void hereticNegatedBeforeNecrovalleyGetsNoImmunity() {
+        RealDuel d = main();
+        field(d, "Skill Drain", 1);
+        CardInstance heretic = d.monster(HERETIC, 0);
+        CardInstance valley = d.hand(VALLEY, 0);
+        d.activate(0, valley);
+        d.settle();
+        d.activate(0, d.hand("Dark Hole", 0));
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, heretic));
     }
 }

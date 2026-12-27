@@ -7,8 +7,6 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
 
 ## Écarts restants (connus)
 
-- Gravekeeper's Heretic : l'immunité reste active même si ses effets avaient été annulés avant l'arrivée de « Necrovalley » (EDOPro les laisse
-  alors annulés). Pourquoi : lire l'annulation depuis l'immunité boucle (Skill Drain relirait la protection qu'il conteste).
 - Sinister Yorishiro : un monstre Posé face verso n'est pas protégé, bien que le texte dise « Summoned/Set ». Pourquoi : un monstre face verso n'a ni Type ni
   Niveau pour les effets, et le script EDOPro exige la face recto ; aucun ruling propre à la carte consulté.
 

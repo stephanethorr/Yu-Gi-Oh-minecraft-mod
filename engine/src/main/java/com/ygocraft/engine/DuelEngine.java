@@ -5578,6 +5578,8 @@ public final class DuelEngine {
 
     /** Cartes qui ne restent sur le Terrain que sous une condition ; répété tant que quelque chose change. */
     private void removeUnsupportedCards() {
+        if (anyDeclares(EffectParts.RestrictionKind.UNAFFECTED_BY_ALL_OTHER_CARDS_IF))
+            state.monstersOnField().forEach(this::immuneToAll);      // immunité acquise ou perdue au fil du jeu
         for (boolean changed = true; changed; ) {
             changed = false;
             for (CardInstance src : state.allCards()) {
@@ -6718,14 +6720,25 @@ public final class DuelEngine {
     }
 
     private boolean checkingImmunity;
+    private final Map<Integer, Integer> immuneSince = new HashMap<>();   // uid → incarnation : immunité acquise, plus annulable
 
-    /** Gravekeeper's Heretic : insensible à toutes les autres cartes tant que sa condition est vraie (annulation non relue : elle en est protégée). */
+    /**
+     * Gravekeeper's Heretic : insensible à toutes les autres cartes tant que sa condition est vraie. L'immunité ne naît que
+     * si ses effets ne sont pas annulés à ce moment-là ; acquise, elle bloque les annulations suivantes (EDOPro).
+     */
     private boolean immuneToAll(CardInstance c) {
         if (checkingImmunity || c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp()
                 || !anyDeclares(EffectParts.RestrictionKind.UNAFFECTED_BY_ALL_OTHER_CARDS_IF)) return false;
         checkingImmunity = true;
         try {
-            return ownRuleAllows(c, EffectParts.RestrictionKind.UNAFFECTED_BY_ALL_OTHER_CARDS_IF, c);
+            if (!ownRuleAllows(c, EffectParts.RestrictionKind.UNAFFECTED_BY_ALL_OTHER_CARDS_IF, c)) {
+                immuneSince.remove(c.uid);
+                return false;
+            }
+            if (Integer.valueOf(c.incarnation()).equals(immuneSince.get(c.uid))) return true;
+            if (effectsNegated(c)) return false;
+            immuneSince.put(c.uid, c.incarnation());
+            return true;
         } finally {
             checkingImmunity = false;
         }
@@ -6769,7 +6782,7 @@ public final class DuelEngine {
     private final List<Object[]> turnNegations = new ArrayList<>();
 
     /** Les effets de cette carte (face recto sur le Terrain) sont-ils annulés ? */
-    private boolean effectsNegated(CardInstance c) { return !foreverShielded(c) && (effectsNegatedBesidesSkillDrain(c) || skillDrained(c)) && !negationProof(c); }
+    private boolean effectsNegated(CardInstance c) { return !foreverShielded(c) && !immuneToAll(c) && (effectsNegatedBesidesSkillDrain(c) || skillDrained(c)) && !negationProof(c); }
 
     /** Effets annulés pour une raison autre que Skill Drain (Skill Drain seul laisse activer l'effet, annulé à la résolution). */
     private boolean effectsNegatedBesidesSkillDrain(CardInstance c) {
