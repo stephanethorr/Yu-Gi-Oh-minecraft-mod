@@ -1046,6 +1046,8 @@ public final class EffectParts {
         CANNOT_BE_TRIBUTED,
         /** « You can Set this card from your hand to your Spell &amp; Trap Zone as a Spell » (Toy Magician). */
         MAY_BE_SET_AS_SPELL,
+        /** la Magie Jeu-Rapide concernée s'active depuis la main pendant le tour adverse, 1 fois par Duel (Condemned Maiden) */
+        QUICK_PLAY_FROM_HAND,
         /** Procédure « … by banishing N cards from your hand » (Izanagi). */
         PROCEDURE_BANISHES_FROM_HAND,
         /** Procédure « … by discarding N cards » : les cartes sont défaussées (The Tricky). */

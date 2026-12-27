@@ -46,6 +46,9 @@ class CardTextAuditTest {
 
     /** « id:motclé » ou « id:nombre » → raison (relue à la main). */
     static final Map<String, String> EXCEPTIONS = Map.ofEntries(
+            Map.entry("20292186:destroy", "Artifact : « détruite » est la condition de retour, l'effet ne détruit rien"),
+            Map.entry("48086335:destroy", "Artifact : « détruite » est la condition de retour"),
+            Map.entry("11475049:destroy", "Artifact : « détruite » est la condition de retour"),
             Map.entry("76372778:destroy", "Merrowgeist : « destroys … by battle » est le combat ; le remplacement est une règle moteur"),
             Map.entry("77153811:banish", "Djinn : le bannissement depuis le Cimetière est une règle moteur (RITUAL_FROM_GRAVEYARD)"),
             Map.entry("4141820:banish", "Djinn : le bannissement depuis le Cimetière est une règle moteur (RITUAL_FROM_GRAVEYARD)"),

@@ -2035,7 +2035,8 @@ public final class DuelEngine {
                             && !ownRuleAllows(c, EffectParts.RestrictionKind.ACTIVATES_THE_TURN_SET, c)) return false;   // Dimension Slice
                 } else if (c.data.isSpell()) {
                     if (c.zone() == ZoneType.HAND) {
-                        if (player != state.turnPlayer()) return false;
+                        if (player != state.turnPlayer() && !(c.data.spellType() == SpellType.QUICK_PLAY
+                                && restricted(c, EffectParts.RestrictionKind.QUICK_PLAY_FROM_HAND))) return false;
                         if (c.data.spellType() != SpellType.FIELD && state.player(player).freeSpellTrapZone() < 0)
                             return false;
                     } else if (c.data.spellType() == SpellType.QUICK_PLAY && c.turnPlaced() >= state.turnNumber()) {
@@ -2234,6 +2235,8 @@ public final class DuelEngine {
         if (declared >= 0) payCtx.costValue = declared;       // lisible pendant le paiement (Wall of Revealing Light)
         lpToCounter = useCounter ? lab : null;
         activationZone = c.zone();                            // avant le coût, qui peut faire partir la carte
+        if (activationZone == ZoneType.HAND && player != state.turnPlayer() && c.data.isSpell() && c.data.spellType() == SpellType.QUICK_PLAY)
+            oncePerDuel.add(player + ":" + EffectParts.RestrictionKind.QUICK_PLAY_FROM_HAND);   // Condemned Maiden : 1 fois par Duel
         int restrictionsBefore = floatingRestrictions.size(), noBattleBefore = noBattlePhaseTurn;
         detachingCost = false;
         if (choice != null) e.cost().pay(payCtx, costChosen); else e.cost().pay(payCtx);
@@ -2484,6 +2487,7 @@ public final class DuelEngine {
     private int pendingPositionUid = -1;
     private boolean normalDrawPending;
     private final Map<CardInstance, Boolean> leftFieldFaceUp = new java.util.IdentityHashMap<>();   // Serpentine Princess
+    private final Map<CardInstance, ZoneType> leftFieldZone = new HashMap<>();   // Artifacts : « Posée en Zone M/P »
     private final Map<CardInstance, Integer> leftFieldMaterials = new java.util.IdentityHashMap<>();   // Heart-eartH Dragon
     /** Carte qui a quitté le Terrain en étant équipée → son contrôleur à ce moment (Morale Boost). */
     private final Map<CardInstance, Integer> leftFieldEquipped = new java.util.IdentityHashMap<>();
@@ -5814,6 +5818,7 @@ public final class DuelEngine {
     /** Ce qu'on sait d'une carte au moment où elle a quitté le Terrain, reporté sur sa nouvelle instance (Deck). */
     private void carryLeaveInfo(CardInstance c, CardInstance moved) {
         if (leftFieldFaceUp.containsKey(c)) leftFieldFaceUp.put(moved, leftFieldFaceUp.get(c));
+        if (leftFieldZone.containsKey(c)) leftFieldZone.put(moved, leftFieldZone.get(c));
         if (leftFieldMaterials.containsKey(c)) leftFieldMaterials.put(moved, leftFieldMaterials.get(c));
         if (leftFieldEquipped.containsKey(c)) leftFieldEquipped.put(moved, leftFieldEquipped.get(c));
         if (leftFieldLostTarget.contains(c)) leftFieldLostTarget.add(moved);
@@ -5831,6 +5836,7 @@ public final class DuelEngine {
     private void onLeaveField(CardInstance c) {
         softOptUsed.removeIf(k -> k.startsWith(c.uid + ":"));        // « once per turn » : une nouvelle carte en revenant
         leftFieldFaceUp.put(c, c.isFaceUp());
+        leftFieldZone.put(c, c.zone());
         leftFieldMaterials.put(c, c.overlayUnits().size());
         if (c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp() && c.data.isMonster()           // Seigneurs Élémentaires : sans chaîne
                 && hasOwnRule(c, EffectParts.RestrictionKind.SKIPS_NEXT_BATTLE_PHASE_WHEN_IT_LEAVES))
@@ -8501,6 +8507,7 @@ public final class DuelEngine {
         @Override public boolean isRuleActive(EffectParts.RestrictionKind kind) { return ruleActive(kind); }
 
         @Override public boolean wasFaceUpWhenItLeftTheField(CardInstance c) { return leftFieldFaceUp.getOrDefault(c, false); }
+        @Override public ZoneType zoneWhenItLeftTheField(CardInstance c) { return leftFieldZone.get(c); }
 
         @Override public int equipControllerWhenItLeftTheField(CardInstance c) { return leftFieldEquipped.getOrDefault(c, -1); }
         @Override public int equipsWhenItLeftTheField(CardInstance c) { return leftFieldEquips.getOrDefault(c, 0); }
@@ -10299,6 +10306,13 @@ public final class DuelEngine {
             return procedureSummon(fusion, materials, SummonType.FUSION);
         }
 
+        private boolean fieldOnlyFusion;
+        @Override public boolean fusionSummonFromField(CardInstance fusion, List<CardInstance> materials) {
+            if (materials.stream().anyMatch(m -> m.zone() != ZoneType.MONSTER_ZONE)) return false;
+            fieldOnlyFusion = true;
+            try { return fusionSummon(fusion, materials); } finally { fieldOnlyFusion = false; }
+        }
+
         @Override public boolean fusionSummon(CardInstance fusion, List<CardInstance> materials) {
             if (fusion.zone() != ZoneType.EXTRA_DECK || fusion.owner != controller || prohibited(fusion)) return false;
             if (summonProcedureOf(fusion.data) != null) return false;   // « (You do not use "Polymerization".) » : XYZ-Dragon Cannon…
@@ -10312,7 +10326,8 @@ public final class DuelEngine {
         private List<CardInstance> moreMaterials(CardInstance fusion, List<CardInstance> chosen, boolean graveyard) {
             if (!com.ygocraft.engine.summon.MaterialRules.openEnded(fusion.data)) return chosen;
             List<CardInstance> pool = new ArrayList<>(state.player(controller).monsters());
-            if (!graveyard) pool.addAll(state.player(controller).hand());
+            if (fieldOnlyFusion) { /* Flash Fusion : rien d'autre */ }
+            else if (!graveyard) pool.addAll(state.player(controller).hand());
             else if (canBanishFromGraveyard(controller)) pool.addAll(state.player(controller).graveyard());
             pool.removeIf(c -> c == source || chosen.contains(c) || !c.data.isMonster()
                     || !com.ygocraft.engine.summon.MaterialRules.extraMaterial(fusion.data, materialData(c)));
@@ -10828,7 +10843,7 @@ public final class DuelEngine {
 
         @Override public boolean setFromHandOnto(CardInstance c, int player) {
             if (c.zone() != ZoneType.HAND && c.zone() != ZoneType.DECK && c.zone() != ZoneType.BANISHED && c.zone() != ZoneType.GRAVEYARD
-                    || c.zone() == ZoneType.GRAVEYARD && necroLocked(c) || c.data.isMonster() || spellTrapsLocked() || cannotSetSpellTraps(controller) || prohibited(c)
+                    || c.zone() == ZoneType.GRAVEYARD && necroLocked(c) || c.data.isMonster() && !hasOwnRule(c, EffectParts.RestrictionKind.MAY_BE_SET_AS_SPELL) || spellTrapsLocked() || cannotSetSpellTraps(controller) || prohibited(c)
                     || hasOwnRule(c, EffectParts.RestrictionKind.PLACED_ONLY_BY_EFFECT)) return false;
             PlayerState ps = state.player(player);
             if (c.data.isSpell() && c.data.spellType() == SpellType.FIELD) {

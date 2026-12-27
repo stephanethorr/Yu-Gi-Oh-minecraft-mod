@@ -1423,6 +1423,12 @@ public interface EffectContext {
     /** Position choisie pour un monstre qui vient d'être Invoqué par cet effet (Fusion, Rituel) : fait partie de l'Invocation. */
     void summonedInPosition(CardInstance c, com.ygocraft.engine.state.BattlePosition position);
 
+    /** Fusion avec les monstres que vous contrôlez seulement (Flash Fusion). */
+    boolean fusionSummonFromField(CardInstance fusion, List<CardInstance> materials);
+
+    /** Zone quittée en dernier en sortant du Terrain (Artifacts : Posée en Zone M/P), sinon null. */
+    com.ygocraft.engine.state.ZoneType zoneWhenItLeftTheField(CardInstance c);
+
     /** Restriction flottante jusqu'à la fin du tour {@code lastTurn} (Timidity : jusqu'à la prochaine End Phase adverse). */
     void restrictUntilEndOfTurn(EffectParts.RestrictionKind kind, EffectParts.CardFilter affected, int lastTurn);
 

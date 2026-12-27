@@ -1941,5 +1941,12 @@
   "ygocraft.select.level_3to5": "Declare a Level (3 to 5)",
   "ygocraft.option.level_4": "Level 4",
   "ygocraft.option.level_5": "Level 5",
-  "ygocraft.select.detach_or_hand": "Detach Material(s) (or 1 hand card: Xyz Override)"
+  "ygocraft.select.detach_or_hand": "Detach Material(s) (or 1 hand card: Xyz Override)",
+  "ygocraft.select.extra_type": "Declare an Extra Deck monster card type",
+  "ygocraft.option.fusion": "Fusion",
+  "ygocraft.option.synchro": "Synchro",
+  "ygocraft.option.xyz": "Xyz",
+  "ygocraft.duel.end.jackpot7": "Jackpot 7: 3 copies banished, its player wins!",
+  "ygocraft.ui.action.activate.turn#replace": "Destroy S/T",
+  "ygocraft.ui.action.activate.turn#renew": "Renew hands"
 }
