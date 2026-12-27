@@ -929,6 +929,8 @@ public interface EffectContext {
     String DETACH_INSTEAD_USED = "detach_instead";
 
     boolean usedThisTurn(String key);
+    /** L'effet « une fois par tour » (dur) de clé {@code group} de cette carte (par nom, pour ce joueur) a servi (« up to twice per turn »). */
+    boolean hardUsedThisTurn(String group);
     void markUsedThisTurn(String key);
 
     /** Relinquished : {@code monster} devient une Carte d'Équipement (zone Magie/Piège de {@code holder}) équipée à {@code holder}. */

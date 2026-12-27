@@ -1289,6 +1289,7 @@ public final class DuelEngine {
     /** Xyz Remora : « cannot be used as Xyz Material, except for the Xyz Summon of a WATER monster ». */
     private boolean xyzMaterialsAllowed(CardInstance xyz, List<CardInstance> mats) {
         return mats.stream().allMatch(c -> {
+            if (hasOwnRule(c, EffectParts.RestrictionKind.XYZ_MATERIAL_ONLY_FOR) && !ownRuleAllows(c, EffectParts.RestrictionKind.XYZ_MATERIAL_ONLY_FOR, xyz)) return false;
             Object[] o = xyzOnlyFor.get(c.uid);
             return o == null || (int) o[0] != c.incarnation() || permits(o[1], xyz.data);
         });
@@ -9628,6 +9629,8 @@ public final class DuelEngine {
         }
 
         @Override public boolean usedThisTurn(String key) { return softOptUsed.contains(source.uid + ":shared:" + key); }
+
+        @Override public boolean hardUsedThisTurn(String group) { return hardOptUsed.contains(controller + ":" + source.data.id() + ":" + group); }
 
         @Override public void markUsedThisTurn(String key) { silentMutation = true; softOptUsed.add(source.uid + ":shared:" + key); }
 

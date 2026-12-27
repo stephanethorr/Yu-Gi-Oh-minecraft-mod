@@ -1886,5 +1886,16 @@
   "ygocraft.select.monarch": "Return of the Monarchs: which monster to search?",
   "ygocraft.option.monarch_2400": "Monster with 2400 ATK / 1000 DEF",
   "ygocraft.option.monarch_2800": "Monster with 2800 ATK / 1000 DEF",
-  "ygocraft.ui.marker.shown_pumpkin": "Pumpkin Counters: %s"
+  "ygocraft.ui.marker.shown_pumpkin": "Pumpkin Counters: %s",
+  "ygocraft.select.to_deck": "Choose the card to place on the top or bottom of the Deck",
+  "ygocraft.select.order_top": "Choose the order of the top cards (the first one picked goes on top)",
+  "ygocraft.select.look_count": "How many cards will you look at?",
+  "ygocraft.select.excavate_count": "How many cards will you excavate?",
+  "ygocraft.ui.action.activate.babylon": "Summon from GY",
+  "ygocraft.ui.action.activate.seed": "Level -1",
+  "ygocraft.ui.action.activate.seed_again": "Level -1 (2nd time)",
+  "ygocraft.ui.action.activate.sylvan_seek": "Search a Sylvan card",
+  "ygocraft.ui.action.activate.sylvan_reward": "Excavation effect",
+  "ygocraft.ui.action.activate.peas": "Excavate",
+  "ygocraft.ui.action.activate.mountain": "Excavate (End Phase)"
 }
