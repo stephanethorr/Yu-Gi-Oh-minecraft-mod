@@ -439,7 +439,7 @@
   "ygocraft.binder.title": "Classeur",
   "ygocraft.binder.heading": "Classeur de %s",
   "ygocraft.binder.stats": "Cartes : %s (%s différentes) · Solde : %s",
-  "ygocraft.binder.search": "Rechercher une carte…",
+  "ygocraft.binder.search": "Rechercher…",
   "ygocraft.binder.kind.all": "Toutes",
   "ygocraft.binder.kind.monster": "Monstres",
   "ygocraft.binder.kind.spell": "Magies",
