@@ -299,14 +299,14 @@ final class SovrScriptsG {
                 .condition(ctx -> !ctx.state().player(ctx.controller()).deck().isEmpty()
                         && !ctx.state().player(ctx.controller()).normalSummonUsed()
                         && (!mine(ctx, ZoneType.GRAVEYARD, SovrScriptsG::equipSpell).isEmpty()
-                        || !mine(ctx, ZoneType.DECK, SovrScriptsG::equipSpell).isEmpty()))
+                        || mine(ctx, ZoneType.DECK, SovrScriptsG::equipSpell).stream().anyMatch(ctx::addable)))
                 .cost(Cost.of(ctx -> !ctx.state().player(ctx.controller()).deck().isEmpty(), ctx -> {
                     ctx.sendTopOfDeckToGraveyard(ctx.controller(), 1);
                     ctx.banNormalSummons(ctx.controller(), ctx.state().turnNumber(), ctx.state().turnNumber(), true, false);
                 }))
                 .resolve(ctx -> {
                     var p = ctx.state().player(ctx.controller());
-                    List<CardInstance> list = Stream.concat(p.deck().stream(), p.graveyard().stream()).filter(SovrScriptsG::equipSpell).toList();
+                    List<CardInstance> list = Stream.concat(p.deck().stream(), p.graveyard().stream()).filter(SovrScriptsG::equipSpell).filter(ctx::addable).toList();
                     if (list.isEmpty()) return;
                     CardInstance c = ctx.select("ygocraft.select.search_deck", list, 1, 1).getFirst();
                     boolean fromDeck = c.zone() == ZoneType.DECK;
@@ -406,7 +406,7 @@ final class SovrScriptsG {
     private static List<CardInstance> samurai(EffectContext ctx) {
         var p = ctx.state().player(ctx.controller());
         return Stream.concat(p.deck().stream(), p.graveyard().stream())
-                .filter(c -> c.data.isMonster() && Filters.isArchetype(c, "Six Samurai")).toList();
+                .filter(c -> c.data.isMonster() && Filters.isArchetype(c, "Six Samurai") && ctx.addable(c)).toList();
     }
 
     /** « Remove N Bushido Counters from your field » : répartis sur vos Gateway of the Six, la source d'abord. */

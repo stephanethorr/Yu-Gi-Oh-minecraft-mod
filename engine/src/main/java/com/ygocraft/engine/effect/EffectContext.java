@@ -556,6 +556,8 @@ public interface EffectContext {
 
     /** Monstre attaqué actuellement (null pour une attaque directe ou hors combat). */
     CardInstance attackTarget();
+    /** Faux pour une carte du Deck sous Thunder King Rai-Oh / Mistake : les « Deck ou Cimetière » ne la proposent pas. */
+    boolean addable(CardInstance c);
 
     /** Maillon auquel cet effet répond (celui juste en dessous dans la chaîne), ou null. */
     com.ygocraft.engine.chain.ChainLink respondingTo();

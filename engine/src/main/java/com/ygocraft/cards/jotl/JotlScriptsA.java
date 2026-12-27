@@ -43,7 +43,7 @@ final class JotlScriptsA {
     private static void bujin(CardScriptRegistry r) {
         // Bujin Yamato
         add(r, 32339440L,
-                rule("unique", RestrictionKind.UNIQUE_ON_FIELD, (ctx, c) -> false),
+                rule("unique", RestrictionKind.UNIQUE_FACE_UP, (ctx, c) -> false),
                 on("yamato_search", EffectType.TRIGGER).optional().oncePerTurn()
                         .when((ctx, e) -> e instanceof DuelEvent.PhaseChanged p && p.phase() == Phase.END
                                 && ctx.state().turnPlayer() == ctx.controller() && up(ctx.source()))
@@ -110,7 +110,7 @@ final class JotlScriptsA {
 
         // Bujintei Susanowo
         add(r, 75840616L,
-                rule("unique", RestrictionKind.UNIQUE_ON_FIELD, (ctx, c) -> false),
+                rule("unique", RestrictionKind.UNIQUE_FACE_UP, (ctx, c) -> false),
                 rule("all", RestrictionKind.ATTACKS_ALL_MONSTERS, Filters.self()),
                 on("susa_seek", EffectType.IGNITION).oncePerTurn()
                         .condition(ctx -> up(ctx.source()) && !deck(ctx, c -> bujinMonster(c)).isEmpty())
@@ -375,7 +375,7 @@ final class JotlScriptsA {
         var me = ctx.state().player(ctx.controller());
         return java.util.stream.Stream.concat(me.deck().stream(), me.graveyard().stream())
                 .filter(c -> c.data.isMonster() && c.data.monster().attribute() == Attribute.WIND && ctx.levelAtMost(c, 4)
-                        && !Filters.hasName(c, "Kujakujaku")).toList();
+                        && !Filters.hasName(c, "Kujakujaku") && ctx.addable(c)).toList();
     }
 
     /** Monstres du Deck : même Type et Attribut d'origine, Niveau d'origine +1. */

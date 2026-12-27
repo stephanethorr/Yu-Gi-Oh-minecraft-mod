@@ -344,7 +344,7 @@ public final class ReduScriptsC {
         CardFilter machine = (x, c) -> c.data.isMonster() && x.race(c) == com.ygocraft.engine.card.MonsterRace.MACHINE && x.levelAtMost(c, 4);
         List<CardInstance> pool = new ArrayList<>(me(ctx).deck());
         pool.addAll(me(ctx).graveyard());
-        return pool.stream().filter(c -> machine.test(ctx, c)).toList();
+        return pool.stream().filter(c -> machine.test(ctx, c) && ctx.addable(c)).toList();
     }
 
     /** Ajoute à la main 1 carte du Deck (ou du Cimetière) et mélange si elle venait du Deck. */

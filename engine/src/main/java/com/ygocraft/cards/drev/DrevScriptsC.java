@@ -413,7 +413,7 @@ final class DrevScriptsC {
                         .resolve(ctx -> {
                             List<CardInstance> theirs = List.copyOf(ctx.state().player(ctx.opponent()).hand());
                             if (theirs.isEmpty()) return;
-                            ctx.selectRevealed("ygocraft.select.look", theirs, 0, 0);
+                            ctx.selectRevealed("ygocraft.select.look", theirs, 0, 1);
                             List<CardInstance> light = theirs.stream()
                                     .filter(c -> c.data.isMonster() && ctx.hasAttribute(c, Attribute.LIGHT)).toList();
                             int total = light.stream().mapToInt(c -> Math.max(0, c.data.monster().atk())).sum();

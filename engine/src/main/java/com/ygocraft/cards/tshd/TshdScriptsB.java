@@ -59,7 +59,7 @@ final class TshdScriptsB {
 
     private static List<CardInstance> coresToAdd(EffectContext ctx) {
         return ctx.state().allCards().stream().filter(c -> c.owner == ctx.controller()
-                && (c.zone() == ZoneType.DECK || c.zone() == ZoneType.GRAVEYARD) && Filters.hasName(c, CORE)).toList();
+                && (c.zone() == ZoneType.DECK || c.zone() == ZoneType.GRAVEYARD) && Filters.hasName(c, CORE) && ctx.addable(c)).toList();
     }
 
     private static List<CardInstance> wormsInHand(EffectContext ctx) {

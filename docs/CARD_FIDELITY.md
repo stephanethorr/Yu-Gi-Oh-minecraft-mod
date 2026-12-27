@@ -8,22 +8,7 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
 ## Écarts restants (connus)
 
 - Sinister Yorishiro : un monstre Posé face verso n'est pas protégé, bien que le texte dise « Summoned/Set ». Pourquoi : on suit le script EDOPro (cible face
-  recto). Et si la destruction arrive après qu'un effet a déjà modifié le duel, le Piège est envoyé sans demander (même
-  limite que Lead Yoke).
-- Ghostrick Lantern : pas proposée si une attaque est REDIRIGÉE par un effet vers un « Ghostrick » (seulement à la
-  déclaration). Pourquoi : la redirection n'émet pas d'événement.
-- Vivid Knight : si aucune Zone Monstre n'est libre à la Standby Phase du retour, le monstre reste banni (au lieu d'aller
-  au Cimetière). Pourquoi : limite commune aux retours différés du moteur.
-- Archfiend Giant : si la destruction arrive après qu'un effet a déjà modifié le duel, les 500 LP sont payés sans demander.
-  Pourquoi : même limite que Lead Yoke (le moteur ne peut plus poser de question à ce moment).
-- Mistake (comme Thunder King Rai-Oh) : les cartes qui cherchent dans le Deck restent activables (sans effet). Pourquoi : les effets ne déclarent pas qu'ils ajoutent une carte du Deck à la main.
-- Pumprincess the Princess of Ghosts : le « you can » est demandé au combat et pendant un effet ; si le même effet a déjà modifié le duel avant
-  de la détruire, elle est placée d'office en Magie Continue. Pourquoi : le moteur ne peut plus poser de question à ce moment.
-- Battlin' Boxer Lead Yoke : si la destruction arrive après qu'un effet a déjà modifié le duel (« A, puis détruisez »), le Matériel
-  est détaché sans demander. Pourquoi : le moteur ne peut plus poser de question à ce moment (même limite que les Unions).
-- Ultimate Offering enchaînée deux fois : la réponse rejouée du 2e maillon peut ne plus être une Invocation légale ; rien ne
-  se passe (trouvé par le fuzz). Pourquoi : rejeu des réponses dans `normalSummonNow`.
-- Naturia Exterio : les bots ne l'Invoquent jamais en pratique (il faut 2 Synchros précis + une Fusion ; la carte elle-même est exacte).
+  recto).
 
 Aucun (étape 22f). Corrigés depuis l'audit :
 

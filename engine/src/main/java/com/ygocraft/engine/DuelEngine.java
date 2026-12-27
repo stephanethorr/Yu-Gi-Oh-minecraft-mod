@@ -1836,7 +1836,8 @@ public final class DuelEngine {
 
     private int summonedRace(int uid) {
         CardInstance c = state.card(uid);                                   // Jeton déjà disparu : -1
-        return c == null || !c.data.isMonster() ? -1 : raceOf(c).ordinal();
+        MonsterRace race = c == null || !c.data.isMonster() ? null : raceOf(c);   // déguisée (Magical Hats) : -1
+        return race == null ? -1 : race.ordinal();
     }
 
     /** « Cannot be Normal Summoned/Set » (une procédure d'Invocation depuis la main qui n'est pas « en plus »). */
@@ -2030,7 +2031,14 @@ public final class DuelEngine {
         int tax = deckSpellTax(player, c, e);
         if (tax > 0 && deckSpells(player).size() < tax) return false;                       // Tyrant's Tantrum
         Ctx ctx = new Ctx(c, player, List.of());
-        return e.condition().test(ctx) && payable(e, ctx) && e.targeting().isSatisfiable(ctx);
+        return !searchForbidden(c, e) && e.condition().test(ctx) && payable(e, ctx) && e.targeting().isSatisfiable(ctx);
+    }
+
+    /** Thunder King Rai-Oh, Mistake, Deck Lockdown : un effet qui cherche (hors déclenchement obligatoire) ne s'active pas. */
+    private boolean searchForbidden(CardInstance c, EffectDefinition e) {
+        Set<String> keys = com.ygocraft.engine.effect.SearchEffects.KEYS.get(c.data.id());
+        return keys != null && keys.contains(e.key()) && (!e.type().isTriggerLike() || e.optional())
+                && (ruleActive(EffectParts.RestrictionKind.NO_SEARCH) || ruleActive(EffectParts.RestrictionKind.DECK_LOCKED));
     }
 
     private CardInstance lpToCounter;                                        // coût en cours : LP remplacés par un Compteur
@@ -2572,7 +2580,8 @@ public final class DuelEngine {
     /**
      * Résout la chaîne maillon par maillon. Si un effet demande un choix ({@link EffectContext#select}), la résolution
      * s'arrête ; quand le joueur a répondu, l'effet est REJOUÉ depuis le début avec les réponses déjà données.
-     * Un script doit donc faire ses choix AVANT de modifier le duel (vérifié : sinon IllegalStateException).
+     * Après une modification du duel on ne rejoue plus : le maillon attend la réponse sur place (voir {@link LinkRun}).
+     * Les scripts choisissent quand même AVANT de modifier, sauf si le texte dit le contraire.
      */
     private void continueResolving() {
         while (resolving != null || !state.chain().isEmpty()) {
@@ -4717,7 +4726,7 @@ public final class DuelEngine {
                 }
                 if (who != c.controller()) ctx = new Ctx(c, who, List.of());
                 if (muted(who)) continue;   // Kogarashi, Star Eater
-                if (!fired || !e.condition().test(ctx) || !e.targeting().isSatisfiable(ctx) || !payable(e, ctx)) continue;   // coût impayable : pas d'activation
+                if (!fired || searchForbidden(c, e) || !e.condition().test(ctx) || !e.targeting().isSatisfiable(ctx) || !payable(e, ctx)) continue;   // coût impayable : pas d'activation
                 PendingTrigger pt = new PendingTrigger(c.uid, e.key(), who);
                 pendingTriggers.add(pt);
                 if (summonedBy >= 0) summonTriggers.put(pt, summonedBy); else summonTriggers.remove(pt);
@@ -5431,7 +5440,11 @@ public final class DuelEngine {
             CardInstance c = (CardInstance) r[0];
             int seq = (int) r[3], controller = (int) r[5];
             if (seq < 0) seq = state.player(controller).freeMonsterZone();          // Future Visions : n'importe quelle zone libre
-            if (c.incarnation() != (int) r[1] || seq < 0 || state.player(controller).monsterZone(seq) != null) continue;
+            if (c.incarnation() != (int) r[1]) continue;
+            if (seq < 0 || state.player(controller).monsterZone(seq) != null) {      // plus de zone libre : au Cimetière (règle)
+                if (c.zone() == ZoneType.BANISHED) moveCard(c, ZoneType.GRAVEYARD, -1);
+                continue;
+            }
             // un Piège-Monstre banni n'est plus un monstre. shortcut: il reste banni au lieu de revenir en Zone Magie/Piège
             if (!c.data.isMonster()) continue;
             moveCard(c, ZoneType.MONSTER_ZONE, seq, controller);
@@ -8742,6 +8755,7 @@ public final class DuelEngine {
             if (!canRetargetAttack(newTarget)) return false;
             silentMutation = true;
             pendingAttack[1] = newTarget.uid;
+            events.add(new DuelEvent.AttackRedirected(pendingAttack[0], newTarget.uid));
             // la cible est imposée : pas de rejeu parce que l'effet a lui-même déplacé des monstres (Magical Arm Shield)
             pendingAttack[2] = state.player(DuelState.opponentOf(state.card(pendingAttack[0]).controller())).monsters().size();
             return true;
@@ -8763,6 +8777,7 @@ public final class DuelEngine {
             silentMutation = true;
             if (!newTarget.isFaceUp()) changePosition(newTarget, BattlePosition.FACE_UP_DEFENSE);
             pendingAttack = new int[]{pendingAttack[0], newTarget.uid, pendingAttack[2]};
+            events.add(new DuelEvent.AttackRedirected(pendingAttack[0], newTarget.uid));
             return true;
         }
 
@@ -8770,6 +8785,7 @@ public final class DuelEngine {
             if (pendingAttack == null || pendingAttack[1] == Action.DeclareAttack.DIRECT) return false;
             silentMutation = true;
             pendingAttack[1] = Action.DeclareAttack.DIRECT;
+            events.add(new DuelEvent.AttackRedirected(pendingAttack[0], Action.DeclareAttack.DIRECT));
             return true;
         }
 
@@ -10449,12 +10465,16 @@ public final class DuelEngine {
             List<CardInstance> can = normalSummonableNow().stream().filter(which).toList();
             if (can.isEmpty()) return false;
             CardInstance c = select("ygocraft.select.normal_summon", can, 1, 1).getFirst();
+            if (!can.contains(c)) {                   // le duel a changé depuis la question (règles) : on la repose
+                answers.subList(--answerIndex, answers.size()).clear();
+                c = select("ygocraft.select.normal_summon", can, 1, 1).getFirst();
+            }
             List<List<Integer>> up = legalTributes(controller, c, false), down = legalTributes(controller, c, true);
             if (!maySet) { if (up.isEmpty()) return false; down = List.of(); }
             boolean set = up.isEmpty() || !down.isEmpty() && chooseOption(controller, "ygocraft.select.summon_or_set",
                     List.of("ygocraft.ui.action.summon", "ygocraft.ui.action.set")) == 1;
             List<List<Integer>> legal = set ? down : up;
-            if (legal.isEmpty()) return false;        // shortcut: réponse rejouée devenue illégale (Ultimate Offering enchaînée), vu par le fuzz
+            if (legal.isEmpty()) return false;
             List<Integer> tributes = legal.getFirst();
             if (legal.size() > 1) {
                 List<CardInstance> pool = legal.stream().flatMap(List::stream).distinct().map(state::card).toList();
@@ -10490,6 +10510,10 @@ public final class DuelEngine {
             try { placeNormalSummon(controller, c, List.of(), set, -1, true); } finally { tributeFree = null; }
             state.player(controller).setNormalSummonUsed(true);
             return true;
+        }
+
+        @Override public boolean addable(CardInstance c) {
+            return c.zone() != ZoneType.DECK || !ruleActive(EffectParts.RestrictionKind.NO_SEARCH) && !ruleActive(EffectParts.RestrictionKind.DECK_LOCKED);
         }
 
         @Override public int[] battleStats(int uid) { return battleStats.get(uid); }

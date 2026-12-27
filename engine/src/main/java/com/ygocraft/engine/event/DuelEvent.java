@@ -29,6 +29,8 @@ public sealed interface DuelEvent {
     record ChainResolved(int links, boolean repeatedName) implements DuelEvent {}
     record PriorityPassed(int player) implements DuelEvent {}
     record AttackDeclared(int attackerUid, int targetUid) implements DuelEvent {}
+    /** Un effet a changé la cible de l'attaque en cours ({@code targetUid} < 0 : attaque directe) (Ghostrick Lantern). */
+    record AttackRedirected(int attackerUid, int targetUid) implements DuelEvent {}
     /** Dommages de combat subis par {@code player}, infligés par le monstre {@code sourceUid} (-1 si inconnu). */
     record BattleDamage(int player, int amount, int sourceUid, int victimUid) implements DuelEvent {
         public BattleDamage(int player, int amount) { this(player, amount, -1, -1); }

@@ -334,7 +334,7 @@ final class TaevScriptsB {
     private static List<CardInstance> neosFromDeck(EffectContext ctx) { return summonableFrom(ctx, me(ctx).deck().stream(), c -> Filters.hasName(c, NEOS)); }
 
     private static List<CardInstance> neoSpaces(EffectContext ctx) {
-        return Stream.concat(me(ctx).deck().stream(), me(ctx).graveyard().stream()).filter(c -> Filters.hasName(c, "Neo Space")).toList();
+        return Stream.concat(me(ctx).deck().stream(), me(ctx).graveyard().stream()).filter(c -> Filters.hasName(c, "Neo Space") && ctx.addable(c)).toList();
     }
 
     private static List<CardInstance> pieces(EffectContext ctx, String name) {

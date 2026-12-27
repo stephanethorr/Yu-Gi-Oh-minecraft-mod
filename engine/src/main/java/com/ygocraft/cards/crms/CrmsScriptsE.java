@@ -258,10 +258,10 @@ final class CrmsScriptsE {
                         .when((ctx, e) -> e instanceof DuelEvent.CardMoved m && m.uid() == ctx.source().uid && m.from().isOnField()
                                 && m.to() == ZoneType.GRAVEYARD)
                         .condition(ctx -> Stream.concat(me(ctx).deck().stream(), me(ctx).graveyard().stream())
-                                .anyMatch(c -> frog(c) && !Filters.hasName(c, "Dupe Frog")))
+                                .anyMatch(c -> frog(c) && !Filters.hasName(c, "Dupe Frog") && ctx.addable(c)))
                         .resolve(ctx -> {
                             List<CardInstance> options = Stream.concat(me(ctx).deck().stream(), me(ctx).graveyard().stream())
-                                    .filter(c -> frog(c) && !Filters.hasName(c, "Dupe Frog")).toList();
+                                    .filter(c -> frog(c) && !Filters.hasName(c, "Dupe Frog") && ctx.addable(c)).toList();
                             if (options.isEmpty()) return;
                             CardInstance c = ctx.select("ygocraft.select.search_deck", options, 1, 1).getFirst();
                             boolean fromDeck = c.zone() == ZoneType.DECK;

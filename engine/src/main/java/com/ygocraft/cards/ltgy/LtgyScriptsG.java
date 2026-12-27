@@ -343,6 +343,6 @@ final class LtgyScriptsG {
 
     private static List<CardInstance> egotists(EffectContext ctx) {
         return Stream.concat(me(ctx).deck().stream(), me(ctx).graveyard().stream())
-                .filter(c -> Filters.hasName(c, "Elegant Egotist")).toList();
+                .filter(c -> Filters.hasName(c, "Elegant Egotist") && ctx.addable(c)).toList();
     }
 }

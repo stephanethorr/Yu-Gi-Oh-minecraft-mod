@@ -394,6 +394,7 @@ public final class ProtocolCodec {
             case DuelEvent.TributedForCost t -> w.varInt(36).varInt(t.uid()).varInt(t.player()).varInt(t.sourceUid());
             case DuelEvent.ReturnedByEffect x -> w.varInt(34).varInt(x.uid()).enumOrNull(x.from()).varInt(x.controller()).bool(x.faceUp());
             case DuelEvent.MaterialDetached m -> w.varInt(35).varInt(m.xyzUid());
+            case DuelEvent.AttackRedirected x -> w.varInt(37).varInt(x.attackerUid()).varInt(x.targetUid());
         }
     }
 
@@ -436,6 +437,7 @@ public final class ProtocolCodec {
             case 36 -> new DuelEvent.TributedForCost(r.varInt(), r.varInt(), r.varInt());
             case 34 -> new DuelEvent.ReturnedByEffect(r.varInt(), r.enumValue(ZoneType.class), r.varInt(), r.bool());
             case 35 -> new DuelEvent.MaterialDetached(r.varInt());
+            case 37 -> new DuelEvent.AttackRedirected(r.varInt(), r.varInt());
             default -> throw new ProtocolException("unknown event");
         };
     }

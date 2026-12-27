@@ -116,6 +116,7 @@ Lis `CLAUDE.md` en entier (court).
 - « The turn player can/must … » : maillon du contrôleur, mais `ctx.select(joueurDuTour, …)` / `chooseOption(joueurDuTour, …)` (modèle : `SodScriptsE` Two-Man Cell, `SodScriptsF` Ectoplasmer).
   « Envoyé au Cimetière par l'effet d'une Magie Continue » : `ctx.sentToGraveyardBy(c)` (modèle : Malice Doll).
 - Carte qui répond à une CATÉGORIE d'effet (Muko, Barrel, Watcher) : champ booléen dans `EffectDefinition` (+ `withX`, `Builder.x()`, `SimpleScript.x(clé)`), invariant dans `FocusFuzzTest.sub`, condition `ctx.respondingTo().effect().x()`, effet par n° de maillon (`discardDrawsOf`, `redirectDamage`). Tout effet de pioche déclare `.drawsCards()`.
+- Carte qui AJOUTE du Deck à la main : déclarer la clé de l'effet dans `SearchEffects` (Thunder King / Mistake) ; « Deck ou Cimetière » : filtrer avec `ctx::addable`.
 - Piège « When X : » en test : `d.activate(...)` de l'action X puis `d.untilOffered(p, piège)` (sans `settle()` avant : il passerait la fenêtre).
   Attribut : toujours `ctx.hasAttribute(c, A)` (Doriado), jamais `ctx.attribute(c) == A` ; « le Niveau devient N ce tour » : `ctx.setLevelThisTurn`.
 - Tests : `d.handSize(p)` / `d.graveSize(p)` / `d.lp(p)` / `d.atk(c)` (auras comprises) / `d.onField(p, "Nom")` (renvoie la carte ou null : `assertNotNull`) au lieu de `d.e.state()…`.
