@@ -2196,6 +2196,8 @@ public final class DuelEngine {
 
         activatingFromMonsterZone = c.data.isMonster() && c.zone() == ZoneType.MONSTER_ZONE && e.type() != EffectType.CARD_ACTIVATION;
         int lpBefore = lpPaidThisTurn[player];                               // Cash Back : taxes d'activation comprises
+        if (c.zone() == ZoneType.HAND && player != state.turnPlayer() && c.data.isSpell() && c.data.spellType() == SpellType.QUICK_PLAY)
+            oncePerDuel.add(player + ":" + EffectParts.RestrictionKind.QUICK_PLAY_FROM_HAND);   // Condemned Maiden : 1 fois par Duel
         // 0) Chain Energy : 500 LP par carte activée depuis la main (vérifié dans canActivate)
         if (c.zone() == ZoneType.HAND && !isTrigger) payHandTax(player, c, false);
         if (e.type() == EffectType.CARD_ACTIVATION && spellTax(c) > 0) {                 // Clear World
@@ -2235,8 +2237,6 @@ public final class DuelEngine {
         if (declared >= 0) payCtx.costValue = declared;       // lisible pendant le paiement (Wall of Revealing Light)
         lpToCounter = useCounter ? lab : null;
         activationZone = c.zone();                            // avant le coût, qui peut faire partir la carte
-        if (activationZone == ZoneType.HAND && player != state.turnPlayer() && c.data.isSpell() && c.data.spellType() == SpellType.QUICK_PLAY)
-            oncePerDuel.add(player + ":" + EffectParts.RestrictionKind.QUICK_PLAY_FROM_HAND);   // Condemned Maiden : 1 fois par Duel
         int restrictionsBefore = floatingRestrictions.size(), noBattleBefore = noBattlePhaseTurn;
         detachingCost = false;
         if (choice != null) e.cost().pay(payCtx, costChosen); else e.cost().pay(payCtx);
