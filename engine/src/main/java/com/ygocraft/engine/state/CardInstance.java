@@ -39,6 +39,7 @@ public final class CardInstance {
     private int attacksThisTurn;
     private int atkModifier;
     private int defModifier;
+    private int rankLoss;                  // Yellow-Bellied Oni
     /** ATK d'origine remplacées par des effets (Adhesion Trap Hole…) : la dernière l'emporte ; perdues avec l'incarnation. */
     private final List<int[]> originalAtk = new ArrayList<>();
     private final List<int[]> originalDef = new ArrayList<>();
@@ -185,7 +186,11 @@ public final class CardInstance {
     public void removeOriginal(int[] entry) { originalAtk.remove(entry); originalDef.remove(entry); }
     public int[] setOriginalDef(int value) { int[] e = {Math.max(0, value)}; originalDef.add(e); return e; }
     /** Retournée face verso par un effet : les modifications d'ATK/DEF qui s'appliquaient à elle sont perdues. */
-    public void clearStatModifiers() { atkModifier = 0; defModifier = 0; }
+    public void clearStatModifiers() { atkModifier = 0; defModifier = 0; rankLoss = 0; }
+    /** Rang actuel d'un Monstre Xyz (0 sinon). */
+    public int rank() { return data.isMonster() && data.monster().isXyz() ? Math.max(1, data.monster().rank() - rankLoss) : 0; }
+    public boolean rankReduced() { return rankLoss > 0; }
+    public void reduceRank(int n) { rankLoss += n; }
     public void setEquippedTo(Integer uid) { this.equippedToUid = uid; }
     public void markProperlySummoned() { this.properlySummoned = true; }
     /** Annule une marque posée pour une simple vérification (voir {@code EffectContext.canBeSpecialSummonedProperly}). */
@@ -223,6 +228,7 @@ public final class CardInstance {
         faceUp = true;
         atkModifier = 0;
         defModifier = 0;
+        rankLoss = 0;
         equippedToUid = null;
         controller = owner;
     }

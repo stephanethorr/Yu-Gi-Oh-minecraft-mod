@@ -614,10 +614,15 @@ public final class MaterialRules {
 
     /** « … by using a Rank 5 or 6 Xyz Monster you control as material » (Gaia Dragon) : ce monstre seul suffit. */
     public static boolean xyzOver(CardData xyz, CardData material) {
+        return xyzOver(xyz, material, material.isMonster() && material.monster().isXyz() ? material.monster().rank() : 0);
+    }
+
+    /** Avec le Rang actuel du Matériel (réduit par Yellow-Bellied Oni). */
+    public static boolean xyzOver(CardData xyz, CardData material, int rank) {
         if (xyzOverNamed(xyz, material)) return true;
         var m = XYZ_OVER.matcher(xyz.text());
         return m.find() && material.isMonster() && material.monster().isXyz()
-                && (material.monster().rank() == Integer.parseInt(m.group(1)) || material.monster().rank() == Integer.parseInt(m.group(2)));
+                && (rank == Integer.parseInt(m.group(1)) || rank == Integer.parseInt(m.group(2)));
     }
 
     public static boolean xyz(CardData xyz, List<CardData> materials) {

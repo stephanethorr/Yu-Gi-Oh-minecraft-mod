@@ -313,7 +313,7 @@ final class JotlScriptsE {
         // The Calibrator
         r.register(SimpleScript.of(54706054L, on("gauge", CONTINUOUS).scalingAura(Filters.self(),
                 ctx -> 300 * ctx.state().player(ctx.opponent()).monsters().stream()
-                        .filter(c -> c.isFaceUp() && xyzMonster(c)).mapToInt(c -> c.data.monster().rank()).sum(),
+                        .filter(c -> c.isFaceUp() && xyzMonster(c)).mapToInt(c -> c.rank()).sum(),
                 ctx -> 0).build()));
 
         // Reverse Glasses
@@ -414,7 +414,7 @@ final class JotlScriptsE {
     private static List<CardInstance> numberCs(EffectContext ctx, CardInstance base) {
         return ctx.state().player(ctx.controller()).extraDeck().stream()
                 .filter(x -> x.data.isMonster() && x.data.monster().isXyz() && x.data.name().matches("Number C\\d.*")
-                        && x.data.monster().rank() == base.data.monster().rank() + 1 && x.data.monster().race() == ctx.race(base)
+                        && x.rank() == base.rank() + 1 && x.data.monster().race() == ctx.race(base)
                         && ctx.rankUpSummonable(x, base))
                 .toList();
     }

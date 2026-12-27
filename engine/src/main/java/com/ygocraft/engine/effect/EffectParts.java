@@ -1228,6 +1228,12 @@ public final class EffectParts {
         LONE_GRAVE_BANISH_SUBSTITUTE,
         /** un Piège-Monstre concerné, détruit par l'adversaire, est Posé à la place (Tiki Soul) */
         SET_INSTEAD_OF_DESTRUCTION,
+        /** « All effect damage is halved » (Ghostrick Mansion) : les deux joueurs, une fois par exemplaire ; filtre non utilisé */
+        HALVE_EFFECT_DAMAGE,
+        /** « Each turn, 1 [filtre] monster you Normal Summon can be Summoned without Tributing » : une fois par tour et par exemplaire en S/T Zone */
+        WAIVES_ONE_TRIBUTE_SUMMON_EACH_TURN,
+        /** « If exactly 1 [filtre] monster (and no other cards) would be destroyed, you can send this card to the GY instead » : des deux côtés */
+        SENT_INSTEAD_OF_ONE_DESTRUCTION,
         /** les cartes concernées ne sont pas détruites par leur propre effet (Earthbound Linewalker) */
         CONTROLLER_CANNOT_SPECIAL_SUMMON,
         /** Cette carte est bannie au lieu de quitter le Terrain à cause d'un effet adverse (Mine Mole). */

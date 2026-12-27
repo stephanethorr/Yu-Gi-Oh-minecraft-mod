@@ -74,7 +74,7 @@ final class LtgyScriptsE {
 
         // Rank-Up-Magic Limited Barian's Force
         r.register(SimpleScript.of(92365601L, rankUp(
-                (ctx, base) -> base.data.monster().isXyz() && base.data.monster().rank() == 4,
+                (ctx, base) -> base.data.monster().isXyz() && base.rank() == 4,
                 (ctx, base, x) -> x.data.name().matches("Number C\\d.*"), false)));
 
         // Number 22: Zombiestein
@@ -172,7 +172,7 @@ final class LtgyScriptsE {
 
     private static List<CardInstance> upgrades(EffectContext ctx, CardInstance base, Upgrade upgrade) {
         return ctx.state().player(ctx.controller()).extraDeck().stream()
-                .filter(x -> x.data.isMonster() && x.data.monster().isXyz() && x.data.monster().rank() == base.data.monster().rank() + 1
+                .filter(x -> x.data.isMonster() && x.data.monster().isXyz() && x.rank() == base.rank() + 1
                         && upgrade.test(ctx, base, x) && ctx.rankUpSummonable(x, base))
                 .toList();
     }

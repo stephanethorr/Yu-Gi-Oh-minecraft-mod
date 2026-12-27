@@ -237,7 +237,7 @@ final class OrcsScriptsD {
         r.register(SimpleScript.of(30600344L, on("activate", EffectType.CARD_ACTIVATION).destroysSpellTraps(ctx -> true)
                 .threatensMonsters(MonsterThreat.ANY_MONSTER)
                 .condition(ctx -> me(ctx).monsters().stream().anyMatch(c -> c.isFaceUp() && c.data.isExtraDeck()
-                        && c.data.monster().rank() >= 6) && !setCards(ctx).isEmpty())
+                        && c.rank() >= 6) && !setCards(ctx).isEmpty())
                 .resolve(ctx -> ctx.destroyAll(setCards(ctx))).build()));
 
         // Darkflare Dragon

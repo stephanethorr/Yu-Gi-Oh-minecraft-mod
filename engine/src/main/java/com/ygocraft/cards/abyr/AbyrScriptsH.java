@@ -111,7 +111,7 @@ final class AbyrScriptsH {
     }
 
     private static boolean xyzUpTo(CardInstance c, int rank) {
-        return c.data.isMonster() && c.data.monster().isXyz() && c.data.monster().rank() <= rank;
+        return c.data.isMonster() && c.data.monster().isXyz() && c.rank() <= rank;
     }
 
     /** Le plus haut Rang d'un de mes Xyz que le combat vient de détruire (0 : aucun). */
@@ -121,7 +121,7 @@ final class AbyrScriptsH {
             if (e instanceof DuelEvent.CardDestroyed d && d.byBattle()) {
                 CardInstance c = ctx.state().card(d.uid());
                 if (c != null && c.data.isMonster() && c.data.monster().isXyz() && ctx.controllerWhenItLeftTheField(c) == ctx.controller())
-                    rank = Math.max(rank, c.data.monster().rank());
+                    rank = Math.max(rank, c.rank());
             }
         return rank;
     }

@@ -388,7 +388,7 @@ final class ReduScriptsA {
                     if (!ctx.isStillValidTarget(t)) return;
                     boolean back = ctx.chooseOption(ctx.controller(), "ygocraft.select.xyz_soul_return",
                             List.of("ygocraft.option.yes", "ygocraft.option.no")) == 0;
-                    int bonus = t.data.monster().rank() * 200;
+                    int bonus = t.rank() * 200;
                     ctx.state().player(ctx.controller()).monsters().stream().filter(CardInstance::isFaceUp).toList()
                             .forEach(c -> ctx.modifyStatsUntil(c, bonus, 0, EffectContext.Until.END_OF_TURN));
                     if (back) ctx.returnToHand(t);                       // un Xyz « renvoyé en main » va dans l'Extra Deck

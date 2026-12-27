@@ -696,6 +696,16 @@ public interface EffectContext {
      * et auras déjà en place sont effacées pour ce tour, celles appliquées ensuite s'ajoutent.
      */
     void setFinalAtkThisTurn(CardInstance c, int value);
+    /** « Its ATK becomes N, until the end of turn {@code lastTurn} » (Ghostrick Ghoul). */
+    void setFinalAtkUntilTurn(CardInstance c, int value, int lastTurn);
+    /** « Reduce its Rank by n » : tant qu'il reste face recto sur le Terrain. */
+    void reduceRank(CardInstance c, int n);
+    /** {@code player} a-t-il Invoqué Spécialement ce tour un monstre d'un autre Type que {@code race} (Kidmodo Dragon) ? */
+    boolean specialSummonedOtherRaceThisTurn(int player, com.ygocraft.engine.card.MonsterRace race);
+    /** Clé de compteur : ce monstre a été Invoqué / Posé Normalement (Sinister Yorishiro). */
+    String NORMAL_SUMMONED_COUNTER = "normal_summoned";
+    /** Clé de compteur : ce monstre a été retourné face verso depuis son arrivée (Giganticastle perd son bonus). */
+    String WAS_FACE_DOWN_COUNTER = "was_face_down";
     /** Même chose pour la DEF (« DEF becomes 0 » : Micro Ray, Catnipped Kitty). */
     void setFinalDefThisTurn(CardInstance c, int value);
     /** « Its DEF becomes … » sans limite de durée (D2 Shield). */

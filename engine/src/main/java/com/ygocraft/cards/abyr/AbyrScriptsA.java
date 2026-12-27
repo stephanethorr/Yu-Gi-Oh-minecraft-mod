@@ -410,7 +410,7 @@ final class AbyrScriptsA {
     }
 
     private static List<CardInstance> smallSharks(EffectContext ctx) {
-        return me(ctx).extraDeck().stream().filter(c -> c.data.isMonster() && c.data.monster().isXyz() && c.data.monster().rank() <= 3
+        return me(ctx).extraDeck().stream().filter(c -> c.data.isMonster() && c.data.monster().isXyz() && c.rank() <= 3
                 && water(ctx, c)).toList();                             // l'Extra Deck : pas d'« Invocation correcte » exigée
     }
 

@@ -347,7 +347,7 @@ final class PhswScriptsF {
     }
 
     private static boolean battlingXyz(EffectContext ctx, CardInstance c, int rank) {
-        if (ctx.state().damageTiming() != DamageStepTiming.CALCULATION || !isXyz(c) || c.data.monster().rank() != rank) return false;
+        if (ctx.state().damageTiming() != DamageStepTiming.CALCULATION || !isXyz(c) || c.rank() != rank) return false;
         CardInstance a = ctx.attacker(), t = ctx.attackTarget();
         return a != null && t != null && (a == c || t == c);
     }

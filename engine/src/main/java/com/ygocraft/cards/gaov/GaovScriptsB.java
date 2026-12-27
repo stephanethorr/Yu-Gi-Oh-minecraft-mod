@@ -128,7 +128,7 @@ final class GaovScriptsB {
                 on("rank", CONTINUOUS).scalingAura((ctx, c) -> Integer.valueOf(c.uid).equals(ctx.source().equippedToUid()),
                         ctx -> {
                             CardInstance m = ctx.equippedMonster(ctx.source());
-                            return m == null ? 0 : m.data.monster().rank() * 200;
+                            return m == null ? 0 : m.rank() * 200;
                         }, ctx -> 0).build()));
 
         // Nimble Manta
