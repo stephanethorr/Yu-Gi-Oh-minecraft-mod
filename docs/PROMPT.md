@@ -11,7 +11,8 @@ atteint, on s'arrête là pour les cartes : le travail suivant est le portage (a
 AVANT : CI de main verte. D'ABORD refais l'écart de docs/CARD_FIDELITY « déclencheurs nés d'un combat après la Damage Step »
 (moteur, un agent dédié ou toi, avant les lots). Prochaine ligne : la première de ordre_chronologique.md, puis la liste, sans trou.
 tools/import-lot.py, branche neuve lot/base-<set>, tools/split-lots.py, docs/AGENT_CONSIGNES.md,
-prompts de 3 lignes aux agents avec ton id de session.
+prompts de 3 lignes aux agents avec ton id de session. Prompts, messages et rapports entre agents EN FRANÇAIS (CLAUDE.md, règle 20).
+Agents de cartes et de vérification : modèle sonnet, effort low, réglés à chaque lancement.
 
 EFFETS (priorité) : teste comme un joueur et dis comment ça rend à l'écran (effet proposé, cibles, bouton, depuis la
 main ET le Cimetière). Un effet du Cimetière s'active en cliquant la carte ET avec le bouton en bas à gauche.
