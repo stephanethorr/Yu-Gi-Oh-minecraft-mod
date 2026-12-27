@@ -50,7 +50,7 @@ public final class CardDetailPanel {
                     .append(trait("race", info.race())).append(" [").append(Component.translatable("ygocraft.frame." + info.subtype())).append("]").append(info.tuner()
                     ? Component.literal(" ").append(Component.translatable("ygocraft.ability.tuner")) : Component.empty()), x, y, w, DIM) + 2;
         } else {
-            y = wrap(g, font, Component.translatable("ygocraft.config.rule." + info.kind() + "_type").append(" (")
+            y = wrap(g, font, Component.translatable("ygocraft.binder.filter." + info.kind()).append(" (")
                     .append(Component.translatable("ygocraft." + info.kind() + "_type." + info.subtype())).append(")"), x, y, w, DIM) + 2;
         }
         if (extra != null) y = wrap(g, font, extra, x, y, w, GOLD) + 2;
