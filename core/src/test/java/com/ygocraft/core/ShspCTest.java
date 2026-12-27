@@ -5,6 +5,8 @@ import com.ygocraft.engine.decision.PendingDecision;
 import com.ygocraft.engine.phase.Phase;
 import com.ygocraft.engine.state.BattlePosition;
 import com.ygocraft.engine.state.CardInstance;
+import com.ygocraft.engine.state.DuelView;
+import com.ygocraft.engine.summon.MaterialRules;
 import com.ygocraft.engine.state.ZoneType;
 import org.junit.jupiter.api.Test;
 
@@ -416,5 +418,80 @@ class ShspCTest {
         assertEquals(6000, d.lp(0));
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, dead));
         assertEquals(BattlePosition.FACE_DOWN_DEFENSE, now(d, dead).position());
+    }
+
+    @Test
+    void xyzAndFusionMaterialRestrictions() {
+        var shadow = RealDuel.card(SHADOW);
+        var duke = RealDuel.card(DUKE);
+        var bram = RealDuel.card(BRAM);
+        assertTrue(MaterialRules.xyz(bram, List.of(shadow, duke)), "Xyz TÉNÈBRES permis");
+        assertFalse(MaterialRules.xyz(bram, List.of(RealDuel.card(SKULL), duke)), "seulement des Zombie");
+        var light = RealDuel.card("Number 61: Volcasaurus");
+        assertFalse(MaterialRules.xyz(light, List.of(shadow, duke)), "Xyz non TÉNÈBRES interdit");
+        assertTrue(MaterialRules.neverFusionMaterial(RealDuel.card(DUSTON)));
+    }
+
+    @Test
+    void sorcererSearchesWhenDestroyedByBattleOrMilledByTheOpponent() {
+        RealDuel d = turn(3);
+        emptyHand(d, 0);
+        emptyHand(d, 1);
+        CardInstance mage = d.monster(SORCERER, 1), attacker = d.monster(SKULL, 0), found = d.deck(KINGDOM, 1);
+        attack(d, attacker, mage);
+        d.toTrigger(mage);
+        fire(d, mage);
+        finish(d, found);
+        assertEquals(ZoneType.HAND, zone(d, found));
+
+        RealDuel x = main();
+        CardInstance grace = x.monster(GRACE, 0), milled = x.deck(SORCERER, 1), book = x.deck(KINGDOM, 1);
+        x.activate(0, grace, "drain");
+        option(x, 0);
+        x.passAll();
+        x.ok(1, new Action.Select(List.of(milled.uid)));
+        x.toTrigger(milled);
+        fire(x, milled);
+        finish(x, book);
+        assertEquals(ZoneType.HAND, zone(x, book));
+    }
+
+    @Test
+    void sorcererOffersOnlyOneSummonWithoutTribute() {
+        RealDuel d = main();
+        CardInstance mage = d.grave(SORCERER, 0), duke = d.hand(DUKE, 0), shadow = d.hand(SHADOW, 0);
+        d.activate(0, mage);
+        d.settle();
+        normal(d, 0, duke);
+        finish(d);
+        assertTrue(d.e.viewFor(0).markersOf(shadow.uid).stream().noneMatch(m -> m.key().equals(DuelView.Marker.NO_TRIBUTE)));
+    }
+
+    @Test
+    void giantStaysDeadWhenDestroyedByBattle() {
+        RealDuel d = turn(3);
+        emptyHand(d, 0);
+        emptyHand(d, 1);
+        CardInstance giant = d.monster(GIANT, 1), big = d.monster("Blue-Eyes White Dragon", 0), imp = d.hand(COMMANDER, 1);
+        attack(d, big, giant);
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, giant));
+        assertEquals(ZoneType.HAND, zone(d, imp));
+        assertEquals(8000 - 600, d.lp(1), "aucun paiement au combat");
+    }
+
+    @Test
+    void chainIgnitionAlsoAnswersADestroyedToken() {
+        RealDuel d = main();
+        CardInstance spark = field(d, IGNITION, 0), scape = d.hand("Scapegoat", 1), keep = d.setCard(BURST, 1);
+        d.endTurn();
+        d.activate(1, scape);
+        d.settle();
+        CardInstance hole = d.hand("Dark Hole", 1);
+        d.activate(1, hole);
+        d.toTrigger(spark);
+        fire(d, spark, keep);
+        finish(d);
+        assertEquals(ZoneType.GRAVEYARD, zone(d, keep));
     }
 }

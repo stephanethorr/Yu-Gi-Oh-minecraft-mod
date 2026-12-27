@@ -250,7 +250,7 @@ final class ShspScriptsC {
         // Vampire Takeover
         java.util.function.Function<EffectContext, List<CardInstance>> kingdoms = ctx -> ctx.state().player(ctx.controller()).deck()
                 .stream().filter(c -> Filters.hasName(c, "Vampire Kingdom")).toList();
-        card(r, 22900598L, on("activate", EffectType.CARD_ACTIVATION).hardOncePerTurn()
+        card(r, 22900598L, on("activate", EffectType.CARD_ACTIVATION).hardOncePerTurn().specialSummons()
                 .condition(ctx -> {
                     var up = ctx.state().player(ctx.controller()).monsters().stream().filter(CardInstance::isFaceUp).toList();
                     return ctx.state().player(ctx.controller()).fieldZone() == null && !up.isEmpty()
@@ -403,7 +403,10 @@ final class ShspScriptsC {
                             if (!(e instanceof DuelEvent.CardDestroyed d) || d.byBattle() || ctx.state().damageTiming() != null
                                     || ctx.source().zone() != ZoneType.SPELL_TRAP_ZONE || !ctx.source().isFaceUp()) return false;
                             CardInstance c = ctx.state().card(d.uid());
-                            return c != null && c.data.isMonster() && ctx.destroyedOnFieldThisTurn(c)
+                            // un Jeton n'est plus nulle part ; sinon il doit avoir quitté une Zone Monstre (Cimetière ou banni)
+                            return c != null && c.data.isMonster() && (c.isToken() || ctx.destroyedOnFieldThisTurn(c)
+                                    || ctx.triggerEvents().stream().anyMatch(x -> x instanceof DuelEvent.CardMoved m && m.uid() == c.uid
+                                    && m.from() == ZoneType.MONSTER_ZONE))
                                     && ctx.controllerWhenItLeftTheField(c) == ctx.opponent() && ctx.destroyedBy(c) == ctx.opponent();
                         })
                         .target(Targeting.exactly(1, (ctx, c) -> c.zone().isOnField() && c.zone() != ZoneType.OVERLAY))
