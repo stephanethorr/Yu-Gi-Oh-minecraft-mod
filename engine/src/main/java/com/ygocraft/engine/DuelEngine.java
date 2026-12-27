@@ -1729,12 +1729,6 @@ public final class DuelEngine {
                 if (e.restriction() != null && e.restriction().kind() == kind
                         && !effectsNegated(src) && e.restriction().affected().test(new Ctx(src, src.controller(), List.of()), monster)) return true;
         }
-        for (CardInstance src : state.allCards()) {          // « You cannot Special Summon…, except … » d'une carte en jeu (Ghostrick Mummy)
-            if (src == consideredGone || !src.zone().isOnField() || !src.isFaceUp() || src.controller() != player) continue;
-            for (EffectDefinition e : effectsOf(src))
-                if (e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.CONTROLLER_CANNOT_SPECIAL_SUMMON_MATCHING
-                        && !effectsNegated(src) && e.restriction().affected().test(new Ctx(src, player, List.of()), monster)) return true;
-        }
         return false;
     }
 
