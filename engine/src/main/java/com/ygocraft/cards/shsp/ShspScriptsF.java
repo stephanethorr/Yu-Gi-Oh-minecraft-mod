@@ -62,7 +62,11 @@ final class ShspScriptsF {
                         .cost(Cost.declaring(Cost.of(ctx -> true, ShspScriptsF::onlyDeclaredType), "ygocraft.select.declare_type", ctx -> races))
                         .resolve(ctx -> {
                             if (!up(ctx.source())) return;
-                            ctx.setCardCounter(ctx.source(), EffectContext.SYNCHRO_RACE_COUNTER + ctx.state().turnNumber(), ctx.costValue() + 1);
+                            CardInstance self = ctx.source();
+                            ctx.setCardCounter(self, EffectContext.SYNCHRO_RACE_COUNTER + ctx.state().turnNumber(), ctx.costValue() + 1);
+                            // Type montré sur la carte jusqu'à la fin du tour
+                            ctx.setCardCounter(self, "shown_type", ctx.costValue() + 1);
+                            ctx.atEndOfTurn(ctx.state().turnNumber(), end -> end.setCardCounter(self, "shown_type", 0));
                         }).build()));
 
         // Puralis, the Purple Pyrotile
@@ -75,7 +79,7 @@ final class ShspScriptsF {
         r.register(SimpleScript.of(15545291L,
                 on("one_tribute", EffectType.CONTINUOUS)
                         .restriction(RestrictionKind.MAY_TRIBUTE_ONE_IF, (ctx, c) -> ctx.wasTributeSummoned(c)).build(),
-                on("quake", EffectType.TRIGGER).destroysTargets().threatensMonsters(EffectParts.MonsterThreat.TARGETED_MONSTER)
+                on("quake", EffectType.TRIGGER).destroysTargets().drawsCards().threatensMonsters(EffectParts.MonsterThreat.TARGETED_MONSTER)
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && s.type() == SummonType.TRIBUTE)
                         // obligatoire : sans carte Posée, l'effet s'active quand même (et peut faire piocher)
                         .target(new Targeting(0, 2, (ctx, c) -> c.zone().isOnField() && !c.isFaceUp())

@@ -278,6 +278,87 @@ class ShspFTest {
         assertEquals(3, d.e.effectiveLevel(now(d, g)));
     }
 
+    @Test void genomixMontreLeTypeDeclare() {
+        RealDuel d = start();
+        CardInstance g = d.monster("Genomix Fighter", 0);
+        d.activate(0, g);
+        question(d, "ygocraft.select.declare_type");
+        d.ok(0, new Action.Select(List.of(com.ygocraft.engine.card.MonsterRace.DRAGON.ordinal())));
+        d.passAll();
+        assertTrue(markers(d, g).stream().anyMatch(m -> m.key().equals("shown_type")), "Type affiché");
+    }
+
+    @Test void pumprincessMontreSesCompteurs() {
+        RealDuel d = start();
+        CardInstance p = d.monster("Pumprincess the Princess of Ghosts", 0);
+        darkHole(d);
+        question(d, "ygocraft.select.place_as_spell");
+        answer(d, p);
+        d.settle();
+        d.advanceTo(5, Phase.MAIN1);
+        assertTrue(markers(d, p).stream().anyMatch(m -> m.key().equals("shown_pumpkin") && m.value() == 2));
+    }
+
+    private static List<com.ygocraft.engine.state.DuelView.Marker> markers(RealDuel d, CardInstance c) {
+        return d.e.viewFor(1).markers().stream().filter(m -> m.uid() == c.uid).toList();
+    }
+
+    // ---- Grisaille (suite)
+
+    @Test void prisonAnnuleLesEffetsDesSynchroEtExpire() {
+        RealDuel d = start();
+        CardInstance trap = d.setCard("Grisaille Prison", 0);
+        CardInstance skull = d.hand("Summoned Skull", 0);
+        CardInstance body = d.monster("Beaver Warrior", 0);
+        normal(d, 0, skull, body);
+        d.settle();
+        CardInstance theirs = d.summonedMonster("Goyo Guardian", 1);
+        CardInstance mine = d.monster("Kuriboh", 0);
+        d.activate(0, trap);
+        d.settle();
+        assertTrue(negated(d, theirs));
+        assertFalse(negated(d, mine));
+        d.advanceTo(4, Phase.MAIN1);
+        assertTrue(negated(d, theirs), "jusqu'à la fin du prochain tour adverse");
+        d.advanceTo(5, Phase.MAIN1);
+        assertFalse(negated(d, theirs));
+    }
+
+    // ---- cas limites
+
+    @Test void monarquesUneFoisParTourEtMagieNieeAvantResolution() {
+        RealDuel d = start();
+        CardInstance ret = field(d, "Return of the Monarchs", 0);
+        CardInstance fodder = d.monster("Beaver Warrior", 0);
+        CardInstance zaborg = d.hand("Zaborg the Thunder Monarch", 0);
+        CardInstance caius = d.deck("Caius the Shadow Monarch", 0);
+        normal(d, 0, zaborg, fodder);
+        for (int i = 0; i < 20; i++) {
+            if (d.decision() instanceof PendingDecision.PlaceTrigger t && t.trigger().uid() == ret.uid) break;
+            d.settleOneForTest();
+        }
+        fire(d, ret);
+        d.ok(0, new Action.Select(List.of(0)));
+        d.e.state().moveCard(d.e.state().card(ret.uid), ZoneType.GRAVEYARD, 0, -1);   // détruite avant la résolution
+        d.passAll();
+        d.settle();
+        assertEquals(ZoneType.DECK, zone(d, caius), "la carte doit être face recto à la résolution");
+    }
+
+    @Test void widUneSeuleFoisParTour() {
+        RealDuel d = start();
+        CardInstance wid = d.monster("Secret Sect Druid Wid", 0);
+        CardInstance wid2 = d.monster("Secret Sect Druid Wid", 0);
+        CardInstance a = d.grave("Return of the Monarchs", 0);
+        d.grave("Secret Sanctuary of the Spellcasters", 0);
+        darkHole(d);
+        fire(d, wid, a);
+        d.settle();
+        long set = d.where(0, ZoneType.SPELL_TRAP_ZONE, c -> !c.isFaceUp()).size();
+        assertEquals(1, set, "un seul des deux Wid");
+        assertEquals(ZoneType.GRAVEYARD, zone(d, wid2));
+    }
+
     @Test void genomixTypeDeclarePourLaSynchroEtRestriction() {
         RealDuel d = start();
         CardInstance body = d.monster("Beaver Warrior", 0);                 // non-Syntoniseur Guerrier-Bête Niveau 4

@@ -7,6 +7,8 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
 
 ## Écarts restants (connus)
 
+- Pumprincess the Princess of Ghosts : le « you can » est demandé au combat et pendant un effet ; si le même effet a déjà modifié le duel avant
+  de la détruire, elle est placée d'office en Magie Continue. Pourquoi : le moteur ne peut plus poser de question à ce moment.
 - Battlin' Boxer Lead Yoke : si la destruction arrive après qu'un effet a déjà modifié le duel (« A, puis détruisez »), le Matériel
   est détaché sans demander. Pourquoi : le moteur ne peut plus poser de question à ce moment (même limite que les Unions).
 - Ultimate Offering enchaînée deux fois : la réponse rejouée du 2e maillon peut ne plus être une Invocation légale ; rien ne

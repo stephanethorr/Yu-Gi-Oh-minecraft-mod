@@ -1856,5 +1856,6 @@
   "ygocraft.select.place_as_spell": "Vous pouvez la placer en Magie Continue (au lieu du Cimetière)",
   "ygocraft.select.monarch": "Return of the Monarchs : quel monstre chercher ?",
   "ygocraft.option.monarch_2400": "Monstre à 2400 ATK / 1000 DEF",
-  "ygocraft.option.monarch_2800": "Monstre à 2800 ATK / 1000 DEF"
+  "ygocraft.option.monarch_2800": "Monstre à 2800 ATK / 1000 DEF",
+  "ygocraft.ui.marker.shown_pumpkin": "Compteurs Citrouille : %s"
 }
