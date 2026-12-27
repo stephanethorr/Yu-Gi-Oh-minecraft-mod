@@ -1,6 +1,6 @@
-# Liste conseillée — jusqu'à Cosmo Blazer (avec les produits jusqu'à mars 2013)
+# Liste conseillée — jusqu'à Legacy of the Valiant et Premium Gold (mars 2014)
 
-Liste refaite à la fin de chaque extension terminée (dernière relecture : SHSP et les promos jusqu'à janvier 2014 ; seules les cartes nouvelles ont été relues). Elle part des listes officielles de l’époque
+Liste refaite à la fin de chaque extension terminée (dernière relecture : LVAL → PGLD ; seules les cartes nouvelles ont été relues). Elle part des listes officielles de l’époque
 (2004-2006) et les adapte avec ce qu'on sait aujourd'hui de la force des cartes. Il y a moins de cartes qu'à l'époque,
 donc chaque carte qui pioche, retire ou vole pèse plus lourd. Elle s'applique toute seule (voir la fin du fichier).
 
@@ -70,6 +70,8 @@ sont refusés en duel. Les joueurs qui en ont sont prévenus à leur connexion.
 
 | Carte | Pourquoi |
 |---|---|
+| Hidden Temples of Necrovalley | Blocage : plus d'Invocation Spéciale hors « Gravekeeper's », pour les deux joueurs. |
+| Gravekeeper's Shaman | Annule les effets de monstre au Cimetière et les Magies de Terrain adverses. |
 | Mind Drain | Coupe tous les effets activés en main : des Decks entiers ne jouent plus. |
 | Flying "C" | Se pose sur le Terrain adverse et lui interdit les Invocations Xyz tant qu'elle reste. |
 | Reactan, Dragon Ruler of Pebbles | Petit Dirigeant : appelle le grand depuis le Deck. |

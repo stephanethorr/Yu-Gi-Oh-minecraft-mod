@@ -4673,7 +4673,7 @@ public final class DuelEngine {
                 turnSummons.put(s.uid(), new int[]{state.card(s.uid()).incarnation(), state.turnNumber(), s.type().isSpecial() ? 1 : 0});
                 lastSummonTurn[s.player()] = state.turnNumber();
                 countSummon(s.player());
-                if (s.type().isSpecial()) specialSummons.add(new Object[]{state.turnNumber(), s.player(), state.card(s.uid())});
+                if (s.type().isSpecial()) specialSummons.add(new Object[]{state.turnNumber(), s.player(), state.card(s.uid()).data});
                 if (successTurn[s.player()] != state.turnNumber()) { successTurn[s.player()] = state.turnNumber(); successCount[s.player()] = 0; occasionCount[s.player()] = 0; }
                 successCount[s.player()]++;
                 if (occasionSeen.add(s.player())) occasionCount[s.player()]++;
