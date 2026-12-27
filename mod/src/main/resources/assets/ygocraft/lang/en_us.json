@@ -1886,5 +1886,8 @@
   "ygocraft.select.monarch": "Return of the Monarchs: which monster to search?",
   "ygocraft.option.monarch_2400": "Monster with 2400 ATK / 1000 DEF",
   "ygocraft.option.monarch_2800": "Monster with 2800 ATK / 1000 DEF",
-  "ygocraft.ui.marker.shown_pumpkin": "Pumpkin Counters: %s"
+  "ygocraft.ui.marker.shown_pumpkin": "Pumpkin Counters: %s",
+  "ygocraft.ui.action.activate.grave_ritual": "Ritual",
+  "ygocraft.ui.action.activate.grave_equip#hand": "Equip",
+  "ygocraft.ui.action.activate.grave_equip#grave": "Equip"
 }

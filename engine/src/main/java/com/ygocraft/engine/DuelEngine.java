@@ -1746,19 +1746,22 @@ public final class DuelEngine {
         return false;
     }
 
+    /** « You cannot Special Summon … » ce tour-ci : sauf par la carte elle-même (Pot of Duality) ou par une carte du même nom. */
+    private boolean floatingSpecialSummonBan(int player) {
+        return floatingRestrictions.stream().anyMatch(f -> (int) f[4] == player && (int) f[0] >= state.turnNumber()
+                && (f[1] == EffectParts.RestrictionKind.CONTROLLER_CANNOT_SPECIAL_SUMMON
+                        && (resolving == null || resolving.source() != f[3])
+                || f[1] == EffectParts.RestrictionKind.CONTROLLER_CANNOT_SPECIAL_SUMMON_EXCEPT_SAME_NAME
+                        && (resolving == null || !resolving.source().data.name().equals(((CardInstance) f[3]).data.name()))));
+    }
+
     private boolean summonForbidden(boolean special, int player) {
         if (special && summonLocked(player)) return true;
         if (summonLimitReached(player)) return true;
         if (special && specialSummonedAlready(player)) return true;
         if (opponentForbids(player, EffectParts.RestrictionKind.OPPONENT_CANNOT_SUMMON_OR_SET_MONSTERS)) return true;
-        if (special) for (Object[] f : floatingRestrictions)          // Rank-Up-Magic Astral Force : sauf par une carte du même nom
-            if (f[1] == EffectParts.RestrictionKind.CONTROLLER_CANNOT_SPECIAL_SUMMON_EXCEPT_SAME_NAME && (int) f[4] == player
-                    && (int) f[0] >= state.turnNumber() && (resolving == null
-                    || !resolving.source().data.name().equals(((CardInstance) f[3]).data.name()))) return true;
         if (special && opponentForbids(player, EffectParts.RestrictionKind.OPPONENT_CANNOT_SPECIAL_SUMMON)) return true;   // Guard Dog
-        if (special && floatingRestrictions.stream().anyMatch(f -> f[1] == EffectParts.RestrictionKind.CONTROLLER_CANNOT_SPECIAL_SUMMON
-                && (int) f[4] == player && (int) f[0] >= state.turnNumber()
-                && (resolving == null || resolving.source() != f[3]))) return true;          // Pot of Duality ; Parallel World Fusion : sauf son effet
+        if (special && floatingSpecialSummonBan(player)) return true;
         for (Object[] f : floatingRestrictions)          // « You cannot Summon other monsters this turn » (Stray Lambs) : Poser reste permis
             if (f[1] == EffectParts.RestrictionKind.CONTROLLER_CANNOT_SUMMON && (int) f[4] == player && (int) f[0] >= state.turnNumber()
                     && (resolving == null || resolving.source() != f[3])) return true;     // « other monsters » : pas l'effet de la carte elle-même (Gateway)
@@ -8222,7 +8225,8 @@ public final class DuelEngine {
 
         @Override public boolean specialSummonToken(CardData token, int player, BattlePosition position) {
             int zone = state.player(player).freeMonsterZone();
-            if (zone < 0 || summonForbidden(true, player)
+            if (zone < 0 || summonsStopped(true) || controllerRule(player, EffectParts.RestrictionKind.CONTROLLER_CANNOT_SPECIAL_SUMMON)   // Acid Golem
+                    || floatingSpecialSummonBan(player)
                     || summonBlocked(state.detached(token, player), player)) return false;
             CardInstance c = state.createToken(token, player, zone);
             c.setPosition(position);

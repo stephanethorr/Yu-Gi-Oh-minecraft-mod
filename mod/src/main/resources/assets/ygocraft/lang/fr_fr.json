@@ -1886,5 +1886,8 @@
   "ygocraft.select.monarch": "Return of the Monarchs : quel monstre chercher ?",
   "ygocraft.option.monarch_2400": "Monstre à 2400 ATK / 1000 DEF",
   "ygocraft.option.monarch_2800": "Monstre à 2800 ATK / 1000 DEF",
-  "ygocraft.ui.marker.shown_pumpkin": "Compteurs Citrouille : %s"
+  "ygocraft.ui.marker.shown_pumpkin": "Compteurs Citrouille : %s",
+  "ygocraft.ui.action.activate.grave_ritual": "Rituel",
+  "ygocraft.ui.action.activate.grave_equip#hand": "Équiper",
+  "ygocraft.ui.action.activate.grave_equip#grave": "Équiper"
 }

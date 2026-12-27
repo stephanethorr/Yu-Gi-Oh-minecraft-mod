@@ -339,6 +339,10 @@ class LvalGTest {
         d.settle();
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, mine), "insensible");
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, theirs));
+        int atk = d.atk(mine);
+        d.activate(0, d.hand("Sogen", 0));
+        d.settle();
+        assertEquals(atk, d.atk(mine), "insensible au Terrain posé ensuite");
         d.toBattle(3);
         assertFalse(d.submit(0, new Action.DeclareAttack(mine.uid, theirs.uid)).accepted(), "n'attaque pas");
     }

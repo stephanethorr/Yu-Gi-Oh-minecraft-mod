@@ -449,7 +449,7 @@ final class LvalScriptsG {
                 }).build());
 
         // Kalantosa, Mystical Beast of the Forest
-        add(r, 97317530L, on("hunt", EffectType.TRIGGER).optional().destroysTargets().destroysSpellTraps(ctx -> true)
+        add(r, 97317530L, on("hunt", EffectType.TRIGGER).optional().destroysTargets().threatensMonsters(MonsterThreat.TARGETED_MONSTER).destroysSpellTraps(ctx -> true)
                 .when((ctx, e) -> {
                     if (!selfSummoned(ctx, e) || !((DuelEvent.Summoned) e).type().isSpecial()) return false;
                     CardInstance by = ctx.specialSummonedByEffectOf(ctx.source());
@@ -474,6 +474,7 @@ final class LvalScriptsG {
                 rule("sturdy", RestrictionKind.CANNOT_BE_DESTROYED_BY_BATTLE, Filters.self()),
                 rule("banished", RestrictionKind.BANISHED_INSTEAD_AS_MATERIAL, Filters.self()),
                 on("revive", EffectType.TRIGGER).optional().hardOncePerTurn().allowedInDamageStep().specialSummons()
+                        .inflictsDamage(com.ygocraft.engine.effect.EffectParts.DamageThreat.CONTROLLER)
                         .when((ctx, e) -> e instanceof DuelEvent.BattleDamage d && d.player() == ctx.controller()
                                 && ctx.source().zone() == ZoneType.GRAVEYARD && ctx.attackTarget() == null
                                 && ctx.attacker() != null && ctx.attacker().controller() == ctx.opponent())
