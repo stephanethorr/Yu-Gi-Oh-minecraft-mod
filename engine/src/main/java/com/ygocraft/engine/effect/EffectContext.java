@@ -1573,6 +1573,9 @@ public interface EffectContext {
     /** « Cannot be Tributed except for a Tribute Summon » (Jetons Âme) : tant que ce monstre reste sur le Terrain. */
     void forbidTributeExceptSummon(CardInstance c);
 
+    /** « Its effects cannot be activated » : ce monstre, tant qu'il reste en Zone Monstre (Cyber Network). */
+    void forbidActivation(CardInstance c);
+
     /** Monstres de votre Cimetière utilisables comme 1 des monstres d'une Invocation Rituelle (Djinn). */
     List<CardInstance> ritualGraveyardMaterials();
 

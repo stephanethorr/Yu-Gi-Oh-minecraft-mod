@@ -1886,5 +1886,15 @@
   "ygocraft.select.monarch": "Return of the Monarchs : quel monstre chercher ?",
   "ygocraft.option.monarch_2400": "Monstre à 2400 ATK / 1000 DEF",
   "ygocraft.option.monarch_2800": "Monstre à 2800 ATK / 1000 DEF",
-  "ygocraft.ui.marker.shown_pumpkin": "Compteurs Citrouille : %s"
+  "ygocraft.ui.marker.shown_pumpkin": "Compteurs Citrouille : %s",
+  "ygocraft.ui.action.activate.repair#search": "Ajouter du Deck",
+  "ygocraft.ui.action.activate.repair#shuffle": "Remettre au Deck",
+  "ygocraft.ui.action.activate.repair#both": "Les deux effets",
+  "ygocraft.ui.action.activate.activate_banish": "Activer+bannir",
+  "ygocraft.ui.action.activate.drift": "Donner à l'adv.",
+  "ygocraft.ui.action.activate.grave_petrify": "Bloquer carte",
+  "ygocraft.ui.action.activate.hunt": "Détruire",
+  "ygocraft.select.level_3to5": "Annoncez un Niveau (3 à 5)",
+  "ygocraft.option.level_4": "Niveau 4",
+  "ygocraft.option.level_5": "Niveau 5"
 }

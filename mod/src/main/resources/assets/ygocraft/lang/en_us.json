@@ -1886,5 +1886,15 @@
   "ygocraft.select.monarch": "Return of the Monarchs: which monster to search?",
   "ygocraft.option.monarch_2400": "Monster with 2400 ATK / 1000 DEF",
   "ygocraft.option.monarch_2800": "Monster with 2800 ATK / 1000 DEF",
-  "ygocraft.ui.marker.shown_pumpkin": "Pumpkin Counters: %s"
+  "ygocraft.ui.marker.shown_pumpkin": "Pumpkin Counters: %s",
+  "ygocraft.ui.action.activate.repair#search": "Add from Deck",
+  "ygocraft.ui.action.activate.repair#shuffle": "Shuffle back",
+  "ygocraft.ui.action.activate.repair#both": "Both effects",
+  "ygocraft.ui.action.activate.activate_banish": "Activate+banish",
+  "ygocraft.ui.action.activate.drift": "Give to foe",
+  "ygocraft.ui.action.activate.grave_petrify": "Lock Set card",
+  "ygocraft.ui.action.activate.hunt": "Destroy",
+  "ygocraft.select.level_3to5": "Declare a Level (3 to 5)",
+  "ygocraft.option.level_4": "Level 4",
+  "ygocraft.option.level_5": "Level 5"
 }
