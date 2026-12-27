@@ -38,6 +38,8 @@ public final class CollectionQuery {
     private CollectionQuery() {}
 
     public static final int PAGE_SIZE = 40;
+    /** Plus grande page qu'un écran peut demander (le client choisit selon la place). */
+    public static final int MAX_PAGE_SIZE = 120;
     public static final int MAX_SEARCH = 64;
     public static final int MAX_LEVEL = 13;
 
@@ -252,6 +254,11 @@ public final class CollectionQuery {
     }
 
     public static Page query(Map<Long, Integer> collection, CardCatalog catalog, Filter filter, int page) {
+        return query(collection, catalog, filter, page, PAGE_SIZE);
+    }
+
+    public static Page query(Map<Long, Integer> collection, CardCatalog catalog, Filter filter, int page, int pageSize) {
+        int size = Math.clamp(pageSize, PAGE_SIZE, MAX_PAGE_SIZE);
         List<CardData> matching = new ArrayList<>();
         EnumSet<Attribute> attrs = EnumSet.noneOf(Attribute.class);
         EnumSet<MonsterRace> races = EnumSet.noneOf(MonsterRace.class);
@@ -275,9 +282,9 @@ public final class CollectionQuery {
             order = Comparator.<CardData>comparingInt(c -> byName.contains(c) ? 0 : 1).thenComparing(order);
         }
         matching.sort(order);
-        int pageCount = Math.max(1, (matching.size() + PAGE_SIZE - 1) / PAGE_SIZE);
+        int pageCount = Math.max(1, (matching.size() + size - 1) / size);
         int p = Math.clamp(page, 0, pageCount - 1);
-        List<Entry> entries = matching.subList(p * PAGE_SIZE, Math.min(matching.size(), (p + 1) * PAGE_SIZE)).stream()
+        List<Entry> entries = matching.subList(p * size, Math.min(matching.size(), (p + 1) * size)).stream()
                 .map(c -> new Entry(c.art(), collection.get(c.art()))).toList();
         int total = collection.values().stream().mapToInt(Integer::intValue).sum();
         return new Page(p, pageCount, matching.size(), total, collection.size(), entries,

@@ -232,8 +232,10 @@ public final class BinderScreen extends Screen {
     }
 
     private void request(int p) {
-        YgoClientNetworking.send(new Message.CollectionRequest(p, filter));
+        YgoClientNetworking.send(new Message.CollectionRequest(p, filter, pageSize));
     }
+
+    private int pageSize = CollectionQuery.PAGE_SIZE;   // autant que la grille peut en montrer
 
     private static <E> Set<E> toggle(Set<E> set, E value) {
         Set<E> s = new LinkedHashSet<>(set);
@@ -285,11 +287,18 @@ public final class BinderScreen extends Screen {
         int cellH = (int) Math.round(cellW * 86.0 / 59.0);
         int gap = Math.max(2, cellW / 14);
         int cw = cellW - gap, ch = cellH - gap;
+        cols = Math.max(cols, gridW / cellW);         // la place en trop à droite sert aussi : pas de trou
+        int rows = Math.max(1, gridH / cellH), size = Math.clamp(cols * rows, CollectionQuery.PAGE_SIZE, CollectionQuery.MAX_PAGE_SIZE);
+        if (size != pageSize) {                       // fenêtre différente : redemander la page qui contient la 1re carte vue
+            int first = page.page() * pageSize;
+            pageSize = size;
+            request(first / size);
+        }
         hovered = -1;
         Theme.inset(g, new Rect(gridX - 5, gridY - 5, gridW + 8, gridH + 9));
         boolean covered = filtersOpen && filterPanel != null && filterPanel.contains(mouseX, mouseY)
                 || !openMenu.isEmpty() && menuRect != null && menuRect.contains(mouseX, mouseY);
-        for (int i = 0; i < page.entries().size(); i++) {
+        for (int i = 0; i < Math.min(page.entries().size(), cols * rows); i++) {
             Rect r = new Rect(gridX + (i % cols) * cellW, gridY + (i / cols) * cellH, cw, ch);
             cellRects.add(r);
             if (!covered && r.contains(mouseX, mouseY)) hovered = i;
@@ -297,7 +306,7 @@ public final class BinderScreen extends Screen {
         Map<Long, Integer> inDeck = new HashMap<>();
         if (deckMode && decks != null)
             for (List<Long> sec : List.of(decks.main(), decks.extra(), decks.side())) for (long id : sec) inDeck.merge(id, 1, Integer::sum);
-        for (int i = 0; i < page.entries().size(); i++) if (i != hovered) drawCell(g, i, cellRects.get(i), false, inDeck);
+        for (int i = 0; i < cellRects.size(); i++) if (i != hovered) drawCell(g, i, cellRects.get(i), false, inDeck);
         if (hovered >= 0) drawCell(g, hovered, cellRects.get(hovered), true, inDeck);
         if (page.entries().isEmpty())
             g.centeredText(font, Component.translatable("ygocraft.binder.empty"), gridX + gridW / 2, gridY + gridH / 2, DIM);
@@ -686,11 +695,11 @@ public final class BinderScreen extends Screen {
             if (info != null) g.text(font, font.plainSubstrByWidth(info.name(), r.w() - 3), r.x() + 2, r.y() + 2, 0xFF000000, false);
         }
         String count = "x" + e.count();
-        Theme.tag(g, font, count, r.x() + r.w(), r.y() + r.h(), r.w() * 3 / 5, e.count() > 3 ? SURPLUS : e.count() == 3 ? GOLD : TEXT, true, 1);
+        Theme.tag(g, font, count, r.x() + r.w() - 2, r.y() + r.h() - 2, r.w() * 3 / 5, e.count() > 3 ? SURPLUS : e.count() == 3 ? GOLD : TEXT, true, 1);
         if (!deckMode && e.cardId() == focusCard) Theme.frame(g, r, GOLD);   // carte cliquée
         int used = inDeck.getOrDefault(e.cardId(), 0);
         if (used > 0) {                                        // exemplaires déjà dans le deck édité
-            Theme.tag(g, font, String.valueOf(used), r.x(), r.y() + r.h(), r.w() * 2 / 5, used >= e.count() ? RED : 0xFF8FB4FF, false, 1);
+            Theme.tag(g, font, String.valueOf(used), r.x() + 2, r.y() + r.h() - 2, r.w() * 2 / 5, used >= e.count() ? RED : 0xFF8FB4FF, false, 1);
         }
         // liste du serveur, comme dans le vrai jeu : rond barré (interdite), « 1 » (limitée), « 2 » (semi-limitée)
         int ban = BanlistIcon.drawTopRight(g, font, e.cardId(), r.x(), r.y(), r.w(), BanlistIcon.sizeFor(r.w()));

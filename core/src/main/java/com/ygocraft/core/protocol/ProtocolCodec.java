@@ -63,7 +63,7 @@ public final class ProtocolCodec {
                     .list(p.activatable(), ProtocolCodec::writeActivatable).varInt(p.deadlineSeconds());
             case ActionRejected r -> w.varInt(ACTION_REJECTED).string(r.duelId()).varInt(r.seq()).string(r.errorKey());
             case DuelClosed c -> w.varInt(DUEL_CLOSED).string(c.duelId()).varInt(c.winner()).string(c.reasonKey());
-            case Message.CollectionRequest q -> { w.varInt(COLLECTION_REQUEST).varInt(q.page()); writeFilter(w, q.filter()); }
+            case Message.CollectionRequest q -> { w.varInt(COLLECTION_REQUEST).varInt(q.page()); writeFilter(w, q.filter()); w.varInt(q.pageSize()); }
             case Message.CollectionPage p -> {
                 w.varInt(COLLECTION_PAGE).bool(p.open()).varInt(p.page()).varInt(p.pageCount())
                         .varInt(p.matching()).varInt(p.totalCards()).varInt(p.uniqueCards()).varLong(p.wallet());
@@ -157,7 +157,7 @@ public final class ProtocolCodec {
                     r.nullableString(), r.bool(), r.list(ProtocolCodec::readActivatable), r.varInt());
             case ACTION_REJECTED -> new ActionRejected(r.string(), r.varInt(), r.string());
             case DUEL_CLOSED -> new DuelClosed(r.string(), r.varInt(), r.string());
-            case COLLECTION_REQUEST -> new Message.CollectionRequest(r.varInt(), readFilter(r));
+            case COLLECTION_REQUEST -> new Message.CollectionRequest(r.varInt(), readFilter(r), r.varInt());
             case COLLECTION_PAGE -> new Message.CollectionPage(r.bool(), r.varInt(), r.varInt(), r.varInt(), r.varInt(), r.varInt(),
                     r.varLong(), readFilter(r), enumSet(r.varLong(), Attribute.class), enumSet(r.varLong(), MonsterRace.class),
                     levels(r.varLong()), r.list(rr -> new Message.CollectionEntry(rr.varLong(), rr.varInt())),

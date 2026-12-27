@@ -247,4 +247,20 @@ class CollectionQueryTest {
         Message.CollectionRequest req = new Message.CollectionRequest(2, CollectionQuery.Filter.of("blue", "all"));
         assertEquals(req, ProtocolCodec.decodeFromClient(ProtocolCodec.encode(req)));
     }
+
+    /** Le Classeur demande autant de cartes que sa grille en montre : borné par le serveur, transmis par le réseau. */
+    @Test
+    void theScreenChoosesThePageSizeWithinBounds() {
+        var req = new com.ygocraft.core.protocol.Message.CollectionRequest(1, com.ygocraft.core.profile.CollectionQuery.Filter.ALL, 77);
+        assertEquals(req, com.ygocraft.core.protocol.ProtocolCodec.decode(com.ygocraft.core.protocol.ProtocolCodec.encode(req)));
+        var catalog = RealDuel.catalog();
+        var owned = new java.util.HashMap<Long, Integer>();
+        catalog.all().stream().limit(200).forEach(c -> owned.put(c.id(), 1));
+        var all = com.ygocraft.core.profile.CollectionQuery.Filter.ALL;
+        for (int[] c : new int[][]{{77, 77}, {1, 40}, {100_000, 120}}) {
+            var page = com.ygocraft.core.profile.CollectionQuery.query(owned, catalog, all, 0, c[0]);
+            assertEquals(c[1], page.entries().size());
+            assertEquals((page.matching() + c[1] - 1) / c[1], page.pageCount());
+        }
+    }
 }

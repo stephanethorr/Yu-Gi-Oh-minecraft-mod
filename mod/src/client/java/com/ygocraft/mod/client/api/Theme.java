@@ -139,8 +139,8 @@ public final class Theme {
     public static void tag(GuiGraphicsExtractor g, Font font, String text, int x, int y, int room, int color, boolean right, int max) {
         float s = Math.min(max, (room - 1) / (float) (font.width(text) + 3));
         int w = Math.round((font.width(text) + 3) * s) + 1, h = Math.round(10 * s) + 1, left = right ? x - w : x;
+        g.fill(left - 1, y - h - 1, left + w + 1, y + 1, GOLD_DARK);   // liseré tout autour : ne se fond pas dans le décor
         g.fill(left, y - h, left + w, y, INK);
-        g.fill(left, y - h, left + w, y - h + 1, GOLD_DARK);
         g.pose().pushMatrix();
         g.pose().translate(left + 2 * s, y - h + 1 + s);
         g.pose().scale(s, s);

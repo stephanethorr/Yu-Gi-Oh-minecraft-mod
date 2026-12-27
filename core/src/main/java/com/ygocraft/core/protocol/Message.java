@@ -26,8 +26,9 @@ public sealed interface Message {
     record DuelActionMsg(String duelId, int expectedSeq, Action action) implements C2S {}
 
     /** Classeur : demande une page de la collection (recherche, filtres cumulables et tri). */
-    record CollectionRequest(int page, CollectionQuery.Filter filter) implements C2S {
+    record CollectionRequest(int page, CollectionQuery.Filter filter, int pageSize) implements C2S {
         public CollectionRequest { filter = filter == null ? CollectionQuery.Filter.ALL : filter; }
+        public CollectionRequest(int page, CollectionQuery.Filter filter) { this(page, filter, CollectionQuery.PAGE_SIZE); }
     }
 
     /** {@code IMPORT} : {@code name} porte le code de partage ({@link com.ygocraft.core.deck.DeckCode}) ou un .ydk collé. */
