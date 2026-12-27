@@ -183,7 +183,7 @@ final class LvalScriptsD {
                         .resolve(ctx -> {
                             CardInstance killer = xyzKiller(ctx);
                             if (killer == null) return;
-                            int rank = killer.data.monster().rank(), foe = ctx.opponent();
+                            int rank = killer.rank(), foe = ctx.opponent();
                             List<CardInstance> extra = List.copyOf(ctx.state().player(foe).extraDeck());
                             if (extra.isEmpty()) return;
                             if (rank <= 3) ctx.sendToGraveyard(ctx.select(foe, "ygocraft.select.send_to_graveyard", extra, 1, 1).getFirst());

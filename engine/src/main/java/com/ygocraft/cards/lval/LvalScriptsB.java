@@ -82,7 +82,7 @@ final class LvalScriptsB {
 
         // Bujingi Swallow
         add(r, 86868952L, on("swallow", EffectType.IGNITION).fromHand()
-                .condition(ctx -> inHand(ctx) && ctx.state().phase() == Phase.MAIN1 && ctx.state().turnNumber() > 1)
+                .condition(ctx -> inHand(ctx) && ctx.state().phase() == Phase.MAIN1 && ctx.canStillEnterBattlePhase())
                 .target(Targeting.exactly(1, (ctx, c) -> up(c) && bujin(c) && c.controller() == ctx.controller() && !ctx.hasExtraAttack(c)))
                 .cost(Cost.of(LvalScriptsB::inHand, ctx -> {
                     ctx.sendToGraveyard(ctx.source());

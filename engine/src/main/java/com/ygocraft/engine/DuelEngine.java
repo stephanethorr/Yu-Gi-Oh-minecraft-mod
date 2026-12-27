@@ -4732,6 +4732,9 @@ public final class DuelEngine {
         happening = happened;
         Set<Integer> justToDeck = new HashSet<>();                     // Serpentine Princess : renvoyée dans le Deck
         for (DuelEvent ev : happened) if (ev instanceof DuelEvent.CardMoved m && m.to() == ZoneType.DECK) justToDeck.add(m.uid());
+        Map<Integer, Integer> graveAt = new HashMap<>();                // rang de l'arrivée au Cimetière dans ce lot
+        for (int i = 0; i < happened.size(); i++)
+            if (happened.get(i) instanceof DuelEvent.CardMoved m && m.to() == ZoneType.GRAVEYARD) graveAt.put(m.uid(), i);
         for (CardInstance c : state.allCards()) {
             if (c.zone() == ZoneType.DECK && !justToDeck.contains(c.uid)
                     && !hasOwnRule(c, EffectParts.RestrictionKind.TRIGGERS_FROM_DECK)) continue;                  // Theinen
@@ -4751,6 +4754,9 @@ public final class DuelEngine {
                 if (!specialSummonTriggers.isEmpty()) specialSummonTriggers.remove(c.uid + ":" + e.key());
                 for (int i = 0; i < happened.size() && !fired; i++) {
                     if (happened.get(i) instanceof DuelEvent.Summoned q && silencedSummons.contains(q.uid()) && q.uid() != c.uid) continue;
+                    // « tant que cette carte est au Cimetière » : pas une Invocation faite avant qu'elle y arrive (Argent Chaos Force)
+                    if (c.zone() == ZoneType.GRAVEYARD && i < graveAt.getOrDefault(c.uid, -1)
+                            && happened.get(i) instanceof DuelEvent.Summoned q && q.uid() != c.uid) continue;
                     if (e.optional() && happened.get(i) instanceof DuelEvent.Summoned w && state.card(w.uid()) != null
                             && wallAgainst(state.card(w.uid()), c.controller())) continue;          // Spell Wall
                     if (silencedFlipSummons.contains(c.uid) && (happened.get(i) instanceof DuelEvent.Summoned s && s.uid() == c.uid
