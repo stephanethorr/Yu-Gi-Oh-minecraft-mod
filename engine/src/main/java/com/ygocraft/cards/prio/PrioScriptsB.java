@@ -276,19 +276,17 @@ final class PrioScriptsB {
 
     /** Ghostrick Doll, à l'End Phase : tout retourner face verso, puis éventuellement Invoquer un « Ghostrick » du Deck. */
     private static void dollEndPhase(EffectContext ctx) {
-        if (!ctx.faceDownAllowed()) return;
-        int flipped = 0;
-        for (CardInstance c : ctx.state().allCards().stream().filter(PrioScriptsB::up).toList()) {
-            ctx.changePosition(c, BattlePosition.FACE_DOWN_DEFENSE);
-            if (!c.isFaceUp()) flipped++;
-        }
-        int n = flipped;
-        if (n == 0 || !room(ctx)) return;
-        List<CardInstance> found = mine(ctx, ZoneType.DECK).stream().filter(c -> c.data.isMonster() && ghostrickCard(c)
-                && ctx.levelAtMost(c, n) && ctx.canBeSpecialSummoned(c)).toList();
-        if (found.isEmpty() || ctx.chooseOption(ctx.controller(), "ygocraft.select.ghostrick_summon",
-                List.of("ygocraft.option.yes", "ygocraft.option.no")) != 0) return;
-        ctx.specialSummon(ctx.select("ygocraft.select.special_summon", found, 1, 1).getFirst(), ctx.controller(), BattlePosition.FACE_DOWN_DEFENSE);
+        List<CardInstance> turned = ctx.state().allCards().stream().filter(ctx::canBeTurnedFaceDown).toList();
+        int n = turned.size();
+        if (n == 0) return;
+        List<CardInstance> found = !room(ctx) ? List.of() : mine(ctx, ZoneType.DECK).stream().filter(c -> c.data.isMonster()
+                && ghostrickCard(c) && ctx.levelAtMost(c, n) && ctx.canBeSpecialSummoned(c)).toList();
+        CardInstance pick = found.isEmpty() || ctx.chooseOption(ctx.controller(), "ygocraft.select.ghostrick_summon",   // avant de modifier
+                List.of("ygocraft.option.yes", "ygocraft.option.no")) != 0 ? null
+                : ctx.select("ygocraft.select.special_summon", found, 1, 1).getFirst();
+        turned.forEach(c -> ctx.changePosition(c, BattlePosition.FACE_DOWN_DEFENSE));
+        if (pick == null) return;
+        ctx.specialSummon(pick, ctx.controller(), BattlePosition.FACE_DOWN_DEFENSE);
         ctx.shuffleDeck(ctx.controller());
     }
 
@@ -301,7 +299,7 @@ final class PrioScriptsB {
         add(r, 46925518L, needsGhostrick(), hide(),
                 on("doll", EffectType.TRIGGER).allowedInDamageStep()
                         .when(PrioScriptsB::flippedUp)
-                        .resolve(ctx -> ctx.atEndPhase(PrioScriptsB::dollEndPhase)));
+                        .resolve(ctx -> ctx.atEndPhase(hook -> hook.applyOutsideChain(PrioScriptsB::dollEndPhase))));
 
         // Ghostrick Warwolf
         add(r, 72913666L, needsGhostrick(), hide(),
@@ -439,7 +437,7 @@ final class PrioScriptsB {
 
         // Rose Archer
         add(r, 51852507L,
-                on("arrow", EffectType.QUICK).allowedInDamageStep()
+                on("arrow", EffectType.QUICK).fromHand().allowedInDamageStep()
                         .condition(ctx -> ctx.source().zone() == ZoneType.HAND && ctx.respondingTo() != null
                                 && ctx.respondingTo().effect().type() == EffectType.CARD_ACTIVATION
                                 && ctx.respondingTo().source().data.isTrap() && ctx.respondingTo().controller() == ctx.opponent()

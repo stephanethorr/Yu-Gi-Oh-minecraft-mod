@@ -117,6 +117,8 @@ public interface EffectContext {
     boolean hideAmong(CardInstance monster, List<CardInstance> fromDeck);
     /** Des monstres peuvent-ils être mis face verso en ce moment (pas de Light of Intervention) ? */
     boolean faceDownAllowed();
+    /** {@link #changePosition} le retournerait-il face verso ? (à demander avant de modifier : « then you can … ») */
+    boolean canBeTurnedFaceDown(CardInstance c);
     /** Vos monstres détruits au combat ce tour-ci et toujours dans votre Cimetière. */
     List<CardInstance> myMonstersDestroyedByBattleThisTurn();
     /** Le lot d'événements qui déclenche (condition, cibles et résolution d'un TRIGGER) : {@link #recentEvents} n'est à jour qu'ensuite. */

@@ -10894,6 +10894,11 @@ public final class DuelEngine {
             events.add(new DuelEvent.PositionChanged(c.uid, pos, old));   // pas de queueFlipTriggers : l'effet FLIP ne s'active pas
         }
 
+        @Override public boolean canBeTurnedFaceDown(CardInstance c) {
+            return c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp() && !shielded(c) && !c.isToken() && !c.isTrapMonster() && !noFaceDown()
+                    && !(c.data.isMonster() && c.data.monster().isLink());
+        }
+
         @Override public void changePosition(CardInstance c, BattlePosition pos) {
             if (c.zone() != ZoneType.MONSTER_ZONE || c.position() == pos || shielded(c) || (!pos.isFaceUp() && (c.isToken() || c.isTrapMonster() || noFaceDown()))) return;
             if (c.data.isMonster() && c.data.monster().isLink() && !pos.isAttack()) return;   // pas de position défense
