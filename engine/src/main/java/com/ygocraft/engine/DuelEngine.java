@@ -3698,7 +3698,7 @@ public final class DuelEngine {
                     CardInstance by = atk;
                     asEffectOf(def.controller(), () -> e.afterBeingAttacked().apply(new Ctx(def, def.controller(), List.of()), by));
                 }
-        setTiming(DamageStepTiming.AFTER_CALCULATION);
+        state.setDamageTiming(DamageStepTiming.AFTER_CALCULATION);      // événement émis après les destructions (voir plus bas)
         revertTempMods(EffectContext.Until.END_OF_DAMAGE_CALCULATION);      // « during damage calculation only »
         // FLIP d'un monstre retourné par l'attaque puis détruit : annulé par Twin-Headed Wolf / Dark Ruler Ha Des
         if (flipped && !(destroyed.contains(def) && victimNegatedBy(def, atk))) queueFlipTriggers(def);
@@ -3708,6 +3708,7 @@ public final class DuelEngine {
         Map<CardInstance, Integer> onField = new HashMap<>();
         for (CardInstance c : destroyed) { onField.put(c, c.incarnation()); doomed.add(c.uid); }
         pendingBattleDestructions = () -> destroyBattleLosers(atk, def, destroyed, onField, weaker);
+        if (!doomed.isEmpty()) events.add(new DuelEvent.PhaseChanged(Phase.BATTLE, BattleStep.DAMAGE, DamageStepTiming.DESTRUCTION_PENDING));
         if (state.isOver() || !openWindow("after_calc", state.turnPlayer(), Flow.DAMAGE_DESTROY)) endDamageStep();
     }
 
@@ -3725,7 +3726,11 @@ public final class DuelEngine {
     private void destroyBattleLosers(CardInstance atk, CardInstance def, List<CardInstance> destroyed,
                                      Map<CardInstance, Integer> onField, boolean weaker) {
         doomed.clear();
-        if (state.battleStep() == BattleStep.DAMAGE) setTiming(DamageStepTiming.END);
+        if (state.battleStep() == BattleStep.DAMAGE) {
+            // « après le calcul » : relevé avec la fin de la Damage Step (les scripts voient les détruits au Cimetière)
+            events.add(new DuelEvent.PhaseChanged(Phase.BATTLE, BattleStep.DAMAGE, DamageStepTiming.AFTER_CALCULATION));
+            setTiming(DamageStepTiming.END);
+        }
         // lus AVANT les destructions : « détruit le monstre qui combat le monstre équipé » vaut aussi si celui-ci meurt
         Ctx slaysDef = def == null ? null : restrictionSource(atk, EffectParts.RestrictionKind.DESTROYS_BATTLE_OPPONENTS);
         Ctx slaysAtk = def == null ? null : restrictionSource(def, EffectParts.RestrictionKind.DESTROYS_BATTLE_OPPONENTS);
@@ -4540,7 +4545,6 @@ public final class DuelEngine {
                 if (!normalSummonTriggers.isEmpty()) normalSummonTriggers.remove(c.uid + ":" + e.key());
                 if (!specialSummonTriggers.isEmpty()) specialSummonTriggers.remove(c.uid + ":" + e.key());
                 for (int i = 0; i < happened.size() && !fired; i++) {
-                    if (happened.get(i) instanceof DuelEvent.PhaseChanged && doomed.contains(c.uid)) continue;   // détruit au combat
                     if (happened.get(i) instanceof DuelEvent.Summoned q && silencedSummons.contains(q.uid()) && q.uid() != c.uid) continue;
                     if (e.optional() && happened.get(i) instanceof DuelEvent.Summoned w && state.card(w.uid()) != null
                             && wallAgainst(state.card(w.uid()), c.controller())) continue;          // Spell Wall
@@ -7070,7 +7074,6 @@ public final class DuelEngine {
 
         private boolean shielded(CardInstance target) {
             // shortcut: les restrictions continues de monstres adverses (pas leurs auras d'ATK/DEF) touchent encore ce monstre ; à revoir si une carte du pool le montre.
-            if (!paying && doomed.contains(target.uid)) return true;      // détruit au combat : plus aucun effet ne le déplace
             return !paying && !negatingSummon && source != null && target.zone() == ZoneType.MONSTER_ZONE && (shieldedFrom(target, source)
                     || ignoresSpell(source, controller, target) || ignoresMonster(source, controller, target) || ignoresHoleTrap(source, target)
                     || targetImmune().contains(lifeKey(target)));
