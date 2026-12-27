@@ -232,7 +232,11 @@ public final class EffectParts {
                             && chosen.stream().filter(c -> c.zone() == com.ygocraft.engine.state.ZoneType.HAND).count() <= 1;   // Xyz Override : idem
                 }
                 public void pay(EffectContext ctx) { base.pay(ctx); }
-                public CostChoice choice(EffectContext ctx) { return base.choice(ctx); }
+                public CostChoice choice(EffectContext ctx) {
+                    CostChoice c = base.choice(ctx);          // Xyz Override : la question le dit quand la main est proposée
+                    return c.candidates().stream().anyMatch(x -> x.zone() == com.ygocraft.engine.state.ZoneType.HAND)
+                            ? new CostChoice("ygocraft.select.detach_or_hand", c.candidates(), c.min(), c.max()) : c;
+                }
                 public void pay(EffectContext ctx, java.util.List<com.ygocraft.engine.state.CardInstance> chosen) { base.pay(ctx, chosen); }
             };
         }

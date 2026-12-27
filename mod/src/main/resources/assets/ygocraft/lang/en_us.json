@@ -1896,5 +1896,6 @@
   "ygocraft.ui.action.activate.hunt": "Destroy",
   "ygocraft.select.level_3to5": "Declare a Level (3 to 5)",
   "ygocraft.option.level_4": "Level 4",
-  "ygocraft.option.level_5": "Level 5"
+  "ygocraft.option.level_5": "Level 5",
+  "ygocraft.select.detach_or_hand": "Detach Material(s) (or 1 hand card: Xyz Override)"
 }

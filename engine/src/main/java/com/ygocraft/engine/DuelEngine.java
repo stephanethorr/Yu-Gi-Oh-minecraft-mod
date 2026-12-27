@@ -6128,6 +6128,7 @@ public final class DuelEngine {
         finalDef.remove(c.uid);
         cardCounters.remove(c.uid + ":" + EffectContext.LEVEL_COUNTER);
         cardCounters.remove(c.uid + ":" + LEVEL_FIXED_KEY);
+        silencedMonsters.remove(c.uid);        // Cyber Network : perdu face verso (RESET_TURN_SET)
         cardCounters.keySet().removeIf(k -> k.startsWith(c.uid + ":eot:"));
         for (int[] eq : equipBonus.values()) if (eq[0] == c.uid) { eq[1] = 0; eq[2] = 0; }
         c.clearStatModifiers();

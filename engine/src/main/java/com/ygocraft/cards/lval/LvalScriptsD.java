@@ -202,7 +202,11 @@ final class LvalScriptsD {
                             && (s.type() == SummonType.NORMAL || s.type() == SummonType.TRIBUTE || s.type() == SummonType.FLIP)
                             || e instanceof DuelEvent.PositionChanged p && p.uid() == ctx.source().uid && p.from() != null
                             && !p.from().isFaceUp() && p.position().isFaceUp();
-                    if (me) ctx.allowExtraNormalSummon(c -> c.data.isMonster() && c.data.monster().has(MonsterAbility.SPIRIT));
+                    String once = "nikitama:" + ctx.state().turnNumber() + ":" + ctx.controller();   // 1 seul gain par tour et par joueur
+                    if (me && !ctx.usedOncePerDuel(once)) {
+                        ctx.markUsedOncePerDuel(once);
+                        ctx.allowExtraNormalSummon(c -> c.data.isMonster() && c.data.monster().has(MonsterAbility.SPIRIT));
+                    }
                 }).build(),
                 on("farewell", EffectType.TRIGGER).drawsCards().allowedInDamageStep()
                         .when((ctx, e) -> e instanceof DuelEvent.CardMoved m && m.uid() == ctx.source().uid && m.to() == ZoneType.GRAVEYARD)

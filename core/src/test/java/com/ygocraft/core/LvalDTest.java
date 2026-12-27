@@ -424,4 +424,49 @@ class LvalDTest {
         d.assertNeverOffered(0, hunter);
         assertNotNull(trap);
     }
+
+    @Test
+    void leoCanBeTargetedByTheOpponentOnlyInYourMainPhaseTwo() {
+        var d = turn(3);
+        var leo = d.summonedMonster("Leo, the Keeper of the Sacred Tree", 0);
+        var book = d.setCard("Book of Moon", 1);
+        d.advanceTo(3, Phase.MAIN1);
+        assertFalse(d.offer(1, book).map(a -> a.targetCandidates().contains(leo.uid)).orElse(false));
+        d.toBattle(3);
+        d.ok(0, new Action.NextPhase());
+        d.passAll();
+        assertEquals(Phase.MAIN2, d.e.state().phase());
+        var lure = d.hand("Celtic Guardian", 0);
+        normal(d, 0, lure);
+        d.untilOffered(1, book);
+        assertTrue(d.offer(1, book).orElseThrow().targetCandidates().contains(leo.uid));
+    }
+
+    @Test
+    void avengerRankFourLetsYouPickAndRankThreeLetsTheOpponentPick() {
+        for (String[] c : new String[][]{{"Number 39: Utopia", "1"}, {"Grenosaurus", "0"}}) {
+            var d = turn(3);
+            var avenger = d.monster("Xyz Avenger", 1);
+            var killer = d.summonedMonster(c[0], 0);
+            var a = extra(d, "Cyber Twin Dragon", 0);
+            var b = extra(d, "Cyber End Dragon", 0);
+            d.e.state().moveCard(a, ZoneType.EXTRA_DECK, 0, -1);
+            attack(d, killer, avenger);
+            for (int i = 0; i < 20 && !(d.decision() instanceof PendingDecision.SelectCards); i++) d.settleOneForTest();
+            var q = (PendingDecision.SelectCards) d.decision();
+            assertEquals(Integer.parseInt(c[1]), q.player(), c[0]);
+            d.ok(q.player(), new Action.Select(java.util.List.of(b.uid)));
+            d.settle();
+            assertEquals(ZoneType.GRAVEYARD, zone(d, b));
+            assertEquals(ZoneType.EXTRA_DECK, zone(d, a));
+        }
+    }
+
+    @Test
+    void nikitamaCannotBeSpecialSummoned() {
+        var d = turn(3);
+        var dead = d.grave("Nikitama", 0);
+        var reborn = d.hand("Monster Reborn", 0);
+        assertFalse(d.submit(0, new Action.Activate(reborn.uid, "activate", java.util.List.of(dead.uid))).accepted());
+    }
 }
