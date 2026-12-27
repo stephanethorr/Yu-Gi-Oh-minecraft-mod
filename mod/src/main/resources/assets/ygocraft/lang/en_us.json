@@ -1893,9 +1893,9 @@
   "ygocraft.select.excavate_count": "How many cards will you excavate?",
   "ygocraft.ui.action.activate.babylon": "Summon from GY",
   "ygocraft.ui.action.activate.seed": "Level -1",
-  "ygocraft.ui.action.activate.seed_again": "Level -1 (2nd time)",
-  "ygocraft.ui.action.activate.sylvan_seek": "Search a Sylvan card",
-  "ygocraft.ui.action.activate.sylvan_reward": "Excavation effect",
+  "ygocraft.ui.action.activate.seed_again": "Level -1 (2nd)",
+  "ygocraft.ui.action.activate.sylvan_seek": "Search Sylvan",
+  "ygocraft.ui.action.activate.sylvan_reward": "Excavation",
   "ygocraft.ui.action.activate.peas": "Excavate",
-  "ygocraft.ui.action.activate.mountain": "Excavate (End Phase)"
+  "ygocraft.ui.action.activate.mountain": "Excavate (End)"
 }

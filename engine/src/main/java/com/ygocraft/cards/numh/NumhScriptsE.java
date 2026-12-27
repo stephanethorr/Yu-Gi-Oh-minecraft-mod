@@ -79,8 +79,7 @@ final class NumhScriptsE {
 
         // Chronomaly Sol Monolith
         r.register(SimpleScript.of(93543806L, on("sun", EffectType.IGNITION).oncePerTurn()
-                .condition(ctx -> up(ctx.source()) && ctx.cardsSummonedThisTurn().stream().noneMatch(c ->
-                        c.controller() == ctx.controller() && ctx.wasSpecialSummoned(c) && !chrono(c)))
+                .condition(ctx -> up(ctx.source()) && !ctx.specialSummonedOutsideArchetypeThisTurn(ctx.controller(), "Chronomaly"))
                 .cost(new Cost() {
                     public boolean canPay(EffectContext ctx) { return true; }
                     public void pay(EffectContext ctx) {

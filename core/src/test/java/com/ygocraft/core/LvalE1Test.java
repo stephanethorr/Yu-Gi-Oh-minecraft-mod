@@ -69,8 +69,8 @@ class LvalE1Test {
         d.settle();
         CardInstance s = d.hand(SPHINX, 0);
         d.ok(0, new Action.NormalSummon(s.uid, List.of(egg.uid)));
-        d.settle();
-        assertEquals(1, d.e.state().player(0).monsters().size());
+        for (int i = 0; i < 10 && d.decision() instanceof PendingDecision.RespondWindow w; i++) d.ok(w.player(), new Action.Pass());
+        assertFalse(d.decision() instanceof PendingDecision.PlaceTrigger, "Gimmick Puppet déjà Invoqué Spécialement ce tour");
     }
 
     @Test void babylonBanishesAChronomalyOfTheSameLevel() {

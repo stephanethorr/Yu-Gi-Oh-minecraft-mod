@@ -719,6 +719,8 @@ public interface EffectContext {
     void reduceRank(CardInstance c, int n);
     /** {@code player} a-t-il Invoqué Spécialement ce tour un monstre d'un autre Type que {@code race} (Kidmodo Dragon) ? */
     boolean specialSummonedOtherRaceThisTurn(int player, com.ygocraft.engine.card.MonsterRace race);
+    /** {@code player} a-t-il Invoqué Spécialement ce tour un monstre hors de l'archétype (même parti depuis) ? */
+    boolean specialSummonedOutsideArchetypeThisTurn(int player, String archetype);
     /** Clé de compteur : ce monstre a été Invoqué / Posé Normalement (Sinister Yorishiro). */
     String NORMAL_SUMMONED_COUNTER = "normal_summoned";
     /** Clé de compteur : ce monstre a été retourné face verso depuis son arrivée (Giganticastle perd son bonus). */

@@ -1724,6 +1724,7 @@ public final class DuelEngine {
 
     private final int[] nonXyzSummonTurn = {-1, -1};                    // Message in a Bottle
     private final int[] specialSummonTurn = {-1, -1};                   // Scary Moth : dernier tour d'Invocation Spéciale
+    private final List<Object[]> specialSummonData = new ArrayList<>();   // {tour, joueur, carte} : survit au départ du monstre
     private final List<int[]> specialSummonOrigins = new ArrayList<>();  // {tour, joueur, uid, hors Extra Deck, Type}
 
     /** Scary Moth : déjà Invoqué Spécialement ce tour (y compris dans un maillon précédent de la chaîne en cours). */
@@ -4640,13 +4641,14 @@ public final class DuelEngine {
                 turnSummons.put(s.uid(), new int[]{state.card(s.uid()).incarnation(), state.turnNumber(), s.type().isSpecial() ? 1 : 0});
                 lastSummonTurn[s.player()] = state.turnNumber();
                 countSummon(s.player());
-                if (s.type().isSpecial()) specialSummons.add(new Object[]{state.turnNumber(), s.player(), state.card(s.uid()).data});
+                if (s.type().isSpecial()) specialSummons.add(new Object[]{state.turnNumber(), s.player(), state.card(s.uid())});
                 if (successTurn[s.player()] != state.turnNumber()) { successTurn[s.player()] = state.turnNumber(); successCount[s.player()] = 0; occasionCount[s.player()] = 0; }
                 successCount[s.player()]++;
                 if (occasionSeen.add(s.player())) occasionCount[s.player()]++;
                 if (s.type().isSpecial()) specialSummonTurn[s.player()] = state.turnNumber();
                 if (s.type().isSpecial()) {
                     Object[] from = arrivedFrom.get(s.uid());
+                    specialSummonData.add(new Object[]{state.turnNumber(), s.player(), state.card(s.uid())});
                     specialSummonOrigins.add(new int[]{state.turnNumber(), s.player(), s.uid(), from != null && from[0] == ZoneType.EXTRA_DECK ? 0 : 1,
                             summonedRace(s.uid())});
                 }
@@ -9294,6 +9296,10 @@ public final class DuelEngine {
             c.reduceRank(n);
         }
 
+        @Override public boolean specialSummonedOutsideArchetypeThisTurn(int player, String archetype) {
+            return specialSummonData.stream().anyMatch(s -> (int) s[0] == state.turnNumber() && (int) s[1] == player
+                    && !com.ygocraft.engine.effect.Filters.isArchetype((CardInstance) s[2], archetype));
+        }
         @Override public boolean specialSummonedOtherRaceThisTurn(int player, com.ygocraft.engine.card.MonsterRace race) {
             return specialSummonOrigins.stream().anyMatch(s -> s[0] == state.turnNumber() && s[1] == player && s[4] != race.ordinal());
         }

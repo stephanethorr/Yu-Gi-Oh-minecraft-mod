@@ -1891,11 +1891,11 @@
   "ygocraft.select.order_top": "Choisissez l'ordre des cartes du dessus (la 1re choisie sera au-dessus)",
   "ygocraft.select.look_count": "Combien de cartes regarder ?",
   "ygocraft.select.excavate_count": "Combien de cartes excaver ?",
-  "ygocraft.ui.action.activate.babylon": "Invoquer du Cimetière",
+  "ygocraft.ui.action.activate.babylon": "Invoquer (Cim.)",
   "ygocraft.ui.action.activate.seed": "Niveau -1",
-  "ygocraft.ui.action.activate.seed_again": "Niveau -1 (2e fois)",
-  "ygocraft.ui.action.activate.sylvan_seek": "Chercher une carte Sylvan",
-  "ygocraft.ui.action.activate.sylvan_reward": "Effet d'excavation",
+  "ygocraft.ui.action.activate.seed_again": "Niveau -1 (2e)",
+  "ygocraft.ui.action.activate.sylvan_seek": "Chercher Sylvan",
+  "ygocraft.ui.action.activate.sylvan_reward": "Excavation",
   "ygocraft.ui.action.activate.peas": "Excaver",
-  "ygocraft.ui.action.activate.mountain": "Excaver (End Phase)"
+  "ygocraft.ui.action.activate.mountain": "Excaver (End)"
 }

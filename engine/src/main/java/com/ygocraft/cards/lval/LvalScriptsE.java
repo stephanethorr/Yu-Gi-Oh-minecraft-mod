@@ -74,8 +74,7 @@ final class LvalScriptsE {
         // Chronomaly Winged Sphinx
         add(r, 65591858L, on("sphinx", EffectType.TRIGGER).optional().canMissTiming().specialSummons()
                 .when((ctx, e) -> summonedSelf(ctx, e, true, false))
-                .condition(ctx -> freeZone(ctx) && ctx.cardsSummonedThisTurn().stream().noneMatch(c ->
-                        c.controller() == ctx.controller() && ctx.wasSpecialSummoned(c) && !chrono(c)))
+                .condition(ctx -> freeZone(ctx) && !ctx.specialSummonedOutsideArchetypeThisTurn(ctx.controller(), "Chronomaly"))
                 .cost(Cost.of(ctx -> true, ctx -> {
                     int me = ctx.controller();
                     ctx.restrictThisTurn(RestrictionKind.SPECIAL_SUMMON_BLOCKED,
@@ -239,7 +238,7 @@ final class LvalScriptsE {
         add(r, 36046926L,
                 on("leaf", EffectType.TRIGGER).optional().canMissTiming().when((ctx, e) -> summonedSelf(ctx, e, true, false))
                         .condition(LvalScriptsE::hasDeck).resolve(ctx -> excavateMany(ctx, 2)),
-                bloom().target(Targeting.exactly(1, Filters.monsterOnField())).destroysTargets()
+                bloom().target(Targeting.exactly(1, Filters.monsterOnField())).threatensMonsters().destroysTargets()
                         .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0)); }));
 
         // Sylvan Flowerknight
