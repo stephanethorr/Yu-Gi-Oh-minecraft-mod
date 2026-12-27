@@ -170,7 +170,7 @@ final class LvalScriptsD {
                             var found = machineFusions(ctx);
                             if (found.isEmpty()) return;
                             CardInstance c = ctx.select("ygocraft.select.special_summon", found, 1, 1).getFirst();
-                            ctx.specialSummon(c, ctx.controller(), ctx.choosePosition(c));
+                            ctx.specialSummonFromExtra(c, ctx.choosePosition(c));
                         }));
     }
 
@@ -183,7 +183,7 @@ final class LvalScriptsD {
                         .resolve(ctx -> {
                             CardInstance killer = xyzKiller(ctx);
                             if (killer == null) return;
-                            int rank = killer.data.monster().level(), foe = ctx.opponent();
+                            int rank = killer.data.monster().rank(), foe = ctx.opponent();
                             List<CardInstance> extra = List.copyOf(ctx.state().player(foe).extraDeck());
                             if (extra.isEmpty()) return;
                             if (rank <= 3) ctx.sendToGraveyard(ctx.select(foe, "ygocraft.select.send_to_graveyard", extra, 1, 1).getFirst());
@@ -271,7 +271,7 @@ final class LvalScriptsD {
 
         // Silent Wobby
         add(r, 71015787L,
-                on("drift", EffectType.IGNITION).specialSummons()
+                on("drift", EffectType.IGNITION).fromHand().specialSummons()
                         .condition(ctx -> ctx.source().zone() == ZoneType.HAND && ctx.state().player(ctx.opponent()).freeMonsterZone() >= 0
                                 && ctx.canBeSpecialSummoned(ctx.source()))
                         .resolve(ctx -> {
@@ -443,8 +443,10 @@ final class LvalScriptsD {
     }
 
     private static List<CardInstance> machineFusions(EffectContext ctx) {
-        return me(ctx).extraDeck().stream().filter(c -> c.data.isMonster() && c.data.monster().frame() == com.ygocraft.engine.card.MonsterFrame.FUSION
-                && ctx.race(c) == MonsterRace.MACHINE && ctx.canBeSpecialSummoned(c)).toList();
+        // depuis l'Extra Deck, sans Invocation Fusion : sauf « Must be Special Summoned … » (Chimeratech Fortress) ou « Fusion Summoned »
+        return room(ctx) ? me(ctx).extraDeck().stream().filter(c -> c.data.isMonster()
+                && c.data.monster().frame() == com.ygocraft.engine.card.MonsterFrame.FUSION && ctx.race(c) == MonsterRace.MACHINE
+                && !c.data.text().contains("Must be ") && !c.data.text().contains("annot be Special Summoned")).toList() : List.of();
     }
 
     private static boolean leftToMyGrave(EffectContext ctx, DuelEvent e) {
