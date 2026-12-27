@@ -144,7 +144,7 @@ final class ShspScriptsE {
                 on("takeoff", IGNITION).fromHand().hardOncePerTurn().specialSummons()
                         .condition(ctx -> ctx.source().zone() == ZoneType.HAND && ctx.canBeSpecialSummoned(ctx.source()))
                         .cost(Cost.choose("ygocraft.select.tribute_cost",
-                                ctx -> mine(ctx).stream().filter(c -> c.isFaceUp() && beast(c) && ctx.canBeTributed(c)).toList(), 2,
+                                ctx -> mine(ctx).stream().filter(c -> beast(c) && ctx.canBeTributed(c)).toList(), 2,
                                 (ctx, chosen) -> chosen.forEach(ctx::tribute)))
                         .resolve(ShspScriptsE::specialFromHand),
                 on("drone", IGNITION).oncePerTurn().specialSummons()
