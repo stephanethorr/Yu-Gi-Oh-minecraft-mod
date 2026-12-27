@@ -228,7 +228,7 @@ final class LvalScriptsE {
 
         // Sylvan Komushroomo : « flipped face-up » (Invocation Flip, attaque, effet).
         add(r, 99641328L,
-                on("spores", EffectType.TRIGGER).optional().allowedInDamageStep()
+                on("flipped_spores", EffectType.TRIGGER).optional().allowedInDamageStep()
                         .when((ctx, e) -> e instanceof DuelEvent.PositionChanged p && p.uid() == ctx.source().uid && p.from() != null
                                 && !p.from().isFaceUp() && p.position().isFaceUp())
                         .condition(LvalScriptsE::hasDeck).resolve(ctx -> excavateMany(ctx, 5)),
@@ -362,11 +362,11 @@ final class LvalScriptsE {
                     ctx.restrictThisTurn(RestrictionKind.UNAFFECTED_BY_SPELLS, it);
                     ctx.restrictThisTurn(RestrictionKind.UNAFFECTED_BY_TRAPS_AURA, it);
                     ctx.restrictThisTurn(RestrictionKind.UNAFFECTED_BY_OTHER_MONSTER_EFFECTS, it);
-                    ctx.atEndPhase(end -> {
+                    ctx.atEndPhase(hook -> hook.applyOutsideChain(end -> {
                         CardInstance m = end.state().card(uid);
                         if (m == null || m.incarnation() != life || m.zone() != ZoneType.MONSTER_ZONE) return;
                         if (topOrBottom(end) == 0) end.sendToDeckTop(m); else end.sendToDeckBottom(m);
-                    });
+                    }));
                 }));
     }
 

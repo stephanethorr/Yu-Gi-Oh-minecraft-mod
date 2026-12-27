@@ -1984,7 +1984,8 @@ public final class DuelEngine {
             if (state.phase() != e.ignitionPhase() || player != state.turnPlayer() || !state.chain().isEmpty()
                     || !pendingTriggers.isEmpty()) return false;
         } else if (speed == SpellSpeed.ONE && !(openState && state.phase().isMain())) return false;
-        if (doomed.contains(c.uid) && e.type() != EffectType.FLIP) return false;                // détruit au combat : n'active plus rien
+        // détruit au combat : n'active plus rien, sauf FLIP et « flipped face-up » (clé « flipped_… », Sylvan Komushroomo)
+        if (doomed.contains(c.uid) && e.type() != EffectType.FLIP && !e.key().startsWith("flipped_")) return false;
         if (state.battleStep() == BattleStep.DAMAGE && !e.allowedInDamageStep()
                 && !(c.data.isTrap() && c.data.trapType() == TrapType.COUNTER)) return false;   // un Contre-Piège le peut toujours
         if (!state.chain().isEmpty() && (c.data.isSpell() || c.data.isTrap()) && player != state.chain().top().controller()
