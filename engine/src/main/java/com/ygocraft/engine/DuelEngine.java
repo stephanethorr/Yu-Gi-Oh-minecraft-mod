@@ -1828,8 +1828,9 @@ public final class DuelEngine {
     }
 
     private int summonedRace(int uid) {
-        CardInstance c = state.card(uid);                                   // Jeton déjà disparu : -1
-        return c == null || !c.data.isMonster() ? -1 : raceOf(c).ordinal();
+        CardInstance c = state.card(uid);
+        MonsterRace race = c == null || !c.data.isMonster() ? null : raceOf(c);
+        return race == null ? -1 : race.ordinal();                          // Jeton disparu, carte de Magical Hats : sans Type
     }
 
     /** « Cannot be Normal Summoned/Set » (une procédure d'Invocation depuis la main qui n'est pas « en plus »). */
@@ -4358,7 +4359,8 @@ public final class DuelEngine {
 
     /** Monstres que le calcul de dommages va détruire (même règle que {@link #damageCalculation}, sans effet de bord). */
     private List<CardInstance> battleLosers(CardInstance atk, CardInstance def) {
-        if (def == null) return List.of();
+        // un combattant déjà parti (Bujingi Raven, après la destruction) : plus rien à détruire au combat
+        if (def == null || def.zone() != ZoneType.MONSTER_ZONE || atk.zone() != ZoneType.MONSTER_ZONE) return List.of();
         DamageStepTiming now = state.damageTiming();
         state.setDamageTiming(DamageStepTiming.CALCULATION);   // « during damage calculation only » (Iron Core Armor)
         try {

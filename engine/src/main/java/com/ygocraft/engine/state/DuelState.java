@@ -132,6 +132,7 @@ public final class DuelState {
             c.uid = nextUid++;
             byUid.put(c.uid, c);
             all = null;
+            followHolder(c);                                  // Xyz caché par Magical Hats : ses Matériels le suivent
         });
     }
 

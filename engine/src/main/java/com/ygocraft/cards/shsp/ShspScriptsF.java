@@ -223,7 +223,7 @@ final class ShspScriptsF {
         r.register(SimpleScript.of(11682713L,
                 excavation("slash").when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.byBattle() && up(ctx.source())
                         && ctx.destroyedByBattleThisTurn(ctx.source()).stream().anyMatch(c -> c.uid == d.uid()
-                        && c.owner != ctx.controller() && c.zone() == ZoneType.GRAVEYARD))
+                        && ctx.controllerWhenItLeftTheField(c) == ctx.opponent() && c.zone() == ZoneType.GRAVEYARD))
                         .resolve(ShspScriptsF::excavateOne).build(),
                 on("regrow", EffectType.TRIGGER).optional().allowedInDamageStep().when(ShspScriptsF::milled)
                         .resolve(ctx -> { if (ctx.source().zone() == ZoneType.GRAVEYARD) ctx.returnToHand(ctx.source()); }).build()));
@@ -395,7 +395,8 @@ final class ShspScriptsF {
                             CardInstance m = ctx.equippedMonster(ctx.source());
                             return e instanceof DuelEvent.CardDestroyed d && d.byBattle() && m != null && up(m) && m == ctx.attacker()
                                     && m.attacksThisTurn() == 1 && ctx.destroyedByBattleThisTurn(m).stream()
-                                    .anyMatch(c -> c.uid == d.uid() && c.controller() != m.controller() && c.zone() == ZoneType.GRAVEYARD);
+                                    .anyMatch(c -> c.uid == d.uid() && ctx.controllerWhenItLeftTheField(c) != m.controller()
+                                            && c.zone() == ZoneType.GRAVEYARD);
                         })
                         .resolve(ctx -> {
                             CardInstance m = ctx.equippedMonster(ctx.source());
