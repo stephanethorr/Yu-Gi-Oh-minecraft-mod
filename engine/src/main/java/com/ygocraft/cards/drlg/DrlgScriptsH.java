@@ -22,8 +22,6 @@ import static com.ygocraft.engine.effect.EffectType.*;
 final class DrlgScriptsH {
     private DrlgScriptsH() {}
 
-    private static final long SABATIEL = 80831721L;
-
     static void register(CardScriptRegistry r) {
         // Magic Hand — carte(s) ajoutées du Deck à la main adverse (hors pioche) : envoi au Cimetière et 800.
         add(r, 22530212L, on("magic", TRIGGER).optional().canMissTiming().inflictsDamage(EffectParts.DamageThreat.OPPONENT)
@@ -72,7 +70,7 @@ final class DrlgScriptsH {
                 }));
 
         // Sabatiel - The Philosopher's Stone
-        add(r, SABATIEL,
+        add(r, 80831721L,
                 on("activate", CARD_ACTIVATION)
                         .condition(ctx -> ctx.state().player(ctx.controller()).graveyard().stream()
                                 .anyMatch(c -> c.data.isMonster() && Filters.nameOf(c).contains("Winged Kuriboh")) && !fusionSpells(ctx).isEmpty())
@@ -85,7 +83,7 @@ final class DrlgScriptsH {
                         }),
                 on("grave_stone", IGNITION)
                         .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && stones(ctx).size() >= 3)
-                        .cost(Cost.of(ctx -> stones(ctx).size() >= 3, ctx -> stones(ctx).stream().limit(3).toList().forEach(ctx::banish)))
+                        .cost(Cost.of(ctx -> stones(ctx).size() >= 3, ctx -> stones(ctx).stream().limit(3).toList().forEach(c -> ctx.banish(c))))
                         .target(Targeting.exactly(1, Filters.faceUpMonster()))
                         .resolve(ctx -> {
                             CardInstance t = ctx.target(0);
@@ -197,7 +195,7 @@ final class DrlgScriptsH {
     }
 
     private static List<CardInstance> stones(EffectContext ctx) {
-        return ctx.state().player(ctx.controller()).graveyard().stream().filter(c -> c.data.id() == SABATIEL).toList();
+        return ctx.state().player(ctx.controller()).graveyard().stream().filter(c -> Filters.hasName(c, "Sabatiel - The Philosopher's Stone")).toList();
     }
 
     /** « Synchro Monster you control destroyed and sent to the GY » par l'événement en cours. */
