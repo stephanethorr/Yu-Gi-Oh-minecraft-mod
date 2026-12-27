@@ -114,6 +114,8 @@ final class LvalScriptsF {
                         .when((ctx, e) -> e instanceof DuelEvent.AttackDeclared a && up(ctx.source())
                                 && ctx.attacker() != null && ctx.attacker().controller() == ctx.opponent())
                         .condition(ctx -> !opponentCards(ctx).isEmpty())
+                        .threatensMonsters((ctx, below) -> !ctx.state().player(ctx.opponent()).monsters().isEmpty())
+                        .destroysSpellTraps(ctx -> !spellTrapsAndField(ctx, ctx.opponent()).isEmpty())
                         .resolve(ctx -> ctx.destroyAll(opponentCards(ctx))),
                 on("mimic", EffectType.IGNITION).oncePerTurn()
                         .condition(ctx -> up(ctx.source()) && holds(ctx, "Number 69: Heraldry Crest"))
@@ -239,7 +241,7 @@ final class LvalScriptsF {
                         }));
 
         // Utopia Buster
-        add(r, 30341772L, on("activate", EffectType.CARD_ACTIVATION).inflictsDamage(DamageThreat.OPPONENT)
+        add(r, 30341772L, on("activate", EffectType.CARD_ACTIVATION).inflictsDamage(DamageThreat.OPPONENT).threatensMonsters()
                 .condition(ctx -> ctx.state().player(ctx.controller()).monsters().stream().anyMatch(c -> utopia(ctx, c))
                         && !weakest(ctx).isEmpty())
                 .resolve(ctx -> {
@@ -370,9 +372,11 @@ final class LvalScriptsF {
                             var seen = ctx.state().player(ctx.opponent()).monsters().stream()
                                     .collect(Collectors.toMap(c -> c.uid, CardInstance::incarnation));
                             CardFilter them = (x, c) -> Integer.valueOf(c.incarnation()).equals(seen.get(c.uid));
-                            ctx.restrictThisTurn(RestrictionKind.MUST_ATTACK, them);
                             if (!up(me)) return;
                             int uid = me.uid, life = me.incarnation();
+                            // « must attack this card » : sans cette carte sur le Terrain, plus d'obligation
+                            ctx.restrictThisTurn(RestrictionKind.MUST_ATTACK, (x, c) -> them.test(x, c)
+                                    && x.state().card(uid) != null && x.state().card(uid).incarnation() == life);
                             ctx.restrictThisTurn(RestrictionKind.LURE, (x, c) -> c.uid == uid && c.incarnation() == life);
                             ctx.restrictThisTurn(RestrictionKind.LURED, them);
                         }),

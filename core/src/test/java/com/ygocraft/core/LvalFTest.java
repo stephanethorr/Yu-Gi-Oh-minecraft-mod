@@ -409,4 +409,17 @@ class LvalFTest {
         d.settle();
         assertEquals(ZoneType.HAND, zone(d, argent));
     }
+
+    @Test
+    void chaosHeartSilenceCannotBeNegated() {
+        RealDuel d = fresh();
+        CardInstance chaos = xyz(d, "Number C92: Heart-eartH Chaos Dragon", 0, "Number 92: Heart-eartH Dragon");
+        CardInstance drain = field(d, "Skill Drain", 1), beaver = d.monster("Beaver Warrior", 1);
+        field(d, "Sogen", 1);
+        assertEquals(1400, d.atk(beaver));
+        assertNotNull(drain);
+        d.activate(0, chaos, "sure_silence");
+        d.settle();
+        assertEquals(1200, d.atk(beaver), "Sogen annulé malgré Skill Drain");
+    }
 }
