@@ -309,12 +309,13 @@ final class LvalScriptsF {
                             if (found.isEmpty()) return;
                             CardInstance x = ctx.select("ygocraft.select.special_summon", found, 1, 1).getFirst();
                             ctx.rankUpSummon(x, t, ctx.choosePosition(x));
+                            ctx.setCardCounter(x, "argent", ctx.source().uid + 1);   // « tant qu'au Cimetière » : pas sa propre Invocation
                         }),
                 on("argent_back", EffectType.TRIGGER).optional()
                         .when((ctx, e) -> {
                             if (ctx.source().zone() != ZoneType.GRAVEYARD || !(e instanceof DuelEvent.Summoned s) || !s.type().isSpecial()) return false;
                             CardInstance m = ctx.state().card(s.uid());
-                            return m != null && up(m) && m.controller() == ctx.controller() && m.data.monster().isXyz() && m.rank() >= 5;
+                            return m != null && ctx.cardCounter(m, "argent") != ctx.source().uid + 1 && up(m) && m.controller() == ctx.controller() && m.data.monster().isXyz() && m.rank() >= 5;
                         })
                         .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && !ctx.usedOncePerDuel("argent_chaos"))
                         .cost(Cost.of(ctx -> !ctx.usedOncePerDuel("argent_chaos"), ctx -> ctx.markUsedOncePerDuel("argent_chaos")))
