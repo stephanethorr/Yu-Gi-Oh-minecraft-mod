@@ -16,6 +16,8 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
   au Cimetière). Pourquoi : limite commune aux retours différés du moteur.
 - Archfiend Giant : si la destruction arrive après qu'un effet a déjà modifié le duel, les 500 LP sont payés sans demander.
   Pourquoi : même limite que Lead Yoke (le moteur ne peut plus poser de question à ce moment).
+- Mistake (comme Thunder King Rai-Oh) : les cartes qui cherchent dans le Deck restent activables (sans effet). Pourquoi : les effets ne déclarent pas qu'ils ajoutent une carte du Deck à la main.
+
 - Battlin' Boxer Lead Yoke : si la destruction arrive après qu'un effet a déjà modifié le duel (« A, puis détruisez »), le Matériel
   est détaché sans demander. Pourquoi : le moteur ne peut plus poser de question à ce moment (même limite que les Unions).
 - Ultimate Offering enchaînée deux fois : la réponse rejouée du 2e maillon peut ne plus être une Invocation légale ; rien ne
@@ -1473,7 +1475,7 @@ lieu des monstres présents au début de la Battle Phase.
 - Iron Chain Coil : le bonus reste si la cible est retournée face verso puis recto.
 - Nettles se remplace sans poser la question (« you can »).
 - Turbo Synchron peut proposer son 2e effet sans monstre assez faible en main.
-- Thunder King Rai-Oh : les cartes de recherche restent activables (sans effet).
+- Thunder King Rai-Oh, Mistake : les cartes de recherche restent activables (sans effet) ; les effets ne déclarent pas qu'ils cherchent dans le Deck, donc impossible de refuser l'activation.
 - Confusion Chaff : les fenêtres du Damage Step sont sautées, les déclencheurs obligatoires non bloqués.
 - Colossal Fighter/Assault Mode : ininvocable tant que « Assault Mode Activate » (CRMS) n'est pas dans le mod.
 

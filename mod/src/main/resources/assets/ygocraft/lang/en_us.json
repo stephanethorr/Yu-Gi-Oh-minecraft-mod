@@ -1877,5 +1877,8 @@
   "ygocraft.select.set_opponent_spell": "Choose the Spell to Set on your side",
   "ygocraft.select.borz_reveal": "Reveal 3 \"Noble Arms\" cards",
   "ygocraft.select.kappa_stat": "Gain 1000 ATK or DEF?",
-  "ygocraft.option.kappa_def": "+1000 DEF"
+  "ygocraft.option.kappa_def": "+1000 DEF",
+  "ygocraft.ui.action.activate.takeoff": "Special Summon",
+  "ygocraft.ui.action.activate.drone": "Call a Token",
+  "ygocraft.ui.action.activate.seize": "Take control"
 }

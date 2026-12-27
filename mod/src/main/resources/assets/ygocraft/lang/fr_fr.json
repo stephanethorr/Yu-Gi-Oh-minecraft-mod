@@ -1877,5 +1877,8 @@
   "ygocraft.select.set_opponent_spell": "Choisissez la Magie à Poser de votre côté",
   "ygocraft.select.borz_reveal": "Révélez 3 cartes « Noble Arms »",
   "ygocraft.select.kappa_stat": "Gagner 1000 ATK ou DEF ?",
-  "ygocraft.option.kappa_def": "+1000 DEF"
+  "ygocraft.option.kappa_def": "+1000 DEF",
+  "ygocraft.ui.action.activate.takeoff": "Invoquer (Spé)",
+  "ygocraft.ui.action.activate.drone": "Appeler 1 Jeton",
+  "ygocraft.ui.action.activate.seize": "Contrôler"
 }
