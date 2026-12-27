@@ -115,7 +115,7 @@ final class DrlgScriptsE {
                     List<CardInstance> found = thousandExtra(ctx, targets.getFirst().rank());
                     if (found.isEmpty()) return;
                     CardInstance x = ctx.select("ygocraft.select.special_summon", found, 1, 1).getFirst();
-                    if (!ctx.specialSummon(x, ctx.controller(), ctx.choosePosition(x))) return;
+                    if (!ctx.specialSummonFromExtra(x, ctx.choosePosition(x))) return;
                     targets.forEach(t -> ctx.attachMaterial(t, x));
                 }));
 

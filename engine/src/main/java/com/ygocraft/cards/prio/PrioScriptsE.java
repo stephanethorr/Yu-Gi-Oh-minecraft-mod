@@ -184,7 +184,10 @@ final class PrioScriptsE {
                             if (firsts.isEmpty()) return;
                             CardInstance first = ctx.select("ygocraft.select.special_summon", firsts, 1, 1).getFirst();
                             String upgrade = upgradeName(first);
-                            if (!ctx.specialSummon(first, ctx.controller(), ctx.choosePosition(first))) return;
+                            BattlePosition pos = ctx.choosePosition(first);
+                            boolean done = first.zone() == ZoneType.EXTRA_DECK ? ctx.specialSummonFromExtra(first, pos)
+                                    : ctx.specialSummon(first, ctx.controller(), pos);
+                            if (!done) return;
                             List<CardInstance> seconds = extra(ctx).stream()
                                     .filter(x -> x.data.name().startsWith(upgrade) && ctx.rankUpSummonable(x, first)).toList();
                             if (seconds.isEmpty()) return;
@@ -234,7 +237,7 @@ final class PrioScriptsE {
                     List<CardInstance> found = extraOfRank(ctx, sum);
                     if (found.isEmpty()) return;
                     CardInstance x = ctx.select("ygocraft.select.special_summon", found, 1, 1).getFirst();
-                    if (!ctx.specialSummon(x, ctx.controller(), ctx.choosePosition(x))) return;
+                    if (!ctx.specialSummonFromExtra(x, ctx.choosePosition(x))) return;
                     if (ctx.source().zone() == ZoneType.SPELL_TRAP_ZONE) ctx.attachMaterial(ctx.source(), x);
                 }));
 
