@@ -197,7 +197,7 @@ final class DrlgScriptsG {
                             var found = scythes(ctx);
                             CardInstance me = ctx.source();
                             if (found.isEmpty() || !faceUpMonster(me) || ctx.state().player(ctx.controller()).freeSpellTrapZone() < 0) return;
-                            CardInstance s = ctx.select("ygocraft.select.equip", found, 1, 1).getFirst();
+                            CardInstance s = ctx.select("ygocraft.select.equip_from_deck", found, 1, 1).getFirst();
                             ctx.equipWithoutActivating(s, me);
                             ctx.shuffleDeck(ctx.controller());
                         }).build(),
@@ -278,6 +278,7 @@ final class DrlgScriptsG {
 
         // Final Fusion
         r.register(SimpleScript.of(89719143L, on("activate", EffectType.CARD_ACTIVATION).allowedInDamageStep()
+                .inflictsDamage(com.ygocraft.engine.effect.EffectParts.DamageThreat.BOTH)
                 .condition(ctx -> ctx.state().phase() == Phase.BATTLE && ctx.state().damageTiming() == null
                         && fusion(ctx.attacker()) && fusion(ctx.attackTarget()))
                 .target(Targeting.exactly(2, (ctx, c) -> c == ctx.attacker() || c == ctx.attackTarget()))

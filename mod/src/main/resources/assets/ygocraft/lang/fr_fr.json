@@ -1941,5 +1941,6 @@
   "ygocraft.select.level_3to5": "Annoncez un Niveau (3 à 5)",
   "ygocraft.option.level_4": "Niveau 4",
   "ygocraft.option.level_5": "Niveau 5",
-  "ygocraft.select.detach_or_hand": "Détachez (ou 1 carte de la main : Xyz Override)"
+  "ygocraft.select.detach_or_hand": "Détachez (ou 1 carte de la main : Xyz Override)",
+  "ygocraft.ui.action.activate.crown": "Sacrifice"
 }

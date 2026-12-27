@@ -121,7 +121,7 @@ final class PrioScriptsG {
                         .restriction(RestrictionKind.MAY_TRIBUTE_ONE_IF, (ctx, c) -> ctx.wasTributeSummoned(c)).build(),
                 on("one_tribute_set", EffectType.CONTINUOUS)
                         .restriction(RestrictionKind.MAY_SET_WITH_ONE_TRIBUTE_TOO, (ctx, c) -> false).build(),
-                on("scorch", EffectType.TRIGGER).makesDiscard()
+                on("scorch", EffectType.TRIGGER).makesDiscard().inflictsDamage(com.ygocraft.engine.effect.EffectParts.DamageThreat.OPPONENT)
                         .when(PrioScriptsG::tributeSummoned)
                         .resolve(ctx -> {
                             var hand = List.copyOf(ctx.state().player(ctx.opponent()).hand());
@@ -232,7 +232,8 @@ final class PrioScriptsG {
     private static void others(CardScriptRegistry r) {
         // Snow Plow Hustle Rustle
         r.register(SimpleScript.of(24731453L,
-                on("plow", EffectType.TRIGGER).optional().fromHand().specialSummons()
+                on("plow", EffectType.TRIGGER).optional().fromHand().specialSummons().destroysSpellTraps(ctx -> true)
+                        .inflictsDamage(com.ygocraft.engine.effect.EffectParts.DamageThreat.OPPONENT)
                         .when((ctx, e) -> {
                             if (ctx.source().zone() != ZoneType.HAND || !(e instanceof DuelEvent.AttackDeclared a) || a.targetUid() > 0) return false;
                             CardInstance foe = ctx.state().card(a.attackerUid());
