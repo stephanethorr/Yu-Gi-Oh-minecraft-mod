@@ -1852,5 +1852,8 @@
   "ygocraft.ui.action.activate.wolf_call": "Summon",
   "ygocraft.ui.action.activate.zereort_zero": "ATK to 0",
   "ygocraft.ui.action.activate.mist": "ATK to 0",
-  "ygocraft.option.harpie_dancer": "Normal Summon a WIND monster?"
+  "ygocraft.option.harpie_dancer": "Normal Summon a WIND monster?",
+  "ygocraft.ui.action.activate.takeoff": "Special Summon",
+  "ygocraft.ui.action.activate.drone": "Call a Token",
+  "ygocraft.ui.action.activate.seize": "Take control"
 }

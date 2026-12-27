@@ -1852,5 +1852,8 @@
   "ygocraft.ui.action.activate.wolf_call": "Invoquer",
   "ygocraft.ui.action.activate.zereort_zero": "ATK à 0",
   "ygocraft.ui.action.activate.mist": "ATK à 0",
-  "ygocraft.option.harpie_dancer": "Invoquer Normalement un monstre VENT ?"
+  "ygocraft.option.harpie_dancer": "Invoquer Normalement un monstre VENT ?",
+  "ygocraft.ui.action.activate.takeoff": "Invoquer (Spé)",
+  "ygocraft.ui.action.activate.drone": "Appeler 1 Jeton",
+  "ygocraft.ui.action.activate.seize": "Contrôler"
 }
