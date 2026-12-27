@@ -51,6 +51,7 @@ class CardTextAuditTest {
             Map.entry("4141820:banish", "Djinn : le bannissement depuis le Cimetière est une règle moteur (RITUAL_FROM_GRAVEYARD)"),
             Map.entry("3167573:draw", "« except by drawing » : la pioche ne déclenche pas la carte (elle écoute CardMoved, pas CardDrawn)"),
             Map.entry("71564252:draw", "« except by drawing them » : exception à l'interdiction de recherche (NO_SEARCH), pas une pioche"),
+            Map.entry("59305593:draw", "« except by drawing them » : exception à l'interdiction de recherche (NO_SEARCH), pas une pioche"),
             Map.entry("62892347:destroy", "Arcana Force LODT : effets de pièce partagés (LodtScriptsA.coinEffects)"),
             Map.entry("62892347:negate", "Arcana Force LODT : effets de pièce partagés (LodtScriptsA.coinEffects)"),
             Map.entry("69831560:destroy", "Arcana Force LODT : effets de pièce partagés (LodtScriptsA.coinEffects)"),
