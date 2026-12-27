@@ -1197,6 +1197,7 @@
         "Upstart Goblin": 3,
         "Basic Insect": 2
       }
-    }
+    },
+    {"name": "Test LVAL - Cimetière et Ghostrick", "try": ["Overlay Booster, Overlay Sentinel, Gorgonic Golem au Cimetière : un clic sur la carte ET le bouton « Cimetière : <carte> » en bas à gauche doivent activer l'effet.", "Ghostrick-Go-Round en Battle Phase : deux boutons « Cacher Ghostrick » / « Retourner ».", "Gravekeeper's Oracle : il s'Invoque avec 1 seul « Gravekeeper's », puis une question propose les combinaisons d'effets.", "Cyber Repair Plant : trois boutons (ajouter du Deck / remettre au Deck / les deux).", "Xyz Override : détacher un Matériel en payant avec une carte de la main.", "Rainbow Kuriboh : quand tu es attaqué, il s'équipe à l'attaquant et l'arrête."], "cards": {"Overlay Booster": 3, "Overlay Sentinel": 3, "Gorgonic Golem": 3, "Ghostrick-Go-Round": 3, "Ghostrick Lantern": 3, "Gravekeeper's Oracle": 2, "Gravekeeper's Ambusher": 2, "Necrovalley": 2, "Cyber Repair Plant": 3, "Cyber Dragon": 3, "Xyz Override": 2, "Rainbow Kuriboh": 3, "Pot of Greed": 3, "Graceful Charity": 3, "Upstart Goblin": 2}}
   ]
 }
