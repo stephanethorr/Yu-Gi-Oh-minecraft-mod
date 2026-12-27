@@ -1453,6 +1453,7 @@ public final class DuelEngine {
         int zone = side == player ? state.player(side).freeMonsterZone() : state.player(side).freeMonsterZoneUncapped();
         if (zone < 0) return E_NO_ZONE;
         if (proc.lpCost() > 0) new Ctx(m, player, List.of()).paying().payLifePoints(proc.lpCost());   // Andro Sphinx
+        if (hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_ONCE_PER_TURN)) new Ctx(m, player, List.of()).markUsedOncePerDuel("procedure:" + m.data.id() + ":" + state.turnNumber());
         if (aCounters) {                                                  // 1 de chaque monstre choisi, ou 2 du seul choisi
             Ctx paying = new Ctx(m, player, List.of()).paying();
             for (CardInstance c : mats)

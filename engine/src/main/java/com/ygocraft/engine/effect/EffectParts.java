@@ -1090,6 +1090,8 @@ public final class EffectParts {
         MAY_DESTROY_INSTEAD,
         /** « If this card would be destroyed by a card effect, you can pay 500 LP instead » (Archfiend Giant), une fois tant que face recto : le filtre porte les conditions. */
         MAY_PAY_500_INSTEAD_OF_EFFECT,
+        /** « You can only Special Summon "X" once per turn this way » : marqué dès la procédure (une Invocation annulée compte) ; lu par usedOncePerDuel("procedure:id:tour") */
+        PROCEDURE_ONCE_PER_TURN,
         /** Les effets (activés ou continus) des monstres face recto concernés sont annulés (Koa'ki Meiru Powerhand). */
         NEGATE_FIELD_EFFECTS_OF,
         /** Les effets activés des monstres concernés sont annulés, d'où qu'ils soient activés (Koa'ki Meiru Doom). */

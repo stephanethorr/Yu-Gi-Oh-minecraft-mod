@@ -304,13 +304,13 @@ final class ShspScriptsC {
 
         // Archfiend Commander
         card(r, 68371799L,
-                on("procedure", EffectType.CONTINUOUS).handSpecialSummon(ctx -> !ctx.usedThisTurn("commander")
+                on("procedure", EffectType.CONTINUOUS).handSpecialSummon(ctx -> !ctx.usedOncePerDuel("procedure:" + ctx.source().data.id() + ":" + ctx.state().turnNumber())
                         && onField(ctx.state().player(ctx.controller())).anyMatch(c -> c.isFaceUp() && archfiend(c))),
+                own(RestrictionKind.PROCEDURE_ONCE_PER_TURN),
                 on("oath", EffectType.CONTINUOUS).onEvent(new EventListener() {
                     @Override public void on(EffectContext ctx, DuelEvent e) {
                         if (!(e instanceof DuelEvent.Summoned s) || s.uid() != ctx.source().uid
                                 || !ctx.summonedByOwnProcedure(ctx.source())) return;
-                        ctx.markUsedThisTurn("commander");
                         ctx.forbidAttackUntilTurn(ctx.source(), ctx.state().turnNumber());
                     }
                     @Override public boolean evenIfNegated() { return true; }

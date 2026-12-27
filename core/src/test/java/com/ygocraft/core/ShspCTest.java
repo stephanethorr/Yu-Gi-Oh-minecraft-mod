@@ -494,4 +494,16 @@ class ShspCTest {
         finish(d);
         assertEquals(ZoneType.GRAVEYARD, zone(d, keep));
     }
+
+    @Test
+    void aNegatedCommanderSummonStillUsesTheOncePerTurn() {
+        RealDuel d = main();
+        CardInstance one = d.hand(COMMANDER, 0), two = d.hand(COMMANDER, 0), judgment = d.setCard("Solemn Judgment", 1);
+        d.monster(GIANT, 0);
+        procedure(d, 0, one);
+        d.activate(1, judgment);
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, one));
+        assertFalse(tryProcedure(d, 0, two));
+    }
 }
