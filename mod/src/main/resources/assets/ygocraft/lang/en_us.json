@@ -1889,5 +1889,7 @@
   "ygocraft.ui.marker.shown_pumpkin": "Pumpkin Counters: %s",
   "ygocraft.select.position_change": "Choose the monster to turn to face-up Attack",
   "ygocraft.ui.action.activate.spin#hide": "Set a Ghostrick",
-  "ygocraft.ui.action.activate.spin#show": "Flip face-up"
+  "ygocraft.ui.action.activate.spin#show": "Flip face-up",
+  "ygocraft.ui.action.activate.jewel_feed": "Attach material",
+  "ygocraft.ui.action.activate.grave_prison": "Banish: protect"
 }

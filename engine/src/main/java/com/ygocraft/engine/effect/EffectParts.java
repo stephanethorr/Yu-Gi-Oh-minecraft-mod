@@ -292,8 +292,8 @@ public final class EffectParts {
     public record Declaration(String promptKey, java.util.List<String> optionKeys) {}
 
     /** Voir {@link Targeting#eachPlayer}. */
-    public record PerPlayer(java.util.function.BiFunction<EffectContext, Integer, java.util.List<com.ygocraft.engine.state.CardInstance>> choices)
-            implements CardFilter {
+    public record PerPlayer(java.util.function.BiFunction<EffectContext, Integer, java.util.List<com.ygocraft.engine.state.CardInstance>> choices,
+                            int min) implements CardFilter {
         @Override public boolean test(EffectContext ctx, com.ygocraft.engine.state.CardInstance c) {
             return choices.apply(ctx, 0).contains(c) || choices.apply(ctx, 1).contains(c);
         }
@@ -355,7 +355,12 @@ public final class EffectParts {
          * joueur sans candidate est sauté (exiger les deux = à mettre dans la condition). Cibles lues à la résolution.
          */
         public static Targeting eachPlayer(java.util.function.BiFunction<EffectContext, Integer, List<CardInstance>> choices) {
-            return new Targeting(0, 0, new PerPlayer(choices), null, true, null);
+            return new Targeting(0, 0, new PerPlayer(choices, 1), null, true, null);
+        }
+
+        /** « Your opponent can target 1 … » : l'adversaire choisit 0 ou 1 cible à l'activation (Dynatherium). */
+        public static Targeting opponentMayTarget(java.util.function.Function<EffectContext, List<CardInstance>> choices) {
+            return new Targeting(0, 0, new PerPlayer((ctx, p) -> p == ctx.controller() ? List.of() : choices.apply(ctx), 0), null, true, null);
         }
 
         public static Targeting exactly(int n, CardFilter f) { return new Targeting(n, n, f); }
@@ -603,6 +608,8 @@ public final class EffectParts {
         SHARED_BATTLE_DAMAGE,
         /** l'effet d'un monstre qui cible seulement le monstre concerné est annulé (Chaos Command Magician) */
         NEGATE_TARGETING_MONSTER_EFFECTS,
+        /** « negate » : tout effet de monstre qui a ciblé une carte concernée (à l'activation) est annulé à sa résolution (Skill Prisoner) */
+        NEGATE_MONSTER_EFFECTS_THAT_TARGETED,
         /** pendant le tour de son adversaire, l'ATK d'origine du monstre qui combat le monstre concerné vaut 200 pendant le Damage Step (Cat's Ear Tribe) */
         BATTLER_ORIGINAL_ATK_200,
         /**

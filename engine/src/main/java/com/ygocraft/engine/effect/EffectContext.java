@@ -694,6 +694,9 @@ public interface EffectContext {
     /** ATK d'origine d'un monstre : l'ATK imprimée, sauf si un effet l'a remplacée (Adhesion Trap Hole, Cat's Ear Tribe…). */
     int originalAtk(CardInstance c);
 
+    /** Ce monstre peut déjà attaquer plus d'une fois (EDOPro : EFFECT_EXTRA_ATTACK) ; « attaquer chaque monstre » ne compte pas. */
+    boolean hasExtraAttack(CardInstance c);
+
     /**
      * L'ATK d'origine du monstre face recto devient {@code value} (EDOPro : {@code EFFECT_SET_BASE_ATTACK}) tant qu'il reste
      * face recto sur le Terrain, ou jusqu'à {@code until} ; le dernier remplacement l'emporte, les modifications d'ATK

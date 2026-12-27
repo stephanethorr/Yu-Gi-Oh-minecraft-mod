@@ -1889,5 +1889,7 @@
   "ygocraft.ui.marker.shown_pumpkin": "Compteurs Citrouille : %s",
   "ygocraft.select.position_change": "Choisissez le monstre à passer en Attaque",
   "ygocraft.ui.action.activate.spin#hide": "Cacher Ghostrick",
-  "ygocraft.ui.action.activate.spin#show": "Retourner"
+  "ygocraft.ui.action.activate.spin#show": "Retourner",
+  "ygocraft.ui.action.activate.jewel_feed": "Ajouter Matériel",
+  "ygocraft.ui.action.activate.grave_prison": "Bannir : protége"
 }
