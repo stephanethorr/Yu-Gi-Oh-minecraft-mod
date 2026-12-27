@@ -56,6 +56,8 @@ Lis `CLAUDE.md` en entier (court).
 
 ### Recettes de création de cartes (à enrichir à CHAQUE session, voir le point 4)
 
+- CI : après un run vert, `tools/ci-durations.sh` reprend les vraies durées des classes (les mesures locales faussent la répartition des 5 machines).
+- Fusion : après `merge-lots.sh`, lancer la suite COMPLÈTE avant de croire à « compile OK » (un lot peut changer le type d'une liste partagée sans erreur de compilation).
 - Lots en parallèle, sans rien réécrire : `tools/import-lot.py`, puis `tools/split-lots.py cartes.txt "Arch1" "Arch2,Arch3" _ …` (un argument par lot), consignes toutes prêtes dans `docs/AGENT_CONSIGNES.md`, prompts de 3 lignes.
 - CI : la tâche « tests » tourne sur 4 machines (`-Pshard=i/4`, équilibrées par `tools/durations.txt`) ; recopier `build/local-test/durations.txt` dans ce fichier en fin de session.
 - Écrans : bloquer le clic ne suffit pas, bloquer aussi le relâchement (`allowMouseRelease`) hors du panneau, sinon Minecraft jette la pile tenue.

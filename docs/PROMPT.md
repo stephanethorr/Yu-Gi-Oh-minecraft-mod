@@ -25,13 +25,14 @@ BANLIST : interdis les pires cartes qui empêchent de jouer, limite les autres. 
 TESTS : un maximum. Au moins un par carte plus les cas limites ; chaque bug = un test ; fuzz des nouvelles cartes et
 croisé entre lots. Après les agents de cartes, lance UN SEUL agent de vérification (rôles « joueur », « écran » et « fidélité »)
 sur la branche fusionnée. Garde 6 à 8 agents de cartes et des lots de la même taille.
-Suite complète verte et tools/mod-compile.sh avant tout push sur main. Jamais de push forcé.
+Suite complète verte et tools/mod-compile.sh avant tout push sur main (« compile OK » après fusion ne suffit pas). Jamais de push forcé.
+Relis les rapports : tout écart annoncé est renvoyé à son agent avant la fusion ; exige le rôle « écran » par le protocole.
 TOKENS : un agent = 20 cartes au plus ; grep sur docs/AGENT_API.md ; ne lis jamais un gros fichier entier.
 
 FIN : attends tous les retours, tools/merge-lots.sh, relis le moteur et un échantillon de chaque agent, banlist,
 test_decks, docs, liste, docs/PROMPT.md. Ménage des branches : lance le workflow « Ménage des branches » (case
 Supprimer, sans « vieilles »). CI verte, vérifie dernier-build, donne le lien du .jar et un résumé (fait / pas fait /
-reste). Préviens-moi quand le .jar est prêt. Compare la durée de CI (référence : dernier run vert de main ; +50 % = dis-le et corrige).
+reste). Préviens-moi quand le .jar est prêt. Compare la durée de CI (référence : dernier run vert de main ; +50 % = dis-le et corrige), puis tools/ci-durations.sh.
 Au moins une amélioration de chaque : CI, tests, fuzz, tokens, avec avant/après. Ne lance rien pour la suite ;
 termine par le prompt suivant (celui-ci mis à jour).
 ```

@@ -5,20 +5,13 @@ Produit spécial sans aucune carte nouvelle à sa date : ne pas le créer, retir
 Consigne du propriétaire (2026-12-23) : UNE SEULE liste (lots parallèles : tranches contiguës). Prendre toujours la PREMIÈRE ligne, spéciale ou classique, dans
 l'ordre de sortie TCG ; ne jamais avancer les classiques d'un côté et les spéciaux de l'autre. Une ligne validée (CI verte) est SUPPRIMÉE.
 
-Déjà dans le mod : tout ce qui est sorti jusqu'au 2014-01-18 (Legacy of the Valiant Sneak Peek).
+Déjà dans le mod : tout ce qui est sorti jusqu'au 2014-03-28 (Premium Gold).
 
 Source : API YGOPRODeck (`cardsets.php`, relevé du 2026-12-26), nombre de cartes entre parenthèses. Prix et règles : `CLAUDE.md`, règle 16.
 Avant une ligne, vérifier qu'elle n'est pas déjà importée sous un autre nom ou un autre code. Plusieurs petites lignes voisines = un seul lot.
 
 ## Liste
 
-- [ ] 2014-01-24 · LVAL · Legacy of the Valiant (100)
-- [ ] 2014-02-06 · SDCR · Cyber Dragon Revolution Structure Deck (38)
-- [ ] 2014-02-07 · AP04 · Astral Pack Four (26)
-- [ ] 2014-02-21 · SP14 · Star Pack 2014 (50)
-- [ ] 2014-03-07 · LVAL · Legacy of the Valiant: Deluxe Edition (4)
-- [ ] 2014-03-13 · JUMP · Weekly Shonen Jump March 2014 (1)
-- [ ] 2014-03-28 · PGLD · Premium Gold (90)
 - [ ] 2014-04-04 · FFSE · Fire Fists: Special Edition (1)
 - [ ] 2014-04-25 · DRLG · Dragons of Legend (51)
 - [ ] 2014-05-10 · PRIO · Primal Origin Sneak Peek (1)

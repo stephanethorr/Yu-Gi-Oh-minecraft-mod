@@ -44,6 +44,9 @@ Chaque aller-retour relit tout ton contexte : groupe les commandes et les lectur
 - Fin : envoie au chef, par `send_message`, un rapport de 20 lignes max : fait, pas fait, raccourcis, fichiers communs
   touchés, cartes à essayer, une idée.
 
+- Scripts de référence EDOPro : `curl https://raw.githubusercontent.com/ProjectIgnis/CardScripts/master/official/c<passcode>.lua` (réseau ouvert), pour chaque carte.
+- Effet activé au Cimetière : clé préfixée `grave_` (sinon pas de bouton).
+
 Pièges : balayage de `state.allCards()` = `anyDeclares(kind)` puis `mayDeclare()` avant `effectsOf()`/`effectsNegated()` ;
 pas de recherche linéaire sur le catalogue ; un FLIP se résout après la Damage Step (`ctx.attacker()` vide) ; NPE du fuzz :
 Jetons et Pièges-Monstres disparus, cartes sans ATK/DEF, limites de zone ; textes de cartes sur plusieurs lignes ;
