@@ -439,7 +439,7 @@
   "ygocraft.binder.title": "Binder",
   "ygocraft.binder.heading": "%s's Binder",
   "ygocraft.binder.stats": "Cards: %s (%s unique) · Balance: %s",
-  "ygocraft.binder.search": "Search a card…",
+  "ygocraft.binder.search": "Search…",
   "ygocraft.binder.kind.all": "All",
   "ygocraft.binder.kind.monster": "Monsters",
   "ygocraft.binder.kind.spell": "Spells",

@@ -47,10 +47,11 @@ public final class CardDetailPanel {
                     .append(Component.literal("DEF ").withColor(0x6CB8FF)).append(Component.literal(String.valueOf(info.def())).withColor(Theme.TEXT & 0xFFFFFF)),
                     x, y, w, TEXT) + 2;
             y = wrap(g, font, Component.translatable("ygocraft.ui.level", info.level()).append(" ").append(trait("attribute", info.attribute())).append(" ")
-                    .append(trait("race", info.race())).append(" [" + info.subtype() + "]").append(info.tuner()
+                    .append(trait("race", info.race())).append(" [").append(Component.translatable("ygocraft.frame." + info.subtype())).append("]").append(info.tuner()
                     ? Component.literal(" ").append(Component.translatable("ygocraft.ability.tuner")) : Component.empty()), x, y, w, DIM) + 2;
         } else {
-            y = wrap(g, font, Component.literal(info.kind() + " (" + info.subtype() + ")"), x, y, w, DIM) + 2;
+            y = wrap(g, font, Component.translatable("ygocraft.config.rule." + info.kind() + "_type").append(" (")
+                    .append(Component.translatable("ygocraft." + info.kind() + "_type." + info.subtype())).append(")"), x, y, w, DIM) + 2;
         }
         if (extra != null) y = wrap(g, font, extra, x, y, w, GOLD) + 2;
         y = wrap(g, font, Component.literal(info.text()), x, y + 2, w, TEXT) + 4;
