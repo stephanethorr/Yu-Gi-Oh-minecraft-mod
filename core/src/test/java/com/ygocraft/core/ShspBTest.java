@@ -409,6 +409,17 @@ class ShspBTest {
         assertFalse(inHand(d, 0, "Red Duston"));
     }
 
+    @Test void mopStopsAContactFusion() {
+        Bp01WireKit k = Bp01WireKit.turn(3);
+        CardInstance x = k.mon("X-Head Cannon", 0);
+        k.mon("Y-Dragon Head", 0);
+        CardInstance xy = k.extra("XY-Dragon Cannon", 0), mop = k.hand("Magicalized Duston Mop", 0);
+        k.sync();
+        k.act(0, mop, x);
+        k.done();
+        assertFalse(k.w.engine.submit(0, new Action.ProcedureSummon(xy.uid, java.util.List.of(x.uid), Action.ANY_ZONE)).accepted());
+    }
+
     @Test void onlyOneMop() {
         RealDuel d = turn(3);
         CardInstance elf = d.monster(ELF, 0);
