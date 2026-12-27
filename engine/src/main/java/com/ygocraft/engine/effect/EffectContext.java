@@ -689,6 +689,12 @@ public interface EffectContext {
     /** Combat entre ces deux monstres hors déclaration d'attaque, dommages compris (Equip Shot). */
     void forcedBattle(CardInstance attacker, CardInstance target);
 
+    /**
+     * Calcul des dommages entre ces deux monstres pendant la résolution, sans déclaration d'attaque (EDOPro : CalculateDamage,
+     * Last Counter). @return false si l'attaquant n'est pas en Position d'Attaque ou si les deux sont du même camp
+     */
+    boolean calculateBattle(CardInstance attacker, CardInstance target);
+
     enum Until { END_OF_DAMAGE_CALCULATION, END_OF_DAMAGE_STEP, END_OF_BATTLE_PHASE, END_OF_TURN, END_OF_NEXT_TURN,
         /** « until the end of the next Damage Step that monster attacks or is attacked » (Gauntlet Warrior) */
         END_OF_NEXT_BATTLE,

@@ -8714,6 +8714,22 @@ public final class DuelEngine {
                     || atk.controller() == def.controller()) return;
             events.add(new DuelEvent.AttackDeclared(atk.uid, def.uid));
             atk.markAttacked();
+            fight(atk, def);
+        }
+
+        @Override public boolean calculateBattle(CardInstance atk, CardInstance def) {
+            if (atk.zone() != ZoneType.MONSTER_ZONE || def.zone() != ZoneType.MONSTER_ZONE || !atk.position().isAttack()
+                    || atk.controller() == def.controller()) return false;
+            silentMutation = true;
+            int a = effectiveAtk(atk), d = def.position().isAttack() ? effectiveAtk(def) : effectiveDef(def);
+            if (a > d && def.position().isAttack()) battleDamage(def.controller(), a - d, atk.uid);
+            else if (a < d) battleDamage(atk.controller(), d - a, def.uid);
+            fight(atk, def);
+            return true;
+        }
+
+        /** Retournement, mémoire du combat et destructions, sans les dommages ni la déclaration. */
+        private void fight(CardInstance atk, CardInstance def) {
             turnBattlers.put(atk.uid, new int[]{atk.incarnation(), state.turnNumber()});
             turnBattlers.put(def.uid, new int[]{def.incarnation(), state.turnNumber()});
             if (def.position() == BattlePosition.FACE_DOWN_DEFENSE) changePosition(def, BattlePosition.FACE_UP_DEFENSE);   // FLIP
