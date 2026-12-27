@@ -360,6 +360,10 @@ public interface EffectContext {
 
     /** Monstres que {@code killer} a détruits au combat ce tour-ci et qui sont (encore) au Cimetière (Vampire Baby, Sword Hunter). */
     List<CardInstance> destroyedByBattleThisTurn(CardInstance killer);
+    /** Après le calcul des dommages : le monstre adverse que {@code killer} détruit, encore sur le Terrain (sinon null). */
+    CardInstance doomedVictimOf(CardInstance killer);
+    /** Ce monstre détruit au combat sera mélangé dans le Deck au lieu d'aller au Cimetière (Evigishki Merrowgeist). */
+    void shuffleDoomedIntoDeck(CardInstance victim);
 
     /** Le joueur saute sa prochaine {@code phase} (DRAW : Time Seal ; STANDBY : Solomon's Lawbook). */
     void skipNextPhase(int player, com.ygocraft.engine.phase.Phase phase);
