@@ -1902,5 +1902,16 @@
   "ygocraft.option.oracle_7": "Les trois effets",
   "ygocraft.ui.action.activate.petrify": "ATK à 0",
   "ygocraft.ui.action.activate.grave_drain": "Affaiblir",
-  "ygocraft.ui.action.activate.bottom": "Au fond du Deck"
+  "ygocraft.ui.action.activate.bottom": "Au fond du Deck",
+  "ygocraft.select.to_deck": "Choisissez la carte à replacer sur ou sous le Deck",
+  "ygocraft.select.order_top": "Choisissez l'ordre des cartes du dessus (la 1re choisie sera au-dessus)",
+  "ygocraft.select.look_count": "Combien de cartes regarder ?",
+  "ygocraft.select.excavate_count": "Combien de cartes excaver ?",
+  "ygocraft.ui.action.activate.babylon": "Invoquer (Cim.)",
+  "ygocraft.ui.action.activate.seed": "Niveau -1",
+  "ygocraft.ui.action.activate.seed_again": "Niveau -1 (2e)",
+  "ygocraft.ui.action.activate.sylvan_seek": "Chercher Sylvan",
+  "ygocraft.ui.action.activate.sylvan_reward": "Excavation",
+  "ygocraft.ui.action.activate.peas": "Excaver",
+  "ygocraft.ui.action.activate.mountain": "Excaver (End)"
 }

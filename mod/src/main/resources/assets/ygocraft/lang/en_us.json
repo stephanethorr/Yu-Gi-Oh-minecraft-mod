@@ -1902,5 +1902,16 @@
   "ygocraft.option.oracle_7": "All three",
   "ygocraft.ui.action.activate.petrify": "ATK to 0",
   "ygocraft.ui.action.activate.grave_drain": "Weaken",
-  "ygocraft.ui.action.activate.bottom": "To Deck bottom"
+  "ygocraft.ui.action.activate.bottom": "To Deck bottom",
+  "ygocraft.select.to_deck": "Choose the card to place on the top or bottom of the Deck",
+  "ygocraft.select.order_top": "Choose the order of the top cards (the first one picked goes on top)",
+  "ygocraft.select.look_count": "How many cards will you look at?",
+  "ygocraft.select.excavate_count": "How many cards will you excavate?",
+  "ygocraft.ui.action.activate.babylon": "Summon from GY",
+  "ygocraft.ui.action.activate.seed": "Level -1",
+  "ygocraft.ui.action.activate.seed_again": "Level -1 (2nd)",
+  "ygocraft.ui.action.activate.sylvan_seek": "Search Sylvan",
+  "ygocraft.ui.action.activate.sylvan_reward": "Excavation",
+  "ygocraft.ui.action.activate.peas": "Excavate",
+  "ygocraft.ui.action.activate.mountain": "Excavate (End)"
 }

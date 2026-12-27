@@ -722,6 +722,8 @@ public interface EffectContext {
     void reduceRank(CardInstance c, int n);
     /** {@code player} a-t-il Invoqué Spécialement ce tour un monstre d'un autre Type que {@code race} (Kidmodo Dragon) ? */
     boolean specialSummonedOtherRaceThisTurn(int player, com.ygocraft.engine.card.MonsterRace race);
+    /** {@code player} a-t-il Invoqué Spécialement ce tour un monstre hors de l'archétype (même parti depuis) ? */
+    boolean specialSummonedOutsideArchetypeThisTurn(int player, String archetype);
     /** Clé de compteur : ce monstre a été Invoqué / Posé Normalement (Sinister Yorishiro). */
     String NORMAL_SUMMONED_COUNTER = "normal_summoned";
     /** Clé de compteur : ce monstre a été retourné face verso depuis son arrivée (Giganticastle perd son bonus). */
@@ -932,6 +934,8 @@ public interface EffectContext {
     String DETACH_INSTEAD_USED = "detach_instead";
 
     boolean usedThisTurn(String key);
+    /** L'effet « une fois par tour » (dur) de clé {@code group} de cette carte (par nom, pour ce joueur) a servi (« up to twice per turn »). */
+    boolean hardUsedThisTurn(String group);
     void markUsedThisTurn(String key);
 
     /** Relinquished : {@code monster} devient une Carte d'Équipement (zone Magie/Piège de {@code holder}) équipée à {@code holder}. */

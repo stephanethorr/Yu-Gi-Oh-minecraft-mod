@@ -772,6 +772,8 @@ public final class EffectParts {
         DESTROYED_INSTEAD_BY_EFFECT,
         /** les monstres concernés ne peuvent pas servir de Matériel Xyz (Mystical Fairy Elfuria) ; seulement via restrictUntilEndOfTurn */
         CANNOT_BE_XYZ_MATERIAL,
+        /** règle propre : Matériel Xyz seulement pour les Xyz que le filtre accepte (Gimmick Puppet Dreary Doll ; non annulable) */
+        XYZ_MATERIAL_ONLY_FOR,
         /** les monstres concernés ne peuvent pas être Matériel de Fusion (Magicalized Duston Mop) */
         CANNOT_BE_FUSION_MATERIAL,
         /** règle propre d'un Gémeau éveillé : « This card becomes EARTH Dinosaur-Type » (Skelesaurus) ; filtre non utilisé */

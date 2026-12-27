@@ -1290,6 +1290,7 @@ public final class DuelEngine {
     /** Xyz Remora : « cannot be used as Xyz Material, except for the Xyz Summon of a WATER monster ». */
     private boolean xyzMaterialsAllowed(CardInstance xyz, List<CardInstance> mats) {
         return mats.stream().allMatch(c -> {
+            if (hasOwnRule(c, EffectParts.RestrictionKind.XYZ_MATERIAL_ONLY_FOR) && !ownRuleAllows(c, EffectParts.RestrictionKind.XYZ_MATERIAL_ONLY_FOR, xyz)) return false;
             Object[] o = xyzOnlyFor.get(c.uid);
             return o == null || (int) o[0] != c.incarnation() || permits(o[1], xyz.data);
         });
@@ -1730,6 +1731,7 @@ public final class DuelEngine {
 
     private final int[] nonXyzSummonTurn = {-1, -1};                    // Message in a Bottle
     private final int[] specialSummonTurn = {-1, -1};                   // Scary Moth : dernier tour d'Invocation Spéciale
+    private final List<Object[]> specialSummonData = new ArrayList<>();   // {tour, joueur, carte} : survit au départ du monstre
     private final List<int[]> specialSummonOrigins = new ArrayList<>();  // {tour, joueur, uid, hors Extra Deck, Type}
 
     /** Scary Moth : déjà Invoqué Spécialement ce tour (y compris dans un maillon précédent de la chaîne en cours). */
@@ -1990,7 +1992,8 @@ public final class DuelEngine {
             if (state.phase() != e.ignitionPhase() || player != state.turnPlayer() || !state.chain().isEmpty()
                     || !pendingTriggers.isEmpty()) return false;
         } else if (speed == SpellSpeed.ONE && !(openState && state.phase().isMain())) return false;
-        if (doomed.contains(c.uid) && e.type() != EffectType.FLIP) return false;                // détruit au combat : n'active plus rien
+        // détruit au combat : n'active plus rien, sauf FLIP et « flipped face-up » (clé « flipped_… », Sylvan Komushroomo)
+        if (doomed.contains(c.uid) && e.type() != EffectType.FLIP && !e.key().startsWith("flipped_")) return false;
         if (state.battleStep() == BattleStep.DAMAGE && !e.allowedInDamageStep()
                 && !(c.data.isTrap() && c.data.trapType() == TrapType.COUNTER)) return false;   // un Contre-Piège le peut toujours
         if (!state.chain().isEmpty() && (c.data.isSpell() || c.data.isTrap()) && player != state.chain().top().controller()
@@ -4651,13 +4654,14 @@ public final class DuelEngine {
                 turnSummons.put(s.uid(), new int[]{state.card(s.uid()).incarnation(), state.turnNumber(), s.type().isSpecial() ? 1 : 0});
                 lastSummonTurn[s.player()] = state.turnNumber();
                 countSummon(s.player());
-                if (s.type().isSpecial()) specialSummons.add(new Object[]{state.turnNumber(), s.player(), state.card(s.uid()).data});
+                if (s.type().isSpecial()) specialSummons.add(new Object[]{state.turnNumber(), s.player(), state.card(s.uid())});
                 if (successTurn[s.player()] != state.turnNumber()) { successTurn[s.player()] = state.turnNumber(); successCount[s.player()] = 0; occasionCount[s.player()] = 0; }
                 successCount[s.player()]++;
                 if (occasionSeen.add(s.player())) occasionCount[s.player()]++;
                 if (s.type().isSpecial()) specialSummonTurn[s.player()] = state.turnNumber();
                 if (s.type().isSpecial()) {
                     Object[] from = arrivedFrom.get(s.uid());
+                    specialSummonData.add(new Object[]{state.turnNumber(), s.player(), state.card(s.uid())});
                     specialSummonOrigins.add(new int[]{state.turnNumber(), s.player(), s.uid(), from != null && from[0] == ZoneType.EXTRA_DECK ? 0 : 1,
                             summonedRace(s.uid())});
                 }
@@ -9402,6 +9406,10 @@ public final class DuelEngine {
             c.reduceRank(n);
         }
 
+        @Override public boolean specialSummonedOutsideArchetypeThisTurn(int player, String archetype) {
+            return specialSummonData.stream().anyMatch(s -> (int) s[0] == state.turnNumber() && (int) s[1] == player
+                    && !com.ygocraft.engine.effect.Filters.isArchetype((CardInstance) s[2], archetype));
+        }
         @Override public boolean specialSummonedOtherRaceThisTurn(int player, com.ygocraft.engine.card.MonsterRace race) {
             return specialSummonOrigins.stream().anyMatch(s -> s[0] == state.turnNumber() && s[1] == player && s[4] != race.ordinal());
         }
@@ -9738,6 +9746,8 @@ public final class DuelEngine {
         }
 
         @Override public boolean usedThisTurn(String key) { return softOptUsed.contains(source.uid + ":shared:" + key); }
+
+        @Override public boolean hardUsedThisTurn(String group) { return hardOptUsed.contains(controller + ":" + source.data.id() + ":" + group); }
 
         @Override public void markUsedThisTurn(String key) { silentMutation = true; softOptUsed.add(source.uid + ":shared:" + key); }
 
