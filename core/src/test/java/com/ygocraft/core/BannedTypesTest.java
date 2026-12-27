@@ -3,6 +3,8 @@ package com.ygocraft.core;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import com.ygocraft.core.catalog.CardPrinting;
+import com.ygocraft.core.catalog.CardSetInfo;
 import com.ygocraft.core.catalog.InMemoryCardCatalog;
 import com.ygocraft.core.config.ConfigEditor;
 import com.ygocraft.core.config.ServerConfig;
@@ -48,7 +50,9 @@ class BannedTypesTest {
     }
 
     @Test void deckWithABannedTypeIsRefusedWithTheType() {
-        var catalog = InMemoryCardCatalog.builder().card(monster(MonsterFrame.FUSION, Set.of())).build();
+        var catalog = InMemoryCardCatalog.builder().card(monster(MonsterFrame.FUSION, Set.of()))
+                .set(new CardSetInfo("T", "T", java.time.LocalDate.of(2002, 1, 1), "classic", 1))
+                .printing(new CardPrinting(1, "T", "T-001", "common")).build();
         ServerConfig cfg = parse("{\"banlist\": {\"banned_types\": [\"fusion\"], \"use_recommended\": false}}");
         assertEquals(0, cfg.effectiveBanlist(catalog).maxCopies(1, 3), "bots et icônes : la carte est interdite");
         Deck deck = new Deck("d", "d", java.util.List.of(), java.util.List.of(1L), java.util.List.of());
