@@ -1352,6 +1352,7 @@ public final class DuelEngine {
             if (c == null || c.zone() != ZoneType.MONSTER_ZONE && !ctx.isUnionEquipped(c)
                     || c.controller() != player && !(either && c.isFaceUp())) return E_MATERIALS;
             if (com.ygocraft.engine.summon.MaterialRules.neverFusionMaterial(c.data)) return E_MATERIALS;   // Tygerius
+            if (restricted(c, EffectParts.RestrictionKind.CANNOT_BE_FUSION_MATERIAL)) return E_MATERIALS;   // Magicalized Duston Mop
             mats.add(c);
         }
         if (!proc.materials().test(ctx, mats)) return E_MATERIALS;
@@ -5302,7 +5303,7 @@ public final class DuelEngine {
         MonsterRace printed = c.data.monster().race();
         if ((c.zone() == ZoneType.GRAVEYARD || c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp()) && zombified()) return MonsterRace.ZOMBIE;
         if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp()) return printed;
-        MonsterRace out = printed;
+        MonsterRace out = hasOwnRule(c, EffectParts.RestrictionKind.BECOMES_EARTH_DINOSAUR) && !effectsNegated(c) ? MonsterRace.DINOSAUR : printed;
         int best = -1;
         int[] temp = tempRaces.get(c.uid);                         // D. Tribe : jusqu'à la End Phase
         if (temp != null && temp[0] == c.incarnation() && temp[3] >= state.turnNumber()) {
@@ -5338,6 +5339,7 @@ public final class DuelEngine {
         if ((c.zone() == ZoneType.GRAVEYARD || c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp())
                 && restricted(c, EffectParts.RestrictionKind.BECOMES_DARK)) return com.ygocraft.engine.card.Attribute.DARK;   // Advanced Dark
         if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp()) return out;
+        if (hasOwnRule(c, EffectParts.RestrictionKind.BECOMES_EARTH_DINOSAUR) && !effectsNegated(c)) out = com.ygocraft.engine.card.Attribute.EARTH;
         int best = -1;
         if (!attributeStamps.isEmpty()) for (CardInstance src : state.allCards()) {
             if (!src.zone().isOnField() || !src.isFaceUp()) continue;
@@ -5711,6 +5713,11 @@ public final class DuelEngine {
 
     /** Clock Resonator : le même bouclier sert au combat ou contre un effet, une fois par tour. */
     private boolean spendsOncePerTurnShield(CardInstance c) {
+        int[] extra = turnShields.get(c.uid);                              // Stardust Spark Dragon
+        if (extra != null && extra[0] == c.incarnation() && extra[1] == state.turnNumber() && extra[2] > 0) {
+            extra[2]--;
+            return true;
+        }
         if (!restricted(c, EffectParts.RestrictionKind.ONCE_PER_TURN_INDESTRUCTIBLE)) return false;
         int[] u = effectShieldUsed.get(c.uid);
         if (u != null && u[0] == c.incarnation() && u[1] == state.turnNumber()) return false;
@@ -5813,7 +5820,7 @@ public final class DuelEngine {
     private boolean phaseShielded(CardInstance target, CardInstance by) {
         Object[] s = phaseShields.get(target.uid);
         return s != null && target.zone() == ZoneType.MONSTER_ZONE && target.isFaceUp() && (int) s[0] == target.incarnation()
-                && (int) s[1] == state.turnNumber() && s[2] == state.phase() && by != s[3];
+                && (int) s[1] == state.turnNumber() && (s[2] == null || s[2] == state.phase()) && by != s[3];   // null : tout le tour
     }
 
     /** {@code target} ignore la carte {@code by} : Tenken, ou Dododo Bot pendant son attaque. */
@@ -5821,6 +5828,7 @@ public final class DuelEngine {
         return phaseShielded(target, by) || by != target && (immuneNow(target) || foreverShielded(target));
     }
 
+    private final Map<Integer, int[]> turnShields = new HashMap<>();         // uid → {incarnation, tour, restants}
     private final Map<Integer, Object[]> spellTrapShields = new HashMap<>();   // uid → {incarnation, tour, source} (Sonic Boom)
 
     private Object[] otherSpellTrapShield(CardInstance c) {
@@ -7070,6 +7078,21 @@ public final class DuelEngine {
             silentMutation = true;
             if (c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp())
                 phaseShields.put(c.uid, new Object[]{c.incarnation(), state.turnNumber(), state.phase(), source});
+        }
+
+        @Override public void negateAndShieldThisTurn(CardInstance c) {
+            if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp() || shielded(c)) return;
+            int uid = c.uid, body = c.incarnation();
+            restrictThisTurn(EffectParts.RestrictionKind.NEGATE_EFFECTS_THIS_TURN, (x, m) -> m.uid == uid && m.incarnation() == body);
+            phaseShields.put(uid, new Object[]{body, state.turnNumber(), null, source});
+        }
+
+        @Override public void addTurnShield(CardInstance c) {
+            if (!c.zone().isOnField() || shielded(c)) return;
+            silentMutation = true;
+            int[] t = turnShields.get(c.uid);
+            int n = t == null || t[0] != c.incarnation() || t[1] != state.turnNumber() ? 0 : t[2];
+            turnShields.put(c.uid, new int[]{c.incarnation(), state.turnNumber(), n + 1});
         }
 
         private boolean shielded(CardInstance target) {
@@ -8447,6 +8470,15 @@ public final class DuelEngine {
             if (c.zone() != ZoneType.BANISHED) return;
             fieldReturns.add(new Object[]{c, c.incarnation(), player, seq, pos, was, state.turnNumber()});
             if (seq < PlayerState.MONSTER_ZONES) blockMonsterZones(c, List.of(5 * was + seq));
+        }
+
+        @Override public void banishUntilNextStandbyFreeingZone(CardInstance c, int player) {
+            int before = fieldReturns.size();
+            banishUntilNextStandby(c, player);
+            if (fieldReturns.size() == before) return;
+            fieldReturns.get(before)[3] = -1;
+            zoneBlocks.removeIf(b -> b[0] == c);
+            refreshBlockedZones();
         }
 
         @Override public boolean drawnByEffect(DuelEvent.CardDrawn e) { return effectDraws.contains(e); }
@@ -9881,6 +9913,14 @@ public final class DuelEngine {
             for (Object[] f : floatingRestrictions)
                 if (f[1] == EffectParts.RestrictionKind.CHAIN_MATERIAL && (int) f[4] == controller && (int) f[0] >= state.turnNumber()) return true;
             return false;
+        }
+
+        /** Un monstre interdit de Fusion garde ses données plus la mention que {@code MaterialRules} refuse. */
+        @Override public CardData materialData(CardInstance c) {
+            CardData d = EffectContext.super.materialData(c);
+            return !c.zone().isOnField() || !restricted(c, EffectParts.RestrictionKind.CANNOT_BE_FUSION_MATERIAL) ? d
+                    : new CardData(d.id(), d.name(), d.kind(), d.monster(), d.spellType(), d.trapType(),
+                    d.text() + "\nCannot be used as Fusion Material.", d.art());
         }
 
         private boolean materialsUsable(List<CardInstance> materials, boolean handAllowed) {
