@@ -155,6 +155,11 @@ public final class CardInstance {
 
     // ---- mutations (moteur uniquement) ----
     public void setNameOverride(String name) { this.nameOverride = name; }
+    private int flippedLife = -1;          // incarnation retournée face recto (Gravekeeper's Ambusher)
+
+    /** Cette carte vient de quitter le Terrain après y avoir été retournée face recto (et pas remise face verso depuis). */
+    public boolean leftFieldAfterBeingFlippedUp() { return flippedLife >= 0 && flippedLife == incarnation - 1; }
+
     public void setPosition(BattlePosition p) {
         if (position != null && position.isFaceUp() && p != null && !p.isFaceUp()) {   // remise face verso : nouvelle carte
             incarnation++;
@@ -165,6 +170,7 @@ public final class CardInstance {
             endCopy();
         }
         if (position == BattlePosition.FACE_UP_ATTACK && p == BattlePosition.FACE_UP_DEFENSE) turnedToDefense = true;
+        if (zone == ZoneType.MONSTER_ZONE && position != null && !position.isFaceUp() && p != null && p.isFaceUp()) flippedLife = incarnation;
         this.position = p;
     }
     /** Déguise la carte en monstre ; elle reprend sa vraie nature dès qu'elle quitte la zone Monstre. */

@@ -309,7 +309,7 @@ public final class PgdScripts {
         return e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && s.type() != com.ygocraft.engine.summon.SummonType.SET;
     }
 
-    private static boolean necrovalleyOnField(EffectContext ctx) {
+    public static boolean necrovalleyOnField(EffectContext ctx) {
         // Gravekeeper's Priestess : sans Magie de Terrain face recto, le Terrain porte le nom « Necrovalley »
         if (ctx.isRuleActive(RestrictionKind.FIELD_TREATED_AS_NECROVALLEY)
                 && ctx.state().allCards().stream().noneMatch(c -> c.zone() == ZoneType.FIELD_ZONE && c.isFaceUp())) return true;

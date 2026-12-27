@@ -1891,5 +1891,16 @@
   "ygocraft.ui.action.activate.spin#hide": "Cacher Ghostrick",
   "ygocraft.ui.action.activate.spin#show": "Retourner",
   "ygocraft.ui.action.activate.jewel_feed": "Ajouter Matériel",
-  "ygocraft.ui.action.activate.grave_prison": "Bannir : protége"
+  "ygocraft.ui.action.activate.grave_prison": "Bannir : protége",
+  "ygocraft.option.done": "Terminer",
+  "ygocraft.option.oracle_1": "Gagner de l'ATK",
+  "ygocraft.option.oracle_2": "Détruire posés",
+  "ygocraft.option.oracle_3": "ATK + détruire",
+  "ygocraft.option.oracle_4": "-2000 ATK/DEF",
+  "ygocraft.option.oracle_5": "ATK + -2000",
+  "ygocraft.option.oracle_6": "Détruire + -2000",
+  "ygocraft.option.oracle_7": "Les trois effets",
+  "ygocraft.ui.action.activate.petrify": "ATK à 0",
+  "ygocraft.ui.action.activate.grave_drain": "Affaiblir",
+  "ygocraft.ui.action.activate.bottom": "Au fond du Deck"
 }

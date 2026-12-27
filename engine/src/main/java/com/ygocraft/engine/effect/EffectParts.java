@@ -62,6 +62,9 @@ public final class EffectParts {
         /** Déclaration demandée à l'activation, après le choix du coût (null = aucune). Voir {@link #declaring}. */
         default Declaration declaration(EffectContext ctx) { return null; }
 
+        /** La valeur de coût posée par {@link #pay} remplace l'index de la déclaration à la résolution (Gravekeeper's Oracle). */
+        default boolean keepsCostValue() { return false; }
+
         /** Toutes les déclarations, dans l'ordre (plusieurs {@link #declaring} imbriqués : Abyssal Designator). */
         default java.util.List<Declaration> declarations(EffectContext ctx) {
             Declaration d = declaration(ctx);
@@ -74,6 +77,18 @@ public final class EffectParts {
          */
         static Cost declaring(String promptKey, java.util.function.Function<EffectContext, java.util.List<String>> options) {
             return declaring(of(Condition.ALWAYS, ctx -> { }), promptKey, options);   // déclaration seule, rien à payer
+        }
+
+        /** Déclaration dont {@code encode} traduit l'index choisi en la valeur lue à la résolution. */
+        static Cost declaringEncoded(String promptKey, java.util.function.Function<EffectContext, java.util.List<String>> options,
+                                     java.util.function.ToIntBiFunction<EffectContext, Integer> encode) {
+            Cost plain = declaring(promptKey, options);
+            return new Cost() {
+                public boolean canPay(EffectContext ctx) { return true; }
+                public void pay(EffectContext ctx) { ctx.setCostValue(encode.applyAsInt(ctx, ctx.costValue())); }
+                public Declaration declaration(EffectContext ctx) { return plain.declaration(ctx); }
+                public boolean keepsCostValue() { return true; }
+            };
         }
 
         static Cost declaring(Cost inner, String promptKey, java.util.function.Function<EffectContext, java.util.List<String>> options) {
@@ -900,6 +915,12 @@ public final class EffectParts {
         NEGATE_TARGETING_TRAPS_KEEP,
         /** l'adversaire ne peut pas Invoquer Spécialement ; seulement via restrictThisTurn, filtre non utilisé (Guard Dog) */
         OPPONENT_CANNOT_SPECIAL_SUMMON,
+        /** règle de la carte elle-même : insensible aux effets de toutes les autres cartes tant que le filtre (évalué avec elle) est vrai (Gravekeeper's Heretic) */
+        UNAFFECTED_BY_ALL_OTHER_CARDS_IF,
+        /** les effets des monstres concernés activés depuis le Cimetière sont annulés (Gravekeeper's Shaman) */
+        NEGATE_GRAVEYARD_MONSTER_EFFECTS,
+        /** les cartes concernées ne sont pas détruites par les effets de l'adversaire du contrôleur de la carte source */
+        CANNOT_BE_DESTROYED_BY_SOURCE_OPPONENT_EFFECT,
         /** l'adversaire ne peut ni Poser de carte ni retourner un monstre face verso ; seulement via restrictThisTurn, filtre non utilisé (Searchlightman) */
         OPPONENT_CANNOT_SET,
         /** le joueur ne peut rien Poser ; restrictThisTurn (Absorbing Jar) ou rule() (Rocket Arrow Express), filtre non utilisé */
