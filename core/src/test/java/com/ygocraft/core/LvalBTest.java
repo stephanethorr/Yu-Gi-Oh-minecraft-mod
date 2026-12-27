@@ -149,6 +149,14 @@ class LvalBTest {
         assertFalse(offered(d, 0, d.hand("Bujingi Swallow", 0)));
     }
 
+    @Test void swallowCannotTargetABujinThatAlreadyAttacksTwice() {
+        RealDuel d = fresh(3);
+        CardInstance y = d.monster(YAMATO, 0), a = d.hand("Bujingi Swallow", 0), b = d.hand("Bujingi Swallow", 0);
+        d.activate(0, a, y);
+        d.settle();
+        assertFalse(offered(d, 0, b));
+    }
+
     // ---- Bujingi Fox
 
     @Test void foxDiscardsABujinAndStopsAllDamageThisTurn() {
@@ -363,6 +371,17 @@ class LvalBTest {
         attack(d, y, v);
         d.settle();
         assertEquals(ZoneType.GRAVEYARD, zone(d, v), "800 ATK < 1800 d'origine");
+    }
+
+    @Test void interventionReadsTheVictimsAtkInTheGraveyard() {
+        RealDuel d = fresh(3);
+        CardInstance y = d.monster(YAMATO, 0), v = d.monster("Sangan", 1, DEF);
+        d.e.state().card(v.uid).addStatModifier(900, 0);   // 1900 sur le Terrain, 1000 au Cimetière
+        d.activate(0, d.hand("Bujintervention", 0), y);
+        d.settle();
+        attack(d, y, v);
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, v));
     }
 
     // ---- Skill Prisoner

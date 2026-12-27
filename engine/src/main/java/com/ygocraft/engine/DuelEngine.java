@@ -9723,6 +9723,11 @@ public final class DuelEngine {
             attackOnly.put(attacker.uid, new int[]{attacker.incarnation(), state.turnNumber(), target.uid});
         }
 
+        @Override public boolean hasExtraAttack(CardInstance c) {
+            return !restricted(c, EffectParts.RestrictionKind.ATTACKS_ALL_MONSTERS)
+                    && !restricted(c, EffectParts.RestrictionKind.ATTACKS_ALL_LIGHT_MONSTERS) && attacksAllowed(c) > 1;
+        }
+
         @Override public void allowAttackAgain(CardInstance c) {
             silentMutation = true;
             extraAttacks.put(c.uid, new int[]{c.incarnation(), state.turnNumber(), Math.max(1, c.attacksThisTurn())});

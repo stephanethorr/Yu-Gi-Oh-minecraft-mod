@@ -7,10 +7,6 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
 
 ## Écarts restants (connus)
 
-- Bujintervention : « current ATK » du monstre détruit est lue au moment de sa destruction (avec ses bonus) ; EDOPro lit
-  l'ATK de la carte au Cimetière. Pourquoi : le texte imprimé dit « current ATK » ; aucun ruling consulté.
-- Bujingi Swallow : un « Bujin » qui peut déjà attaquer deux fois reste ciblable (EDOPro l'exclut, l'effet n'y ajoute rien).
-  Pourquoi : le moteur n'expose pas le nombre d'attaques permises à un script.
 - Sinister Yorishiro : un monstre Posé face verso n'est pas protégé, bien que le texte dise « Summoned/Set ». Pourquoi : un monstre face verso n'a ni Type ni
   Niveau pour les effets, et le script EDOPro exige la face recto ; aucun ruling propre à la carte consulté.
 

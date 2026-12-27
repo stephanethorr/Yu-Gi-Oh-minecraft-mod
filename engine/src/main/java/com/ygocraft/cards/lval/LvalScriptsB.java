@@ -83,7 +83,7 @@ final class LvalScriptsB {
         // Bujingi Swallow
         add(r, 86868952L, on("swallow", EffectType.IGNITION).fromHand()
                 .condition(ctx -> inHand(ctx) && ctx.state().phase() == Phase.MAIN1 && ctx.state().turnNumber() > 1)
-                .target(Targeting.exactly(1, (ctx, c) -> up(c) && bujin(c) && c.controller() == ctx.controller()))
+                .target(Targeting.exactly(1, (ctx, c) -> up(c) && bujin(c) && c.controller() == ctx.controller() && !ctx.hasExtraAttack(c)))
                 .cost(Cost.of(LvalScriptsB::inHand, ctx -> {
                     ctx.sendToGraveyard(ctx.source());
                     // serment : les autres ne peuvent pas attaquer, même si l'effet est annulé
@@ -394,7 +394,7 @@ final class LvalScriptsB {
     /** Bujintervention : le monstre détruit par la source, au Cimetière, assez fort pour être banni. */
     private static CardInstance avenged(EffectContext ctx, int uid) {
         return ctx.destroyedByBattleThisTurn(ctx.source()).stream().filter(c -> c.uid == uid && c.zone() == ZoneType.GRAVEYARD
-                && ctx.atkWhenItLeftTheField(c) >= ctx.originalAtk(ctx.source())).findFirst().orElse(null);
+                && ctx.effectiveAtk(c) >= ctx.originalAtk(ctx.source())).findFirst().orElse(null);
     }
 
     private static CardInstance beaten(EffectContext ctx, int uid) {
