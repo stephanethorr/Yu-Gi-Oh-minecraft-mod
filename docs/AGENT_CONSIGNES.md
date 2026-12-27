@@ -1,5 +1,7 @@
 # Consignes des agents (lots parallèles ; `<set>` = code du lot, donné dans le prompt)
 
+**Tous tes messages et ton rapport au chef sont en français.**
+
 Branche `lot/<lettre>-<set>` partie de `origin/lot/base-<set>`. Lis CLAUDE.md, docs/AGENT_START.md (§3, §5, recettes),
 ton `docs/worklists/lot-<lettre>.md` et
 `docs/AGENT_API.md` : signatures des aides, une par ligne, à chercher par `grep -i`, jamais lu en entier. Dans AGENT_START, les recettes se cherchent par `grep`, pas en relisant tout. Active le skill ponytail. PAS d'autres agents.

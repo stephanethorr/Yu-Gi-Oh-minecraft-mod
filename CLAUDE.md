@@ -65,3 +65,5 @@ Commandes : `./gradlew :engine:test :core:test` (rapide, sans Minecraft) ; `./gr
     (exemplaire unique offert à une personne, carte non officielle ou « non légale ») reste dans le mod mais est INTERDITE dans la
     liste conseillée. À vérifier à chaque produit ajouté (`cardinfo.php?misc=yes`, champ `formats`, pas toujours fiable : Yugipedia
     « Not Legal » en cas de doute).
+20. **Messages entre agents en français** (consigne du propriétaire) : tout prompt, message ou rapport échangé entre le chef et
+    les agents (`Agent`, `send_message`) est écrit en français, réponses comprises. Le rappeler dans chaque prompt d'agent.
