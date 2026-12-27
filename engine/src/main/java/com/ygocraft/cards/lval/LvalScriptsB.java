@@ -27,8 +27,6 @@ import java.util.List;
 final class LvalScriptsB {
     private LvalScriptsB() {}
 
-    private static final long BUJINTERVENTION = 55599882L;
-
     static void register(CardScriptRegistry r) {
         bujin(r);
         others(r);
@@ -52,7 +50,7 @@ final class LvalScriptsB {
                     if (c != null && bujin(c) && c.owner == ctx.controller())
                         ctx.setCardCounter(ctx.source(), "bujin_added", ctx.state().turnNumber());
                 }).build(),
-                on("cycle", EffectType.TRIGGER).optional().oncePerTurn()
+                on("cycle", EffectType.TRIGGER).optional().oncePerTurn().drawsCards()
                         .when((ctx, e) -> endPhase(e) && up(ctx.source()) && ctx.cardCounter(ctx.source(), "bujin_added") == ctx.state().turnNumber())
                         .condition(ctx -> !ctx.state().player(ctx.controller()).deck().isEmpty())
                         .resolve(ctx -> {
@@ -221,13 +219,13 @@ final class LvalScriptsB {
                 }).build());
 
         // Bujintervention : le monstre visé « gagne » le déclencheur de cette carte jusqu'à la fin du tour
-        add(r, BUJINTERVENTION,
+        add(r, 55599882L,
                 on("activate", EffectType.CARD_ACTIVATION)
                         .condition(ctx -> ctx.source().data.isSpell())
                         .target(Targeting.exactly(1, (ctx, c) -> up(c) && bujin(c)))
                         .resolve(ctx -> {
                             CardInstance t = ctx.target(0);
-                            if (ctx.isStillValidTarget(t) && up(t)) ctx.gainEffectsThisTurn(t, BUJINTERVENTION);
+                            if (ctx.isStillValidTarget(t) && up(t)) ctx.gainEffectsThisTurn(t, ctx.source().data.id());
                         }).build(),
                 on("intervention", EffectType.TRIGGER).allowedInDamageStep()
                         .when((ctx, e) -> up(ctx.source()) && e instanceof DuelEvent.CardDestroyed d && d.byBattle()
@@ -300,7 +298,7 @@ final class LvalScriptsB {
                 on("procedure", EffectType.CONTINUOUS).handSpecialSummon(ctx -> !ctx.usedOncePerDuel(
                         "procedure:" + ctx.source().data.id() + ":" + ctx.state().turnNumber())).build(),
                 rule("once", RestrictionKind.PROCEDURE_ONCE_PER_TURN, Filters.self()),
-                on("gift", EffectType.TRIGGER)
+                on("gift", EffectType.TRIGGER).specialSummons()
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid
                                 && ctx.summonedByOwnProcedure(ctx.source()))
                         .target(Targeting.opponentMayTarget(ctx -> ctx.state().player(ctx.opponent()).freeMonsterZone() < 0
@@ -317,7 +315,7 @@ final class LvalScriptsB {
         add(r, 76436988L,
                 on("procedure", EffectType.CONTINUOUS).handSpecialSummon(ctx -> ctx.state().player(ctx.controller()).monsters().isEmpty()
                         && !ctx.state().player(ctx.opponent()).monsters().isEmpty()).build(),
-                on("upkeep", EffectType.TRIGGER)
+                on("upkeep", EffectType.TRIGGER).inflictsDamage(com.ygocraft.engine.effect.EffectParts.DamageThreat.CONTROLLER)
                         .when((ctx, e) -> endPhase(e) && up(ctx.source()))
                         .resolve(ctx -> { if (up(ctx.source())) ctx.inflictDamage(ctx.controller(), 500); }).build());
 

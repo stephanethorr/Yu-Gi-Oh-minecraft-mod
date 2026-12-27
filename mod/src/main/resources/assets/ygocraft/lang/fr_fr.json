@@ -1886,5 +1886,7 @@
   "ygocraft.select.monarch": "Return of the Monarchs : quel monstre chercher ?",
   "ygocraft.option.monarch_2400": "Monstre à 2400 ATK / 1000 DEF",
   "ygocraft.option.monarch_2800": "Monstre à 2800 ATK / 1000 DEF",
-  "ygocraft.ui.marker.shown_pumpkin": "Compteurs Citrouille : %s"
+  "ygocraft.ui.marker.shown_pumpkin": "Compteurs Citrouille : %s",
+  "ygocraft.ui.action.activate.jewel_feed": "Ajouter Matériel",
+  "ygocraft.ui.action.activate.grave_prison": "Bannir : protége"
 }
