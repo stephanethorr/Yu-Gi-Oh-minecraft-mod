@@ -1852,5 +1852,17 @@
   "ygocraft.ui.action.activate.wolf_call": "Summon",
   "ygocraft.ui.action.activate.zereort_zero": "ATK to 0",
   "ygocraft.ui.action.activate.mist": "ATK to 0",
-  "ygocraft.option.harpie_dancer": "Normal Summon a WIND monster?"
+  "ygocraft.option.harpie_dancer": "Normal Summon a WIND monster?",
+  "ygocraft.ui.action.activate.hide": "Hide",
+  "ygocraft.ui.action.activate.howl": "Gather ATK",
+  "ygocraft.ui.action.activate.haunt": "Summon + draw",
+  "ygocraft.ui.action.activate.turn_down": "Turn face-down",
+  "ygocraft.ui.action.activate.frost": "Freeze killer",
+  "ygocraft.ui.action.activate.ghost_call": "Add a monster",
+  "ygocraft.ui.action.activate.loot": "Add Spell/Trap",
+  "ygocraft.ui.action.activate.bite": "Destroy Set",
+  "ygocraft.ui.action.activate.ghost_legacy": "Recover card",
+  "ygocraft.ui.action.activate.grow": "Level 8, +800",
+  "ygocraft.ui.action.activate.appear": "Summon itself",
+  "ygocraft.ui.action.activate.drain": "Lower Rank"
 }

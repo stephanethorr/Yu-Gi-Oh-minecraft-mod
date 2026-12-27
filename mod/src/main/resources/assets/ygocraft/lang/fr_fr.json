@@ -1852,5 +1852,17 @@
   "ygocraft.ui.action.activate.wolf_call": "Invoquer",
   "ygocraft.ui.action.activate.zereort_zero": "ATK à 0",
   "ygocraft.ui.action.activate.mist": "ATK à 0",
-  "ygocraft.option.harpie_dancer": "Invoquer Normalement un monstre VENT ?"
+  "ygocraft.option.harpie_dancer": "Invoquer Normalement un monstre VENT ?",
+  "ygocraft.ui.action.activate.hide": "Se cacher",
+  "ygocraft.ui.action.activate.howl": "Cumuler ATK",
+  "ygocraft.ui.action.activate.haunt": "Invoquer, piocher",
+  "ygocraft.ui.action.activate.turn_down": "Face verso",
+  "ygocraft.ui.action.activate.frost": "Geler le tueur",
+  "ygocraft.ui.action.activate.ghost_call": "Chercher monstre",
+  "ygocraft.ui.action.activate.loot": "Chercher M/P",
+  "ygocraft.ui.action.activate.bite": "Détruire Posée",
+  "ygocraft.ui.action.activate.ghost_legacy": "Récupérer carte",
+  "ygocraft.ui.action.activate.grow": "Niveau 8, +800",
+  "ygocraft.ui.action.activate.appear": "Invoquer",
+  "ygocraft.ui.action.activate.drain": "Baisser Rang"
 }

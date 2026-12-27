@@ -5,6 +5,7 @@ import com.ygocraft.engine.decision.PendingDecision;
 import com.ygocraft.engine.phase.Phase;
 import com.ygocraft.engine.state.BattlePosition;
 import com.ygocraft.engine.state.CardInstance;
+import com.ygocraft.engine.state.DuelView;
 import com.ygocraft.engine.state.ZoneType;
 import org.junit.jupiter.api.Test;
 
@@ -162,11 +163,11 @@ class ShspAScriptsTest {
         RealDuel d = start(3);
         CardInstance witch = d.monster("Ghostrick Witch", 0), mine = d.monster("Beaver Warrior", 0),
                 foe = d.monster("Summoned Skull", 1);
-        assertFalse(d.offer(0, witch, "curse").map(a -> a.targetCandidates().contains(mine.uid)).orElse(true));
-        d.activate(0, witch, "curse", foe);
+        assertFalse(d.offer(0, witch, "turn_down").map(a -> a.targetCandidates().contains(mine.uid)).orElse(true));
+        d.activate(0, witch, "turn_down", foe);
         d.settle();
         assertFalse(now(d, foe).isFaceUp());
-        assertFalse(d.offer(0, witch, "curse").isPresent());
+        assertFalse(d.offer(0, witch, "turn_down").isPresent());
     }
 
     @Test void yukiOnnaFreezesItsKiller() {
@@ -467,5 +468,92 @@ class ShspAScriptsTest {
         assertEquals(ZoneType.GRAVEYARD, zone(d, mine), "2 monstres détruits : pas de remplacement");
         assertEquals(ZoneType.GRAVEYARD, zone(d, revived));
         assertEquals(ZoneType.SPELL_TRAP_ZONE, zone(d, trap));
+    }
+
+    @Test void yorishiroAsksItsOwnerForALoneOpponentFiend() {
+        RealDuel d = start(2);
+        CardInstance trap = field(d, "Sinister Yorishiro", 0), wall = d.monster("Blue-Eyes White Dragon", 0),
+                theirs = d.hand("Summoned Skull", 1), beaver = d.monster("Beaver Warrior", 1);
+        TdgsKit.normal(d, 1, theirs, beaver);
+        d.passAll();
+        d.toBattle(2);
+        d.ok(1, new Action.DeclareAttack(theirs.uid, wall.uid));
+        d.passAll();
+        var q = (PendingDecision.SelectCards) d.decision();
+        assertEquals(0, q.player(), "le propriétaire du Piège décide");
+        d.ok(0, new Action.Select(q.candidates()));
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, theirs));
+        assertEquals(ZoneType.GRAVEYARD, zone(d, trap));
+    }
+
+    @Test void yorishiroSkipsTributesOnlyOncePerTurn() {
+        RealDuel d = start(3);
+        field(d, "Sinister Yorishiro", 0);
+        CardInstance first = d.hand("Summoned Skull", 0), double_ = d.hand("Double Summon", 0), second = d.hand("Summoned Skull", 0);
+        TdgsKit.normal(d, 0, first);
+        d.passAll();
+        d.activate(0, double_);
+        d.settle();
+        assertFalse(tryNormal(d, 0, second));
+    }
+
+    @Test void yorishiroReplacesABattleDestructionButNotADoubleOne() {
+        RealDuel d = start(3);
+        CardInstance trap = field(d, "Sinister Yorishiro", 0), skull = d.hand("Summoned Skull", 0),
+                foe = d.monster("Blue-Eyes White Dragon", 1);
+        TdgsKit.normal(d, 0, skull);
+        d.advanceTo(4, Phase.MAIN1);
+        d.toBattle(4);
+        d.ok(1, new Action.DeclareAttack(foe.uid, skull.uid));
+        d.passAll();
+        var q = (PendingDecision.SelectCards) d.decision();
+        assertEquals(0, q.player());
+        d.ok(0, new Action.Select(q.candidates()));
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, skull));
+        assertEquals(ZoneType.GRAVEYARD, zone(d, trap));
+    }
+
+    @Test void twoMansionsQuarterTheDamage() {
+        RealDuel d = start(3);
+        field(d, "Ghostrick Mansion", 0);
+        field(d, "Ghostrick Mansion", 1);
+        d.activate(0, d.hand("Ookazi", 0));
+        d.settle();
+        assertEquals(8000 - 200, d.e.state().player(1).lifePoints());
+    }
+
+    @Test void theScreenSeesNoSummonButtonNoTributeAndTheNewRank() {
+        RealDuel d = start(3);
+        CardInstance witch = d.hand("Ghostrick Witch", 0), skull = d.hand("Summoned Skull", 0);
+        assertTrue(marked(d, witch, DuelView.Marker.NO_SUMMON_BUTTON), "bouton Invoquer caché, Poser reste");
+        assertFalse(marked(d, skull, DuelView.Marker.NO_TRIBUTE));
+        field(d, "Sinister Yorishiro", 0);
+        assertTrue(marked(d, skull, DuelView.Marker.NO_TRIBUTE));
+        CardInstance oni = d.monster("Yellow-Bellied Oni", 0), alu = d.monster("Ghostrick Alucard", 0),
+                mat = d.hand("Ghostrick Witch", 0);
+        d.e.state().moveCard(mat, ZoneType.OVERLAY, 0, alu.uid);
+        d.activate(0, oni, "drain", alu);
+        d.settle();
+        assertEquals(2, d.e.viewFor(1).cards().stream().filter(c -> c.uid() == alu.uid).findFirst().orElseThrow().level());
+    }
+
+    private static boolean marked(RealDuel d, CardInstance c, String kind) {
+        return d.e.viewFor(0).markers().stream().anyMatch(m -> m.uid() == c.uid && m.key().equals(kind));
+    }
+
+    @Test void jiangshiAlsoSearchesWhenFlippedByAnAttack() {
+        RealDuel d = start(2);
+        d.monster("Ghostrick Specter", 0);
+        CardInstance j = d.monster("Ghostrick Jiangshi", 0, DOWN), foe = d.monster("Beaver Warrior", 1);
+        d.deck("Ghostrick Stein", 0);
+        d.deck("Ghostrick Lantern", 0);
+        d.toBattle(2);
+        d.ok(1, new Action.DeclareAttack(foe.uid, j.uid));
+        d.toTrigger(j);
+        TdgsKit.fire(d, j);
+        d.settle();
+        assertEquals("Ghostrick Lantern", d.e.state().player(0).hand().getFirst().data.name(), "2 Ghostrick face recto : Niveau 2 au plus");
     }
 }

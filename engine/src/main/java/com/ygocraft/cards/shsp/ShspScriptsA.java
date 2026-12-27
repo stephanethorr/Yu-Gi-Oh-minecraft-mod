@@ -78,7 +78,7 @@ final class ShspScriptsA {
 
         // Ghostrick Witch
         r.register(SimpleScript.of(27491571L, needsGhostrick(), hide(),
-                on("curse", EffectType.IGNITION).oncePerTurn()
+                on("turn_down", EffectType.IGNITION).oncePerTurn()
                         .condition(ctx -> up(ctx.source()) && ctx.faceDownAllowed())
                         .target(Targeting.exactly(1, (ctx, c) -> up(c) && c.controller() == ctx.opponent() && !c.isToken()))
                         .resolve(ctx -> {
@@ -88,7 +88,7 @@ final class ShspScriptsA {
 
         // Ghostrick Yuki-onna
         r.register(SimpleScript.of(54490275L, needsGhostrick(), hide(),
-                on("freeze", EffectType.TRIGGER).optional().allowedInDamageStep()
+                on("frost", EffectType.TRIGGER).optional().allowedInDamageStep()
                         .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.byBattle() && d.uid() == ctx.source().uid)
                         .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && ctx.faceDownAllowed() && killer(ctx) != null)
                         .resolve(ctx -> {
@@ -103,7 +103,7 @@ final class ShspScriptsA {
 
         // Ghostrick Jiangshi
         r.register(SimpleScript.of(80885284L, needsGhostrick(), hide(),
-                on("call", EffectType.TRIGGER).optional().hardOncePerTurn().allowedInDamageStep()
+                on("ghost_call", EffectType.TRIGGER).optional().hardOncePerTurn().allowedInDamageStep()
                         .when((ctx, e) -> flippedUp(ctx, e))
                         .condition(ctx -> !jiangshiChoices(ctx).isEmpty())
                         .resolve(ctx -> search(ctx, jiangshiChoices(ctx))).build()));
@@ -130,7 +130,7 @@ final class ShspScriptsA {
                             CardInstance t = ctx.target(0);
                             if (ctx.isStillValidTarget(t) && !t.isFaceUp()) ctx.destroy(t);
                         }).build(),
-                on("legacy", EffectType.TRIGGER).optional().allowedInDamageStep()
+                on("ghost_legacy", EffectType.TRIGGER).optional().allowedInDamageStep()
                         .when((ctx, e) -> sentHere(ctx, e))
                         .target(Targeting.exactly(1, (ctx, c) -> c != ctx.source() && c.zone() == ZoneType.GRAVEYARD
                                 && c.owner == ctx.controller() && ghostrick(c)))
@@ -232,8 +232,8 @@ final class ShspScriptsA {
                         }).build(),
                 on("drain", EffectType.IGNITION).oncePerTurn()
                         .condition(ctx -> up(ctx.source()))
-                        .cost(Cost.choose("ygocraft.select.detach_from", ctx -> ctx.state().player(ctx.controller()).monsters().stream()
-                                .filter(c -> ctx.overlayCount(c) > 0).toList(), 1, (ctx, l) -> ctx.detachMaterials(l.getFirst(), 1)))
+                        .cost(Cost.choose("ygocraft.select.detach", ctx -> ctx.state().player(ctx.controller()).monsters().stream()
+                                .flatMap(c -> c.overlayUnits().stream()).toList(), 1, (ctx, l) -> ctx.detachMaterial(l.getFirst())))
                         .target(Targeting.exactly(1, (ctx, c) -> up(c) && c.rank() > 1))
                         .resolve(ctx -> {
                             CardInstance t = ctx.target(0);

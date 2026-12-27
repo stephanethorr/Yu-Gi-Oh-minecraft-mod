@@ -7,6 +7,11 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
 
 ## Écarts restants (connus)
 
+- Sinister Yorishiro : un monstre Posé face verso n'est pas protégé, bien que le texte dise « Summoned/Set ». Pourquoi : on suit le script EDOPro (cible face
+  recto). Et si la destruction arrive après qu'un effet a déjà modifié le duel, le Piège est envoyé sans demander (même
+  limite que Lead Yoke).
+- Ghostrick Lantern : pas proposée si une attaque est REDIRIGÉE par un effet vers un « Ghostrick » (seulement à la
+  déclaration). Pourquoi : la redirection n'émet pas d'événement.
 - Battlin' Boxer Lead Yoke : si la destruction arrive après qu'un effet a déjà modifié le duel (« A, puis détruisez »), le Matériel
   est détaché sans demander. Pourquoi : le moteur ne peut plus poser de question à ce moment (même limite que les Unions).
 - Ultimate Offering enchaînée deux fois : la réponse rejouée du 2e maillon peut ne plus être une Invocation légale ; rien ne
@@ -32,6 +37,9 @@ Mécaniques ajoutées au moteur pour MRL :
 
 | Mécanique | Cartes |
 |---|---|
+| Rang réduit (`reduceRank`, `CardInstance.rank()`) ; « ATK devient N jusqu'au tour T » (`setFinalAtkUntilTurn`) | Yellow-Bellied Oni, Ghostrick Ghoul |
+| Dommages d'effet ÷ 2 pour les deux joueurs (`HALVE_EFFECT_DAMAGE`), de combat par monstre (`HALVE_BATTLE_DAMAGE_DEALT`, cumulable) | Ghostrick Mansion |
+| 1 Invocation Normale sans Sacrifice par tour ; envoyée au Cimetière à la place d'UN monstre de n'importe quel côté (`WAIVES_ONE_TRIBUTE_SUMMON_EACH_TURN`, `SENT_INSTEAD_OF_ONE_DESTRUCTION`) | Sinister Yorishiro |
 | Matériels Synchro vus au Cimetière (`synchroMaterialsInGraveyard`) | De-Synchro, Sinister Sprocket, Beast of the Pharaoh, Counselor Lily, Nitro Synchron |
 | Bannie quand elle quitte le Terrain, posé par un effet (`BANISHED_WHEN_IT_LEAVES` flottant) | Quillbolt Hedgehog, Kinka-byo |
 | Invocation de la main en défaussant / en bannissant un Spirit ; monstre Posé comme Magie | The Tricky, Izanagi, Toy Magician |
