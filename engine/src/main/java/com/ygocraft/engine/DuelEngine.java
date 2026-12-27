@@ -1006,7 +1006,7 @@ public final class DuelEngine {
                 || !synchroPlacesOk(m, mats))) return E_MATERIALS;
         List<CardData> data = mats.stream().map(c -> c.data).toList();
         boolean ok = switch (frame) {
-            case SYNCHRO -> !ruleActive(EffectParts.RestrictionKind.NO_SYNCHRO_SUMMONS) && synchroFits(m, mats);   // Discord
+            case SYNCHRO -> state.turnNumber() > noSynchroXyzUntil && !ruleActive(EffectParts.RestrictionKind.NO_SYNCHRO_SUMMONS) && synchroFits(m, mats);   // Discord
             case XYZ -> !xyzBarred(player) && (xyzFits(m, mats) || xyzOnTop(m, mats));
             default -> com.ygocraft.engine.summon.MaterialRules.link(m.data, data);
         };
@@ -1203,9 +1203,17 @@ public final class DuelEngine {
         return ownRuleAllows(material, EffectParts.RestrictionKind.SYNCHRO_LEVEL_MINUS_TWO, synchro) ? Math.max(1, level - 2) : level;
     }
 
+    private com.ygocraft.engine.card.CardData withSynchroRace(com.ygocraft.engine.card.CardData d, List<CardInstance> mats) {
+        for (CardInstance c : mats) {
+            int n = counter(c, EffectContext.SYNCHRO_RACE_COUNTER + state.turnNumber());
+            if (n > 0) return d.withRace(com.ygocraft.engine.card.MonsterRace.values()[n - 1]);
+        }
+        return d;
+    }
+
     /** Essaie chaque Niveau possible des matériels « peut être traité comme Niveau 2 » (Tuningware). */
     private boolean synchroFits(CardInstance m, List<CardInstance> mats, List<Integer> levels, int from) {
-        if (com.ygocraft.engine.summon.MaterialRules.synchro(m.data, mats.stream().map(c -> c.data.withName(com.ygocraft.engine.effect.Filters.nameOf(c))).toList(), levels,
+        if (com.ygocraft.engine.summon.MaterialRules.synchro(m.data, mats.stream().map(c -> withSynchroRace(c.data.withName(com.ygocraft.engine.effect.Filters.nameOf(c)), mats)).toList(), levels,
                 mats.stream().map(c -> c.data.monster().isTuner() || restricted(c, EffectParts.RestrictionKind.TREATED_AS_TUNER)
                         || counter(c, EffectContext.TUNER_COUNTER) > 0).toList(),
                 (i, need) -> need.equals("Normal") && mats.get(i).isNormalMonster() || java.util.Arrays.stream(com.ygocraft.engine.card.Attribute.values())
@@ -1261,8 +1269,16 @@ public final class DuelEngine {
     }
 
     /** Flying "C" : son contrôleur ne peut pas Invoquer Xyz. */
+    private static final String RITUAL_FUSION_KEY = "~ritual_fusion";
+    private int noSynchroXyzUntil = -1;   // Grisaille Prison
+
+    private void noteSummonKind(CardInstance m, SummonType type) {
+        if (type == SummonType.RITUAL || type == SummonType.FUSION)
+            cardCounters.put(m.uid + ":" + RITUAL_FUSION_KEY, new int[]{m.incarnation(), 1});
+    }
+
     private boolean xyzBarred(int player) {
-        return state.player(player).monsters().stream().anyMatch(c -> c.isFaceUp() && !effectsNegated(c)
+        return state.turnNumber() <= noSynchroXyzUntil || state.player(player).monsters().stream().anyMatch(c -> c.isFaceUp() && !effectsNegated(c)
                 && hasOwnRule(c, EffectParts.RestrictionKind.CONTROLLER_CANNOT_XYZ_SUMMON));
     }
 
@@ -1303,7 +1319,7 @@ public final class DuelEngine {
         List<List<CardInstance>> out = new ArrayList<>();
         if (!m.data.isMonster() || m.data.monster().frame() != com.ygocraft.engine.card.MonsterFrame.SYNCHRO
                 || prohibited(m) || summonBlocked(m, player) || summonForbidden(true, player) || warlordsForbid(m, player)
-                || ruleActive(EffectParts.RestrictionKind.NO_SYNCHRO_SUMMONS) || noSynchroTurn[player] == state.turnNumber()) return out;
+                || ruleActive(EffectParts.RestrictionKind.NO_SYNCHRO_SUMMONS) || noSynchroTurn[player] == state.turnNumber() || state.turnNumber() <= noSynchroXyzUntil) return out;
         List<CardInstance> field = new ArrayList<>(state.player(player).monsters().stream().filter(CardInstance::isFaceUp).toList());
         state.player(1 - player).monsters().stream().filter(c -> c.isFaceUp() && lentTo(c, player)).forEach(field::add);
         // Eccentric Boy : jamais avec le Terrain, seulement avec 1 monstre de la main
@@ -1802,6 +1818,7 @@ public final class DuelEngine {
         m.setTurnPlaced(state.turnNumber());
         m.markSummonedThisTurn();
         m.markProperlySummoned();
+        noteSummonKind(m, type);
         events.add(new DuelEvent.Summoned(m.uid, player, type));
     }
 
@@ -2375,6 +2392,8 @@ public final class DuelEngine {
     }
 
     private ChainLink resolving;                              // maillon en cours de résolution (suspendu sur un choix)
+    private final Set<Integer> excavatedNow = new HashSet<>();        // cartes excavées par ce maillon, encore dans le Deck
+    private final Map<Integer, Integer> excavatedSent = new HashMap<>();   // uid → incarnation au Cimetière
     private Set<Long> deferredImmune = Set.of();              // cartes que l'effet différé en cours ne touche pas (Confronting the "C")
 
     private static long lifeKey(CardInstance c) { return (long) c.uid << 32 | c.incarnation(); }
@@ -2466,7 +2485,8 @@ public final class DuelEngine {
     private void continueResolving() {
         while (resolving != null || !state.chain().isEmpty()) {
             if (resolving == null) {
-                resolving = state.chain().pop();
+                excavatedNow.clear();
+            resolving = state.chain().pop();
                 answers = new ArrayList<>();
                 handLooksDone.clear();
                 monsterTaxDone.clear();
@@ -2957,6 +2977,12 @@ public final class DuelEngine {
         if (s == warlordQuestion) {                           // Type gardé (Rivalry of Warlords)
             warlordQuestion = null;
             keepOnly(warlordQuestionRule, player, kindOf(warlordQuestionRule, state.card(uids.getFirst())));
+            return null;
+        }
+        if (pendingSpellVictim >= 0) {                        // Pumprincess détruite au combat
+            if (uids.isEmpty()) spellDeclined.add(pendingSpellVictim);
+            pendingSpellVictim = -1;
+            damageCalculation();
             return null;
         }
         if (pendingDeckTopVictim >= 0) {
@@ -3652,6 +3678,15 @@ public final class DuelEngine {
             pendingUnionVictim = v.uid;
             pendingSelect = new PendingDecision.SelectCards(v.controller(), tributesInstead(v) ? "ygocraft.select.tribute_instead" : mayDecline(v) || allOptional(v, subs) ? substitutePrompt(v, subs) : "ygocraft.select.union_substitute",
                     subs.stream().map(c -> c.uid).toList(), subs.stream().map(c -> c.data.id()).toList(), may ? 0 : 1, 1);
+            return;
+        }
+        for (CardInstance v : battleLosers(atk, def)) {
+            if (!mayBePlacedAsSpell(v) || Integer.valueOf(attackSerial).equals(spellAsked.get(v.uid))) continue;
+            spellAsked.put(v.uid, attackSerial);
+            spellDeclined.remove(v.uid);
+            pendingSpellVictim = v.uid;
+            pendingSelect = new PendingDecision.SelectCards(v.controller(), "ygocraft.select.place_as_spell",
+                    List.of(v.uid), List.of(v.data.id()), 0, 1);
             return;
         }
         // « you can put … on top of the Deck » (Storm Caller) : demandé avant toute modification
@@ -5160,7 +5195,9 @@ public final class DuelEngine {
             controller = c.owner;
         }
         boolean asSpell = to == ZoneType.GRAVEYARD && from == ZoneType.MONSTER_ZONE && c.isFaceUp() && destroyedJustNow(c)
-                && hasOwnRule(c, EffectParts.RestrictionKind.PLACED_AS_SPELL_WHEN_DESTROYED) && !effectsNegated(c)
+                && (hasOwnRule(c, EffectParts.RestrictionKind.PLACED_AS_SPELL_WHEN_DESTROYED)
+                        || hasOwnRule(c, EffectParts.RestrictionKind.MAY_BE_PLACED_AS_SPELL_WHEN_DESTROYED) && !spellDeclined.remove(c.uid))
+                && !effectsNegated(c)
                 && state.player(c.owner).freeSpellTrapZone() >= 0;                             // Crystal Beasts
         if (asSpell) { to = ZoneType.SPELL_TRAP_ZONE; controller = c.owner; sequence = state.player(c.owner).freeSpellTrapZone(); }
         if (from.isOnField() && (!to.isOnField() || asSpell)) onLeaveField(c);
@@ -5170,6 +5207,7 @@ public final class DuelEngine {
                 for (CardInstance xyz : state.player(p).monsters())
                     if (xyz.overlayUnits().contains(c)) events.add(new DuelEvent.MaterialDetached(xyz.uid));
         lastMoved = state.moveCard(c, to, controller, sequence);
+        if (from == ZoneType.DECK && excavatedNow.remove(c.uid) && to == ZoneType.GRAVEYARD) excavatedSent.put(c.uid, c.incarnation());
         if (to == ZoneType.BANISHED && from != to) banishTurns.put(c.uid, new int[]{c.incarnation(), state.turnNumber()});
         if (wasGemini) cardCounters.put(c.uid + ":was_gemini", new int[]{c.incarnation(), 1});   // Gemini Trap Hole
         if (shuffleOnLeave && c.zone() == ZoneType.DECK) state.shuffleDeck(c.owner, rng);
@@ -5208,6 +5246,15 @@ public final class DuelEngine {
 
     private static boolean isSynchro(CardInstance c) {
         return c.data.isMonster() && c.data.monster().frame() == com.ygocraft.engine.card.MonsterFrame.SYNCHRO;
+    }
+
+    private final Set<Integer> spellDeclined = new HashSet<>();        // « you can » refusé : va au Cimetière
+    private final Map<Integer, Integer> spellAsked = new HashMap<>();   // uid → attaque pour laquelle la question a été posée
+    private int pendingSpellVictim = -1;
+
+    private boolean mayBePlacedAsSpell(CardInstance c) {
+        return c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp() && hasOwnRule(c, EffectParts.RestrictionKind.MAY_BE_PLACED_AS_SPELL_WHEN_DESTROYED)
+                && !effectsNegated(c) && state.player(c.owner).freeSpellTrapZone() >= 0;
     }
 
     private boolean destroyedJustNow(CardInstance c) {
@@ -7112,8 +7159,20 @@ public final class DuelEngine {
             exposed.removeIf(c -> restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_EFFECT));   // Energy Bravery part aussi
             try {
                 if (exposed.size() > 1) detachToSave(exposed);
+                if (exposed.size() > 1) exposed.forEach(c -> askPlaceAsSpell(c, true));
                 exposed.forEach(this::destroy);
-            } finally { destroyGroup = outer; }
+            } finally { destroyGroup = outer; askedInGroup.clear(); }
+        }
+
+        private final Set<Integer> askedInGroup = new HashSet<>();
+
+        // shortcut: après une modification du duel on ne peut plus demander : la carte est alors placée d'office
+        private void askPlaceAsSpell(CardInstance c, boolean group) {
+            if (askedInGroup.contains(c.uid) || !mayBePlacedAsSpell(c) || !(answers instanceof ArrayList)
+                    || events.size() != eventsAtStart || silentMutation) return;
+            boolean yes = !select(c.controller(), "ygocraft.select.place_as_spell", List.of(c), 0, 1).isEmpty();
+            if (yes) spellDeclined.remove(c.uid); else spellDeclined.add(c.uid);
+            if (group) askedInGroup.add(c.uid);
         }
 
         /** Lead Yoke, destruction simultanée : on choisit AVANT toute destruction lequel des monstres un Matériel sauve. */
@@ -7213,6 +7272,7 @@ public final class DuelEngine {
                 return false;
             }
             if (c.controller() != controller && setInsteadOfDestruction(c)) return false;   // Tiki Soul
+            if (destination == ZoneType.GRAVEYARD) askPlaceAsSpell(c, false);
             events.add(new DuelEvent.CardDestroyed(c.uid, false));
             ZoneType from = c.zone();
             if (from == ZoneType.MONSTER_ZONE && !c.position().isAttack() && c.controller() != controller)
@@ -8801,6 +8861,18 @@ public final class DuelEngine {
             changeLp(player, -amount);
         }
 
+        @Override public void blockSynchroAndXyzSummons(int lastTurn) {
+            silentMutation = true;
+            noSynchroXyzUntil = Math.max(noSynchroXyzUntil, lastTurn);
+        }
+        @Override public boolean wasRitualOrFusionSummoned(CardInstance c) {
+            return c.zone() == ZoneType.MONSTER_ZONE && counter(c, RITUAL_FUSION_KEY) == 1;
+        }
+        @Override public void markExcavated(List<CardInstance> cards) { cards.forEach(c -> excavatedNow.add(c.uid)); }
+        @Override public boolean excavatedAndSent(CardInstance c) {
+            Integer life = excavatedSent.get(c.uid);
+            return life != null && life == c.incarnation() && c.zone() == ZoneType.GRAVEYARD;
+        }
         @Override public void reveal(CardInstance c) { events.add(new DuelEvent.CardRevealed(c.controller(), c.uid, c.data.id())); }
 
         @Override public int randomIndex(int bound) {
@@ -9904,6 +9976,7 @@ public final class DuelEngine {
             if (summonForbidden(true, controller) || summonBlocked(monster, controller) || warlordsForbid(monster, controller)) return false;
             if (type == SummonType.FUSION && ruleActive(EffectParts.RestrictionKind.NO_FUSION_SUMMONS)) return false;   // Non-Fusion Area
             if (type == SummonType.SYNCHRO && ruleActive(EffectParts.RestrictionKind.NO_SYNCHRO_SUMMONS)) return false;   // Discord
+            if ((type == SummonType.SYNCHRO || type == SummonType.XYZ) && state.turnNumber() <= noSynchroXyzUntil) return false;
             if (type == SummonType.XYZ && xyzBarred(controller)) return false;                       // Flying "C"
             if (type == SummonType.FUSION && !darkFusion && com.ygocraft.engine.summon.MaterialRules.darkOnly(monster.data)) return false;
             if (monster.zone() == ZoneType.HAND && !canPayHandTax(controller, monster, true)) return false;  // Chain Energy (Rituel depuis la main)
@@ -9941,6 +10014,7 @@ public final class DuelEngine {
                 for (CardInstance m : materials) if (m.zone() == ZoneType.GRAVEYARD) fusionMaterials.put(m.uid, m.incarnation());
                 fusions.put(monster.uid, new Object[]{monster.incarnation(), materials.stream().map(m -> m.uid).toList()});
             }
+            noteSummonKind(monster, type);
             events.add(new DuelEvent.Summoned(monster.uid, controller, type));
             if (type == SummonType.RITUAL) ritualCounts.put(monster.uid, new int[]{monster.incarnation(), materials.size()});
             if (type == SummonType.RITUAL)
@@ -10277,7 +10351,8 @@ public final class DuelEngine {
         @Override public void skipNextTurn(int player) { silentMutation = true; skippedTurns.add(player); }
 
         @Override public boolean setFromHand(CardInstance c) {
-            if (c.zone() != ZoneType.HAND && c.zone() != ZoneType.DECK && c.zone() != ZoneType.BANISHED || c.data.isMonster() || spellTrapsLocked() || cannotSetSpellTraps(controller) || prohibited(c)
+            if (c.zone() != ZoneType.HAND && c.zone() != ZoneType.DECK && c.zone() != ZoneType.BANISHED && c.zone() != ZoneType.GRAVEYARD
+                    || c.zone() == ZoneType.GRAVEYARD && necroLocked(c) || c.data.isMonster() || spellTrapsLocked() || cannotSetSpellTraps(controller) || prohibited(c)
                     || hasOwnRule(c, EffectParts.RestrictionKind.PLACED_ONLY_BY_EFFECT)) return false;
             PlayerState ps = state.player(c.controller());
             int player = c.controller();

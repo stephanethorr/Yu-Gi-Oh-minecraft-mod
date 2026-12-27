@@ -1852,5 +1852,9 @@
   "ygocraft.ui.action.activate.wolf_call": "Invoquer",
   "ygocraft.ui.action.activate.zereort_zero": "ATK à 0",
   "ygocraft.ui.action.activate.mist": "ATK à 0",
-  "ygocraft.option.harpie_dancer": "Invoquer Normalement un monstre VENT ?"
+  "ygocraft.option.harpie_dancer": "Invoquer Normalement un monstre VENT ?",
+  "ygocraft.select.place_as_spell": "Vous pouvez la placer en Magie Continue (au lieu du Cimetière)",
+  "ygocraft.select.monarch": "Return of the Monarchs : quel monstre chercher ?",
+  "ygocraft.option.monarch_2400": "Monstre à 2400 ATK / 1000 DEF",
+  "ygocraft.option.monarch_2800": "Monstre à 2800 ATK / 1000 DEF"
 }

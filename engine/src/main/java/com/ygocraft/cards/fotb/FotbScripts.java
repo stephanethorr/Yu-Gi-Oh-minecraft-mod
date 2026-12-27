@@ -53,9 +53,9 @@ public final class FotbScripts {
     }
 
     /** Magie Continue face recto (les « Crystal Beast » rangés en sont). */
-    static boolean continuousSpell(EffectContext ctx, CardInstance c) {
+    public static boolean continuousSpell(EffectContext ctx, CardInstance c) {
         return c.zone() == ZoneType.SPELL_TRAP_ZONE && c.isFaceUp()
-                && (c.data.isMonster() ? c.data.name().contains("Crystal Beast") : c.data.spellType() == SpellType.CONTINUOUS);
+                && (c.data.isMonster() ? c.data.name().contains("Crystal Beast") || c.data.id() == 17601919L : c.data.spellType() == SpellType.CONTINUOUS);
     }
 
     /** Magie ou Piège Continu face recto. */
