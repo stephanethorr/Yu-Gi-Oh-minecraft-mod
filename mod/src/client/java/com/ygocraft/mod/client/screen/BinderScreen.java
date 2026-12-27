@@ -860,7 +860,7 @@ public final class BinderScreen extends Screen {
         if (pr.cardId() == 0) return Component.translatable(pr.code().translationKey(), pr.expected(), pr.actual());
         CardInfo info = info(pr.cardId());
         return Component.translatable(pr.code().translationKey(), info == null ? Long.toString(pr.cardId()) : info.name(),
-                pr.expected(), pr.actual());
+                pr.code() == DeckProblem.Code.TYPE_BANNED ? Component.translatable(pr.typeKey()) : pr.expected(), pr.actual());
     }
 
     /** Détail de la carte survolée (Classeur) ou cliquée (éditeur de deck) ; molette pour défiler. */

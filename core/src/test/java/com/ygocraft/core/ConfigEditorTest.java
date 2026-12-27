@@ -66,6 +66,7 @@ class ConfigEditorTest {
             case URL -> new String[]{"\"https://example.org/{id}.jpg\"", "\"https://example.org/x.jpg\""};
             case CHOICE -> new String[]{"\"progressive\"", "\"random\""};
             case CATEGORIES, BOOSTERS, UNLOCKS -> new String[]{"[\"ygocraft:lob_classic\"]", "[\"a b\"]"};
+            case TYPES -> new String[]{"[\"fusion\"]", "[\"effect\"]"};
             case CARDS -> new String[]{"[12580477]", "[\"Raigeki\"]"};
             case RULES -> new String[]{"[{\"race\":\"dragon\",\"atk_min\":2000}]", "[{\"rase\":\"dragon\"}]"};
             case PRICES -> new String[]{"{\"ygocraft:lob_classic\":150}", "{\"ygocraft:lob_classic\":-1}"};

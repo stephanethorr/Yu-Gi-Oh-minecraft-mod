@@ -47,6 +47,11 @@ coffres ni du Booster aléatoire.
 ## Config serveur
 Voir [`config/server.example.json`](config/server.example.json) → copiée dans `config/ygocraft/server.json`.
 
+### Bannir un type de monstres : `banlist.banned_types`
+
+Liste parmi `ritual`, `fusion`, `synchro`, `xyz`, `pendulum`, `link`. En jeu : `/ygo config ban <type>` / `unban <type>`,
+ou les boutons de l'onglet Banlist. Suit `enforce_in_duels`.
+
 ### Bannir des catégories : `banlist.ban_rules`
 Liste de règles ; une carte est interdite si elle remplit tous les critères d'une règle. Critères : `kind`, `frame`,
 `ability`, `attribute`, `race`, `spell_type`, `trap_type`, `name_contains`, `ids`, `atk_min/max`, `def_min/max`,
