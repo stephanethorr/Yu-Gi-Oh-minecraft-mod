@@ -1718,6 +1718,12 @@ public final class DuelEngine {
                 if (e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.OPPONENT_SPECIAL_SUMMON_BLOCKED
                         && !effectsNegated(src) && e.restriction().affected().test(new Ctx(src, src.controller(), List.of()), monster)) return true;
         }
+        for (CardInstance src : state.allCards()) {          // « You cannot Special Summon…, except … » d'une carte en jeu (Ghostrick Mummy)
+            if (src == consideredGone || !src.zone().isOnField() || !src.isFaceUp() || src.controller() != player) continue;
+            for (EffectDefinition e : effectsOf(src))
+                if (e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.CONTROLLER_CANNOT_SPECIAL_SUMMON_MATCHING
+                        && !effectsNegated(src) && e.restriction().affected().test(new Ctx(src, player, List.of()), monster)) return true;
+        }
         return false;
     }
 
@@ -1991,6 +1997,9 @@ public final class DuelEngine {
                 && nst.kind() == EffectParts.RestrictionKind.NO_SPELL_TRAP_RESPONSE_TO_THIS_EFFECT) return false;   // Milla
         if (!state.chain().isEmpty() && state.chain().top().effect().restriction() instanceof EffectParts.Restriction rr
                 && rr.kind() == EffectParts.RestrictionKind.NO_RESPONSE_TO_THIS_EFFECT) return false;
+        if (!state.chain().isEmpty() && state.chain().top().controller() != player
+                && state.chain().top().effect().restriction() instanceof EffectParts.Restriction or
+                && or.kind() == EffectParts.RestrictionKind.OPPONENT_CANNOT_RESPOND_TO_THIS_EFFECT) return false;   // Fairy Knight Ingunar
         for (ChainLink l : state.chain().links())                                   // Night Beam
             if (l.controller() != player && l.targetUids().contains(c.uid) && l.effect().restriction() != null
                     && l.effect().restriction().kind() == EffectParts.RestrictionKind.TARGETS_CANNOT_RESPOND) return false;
@@ -6034,6 +6043,14 @@ public final class DuelEngine {
 
     private final Map<Integer, Integer> foreverShields = new HashMap<>();   // uid → incarnation (Trifortressops)
 
+    private final Map<Integer, Integer> lockedNegations = new HashMap<>();   // uid → incarnation (The Monarchs Awaken)
+
+    /** Annulé ET insensible aux autres cartes : l'annulation tient malgré le bouclier. */
+    private boolean lockedNegated(CardInstance c) {
+        Integer life = lockedNegations.get(c.uid);
+        return life != null && life == c.incarnation() && c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp() && !negationProof(c);
+    }
+
     private boolean foreverShielded(CardInstance c) {
         Integer life = foreverShields.get(c.uid);
         return life != null && life == c.incarnation() && c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp();
@@ -6734,10 +6751,11 @@ public final class DuelEngine {
     private final List<Object[]> turnNegations = new ArrayList<>();
 
     /** Les effets de cette carte (face recto sur le Terrain) sont-ils annulés ? */
-    private boolean effectsNegated(CardInstance c) { return !foreverShielded(c) && (effectsNegatedBesidesSkillDrain(c) || skillDrained(c)) && !negationProof(c); }
+    private boolean effectsNegated(CardInstance c) { return lockedNegated(c) || !foreverShielded(c) && (effectsNegatedBesidesSkillDrain(c) || skillDrained(c)) && !negationProof(c); }
 
     /** Effets annulés pour une raison autre que Skill Drain (Skill Drain seul laisse activer l'effet, annulé à la résolution). */
     private boolean effectsNegatedBesidesSkillDrain(CardInstance c) {
+        if (lockedNegated(c)) return true;
         if (foreverShielded(c)) return false;
         if (phaseShielded(c, c)) return true;                           // Fire Formation - Tenken
         Integer victim = negatedVictims.get(c.uid);                     // Dark Ruler Ha Des, Twin-Headed Wolf
@@ -7275,6 +7293,13 @@ public final class DuelEngine {
          * La cible ignore cet effet (ex. Deepsea Warrior : « unaffected by Spell effects » tant qu'Umi est sur le Terrain ;
          * Lunatite : Magies de l'adversaire seulement, d'après le joueur qui active ou applique l'effet).
          */
+        @Override public void negateAndShield(CardInstance c) {
+            if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp() || shielded(c)) return;
+            negateEffects(c);
+            lockedNegations.put(c.uid, c.incarnation());
+            shieldFromOtherCards(c);
+        }
+
         @Override public void shieldFromOtherCards(CardInstance c) {
             silentMutation = true;
             if (c.zone() == ZoneType.MONSTER_ZONE) foreverShields.put(c.uid, c.incarnation());

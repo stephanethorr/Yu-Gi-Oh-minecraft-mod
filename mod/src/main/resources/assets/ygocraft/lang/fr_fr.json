@@ -1886,5 +1886,8 @@
   "ygocraft.select.monarch": "Return of the Monarchs : quel monstre chercher ?",
   "ygocraft.option.monarch_2400": "Monstre à 2400 ATK / 1000 DEF",
   "ygocraft.option.monarch_2800": "Monstre à 2800 ATK / 1000 DEF",
-  "ygocraft.ui.marker.shown_pumpkin": "Compteurs Citrouille : %s"
+  "ygocraft.ui.marker.shown_pumpkin": "Compteurs Citrouille : %s",
+  "ygocraft.select.position_change": "Choisissez le monstre à passer en Attaque",
+  "ygocraft.ui.action.activate.spin#hide": "Cacher Ghostrick",
+  "ygocraft.ui.action.activate.spin#show": "Retourner"
 }

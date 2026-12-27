@@ -558,6 +558,8 @@ public final class EffectParts {
         OPPONENT_CANNOT_BANISH,
         /** posé sur UN effet (pas la carte) : ni carte ni effet ne peut être activé en réponse à son maillon (Laevateinn, Odin's Eye) */
         NO_RESPONSE_TO_THIS_EFFECT,
+        /** posé sur UN effet : l'ADVERSAIRE de son contrôleur ne peut rien activer en réponse à son maillon (Fairy Knight Ingunar) */
+        OPPONENT_CANNOT_RESPOND_TO_THIS_EFFECT,
         /** l'adversaire ne peut activer ni carte ni effet en réponse à l'activation d'un effet d'un monstre concerné (Zektarrow) */
         OPPONENT_CANNOT_RESPOND_TO_EFFECTS,
         /** pas de limite de main (Infinite Cards) ; filtre non utilisé */
