@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Découpe les cartes à scripter en tranches par archétype : tools/split-lots.py cartes.txt (sortie de import-lot.py)
-→ docs/worklists/lot-A.md … lot-H.md. Adapter `groups` aux archétypes du lot ; le reste est réparti par longueur de texte."""
+"""Découpe les cartes à scripter en tranches par archétype : tools/split-lots.py cartes.txt "Ghostrick" "Bujin" _ …
+(cartes.txt = sortie de import-lot.py ; un argument par lot) → docs/worklists/lot-A.md …. Le reste est réparti par longueur."""
 import glob, json, os, re, sys
-L=open(sys.argv[1]).read().splitlines()
-os.chdir(os.path.dirname(os.path.abspath(__file__))+'/..') if not os.path.isabs(sys.argv[1]) else None
+L=open(sys.argv[1],encoding='utf-8').read().splitlines()
+os.chdir(os.path.dirname(os.path.abspath(__file__))+'/..')
 # carte déjà scriptée au texte le plus proche (mots rares partagés) : évite à l'agent de chercher son modèle
 where={}
 for f in glob.glob('engine/src/main/java/com/ygocraft/cards/**/*.java',recursive=True):
@@ -21,13 +21,10 @@ def near(l):
     w=words(l.split('): ',1)[1]); score=lambda v:sum(1/df.get(x,1)**.5 for x in w&v)/(sum(1/df.get(x,1)**.5 for x in w|v) or 1)
     i=max(done,key=lambda i:score(done[i][1]))
     return f'{l}  ≈ {done[i][0]} ({where[i]})' if score(done[i][1])>.12 else l
-groups={'A':['Ghostrick'],
-'B':['Bujin'],
-'C':["Gravekeeper",'Necrovalley'],
-'D':['Cyber Dragon','Cyber '],
-'E':['Chronomaly','Gimmick Puppet','Sylvan','Mystic Macrocarpa'],
-'F':['Utopia','ZW ','Number','Gagaga','Dododo'],
-'G':['Noble','Photon','Galaxy','Heraldr','Dragon Ritual']}
+# un argument par lot, archétypes séparés par des virgules (« Ghostrick » « Gravekeeper,Necrovalley ») ; « _ » = lot sans archétype
+args=sys.argv[2:]
+if not args: sys.exit(__doc__)
+groups={chr(65+i):[] if a=='_' else a.split(',') for i,a in enumerate(args)}
 names={k:[] for k in groups}; rest=[]
 for l in L:
     n=l.split(' (')[0]
