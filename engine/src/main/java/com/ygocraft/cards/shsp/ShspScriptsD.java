@@ -233,6 +233,7 @@ final class ShspScriptsD {
         // Soul Drain Dragon
         add(r, 55735315L,
                 on("nomi", EffectType.CONTINUOUS).cannotNormalSummon(),
+                on("by_effect", EffectType.CONTINUOUS).restriction(RestrictionKind.FREELY_SPECIAL_SUMMONABLE, Filters.self()),   // la règle suivante limite
                 on("only_dragon_xyz", EffectType.CONTINUOUS).restriction(RestrictionKind.SPECIAL_SUMMONED_ONLY_BY,
                         (ctx, by) -> by.data.isMonster() && by.data.monster().isXyz() && ctx.race(by) == MonsterRace.DRAGON
                                 && by.controller() == ctx.controller()),
@@ -262,9 +263,8 @@ final class ShspScriptsD {
                         .condition(ctx -> up(ctx.source()) && ctx.state().phase() == Phase.BATTLE
                                 && ctx.state().battleStep() == BattleStep.BATTLE && ctx.attacker() != null
                                 && !ctx.usedOncePerDuel("kappa_shell")
-                                && (ctx.attacker().controller() == ctx.controller()
-                                        || ctx.attackTarget() != null && ctx.attackTarget().controller() == ctx.controller()
-                                        || ctx.attackTarget() == null))
+                                && (ctx.attacker().controller() == ctx.controller()      // « an attack involving your monster »
+                                        || ctx.attackTarget() != null && ctx.attackTarget().controller() == ctx.controller()))
                         .cost(Cost.choose("ygocraft.select.discard_cost", ctx -> me(ctx).hand(), 1, (ctx, l) -> {
                             ctx.markUsedOncePerDuel("kappa_shell");
                             ctx.discard(l.getFirst());
@@ -322,8 +322,10 @@ final class ShspScriptsD {
                 .resolve(ctx -> {
                     List<CardInstance> back = ctx.targets().stream().filter(ctx::isStillValidTarget).toList();
                     if (back.size() > freeMonsterZones(ctx)) return;
-                    for (CardInstance t : back) {
-                        if (!ctx.specialSummon(t, ctx.controller(), ctx.choosePosition(t))) continue;
+                    List<BattlePosition> positions = back.stream().map(ctx::choosePosition).toList();   // les questions avant d'Invoquer
+                    for (int i = 0; i < back.size(); i++) {
+                        CardInstance t = back.get(i);
+                        if (!ctx.specialSummon(t, ctx.controller(), positions.get(i))) continue;
                         ctx.negateEffects(t);
                         ctx.destroyAtEndPhaseOfTurn(t, ctx.state().turnNumber());
                     }

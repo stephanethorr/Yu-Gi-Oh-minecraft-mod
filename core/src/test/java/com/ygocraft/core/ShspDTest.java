@@ -314,10 +314,27 @@ class ShspDTest {
         extra(d, SACRED, 0);
         CardInstance art = d.monster(ART, 0);
         CardInstance exc = equip(d, EXC, art);
-        d.e.state().moveCard(art, ZoneType.HAND, 0, -1);
-        d.ok(0, new Action.NextPhase());
+        d.activate(0, d.hand("Heavy Storm", 0));
         d.settle();
-        if (zone(d, exc) == ZoneType.GRAVEYARD) assertFalse(d.canUse(0, exc));
+        assertEquals(ZoneType.GRAVEYARD, zone(d, exc));
+        assertFalse(d.canUse(0, exc), "envoyée ce tour");
+        d.advanceTo(4, Phase.MAIN1);
+        assertFalse(d.canUse(0, exc), "tour adverse");
+        d.advanceTo(5, Phase.MAIN1);
+        assertTrue(d.canUse(0, exc));
+    }
+
+    @Test void excaliburnHidesTheKnightFromOpponentTargets() {
+        RealDuel d = fresh(3);
+        CardInstance art = d.monster(ART, 0);
+        equip(d, EXC, art);
+        CardInstance other = d.monster("Beaver Warrior", 0);
+        CardInstance book = d.setCard("Book of Moon", 1);
+        d.ok(0, new Action.NextPhase());
+        d.windowFor(1);
+        var offered = d.offer(1, book).orElseThrow();
+        assertFalse(offered.targetCandidates().contains(art.uid));
+        assertTrue(offered.targetCandidates().contains(other.uid));
     }
 
     // ------------------------------------------------------------------ autres
@@ -330,6 +347,99 @@ class ShspDTest {
         assertFalse(tryNormal(d, 0, soul));
         assertFalse(d.canUse(0, d.hand("Monster Reborn", 0)) && d.offer(0, d.e.state().player(0).hand().getLast()).orElseThrow()
                 .targetCandidates().contains(soul.uid));
+    }
+
+    private static final long FAKE_XYZ = 999_000_111L;
+
+    /** Un « Dragon Xyz » factice : Invoque Spécialement Soul Drain Dragon depuis la main. */
+    private static CardInstance fakeDragonXyz(RealDuel d, com.ygocraft.engine.card.MonsterRace race) {
+        long id = FAKE_XYZ + race.ordinal();
+        if (RealDuel.scripts().effectsOf(id).isEmpty()) RealDuel.scripts().register(com.ygocraft.engine.effect.SimpleScript.of(id,
+                com.ygocraft.engine.effect.EffectDefinition.builder("call", com.ygocraft.engine.effect.EffectType.IGNITION)
+                        .condition(ctx -> ctx.state().player(ctx.controller()).hand().stream()
+                                .anyMatch(c -> c.data.name().equals(SOUL) && ctx.canBeSpecialSummoned(c)))
+                        .resolve(ctx -> ctx.specialSummon(ctx.state().player(ctx.controller()).hand().stream()
+                                .filter(c -> c.data.name().equals(SOUL)).findFirst().orElseThrow(), ctx.controller(),
+                                com.ygocraft.engine.state.BattlePosition.FACE_UP_ATTACK)).build()));
+        var data = com.ygocraft.engine.card.CardData.monster(id, "Fake " + race, new com.ygocraft.engine.card.MonsterData(
+                com.ygocraft.engine.card.MonsterFrame.XYZ, java.util.Set.of(), com.ygocraft.engine.card.Attribute.LIGHT, race, 4, 100, 100), "");
+        CardInstance c = d.e.state().createCard(data, 0, ZoneType.HAND);
+        d.e.state().moveCard(c, ZoneType.MONSTER_ZONE, 0, d.e.state().player(0).freeMonsterZone());
+        c.setFaceUp(true);
+        c.setPosition(com.ygocraft.engine.state.BattlePosition.FACE_UP_ATTACK);
+        return c;
+    }
+
+    @Test void soulDrainOnlyFromADragonXyzAndDrainsTheDeficit() {
+        RealDuel d = fresh(3);
+        setLifePoints(d, 0, 3000);
+        CardInstance warrior = fakeDragonXyz(d, com.ygocraft.engine.card.MonsterRace.WARRIOR);
+        CardInstance soul = d.hand(SOUL, 0);
+        assertFalse(d.canUse(0, warrior), "pas un Dragon");
+        CardInstance dragon = fakeDragonXyz(d, com.ygocraft.engine.card.MonsterRace.DRAGON);
+        CardInstance foe = d.monster("Beaver Warrior", 1);
+        d.activate(0, dragon);
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, soul));
+        assertEquals(4000 + 5000, d.e.effectiveAtk(now(d, soul)));
+        attack(d, soul, foe);
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, foe));
+        assertEquals(8000, d.e.state().player(1).lifePoints(), "plus aucun dommage ce tour");
+    }
+
+    @Test void soulDrainCannotAttackDirectly() {
+        RealDuel d = fresh(3);
+        CardInstance dragon = fakeDragonXyz(d, com.ygocraft.engine.card.MonsterRace.DRAGON);
+        CardInstance soul = d.hand(SOUL, 0);
+        d.activate(0, dragon);
+        d.settle();
+        assertEquals(4000, d.e.effectiveAtk(now(d, soul)), "pas de déficit");
+        d.toBattle(3);
+        assertFalse(d.submit(0, new Action.DeclareAttack(soul.uid, Action.DeclareAttack.DIRECT)).accepted());
+    }
+
+    @Test void marinaSilentWhenTwoCardsFallOrItFallsToo() {
+        RealDuel d = fresh(3);
+        CardInstance marina = d.monster(MARINA, 0);
+        d.monster("Mystic Tomato", 0);
+        d.monster("Fallen Angel of Roses", 0);
+        d.monster(BEWD, 1);
+        d.activate(0, d.hand("Dark Hole", 0));
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, marina));
+        assertFalse(d.decision() instanceof PendingDecision.PlaceTrigger);
+    }
+
+    @Test void marinaIgnoresANonPlant() {
+        RealDuel d = fresh(4);
+        d.monster(MARINA, 0);
+        CardInstance beaver = d.monster("Beaver Warrior", 0);
+        CardInstance foe = d.monster(BEWD, 1);
+        d.toBattle(4);
+        attack(d, foe, beaver);
+        d.passAll();
+        assertFalse(d.decision() instanceof PendingDecision.PlaceTrigger);
+    }
+
+    @Test void tsuchinokoOnlyOncePerTurn() {
+        RealDuel d = fresh(3);
+        CardInstance first = d.grave(TSUCHI, 0), second = d.grave(TSUCHI, 0);
+        d.activate(0, d.hand("Monster Reborn", 0), first);
+        d.settle();
+        d.activate(0, d.hand("Monster Reborn", 0), second);
+        d.settle();
+        assertTrue(now(d, first).isFaceUp(), "le 2e exemplaire ne déclenche pas ce tour");
+    }
+
+    @Test void armedProtectorDoesNotShieldTheOpponentsEquips() {
+        RealDuel d = fresh(4);
+        d.monster(ARMED, 0);
+        CardInstance axe = equip(d, "Axe of Despair", d.monster(BEWD, 1));
+        d.advanceTo(5, Phase.MAIN1);
+        d.activate(0, d.hand("Heavy Storm", 0));
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, axe));
     }
 
     @Test void kappaGainsStatsAndProtectsOncePerDuel() {
@@ -348,6 +458,19 @@ class ShspDTest {
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, mine));
         assertEquals(8000, d.e.state().player(0).lifePoints());
         assertFalse(d.offer(0, kappa, "kappa_guard").isPresent(), "1 fois par Duel");
+    }
+
+    @Test void theNewXyzAreSummonableWithTheirMaterials() {
+        for (String[] x : new String[][]{{CHEAT, "Giant Soldier of Stone"}, {KAPPA, "@L2"}, {MELIAE, "Giant Soldier of Stone"}}) {
+            RealDuel d = fresh(3);
+            String mat = x[1].equals("@L2") ? RealDuel.catalog().all().stream().filter(c -> c.isNormalMonster() && c.monster().level() == 2)
+                    .findFirst().orElseThrow().name() : x[1];
+            CardInstance m1 = d.monster(mat, 0), m2 = d.monster(mat, 0);
+            CardInstance card = extra(d, x[0], 0);
+            procedure(d, 0, card, m1, m2);
+            d.settle();
+            assertEquals(ZoneType.MONSTER_ZONE, zone(d, card), x[0]);
+        }
     }
 
     @Test void kappaTemper() {
