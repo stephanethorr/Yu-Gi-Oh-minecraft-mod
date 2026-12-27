@@ -2252,7 +2252,7 @@ public final class DuelEngine {
             if (cands.isEmpty()) continue;
             pendingAfterCost = pending;
             pendingSelect = new PendingDecision.SelectCards(p, "ygocraft.select.target", cands.stream().map(x -> x.uid).toList(),
-                    cands.stream().map(x -> visibleTo(p, x) ? x.data.id() : 0L).toList(), 1, 1);
+                    cands.stream().map(x -> visibleTo(p, x) ? x.data.id() : 0L).toList(), choices.min(), 1);
             return true;
         }
         return false;
@@ -2693,6 +2693,7 @@ public final class DuelEngine {
             events.add(new DuelEvent.ActivationNegated(link.number(), src.uid, -1, isCardActivation ? link.controller() : -1));
         }
         if (!fizzled && !effectNegated && !cannotBeNegated(src) && monsterEffectTargetsProtected(link)) effectNegated = true;   // Chaos Command Magician
+        if (!fizzled && !effectNegated && !cannotBeNegated(src) && targetedUnderSkillPrisoner(link)) effectNegated = true;
         if (!fizzled && !effectNegated && !cannotBeNegated(src) && src.data.isMonster() && (src.zone() == ZoneType.MONSTER_ZONE || src.zone() == ZoneType.GRAVEYARD)
                 && restricted(src, EffectParts.RestrictionKind.NEGATE_ACTIVATED_MONSTER_EFFECTS)) effectNegated = true;
         if (!fizzled && !effectNegated && !cannotBeNegated(src) && src.data.isMonster() && e.type() != EffectType.CARD_ACTIVATION
@@ -6128,6 +6129,18 @@ public final class DuelEngine {
         boolean same = link.targetIncarnations().isEmpty() || (t != null && t.incarnation() == link.targetIncarnations().getFirst());
         return t != null && same && t.zone() == ZoneType.MONSTER_ZONE && t.isFaceUp()
                 && restricted(t, EffectParts.RestrictionKind.NEGATE_TARGETING_MONSTER_EFFECTS);
+    }
+
+    /** Skill Prisoner : effet de monstre qui a ciblé, à l'activation, une carte protégée toujours la même sur le Terrain. */
+    private boolean targetedUnderSkillPrisoner(ChainLink link) {
+        if (!link.source().data.isMonster() || link.effect().type() == EffectType.CARD_ACTIVATION) return false;
+        for (int i = 0; i < link.targetUids().size(); i++) {
+            CardInstance t = state.card(link.targetUids().get(i));
+            boolean same = link.targetIncarnations().size() <= i || (t != null && t.incarnation() == link.targetIncarnations().get(i));
+            if (t != null && same && t.zone().isOnField() && restricted(t, EffectParts.RestrictionKind.NEGATE_MONSTER_EFFECTS_THAT_TARGETED))
+                return true;
+        }
+        return false;
     }
 
     /** The End of Anubis : l'effet a été activé depuis le Cimetière, ou cible une carte qui s'y trouve encore. */
