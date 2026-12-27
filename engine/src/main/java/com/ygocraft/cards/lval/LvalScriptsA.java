@@ -255,7 +255,7 @@ final class LvalScriptsA {
                         .cost(Cost.of(ctx -> true, ctx -> ctx.restrictThisTurn(RestrictionKind.CONTROLLER_CANNOT_SPECIAL_SUMMON_MATCHING,
                                 (c2, c) -> c2.race(c) != MonsterRace.BEAST)))
                         .resolve(ctx -> {
-                            if (!ctx.state().player(ctx.controller()).monsters().isEmpty() && freeZones(ctx) < 3) return;
+                            if (freeZones(ctx) < 3) return;
                             List<CardInstance> picked = new ArrayList<>();
                             for (int i = 0; i < 3; i++) {
                                 List<CardInstance> left = pups(ctx).stream()

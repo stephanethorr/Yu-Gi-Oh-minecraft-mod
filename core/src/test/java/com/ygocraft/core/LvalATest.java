@@ -397,4 +397,53 @@ class LvalATest {
         d.settle();
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, other));
     }
+
+    @Test void darkStringsDestroysStringedMonstersWhenSpecialSummonedDrawsAndBurns() {
+        RealDuel d = start(3);
+        CardInstance num = xyz(d, "Number C40: Gimmick Puppet of Dark Strings", 0, 3), foe = d.monster("Summoned Skull", 1),
+                safe = d.monster("Beaver Warrior", 0);
+        d.activate(0, num, "strings");
+        d.settle();
+        CardInstance reborn = d.hand("Monster Reborn", 0);
+        d.e.state().moveCard(num, ZoneType.GRAVEYARD, 0, -1);
+        int hand = d.handSize(0);
+        d.activate(0, reborn, now(d, num));
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, foe));
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, safe));
+        assertEquals(hand, d.handSize(0), "Reborn parti, une carte piochée");
+        assertEquals(8000 - 2500, d.lp(1));
+    }
+
+    @Test void monarchsAwakenReallyNegatesTheMonster() {
+        RealDuel d = start(3);
+        CardInstance a = d.monster("Beaver Warrior", 0),
+                tyrant = d.hand("Mobius the Frost Monarch", 0), awaken = d.setCard("The Monarchs Awaken", 0);
+        normal(d, 0, tyrant, a);
+        d.settle();
+        d.activate(0, awaken, tyrant);
+        d.settle();
+        CardInstance moon = d.hand("Book of Moon", 0);
+        d.activate(0, moon, tyrant);
+        d.settle();
+        assertTrue(now(d, tyrant).isFaceUp(), "insensible à Book of Moon");
+    }
+
+    @Test void nekomusumeAlsoAnswersASpecialSummon() {
+        RealDuel d = start(3);
+        d.monster("Ghostrick Nekomusume", 1);
+        d.monster("Ghostrick Stein", 1);
+        CardInstance skull = d.grave("Summoned Skull", 0), reborn = d.hand("Monster Reborn", 0);
+        d.activate(0, reborn, skull);
+        d.settle();
+        assertFalse(now(d, skull).isFaceUp());
+    }
+
+    @Test void dullahanIsXyzSummonedWithTwoLevel1Monsters() {
+        RealDuel d = start(3);
+        CardInstance dull = extra(d, "Ghostrick Dullahan", 0), a = d.monster("Kuriboh", 0), b = d.monster("Kuriboh", 0);
+        procedure(d, 0, dull, a, b);
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, dull));
+    }
 }
