@@ -1073,6 +1073,15 @@ public interface EffectContext {
     /** {@code tributed} a été Sacrifié pour l'Invocation Sacrifice de {@code summoned} (Skull Knight #2). */
     boolean tributedForSummonOf(CardInstance tributed, CardInstance summoned);
 
+    /** Niveau qu'avait sur le Terrain un monstre Sacrifié pour une Invocation par Sacrifice (Gravekeeper's Oracle). */
+    int tributedLevel(CardInstance tributed);
+
+    /** Tour où ce monstre (toujours la même vie) a été Sacrifié pour une Invocation par Sacrifice, sinon -1 (Majiosheldon). */
+    int tributedForSummonTurn(CardInstance tributed);
+
+    /** Ce joueur a-t-il Invoqué Spécialement un monstre depuis son Extra Deck ce tour-ci ? */
+    boolean specialSummonedFromExtraDeckThisTurn(int player);
+
     /** Attribut qu'avait le monstre au moment du Sacrifice (DNA Transplant, Skelesaurus…). */
     com.ygocraft.engine.card.Attribute tributedAttribute(CardInstance tributed);
     /** Monstres Sacrifiés pour l'Invocation par Sacrifice de {@code summoned} (Maju Garzett), dans l'ordre des uid. */
@@ -1185,6 +1194,12 @@ public interface EffectContext {
      * {@code lastTurn}, où que soit cette carte (Deck Devastation Virus ; EDOPro : effet enregistré sur le joueur). Pas de choix.
      */
     void watchDraws(int player, int lastTurn, java.util.function.BiConsumer<EffectContext, CardInstance> onDraw);
+
+    /**
+     * SANS chaîne : jusqu'à la fin de ce tour, chaque fois que des cartes sont ajoutées du Deck ou du Cimetière à la main de
+     * {@code player} (hors pioche), {@code then} est appelé, une fois par résolution (Shared Ride).
+     */
+    void watchAdditions(int player, EffectParts.Resolution then);
 
     /** Monstre de l'adversaire sélectionné pour l'Invocation par procédure de cette carte (Gradius' Option), ou null. */
     CardInstance procedureMaterial(CardInstance c);

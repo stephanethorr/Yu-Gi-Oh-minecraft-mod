@@ -729,9 +729,10 @@ public final class DuelEngine {
             recordTribute(tc, player);
             boolean theirs = tc.controller() != player;
             var attr = tc.data.isMonster() ? attributeOf(tc) : null;      // lu sur le Terrain (Granmarg)
+            int level = tc.data.isMonster() ? effectiveLevel(tc) : 0;       // idem (Gravekeeper's Oracle)
             moveCard(tc, ZoneType.GRAVEYARD, -1);
             if (theirs) removedBy.put(t, new int[]{tc.incarnation(), player});       // Coppelia : Sacrifié par l'adversaire (Soul Exchange)
-            tributedFor.put(t, new int[]{tc.incarnation(), c.uid, attr == null ? -1 : attr.ordinal()});      // Skull Knight #2
+            tributedFor.put(t, new int[]{tc.incarnation(), c.uid, attr == null ? -1 : attr.ordinal(), level, state.turnNumber()});      // Skull Knight #2
             if (tc.data.isMonster()) tributeSummonMaterials[player]++;
         }
         // zone choisie par le joueur (glisser-déposer) si elle est libre après les sacrifices, sinon la première libre
@@ -2733,6 +2734,7 @@ public final class DuelEngine {
         }
         if (!fizzled && !effectNegated) destroyFragileTargets(link);
         events.add(new DuelEvent.ChainLinkResolved(link.number(), src.uid, fizzled));
+        flushAdditions();
         if (isCardActivation && src.zone().isOnField() && src.isFaceUp() && !staysOnField(src)) {   // face verso : Malfunction
             moveCard(src, ZoneType.GRAVEYARD, -1);
         }
@@ -4603,6 +4605,7 @@ public final class DuelEngine {
     private static final String XYZ_GAIN = "xyz_gain";
 
     private void collectTriggers() {
+        flushAdditions();
         if (events.isEmpty()) return;
         if (triggerScan >= events.size()) return;
         List<DuelEvent> happened = List.copyOf(events.subList(triggerScan, events.size()));
@@ -5257,6 +5260,21 @@ public final class DuelEngine {
     /** {player, dernier tour, source, action, contrôleur} : voir {@link EffectContext#watchDraws}. */
     private final List<Object[]> drawWatchers = new ArrayList<>();
 
+    private final List<Object[]> additionWatchers = new ArrayList<>();     // {joueur, tour, source, action, contrôleur}
+    private final boolean[] additionSeen = new boolean[2];                 // ajout Deck/Cimetière → main pas encore traité
+
+    private void flushAdditions() {
+        for (int p = 0; p < 2; p++) {
+            if (!additionSeen[p]) continue;
+            additionSeen[p] = false;
+            for (Object[] w : List.copyOf(additionWatchers)) {
+                if ((int) w[1] != state.turnNumber()) { additionWatchers.remove(w); continue; }
+                if ((int) w[0] == p) asEffectOf((int) w[4], () ->
+                        ((EffectParts.Resolution) w[3]).resolve(new Ctx((CardInstance) w[2], (int) w[4], List.of())));
+            }
+        }
+    }
+
     /** « If this face-up card would leave the field, banish it instead » (EDOPro : LEAVE_FIELD_REDIRECT, même effets annulés). */
     private boolean banishedIfItLeaves(CardInstance c, ZoneType to) {
         if (c.zone().isOnField() && !to.isOnField() && marked(banishOnLeave, c)) return true;
@@ -5340,6 +5358,7 @@ public final class DuelEngine {
                 for (CardInstance xyz : state.player(p).monsters())
                     if (xyz.overlayUnits().contains(c)) events.add(new DuelEvent.MaterialDetached(xyz.uid));
         lastMoved = state.moveCard(c, to, controller, sequence);
+        if (to == ZoneType.HAND && (from == ZoneType.DECK || from == ZoneType.GRAVEYARD)) additionSeen[lastMoved.controller()] = true;
         if (from == ZoneType.DECK && excavatedNow.remove(c.uid) && to == ZoneType.GRAVEYARD) excavatedSent.put(c.uid, c.incarnation());
         if (to == ZoneType.BANISHED && from != to) banishTurns.put(c.uid, new int[]{c.incarnation(), state.turnNumber()});
         if (wasGemini) cardCounters.put(c.uid + ":was_gemini", new int[]{c.incarnation(), 1});   // Gemini Trap Hole
@@ -6137,6 +6156,8 @@ public final class DuelEngine {
                 && graveLockAttack[0] != link.controller() && graveyardLinks.contains(link.number())) return true;       // Dododo Warrior
         if (link.effect().type() == EffectType.TRIGGER && graveyardLinks.contains(link.number())
                 && graveLockVictims.contains(link.source().uid)) return true;
+        if (graveyardLinks.contains(link.number()) && link.source().data.isMonster()
+                && restricted(link.source(), EffectParts.RestrictionKind.NEGATE_GRAVEYARD_MONSTER_EFFECTS)) return true;   // Gravekeeper's Shaman
         if (!ruleActive(EffectParts.RestrictionKind.NEGATE_GRAVEYARD_EFFECTS)) return false;
         if (graveyardLinks.contains(link.number())) return true;
         for (int i = 0; i < link.targetUids().size(); i++) {
@@ -6692,8 +6713,22 @@ public final class DuelEngine {
 
     /** Insensible aux autres cartes pendant son attaque, jusqu'à la fin de la Damage Step. */
     private boolean immuneNow(CardInstance c) {
-        return immuneAttack != null && pendingAttack != null && immuneAttack[0] == c.uid && pendingAttack[0] == c.uid
+        return immuneToAll(c) || immuneAttack != null && pendingAttack != null && immuneAttack[0] == c.uid && pendingAttack[0] == c.uid
                 && immuneAttack[1] == attackSerial;
+    }
+
+    private boolean checkingImmunity;
+
+    /** Gravekeeper's Heretic : insensible à toutes les autres cartes tant que sa condition est vraie (annulation non relue : elle en est protégée). */
+    private boolean immuneToAll(CardInstance c) {
+        if (checkingImmunity || c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp()
+                || !anyDeclares(EffectParts.RestrictionKind.UNAFFECTED_BY_ALL_OTHER_CARDS_IF)) return false;
+        checkingImmunity = true;
+        try {
+            return ownRuleAllows(c, EffectParts.RestrictionKind.UNAFFECTED_BY_ALL_OTHER_CARDS_IF, c);
+        } finally {
+            checkingImmunity = false;
+        }
     }
 
     /** Ce monstre face recto n'est pas affecté par les effets des Pièges (Skill Drain compris). */
@@ -7397,6 +7432,7 @@ public final class DuelEngine {
                 return false;
             }
             if (c.controller() != controller && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_OPPONENT_EFFECT)) return false;   // Pandemonium Watchbear
+            if (restrictedBySourceOpponent(c, controller, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_SOURCE_OPPONENT_EFFECT)) return false;   // Gravekeeper's Shaman
             if (targets.contains(c) && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_TARGETING_EFFECT)) return false;
             if (resolving != null && resolving.source() != null && (resolving.source().data.isSpell() || resolving.source().data.isTrap())
                     && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_SPELL_TRAP)) return false;   // Exodia Necross
@@ -7642,12 +7678,14 @@ public final class DuelEngine {
             ZoneType from = c.zone();
             state.lend(c, ZoneType.HAND, player);
             events.add(new DuelEvent.CardMoved(c.uid, from, ZoneType.HAND));
+            if (from == ZoneType.DECK || from == ZoneType.GRAVEYARD) additionSeen[player] = true;
         }
 
         @Override public void borrowToHand(CardInstance c, int damage) {
             ZoneType from = c.zone();
             state.lend(c, ZoneType.HAND, controller);
             events.add(new DuelEvent.CardMoved(c.uid, from, ZoneType.HAND));
+            if (from == ZoneType.DECK || from == ZoneType.GRAVEYARD) additionSeen[controller] = true;
             borrowed.add(new Object[]{c, c.incarnation(), damage});
         }
 
@@ -8382,6 +8420,12 @@ public final class DuelEngine {
             laterEffects.add(new Object[]{source, controller, r});
         }
 
+        @Override public void watchAdditions(int player, EffectParts.Resolution then) {
+            silentMutation = true;
+            additionSeen[player] = false;                 // ce qui a été ajouté avant ne compte pas
+            additionWatchers.add(new Object[]{player, state.turnNumber(), source, then, controller});
+        }
+
         @Override public void watchDraws(int player, int lastTurn, java.util.function.BiConsumer<EffectContext, CardInstance> onDraw) {
             silentMutation = true;
             drawWatchers.add(new Object[]{player, lastTurn, source, onDraw, controller});
@@ -8409,6 +8453,21 @@ public final class DuelEngine {
         @Override public boolean tributedForSummonOf(CardInstance tributed, CardInstance summoned) {
             int[] t = tributedFor.get(tributed.uid);
             return t != null && t[0] == tributed.incarnation() && t[1] == summoned.uid;
+        }
+
+        @Override public int tributedLevel(CardInstance tributed) {
+            int[] t = tributedFor.get(tributed.uid);
+            if (t != null && t.length > 3 && t[0] == tributed.incarnation()) return t[3];
+            return tributed.data.isMonster() ? tributed.data.monster().level() : 0;
+        }
+
+        @Override public int tributedForSummonTurn(CardInstance tributed) {
+            int[] t = tributedFor.get(tributed.uid);
+            return t != null && t.length > 4 && t[0] == tributed.incarnation() ? t[4] : -1;
+        }
+
+        @Override public boolean specialSummonedFromExtraDeckThisTurn(int player) {
+            return specialSummonOrigins.stream().anyMatch(s -> s[0] == state.turnNumber() && s[1] == player && s[3] == 0);
         }
 
         @Override public com.ygocraft.engine.card.Attribute tributedAttribute(CardInstance tributed) {

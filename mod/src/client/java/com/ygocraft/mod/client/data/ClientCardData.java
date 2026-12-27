@@ -387,6 +387,7 @@ public final class ClientCardData {
         token(56051649L, "Spider Token", "Jeton Araignée", "EARTH", "insect", 1, 100, 100);
         token(82324106L, "Soul Token", "Jeton Âme", "DARK", "fiend", 1, 0, 0);
         token(35268888L, "Ghost Token", "Jeton Fantôme", "DARK", "fiend", 1, 0, 0);
+        token(8198621L, "Dark Soul Token", "Jeton Âme Sombre", "DARK", "zombie", 1, 0, 0);
         token(66661679L, "Ice Coffin Token", "Jeton Cercueil de Glace", "WATER", "aqua", 1, 1000, 0);
         token(27450401L, "Compass Token", "Jeton Compas", "EARTH", "machine", 1, 0, 0);
         token(44689689L, "Spinos Token", "Jeton Spinos", "FIRE", "dinosaur", 1, 300, 0);
