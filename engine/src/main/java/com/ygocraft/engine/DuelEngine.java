@@ -3606,6 +3606,8 @@ public final class DuelEngine {
                 .filter(m -> !restricted(m, EffectParts.RestrictionKind.CANNOT_BE_ATTACKED)).toList();
         if (restricted(atk, EffectParts.RestrictionKind.ONLY_ATTACKS_FACE_DOWN)
                 && oppMonsters.stream().noneMatch(m -> m.uid == targetUid && !m.isFaceUp())) return E_CANNOT_ATTACK;
+        if (targetUid != Action.DeclareAttack.DIRECT && hasOwnRule(atk, EffectParts.RestrictionKind.ONLY_ATTACKS_MATCHING) && !effectsNegated(atk)
+                && !ownRuleAllows(atk, EffectParts.RestrictionKind.ONLY_ATTACKS_MATCHING, state.card(targetUid))) return E_CANNOT_ATTACK;
         if (targetUid == Action.DeclareAttack.DIRECT) {
             boolean toonDirect = restricted(atk, EffectParts.RestrictionKind.TOON);   // déjà vérifié : aucun Toon adverse
             if (!attackable.isEmpty() && !toonDirect && !restricted(atk, EffectParts.RestrictionKind.CAN_ATTACK_DIRECTLY)) return E_CANNOT_ATTACK;
@@ -8752,6 +8754,12 @@ public final class DuelEngine {
             Set<Long> immune = targetImmune();
             EffectParts.CardFilter f = immune.isEmpty() ? affected : (x, c) -> !immune.contains(lifeKey(c)) && affected.test(x, c);
             floatingRestrictions.add(new Object[]{Math.max(lastTurn, state.turnNumber()), kind, f, source, controller});
+        }
+
+        @Override public void preventBattleDamageThisTurn(int player) {
+            silentMutation = true;
+            EffectParts.CardFilter all = (c2, c) -> true;
+            floatingRestrictions.add(new Object[]{state.turnNumber(), EffectParts.RestrictionKind.CONTROLLER_TAKES_NO_BATTLE_DAMAGE, all, source, player});
         }
 
         @Override public void preventAllDamageTo(int player, int lastTurn) {

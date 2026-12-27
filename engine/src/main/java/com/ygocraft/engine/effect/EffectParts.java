@@ -736,6 +736,8 @@ public final class EffectParts {
         SPECIAL_SUMMONED_ONLY_BY,
         /** le monstre concerné ne peut attaquer que des monstres en Défense face verso (Reverse Buster) */
         ONLY_ATTACKS_FACE_DOWN,
+        /** règle de la carte : elle ne peut attaquer que les monstres que le filtre accepte (Galaxy Dragon : les Dragons) */
+        ONLY_ATTACKS_MATCHING,
         /** la DEF des monstres concernés est divisée par 2, arrondie au supérieur (The Wicked Dreadroot) */
         HALVE_DEF,
         /** les monstres concernés ne sont pas détruits par les cartes Magie, les Pièges restant sans limite (Evil HERO Infernal Sniper) */

@@ -1429,6 +1429,8 @@ public interface EffectContext {
     /** Le contrôleur peut activer 1 Piège de sa main ce tour-ci (Makyura the Destructor). */
     /** « {@code player} takes no damage until the end of turn {@code lastTurn} » (Crush Card Virus : l'adversaire). */
     void preventAllDamageTo(int player, int lastTurn);
+    /** « {@code player} takes no further battle damage this turn » (Number 42 : Galaxy Tomahawk) ; les effets passent encore. */
+    void preventBattleDamageThisTurn(int player);
 
     void allowTrapFromHandThisTurn();
 
