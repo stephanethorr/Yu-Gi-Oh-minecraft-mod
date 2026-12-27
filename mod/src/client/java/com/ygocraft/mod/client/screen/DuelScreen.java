@@ -826,9 +826,9 @@ public final class DuelScreen extends Screen {
         y = wrap(g, Component.literal(info.name()), x, y, textW, GOLD) + 2;
         Component type = asMonster
                 ? Component.translatable("xyz".equals(info.subtype()) ? "ygocraft.ui.rank" : "ygocraft.ui.level", live != null ? currentLevel(live, info) : info.level()).append(" ").append(CardDetailPanel.trait("attribute", shownAttribute)).append(" ")
-                        .append(CardDetailPanel.trait("race", shownRace)).append(" [" + info.subtype() + "]").append(info.tuner()
+                        .append(CardDetailPanel.trait("race", shownRace)).append(" [").append(CardDetailPanel.subtype(info)).append("]").append(info.tuner()
                         ? Component.literal(" ").append(Component.translatable("ygocraft.ability.tuner")) : Component.empty())
-                : Component.literal(info.kind() + " (" + info.subtype() + ")");
+                : CardDetailPanel.subtype(info);
         y = wrap(g, type, x, y, textW, DIM) + 2;
         for (Component line : markerLines(uid)) y = wrap(g, line, x, y, textW, GOLD) + 1;   // tours restants, compteurs…
         y = wrap(g, Component.literal(info.text()), x, y, textW, TEXT) + 4;

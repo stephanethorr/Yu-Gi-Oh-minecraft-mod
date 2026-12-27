@@ -47,11 +47,10 @@ public final class CardDetailPanel {
                     .append(Component.literal("DEF ").withColor(0x6CB8FF)).append(Component.literal(String.valueOf(info.def())).withColor(Theme.TEXT & 0xFFFFFF)),
                     x, y, w, TEXT) + 2;
             y = wrap(g, font, Component.translatable("ygocraft.ui.level", info.level()).append(" ").append(trait("attribute", info.attribute())).append(" ")
-                    .append(trait("race", info.race())).append(" [").append(Component.translatable("ygocraft.frame." + info.subtype())).append("]").append(info.tuner()
+                    .append(trait("race", info.race())).append(" [").append(subtype(info)).append("]").append(info.tuner()
                     ? Component.literal(" ").append(Component.translatable("ygocraft.ability.tuner")) : Component.empty()), x, y, w, DIM) + 2;
         } else {
-            y = wrap(g, font, Component.translatable("ygocraft.binder.filter." + info.kind()).append(" (")
-                    .append(Component.translatable("ygocraft." + info.kind() + "_type." + info.subtype())).append(")"), x, y, w, DIM) + 2;
+            y = wrap(g, font, subtype(info), x, y, w, DIM) + 2;
         }
         if (extra != null) y = wrap(g, font, extra, x, y, w, GOLD) + 2;
         y = wrap(g, font, Component.literal(info.text()), x, y + 2, w, TEXT) + 4;
@@ -69,5 +68,12 @@ public final class CardDetailPanel {
     /** Attribut ou Type traduit (jamais « beast_warrior » brut à l'écran). */
     static net.minecraft.network.chat.MutableComponent trait(String kind, String value) {
         return Component.translatable("ygocraft." + kind + "." + value.toLowerCase(java.util.Locale.ROOT));
+    }
+
+    /** « Effet » pour un Monstre, « Magie (Équipement) », « Piège (Continu) ». */
+    static net.minecraft.network.chat.MutableComponent subtype(ClientCardData.CardInfo info) {
+        if (info.isMonster()) return Component.translatable("ygocraft.frame." + info.subtype());
+        return Component.translatable("ygocraft.binder.filter." + info.kind()).append(" (")
+                .append(Component.translatable("ygocraft." + info.kind() + "_type." + info.subtype())).append(")");
     }
 }
