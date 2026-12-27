@@ -1015,6 +1015,9 @@ public interface EffectContext {
     /** « this turn, its effects are negated, but it is unaffected by other card effects » (Divine Dragon Knight Felgrand). */
     void negateAndShieldThisTurn(CardInstance c);
 
+    /** « its effects are negated, also it is unaffected by the effects of cards other than this card », tant qu'il reste face recto (The Monarchs Awaken). */
+    void negateAndShield(CardInstance c);
+
     /** « once during this turn, it cannot be destroyed by battle or card effects » : se cumulent (Stardust Spark Dragon). */
     void addTurnShield(CardInstance c);
 
