@@ -1864,5 +1864,7 @@
   "ygocraft.ui.action.activate.ghost_legacy": "Récupérer carte",
   "ygocraft.ui.action.activate.grow": "Niveau 8, +800",
   "ygocraft.ui.action.activate.appear": "Invoquer",
-  "ygocraft.ui.action.activate.drain": "Baisser Rang"
+  "ygocraft.ui.action.activate.drain": "Baisser Rang",
+  "ygocraft.select.pay_500_instead": "Payer 500 LP au lieu d'être détruite ?",
+  "ygocraft.select.declare_card_type": "Annoncez 1 type de carte"
 }

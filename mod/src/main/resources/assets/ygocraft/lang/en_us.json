@@ -1864,5 +1864,7 @@
   "ygocraft.ui.action.activate.ghost_legacy": "Recover card",
   "ygocraft.ui.action.activate.grow": "Level 8, +800",
   "ygocraft.ui.action.activate.appear": "Summon itself",
-  "ygocraft.ui.action.activate.drain": "Lower Rank"
+  "ygocraft.ui.action.activate.drain": "Lower Rank",
+  "ygocraft.select.pay_500_instead": "Pay 500 LP instead of being destroyed?",
+  "ygocraft.select.declare_card_type": "Declare 1 card type"
 }

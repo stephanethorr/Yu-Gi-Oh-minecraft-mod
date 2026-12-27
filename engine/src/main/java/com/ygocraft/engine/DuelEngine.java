@@ -625,10 +625,19 @@ public final class DuelEngine {
         // Fusilier Dragon : Invocation / Pose sans Sacrifice permise (le script lit le compteur NO_TRIBUTE_KEY)
         if (tributeUids.isEmpty() && !notForSet && hasOwnRule(c, EffectParts.RestrictionKind.MAY_SUMMON_WITHOUT_TRIBUTES)) required = 0;
         if (!set && restricted(c, EffectParts.RestrictionKind.NORMAL_SUMMONED_WITHOUT_TRIBUTES)) required = 0;   // Ancient Gear Factory
+        if (!set && required > 0 && tributeUids.isEmpty() && restricted(c, EffectParts.RestrictionKind.ONE_SUMMON_WITHOUT_TRIBUTES)) required = 0;   // Vampire Sorcerer
         if (!set && tributeUids.isEmpty() && ownRuleAllows(c, EffectParts.RestrictionKind.MAY_NORMAL_SUMMON_WITHOUT_TRIBUTES_IF, c)) required = 0;                     // Swift Gaia
         if (!set && tributeUids.isEmpty() && required > 0 && graveWaiver(c) != null) required = 0;                  // Necroshade
         if (tributeUids.isEmpty() && ownRuleAllows(c, EffectParts.RestrictionKind.MAY_SUMMON_OR_SET_WITHOUT_TRIBUTES_IF, c)) required = 0;  // Sirocco
         return required;
+    }
+
+    private void spendOneSummonWithoutTributes(CardInstance c) {
+        for (var it = floatingRestrictions.iterator(); it.hasNext(); ) {
+            Object[] f = it.next();
+            if (f[1] == EffectParts.RestrictionKind.ONE_SUMMON_WITHOUT_TRIBUTES && (int) f[0] >= state.turnNumber()
+                    && ((EffectParts.CardFilter) f[2]).test(new Ctx((CardInstance) f[3], (int) f[4], List.of()), c)) { it.remove(); return; }
+        }
     }
 
     private static final String WAIVER_USED = "~waiver_used";
@@ -702,6 +711,9 @@ public final class DuelEngine {
                 && !restricted(c, EffectParts.RestrictionKind.NORMAL_SUMMONED_WITHOUT_TRIBUTES)
                 && !ownRuleAllows(c, EffectParts.RestrictionKind.MAY_NORMAL_SUMMON_WITHOUT_TRIBUTES_IF, c) ? graveWaiver(c) : null;
         if (waiver != null) cardCounters.put(waiver.uid + ":" + WAIVER_USED, new int[]{waiver.incarnation(), state.turnNumber()});
+        if (!set && tributeUids.isEmpty() && c != tributeFree && !noTribute && waiver == null && SummonRules.tributesRequired(effectiveLevel(c)) > 0
+                && !restricted(c, EffectParts.RestrictionKind.NORMAL_SUMMONED_WITHOUT_TRIBUTES))
+            spendOneSummonWithoutTributes(c);
         payHandTax(player, c, !set);
 
         if (discardsHand) for (CardInstance h : List.copyOf(ps.hand())) if (h != c) new Ctx(c, player, List.of()).paying().discard(h);
@@ -1448,6 +1460,7 @@ public final class DuelEngine {
         int zone = side == player ? state.player(side).freeMonsterZone() : state.player(side).freeMonsterZoneUncapped();
         if (zone < 0) return E_NO_ZONE;
         if (proc.lpCost() > 0) new Ctx(m, player, List.of()).paying().payLifePoints(proc.lpCost());   // Andro Sphinx
+        if (hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_ONCE_PER_TURN)) new Ctx(m, player, List.of()).markUsedOncePerDuel("procedure:" + m.data.id() + ":" + state.turnNumber());
         if (aCounters) {                                                  // 1 de chaque monstre choisi, ou 2 du seul choisi
             Ctx paying = new Ctx(m, player, List.of()).paying();
             for (CardInstance c : mats)
@@ -4022,10 +4035,17 @@ public final class DuelEngine {
     }
 
     private String substitutePrompt(CardInstance victim, List<CardInstance> subs) {
+        if (subs.size() == 1 && subs.getFirst() == victim) return "ygocraft.select.pay_500_instead";
         return subs.stream().allMatch(s -> canHostInstead(s, victim)) ? "ygocraft.select.equip_instead" : "ygocraft.select.destroy_instead";
     }
 
     private void useSubstitute(CardInstance sub, CardInstance victim, boolean may) {
+        if (sub == victim) {                                                  // Archfiend Giant
+            Ctx payer = new Ctx(victim, victim.controller(), List.of());
+            payer.markUsedWhileFaceUp("toll");
+            payer.paying().payLifePoints(500);
+            return;
+        }
         if (canHostInstead(sub, victim)) { new Ctx(victim, victim.controller(), List.of()).equipMonster(victim, sub); return; }
         if (sub.zone() == ZoneType.GRAVEYARD) { moveCard(sub, ZoneType.BANISHED, -1); return; }
         if (sub.zone() == ZoneType.DECK) {
@@ -4169,7 +4189,8 @@ public final class DuelEngine {
                 || hasOwnRule(m, EffectParts.RestrictionKind.MAY_SEND_TARGET_INSTEAD)
                 || hasOwnRule(m, EffectParts.RestrictionKind.MAY_DETACH_INSTEAD_IN_BATTLE)
                 || hasOwnRule(m, EffectParts.RestrictionKind.MAY_DETACH_ANY_INSTEAD)
-                || hasOwnRule(m, EffectParts.RestrictionKind.MAY_TRIBUTE_INSTEAD)) && !effectsNegated(m)
+                || hasOwnRule(m, EffectParts.RestrictionKind.MAY_TRIBUTE_INSTEAD)
+                || hasOwnRule(m, EffectParts.RestrictionKind.MAY_PAY_500_INSTEAD_OF_EFFECT)) && !effectsNegated(m)
                 || m.isFaceUp() && restricted(m, EffectParts.RestrictionKind.GRANTS_DETACH_INSTEAD);
     }
 
@@ -4180,6 +4201,8 @@ public final class DuelEngine {
             state.player(m.controller()).monsters().forEach(x -> out.addAll(x.overlayUnits()));   // Xyz Territory
         if (m.zone() != ZoneType.MONSTER_ZONE) return out;
         if (m.isFaceUp() && restricted(m, EffectParts.RestrictionKind.GRANTS_DETACH_INSTEAD)) out.addAll(m.overlayUnits());   // Maestroke
+        if (!battle && m.isFaceUp() && !effectsNegated(m) && ownRuleAllows(m, EffectParts.RestrictionKind.MAY_PAY_500_INSTEAD_OF_EFFECT, m))
+            out.add(m);                                                       // Archfiend Giant : lui-même (payer au lieu d'être détruit)
         if (m.isFaceUp() && !effectsNegated(m))                              // Zanji : un autre Six Samurai à sa place
             for (EffectDefinition e : effectsOf(m)) {
                 if (e.restriction() == null || e.restriction().kind() != EffectParts.RestrictionKind.DESTROYS_INSTEAD_OF_SELF) continue;
@@ -6936,7 +6959,7 @@ public final class DuelEngine {
                     out.add(new DuelView.Marker(h.uid, DuelView.Marker.ONE_TRIBUTE, 1));
         }
         for (Object[] f : floatingRestrictions)                          // Ancient Gear Factory : dit seulement au joueur de la main
-            if (f[1] == EffectParts.RestrictionKind.NORMAL_SUMMONED_WITHOUT_TRIBUTES && (int) f[4] == viewer && (int) f[0] >= state.turnNumber())
+            if ((f[1] == EffectParts.RestrictionKind.NORMAL_SUMMONED_WITHOUT_TRIBUTES || f[1] == EffectParts.RestrictionKind.ONE_SUMMON_WITHOUT_TRIBUTES) && (int) f[4] == viewer && (int) f[0] >= state.turnNumber())
                 for (CardInstance h : state.player(viewer).hand())
                     if (((EffectParts.CardFilter) f[2]).test(new Ctx((CardInstance) f[3], viewer, List.of()), h))
                         out.add(new DuelView.Marker(h.uid, DuelView.Marker.NO_TRIBUTE, 1));
@@ -7702,6 +7725,10 @@ public final class DuelEngine {
         private boolean xyzAllowed(CardInstance c) {
             return c.zone() == ZoneType.EXTRA_DECK && c.owner == controller && !prohibited(c) && !summonForbidden(true, controller)
                     && !summonBlocked(c, controller) && !warlordsForbid(c, controller) && !xyzBarred(controller);
+        }
+
+        @Override public void oneSummonWithoutTributeThisTurn(EffectParts.CardFilter affected) {
+            restrictThisTurn(EffectParts.RestrictionKind.ONE_SUMMON_WITHOUT_TRIBUTES, affected);
         }
 
         @Override public void reduceNextNormalSummonTributes() {
