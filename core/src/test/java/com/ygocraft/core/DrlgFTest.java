@@ -142,9 +142,6 @@ class DrlgFTest {
         finish(d);
         assertEquals(ZoneType.BANISHED, zone(d, theirs));
         assertEquals(3100, d.atk(now(d, fusion)), "+100 par Magie bannie (le Polymérisation reste)");
-        CardInstance raigeki = d.hand("Raigeki", 0);
-        d.activate(0, raigeki);
-        finish(d);
     }
 
     @Test
@@ -175,7 +172,7 @@ class DrlgFTest {
     void kuribanditExcavatesAtTheEndPhaseOfItsNormalSummonTurn() {
         RealDuel d = main();
         CardInstance bandit = d.hand(BANDIT, 0);
-        CardInstance pot = onDeck(d, POT, 0);
+        CardInstance pot = d.e.state().moveCard(d.hand(POT, 0), ZoneType.DECK, 0, 0);
         normal(d, 0, bandit);
         d.settle();
         fire(d, bandit);
