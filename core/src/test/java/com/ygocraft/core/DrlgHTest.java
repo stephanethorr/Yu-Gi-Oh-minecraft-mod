@@ -276,4 +276,49 @@ class DrlgHTest {
         assertEquals(ZoneType.HAND, zone(o, ten2));
         assertEquals(ZoneType.GRAVEYARD, zone(o, ten));
     }
+
+    @Test
+    void magicHandCanStillBeUsedAfterLeavingAndReturningToTheField() {
+        RealDuel d = clean(1);
+        CardInstance rota = d.hand("Reinforcement of the Army", 0);
+        CardInstance warrior = onDeck(d, "Marauding Captain", 0);
+        d.activate(0, rota);
+        d.passAll();
+        pick(d, warrior);
+        d.settle();
+        assertEquals(ZoneType.HAND, zone(d, warrior), "rien sans Magic Hand face recto");
+        d.monster("Magic Hand", 1, DEF);
+        d.settle();
+        assertEquals(ZoneType.HAND, zone(d, warrior), "pas de déclenchement après coup");
+    }
+
+    @Test
+    void berserkerSoulStopsAtEightExcavations() {
+        RealDuel d = clean(3);
+        CardInstance attacker = d.monster("Mystical Elf", 0);
+        CardInstance soul = d.hand("Berserker Soul", 0);
+        d.hand("Dark Hole", 0);
+        java.util.List<CardInstance> top = new java.util.ArrayList<>();
+        for (int i = 0; i < 10; i++) top.add(onDeck(d, "Mystical Elf", 0));
+        d.e.state().reorderDeckTop(0, top);
+        attack(d, attacker, null);
+        for (int i = 0; i < 20 && !d.canUse(0, soul); i++) d.settleOneForTest();
+        d.activate(0, soul);
+        d.passAll();
+        d.settle();
+        assertEquals(8000 - 800 - 8 * 500, d.lp(1));
+        assertEquals(ZoneType.DECK, zone(d, top.get(8)));
+    }
+
+    @Test
+    void shadowImpulseNeedsAMatchingSynchro() {
+        RealDuel d = clean(1);
+        d.summonedMonster("Magical Android", 0);
+        CardInstance impulse = d.setCard("Shadow Impulse", 0);
+        extra(d, "Magical Android", 0);
+        d.advanceTo(2, Phase.MAIN1);
+        d.activate(1, d.hand("Dark Hole", 1));
+        d.passAll();
+        assertFalse(d.canUse(0, impulse), "même nom : refusé");
+    }
 }

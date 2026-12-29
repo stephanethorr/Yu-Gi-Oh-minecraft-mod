@@ -168,7 +168,8 @@ final class DrlgScriptsH {
         return on(key, TRIGGER).optional().allowedInDamageStep().specialSummons().destroysTargets()
                 .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.uid() == ctx.source().uid
                         && ctx.source().zone() == ZoneType.GRAVEYARD && ctx.destroyedBy(ctx.source()) != ctx.source().owner
-                        && ctx.controllerWhenItLeftTheField(ctx.source()) == ctx.source().owner)
+                        && (ctx.arrivedFrom(ctx.source()) == ZoneType.HAND
+                                || ctx.controllerWhenItLeftTheField(ctx.source()) == ctx.source().owner))
                 .target(Targeting.exactly(1, targets))
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);

@@ -95,7 +95,8 @@ final class PrioScriptsH {
                 on("flee", TRIGGER)
                         .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.uid() == ctx.source().uid
                                 && ctx.source().zone() == ZoneType.GRAVEYARD && ctx.destroyedBy(ctx.source()) != ctx.source().owner
-                                && ctx.controllerWhenItLeftTheField(ctx.source()) == ctx.source().owner)
+                                && (ctx.arrivedFrom(ctx.source()) == ZoneType.HAND
+                                || ctx.controllerWhenItLeftTheField(ctx.source()) == ctx.source().owner))
                         .resolve(ctx -> { if (ctx.source().zone() == ZoneType.GRAVEYARD) ctx.shuffleIntoDeckOf(ctx.source(), ctx.source().owner); }),
                 on("tribute", IGNITION).hardOncePerTurn().specialSummons()
                         .condition(ctx -> up(ctx.source()) && !madolches(ctx).isEmpty())

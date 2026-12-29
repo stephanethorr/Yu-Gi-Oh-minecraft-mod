@@ -271,4 +271,34 @@ class PrioHTest {
         d.settle();
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, field));
     }
+
+    @Test
+    void anjellyShufflesItselfWhenDestroyedByBattle() {
+        RealDuel d = clean(2);
+        CardInstance angel = d.monster("Madolche Anjelly", 0);
+        attack(d, d.monster("Summoned Skull", 1), angel);
+        d.settle();
+        assertTrue(inDeck(d, "Madolche Anjelly"));
+    }
+
+    @Test
+    void veilIsNotOfferedOnEffectDamage() {
+        RealDuel d = clean(2);
+        CardInstance veil = d.hand("Battlin' Boxer Veil", 0);
+        d.activate(1, d.hand("Ookazi", 1));
+        d.passAll();
+        d.settle();
+        assertEquals(ZoneType.HAND, zone(d, veil));
+        assertEquals(7200, d.lp(0));
+    }
+
+    @Test
+    void pilicaNeedsAWindTunerInTheGraveyard() {
+        RealDuel d = clean(1);
+        CardInstance pilica = d.hand("Pilica, Descendant of Gusto", 0);
+        d.grave("Gusto Thunbolt", 0);
+        normal(d, 0, pilica);
+        d.passAll();
+        assertFalse(d.decision() instanceof PendingDecision.PlaceTrigger);
+    }
 }
