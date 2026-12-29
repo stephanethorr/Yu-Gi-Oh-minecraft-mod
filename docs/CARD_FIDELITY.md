@@ -7,6 +7,9 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
 
 ## Écarts restants (connus)
 
+- Bujincident (PRIO) : le retour du Monstre Xyz à votre 2e End Phase s'applique sans maillon de chaîne (le monstre « Bujin »
+  du Cimetière est choisi sans être ciblé, rien ne peut y répondre), le moteur n'ayant pas de déclencheur différé ciblant.
+
 Aucun (étape 22f). Corrigés depuis l'audit :
 
 - **Choix d'option** dans le duel (boutons) : position Attaque / Défense proposée pour toutes les Invocations

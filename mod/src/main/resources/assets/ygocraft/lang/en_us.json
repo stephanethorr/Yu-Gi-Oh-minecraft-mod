@@ -1945,5 +1945,13 @@
   "ygocraft.select.discard_five": "Cost: choose 5 cards to discard",
   "ygocraft.select.equip_noble_arms": "Equip a \"Noble Arms\" from your hand? (optional)",
   "ygocraft.select.bujin_material": "Choose the \"Bujin\" monster to attach as material",
-  "ygocraft.ui.marker.shown_rising_sun": "Rising Sun Counters: %s"
+  "ygocraft.ui.marker.shown_rising_sun": "Rising Sun Counters: %s",
+  "ygocraft.ui.action.activate.grave_eachtar#grave": "Summon",
+  "ygocraft.ui.action.activate.grave_eachtar#hand": "Summon",
+  "ygocraft.ui.action.activate.sun_hand": "Add to hand",
+  "ygocraft.ui.action.activate.sun_summon": "Summon banished",
+  "ygocraft.ui.action.activate.t_send": "Send (3)",
+  "ygocraft.ui.action.activate.t_call": "Summon (6)",
+  "ygocraft.ui.action.activate.t_recover": "Recover (9)",
+  "ygocraft.ui.action.activate.t_draw": "Draw (12)"
 }

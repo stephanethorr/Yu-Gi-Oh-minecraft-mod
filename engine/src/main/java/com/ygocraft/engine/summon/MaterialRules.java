@@ -236,7 +236,7 @@ public final class MaterialRules {
         var group = N_OR_MORE_ARCHETYPE.matcher(fusion.text());
         if (group.find()) return Integer.parseInt(group.group(1));
         if (divine(fusion)) return 5;
-        if (pairOf(fusion) != null || archetypeAndAttribute(fusion) != null || fusion.text().startsWith(DRAGON_SYNCHRO_AND_WARRIOR)
+        if (sameNameRace(fusion) != null || pairOf(fusion) != null || archetypeAndAttribute(fusion) != null || fusion.text().startsWith(DRAGON_SYNCHRO_AND_WARRIOR)
                 || synchroPairRace(fusion) != null || vanillaSynchroPair(fusion)) return 2;
         if (onlyCount(fusion) > 0) return onlyCount(fusion);
         var trio = NAMED_GROUP.matcher(fusion.text());

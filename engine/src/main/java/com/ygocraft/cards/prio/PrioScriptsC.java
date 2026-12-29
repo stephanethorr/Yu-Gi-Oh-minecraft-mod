@@ -209,7 +209,8 @@ final class PrioScriptsC {
                         .when(PrioScriptsC::endOfBattlePhaseFought)
                         .condition(ctx -> ctx.state().player(ctx.controller()).deck().stream()
                                 .filter(c -> monsterNamed(c, "Gladiator Beast") && ctx.canBeSpecialSummoned(c)).count() >= 2
-                                && ctx.freeMonsterZoneCodes().stream().filter(z -> z / 5 == ctx.controller()).count() >= 1)
+                                && ctx.freeMonsterZoneCodes().stream().filter(z -> z / 5 == ctx.controller()).count()
+                                + (ctx.source().sequence() < 5 ? 1 : 0) >= 2)      // Zone Monstre Extra : ne libère pas de zone
                         .cost(Cost.of(ctx -> up(ctx.source()), ctx -> ctx.shuffleIntoDeckOf(ctx.source(), ctx.source().owner)))
                         .resolve(ctx -> {
                             if (ctx.freeMonsterZoneCodes().stream().filter(z -> z / 5 == ctx.controller()).count() >= 2)
@@ -295,7 +296,7 @@ final class PrioScriptsC {
                         .resolve(ctx -> ctx.draw(ctx.controller(), 1)).build());
 
         // Avalon
-        add(r, 82140600L, on("activate", CARD_ACTIVATION)
+        add(r, 82140600L, on("activate", CARD_ACTIVATION).threatensMonsters().destroysSpellTraps(ctx -> true)
                 .condition(ctx -> ctx.state().allCards().stream().anyMatch(c -> c != ctx.source() && c.zone().isOnField()))
                 .target(Targeting.exactly(5, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller()
                                 && c.data.isMonster() && noble(c))
