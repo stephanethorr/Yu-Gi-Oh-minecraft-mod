@@ -7985,7 +7985,7 @@ public final class DuelEngine {
         }
 
         @Override public boolean canBeSpecialSummonedFromExtra(CardInstance c) {
-            return c.zone() == ZoneType.EXTRA_DECK && c.owner == controller && !prohibited(c) && !summonForbidden(true, controller)
+            return c.zone() == ZoneType.EXTRA_DECK && c.owner == controller && !prohibited(c) && !onlySynchroBan(controller) && !summonForbidden(true, controller)
                     && !summonBlocked(c, controller) && !warlordsForbid(c, controller)
                     // conditions propres à la carte (Number C88, Number 22) : la procédure ignorée ne les lève pas
                     && specialSummonConditionMet(c, controller)

@@ -129,7 +129,7 @@ final class PrioScriptsB {
 
         // Sylvan Sagequoia
         add(r, 10530913L,
-                on("sage_hand", EffectType.TRIGGER).optional().canMissTiming().specialSummons()
+                on("sageq_hand", EffectType.TRIGGER).optional().canMissTiming().specialSummons()
                         .when((ctx, e) -> ctx.source().zone() == ZoneType.HAND && e instanceof DuelEvent.CardMoved m && m.to() == ZoneType.GRAVEYARD
                                 && sylvanCard(ctx.state().card(m.uid())) && ctx.state().card(m.uid()).data.isMonster())
                         .condition(ctx -> ctx.source().zone() == ZoneType.HAND && room(ctx) && ctx.canBeSpecialSummoned(ctx.source()))
@@ -137,7 +137,7 @@ final class PrioScriptsB {
                             if (ctx.source().zone() == ZoneType.HAND && room(ctx) && ctx.canBeSpecialSummoned(ctx.source()))
                                 ctx.specialSummon(ctx.source(), ctx.controller(), ctx.choosePosition(ctx.source()));
                         }),
-                on("sage", EffectType.IGNITION).oncePerTurn().condition(ctx -> up(ctx.source()) && hasDeck(ctx))
+                on("sageq_dig", EffectType.IGNITION).oncePerTurn().condition(ctx -> up(ctx.source()) && hasDeck(ctx))
                         .resolve(PrioScriptsB::excavateOne),
                 bloom().target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller()
                                 && sylvanCard(c) && (c.data.isSpell() || c.data.isTrap())))
@@ -212,7 +212,7 @@ final class PrioScriptsB {
 
         // Sylvan Princessprout
         add(r, 20579538L,
-                on("princess", EffectType.IGNITION).hardOncePerTurn()
+                on("sprout_tribute", EffectType.IGNITION).hardOncePerTurn()
                         .condition(ctx -> up(ctx.source()) && hasDeck(ctx))
                         .cost(Cost.tributeSelf())
                         .resolve(ctx -> {
@@ -303,7 +303,8 @@ final class PrioScriptsB {
 
         // Ghostrick Warwolf
         add(r, 72913666L, needsGhostrick(), hide(),
-                on("howl", EffectType.TRIGGER).hardOncePerTurn().allowedInDamageStep()
+                on("wolf_burn", EffectType.TRIGGER).hardOncePerTurn().allowedInDamageStep()
+                        .inflictsDamage(com.ygocraft.engine.effect.EffectParts.DamageThreat.OPPONENT)
                         .when(PrioScriptsB::flippedUp)
                         .resolve(ctx -> {
                             int set = (int) ctx.state().allCards().stream().filter(c -> c.zone().isOnField() && !c.isFaceUp()).count();
@@ -314,10 +315,10 @@ final class PrioScriptsB {
         add(r, 32224143L,
                 rule("boss", RestrictionKind.CANNOT_BE_ATTACKED, (ctx, c) -> c == ctx.source() && mine(ctx, ZoneType.MONSTER_ZONE).stream()
                         .anyMatch(m -> m != c && m.isFaceUp() && ghostrickCard(m))),
-                on("smash", EffectType.IGNITION).oncePerTurn().condition(ctx -> up(ctx.source()))
+                on("boss_smash", EffectType.IGNITION).oncePerTurn().condition(ctx -> up(ctx.source()))
                         .cost(Cost.detach(1))
                         .target(Targeting.exactly(1, (ctx, c) -> up(c) && ctx.effectiveAtk(c) <= ghostrickAtk(ctx)))
-                        .destroysTargets()
+                        .threatensMonsters().destroysTargets()
                         .resolve(ctx -> {
                             CardInstance t = ctx.target(0);
                             if (!ctx.isStillValidTarget(t) || !up(t)) return;
@@ -347,7 +348,7 @@ final class PrioScriptsB {
         add(r, 85827713L,
                 on("activate", EffectType.CARD_ACTIVATION),
                 rule("noflip", RestrictionKind.NO_FLIP_SUMMON, (ctx, c) -> c.controller() == ctx.opponent() && ghostrickOnField(ctx)),
-                on("dark", EffectType.TRIGGER).allowedInDamageStep()
+                on("night_dark", EffectType.TRIGGER).allowedInDamageStep()
                         .when((ctx, e) -> {
                             CardInstance me = ctx.source();
                             return e instanceof DuelEvent.CardDestroyed d && d.uid() == me.uid && me.zone() == ZoneType.GRAVEYARD
@@ -361,7 +362,7 @@ final class PrioScriptsB {
 
     private static boolean sanctuary(EffectContext ctx) {
         return ctx.state().allCards().stream().anyMatch(c -> c.zone() == ZoneType.FIELD_ZONE && c.isFaceUp()
-                && Filters.hasName(c, "The Sanctuary in the Sky") && !ctx.effectsNegated(c));
+                && Filters.hasName(c, "The Sanctuary in the Sky"));      // annulée, elle reste « sur le Terrain »
     }
 
     private static boolean agent(CardInstance c) { return c.data.isMonster() && Filters.isArchetype(c, "The Agent"); }
@@ -425,7 +426,7 @@ final class PrioScriptsB {
 
         // Re-Cover
         add(r, 58695102L,
-                on("grave_return", EffectType.IGNITION).hardOncePerTurn().specialSummons()
+                on("grave_cover", EffectType.IGNITION).hardOncePerTurn().specialSummons()
                         .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && room(ctx) && ctx.canBeSpecialSummoned(ctx.source())
                                 && ctx.state().player(ctx.opponent()).extraDeck().size() - ctx.state().player(ctx.controller()).extraDeck().size() >= 5)
                         .cost(Cost.payLp(2000))

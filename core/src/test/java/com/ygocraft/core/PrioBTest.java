@@ -71,7 +71,7 @@ class PrioBTest {
         var top = stack(d, 0, "Sylvan Lotuswain", "Kuriboh");
         CardInstance charity = d.grave("Sylvan Charity", 0);
         CardInstance other = d.grave("Sylvan Lotuswain", 0);
-        d.activate(0, sage, "sage");
+        d.activate(0, sage, "sageq_dig");
         d.passAll();
         fire(d, top.get(0), charity);
         d.settle();
@@ -85,7 +85,7 @@ class PrioBTest {
         CardInstance cherub = d.monster("Sylvan Sagequoia", 0);
         CardInstance hand = d.hand("Sylvan Sagequoia", 0);
         var top = stack(d, 0, "Sylvan Cherubsprout", "Kuriboh");
-        d.activate(0, cherub, "sage");
+        d.activate(0, cherub, "sageq_dig");
         d.passAll();
         fire(d, hand);
         d.settle();
@@ -98,7 +98,7 @@ class PrioBTest {
         CardInstance sage = d.monster("Sylvan Sagequoia", 0);
         var top = stack(d, 0, "Sylvan Sagequoia", "Kuriboh", "Sangan");
         CardInstance charity = d.grave("Sylvan Charity", 0);
-        d.activate(0, sage, "sage");
+        d.activate(0, sage, "sageq_dig");
         d.passAll();
         fire(d, top.get(0), charity);
         d.settle();
@@ -106,7 +106,7 @@ class PrioBTest {
         RealDuel d2 = start(3);
         CardInstance s2 = d2.monster("Sylvan Sagequoia", 0);
         stack(d2, 0, "Kuriboh", "Sangan");
-        d2.activate(0, s2, "sage");
+        d2.activate(0, s2, "sageq_dig");
         d2.settle();
         assertEquals(List.of("Sangan", "Kuriboh"), deckNames(d2, 0));
     }
@@ -209,7 +209,7 @@ class PrioBTest {
         RealDuel d = start(3);
         CardInstance princess = d.monster("Sylvan Princessprout", 0);
         var top = stack(d, 0, "Kuriboh", "Sangan");
-        d.activate(0, princess, "princess");
+        d.activate(0, princess, "sprout_tribute");
         d.passAll();
         option(d, 0);                                   // oui
         pick(d, princess);
@@ -222,7 +222,7 @@ class PrioBTest {
         RealDuel d = start(3);
         CardInstance sage = d.monster("Sylvan Sagequoia", 0);
         var top = stack(d, 0, "Sylvan Princessprout", "Kuriboh");
-        d.activate(0, sage, "sage");
+        d.activate(0, sage, "sageq_dig");
         d.passAll();
         d.ok(0, new Action.Activate(top.get(0).uid, "sylvan_reward", List.of()));
         option(d, 6);                                   // Niveau 7
@@ -291,7 +291,7 @@ class PrioBTest {
         d.monster("Ghostrick Stein", 0);
         CardInstance foe = d.monster("Beaver Warrior", 1);
         int seq = foe.sequence();
-        d.activate(0, boss, "smash", foe);
+        d.activate(0, boss, "boss_smash", foe);
         d.settle();
         assertEquals(ZoneType.GRAVEYARD, zone(d, foe));
         assertTrue(d.e.state().player(1).monsterZoneBlocked(seq));
@@ -314,7 +314,7 @@ class PrioBTest {
         assertTrue(d.submit(1, new Action.DeclareAttack(foe.uid, stein.uid)).accepted());
         RealDuel d2 = start(3);
         CardInstance b2 = xyz(d2, "Ghostrick Socuteboss", 0, 2), big = d2.monster("Summoned Skull", 1);
-        var offer = d2.offer(0, b2, "smash").orElseThrow();
+        var offer = d2.offer(0, b2, "boss_smash").orElseThrow();
         assertFalse(offer.targetCandidates().contains(big.uid), "2500 > 1400");
         assertTrue(offer.targetCandidates().contains(b2.uid));
     }
@@ -371,11 +371,47 @@ class PrioBTest {
         option(d, 2);                                   // Niveau 3
         d.settle();
         assertEquals(3, d.e.effectiveLevel(now(d, phonon)));
-        assertFalse(tryNormal(d, 0, d.hand("Kuriboh", 0)) && false);
         CardInstance second = extra(d, "Phonon Pulse Dragon", 0);
         assertTrue(d.e.synchroOptions(0).stream().noneMatch(o -> o.extraUid() == second.uid), "1 par tour");
         CardInstance revive = d.grave("Junk Synchron", 0), monsterReborn = d.hand("Monster Reborn", 0);
         assertTrue(d.offer(0, monsterReborn).map(a -> !a.targetCandidates().contains(revive.uid)).orElse(true), "pas d'autre Invocation Spéciale");
+    }
+
+    @Test void phononAllowsASynchroThatUsesIt() {
+        RealDuel d = start(3);
+        CardInstance tuner = d.monster("Junk Synchron", 0), body = d.monster("Sonic Chick", 0), other = d.monster("Beaver Warrior", 0);
+        CardInstance phonon = extra(d, "Phonon Pulse Dragon", 0), six = extra(d, "Brionac, Dragon of the Ice Barrier", 0);
+        d.synchro(0, phonon, tuner, body);
+        fire(d, phonon);
+        option(d, 1);                                   // Niveau 2
+        d.settle();
+        assertEquals(2, d.e.effectiveLevel(now(d, phonon)));
+        assertTrue(d.e.synchroOptions(0).stream().noneMatch(o -> o.extraUid() == six.uid && !o.materialUids().contains(phonon.uid)));
+        d.synchro(0, six, phonon, other);
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, six));
+    }
+
+    @Test void paradeCancelsBattleDamageToTheOpponent() {
+        RealDuel d = start(3);
+        field(d, "Ghostrick Parade", 0);
+        CardInstance mine = d.monster("Summoned Skull", 0), foe = d.monster("Beaver Warrior", 1);
+        d.toBattle(3);
+        attack(d, mine, foe);
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, foe));
+        assertEquals(8000, d.lp(1));
+    }
+
+    @Test void nightDestroyedByItsOwnControllerDoesNotStopAttacks() {
+        RealDuel d = start(2);
+        CardInstance night = d.setCard("Ghostrick Night", 1), foe = d.monster("Beaver Warrior", 1);
+        night.setFaceUp(true);
+        d.activate(1, d.hand("Mystical Space Typhoon", 1), night);
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, night));
+        d.toBattle(2);
+        assertTrue(d.submit(1, new Action.DeclareAttack(foe.uid, Action.DeclareAttack.DIRECT)).accepted());
     }
 
     @Test void uranusComesOutUnderTheSanctuaryAndCopiesAnAgentLevel() {
@@ -431,7 +467,7 @@ class PrioBTest {
         CardInstance re = d.grave("Re-Cover", 0);
         assertFalse(d.canUse(0, re));
         for (int i = 0; i < 5; i++) extra(d, "Phonon Pulse Dragon", 1);
-        d.activate(0, re, "grave_return");
+        d.activate(0, re, "grave_cover");
         d.settle();
         assertEquals(6000, d.lp(0));
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, re));
