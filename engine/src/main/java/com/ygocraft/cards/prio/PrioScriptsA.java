@@ -107,6 +107,7 @@ final class PrioScriptsA {
 
         // Artifact Moralltach (ne cible pas)
         artifact(r, 85103922L, summonedOnTheirTurn("strike").optional().threatensMonsters(MonsterThreat.ANY_MONSTER)
+                .destroysSpellTraps(ctx -> true)
                 .condition(ctx -> !theirFaceUp(ctx).isEmpty())
                 .resolve(ctx -> {
                     var found = theirFaceUp(ctx);
@@ -114,7 +115,7 @@ final class PrioScriptsA {
                 }).build());
 
         // Artifact Beagalltach — obligatoire ; 1 fois par tour
-        artifact(r, 12697630L, summonedOnTheirTurn("purge").hardOncePerTurn()
+        artifact(r, 12697630L, summonedOnTheirTurn("purge").hardOncePerTurn().threatensMonsters(MonsterThreat.ANY_MONSTER).destroysSpellTraps(ctx -> true)
                 .resolve(ctx -> {
                     var found = mySetCards(ctx);
                     if (!found.isEmpty()) ctx.destroyAll(ctx.select("ygocraft.select.destroy_cards", found, 1, Math.min(2, found.size())));
@@ -178,7 +179,7 @@ final class PrioScriptsA {
                         .resolve(ctx -> {
                             var link = ctx.respondingTo();
                             if (link == null) return;
-                            ctx.replaceEffect(link, c2 -> {
+                            ctx.replaceEffectDestroyingSpellTraps(link, c2 -> {
                                 List<CardInstance> found = backRow(c2, c2.opponent());
                                 if (!found.isEmpty()) c2.destroy(c2.select("ygocraft.select.destroy_card", found, 1, 1).getFirst());
                             });
@@ -318,7 +319,7 @@ final class PrioScriptsA {
                         .when(PrioScriptsA::destroyedByOpponentCard)
                         .target(Targeting.exactly(1, (ctx, c) -> c.zone().isOnField()))
                         .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0)); })
-                        .threatensMonsters(MonsterThreat.TARGETED_MONSTER).build()));
+                        .threatensMonsters(MonsterThreat.TARGETED_MONSTER).destroysSpellTraps(ctx -> true).build()));
     }
 
     // ------------------------------------------------------------------ les autres
@@ -358,8 +359,8 @@ final class PrioScriptsA {
                 on("banish", EffectType.TRIGGER).allowedInDamageStep()
                         .when((ctx, e) -> {
                             CardInstance s = ctx.source();
-                            return e instanceof DuelEvent.SentByEffect m && m.uid() == s.uid && m.byPlayer() == 1 - s.owner
-                                    && s.zone() == ZoneType.GRAVEYARD
+                            return e instanceof DuelEvent.CardMoved m && m.uid() == s.uid && m.to() == ZoneType.GRAVEYARD
+                                    && s.zone() == ZoneType.GRAVEYARD && ctx.sentToGraveyardByOpponentThisTurn(s)
                                     && (!m.from().isOnField() || ctx.controllerWhenItLeftTheField(s) == s.owner);
                         })
                         .resolve(ctx -> {

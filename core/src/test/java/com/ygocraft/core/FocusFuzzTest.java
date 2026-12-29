@@ -348,6 +348,7 @@ class FocusFuzzTest {
                 case com.ygocraft.engine.event.DuelEvent.EffectDamage x -> DAMAGE_SOURCES.add(x.sourceUid());
                 case com.ygocraft.engine.event.DuelEvent.ChainLinkResolved x -> {
                     Object[] link = LINKS.get(x.number());
+                    if (link != null && "turn#replace".equals(link[1])) LINKS.remove(x.number() - 1);   // Durendal remplace le maillon d'en dessous : son effet n'est plus celui de la carte
                     if (summonedDuringResolution && link != null && !x.fizzled() && !declares(e, link, x, d -> d.specialSummons(), false))
                         UNDECLARED_SPECIAL.add(name(e, x.uid()) + " [" + link[1] + "]");
                     if (link != null && !x.fizzled() && DAMAGE_SOURCES.contains(x.uid())) {

@@ -117,6 +117,17 @@ class PrioAOtherTest {
     }
 
     @Test
+    void jackpot7DiscardedByOpponentIsBanished() {
+        RealDuel d = turn(2);
+        CardInstance j = d.hand("Jackpot 7", 0);
+        emptyHand(d, 0);
+        CardInstance only = d.hand("Jackpot 7", 0);
+        d.activate(1, d.hand("Delinquent Duo", 1));
+        d.settle();
+        assertEquals(ZoneType.BANISHED, zone(d, only));
+    }
+
+    @Test
     void desTroyOnceWhileFaceUpAndSummonsFromHand() {
         RealDuel d = turn(1);
         CardInstance t = d.monster("Gimmick Puppet Des Troy", 0), other = d.monster("Gimmick Puppet Egg Head", 0);

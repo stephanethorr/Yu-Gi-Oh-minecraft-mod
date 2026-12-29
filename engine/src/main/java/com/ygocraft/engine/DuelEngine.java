@@ -7715,6 +7715,7 @@ public final class DuelEngine {
             ZoneType from = c.zone();
             events.add(new DuelEvent.CardDestroyed(c.uid, false));
             moveCard(c, ZoneType.GRAVEYARD, -1);
+            destroyers.put(c.uid, new int[]{c.incarnation(), controller});
             effectDestroyed.put(c.uid, new int[]{c.incarnation(), state.turnNumber()});
             events.add(new DuelEvent.SentByEffect(c.uid, from, controller));
             return true;
@@ -9968,6 +9969,12 @@ public final class DuelEngine {
             silentMutation = true;
             state.chain().replace(link, new ChainLink(link.number(), link.source(),
                     EffectDefinition.builder(link.effect().key(), link.effect().type()).resolve(effect).build(), link.controller(), link.speed(), List.of(), List.of()));
+        }
+
+        @Override public void replaceEffectDestroyingSpellTraps(ChainLink link, EffectParts.Resolution effect) {
+            silentMutation = true;
+            state.chain().replace(link, new ChainLink(link.number(), link.source(), EffectDefinition.builder(link.effect().key(), link.effect().type())
+                    .destroysSpellTraps(c -> true).resolve(effect).build(), link.controller(), link.speed(), List.of(), List.of()));
         }
 
         @Override public void forbidAttackUntilTurn(CardInstance c, int turnNumber) {

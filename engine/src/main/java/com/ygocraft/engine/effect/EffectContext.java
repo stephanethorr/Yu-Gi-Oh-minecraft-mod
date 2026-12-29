@@ -854,6 +854,9 @@ public interface EffectContext {
     /** L'effet de {@code link} devient {@code effect}, sans cible, résolu avec le contrôleur de ce maillon (Dark Deal). */
     void replaceEffect(com.ygocraft.engine.chain.ChainLink link, EffectParts.Resolution effect);
 
+    /** {@link #replaceEffect} par un effet qui détruit des Magies/Pièges (Artifact Durendal). */
+    void replaceEffectDestroyingSpellTraps(com.ygocraft.engine.chain.ChainLink link, EffectParts.Resolution effect);
+
     /** {@code material}, dans votre Cimetière, a servi à l'Invocation Fusion de {@code fusion}, qui vient de quitter le Terrain (Branch!). */
     boolean wasFusionMaterialOf(CardInstance material, CardInstance fusion);
 
