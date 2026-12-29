@@ -304,7 +304,7 @@ public final class EffectParts {
             if (xyz.zone() != com.ygocraft.engine.state.ZoneType.MONSTER_ZONE) return java.util.List.of();
             var all = new java.util.ArrayList<>(xyz.overlayUnits());
             ctx.state().allCards().stream().filter(c -> Integer.valueOf(xyz.uid).equals(c.equippedToUid()) && c.isFaceUp() && c.controller() == xyz.controller()
-                    && c.data.text().contains("detach this card as 1 of the Xyz Materials") && !ctx.effectsNegated(c)).forEach(all::add);
+                    && c.data.text().contains("as 1 of the Xyz Materials") && !ctx.effectsNegated(c)).forEach(all::add);
             if (xyz.data.monster().isXyz())                                                 // Number 19: Freezadon
                 ctx.state().allCards().stream().filter(f -> f != xyz && lends(ctx, f)).forEach(f -> all.addAll(f.overlayUnits()));
             if (xyz.data.monster().isXyz() && overrides(ctx).findAny().isPresent()
@@ -455,6 +455,10 @@ public final class EffectParts {
 
     /** Restriction continue (tant que la carte source est face recto sur le Terrain). */
     public enum RestrictionKind {
+        /** « draw 2 cards instead of 1 for your normal draw » (Guarded Treasure) ; filtre non utilisé */
+        NORMAL_DRAW_TWO,
+        /** « A Synchro or Xyz Summon … using this card as a Material cannot be negated, also your opponent cannot activate … » (Eachtar) ; filtre : le monstre Invoqué */
+        MATERIAL_PROTECTS_SUMMON,
         /** Carte face recto : annule à la résolution le 1er effet dont la source passe son filtre, puis part au Cimetière (Abyss-scale). */
         NEGATES_RESOLVING_THEN_SENT,
         /** les monstres concernés ne peuvent pas être Invoqués par Flip (Photon Sanctuary) */

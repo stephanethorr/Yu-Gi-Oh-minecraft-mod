@@ -1969,5 +1969,17 @@
   "ygocraft.ui.action.activate.doll": "End Phase",
   "ygocraft.ui.action.activate.wolf_burn": "Brûler",
   "ygocraft.ui.action.activate.night_dark": "Stop attaques",
-  "ygocraft.ui.action.activate.grave_cover": "Invoquer"
+  "ygocraft.ui.action.activate.grave_cover": "Invoquer",
+  "ygocraft.select.discard_five": "Coût : choisissez 5 cartes à défausser",
+  "ygocraft.select.equip_noble_arms": "Équiper une \"Armes Nobles\" de votre main ? (facultatif)",
+  "ygocraft.select.bujin_material": "Choisissez le monstre \"Bujin\" à attacher comme Matériel",
+  "ygocraft.ui.marker.shown_rising_sun": "Compteurs Soleil Levant : %s",
+  "ygocraft.ui.action.activate.grave_eachtar#grave": "Invoquer",
+  "ygocraft.ui.action.activate.grave_eachtar#hand": "Invoquer",
+  "ygocraft.ui.action.activate.sun_hand": "Récupérer",
+  "ygocraft.ui.action.activate.sun_summon": "Invoquer banni",
+  "ygocraft.ui.action.activate.t_send": "Envoyer (3)",
+  "ygocraft.ui.action.activate.t_call": "Invoquer (6)",
+  "ygocraft.ui.action.activate.t_recover": "Récupérer (9)",
+  "ygocraft.ui.action.activate.t_draw": "Piocher (12)"
 }

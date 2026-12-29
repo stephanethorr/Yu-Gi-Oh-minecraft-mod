@@ -801,6 +801,9 @@ public interface EffectContext {
     boolean activateFieldSpell(CardInstance c);
     /** Les dommages de combat subis par {@code player} sont divisés par deux pour ce combat (Rainbow Ruins). */
     void halveBattleDamage(int player);
+
+    /** Forbidden Scripture : jusqu'à la fin de cette Damage Step, les autres effets du Terrain sont annulés et le calcul utilise l'ATK/DEF d'origine. */
+    void negateFieldAndUseOriginalStatsThisBattle();
     /** Cette carte a été Sacrifiée ce tour ; {@code byEffect} : seulement par un effet ou son coût (Lich Lord). */
     boolean tributedThisTurn(CardInstance c, boolean byEffect);
     /** La carte vient de quitter sa zone parce qu'elle a été Sacrifiée (et n'a pas rebougé depuis). */
@@ -1218,6 +1221,12 @@ public interface EffectContext {
      * de cette carte se déclenche (chaîne), contrôlé par {@link #controller()} (Maharaghi, Hino-Kagu-Tsuchi).
      */
     void atNextDrawPhase(int drawPlayer, String effectKey);
+
+    /**
+     * Effet différé qui fait un maillon de chaîne et cible : pendant l'End Phase du tour {@code turnNumber}, la première des
+     * {@code effectKeys} (effets de cette carte, où qu'elle soit) dont les cibles existent se déclenche, obligatoire.
+     */
+    void atEndPhaseTrigger(int turnNumber, String... effectKeys);
 
     /**
      * Effet différé SANS chaîne : au début de la prochaine Draw Phase de {@code drawPlayer}, avant sa pioche, {@code r} est
