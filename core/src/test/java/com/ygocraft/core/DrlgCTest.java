@@ -108,6 +108,25 @@ class DrlgCTest {
         assertFalse(com.ygocraft.engine.summon.MaterialRules.fusion(fusion, diff));
     }
 
+    @Test void pairCycroidIsFusionSummonedWithPolymerization() {
+        RealDuel d = turn(3);
+        emptyHand(d, 0);
+        CardInstance fusion = extra(d, PAIR, 0);
+        CardInstance a = d.monster("Steamroid", 0), b = d.hand("Steamroid", 0);
+        CardInstance poly = d.hand("Polymerization", 0);
+        d.activate(0, poly);
+        for (int i = 0; i < 10 && zone(d, fusion) == ZoneType.EXTRA_DECK; i++) {
+            if (d.decision() instanceof com.ygocraft.engine.decision.PendingDecision.SelectCards q) {
+                var wanted = java.util.stream.Stream.of(fusion.uid, a.uid, b.uid).filter(q.candidates()::contains).limit(q.max()).toList();
+                d.ok(q.player(), new Action.Select(wanted.size() >= q.min() ? wanted : q.candidates().subList(0, q.min())));
+            } else d.settleOneForTest();
+        }
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, fusion));
+        assertEquals(ZoneType.GRAVEYARD, zone(d, a));
+        assertEquals(ZoneType.GRAVEYARD, zone(d, b));
+    }
+
     private static CardInstance xyz(RealDuel d, String name, int p, String... units) {
         CardInstance x = d.monster(name, p);
         for (String u : units) d.e.state().moveCard(d.grave(u, p), ZoneType.OVERLAY, p, x.uid);

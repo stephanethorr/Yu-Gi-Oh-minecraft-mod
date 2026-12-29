@@ -316,7 +316,13 @@ public final class MaterialRules {
             List<CardData> pool = available.stream().filter(MaterialRules::divineMaterial).toList();
             return pool.size() >= 5 && divineRoles(pool);
         }
-        if (sameNameRace(fusion) != null || archetypeAndAttribute(fusion) != null || vanillaSynchroPair(fusion) || fusion.text().startsWith(DRAGON_SYNCHRO_AND_WARRIOR)) {
+        if (sameNameRace(fusion) != null) {                              // 2 exemplaires : mêmes données, comparés par position
+            for (int i = 0; i < available.size(); i++)
+                for (int j = i + 1; j < available.size(); j++)
+                    if (fusion(fusion, List.of(available.get(i), available.get(j)))) return true;
+            return false;
+        }
+        if (archetypeAndAttribute(fusion) != null || vanillaSynchroPair(fusion) || fusion.text().startsWith(DRAGON_SYNCHRO_AND_WARRIOR)) {
             for (CardData a : available) for (CardData b : available) if (a != b && fusion(fusion, List.of(a, b))) return true;
             return false;
         }
