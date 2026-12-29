@@ -145,10 +145,60 @@ class PrioCTest {
         assertFalse(tryNormal(d, 1, theirs), "même l'adversaire");
         d.advanceTo(5, Phase.MAIN1);
         assertEquals(ZoneType.BANISHED, zone(d, x));
-        d.advanceTo(6, Phase.MAIN1);
+        toReturnTrigger(d, t);
+        fire(d, t, mat);
+        assertEquals(1, d.e.state().chain().size(), "un vrai maillon de chaîne");
+        d.settle();
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, x));
         assertEquals(ZoneType.OVERLAY, zone(d, mat));
         assertTrue(tryNormal(d, 1, theirs), "restriction terminée");
+    }
+
+    private static void toReturnTrigger(RealDuel d, CardInstance trap) {
+        for (int i = 0; i < 60; i++) {
+            if (d.decision() instanceof PendingDecision.PlaceTrigger t && t.trigger().uid() == trap.uid) return;
+            if (d.decision() instanceof PendingDecision.OpenGameState) d.ok(d.e.state().turnPlayer(), new Action.NextPhase());
+            else d.settleOneForTest();
+        }
+        fail("retour jamais proposé ; " + d.decision());
+    }
+
+    private static RealDuel bujincidentDone(CardInstance[] out) {
+        RealDuel d = turn(3);
+        emptyHand(d, 0); emptyHand(d, 1);
+        CardInstance x = xyz(d, SUSANOWO, 0, SKULL);
+        d.monster(BLUE, 1);
+        out[0] = d.setCard(INCIDENT, 0);
+        out[1] = x;
+        d.activate(0, out[0], x);
+        d.settle();
+        return d;
+    }
+
+    @Test void bujincidentReturnCanBeAnsweredAndTheTargetMayLeaveBeforeResolution() {
+        CardInstance[] c = new CardInstance[2];
+        RealDuel d = bujincidentDone(c);
+        CardInstance mat = d.grave(YAMATO, 0);
+        CardInstance crow = d.hand("D.D. Crow", 1);
+        d.advanceTo(5, Phase.MAIN1);
+        toReturnTrigger(d, c[0]);
+        fire(d, c[0], mat);
+        d.windowFor(1);
+        d.activate(1, crow, mat);                   // en chaîne : la cible est bannie
+        d.settle();
+        assertEquals(ZoneType.BANISHED, zone(d, mat));
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, c[1]), "le monstre revient sans Matériel");
+        assertEquals(0, now(d, c[1]).overlayUnits().size());
+    }
+
+    @Test void bujincidentReturnsEvenWithoutABujinToTarget() {
+        CardInstance[] c = new CardInstance[2];
+        RealDuel d = bujincidentDone(c);
+        d.advanceTo(5, Phase.MAIN1);
+        toReturnTrigger(d, c[0]);
+        fire(d, c[0]);
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, c[1]));
     }
 
     @Test void sinyouFromGraveyardAddsTheOpponentsAtkAndHalvesTheDamage() {

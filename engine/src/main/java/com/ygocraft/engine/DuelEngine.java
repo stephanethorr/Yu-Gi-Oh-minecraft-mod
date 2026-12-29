@@ -5200,8 +5200,25 @@ public final class DuelEngine {
                     }});
                 }
         }
+        for (Object[] t : List.copyOf(endPhaseTriggers)) {            // effets différés qui font une chaîne (Bujincident)
+            if ((int) t[0] > state.turnNumber()) continue;
+            endPhaseTriggers.remove(t);
+            if ((int) t[0] != state.turnNumber()) continue;
+            CardInstance c = (CardInstance) t[1];
+            int who = (int) t[3];
+            for (String key : (String[]) t[2]) {                      // la 1re clé qui a ses cibles
+                EffectDefinition e = effect(c, key);
+                if (!e.targeting().isSatisfiable(new Ctx(c, who, List.of()))) continue;
+                pendingTriggers.add(new PendingTrigger(c.uid, key, who));
+                queued = true;
+                break;
+            }
+        }
+        if (queued && !pendingTriggers.isEmpty()) segoc();
         return queued;
     }
+
+    private final List<Object[]> endPhaseTriggers = new ArrayList<>();        // {tour, carte, clés, contrôleur}
 
     private void openEndPhaseWindow() {
         if (openWindow("end_phase", state.turnPlayer(), Flow.END_PHASE)) return;
@@ -8577,6 +8594,11 @@ public final class DuelEngine {
         @Override public boolean usedOncePerDuel(String key) { return oncePerDuel.contains(controller + ":" + key); }
 
         @Override public void markUsedOncePerDuel(String key) { silentMutation = true; oncePerDuel.add(controller + ":" + key); }
+
+        @Override public void atEndPhaseTrigger(int turnNumber, String... effectKeys) {
+            silentMutation = true;
+            endPhaseTriggers.add(new Object[]{turnNumber, source, effectKeys, controller});
+        }
 
         @Override public void atNextDrawPhase(int drawPlayer, String effectKey) {
             silentMutation = true;

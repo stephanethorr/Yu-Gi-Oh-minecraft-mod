@@ -1215,6 +1215,12 @@ public interface EffectContext {
     void atNextDrawPhase(int drawPlayer, String effectKey);
 
     /**
+     * Effet différé qui fait un maillon de chaîne et cible : pendant l'End Phase du tour {@code turnNumber}, la première des
+     * {@code effectKeys} (effets de cette carte, où qu'elle soit) dont les cibles existent se déclenche, obligatoire.
+     */
+    void atEndPhaseTrigger(int turnNumber, String... effectKeys);
+
+    /**
      * Effet différé SANS chaîne : au début de la prochaine Draw Phase de {@code drawPlayer}, avant sa pioche, {@code r} est
      * appliqué, où que soit cette carte (Hino-Kagu-Tsuchi ; EDOPro : effet enregistré sur le joueur). Pas de choix possible.
      */

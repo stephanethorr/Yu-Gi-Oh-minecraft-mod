@@ -123,7 +123,8 @@ final class PrioScriptsC {
                             if (ctx.isStillValidTarget(t)) { ctx.returnToHand(t); ctx.reveal(t); }
                         }).build());
 
-        // Bujincident
+        // Bujincident — le retour est un effet différé qui fait une chaîne et cible (« return_none » : aucun « Bujin » à cibler,
+        // le monstre revient quand même, comme dans EDOPro). Le Xyz banni porte le tour du retour.
         add(r, 11221418L, on("activate", CARD_ACTIVATION).threatensMonsters()
                 .target(Targeting.exactly(1, (ctx, c) -> up(c) && c.zone() == ZoneType.MONSTER_ZONE && c.controller() == ctx.controller()
                         && c.data.monster().isXyz() && bujin(c) && ctx.state().monstersOnField().size() > 1))
@@ -132,23 +133,21 @@ final class PrioScriptsC {
                     if (!ctx.isStillValidTarget(xyz)) return;
                     ctx.banish(xyz);
                     if (xyz.zone() != ZoneType.BANISHED) return;
-                    int gone = xyz.incarnation(), me = ctx.controller();
+                    int me = ctx.controller();
                     for (CardInstance m : ctx.state().monstersOnField()) ctx.returnToHand(m);
-                    int now = ctx.state().turnNumber();
-                    int last = now + (ctx.state().turnPlayer() == me ? 2 : 3);
+                    int last = ctx.state().turnNumber() + (ctx.state().turnPlayer() == me ? 2 : 3);
+                    ctx.setCardCounter(xyz, returnKey(ctx), last);
                     ctx.restrictUntilEndOfTurn(RestrictionKind.NO_SUMMONS, (x, c) -> false, last);
                     ctx.preventAllDamageTo(0, last);
                     ctx.preventAllDamageTo(1, last);
-                    ctx.atEndPhaseOfTurn(last, hook -> hook.applyOutsideChain(end -> {   // les questions (Matériel, position) hors chaîne
-                        List<CardInstance> grave = end.state().player(end.controller()).graveyard().stream()
-                                .filter(c -> c.data.isMonster() && bujin(c)).toList();
-                        CardInstance material = grave.isEmpty() ? null
-                                : end.select("ygocraft.select.bujin_material", grave, 1, 1).getFirst();
-                        if (xyz.zone() != ZoneType.BANISHED || xyz.incarnation() != gone || !room(end)) return;
-                        if (!end.specialSummon(xyz, end.controller(), end.choosePosition(xyz))) return;
-                        if (material != null && material.zone() == ZoneType.GRAVEYARD) end.attachMaterial(material, xyz);
-                    }));
-                }).build());
+                    ctx.atEndPhaseTrigger(last, "return", "return_none");
+                }).build(),
+                on("return", TRIGGER).when((ctx, e) -> false).specialSummons()
+                        .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller()
+                                && c.data.isMonster() && bujin(c)))
+                        .resolve(ctx -> bringBack(ctx, ctx.target(0))).build(),
+                on("return_none", TRIGGER).when((ctx, e) -> false).specialSummons()
+                        .resolve(ctx -> bringBack(ctx, null)).build());
 
         // Bujingi Sinyou
         add(r, 56574543L, on("grave_sinyou", QUICK).hardOncePerTurn().allowedInDamageStep()
@@ -161,6 +160,16 @@ final class PrioScriptsC {
                     ctx.modifyStatsUntil(pair[0], ctx.effectiveAtk(pair[1]), 0, EffectContext.Until.END_OF_DAMAGE_STEP);
                     ctx.halveBattleDamage(ctx.opponent());
                 }).build());
+    }
+
+    private static String returnKey(EffectContext ctx) { return "bujincident_" + ctx.source().uid; }
+
+    private static void bringBack(EffectContext ctx, CardInstance material) {
+        var found = me(ctx).banished().stream().filter(c -> ctx.cardCounter(c, returnKey(ctx)) == ctx.state().turnNumber()).toList();
+        if (found.isEmpty() || !room(ctx)) return;
+        CardInstance xyz = found.getFirst();
+        if (!ctx.specialSummon(xyz, ctx.controller(), ctx.choosePosition(xyz))) return;
+        if (material != null && ctx.isStillValidTarget(material) && material.zone() == ZoneType.GRAVEYARD) ctx.attachMaterial(material, xyz);
     }
 
     private static boolean banishedLow(EffectContext ctx, CardInstance c) {
