@@ -2028,5 +2028,6 @@
   "ygocraft.ui.action.activate.vanish#recall": "Rappeler",
   "ygocraft.ui.action.activate.redirect": "Rediriger",
   "ygocraft.select.shine_save": "Retirer 2 Compteurs Éclat pour sauver la carte ?",
-  "ygocraft.select.shine_counter_from": "Retirez 1 Compteur Éclat de quelle carte ?"
+  "ygocraft.select.shine_counter_from": "Retirez 1 Compteur Éclat de quelle carte ?",
+  "ygocraft.ui.action.activate.grave_stone": "ATK (Cim.)"
 }

@@ -1627,6 +1627,11 @@ public final class EffectParts {
         }
 
         /** « …by banishing any number of X from your GY » : {@code min} ou plus (nombre lu par {@code banishedForSummon}, Megarock Dragon). */
+        public static SummonProcedure sendingAtLeast(int min, CardFilter filter) {
+            return new SummonProcedure((ctx, mats) -> mats.isEmpty(), false, min, filter, false, false, List.of(), true, true, false);
+        }
+
+        /** « … by banishing N or more … » : au moins {@code min}. */
         public static SummonProcedure banishingAtLeast(int min, CardFilter filter) {
             return new SummonProcedure((ctx, mats) -> mats.isEmpty(), false, min, filter, false, false, List.of(), true);
         }
