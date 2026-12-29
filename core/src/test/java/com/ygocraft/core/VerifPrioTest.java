@@ -58,4 +58,19 @@ class VerifPrioTest {
         d.passAll();
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, champion));
     }
+
+    @Test
+    void aFlipSummonIsNotANormalSummon() {
+        RealDuel d = duel();
+        CardInstance shogi = d.monster("Shogi Knight", 0, com.ygocraft.engine.state.BattlePosition.FACE_DOWN_DEFENSE);
+        CardInstance brothers = d.monster("Noble Knight Brothers", 0, com.ygocraft.engine.state.BattlePosition.FACE_DOWN_DEFENSE);
+        d.hand("Noble Knight Drystan", 0);
+        d.setCard("Dark Hole", 1);
+        d.advanceTo(3, com.ygocraft.engine.phase.Phase.MAIN1);
+        for (CardInstance c : new CardInstance[]{shogi, brothers}) {
+            d.ok(0, new com.ygocraft.engine.action.Action.FlipSummon(c.uid));
+            assertFalse(d.e.pendingDecision() instanceof com.ygocraft.engine.decision.PendingDecision.PlaceTrigger, c.data.name());
+            d.passAll();
+        }
+    }
 }

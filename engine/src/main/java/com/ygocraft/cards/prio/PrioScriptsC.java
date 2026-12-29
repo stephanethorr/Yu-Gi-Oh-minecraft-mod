@@ -236,7 +236,7 @@ final class PrioScriptsC {
         add(r, 57690191L,
                 rule("three_only", RestrictionKind.CANNOT_ATTACK, (ctx, c) -> c == ctx.source() && !threeKnights(ctx)),
                 on("muster", TRIGGER).optional().specialSummons()
-                        .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && !s.type().isSpecial())
+                        .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && s.type().usesNormalSummon())
                         .condition(ctx -> room(ctx) && !knightsInHand(ctx).isEmpty())
                         .resolve(ctx -> {
                             var found = knightsInHand(ctx);
@@ -365,7 +365,7 @@ final class PrioScriptsC {
         // Shogi Knight
         add(r, 41493640L,
                 on("peek", TRIGGER).optional().destroysTargets()
-                        .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && !s.type().isSpecial())
+                        .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && s.type().usesNormalSummon())
                         .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.SPELL_TRAP_ZONE && c.controller() == ctx.opponent()
                                 && !c.isFaceUp()))
                         .resolve(ctx -> {
