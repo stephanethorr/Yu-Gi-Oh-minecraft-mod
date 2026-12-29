@@ -1126,6 +1126,10 @@ public final class EffectParts {
         DECK_LOCKED,
         /** règle de la carte elle-même : détruite par un effet, elle perd 2 Compteurs « shine » à la place (Realm of Light) */
         SHINE_COUNTERS_INSTEAD,
+        /** les cartes « Lightsworn » du contrôleur détruites par un effet : retirez 2 Compteurs Éclat à la place (Sanctuary) */
+        SHINE_COUNTERS_SAVE_LIGHTSWORN,
+        /** l'adversaire du contrôleur de la source ne place pas de Compteurs sur les cartes du Terrain (Gate Blocker) */
+        OPPONENT_CANNOT_PLACE_COUNTERS,
         /** les monstres concernés ne sont pas affectés par les Pièges, protection donnée par une autre carte (The Lady in Wight) */
         UNAFFECTED_BY_TRAPS_AURA,
         /** cartes concernées : les monstres {@link #LURED} qui attaquent doivent viser l'un d'eux (Terra Firma Gravity) */

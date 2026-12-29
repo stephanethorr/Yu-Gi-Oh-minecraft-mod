@@ -119,6 +119,7 @@ class CardTextAuditTest {
             Map.entry("99188141:and if you do, banish", "Huge Revolution : annule l'activation puis bannit la carte (rien n'est détruit)"),
             Map.entry("65703851:and if you do, banish", "Debunk : annule l'activation (negateActivationOnly) puis bannit la carte : rien n'est détruit"),
             Map.entry("3429238:and if you do, banish", "« discard, and if you do, banish this card » : rien n'est détruit"),
+            Map.entry("51865604:and if you do, banish", "ZS - Vanish Sage : Invoque la cible puis bannit un monstre adverse (rien n'est détruit)"),
             Map.entry("41930553:and if you do, banish", "Dark Smog : « discard 1 Fiend, and if you do, banish » : rien n'est détruit"),
             Map.entry("16825874:negate", "règle SYNCHRO_HAND_PARTNER : le moteur annule le Synchro (applySynchroGrants)"),
             Map.entry("87319876:400", "règle SYNCHRO_GUARD : -400 appliqués par le moteur (backToBattleStep)"));

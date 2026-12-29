@@ -347,6 +347,8 @@ public final class ClientCardData {
         token(1426715L, "Phantom Token", "Jeton Fantôme", "DARK", "fiend", 1, 500, 500);
         token(32446631L, "Manipulator Token", "Jeton Manipulateur", "DARK", "fiend", 1, 0, 0);
         token(47658965L, "Laval Token", "Jeton Laval", "FIRE", "pyro", 1, 0, 0);
+        token(9047461L, "Steam Token", "Jeton Vapeur", "WIND", "aqua", 1, 100, 100);
+        token(9925983L, "Blackwing - Black Crest Token", "Jeton Aile Noire - Emblème Noir", "DARK", "winged_beast", 2, 0, 800);
         token(30069399L, "Ivy Token", "Jeton Lierre", "EARTH", "plant", 1, 0, 0);
         token(38041941L, "Seed Token", "Jeton Graine", "EARTH", "plant", 1, 0, 0);
         token(74440056L, "Needle Token", "Jeton Aiguille", "EARTH", "plant", 1, 500, 500);

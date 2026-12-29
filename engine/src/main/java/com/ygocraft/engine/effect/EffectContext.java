@@ -1531,6 +1531,9 @@ public interface EffectContext {
         return !activeField && isRuleActive(EffectParts.RestrictionKind.FIELD_TREATED_AS_UMI);
     }
 
+    /** Steam the Cloak : si {@code c} sert de Matériel Synchro, tous les autres doivent être de l'archétype (tant qu'elle reste). */
+    void requireOtherSynchroMaterials(CardInstance c, String archetype);
+
     /** « That monster cannot be destroyed by this battle » : jusqu'à la fin du combat en cours (Hedge Guard). */
     void surviveThisBattle(CardInstance c);
 

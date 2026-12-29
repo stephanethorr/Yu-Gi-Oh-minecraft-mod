@@ -111,6 +111,7 @@ public final class DuelEngine {
     private final Map<Integer, Integer> banishOnLeave = new HashMap<>();            // uid → incarnation
     private final Map<Integer, Integer> banishOnDestroy = new HashMap<>();
     private final Map<Integer, Object[]> synchroOnlyFor = new HashMap<>();   // uid → {incarnation, archétype}
+    private final Map<Integer, Object[]> synchroOthersMustBe = new HashMap<>();   // uid → {incarnation, archétype} (Steam the Cloak)
     private final Map<Integer, Integer> noSynchroMaterial = new HashMap<>();
     private final Map<Integer, Object[]> xyzOnlyFor = new HashMap<>();   // uid -> {incarnation, Predicate<CardData> du seul Xyz permis}
     private final Map<Integer, int[]> banishTurns = new HashMap<>();     // uid -> {incarnation, tour du bannissement} (Angel of Zera)
@@ -1142,6 +1143,9 @@ public final class DuelEngine {
         if (mats.stream().anyMatch(c -> marked(noSynchroMaterial, c) || restricted(c, EffectParts.RestrictionKind.CANNOT_BE_SYNCHRO_MATERIAL))) return false;
         if (mats.stream().anyMatch(c -> hasOwnRule(c, EffectParts.RestrictionKind.SYNCHRO_MATERIAL_ONLY_FOR)
                 && !ownRuleAllows(c, EffectParts.RestrictionKind.SYNCHRO_MATERIAL_ONLY_FOR, synchro))) return false;
+        if (mats.stream().anyMatch(c -> {                                        // Steam the Cloak : les autres Matériels d'un archétype
+            Object[] o = synchroOthersMustBe.get(c.uid);
+            return o != null && (int) o[0] == c.incarnation() && mats.stream().anyMatch(m -> m != c && !com.ygocraft.engine.effect.Filters.isArchetype(m, (String) o[1])); })) return false;
         if (mats.stream().anyMatch(c -> {                                        // Vylon Element : Synchro d'un archétype seulement
             Object[] o = synchroOnlyFor.get(c.uid);
             return o != null && (int) o[0] == c.incarnation() && !com.ygocraft.engine.effect.Filters.isArchetype(synchro, (String) o[1]); })) return false;
@@ -5865,6 +5869,22 @@ public final class DuelEngine {
         return false;
     }
 
+    /** Vrais Compteurs (les autres clés « shown_ » sont des affichages). */
+    private static final Set<String> COUNTER_KEYS = Set.of("shown_counter", "shown_spell", "shown_bushido",
+            "shown_shine", EffectContext.A_COUNTER, EffectContext.FOG_COUNTER, EffectContext.ICE_COUNTER, "shown_greed",
+            "shown_venom", "shown_hyper_venom", "shown_wedge", "shown_genex",
+            "shown_chronicle", "shown_guard", "shown_karakuri", "shown_destiny",
+            "shown_string", "shown_pumpking", "shown_pumpkin", "shown_spellstone");
+
+    /** Gate Blocker : le joueur {@code placer} (son adversaire) ne place pas de Compteur sur une carte du Terrain. */
+    private boolean counterBlocked(CardInstance c, String key, int placer) {
+        if (!c.zone().isOnField() || !COUNTER_KEYS.contains(key) || !anyDeclares(EffectParts.RestrictionKind.OPPONENT_CANNOT_PLACE_COUNTERS)) return false;
+        for (CardInstance s : state.allCards())
+            if (s.zone() == ZoneType.MONSTER_ZONE && s.isFaceUp() && s.controller() != placer
+                    && hasOwnRule(s, EffectParts.RestrictionKind.OPPONENT_CANNOT_PLACE_COUNTERS) && !effectsNegated(s)) return true;
+        return false;
+    }
+
     private boolean graveToDeckBanished(CardInstance c) {
         return c.zone() == ZoneType.GRAVEYARD && !c.data.isExtraDeck() && ruleActive(EffectParts.RestrictionKind.GRAVEYARD_TO_DECK_BANISHED) && !noBanishing();
     }
@@ -7059,6 +7079,7 @@ public final class DuelEngine {
         if (c.data.isSpell()) return spellNegatedThisTurn(c) || negatedThisTurnByFilter(c) || trapRuleActive(EffectParts.RestrictionKind.NEGATE_SPELLS)
                 || cardRestrictionActive(EffectParts.RestrictionKind.NEGATE_SPELLS)               // Silent Swordsman LV7
                 || cardRestrictionActive(EffectParts.RestrictionKind.NO_SPELLS)
+                || negatedByFieldRule(c)                                   // Gate Blocker : Magies de Terrain
                 || (c.data.spellType() == SpellType.EQUIP && trapRuleActive(EffectParts.RestrictionKind.NEGATE_EQUIPS));
         if (c.zone() == ZoneType.SPELL_TRAP_ZONE && c.data.isMonster())          // monstre devenu Carte d'Équipement
             return negatedCategoryThisTurn(EffectContext.NegatedCategory.EQUIP_CARDS) || trapRuleActive(EffectParts.RestrictionKind.NEGATE_EQUIPS);
@@ -7541,6 +7562,40 @@ public final class DuelEngine {
         }
 
         /** Peut-on encore poser une question facultative (« you can … instead ») ? */
+        /**
+         * Lightsworn Sanctuary : des « Lightsworn » face recto détruits par un effet ; leur contrôleur retire 2 Compteurs Éclat
+         * de son Terrain pour chacun, en une seule décision (tous ou aucun). Renvoie les cartes sauvées.
+         * Toutes les questions sont posées avant de retirer le moindre Compteur (rejeu).
+         */
+        private List<CardInstance> savedByShine(List<CardInstance> doomed) {
+            String key = SHOWN_COUNTER + "shine";
+            if (!anyDeclares(EffectParts.RestrictionKind.SHINE_COUNTERS_SAVE_LIGHTSWORN)) return List.of();
+            List<CardInstance> saved = new ArrayList<>();
+            Map<CardInstance, Integer> taken = new java.util.LinkedHashMap<>();
+            for (int p = 0; p < 2; p++) {
+                int player = p;
+                List<CardInstance> group = doomed.stream().filter(c -> c.controller() == player && c.zone().isOnField() && c.isFaceUp()
+                        && com.ygocraft.engine.effect.Filters.isArchetype(c, "Lightsworn") && !shielded(c)
+                        && !restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_EFFECT)).toList();
+                if (group.isEmpty()) continue;
+                List<CardInstance> mine = state.allCards().stream().filter(x -> x.zone().isOnField() && x.isFaceUp() && x.controller() == player).toList();
+                List<CardInstance> holders = new ArrayList<>(mine.stream().filter(x -> cardCounter(x, key) > 0).toList());
+                int need = 2 * group.size(), total = holders.stream().mapToInt(x -> cardCounter(x, key)).sum();
+                if (total < need || mine.stream().noneMatch(x -> hasOwnRule(x, EffectParts.RestrictionKind.SHINE_COUNTERS_SAVE_LIGHTSWORN)
+                        && !effectsNegated(x))) continue;
+                if (mayAsk() && chooseOption(player, "ygocraft.select.shine_save", List.of("ygocraft.option.yes", "ygocraft.option.no")) == 1) continue;
+                for (int left = need; left > 0; left--) {
+                    List<CardInstance> from = holders.stream().filter(x -> cardCounter(x, key) > taken.getOrDefault(x, 0)).toList();
+                    CardInstance x = from.size() == 1 || total == need || !mayAsk() ? from.getFirst()
+                            : select(player, "ygocraft.select.shine_counter_from", from, 1, 1).getFirst();
+                    taken.merge(x, 1, Integer::sum);
+                }
+                saved.addAll(group);
+            }
+            taken.forEach((x, n) -> setCardCounter(x, key, cardCounter(x, key) - n));
+            return saved;
+        }
+
         private boolean mayAsk() {
             return onLinkThread() || answers instanceof ArrayList && events.size() == eventsAtStart && !silentMutation;
         }
@@ -7666,6 +7721,7 @@ public final class DuelEngine {
             exposed.removeAll(savedBySpellCounters(exposed.stream()
                     .filter(c -> !restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_EFFECT)).toList()));
             exposed.removeIf(c -> restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_EFFECT));   // Energy Bravery part aussi
+            exposed.removeAll(savedByShine(exposed));                                                          // Lightsworn Sanctuary
             try {
                 if (exposed.size() > 1) detachToSave(exposed);
                 if (exposed.size() > 1) exposed.forEach(c -> askPlaceAsSpell(c, true));
@@ -7717,6 +7773,7 @@ public final class DuelEngine {
                 setCardCounter(c, SHOWN_COUNTER + "shine", cardCounter(c, SHOWN_COUNTER + "shine") - 2);                                                  // Realm of Light
                 return false;
             }
+            if (!destroyGroup.contains(c) && !savedByShine(List.of(c)).isEmpty()) return false;              // Sanctuary (groupe : destroyAll)
             if (c.controller() != controller && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_OPPONENT_EFFECT)) return false;   // Pandemonium Watchbear
             if (restrictedBySourceOpponent(c, controller, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_SOURCE_OPPONENT_EFFECT)) return false;   // Gravekeeper's Shaman
             if (targets.contains(c) && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_TARGETING_EFFECT)) return false;
@@ -9236,6 +9293,11 @@ public final class DuelEngine {
         @Override public boolean nonXyzSpecialSummonedThisTurn(int player) { return nonXyzSummonTurn[player] == state.turnNumber(); }
 
         @Override public void forbidSynchroMaterial(CardInstance m) { silentMutation = true; noSynchroMaterial.put(m.uid, m.incarnation()); }
+        @Override public void requireOtherSynchroMaterials(CardInstance c, String archetype) {
+            silentMutation = true;
+            synchroOthersMustBe.put(c.uid, new Object[]{c.incarnation(), archetype});
+        }
+
         @Override public void restrictSynchroMaterialTo(CardInstance m, String archetype) {
             silentMutation = true;
             synchroOnlyFor.put(m.uid, new Object[]{m.incarnation(), archetype});
@@ -10227,6 +10289,7 @@ public final class DuelEngine {
         @Override public void setCardCounter(CardInstance c, String key, int value) {
             silentMutation = true;
             if (key.equals(A_COUNTER) && value < cardCounter(c, key)) incubate();
+            if (value > cardCounter(c, key) && counterBlocked(c, key, controller)) return;
             cardCounters.put(c.uid + ":" + key, new int[]{c.incarnation(), value});
             if (key.equals(LEVEL_FIXED_KEY)) levelThisTurn.remove(c.uid);   // « devient N » passe devant un « N ce tour » antérieur
         }
