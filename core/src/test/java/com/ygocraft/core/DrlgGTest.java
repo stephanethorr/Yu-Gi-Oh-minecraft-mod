@@ -211,6 +211,23 @@ class DrlgGTest {
     }
 
     @Test
+    void finalFusionKillingBothIsADraw() {
+        RealDuel d = duel();
+        CardInstance mine = d.summonedMonster("Dark Magician Girl the Dragon Knight", 0);
+        CardInstance theirs = d.summonedMonster("Dark Magician Girl the Dragon Knight", 1);
+        CardInstance trap = d.setCard("Final Fusion", 0);
+        setLifePoints(d, 0, 1000);
+        setLifePoints(d, 1, 1000);
+        d.advanceTo(4, Phase.MAIN1);
+        attack(d, theirs, mine);
+        d.windowFor(0);
+        d.activate(0, trap, theirs, mine);
+        d.passAll();
+        var over = (PendingDecision.DuelOver) d.decision();
+        assertEquals(2, over.winner(), "égalité : 2");
+    }
+
+    @Test
     void finalFusionNotOfferedWithoutTwoFusions() {
         RealDuel d = duel();
         CardInstance mine = d.summonedMonster("Dark Magician Girl the Dragon Knight", 0);

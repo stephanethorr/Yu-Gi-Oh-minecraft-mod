@@ -106,7 +106,7 @@ final class DrlgScriptsG {
                 rule("only", RestrictionKind.SPECIAL_SUMMONED_ONLY_BY, (ctx, by) -> named(by, "Legend of Heart")),
                 on("banish", EffectType.TRIGGER).optional()
                         .when((ctx, e) -> summonedSelf(ctx, e) && ((DuelEvent.Summoned) e).type().isSpecial())
-                        .target(Targeting.exactly(1, (ctx, c) -> faceUpOnField(c) && (c.data.isSpell() || c.data.isTrap()) && c.zone() != ZoneType.MONSTER_ZONE))
+                        .target(Targeting.exactly(1, (ctx, c) -> faceUpOnField(c) && (c.zone() != ZoneType.MONSTER_ZONE || c.data.isTrap())))
                         .resolve(ctx -> {
                             CardInstance t = ctx.target(0);
                             if (ctx.isStillValidTarget(t) && t.isFaceUp()) ctx.banish(t);
@@ -330,7 +330,8 @@ final class DrlgScriptsG {
                         }).build(),
                 rule("no_cost", RestrictionKind.CANNOT_BE_TRIBUTED_BY_EFFECTS, Filters.self()),
                 rule("gods_only", RestrictionKind.TRIBUTABLE_ONLY_FOR, (ctx, c) -> ctx.source().zone() != ZoneType.MONSTER_ZONE
-                        || !ctx.source().isFaceUp() || GODS.stream().anyMatch(n -> named(c, n))),
+                        || !ctx.source().isFaceUp() || ctx.effectsNegated(ctx.source())
+                        || GODS.stream().anyMatch(n -> named(c, n))),
                 rule("only_disciples", RestrictionKind.CONTROLLER_CANNOT_SPECIAL_SUMMON_EXCEPT_SAME_NAME, (ctx, c) -> false)));
 
         // Mathematician
