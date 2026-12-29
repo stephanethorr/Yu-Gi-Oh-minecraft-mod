@@ -11,7 +11,8 @@ NeoForge) vient seulement une fois toutes les cartes faites.
 AVANT : CI de main verte.
 D'ABORD (consigne du propriétaire, 2026-12-29, il ne s'en sert pas) : SUPPRIME les decks de test : commande /decktest,
 ygocraft/test_decks.json, ManualTestDecksTest, CLAUDE.md règle 18 et toute mention (docs, AGENT_CONSIGNES). N'en crée plus.
-Retire ensuite cette consigne du prompt suivant. Prochaine ligne : la première de ordre_chronologique.md, puis la liste, sans trou.
+Retire ensuite cette consigne du prompt suivant.
+Prochaine ligne : la première de ordre_chronologique.md, puis la liste, sans trou.
 tools/import-lot.py, branche neuve lot/base-<set>, tools/split-lots.py, docs/AGENT_CONSIGNES.md,
 prompts de 3 lignes aux agents avec ton id de session. Prompts, messages et rapports entre agents EN FRANÇAIS (CLAUDE.md, règle 20).
 Agents de cartes et de vérification : modèle sonnet, effort low, réglés à chaque lancement.
@@ -35,7 +36,8 @@ Un agent = 20 cartes au plus ; grep sur docs/AGENT_API.md ; ne lis jamais un gro
 
 FIN : attends tous les retours, tools/merge-lots.sh, relis le moteur et un échantillon de chaque agent, banlist,
 docs, liste, docs/PROMPT.md. Ménage des branches : lance le workflow « Ménage des branches » (case
-Supprimer, sans « vieilles »). CI verte, vérifie dernier-build, donne le lien du .jar et un résumé (fait / pas fait /
+Supprimer, sans « vieilles » ; `gh workflow run` échoue ici : `gh api -X POST repos/<dépôt>/actions/workflows/menage-branches.yml/dispatches
+-f ref=main -F 'inputs[vraiment]=true'`). CI verte, vérifie dernier-build, donne le lien du .jar et un résumé (fait / pas fait /
 reste). Préviens-moi quand le .jar est prêt. Compare la durée de CI (référence : dernier run vert de main ; +50 % = dis-le et corrige), puis tools/ci-durations.sh.
 Au moins une amélioration de chaque : CI, tests, fuzz, tokens, avec avant/après. Ne lance rien d'autre pour la suite que le successeur (BOUCLE) ;
 termine par le prompt suivant (celui-ci mis à jour).
