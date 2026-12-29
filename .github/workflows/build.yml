@@ -153,6 +153,7 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     needs: [tests, mod]          # rien n'est publié si les tests ou le client échouent
+    concurrency: publication     # deux pushs rapprochés se marchaient dessus (release remplacée en plein envoi : 404)
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
