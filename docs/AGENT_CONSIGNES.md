@@ -44,7 +44,7 @@ Chaque aller-retour relit tout ton contexte : groupe les commandes et les lectur
 - Fin : envoie au chef, par `send_message`, un rapport de 20 lignes max : fait, pas fait, raccourcis, fichiers communs
   touchés, cartes à essayer, une idée.
 
-- Scripts de référence EDOPro : `curl https://raw.githubusercontent.com/ProjectIgnis/CardScripts/master/official/c<passcode>.lua` (réseau ouvert), pour chaque carte.
+- Scripts de référence EDOPro : `tools/edopro.sh <passcode> <passcode> …` (5 cartes par appel, pas de `curl` un par un), pour chaque carte.
 - Effet activé au Cimetière : clé préfixée `grave_` (sinon pas de bouton).
 
 Pièges : balayage de `state.allCards()` = `anyDeclares(kind)` puis `mayDeclare()` avant `effectsOf()`/`effectsNegated()` ;
@@ -61,3 +61,8 @@ Pièges vus sur LTGY (les lire évite une relecture) :
 - Dans un `when`, `ctx.summonOccasionsThisTurn` compte les Invocations (simultanées = 1), `successfulSummonsThisTurn` les monstres.
 - Question de sélection : reprendre une clé `ygocraft.select.*` existante (`grep` dans fr_fr.json), `EffectLabelsTest` échoue sinon.
 - `ctx.endPhaseNow()` agit à la fin de la chaîne : dans un test, `d.passAll()` avant de vérifier (le tour peut être déjà fini).
+
+Pièges vus sur PRIO :
+- Un déclencheur optionnel est proposé AUSSI en Damage Step : « except during the Damage Step » = tester `battleStep()` dans le `when`.
+- `destroyedOnFieldByOpponentThisTurn` est faux dans le `when` d'un Piège en réponse : lire `SentByEffect`.
+- Un Xyz posé par un test n'est pas « properly summoned » (`summonedMonster`). Une question en End Phase différée passe par `applyOutsideChain`.
