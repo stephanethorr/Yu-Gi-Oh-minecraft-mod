@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "DUDE",
+  "name": {
+    "en": "Duelist Alliance: Deluxe Edition"
+  },
+  "release_date": "2014-09-11",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 7,
+  "cards": "ygocraft:cards/dude.json",
+  "boosters": [
+    "ygocraft:dude_special"
+  ],
+  "cover_card": 41440148
+}

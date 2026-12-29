@@ -480,7 +480,13 @@ public final class SealedBoosters {
             new Bundled("ygocraft:ys14p_special", "Space-Time Showdown Power-Up Pack"),
             new Bundled("ygocraft:ys14_special", "Super Starter: Space-Time Showdown"),
             new Bundled("ygocraft:ap05_special", "Astral Pack Five"),
-            new Bundled("ygocraft:bp03_special", "Battle Pack 3: Monster League"));
+            new Bundled("ygocraft:bp03_special", "Battle Pack 3: Monster League"),
+            new Bundled("ygocraft:dueasp_special", "Duelist Alliance Sneak Peek Participation Card"),
+            new Bundled("ygocraft:duea_classic", "Duelist Alliance"),
+            new Bundled("ygocraft:j1408_special", "Weekly Shonen Jump August 2014 membership promotional card"),
+            new Bundled("ygocraft:yf06_special", "Yu-Gi-Oh! 5D's Volume 6 promotional card"),
+            new Bundled("ygocraft:ycsw14_special", "Yu-Gi-Oh! Championship Series 2014 Prize Card"),
+            new Bundled("ygocraft:dude_special", "Duelist Alliance: Deluxe Edition"));
 
     /**
      * Ce qui peut se trouver tout seul (coffres, Booster aléatoire) : les extensions principales seulement, ni produit

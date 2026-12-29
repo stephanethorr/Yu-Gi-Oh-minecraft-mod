@@ -25,3 +25,108 @@
 14883228 Typhoon
 50277973 Swamp Mirrorer
 87772572 Quantum Cat
+21970285 Dragon Horn Hunter
+17390179 Flash Knight
+43785278 Foucault's Cannon
+16178681 Odd-Eyes Pendulum Dragon
+42562690 Performapal Skeeter Skimmer
+79967395 Performapal Whip Snake
+15452043 Performapal Sword Fish
+41440148 Performapal Hip Hippo
+78835747 Performapal Kaleidoscorp
+4239451 Performapal Turn Toad
+41628550 Superheavy Samurai Blue Brawler
+77013169 Superheavy Samurai Swordsman
+3117804 Superheavy Samurai Big Benkei
+40502912 Aria the Melodious Diva
+76990617 Sonata the Melodious Diva
+3395226 Mozarta the Melodious Maestra
+39389320 Battleguard King
+75878039 Satellarknight Deneb
+2273734 Satellarknight Altair
+38667773 Satellarknight Vega
+65056481 Satellarknight Alsahm
+1050186 Satellarknight Unukalhai
+37445295 Shaddoll Falco
+4939890 Shaddoll Hedgehog
+30328508 Shaddoll Squamata
+77723643 Shaddoll Dragon
+3717252 Shaddoll Beast
+30106950 Suanni, Fire of the Yang Zing
+66500065 Bi'an, Earth of the Yang Zing
+2095764 Bixi, Water of the Yang Zing
+35089369 Pulao, Wind of the Yang Zing
+61488417 Chiwen, Light of the Yang Zing
+8873112 Artifact Chakram
+34267821 Artifact Lancea
+60666820 Nefarious Archfiend Eater of Nefariousness
+33145233 Djinn Demolisher of Rituals
+60549248 Batteryman 9-Volt
+96938986 Resonance Insect
+22923081 Breaker the Dark Magical Warrior
+69327790 Raiza the Mega Monarch
+95816395 Dogu
+22200403 Hypnosister
+94693857 Deskbot 001
+21088856 Spy-C-Spy
+57473560 Wightprince
+94977269 El Shaddoll Winda
+20366274 El Shaddoll Construct
+56350972 Saffira, Queen of Dragons
+83755611 Baxia, Brightness of the Yang Zing
+29143726 Samsara, Dragon of Rebirth
+56638325 Stellarknight Delteros
+82633039 Castel, the Skyblaster Musketeer
+18027138 Hippo Carnival
+55416843 Feast of the Wild LV5
+81810441 Stellarknight Alpha
+18205590 Satellarknight Skybridge
+44394295 Shaddoll Fusion
+81788994 Curse of the Shadow Prison
+17183908 Yang Zing Path
+43577607 Yang Zing Prana
+80566312 Hymn of Light
+16960351 Dracocension
+43455065 Magical Spring
+79844764 The Monarchs Stormforth
+15248873 Pop-Up
+42233477 Battleguard Rage
+78621186 Battleguard Howling
+5026221 Stellarnova Wave
+41510920 Stellarnova Alpha
+77505534 Sinister Shadow Games
+4904633 Shaddoll Core
+30398342 Yang Zing Creation
+77783947 Yang Zing Unleashed
+3171055 Chain Dispel
+39276790 Face-Off
+76660409 Pendulum Back
+2055403 Time-Space Trap Hole
+39454112 That Six
+58369990 Doomstar Magician
+84764038 Scarm, Malebranche of the Burning Abyss
+20758643 Graff, Malebranche of the Burning Abyss
+57143342 Cir, Malebranche of the Burning Abyss
+83531441 Dante, Traveler of the Burning Abyss
+20036055 The Traveler and the Burning Abyss
+56421754 U.A. Mighty Slugger
+82419869 U.A. Perfect Ace
+19814508 U.A. Stadium
+14882493 Gaia, the Polar Knight
+40371092 Gaia, the Mid-Knight Sun
+76766706 Chaos Seed
+3160805 Exchange of Night and Day
+93108839 Number 58: Burner Visor
+73176465 Felis, Lightsworn Archer
+10560119 Fishborg Doctor
+72959823 Panzer Dragon
+9348522 Cloudcastle
+45742626 Pilgrim Reaper
+77498348 Black Luster Soldier - Envoy of the Evening Twilight
+39765958 Hot Red Dragon Archfiend
+37910722 Ascension Sky Dragon
+4786063 Superheavy Samurai Soulfire Suit
+52551211 Shaddoll Hound
+59368956 Deskbot 002
+78574395 Wonder Balloons
+70422863 Hexatellarknight

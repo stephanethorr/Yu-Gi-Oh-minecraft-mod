@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "J1408",
+  "name": {
+    "en": "Weekly Shonen Jump August 2014 membership promotional card"
+  },
+  "release_date": "2014-08-18",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/j1408.json",
+  "boosters": [
+    "ygocraft:j1408_special"
+  ],
+  "cover_card": 77498348
+}

@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "YCSW14",
+  "name": {
+    "en": "Yu-Gi-Oh! Championship Series 2014 Prize Card"
+  },
+  "release_date": "2014-09-07",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/ycsw14.json",
+  "boosters": [
+    "ygocraft:ycsw14_special"
+  ],
+  "cover_card": 37910722
+}

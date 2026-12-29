@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "YCSW14",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-29",
+  "cards": [
+    {
+      "id": 37910722,
+      "set_number": "YCSW-EN007",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Ascension Sky Dragon",
+        "fr": "Dragon Céleste Ascention"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 10,
+      "atk": -1,
+      "def": 3000,
+      "text": {
+        "en": "1 Tuner + 1+ non-Tuner monsters\r\nIf this card is Synchro Summoned: It gains 800 ATK for each card currently in your hand. When this card you control is destroyed by your opponent's card and sent to your GY, if all of the monsters that were used for the Synchro Summon of this card are in your GY: You can Special Summon all of them, but their effects are negated. You can only use this effect of \"Ascension Sky Dragon\" once per turn.",
+        "fr": "1 Syntoniseur + 1+ monstre non-Syntoniseur\nSi cette carte est Invoquée par Synchronisation : elle gagne 800 ATK pour chaque carte actuellement dans votre main. Lorsque cette carte que vous contrôlez est détruite par une carte de votre adversaire et envoyée à votre Cimetière, si tous les monstres qui ont été utilisés pour l'Invocation Synchro de cette carte sont dans votre Cimetière : vous pouvez tous les Invoquer Spécialement, mais leurs effets sont annulés. Vous ne pouvez utiliser cet effet de \"Dragon Céleste Ascention\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 37910722
+      }
+    }
+  ]
+}
