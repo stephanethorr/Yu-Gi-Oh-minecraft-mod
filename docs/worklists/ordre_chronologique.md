@@ -5,22 +5,13 @@ Produit spécial sans aucune carte nouvelle à sa date : ne pas le créer, retir
 Consigne du propriétaire (2026-12-23) : UNE SEULE liste (lots parallèles : tranches contiguës). Prendre toujours la PREMIÈRE ligne, spéciale ou classique, dans
 l'ordre de sortie TCG ; ne jamais avancer les classiques d'un côté et les spéciaux de l'autre. Une ligne validée (CI verte) est SUPPRIMÉE.
 
-Déjà dans le mod : tout ce qui est sorti jusqu'au 2014-03-28 (Premium Gold).
+Déjà dans le mod : tout ce qui est sorti jusqu'au 2014-07-01 (Primal Origin, ZEXAL Volume 5).
 
 Source : API YGOPRODeck (`cardsets.php`, relevé du 2026-12-26), nombre de cartes entre parenthèses. Prix et règles : `CLAUDE.md`, règle 16.
 Avant une ligne, vérifier qu'elle n'est pas déjà importée sous un autre nom ou un autre code. Plusieurs petites lignes voisines = un seul lot.
 
 ## Liste
 
-- [ ] 2014-04-04 · FFSE · Fire Fists: Special Edition (1)
-- [ ] 2014-04-25 · DRLG · Dragons of Legend (51)
-- [ ] 2014-05-10 · PRIO · Primal Origin Sneak Peek (1)
-- [ ] 2014-05-16 · PRIO · Primal Origin (100)
-- [ ] 2014-06-12 · PRIO · Primal Origin: Deluxe Edition (4)
-- [ ] 2014-06-26 · ZDC1 · ZEXAL World Duel Carnival promos (3)
-- [ ] 2014-06-27 · DL18 · Duelist League 18 (20)
-- [ ] 2014-06-27 · SDLI · Realm of Light Structure Deck (36)
-- [ ] 2014-07-01 · YZ05 · ZEXAL Volume 5 promo (1)
 - [ ] 2014-07-10 · YS14 · Space-Time Showdown Power-Up Pack (15)
 - [ ] 2014-07-10 · YS14 · Super Starter: Space-Time Showdown (40)
 - [ ] 2014-07-25 · AP05 · Astral Pack Five (26)
