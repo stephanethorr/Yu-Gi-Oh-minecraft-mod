@@ -238,6 +238,38 @@ public final class LobScripts {
         });
     }
 
+    /** {@code n} Matériels : en une fois si toute combinaison convient, sinon un par un (jamais 2 « Gaia » pour Gaia + Curse). */
+    public static List<CardInstance> selectMaterials(EffectContext ctx, CardInstance fusion, List<CardInstance> pool, int n) {
+        if (pool.size() <= n || com.ygocraft.engine.summon.MaterialRules.openEnded(fusion.data)   // « 1+ » : le moteur complète
+                || completes(ctx, fusion, pool, List.of(), 0, n, false))
+            return ctx.select("ygocraft.select.fusion_materials", pool, n, n);
+        List<CardInstance> chosen = new java.util.ArrayList<>();
+        while (chosen.size() < n) {
+            var next = pool.stream().filter(c -> !chosen.contains(c)).filter(c -> {
+                var with = new java.util.ArrayList<>(chosen);
+                with.add(c);
+                return completes(ctx, fusion, pool, with, 0, n, true);
+            }).toList();
+            if (next.isEmpty()) return ctx.select("ygocraft.select.fusion_materials", pool, n, n);
+            chosen.add(ctx.select("ygocraft.select.fusion_materials", next, 1, 1).getFirst());
+        }
+        return chosen;
+    }
+
+    /** {@code any} : une complétion de {@code chosen} est valide ; sinon : toutes le sont. */
+    private static boolean completes(EffectContext ctx, CardInstance fusion, List<CardInstance> pool, List<CardInstance> chosen,
+                                     int from, int n, boolean any) {
+        if (chosen.size() == n)
+            return com.ygocraft.engine.summon.MaterialRules.fusion(fusion.data, chosen.stream().map(ctx::materialData).toList());
+        for (int i = from; i < pool.size(); i++) {
+            if (chosen.contains(pool.get(i))) continue;
+            var with = new java.util.ArrayList<>(chosen);
+            with.add(pool.get(i));
+            if (completes(ctx, fusion, pool, with, i + 1, n, any) == any) return any;
+        }
+        return !any;
+    }
+
     /** Au moins une Invocation Fusion est possible avec la main et le Terrain. */
     public static boolean canFuse(EffectContext ctx) { return !fusionOptions(ctx).isEmpty(); }
 
@@ -249,7 +281,7 @@ public final class LobScripts {
         List<CardInstance> pool = materialPool(ctx).stream()
                 .filter(c -> com.ygocraft.engine.summon.MaterialRules.fusionMaterial(fusion.data, ctx.materialData(c))).toList();
         int n = com.ygocraft.engine.summon.MaterialRules.fusionCount(fusion.data);
-        List<CardInstance> mats = ctx.select("ygocraft.select.fusion_materials", pool, n, n);
+        List<CardInstance> mats = selectMaterials(ctx, fusion, pool, n);
         BattlePosition pos = ctx.choosePosition(fusion);             // choisi avant toute modification
         // revérifie tout (matériels, zone)
         boolean chain = ctx.chainMaterial();

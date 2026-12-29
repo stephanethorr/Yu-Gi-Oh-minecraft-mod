@@ -9260,6 +9260,10 @@ public final class DuelEngine {
             return true;
         }
 
+        @Override public boolean mayAttackDirectly(CardInstance c) {
+            return !restricted(c, EffectParts.RestrictionKind.CANNOT_ATTACK_DIRECTLY);
+        }
+
         @Override public boolean makeAttackDirect() {
             if (pendingAttack == null || pendingAttack[1] == Action.DeclareAttack.DIRECT) return false;
             silentMutation = true;

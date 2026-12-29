@@ -122,8 +122,6 @@ final class PrioScriptsH {
         add(r, 71175527L, on("pilica", TRIGGER).optional().hardOncePerTurn().allowedInDamageStep().specialSummons()
                 .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && s.type() != SummonType.FLIP)
                 .condition(ctx -> ctx.state().player(ctx.controller()).freeMonsterZone() >= 0)
-                .cost(Cost.of(ctx -> true, ctx -> ctx.restrictThisTurn(RestrictionKind.CONTROLLER_CANNOT_SPECIAL_SUMMON_MATCHING,
-                        (c2, m) -> !c2.hasAttribute(m, Attribute.WIND))))
                 .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller() && c.data.isMonster()
                         && c.data.monster().isTuner() && ctx.hasAttribute(c, Attribute.WIND)
                         && ctx.canBeSpecialSummoned(c, BattlePosition.FACE_UP_DEFENSE)))
@@ -131,6 +129,9 @@ final class PrioScriptsH {
                     CardInstance t = ctx.target(0);
                     if (ctx.isStillValidTarget(t) && ctx.state().player(ctx.controller()).freeMonsterZone() >= 0
                             && ctx.specialSummon(t, ctx.controller(), BattlePosition.FACE_UP_DEFENSE)) ctx.negateEffects(t);
+                    // « also » : à la résolution (effet annulé = pas de restriction)
+                    ctx.restrictThisTurn(RestrictionKind.CONTROLLER_CANNOT_SPECIAL_SUMMON_MATCHING,
+                            (c2, m) -> !c2.hasAttribute(m, Attribute.WIND));
                 }));
 
         // Double Dragon Descent

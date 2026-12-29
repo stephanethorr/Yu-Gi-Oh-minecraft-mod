@@ -142,6 +142,8 @@ public interface EffectContext {
     void applyOutsideChain(EffectParts.Resolution r);
     /** Cette carte a-t-elle été envoyée à votre Cimetière par un effet de l'adversaire ce tour-ci (et y est-elle encore) ? */
     boolean sentToGraveyardByOpponentThisTurn(CardInstance c);
+    /** Ce monstre n'est pas interdit d'attaque directe (Doble Passe). */
+    boolean mayAttackDirectly(CardInstance c);
     /** La carte (si elle n'a pas bougé) revient dans la main de son propriétaire à la fin de ce tour. */
     void returnToHandAtEndOfTurn(CardInstance c);
     /** La carte (si elle est toujours au Cimetière) est Invoquée Spécialement à la Standby Phase du prochain tour de {@code player}. */
