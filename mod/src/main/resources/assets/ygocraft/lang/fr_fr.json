@@ -2005,5 +2005,6 @@
   "ygocraft.ui.action.activate.reveal": "Révéler",
   "ygocraft.ui.action.activate.again": "Attaquer encore",
   "ygocraft.ui.action.activate.tribute": "Gagner des LP",
-  "ygocraft.ui.action.activate.last": "1500 dommages"
+  "ygocraft.ui.action.activate.last": "1500 dommages",
+  "ygocraft.ui.action.activate.crown": "Sacrifice"
 }
