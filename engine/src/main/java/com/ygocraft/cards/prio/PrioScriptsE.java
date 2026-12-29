@@ -48,7 +48,7 @@ final class PrioScriptsE {
 
     static void register(CardScriptRegistry r) {
         // Number 103: Ragnazero — Rapide : détruit un monstre adverse en Attaque à l'ATK modifiée, puis piochez.
-        add(r, 94380860L, on("zero", QUICK).oncePerTurn().allowedInDamageStep().destroysTargets().drawsCards()
+        add(r, 94380860L, on("zero", QUICK).oncePerTurn().allowedInDamageStep().destroysTargets().threatensMonsters().drawsCards()
                 .condition(ctx -> up(ctx.source()) && !ctx.state().player(ctx.controller()).deck().isEmpty())
                 .cost(Cost.detach(1))
                 .target(Targeting.exactly(1, (ctx, c) -> up(c) && c.controller() == ctx.opponent() && c.position().isAttack() && altered(ctx, c)))
@@ -59,7 +59,7 @@ final class PrioScriptsE {
 
         // Number C103: Ragnafinity — dommages égaux à l'écart d'ATK puis bannissement ; revient du Cimetière si « Ragnazero » y est.
         add(r, 20785975L,
-                on("finity", QUICK).oncePerTurn().threatensMonsters()
+                on("finity", QUICK).oncePerTurn().threatensMonsters().inflictsDamage((ctx, p) -> p == ctx.opponent())
                         .condition(ctx -> up(ctx.source()))
                         .cost(Cost.detach(1))
                         .target(Targeting.exactly(1, (ctx, c) -> up(c) && c.controller() == ctx.opponent() && altered(ctx, c)))
