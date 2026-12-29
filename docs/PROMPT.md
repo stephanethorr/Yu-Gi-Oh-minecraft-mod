@@ -34,6 +34,11 @@ FIN : attends tous les retours, tools/merge-lots.sh, relis le moteur et un écha
 test_decks, docs, liste, docs/PROMPT.md. Ménage des branches : lance le workflow « Ménage des branches » (case
 Supprimer, sans « vieilles »). CI verte, vérifie dernier-build, donne le lien du .jar et un résumé (fait / pas fait /
 reste). Préviens-moi quand le .jar est prêt. Compare la durée de CI (référence : dernier run vert de main ; +50 % = dis-le et corrige), puis tools/ci-durations.sh.
-Au moins une amélioration de chaque : CI, tests, fuzz, tokens, avec avant/après. Ne lance rien pour la suite ;
+Au moins une amélioration de chaque : CI, tests, fuzz, tokens, avec avant/après. Ne lance rien d'autre pour la suite que le successeur (BOUCLE) ;
 termine par le prompt suivant (celui-ci mis à jour).
+
+BOUCLE (consigne du propriétaire, 2026-12-29) : quand tout est fini (CI verte, dernier-build vérifié, lien donné), lance TOI-MÊME
+le chef suivant : create_session (même dépôt, mêmes modèle et environnement) avec ce prompt mis à jour, puis donne son lien.
+UN SEUL successeur. Ne le lance pas si tu es bloqué, si la CI n'est pas verte ou quand toutes les cartes sont faites : dis-le.
+Arrête la boucle si le propriétaire le demande.
 ```
