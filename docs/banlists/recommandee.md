@@ -1,6 +1,6 @@
-# Liste conseillée — jusqu'à Legacy of the Valiant et Premium Gold (mars 2014)
+# Liste conseillée — jusqu'à Primal Origin (juillet 2014)
 
-Liste refaite à la fin de chaque extension terminée (dernière relecture : LVAL → PGLD ; seules les cartes nouvelles ont été relues). Elle part des listes officielles de l’époque
+Liste refaite à la fin de chaque extension terminée (dernière relecture : FFSE → YZ05 ; seules les cartes nouvelles ont été relues). Elle part des listes officielles de l’époque
 (2004-2006) et les adapte avec ce qu'on sait aujourd'hui de la force des cartes. Il y a moins de cartes qu'à l'époque,
 donc chaque carte qui pioche, retire ou vole pèse plus lourd. Elle s'applique toute seule (voir la fin du fichier).
 
@@ -186,6 +186,9 @@ sont refusés en duel. Les joueurs qui en ont sont prévenus à leur connexion.
 | Spellbook of Fate | Jeu-Rapide qui renvoie, retourne ou bannit n'importe quelle carte, et se récupère : limitée aussi en vrai en 2013. |
 | Brotherhood of the Fire Fist - Tiger King | Annule tous les monstres à effet non Bête-Guerrier jusqu'à la fin du tour adverse (blocage). |
 | Unification | À chaque Standby Phase, le joueur du tour perd tous ses monstres d'un autre Niveau : bloque les Decks à plusieurs Niveaux. |
+| Soul Charge | Ranime plusieurs monstres d'un coup pour des LP : un seul exemplaire (limitée en vrai). |
+| Majesty's Fiend | Blocage : plus aucun effet de monstre ne s'active. |
+| And the Band Played On | Blocage : interdit les Invocations Spéciales de même Niveau ou Rang. |
 
 ## Semi-limitées (2 exemplaires)
 
