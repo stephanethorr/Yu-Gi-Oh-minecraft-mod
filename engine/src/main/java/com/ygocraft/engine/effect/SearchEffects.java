@@ -57,6 +57,10 @@ public final class SearchEffects {
             e(57103969L, "activate"),   // Fire Formation - Tenki
             e(56321639L, "legacy"),   // Spellbook Star Hall
             e(36352429L, "thirst"),   // Vampire Dragon
+            e(84764038L, "scarm#search"),   // Scarm, Malebranche of the Burning Abyss
+            e(19814508L, "search"),   // U.A. Stadium
+            e(14882493L, "warrior"),   // Gaia, the Polar Knight
+            e(60549248L, "charge"),   // Batteryman 9-Volt
             e(74153887L, "meanae#deck"),   // Dark Scorpion - Meanae the Thorn
             e(43797906L, "herald"),   // Warrior of Atlantis
             e(40044918L, "stratos#search"),   // Elemental HERO Stratos

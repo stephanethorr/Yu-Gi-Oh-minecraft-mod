@@ -1280,6 +1280,8 @@ public interface EffectContext {
 
     /** Envoie les {@code count} cartes du dessus du Deck de {@code player} au Cimetière (effet), dans l'ordre. */
     void sendTopOfDeckToGraveyard(int player, int count);
+    /** Faux sous une carte qui interdit d'envoyer du Deck au Cimetière : un tel coût ne peut pas être payé. */
+    boolean canSendDeckToGraveyard();
 
     /** La carte vient de quitter le Terrain parce que sa propre règle {@code DESTROYED_UNLESS} l'a détruite (Earthbound Immortals). */
     boolean leftByOwnRule(CardInstance c);

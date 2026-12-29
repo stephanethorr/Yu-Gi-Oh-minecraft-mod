@@ -5877,7 +5877,7 @@ public final class DuelEngine {
             "shown_shine", EffectContext.A_COUNTER, EffectContext.FOG_COUNTER, EffectContext.ICE_COUNTER, "shown_greed",
             "shown_venom", "shown_hyper_venom", "shown_wedge", "shown_genex",
             "shown_chronicle", "shown_guard", "shown_karakuri", "shown_destiny",
-            "shown_string", "shown_pumpking", "shown_pumpkin", "shown_spellstone");
+            "shown_string", "shown_pumpking", "shown_pumpkin", "shown_spellstone", "shown_balloon");
 
     /** Gate Blocker : le joueur {@code placer} (son adversaire) ne place pas de Compteur sur une carte du Terrain. */
     private boolean counterBlocked(CardInstance c, String key, int placer) {
@@ -8867,6 +8867,8 @@ public final class DuelEngine {
             out.sort(java.util.Comparator.comparingInt(c -> c.uid));
             return out;
         }
+
+        @Override public boolean canSendDeckToGraveyard() { return !cardRestrictionActive(EffectParts.RestrictionKind.NO_DECK_TO_GRAVEYARD); }
 
         @Override public boolean sentToGraveyardThisTurn(CardInstance c) {
             for (int[] g : new int[][]{turnOtherGraves.get(c.uid), turnMonsterGraves.get(c.uid)})

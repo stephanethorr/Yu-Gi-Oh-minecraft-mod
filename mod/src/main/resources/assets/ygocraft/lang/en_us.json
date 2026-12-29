@@ -2025,5 +2025,6 @@
   "ygocraft.ui.action.activate.redirect": "Redirect",
   "ygocraft.select.shine_save": "Remove 2 Shine Counters to save the card?",
   "ygocraft.select.shine_counter_from": "Remove 1 Shine Counter from which card?",
-  "ygocraft.ui.action.activate.grave_stone": "ATK (GY)"
+  "ygocraft.ui.action.activate.grave_stone": "ATK (GY)",
+  "ygocraft.ui.marker.shown_balloon": "Balloon Counters: %s"
 }
