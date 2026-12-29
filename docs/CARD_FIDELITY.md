@@ -7,7 +7,10 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
 
 ## Écarts restants (connus)
 
-Aucun (étape 22f). Corrigés depuis l'audit :
+- Lightsworn Sanctuary : plusieurs « Lightsworn » détruits en même temps sont sauvés un par un (2 Compteurs et une question
+  chacun), au lieu d'une seule décision payant 2 × leur nombre.
+
+Aucun autre écart à l'étape 22f. Corrigés depuis l'audit :
 
 - **Choix d'option** dans le duel (boutons) : position Attaque / Défense proposée pour toutes les Invocations
   Spéciales — par effet (Monster Reborn, Polymerization, Elegant Egotist) et par procédure (Gate Guardian, Moths,

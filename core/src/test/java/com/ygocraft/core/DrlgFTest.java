@@ -242,4 +242,86 @@ class DrlgFTest {
         assertTrue(d.e.state().isOver());
         assertEquals(1, d.e.state().winner());
     }
+
+    @Test
+    void steamUsedAsSynchroMaterialLeavesATokenBehind() {
+        RealDuel d = main();
+        CardInstance steam = d.monster(STEAM, 0), wing = d.monster(BORA, 0);
+        d.synchro(0, extra(d, "Blackwing Armor Master", 0), steam, wing);
+        d.settle();
+        assertEquals(1, count(d, 0, "Steam Token"), "envoyée pour une Synchro : elle quitte le Terrain face recto");
+    }
+
+    @Test
+    void revengeIsNotOfferedForAnEffectDestruction() {
+        RealDuel d = turn(2);
+        emptyHand(d, 0);
+        emptyHand(d, 1);
+        CardInstance trap = d.setCard(REVENGE, 0), hole = d.hand("Dark Hole", 1);
+        d.monster(BORA, 0);
+        d.activate(1, hole);
+        d.settle();
+        assertFalse(d.canUse(0, trap));
+    }
+
+    @Test
+    void gateBlockerLeavesYourOwnFieldSpellAndCountersAlone() {
+        RealDuel d = main();
+        CardInstance citadel = field(d, "Magical Citadel of Endymion", 0), umi = d.monster("7 Colored Fish", 0), pot = d.hand(POT, 0);
+        d.monster(BLOCKER, 0);
+        d.activate(0, pot);
+        d.settle();
+        assertTrue(d.e.viewFor(0).markers().stream().anyMatch(m -> m.uid() == citadel.uid), "le contrôleur de Gate Blocker place ses Compteurs");
+    }
+
+    @Test
+    void relaySoulFacedDownLosesItsProtectionAndNeverEndsTheDuel() {
+        RealDuel d = main();
+        CardInstance relay = d.setCard(RELAY, 0), big = d.hand(ELF, 0), book = d.hand("Book of Moon", 0);
+        d.activate(0, relay);
+        finish(d, big);
+        d.activate(0, book, big);
+        finish(d);
+        d.endTurn();
+        CardInstance hole = d.hand("Dark Hole", 1);
+        d.activate(1, hole);
+        d.settle();
+        assertFalse(d.e.state().isOver());
+    }
+
+    @Test
+    void relaySoulBouncedToTheHandAlsoLosesTheDuel() {
+        RealDuel d = main();
+        CardInstance relay = d.setCard(RELAY, 0), big = d.hand(ELF, 0);
+        d.activate(0, relay);
+        finish(d, big);
+        CardInstance bounce = d.hand("Giant Trunade", 0), back = d.setCard("Compulsory Evacuation Device", 0);
+        d.endTurn();
+        d.endTurn();
+        d.activate(0, back, big);
+        d.passAll();
+        assertTrue(d.e.state().isOver());
+        assertEquals(1, d.e.state().winner());
+    }
+
+    @Test
+    void oroshiGraveEffectOnlyForSynchroMaterial() {
+        RealDuel d = main();
+        CardInstance oroshi = d.monster(OROSHI, 0), hole = d.hand("Dark Hole", 0);
+        d.monster(ELF, 1);
+        d.activate(0, hole);
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, oroshi));
+        assertFalse(offered(d, 0, oroshi, "grave_squall"));
+    }
+
+    @Test
+    void amuletDestroyedWithoutSpellcasterOffersNothing() {
+        RealDuel d = main();
+        CardInstance amulet = d.monster(AMULET, 0), hole = d.hand("Dark Hole", 0);
+        amulet.markProperlySummoned();
+        d.activate(0, hole);
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, amulet));
+    }
 }

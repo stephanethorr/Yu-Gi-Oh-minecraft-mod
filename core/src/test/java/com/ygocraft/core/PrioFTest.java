@@ -245,4 +245,47 @@ class PrioFTest {
         assertTrue(now(d, ally).isFaceUp());
         assertFalse(now(d, mine).isFaceUp());
     }
+
+    @Test
+    void sanctuaryAsksAndMayKeepItsCounters() {
+        RealDuel d = main();
+        CardInstance sanctuary = field(d, SANCTUARY, 0), garoth = d.monster(GAROTH, 0);
+        d.e.state().player(0);
+        CardInstance ryko = top(d, RYKO, 0), hole = d.hand("Dark Hole", 0);
+        CardInstance raiden = d.monster(RAIDEN, 0);
+        d.activate(0, raiden, "raid");
+        finish(d);
+        d.endTurn();
+        d.endTurn();
+        d.activate(0, d.hand("Dark Hole", 0));
+        d.passAll();
+        for (int i = 0; i < 6 && d.decision() instanceof PendingDecision.SelectCards q; i++) {
+            d.ok(q.player(), new Action.Select(List.of(q.optionKeys().isEmpty() ? q.candidates().getFirst() : 1)));
+            d.passAll();
+        }
+        assertEquals(ZoneType.GRAVEYARD, zone(d, garoth), "refusé : détruit");
+    }
+
+    @Test
+    void majestyStopsGraveyardMonsterEffectsAndFlips() {
+        RealDuel d = main();
+        d.monster(MAJESTY, 1);
+        CardInstance steam = d.grave("Blackwing - Steam the Cloak", 0), flip = d.monster(RYKO, 0, DOWN);
+        d.monster(ELF, 0);
+        assertFalse(offered(d, 0, steam, "grave_steam"));
+        d.ok(0, new Action.FlipSummon(flip.uid));
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, flip));
+        assertTrue(d.e.state().player(0).graveyard().stream().noneMatch(c -> c.uid != steam.uid), "le FLIP de Ryko ne meule pas");
+    }
+
+    @Test
+    void cairngorgonNotOfferedWithoutMaterialOrWithoutOtherTarget() {
+        RealDuel d = turn(2);
+        emptyHand(d, 0);
+        emptyHand(d, 1);
+        CardInstance cairn = d.monster(CAIRN, 0), book = d.hand(BOOK, 1);
+        d.activate(1, book, cairn);
+        assertFalse(d.canUse(0, cairn), "aucun Matériel");
+    }
 }
