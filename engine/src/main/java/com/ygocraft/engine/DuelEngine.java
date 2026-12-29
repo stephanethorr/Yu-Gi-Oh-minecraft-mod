@@ -6911,6 +6911,7 @@ public final class DuelEngine {
         if (c.data.isSpell()) return spellNegatedThisTurn(c) || negatedThisTurnByFilter(c) || trapRuleActive(EffectParts.RestrictionKind.NEGATE_SPELLS)
                 || cardRestrictionActive(EffectParts.RestrictionKind.NEGATE_SPELLS)               // Silent Swordsman LV7
                 || cardRestrictionActive(EffectParts.RestrictionKind.NO_SPELLS)
+                || negatedByFieldRule(c)                                   // Gate Blocker : Magies de Terrain
                 || (c.data.spellType() == SpellType.EQUIP && trapRuleActive(EffectParts.RestrictionKind.NEGATE_EQUIPS));
         if (c.zone() == ZoneType.SPELL_TRAP_ZONE && c.data.isMonster())          // monstre devenu Carte d'Équipement
             return negatedCategoryThisTurn(EffectContext.NegatedCategory.EQUIP_CARDS) || trapRuleActive(EffectParts.RestrictionKind.NEGATE_EQUIPS);

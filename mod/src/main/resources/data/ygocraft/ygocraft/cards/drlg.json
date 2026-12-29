@@ -62,7 +62,7 @@
       "kind": "monster",
       "frame": "fusion",
       "abilities": [],
-      "attribute": "DARK",
+      "materials": [36996508], "attribute": "DARK",
       "race": "dragon",
       "level": 8,
       "atk": 2900,

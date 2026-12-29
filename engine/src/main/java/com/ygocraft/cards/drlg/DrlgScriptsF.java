@@ -58,7 +58,8 @@ final class DrlgScriptsF {
     private static void blackwings(CardScriptRegistry r) {
         // Blackwing - Oroshi the Squall
         add(r, 73652465L,
-                on("procedure", CONTINUOUS).handSpecialSummon(ctx -> mine(ctx).stream()
+                on("procedure", CONTINUOUS).handSpecialSummon(ctx -> !ctx.usedOncePerDuel(
+                        "procedure:" + ctx.source().data.id() + ":" + ctx.state().turnNumber()) && mine(ctx).stream()
                         .anyMatch(c -> c.isFaceUp() && blackwing(c) && !Filters.hasName(c, "Blackwing - Oroshi the Squall"))),
                 on("once", CONTINUOUS).restriction(RestrictionKind.PROCEDURE_ONCE_PER_TURN, Filters.self()),
                 on("grave_squall", TRIGGER).optional()
