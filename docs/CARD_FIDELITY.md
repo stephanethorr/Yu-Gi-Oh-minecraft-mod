@@ -7,7 +7,11 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
 
 ## Écarts restants (connus)
 
-Aucun (étape 22f). Corrigés depuis l'audit :
+- Lionhearted Locomotive : « son ATK devient la moitié de son ATK d'origine » est posé comme une différence à l'attaque ; si une
+  aura change ensuite pendant la même Damage Step, l'ATK suit cette variation (EDOPro fige la valeur ; il n'y a pas
+  d'« ATK finale jusqu'à la fin de la Damage Step » dans le moteur).
+
+Corrigés depuis l'audit :
 
 - **Choix d'option** dans le duel (boutons) : position Attaque / Défense proposée pour toutes les Invocations
   Spéciales — par effet (Monster Reborn, Polymerization, Elegant Egotist) et par procédure (Gate Guardian, Moths,

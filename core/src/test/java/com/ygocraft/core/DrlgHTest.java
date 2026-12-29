@@ -321,4 +321,22 @@ class DrlgHTest {
         d.passAll();
         assertFalse(d.canUse(0, impulse), "même nom : refusé");
     }
+
+    @Test
+    void magicHandDoesNotAnswerASearchDuringTheDamageStep() {
+        RealDuel d = clean(3);
+        d.monster("Magic Hand", 1);
+        CardInstance attacker = d.monster("Summoned Skull", 1);
+        CardInstance sangan = d.monster("Sangan", 0);
+        CardInstance found = onDeck(d, "Mystical Elf", 0);
+        d.advanceTo(4, Phase.MAIN1);
+        attack(d, attacker, sangan);
+        fire(d, sangan);
+        d.passAll();
+        pick(d, found);
+        assertFalse(d.decision() instanceof PendingDecision.PlaceTrigger, "Magic Hand proposée en Damage Step");
+        d.settle();
+        assertEquals(ZoneType.HAND, zone(d, found));
+        assertEquals(ZoneType.GRAVEYARD, zone(d, sangan));
+    }
 }

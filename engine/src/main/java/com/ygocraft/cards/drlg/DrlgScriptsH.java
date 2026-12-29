@@ -25,7 +25,8 @@ final class DrlgScriptsH {
     static void register(CardScriptRegistry r) {
         // Magic Hand — carte(s) ajoutées du Deck à la main adverse (hors pioche) : envoi au Cimetière et 800.
         add(r, 22530212L, on("magic", TRIGGER).optional().canMissTiming().inflictsDamage(EffectParts.DamageThreat.OPPONENT)
-                .when((ctx, e) -> up(ctx.source()) && !ctx.usedWhileFaceUp("magic") && added(ctx, e) != null)
+                .when((ctx, e) -> ctx.state().battleStep() != com.ygocraft.engine.phase.BattleStep.DAMAGE
+                        && up(ctx.source()) && !ctx.usedWhileFaceUp("magic") && added(ctx, e) != null)
                 .cost(Cost.of(ctx -> true, ctx -> ctx.markUsedWhileFaceUp("magic")))
                 .resolve(ctx -> {
                     List<CardInstance> cards = ctx.triggerEvents().stream().map(e -> added(ctx, e)).filter(Objects::nonNull).distinct().toList();
