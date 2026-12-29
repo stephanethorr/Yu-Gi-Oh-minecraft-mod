@@ -27,7 +27,7 @@ final class DrlgScriptsA {
                 .condition(ctx -> {
                     CardInstance a = ctx.attacker(), t = ctx.attackTarget();
                     return a != null && t != null && a.controller() == ctx.opponent() && t.controller() == ctx.controller()
-                            && t.isFaceUp() && t.position() == BattlePosition.FACE_UP_ATTACK;
+                            && t.isFaceUp() && t.position() == BattlePosition.FACE_UP_ATTACK && ctx.mayAttackDirectly(a);
                 })
                 .resolve(ctx -> {
                     CardInstance t = ctx.attackTarget();
@@ -53,7 +53,7 @@ final class DrlgScriptsA {
                             .filter(c -> MaterialRules.fusionMaterial(f.data, ctx.materialData(c))).toList();
                     int n = MaterialRules.fusionCount(f.data);
                     if (pool.size() < n) return;
-                    var mats = ctx.select("ygocraft.select.fusion_materials", pool, n, n);
+                    var mats = com.ygocraft.cards.lob.LobScripts.selectMaterials(ctx, f, pool, n);
                     BattlePosition pos = ctx.choosePosition(f);
                     if (ctx.fusionSummonFromField(f, mats)) {
                         ctx.summonedInPosition(f, pos);

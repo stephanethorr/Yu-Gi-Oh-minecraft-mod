@@ -146,7 +146,7 @@ final class DrlgScriptsF {
     }
 
     private static void others(CardScriptRegistry r) {
-        // Amulet Dragon (matériels lus par MaterialRules ; « The Eye of Timaeus » n'est pas dans le mod)
+        // Amulet Dragon (matériels et « The Eye of Timaeus » : MaterialRules / DrlgScriptsG)
         CardFilter spellInGrave = (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.data.isSpell();
         add(r, 75380687L,
                 on("amulet", TRIGGER)
