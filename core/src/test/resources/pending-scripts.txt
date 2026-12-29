@@ -1,1 +1,27 @@
 # Cartes importées pas encore scriptées (travail à plusieurs) : tolérées par les tests. Vider à la fin.
+53025096 Odd-Eyes Dragon
+94415058 Stargazer Magician
+20409757 Timegazer Magician
+56804361 Aether, the Empowering Dragon
+93298460 Ventdra, the Empowered Warrior
+29687169 Arnis, the Empowered Warrior
+56681873 Terratiger, the Empowered Warrior
+82176812 Hydrotortoise, the Empowered Warrior
+28565527 Golden Dragon Summoner
+55969226 Blue Dragon Summoner
+81354330 Red Sparrow Summoner
+28348939 White Tiger Summoner
+54747648 Green Turtle Summoner
+81231742 Sorcerous Spell Wall
+17626381 Supply Squad
+32355828 Skelgon
+99733359 Stegocyber
+25727454 Master Craftsman Gamil
+52112003 Card Advance
+88610708 Bashing Shield
+25005816 Inspiration
+51099515 Ghosts From the Past
+88494120 Unbreakable Spirit
+14883228 Typhoon
+50277973 Swamp Mirrorer
+87772572 Quantum Cat

@@ -1,0 +1,575 @@
+{
+  "format": 1,
+  "set": "AP05",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-29",
+  "cards": [
+    {
+      "id": 32339440,
+      "set_number": "AP05-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Bujin Yamato",
+        "fr": "Bujin Yamato"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "beast_warrior",
+      "level": 4,
+      "atk": 1800,
+      "def": 200,
+      "text": {
+        "en": "Once per turn, during your End Phase: You can add 1 \"Bujin\" monster from your Deck to your hand, then send 1 card from your hand to the Graveyard. You can only control 1 \"Bujin Yamato\".",
+        "fr": "Une fois par tour, durant votre End Phase : vous pouvez ajouter 1 monstre \"Bujin\" depuis votre Deck à votre main, puis envoyez 1 carte depuis votre main au Cimetière. Vous ne pouvez contrôler qu'1 \"Bujin Yamato\"."
+      },
+      "image": {
+        "id": 32339440
+      }
+    },
+    {
+      "id": 12014404,
+      "set_number": "AP05-EN002",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Gagaga Cowboy",
+        "fr": "Cowboy Gagaga"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "rank": 4,
+      "atk": 1500,
+      "def": 2400,
+      "text": {
+        "en": "2 Level 4 monsters\nOnce per turn: You can detach 1 Xyz Material from this card; apply this effect, depending on this card's current battle position.\n● Attack Position: If this card attacks an opponent's monster this turn, it gains 1000 ATK, also the opponent's monster loses 500 ATK, during the Damage Step only.\n● Defense Position: Inflict 800 damage to your opponent.",
+        "fr": "2 monstres de Niveau 4\nUne fois par tour : vous pouvez détacher 1 Matériel Xyz de cette carte ; appliquez cet effet, selon la position de combat actuelle de cette carte.\n●Position d'Attaque : Si cette carte attaque un monstre de votre adversaire ce tour, durant la Damage Step uniquement, elle gagne 1000 ATK, et aussi, le monstre de votre adversaire perd 500 ATK.\n●Position de Défense : Infligez 800 points de dommages à votre adversaire."
+      },
+      "image": {
+        "id": 12014404
+      }
+    },
+    {
+      "id": 98645731,
+      "set_number": "AP05-EN003",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Pot of Duality",
+        "fr": "Pot de Dualité"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Excavate the top 3 cards of your Deck, add 1 of them to your hand, also, after that, shuffle the rest back into your Deck. You can only activate 1 \"Pot of Duality\" per turn. You cannot Special Summon during the turn you activate this card.",
+        "fr": "Dévoilez les 3 cartes du dessus de votre Deck, ajoutez-en 1 à votre main, et aussi, après ça, mélangez les cartes restantes dans votre Deck. Vous ne pouvez activer qu'1 \"Pot de Dualité\" par tour. Vous ne pouvez pas Invoquer Spécialement durant le tour où vous activez cette carte."
+      },
+      "image": {
+        "id": 98645731
+      }
+    },
+    {
+      "id": 85087012,
+      "set_number": "AP05-EN004",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Card Trooper",
+        "fr": "Soldat de Carte"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 3,
+      "atk": 400,
+      "def": 400,
+      "text": {
+        "en": "Once per turn: You can choose a number from 1 to 3, then send that many cards from the top of your Deck to the GY; this card gains 500 ATK for each card sent to the GY this way, until the end of this turn. If this card you control is destroyed and sent to your GY: Draw 1 card.",
+        "fr": "Une fois par tour : vous pouvez choisir un nombre entre 1 et 3, puis envoyez autant de cartes du dessus de votre Deck au Cimetière ; jusqu'à la fin de ce tour, cette carte gagne 500 ATK pour chaque carte envoyée au Cimetière de cette façon. Si cette carte que vous contrôlez est détruite et envoyée à votre Cimetière : piochez 1 carte."
+      },
+      "image": {
+        "id": 85087012
+      }
+    },
+    {
+      "id": 83725008,
+      "set_number": "AP05-EN005",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Jenis, Lightsworn Mender",
+        "fr": "Jenis la Prêtresse, Seigneur Lumière"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 300,
+      "def": 2100,
+      "text": {
+        "en": "During the End Phase, if a card(s) was sent from your Deck to the Graveyard by the effect of a \"Lightsworn\" card this turn: Inflict 500 damage to your opponent, and if you do, gain 500 LP.",
+        "fr": "Durant la End Phase, si une ou plusieurs cartes ont été envoyées depuis votre Deck au Cimetière par l'effet d'une carte \"Seigneur Lumière\" ce tour : infligez 500 points de dommage à votre adversaire, et si vous le faites, gagnez 500 LP."
+      },
+      "image": {
+        "id": 83725008
+      }
+    },
+    {
+      "id": 73428497,
+      "set_number": "AP05-EN006",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Geargiarsenal",
+        "fr": "Geargiarsenal"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 4,
+      "atk": 1500,
+      "def": 500,
+      "text": {
+        "en": "This card gains 200 ATK for each \"Geargia\" monster you control. You can Tribute this card; Special Summon 1 \"Geargia\" monster from your Deck in Defense Position, except \"Geargiarsenal\".",
+        "fr": "Cette carte gagne 200 ATK pour chaque monstre \"Geargia\" que vous contrôlez. Vous pouvez Sacrifier cette carte ; Invoquez Spécialement 1 monstre \"Geargia\" (\"Geargiarsenal\" exclu) depuis votre Deck en Position de Défense."
+      },
+      "image": {
+        "id": 73428497
+      }
+    },
+    {
+      "id": 58471134,
+      "set_number": "AP05-EN007",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Mermail Abysspike",
+        "fr": "Sirènemure Abysspike"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "fish",
+      "level": 4,
+      "atk": 1600,
+      "def": 800,
+      "text": {
+        "en": "When this card is Normal or Special Summoned: You can discard 1 WATER monster to the Graveyard; add 1 Level 3 WATER monster from your Deck to your hand. You can only use this effect of \"Mermail Abysspike\" once per turn.",
+        "fr": "Lorsque cette carte est Invoquée Normalement ou Spécialement : vous pouvez défausser 1 monstre EAU au Cimetière ; ajoutez 1 monstre EAU de Niveau 3 depuis votre Deck à votre main. Vous ne pouvez utiliser cet effet de \"Sirènemure Abysspike\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 58471134
+      }
+    },
+    {
+      "id": 24610207,
+      "set_number": "AP05-EN008",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Star Drawing",
+        "fr": "Dessinatrice d'Étoile"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1600,
+      "def": 1000,
+      "text": {
+        "en": "If this card is used for an Xyz Summon, you can treat it as a Level 5 monster. An Xyz Monster that was Summoned using this card as an Xyz Material gains this effect.\r\n● If it is Xyz Summoned: Draw 1 card.",
+        "fr": "Si cette carte est utilisée pour une Invocation Xyz, vous pouvez la traiter comme un monstre de Niveau 5. Un Monstre Xyz qui a été Invoqué en utilisant cette carte sur le Terrain comme Matériel gagne cet effet.\n●S'il est Invoqué par Xyz : piochez 1 carte."
+      },
+      "image": {
+        "id": 24610207
+      }
+    },
+    {
+      "id": 5818294,
+      "set_number": "AP05-EN009",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Bujingi Turtle",
+        "fr": "Bujingi Tortue"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "beast",
+      "level": 4,
+      "atk": 1700,
+      "def": 1200,
+      "text": {
+        "en": "During either player's turn, when a card or effect is activated that targets a \"Bujin\" monster you control (except during the Damage Step): You can banish this card from your Graveyard; negate that effect.",
+        "fr": "Durant le tour de chaque joueur, lorsqu'une carte ou un effet qui cible un monstre \"Bujin\" que vous contrôlez est activé (sauf durant la Damage Step) : vous pouvez bannir cette carte depuis votre Cimetière ; annulez l'effet."
+      },
+      "image": {
+        "id": 5818294
+      }
+    },
+    {
+      "id": 46052429,
+      "set_number": "AP05-EN010",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Advanced Ritual Art",
+        "fr": "Art du Rituel Avancé"
+      },
+      "kind": "spell",
+      "spell_type": "ritual",
+      "text": {
+        "en": "This card is used to Ritual Summon any 1 Ritual Monster. You must also send Normal Monsters from your Deck to the GY whose total Levels equal the Level of that Ritual Monster.",
+        "fr": "Cette carte est utilisée pour Invoquer Rituellement 1 Monstre Rituel. Vous devez aussi envoyer des Monstres Normaux depuis votre Deck au Cimetière dont le Niveau total est égal au Niveau du Monstre Rituel."
+      },
+      "image": {
+        "id": 46052429
+      }
+    },
+    {
+      "id": 94886282,
+      "set_number": "AP05-EN011",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Charge of the Light Brigade",
+        "fr": "Renfort de Lumière"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Send the top 3 cards of your Deck to the Graveyard; add 1 Level 4 or lower \"Lightsworn\" monster from your Deck to your hand.",
+        "fr": "Envoyez les 3 cartes du dessus de votre Deck au Cimetière ; ajoutez 1 monstre \"Seigneur Lumière\" de max. Niveau 4 depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 94886282
+      }
+    },
+    {
+      "id": 71272951,
+      "set_number": "AP05-EN012",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Overworked",
+        "fr": "Configuration Requise Dépassée"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Destroy each monster whose ATK is higher than its original ATK.",
+        "fr": "Détruisez chaque monstre dont l'ATK est supérieure à son ATK d'origine."
+      },
+      "image": {
+        "id": 71272951
+      }
+    },
+    {
+      "id": 45178472,
+      "set_number": "AP05-EN013",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Full House",
+        "fr": "Full House"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 2 other face-up Spell/Trap Cards and 3 Set Spell/Trap Cards, on the field; destroy them.",
+        "fr": "Ciblez 2 autres Cartes Magie/Piège face recto et 3 Cartes Magie/Piège Posées sur le Terrain ; détruisez-les."
+      },
+      "image": {
+        "id": 45178472
+      }
+    },
+    {
+      "id": 87564352,
+      "set_number": "AP05-EN014",
+      "rarity": "short_print",
+      "name": {
+        "en": "Blackland Fire Dragon",
+        "fr": "Dragon des Ténèbres"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "level": 4,
+      "atk": 1500,
+      "def": 800,
+      "text": {
+        "en": "A dragon that dwells in the depths of darkness, its vulnerability lies in its poor eyesight.",
+        "fr": "La mauvaise vue de ce dragon tapi dans les profondeurs des ténèbres le rend vulnérable."
+      },
+      "image": {
+        "id": 87564352
+      }
+    },
+    {
+      "id": 66457407,
+      "set_number": "AP05-EN015",
+      "rarity": "common",
+      "name": {
+        "en": "Copy Plant",
+        "fr": "Plante Mimétique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "WIND",
+      "race": "plant",
+      "level": 1,
+      "atk": 0,
+      "def": 0,
+      "text": {
+        "en": "Once per turn: You can target 1 other Plant-Type monster on the field that has a Level; this card's Level becomes that monster's current Level, until the end of this turn.",
+        "fr": "Une fois par tour : vous pouvez cibler 1 autre monstre de Type Plante sur le Terrain qui a un Niveau ; jusqu'à la fin de ce tour, le Niveau de cette carte devient du Niveau actuel du monstre."
+      },
+      "image": {
+        "id": 66457407
+      }
+    },
+    {
+      "id": 20450925,
+      "set_number": "AP05-EN016",
+      "rarity": "common",
+      "name": {
+        "en": "Hanewata",
+        "fr": "Coton-Plume"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 1,
+      "atk": 200,
+      "def": 300,
+      "text": {
+        "en": "(Quick Effect): You can discard this card; you take no effect damage this turn.",
+        "fr": "(Effet Rapide) : vous pouvez défausser cette carte ; vous ne recevez aucun dommage d'effet ce tour."
+      },
+      "image": {
+        "id": 20450925
+      }
+    },
+    {
+      "id": 38815069,
+      "set_number": "AP05-EN017",
+      "rarity": "common",
+      "name": {
+        "en": "Rinyan, Lightsworn Rogue",
+        "fr": "Ryan le Voleur, Seigneur Lumière"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "LIGHT",
+      "race": "beast",
+      "level": 2,
+      "atk": 100,
+      "def": 100,
+      "text": {
+        "en": "FLIP: Target 1 \"Lightsworn\" monster in your Graveyard; shuffle that target into your Deck, then draw 1 card.",
+        "fr": "FLIP : Ciblez 1 monstre \"Seigneur Lumière\" dans votre Cimetière ; mélangez la cible dans votre Deck, puis piochez 1 carte."
+      },
+      "image": {
+        "id": 38815069
+      }
+    },
+    {
+      "id": 32355828,
+      "set_number": "AP05-EN018",
+      "rarity": "short_print",
+      "name": {
+        "en": "Skelgon",
+        "fr": "Squelgon"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        29491031,
+        87564352
+      ],
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "zombie",
+      "level": 6,
+      "atk": 1700,
+      "def": 1900,
+      "text": {
+        "en": "\"The Snake Hair\" + \"Blackland Fire Dragon\"",
+        "fr": "\"Tête Cheveux Serpent\" + \"Dragon des Ténèbres\""
+      },
+      "image": {
+        "id": 32355828
+      }
+    },
+    {
+      "id": 45500495,
+      "set_number": "AP05-EN019",
+      "rarity": "common",
+      "name": {
+        "en": "Queen of Thorns",
+        "fr": "Reine des Épines"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "plant",
+      "level": 6,
+      "atk": 2200,
+      "def": 1800,
+      "text": {
+        "en": "1 Tuner + 1 or more non-Tuner Plant-Type monsters\nEach player must pay 1000 LP for each monster Normal or Special Summoned from their hand, except for Plant-Type monsters.",
+        "fr": "1 Syntoniseur + 1 monstre non-Syntoniseur de Type Plante ou plus\nChaque joueur doit payer 1000 LP pour chaque monstre Invoqué Normalement ou Spécialement depuis sa main (monstres de Type Plante exclus)."
+      },
+      "image": {
+        "id": 45500495
+      }
+    },
+    {
+      "id": 770365,
+      "set_number": "AP05-EN020",
+      "rarity": "common",
+      "name": {
+        "en": "Empress of Prophecy",
+        "fr": "Impératrice de la Prophétie"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "rank": 5,
+      "atk": 2000,
+      "def": 1700,
+      "text": {
+        "en": "2 Level 5 Spellcaster-Type monsters\nThis card gains 300 ATK for each Xyz Material attached to a monster you control. Once per turn: You can detach 1 Xyz Material from this card; shuffle your Deck, then excavate the top 5 cards of your Deck, destroy monsters on the field up to the number of \"Spellbook\" cards excavated, also, after that, place the excavated cards on the top of the Deck in any order.",
+        "fr": "2 monstres de Type Magicien de Niveau 5\nCette carte gagne 300 ATK pour chaque Matériel Xyz attaché à un monstre que vous contrôlez. Une fois par tour : vous pouvez détacher 1 Matériel Xyz de cette carte ; mélangez votre Deck, puis dévoilez les 5 cartes du dessus de votre Deck, détruisez un nombre de monstres sur le Terrain inférieur ou égal au nombre de cartes \"Livre de Magie\" dévoilées, et aussi, après ça, placez les cartes dévoilées au-dessus du Deck dans l'ordre de votre choix."
+      },
+      "image": {
+        "id": 770365
+      }
+    },
+    {
+      "id": 68005187,
+      "set_number": "AP05-EN021",
+      "rarity": "common",
+      "name": {
+        "en": "Soul Exchange",
+        "fr": "Bourse des Âmes"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 monster your opponent controls; this turn, if you Tribute a monster, you must Tribute that target, as if you controlled it. You cannot conduct your Battle Phase the turn you activate this card.",
+        "fr": "Ciblez 1 monstre contrôlé par votre adversaire ; ce tour, si vous Sacrifiez un monstre, vous devez Sacrifier la cible comme si vous le contrôliez. Vous ne pouvez pas mener votre Battle Phase le tour où vous activez cette carte."
+      },
+      "image": {
+        "id": 68005187
+      }
+    },
+    {
+      "id": 14087893,
+      "set_number": "AP05-EN022",
+      "rarity": "common",
+      "name": {
+        "en": "Book of Moon",
+        "fr": "Le Livre de la Lune"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Target 1 face-up monster on the field; change that target to face-down Defense Position.",
+        "fr": "Ciblez 1 monstre face recto sur le Terrain ; changez la cible en Position de Défense face verso."
+      },
+      "image": {
+        "id": 14087893
+      }
+    },
+    {
+      "id": 30502181,
+      "set_number": "AP05-EN023",
+      "rarity": "common",
+      "name": {
+        "en": "Lightsworn Sabre",
+        "fr": "Rapière Seigneur Lumière"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Equip only to a \"Lightsworn\" monster. It gains 700 ATK. When this card is sent from your Deck to the Graveyard: You can target 1 \"Lightsworn\" monster you control; equip this card to that target.",
+        "fr": "Équipable uniquement à un monstre \"Seigneur Lumière\". Il gagne 700 ATK. Lorsque cette carte est envoyée depuis votre Deck au Cimetière : vous pouvez cibler 1 monstre \"Seigneur Lumière\" que vous contrôlez ; équipez cette carte à la cible."
+      },
+      "image": {
+        "id": 30502181
+      }
+    },
+    {
+      "id": 69112325,
+      "set_number": "AP05-EN024",
+      "rarity": "common",
+      "name": {
+        "en": "Spiritual Forest",
+        "fr": "Forêt Sprituelle"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Each turn, the first face-up Beast, Beast-Warrior, or Plant-Type monster you control that would be destroyed by battle, is not destroyed.",
+        "fr": "La première fois que chaque monstre Bête, Bête-Guerrier ou Plante que vous contrôlez va être détruit au combat chaque tour, il n'est pas détruit."
+      },
+      "image": {
+        "id": 69112325
+      }
+    },
+    {
+      "id": 20822520,
+      "set_number": "AP05-EN025",
+      "rarity": "common",
+      "name": {
+        "en": "Spellbook Library of the Heliosphere",
+        "fr": "Librairie Livre de Magie de l'Héliosphère"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "If you have 5 or more \"Spellbook\" Spell Cards in your Graveyard: Excavate the top 2 cards of your Deck, add any excavated \"Spellbook\" Spell Cards to your hand, also shuffle the other cards into the Deck. You can only activate 1 \"Spellbook Library of the Heliosphere\" per turn. You cannot activate any Spell Cards the turn you activate this card, except \"Spellbook\" Spell Cards.",
+        "fr": "Si vous avez min. 5 Cartes Magie \"Livre de Magie\" dans votre Cimetière : dévoilez les 2 cartes du dessus de votre Deck, ajoutez les Cartes Magie \"Livre de Magie\" dévoilées à votre main, et aussi, mélangez les autres cartes dans le Deck. Vous ne pouvez activer qu'1 \"Librairie Livre de Magie de l'Héliosphère\" par tour. Vous ne pouvez pas activer de Cartes Magie (Cartes Magie \"Livre de Magie\" exclues) le tour où vous activez cette carte."
+      },
+      "image": {
+        "id": 20822520
+      }
+    },
+    {
+      "id": 5479217,
+      "set_number": "AP05-EN026",
+      "rarity": "common",
+      "name": {
+        "en": "Jurrac Impact",
+        "fr": "Impact Préhistorique"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "If you control a Dinosaur-Type monster with 2500 or more ATK: Destroy all cards on the field.",
+        "fr": "Si vous contrôlez un monstre de Type Dinosaure avec min. 2500 ATK : détruisez toutes les cartes sur le Terrain."
+      },
+      "image": {
+        "id": 5479217
+      }
+    }
+  ]
+}

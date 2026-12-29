@@ -476,7 +476,11 @@ public final class SealedBoosters {
             new Bundled("ygocraft:priode_special", "Primal Origin: Deluxe Edition"),
             new Bundled("ygocraft:zdc1_special", "Yu-Gi-Oh! ZEXAL World Duel Carnival promotional cards"),
             new Bundled("ygocraft:sdli_special", "Realm of Light Structure Deck"),
-            new Bundled("ygocraft:yz05_special", "Yu-Gi-Oh! ZEXAL Volume 5 promotional card"));
+            new Bundled("ygocraft:yz05_special", "Yu-Gi-Oh! ZEXAL Volume 5 promotional card"),
+            new Bundled("ygocraft:ys14p_special", "Space-Time Showdown Power-Up Pack"),
+            new Bundled("ygocraft:ys14_special", "Super Starter: Space-Time Showdown"),
+            new Bundled("ygocraft:ap05_special", "Astral Pack Five"),
+            new Bundled("ygocraft:bp03_special", "Battle Pack 3: Monster League"));
 
     /**
      * Ce qui peut se trouver tout seul (coffres, Booster aléatoire) : les extensions principales seulement, ni produit

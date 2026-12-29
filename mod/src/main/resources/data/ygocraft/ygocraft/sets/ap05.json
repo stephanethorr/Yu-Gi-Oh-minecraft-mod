@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "AP05",
+  "name": {
+    "en": "Astral Pack Five"
+  },
+  "release_date": "2014-07-25",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 26,
+  "cards": "ygocraft:cards/ap05.json",
+  "boosters": [
+    "ygocraft:ap05_special"
+  ],
+  "cover_card": 32339440
+}
