@@ -466,7 +466,9 @@ class PrioBTest {
         RealDuel d = start(3);
         CardInstance re = d.grave("Re-Cover", 0);
         assertFalse(d.canUse(0, re));
-        for (int i = 0; i < 5; i++) extra(d, "Phonon Pulse Dragon", 1);
+        for (int i = 0; i < 4; i++) extra(d, "Phonon Pulse Dragon", 1);
+        assertFalse(d.canUse(0, re), "4 cartes de plus : pas assez");
+        extra(d, "Phonon Pulse Dragon", 1);
         d.activate(0, re, "grave_cover");
         d.settle();
         assertEquals(6000, d.lp(0));
@@ -511,6 +513,23 @@ class PrioBTest {
         d.settle();
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, express));
         assertEquals(0, d.atk(express));
+    }
+
+    @Test void nightExpressIsNeverSummonedFromTheDeck() {
+        RealDuel d = start(3);
+        var top = stack(d, 0, "Night Express Knight", "Kuriboh");
+        d.activate(0, d.hand("Reasoning", 0));
+        d.passAll();
+        option(d, 0);                                   // Niveau déclaré : 1
+        d.settle();
+        assertNotEquals(ZoneType.MONSTER_ZONE, zone(d, top.get(0)));
+    }
+
+    @Test void nightLetsFlipSummonsWithoutAnyGhostrick() {
+        RealDuel d = start(3);
+        CardInstance night = d.setCard("Ghostrick Night", 1), mine = d.monster("Beaver Warrior", 0, BattlePosition.FACE_DOWN_DEFENSE);
+        night.setFaceUp(true);
+        assertTrue(d.submit(0, new Action.FlipSummon(mine.uid)).accepted());
     }
 
     @Test void hydrideCanBeTheNonTuner() {
