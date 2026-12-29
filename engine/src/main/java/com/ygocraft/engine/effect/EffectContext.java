@@ -903,6 +903,8 @@ public interface EffectContext {
 
     /** Tailor of the Fickle : la Carte d'Équipement passe à {@code monster} si c'est une cible correcte. @return true si fait */
     boolean moveEquip(CardInstance equipCard, CardInstance monster);
+    /** « Cannot be equipped by other ways » : aucun effet ne déplace ni ne pose cette Carte d'Équipement. */
+    boolean equipLocked(CardInstance equipCard);
 
     /** Cible correcte pour cette Carte d'Équipement (filtre de son activation ; pour un monstre Union, celui de son effet d'Union) ? */
     boolean canEquipTo(CardInstance equipCard, CardInstance monster);

@@ -9671,11 +9671,15 @@ public final class DuelEngine {
         }
 
         @Override public boolean canEquipTo(CardInstance equipCard, CardInstance monster) {
-            if (monster == null || monster.zone() != ZoneType.MONSTER_ZONE || !monster.isFaceUp()) return false;
+            if (monster == null || monster.zone() != ZoneType.MONSTER_ZONE || !monster.isFaceUp() || equipLocked(equipCard)) return false;
             EffectDefinition act = effect(equipCard, "activate");
             if (act == null) act = effect(equipCard, "union_equip");       // monstre Union : le monstre « approprié » de son effet
             if (act == null || act.targeting().max() != 1) return false;
             return act.targeting().filter().test(new Ctx(equipCard, equipCard.controller(), List.of()), monster);
+        }
+
+        @Override public boolean equipLocked(CardInstance equipCard) {
+            return hasOwnRule(equipCard, EffectParts.RestrictionKind.EQUIPPED_ONLY_BY_ITSELF);
         }
 
         @Override public boolean moveEquip(CardInstance equipCard, CardInstance monster) {

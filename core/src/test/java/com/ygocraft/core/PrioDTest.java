@@ -648,4 +648,18 @@ class PrioDTest {
         d.settle();
         assertTrue(zone(d, trap) == ZoneType.GRAVEYARD || zone(d, other) == ZoneType.GRAVEYARD);
     }
+
+    @Test void trainConnectionCannotBeMovedByAnyEffect() {
+        RealDuel d = turn(3);
+        emptyHand(d, 0);
+        CardInstance golem = d.monster("Ancient Gear Golem", 0);
+        d.monster("Green Gadget", 0);                            // Machine TERRE : cible « correcte » mais interdite
+        d.grave("Rocket Arrow Express", 0);
+        d.grave("Machina Force", 0);
+        CardInstance t = d.hand("Train Connection", 0);
+        d.activate(0, t, golem);
+        d.settle();
+        CardInstance tailor = d.setCard("Tailor of the Fickle", 0);
+        d.assertNeverOffered(0, tailor);
+    }
 }

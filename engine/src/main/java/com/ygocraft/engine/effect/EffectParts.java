@@ -738,6 +738,8 @@ public final class EffectParts {
         ONLY_ATTACKS_FACE_DOWN,
         /** règle de la carte : elle ne peut attaquer que les monstres que le filtre accepte (Galaxy Dragon : les Dragons) */
         ONLY_ATTACKS_MATCHING,
+        /** règle de l'Équipement : « cannot be equipped by other ways » que sa propre activation (Train Connection) ; filtre non utilisé */
+        EQUIPPED_ONLY_BY_ITSELF,
         /** la DEF des monstres concernés est divisée par 2, arrondie au supérieur (The Wicked Dreadroot) */
         HALVE_DEF,
         /** les monstres concernés ne sont pas détruits par les cartes Magie, les Pièges restant sans limite (Evil HERO Infernal Sniper) */

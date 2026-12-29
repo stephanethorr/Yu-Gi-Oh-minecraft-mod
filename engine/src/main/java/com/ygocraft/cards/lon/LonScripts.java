@@ -523,7 +523,7 @@ public final class LonScripts {
             CardInstance t = ctx.target(0);
             if (!ctx.isStillValidTarget(t) || !t.isFaceUp()) return;
             for (CardInstance equip : equipCards(ctx))
-                if (ctx.equippedMonster(equip) != t && !ctx.moveEquip(equip, t)) ctx.destroy(equip);
+                if (ctx.equippedMonster(equip) != t && !ctx.equipLocked(equip) && !ctx.moveEquip(equip, t)) ctx.destroy(equip);
         }));
         // Dark Spirit of the Silent — When an opponent's monster declares an attack: negate that attack, and select another
         // face-up monster your opponent controls. That monster attacks instead (changed to Attack Position if needed).

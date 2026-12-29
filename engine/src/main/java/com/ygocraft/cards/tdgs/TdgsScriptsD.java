@@ -36,7 +36,7 @@ final class TdgsScriptsD {
         add(r, 62878208L,
                 on("activate", CARD_ACTIVATION).threatensMonsters(MonsterThreat.ANY_MONSTER)
                         .condition(ctx -> ctx.state().phase() == Phase.BATTLE && ctx.state().battleStep() != BattleStep.DAMAGE)
-                        .target(Targeting.oneEach((ctx, c) -> c.zone() == ZoneType.SPELL_TRAP_ZONE && c.isFaceUp() && holder(ctx, c) != null,
+                        .target(Targeting.oneEach((ctx, c) -> c.zone() == ZoneType.SPELL_TRAP_ZONE && c.isFaceUp() && holder(ctx, c) != null && !ctx.equipLocked(c),
                                 (ctx, c) -> oppMonster(ctx, c) && c.position() == BattlePosition.FACE_UP_ATTACK))
                         .resolve(ctx -> {
                             CardInstance equip = ctx.target(0), foe = ctx.target(1);

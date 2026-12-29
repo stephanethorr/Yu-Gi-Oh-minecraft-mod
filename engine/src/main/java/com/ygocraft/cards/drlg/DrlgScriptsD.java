@@ -107,6 +107,7 @@ final class DrlgScriptsD {
                             CardInstance t = ctx.target(0);
                             if (ctx.isStillValidTarget(t) && train.test(ctx, t)) ctx.equip(ctx.source(), t, 0, 0);
                         }),
+                on("locked", EffectType.CONTINUOUS).restriction(RestrictionKind.EQUIPPED_ONLY_BY_ITSELF, (ctx, c) -> false),
                 on("fit", EffectType.CONTINUOUS).onEvent((ctx, e) -> {
                     CardInstance m = ctx.source().zone().isOnField() ? ctx.equippedMonster(ctx.source()) : null;
                     if (m != null && !train.test(ctx, m)) ctx.destroy(ctx.source());
