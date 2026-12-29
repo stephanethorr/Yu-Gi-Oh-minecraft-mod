@@ -7489,7 +7489,11 @@ public final class DuelEngine {
 
         @Override public boolean destroy(CardInstance c) { return destroyTo(c, ZoneType.GRAVEYARD); }
 
-        @Override public void destroyAll(List<CardInstance> cards) {
+        @Override public void destroyAll(List<CardInstance> cards) { destroyTogether(cards, this::destroy); }
+
+        @Override public void destroyAndBanishAll(List<CardInstance> cards) { destroyTogether(cards, this::destroyAndBanish); }
+
+        private void destroyTogether(List<CardInstance> cards, java.util.function.Consumer<CardInstance> one) {
             Set<CardInstance> outer = destroyGroup;
             destroyGroup = Set.copyOf(cards);
             // destruction simultanée : les protections sont lues avant la 1re destruction (The Lady in Wight part avec les autres)
@@ -7500,7 +7504,7 @@ public final class DuelEngine {
             try {
                 if (exposed.size() > 1) detachToSave(exposed);
                 if (exposed.size() > 1) exposed.forEach(c -> askPlaceAsSpell(c, true));
-                exposed.forEach(this::destroy);
+                exposed.forEach(one);
             } finally { destroyGroup = outer; askedInGroup.clear(); }
         }
 

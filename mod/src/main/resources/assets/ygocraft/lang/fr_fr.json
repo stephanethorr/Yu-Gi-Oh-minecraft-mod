@@ -1946,5 +1946,6 @@
   "ygocraft.option.my_side": "Mon Terrain",
   "ygocraft.option.opponent_side": "Terrain adverse",
   "ygocraft.select.xyz_material": "Choisissez le prochain Matériel Xyz",
-  "ygocraft.ui.action.activate.triple": "3 attaques"
+  "ygocraft.ui.action.activate.triple": "3 attaques",
+  "ygocraft.ui.action.activate.equip_hand": "Équiper"
 }

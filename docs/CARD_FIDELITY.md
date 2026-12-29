@@ -7,7 +7,10 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
 
 ## Écarts restants (connus)
 
-Aucun (étape 22f). Corrigés depuis l'audit :
+- Train Connection : « cannot be equipped by other ways » : un effet qui déplace un Équipement (moveEquip) pourrait la
+  reporter sur un autre Machine TERRE (le moteur n'a pas de limite d'équipement « jamais déplacée »).
+
+Corrigés depuis l'audit :
 
 - **Choix d'option** dans le duel (boutons) : position Attaque / Défense proposée pour toutes les Invocations
   Spéciales — par effet (Monster Reborn, Polymerization, Elegant Egotist) et par procédure (Gate Guardian, Moths,

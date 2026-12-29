@@ -585,4 +585,67 @@ class PrioDTest {
         CardInstance m1 = d.monster(BEAVER, 0), m2 = d.monster(BEAVER, 0);
         assertThrows(AssertionError.class, () -> procedure(d, 0, same, m1, m2), "même Rang : impossible");
     }
+
+    @Test void heirOfTheSageIsBanishedWhenItLeaves() {
+        RealDuel d = turn(4);
+        CardInstance sage = d.monster("Galaxy Mirror Sage", 0, BattlePosition.FACE_DOWN_DEFENSE);
+        CardInstance heir = d.deck("Galaxy Wizard", 0);
+        CardInstance big = d.monster(BEWD, 1);
+        d.toBattle(4);
+        attack(d, big, sage);
+        fire(d, sage);
+        fire(d, sage);
+        d.choose(heir);
+        d.settle();
+        d.advanceTo(4, Phase.MAIN2);
+        d.activate(1, d.hand("Raigeki", 1));
+        d.settle();
+        assertEquals(ZoneType.BANISHED, zone(d, heir));
+    }
+
+    @Test void lillybotAlsoTriggersWhenFlipped() {
+        RealDuel d = turn(3);
+        emptyHand(d, 0);
+        CardInstance o = d.grave("Orbital 7", 0);
+        CardInstance bot = d.monster("Lillybot", 0, BattlePosition.FACE_DOWN_DEFENSE);
+        d.ok(0, new com.ygocraft.engine.action.Action.FlipSummon(bot.uid));
+        fire(d, bot, o);
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, o));
+    }
+
+    @Test void assaultDogDestroyedByAnEffectCallsNobody() {
+        RealDuel d = turn(3);
+        emptyHand(d, 0);
+        d.monster("Assault Dog", 0);
+        d.deck("Assault Dog", 0);
+        d.activate(0, d.hand("Dark Hole", 0));
+        d.settle();
+        assertNull(d.onField(0, "Assault Dog"));
+    }
+
+    @Test void onlyOneSleipnirAtATime() {
+        RealDuel d = turn(3);
+        emptyHand(d, 0);
+        CardInstance u = d.monster("Number 39: Utopia", 0);
+        CardInstance first = d.monster("ZW - Sleipnir Mail", 0), second = d.hand("ZW - Sleipnir Mail", 0);
+        d.assertNeverOffered(0, second);
+        d.activate(0, first, u);
+        d.settle();
+        assertEquals(ZoneType.SPELL_TRAP_ZONE, zone(d, first));
+    }
+
+    @Test void reverseBreakerLetsTheOpponentAnswerWithAMonsterButNotATrapCard() {
+        RealDuel d = turn(3);
+        emptyHand(d, 0);
+        emptyHand(d, 1);
+        CardInstance u = d.monster("Number 39: Utopia", 0);
+        d.equip("Reverse Breaker", 0, u);
+        CardInstance trap = d.setCard("Mirror Force", 1);
+        CardInstance other = d.setCard("Trap Hole", 1);
+        d.toBattle(3);
+        attack(d, u, null);
+        d.settle();
+        assertTrue(zone(d, trap) == ZoneType.GRAVEYARD || zone(d, other) == ZoneType.GRAVEYARD);
+    }
 }

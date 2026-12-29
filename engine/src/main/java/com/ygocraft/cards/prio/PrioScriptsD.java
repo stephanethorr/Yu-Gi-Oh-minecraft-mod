@@ -144,21 +144,8 @@ final class PrioScriptsD {
         // ZW - Sleipnir Mail
         add(r, 2648201L,
                 rule("unique", RestrictionKind.UNIQUE_FACE_UP, (ctx, c) -> false),
-                on("equip", EffectType.IGNITION)
-                        .condition(ctx -> (ctx.source().zone() == ZoneType.HAND || up(ctx.source())) && aloneOnMySide(ctx)
-                                && ctx.state().player(ctx.controller()).freeSpellTrapZone() >= 0)
-                        .fromHand()
-                        .target(Targeting.exactly(1, (ctx, c) -> c != ctx.source() && up(c) && c.controller() == ctx.controller() && utopia(c)))
-                        .resolve(ctx -> {
-                            CardInstance me = ctx.source(), t = ctx.target(0);
-                            if (me.zone() != ZoneType.HAND && !up(me)) return;
-                            if (!ctx.isStillValidTarget(t) || !up(t) || t.controller() != ctx.controller() || !utopia(t)
-                                    || !aloneOnMySide(ctx) || !ctx.equipMonster(me, t)) {
-                                ctx.sendToGraveyard(me);
-                                return;
-                            }
-                            ctx.adjustEquipBonus(ctx.state().card(me.uid), 1000, 0);
-                        }),
+                sleipnirEquip("equip", ZoneType.MONSTER_ZONE),
+                sleipnirEquip("equip_hand", ZoneType.HAND).fromHand(),
                 on("comeback", EffectType.TRIGGER).optional().allowedInDamageStep().specialSummons()
                         .when((ctx, e) -> {
                             if (!(e instanceof DuelEvent.CardMoved m && m.uid() == ctx.source().uid && m.from() == ZoneType.SPELL_TRAP_ZONE
@@ -229,6 +216,23 @@ final class PrioScriptsD {
                             ctx.specialSummon(c, p, ctx.choosePosition(c));
                             ctx.shuffleDeck(ctx.controller());
                         }));
+    }
+
+    private static EffectDefinition.Builder sleipnirEquip(String key, ZoneType from) {
+        return on(key, EffectType.IGNITION)
+                .condition(ctx -> ctx.source().zone() == from && (from == ZoneType.HAND || up(ctx.source())) && aloneOnMySide(ctx)
+                        && ctx.state().player(ctx.controller()).freeSpellTrapZone() >= 0)
+                .target(Targeting.exactly(1, (ctx, c) -> c != ctx.source() && up(c) && c.controller() == ctx.controller() && utopia(c)))
+                .resolve(ctx -> {
+                    CardInstance me = ctx.source(), t = ctx.target(0);
+                    if (me.zone() != ZoneType.HAND && !up(me)) return;
+                    if (!ctx.isStillValidTarget(t) || !up(t) || t.controller() != ctx.controller() || !utopia(t)
+                            || !aloneOnMySide(ctx) || !ctx.equipMonster(me, t)) {
+                        ctx.sendToGraveyard(me);
+                        return;
+                    }
+                    ctx.adjustEquipBonus(ctx.state().card(me.uid), 1000, 0);
+                });
     }
 
     private static List<CardInstance> heirs(EffectContext ctx) {
@@ -398,7 +402,7 @@ final class PrioScriptsD {
                         .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && lostGalaxy(ctx, d, false))
                         .condition(ctx -> ctx.triggerEvents().stream().anyMatch(e -> e instanceof DuelEvent.CardDestroyed d && lostGalaxy(ctx, d, true))
                                 && !theirFaceUp(ctx).isEmpty())
-                        .resolve(ctx -> theirFaceUp(ctx).forEach(ctx::destroyAndBanish)),
+                        .resolve(ctx -> ctx.destroyAndBanishAll(theirFaceUp(ctx))),
                 on("grave_recall", EffectType.TRIGGER).optional().specialSummons()
                         .when((ctx, e) -> e instanceof DuelEvent.PhaseChanged p && p.phase() == Phase.DRAW
                                 && ctx.state().turnPlayer() == ctx.controller() && ctx.normalDrawPending() && ctx.source().zone() == ZoneType.GRAVEYARD)

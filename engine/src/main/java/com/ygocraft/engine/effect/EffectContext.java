@@ -81,6 +81,8 @@ public interface EffectContext {
      * détruite à sa place (EDOPro : un substitut ne fait pas partie du groupe détruit).
      */
     void destroyAll(List<CardInstance> cards);
+    /** Même destruction simultanée, les cartes détruites étant bannies (« destroy …, and if you do, banish them »). */
+    void destroyAndBanishAll(List<CardInstance> cards);
     void sendToGraveyard(CardInstance c);
     /** Détruit une carte de la main ou du Deck (ex. Chain Destruction) ; sur le Terrain, comme {@link #destroy}. */
     boolean destroyAnywhere(CardInstance c);
