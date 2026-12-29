@@ -2058,6 +2058,9 @@ public final class DuelEngine {
         if (!state.chain().isEmpty() && (c.data.isSpell() || c.data.isTrap()) && player != state.chain().top().controller()
                 && state.chain().top().effect().restriction() instanceof EffectParts.Restriction nst
                 && nst.kind() == EffectParts.RestrictionKind.NO_SPELL_TRAP_RESPONSE_TO_THIS_EFFECT) return false;   // Milla
+        if (!state.chain().isEmpty() && e.type() == EffectType.CARD_ACTIVATION && player != state.chain().top().controller()
+                && state.chain().top().effect().restriction() instanceof EffectParts.Restriction nsc
+                && nsc.kind() == EffectParts.RestrictionKind.OPPONENT_NO_SPELL_TRAP_CARD_RESPONSE) return false;   // Reverse Breaker
         if (!state.chain().isEmpty() && state.chain().top().effect().restriction() instanceof EffectParts.Restriction rr
                 && rr.kind() == EffectParts.RestrictionKind.NO_RESPONSE_TO_THIS_EFFECT) return false;
         if (!state.chain().isEmpty() && state.chain().top().controller() != player
@@ -3657,6 +3660,8 @@ public final class DuelEngine {
                 .filter(m -> !restricted(m, EffectParts.RestrictionKind.CANNOT_BE_ATTACKED)).toList();
         if (restricted(atk, EffectParts.RestrictionKind.ONLY_ATTACKS_FACE_DOWN)
                 && oppMonsters.stream().noneMatch(m -> m.uid == targetUid && !m.isFaceUp())) return E_CANNOT_ATTACK;
+        if (targetUid != Action.DeclareAttack.DIRECT && hasOwnRule(atk, EffectParts.RestrictionKind.ONLY_ATTACKS_MATCHING) && !effectsNegated(atk)
+                && !ownRuleAllows(atk, EffectParts.RestrictionKind.ONLY_ATTACKS_MATCHING, state.card(targetUid))) return E_CANNOT_ATTACK;
         if (targetUid == Action.DeclareAttack.DIRECT) {
             boolean toonDirect = restricted(atk, EffectParts.RestrictionKind.TOON);   // déjà vérifié : aucun Toon adverse
             if (!attackable.isEmpty() && !toonDirect && !restricted(atk, EffectParts.RestrictionKind.CAN_ATTACK_DIRECTLY)) return E_CANNOT_ATTACK;
@@ -7580,7 +7585,11 @@ public final class DuelEngine {
 
         @Override public boolean destroy(CardInstance c) { return destroyTo(c, ZoneType.GRAVEYARD); }
 
-        @Override public void destroyAll(List<CardInstance> cards) {
+        @Override public void destroyAll(List<CardInstance> cards) { destroyTogether(cards, this::destroy); }
+
+        @Override public void destroyAndBanishAll(List<CardInstance> cards) { destroyTogether(cards, this::destroyAndBanish); }
+
+        private void destroyTogether(List<CardInstance> cards, java.util.function.Consumer<CardInstance> one) {
             Set<CardInstance> outer = destroyGroup;
             destroyGroup = Set.copyOf(cards);
             // destruction simultanée : les protections sont lues avant la 1re destruction (The Lady in Wight part avec les autres)
@@ -7591,7 +7600,7 @@ public final class DuelEngine {
             try {
                 if (exposed.size() > 1) detachToSave(exposed);
                 if (exposed.size() > 1) exposed.forEach(c -> askPlaceAsSpell(c, true));
-                exposed.forEach(this::destroy);
+                exposed.forEach(one);
             } finally { destroyGroup = outer; askedInGroup.clear(); }
         }
 
@@ -8865,6 +8874,12 @@ public final class DuelEngine {
             floatingRestrictions.add(new Object[]{Math.max(lastTurn, state.turnNumber()), kind, f, source, controller});
         }
 
+        @Override public void preventBattleDamageThisTurn(int player) {
+            silentMutation = true;
+            EffectParts.CardFilter all = (c2, c) -> true;
+            floatingRestrictions.add(new Object[]{state.turnNumber(), EffectParts.RestrictionKind.CONTROLLER_TAKES_NO_BATTLE_DAMAGE, all, source, player});
+        }
+
         @Override public void preventAllDamageTo(int player, int lastTurn) {
             silentMutation = true;
             EffectParts.CardFilter all = (c2, c) -> true;
@@ -9775,11 +9790,15 @@ public final class DuelEngine {
         }
 
         @Override public boolean canEquipTo(CardInstance equipCard, CardInstance monster) {
-            if (monster == null || monster.zone() != ZoneType.MONSTER_ZONE || !monster.isFaceUp()) return false;
+            if (monster == null || monster.zone() != ZoneType.MONSTER_ZONE || !monster.isFaceUp() || equipLocked(equipCard)) return false;
             EffectDefinition act = effect(equipCard, "activate");
             if (act == null) act = effect(equipCard, "union_equip");       // monstre Union : le monstre « approprié » de son effet
             if (act == null || act.targeting().max() != 1) return false;
             return act.targeting().filter().test(new Ctx(equipCard, equipCard.controller(), List.of()), monster);
+        }
+
+        @Override public boolean equipLocked(CardInstance equipCard) {
+            return hasOwnRule(equipCard, EffectParts.RestrictionKind.EQUIPPED_ONLY_BY_ITSELF);
         }
 
         @Override public boolean moveEquip(CardInstance equipCard, CardInstance monster) {

@@ -740,6 +740,10 @@ public final class EffectParts {
         SPECIAL_SUMMONED_ONLY_BY,
         /** le monstre concerné ne peut attaquer que des monstres en Défense face verso (Reverse Buster) */
         ONLY_ATTACKS_FACE_DOWN,
+        /** règle de la carte : elle ne peut attaquer que les monstres que le filtre accepte (Galaxy Dragon : les Dragons) */
+        ONLY_ATTACKS_MATCHING,
+        /** règle de l'Équipement : « cannot be equipped by other ways » que sa propre activation (Train Connection) ; filtre non utilisé */
+        EQUIPPED_ONLY_BY_ITSELF,
         /** la DEF des monstres concernés est divisée par 2, arrondie au supérieur (The Wicked Dreadroot) */
         HALVE_DEF,
         /** les monstres concernés ne sont pas détruits par les cartes Magie, les Pièges restant sans limite (Evil HERO Infernal Sniper) */
@@ -1355,6 +1359,8 @@ public final class EffectParts {
         /** Une fois par tour, annule l'effet d'un Piège activé sur le Terrain adverse quand il se résout (ZW - Eagle Claw). */
         NEGATE_ONE_OPPONENT_TRAP_PER_TURN,
         NO_SPELL_TRAP_RESPONSE_TO_THIS_EFFECT,
+        /** posé sur UN effet : l'adversaire ne peut activer aucune CARTE Magie/Piège en réponse ; les effets déjà face recto, si */
+        OPPONENT_NO_SPELL_TRAP_CARD_RESPONSE,
         /** Flying "C". */
         CONTROLLER_CANNOT_XYZ_SUMMON,
         /** « When Synchro Summoned, cards and effects cannot be activated » (Star Eater). */

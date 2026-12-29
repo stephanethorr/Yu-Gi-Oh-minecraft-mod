@@ -81,6 +81,8 @@ public interface EffectContext {
      * détruite à sa place (EDOPro : un substitut ne fait pas partie du groupe détruit).
      */
     void destroyAll(List<CardInstance> cards);
+    /** Même destruction simultanée, les cartes détruites étant bannies (« destroy …, and if you do, banish them »). */
+    void destroyAndBanishAll(List<CardInstance> cards);
     void sendToGraveyard(CardInstance c);
     /** Détruit une carte de la main ou du Deck (ex. Chain Destruction) ; sur le Terrain, comme {@link #destroy}. */
     boolean destroyAnywhere(CardInstance c);
@@ -912,6 +914,8 @@ public interface EffectContext {
 
     /** Tailor of the Fickle : la Carte d'Équipement passe à {@code monster} si c'est une cible correcte. @return true si fait */
     boolean moveEquip(CardInstance equipCard, CardInstance monster);
+    /** « Cannot be equipped by other ways » : aucun effet ne déplace ni ne pose cette Carte d'Équipement. */
+    boolean equipLocked(CardInstance equipCard);
 
     /** Cible correcte pour cette Carte d'Équipement (filtre de son activation ; pour un monstre Union, celui de son effet d'Union) ? */
     boolean canEquipTo(CardInstance equipCard, CardInstance monster);
@@ -1452,6 +1456,8 @@ public interface EffectContext {
     /** Le contrôleur peut activer 1 Piège de sa main ce tour-ci (Makyura the Destructor). */
     /** « {@code player} takes no damage until the end of turn {@code lastTurn} » (Crush Card Virus : l'adversaire). */
     void preventAllDamageTo(int player, int lastTurn);
+    /** « {@code player} takes no further battle damage this turn » (Number 42 : Galaxy Tomahawk) ; les effets passent encore. */
+    void preventBattleDamageThisTurn(int player);
 
     void allowTrapFromHandThisTurn();
 

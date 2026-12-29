@@ -1981,5 +1981,11 @@
   "ygocraft.ui.action.activate.t_send": "Envoyer (3)",
   "ygocraft.ui.action.activate.t_call": "Invoquer (6)",
   "ygocraft.ui.action.activate.t_recover": "Récupérer (9)",
-  "ygocraft.ui.action.activate.t_draw": "Piocher (12)"
+  "ygocraft.ui.action.activate.t_draw": "Piocher (12)",
+  "ygocraft.select.side": "De quel côté ?",
+  "ygocraft.option.my_side": "Mon Terrain",
+  "ygocraft.option.opponent_side": "Terrain adverse",
+  "ygocraft.select.xyz_material": "Choisissez le prochain Matériel Xyz",
+  "ygocraft.ui.action.activate.triple": "3 attaques",
+  "ygocraft.ui.action.activate.equip_hand": "Équiper"
 }
