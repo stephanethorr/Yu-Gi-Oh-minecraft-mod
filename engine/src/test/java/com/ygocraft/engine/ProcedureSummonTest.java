@@ -169,8 +169,8 @@ class ProcedureSummonTest {
         CardInstance sc1 = inHand(e, SCALE1), sc8 = inHand(e, SCALE8);
         CardInstance p5 = inHand(e, PEND5), l4 = inHand(e, L4), l8 = inHand(e, L8);
         assertEquals(DuelEngine.E_PENDULUM_SCALES, e.submit(0, new Action.PendulumSummon(List.of(l4.uid))).errorKey(), "Échelles absentes");
-        ok(e.submit(0, new Action.ActivatePendulumScale(sc1.uid, PlayerState.PENDULUM_LEFT)));
-        ok(e.submit(0, new Action.ActivatePendulumScale(sc8.uid, PlayerState.PENDULUM_RIGHT)));
+        ok(e.submit(0, new Action.ActivatePendulumScale(sc1.uid, PlayerState.PENDULUM_LEFT))); resolveChain(e);
+        ok(e.submit(0, new Action.ActivatePendulumScale(sc8.uid, PlayerState.PENDULUM_RIGHT))); resolveChain(e);
         assertEquals(DuelEngine.E_PENDULUM_SCALES, e.submit(0, new Action.PendulumSummon(List.of(l4.uid, l8.uid))).errorKey(),
                 "Niveau 8 : pas strictement entre 1 et 8");
         SubmitResult r = e.submit(0, new Action.PendulumSummon(List.of(p5.uid, l4.uid)));
@@ -181,5 +181,9 @@ class ProcedureSummonTest {
         CardInstance l7 = inHand(e, L7);
         assertEquals(DuelEngine.E_ALREADY_SUMMONED, e.submit(0, new Action.PendulumSummon(List.of(l7.uid))).errorKey(), "une fois par tour");
 
+    }
+
+    private static void resolveChain(DuelEngine e) {
+        while (!e.state().chain().isEmpty()) e.submit(e.state().priorityPlayer(), new Action.Pass());
     }
 }

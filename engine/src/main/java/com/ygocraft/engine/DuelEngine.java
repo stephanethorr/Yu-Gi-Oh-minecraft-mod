@@ -1955,8 +1955,15 @@ public final class DuelEngine {
     /**
      * Invocation Pendule : 2 Échelles en place, une fois par tour. Depuis la main : n'importe quel monstre dont le
      * Niveau est strictement entre les Échelles (zones principales) ; depuis l'Extra Deck : monstres Pendule face recto
-     * (zones Monstre Extra ou pointées par un Lien). Tous arrivent en même temps, en position d'attaque.
+     * (n'importe quelle zone Monstre libre). Tous arrivent en même temps, en position d'attaque.
      */
+    /** Niveau actuel strictement entre les deux Échelles (un Xyz ou un Lien n'a pas de Niveau). */
+    private boolean pendulumLevel(CardInstance c, int s1, int s2) {
+        if (c.data.monster().isLink() || c.data.monster().frame() == com.ygocraft.engine.card.MonsterFrame.XYZ) return false;
+        int level = effectiveLevel(c);
+        return level > Math.min(s1, s2) && level < Math.max(s1, s2);
+    }
+
     private String pendulumSummon(int player, List<Integer> uids) {
         String err = requireOpenMainPhase(player);
         if (err != null) return err;
@@ -1965,14 +1972,14 @@ public final class DuelEngine {
         if (ps.pendulumSummonUsed()) return E_ALREADY_SUMMONED;
         List<CardInstance> scales = ps.pendulumScales();
         if (scales.size() < 2) return E_PENDULUM_SCALES;
-        int s1 = scales.get(0).data.monster().pendulumScale(), s2 = scales.get(1).data.monster().pendulumScale();
+        int s1 = scaleOf(scales.get(0)), s2 = scaleOf(scales.get(1));
         if (uids.isEmpty() || new HashSet<>(uids).size() != uids.size()) return E_MATERIALS;
         List<CardInstance> fromHand = new ArrayList<>(), fromExtra = new ArrayList<>();
         for (int uid : uids) {
             CardInstance c = state.card(uid);
             if (c == null || c.controller() != player || !c.data.isMonster()) return E_INVALID_CARD;
-            if (!com.ygocraft.engine.summon.MaterialRules.pendulumSummonable(c.data, s1, s2)) return E_PENDULUM_SCALES;
-            if (warlordsForbid(c, player)) return E_SUMMON_FORBIDDEN;               // Rivalry of Warlords
+            if (!pendulumLevel(c, s1, s2)) return E_PENDULUM_SCALES;
+            if (!new Ctx(c, player, List.of()).canBeSpecialSummoned(c, BattlePosition.FACE_UP_ATTACK)) return E_SUMMON_FORBIDDEN;
             if (c.zone() == ZoneType.HAND) fromHand.add(c);
             else if (c.zone() == ZoneType.EXTRA_DECK && c.isFaceUp() && c.data.monster().isPendulum()) fromExtra.add(c);
             else return E_INVALID_CARD;
@@ -2005,20 +2012,24 @@ public final class DuelEngine {
         return null;
     }
 
-    /** Échelle Pendule : monstre Pendule de la main → zone Pendule libre, face recto (pas de chaîne). */
+    private int scaleZone = -1;
+
+    private int freePendulumZone(int player) {
+        PlayerState ps = state.player(player);
+        return ps.spellTrapZone(PlayerState.PENDULUM_LEFT) == null ? PlayerState.PENDULUM_LEFT
+                : ps.spellTrapZone(PlayerState.PENDULUM_RIGHT) == null ? PlayerState.PENDULUM_RIGHT : -1;
+    }
+
+    /** Échelle Pendule : activation d'une carte Magie depuis la main, dans la zone Pendule choisie (chaînable). */
     private String activatePendulumScale(int player, int handUid, int zone) {
         String err = requireOpenMainPhase(player);
         if (err != null) return err;
         CardInstance c = state.card(handUid);
-        if (c == null || c.zone() != ZoneType.HAND || c.controller() != player || !c.data.isMonster() || !c.data.monster().isPendulum())
-            return E_INVALID_CARD;
+        if (c == null || c.zone() != ZoneType.HAND || c.controller() != player || !isPendulumCard(c)) return E_INVALID_CARD;
         if (zone != PlayerState.PENDULUM_LEFT && zone != PlayerState.PENDULUM_RIGHT) return E_NO_ZONE;
         if (state.player(player).spellTrapZone(zone) != null) return E_NO_ZONE;
-        moveCard(c, ZoneType.SPELL_TRAP_ZONE, zone, player);
-        c.setFaceUp(true);
-        c.setTurnPlaced(state.turnNumber());
-        events.add(new DuelEvent.PendulumScaleActivated(c.uid, player, zone));
-        return null;
+        scaleZone = zone;
+        return activate(player, new Action.Activate(handUid, SCALE_KEY, List.of()));
     }
 
     // ---------------------------------------------------------------- activation & chaîne
@@ -2035,10 +2046,10 @@ public final class DuelEngine {
         if ((c.controller() != player && !(e.eitherPlayer() && c.zone().isOnField())) || prohibited(c)) return false;
         if (c.data.isTrap() && jinzoNegates(c)) return false;   // Jinzo
         if (c.data.isTrap() && e.type() == EffectType.CARD_ACTIVATION && trapsLockedByAttacker(player)) return false;   // Torapart
-        if (e.type() == EffectType.CARD_ACTIVATION && (c.data.isSpell() || c.data.isTrap()) && spellTrapsLockedByAttacker(player)) return false;
+        if (e.type() == EffectType.CARD_ACTIVATION && (spellCard(c, e) || c.data.isTrap()) && spellTrapsLockedByAttacker(player)) return false;
         if (!state.chain().isEmpty() && state.chain().top().effect().key().startsWith("unanswerable")) return false;   // Ra : sans réponse possible
-        if (c.data.isSpell() && cardRestrictionActive(EffectParts.RestrictionKind.NO_SPELLS)) return false;    // Spell Canceller
-        if (c.data.isSpell() && e.type() == EffectType.CARD_ACTIVATION && !(c.zone().isOnField() && c.turnPlaced() < state.turnNumber()
+        if (spellCard(c, e) && cardRestrictionActive(EffectParts.RestrictionKind.NO_SPELLS)) return false;    // Spell Canceller
+        if (spellCard(c, e) && e.type() == EffectType.CARD_ACTIVATION && !(c.zone().isOnField() && c.turnPlaced() < state.turnNumber()
                 && (state.turnPlayer() == c.controller() || c.turnPlaced() < state.turnNumber() - 1))
                 && (trapRuleActive(EffectParts.RestrictionKind.SPELLS_MUST_BE_SET)                // Anti-Spell Fragrance
                 || monsterSetRule())) return false;   // Warlock of the Ice Barrier
@@ -2048,7 +2059,7 @@ public final class DuelEngine {
         if (monsterEffectsBlocked(c)) return false;   // Level Modulation
         if (!state.chain().isEmpty() && state.chain().top().effect().type() == EffectType.CARD_ACTIVATION
                 && hasOwnRule(state.chain().top().source(), EffectParts.RestrictionKind.NO_RESPONSE_TO_ITS_ACTIVATION)) return false;   // Xing Zhen Hu
-        if (e.type() == EffectType.CARD_ACTIVATION && (c.data.isSpell() || c.data.isTrap())              // Medium of the Ice Barrier
+        if (e.type() == EffectType.CARD_ACTIVATION && (spellCard(c, e) || c.data.isTrap())              // Medium of the Ice Barrier
                 && spellTrapActivationTurn[player] == state.turnNumber()
                 && restricted(c, EffectParts.RestrictionKind.ONE_SPELL_TRAP_ACTIVATION_PER_TURN)) return false;
         if (!state.chain().isEmpty() && state.chain().top().controller() != player
@@ -2106,6 +2117,8 @@ public final class DuelEngine {
                     } else if (c.zone() != ZoneType.SPELL_TRAP_ZONE || c.turnPlaced() >= state.turnNumber()
                             && !restricted(c, EffectParts.RestrictionKind.ACTIVATES_THE_TURN_SET)
                             && !ownRuleAllows(c, EffectParts.RestrictionKind.ACTIVATES_THE_TURN_SET, c)) return false;   // Dimension Slice
+                } else if (e.key().equals(SCALE_KEY)) {
+                    if (player != state.turnPlayer() || freePendulumZone(player) < 0) return false;
                 } else if (c.data.isSpell()) {
                     if (c.zone() == ZoneType.HAND) {
                         if (player != state.turnPlayer() && !(c.data.spellType() == SpellType.QUICK_PLAY
@@ -2291,6 +2304,10 @@ public final class DuelEngine {
                 if (c.data.spellType() == SpellType.FIELD) {
                     if (ps.fieldZone() != null) moveCard(ps.fieldZone(), ZoneType.GRAVEYARD, -1);
                     moveCard(c, ZoneType.FIELD_ZONE, 0, player);
+                } else if (e.key().equals(SCALE_KEY)) {
+                    int zone = scaleZone >= 0 && ps.spellTrapZone(scaleZone) == null ? scaleZone : freePendulumZone(player);
+                    moveCard(c, ZoneType.SPELL_TRAP_ZONE, zone, player);
+                    scaleZone = -1;
                 } else {
                     moveCard(c, ZoneType.SPELL_TRAP_ZONE, ps.freeSpellTrapZone(), player);
                 }
@@ -2396,12 +2413,12 @@ public final class DuelEngine {
         activatingFromMonsterZone = false;
         if (damageAfterUse > 0) linkDamage.put(link.number(), damageAfterUse);
         if (isTrigger) state.chain().pushSimultaneous(link); else state.chain().push(link);
-        if (e.type() == EffectType.CARD_ACTIVATION && (c.data.isSpell() || c.data.isTrap()))
+        if (e.type() == EffectType.CARD_ACTIVATION && (spellCard(c, e) || c.data.isTrap()))
             spellTrapActivationTurn[player] = state.turnNumber();
         events.add(new DuelEvent.ChainLinkAdded(link.number(), c.uid, e.key(), player));
         activations.removeIf(a -> a.turn() != state.turnNumber());
         activations.add(new EffectContext.Activation(state.turnNumber(), player, c.uid,
-                e.type() == EffectType.CARD_ACTIVATION && (c.data.isSpell() || c.data.isTrap()), c.data, false));
+                e.type() == EffectType.CARD_ACTIVATION && (spellCard(c, e) || c.data.isTrap()), c.data, false));
         chainLinks = link.number();
         chainRepeatedName |= chainNames.contains(c.data.name());
         chainNames.add(c.data.name());
@@ -3461,7 +3478,7 @@ public final class DuelEngine {
     }
 
     private boolean staysOnField(CardInstance c) {
-        if (lingering.containsKey(c.uid)) return true;
+        if (inPendulumZone(c) || lingering.containsKey(c.uid)) return true;
         if (c.data.isSpell()) {
             if (c.data.spellType() == SpellType.EQUIP) return equipBonus.containsKey(c.uid);
             return c.data.spellType().staysOnField();
@@ -6073,7 +6090,7 @@ public final class DuelEngine {
 
     /** Tyrant's Tantrum : Magies à envoyer du Deck pour activer cette carte Magie. */
     private int deckSpellTax(int player, CardInstance c, EffectDefinition e) {
-        return e.type() == EffectType.CARD_ACTIVATION && c.data.isSpell()
+        return e.type() == EffectType.CARD_ACTIVATION && spellCard(c, e)
                 ? opposingRules(player, EffectParts.RestrictionKind.OPPONENT_SPELLS_SEND_DECK_SPELL) : 0;
     }
 
@@ -6719,7 +6736,42 @@ public final class DuelEngine {
     /** Effets de la carte : aucun si elle est déguisée en Monstre Normal (Magical Hats). */
     private static final String BORROWED = "borrowed_";
 
+    public static final String SCALE_KEY = "pendulum_scale", PEND = "pend_";
+    private static final EffectDefinition DEFAULT_SCALE = EffectDefinition.builder(SCALE_KEY, EffectType.CARD_ACTIVATION).resolve(ctx -> {}).build();
+
+    private static boolean isPendulumCard(CardInstance c) { return c.data.isMonster() && c.data.monster().isPendulum(); }
+
+    private static boolean inPendulumZone(CardInstance c) {
+        return c.zone() == ZoneType.SPELL_TRAP_ZONE && c.sequence() >= PlayerState.PENDULUM_LEFT && isPendulumCard(c);
+    }
+
+    /** Carte Magie pour une activation : Magie, ou monstre Pendule activé comme Échelle. */
+    private static boolean spellCard(CardInstance c, EffectDefinition e) { return c.data.isSpell() || e != null && e.key().equals(SCALE_KEY); }
+
+    /** Effets d'un Pendule selon sa zone : « pend_ » en zone Pendule seulement, les effets de monstre ailleurs. */
+    private static boolean pendulumGate(CardInstance c, EffectDefinition e) {
+        if (!isPendulumCard(c)) return true;
+        if (e.key().equals(SCALE_KEY)) return c.zone() == ZoneType.HAND;
+        return e.key().startsWith(PEND) == inPendulumZone(c);
+    }
+
     private List<EffectDefinition> effectsOf(CardInstance c) {
+        List<EffectDefinition> all = allEffectsOf(c);
+        if (!isPendulumCard(c)) return all;
+        List<EffectDefinition> out = new ArrayList<>(all.stream().filter(e -> pendulumGate(c, e)).toList());
+        if (c.zone() == ZoneType.HAND && out.stream().noneMatch(e -> e.key().equals(SCALE_KEY))) out.add(DEFAULT_SCALE);
+        return out;
+    }
+
+    /** Échelle Pendule actuelle (« pend_scale4 » : l'Échelle devient 4 tant que sa condition est vraie). */
+    private int scaleOf(CardInstance c) {
+        if (inPendulumZone(c) && !effectsNegated(c))
+            for (EffectDefinition e : effectsOf(c))
+                if (e.key().equals(PEND + "scale4") && e.condition().test(new Ctx(c, c.controller(), List.of()))) return 4;
+        return c.data.monster().pendulumScale();
+    }
+
+    private List<EffectDefinition> allEffectsOf(CardInstance c) {
         if (graveSpellUsable(c)) return scripts.effectsOf(c.data.id()).stream().filter(e -> e.type() == EffectType.CARD_ACTIVATION)
                 .map(EffectDefinition::fromGraveyard).toList();
         if (c.isDisguised() && !c.isTrapMonster()) return List.of();           // un Piège-Monstre garde ses effets
@@ -6768,12 +6820,18 @@ public final class DuelEngine {
         return m != null && !m.isToken() && m.zone() == ZoneType.MONSTER_ZONE && m.isFaceUp() ? m : null;
     }
 
+    private boolean chain(CardInstance c, String key) {
+        return state.chain().links().stream().anyMatch(l -> l.source() == c && l.effect().key().equals(key));
+    }
+
     private EffectDefinition effect(CardInstance c, String key) {
         if (c.isDisguised() && !c.isTrapMonster()) return null;
         if (graveSpellUsable(c) || key.startsWith(BORROWED)) return effectsOf(c).stream().filter(e -> e.key().equals(key)).findFirst().orElse(null);
         if (dormant(c) && !key.startsWith("linger_")) return null;
         var s = scripts.get(c.data.id());
         EffectDefinition own = s == null ? null : s.effect(key);
+        if (key.equals(SCALE_KEY)) return isPendulumCard(c) && c.zone() == ZoneType.HAND ? own != null ? own : DEFAULT_SCALE : null;
+        if (own != null && !pendulumGate(c, own) && !chain(c, key)) return null;
         return own != null || !gainedEffects.containsKey(c.uid) ? own
                 : effectsOf(c).stream().filter(e -> e.key().equals(key)).findFirst().orElse(null);
     }
@@ -7414,6 +7472,9 @@ public final class DuelEngine {
      */
     private List<DuelView.Marker> publicMarkers(int viewer) {
         List<DuelView.Marker> out = new ArrayList<>();
+        for (int p = 0; p < 2; p++)
+            for (CardInstance c : state.player(p).pendulumScales())
+                out.add(new DuelView.Marker(c.uid, DuelView.Marker.PENDULUM_SCALE, scaleOf(c)));
         if (viewer != DuelView.SPECTATOR) {                             // ce que l'écran ne doit pas deviner d'après le texte
             for (CardInstance h : state.player(viewer).hand())          // Blizzard Princess, Girastag : 1 Sacrifice possible
                 if (SummonRules.tributesRequired(effectiveLevel(h)) == 2 && state.player(viewer).monsters().stream()
@@ -10220,7 +10281,7 @@ public final class DuelEngine {
         @Override public boolean isSpellCardActivation(DuelEvent.ChainLinkAdded added) {
             CardInstance c = state.card(added.uid());
             EffectDefinition e = c == null ? null : effect(c, added.effectKey());
-            return e != null && e.type() == EffectType.CARD_ACTIVATION && c.data.isSpell();
+            return e != null && e.type() == EffectType.CARD_ACTIVATION && spellCard(c, e);
         }
 
         @Override public boolean isTrapCardActivation(DuelEvent.ChainLinkAdded added) {

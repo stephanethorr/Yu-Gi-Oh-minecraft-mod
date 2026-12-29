@@ -13,8 +13,8 @@ public final class PlayerState {
     public static final int MONSTER_ZONES = 5;
     /** Zones Monstre Extra (partagées) : séquences 5 et 6 vues par ce joueur ; la 5 de l'un est la 6 de l'autre. */
     public static final int EMZ_LEFT = 5, EMZ_RIGHT = 6;
-    /** Zones Pendule (Master Rule 5) : Magie-Piège tout à gauche et tout à droite. */
-    public static final int PENDULUM_LEFT = 0, PENDULUM_RIGHT = 4;
+    /** Zones Pendule (Master Rule 3) : deux zones à part, après les 5 zones Magie-Piège (indices 5 et 6). */
+    public static final int PENDULUM_LEFT = 5, PENDULUM_RIGHT = 6;
     public static final int SPELL_TRAP_ZONES = 5;
 
     public final int index;
@@ -32,7 +32,7 @@ public final class PlayerState {
     final List<CardInstance> graveyard = new ArrayList<>();  // dernier = dessus du cimetière
     final List<CardInstance> banished = new ArrayList<>();
     final CardInstance[] monsterZones = new CardInstance[MONSTER_ZONES + 2];   // 0-4 principales, 5-6 Extra
-    final CardInstance[] spellTrapZones = new CardInstance[SPELL_TRAP_ZONES];
+    final CardInstance[] spellTrapZones = new CardInstance[SPELL_TRAP_ZONES + 2];
     CardInstance fieldZone;
     boolean normalSummonUsed;
     boolean pendulumSummonUsed;
