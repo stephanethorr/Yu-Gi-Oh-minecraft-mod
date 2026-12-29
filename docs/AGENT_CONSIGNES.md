@@ -20,7 +20,7 @@ Chaque aller-retour relit tout ton contexte : groupe les commandes et les lectur
   des cas limites (chaîne, ciblage, coûts, timing, activation impossible, carte annulée ou partie avant la résolution,
   Jetons, contrôle volé, Duel en Équipe). Chaque phrase du texte est vérifiée. Chaque bug trouvé = un test qui le reproduit.
 - Fuzz de bots sur tes cartes (modèle `FocusFuzzTest.run(…)`, plusieurs centaines de parties), audit du texte, libellés fr/en,
-  Jetons, boutons client. Decks de test : ne les modifie pas, cite les cartes à essayer.
+  Jetons, boutons client.
 - Fusions/Synchros : une condition de matériels non lue (`MaterialRules`, `materials`) est à ajouter avec son test
   (`FidGapsGTest` les signale).
 - Moteur : primitive générique, hunks petits, ajoutée près de ses voisines (pas en fin de fichier) ; test dans `engine/src/test` ou core.
@@ -39,10 +39,10 @@ Chaque aller-retour relit tout ton contexte : groupe les commandes et les lectur
   qui ont déjà cassé : `CardTextAuditTest`, `EffectLabelsTest`, `TokenDisplayTest`, `LobDataAndBotTest`
   (`tools/local-test.sh --select-class …`) ; `tools/mod-compile.sh` si `mod/` change.
   PATH=/usr/lib/jvm/java-25-openjdk-amd64/bin (apt-get install openjdk-25-jdk-headless junit5 si absent).
-- Ne touche PAS : ROADMAP, ordre_chronologique, banlist, test_decks.json, pending-scripts.txt. Ne pousse JAMAIS sur main,
+- Ne touche PAS : ROADMAP, ordre_chronologique, banlist, pending-scripts.txt. Ne pousse JAMAIS sur main,
   jamais de push forcé.
 - Fin : envoie au chef, par `send_message`, un rapport de 20 lignes max : fait, pas fait, raccourcis, fichiers communs
-  touchés, cartes à essayer, une idée.
+  touchés, une idée.
 
 - Scripts de référence EDOPro : `tools/edopro.sh <passcode> <passcode> …` (5 cartes par appel, pas de `curl` un par un), pour chaque carte.
 - Effet activé au Cimetière : clé préfixée `grave_` (sinon pas de bouton).

@@ -467,7 +467,6 @@
 0 LtgyPlayEffectsWireTest
 0 LtgyPlayWireTest
 0 LtgyScriptCoverageTest
-0 ManualTestDecksTest
 0 MfcBatchABisTest
 0 MfcBatchATerTest
 0 MfcBatchATest

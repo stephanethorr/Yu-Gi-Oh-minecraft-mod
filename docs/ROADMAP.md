@@ -32,10 +32,6 @@ script (Extra Deck compris). Les tests `<Set>ScriptCoverageTest` comptent mainte
         débloquées, docs/CARD_FIDELITY.md mis à jour (objectif : aucun écart connu).
         Quand TOUTE l'extension est finie (bilan, pas après un lot) : refaire la liste conseillée (voir AGENT_START §6 bis).
 
-## Jamais essayé à la main en jeu (compilé et couvert par la CI seulement)
-
-Decks de test à supprimer (consigne du propriétaire, 2026-12-29).
-
 ## Tests (comment tout vérifier)
 
 - `./gradlew :engine:test :core:test` : tout (rapide, sans Minecraft).

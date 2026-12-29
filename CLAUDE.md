@@ -53,15 +53,6 @@ Commandes : `./gradlew :engine:test :core:test` (rapide, sans Minecraft) ; `./gr
     - Illustration différente : une version à part, avec sa propre image, liée à la carte d'origine (champ `alias`, ROADMAP case 25).
     - Toutes les versions d'une carte comptent ENSEMBLE : 3 exemplaires au total dans un deck (jamais 3 Dark Magician d'une illustration
       + 3 d'une autre), et la banlist, les Matériels et les « une fois par tour » les voient comme une seule et même carte.
-18. **Decks de test** : `/decktest give <joueur>` (opérateurs) donne les decks de `mod/src/main/resources/ygocraft/test_decks.json`, avec
-    dans le chat ce qu'il faut essayer. Ce fichier ne contient QUE ce qui reste à essayer à la main :
-    - à chaque lot, ajoutes-y les cartes dont l'interface ou la mécanique est nouvelle (bouton, choix, façon d'Invoquer, affichage),
-      avec une phrase simple en français qui dit quoi faire et quoi voir ; pas les cartes ordinaires déjà couvertes par les tests ;
-    - retire une carte quand le propriétaire dit qu'elle marche, OU quand tu en es sûr toi-même (un test la couvre de bout en
-      bout, écran compris : test client ou capture de la CI) ; il n'a pas à la confirmer. Dans le doute, ou si elle ne marche pas,
-      corrige-la et laisse-la ;
-    - 40 cartes par deck, peu de decks, avec de la pioche pour voir vite les cartes à tester (`ManualTestDecksTest` vérifie) ;
-    - à la fin de la session, rappelle au propriétaire la commande et ce qui a changé dans la liste.
 19. **Cartes non autorisées en vrai** (consigne du propriétaire) : une carte physique qu'on ne pouvait pas jouer en tournoi
     (exemplaire unique offert à une personne, carte non officielle ou « non légale ») reste dans le mod mais est INTERDITE dans la
     liste conseillée. À vérifier à chaque produit ajouté (`cardinfo.php?misc=yes`, champ `formats`, pas toujours fiable : Yugipedia

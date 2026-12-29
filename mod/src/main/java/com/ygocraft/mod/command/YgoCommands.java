@@ -19,7 +19,6 @@ import net.minecraft.server.level.ServerPlayer;
  *   <li>{@code /ygo binder [joueurs]} (opérateurs) : donne un Classeur, à soi ou aux joueurs visés ;</li>
  *   <li>{@code /ygo config} (opérateurs) : réglages de server.json, modifiables en direct ;</li>
  *   <li>{@code /ygo duelist} (opérateurs) : fait venir un duelliste errant ;</li>
- *   <li>{@code /decktest give <joueurs>} (opérateurs) : decks des cartes qui restent à essayer à la main ;</li>
  *   <li>{@code /ygo admin cards|points …} (opérateurs) : voir {@link #adminCommand()}.</li>
  * </ul>
  * Chaque joueur utilise son deck actif (choisi dans le Classeur, onglet Decks), revalidé avant le duel ;
@@ -33,10 +32,6 @@ public final class YgoCommands {
     }
 
     private static void register(CommandDispatcher<CommandSourceStack> d) {
-        d.register(Commands.literal("decktest")                             // decks des cartes à essayer (opérateurs)
-                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-                .then(Commands.literal("give").then(Commands.argument("targets", EntityArgument.players())
-                        .executes(ctx -> giveTestDecks(ctx.getSource(), EntityArgument.getPlayers(ctx, "targets"))))));
         d.register(Commands.literal("unduel")                              // débloquer un joueur resté « en duel » (= forfait)
                 .executes(ctx -> unduel(ctx.getSource(), ctx.getSource().getPlayerOrException()))
                 .then(Commands.argument("player", EntityArgument.player())
@@ -230,30 +225,6 @@ public final class YgoCommands {
             src.sendSuccess(() -> Component.translatable("commands.give.success.single", 1, name, target.getDisplayName()), true);
         }
         return targets.size();
-    }
-
-    private static int giveTestDecks(CommandSourceStack src, java.util.Collection<ServerPlayer> targets) {
-        var entries = com.ygocraft.mod.collection.DeckService.TEST_DECKS;
-        var decks = com.ygocraft.core.deck.ManualTestDecks.build(com.ygocraft.mod.data.CardDataReloader.catalog(), entries);
-        int done = 0;
-        for (ServerPlayer target : targets) {
-            var profile = com.ygocraft.mod.profile.ProfileManager.get().online(target.getUUID()).orElse(null);
-            if (profile == null) {
-                src.sendFailure(Component.translatable("ygocraft.admin.error.profile_loading", target.getDisplayName()));
-                continue;
-            }
-            String error = com.ygocraft.core.deck.ManualTestDecks.give(profile, decks);
-            if (error != null) { reply(src, error); continue; }
-            com.ygocraft.mod.YgoCraftMod.LOG.info("Admin {}: {} test decks to {}", src.getTextName(), decks.size(), target.getName().getString());
-            src.sendSuccess(() -> Component.translatable("ygocraft.admin.decktest.done", target.getDisplayName(), decks.size()), true);
-            target.sendSystemMessage(Component.translatable(decks.isEmpty() ? "ygocraft.admin.decktest.empty" : "ygocraft.admin.decktest.received"));
-            for (var e : entries) {
-                target.sendSystemMessage(Component.literal(e.name()).withStyle(net.minecraft.ChatFormatting.GOLD));
-                e.tries().forEach(t -> target.sendSystemMessage(Component.literal(" • " + t)));
-            }
-            done++;
-        }
-        return done;
     }
 
     private static int givePoints(CommandSourceStack src, java.util.Collection<ServerPlayer> targets, long amount) {
