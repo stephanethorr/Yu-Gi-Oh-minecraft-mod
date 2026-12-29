@@ -304,6 +304,23 @@ class PrioBTest {
         assertFalse(d.e.state().player(1).monsterZoneBlocked(seq), "plus aucun Ghostrick");
     }
 
+    @Test void socutebossAlsoBlocksAnExtraMonsterZoneForBothPlayers() {
+        RealDuel d = start(3);
+        CardInstance boss = xyz(d, "Ghostrick Socuteboss", 0, 2);
+        d.monster("Ghostrick Stein", 0);
+        CardInstance foe = d.hand("Beaver Warrior", 1);
+        d.e.state().moveCard(foe, ZoneType.MONSTER_ZONE, 1, 5);
+        foe.setPosition(BattlePosition.FACE_UP_ATTACK);
+        d.activate(0, boss, "boss_smash", foe);
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, foe));
+        assertTrue(d.e.state().player(1).monsterZoneBlocked(5));
+        assertTrue(d.e.state().player(0).monsterZoneBlocked(6), "même case vue de l'autre côté");
+        var zones = com.ygocraft.engine.summon.ExtraDeckZones.allowed(d.e.state(), 0, RealDuel.card("Phonon Pulse Dragon"), false);
+        assertFalse(zones.contains(6), zones.toString());
+        assertTrue(zones.contains(5));
+    }
+
     @Test void socutebossTargetLimitAndAttackRestriction() {
         RealDuel d = start(2);
         CardInstance boss = xyz(d, "Ghostrick Socuteboss", 0, 2), stein = d.monster("Ghostrick Stein", 0),

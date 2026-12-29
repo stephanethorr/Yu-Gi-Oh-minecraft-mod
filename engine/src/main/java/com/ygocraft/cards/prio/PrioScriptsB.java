@@ -324,8 +324,9 @@ final class PrioScriptsB {
                             if (!ctx.isStillValidTarget(t) || !up(t)) return;
                             int seq = t.sequence(), side = t.controller(), me = ctx.controller();
                             ctx.destroy(t);
-                            if (t.zone() != ZoneType.MONSTER_ZONE && seq < 5)
-                                ctx.blockMonsterZonesWhile(ctx.source(), List.of(5 * side + seq),
+                            int code = seq < 5 ? 5 * side + seq : 20 + (side == 0 ? seq - 5 : 6 - seq);   // zones Extra : partagées
+                            if (t.zone() != ZoneType.MONSTER_ZONE)
+                                ctx.blockMonsterZonesWhile(ctx.source(), List.of(code),
                                         s -> s.player(me).monsters().stream().anyMatch(m -> m.isFaceUp() && ghostrickCard(m)));
                         }));
 

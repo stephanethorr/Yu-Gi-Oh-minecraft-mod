@@ -52,8 +52,8 @@ public final class ExtraDeckZones {
         }
         boolean usesEmz = occupied(ps.monsterZone(PlayerState.EMZ_LEFT), leaving) || occupied(ps.monsterZone(PlayerState.EMZ_RIGHT), leaving);
         if (!usesEmz) {
-            if (!occupied(opp.monsterZone(PlayerState.EMZ_RIGHT), leaving)) out.add(PlayerState.EMZ_LEFT);
-            if (!occupied(opp.monsterZone(PlayerState.EMZ_LEFT), leaving)) out.add(PlayerState.EMZ_RIGHT);
+            if (!occupied(opp.monsterZone(PlayerState.EMZ_RIGHT), leaving) && !ps.monsterZoneBlocked(PlayerState.EMZ_LEFT)) out.add(PlayerState.EMZ_LEFT);
+            if (!occupied(opp.monsterZone(PlayerState.EMZ_LEFT), leaving) && !ps.monsterZoneBlocked(PlayerState.EMZ_RIGHT)) out.add(PlayerState.EMZ_RIGHT);
         }
         return new ArrayList<>(out);
     }

@@ -5511,7 +5511,10 @@ public final class DuelEngine {
         for (Object[] b : zoneBlocks) if (blockActive(b)) mask |= (int) b[2];
         conditionalBlocks.removeIf(b -> !holds(b));
         for (Object[] b : conditionalBlocks) mask |= (int) b[1];
-        for (int p = 0; p < 2; p++) state.setBlockedZones(p, mask >> (5 * p) & 31, mask >> (10 + 5 * p) & 31);
+        // bits 20-21 : zones Extra, vues du joueur 0 (séquences 5 et 6) ; la 5 d'un joueur est la 6 de l'autre
+        int extra = mask >> 20 & 3, mirrored = (extra & 1) << 1 | extra >> 1;
+        for (int p = 0; p < 2; p++)
+            state.setBlockedZones(p, mask >> (5 * p) & 31 | (p == 0 ? extra : mirrored) << 5, mask >> (10 + 5 * p) & 31);
     }
 
     /** Dimensionhole : le monstre revient dans sa zone, dans la même position. */

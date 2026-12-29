@@ -95,11 +95,11 @@ public final class PlayerState {
         return out;
     }
 
-    int blockedMonsterZones;                                 // bit i = zone Monstre principale i inutilisable
+    int blockedMonsterZones;                                 // bit i = zone Monstre i inutilisable (0-4 principales, 5-6 Extra)
     int blockedSpellTrapZones;                               // bit i = zone Magie/Piège i inutilisable
 
     /** Zone Monstre principale rendue inutilisable par un effet (Ground Collapse, Dimensionhole). */
-    public boolean monsterZoneBlocked(int i) { return i < MONSTER_ZONES && (blockedMonsterZones >> i & 1) != 0; }
+    public boolean monsterZoneBlocked(int i) { return (blockedMonsterZones >> i & 1) != 0; }
 
     /** Zone Monstre libre ET utilisable. */
     public boolean spellTrapZoneBlocked(int i) { return (blockedSpellTrapZones >> i & 1) != 0; }
