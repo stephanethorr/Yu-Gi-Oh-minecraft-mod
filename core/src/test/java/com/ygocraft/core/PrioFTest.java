@@ -84,25 +84,6 @@ class PrioFTest {
     }
 
     @Test
-    void sanctuarySpendsTwoCountersToSaveALightsworn() {
-        RealDuel d = main();
-        CardInstance sanctuary = field(d, SANCTUARY, 0), garoth = d.monster(GAROTH, 0), raiden = d.monster(RAIDEN, 0), hole = d.hand("Dark Hole", 0);
-        d.e.state().player(0);
-        top(d, ELF, 0);
-        top(d, ELF, 0);
-        d.activate(0, raiden, "raid");
-        finish(d);
-        top(d, ELF, 0);
-        d.endTurn();
-        d.endTurn();
-        assertTrue(d.e.viewFor(0).markers().stream().anyMatch(m -> m.uid() == sanctuary.uid && m.value() >= 2));
-        CardInstance again = d.hand("Dark Hole", 0);
-        d.activate(0, again);
-        finish(d);
-        assertTrue(zone(d, garoth) == ZoneType.MONSTER_ZONE || zone(d, raiden) == ZoneType.MONSTER_ZONE, "une carte sauvée");
-    }
-
-    @Test
     void michaelBanishesForLifePointsAndShufflesLightswornsWhenDestroyed() {
         RealDuel d = main();
         CardInstance tuner = d.monster(MINERVA, 0), jain = d.monster(JAIN, 0), michael = extra(d, MICHAEL, 0), foe = d.monster(ELF, 1);
@@ -246,24 +227,70 @@ class PrioFTest {
         assertFalse(now(d, mine).isFaceUp());
     }
 
-    @Test
-    void sanctuaryAsksAndMayKeepItsCounters() {
+    private static int before;
+
+    /** Sanctuary après {@code n} effets de Raiden (environ 3 Compteurs par effet, moins de 4 avec n = 1), Garoth et Jain, puis Dark Hole ; {@code answer} = 0 (oui) ou 1 (non). */
+    private static RealDuel darkHoleWithCounters(int n, int answer, int[] asked) {
         RealDuel d = main();
-        CardInstance sanctuary = field(d, SANCTUARY, 0), garoth = d.monster(GAROTH, 0);
+        CardInstance sanctuary = field(d, SANCTUARY, 0);
+        d.monster(GAROTH, 0);
+        d.monster(JAIN, 0);
         d.e.state().player(0);
-        CardInstance ryko = top(d, RYKO, 0), hole = d.hand("Dark Hole", 0);
-        CardInstance raiden = d.monster(RAIDEN, 0);
-        d.activate(0, raiden, "raid");
-        finish(d);
-        d.endTurn();
-        d.endTurn();
+        setCounters(d, sanctuary, n);
+        before = counters(d);
         d.activate(0, d.hand("Dark Hole", 0));
         d.passAll();
-        for (int i = 0; i < 6 && d.decision() instanceof PendingDecision.SelectCards q; i++) {
-            d.ok(q.player(), new Action.Select(List.of(q.optionKeys().isEmpty() ? q.candidates().getFirst() : 1)));
+        while (d.decision() instanceof PendingDecision.SelectCards q) {
+            asked[0]++;
+            d.ok(q.player(), new Action.Select(List.of(q.optionKeys().isEmpty() ? q.candidates().getFirst() : answer)));
             d.passAll();
         }
-        assertEquals(ZoneType.GRAVEYARD, zone(d, garoth), "refusé : détruit");
+        return d;
+    }
+
+    /** Compteurs obtenus pour de vrai, par les envois du Deck de Raiden et les tours qui suivent. */
+    private static void setCounters(RealDuel d, CardInstance sanctuary, int n) {
+        for (int i = 0; i < n; i++) {
+            CardInstance raiden = d.monster(RAIDEN, 0);
+            d.activate(0, raiden, "raid");
+            finish(d);
+            d.e.state().moveCard(raiden, ZoneType.BANISHED, 0, -1);
+            d.endTurn();
+            d.endTurn();
+        }
+    }
+
+    private static long alive(RealDuel d) {
+        return d.e.state().player(0).monsters().stream().filter(c -> c.data.name().equals(GAROTH) || c.data.name().equals(JAIN)).count();
+    }
+
+    private static int counters(RealDuel d) {
+        return d.e.viewFor(0).markers().stream().filter(m -> m.key().equals("shown_shine")).mapToInt(m -> m.value()).sum();
+    }
+
+    @Test
+    void sanctuarySavesBothWithOneQuestionAndFourCounters() {
+        int[] asked = {0};
+        RealDuel d = darkHoleWithCounters(3, 0, asked);
+        assertEquals(1, asked[0], "une seule décision");
+        assertEquals(2, alive(d));
+        assertEquals(before - 4, counters(d), "2 par carte sauvée");
+    }
+
+    @Test
+    void sanctuaryWithoutEnoughCountersForAllSavesNothingAndAsksNothing() {
+        int[] asked = {0};
+        RealDuel d = darkHoleWithCounters(1, 0, asked);
+        assertEquals(0, asked[0]);
+        assertEquals(0, alive(d));
+    }
+
+    @Test
+    void sanctuaryRefusedLosesBothAndKeepsNoSurvivor() {
+        int[] asked = {0};
+        RealDuel d = darkHoleWithCounters(2, 1, asked);
+        assertEquals(1, asked[0]);
+        assertEquals(0, alive(d));
     }
 
     @Test

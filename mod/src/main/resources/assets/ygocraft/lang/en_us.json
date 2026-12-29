@@ -1962,5 +1962,6 @@
   "ygocraft.ui.action.activate.vanish#draw": "Draw",
   "ygocraft.ui.action.activate.vanish#recall": "Recall",
   "ygocraft.ui.action.activate.redirect": "Redirect",
-  "ygocraft.select.shine_save": "Remove 2 Shine Counters to save the card?"
+  "ygocraft.select.shine_save": "Remove 2 Shine Counters to save the card?",
+  "ygocraft.select.shine_counter_from": "Remove 1 Shine Counter from which card?"
 }

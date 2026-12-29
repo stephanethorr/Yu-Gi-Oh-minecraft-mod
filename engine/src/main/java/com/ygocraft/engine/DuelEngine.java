@@ -7392,21 +7392,38 @@ public final class DuelEngine {
         }
 
         /** Peut-on encore poser une question facultative (« you can … instead ») ? */
-        /** Sanctuary : une carte « Lightsworn » face recto détruite par un effet : retirez 2 Compteurs Éclat à la place. */
-        private boolean savedByShine(CardInstance c) {
+        /**
+         * Lightsworn Sanctuary : des « Lightsworn » face recto détruits par un effet ; leur contrôleur retire 2 Compteurs Éclat
+         * de son Terrain pour chacun, en une seule décision (tous ou aucun). Renvoie les cartes sauvées.
+         * Toutes les questions sont posées avant de retirer le moindre Compteur (rejeu).
+         */
+        private List<CardInstance> savedByShine(List<CardInstance> doomed) {
             String key = SHOWN_COUNTER + "shine";
-            if (!c.isFaceUp() || !com.ygocraft.engine.effect.Filters.isArchetype(c, "Lightsworn")
-                    || !anyDeclares(EffectParts.RestrictionKind.SHINE_COUNTERS_SAVE_LIGHTSWORN)) return false;
-            List<CardInstance> mine = state.allCards().stream().filter(x -> x.zone().isOnField() && x.isFaceUp() && x.controller() == c.controller()).toList();
-            if (mine.stream().noneMatch(x -> hasOwnRule(x, EffectParts.RestrictionKind.SHINE_COUNTERS_SAVE_LIGHTSWORN) && !effectsNegated(x))
-                    || mine.stream().mapToInt(x -> cardCounter(x, key)).sum() < 2) return false;
-            if (mayAsk() && chooseOption(c.controller(), "ygocraft.select.shine_save", List.of("ygocraft.option.yes", "ygocraft.option.no")) == 1) return false;
-            int left = 2;
-            for (CardInstance x : mine) {
-                int take = Math.min(left, cardCounter(x, key));
-                if (take > 0) { setCardCounter(x, key, cardCounter(x, key) - take); left -= take; }
+            if (!anyDeclares(EffectParts.RestrictionKind.SHINE_COUNTERS_SAVE_LIGHTSWORN)) return List.of();
+            List<CardInstance> saved = new ArrayList<>();
+            Map<CardInstance, Integer> taken = new java.util.LinkedHashMap<>();
+            for (int p = 0; p < 2; p++) {
+                int player = p;
+                List<CardInstance> group = doomed.stream().filter(c -> c.controller() == player && c.zone().isOnField() && c.isFaceUp()
+                        && com.ygocraft.engine.effect.Filters.isArchetype(c, "Lightsworn") && !shielded(c)
+                        && !restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_EFFECT)).toList();
+                if (group.isEmpty()) continue;
+                List<CardInstance> mine = state.allCards().stream().filter(x -> x.zone().isOnField() && x.isFaceUp() && x.controller() == player).toList();
+                List<CardInstance> holders = new ArrayList<>(mine.stream().filter(x -> cardCounter(x, key) > 0).toList());
+                int need = 2 * group.size(), total = holders.stream().mapToInt(x -> cardCounter(x, key)).sum();
+                if (total < need || mine.stream().noneMatch(x -> hasOwnRule(x, EffectParts.RestrictionKind.SHINE_COUNTERS_SAVE_LIGHTSWORN)
+                        && !effectsNegated(x))) continue;
+                if (mayAsk() && chooseOption(player, "ygocraft.select.shine_save", List.of("ygocraft.option.yes", "ygocraft.option.no")) == 1) continue;
+                for (int left = need; left > 0; left--) {
+                    List<CardInstance> from = holders.stream().filter(x -> cardCounter(x, key) > taken.getOrDefault(x, 0)).toList();
+                    CardInstance x = from.size() == 1 || total == need || !mayAsk() ? from.getFirst()
+                            : select(player, "ygocraft.select.shine_counter_from", from, 1, 1).getFirst();
+                    taken.merge(x, 1, Integer::sum);
+                }
+                saved.addAll(group);
             }
-            return true;
+            taken.forEach((x, n) -> setCardCounter(x, key, cardCounter(x, key) - n));
+            return saved;
         }
 
         private boolean mayAsk() {
@@ -7530,6 +7547,7 @@ public final class DuelEngine {
             exposed.removeAll(savedBySpellCounters(exposed.stream()
                     .filter(c -> !restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_EFFECT)).toList()));
             exposed.removeIf(c -> restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_EFFECT));   // Energy Bravery part aussi
+            exposed.removeAll(savedByShine(exposed));                                                          // Lightsworn Sanctuary
             try {
                 if (exposed.size() > 1) detachToSave(exposed);
                 if (exposed.size() > 1) exposed.forEach(c -> askPlaceAsSpell(c, true));
@@ -7581,7 +7599,7 @@ public final class DuelEngine {
                 setCardCounter(c, SHOWN_COUNTER + "shine", cardCounter(c, SHOWN_COUNTER + "shine") - 2);                                                  // Realm of Light
                 return false;
             }
-            if (savedByShine(c)) return false;                                                              // Lightsworn Sanctuary
+            if (!destroyGroup.contains(c) && !savedByShine(List.of(c)).isEmpty()) return false;              // Sanctuary (groupe : destroyAll)
             if (c.controller() != controller && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_OPPONENT_EFFECT)) return false;   // Pandemonium Watchbear
             if (restrictedBySourceOpponent(c, controller, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_SOURCE_OPPONENT_EFFECT)) return false;   // Gravekeeper's Shaman
             if (targets.contains(c) && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_TARGETING_EFFECT)) return false;
