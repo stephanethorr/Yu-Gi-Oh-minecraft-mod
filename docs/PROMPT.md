@@ -27,7 +27,8 @@ croisé entre lots. Après les agents de cartes, lance UN SEUL agent de vérific
 sur la branche fusionnée. Garde 6 à 8 agents de cartes et des lots de la même taille.
 Suite complète verte et tools/mod-compile.sh avant tout push sur main (« compile OK » après fusion ne suffit pas). Jamais de push forcé.
 Relis les rapports : tout écart annoncé est renvoyé à son agent avant la fusion ; exige le rôle « écran » par le protocole.
-TOKENS : un agent = 20 cartes au plus ; grep sur docs/AGENT_API.md ; ne lis jamais un gros fichier entier.
+TOKENS : agents arrêtés par la limite (« failed » sans rapport) = les relancer par send_message, ils repartent de leur branche.
+Un agent = 20 cartes au plus ; grep sur docs/AGENT_API.md ; ne lis jamais un gros fichier entier ; scripts EDOPro par tools/edopro.sh.
 
 FIN : attends tous les retours, tools/merge-lots.sh, relis le moteur et un échantillon de chaque agent, banlist,
 test_decks, docs, liste, docs/PROMPT.md. Ménage des branches : lance le workflow « Ménage des branches » (case
