@@ -34,7 +34,7 @@ script (Extra Deck compris). Les tests `<Set>ScriptCoverageTest` comptent mainte
 
 ## Jamais essayé à la main en jeu (compilé et couvert par la CI seulement)
 
-La liste est dans `mod/src/main/resources/ygocraft/test_decks.json` (commande `/decktest give <joueur>`, CLAUDE.md règle 18).
+Decks de test à supprimer (consigne du propriétaire, 2026-12-29).
 
 ## Tests (comment tout vérifier)
 
