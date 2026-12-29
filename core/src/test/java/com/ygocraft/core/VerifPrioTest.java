@@ -95,4 +95,15 @@ class VerifPrioTest {
         CardInstance reborn = d.hand("Monster Reborn", 0);
         assertTrue(d.offer(0, reborn).map(a -> !a.targetCandidates().contains(amulet.uid)).orElse(true));
     }
+
+    @Test
+    void theEyeHighlightsDarkMagicianWhenOnlyAmuletDragonIsAvailable() {
+        WireDuelTest.Wire w = new WireDuelTest.Wire(true);
+        CardInstance eye = w.setup.hand("The Eye of Timaeus", 0);
+        CardInstance magician = w.setup.monster("Dark Magician", 0);
+        TdgsKit.extra(w.setup, "Amulet Dragon", 0);
+        w.refresh();
+        assertTrue(w.offered(0, eye.uid).targetCandidates().contains(magician.uid));
+        assertFalse(w.isOffered(1, eye.uid));
+    }
 }

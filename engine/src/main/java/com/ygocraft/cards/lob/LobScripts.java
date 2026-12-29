@@ -240,7 +240,8 @@ public final class LobScripts {
 
     /** {@code n} Matériels : en une fois si toute combinaison convient, sinon un par un (jamais 2 « Gaia » pour Gaia + Curse). */
     public static List<CardInstance> selectMaterials(EffectContext ctx, CardInstance fusion, List<CardInstance> pool, int n) {
-        if (pool.size() <= n || completes(ctx, fusion, pool, List.of(), 0, n, false))
+        if (pool.size() <= n || com.ygocraft.engine.summon.MaterialRules.openEnded(fusion.data)   // « 1+ » : le moteur complète
+                || completes(ctx, fusion, pool, List.of(), 0, n, false))
             return ctx.select("ygocraft.select.fusion_materials", pool, n, n);
         List<CardInstance> chosen = new java.util.ArrayList<>();
         while (chosen.size() < n) {
