@@ -729,6 +729,11 @@ public interface EffectContext {
      * et auras déjà en place sont effacées pour ce tour, celles appliquées ensuite s'ajoutent.
      */
     void setFinalAtkThisTurn(CardInstance c, int value);
+    /**
+     * « Its ATK becomes N until the end of the Damage Step » (Lionhearted Locomotive) : comme {@link #setFinalAtkThisTurn}
+     * (auras antérieures ignorées, postérieures ajoutées), et les modifications antérieures du monstre sont perdues.
+     */
+    void setFinalAtkUntilDamageStepEnds(CardInstance c, int value);
     /** « Its ATK becomes N, until the end of turn {@code lastTurn} » (Ghostrick Ghoul). */
     void setFinalAtkUntilTurn(CardInstance c, int value, int lastTurn);
     /** « Reduce its Rank by n » : tant qu'il reste face recto sur le Terrain. */

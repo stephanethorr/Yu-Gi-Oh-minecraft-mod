@@ -134,7 +134,7 @@ final class DrlgScriptsH {
                 .resolve(ctx -> {
                     CardInstance c = ctx.source();
                     if (!up(c)) return;
-                    ctx.modifyStatsUntil(c, (ctx.originalAtk(c) + 1) / 2 - ctx.effectiveAtk(c), 0, EffectContext.Until.END_OF_DAMAGE_STEP);
+                    ctx.setFinalAtkUntilDamageStepEnds(c, (ctx.originalAtk(c) + 1) / 2);
                 }));
 
         // Special Schedule (ZDC1)

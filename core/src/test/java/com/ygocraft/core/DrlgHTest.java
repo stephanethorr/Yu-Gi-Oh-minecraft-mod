@@ -339,4 +339,51 @@ class DrlgHTest {
         assertEquals(ZoneType.HAND, zone(d, found));
         assertEquals(ZoneType.GRAVEYARD, zone(d, sangan));
     }
+
+    /** Valeur pendant la Damage Step, lue à la fenêtre « avant le calcul ». */
+    private static int atkInDamageStep(RealDuel d, CardInstance lion) {
+        d.passAll();
+        return d.atk(lion);
+    }
+
+    @Test
+    void lionheartedHalvesOverEarlierBoostsButKeepsLaterOnesAndEquips() {
+        RealDuel d = clean(3);
+        CardInstance lion = d.monster("Lionhearted Locomotive", 0);
+        CardInstance foe = d.monster("Mystical Elf", 1);
+        d.activate(0, d.hand("Rush Recklessly", 0), lion);
+        d.passAll();
+        d.settle();
+        assertEquals(3100, d.atk(lion));
+        attack(d, lion, foe);
+        d.settle();
+        assertEquals(8000 - (1200 - 800), d.lp(1), "Rush Recklessly effacé par « devient »");
+        assertEquals(2400, d.atk(lion), "et il ne revient pas après la Damage Step");
+        RealDuel o = clean(3);
+        CardInstance l2 = o.monster("Lionhearted Locomotive", 0);
+        CardInstance axe = o.hand("Axe of Despair", 0);
+        o.activate(0, axe, l2);
+        o.passAll();
+        o.settle();
+        CardInstance f2 = o.monster("Mystical Elf", 1);
+        attack(o, l2, f2);
+        o.settle();
+        assertEquals(8000 - (1200 - 800), o.lp(1), "l'Équipement antérieur est écrasé");
+        assertEquals(3400, o.atk(l2), "puis revient");
+    }
+
+    @Test
+    void lionheartedAddsAuraAndBoostGainedAfterTheHalving() {
+        RealDuel d = clean(3);
+        CardInstance lion = d.monster("Lionhearted Locomotive", 0);
+        CardInstance foe = d.monster("Summoned Skull", 1);
+        CardInstance rush = d.hand("Rush Recklessly", 0);
+        attack(d, lion, foe);
+        for (int i = 0; i < 20 && d.atk(lion) != 1200; i++) d.settleOneForTest();
+        assertEquals(1200, d.atk(lion));
+        d.activate(0, rush, lion);
+        d.passAll();
+        d.settle();
+        assertEquals(8000 - (2500 - 1900), d.lp(0), "1200 + 700");
+    }
 }

@@ -134,6 +134,7 @@ public final class DuelEngine {
     /** « ATK/DEF devient N ce tour » : ce qui s'appliquait déjà (modifications {@code mods}, auras {@code sources}) ne compte plus. */
     private record FinalStat(int incarnation, int turn, int value, int permanent, Set<Object> mods, Set<List<Integer>> sources) {}
     private final Map<Integer, FinalStat> finalAtk = new HashMap<>(), finalDef = new HashMap<>();
+    private final Map<Integer, FinalStat> damageStepFinals = new HashMap<>();   // « ATK devient N jusqu'à la fin de la Damage Step »
     private final Map<Integer, Integer> unionState = new HashMap<>();  // Union équipée par son effet : uid → incarnation
     private boolean endPhaseNow;                                       // Neko Mane King : fin de la chaîne → End Phase
     private final Map<Integer, int[]> extraAttacks = new HashMap<>();  // Combination Attack : uid → {incarnation, tour, attaques en plus}
@@ -3700,6 +3701,8 @@ public final class DuelEngine {
         java.util.Arrays.fill(halvedBattleDamage, false);
         revertTempMods(EffectContext.Until.END_OF_DAMAGE_CALCULATION);      // combat annulé avant le calcul
         revertTempMods(EffectContext.Until.END_OF_DAMAGE_STEP);
+        damageStepFinals.forEach((uid, f) -> finalAtk.remove(uid, f));
+        damageStepFinals.clear();
         if (pendingAttack != null) for (Object[] m : List.copyOf(tempMods)) {          // Gauntlet Warrior : ce monstre a combattu
             CardInstance c = (CardInstance) m[0];
             if (m[4] != EffectContext.Until.END_OF_NEXT_BATTLE || c.uid != pendingAttack[0] && c.uid != pendingAttack[1]) continue;
@@ -9534,6 +9537,18 @@ public final class DuelEngine {
             for (var kind : List.of(EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_BATTLE, EffectParts.RestrictionKind.CANNOT_ATTACK,
                     EffectParts.RestrictionKind.CANNOT_CHANGE_POSITION))
                 restrictUntilEndOfTurn(kind, held, Integer.MAX_VALUE);
+        }
+
+        @Override public void setFinalAtkUntilDamageStepEnds(CardInstance c, int value) {
+            if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp() || shielded(c)) return;
+            silentMutation = true;
+            // EDOPro : SET_ATTACK_FINAL retire pour de bon les modifications « single » antérieures ; les Équipements restent
+            for (Object[] m : tempMods) if (m[0] == c && !(m[2] instanceof int[])) m[2] = 0;
+            int equips = 0;
+            for (int[] eq : equipBonus.values()) if (eq[0] == c.uid) equips += eq[1];
+            c.addStatModifier(equips - c.atkModifier(), 0);
+            setFinal(c, value, true, -1);
+            damageStepFinals.put(c.uid, finalAtk.get(c.uid));
         }
 
         @Override public void setFinalAtk(CardInstance c, int value) {
