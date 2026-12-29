@@ -178,8 +178,10 @@ class DrlgETest {
         CardInstance foeSpell = d.setCard("Jar of Greed", 1);
         CardInstance foe = d.monster("Number 73: Abyss Splash", 1);
         CardInstance greed = d.hand("Pot of Greed", 0);
+        int before = d.e.state().player(0).hand().size();
         d.activate(0, greed);
         d.settle();
+        assertEquals(before - 1, d.e.state().player(0).hand().size(), "Pot of Greed, sur le Terrain, est annulé aussi");
         assertEquals(2, units(d, hand), "obligatoire");
         assertTrue(d.e.state().card(foe.uid).zone() == ZoneType.MONSTER_ZONE);
         assertNotNull(foeSpell);
@@ -192,5 +194,34 @@ class DrlgETest {
         d.activate(0, d.hand("Pot of Greed", 0));
         d.settle();
         assertEquals(2, units(d, hand));
+    }
+
+    @Test
+    void redHandReallyNegatesOtherCardsUntilTheEndOfTheTurnOnlyOncePerTurn() {
+        RealDuel d = turn(3);
+        CardInstance hand = xyz(d, "Number C106: Giant Red Hand", 0, 3, "Number 106: Giant Hand");
+        CardInstance chimera = xyz(d, "Number C5: Chaos Chimera Dragon", 1, 3);
+        assertEquals(3000, d.atk(chimera));
+        d.activate(0, d.hand("Pot of Greed", 0));
+        d.settle();
+        assertEquals(0, d.atk(chimera), "effet annulé : plus de +1000 par Matériel");
+        d.activate(0, d.hand("Pot of Greed", 0));
+        d.settle();
+        assertEquals(2, units(d, hand), "une fois par tour");
+        d.advanceTo(4, Phase.MAIN1);
+        assertEquals(3000, d.atk(chimera));
+    }
+
+    @Test
+    void admirationIsOncePerTurnAndClosedAfterASpecialSummon() {
+        RealDuel d = turn(3);
+        CardInstance mine = d.grave("Number 101: Silent Honor ARK", 0), theirs = d.grave("Number 101: Silent Honor ARK", 1);
+        extra(d, "Number C101: Silent Honor DARK", 0);
+        CardInstance magic = d.hand("Rank-Up-Magic Admiration of the Thousands", 0);
+        CardInstance reborn = d.hand("Monster Reborn", 0);
+        CardInstance beaver = d.grave("Beaver Warrior", 0);
+        d.activate(0, reborn, beaver);
+        d.settle();
+        assertTrue(d.offer(0, magic, null).isEmpty(), "Invocation Spéciale déjà faite ce tour");
     }
 }

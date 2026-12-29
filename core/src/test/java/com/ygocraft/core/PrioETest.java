@@ -359,4 +359,91 @@ class PrioETest {
         d.monster("Beaver Warrior", 1);
         assertTrue(d.offer(0, r, null).isEmpty());
     }
+
+    // ---------------- cas limites
+
+    @Test
+    void rhapsodyGoesToTheGraveyardIfItsHostIsFlippedDownInResponse() {
+        RealDuel d = turn(3);
+        CardInstance r = xyz(d, "Number 80: Rhapsody in Berserk", 0, 2);
+        CardInstance host = xyz(d, "Number 39: Utopia", 0, 0);
+        CardInstance book = d.setCard("Book of Moon", 1);
+        d.activate(0, r, "equip", host);
+        d.windowFor(1);
+        d.activate(1, book, host);
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, r));
+    }
+
+    @Test
+    void shogiRookStillDestroysTheMonsterWhenTheSetCardLeavesFirst() {
+        RealDuel d = turn(3);
+        CardInstance r = xyz(d, "Number 72: Shogi Rook", 0, 2);
+        CardInstance foe = d.monster("Beaver Warrior", 1);
+        CardInstance jar = d.setCard("Jar of Greed", 1);
+        d.activate(0, r, foe, jar);
+        var detach = (PendingDecision.SelectCards) d.decision();
+        d.ok(0, new Action.Select(detach.candidates()));
+        d.windowFor(1);
+        d.activate(1, jar);
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, foe));
+        attack(d, r, null);
+        d.settle();
+        assertEquals(8000 - 1250, lp(d, 1));
+    }
+
+    @Test
+    void manipulatorWithoutAnEquippedNumberIsDestroyable() {
+        RealDuel d = turn(3);
+        CardInstance m = xyz(d, "Number 43: Manipulator of Souls", 0, 3);
+        d.activate(0, d.hand("Dark Hole", 0));
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, m));
+    }
+
+    @Test
+    void conditionalEffectsStayClosedWithoutTheirMaterial() {
+        RealDuel d = turn(3);
+        CardInstance high = xyz(d, "Number C43: High Manipulator of Chaos", 0, 2);
+        CardInstance requiem = xyz(d, "Number C80: Requiem in Berserk", 0, 2);
+        d.monster("Beaver Warrior", 1);
+        assertTrue(d.offer(0, high, null).isEmpty());
+        assertTrue(d.offer(0, requiem, "requiem").isEmpty());
+    }
+
+    @Test
+    void universeStopsAllDamageToTheOpponent() {
+        RealDuel d = turn(3);
+        CardInstance a = xyz(d, "Number 17: Leviathan Dragon", 0, 0), b = xyz(d, "Number 17: Leviathan Dragon", 1, 0);
+        extra(d, "Constellar Pleiades", 0);
+        CardInstance attacker = d.monster("Summoned Skull", 0);
+        CardInstance trap = d.setCard("Xyz Universe", 0);
+        d.activate(0, trap, a, b);
+        d.settle();
+        attack(d, attacker, null);
+        d.settle();
+        assertEquals(8000, lp(d, 1));
+    }
+
+    @Test
+    void onlyOneThroneMayBeControlled() {
+        RealDuel d = turn(3);
+        CardInstance first = d.hand("Don Thousand's Throne", 0), second = d.hand("Don Thousand's Throne", 0);
+        d.activate(0, first);
+        d.settle();
+        assertTrue(d.offer(0, second, null).isEmpty());
+    }
+
+    @Test
+    void decliningToRevealTheSeventhOneLeavesItDead() {
+        RealDuel d = turn(2);
+        extra(d, "Number 101: Silent Honor ARK", 0);
+        extra(d, "Number C101: Silent Honor DARK", 0);
+        CardInstance magic = d.hand("Rank-Up-Magic - The Seventh One", 0);
+        d.e.state().moveCard(magic, ZoneType.DECK, 0, 0);
+        CardInstance drawn = d.e.state().player(0).deck().getFirst();
+        d.advanceTo(3, Phase.MAIN1);                      // déclencheur optionnel refusé
+        assertTrue(d.offer(0, drawn, null).isEmpty());
+    }
 }
