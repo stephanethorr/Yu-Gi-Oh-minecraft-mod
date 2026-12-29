@@ -149,6 +149,7 @@ final class DrlgScriptsF {
         // Amulet Dragon (matériels et « The Eye of Timaeus » : MaterialRules / DrlgScriptsG)
         CardFilter spellInGrave = (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.data.isSpell();
         add(r, 75380687L,
+                on("only", CONTINUOUS).restriction(RestrictionKind.CANNOT_BE_SPECIAL_SUMMONED, Filters.self()),   // « Must be Fusion Summoned »
                 on("amulet", TRIGGER)
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && s.type().isSpecial())
                         .target(new Targeting(1, 99, spellInGrave))

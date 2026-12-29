@@ -86,4 +86,13 @@ class VerifPrioTest {
         d.passAll();
         assertTrue(d.e.pendingDecision() instanceof com.ygocraft.engine.decision.PendingDecision.PlaceTrigger, "" + d.e.pendingDecision());
     }
+
+    @Test
+    void amuletDragonIsNeverRevived() {
+        RealDuel d = duel();
+        CardInstance amulet = d.grave("Amulet Dragon", 0);
+        now(d, amulet).markProperlySummoned();
+        CardInstance reborn = d.hand("Monster Reborn", 0);
+        assertTrue(d.offer(0, reborn).map(a -> !a.targetCandidates().contains(amulet.uid)).orElse(true));
+    }
 }
