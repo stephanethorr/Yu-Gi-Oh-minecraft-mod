@@ -1041,6 +1041,12 @@ public final class EffectParts {
         NO_LP_COSTS,
         /** « Treated as a Tuner while face-up » (Lightwave Tuning). */
         TREATED_AS_TUNER,
+        /** « you can treat it as a non-Tuner monster » pour une Invocation Synchro (Phantom King Hydride). Règle propre. */
+        MAY_BE_NON_TUNER,
+        /** « You can only Special Summon "X"(s) once per turn » : une Invocation Spéciale d'une carte de ce nom par joueur et par tour. */
+        SPECIAL_SUMMON_ONCE_PER_TURN_BY_NAME,
+        /** Plus d'Invocation Spéciale ce tour, sauf Synchro avec la carte acceptée par le filtre comme Matériel (Phonon Pulse Dragon). */
+        NO_SPECIAL_SUMMON_EXCEPT_SYNCHRO_USING,
         /** Les monstres concernés ne peuvent pas servir de Matériel Synchro (Kagetokage). */
         /** Ne peut pas être Sacrifié (Grapple Blocker). */
         CANNOT_BE_TRIBUTED,
@@ -1144,6 +1150,8 @@ public final class EffectParts {
         NO_SEARCH,
         /** l'adversaire du contrôleur ne reçoit aucun dommage de combat des combats du monstre concerné (Machine Lord Ur) */
         OPPONENT_TAKES_NO_DAMAGE_FROM,
+        /** « Your opponent takes no damage » (Ghostrick Parade) : ni combat ni effet, tant que la carte est face recto. */
+        OPPONENT_TAKES_NO_DAMAGE,
         /** règle de la carte elle-même : face recto, elle est aussi d'Attribut LUMIÈRE (Sphere of Chaos) */
         ALSO_LIGHT,
         /** Sa destruction est remplacée par le retrait d'1 de ses Compteurs Magie (Citadelle d'Endymion). */

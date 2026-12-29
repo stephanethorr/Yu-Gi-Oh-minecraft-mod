@@ -291,9 +291,10 @@ public final class DuelScreen extends Screen {
     private void drawBlockedZones(GuiGraphicsExtractor g, DuelView v, int me) {
         for (DuelView.Marker m : v.markers()) {
             if (!m.key().equals(DuelView.BLOCKED_ZONES)) continue;
-            for (int bit = 0; bit < 10; bit++) {
-                if ((m.value() >> bit & 1) == 0) continue;
-                Rect r = layout.slot(bit / 5 == me, ZoneType.MONSTER_ZONE, bit % 5);
+            for (int bit = 0; bit < 22; bit++) {
+                if ((m.value() >> bit & 1) == 0 || bit >= 10 && bit < 20) continue;      // 10-19 : Magie/Piège ; 20-21 : zones Extra
+                Rect r = bit < 10 ? layout.slot(bit / 5 == me, ZoneType.MONSTER_ZONE, bit % 5)
+                        : layout.slot(true, ZoneType.MONSTER_ZONE, DuelLayout.EMZ_LEFT + (me == 0 ? bit - 20 : 21 - bit));
                 g.fill(r.x(), r.y(), r.x() + r.w(), r.y() + r.h(), 0x60A01818);
                 g.outline(r.x(), r.y(), r.w(), r.h(), RED);
                 g.centeredText(font, "\u2716", r.x() + r.w() / 2, r.y() + r.h() / 2 - 4, RED);
