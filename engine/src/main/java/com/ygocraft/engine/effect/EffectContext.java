@@ -191,6 +191,10 @@ public interface EffectContext {
     boolean canReachGraveyard(CardInstance c);
     /** Annule l'attaque en cours. @return false s'il n'y en a plus */
     boolean negateAttack();
+    /** Nombre de fois que {@code player} a subi des dommages de combat ce tour-ci (Don Thousand's Throne). */
+    int battleDamageTimesThisTurn(int player);
+    /** « This card can attack again in a row » : perdu si un autre monstre attaque entre-temps. */
+    void attackAgainInARow(CardInstance c);
     /** L'attaque en cours de ce monstre s'arrête sans être « annulée » : il « ne peut pas attaquer » (Vain Betrayer). */
     void stopAttackOf(CardInstance attacker);
 

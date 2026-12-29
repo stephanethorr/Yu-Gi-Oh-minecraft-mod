@@ -3180,6 +3180,12 @@ public final class DuelEngine {
             damageCalculation();
             return null;
         }
+        if (pendingSecondUnit >= 0) {                         // second Matériel détaché à la place (combat)
+            secondUnit.put(pendingSecondUnit, uids.getFirst());
+            pendingSecondUnit = -1;
+            damageCalculation();
+            return null;
+        }
         if (pendingUnionVictim >= 0) {                        // Union choisie pour protéger un monstre au combat
             unionChoice.put(pendingUnionVictim, uids.isEmpty() ? -1 : uids.getFirst());
             pendingUnionVictim = -1;
@@ -3865,6 +3871,16 @@ public final class DuelEngine {
         for (CardInstance v : battleLosers(atk, def)) {
             List<CardInstance> subs = equipSubstitutes(v, true);
             boolean may = mayDecline(v) || tributesInstead(v) || allOptional(v, subs);
+            Integer first = unionChoice.get(v.uid);
+            if (first != null && first >= 0 && detachesTwo(v) && !secondUnit.containsKey(v.uid)) {
+                List<CardInstance> rest = v.overlayUnits().stream().filter(u -> u.uid != first).toList();
+                if (rest.size() > 1) {
+                    pendingSecondUnit = v.uid;
+                    pendingSelect = new PendingDecision.SelectCards(v.controller(), "ygocraft.select.detach",
+                            rest.stream().map(c -> c.uid).toList(), rest.stream().map(c -> c.data.id()).toList(), 1, 1);
+                    return;
+                }
+            }
             if (subs.isEmpty() || subs.size() < 2 && !may || unionChoice.containsKey(v.uid)) continue;
             pendingUnionVictim = v.uid;
             pendingSelect = new PendingDecision.SelectCards(substituteChooser(v, subs), tributesInstead(v) ? "ygocraft.select.tribute_instead" : mayDecline(v) || allOptional(v, subs) ? substitutePrompt(v, subs) : "ygocraft.select.union_substitute",
@@ -4022,6 +4038,7 @@ public final class DuelEngine {
             runBattleDestructionWatches(c);
         }
         unionChoice.clear();
+        secondUnit.clear();
         battleSurvivors.clear();
         deckTopChoice.clear();
         doomedToDeck.clear();
@@ -4261,7 +4278,17 @@ public final class DuelEngine {
             softOptUsed.add(victim.uid + ":shared:" + EffectContext.DETACH_INSTEAD_USED);      // Wind-Up Zenmaines
             if (hasOwnRule(victim, EffectParts.RestrictionKind.MAY_DETACH_INSTEAD_IN_BATTLE))      // « When you do » (King Arthur)
                 new Ctx(victim, victim.controller(), List.of()).setCardCounter(victim, EffectContext.DETACHED_INSTEAD_UNIT, sub.uid + 1);
+            boolean two = detachesTwo(victim);
             moveCard(sub, ZoneType.GRAVEYARD, -1);
+            if (two) {
+                List<CardInstance> rest = victim.overlayUnits();
+                Integer picked = secondUnit.remove(victim.uid);                 // combat : déjà choisi ; effet : demandé ici
+                CardInstance second = rest.stream().filter(u -> picked != null && u.uid == picked).findFirst().orElse(null);
+                if (second == null) second = picked != null || rest.size() == 1 ? rest.getFirst()
+                        : new Ctx(victim, victim.controller(), List.of()).select(victim.controller(), "ygocraft.select.detach",
+                                List.copyOf(rest), 1, 1).getFirst();
+                moveCard(second, ZoneType.GRAVEYARD, -1);
+            }
             if (hasOwnRule(victim, EffectParts.RestrictionKind.MAY_DETACH_ALL_INSTEAD)) {
                 new ArrayList<>(victim.overlayUnits()).forEach(u -> moveCard(u, ZoneType.GRAVEYARD, -1));
                 new Ctx(victim, victim.controller(), List.of()).halveBattleDamageThisTurn(victim.controller());
@@ -4340,6 +4367,13 @@ public final class DuelEngine {
     private final Map<Integer, int[]> equipLevels = new HashMap<>();     // Équipement → {incarnation, Niveaux ajoutés au monstre équipé}
     private int pendingDeckTopVictim = -1;
     private int pendingUnionVictim = -1;                                    // monstre dont le joueur choisit l'Union (combat)
+    private final Map<Integer, Integer> secondUnit = new HashMap<>();   // victime → second Matériel (« detach 2 instead »)
+    private int pendingSecondUnit = -1;
+
+    private boolean detachesTwo(CardInstance m) {
+        return m.isFaceUp() && m.overlayUnits().size() >= 2 && !effectsNegated(m)
+                && hasOwnRule(m, EffectParts.RestrictionKind.MAY_DETACH_TWO_INSTEAD);
+    }
 
     /** « If this card would be destroyed, remove 1 of its counters instead » : retire le compteur et renvoie vrai. */
     /** Card Guard : un Compteur de Garde posé par son effet part à la place de la carte (la propre pile de Card Guard ne protège pas). */
@@ -4388,6 +4422,7 @@ public final class DuelEngine {
                 || hasOwnRule(m, EffectParts.RestrictionKind.MAY_SEND_INSTEAD)
                 || hasOwnRule(m, EffectParts.RestrictionKind.MAY_DETACH_INSTEAD)
                 || hasOwnRule(m, EffectParts.RestrictionKind.MAY_DETACH_ALL_INSTEAD)
+                || detachesTwo(m)
                 || hasOwnRule(m, EffectParts.RestrictionKind.MAY_SEND_TARGET_INSTEAD)
                 || hasOwnRule(m, EffectParts.RestrictionKind.MAY_DETACH_INSTEAD_IN_BATTLE)
                 || hasOwnRule(m, EffectParts.RestrictionKind.MAY_DETACH_ANY_INSTEAD)
@@ -4448,6 +4483,7 @@ public final class DuelEngine {
             out.add(m.overlayUnits().getFirst());                             // tous partent : une seule question
         else if (battle && m.isFaceUp() && !effectsNegated(m) && hasOwnRule(m, EffectParts.RestrictionKind.MAY_DETACH_INSTEAD_IN_BATTLE))
             out.addAll(m.overlayUnits());
+        else if (detachesTwo(m)) out.addAll(m.overlayUnits());                // Archfiend Seraph : le second est demandé ensuite
         if (m.isFaceUp() && !effectsNegated(m) && hasOwnRule(m, EffectParts.RestrictionKind.MAY_SEND_TARGET_INSTEAD))   // Master Key Beetle
             for (CardInstance other : state.allCards())
                 if (other != m && other.zone().isOnField() && other.controller() == m.controller()   // une cible protégée reste « envoyable »
@@ -4595,12 +4631,21 @@ public final class DuelEngine {
         if (dealer != null && restricted(dealer, EffectParts.RestrictionKind.BATTLE_DAMAGE_IS_EFFECT_DAMAGE))
             events.add(new DuelEvent.EffectDamage(player, amount, sourceUid));    // Gravekeeper's Vassal : dommages d'effet
         else events.add(new DuelEvent.BattleDamage(player, amount, sourceUid, victim));
+        countBattleDamage(player);
         changeLp(player, -amount);
-        if (battlerRule(player, EffectParts.RestrictionKind.SHARED_BATTLE_DAMAGE)) {                  // Heroic Retribution Sword
+        if (battlerRule(player, EffectParts.RestrictionKind.SHARED_BATTLE_DAMAGE)) {
+            countBattleDamage(DuelState.opponentOf(player));                  // Heroic Retribution Sword
             int foe = DuelState.opponentOf(player);
             events.add(new DuelEvent.BattleDamage(foe, amount, sourceUid, victim));
             changeLp(foe, -amount);
         }
+    }
+
+    private final int[] battleDamageTurn = {-1, -1}, battleDamageTimes = {0, 0};   // Don Thousand's Throne
+
+    private void countBattleDamage(int player) {
+        if (battleDamageTurn[player] != state.turnNumber()) { battleDamageTurn[player] = state.turnNumber(); battleDamageTimes[player] = 0; }
+        battleDamageTimes[player]++;
     }
 
     private void queueFlipTriggers(CardInstance c) {
@@ -10077,6 +10122,15 @@ public final class DuelEngine {
         @Override public boolean hasExtraAttack(CardInstance c) {
             return !restricted(c, EffectParts.RestrictionKind.ATTACKS_ALL_MONSTERS)
                     && !restricted(c, EffectParts.RestrictionKind.ATTACKS_ALL_LIGHT_MONSTERS) && attacksAllowed(c) > 1;
+        }
+
+        @Override public int battleDamageTimesThisTurn(int player) {
+            return battleDamageTurn[player] == state.turnNumber() ? battleDamageTimes[player] : 0;
+        }
+
+        @Override public void attackAgainInARow(CardInstance c) {
+            allowAttackAgain(c);
+            chainAttacker = c.uid;
         }
 
         @Override public void allowAttackAgain(CardInstance c) {
