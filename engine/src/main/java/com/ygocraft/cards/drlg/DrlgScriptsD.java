@@ -83,7 +83,8 @@ final class DrlgScriptsD {
                                 .forEach(c -> ctx.inflictDamage(ctx.controllerWhenItLeftTheField(c), 1000))),
                 on("divine", EffectType.TRIGGER).optional().allowedInDamageStep()
                         .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && !d.byBattle() && d.uid() == ctx.source().uid
-                                && ctx.source().zone() == ZoneType.GRAVEYARD && ctx.wasFaceUpWhenItLeftTheField(ctx.source()))
+                                && ctx.source().zone() == ZoneType.GRAVEYARD && ctx.zoneWhenItLeftTheField(ctx.source()) != null
+                                && ctx.zoneWhenItLeftTheField(ctx.source()).isOnField())   // Posé aussi : « on the field »
                         .condition(ctx -> !divines(ctx).isEmpty())
                         .resolve(ctx -> {
                             var found = divines(ctx);

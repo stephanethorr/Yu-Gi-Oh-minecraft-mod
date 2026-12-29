@@ -73,4 +73,17 @@ class VerifPrioTest {
             d.passAll();
         }
     }
+
+    @Test
+    void aSetMoundDestroyedByAnEffectStillSearches() {
+        RealDuel d = duel();
+        CardInstance mound = d.e.state().createCard(RealDuel.card("Mound of the Bound Creator"), 0, ZoneType.HAND);
+        d.e.state().moveCard(mound, ZoneType.FIELD_ZONE, 0, 0);
+        now(d, mound).setFaceUp(false);
+        d.deck("Obelisk the Tormentor", 0);
+        CardInstance mst = d.hand("Mystical Space Typhoon", 0);
+        d.activate(0, mst, mound);
+        d.passAll();
+        assertTrue(d.e.pendingDecision() instanceof com.ygocraft.engine.decision.PendingDecision.PlaceTrigger, "" + d.e.pendingDecision());
+    }
 }
