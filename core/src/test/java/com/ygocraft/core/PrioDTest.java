@@ -508,4 +508,81 @@ class PrioDTest {
         d.settle();
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, other));
     }
+
+    // ---------------------------------------------------------------- cas limites
+
+    @Test void lucentDiscardedAsACostStaysInGraveyard() {
+        RealDuel d = turn(3);
+        emptyHand(d, 0);
+        CardInstance lucent = d.hand("Lucent, Netherlord of Dark World", 0);
+        d.deck(BEAVER, 0);
+        xyz(d, "Number 42: Galaxy Tomahawk", 0, BEAVER, BEAVER);
+        d.activate(0, d.hand("Galactic Charity", 0));
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, lucent));
+    }
+
+    @Test void galaxyDragonSilencesTheDragonItBattles() {
+        RealDuel d = turn(3);
+        emptyHand(d, 0);
+        CardInstance g = d.monster("Galaxy Dragon", 0);
+        CardInstance mirage = d.monster("Mirage Dragon", 1);
+        CardInstance star = d.setCard("Shooting Star", 0);
+        d.monster("Stardust Dragon", 0);
+        d.toBattle(3);
+        attack(d, g, mirage);
+        d.passAll();
+        d.untilOffered(0, star);
+    }
+
+    @Test void neoTachyonNegatesOtherFaceUpCards() {
+        RealDuel d = turn(3);
+        emptyHand(d, 0);
+        d.activate(0, d.hand("Scrap Factory", 0));
+        d.settle();
+        CardInstance beast = d.monster("Scrap Beast", 1);
+        CardInstance n = xyz(d, "Number C107: Neo Galaxy-Eyes Tachyon Dragon", 0, "Galaxy Knight", "Galaxy Knight");
+        assertEquals(1800, d.atk(beast));
+        d.activate(0, n, "negate");
+        d.settle();
+        assertEquals(1600, d.atk(beast));
+        d.endTurn();
+        assertEquals(1800, d.atk(beast));
+    }
+
+    @Test void primePhotonDoesNotReturnWhenDestroyedByBattle() {
+        RealDuel d = turn(4);
+        CardInstance p = d.summonedMonster("Number 62: Galaxy-Eyes Prime Photon Dragon", 0);
+        d.e.state().moveCard(d.grave("Galaxy-Eyes Photon Dragon", 0), ZoneType.OVERLAY, 0, p.uid);
+        CardInstance big = d.monster("Obelisk the Tormentor", 1);
+        attack(d, big, p);
+        d.settle();
+        d.advanceTo(7, Phase.MAIN1);
+        assertEquals(ZoneType.GRAVEYARD, zone(d, p));
+    }
+
+    @Test void chaosHoleAnswersAGalaxyXyzLostInBattle() {
+        RealDuel d = turn(4);
+        emptyHand(d, 0);
+        CardInstance x = xyz(d, "Number 42: Galaxy Tomahawk", 0, BEAVER, BEAVER);
+        CardInstance hole = d.setCard("Tachyon Chaos Hole", 0);
+        CardInstance big = d.monster("Obelisk the Tormentor", 1);
+        attack(d, big, x);
+        d.untilOffered(0, hole);
+        d.activate(0, hole);
+        d.settle();
+        assertEquals(ZoneType.BANISHED, zone(d, big));
+    }
+
+    @Test void bandPlayedOnBlocksXyzOfTheSameRankOnEachSide() {
+        RealDuel d = turn(3);
+        emptyHand(d, 0);
+        d.activate(0, d.setCard("And the Band Played On", 0));
+        d.settle();
+        d.monster("Number 39: Utopia", 0);                    // Rang 4
+        CardInstance same = d.grave("Number 39: Utopia", 0);
+        d.e.state().moveCard(same, ZoneType.EXTRA_DECK, 0, 0);
+        CardInstance m1 = d.monster(BEAVER, 0), m2 = d.monster(BEAVER, 0);
+        assertThrows(AssertionError.class, () -> procedure(d, 0, same, m1, m2), "même Rang : impossible");
+    }
 }

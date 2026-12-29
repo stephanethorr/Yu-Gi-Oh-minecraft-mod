@@ -2011,6 +2011,9 @@ public final class DuelEngine {
         if (!state.chain().isEmpty() && (c.data.isSpell() || c.data.isTrap()) && player != state.chain().top().controller()
                 && state.chain().top().effect().restriction() instanceof EffectParts.Restriction nst
                 && nst.kind() == EffectParts.RestrictionKind.NO_SPELL_TRAP_RESPONSE_TO_THIS_EFFECT) return false;   // Milla
+        if (!state.chain().isEmpty() && e.type() == EffectType.CARD_ACTIVATION && player != state.chain().top().controller()
+                && state.chain().top().effect().restriction() instanceof EffectParts.Restriction nsc
+                && nsc.kind() == EffectParts.RestrictionKind.OPPONENT_NO_SPELL_TRAP_CARD_RESPONSE) return false;   // Reverse Breaker
         if (!state.chain().isEmpty() && state.chain().top().effect().restriction() instanceof EffectParts.Restriction rr
                 && rr.kind() == EffectParts.RestrictionKind.NO_RESPONSE_TO_THIS_EFFECT) return false;
         if (!state.chain().isEmpty() && state.chain().top().controller() != player

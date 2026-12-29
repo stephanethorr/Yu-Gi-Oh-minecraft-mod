@@ -394,6 +394,7 @@ final class PrioScriptsD {
         // Tachyon Chaos Hole
         add(r, 59650656L,
                 on("activate", EffectType.CARD_ACTIVATION).allowedInDamageStep().destroysSpellTraps(ctx -> true)
+                        .threatensMonsters(com.ygocraft.engine.effect.EffectParts.MonsterThreat.ANY_MONSTER)
                         .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && lostGalaxy(ctx, d, false))
                         .condition(ctx -> ctx.triggerEvents().stream().anyMatch(e -> e instanceof DuelEvent.CardDestroyed d && lostGalaxy(ctx, d, true))
                                 && !theirFaceUp(ctx).isEmpty())
@@ -442,7 +443,7 @@ final class PrioScriptsD {
                             if (ctx.isStillValidTarget(t) && up(t) && utopia(t)) ctx.equip(ctx.source(), t, 0, 0);
                         }),
                 on("break", EffectType.TRIGGER).destroysTargets().destroysSpellTraps(ctx -> true)
-                        .restriction(RestrictionKind.NO_SPELL_TRAP_RESPONSE_TO_THIS_EFFECT, (ctx, c) -> false)
+                        .restriction(RestrictionKind.OPPONENT_NO_SPELL_TRAP_CARD_RESPONSE, (ctx, c) -> false)
                         .when((ctx, e) -> {
                             CardInstance host = ctx.source().zone() == ZoneType.SPELL_TRAP_ZONE && ctx.source().isFaceUp()
                                     ? ctx.equippedMonster(ctx.source()) : null;
@@ -463,7 +464,7 @@ final class PrioScriptsD {
     private static boolean played(EffectContext ctx, int p, CardInstance c) {
         if (!c.data.isMonster()) return false;
         boolean x = c.data.monster().isXyz();
-        int n = x ? c.data.monster().level() : ctx.level(c);
+        int n = x ? c.data.monster().rank() : ctx.level(c);
         return ctx.state().player(p).monsters().stream().anyMatch(m -> m != c && m.isFaceUp() && !(m.data.monster() == null)
                 && m.data.monster().isXyz() == x && (x ? m.rank() : ctx.level(m)) == n);
     }

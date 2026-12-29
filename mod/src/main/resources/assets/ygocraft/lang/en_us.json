@@ -1944,5 +1944,7 @@
   "ygocraft.select.detach_or_hand": "Detach Material(s) (or 1 hand card: Xyz Override)",
   "ygocraft.select.side": "On which side?",
   "ygocraft.option.my_side": "My field",
-  "ygocraft.option.opponent_side": "Opponent's field"
+  "ygocraft.option.opponent_side": "Opponent's field",
+  "ygocraft.select.xyz_material": "Choose the next Xyz Material",
+  "ygocraft.ui.action.activate.triple": "3 attacks"
 }
