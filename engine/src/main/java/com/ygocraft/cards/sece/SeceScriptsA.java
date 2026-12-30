@@ -33,7 +33,7 @@ final class SeceScriptsA {
                         (ctx, c) -> nekroz(c) && c.data.isSpell() && c.data.text().contains("Ritual Summon")),
                 on("veil", CONTINUOUS).restriction(RestrictionKind.CANNOT_BE_TARGETED_BY_OPPONENT,
                         (ctx, c) -> up(ctx.source()) && c.controller() == ctx.controller() && up(c) && nekrozRitual(c)),
-                on("princess", TRIGGER).optional().allowedInDamageStep().hardOncePerTurn()
+                on("nk_princess", TRIGGER).optional().allowedInDamageStep().hardOncePerTurn()
                         .when((ctx, e) -> tributed(ctx, e))
                         .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.BANISHED && c.owner == ctx.controller()
                                 && c.isFaceUp() && nekrozMonster(c) && c.data.id() != 52738610L))
@@ -41,7 +41,7 @@ final class SeceScriptsA {
         // Nekroz of Gungnir
         add(r, 74122412L,
                 on("ritual_only", CONTINUOUS).restriction(RestrictionKind.SPECIAL_SUMMONED_ONLY_BY, (ctx, by) -> false),
-                on("ward", QUICK).fromHand().hardOncePerTurn()
+                on("nk_ward", QUICK).fromHand().hardOncePerTurn()
                         .condition(ctx -> ctx.source().zone() == ZoneType.HAND)
                         .cost(Cost.of(ctx -> true, ctx -> ctx.discard(ctx.source())))
                         .target(Targeting.exactly(1, (ctx, c) -> up(c) && c.controller() == ctx.controller() && nekrozMonster(c)))
@@ -52,7 +52,7 @@ final class SeceScriptsA {
                             for (RestrictionKind k : List.of(RestrictionKind.CANNOT_BE_DESTROYED_BY_BATTLE, RestrictionKind.CANNOT_BE_DESTROYED_BY_EFFECT))
                                 ctx.restrictThisTurn(k, (x, c) -> c.uid == uid && c.incarnation() == life);
                         }),
-                on("pierce", QUICK).hardOncePerTurn().destroysTargets()
+                on("nk_pierce", QUICK).hardOncePerTurn().destroysTargets().destroysSpellTraps(ctx -> true).threatensMonsters(com.ygocraft.engine.effect.EffectParts.MonsterThreat.TARGETED_MONSTER)
                         .condition(ctx -> up(ctx.source()))
                         .cost(Cost.choose("ygocraft.select.discard", ctx -> me(ctx).hand().stream().filter(c -> nekroz(c)).toList(), 1,
                                 (ctx, one) -> one.forEach(ctx::discard)))
@@ -68,13 +68,13 @@ final class SeceScriptsA {
                 on("unique", CONTINUOUS).restriction(RestrictionKind.UNIQUE_FACE_UP, (ctx, c) -> false),
                 on("procedure", CONTINUOUS).handSpecialSummon(ctx -> me(ctx).monsters().stream()
                         .anyMatch(c -> up(c) && ctx.race(c) == MonsterRace.SPELLCASTER)),
-                on("split", TRIGGER).optional().canMissTiming().allowedInDamageStep().specialSummons()
+                on("jig_split", TRIGGER).optional().canMissTiming().allowedInDamageStep().specialSummons()
                         .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.uid() == ctx.source().uid
                                 && ctx.source().zone() == ZoneType.GRAVEYARD)
                         .condition(ctx -> me(ctx).freeMonsterZone() >= 0 && !twins(ctx).isEmpty())
                         .resolve(ctx -> {
                             if (me(ctx).freeMonsterZone() < 0 || twins(ctx).isEmpty()) return;
-                            CardInstance c = ctx.select("ygocraft.select.special_summon_deck", twins(ctx), 1, 1).getFirst();
+                            CardInstance c = ctx.select("ygocraft.select.special_summon", twins(ctx), 1, 1).getFirst();
                             ctx.specialSummon(c, ctx.controller(), ctx.choosePosition(c));
                             ctx.shuffleDeck(ctx.controller());
                         }));
@@ -82,7 +82,7 @@ final class SeceScriptsA {
         add(r, 1826676L,
                 on("nodeck", CONTINUOUS).restriction(RestrictionKind.CANNOT_BE_SPECIAL_SUMMONED_FROM_DECK, (ctx, c) -> false),
                 on("procedure", CONTINUOUS).handSpecialSummon(ctx -> foe(ctx).monsters().size() > me(ctx).monsters().size()),
-                on("march", TRIGGER).optional().canMissTiming().specialSummons()
+                on("toy_march", TRIGGER).optional().canMissTiming().specialSummons()
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid
                                 && s.type() != SummonType.FLIP && s.type() != SummonType.SET)
                         .condition(ctx -> me(ctx).freeMonsterZone() >= 0 && !knights(ctx).isEmpty())
@@ -109,7 +109,7 @@ final class SeceScriptsA {
         // Echo Oscillation
         add(r, 15582767L,
                 on("activate", CARD_ACTIVATION),
-                on("resonate", QUICK).hardOncePerTurn().destroysTargets().drawsCards()
+                on("echo_resonate", QUICK).hardOncePerTurn().destroysTargets().drawsCards()
                         .condition(ctx -> ctx.source().zone() == ZoneType.SPELL_TRAP_ZONE && ctx.source().isFaceUp() && !me(ctx).deck().isEmpty())
                         .target(Targeting.exactly(1, (ctx, c) -> me(ctx).pendulumScales().contains(c)))
                         .resolve(ctx -> {
@@ -121,7 +121,7 @@ final class SeceScriptsA {
                             }
                         }));
         // Parallel Twister
-        add(r, 83102080L, on("activate", CARD_ACTIVATION).destroysTargets()
+        add(r, 83102080L, on("activate", CARD_ACTIVATION).destroysTargets().destroysSpellTraps(ctx -> true).threatensMonsters(com.ygocraft.engine.effect.EffectParts.MonsterThreat.TARGETED_MONSTER)
                 .condition(ctx -> Stream.concat(me(ctx).monsters().stream(), me(ctx).spellTraps().stream()).anyMatch(c -> fuel(ctx, c))
                         && ctx.state().allCards().stream().filter(c -> c.zone().isOnField() && c != ctx.source()).count() >= 2)
                 .cost(Cost.sending(Cost.choose("ygocraft.select.send_cost",

@@ -11460,12 +11460,16 @@ public final class DuelEngine {
                     effectiveLevel(ritual), tributes.stream().map(DuelEngine.this::effectiveLevel).toList()))
                 return false;
             if (!procedureSummon(ritual, tributes, SummonType.RITUAL)) return false;
+            djinnMarks(ritual, tributes);
+            return true;
+        }
+
+        private void djinnMarks(CardInstance ritual, List<CardInstance> tributes) {
             // le verrou d'Invocation Spéciale est celui du Djinn Releaser, pas celui du Demolisher ni des monstres « Rituel depuis le Cimetière »
             if (tributes.stream().anyMatch(t -> hasOwnRule(t, EffectParts.RestrictionKind.RITUAL_TRIBUTE_FROM_GRAVEYARD)
                     && !hasOwnRule(t, EffectParts.RestrictionKind.RITUAL_SHIELD_FROM_OTHER_PLAYER))) setCardCounter(ritual, "djinn_lock", controller + 1);
             if (tributes.stream().anyMatch(t -> hasOwnRule(t, EffectParts.RestrictionKind.RITUAL_SHIELD_FROM_OTHER_PLAYER)))
                 setCardCounter(ritual, "djinn_shield", controller + 1);
-            return true;
         }
 
         @Override public boolean ritualSummonAll(List<CardInstance> rituals, List<CardInstance> materials) {
@@ -11486,6 +11490,7 @@ public final class DuelEngine {
             for (CardInstance r : rituals.subList(1, rituals.size())) {
                 if (procedureSummon(r, List.of(), SummonType.RITUAL)) ritualCounts.put(r.uid, new int[]{r.incarnation(), materials.size()});
             }
+            for (CardInstance r : rituals) if (r.zone() == ZoneType.MONSTER_ZONE) djinnMarks(r, materials);
             return true;
         }
 
@@ -11613,7 +11618,8 @@ public final class DuelEngine {
                 if (m.zone() != ZoneType.GRAVEYARD) events.add(new DuelEvent.TributedByEffect(m.uid));
             }
             if (type == SummonType.RITUAL && ruleActive(EffectParts.RestrictionKind.RITUAL_TRIBUTES_TO_DECK)) {     // Samsara
-                for (CardInstance m : materials) if (m.data.isExtraDeck()) moveCard(m, ZoneType.EXTRA_DECK, -1); else sendToDeckBottom(m);
+                for (CardInstance m : materials) if (m.zone() == ZoneType.EXTRA_DECK) moveCard(m, ZoneType.GRAVEYARD, -1);
+                else if (m.data.isExtraDeck()) moveCard(m, ZoneType.EXTRA_DECK, -1); else sendToDeckBottom(m);
                 shuffleDeck(0);
                 shuffleDeck(1);
             } else for (CardInstance m : materials) {

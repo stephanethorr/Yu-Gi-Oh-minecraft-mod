@@ -120,7 +120,7 @@ class ThsfATest {
         CardInstance other = d.deck("Great Sorcerer of the Nekroz", 0), seek = d.hand("Nekroz Mirror", 0);
         d.e.state().moveCard(seek, ZoneType.GRAVEYARD, 0, -1);
         CardInstance spell = d.deck("Nekroz Cycle", 0);
-        d.activate(0, seek, "grave_seek");
+        d.activate(0, seek, "grave_nk_seek");
         run(d, sorc, spell, dump);
         assertEquals(ZoneType.BANISHED, at(d, sorc));
         assertEquals(ZoneType.HAND, at(d, spell));
@@ -140,7 +140,7 @@ class ThsfATest {
         RealDuel e = main();
         CardInstance exa2 = e.grave("Exa, Enforcer of the Nekroz", 0), back = e.banished("Shurit, Strategist of the Nekroz", 0);
         CardInstance rit = e.banished("Nekroz of Unicore", 0), mirror = e.grave("Nekroz Mirror", 0), spell = e.deck("Nekroz Cycle", 0);
-        e.activate(0, mirror, "grave_seek");
+        e.activate(0, mirror, "grave_nk_seek");
         run(e, exa2, spell, back);
         assertEquals(ZoneType.MONSTER_ZONE, at(e, back));
         assertEquals(ZoneType.BANISHED, at(e, rit), "un Monstre Rituel ne revient que par Rituel");
@@ -152,7 +152,7 @@ class ThsfATest {
     void clausolasSearchesAndSealsAnExtraDeckMonster() {
         RealDuel d = main();
         CardInstance inHand = d.hand("Nekroz of Clausolas", 0), spell = d.deck("Nekroz Mirror", 0);
-        d.activate(0, inHand, "seek");
+        d.activate(0, inHand, "nk_seek_spell");
         run(d, spell);
         assertEquals(ZoneType.HAND, at(d, spell));
         assertEquals(ZoneType.GRAVEYARD, at(d, inHand));
@@ -161,9 +161,9 @@ class ThsfATest {
         RealDuel o = opponentTurnWithGoyo(g);
         CardInstance claus = o.monster("Nekroz of Clausolas", 0), normal = o.monster("Gemini Elf", 1);
         o.endTurn();
-        var offer = o.offer(0, claus, "seal").orElseThrow();
+        var offer = o.offer(0, claus, "nk_seal").orElseThrow();
         assertEquals(List.of(g[0].uid), offer.targetCandidates(), "seulement le monstre de l'Extra Deck");
-        o.activate(0, claus, "seal", g[0]);
+        o.activate(0, claus, "nk_seal", g[0]);
         o.passAll();
         assertEquals(0, o.atk(g[0]));
         o.endTurn();
@@ -174,7 +174,7 @@ class ThsfATest {
     void brionacSearchesAMonsterAndShufflesExtraDeckMonstersBack() {
         RealDuel d = main();
         CardInstance inHand = d.hand("Nekroz of Brionac", 0), mon = d.deck("Shurit, Strategist of the Nekroz", 0), self = d.deck("Nekroz of Brionac", 0);
-        d.activate(0, inHand, "seek");
+        d.activate(0, inHand, "nk_seek_monster");
         run(d, mon);
         assertEquals(ZoneType.HAND, at(d, mon));
         assertEquals(ZoneType.DECK, at(d, self));
@@ -183,9 +183,9 @@ class ThsfATest {
         RealDuel o = opponentTurnWithGoyo(g);
         o.endTurn();
         CardInstance brio = o.monster("Nekroz of Brionac", 0);
-        var offer = o.offer(0, brio, "shuffle").orElseThrow();
+        var offer = o.offer(0, brio, "nk_shuffle").orElseThrow();
         assertEquals(2, offer.maxTargets());
-        o.activate(0, brio, "shuffle", g[0]);
+        o.activate(0, brio, "nk_shuffle", g[0]);
         o.passAll();
         assertEquals(ZoneType.EXTRA_DECK, at(o, g[0]));
     }
@@ -194,8 +194,8 @@ class ThsfATest {
     void unicoreRecoversANekrozAndNegatesExtraDeckMonsters() {
         RealDuel d = main();
         CardInstance uni = d.hand("Nekroz of Unicore", 0), spell = d.grave("Nekroz Cycle", 0), other = d.grave("Nekroz of Unicore", 0);
-        assertFalse(d.offer(0, uni, "recover").orElseThrow().targetCandidates().contains(other.uid));
-        d.activate(0, uni, "recover", spell);
+        assertFalse(d.offer(0, uni, "nk_recover").orElseThrow().targetCandidates().contains(other.uid));
+        d.activate(0, uni, "nk_recover", spell);
         d.passAll();
         assertEquals(ZoneType.HAND, at(d, spell));
 
@@ -224,9 +224,9 @@ class ThsfATest {
     void catastorDiscardRevivesANekrozAndKillsExtraDeckBattlers() {
         RealDuel d = main();
         CardInstance cata = d.hand("Nekroz of Catastor", 0), dead = d.grave("Exa, Enforcer of the Nekroz", 0), rit = d.grave("Nekroz of Unicore", 0);
-        var offer = d.offer(0, cata, "revive").orElseThrow();
+        var offer = d.offer(0, cata, "nk_revive").orElseThrow();
         assertEquals(List.of(dead.uid), offer.targetCandidates());
-        d.activate(0, cata, "revive", dead);
+        d.activate(0, cata, "nk_revive", dead);
         run(d);
         assertEquals(ZoneType.MONSTER_ZONE, at(d, dead));
 
@@ -247,7 +247,7 @@ class ThsfATest {
         RealDuel o = opponentTurnWithGoyo(g);
         CardInstance claus = o.monster("Nekroz of Clausolas", 0);
         o.endTurn();
-        o.activate(0, claus, "seal", g[0]);
+        o.activate(0, claus, "nk_seal", g[0]);
         o.e.state().moveCard(g[0], ZoneType.GRAVEYARD, 1, -1);
         o.passAll();
         assertEquals(ZoneType.GRAVEYARD, at(o, g[0]));
@@ -277,6 +277,15 @@ class ThsfATest {
         CardInstance val = d.hand("Nekroz of Valkyrus", 0);
         attack(d, d.monster("Gemini Elf", 1), null);
         assertFalse(d.offer(0, val).isPresent(), "pas de Nekroz au Cimetière");
+    }
+
+    @Test
+    void shuritPaysARitualThatOtherTributesCannot() {
+        RealDuel o = main();
+        CardInstance wire = o.hand("Nekroz Cycle", 0), val = o.hand("Nekroz of Valkyrus", 0), eight = o.monster("Nekroz of Valkyrus", 0);
+        assertFalse(o.canUse(0, wire), "Niveau 8 interdit");
+        o.monster("Shurit, Strategist of the Nekroz", 0);
+        assertTrue(o.canUse(0, wire), "Shurit seul");
     }
 
     // ------------------------------------------------------------------ Trishula
@@ -313,7 +322,7 @@ class ThsfATest {
         d.activate(1, brk, mine);
         d.ok(d.decision() instanceof PendingDecision.SelectCards q ? q.player() : 1, new Action.Select(List.of(fodder.uid)));
         d.windowFor(0);
-        d.activate(0, trish, "shield");
+        d.activate(0, trish, "nk_shield");
         d.passAll();
         assertEquals(ZoneType.MONSTER_ZONE, at(d, mine), "activation annulée");
         assertEquals(ZoneType.GRAVEYARD, at(d, trish));
@@ -345,7 +354,7 @@ class ThsfATest {
         d.deck("Gemini Elf", 0);
         d.deck("Kuriboh", 0);
         int hand = d.handSize(0);
-        d.activate(0, val, "offer");
+        d.activate(0, val, "nk_offer");
         run(d, a, b, found);
         assertEquals(ZoneType.GRAVEYARD, at(d, a));
         assertEquals(ZoneType.GRAVEYARD, at(d, b));
@@ -357,7 +366,7 @@ class ThsfATest {
     void decisiveArmorBoostsAndDestroysASetCard() {
         RealDuel d = main();
         CardInstance armor = d.hand("Nekroz of Decisive Armor", 0), nek = d.monster("Exa, Enforcer of the Nekroz", 0);
-        d.activate(0, armor, "boost", nek);
+        d.activate(0, armor, "nk_boost", nek);
         d.passAll();
         assertEquals(3000, d.atk(nek));
         d.endTurn();
@@ -365,9 +374,9 @@ class ThsfATest {
 
         RealDuel o = main();
         CardInstance field = o.monster("Nekroz of Decisive Armor", 0), set = o.setCard("Mirror Force", 1), shown = o.monster("Gemini Elf", 1);
-        var offer = o.offer(0, field, "unseal").orElseThrow();
+        var offer = o.offer(0, field, "nk_unseal").orElseThrow();
         assertEquals(List.of(set.uid), offer.targetCandidates(), "seules les cartes Posées");
-        o.activate(0, field, "unseal", set);
+        o.activate(0, field, "nk_unseal", set);
         o.passAll();
         assertEquals(ZoneType.BANISHED, at(o, set));
         assertNotNull(shown);
@@ -401,7 +410,7 @@ class ThsfATest {
         CardInstance spell = d.deck("Nekroz Cycle", 0), blocker = d.monster("Gemini Elf", 0);
         assertFalse(d.canUse(0, mirror), "vous contrôlez un monstre");
         d.e.state().moveCard(blocker, ZoneType.GRAVEYARD, 0, -1);
-        d.activate(0, mirror, "grave_seek");
+        d.activate(0, mirror, "grave_nk_seek");
         run(d, nek, spell);
         assertEquals(ZoneType.BANISHED, at(d, mirror));
         assertEquals(ZoneType.BANISHED, at(d, nek));

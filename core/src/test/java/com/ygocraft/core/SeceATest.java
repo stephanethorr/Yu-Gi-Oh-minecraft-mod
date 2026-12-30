@@ -51,19 +51,19 @@ class SeceATest {
         CardInstance hole = d.hand("Dark Hole", 1);
         d.activate(1, hole);
         d.windowFor(0);
-        d.activate(0, gun, "ward", mine);
+        d.activate(0, gun, "nk_ward", mine);
         d.passAll();
         assertEquals(ZoneType.MONSTER_ZONE, at(d, mine));
 
         RealDuel o = main();
         CardInstance field = o.monster("Nekroz of Gungnir", 0), cost = o.hand("Nekroz Cycle", 0), other = o.hand("Kuriboh", 0);
         CardInstance foe = o.monster("Gemini Elf", 1);
-        o.activate(0, field, "pierce", foe);
+        o.activate(0, field, "nk_pierce", foe);
         o.choose(cost);
         o.passAll();
         assertEquals(ZoneType.GRAVEYARD, at(o, foe));
         assertEquals(ZoneType.GRAVEYARD, at(o, cost));
-        assertFalse(o.offer(0, field, "pierce").isPresent(), "une fois par tour");
+        assertFalse(o.offer(0, field, "nk_pierce").isPresent(), "une fois par tour");
     }
 
     @Test
@@ -152,11 +152,11 @@ class SeceATest {
         d.activate(0, echo, "activate");
         d.passAll();
         int hand = d.handSize(0);
-        d.activate(0, echo, "resonate", knight);
+        d.activate(0, echo, "echo_resonate", knight);
         d.passAll();
         assertEquals(hand + 1, d.handSize(0));
         assertNotEquals(ZoneType.SPELL_TRAP_ZONE, at(d, knight));
-        assertFalse(d.offer(0, echo, "resonate").isPresent());
+        assertFalse(d.offer(0, echo, "echo_resonate").isPresent());
     }
 
     @Test

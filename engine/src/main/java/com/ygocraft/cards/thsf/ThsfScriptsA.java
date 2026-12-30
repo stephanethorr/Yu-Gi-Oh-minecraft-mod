@@ -160,21 +160,21 @@ public final class ThsfScriptsA {
     private static void rituals(CardScriptRegistry r) {
         // Nekroz of Clausolas
         add(r, 99185129L, ritualOnly(),
-                discardSearch("seek", c -> nekroz(c) && !c.data.isMonster()),
-                on("seal", QUICK).hardOncePerTurn().allowedInDamageStep()
+                discardSearch("nk_seek_spell", c -> nekroz(c) && !c.data.isMonster()),
+                on("nk_seal", QUICK).hardOncePerTurn().allowedInDamageStep()
                         .condition(ctx -> up(ctx.source()) && notAfterCalculation(ctx))
                         .target(Targeting.exactly(1, ThsfScriptsA::extraSummoned))
                         .resolve(ctx -> {
                             CardInstance t = ctx.target(0);
                             if (!ctx.isStillValidTarget(t) || !up(t)) return;
                             int uid = t.uid, life = t.incarnation();
-                            ctx.modifyStatsUntil(t, -ctx.effectiveAtk(t), 0, EffectContext.Until.END_OF_TURN);
                             ctx.restrictThisTurn(RestrictionKind.NEGATE_EFFECTS_THIS_TURN, (x, c) -> c.uid == uid && c.incarnation() == life);
+                            ctx.modifyStatsUntil(t, -ctx.effectiveAtk(t), 0, EffectContext.Until.END_OF_TURN);   // ATK lue une fois annulé
                         }));
         // Nekroz of Brionac
         add(r, 26674724L, ritualOnly(),
-                discardSearch("seek", c -> nekrozMonster(c) && c.data.id() != 26674724L),
-                on("shuffle", IGNITION).hardOncePerTurn()
+                discardSearch("nk_seek_monster", c -> nekrozMonster(c) && c.data.id() != 26674724L),
+                on("nk_shuffle", IGNITION).hardOncePerTurn()
                         .condition(ctx -> up(ctx.source()))
                         .target(Targeting.upTo(2, ThsfScriptsA::extraSummoned))
                         .resolve(ctx -> {
@@ -183,7 +183,7 @@ public final class ThsfScriptsA {
                         }));
         // Nekroz of Unicore
         add(r, 89463537L, ritualOnly(),
-                on("recover", IGNITION).fromHand().hardOncePerTurn()
+                on("nk_recover", IGNITION).fromHand().hardOncePerTurn()
                         .condition(ctx -> ctx.source().zone() == ZoneType.HAND)
                         .cost(discardSelf())
                         .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller()
@@ -192,7 +192,7 @@ public final class ThsfScriptsA {
                 on("null", CONTINUOUS).restriction(RestrictionKind.NEGATES_EFFECTS, (ctx, c) -> up(ctx.source()) && extraSummoned(ctx, c)));
         // Nekroz of Catastor
         add(r, 52846880L, ritualOnly(),
-                on("revive", IGNITION).fromHand().hardOncePerTurn().specialSummons()
+                on("nk_revive", IGNITION).fromHand().hardOncePerTurn().specialSummons()
                         .condition(ctx -> ctx.source().zone() == ZoneType.HAND && me(ctx).freeMonsterZone() >= 0)
                         .cost(discardSelf())
                         .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller()
@@ -202,7 +202,7 @@ public final class ThsfScriptsA {
                             if (ctx.isStillValidTarget(t) && me(ctx).freeMonsterZone() >= 0 && ctx.canBeSpecialSummoned(t))
                                 ctx.specialSummon(t, ctx.controller(), ctx.choosePosition(t));
                         }),
-                on("slayer", TRIGGER).destroysTargets().allowedInDamageStep()
+                on("nk_slayer", TRIGGER).threatensMonsters().allowedInDamageStep()
                         .when((ctx, e) -> up(ctx.source()) && e instanceof DuelEvent.PhaseChanged p && p.timing() == DamageStepTiming.START
                                 && catastorVictim(ctx) != null)
                         .resolve(ctx -> {
@@ -211,7 +211,7 @@ public final class ThsfScriptsA {
                         }));
         // Nekroz of Trishula
         add(r, 52068432L, ritualOnly(),
-                on("shield", QUICK).fromHand().hardOncePerTurn().allowedInDamageStep()
+                on("nk_shield", QUICK).fromHand().hardOncePerTurn().allowedInDamageStep()
                         .condition(ctx -> ctx.source().zone() == ZoneType.HAND && targetsNekroz(ctx, ctx.respondingTo()))
                         .cost(discardSelf())
                         .resolve(ctx -> {
@@ -219,7 +219,7 @@ public final class ThsfScriptsA {
                             if (link == null || !ctx.negateActivationOnly(link)) return;
                             if (link.effect().type() == CARD_ACTIVATION && link.source().zone().isOnField()) ctx.sendToGraveyard(link.source());
                         }),
-                on("triple", TRIGGER).optional().canMissTiming()
+                on("nk_triple", TRIGGER).optional().canMissTiming()
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && s.type() == SummonType.RITUAL)
                         .condition(ThsfScriptsA::canTriple)
                         .resolve(ctx -> {
@@ -234,7 +234,7 @@ public final class ThsfScriptsA {
                         }));
         // Nekroz of Valkyrus
         add(r, 25857246L, ritualOnly(),
-                on("halt", TRIGGER).optional().fromHand().hardOncePerTurn()
+                on("nk_halt", TRIGGER).optional().fromHand().hardOncePerTurn()
                         .when((ctx, e) -> e instanceof DuelEvent.AttackDeclared a && ctx.source().zone() == ZoneType.HAND
                                 && ctx.state().card(a.attackerUid()) != null && ctx.state().card(a.attackerUid()).controller() != ctx.controller())
                         .condition(ctx -> ctx.source().zone() == ZoneType.HAND && ctx.canBanishFromGraveyard() && ctx.canBanish()
@@ -247,7 +247,7 @@ public final class ThsfScriptsA {
                         .resolve(ctx -> {
                             if (ctx.negateAttack()) ctx.endBattlePhase();
                         }),
-                on("offer", IGNITION).drawsCards().hardOncePerTurn()
+                on("nk_offer", IGNITION).drawsCards().hardOncePerTurn()
                         .condition(ctx -> up(ctx.source()) && !me(ctx).deck().isEmpty() && !offerable(ctx).isEmpty())
                         .resolve(ctx -> {
                             List<CardInstance> pool = offerable(ctx);
@@ -258,7 +258,7 @@ public final class ThsfScriptsA {
                         }));
         // Nekroz of Decisive Armor
         add(r, 88240999L, ritualOnly(),
-                on("boost", QUICK).fromHand().hardOncePerTurn().allowedInDamageStep()
+                on("nk_boost", QUICK).fromHand().hardOncePerTurn().allowedInDamageStep()
                         .condition(ctx -> ctx.source().zone() == ZoneType.HAND && notAfterCalculation(ctx))
                         .cost(discardSelf())
                         .target(Targeting.exactly(1, (ctx, c) -> up(c) && c.controller() == ctx.controller() && nekrozMonster(c)))
@@ -266,7 +266,7 @@ public final class ThsfScriptsA {
                             if (ctx.isStillValidTarget(ctx.target(0)) && up(ctx.target(0)))
                                 ctx.modifyStatsUntil(ctx.target(0), 1000, 1000, EffectContext.Until.END_OF_TURN);
                         }),
-                on("unseal", IGNITION).hardOncePerTurn().destroysTargets()
+                on("nk_unseal", IGNITION).hardOncePerTurn().destroysTargets().threatensMonsters()
                         .condition(ctx -> up(ctx.source()))
                         .target(Targeting.exactly(1, (ctx, c) -> c.zone().isOnField() && !c.isFaceUp() && c.controller() == ctx.opponent()))
                         .resolve(ctx -> {
@@ -314,7 +314,7 @@ public final class ThsfScriptsA {
     /** « If you control no monsters: You can banish this card and 1 "Nekroz" monster from your GY; add 1 "Nekroz" Spell … » */
     public static EffectDefinition.Builder graveSearch() {
         Predicate<CardInstance> spell = c -> c.data.isSpell() && nekroz(c);
-        return on("grave_seek", IGNITION)
+        return on("grave_nk_seek", IGNITION)
                 .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && me(ctx).monsters().isEmpty() && ctx.canBanish()
                         && ctx.canBanishFromGraveyard() && me(ctx).graveyard().stream().anyMatch(ThsfScriptsA::nekrozMonster) && inDeck(ctx, spell))
                 .cost(Cost.choose("ygocraft.select.banish", ctx -> me(ctx).graveyard().stream().filter(ThsfScriptsA::nekrozMonster).toList(), 1,
@@ -452,11 +452,21 @@ public final class ThsfScriptsA {
 
     private static List<CardInstance> kaleidoscopeSet(EffectContext ctx, CardInstance material) {
         List<CardInstance> options = ritualCards(ctx, false).stream().filter(c -> c != material).toList();
-        int n = Math.min(options.size(), 12);
-        for (int mask = 1; mask < 1 << n; mask++) {
-            List<CardInstance> set = new ArrayList<>();
-            for (int i = 0; i < n; i++) if ((mask >> i & 1) == 1) set.add(options.get(i));
-            if (kaleidoscopeValid(ctx, material, set)) return set;
+        for (CardInstance c : options)                     // Shurit : un seul Rituel, de n'importe quel Niveau
+            if (ctx.ritualAlone(material, c) && kaleidoscopeValid(ctx, material, List.of(c))) return List.of(c);
+        return kaleidoscopeSet(ctx, material, options, 0, new ArrayList<>());
+    }
+
+    private static List<CardInstance> kaleidoscopeSet(EffectContext ctx, CardInstance material, List<CardInstance> options, int from,
+                                                      List<CardInstance> picked) {
+        int left = ctx.level(material) - picked.stream().mapToInt(ctx::level).sum();
+        if (left == 0 && !picked.isEmpty()) return kaleidoscopeValid(ctx, material, picked) ? List.copyOf(picked) : null;
+        for (int i = from; i < options.size(); i++) {
+            if (ctx.level(options.get(i)) > left) continue;
+            picked.add(options.get(i));
+            List<CardInstance> found = kaleidoscopeSet(ctx, material, options, i + 1, picked);
+            picked.remove(picked.size() - 1);
+            if (found != null) return found;
         }
         return null;
     }
