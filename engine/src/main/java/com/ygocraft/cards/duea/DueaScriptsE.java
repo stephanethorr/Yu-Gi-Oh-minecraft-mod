@@ -71,14 +71,12 @@ final class DueaScriptsE {
         add(r, 83531441L,
                 on("descent", EffectType.IGNITION).oncePerTurn()
                         .condition(ctx -> up(ctx.source()))
-                        .cost(Cost.detachAnd(1, ctx -> !me(ctx).deck().isEmpty() && ctx.canSendDeckToGraveyard(), ctx -> {
-                            int max = Math.min(3, me(ctx).deck().size());
-                            int n = max == 1 ? 1 : 1 + ctx.chooseOption(ctx.controller(), "ygocraft.select.mill_count",
-                                    List.of("ygocraft.option.mill_1", "ygocraft.option.mill_2", "ygocraft.option.mill_3").subList(0, max));
+                        .cost(Cost.declaring(Cost.detachAnd(1, ctx -> !me(ctx).deck().isEmpty() && ctx.canSendDeckToGraveyard(), ctx -> {
                             int before = me(ctx).graveyard().size();
-                            ctx.sendTopOfDeckToGraveyard(ctx.controller(), n);
+                            ctx.sendTopOfDeckToGraveyard(ctx.controller(), ctx.costValue() + 1);
                             ctx.setCardCounter(ctx.source(), "dante_sent", me(ctx).graveyard().size() - before);
-                        }))
+                        }), "ygocraft.select.mill_count", ctx -> List.of("ygocraft.option.mill_1", "ygocraft.option.mill_2", "ygocraft.option.mill_3")
+                                .subList(0, Math.max(1, Math.min(3, me(ctx).deck().size())))))
                         .resolve(ctx -> {
                             int sent = ctx.cardCounter(ctx.source(), "dante_sent");
                             if (up(ctx.source()) && sent > 0)
@@ -204,9 +202,9 @@ final class DueaScriptsE {
                         }),
                 on("polar", EffectType.IGNITION).hardOncePerTurn()
                         .condition(ctx -> up(ctx.source()) && ctx.canBanishFromGraveyard())
-                        .cost(Cost.banishing(Cost.choose("ygocraft.select.banish_graveyard",
+                        .cost(Cost.choose("ygocraft.select.banish_graveyard",
                                 ctx -> ctx.banishableGraveyardMonsters((x, c) -> x.hasAttribute(c, Attribute.LIGHT)), 1,
-                                (ctx, l) -> ctx.banish(l.getFirst()))))
+                                (ctx, l) -> ctx.banish(l.getFirst())))
                         .target(Targeting.exactly(1, (ctx, c) -> up(c) && c.controller() == ctx.controller()))
                         .resolve(ctx -> {
                             CardInstance t = ctx.target(0);
@@ -258,12 +256,12 @@ final class DueaScriptsE {
                 on("grave_crown", EffectType.IGNITION).specialSummons()
                         .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && room(ctx) && ctx.canBanishFromGraveyard()
                                 && !kings(ctx).isEmpty())
-                        .cost(Cost.banishing(Cost.choose("ygocraft.select.banish_graveyard",
+                        .cost(Cost.choose("ygocraft.select.banish_graveyard",
                                 ctx -> me(ctx).graveyard().stream().filter(c -> c != ctx.source() && Filters.hasName(c, "Skull Servant")).toList(), 2,
                                 (ctx, l) -> {
                                     l.forEach(ctx::banish);
                                     ctx.banish(ctx.source());
-                                })))
+                                }))
                         .resolve(ctx -> {
                             List<CardInstance> found = kings(ctx);
                             if (!room(ctx) || found.isEmpty()) return;
@@ -293,11 +291,11 @@ final class DueaScriptsE {
         add(r, 78574395L, on("activate", EffectType.CARD_ACTIVATION),
                 on("inflate", EffectType.IGNITION).oncePerTurn()
                         .condition(ctx -> ctx.source().zone() == ZoneType.SPELL_TRAP_ZONE && ctx.source().isFaceUp() && !me(ctx).hand().isEmpty())
-                        .cost(Cost.of(ctx -> !me(ctx).hand().isEmpty(), ctx -> {
-                            List<CardInstance> sent = ctx.select("ygocraft.select.send_cost", List.copyOf(me(ctx).hand()), 1, me(ctx).hand().size());
-                            sent.forEach(ctx::sendToGraveyard);
-                            ctx.setCardCounter(ctx.source(), "balloon_sent", sent.size());
-                        }))
+                        .cost(Cost.chooseUpTo("ygocraft.select.send_cost", ctx -> List.copyOf(me(ctx).hand()), ctx -> me(ctx).hand().size(),
+                                (ctx, l) -> {
+                                    l.forEach(ctx::sendToGraveyard);
+                                    ctx.setCardCounter(ctx.source(), "balloon_sent", l.size());
+                                }))
                         .resolve(ctx -> {
                             if (ctx.source().zone() == ZoneType.SPELL_TRAP_ZONE && ctx.source().isFaceUp())
                                 ctx.setCardCounter(ctx.source(), BALLOON,
