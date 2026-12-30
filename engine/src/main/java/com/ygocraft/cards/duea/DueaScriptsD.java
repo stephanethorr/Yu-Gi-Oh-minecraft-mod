@@ -116,7 +116,8 @@ final class DueaScriptsD {
         card(r, 56638325L,
                 rule("seal", RestrictionKind.OPPONENT_CANNOT_ACTIVATE_ON_OWN_SUMMON,
                         (ctx, c) -> c == ctx.source() && ctx.overlayCount(c) > 0),
-                on("break", EffectType.IGNITION).oncePerTurn().destroysTargets()
+                on("break", EffectType.IGNITION).oncePerTurn().destroysTargets().destroysSpellTraps(ctx -> true)
+                        .threatensMonsters(MonsterThreat.TARGETED_MONSTER)
                         .condition(ctx -> monsterUp(ctx.source()))
                         .cost(Cost.detach(1))
                         .target(Targeting.exactly(1, (ctx, c) -> c.zone().isOnField() && c.zone() != ZoneType.OVERLAY))
@@ -246,8 +247,7 @@ final class DueaScriptsD {
                             .filter(m -> ctx.cardCounter(m, "timehole_" + ctx.source().uid) == 1).toList();
                     int back = 0;
                     for (CardInstance m : List.copyOf(gone)) {
-                        ctx.shuffleIntoDeckOf(m, m.owner);
-                        if (m.zone() == ZoneType.DECK || m.zone() == ZoneType.EXTRA_DECK) back++;
+                        if (ctx.shuffleIntoDeckOf(m, m.owner) != null) back++;
                     }
                     if (back > 0) {
                         int me = ctx.controller();
@@ -321,6 +321,7 @@ final class DueaScriptsD {
                 on("procedure", EffectType.CONTINUOUS).handSpecialSummon(ctx -> ctx.state().player(ctx.controller()).monsters().stream()
                         .anyMatch(c -> c.isFaceUp() && ctx.race(c) == MonsterRace.SPELLCASTER)),
                 on("grave_devour", EffectType.TRIGGER).optional().oncePerTurn().specialSummons().destroysTargets()
+                        .threatensMonsters(MonsterThreat.TARGETED_MONSTER)
                         .when((ctx, e) -> ctx.source().zone() == ZoneType.GRAVEYARD && ctx.state().turnPlayer() == ctx.opponent()
                                 && e instanceof DuelEvent.PhaseChanged p && p.phase() == Phase.END)
                         .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD)

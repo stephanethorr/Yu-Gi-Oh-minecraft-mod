@@ -3484,7 +3484,7 @@ public final class DuelEngine {
         for (DuelEvent e : happened) {
             if (!(e instanceof DuelEvent.Summoned s) || s.type() == SummonType.FLIP) continue;
             for (CardInstance m : state.player(s.player()).monsters())
-                if (m.isFaceUp() && !effectsNegated(m) && hasOwnRule(m, EffectParts.RestrictionKind.OPPONENT_CANNOT_ACTIVATE_ON_OWN_SUMMON))
+                if (m.isFaceUp() && !effectsNegated(m) && ownRuleAllows(m, EffectParts.RestrictionKind.OPPONENT_CANNOT_ACTIVATE_ON_OWN_SUMMON, m))
                     summonSealed = DuelState.opponentOf(s.player());
         }
     }
