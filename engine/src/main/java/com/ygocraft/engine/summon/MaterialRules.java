@@ -667,7 +667,13 @@ public final class MaterialRules {
     private static final java.util.regex.Pattern XYZ_OVER_TYPED = java.util.regex.Pattern.compile(
             "You can also Xyz Summon this card by using a Rank (\\d+) ([A-Za-z-]+)-Type Xyz Monster you control as the Xyz Material");
 
-    public static boolean onlyInMainPhase2(CardData xyz) { return XYZ_OVER_LOW.matcher(xyz.text()).find(); }
+    public static boolean onlyInMainPhase2(CardData xyz) {
+        return XYZ_OVER_LOW.matcher(xyz.text()).find() || XYZ_OVER_EXCEPT.matcher(xyz.text()).find();
+    }
+
+    /** « During your Main Phase 2, you can also … by using a "X" Xyz Monster you control as the Xyz Material, except "Y" » (Constellar Diamond). */
+    private static final java.util.regex.Pattern XYZ_OVER_EXCEPT = java.util.regex.Pattern.compile(
+            "During your Main Phase 2, you can also Xyz Summon this card by using a \"([^\"]+)\" Xyz Monster you control as the Xyz Material, except \"([^\"]+)\"");
 
     /** « … by using a "Constellar" Xyz Monster you control as the Xyz Material, other than "…" » (Ptolemy M7). */
     private static final java.util.regex.Pattern XYZ_OVER_NAMED = java.util.regex.Pattern.compile(
@@ -691,6 +697,9 @@ public final class MaterialRules {
     /** Avec le Rang actuel du Matériel (réduit par Yellow-Bellied Oni). */
     public static boolean xyzOver(CardData xyz, CardData material, int rank) {
         if (xyzOverNamed(xyz, material)) return true;
+        var except = XYZ_OVER_EXCEPT.matcher(xyz.text());
+        if (except.find()) return material.isMonster() && material.monster().isXyz()
+                && material.name().contains(except.group(1)) && !material.name().equals(except.group(2));
         var typed = XYZ_OVER_TYPED.matcher(xyz.text());
         if (typed.find()) return material.isMonster() && material.monster().isXyz()
                 && rank == Integer.parseInt(typed.group(1)) && material.monster().race() == race(typed.group(2));

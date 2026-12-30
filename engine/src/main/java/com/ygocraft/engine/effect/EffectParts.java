@@ -1269,6 +1269,8 @@ public final class EffectParts {
         MAY_SUMMON_OR_SET_WITHOUT_TRIBUTES_IF,
         /** aucune carte ne peut être envoyée du Deck au Cimetière (Dimension Fortress Weapon) ; filtre non utilisé */
         NO_DECK_TO_GRAVEYARD,
+        /** Stellarknight Constellar Diamond : toute carte revenant du Cimetière à la main est bannie (tant que {@code affected} accepte sa source). */
+        GRAVEYARD_TO_HAND_BANISHED,
         /** le monstre concerné peut attaquer 3 fois pendant chaque Battle Phase (Hydra Viper) */
         THIRD_ATTACK,
         /**
@@ -1433,6 +1435,8 @@ public final class EffectParts {
         CANNOT_BE_DESTROYED_BY_OPPONENT_MONSTERS,
         /** règle de la carte : comme Matériel Xyz, peut aussi compter comme Niveau 5 (Star Drawing) ; filtre non utilisé */
         MAY_BE_LEVEL_5_FOR_XYZ,
+        /** Satellarknight Capella (« ce tour ») : les monstres acceptés peuvent compter Niveau 5 pour un Xyz à 3 Matériels ou plus. */
+        LEVEL_5_FOR_XYZ_OF_THREE,
         /** ce tour, le joueur ne peut Invoquer Spécialement que par Invocation Xyz (Message in a Bottle) ; filtre non utilisé */
         CONTROLLER_SPECIAL_SUMMONS_ONLY_XYZ,
         /** règle de la carte : quittant le Terrain face recto, son contrôleur passe la Battle Phase de son prochain tour (Seigneurs Élémentaires) */

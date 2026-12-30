@@ -180,6 +180,11 @@ public final class DueaScriptsB {
                 && ctx.cardCounter(c, SPELLSTONE) >= 3 ? c : null;
     }
 
+    /** Fusions « Shaddoll » possibles avec {@code forced} parmi les Matériels. */
+    public static List<CardInstance> options(EffectContext ctx, List<CardInstance> pool, CardInstance forced) {
+        return options(ctx, pool).stream().filter(f -> pairs(ctx, f, pool).stream().anyMatch(p -> p.contains(forced))).toList();
+    }
+
     /** Monstres adverses que la Prison de l'Ombre permet d'utiliser pour cette Fusion (1 au plus). */
     public static List<CardInstance> borrowable(EffectContext ctx, CardInstance fusion) {
         if (!shaddoll(fusion) || prison(ctx) == null) return List.of();
@@ -210,7 +215,13 @@ public final class DueaScriptsB {
      */
     public static boolean summon(EffectContext ctx, CardInstance f, List<CardInstance> own,
                                  java.util.function.Predicate<List<CardInstance>> invoke) {
-        List<List<CardInstance>> pairs = pairs(ctx, f, own);
+        return summon(ctx, f, own, null, invoke);
+    }
+
+    /** Avec un Matériel imposé ({@code forced}, Nephe Shaddoll Fusion ; {@code null} = libre). */
+    public static boolean summon(EffectContext ctx, CardInstance f, List<CardInstance> own, CardInstance forced,
+                                 java.util.function.Predicate<List<CardInstance>> invoke) {
+        List<List<CardInstance>> pairs = pairs(ctx, f, own).stream().filter(p -> forced == null || p.contains(forced)).toList();
         if (pairs.isEmpty()) return false;
         CardInstance first = ctx.select("ygocraft.select.fusion_materials",
                 pairs.stream().flatMap(List::stream).distinct().toList(), 1, 1).getFirst();
