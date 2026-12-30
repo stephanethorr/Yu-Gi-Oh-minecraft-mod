@@ -285,7 +285,7 @@ final class CrosScriptsH {
                                 ctx.cardCounter(c, EffectContext.LEVEL_COUNTER) + 1))));
 
         // Half Unbreak
-        add(r, 981540L, on("activate", CARD_ACTIVATION).allowedInDamageStep()
+        add(r, 981540L, on("activate", CARD_ACTIVATION)
                 .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.MONSTER_ZONE))
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);
@@ -299,7 +299,7 @@ final class CrosScriptsH {
 
     private static EffectDefinition.Builder ogre(String key) {
         boolean hand = key.endsWith("#hand");
-        return on(key, QUICK).hardOncePerTurn().allowedInDamageStep().threatensMonsters(EffectParts.MonsterThreat.ANY_MONSTER)
+        return on(key, QUICK).hardOncePerTurn().threatensMonsters(EffectParts.MonsterThreat.ANY_MONSTER)
                 .condition(ctx -> {
                     var l = ctx.respondingTo();
                     return l != null && l.source().zone().isOnField() && ctx.source().zone() == (hand ? ZoneType.HAND : ZoneType.MONSTER_ZONE)

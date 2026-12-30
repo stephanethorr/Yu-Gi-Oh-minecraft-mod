@@ -164,7 +164,7 @@ final class WsupScriptsH {
 
         // BOXer
         add(r, 61156777L,
-                on("count", TRIGGER).allowedInDamageStep()
+                on("count", TRIGGER).optional().allowedInDamageStep()
                         .when((ctx, e) -> {
                             CardInstance v = killed(ctx, e);
                             return v != null && v.zone() == ZoneType.GRAVEYARD;

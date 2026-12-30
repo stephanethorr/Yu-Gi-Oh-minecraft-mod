@@ -127,7 +127,7 @@ final class CrosScriptsE {
         add(r, 21105106L,
                 rule("nk_only_nekroz", RestrictionKind.RITUAL_ONLY_BY, (ctx, c) -> arch(c, "Nekroz") && c.data.isSpell()),
                 rule("nk_only_ritual", RestrictionKind.SPECIAL_SUMMONED_ONLY_PROPERLY, (ctx, c) -> false),
-                on("nk_sophia_lock", EffectType.QUICK).fromHand().hardOncePerTurn()
+                on("nk_sophia_lock", EffectType.QUICK).fromHand()
                         .condition(ctx -> ctx.source().zone() == ZoneType.HAND && ctx.state().phase() == Phase.MAIN1
                                 && !nekrozSpells(ctx).isEmpty() && !ctx.isRuleActive(RestrictionKind.NO_DISCARD_COSTS))
                         .cost(Cost.choose("ygocraft.select.discard", CrosScriptsE::nekrozSpells, 1, (ctx, chosen) -> {

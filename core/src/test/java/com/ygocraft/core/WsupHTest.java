@@ -525,14 +525,21 @@ class WsupHTest {
 
     // ---- BOXer ----
 
+    /** Détruit la cible au combat et accepte « You can place 1 counter ». */
+    private static void boxerKills(RealDuel d, CardInstance boxer, CardInstance victim) {
+        attack(d, boxer, victim);
+        d.toTrigger(boxer);
+        d.ok(0, new Action.Activate(boxer.uid, "count", List.of()));
+        run(d);
+    }
+
     @Test
     void boxerCountsSurvivesByRemovingAndCallsEarth() {
         RealDuel d = clean(3);
         CardInstance boxer = d.monster("BOXer", 0, ATK);
         CardInstance a = d.monster("Kuriboh", 1, ATK);
         CardInstance earth = d.deck("Giant Soldier of Stone", 0);
-        attack(d, boxer, a);
-        run(d);
+        boxerKills(d, boxer, a);
         assertEquals(1, counters(d, boxer));
         assertFalse(d.canUse(0, boxer), "1 compteur ne suffit pas");
         CardInstance hole = d.hand("Dark Hole", 0);
@@ -556,8 +563,7 @@ class WsupHTest {
         RealDuel d = clean(3);
         CardInstance boxer = d.monster("BOXer", 0, ATK);
         CardInstance a = d.monster("Kuriboh", 1, ATK);
-        attack(d, boxer, a);
-        run(d);
+        boxerKills(d, boxer, a);
         d.endTurn();
         CardInstance big = d.monster("Blue-Eyes White Dragon", 1, ATK);
         d.toBattle(4);
@@ -576,13 +582,11 @@ class WsupHTest {
         CardInstance boxer = d.monster("BOXer", 0, ATK);
         CardInstance earth = d.deck("Giant Soldier of Stone", 0);
         CardInstance a = d.monster("Kuriboh", 1, ATK);
-        attack(d, boxer, a);
-        run(d);
+        boxerKills(d, boxer, a);
         d.endTurn();
         d.endTurn();
         CardInstance b = d.monster("Kuriboh", 1, ATK);
-        attack(d, boxer, b);
-        run(d);
+        boxerKills(d, boxer, b);
         assertEquals(2, counters(d, boxer));
         d.ok(0, new Action.NextPhase());
         d.activate(0, boxer, "knockout");
@@ -786,5 +790,25 @@ class WsupHTest {
         run(d);
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, weak));
         assertEquals(8000 - (2500 - 800) / 2, d.lp(0));
+    }
+
+    @Test
+    void ghostOgreAndHalfUnbreakCannotBeUsedInTheDamageStep() {
+        RealDuel d = clean(1);
+        CardInstance unbreak = d.setCard("Half Unbreak", 0), ogre = d.hand("Ghost Ogre & Snow Rabbit", 0);
+        CardInstance mine = d.monster("Mystical Elf", 0, DEF), foe = d.monster("Sangan", 1);
+        d.setCard("Rush Recklessly", 0);                                     // garde une fenêtre ouverte en Damage Step
+        boolean seen = false;
+        d.toBattle(2);
+        d.ok(1, new Action.DeclareAttack(foe.uid, mine.uid));
+        for (int i = 0; i < 40 && d.decision() instanceof com.ygocraft.engine.decision.PendingDecision.RespondWindow w; i++) {
+            if (d.e.state().battleStep() == com.ygocraft.engine.phase.BattleStep.DAMAGE) {
+                seen = true;
+                assertFalse(d.canUse(0, unbreak), "Half Unbreak");
+                assertFalse(d.canUse(0, ogre), "Ghost Ogre");
+            }
+            d.ok(w.player(), new Action.Pass());
+        }
+        assertTrue(seen, "une fenêtre en Damage Step a été examinée");
     }
 }
