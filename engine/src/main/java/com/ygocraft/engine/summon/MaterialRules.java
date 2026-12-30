@@ -661,6 +661,7 @@ public final class MaterialRules {
         if (!isFrame(xyz, MonsterFrame.XYZ)) return null;
         if (xyz.text().isBlank())
             return new XyzLine(xyz.monster().materialCount() > 0 ? xyz.monster().materialCount() : 2, false, Integer.MAX_VALUE, xyz.monster().rank(), "");
+        if (SAME_RANK.matcher(xyz.text()).find()) return new XyzLine(2, false, 2, 0, SAME_RANK_QUALIFIER);
         var m = XYZ_LINE.matcher(TYPE_BEFORE_LEVEL.matcher(xyz.text()).replaceFirst("$1 Level $3 $2 "));
         if (!m.find()) return null;
         String q = m.group(5) == null ? "" : m.group(5).replace("-Type", "");
@@ -668,6 +669,11 @@ public final class MaterialRules {
         int max = m.group(3) == null ? Integer.MAX_VALUE : Integer.parseInt(m.group(3));
         return new XyzLine(Integer.parseInt(m.group(1)), m.group(2) != null, max, Integer.parseInt(m.group(4)), q);
     }
+
+    /** « 2 Xyz Monsters with the same Rank, except "Number" monsters » (Number F0) : les « Niveaux » comparés sont alors les Rangs. */
+    private static final java.util.regex.Pattern SAME_RANK =
+            java.util.regex.Pattern.compile("^2 Xyz Monsters with the same Rank, except \"Number\" monsters");
+    public static final String SAME_RANK_QUALIFIER = "same-rank";
 
     /** « 2 Pyro-Type Level 4 monsters » : le Type écrit avant le Niveau. */
     private static final java.util.regex.Pattern TYPE_BEFORE_LEVEL = java.util.regex.Pattern.compile("^(\\d+) ([A-Za-z-]+-Type) Level (\\d+) ");
@@ -700,7 +706,7 @@ public final class MaterialRules {
 
     /** « … by using a "Constellar" Xyz Monster you control as the Xyz Material, other than "…" » (Ptolemy M7). */
     private static final java.util.regex.Pattern XYZ_OVER_NAMED = java.util.regex.Pattern.compile(
-            "You can also Xyz Summon this card by using a \"([^\"]+)\" Xyz Monster you control as the Xyz Material(?:, other than \"([^\"]+)\")?");
+            "You can also Xyz Summon this card by using a \"([^\"]+)\" Xyz Monster you control as (?:the Xyz Material|material)(?:, (?:other than|except) \"([^\"]+)\")?");
 
     /** « cannot be used as an Xyz Material …, except for the Xyz Summon of a "Constellar" monster » (Constellar Siat). */
     private static final java.util.regex.Pattern XYZ_ONLY_FOR =
@@ -765,6 +771,9 @@ public final class MaterialRules {
         }
         if (line == null || !allMonsters(materials) || materials.size() < line.count()
                 || !line.orMore() && materials.size() != line.count() || materials.size() > line.max()) return false;
+        if (line.qualifier().equals(SAME_RANK_QUALIFIER))
+            return levels.stream().distinct().count() == 1
+                    && materials.stream().allMatch(m -> m.monster().isXyz() && !m.name().startsWith("Number"));
         if (levels.stream().anyMatch(l -> l != line.level())) return false;
         String q = line.qualifier();
         if (q.isEmpty()) return true;

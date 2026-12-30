@@ -528,6 +528,8 @@ public final class EffectParts {
         SPECIAL_SUMMON_BLOCKED,
         /** l'adversaire du contrôleur de la source ne peut pas Invoquer Spécialement les monstres concernés (Vanity's Ruler) */
         OPPONENT_SPECIAL_SUMMON_BLOCKED,
+        /** l'adversaire du contrôleur de la source ne peut pas Invoquer Normalement (Pose permise) ; filtre testé sur la source (Rhongomyniad) */
+        OPPONENT_CANNOT_NORMAL_SUMMON,
         /** une carte Monstre concernée qui devrait revenir du Terrain en main est bannie à la place (Degenerate Circuit) */
         BANISH_INSTEAD_OF_HAND,
         /** les monstres à Compteur A, sauf « Alien Mars », ont leurs effets annulés */
@@ -882,6 +884,8 @@ public final class EffectParts {
         CANNOT_BE_XYZ_MATERIAL,
         /** règle propre : Matériel Xyz seulement pour les Xyz que le filtre accepte (Gimmick Puppet Dreary Doll ; non annulable) */
         XYZ_MATERIAL_ONLY_FOR,
+        /** « cannot be used as material for an Xyz Summon, except for an Xyz Summon that uses 3 or more monsters » ; filtre non utilisé */
+        XYZ_MATERIAL_NEEDS_THREE,
         /** les monstres concernés ne peuvent pas être Matériel de Fusion (Magicalized Duston Mop) */
         CANNOT_BE_FUSION_MATERIAL,
         /** règle propre d'un Gémeau éveillé : « This card becomes EARTH Dinosaur-Type » (Skelesaurus) ; filtre non utilisé */

@@ -472,7 +472,8 @@ public final class DuelEngine {
         if (prohibited(c)) return E_PROHIBITED;
         if (summonForbidden(false, player) || summonLocked(player) || levelLocked(c, player) || restricted(c, EffectParts.RestrictionKind.NO_NORMAL_SUMMON)
                 || opponentForbids(player, EffectParts.RestrictionKind.OPPONENT_CANNOT_SUMMON_OR_SET_MONSTERS)
-                || controllerRule(player, EffectParts.RestrictionKind.CONTROLLER_CANNOT_NORMAL_SUMMON_OR_SET))
+                || controllerRule(player, EffectParts.RestrictionKind.CONTROLLER_CANNOT_NORMAL_SUMMON_OR_SET)
+                || opponentSourceRule(player, EffectParts.RestrictionKind.OPPONENT_CANNOT_NORMAL_SUMMON))
             return E_SUMMON_FORBIDDEN;
         return !byEffect && state.player(player).normalSummonUsed() ? E_ALREADY_SUMMONED : null;
     }
@@ -564,7 +565,8 @@ public final class DuelEngine {
         if (!set && (restricted(c, EffectParts.RestrictionKind.NO_NORMAL_SUMMON)                           // Narrow Pass
                 || hasOwnRule(c, EffectParts.RestrictionKind.NO_NORMAL_SUMMON))) return E_SUMMON_FORBIDDEN;   // « (but can be Normal Set) »
         if (!set && !summonConditionMet(c, player)) return E_SUMMON_FORBIDDEN;     // Guardians (la Pose reste permise)
-        if (!set && controllerRule(player, EffectParts.RestrictionKind.CONTROLLER_CANNOT_NORMAL_SUMMON)) return E_SUMMON_FORBIDDEN;
+        if (!set && (controllerRule(player, EffectParts.RestrictionKind.CONTROLLER_CANNOT_NORMAL_SUMMON)
+                || opponentSourceRule(player, EffectParts.RestrictionKind.OPPONENT_CANNOT_NORMAL_SUMMON))) return E_SUMMON_FORBIDDEN;   // Rhongomyniad
         if (!set) for (EffectDefinition e : effectsOf(c))                         // Masked Chameleon
             if (e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.NORMAL_SUMMON_REQUIRES
                     && !e.restriction().affected().test(new Ctx(c, player, List.of()), c)) return E_SUMMON_FORBIDDEN;
@@ -1149,6 +1151,9 @@ public final class DuelEngine {
     /** {@code rankUp} : les Matériels du monstre remplacé suivent, quel que soit le texte du nouveau (Rank-Up-Magic). */
     private void placeXyz(int player, CardInstance m, List<CardInstance> mats, int zone, boolean rankUp) {
         // les matériels quittent le terrain AVANT l'arrivée du Xyz, puis lui sont attachés
+        // « An Xyz Monster Summoned using 3 or more monsters, including this card, gains this effect » (Star Seraphs) : relevé avant le départ
+        List<CardInstance> givers = mats.size() < 3 ? List.of() : mats.stream()
+                .filter(c -> !scripts.effectsOf(-c.data.id()).isEmpty() && !effectsNegated(c)).toList();
         List<CardInstance> held = new ArrayList<>();
         boolean guarded = materialProtects(mats, m);
         boolean onTop = mats.size() == 1 && com.ygocraft.engine.summon.MaterialRules.xyzOnTop(m.data, mats.getFirst().data);   // Utopia Ray : les matériels du monstre remplacé suivent
@@ -1164,6 +1169,7 @@ public final class DuelEngine {
         }
         for (CardInstance c : mats) { state.moveCard(c, ZoneType.GRAVEYARD, c.owner, -1); held.add(c); }
         placeProcedureMonster(m, zone, player, SummonType.XYZ);
+        for (CardInstance g : givers) gained.computeIfAbsent(m.uid, k -> new ArrayList<>()).add(new long[]{m.incarnation(), -g.data.id(), g.uid});
         if (guarded) guardedSummons.put(m.uid, m.incarnation());
         if (mats.size() == 1 && com.ygocraft.engine.summon.MaterialRules.xyzOverNamed(m.data, mats.getFirst().data))
             cardCounters.put(m.uid + ":" + EffectContext.XYZ_ON_TOP, new int[]{m.incarnation(), state.turnNumber()});   // Ptolemy M7
@@ -1443,6 +1449,7 @@ public final class DuelEngine {
     /** Xyz Remora : « cannot be used as Xyz Material, except for the Xyz Summon of a WATER monster ». */
     private boolean xyzMaterialsAllowed(CardInstance xyz, List<CardInstance> mats) {
         return mats.stream().allMatch(c -> {
+            if (mats.size() < 3 && hasOwnRule(c, EffectParts.RestrictionKind.XYZ_MATERIAL_NEEDS_THREE)) return false;   // Star Seraph Sovereignty
             if (hasOwnRule(c, EffectParts.RestrictionKind.XYZ_MATERIAL_ONLY_FOR) && !ownRuleAllows(c, EffectParts.RestrictionKind.XYZ_MATERIAL_ONLY_FOR, xyz)) return false;
             Object[] o = xyzOnlyFor.get(c.uid);
             return o == null || (int) o[0] != c.incarnation() || permits(o[1], xyz.data);
@@ -1482,6 +1489,10 @@ public final class DuelEngine {
         if (!xyzMaterialsAllowed(m, mats)) return false;
         if (mats.size() == 1 && xyzOverNow(m.data, mats.getFirst().data, mats.getFirst().rank())
                 && (!com.ygocraft.engine.summon.MaterialRules.xyzOverDetaches(m.data) || !mats.getFirst().overlayUnits().isEmpty())) return true;
+        var line = com.ygocraft.engine.summon.MaterialRules.xyzLine(m.data);
+        if (line != null && line.qualifier().equals(com.ygocraft.engine.summon.MaterialRules.SAME_RANK_QUALIFIER))
+            return com.ygocraft.engine.summon.MaterialRules.xyz(m.data, mats.stream().map(c -> c.data).toList(),
+                    mats.stream().map(CardInstance::rank).toList());
         return xyzLevels(m, mats, new ArrayList<>(mats.stream().map(this::effectiveLevel).toList()), 0);
     }
 
@@ -2094,14 +2105,18 @@ public final class DuelEngine {
         return false;
     }
 
-    /** Yang Zing Prana : la règle de l'adversaire interdit de Poser un monstre (son filtre dit quand elle vaut). */
+    /** Une carte de l'adversaire interdit ceci à {@code player} (son filtre, testé sur elle-même, dit quand la règle vaut). */
     private boolean monsterSetForbidden(int player) {
-        if (!anyDeclares(EffectParts.RestrictionKind.OPPONENT_CANNOT_SET_MONSTERS)) return false;
+        return opponentSourceRule(player, EffectParts.RestrictionKind.OPPONENT_CANNOT_SET_MONSTERS);   // Yang Zing Prana
+    }
+
+    private boolean opponentSourceRule(int player, EffectParts.RestrictionKind kind) {
+        if (!anyDeclares(kind)) return false;
         for (CardInstance src : state.allCards()) {
             if (src.controller() == player || !src.zone().isOnField() || !src.isFaceUp()
-                    || !hasOwnRule(src, EffectParts.RestrictionKind.OPPONENT_CANNOT_SET_MONSTERS) || effectsNegated(src)) continue;
+                    || !hasOwnRule(src, kind) || effectsNegated(src)) continue;
             for (EffectDefinition e : effectsOf(src))
-                if (e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.OPPONENT_CANNOT_SET_MONSTERS
+                if (e.restriction() != null && e.restriction().kind() == kind
                         && e.restriction().affected().test(new Ctx(src, src.controller(), List.of()), src)) return true;
         }
         return false;
@@ -7413,11 +7428,25 @@ public final class DuelEngine {
         return c.printedCard().monster().pendulumScale();
     }
 
+    /** Effets gagnés par un Xyz (uid → {incarnation, id du script, uid du donneur}). */
+    private final Map<Integer, List<long[]>> gained = new HashMap<>();
+
+    /** Les effets gagnés ; un 2e exemplaire du même donneur a sa propre clé (« key#uid »). */
+    private java.util.stream.Stream<EffectDefinition> gainedEffects(CardInstance c) {
+        Set<Long> seen = new HashSet<>();
+        return gained.get(c.uid).stream().filter(g -> g[0] == c.incarnation()).flatMap(g -> {
+            boolean again = !seen.add(g[1]);
+            return scripts.effectsOf(g[1]).stream().map(e -> again ? e.withKey(e.key() + "#" + g[2]) : e);
+        });
+    }
+
     private List<EffectDefinition> allEffectsOf(CardInstance c) {
         if (graveSpellUsable(c)) return scripts.effectsOf(c.data.id()).stream().filter(e -> e.type() == EffectType.CARD_ACTIVATION)
                 .map(EffectDefinition::fromGraveyard).toList();
         if (c.isDisguised() && !c.isTrapMonster()) return List.of();           // un Piège-Monstre garde ses effets
         List<EffectDefinition> all = List.copyOf(c.scriptEffects(scripts));
+        if (gained.containsKey(c.uid) && c.zone() == ZoneType.MONSTER_ZONE) all = java.util.stream.Stream.concat(all.stream(),
+                gainedEffects(c)).toList();
         if (c.isCopying()) {                                                   // « keep_… » : les effets que la copie ne remplace pas
             List<EffectDefinition> kept = scripts.effectsOf(c.printedCard().id()).stream().filter(e -> e.key().startsWith("keep_")).toList();
             if (!kept.isEmpty()) all = java.util.stream.Stream.concat(all.stream(), kept.stream()).toList();
