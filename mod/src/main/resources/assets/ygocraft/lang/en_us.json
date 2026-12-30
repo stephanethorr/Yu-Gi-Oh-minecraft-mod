@@ -2516,6 +2516,7 @@
   "ygocraft.ui.action.activate.key_direct": "Direct attack",
   "ygocraft.ui.action.activate.grumpy": "+800 ATK",
   "ygocraft.ui.action.activate.waraji_lock": "Restriction",
+  "ygocraft.ui.action.activate.activate_down": "Also to Defense",
   "ygocraft.ui.action.activate.shift#effect": "Redirect",
   "block.ygocraft.shadow_beacon": "Shadow Beacon"
 }

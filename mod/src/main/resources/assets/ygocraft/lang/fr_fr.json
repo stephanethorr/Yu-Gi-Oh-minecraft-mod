@@ -2516,6 +2516,7 @@
   "ygocraft.ui.action.activate.key_direct": "Attaque directe",
   "ygocraft.ui.action.activate.grumpy": "+800 ATK",
   "ygocraft.ui.action.activate.waraji_lock": "Restriction",
+  "ygocraft.ui.action.activate.activate_down": "Aussi en Défense",
   "ygocraft.ui.action.activate.shift#effect": "Détourner",
   "block.ygocraft.shadow_beacon": "Balise des ombres"
 }

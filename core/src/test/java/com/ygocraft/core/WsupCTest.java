@@ -690,4 +690,13 @@ class WsupCTest {
         d.settle();
         assertEquals(BattlePosition.FACE_UP_ATTACK, now(d, n).position());
     }
+
+    @Test void puddingStaysWhenTheOpponentHasNoRoom() {
+        RealDuel d = open();
+        CardInstance p = d.monster(PUDDING, 0);
+        scale(d, 0, LIZ, LEFT);
+        for (int i = 0; i < 5; i++) d.monster(OX, 1);
+        for (int i = 0; i < 6 && d.decision() instanceof PendingDecision.OpenGameState; i++) d.ok(0, new Action.NextPhase());
+        assertFalse(d.decision() instanceof PendingDecision.PlaceTrigger t && t.trigger().uid() == p.uid);
+    }
 }

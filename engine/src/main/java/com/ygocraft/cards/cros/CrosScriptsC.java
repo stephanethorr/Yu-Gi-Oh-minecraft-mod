@@ -402,6 +402,8 @@ final class CrosScriptsC {
                 rule("no_tribute_effect", RestrictionKind.CANNOT_BE_TRIBUTED_BY_EFFECTS, Filters.self()),
                 on("pudding_give", TRIGGER).optional().destroysTargets()
                         .when((ctx, e) -> myPhase(ctx, e, Phase.END) && up(ctx.source()))
+                        // EDOPro : le contrôle doit pouvoir changer
+                        .condition(ctx -> ctx.state().player(ctx.opponent()).freeMonsterZone() >= 0)
                         .target(Targeting.exactly(1, (ctx, c) -> scales(ctx).contains(c)))
                         .resolve(ctx -> {
                             CardInstance t = ctx.target(0);
@@ -413,16 +415,18 @@ final class CrosScriptsC {
                         .resolve(ctx -> ctx.inflictDamage(ctx.controller(), 300)));
 
         // Lose 1 Turn
+        com.ygocraft.engine.effect.EffectParts.Condition noneSpecial = ctx -> monsters(ctx).stream().noneMatch(ctx::wasSpecialSummoned);
         card(r, 24348804L,
-                on("activate", CARD_ACTIVATION).condition(ctx -> monsters(ctx).stream().noneMatch(ctx::wasSpecialSummoned)),
+                on("activate", CARD_ACTIVATION).condition(noneSpecial),
+                // activée en réponse à une Invocation Spéciale : « vous pouvez aussi les mettre en Défense » (EDOPro : target1)
+                on("activate_down", CARD_ACTIVATION).condition(ctx -> noneSpecial.test(ctx) && !summonedInAttack(ctx).isEmpty())
+                        .target(turnDownTargets())
+                        .resolve(CrosScriptsC::turnDown),
                 rule("numb", RestrictionKind.NEGATES_EFFECTS, (ctx, c) -> up(c) && specialThisTurn(ctx, c)),
                 on("turn_down", TRIGGER)
                         .when((ctx, e) -> ctx.source().isFaceUp() && ctx.source().zone() == ZoneType.SPELL_TRAP_ZONE && toTurnDown(ctx, e) != null)
-                        .resolve(ctx -> {
-                            if (!ctx.source().isFaceUp()) return;
-                            for (CardInstance c : ctx.recentEvents().stream().map(e -> toTurnDown(ctx, e)).toList())
-                                if (c != null) ctx.changePosition(c, BattlePosition.FACE_UP_DEFENSE);
-                        }));
+                        .target(turnDownTargets())
+                        .resolve(CrosScriptsC::turnDown));
 
         // Doomdog Octhros
         card(r, 58616392L, on("howl", TRIGGER).hardOncePerTurn().allowedInDamageStep()
@@ -469,7 +473,7 @@ final class CrosScriptsC {
     private static List<CardInstance> oddEyes(EffectContext ctx, List<CardInstance> gone) {
         List<CardInstance> all = new ArrayList<>(hand(ctx));
         if (!ctx.isRuleActive(RestrictionKind.NO_DECK_TO_GRAVEYARD)) all.addAll(deck(ctx));
-        all.addAll(ctx.state().allCards().stream().filter(c -> c.zone().isOnField() && mine(ctx, c)).toList());
+        all.addAll(ctx.state().allCards().stream().filter(c -> c.zone().isOnField() && c.isFaceUp() && mine(ctx, c)).toList());
         return all.stream().filter(c -> !gone.contains(c) && Filters.hasName(c, "Odd-Eyes Dragon")).toList();
     }
 
@@ -480,6 +484,22 @@ final class CrosScriptsC {
     private static boolean specialThisTurn(EffectContext ctx, CardInstance c) {
         SummonType t = ctx.summonTypeThisTurn(c);
         return t != null && t != SummonType.NORMAL && t != SummonType.TRIBUTE && t != SummonType.FLIP;
+    }
+
+    private static List<CardInstance> summonedInAttack(EffectContext ctx) {
+        return ctx.triggerEvents().stream().map(e -> toTurnDown(ctx, e)).filter(java.util.Objects::nonNull).distinct().toList();
+    }
+
+    /** Toutes les cibles : chaque monstre à Effet qui vient d'arriver en Attaque. */
+    private static Targeting turnDownTargets() {
+        return Targeting.upTo(7, (ctx, c) -> summonedInAttack(ctx).contains(c))
+                .withSetRule((ctx, chosen) -> chosen.size() == summonedInAttack(ctx).size());
+    }
+
+    private static void turnDown(EffectContext ctx) {
+        if (!ctx.source().isFaceUp()) return;
+        for (CardInstance c : ctx.targets())
+            if (ctx.isStillValidTarget(c) && up(c) && c.position().isAttack()) ctx.changePosition(c, BattlePosition.FACE_UP_DEFENSE);
     }
 
     /** Monstre à Effet que cet événement vient d'Invoquer Spécialement en Position d'Attaque, sinon null. */
