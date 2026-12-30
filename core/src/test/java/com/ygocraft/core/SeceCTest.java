@@ -722,4 +722,137 @@ class SeceCTest {
         e.settle();
         assertEquals(ZoneType.GRAVEYARD, zone(e, mine));
     }
+
+    // ---------------------------------------------------------------- matériels, chaînes, annulations
+
+    private static boolean fusion(String result, String... names) {
+        return com.ygocraft.engine.summon.MaterialRules.fusion(RealDuel.card(result),
+                java.util.Arrays.stream(names).map(RealDuel::card).toList());
+    }
+
+    @Test
+    void fusionMaterialsAreRead() {
+        assertTrue(fusion("Contrast HERO Chaos", "Masked HERO Goka", "Masked HERO Vapor"));
+        assertFalse(fusion("Contrast HERO Chaos", "Masked HERO Goka", "Elemental HERO Avian"));
+        assertTrue(fusion("Elemental HERO Core", "Elemental HERO Avian", "Elemental HERO Clayman", "Elemental HERO Sparkman"));
+        assertFalse(fusion("Elemental HERO Core", "Elemental HERO Avian", "Elemental HERO Clayman"));
+        assertFalse(fusion("Elemental HERO Core", "Elemental HERO Avian", "Elemental HERO Clayman", "Beaver Warrior"));
+    }
+
+    private static boolean synchroAccepted(String tuner, String other) {
+        RealDuel d = at(1);
+        CardInstance t = d.monster(tuner, 0), o = d.monster(other, 0);
+        CardInstance drago = extra(d, "Dragocytos Corrupted Nethersoul Dragon", 0);
+        return d.submit(0, SynchroTest.summonOf(drago, new CardInstance[]{t, o})).accepted();
+    }
+
+    @Test
+    void dragocytosNeedsADarkTunerAndADragon() {
+        assertTrue(synchroAccepted("Dark Resonator", "Dark Armed Dragon"), "3 + 7");
+        assertFalse(synchroAccepted("Dark Resonator", "Illusory Snatcher"), "non-Dragon");
+        assertFalse(synchroAccepted("Nitro Synchron", "Blue-Eyes White Dragon"), "Tuner non TÉNÈBRES");
+    }
+
+    /** L'adversaire répond en faisant revenir la cible en main avant la résolution. */
+    private static void bounceInResponse(RealDuel d, CardInstance evacuation, CardInstance target) {
+        d.windowFor(1);
+        d.activate(1, evacuation, target);
+    }
+
+    @Test
+    void maskChangeTwoDoesNothingIfItsTargetLeftFirst() {
+        RealDuel d = at(1);
+        CardInstance hero = d.monster("Elemental HERO Burstinatrix", 0), goka = extra(d, "Masked HERO Goka", 0);
+        CardInstance fodder = d.hand("Beaver Warrior", 0), change = d.hand("Mask Change II", 0);
+        CardInstance evacuation = d.setCard("Compulsory Evacuation Device", 1);
+        d.activate(0, change, hero);
+        d.choose(fodder);
+        bounceInResponse(d, evacuation, hero);
+        d.settle();
+        assertEquals(ZoneType.HAND, zone(d, hero));
+        assertEquals(ZoneType.EXTRA_DECK, zone(d, goka));
+        assertEquals(ZoneType.GRAVEYARD, zone(d, fodder), "le coût reste payé");
+    }
+
+    @Test
+    void formChangeDoesNothingIfItsTargetLeftFirst() {
+        RealDuel d = at(1);
+        CardInstance goka = d.summonedMonster("Masked HERO Goka", 0), law = extra(d, "Masked HERO Dark Law", 0);
+        CardInstance form = d.hand("Form Change", 0), evacuation = d.setCard("Compulsory Evacuation Device", 1);
+        d.activate(0, form, goka);
+        bounceInResponse(d, evacuation, goka);
+        d.settle();
+        assertEquals(ZoneType.EXTRA_DECK, zone(d, law));
+    }
+
+    @Test
+    void explossumGoesToTheGraveyardIfItsTargetLeftFirst() {
+        RealDuel d = at(1);
+        CardInstance x = xyzWith(d, 1), bomb = d.hand("Explossum", 0);
+        CardInstance evacuation = d.setCard("Compulsory Evacuation Device", 1);
+        d.activate(0, bomb, x);
+        bounceInResponse(d, evacuation, x);
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, bomb));
+    }
+
+    @Test
+    void explossumDoesNotTargetANonXyzOrMyOwn() {
+        RealDuel d = at(1);
+        d.monster("Beaver Warrior", 1);
+        d.summonedMonster("Wind-Up Zenmaines", 0);
+        assertTrue(d.offer(0, d.hand("Explossum", 0)).isEmpty());
+    }
+
+    @Test
+    void chaosNegatingDivineWindAllowsASecondAttacker() {
+        RealDuel d = at(2);
+        CardInstance wind = d.summonedMonster("Masked HERO Divine Wind", 0), chaos = d.summonedMonster("Contrast HERO Chaos", 0);
+        CardInstance first = d.monster("Blue-Eyes White Dragon", 1), second = d.monster("Gemini Elf", 1);
+        d.toBattle(2);
+        attack(d, first, wind);
+        d.windowFor(0);
+        d.activate(0, chaos, wind);
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, wind), "annulé : détruit au combat");
+        assertTrue(d.submit(1, new Action.DeclareAttack(second.uid, chaos.uid)).accepted());
+    }
+
+    @Test
+    void skillDrainStopsDarkLaw() {
+        RealDuel d = at(1);
+        d.summonedMonster("Masked HERO Dark Law", 0);
+        CardInstance drain = d.setCard("Skill Drain", 0), foe = d.monster("Gemini Elf", 1);
+        d.activate(0, drain);
+        d.settle();
+        d.activate(0, d.hand("Raigeki", 0));
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, foe));
+    }
+
+    @Test
+    void peroperoMayDestroyAFaceDownCardAndReSparkCanSkipTheSummon() {
+        RealDuel d = at(2);
+        CardInstance dog = d.grave("Peropero Cerperus", 0), hidden = d.setCard("Jar of Greed", 1);
+        CardInstance attacker = d.monster("Gemini Elf", 1);
+        d.toBattle(2);
+        attack(d, attacker, null);
+        fire(d, dog, hidden);
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, hidden));
+
+        RealDuel e = at(2);
+        TdgsKit.setLifePoints(e, 0, 2000);
+        CardInstance big = specialSummoned(e, "Blue-Eyes White Dragon");
+        CardInstance spark = e.setCard("Stardust Re-Spark", 0), xiao = e.grave("Stardust Xiaolong", 0);
+        e.toBattle(2);
+        attack(e, big, null);
+        e.windowFor(0);
+        e.activate(0, spark);
+        e.passAll();
+        e.ok(0, new Action.Select(List.of()));
+        e.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(e, xiao));
+        assertEquals(2000, e.lp(0));
+    }
 }

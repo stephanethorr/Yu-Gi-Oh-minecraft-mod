@@ -236,7 +236,7 @@ final class SeceScriptsC {
                             if (up(ctx.source()))
                                 ctx.setFinalAtkUntilDamageStepEnds(ctx.source(), 2 * ctx.effectiveAtk(ctx.source()));
                         }).build(),
-                on("core_break", EffectType.TRIGGER).optional().oncePerTurn().destroysTargets()
+                on("core_break", EffectType.TRIGGER).optional().oncePerTurn().destroysTargets().threatensMonsters()
                         .when((ctx, e) -> e instanceof DuelEvent.PhaseChanged p && p.phase() == Phase.BATTLE && p.step() == BattleStep.END
                                 && up(ctx.source()) && ctx.involvedInDamageCalculationThisTurn().contains(ctx.source()))
                         .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.MONSTER_ZONE))
@@ -464,14 +464,14 @@ final class SeceScriptsC {
         // Explossum
         CardFilter foeXyz = (ctx, c) -> up(c) && c.controller() == ctx.opponent() && c.data.monster().isXyz();
         r.register(SimpleScript.of(38210374L,
-                on("blow#hand", EffectType.IGNITION).fromHand()
+                on("blow#hand", EffectType.IGNITION).fromHand().threatensMonsters()
                         .condition(ctx -> ctx.source().zone() == ZoneType.HAND && room(ctx))
                         .target(Targeting.exactly(1, foeXyz)).resolve(SeceScriptsC::latch).build(),
-                on("blow#field", EffectType.IGNITION)
+                on("blow#field", EffectType.IGNITION).threatensMonsters()
                         .condition(ctx -> up(ctx.source()) && room(ctx))
                         .target(Targeting.exactly(1, foeXyz)).resolve(SeceScriptsC::latch).build(),
                 on("fuse", EffectType.CONTINUOUS).onEvent((ctx, e) -> checkEmpty(ctx)).build(),
-                on("drain", EffectType.TRIGGER)
+                on("drain", EffectType.TRIGGER).threatensMonsters()
                         .when((ctx, e) -> e instanceof DuelEvent.PhaseChanged p && p.phase() == Phase.STANDBY
                                 && ctx.state().turnPlayer() != ctx.controller() && holder(ctx) != null
                                 && !holder(ctx).overlayUnits().isEmpty())
@@ -489,7 +489,7 @@ final class SeceScriptsC {
                 rule("silence", RestrictionKind.SYNCHRO_SILENCES, Filters.self())));
 
         // Stardust Re-Spark
-        r.register(SimpleScript.of(20590784L, on("activate", EffectType.CARD_ACTIVATION).hardOncePerTurn().drawsCards()
+        r.register(SimpleScript.of(20590784L, on("activate", EffectType.CARD_ACTIVATION).hardOncePerTurn().drawsCards().specialSummons()
                 .condition(ctx -> {
                     CardInstance a = ctx.attacker();
                     return a != null && a.controller() == ctx.opponent() && ctx.attackTarget() == null && ctx.wasSpecialSummoned(a)
@@ -517,6 +517,7 @@ final class SeceScriptsC {
 
         // Peropero Cerperus
         r.register(SimpleScript.of(69764158L, on("grave_bark", EffectType.TRIGGER).optional().allowedInDamageStep().destroysTargets()
+                .threatensMonsters().destroysSpellTraps(ctx -> true)
                 .when((ctx, e) -> ctx.source().zone() == ZoneType.GRAVEYARD && hurtByOpponent(ctx, e))
                 .condition(ctx -> ctx.canBanishFromGraveyard())
                 .cost(Cost.banishing(Cost.of(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD, ctx -> ctx.banish(ctx.source()))))
