@@ -640,8 +640,8 @@ class WsupHTest {
         assertEquals(1, now(d, dead).controller());
         CardInstance mst = d.hand("Mystical Space Typhoon", 0);
         d.activate(0, mst, trap);
-        run(d);
-        assertEquals(ZoneType.BANISHED, zone(d, dead));
+        d.passAll();
+        assertEquals(ZoneType.BANISHED, zone(d, dead), "immédiat, sans nouvelle chaîne");
     }
 
     @Test
@@ -658,6 +658,44 @@ class WsupHTest {
         d.activate(0, hole);
         run(d);
         assertEquals(ZoneType.GRAVEYARD, zone(d, trap));
+    }
+
+    @Test
+    void reboneBanishesEvenWhenTheTrapReturnsToTheHand() {
+        RealDuel d = clean(1);
+        CardInstance dead = d.grave("Summoned Skull", 0);
+        CardInstance trap = d.setCard("Monster Rebone", 1);
+        CardInstance fly = d.hand("Primitive Butterfly", 0);
+        procedure(d, 0, fly);
+        d.windowFor(1);
+        d.activate(1, trap, dead);
+        run(d);
+        CardInstance trunade = d.hand("Giant Trunade", 0);
+        d.activate(0, trunade);
+        d.passAll();
+        assertEquals(ZoneType.HAND, zone(d, trap));
+        assertEquals(ZoneType.BANISHED, zone(d, dead));
+    }
+
+    @Test
+    void soulResurrectionDestroysImmediatelyAndBothWays() {
+        RealDuel d = clean(1);
+        CardInstance elf = d.grave("Mystical Elf", 0);
+        CardInstance trap = d.setCard("Soul Resurrection", 0);
+        d.activate(0, trap, elf);
+        run(d);
+        CardInstance mst = d.hand("Mystical Space Typhoon", 0);
+        d.activate(0, mst, trap);
+        d.passAll();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, elf), "immédiat");
+        CardInstance elf2 = d.grave("Mystical Elf", 0);
+        CardInstance trap2 = d.setCard("Soul Resurrection", 0);
+        d.activate(0, trap2, elf2);
+        run(d);
+        CardInstance hole = d.hand("Dark Hole", 0);
+        d.activate(0, hole);
+        d.passAll();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, trap2));
     }
 
     // ---- Pendulum Rising ----

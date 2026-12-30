@@ -1676,6 +1676,16 @@ public final class EffectParts {
             };
         }
 
+        /** Appelé aussi pour le lot où la carte vient de quitter le Terrain, où qu'elle aille (EDOPro : EVENT_LEAVE_FIELD continu). */
+        default boolean alsoJustLeftField() { return false; }
+
+        static EventListener alsoJustLeftField(EventListener l) {
+            return new EventListener() {
+                public void on(EffectContext ctx, com.ygocraft.engine.event.DuelEvent e) { l.on(ctx, e); }
+                public boolean alsoJustLeftField() { return true; }
+            };
+        }
+
         /** Appelé aussi pour le lot où la carte vient d'aller du Terrain au Cimetière (EDOPro : EVENT_TO_GRAVE continu). */
         default boolean alsoJustSentToGraveyard() { return false; }
 

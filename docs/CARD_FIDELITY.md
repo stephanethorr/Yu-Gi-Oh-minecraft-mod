@@ -7,8 +7,7 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
 
 ## Écarts restants (connus)
 
-- Monster Rebone : le bannissement du monstre et la destruction du Piège passent par une chaîne (déclencheurs obligatoires, comme Soul Resurrection) au lieu de s'appliquer immédiatement (EDOPro) : un observateur ne tourne pas sur une carte partie ailleurs qu'au Cimetière.
-Autres : aucun (étape 22f). Corrigés depuis l’audit :
+Aucun (étape 22f). Corrigés depuis l’audit :
 
 - **Choix d'option** dans le duel (boutons) : position Attaque / Défense proposée pour toutes les Invocations
   Spéciales — par effet (Monster Reborn, Polymerization, Elegant Egotist) et par procédure (Gate Guardian, Moths,

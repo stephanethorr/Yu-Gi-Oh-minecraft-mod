@@ -248,18 +248,18 @@ final class CrosScriptsH {
                                 ctx.setCardCounter(t, "rebone", ctx.source().uid + 1);
                             }
                         }),
-                // Comme Soul Resurrection : déclencheurs obligatoires (le Piège peut avoir quitté le Terrain pour n'importe où).
-                on("left", TRIGGER).threatensMonsters(EffectParts.MonsterThreat.ANY_MONSTER)
-                        .when((ctx, e) -> e instanceof DuelEvent.CardMoved m && m.uid() == ctx.source().uid && m.from().isOnField() && !m.to().isOnField())
-                        .resolve(ctx -> {
-                            int uid = ctx.previousCardCounter(ctx.source(), "linked") - 1;
-                            CardInstance t = uid < 0 ? null : ctx.state().card(uid);
-                            if (t != null && t.zone() == ZoneType.MONSTER_ZONE && ctx.cardCounter(t, "rebone") == ctx.source().uid + 1) ctx.banish(t);
-                        }),
-                on("monster_left", TRIGGER)
-                        .when((ctx, e) -> up(ctx.source()) && e instanceof DuelEvent.CardMoved m && m.from() == ZoneType.MONSTER_ZONE
-                                && ctx.cardCounter(ctx.source(), "linked") == m.uid() + 1)
-                        .resolve(ctx -> { if (ctx.source().zone().isOnField()) ctx.destroy(ctx.source()); }));
+                // EDOPro : deux effets continus, sans chaîne.
+                on("left", CONTINUOUS).onEvent(EffectParts.EventListener.alsoJustLeftField((ctx, e) -> {
+                    if (!(e instanceof DuelEvent.CardMoved m) || m.uid() != ctx.source().uid || !m.from().isOnField() || m.to().isOnField()
+                            || ctx.wasNegatedWhenItLeftTheField(ctx.source())) return;
+                    int uid = ctx.previousCardCounter(ctx.source(), "linked") - 1;
+                    CardInstance t = uid < 0 ? null : ctx.state().card(uid);
+                    if (t != null && t.zone() == ZoneType.MONSTER_ZONE && ctx.cardCounter(t, "rebone") == ctx.source().uid + 1) ctx.banish(t);
+                })),
+                on("monster_left", CONTINUOUS).onEvent((ctx, e) -> {
+                    if (up(ctx.source()) && e instanceof DuelEvent.CardMoved m && m.from() == ZoneType.MONSTER_ZONE && !m.to().isOnField()
+                            && ctx.cardCounter(ctx.source(), "linked") == m.uid() + 1) ctx.destroy(ctx.source());
+                }));
 
         // Pendulum Rising
         add(r, 74926274L, on("activate", CARD_ACTIVATION).hardOncePerTurn().specialSummons()
