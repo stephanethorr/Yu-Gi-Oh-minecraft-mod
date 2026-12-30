@@ -2254,6 +2254,8 @@ public final class DuelEngine {
         if (!state.chain().isEmpty() && state.chain().top().controller() != player
                 && state.chain().top().effect().type() != EffectType.CARD_ACTIVATION
                 && restricted(state.chain().top().source(), EffectParts.RestrictionKind.OPPONENT_CANNOT_RESPOND_TO_EFFECTS)) return false;   // Zektarrow
+        if (!state.chain().isEmpty() && state.chain().top().effect().type() == EffectType.CARD_ACTIVATION
+                && opponentMayNotRespond(player, state.chain().top().source())) return false;   // Dance Princess of the Nekroz
         // effet d'une carte annulée (sous Skill Drain, un monstre peut quand même activer son effet : annulé à la résolution)
         if (e.type() != EffectType.CARD_ACTIVATION && effectsNegatedBesidesSkillDrain(c)) return false;   // Skill Drain seul : encore activable
         if (e.oncePerTurn() && softOptUsed.contains(softKey(c, e))) return false;
@@ -3216,6 +3218,19 @@ public final class DuelEngine {
     }
 
     /** Gravekeeper's Chief : {@code player} a déjà un autre exemplaire face recto. */
+    /** Une carte adverse de {@code player} interdit-elle de répondre à l'activation de {@code activated} ? */
+    private boolean opponentMayNotRespond(int player, CardInstance activated) {
+        EffectParts.RestrictionKind kind = EffectParts.RestrictionKind.OPPONENT_CANNOT_RESPOND_TO_THIS_ACTIVATION;
+        if (!anyDeclares(kind)) return false;
+        for (CardInstance src : state.player(DuelState.opponentOf(player)).monsters()) {
+            if (!src.isFaceUp() || !mayDeclare(src, kind) || effectsNegated(src)) continue;
+            for (EffectDefinition e : effectsOf(src))
+                if (e.restriction() != null && e.restriction().kind() == kind
+                        && e.restriction().affected().test(new Ctx(src, src.controller(), List.of()), activated)) return true;
+        }
+        return false;
+    }
+
     private boolean uniqueCopyControlled(CardInstance c, int player) {
         if (hasOwnRule(c, EffectParts.RestrictionKind.UNIQUE_ON_FIELD))
             return state.monstersOnField().stream().anyMatch(m -> m != c && m.isFaceUp() && m.data.id() == c.data.id());
@@ -4358,6 +4373,7 @@ public final class DuelEngine {
             }
             if (sub != null && sub.zone() == ZoneType.MONSTER_ZONE && tributesInstead(c)) {   // Cusillu : Sacrifice, LP adverses divisés par 2
                 recordTribute(sub, c.controller());
+                events.add(new DuelEvent.TributedByEffect(sub.uid));
                 graveByEffect(sub);
                 int foe = DuelState.opponentOf(c.controller());
                 changeLp(foe, -(state.player(foe).lifePoints() / 2));
@@ -4694,6 +4710,7 @@ public final class DuelEngine {
         }
         if (sub.zone() == ZoneType.MONSTER_ZONE && hasOwnRule(victim, EffectParts.RestrictionKind.MAY_TRIBUTE_INSTEAD)) {
             recordTribute(sub, victim.controller());
+            events.add(new DuelEvent.TributedByEffect(sub.uid));
             graveByEffect(sub);
             return;
         }
@@ -10006,6 +10023,7 @@ public final class DuelEngine {
             recordTribute(c, controller);
             effectTributedAt.put(c.uid, state.turnNumber());
             if (activationCost) events.add(new DuelEvent.TributedForCost(c.uid, c.controller(), source.uid));
+            else events.add(new DuelEvent.TributedByEffect(c.uid));
             moveCard(c, ZoneType.GRAVEYARD, -1);
             costSent(c);
         }
@@ -11436,16 +11454,43 @@ public final class DuelEngine {
             if (ritualAnywhere) own = own.stream().filter(t -> !(t.zone() == ZoneType.MONSTER_ZONE && t.isFaceUp())).toList();
             if (!own.isEmpty() && !materialsUsable(own, true) || tributes.stream().anyMatch(t -> !grave.contains(t) && cannotBeTributed(t, false))
                     || new HashSet<>(tributes).size() != tributes.size()) return false;
+            if (tributes.stream().anyMatch(t -> com.ygocraft.engine.summon.MaterialRules.ritualForbids(ritual.data, t.data, effectiveLevel(t)))) return false;
             if (!(tributes.size() == 1 && ritualAlone(tributes.getFirst(), ritual))
                     && !com.ygocraft.engine.summon.MaterialRules.ritual(ritual.data, tributes.stream().map(m -> m.data).toList(), exactLevels,
                     effectiveLevel(ritual), tributes.stream().map(DuelEngine.this::effectiveLevel).toList()))
                 return false;
             if (!procedureSummon(ritual, tributes, SummonType.RITUAL)) return false;
+            djinnMarks(ritual, tributes);
+            return true;
+        }
+
+        private void djinnMarks(CardInstance ritual, List<CardInstance> tributes) {
             // le verrou d'Invocation Spéciale est celui du Djinn Releaser, pas celui du Demolisher ni des monstres « Rituel depuis le Cimetière »
             if (tributes.stream().anyMatch(t -> hasOwnRule(t, EffectParts.RestrictionKind.RITUAL_TRIBUTE_FROM_GRAVEYARD)
                     && !hasOwnRule(t, EffectParts.RestrictionKind.RITUAL_SHIELD_FROM_OTHER_PLAYER))) setCardCounter(ritual, "djinn_lock", controller + 1);
             if (tributes.stream().anyMatch(t -> hasOwnRule(t, EffectParts.RestrictionKind.RITUAL_SHIELD_FROM_OTHER_PLAYER)))
                 setCardCounter(ritual, "djinn_shield", controller + 1);
+        }
+
+        @Override public boolean ritualSummonAll(List<CardInstance> rituals, List<CardInstance> materials) {
+            if (rituals.isEmpty() || new HashSet<>(rituals).size() != rituals.size() || new HashSet<>(materials).size() != materials.size()) return false;
+            for (CardInstance r : rituals)
+                if (r.zone() != ZoneType.HAND && r.zone() != ZoneType.GRAVEYARD || r.controller() != controller || materials.contains(r)
+                        || prohibited(r) || !ritualAllowed(r) || materials.stream().anyMatch(m ->
+                        com.ygocraft.engine.summon.MaterialRules.ritualForbids(r.data, m.data, effectiveLevel(m)))) return false;
+            List<CardInstance> own = materials.stream().filter(m -> (m.zone() == ZoneType.HAND || m.zone() == ZoneType.MONSTER_ZONE) && m != borrowedTribute()).toList();
+            if (!own.isEmpty() && !materialsUsable(own, true) || materials.stream().anyMatch(m -> m.zone() != ZoneType.GRAVEYARD
+                    && m.zone() != ZoneType.EXTRA_DECK && cannotBeTributed(m, false))) return false;
+            if (materials.stream().anyMatch(m -> m.zone() == ZoneType.GRAVEYARD) && !canBanishFromGraveyard(controller)) return false;
+            PlayerState mine = state.player(controller);
+            long freed = materials.stream().filter(m -> m.zone() == ZoneType.MONSTER_ZONE && m.controller() == controller && m.sequence() < PlayerState.MONSTER_ZONES).count();
+            long free = java.util.stream.IntStream.range(0, PlayerState.MONSTER_ZONES).filter(mine::monsterZoneUsable).count() + freed;
+            if (free < rituals.size() || !mine.roomForMonster((int) freed - rituals.size() + 1)) return false;
+            if (!procedureSummon(rituals.getFirst(), materials, SummonType.RITUAL)) return false;
+            for (CardInstance r : rituals.subList(1, rituals.size())) {
+                if (procedureSummon(r, List.of(), SummonType.RITUAL)) ritualCounts.put(r.uid, new int[]{r.incarnation(), materials.size()});
+            }
+            for (CardInstance r : rituals) if (r.zone() == ZoneType.MONSTER_ZONE) djinnMarks(r, materials);
             return true;
         }
 
@@ -11567,9 +11612,14 @@ public final class DuelEngine {
                     ? !com.ygocraft.engine.summon.ExtraDeckZones.allowed(state, controller, monster.data, false).isEmpty()
                     : ps.freeMonsterZone() >= 0;
             if (!roomNow && !freesZone || materialsTo == ZoneType.BANISHED && noBanishing()) return false;
-            if (type == SummonType.RITUAL) for (CardInstance m : materials) recordTribute(m, controller);
+            if (type == SummonType.RITUAL) for (CardInstance m : materials) {
+                if (m.zone() == ZoneType.EXTRA_DECK) continue;             // envoyé au Cimetière, pas Sacrifié (Nekroz Kaleidoscope)
+                recordTribute(m, controller);
+                if (m.zone() != ZoneType.GRAVEYARD) events.add(new DuelEvent.TributedByEffect(m.uid));
+            }
             if (type == SummonType.RITUAL && ruleActive(EffectParts.RestrictionKind.RITUAL_TRIBUTES_TO_DECK)) {     // Samsara
-                for (CardInstance m : materials) if (m.data.isExtraDeck()) moveCard(m, ZoneType.EXTRA_DECK, -1); else sendToDeckBottom(m);
+                for (CardInstance m : materials) if (m.zone() == ZoneType.EXTRA_DECK) moveCard(m, ZoneType.GRAVEYARD, -1);
+                else if (m.data.isExtraDeck()) moveCard(m, ZoneType.EXTRA_DECK, -1); else sendToDeckBottom(m);
                 shuffleDeck(0);
                 shuffleDeck(1);
             } else for (CardInstance m : materials) {

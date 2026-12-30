@@ -519,6 +519,11 @@ public interface EffectContext {
     boolean ritualSummon(CardInstance ritual, List<CardInstance> tributes, boolean exactLevels);
     /** Invocation Rituelle depuis la main sans Sacrifice : le prix est payé par la carte (Gishki Photomirror). */
     boolean ritualSummonWithoutTributes(CardInstance ritual);
+    /**
+     * Rituel(s) depuis la main ou le Cimetière, Invoqués ensemble ; {@code materials} : main/Terrain Sacrifiés, Cimetière bannis,
+     * Extra Deck envoyés au Cimetière. Les Niveaux sont vérifiés par le script (Nekroz).
+     */
+    boolean ritualSummonAll(List<CardInstance> rituals, List<CardInstance> materials);
     /** Rituel dont les Sacrifices sont des monstres face recto de l'un ou l'autre Terrain, Niveaux exacts (Forbidden Arts of the Gishki). */
     boolean ritualSummonFromEitherField(CardInstance ritual, List<CardInstance> tributes);
 

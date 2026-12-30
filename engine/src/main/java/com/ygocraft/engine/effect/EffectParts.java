@@ -1431,6 +1431,8 @@ public final class EffectParts {
         SUMMON_CANNOT_BE_NEGATED,
         /** les monstres concernés ne peuvent pas être détruits par les effets des monstres de l'adversaire (Soltite) */
         CANNOT_BE_DESTROYED_BY_OPPONENT_MONSTERS,
+        /** l'adversaire ne peut rien activer en réponse à l'activation d'une carte concernée (Dance Princess of the Nekroz) */
+        OPPONENT_CANNOT_RESPOND_TO_THIS_ACTIVATION,
         /** règle de la carte : comme Matériel Xyz, peut aussi compter comme Niveau 5 (Star Drawing) ; filtre non utilisé */
         MAY_BE_LEVEL_5_FOR_XYZ,
         /** ce tour, le joueur ne peut Invoquer Spécialement que par Invocation Xyz (Message in a Bottle) ; filtre non utilisé */

@@ -677,6 +677,7 @@ public final class MrlScripts {
      */
     private static boolean canRitual(EffectContext ctx, CardInstance ritual, boolean exact, int total) {
         List<CardInstance> pool = tributePool(ctx, ritual);
+        pool.removeIf(t -> com.ygocraft.engine.summon.MaterialRules.ritualForbids(ritual.data, t.data, ctx.level(t)));   // « without using … »
         if (pool.stream().anyMatch(t -> ctx.ritualAlone(t, ritual))) return true;
         int need = total > 0 ? total : ctx.level(ritual);   // Niveaux actuels (A Legendary Ocean, Cost Down)
         boolean free = ctx.state().player(ctx.controller()).freeMonsterZone() >= 0;
