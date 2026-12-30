@@ -112,8 +112,7 @@ class SeceETest {
         CardInstance a = d.monster(ANTRA, 0);
         CardInstance s = d.grave(SEITSEMAS, 0), t = d.grave(SEITSEMAS, 0);
         CardInstance big = d.hand(ONUNCU, 0);
-        procedure(d, 0, big);
-        pick(d, a, s, t);
+        procedure(d, 0, big, a, s, t);
         d.settle();
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, big));
         assertEquals(ZoneType.BANISHED, zone(d, a));
