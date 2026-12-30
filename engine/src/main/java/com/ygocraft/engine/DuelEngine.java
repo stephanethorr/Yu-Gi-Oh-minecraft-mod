@@ -1924,11 +1924,11 @@ public final class DuelEngine {
     }
 
     /** « You cannot Special Summon … » ce tour-ci : sauf par la carte elle-même (Pot of Duality) ou par une carte du même nom. */
-    private boolean pendulumSummoning;                        // Pot of Riches : l'Invocation Pendule reste permise
+    private boolean pendulumExempt;                        // Pot of Riches : l'Invocation Pendule reste permise
 
     private boolean floatingSpecialSummonBan(int player) {
         return floatingRestrictions.stream().anyMatch(f -> (int) f[4] == player && (int) f[0] >= state.turnNumber()
-                && (f[1] == EffectParts.RestrictionKind.CONTROLLER_CANNOT_SPECIAL_SUMMON_EXCEPT_PENDULUM && !pendulumSummoning
+                && (f[1] == EffectParts.RestrictionKind.CONTROLLER_CANNOT_SPECIAL_SUMMON_EXCEPT_PENDULUM && !pendulumExempt
                 || f[1] == EffectParts.RestrictionKind.CONTROLLER_CANNOT_SPECIAL_SUMMON
                         && (resolving == null || resolving.source() != f[3])
                 || f[1] == EffectParts.RestrictionKind.CONTROLLER_CANNOT_SPECIAL_SUMMON_EXCEPT_SAME_NAME
@@ -2143,8 +2143,8 @@ public final class DuelEngine {
 
     /** Monstres que {@code player} peut Invoquer par Pendule maintenant (main et Extra Deck face recto) ; vide sinon. */
     public List<Integer> pendulumCandidates(int player) {
-        pendulumSummoning = true;
-        try { return pendulumCandidatesNow(player); } finally { pendulumSummoning = false; }
+        pendulumExempt = true;
+        try { return pendulumCandidatesNow(player); } finally { pendulumExempt = false; }
     }
 
     private List<Integer> pendulumCandidatesNow(int player) {
@@ -2165,8 +2165,8 @@ public final class DuelEngine {
     public int pendulumScale(int uid) { return scaleOf(state.card(uid)); }
 
     private String pendulumSummon(int player, List<Integer> uids, List<Integer> zones) {
-        pendulumSummoning = true;
-        try { return pendulumSummonNow(player, uids, zones); } finally { pendulumSummoning = false; }
+        pendulumExempt = true;
+        try { return pendulumSummonNow(player, uids, zones); } finally { pendulumExempt = false; }
     }
 
     private String pendulumSummonNow(int player, List<Integer> uids, List<Integer> zones) {
