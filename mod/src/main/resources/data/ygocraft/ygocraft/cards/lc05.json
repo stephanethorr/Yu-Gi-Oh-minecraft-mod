@@ -1,0 +1,121 @@
+{
+  "format": 1,
+  "set": "LC05",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-30",
+  "cards": [
+    {
+      "id": 64203620,
+      "set_number": "LC05-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Jormungardr the Nordic Serpent",
+        "fr": "Jörmungandr, Serpent Nordique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "level": 8,
+      "atk": 3000,
+      "def": 3000,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. If an \"Aesir\" monster is on the field, you can Special Summon this card (from your hand) to your opponent's side of the field in Defense Position. If an \"Aesir\" monster is not on the field, destroy this card. If this face-up Defense Position card you control is changed to face-up Attack Position: Take 3000 damage. This effect can only be used once while this card is face-up on the field.",
+        "fr": "Ni Invocable Normalement ni Posable. Si un monstre \"Ases\" est sur le Terrain, vous pouvez Invoquer Spécialement cette carte (depuis votre main) sur le Terrain de votre adversaire en Position de Défense. S'il n'y a pas de monstre \"Ases\" sur le Terrain, détruisez cette carte. Si cette carte en Position de Défense face recto que vous contrôlez est changée en Position d'Attaque face recto : recevez 3000 points de dommages. Cet effet ne peut être utilisé qu'une fois tant que cette carte est face recto sur le Terrain."
+      },
+      "image": {
+        "id": 64203620
+      }
+    },
+    {
+      "id": 91697229,
+      "set_number": "LC05-EN002",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Fenrir the Nordic Wolf",
+        "fr": "Fenrir, Loup Nordique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "beast",
+      "level": 10,
+      "atk": 4000,
+      "def": 4000,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. During your Main Phase 2, if an \"Aesir\" monster is on the field, you can Special Summon this card (from your hand) to your opponent's side of the field in Defense Position. If an \"Aesir\" monster is not on the field, destroy this card. At the start of your Battle Phase: Change all Defense Position monsters you control to face-up Attack Position. Both players take any battle damage involving this card.",
+        "fr": "Ni Invocable Normalement ni Posable. Durant votre Main Phase 2, si un monstre \"Ases\" est sur le Terrain, vous pouvez Invoquer Spécialement cette carte (depuis votre main) sur le Terrain de votre adversaire en Position de Défense. S'il n'y a pas de monstre \"Ases\" sur le Terrain, détruisez cette carte. Au début de votre Battle Phase : changez tous les monstres en Position de Défense que vous contrôlez en Position d'Attaque face recto. Chaque joueur reçoit des dommages de combat des attaques impliquant cette carte."
+      },
+      "image": {
+        "id": 91697229
+      }
+    },
+    {
+      "id": 27196937,
+      "set_number": "LC05-EN003",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Stardust Flash",
+        "fr": "Flash Poussière d'Étoile"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 \"Stardust\" monster in your Graveyard; Special Summon it.",
+        "fr": "Ciblez 1 monstre \"Poussière d'Étoile\" dans votre Cimetière ; Invoquez-le Spécialement."
+      },
+      "image": {
+        "id": 27196937
+      }
+    },
+    {
+      "id": 73580471,
+      "set_number": "LC05-EN004",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Black Rose Dragon",
+        "fr": "Dragon Rose Noire"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "dragon",
+      "level": 7,
+      "atk": 2400,
+      "def": 1800,
+      "text": {
+        "en": "1 Tuner + 1+ non-Tuner monsters\r\nWhen this card is Synchro Summoned: You can destroy all cards on the field. Once per turn: You can banish 1 Plant monster from your GY, then target 1 Defense Position monster your opponent controls; change that target to face-up Attack Position, and if you do, its ATK becomes 0 until the end of this turn.",
+        "fr": "1 Syntoniseur + 1+ monstre non-Syntoniseur\nLorsque cette carte est Invoquée par Synchronisation : vous pouvez détruire toutes les cartes sur le Terrain. Une fois par tour : vous pouvez bannir 1 monstre Plante depuis votre Cimetière, puis ciblez 1 monstre en Position de Défense contrôlé par votre adversaire ; changez la cible en Position d'Attaque face recto, et si vous le faites, son ATK devient 0 jusqu'à la fin de ce tour."
+      },
+      "image": {
+        "id": 73580471
+      }
+    },
+    {
+      "id": 35952884,
+      "set_number": "LC05-EN005",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Shooting Quasar Dragon",
+        "fr": "Dragon Quasar Filant"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 12,
+      "atk": 4000,
+      "def": 4000,
+      "text": {
+        "en": "1 Tuner Synchro Monster + 2 or more non-Tuner Synchro Monsters\nMust be Synchro Summoned, and cannot be Special Summoned by other ways. This card's maximum number of attacks per Battle Phase equals the number of non-Tuner monsters used as its Synchro Material. Once per turn, during either player's turn, when a card or effect is activated: You can negate the activation, and if you do, destroy it. When this card leaves the field: You can Special Summon 1 \"Shooting Star Dragon\" from your Extra Deck.",
+        "fr": "1 Monstre Synchro Syntoniseur + 2 Monstres Synchro non-Syntoniseur ou plus\nUniquement Invocable par Synchronisation et non Invocable Spécialement autrement. Le nombre maximum d'attaques par Battle Phase de cette carte est égal au nombre de monstres non-Syntoniseur utilisés comme Matériels de Synchro. Une fois par tour, durant le tour de chaque joueur, lorsqu'une carte ou un effet est activé : vous pouvez annuler l'activation, et si vous le faites, détruisez-la. Lorsque cette carte quitte le Terrain : vous pouvez Invoquer Spécialement 1 \"Dragon Étoile Filante\" depuis votre Extra Deck."
+      },
+      "image": {
+        "id": 35952884
+      }
+    }
+  ]
+}

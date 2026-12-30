@@ -486,7 +486,15 @@ public final class SealedBoosters {
             new Bundled("ygocraft:j1408_special", "Weekly Shonen Jump August 2014 membership promotional card"),
             new Bundled("ygocraft:yf06_special", "Yu-Gi-Oh! 5D's Volume 6 promotional card"),
             new Bundled("ygocraft:ycsw14_special", "Yu-Gi-Oh! Championship Series 2014 Prize Card"),
-            new Bundled("ygocraft:dude_special", "Duelist Alliance: Deluxe Edition"));
+            new Bundled("ygocraft:dude_special", "Duelist Alliance: Deluxe Edition"),
+            new Bundled("ygocraft:j1411_special", "Weekly Shonen Jump November 2014 membership promotional card"),
+            new Bundled("ygocraft:sdgr_special", "Geargia Rampage Structure Deck"),
+            new Bundled("ygocraft:lc05_special", "Legendary Collection 5D's"),
+            new Bundled("ygocraft:lc5d_special", "Legendary Collection 5D's Mega Pack"),
+            new Bundled("ygocraft:nechp_special", "The New Challengers Sneak Peek Participation Card"),
+            new Bundled("ygocraft:nech_classic", "The New Challengers"),
+            new Bundled("ygocraft:nkrt_special", "Noble Knights of the Round Table Box Set"),
+            new Bundled("ygocraft:ap06_special", "Astral Pack Six"));
 
     /**
      * Ce qui peut se trouver tout seul (coffres, Booster aléatoire) : les extensions principales seulement, ni produit

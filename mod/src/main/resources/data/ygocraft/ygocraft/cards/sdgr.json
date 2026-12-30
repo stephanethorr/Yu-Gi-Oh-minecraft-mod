@@ -1,0 +1,773 @@
+{
+  "format": 1,
+  "set": "SDGR",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-30",
+  "cards": [
+    {
+      "id": 45286019,
+      "set_number": "SDGR-EN001",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Geargiano Mk-III",
+        "fr": "Geargiano Mk-III"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 3,
+      "atk": 1000,
+      "def": 1000,
+      "text": {
+        "en": "When this card is Special Summoned by the effect of a \"Geargia\" card: You can Special Summon 1 \"Geargia\" monster from your hand or Graveyard in Defense Position, except \"Geargiano Mk-III\", but its effects are negated. You can only use this effect of \"Geargiano Mk-III\" once per turn. You cannot Special Summon monsters the turn you activate this effect, except \"Geargia\" monsters.",
+        "fr": "Lorsque cette carte est Invoquée Spécialement par l'effet d'une carte \"Geargia\" : vous pouvez Invoquer Spécialement 1 monstre \"Geargia\" (\"Geargiano Mk-III\" exclu) depuis votre main ou Cimetière en Position de Défense, mais ses effets sont annulés. Vous ne pouvez utiliser cet effet de \"Geargiano Mk-III\" qu'une fois par tour. Vous ne pouvez pas Invoquer Spécialement de monstres (monstres \"Geargia\" exclus) le tour où vous activez cet effet."
+      },
+      "image": {
+        "id": 45286019
+      }
+    },
+    {
+      "id": 72370114,
+      "set_number": "SDGR-EN002",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Geargiattacker",
+        "fr": "Geargiattaquant"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 4,
+      "atk": 1900,
+      "def": 100,
+      "text": {
+        "en": "Once per turn: You can change this card to face-down Defense Position. When this card is flipped face-up: You can destroy any number of Spell/Trap Cards on the field, up to the number of other \"Geargia\" monsters you control.",
+        "fr": "Une fois par tour : vous pouvez changer cette carte en Position de Défense face verso. Lorsque cette carte est retournée face recto : vous pouvez détruire un nombre de votre choix de Cartes Magie/Piège sur le Terrain, inférieur ou égal au nombre d'autres monstres \"Geargia\" que vous contrôlez."
+      },
+      "image": {
+        "id": 72370114
+      }
+    },
+    {
+      "id": 47687766,
+      "set_number": "SDGR-EN003",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Geargiauger",
+        "fr": "Geargiaforeuse"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 4,
+      "atk": 500,
+      "def": 500,
+      "text": {
+        "en": "When this card is Normal Summoned: You can add 1 Level 4 EARTH Machine-Type monster from your Deck to your hand, except \"Geargiauger\", also you cannot declare attacks, nor Special Summon monsters except Machine-Type monsters, for the rest of this turn.",
+        "fr": "Lorsque cette carte est Invoquée Normalement : vous pouvez ajouter 1 monstre TERRE de Type Machine de Niveau 4 (\"Geargiaforeuse\" exclu) depuis votre Deck à votre main, et aussi, vous ne pouvez ni déclarer d'attaque ni Invoquer Spécialement de monstres (monstres de Type Machine exclus) le reste de ce tour."
+      },
+      "image": {
+        "id": 47687766
+      }
+    },
+    {
+      "id": 71786742,
+      "set_number": "SDGR-EN004",
+      "rarity": "common",
+      "name": {
+        "en": "Geargiano",
+        "fr": "Geargiano"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 3,
+      "atk": 500,
+      "def": 1000,
+      "text": {
+        "en": "You can Tribute this card, then target 1 Level 4 Machine-Type monster in your Graveyard; Special Summon it, but its effects are negated.",
+        "fr": "Vous pouvez Sacrifier cette carte, puis ciblez 1 monstre de Type Machine de Niveau 4 dans votre Cimetière ; Invoquez-le Spécialement, mais ses effets sont annulés."
+      },
+      "image": {
+        "id": 71786742
+      }
+    },
+    {
+      "id": 1045143,
+      "set_number": "SDGR-EN005",
+      "rarity": "common",
+      "name": {
+        "en": "Geargiano Mk-II",
+        "fr": "Geargiano Mk-II"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 3,
+      "atk": 1000,
+      "def": 500,
+      "text": {
+        "en": "When this card is Normal or Flip Summoned: You can Special Summon 1 \"Geargia\" monster from your hand or Graveyard in Defense Position.",
+        "fr": "Lorsque cette carte est Invoquée Normalement ou par Flip : vous pouvez Invoquer Spécialement 1 monstre \"Geargia\" depuis votre main ou Cimetière en Position de Défense."
+      },
+      "image": {
+        "id": 1045143
+      }
+    },
+    {
+      "id": 47030842,
+      "set_number": "SDGR-EN006",
+      "rarity": "common",
+      "name": {
+        "en": "Geargiaccelerator",
+        "fr": "Geargiaccélérateur"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 4,
+      "atk": 1400,
+      "def": 800,
+      "text": {
+        "en": "If you control a \"Geargia\" monster, you can Special Summon this card (from your hand) in Defense Position. When this card is sent from the field to the Graveyard: You can target 1 \"Geargia\" monster in your Graveyard, except \"Geargiaccelerator\"; add that target to your hand.",
+        "fr": "Si vous contrôlez un monstre \"Geargia\", vous pouvez Invoquer Spécialement cette carte (depuis votre main) en Position de Défense. Lorsque cette carte est envoyée depuis le Terrain au Cimetière : vous pouvez cibler 1 monstre \"Geargia\" (\"Geargiaccélérateur\" exclu) dans votre Cimetière ; ajoutez la cible à votre main."
+      },
+      "image": {
+        "id": 47030842
+      }
+    },
+    {
+      "id": 73428497,
+      "set_number": "SDGR-EN007",
+      "rarity": "common",
+      "name": {
+        "en": "Geargiarsenal",
+        "fr": "Geargiarsenal"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 4,
+      "atk": 1500,
+      "def": 500,
+      "text": {
+        "en": "This card gains 200 ATK for each \"Geargia\" monster you control. You can Tribute this card; Special Summon 1 \"Geargia\" monster from your Deck in Defense Position, except \"Geargiarsenal\".",
+        "fr": "Cette carte gagne 200 ATK pour chaque monstre \"Geargia\" que vous contrôlez. Vous pouvez Sacrifier cette carte ; Invoquez Spécialement 1 monstre \"Geargia\" (\"Geargiarsenal\" exclu) depuis votre Deck en Position de Défense."
+      },
+      "image": {
+        "id": 73428497
+      }
+    },
+    {
+      "id": 923596,
+      "set_number": "SDGR-EN008",
+      "rarity": "common",
+      "name": {
+        "en": "Geargiarmor",
+        "fr": "Geargiarmure"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 4,
+      "atk": 1100,
+      "def": 1900,
+      "text": {
+        "en": "Once per turn: You can change this card to face-down Defense Position. When this card is flipped face-up: You can add 1 \"Geargia\" monster from your Deck to your hand, except \"Geargiarmor\".",
+        "fr": "Une fois par tour : vous pouvez changer cette carte en Position de Défense face verso. Lorsque cette carte est retournée face recto : vous pouvez ajouter 1 monstre \"Geargia\" (\"Geargiarmure\" exclu) depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 923596
+      }
+    },
+    {
+      "id": 41172955,
+      "set_number": "SDGR-EN009",
+      "rarity": "common",
+      "name": {
+        "en": "Green Gadget",
+        "fr": "Gadget Vert"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 4,
+      "atk": 1400,
+      "def": 600,
+      "text": {
+        "en": "When this card is Normal or Special Summoned: You can add 1 \"Red Gadget\" from your Deck to your hand.",
+        "fr": "Lorsque cette carte est Invoquée Normalement ou Spécialement : vous pouvez ajouter 1 \"Gadget Rouge\" depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 41172955
+      }
+    },
+    {
+      "id": 86445415,
+      "set_number": "SDGR-EN010",
+      "rarity": "common",
+      "name": {
+        "en": "Red Gadget",
+        "fr": "Gadget Rouge"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 4,
+      "atk": 1300,
+      "def": 1500,
+      "text": {
+        "en": "When this card is Normal or Special Summoned: You can add 1 \"Yellow Gadget\" from your Deck to your hand.",
+        "fr": "Lorsque cette carte est Invoquée Normalement ou Spécialement : vous pouvez ajouter 1 \"Gadget Jaune\" depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 86445415
+      }
+    },
+    {
+      "id": 13839120,
+      "set_number": "SDGR-EN011",
+      "rarity": "common",
+      "name": {
+        "en": "Yellow Gadget",
+        "fr": "Gadget Jaune"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 4,
+      "atk": 1200,
+      "def": 1200,
+      "text": {
+        "en": "When this card is Normal or Special Summoned: You can add 1 \"Green Gadget\" from your Deck to your hand.",
+        "fr": "Lorsque cette carte est Invoquée Normalement ou Spécialement : vous pouvez ajouter 1 \"Gadget Vert\" depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 13839120
+      }
+    },
+    {
+      "id": 86321248,
+      "set_number": "SDGR-EN012",
+      "rarity": "common",
+      "name": {
+        "en": "Ancient Gear Gadjiltron Chimera",
+        "fr": "Chimère Gadjiltron Rouages Ancients"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 6,
+      "atk": 2300,
+      "def": 1300,
+      "text": {
+        "en": "This card gains the appropriate effects if you Normal Summon it by Tributing these monsters.\n● Green Gadget: This card gains 300 ATK.\n● Red Gadget: If this card inflicts battle damage to your opponent by a direct attack: Inflict 500 damage to your opponent.\n● Yellow Gadget: If this card destroys an opponent's monster by battle: Inflict 700 damage to your opponent.",
+        "fr": "Cette carte gagne les effets appropriés si vous l'Invoquez Normalement en Sacrifiant ces monstres.\n●Gadget Vert : Cette carte gagne 300 ATK.\n●Gadget Rouge : Si cette carte inflige des dommages de combat à votre adversaire par une attaque directe : infligez 500 points de dommages à votre adversaire.\n●Gadget Jaune : Si cette carte détruit un monstre de votre adversaire au combat : infligez 700 points de dommages à votre adversaire."
+      },
+      "image": {
+        "id": 86321248
+      }
+    },
+    {
+      "id": 50933533,
+      "set_number": "SDGR-EN013",
+      "rarity": "common",
+      "name": {
+        "en": "Ancient Gear Gadjiltron Dragon",
+        "fr": "Dragon Gadjiltron Rouages Ancients"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 8,
+      "atk": 3000,
+      "def": 2000,
+      "text": {
+        "en": "If this card attacks, your opponent cannot activate any Spell/Trap Cards until the end of the Damage Step. This card gains the appropriate effects if you Normal Summon it by Tributing these monsters.\n● Green Gadget: If this card attacks a Defense Position monster, inflict piercing battle damage to your opponent. \n● Red Gadget: If this card inflicts battle damage to your opponent: Inflict 400 damage to your opponent. \n● Yellow Gadget: If this card destroys an opponent's monster by battle: Inflict 600 damage to your opponent.",
+        "fr": "Si cette carte attaque, votre adversaire ne peut pas activer de Cartes Magie/Piège jusqu'à la fin de la Damage Step. Cette carte gagne les effets appropriés si vous l'Invoquez Normalement en Sacrifiant ces monstres.\n●Gadget Vert : Si cette carte attaque un monstre en Position de Défense, infligez des dommages de combat perçants à votre adversaire.\n●Gadget Rouge : Si cette carte inflige des dommages de combat à votre adversaire : infligez 400 points de dommages à votre adversaire.\n●Gadget Jaune : Si cette carte détruit un monstre de votre adversaire au combat : infligez 600 points de dommages à votre adversaire."
+      },
+      "image": {
+        "id": 50933533
+      }
+    },
+    {
+      "id": 42851643,
+      "set_number": "SDGR-EN014",
+      "rarity": "common",
+      "name": {
+        "en": "Jumbo Drill",
+        "fr": "Foreuse Jumbo"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 4,
+      "atk": 1800,
+      "def": 100,
+      "text": {
+        "en": "When this card is Normal Summoned: You can increase the Levels of all Machine-Type monsters you currently control by 1. If this card attacks a Defense Position monster, inflict piercing battle damage to your opponent. If this card attacks, it is changed to Defense Position at the end of the Damage Step.",
+        "fr": "Lorsque cette carte est Invoquée Normalement : vous pouvez augmenter le Niveau de tous les monstres de Type Machine que vous contrôlez actuellement de 1. Si cette carte attaque un monstre en Position de Défense, infligez des dommages de combat perçants à votre adversaire. Si cette carte attaque, à la fin de la Damage Step, elle est changée en Position de Défense."
+      },
+      "image": {
+        "id": 42851643
+      }
+    },
+    {
+      "id": 24419823,
+      "set_number": "SDGR-EN015",
+      "rarity": "common",
+      "name": {
+        "en": "Minefieldriller",
+        "fr": "Foreur de Terrain Miné"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 4,
+      "atk": 1500,
+      "def": 1500,
+      "text": {
+        "en": "When this face-up card you control leaves the field and is still in your possession: You can target 1 Field Spell Card in your Graveyard; add that target to your hand.",
+        "fr": "Lorsque cette carte face recto que vous contrôlez quitte le Terrain et est toujours en votre possession : vous pouvez cibler 1 Carte Magie de Terrain dans votre Cimetière ; ajoutez la cible à votre main."
+      },
+      "image": {
+        "id": 24419823
+      }
+    },
+    {
+      "id": 85087012,
+      "set_number": "SDGR-EN016",
+      "rarity": "common",
+      "name": {
+        "en": "Card Trooper",
+        "fr": "Soldat de Carte"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 3,
+      "atk": 400,
+      "def": 400,
+      "text": {
+        "en": "Once per turn: You can choose a number from 1 to 3, then send that many cards from the top of your Deck to the GY; this card gains 500 ATK for each card sent to the GY this way, until the end of this turn. If this card you control is destroyed and sent to your GY: Draw 1 card.",
+        "fr": "Une fois par tour : vous pouvez choisir un nombre entre 1 et 3, puis envoyez autant de cartes du dessus de votre Deck au Cimetière ; jusqu'à la fin de ce tour, cette carte gagne 500 ATK pour chaque carte envoyée au Cimetière de cette façon. Si cette carte que vous contrôlez est détruite et envoyée à votre Cimetière : piochez 1 carte."
+      },
+      "image": {
+        "id": 85087012
+      }
+    },
+    {
+      "id": 18964575,
+      "set_number": "SDGR-EN017",
+      "rarity": "common",
+      "name": {
+        "en": "Swift Scarecrow",
+        "fr": "Attaque de l'Épouvantail"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 1,
+      "atk": 0,
+      "def": 0,
+      "text": {
+        "en": "When an opponent's monster declares a direct attack (Quick Effect): You can discard this card; negate the attack, then end the Battle Phase.",
+        "fr": "Lorsqu'un monstre de l'adversaire déclare une attaque directe (Effet Rapide) : vous pouvez défausser cette carte ; annulez l'attaque, puis terminez la Battle Phase."
+      },
+      "image": {
+        "id": 18964575
+      }
+    },
+    {
+      "id": 31768112,
+      "set_number": "SDGR-EN018",
+      "rarity": "common",
+      "name": {
+        "en": "Oilman",
+        "fr": "Super Fuelman"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "union"
+      ],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 2,
+      "atk": 400,
+      "def": 400,
+      "text": {
+        "en": "Once per turn, you can either: Target 1 Machine-Type monster you control; equip this card to that target, OR: Unequip this card and Special Summon it in Attack Position. While equipped by this effect, if the equipped monster destroys an opponent's monster by battle: Draw 1 card. (A monster can only be equipped with 1 Union monster at a time. If the equipped monster would be destroyed, destroy this card instead.)",
+        "fr": "Une fois par tour, vous pouvez SOIT : ciblez 1 monstre de Type Machine que vous contrôlez ; équipez cette carte à la cible, SOIT : déséquipez cette carte et Invoquez-la Spécialement en Position d'Attaque. Tant qu'il est équipé par cet effet, si le monstre équipé détruit un monstre de votre adversaire au combat : piochez 1 carte. (Un monstre ne peut être équipé qu'avec 1 monstre Union à la fois. Si le monstre équipé va être détruit, détruisez cette carte à la place.)"
+      },
+      "image": {
+        "id": 31768112
+      }
+    },
+    {
+      "id": 23265594,
+      "set_number": "SDGR-EN019",
+      "rarity": "common",
+      "name": {
+        "en": "Heavy Mech Support Platform",
+        "fr": "Plateforme de Soutien des Engins Lourds"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "union"
+      ],
+      "attribute": "DARK",
+      "race": "machine",
+      "level": 3,
+      "atk": 500,
+      "def": 500,
+      "text": {
+        "en": "Once per turn, you can either: Target 1 Machine monster you control; equip this card to that target, OR: Unequip this card and Special Summon it. A monster equipped with this card gains 500 ATK/DEF, also if the equipped monster would be destroyed by battle or card effect, destroy this card instead.",
+        "fr": "Une fois par tour, vous pouvez SOIT : ciblez 1 monstre Machine que vous contrôlez ; équipez cette carte à la cible, SOIT : déséquipez cette carte et Invoquez-la Spécialement. Un monstre équipé avec cette carte gagne 500 ATK/DEF, et aussi, si le monstre équipé va être détruit au combat ou par un effet de carte, détruisez cette carte à la place."
+      },
+      "image": {
+        "id": 23265594
+      }
+    },
+    {
+      "id": 97017120,
+      "set_number": "SDGR-EN020",
+      "rarity": "common",
+      "name": {
+        "en": "Giant Rat",
+        "fr": "Rat Géant"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 4,
+      "atk": 1400,
+      "def": 1450,
+      "text": {
+        "en": "When this card is destroyed by battle and sent to the Graveyard: You can Special Summon 1 EARTH monster with 1500 or less ATK from your Deck, in Attack Position.",
+        "fr": "Lorsque cette carte est détruite au combat et envoyée au Cimetière : vous pouvez Invoquer Spécialement 1 monstre TERRE avec max. 1500 ATK depuis votre Deck en Position d'Attaque."
+      },
+      "image": {
+        "id": 97017120
+      }
+    },
+    {
+      "id": 37694547,
+      "set_number": "SDGR-EN021",
+      "rarity": "common",
+      "name": {
+        "en": "Geartown",
+        "fr": "Ville des Engrenages"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "Both players can Normal Summon \"Ancient Gear\" monsters for 1 less Tribute. When this card is destroyed and sent to the Graveyard: You can Special Summon 1 \"Ancient Gear\" monster from your hand, Deck, or Graveyard.",
+        "fr": "Chaque joueur peut Invoquer Normalement des monstres \"Rouages Ancients\" avec 1 Sacrifice en moins. Lorsque cette carte est détruite et envoyée au Cimetière : vous pouvez Invoquer Spécialement 1 monstre \"Rouages Ancients\" depuis votre main, Deck ou Cimetière."
+      },
+      "image": {
+        "id": 37694547
+      }
+    },
+    {
+      "id": 23171610,
+      "set_number": "SDGR-EN022",
+      "rarity": "common",
+      "name": {
+        "en": "Limiter Removal",
+        "fr": "Limiter Removal"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Double the ATK of all Machine monsters you currently control, until the end of this turn. During the End Phase of this turn, destroy those monsters.",
+        "fr": "Jusqu'à la fin de ce tour, doublez l'ATK de tous les monstres Machine que vous contrôlez actuellement. Durant la End Phase de ce tour, détruisez ces monstres."
+      },
+      "image": {
+        "id": 23171610
+      }
+    },
+    {
+      "id": 25518020,
+      "set_number": "SDGR-EN023",
+      "rarity": "common",
+      "name": {
+        "en": "Machine Assembly Line",
+        "fr": "Chaîne de Montage Robotique"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "All Machine-Type monsters on the field gain 200 ATK. Each time a face-up Machine-Type monster(s) on the field is destroyed by battle or card effect, place 2 Junk Counters on this card. You can send this card to the Graveyard, then target 1 Machine-Type monster in your Graveyard whose Level is less than or equal to the number of Junk Counters that were on this card; Special Summon that target.",
+        "fr": "Tous les monstres Machine sur le Terrain gagnent 200 ATK. Chaque fois qu'un ou plusieurs monstres Machine face recto sur le Terrain sont détruits au combat ou par un effet de carte, placez 2 Compteurs Robot sur cette carte. Vous pouvez envoyer cette carte au Cimetière, puis ciblez 1 monstre Machine dans votre Cimetière dont le Niveau est inférieur ou égal au nombre de Compteurs Robot qui étaient sur cette carte ; Invoquez Spécialement la cible."
+      },
+      "image": {
+        "id": 25518020
+      }
+    },
+    {
+      "id": 66788016,
+      "set_number": "SDGR-EN024",
+      "rarity": "common",
+      "name": {
+        "en": "Fissure",
+        "fr": "Fissure"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Destroy the 1 face-up monster your opponent controls that has the lowest ATK (your choice, if tied).",
+        "fr": "Détruisez le monstre face recto contrôlé par votre adversaire avec la plus faible ATK (en cas d'égalité, vous choisissez)."
+      },
+      "image": {
+        "id": 66788016
+      }
+    },
+    {
+      "id": 97169186,
+      "set_number": "SDGR-EN025",
+      "rarity": "common",
+      "name": {
+        "en": "Smashing Ground",
+        "fr": "Destruction Terrestre"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Destroy the 1 face-up monster your opponent controls that has the highest DEF (your choice, if tied).",
+        "fr": "Détruisez le monstre face recto contrôlé par votre adversaire avec la plus haute DEF (en cas d'égalité, vous choisissez)."
+      },
+      "image": {
+        "id": 97169186
+      }
+    },
+    {
+      "id": 43422537,
+      "set_number": "SDGR-EN026",
+      "rarity": "common",
+      "name": {
+        "en": "Double Summon",
+        "fr": "Double Invocation"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "You can conduct 2 Normal Summons/Sets this turn, not just 1.",
+        "fr": "Ce tour, vous pouvez mener 2 Invocations/Poses Normales, pas uniquement 1."
+      },
+      "image": {
+        "id": 43422537
+      }
+    },
+    {
+      "id": 31036355,
+      "set_number": "SDGR-EN027",
+      "rarity": "common",
+      "name": {
+        "en": "Creature Swap",
+        "fr": "Permutation de Créature"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Each player chooses 1 monster they control and switches control of those monsters with each other. Those monsters cannot change their battle positions for the rest of this turn.",
+        "fr": "Chaque joueur choisit 1 monstre qu'il contrôle et échange son contrôle avec celui choisi par l'adversaire. Le reste de ce tour, ces monstres ne peuvent pas changer de position de combat."
+      },
+      "image": {
+        "id": 31036355
+      }
+    },
+    {
+      "id": 73628505,
+      "set_number": "SDGR-EN028",
+      "rarity": "common",
+      "name": {
+        "en": "Terraforming",
+        "fr": "Terra Formation"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Add 1 Field Spell from your Deck to your hand.",
+        "fr": "Ajoutez 1 Magie de Terrain depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 73628505
+      }
+    },
+    {
+      "id": 6148016,
+      "set_number": "SDGR-EN029",
+      "rarity": "common",
+      "name": {
+        "en": "Geargiagear",
+        "fr": "Geargiagrenage"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Special Summon 2 \"Geargiano\" monsters from your Deck and increase their Levels by 1. You can only activate 1 \"Geargiagear\" per turn.",
+        "fr": "Invoquez Spécialement 2 monstres \"Geargiano\" depuis votre Deck et augmentez leur Niveau de 1. Vous ne pouvez activer qu'1 \"Geargiagrenage\" par tour."
+      },
+      "image": {
+        "id": 6148016
+      }
+    },
+    {
+      "id": 13955608,
+      "set_number": "SDGR-EN030",
+      "rarity": "common",
+      "name": {
+        "en": "Stronghold the Moving Fortress",
+        "fr": "Fortin, la Forteresse Ambulante"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Special Summon this card in Defense Position as an Effect Monster (Machine/EARTH/Level 4/ATK 0/DEF 2000). (This card is also still a Trap.) While you control \"Green Gadget\", \"Red Gadget\", and \"Yellow Gadget\", this card gains 3000 ATK.",
+        "fr": "Invoquez Spécialement cette carte en Position de Défense comme un Monstre à Effet (Type Machine/TERRE/Niveau 4/ATK 0/DEF 2000). (Cette carte est toujours aussi une Carte Piège.) Tant que vous contrôlez \"Gadget Vert\", \"Gadget Rouge\" et \"Gadget Jaune\", cette carte gagne 3000 ATK."
+      },
+      "image": {
+        "id": 13955608
+      }
+    },
+    {
+      "id": 68540058,
+      "set_number": "SDGR-EN031",
+      "rarity": "common",
+      "name": {
+        "en": "Metalmorph",
+        "fr": "Métalmorphe"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 face-up monster on the field; equip this card to that target. It gains 300 ATK/DEF. If it attacks, it gains ATK equal to half the ATK of the attack target, during damage calculation only.",
+        "fr": "Ciblez 1 monstre face recto sur le Terrain ; équipez cette carte à la cible. Il gagne 300 ATK/DEF. S'il attaque, il gagne une ATK égale à la moitié de l'ATK de la cible de l'attaque durant le calcul des dommages uniquement."
+      },
+      "image": {
+        "id": 68540058
+      }
+    },
+    {
+      "id": 12503902,
+      "set_number": "SDGR-EN032",
+      "rarity": "common",
+      "name": {
+        "en": "Rare Metalmorph",
+        "fr": "Métalmorphe Rare"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Activate this card by targeting 1 Machine-Type monster on the field; it gains 500 ATK. Once, negate a Spell effect that targets that monster. When that monster leaves the field, destroy this card.",
+        "fr": "Activez cette carte en ciblant 1 monstre Machine sur le Terrain ; tant que cette carte est face recto sur le Terrain, le monstre Machine gagne 500 ATK, et aussi, annulez le premier effet de Magie qui cible le monstre. Lorsque le monstre quitte le Terrain, détruisez cette carte."
+      },
+      "image": {
+        "id": 12503902
+      }
+    },
+    {
+      "id": 91597389,
+      "set_number": "SDGR-EN033",
+      "rarity": "common",
+      "name": {
+        "en": "Roll Out!",
+        "fr": "Lancement !"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 Union monster in your Graveyard; equip that target to a monster you control that would be an appropriate target for that Union monster's effect.",
+        "fr": "Ciblez 1 monstre Union dans votre Cimetière ; équipez la cible à un monstre approprié que vous contrôlez pour l'effet du monstre Union."
+      },
+      "image": {
+        "id": 91597389
+      }
+    },
+    {
+      "id": 19891310,
+      "set_number": "SDGR-EN034",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Geargiagear Gigant XG",
+        "fr": "Geargiagrenage Gigant XG"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "rank": 3,
+      "atk": 2500,
+      "def": 1300,
+      "text": {
+        "en": "3 Level 3 monsters\nDuring either player's Battle Step, while an attack involving your Machine-Type monster is occurring: You can detach 1 Xyz Material from this card; negate the effects of all face-up cards your opponent currently controls, also your opponent cannot activate cards or effects. These effects last until the end of the Damage Step. When this face-up card leaves the field: You can target 1 other \"Geargia\" card in your Graveyard; add that target to your hand.",
+        "fr": "3 monstres de Niveau 3\nDurant la Battle Step de chaque joueur, tant qu'une attaque impliquant votre monstre de Type Machine a lieu : vous pouvez détacher 1 Matériel Xyz de cette carte ; annulez les effets de toutes les cartes face recto actuellement contrôlées par votre adversaire, et aussi, votre adversaire ne peut ni activer de cartes ni d'effets. Ces effets durent jusqu'à la fin de la Damage Step. Lorsque cette carte face recto quitte le Terrain : vous pouvez cibler 1 autre carte \"Geargia\" dans votre Cimetière ; ajoutez la cible à votre main."
+      },
+      "image": {
+        "id": 19891310
+      }
+    },
+    {
+      "id": 28912357,
+      "set_number": "SDGR-EN035",
+      "rarity": "common",
+      "name": {
+        "en": "Gear Gigant X",
+        "fr": "Gear Gigant X"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "rank": 4,
+      "atk": 2300,
+      "def": 1500,
+      "text": {
+        "en": "2 Level 4 Machine-Type monsters\nOnce per turn: You can detach 1 Xyz Material from this card; add 1 Level 4 or lower Machine-Type monster from your Deck or Graveyard to your hand. When this card leaves the field: You can target 1 Level 3 or lower \"Geargia\" monster in your Graveyard; Special Summon that target.",
+        "fr": "2 monstres Machine de Niveau 4\nUne fois par tour : vous pouvez détacher 1 Matériel de cette carte ; ajoutez 1 monstre Machine de max. Niveau 4 depuis votre Deck ou Cimetière à votre main. Lorsque cette carte face recto quitte le Terrain : vous pouvez cibler 1 monstre \"Geargia\" de max. Niveau 3 dans votre Cimetière ; Invoquez Spécialement la cible."
+      },
+      "image": {
+        "id": 28912357
+      }
+    }
+  ]
+}

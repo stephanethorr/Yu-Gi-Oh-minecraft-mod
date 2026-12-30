@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "LC5D",
+  "name": {
+    "en": "Legendary Collection 5D's Mega Pack"
+  },
+  "release_date": "2014-10-23",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 256,
+  "cards": "ygocraft:cards/lc5d.json",
+  "boosters": [
+    "ygocraft:lc5d_special"
+  ],
+  "cover_card": 63977008
+}

@@ -1,0 +1,807 @@
+{
+  "format": 1,
+  "set": "NKRT",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-30",
+  "cards": [
+    {
+      "id": 3580032,
+      "set_number": "NKRT-EN001",
+      "rarity": "rare",
+      "name": {
+        "en": "Merlin",
+        "fr": "Merlin"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 3,
+      "atk": 1400,
+      "def": 500,
+      "text": {
+        "en": "You can only use each effect of \"Merlin\" once per turn.\n● You can Tribute this card; Special Summon 1 \"Noble Knight\" monster from your Deck. You cannot Special Summon monsters the turn you activate this effect, except \"Noble Knight\" monsters.\n● (Quick Effect): You can banish this card from your GY; immediately after this effect resolves, Synchro Summon 1 \"Noble Knight\" Synchro Monster using monsters you control.\n● (Quick Effect): You can banish this card from your GY; immediately after this effect resolves, Xyz Summon 1 \"Noble Knight\" Xyz Monster using monsters you control.",
+        "fr": "Vous ne pouvez utiliser chaque effet de \"Merlin\" qu'une fois par tour.\n●Vous pouvez Sacrifier cette carte ; Invoquez Spécialement 1 monstre \"Chevalier Noble\" depuis votre Deck. Vous ne pouvez pas Invoquer Spécialement de monstres (monstres \"Chevalier Noble\" exclus) le tour où vous activez cet effet.\n●(Effet Rapide) : vous pouvez bannir cette carte depuis votre Cimetière ; immédiatement après la résolution de cet effet, Invoquez par Synchronisation 1 Monstre Synchro \"Chevalier Noble\" en utilisant des monstres que vous contrôlez.\n●(Effet Rapide) : vous pouvez bannir cette carte depuis votre Cimetière ; immédiatement après la résolution de cet effet, Invoquez par Xyz 1 Monstre Xyz \"Chevalier Noble\" en utilisant des monstres que vous contrôlez."
+      },
+      "image": {
+        "id": 3580032
+      }
+    },
+    {
+      "id": 30575681,
+      "set_number": "NKRT-EN002",
+      "rarity": "rare",
+      "name": {
+        "en": "Noble Knight Bedwyr",
+        "fr": "Bedwyr le Chevalier Noble"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1600,
+      "def": 1500,
+      "text": {
+        "en": "When this card is Normal or Special Summoned: You can send 1 \"Noble Arms\" Equip Spell Card from your Deck to the Graveyard. During either player's turn: You can target 1 \"Noble Arms\" Equip Spell Card and 1 appropriate monster on the field; equip that Equip Spell Card to that appropriate monster. This effect can only be used once while this card is face-up on the field.",
+        "fr": "Lorsque cette carte est Invoquée Normalement ou Spécialement : vous pouvez envoyer 1 Carte Magie d'Équipement \"Armes Nobles\" depuis votre Deck au Cimetière. Durant le tour de chaque joueur : vous pouvez cibler 1 Carte Magie d'Équipement \"Armes Nobles\" et 1 monstre approprié sur le Terrain ; équipez cette Carte Magie d'Équipement au monstre approprié. Cet effet ne peut être utilisé qu'une fois tant que cette carte est face recto sur le Terrain."
+      },
+      "image": {
+        "id": 30575681
+      }
+    },
+    {
+      "id": 92125819,
+      "set_number": "NKRT-EN003",
+      "rarity": "rare",
+      "name": {
+        "en": "Noble Knight Artorigus",
+        "fr": "Artorigus le Chevalier Noble"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1800,
+      "def": 1800,
+      "text": {
+        "en": "No one shall ever know the truth behind\nThat fateful day. Artorigus went forth\nTo where the brilliant sword didst lay.\n‘Twas the first of many feats so great,\nA legend through and through. We sing of him,\nArtorigus, the Noble and the brave.\n-From the Tales of the Noble Knights",
+        "fr": "Le secret concernant ce jour fatidique,\nPersonne ne doit en avoir connaissance.\nArtorigus pénétra en ce lieu fantastique,\nL'enceinte de cette épée de bienveillance.\nCe fut la genèse d'un homme adorée de tous,\nLe légendaire brave et noble Artorigus.\n- Extrait de l'Histoire des Chevaliers Nobles"
+      },
+      "image": {
+        "id": 92125819
+      }
+    },
+    {
+      "id": 19680539,
+      "set_number": "NKRT-EN004",
+      "rarity": "rare",
+      "name": {
+        "en": "Noble Knight Gawayn",
+        "fr": "Gawayn le Chevalier Noble"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1900,
+      "def": 500,
+      "text": {
+        "en": "If you control a LIGHT Normal Monster, you can Special Summon this card (from your hand) in Defense Position.",
+        "fr": "Si vous contrôlez un Monstre Normal LUMIÈRE, vous pouvez Invoquer Spécialement cette carte (depuis votre main) en Position de Défense."
+      },
+      "image": {
+        "id": 19680539
+      }
+    },
+    {
+      "id": 95772051,
+      "set_number": "NKRT-EN005",
+      "rarity": "rare",
+      "name": {
+        "en": "Ignoble Knight of Black Laundsallyn",
+        "fr": "Chevalier Noble Infâme de Laundsallyn Noir"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 5,
+      "atk": 2000,
+      "def": 800,
+      "text": {
+        "en": "You can send 1 face-up LIGHT Normal Monster you control to the Graveyard; Special Summon this card from your hand or Graveyard. You can Tribute 1 \"Noble Knight\" monster; add 1 \"Noble Arms\" card from your Deck to your hand. You can only use this effect of \"Ignoble Knight of Black Laundsallyn\" once per turn. You can only control 1 \"Ignoble Knight of Black Laundsallyn\".",
+        "fr": "Vous pouvez envoyer 1 Monstre Normal LUMIÈRE face recto que vous contrôlez au Cimetière ; Invoquez Spécialement cette carte depuis votre main ou Cimetière. Vous pouvez Sacrifier 1 monstre \"Chevalier Noble\" ; ajoutez 1 carte \"Armes Nobles\" depuis votre Deck à votre main. Vous ne pouvez utiliser cet effet de \"Chevalier Noble Infâme de Laundsallyn Noir\" qu'une fois par tour. Vous ne pouvez contrôler qu'1 \"Chevalier Noble Infâme de Laundsallyn Noir\"."
+      },
+      "image": {
+        "id": 95772051
+      }
+    },
+    {
+      "id": 59057152,
+      "set_number": "NKRT-EN006",
+      "rarity": "rare",
+      "name": {
+        "en": "Noble Knight Medraut",
+        "fr": "Medraut le Chevalier Noble"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1700,
+      "def": 1000,
+      "text": {
+        "en": "This card is treated as a Normal Monster while face-up on the field. While equipped with a \"Noble Arms\" Equip Spell, this card becomes an Effect Monster with this effect.\n● This card becomes DARK and its Level is increased by 1. Once per turn, if you control no other monsters: You can Special Summon 1 \"Noble Knight\" monster from your Deck in Defense Position, except \"Noble Knight Medraut\", and if you do, destroy 1 Equip Spell you control.",
+        "fr": "Cette carte est traitée comme un Monstre Normal tant qu'elle est face recto sur le Terrain. Tant qu'elle est équipée avec une Magie d'Équipement \"Armes Nobles\", cette carte devient un Monstre à Effet avec cet effet.\n●Cette carte devient TÉNÈBRES et son Niveau est augmentée de 1. Une fois par tour, si vous ne contrôlez aucun autre monstre : vous pouvez Invoquer Spécialement 1 monstre \"Chevalier Noble\" (\"Medraut le Chevalier Noble\" exclu) depuis votre Deck en Position de Défense, et si vous le faites, détruisez 1 Magie d'Équipement que vous contrôlez."
+      },
+      "image": {
+        "id": 59057152
+      }
+    },
+    {
+      "id": 13391185,
+      "set_number": "NKRT-EN007",
+      "rarity": "rare",
+      "name": {
+        "en": "Noble Knight Gwalchavad",
+        "fr": "Chevalier Noble Gwalchavad"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1500,
+      "def": 1800,
+      "text": {
+        "en": "This card is treated as a Normal Monster while face-up on the field. While equipped with a \"Noble Arms\" Equip Spell Card, this card becomes an Effect Monster with this effect.\n● You can target 1 \"Noble Knight\" monster in your Graveyard; add it to your hand, and if you do, destroy 1 \"Noble Arms\" Equip Spell Card you control. You can only use this effect of \"Noble Knight Gwalchavad\" once per turn.",
+        "fr": "Cette carte est traitée comme un Monstre Normal tant qu'elle est face recto sur le Terrain. Tant qu'elle est équipée avec une Carte Magie d'Équipement \"Armes Nobles\", cette carte devient un Monstre à Effet avec cet effet.\n●Vous pouvez cibler 1 monstre \"Chevalier Noble\" dans votre Cimetière ; ajoutez-le à votre main, et si vous le faites, détruisez 1 Carte Magie d'Équipement \"Armes Nobles\" que vous contrôlez. Vous ne pouvez utiliser cet effet de \"Chevalier Noble Gwalchavad\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 13391185
+      }
+    },
+    {
+      "id": 53550467,
+      "set_number": "NKRT-EN008",
+      "rarity": "rare",
+      "name": {
+        "en": "Noble Knight Drystan",
+        "fr": "Drystan le Chevalier Noble"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1800,
+      "def": 800,
+      "text": {
+        "en": "While you control another \"Noble Knight\" monster, your opponent cannot target your monsters with less than 1800 ATK, except this card, for attacks or with card effects. If a \"Noble Arms\" Equip Spell Card is equipped to this card: Target 1 face-up card on the field; destroy that target. You can only use this effect of \"Noble Knight Drystan\" once per turn.",
+        "fr": "Tant que vous contrôlez un autre monstre \"Chevalier Noble\", votre adversaire ne peut pas cibler vos monstres avec une ATK inférieure à 1800 (cette carte exclue) avec des effets de carte, et ses monstres ne peuvent pas les cibler avec une attaque. Si une Magie d'Équipement \"Armes Nobles\" est équipée à cette carte : ciblez 1 carte face recto sur le Terrain ; détruisez la cible. Vous ne pouvez utiliser cet effet de \"Drystan le Chevalier Noble\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 53550467
+      }
+    },
+    {
+      "id": 47120245,
+      "set_number": "NKRT-EN009",
+      "rarity": "rare",
+      "name": {
+        "en": "Noble Knight Borz",
+        "fr": "Borz le Chevalier Noble"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1700,
+      "def": 900,
+      "text": {
+        "en": "This card is treated as a Normal Monster while face-up on the field. While equipped with a \"Noble Arms\" Equip Spell Card, this card becomes an Effect Monster with these effects.\n● This card becomes DARK and its Level is increased by 1. During your Main Phase: You can reveal 3 \"Noble Arms\" cards from your Deck, have your opponent randomly add 1 of them to your hand, and send the rest to the Graveyard. You can only use this effect of \"Noble Knight Borz\" once per turn.",
+        "fr": "Cette carte est traitée comme un Monstre Normal tant qu'elle est face recto sur le Terrain. Tant qu'elle est équipée avec une Carte Magie d'Équipement \"Armes Nobles\", cette carte devient un Monstre à Effet avec ces effets.\n●Cette carte devient TÉNÈBRES et son Niveau est augmenté de 1. Durant votre Main Phase : vous pouvez révéler 3 cartes \"Armes Nobles\" depuis votre Deck, votre adversaire en ajoute 1 au hasard à votre main, et envoyez les cartes restantes au Cimetière. Vous ne pouvez utiliser cet effet de \"Borz le Chevalier Noble\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 47120245
+      }
+    },
+    {
+      "id": 73359475,
+      "set_number": "NKRT-EN010",
+      "rarity": "rare",
+      "name": {
+        "en": "Noble Knight Peredur",
+        "fr": "Peredur le Chevalier Noble"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1900,
+      "def": 300,
+      "text": {
+        "en": "While equipped with a \"Noble Arms\" Equip Spell Card, this card becomes DARK and its Level is increased by 1. If this card is sent to the Graveyard while equipped with a \"Noble Arms\" Equip Spell Card: Target 1 \"Noble Arms\" card in your Graveyard; add that target to your hand.",
+        "fr": "Tant qu'elle est équipée avec une Carte Magie d'Équipement \"Armes Nobles\", cette carte devient TÉNÈBRES et son Niveau est augmenté de 1. Si cette carte est envoyée au Cimetière tant qu'elle est équipée avec une Carte Magie d'Équipement \"Armes Nobles\" : ciblez 1 carte \"Armes Nobles\" dans votre Cimetière ; ajoutez la cible à votre main."
+      },
+      "image": {
+        "id": 73359475
+      }
+    },
+    {
+      "id": 93085839,
+      "set_number": "NKRT-EN011",
+      "rarity": "rare",
+      "name": {
+        "en": "Noble Knight Eachtar",
+        "fr": "Eachtar le Chevalier Noble"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 5,
+      "atk": 1600,
+      "def": 2000,
+      "text": {
+        "en": "You can banish 2 \"Noble Knight\" monsters from your Graveyard; Special Summon this card from your hand or Graveyard. You can only use this effect of \"Noble Knight Eachtar\" once per turn. A Synchro or Xyz Summon of a \"Noble Knight\" monster using this card as a Material cannot be negated, also your opponent cannot activate cards or effects when that monster is Special Summoned.",
+        "fr": "Vous pouvez bannir 2 monstres \"Chevalier Noble\" depuis votre Cimetière ; Invoquez Spécialement cette carte depuis votre main ou Cimetière. Vous ne pouvez utiliser cet effet de \"Eachtar le Chevalier Noble\" qu'une fois par tour. Une Invocation Synchro ou Xyz d'un monstre \"Chevalier Noble\" utilisant cette carte comme Matériel ne peut pas être annulée, et aussi, votre adversaire ne peut activer ni de cartes ni d'effets lorsque le monstre est Invoqué Spécialement."
+      },
+      "image": {
+        "id": 93085839
+      }
+    },
+    {
+      "id": 19748583,
+      "set_number": "NKRT-EN012",
+      "rarity": "rare",
+      "name": {
+        "en": "Gwenhwyfar, Queen of Noble Arms",
+        "fr": "Gwenhwyfar, Reine des Armes Nobles"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "level": 2,
+      "atk": 300,
+      "def": 300,
+      "text": {
+        "en": "You can target 1 \"Noble Knight\" monster you control; equip this card from your hand or Graveyard to that target. You can only use this effect of \"Gwenhwyfar, Queen of Noble Arms\" once per turn. The equipped monster gains 300 ATK. Apply the appropriate effect, depending on the Attribute of the equipped monster.\n● LIGHT: If the equipped monster would be destroyed by a card effect, you can destroy this card instead.\n● DARK: If the equipped monster battles an opponent's monster, at the start of the Damage Step: You can destroy that monster, then destroy this card.",
+        "fr": "Vous pouvez cibler 1 monstre \"Chevalier Noble\" que vous contrôlez ; équipez cette carte depuis votre main ou Cimetière à la cible. Vous ne pouvez utiliser cet effet de \"Gwenhwyfar, Reine des Armes Nobles\" qu'une fois par tour. Le monstre équipé gagne 300 ATK. Appliquez l'effet approprié, selon l'Attribut du monstre équipé.\n●LUMIÈRE : Si le monstre équipé va être détruit par un effet de carte, vous pouvez détruire cette carte à la place.\n●TÉNÈBRES : Si le monstre équipé combat un monstre de votre adversaire, au début de la Damage Step : vous pouvez détruire le monstre, puis détruisez cette carte."
+      },
+      "image": {
+        "id": 19748583
+      }
+    },
+    {
+      "id": 10736540,
+      "set_number": "NKRT-EN013",
+      "rarity": "rare",
+      "name": {
+        "en": "Lady of the Lake",
+        "fr": "Dame du Lac"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "LIGHT",
+      "race": "aqua",
+      "level": 1,
+      "atk": 200,
+      "def": 1800,
+      "text": {
+        "en": "Cannot be used as a Synchro Material, except for the Synchro Summon of a Warrior-Type monster. If this card is used for a Synchro Summon, banish it. When this card is Normal Summoned: You can target 1 \"Noble Knight\" Normal Monster in your Graveyard; Special Summon that target. If this card is in your Graveyard: You can target 1 Level 5 \"Noble Knight\" monster you control; reduce its Level by 1, and if you do, Special Summon this card from the Graveyard.",
+        "fr": "Non utilisable comme Matériel de Synchro, sauf pour l'Invocation Synchro d'un monstre de Type Guerrier. Si cette carte est utilisée pour une Invocation Synchro, bannissez-la. Lorsque cette carte est Invoquée Normalement : vous pouvez cibler 1 Monstre Normal \"Chevalier Noble\" dans votre Cimetière ; Invoquez Spécialement la cible. Si cette carte est dans votre Cimetière : vous pouvez cibler 1 monstre \"Chevalier Noble\" de Niveau 5 que vous contrôlez ; réduisez son Niveau de 1, et si vous le faites, Invoquez Spécialement cette carte depuis le Cimetière."
+      },
+      "image": {
+        "id": 10736540
+      }
+    },
+    {
+      "id": 37742478,
+      "set_number": "NKRT-EN014",
+      "rarity": "rare",
+      "name": {
+        "en": "Honest",
+        "fr": "Ange de Loyauté"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 4,
+      "atk": 1100,
+      "def": 1900,
+      "text": {
+        "en": "During your Main Phase: You can return this face-up card from the field to the hand. During the Damage Step, when a LIGHT monster you control battles (Quick Effect): You can send this card from your hand to the GY; that monster gains ATK equal to the ATK of the opponent's monster it is battling, until the end of this turn.",
+        "fr": "Durant votre Main Phase : vous pouvez renvoyer cette carte face recto depuis le Terrain à la main. Durant la Damage Step, lorsqu'un monstre LUMIÈRE que vous contrôlez combat (Effet Rapide) : vous pouvez envoyer cette carte depuis votre main au Cimetière ; jusqu'à la fin de ce tour, le monstre gagne une ATK égale à l'ATK du monstre de l'adversaire qu'il combat."
+      },
+      "image": {
+        "id": 37742478
+      }
+    },
+    {
+      "id": 15767889,
+      "set_number": "NKRT-EN015",
+      "rarity": "rare",
+      "name": {
+        "en": "Knight Day Grepher",
+        "fr": "Day Grepher le Chevalier"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "gemini"
+      ],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1700,
+      "def": 1600,
+      "text": {
+        "en": "This card is treated as a Normal Monster while face-up on the field or in the Graveyard. While this card is a Normal Monster on the field, you can Normal Summon it to have it become an Effect Monster with this effect.\n● During your End Phase: You can target 1 Equip Spell Card in your Graveyard; add that target to your hand. You can only use this effect of \"Knight Day Grepher\" once per turn.",
+        "fr": "Cette carte est traitée comme un Monstre Normal tant qu'elle est face recto sur le Terrain ou dans le Cimetière. Tant que cette carte est un Monstre Normal sur le Terrain, vous pouvez l'Invoquer Normalement pour qu'elle devienne un Monstre à Effet avec cet effet.\n●Durant votre End Phase : vous pouvez cibler 1 Carte Magie d'Équipement dans votre Cimetière ; ajoutez la cible à votre main. Vous ne pouvez utiliser cet effet de \"Day Grepher le Chevalier\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 15767889
+      }
+    },
+    {
+      "id": 6351548,
+      "set_number": "NKRT-EN016",
+      "rarity": "rare",
+      "name": {
+        "en": "Dawn Knight",
+        "fr": "Chevalier de l'Aube"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1400,
+      "def": 1200,
+      "text": {
+        "en": "If this card is sent from the field to the Graveyard: You can send 1 LIGHT monster from your Deck to the Graveyard. If this card is sent from your Deck to the Graveyard: Target 1 LIGHT monster in your Graveyard; place that target on the top of your Deck. You can only use 1 \"Dawn Knight\" effect per turn, and only once that turn.",
+        "fr": "Si cette carte est envoyée depuis le Terrain au Cimetière : vous pouvez envoyer 1 monstre LUMIÈRE depuis votre Deck au Cimetière. Si cette carte est envoyée depuis votre Deck au Cimetière : ciblez 1 monstre LUMIÈRE dans votre Cimetière ; placez la cible au-dessus de votre Deck. Vous ne pouvez utiliser qu'1 effet de \"Chevalier de l'Aube\" par tour, et uniquement une fois le tour."
+      },
+      "image": {
+        "id": 6351548
+      }
+    },
+    {
+      "id": 66970385,
+      "set_number": "NKRT-EN017",
+      "rarity": "rare",
+      "name": {
+        "en": "Last Chapter of the Noble Knights",
+        "fr": "Dernier Chapitre du Chevalier Noble"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "If your opponent controls a monster and you control no monsters: You can target 1 \"Noble Arms\" Equip Spell Card and 1 appropriate \"Noble Knight\" monster in your Graveyard; Special Summon that monster, and if you do, equip that Equip Spell Card to that appropriate monster. You can only activate 1 \"Last Chapter of the Noble Knights\" per turn.",
+        "fr": "Si votre adversaire contrôle un monstre et que vous ne contrôlez pas de monstre : vous pouvez cibler 1 Carte Magie d'Équipement \"Armes Nobles\" et 1 monstre \"Chevalier Noble\" approprié dans votre Cimetière ; Invoquez Spécialement le monstre, et si vous le faites, équipez la Carte Magie d'Équipement au monstre approprié. Vous ne pouvez activer qu'1 \"Dernier Chapitre du Chevalier Noble\" par tour."
+      },
+      "image": {
+        "id": 66970385
+      }
+    },
+    {
+      "id": 55742055,
+      "set_number": "NKRT-EN018",
+      "rarity": "rare",
+      "name": {
+        "en": "Noble Knights of the Round Table",
+        "fr": "Table Ronde du Chevalier Noble"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "During your End Phase: You can activate each of these effects up to once per turn, depending on the total number of \"Noble Knight\" cards with different names in your Graveyard and/or you control;\n● 3 or more: Send 1 \"Noble Knight\" card from your Deck to the Graveyard.\n● 6 or more: Special Summon 1 \"Noble Knight\" monster from your hand, then you can equip 1 \"Noble Arms\" Equip Spell Card from your hand to that monster.\n● 9 or more: Target 1 \"Noble Knight\" monster in your Graveyard; add that target to your hand.\n● 12: Draw 1 card.",
+        "fr": "Durant votre End Phase : vous pouvez activer chacun de ces effets max. une fois par tour, selon le nombre total de cartes \"Chevalier Noble\" de noms différents dans votre Cimetière et/ou que vous contrôlez ;\n●3+ : Envoyez 1 carte \"Chevalier Noble\" depuis votre Deck au Cimetière.\n●6+ : Invoquez Spécialement 1 monstre \"Chevalier Noble\" depuis votre main, puis vous pouvez équiper 1 Magie d'Équipement \"Armes Nobles\" depuis votre main au monstre.\n●9+ : Ciblez 1 monstre \"Chevalier Noble\" dans votre Cimetière ; ajoutez la cible à votre main.\n●12 : Piochez 1 carte."
+      },
+      "image": {
+        "id": 55742055
+      }
+    },
+    {
+      "id": 14745409,
+      "set_number": "NKRT-EN019",
+      "rarity": "rare",
+      "name": {
+        "en": "Noble Arms - Gallatin",
+        "fr": "Armes Nobles - Gallatin"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "You can only control 1 \"Noble Arms - Gallatin\". Equip only to a Warrior-Type monster. It gains 1000 ATK. During each of your Standby Phases, it loses 200 ATK. If this face-up card on the field is destroyed and sent to the Graveyard: You can target 1 Warrior-Type \"Noble Knight\" monster you control; equip this card to that target. You can only use this effect of \"Noble Arms - Gallatin\" once per turn.",
+        "fr": "Vous ne pouvez contrôler qu'1 \"Armes Nobles - Gallatin\". Équipable uniquement à un monstre de Type Guerrier. Il gagne 1000 ATK. Durant chacune de vos Standby Phases, il perd 200 ATK. Si cette carte face recto sur le Terrain est détruite et envoyée au Cimetière : vous pouvez cibler 1 monstre \"Chevalier Noble\" de Type Guerrier que vous contrôlez ; équipez cette carte à la cible. Vous ne pouvez utiliser cet effet de \"Armes Nobles - Gallatin\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 14745409
+      }
+    },
+    {
+      "id": 83438826,
+      "set_number": "NKRT-EN020",
+      "rarity": "rare",
+      "name": {
+        "en": "Noble Arms - Arfeudutyr",
+        "fr": "Armes Nobles - Arfeudutyr"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "You can only control 1 \"Noble Arms - Arfeudutyr\". Equip only to a Warrior-Type monster. Once per turn: You can target 1 Set card your opponent controls; the equipped monster loses exactly 500 ATK, and if it does, destroy that target. (This ATK loss remains even if this card leaves the field or the monster becomes unaffected by card effects.) If this face-up card on the field is destroyed and sent to the Graveyard: You can target 1 Warrior-Type \"Noble Knight\" monster you control; equip this card to that target. You can only use this effect of \"Noble Arms - Arfeudutyr\" once per turn.",
+        "fr": "Vous ne pouvez contrôler qu'1 \"Armes Nobles - Arfeudutyr\". Équipable uniquement à un monstre de Type Guerrier. Une fois par tour : vous pouvez cibler 1 carte Posée contrôlée par votre adversaire ; le monstre équipé perd exactement 500 ATK, et s'il le fait, détruisez la cible. (Cette perte d'ATK reste même si cette carte quitte le Terrain ou si le monstre n'est plus affecté par des effets de carte.) Si cette carte face recto sur le Terrain est détruite et envoyée au Cimetière : vous pouvez cibler 1 monstre \"Chevalier Noble\" de Type Guerrier que vous contrôlez ; équipez cette carte à la cible. Vous ne pouvez utiliser cet effet de \"Armes Nobles - Arfeudutyr\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 83438826
+      }
+    },
+    {
+      "id": 23562407,
+      "set_number": "NKRT-EN021",
+      "rarity": "rare",
+      "name": {
+        "en": "Noble Arms - Caliburn",
+        "fr": "Armes Nobles - Caliburn"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "You can only control 1 \"Noble Arms - Caliburn\". Equip only to a Warrior-Type monster. It gains 500 ATK. Once per turn: You can gain 500 LP. If this face-up card on the field is destroyed and sent to the Graveyard: You can target 1 Warrior-Type \"Noble Knight\" monster you control; equip this card to that target. You can only use this effect of \"Noble Arms - Caliburn\" once per turn.",
+        "fr": "Vous ne pouvez contrôler qu'1 \"Armes Nobles - Caliburn\". Équipable uniquement à un monstre de Type Guerrier. Il gagne 500 ATK. Une fois par tour : vous pouvez gagner 500 LP. Si cette carte face recto sur le Terrain est détruite et envoyée au Cimetière : vous pouvez cibler 1 monstre \"Chevalier Noble\" de Type Guerrier que vous contrôlez ; équipez cette carte à la cible. Vous ne pouvez utiliser cet effet de \"Armes Nobles - Caliburn\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 23562407
+      }
+    },
+    {
+      "id": 7452945,
+      "set_number": "NKRT-EN022",
+      "rarity": "rare",
+      "name": {
+        "en": "Noble Arms of Destiny",
+        "fr": "Armes Nobles de la Destinée"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "You can only control 1 \"Noble Arms of Destiny\". Equip only to a Warrior-Type monster. Once per turn, the equipped monster cannot be destroyed by battle or by card effects. If this face-up card on the field is destroyed and sent to the Graveyard: You can target 1 Warrior-Type \"Noble Knight\" monster you control; equip this card to that target. You can only use this effect of \"Noble Arms of Destiny\" once per turn.",
+        "fr": "Vous ne pouvez contrôler qu'1 \"Armes Nobles de la Destinée\". Équipable uniquement à un monstre de Type Guerrier. Une fois par tour, le monstre équipé ne peut être détruit ni au combat ni par des effets de carte. Si cette carte face recto sur le Terrain est détruite et envoyée au Cimetière : vous pouvez cibler 1 monstre \"Chevalier Noble\" de Type Guerrier que vous contrôlez ; équipez cette carte à la cible. Vous ne pouvez utiliser cet effet de \"Armes Nobles de la Destinée\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 7452945
+      }
+    },
+    {
+      "id": 46008667,
+      "set_number": "NKRT-EN023",
+      "rarity": "rare",
+      "name": {
+        "en": "Noble Arms - Excaliburn",
+        "fr": "Armes Nobles - Excaliburn"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Equip only to a \"Noble Knight\" monster. It cannot be targeted by an opponent's card effects. During your turn, except the turn this card was sent to the Graveyard: You can banish this card from your Graveyard, then target 1 \"Noble Knight\" Xyz Monster you control; Special Summon from your Extra Deck, 1 \"Noble Knight\" Xyz Monster with a different name, by using that target as the Xyz Material. (This Special Summon is treated as an Xyz Summon. Xyz Materials attached to it also become Xyz Materials on the Summoned monster.) You can only use this effect of \"Noble Arms - Excaliburn\" once per turn.",
+        "fr": "Équipable uniquement à un monstre \"Chevalier Noble\". Il ne peut pas être ciblé par des effets de carte de votre adversaire. Durant votre tour, sauf le tour où cette carte a été envoyée au Cimetière : vous pouvez bannir cette carte depuis votre Cimetière, puis ciblez 1 Monstre Xyz \"Chevalier Noble\" que vous contrôlez ; Invoquez Spécialement 1 Monstre Xyz \"Chevalier Noble\" de nom différent depuis votre Extra Deck, en utilisant la cible comme le Matériel Xyz. (Cette Invocation Spéciale est traitée comme une Invocation Xyz. Les Matériels Xyz attachés au monstre deviennent aussi des Matériels Xyz du monstre Invoqué.) Vous ne pouvez utiliser cet effet de \"Armes Nobles - Excaliburn\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 46008667
+      }
+    },
+    {
+      "id": 53129443,
+      "set_number": "NKRT-EN024",
+      "rarity": "rare",
+      "name": {
+        "en": "Dark Hole",
+        "fr": "Trou Noir"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Destroy all monsters on the field.",
+        "fr": "Détruisez tous les monstres sur le Terrain."
+      },
+      "image": {
+        "id": 53129443
+      }
+    },
+    {
+      "id": 72302403,
+      "set_number": "NKRT-EN025",
+      "rarity": "rare",
+      "name": {
+        "en": "Swords of Revealing Light",
+        "fr": "Épées de Révélation de la Lumière"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "After this card's activation, it remains on the field, but you must destroy it during the End Phase of your opponent's 3rd turn. When this card is activated: If your opponent controls a face-down monster, flip all monsters they control face-up. While this card is face-up on the field, your opponent's monsters cannot declare an attack.",
+        "fr": "Après activation de cette carte, elle reste sur le Terrain, mais vous devez la détruire durant la End Phase du 3e tour de votre adversaire. Lorsque cette carte est activée : si votre adversaire contrôle un monstre face verso, retournez face recto tous les monstres qu'il contrôle. Tant que cette carte est face recto sur le Terrain, les monstres de votre adversaire ne peuvent pas déclarer d'attaque."
+      },
+      "image": {
+        "id": 72302403
+      }
+    },
+    {
+      "id": 32807846,
+      "set_number": "NKRT-EN026",
+      "rarity": "rare",
+      "name": {
+        "en": "Reinforcement of the Army",
+        "fr": "Renfort de l'Armée"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Add 1 Level 4 or lower Warrior monster from your Deck to your hand.",
+        "fr": "Ajoutez 1 monstre Guerrier de max. Niveau 4 depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 32807846
+      }
+    },
+    {
+      "id": 14087893,
+      "set_number": "NKRT-EN027",
+      "rarity": "rare",
+      "name": {
+        "en": "Book of Moon",
+        "fr": "Le Livre de la Lune"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Target 1 face-up monster on the field; change that target to face-down Defense Position.",
+        "fr": "Ciblez 1 monstre face recto sur le Terrain ; changez la cible en Position de Défense face verso."
+      },
+      "image": {
+        "id": 14087893
+      }
+    },
+    {
+      "id": 81439174,
+      "set_number": "NKRT-EN028",
+      "rarity": "rare",
+      "name": {
+        "en": "Foolish Burial"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Send 1 monster from your Deck to the Graveyard."
+      },
+      "image": {
+        "id": 81439174
+      }
+    },
+    {
+      "id": 98847704,
+      "set_number": "NKRT-EN029",
+      "rarity": "rare",
+      "name": {
+        "en": "Release Restraint Wave",
+        "fr": "Onde de Libération"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 face-up Equip Spell Card you control; destroy the Equip Spell Card and all face-down Spell and Trap Cards your opponent controls.",
+        "fr": "Ciblez 1 Carte Magie d'Équipement face recto que vous contrôlez ; détruisez la Carte Magie d'Équipement et toutes les Cartes Magie/Piège face verso contrôlées par votre adversaire."
+      },
+      "image": {
+        "id": 98847704
+      }
+    },
+    {
+      "id": 25067275,
+      "set_number": "NKRT-EN030",
+      "rarity": "rare",
+      "name": {
+        "en": "Swords at Dawn",
+        "fr": "Épées à l'Aube"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Target 1 Equip Spell Card in your Graveyard and 1 appropriate monster on the field; equip the Equip Spell Card to that monster. Destroy that Equip Spell Card during the End Phase. If you activate this card, you cannot Special Summon for the rest of this turn. You can only activate 1 \"Swords at Dawn\" per turn.",
+        "fr": "Ciblez 1 Carte Magie d'Équipement dans votre Cimetière et 1 monstre approprié sur le Terrain ; équipez la Carte Magie d'Équipement au monstre. Durant la End Phase, détruisez la Carte Magie d'Équipement. Si vous activez cette carte, vous ne pouvez pas Invoquer Spécialement le reste de ce tour. Vous ne pouvez activer qu'1 \"Épées à l'Aube\" par tour."
+      },
+      "image": {
+        "id": 25067275
+      }
+    },
+    {
+      "id": 82140600,
+      "set_number": "NKRT-EN031",
+      "rarity": "rare",
+      "name": {
+        "en": "Avalon",
+        "fr": "Avalon"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 5 \"Noble Knight\" monsters in your Graveyard, including at least 1 \"Artorigus\" monster and at least 1 \"Laundsallyn\" monster; banish those targets, and if you do, destroy all cards on the field.",
+        "fr": "Ciblez 5 monstres \"Chevalier Noble\" dans votre Cimetière, incluant min. 1 monstre \"Artorigus\" et min. 1 monstre \"Laundsallyn\" ; bannissez les cibles, et si vous le faites, détruisez toutes les cartes sur le Terrain."
+      },
+      "image": {
+        "id": 82140600
+      }
+    },
+    {
+      "id": 97077563,
+      "set_number": "NKRT-EN032",
+      "rarity": "rare",
+      "name": {
+        "en": "Call of the Haunted",
+        "fr": "Appel de l'Être Hanté"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Activate this card by targeting 1 monster in your GY; Special Summon that target in Attack Position. When this card leaves the field, destroy that monster. When that monster is destroyed, destroy this card.",
+        "fr": "Activez cette carte en ciblant 1 monstre dans votre Cimetière ; Invoquez Spécialement la cible en Position d'Attaque. Lorsque cette carte quitte le Terrain, détruisez le monstre. Lorsque le monstre est détruit, détruisez cette carte."
+      },
+      "image": {
+        "id": 97077563
+      }
+    },
+    {
+      "id": 1224927,
+      "set_number": "NKRT-EN033",
+      "rarity": "rare",
+      "name": {
+        "en": "Malevolent Catastrophe",
+        "fr": "Catastrophe Infernale"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When an opponent's monster declares an attack: Destroy all Spell and Trap Cards on the field.",
+        "fr": "Lorsqu'un monstre de votre adversaire déclare une attaque : détruisez toutes les Cartes Magie/Piège sur le Terrain."
+      },
+      "image": {
+        "id": 1224927
+      }
+    },
+    {
+      "id": 70342110,
+      "set_number": "NKRT-EN034",
+      "rarity": "rare",
+      "name": {
+        "en": "Dimensional Prison",
+        "fr": "Prison Dimensionnelle"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When an opponent's monster declares an attack: Target that attacking monster; banish that target.",
+        "fr": "Lorsqu'un monstre de l'adversaire déclare une attaque : ciblez le monstre attaquant ; bannissez la cible."
+      },
+      "image": {
+        "id": 70342110
+      }
+    },
+    {
+      "id": 84749824,
+      "set_number": "NKRT-EN035",
+      "rarity": "rare",
+      "name": {
+        "en": "Solemn Warning",
+        "fr": "Avertissement Divin"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "When a monster(s) would be Summoned, OR when a Spell/Trap Card, or monster effect, is activated that includes an effect that Special Summons a monster(s): Pay 2000 LP; negate the Summon or activation, and if you do, destroy it.",
+        "fr": "Lorsqu'un ou plusieurs monstres vont être Invoqués, OU lorsqu'une Carte Magie/Piège ou un effet de monstre qui inclut un effet qui Invoque Spécialement un ou plusieurs monstres est activé : payez 2000 LP ; annulez l'Invocation ou l'activation, et si vous le faites, détruisez-les."
+      },
+      "image": {
+        "id": 84749824
+      }
+    },
+    {
+      "id": 83519853,
+      "set_number": "NKRT-EN036",
+      "rarity": "rare",
+      "name": {
+        "en": "Ignoble Knight of High Laundsallyn",
+        "fr": "Chevalier Noble Infâme de Laundsallyn le Haut"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 5,
+      "atk": 2100,
+      "def": 900,
+      "text": {
+        "en": "1 Tuner + 1 or more non-Tuner \"Noble Knight\" monsters\nWhen this card is Synchro Summoned: You can equip 1 \"Noble Arms\" Equip Spell Card from your Deck to this card. At the end of the Battle Phase, if this card destroyed a monster by battle and sent it to the Graveyard: You can add 1 \"Noble Knight\" or \"Noble Arms\" card from your Deck to your hand. You can only control 1 \"Ignoble Knight of High Laundsallyn\".",
+        "fr": "1 Syntoniseur + 1 monstre non-Syntoniseur \"Chevalier Noble\" ou plus\nLorsque cette carte est Invoquée par Synchronisation : vous pouvez équiper 1 Carte Magie d'Équipement \"Armes Nobles\" depuis votre Deck à cette carte. À la fin de la Battle Phase, si cette carte a détruit un monstre au combat et l'a envoyé au Cimetière : vous pouvez ajouter 1 carte \"Chevalier Noble\" ou \"Armes Nobles\" depuis votre Deck à votre main. Vous ne pouvez contrôler qu'1 \"Chevalier Noble Infâme de Laundsallyn le Haut\"."
+      },
+      "image": {
+        "id": 83519853
+      }
+    },
+    {
+      "id": 21223277,
+      "set_number": "NKRT-EN037",
+      "rarity": "rare",
+      "name": {
+        "en": "Artorigus, King of the Noble Knights",
+        "fr": "Artorigus le Roi Chevalier Noble"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "rank": 4,
+      "atk": 2000,
+      "def": 2000,
+      "text": {
+        "en": "2 Level 4 \"Noble Knight\" monsters\nWhen this card is Xyz Summoned: You can target up to 3 \"Noble Arms\" Equip Spell Cards with different names in your Graveyard; equip those targets to this card. Once per turn: You can detach 1 Xyz Material from this card; destroy any number of Spell/Trap Cards on the field, up to the number of \"Noble Arms\" Equip Spell Cards you control.",
+        "fr": "2 monstres \"Chevalier Noble\" de Niveau 4\nLorsque cette carte est Invoquée par Xyz : vous pouvez cibler max. 3 Cartes Magie d'Équipement \"Armes Nobles\" de noms différents dans votre Cimetière ; équipez les cibles à cette carte. Une fois par tour : vous pouvez détacher 1 Matériel Xyz de cette carte ; détruisez un nombre de Cartes Magie/Piège sur le Terrain inférieur ou égal au nombre de Cartes Magie d'Équipement \"Armes Nobles\" que vous contrôlez."
+      },
+      "image": {
+        "id": 21223277
+      }
+    },
+    {
+      "id": 10613952,
+      "set_number": "NKRT-EN038",
+      "rarity": "rare",
+      "name": {
+        "en": "Sacred Noble Knight of King Artorigus",
+        "fr": "Chevalier Noble Sacré d'Artorigus le Roi"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "rank": 5,
+      "atk": 2200,
+      "def": 2200,
+      "text": {
+        "en": "2 Level 5 \"Noble Knight\" monsters\r\nWhen this card is Xyz Summoned: You can target up to 3 \"Noble Arms\" Equip Spell Cards with different names in your Graveyard; equip those targets to this card. Once per turn: You can detach 1 Xyz Material from this card, then target 1 other monster on the field; destroy that target. If this card is sent from the field to the Graveyard: You can target 1 Level 4 or higher \"Noble Knight\" monster in your Graveyard; Special Summon that target.",
+        "fr": "2 monstres \"Chevalier Noble\" de Niveau 5\nLorsque cette carte est Invoquée par Xyz : vous pouvez cibler max. 3 Cartes Magie d'Équipement \"Armes Nobles\" de noms différents dans votre Cimetière ; équipez les cibles à cette carte. Une fois par tour : vous pouvez détacher 1 Matériel Xyz de cette carte, puis ciblez 1 autre monstre sur le Terrain ; détruisez la cible. Si cette carte est envoyée depuis le Terrain au Cimetière : vous pouvez cibler 1 monstre \"Chevalier Noble\" de min. Niveau 4 dans votre Cimetière ; Invoquez Spécialement la cible."
+      },
+      "image": {
+        "id": 10613952
+      }
+    }
+  ]
+}

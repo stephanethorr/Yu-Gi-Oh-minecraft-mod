@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "set": "NECHP",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-30",
+  "cards": [
+    {
+      "id": 48940337,
+      "set_number": "NECH-ENSP1",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Lancephorhynchus",
+        "fr": "Lancephorhynchus"
+      },
+      "kind": "monster",
+      "frame": "pendulum",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dinosaur",
+      "level": 6,
+      "scale": 7,
+      "atk": 2500,
+      "def": 800,
+      "text": {
+        "en": "[ Pendulum Effect ] \nIf a Normal Monster you control attacks a Defense Position monster, inflict piercing battle damage to your opponent.\n\n[ Monster Effect ] \n''This primordial species survived extinction by evolving an offensive lance that can pierce anything, although its diet still consists mainly of fish.''",
+        "fr": "[ Pendulum Effect ] \nIf a Normal Monster you control attacks a Defense Position monster, inflict piercing battle damage to your opponent.\n\n[ Monster Effect ] \nCette espèce primordiale a survécu en développant une lance offensive qui peut tout percer, et ce, malgré que son régime alimentaire qui se compose encore principalement de poisson."
+      },
+      "image": {
+        "id": 48940337
+      }
+    }
+  ]
+}

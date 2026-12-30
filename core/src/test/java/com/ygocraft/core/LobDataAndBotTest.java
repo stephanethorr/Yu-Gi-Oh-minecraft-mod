@@ -462,10 +462,10 @@ class LobDataAndBotTest {
         assertTrue(finished >= DUELS - 2, "presque tous les duels vont jusqu'au bout : " + finished);
     }
 
-    /** Dernière extension ajoutée (DUEA) : 50 duels entre bots avec les 66 extensions, sans erreur moteur. */
+    /** Dernière extension ajoutée (NECH) : 50 duels entre bots avec les 67 extensions, sans erreur moteur. */
     @Test
     void fiftyBotDuelsWithLatestSetsRunWithoutEngineErrors() throws Exception {
-        InMemoryCardCatalog catalog = loadSets(withSpecials("lob", "mrd", "mrl", "psv", "lon", "lod", "pgd", "mfc", "dcr", "ioc", "ast", "sod", "rds", "fet", "tlm", "crv", "een", "soi", "eoj", "potd", "cdip", "ston", "fotb", "taev", "glas", "ptdn", "lodt", "tdgs", "csoc", "crms", "rgbt", "anpr", "sovr", "abpf", "tshd", "drev", "stbl", "dp10", "stor", "ha04", "exvc", "dp11", "dt05", "genf", "dt05b", "phsw", "ha05", "orcs", "dt06", "gaov", "dt06c", "ha06", "redu", "dt07", "abyr", "cblz", "dt07b", "ha07", "ltgy", "numh", "jotl", "shsp", "lval", "drlg", "prio", "duea"));
+        InMemoryCardCatalog catalog = loadSets(withSpecials("lob", "mrd", "mrl", "psv", "lon", "lod", "pgd", "mfc", "dcr", "ioc", "ast", "sod", "rds", "fet", "tlm", "crv", "een", "soi", "eoj", "potd", "cdip", "ston", "fotb", "taev", "glas", "ptdn", "lodt", "tdgs", "csoc", "crms", "rgbt", "anpr", "sovr", "abpf", "tshd", "drev", "stbl", "dp10", "stor", "ha04", "exvc", "dp11", "dt05", "genf", "dt05b", "phsw", "ha05", "orcs", "dt06", "gaov", "dt06c", "ha06", "redu", "dt07", "abyr", "cblz", "dt07b", "ha07", "ltgy", "numh", "jotl", "shsp", "lval", "drlg", "prio", "duea", "nech"));
         CardScriptRegistry scripts = new CardScriptRegistry();
         LobScripts.registerAll(scripts);
         com.ygocraft.cards.mrd.MrdScripts.registerAll(scripts);
@@ -534,6 +534,7 @@ class LobDataAndBotTest {
         com.ygocraft.cards.drlg.DrlgScripts.registerAll(scripts);
         com.ygocraft.cards.prio.PrioScripts.registerAll(scripts);
         com.ygocraft.cards.duea.DueaScripts.registerAll(scripts);
+        com.ygocraft.cards.nech.NechScripts.registerAll(scripts);
         int finished = 0;
         for (long seed = 8001; seed <= 8000 + DUELS; seed++) {
             SplittableRandom rng = new SplittableRandom(seed);

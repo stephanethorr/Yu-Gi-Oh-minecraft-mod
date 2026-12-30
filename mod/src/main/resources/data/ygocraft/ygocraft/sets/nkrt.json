@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "NKRT",
+  "name": {
+    "en": "Noble Knights of the Round Table Box Set"
+  },
+  "release_date": "2014-11-20",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 38,
+  "cards": "ygocraft:cards/nkrt.json",
+  "boosters": [
+    "ygocraft:nkrt_special"
+  ],
+  "cover_card": 3580032
+}
