@@ -366,6 +366,7 @@ public final class ThemeClientTest implements FabricClientGameTest {
                 new Message.LobbyMember("Yugi_Mutou_2000", 1, false), new Message.LobbyMember("Seto_Kaiba_Corp", -1, false)), 0, "")), mc -> {});
         show(ctx, "defi", size, () -> new ChallengeOfferScreen(new Message.ChallengeOffer("Kaito_Tenjo_Galax", Message.ChallengeKind.TAG_DUEL, 30), null), mc -> {});
         show(ctx, "defi_choix", size, () -> new ChallengeChoiceScreen("Kaito_Tenjo_Galax", "00000000-0000-0000-0000-000000000001"), mc -> {});
+        show(ctx, "carriere", size, () -> new com.ygocraft.mod.client.career.CareerScreen(new Message.CareerState(true, 5, 12)), mc -> {});
         show(ctx, "reglages", size, () -> new SettingsScreen(null), mc -> {});
         act(ctx, "reglages_bas", size, mc -> ((SettingsScreen) mc.gui.screen()).testScrollToBottom());
 

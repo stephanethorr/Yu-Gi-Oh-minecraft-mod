@@ -387,4 +387,11 @@ public sealed interface Message {
 
     /** {@code winner} = 0/1, 2 = égalité, -1 = annulé. */
     record DuelClosed(String duelId, int winner, String reasonKey) implements S2C {}
+
+    // ======================================================== carrière solo
+
+    record CareerChallenge(int step) implements C2S {}
+
+    /** {@code cleared} = paliers gagnés ; {@code playable} = paliers dont l'époque est arrivée sur ce serveur. */
+    record CareerState(boolean open, int cleared, int playable) implements S2C {}
 }

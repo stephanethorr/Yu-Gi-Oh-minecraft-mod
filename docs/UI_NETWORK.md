@@ -117,6 +117,8 @@ Réglages client (`ClientSettings`) : `responsePrompts`, `highlightPlayable` dé
 * **Style commun** « Tombeau du Pharaon » : `client.api.Theme` (couleurs, murs, panneaux, boutons, champs, textes qui rétrécissent), textures
   `gui/sprites/tomb/`. Tout écran, aussi ceux de YGO Academy, passe par lui ; aucune couleur ni cadre à part. `ThemeClientTest`
   capture chaque écran en fr et en, de 320×240 à 1920×1080 (CI : 320×240 seulement), et clique dans le Classeur avec la vraie souris.
+* `CareerScreen` (`/ygo career`, facultatif) : carrière solo (`core/career/Career`, progression `career` du profil) ; messages
+  `CareerChallenge` (C2S 30) / `CareerState` (S2C 140).
 * `BinderScreen` (clic droit sur le Classeur) : grille paginée (le serveur envoie 40 cartes/page). Filtres cumulables
   calculés par le serveur (`CollectionQuery.Filter`, transmis tel quel dans `CollectionRequest`, masques de bits) :
   type de carte, attribut, niveau, type de monstre, sous-type de Magie/Piège + recherche par nom — OU à l'intérieur d'un

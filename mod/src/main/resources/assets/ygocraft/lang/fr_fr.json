@@ -2093,5 +2093,16 @@
   "ygocraft.ui.action.activate.procession": "Envoyer 2",
   "ygocraft.ui.action.activate.grave_crown": "Invoquer le Roi",
   "ygocraft.ui.action.activate.volt_search": "Chercher",
-  "ygocraft.ui.action.activate.inflate": "Gonfler"
+  "ygocraft.ui.action.activate.inflate": "Gonfler",
+  "ygocraft.career.title": "Carrière",
+  "ygocraft.career.era.dm": "Époque Duel Monsters",
+  "ygocraft.career.era.gx": "Époque GX",
+  "ygocraft.career.era.5ds": "Époque 5D's",
+  "ygocraft.career.era.zexal": "Époque ZEXAL",
+  "ygocraft.career.info": "%s (%s) — %s pièces et %s booster(s), une seule fois.",
+  "ygocraft.career.done": "%s (%s) — déjà battu.",
+  "ygocraft.career.complete": "Carrière terminée : toutes les époques sont vaincues !",
+  "ygocraft.career.not_yet": "Cette époque n'est pas encore arrivée sur ce serveur.",
+  "ygocraft.career.reward": "Palier gagné : +%s pièces et %s booster(s) !",
+  "ygocraft.career.error.locked": "Ce palier n'est pas encore ouvert."
 }

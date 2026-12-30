@@ -468,6 +468,27 @@ public final class DuelManager {
         return null;
     }
 
+    /**
+     * Duel de carrière : bot au deck de l'époque ({@code sets}), sans les récompenses ordinaires d'un duel (la carrière
+     * donne les siennes, une fois par palier).
+     */
+    public com.ygocraft.mod.api.YgoApi.DuelStart startCareerDuel(ServerPlayer player, String botName, BotDifficulty level,
+                                                                 java.util.function.Predicate<com.ygocraft.core.catalog.CardSetInfo> sets) {
+        String error = isBusy(player.getUUID()) ? "ygocraft.command.error.busy" : !hasCards() ? "ygocraft.command.error.no_cards" : null;
+        SplittableRandom rng = new SplittableRandom();
+        DuelDeck deck = error == null ? deckFor(player, rng) : null;
+        if (error == null && deck == null) error = "ygocraft.deck.error.duel_refused";
+        if (error != null) return new com.ygocraft.mod.api.YgoApi.DuelStart(null, error, List.of(), List.of());
+        DuelDeck theirs = com.ygocraft.core.duel.BotDecks.build(CardDataReloader.catalog(), YgoCraftMod.SCRIPTS, rng,
+                sets, level, banlist()).deck();
+        String id = start(player.level().getServer(), player.getUUID(), player.getName().getString(), UUID.randomUUID(), botName,
+                deck, theirs, true, level, com.ygocraft.mod.config.ServerConfigLoader.get().duel().startingLp(), -1, false);
+        botAi.put(id, new DuelBot(level, rng.nextLong()));
+        player.sendSystemMessage(Component.translatable("ygocraft.bot.level_announce", botName,
+                Component.translatable(level.translationKey())));
+        return new com.ygocraft.mod.api.YgoApi.DuelStart(id, null, List.of(), List.of());
+    }
+
     /** Niveau de l'IA du bot de ce duel (null si duel entre joueurs). */
     public BotDifficulty botLevel(String duelId) {
         DuelBot ai = botAi.get(duelId);

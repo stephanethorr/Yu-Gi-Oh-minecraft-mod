@@ -38,6 +38,7 @@ public final class PlayerProfile {
     // shortcut: les numéros ne sont jamais purgés (au moins 90 jours demandés), purger par date si un profil devient gros
     private final java.util.Set<String> grants = new java.util.LinkedHashSet<>();
     private final Map<String, Integer> boostersOwed = new LinkedHashMap<>();
+    private int careerCleared;                           // carrière solo : paliers gagnés (Career)
     private volatile boolean dirty;
     private final ReentrantLock lock = new ReentrantLock();
 
@@ -54,6 +55,9 @@ public final class PlayerProfile {
     /** À appeler sous {@link #lock()}. */
     public void setBotRewards(long epochDay, int count) { botRewardDay = epochDay; botRewardsToday = count; touch(); }
     public long revision() { return revision; }
+    public int careerCleared() { return careerCleared; }
+    /** À appeler sous {@link #lock()}. */
+    public void setCareerCleared(int steps) { careerCleared = Math.max(0, steps); touch(); }
     public boolean isDirty() { return dirty; }
     public void clearDirty() { dirty = false; }
 

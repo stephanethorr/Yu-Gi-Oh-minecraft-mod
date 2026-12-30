@@ -47,6 +47,7 @@ public final class YgoNetworking {
                 case Message.DiskInvite d -> com.ygocraft.mod.duel.DiskLobbyManager.onInvite(player, d);
                 case Message.CardFilesRequest q -> com.ygocraft.mod.data.CardSyncServer.onRequest(player, q);
                 case Message.ImageRequest q -> com.ygocraft.mod.images.ServerImages.onRequest(player, q);
+                case Message.CareerChallenge c -> com.ygocraft.mod.career.CareerService.onChallenge(player, c);
                 case Message.MillenniumAction a -> com.ygocraft.mod.millennium.MillenniumService.onAction(player, a);
             }
         });

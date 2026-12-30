@@ -2093,5 +2093,16 @@
   "ygocraft.ui.action.activate.procession": "Send 2",
   "ygocraft.ui.action.activate.grave_crown": "Summon the King",
   "ygocraft.ui.action.activate.volt_search": "Search",
-  "ygocraft.ui.action.activate.inflate": "Inflate"
+  "ygocraft.ui.action.activate.inflate": "Inflate",
+  "ygocraft.career.title": "Career",
+  "ygocraft.career.era.dm": "Duel Monsters era",
+  "ygocraft.career.era.gx": "GX era",
+  "ygocraft.career.era.5ds": "5D's era",
+  "ygocraft.career.era.zexal": "ZEXAL era",
+  "ygocraft.career.info": "%s (%s) — %s coins and %s booster(s), once only.",
+  "ygocraft.career.done": "%s (%s) — already beaten.",
+  "ygocraft.career.complete": "Career complete: every era is conquered!",
+  "ygocraft.career.not_yet": "This era has not arrived on this server yet.",
+  "ygocraft.career.reward": "Step won: +%s coins and %s booster(s)!",
+  "ygocraft.career.error.locked": "This step is not open yet."
 }

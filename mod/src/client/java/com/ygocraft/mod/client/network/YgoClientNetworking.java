@@ -36,6 +36,12 @@ public final class YgoClientNetworking {
                 else if (page.open()) mc.gui.setScreen(new com.ygocraft.mod.client.screen.BinderScreen(page));
                 return;
             }
+            if (msg instanceof Message.CareerState career) {          // carrière solo
+                Minecraft mc = context.client();
+                if (mc.gui.screen() instanceof com.ygocraft.mod.client.career.CareerScreen c) c.update(career);
+                else if (career.open()) mc.gui.setScreen(new com.ygocraft.mod.client.career.CareerScreen(career));
+                return;
+            }
             if (msg instanceof Message.ConfigState cfg) {             // /ygo config
                 Minecraft mc = context.client();
                 if (mc.gui.screen() instanceof com.ygocraft.mod.client.screen.ConfigScreen c) c.update(cfg);
