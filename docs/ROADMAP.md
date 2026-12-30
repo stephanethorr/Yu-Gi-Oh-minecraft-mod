@@ -35,12 +35,9 @@ script (Extra Deck compris). Les tests `<Set>ScriptCoverageTest` comptent mainte
         débloquées, docs/CARD_FIDELITY.md mis à jour (objectif : aucun écart connu).
         Quand TOUTE l'extension est finie (bilan, pas après un lot) : refaire la liste conseillée (voir AGENT_START §6 bis).
 
-26. [ ] **Add-ons faciles** (consigne du propriétaire, 2026-12-30) : un agent élargit ce qu'un autre
-        mod ou un datapack peut ajouter ou brancher, le plus possible : API `com.ygocraft.mod.api` + événements (duel, chaîne,
-        boosters, argent, échanges, carrière, défis, tutoriel, replays), données JSON (cartes, sets, boosters, banlist, duellistes,
-        carrière, défis, tutoriels, produits), scripts de cartes, commandes utilisables par les fonctions de datapack ; guide
-        `docs/ADDONS.md` et un add-on d'exemple testé en CI. Vérifier avec `ygoAcademy-` (`docs/BESOINS_YGOCRAFT.md`) que rien ne casse.
-        Les plugins Bukkit/Paper ne sont pas possibles (mod Fabric).
+26. [ ] **Add-ons : le reste** (socle fait, voir `docs/ADDONS.md` et `examples/addon`) : ouvrir en JSON les duellistes, la
+        carrière, les défis quotidiens et les leçons (définis en Java et affichés par le client : synchronisation à ajouter) ;
+        événement pour les replays.
 
 29. [ ] **Jamais essayé en jeu** (tests automatiques seulement ; à corriger selon les retours du propriétaire) : duel de carrière jusqu'à
         la récompense, clics de l'écran de carrière, replay en multijoueur (en 2v2 la main du partenaire adverse reste un compteur),

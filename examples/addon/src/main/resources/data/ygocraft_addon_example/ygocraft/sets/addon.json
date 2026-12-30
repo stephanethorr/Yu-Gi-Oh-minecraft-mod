@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "code": "ADDN",
+  "name": { "en": "Add-on Example", "fr": "Exemple d'add-on" },
+  "release_date": "2000-01-01",
+  "region": "TCG",
+  "category": "classic",
+  "card_count": 1,
+  "cards": "ygocraft_addon_example:cards/addon.json",
+  "boosters": ["ygocraft_addon_example:addon"],
+  "cover_card": 990000001
+}

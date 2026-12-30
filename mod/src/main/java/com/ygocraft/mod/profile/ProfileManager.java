@@ -103,11 +103,13 @@ public final class ProfileManager {
         var config = com.ygocraft.mod.config.ServerConfigLoader.get();
         BoosterOpener opener = new BoosterOpener(data.catalog(), com.ygocraft.mod.config.ServerConfigLoader.unlockPolicy(), data.rarities());
         // booster de bienvenue : le premier booster classique dont l'extension est DÉBLOQUÉE (pool non vide),
-        // la plus ancienne en premier (les extensions futures, encore verrouillées, sont ignorées)
+        // la plus ancienne en premier (les extensions futures, encore verrouillées, sont ignorées) ; ceux de YGOCraft passent
+        // avant ceux des datapacks, pour qu'un add-on daté tôt ne devienne pas le cadeau de bienvenue
         BoosterDefinition welcome = data.boosters().values().stream().filter(BoosterDefinition::isClassic)
                 .filter(def -> !opener.pool(def).isEmpty())
-                .min(java.util.Comparator.comparing(def -> data.catalog().set(def.sets().getFirst())
-                        .map(s -> s.releaseDate()).orElse(java.time.LocalDate.MAX)))
+                .min(java.util.Comparator.<BoosterDefinition, Boolean>comparing(def -> !def.id().startsWith(YgoCraftMod.MOD_ID + ":"))
+                        .thenComparing(def -> data.catalog().set(def.sets().getFirst())
+                                .map(s -> s.releaseDate()).orElse(java.time.LocalDate.MAX)))
                 .orElse(null);
         if (welcome == null || data.rarities().isEmpty()) {
             YgoCraftMod.LOG.warn("No unlocked classic booster: welcome gift postponed for {}", player.getName().getString());

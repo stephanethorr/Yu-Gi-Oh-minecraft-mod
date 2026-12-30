@@ -32,9 +32,11 @@ public final class CardDataReloader extends SimpleReloadListener<CardDataReloade
      * fichier de cartes (identifiant → octets), envoyé aux clients qui ne l'ont pas (voir CardSyncServer).
      */
     public record GameData(InMemoryCardCatalog catalog, Map<String, RarityDefinition> rarities,
-                           Map<String, BoosterDefinition> boosters, Map<String, byte[]> cardFiles) {}
+                           Map<String, BoosterDefinition> boosters, Map<String, byte[]> cardFiles,
+                           com.ygocraft.core.rules.Banlist banlist) {}
 
-    private static volatile GameData data = new GameData(InMemoryCardCatalog.builder().build(), Map.of(), Map.of(), Map.of());
+    private static volatile GameData data = new GameData(InMemoryCardCatalog.builder().build(), Map.of(), Map.of(), Map.of(),
+            com.ygocraft.core.rules.Banlist.NONE);
 
     public static GameData data() { return data; }
 
@@ -97,13 +99,24 @@ public final class CardDataReloader extends SimpleReloadListener<CardDataReloade
                 YgoCraftMod.LOG.error("Invalid booster file {}: {}", e.getKey(), ex.getMessage());
             }
         }
+        var banlist = com.ygocraft.core.rules.Banlist.NONE;
+        for (Map.Entry<Identifier, Resource> e : list(rm, "ygocraft/banlists").entrySet()) {
+            try (Reader r = e.getValue().openAsReader()) {
+                java.util.List<String> warnings = new java.util.ArrayList<>();
+                banlist = banlist.merge(com.ygocraft.core.config.ServerConfigParser.parseBanlist(r, warnings));
+                warnings.forEach(w -> YgoCraftMod.LOG.warn("{}: {}", e.getKey(), w));
+                files++;
+            } catch (Exception ex) {
+                YgoCraftMod.LOG.error("Invalid banlist file {}: {}", e.getKey(), ex.getMessage());
+            }
+        }
         InMemoryCardCatalog built = b.build();
         YgoCraftMod.LOG.info("YGOCraft: loaded {} cards in {} sets, {} rarities, {} boosters from {} files",
                 built.size(), built.sets().size(), rarities.size(), boosters.size(), files);
         var missing = com.ygocraft.core.rules.SetCompleteness.missingScripts(built, YgoCraftMod.SCRIPTS::has);
         missing.forEach((set, n) -> YgoCraftMod.LOG.warn("YGOCraft: set {} is not finished ({} effect cards without script): locked", set, n));
         incompleteSets = java.util.Set.copyOf(missing.keySet());
-        return new GameData(built, Map.copyOf(rarities), Map.copyOf(boosters), Map.copyOf(cardFiles));
+        return new GameData(built, Map.copyOf(rarities), Map.copyOf(boosters), Map.copyOf(cardFiles), banlist);
     }
 
     @Override

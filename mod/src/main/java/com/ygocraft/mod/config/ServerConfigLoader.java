@@ -29,7 +29,19 @@ public final class ServerConfigLoader {
     private static final com.ygocraft.core.rules.Banlist RECOMMENDED = readResource("/ygocraft/banlist.recommended.json").banlist();
     private static volatile ServerConfig current = parseDefault();
 
-    public static ServerConfig get() { return current; }
+    /** Config active, les listes des datapacks ({@code ygocraft/banlists}) ajoutées à celle de server.json. */
+    public static ServerConfig get() {
+        ServerConfig base = current;
+        var extra = com.ygocraft.mod.data.CardDataReloader.data().banlist();
+        if (extra.isEmpty()) return base;
+        Merged m = merged;
+        if (m == null || m.base != base || m.extra != extra)
+            merged = m = new Merged(base, extra, base.withBanlist(base.banlist().merge(extra), base.enforceBanlistInDuels()));
+        return m.result;
+    }
+
+    private record Merged(ServerConfig base, com.ygocraft.core.rules.Banlist extra, ServerConfig result) {}
+    private static volatile Merged merged;
 
     /**
      * Remplace la config active en mémoire (sans toucher au fichier) : API pour d'autres mods et tests du vrai
@@ -58,6 +70,9 @@ public final class ServerConfigLoader {
     }
 
     public static void init() {
+        ServerLifecycleEvents.END_DATA_PACK_RELOAD.register((server, resources, success) -> {
+            if (success) refreshPlayers(server);                // un datapack a pu changer les cartes interdites
+        });
         ServerLifecycleEvents.SERVER_STARTING.register(server -> {
             try {
                 current = load();
@@ -77,12 +92,16 @@ public final class ServerConfigLoader {
                 current = cfg;
                 onDone.accept("ygocraft.config.reloaded");
                 // nouvelle liste de cartes interdites / limitées : prévenir les joueurs dont le deck actif ne passe plus
-                for (var player : server.getPlayerList().getPlayers()) {
-                    com.ygocraft.mod.collection.BanlistSync.send(player);   // icônes du Classeur à jour
-                    com.ygocraft.mod.collection.BanlistNotice.check(player);
-                }
+                refreshPlayers(server);
             }
         }));
+    }
+
+    private static void refreshPlayers(MinecraftServer server) {
+        for (var player : server.getPlayerList().getPlayers()) {
+            com.ygocraft.mod.collection.BanlistSync.send(player);      // icônes du Classeur à jour
+            com.ygocraft.mod.collection.BanlistNotice.check(player);
+        }
     }
 
     private static ServerConfig load() {

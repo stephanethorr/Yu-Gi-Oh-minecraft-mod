@@ -261,6 +261,8 @@ Toute modification passe par `EconomyService` (journalisée).
 
 ## 6. Extensibilité : datapacks & API Java
 
+Guide pour les auteurs d'add-ons : [ADDONS.md](ADDONS.md) ; exemple testé en CI : `examples/addon`.
+
 * **Datapacks** : n'importe quel datapack peut ajouter `cards/`, `sets/`, `rarities/`, `boosters/`
   sous son propre namespace. Les IDs de carte sont globaux (`long`) ; un conflit d'ID = erreur de chargement explicite.
 * **API** (`com.ygocraft.api`, stable, versionnée) :

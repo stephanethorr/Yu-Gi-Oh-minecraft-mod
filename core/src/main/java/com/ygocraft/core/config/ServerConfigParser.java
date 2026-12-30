@@ -235,6 +235,12 @@ public final class ServerConfigParser {
         return Set.copyOf(out);
     }
 
+    /** Liste d'un datapack ({@code data/<ns>/ygocraft/banlists/*.json}) : {@code forbidden}, {@code limited}, {@code semi_limited}. */
+    public static Banlist parseBanlist(Reader reader, List<String> warnings) {
+        JsonObject o = com.google.gson.JsonParser.parseReader(reader).getAsJsonObject();
+        return new Banlist(ids(o, "forbidden", warnings), ids(o, "limited", warnings), ids(o, "semi_limited", warnings));
+    }
+
     private static Set<Long> ids(JsonObject o, String key, List<String> w) {
         Set<Long> out = new LinkedHashSet<>();
         JsonElement e = o.get(key);

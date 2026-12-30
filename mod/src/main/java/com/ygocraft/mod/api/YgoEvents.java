@@ -62,4 +62,25 @@ public final class YgoEvents {
 
     @FunctionalInterface
     public interface ShadowSent { void onSent(java.util.UUID player, String reason); }
+
+    @FunctionalInterface public interface CurrencyChanged { void onChange(ServerPlayer player, long before, long after); }
+    @FunctionalInterface public interface DailyQuestCompleted { void onComplete(UUID player, String questId, long reward); }
+    @FunctionalInterface public interface CareerStepWon { void onWin(UUID player, int step); }
+    @FunctionalInterface public interface TutorialCompleted { void onComplete(UUID player, String lessonId); }
+
+    /**
+     * Le solde d'un joueur connecté a changé, quelle qu'en soit la cause. Vérifié deux fois par seconde : plusieurs
+     * changements rapprochés n'en font qu'un.
+     */
+    public static final Event<CurrencyChanged> CURRENCY_CHANGED = EventFactory.createArrayBacked(CurrencyChanged.class,
+            ls -> (p, a, b) -> { for (CurrencyChanged l : ls) l.onChange(p, a, b); });
+    /** Un défi quotidien vient d'être terminé ({@code reward} déjà versée). */
+    public static final Event<DailyQuestCompleted> DAILY_QUEST_COMPLETED = EventFactory.createArrayBacked(
+            DailyQuestCompleted.class, ls -> (p, q, r) -> { for (DailyQuestCompleted l : ls) l.onComplete(p, q, r); });
+    /** Un palier de carrière vient d'être franchi pour la première fois ({@code step} : 0 = le premier). */
+    public static final Event<CareerStepWon> CAREER_STEP_WON = EventFactory.createArrayBacked(CareerStepWon.class,
+            ls -> (p, s) -> { for (CareerStepWon l : ls) l.onWin(p, s); });
+    /** Une leçon du tutoriel vient d'être réussie (aussi quand on la rejoue). */
+    public static final Event<TutorialCompleted> TUTORIAL_COMPLETED = EventFactory.createArrayBacked(TutorialCompleted.class,
+            ls -> (p, id) -> { for (TutorialCompleted l : ls) l.onComplete(p, id); });
 }
