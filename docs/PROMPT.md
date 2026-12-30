@@ -23,7 +23,8 @@ CONSIGNES DU PROPRIÉTAIRE (2026-12-30) :
   propriétaire parle parfois directement aux agents : avant de fusionner, relis les nouveaux commits de leur branche.
 - Montre-lui des CAPTURES de tout ce qui se voit (lignes dans .github/ci-show-screenshots.txt, décodées du journal CI).
 
-CI : le job « mod » est découpé (serveur + 3 lots client), ~20 min. Durée suivante à comparer à 20 min.
+CI : le job « mod » est découpé (serveur + 3 lots client) ; dernier run 26 min (tests (2) 25 min). Durée suivante à comparer à 26 min.
+Suite locale complète : ~63 min sur 4 cœurs (10301 tests) ; lance-la en arrière-plan sur l'arbre FINAL (fusion dans un worktree si une suite tourne déjà).
 À FAIRE : corriger ce que le propriétaire signale après avoir essayé les nouveautés (ROADMAP case 29). Il a aussi montré de
 l'intérêt pour d'autres moyens d'aller au Royaume des Ombres (plus tard, seulement s'il le demande).
 MÉNAGE : à la fin, lance toujours le workflow « Ménage des branches » (case Supprimer), le propriétaire l'a redemandé.
