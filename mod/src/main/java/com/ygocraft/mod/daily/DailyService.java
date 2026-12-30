@@ -61,6 +61,7 @@ public final class DailyService {
                     state.player(seat).lifePoints());
             for (var quest : DailyQuests.record(profile, cfg, LocalDate.now(), formatDate(), summary)) {
                 if (quest.reward(cfg.reward()) > 0) EconomyService.reward(member, quest.reward(cfg.reward()), "ygocraft.economy.reward.daily_quest");
+                YgoEvents.DAILY_QUEST_COMPLETED.invoker().onComplete(member, quest.id(), quest.reward(cfg.reward()));
             }
         }
     }

@@ -1,6 +1,6 @@
-# Liste conseillée — jusqu'à The New Challengers (décembre 2014)
+# Liste conseillée — jusqu'à Premium Gold 2 (mars 2015)
 
-Liste refaite à la fin de chaque extension terminée (dernière relecture : JUMP 11/2014 → Astral Pack Six ; seules les cartes nouvelles ont été relues). Elle part des listes officielles de l’époque
+Liste refaite à la fin de chaque extension terminée (dernière relecture : SECE → PGL2 ; seules les cartes nouvelles ont été relues). Elle part des listes officielles de l’époque
 (2004-2006) et les adapte avec ce qu'on sait aujourd'hui de la force des cartes. Il y a moins de cartes qu'à l'époque,
 donc chaque carte qui pioche, retire ou vole pèse plus lourd. Elle s'applique toute seule (voir la fin du fichier).
 
@@ -70,6 +70,9 @@ sont refusés en duel. Les joueurs qui en ont sont prévenus à leur connexion.
 
 | Carte | Pourquoi |
 |---|---|
+| Nekroz of Trishula | Retire trois cartes adverses sans les détruire (Terrain, main, Cimetière) depuis la main. |
+| Nekroz of Brionac | Cherche n’importe quel Nekroz et renvoie des monstres de l’Extra Deck : le moteur d’un tour à lui seul. |
+| Masked HERO Dark Law | Tout ce que l’adversaire enverrait au Cimetière est banni et ses recherches lui coûtent une carte : blocage. |
 | El Shaddoll Winda | Verrou : chaque joueur n'a qu'une Invocation Spéciale par tour, et elle résiste aux effets adverses. |
 | El Shaddoll Construct | Détruit au début du combat tout monstre Invoqué Spécialement et remplit le Cimetière à chaque Invocation. |
 | Shaddoll Fusion | Fusion depuis le Deck dès que l'adversaire a un monstre de l'Extra Deck : ressources gratuites. |

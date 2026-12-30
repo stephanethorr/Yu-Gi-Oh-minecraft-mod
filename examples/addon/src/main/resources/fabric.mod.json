@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "ygocraft_addon_example",
+  "version": "1.0.0",
+  "name": "Exemple d'add-on YGOCraft",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.example.ygoaddon.ExampleAddon"],
+    "ygocraft:card_scripts": ["com.example.ygoaddon.ExampleCardScripts"]
+  },
+  "depends": { "ygocraft": "*" }
+}

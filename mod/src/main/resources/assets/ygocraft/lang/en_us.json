@@ -1,4 +1,7 @@
 {
+  "ygocraft.admin.booster.done": "%1$s: %2$s booster(s) %3$s given.",
+  "ygocraft.admin.error.booster_unavailable": "This booster does not exist or is not available on this server yet.",
+  "ygocraft.admin.error.no_active_deck": "%s has no active deck.",
   "filled_map.ygocraft.shop": "Card Shop Map",
   "filled_map.ygocraft.arena": "Duel Arena Map",
   "filled_map.ygocraft.ruins": "Duel Ruins Map",

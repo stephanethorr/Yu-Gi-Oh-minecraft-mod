@@ -16,7 +16,8 @@ import java.util.UUID;
 
 /**
  * Point d'accès Java pour les autres mods (côté serveur). Implémenté par le mod au démarrage
- * du serveur ; {@link #get()} lève une exception avant {@code SERVER_STARTED}.
+ * du serveur ; {@link #get()} lève une exception avant le démarrage du serveur
+ * (utilisable à partir de {@code SERVER_STARTED}).
  *
  * Règle : les autres mods ne modifient JAMAIS un {@link PlayerProfile} sans passer par
  * {@link #grantCards}/{@link #addCurrency} (qui gèrent verrou, événements et sauvegarde).

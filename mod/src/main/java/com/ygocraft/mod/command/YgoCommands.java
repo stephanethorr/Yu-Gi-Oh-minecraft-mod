@@ -177,7 +177,8 @@ public final class YgoCommands {
      *       débloquée sur le serveur, complétée à 3 exemplaires ;</li>
      *   <li>{@code /ygo admin card <joueurs> <id>} : un exemplaire d'une carte précise ;</li>
      *   <li>{@code /ygo admin points <joueurs> <montant>} : crédite la monnaie des boosters (solde plafonné par la config) ;</li>
-     *   <li>{@code /ygo admin images download} : copie de secours de toutes les images sur le serveur.</li>
+     *   <li>{@code /ygo admin booster <joueurs> <nombre> <booster>} et {@code /ygo admin duel …} : voir docs/ADDONS.md ;</li>
+ *   <li>{@code /ygo admin images download} : copie de secours de toutes les images sur le serveur.</li>
      * </ul>
      */
     private static com.mojang.brigadier.builder.LiteralArgumentBuilder<CommandSourceStack> adminCommand() {
@@ -216,6 +217,18 @@ public final class YgoCommands {
                                                 com.ygocraft.core.profile.AdminGrants.MAX_POINTS))
                                         .executes(ctx -> givePoints(ctx.getSource(), EntityArgument.getPlayers(ctx, "targets"),
                                                 com.mojang.brigadier.arguments.LongArgumentType.getLong(ctx, "amount"))))))
+                .then(Commands.literal("booster")                          // booster scellé dans l'inventaire
+                        .then(Commands.argument("targets", EntityArgument.players())
+                                .then(Commands.argument("count", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1,
+                                                com.ygocraft.core.profile.ProfileGrants.MAX_BOOSTERS_PER_GRANT))
+                                        .then(Commands.argument("booster", com.mojang.brigadier.arguments.StringArgumentType.greedyString())
+                                                .suggests((ctx, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(
+                                                        com.ygocraft.mod.api.YgoApi.get().giveableBoosters().stream()
+                                                                .map(com.ygocraft.core.booster.BoosterDefinition::id), b))
+                                                .executes(ctx -> giveBoosters(ctx.getSource(), EntityArgument.getPlayers(ctx, "targets"),
+                                                        com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "booster"),
+                                                        com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "count")))))))
+                .then(adminDuelCommand())
                 .then(Commands.literal("images").then(Commands.literal("download")
                         .executes(ctx -> reply(ctx.getSource(), com.ygocraft.mod.images.ServerImages.startPrefetch(ctx.getSource())))));
     }
@@ -263,6 +276,44 @@ public final class YgoCommands {
             src.sendSuccess(() -> Component.translatable("ygocraft.admin.card.done", target.getDisplayName(), card.name()), true);
             if (target != src.getPlayer())
                 target.sendSystemMessage(Component.translatable("ygocraft.admin.card.received", card.name()));
+            done++;
+        }
+        return done;
+    }
+
+    /**
+     * {@code /ygo admin duel <joueur> bot [niveau]} et {@code /ygo admin duel <joueur> <adversaire>} : lance le duel sans
+     * invitation (fonctions de datapack, blocs de commande). Entre joueurs : decks actifs, sans récompense ordinaire.
+     */
+    private static com.mojang.brigadier.builder.LiteralArgumentBuilder<CommandSourceStack> adminDuelCommand() {
+        var bot = Commands.literal("bot").executes(ctx -> reply(ctx.getSource(),
+                DuelManager.get().startBotDuel(EntityArgument.getPlayer(ctx, "player"))));
+        for (var level : com.ygocraft.core.duel.BotDifficulty.values())
+            bot.then(Commands.literal(level.name().toLowerCase(java.util.Locale.ROOT)).executes(ctx -> reply(ctx.getSource(),
+                    DuelManager.get().startBotDuel(EntityArgument.getPlayer(ctx, "player"), "Bot", level))));
+        return Commands.literal("duel").then(Commands.argument("player", EntityArgument.player())
+                .then(bot)
+                .then(Commands.argument("opponent", EntityArgument.player()).executes(ctx -> {
+                    ServerPlayer a = EntityArgument.getPlayer(ctx, "player"), b = EntityArgument.getPlayer(ctx, "opponent");
+                    var api = com.ygocraft.mod.api.YgoApi.get();
+                    var deckA = api.activeDeck(a.getUUID()).orElse(null);
+                    var deckB = api.activeDeck(b.getUUID()).orElse(null);
+                    if (deckA == null || deckB == null) {
+                        ctx.getSource().sendFailure(Component.translatable("ygocraft.admin.error.no_active_deck",
+                                (deckA == null ? a : b).getDisplayName()));
+                        return 0;
+                    }
+                    return reply(ctx.getSource(), api.startDuel(new com.ygocraft.mod.api.YgoApi.DuelRequest(
+                            a.getUUID(), b.getUUID(), deckA, deckB, 0, -1, false, "command")).errorKey());
+                })));
+    }
+
+    private static int giveBoosters(CommandSourceStack src, java.util.Collection<ServerPlayer> targets, String id, int count) {
+        int done = 0;
+        for (ServerPlayer target : targets) {
+            if (!com.ygocraft.mod.api.YgoApi.get().giveSealedBooster(target, id, count))
+                return reply(src, "ygocraft.admin.error.booster_unavailable");
+            src.sendSuccess(() -> Component.translatable("ygocraft.admin.booster.done", target.getDisplayName(), count, id), true);
             done++;
         }
         return done;
