@@ -2458,5 +2458,17 @@
   "ygocraft.ui.action.activate.zombie_discard": "Défausser",
   "ygocraft.ui.action.activate.zombie_mill": "Envoyer Zombie",
   "ygocraft.ui.action.activate.grave_search": "Chercher",
-  "ygocraft.select.marmite_summon": "Invoquer Spécialement la carte piochée ?"
+  "ygocraft.select.marmite_summon": "Invoquer Spécialement la carte piochée ?",
+  "ygocraft.ui.action.activate.fusion": "Fusion",
+  "ygocraft.ui.action.activate.wendigo_guard": "Protéger",
+  "ygocraft.ui.action.activate.grave_wendigo": "Reprendre",
+  "ygocraft.ui.action.activate.obs_search": "Chercher Pendule",
+  "ygocraft.ui.action.activate.obs_tribute": "Sacrifier",
+  "ygocraft.ui.action.activate.grave_twinkle": "Reprendre",
+  "ygocraft.ui.action.activate.gogogo_guard": "Protéger",
+  "ygocraft.ui.action.activate.horus_immune": "Immunité",
+  "ygocraft.ui.action.activate.horus_negate": "Annuler effets",
+  "ygocraft.ui.action.activate.horus_control": "Prendre contrôle",
+  "ygocraft.ui.action.activate.gift": "Piocher 1",
+  "ygocraft.select.extra_net": "Extra Net : piocher 1 carte ?"
 }

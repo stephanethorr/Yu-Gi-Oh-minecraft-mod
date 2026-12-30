@@ -1243,6 +1243,16 @@ public interface EffectContext {
     /** Monstres que ce joueur a Sacrifiés ce tour pour une Invocation / Pose par Sacrifice (Advance Zone). */
     int tributeSummonMaterialsThisTurn();
 
+    /** Parmi eux, ceux que {@code filter} accepte (Qliphort Monolith). */
+    int tributedForSummonThisTurn(java.util.function.Predicate<com.ygocraft.engine.card.CardData> filter);
+
+    /** Natures des Matériels non-Syntoniseurs d'un monstre Invoqué par Synchro : bits {@link #MATERIAL_NORMAL}, _EFFECT, _PENDULUM (0 sinon). */
+    int synchroNonTunerKinds(CardInstance synchro);
+    int MATERIAL_NORMAL = 1, MATERIAL_EFFECT = 2, MATERIAL_PENDULUM = 4;
+
+    /** « This face-up card is unaffected by other card effects this turn » (Metaphys Horus) : la source garde les siens. */
+    void unaffectedByOtherCardsThisTurn(CardInstance c);
+
     /** L'Invocation compte comme « correctement » faite (Miracle Contact : CompleteProcedure d'EDOPro). */
     void markProperlySummoned(CardInstance c);
 

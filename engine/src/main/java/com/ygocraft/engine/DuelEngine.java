@@ -771,7 +771,7 @@ public final class DuelEngine {
             moveCard(tc, ZoneType.GRAVEYARD, -1);
             if (theirs) removedBy.put(t, new int[]{tc.incarnation(), player});       // Coppelia : Sacrifié par l'adversaire (Soul Exchange)
             tributedFor.put(t, new int[]{tc.incarnation(), c.uid, attr == null ? -1 : attr.ordinal(), level, state.turnNumber()});      // Skull Knight #2
-            if (tc.data.isMonster()) tributeSummonMaterials[player]++;
+            if (tc.data.isMonster()) { tributeSummonMaterials[player]++; tributedForSummon.get(player).add(tc.data); }
         }
         // zone choisie par le joueur (glisser-déposer) si elle est libre après les sacrifices, sinon la première libre
         // sans la limite de Kaiser Colosseum : vérifiée avant les Sacrifices, elle peut revenir avec eux (Spell Canceller sacrifié)
@@ -1291,7 +1291,17 @@ public final class DuelEngine {
         return e != null && e.getKey() == c.incarnation() && c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp() && e.getValue().contains(kind);
     }
 
+    private final Map<Integer, Integer> synchroKinds = new HashMap<>();   // uid du Synchro → natures des non-Syntoniseurs
+
     private void recordSynchroMaterials(CardInstance synchro, List<CardInstance> mats) {
+        int kinds = 0;                                                      // Metaphys Horus
+        for (CardInstance c : mats) {
+            if (c.data.monster().isTuner()) continue;
+            boolean normal = c.data.isNormalMonster() || c.isDormantGemini() || c.isToken();
+            kinds |= (normal ? EffectContext.MATERIAL_NORMAL : EffectContext.MATERIAL_EFFECT)
+                    | (c.data.monster().isPendulum() ? EffectContext.MATERIAL_PENDULUM : 0);
+        }
+        synchroKinds.put(synchro.uid, kinds);                               // validité : synchroSummoned
         synchroMaterials.put(synchro.uid, mats.stream().map(c -> new int[]{c.uid, state.card(c.uid) == null ? -1 : state.card(c.uid).incarnation()}).toList());
     }
 
@@ -1466,7 +1476,8 @@ public final class DuelEngine {
             return com.ygocraft.engine.summon.MaterialRules.xyz(m.data, mats.stream().map(c -> c.data).toList(), levels);
         if (xyzLevels(m, mats, levels, from + 1)) return true;
         CardInstance c = mats.get(from);
-        if (!hasOwnRule(c, EffectParts.RestrictionKind.MAY_BE_LEVEL_5_FOR_XYZ) || effectsNegated(c)) return false;
+        boolean own = hasOwnRule(c, EffectParts.RestrictionKind.MAY_BE_LEVEL_5_FOR_XYZ) && !effectsNegated(c);
+        if (!own && !(mats.size() >= 3 && restricted(c, EffectParts.RestrictionKind.LEVEL_5_FOR_XYZ_OF_THREE))) return false;
         int was = levels.set(from, 5);
         boolean ok = xyzLevels(m, mats, levels, from + 1);
         levels.set(from, was);
@@ -2388,8 +2399,15 @@ public final class DuelEngine {
     /** Thunder King Rai-Oh, Mistake, Deck Lockdown : un effet qui cherche (hors déclenchement obligatoire) ne s'active pas. */
     private boolean searchForbidden(CardInstance c, EffectDefinition e) {
         Set<String> keys = com.ygocraft.engine.effect.SearchEffects.KEYS.get(c.data.id());
-        return keys != null && keys.contains(e.key()) && (!e.type().isTriggerLike() || e.optional())
-                && (ruleActive(EffectParts.RestrictionKind.NO_SEARCH) || ruleActive(EffectParts.RestrictionKind.DECK_LOCKED));
+        boolean voluntary = !e.type().isTriggerLike() || e.optional();
+        return keys != null && keys.contains(e.key()) && voluntary
+                && (ruleActive(EffectParts.RestrictionKind.NO_SEARCH) || ruleActive(EffectParts.RestrictionKind.DECK_LOCKED))
+                || voluntary && sendsDeckToGraveyard(c, e) && cardRestrictionActive(EffectParts.RestrictionKind.NO_DECK_TO_GRAVEYARD);
+    }
+
+    private static boolean sendsDeckToGraveyard(CardInstance c, EffectDefinition e) {
+        Set<String> keys = com.ygocraft.engine.effect.DeckSendEffects.KEYS.get(c.data.id());
+        return keys != null && keys.contains(e.key());
     }
 
     private CardInstance lpToCounter;                                        // coût en cours : LP remplacés par un Compteur
@@ -5610,6 +5628,7 @@ public final class DuelEngine {
     /** {monstre, contrôleur} de chaque monstre détruit au combat ce tour-ci, où qu'il soit maintenant (Human-Wave Tactics). */
     private final List<Object[]> battleLosses = new ArrayList<>();
     private int battlePhaseLosses;                                     // taille de battleLosses au début de la Battle Phase
+    private final List<List<CardData>> tributedForSummon = List.of(new ArrayList<>(), new ArrayList<>());
     private final int[] tributeSummonMaterials = new int[2];           // monstres Sacrifiés ce tour pour Invoquer / Poser (Advance Zone)
     private final List<Object[]> turnFaceUpDestroyed = new ArrayList<>();   // {CardData, contrôleur}
 
@@ -5619,6 +5638,7 @@ public final class DuelEngine {
         battlePhaseLosses = 0;
         turnFaceUpDestroyed.clear();
         java.util.Arrays.fill(tributeSummonMaterials, 0);
+        tributedForSummon.forEach(List::clear);
         attackedTargets.clear();
         if (skippedTurns.remove(player)) {                    // « skip your next turn » : l'adversaire rejoue
             events.add(new DuelEvent.TurnSkipped(player));
@@ -5987,6 +6007,8 @@ public final class DuelEngine {
         if (from == ZoneType.DECK && to == ZoneType.GRAVEYARD && cardRestrictionActive(EffectParts.RestrictionKind.NO_DECK_TO_GRAVEYARD))
             return;                                                                     // Dimension Fortress Weapon
         if (to == ZoneType.DECK && graveToDeckBanished(c)) to = ZoneType.BANISHED;
+        if (from == ZoneType.GRAVEYARD && to == ZoneType.HAND && !wall && !noBanishing()
+                && cardRestrictionActive(EffectParts.RestrictionKind.GRAVEYARD_TO_HAND_BANISHED)) to = ZoneType.BANISHED;
         int[] exile = cardCounters.get(c.uid + ":" + EffectContext.BANISH_ON_LEAVE);          // Assault Revival
         if (from.isOnField() && !to.isOnField() && to != ZoneType.OVERLAY && exile != null && exile[0] == c.incarnation() && exile[1] == 1
                 && !wall) to = ZoneType.BANISHED;
@@ -7967,6 +7989,8 @@ public final class DuelEngine {
                 // skillDrained (coûteux) seulement pour une carte qui porte la règle
                 if (e.restriction() != null && e.restriction().kind() == kind
                         && !negatedByOpponentMonster(src)                                   // Plasma l'emporte aussi sur Jinzo
+                        && (kind != EffectParts.RestrictionKind.NO_DECK_TO_GRAVEYARD && kind != EffectParts.RestrictionKind.GRAVEYARD_TO_HAND_BANISHED
+                        || !effectsNegated(src) && e.restriction().affected().test(new Ctx(src, src.controller(), List.of()), src))   // « while… »
                         && (kind == EffectParts.RestrictionKind.NEGATE_TRAPS || kind == EffectParts.RestrictionKind.NEGATE_CONTINUOUS_SPELLS_TRAPS
                         || !skillDrained(src))) return true;
         }
@@ -9611,7 +9635,9 @@ public final class DuelEngine {
             return state.player(player).graveyard().stream().filter(c -> c.data.isMonster() && filter.test(this, c)).toList();
         }
 
-        @Override public boolean isRuleActive(EffectParts.RestrictionKind kind) { return ruleActive(kind); }
+        @Override public boolean isRuleActive(EffectParts.RestrictionKind kind) {
+            return kind == EffectParts.RestrictionKind.NO_DECK_TO_GRAVEYARD ? cardRestrictionActive(kind) : ruleActive(kind);
+        }
 
         @Override public boolean wasFaceUpWhenItLeftTheField(CardInstance c) { return leftFieldFaceUp.getOrDefault(c, false); }
         @Override public ZoneType zoneWhenItLeftTheField(CardInstance c) { return leftFieldZone.get(c); }
@@ -9787,6 +9813,17 @@ public final class DuelEngine {
         }
 
         @Override public int tributeSummonMaterialsThisTurn() { return tributeSummonMaterials[controller]; }
+        @Override public int tributedForSummonThisTurn(java.util.function.Predicate<CardData> filter) {
+            return (int) tributedForSummon.get(controller).stream().filter(filter).count();
+        }
+        @Override public int synchroNonTunerKinds(CardInstance c) {
+            return Integer.valueOf(c.incarnation()).equals(synchroSummoned.get(c.uid)) ? synchroKinds.getOrDefault(c.uid, 0) : 0;
+        }
+        @Override public void unaffectedByOtherCardsThisTurn(CardInstance c) {
+            if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp() || shielded(c)) return;
+            silentMutation = true;
+            phaseShields.put(c.uid, new Object[]{c.incarnation(), state.turnNumber(), null, source});
+        }
         @Override public void markProperlySummoned(CardInstance c) { c.markProperlySummoned(); }
 
         @Override public boolean wasNormalSummonedOrSet(CardInstance c) {

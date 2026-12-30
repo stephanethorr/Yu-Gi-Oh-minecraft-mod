@@ -306,7 +306,7 @@ final class CrmsScriptsC {
                         }));
 
         // Dimension Fortress Weapon
-        add(r, 1596508L, rule("seal", RestrictionKind.NO_DECK_TO_GRAVEYARD, (ctx, c) -> false));
+        add(r, 1596508L, rule("seal", RestrictionKind.NO_DECK_TO_GRAVEYARD, (ctx, c) -> true));
 
         // Hydra Viper
         add(r, 37869028L,

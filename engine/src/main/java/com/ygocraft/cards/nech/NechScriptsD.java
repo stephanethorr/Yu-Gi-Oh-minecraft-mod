@@ -26,7 +26,7 @@ import com.ygocraft.engine.card.MonsterRace;
 import java.util.List;
 
 /** The New Challengers, lot D. */
-final class NechScriptsD {
+public final class NechScriptsD {
     private NechScriptsD() {}
 
     private static EffectDefinition.Builder on(String key, EffectType type) { return EffectDefinition.builder(key, type); }
@@ -57,16 +57,16 @@ final class NechScriptsD {
     // ------------------------------------------------------------------ Qliphort
 
     /** « You cannot Special Summon monsters, except "Qli" monsters. This effect cannot be negated. » */
-    private static EffectDefinition.Builder pendLock() {
+    public static EffectDefinition.Builder pendLock() {
         return rule("pend_lock_unnegatable", RestrictionKind.CONTROLLER_CANNOT_SPECIAL_SUMMON_MATCHING, (ctx, c) -> !qli(c));
     }
 
-    private static EffectDefinition.Builder pendBoost() {
+    public static EffectDefinition.Builder pendBoost() {
         return on("pend_boost", EffectType.CONTINUOUS).scalingAura((ctx, c) -> up(c) && c.controller() == ctx.controller() && qli(c),
                 ctx -> 300, ctx -> 0);
     }
 
-    private static EffectDefinition.Builder pendShrink() {
+    public static EffectDefinition.Builder pendShrink() {
         return on("pend_shrink", EffectType.CONTINUOUS).scalingAura((ctx, c) -> up(c) && c.controller() == ctx.opponent(),
                 ctx -> -300, ctx -> 0);
     }
@@ -86,7 +86,7 @@ final class NechScriptsD {
                 rule("immune", RestrictionKind.UNAFFECTED_BY_LOWER_LEVEL_ACTIVATIONS, SELF_NORMAL).build());
     }
 
-    private static void qliphort(CardScriptRegistry r, long id, EffectDefinition.Builder pendulum, EffectDefinition... more) {
+    public static void qliphort(CardScriptRegistry r, long id, EffectDefinition.Builder pendulum, EffectDefinition... more) {
         java.util.ArrayList<EffectDefinition> all = new java.util.ArrayList<>(List.of(pendLock().build(), pendulum.build()));
         all.addAll(qliMonsterRules());
         all.addAll(List.of(more));
@@ -98,7 +98,7 @@ final class NechScriptsD {
                 && ctx.leftByTribute(ctx.source());
     }
 
-    private static boolean tributeSummonedWithQli(EffectContext ctx, DuelEvent e) {
+    public static boolean tributeSummonedWithQli(EffectContext ctx, DuelEvent e) {
         return e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && s.type() == SummonType.TRIBUTE
                 && ctx.tributesOf(ctx.source()).stream().anyMatch(NechScriptsD::qliMonster);
     }

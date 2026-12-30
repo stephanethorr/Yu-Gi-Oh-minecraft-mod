@@ -2458,5 +2458,17 @@
   "ygocraft.ui.action.activate.zombie_discard": "Discard",
   "ygocraft.ui.action.activate.zombie_mill": "Send Zombie",
   "ygocraft.ui.action.activate.grave_search": "Search",
-  "ygocraft.select.marmite_summon": "Special Summon the drawn card?"
+  "ygocraft.select.marmite_summon": "Special Summon the drawn card?",
+  "ygocraft.ui.action.activate.fusion": "Fusion",
+  "ygocraft.ui.action.activate.wendigo_guard": "Protect",
+  "ygocraft.ui.action.activate.grave_wendigo": "Recover",
+  "ygocraft.ui.action.activate.obs_search": "Search Pendulum",
+  "ygocraft.ui.action.activate.obs_tribute": "Tribute",
+  "ygocraft.ui.action.activate.grave_twinkle": "Recover",
+  "ygocraft.ui.action.activate.gogogo_guard": "Protect",
+  "ygocraft.ui.action.activate.horus_immune": "Immunity",
+  "ygocraft.ui.action.activate.horus_negate": "Negate effects",
+  "ygocraft.ui.action.activate.horus_control": "Take control",
+  "ygocraft.ui.action.activate.gift": "Draw 1",
+  "ygocraft.select.extra_net": "Extra Net: draw 1 card?"
 }
