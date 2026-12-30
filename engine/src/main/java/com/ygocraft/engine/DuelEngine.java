@@ -5964,6 +5964,7 @@ public final class DuelEngine {
     private void finishEndPhase() {
         int tp = state.turnPlayer();
         runPhaseHooks("end_phase");                             // prévus PENDANT l'End Phase (Super Rejuvenation, EDOPro)
+        returnAtOpponentEndPhase(tp);
         for (Object[] b : borrowed) {                           // Graverobber : pas jouée (en main ou Posée), au Cimetière
             CardInstance c = (CardInstance) b[0];
             if (c.incarnation() == (int) b[1]) moveCard(c, ZoneType.GRAVEYARD, -1);
@@ -6112,8 +6113,18 @@ public final class DuelEngine {
     private CardInstance lastMoved;
 
     /** Renvoi à la main / au Deck par une carte, hors des actions des scripts (retours différés, remplacements) : Madolche Ticket. */
+    /** Dizzying Winds of Yosen Village : « shuffle it into the Deck instead ». */
+    private boolean shuffledInsteadOfHand(CardInstance c) {
+        return c.zone() == ZoneType.MONSTER_ZONE && !c.isToken()
+                && restricted(c, EffectParts.RestrictionKind.SHUFFLED_INSTEAD_OF_HAND);
+    }
+
     private void moveBackByEffect(CardInstance c, ZoneType to, int sequence) {
         ZoneType from = c.zone();
+        if (to == ZoneType.HAND && shuffledInsteadOfHand(c)) {
+            new Ctx(c, c.owner, List.of()).shuffleIntoDeckOf(c, c.owner);
+            return;
+        }
         lastMoved = c;
         moveCard(c, to, sequence, c.owner);
         CardInstance moved = lastMoved;                                        // nouvelle instance (et uid) au retour au Deck
@@ -6306,6 +6317,27 @@ public final class DuelEngine {
             state.setBlockedZones(p, mask >> (5 * p) & 31 | (p == 0 ? extra : mirrored) << 5, mask >> (10 + 5 * p) & 31);
     }
 
+    private final List<Object[]> endPhaseReturns = new ArrayList<>(); // {carte, incarnation, joueur adverse, restantes, position, contrôleur}
+
+    /** U.A. Penalty Box : à la n-ième End Phase de l'adversaire, le monstre revient (zone libre, même position). */
+    private void returnAtOpponentEndPhase(int turnPlayer) {
+        for (Object[] r : List.copyOf(endPhaseReturns)) {
+            if ((int) r[2] != turnPlayer) continue;
+            r[3] = (int) r[3] - 1;
+            if ((int) r[3] > 0) continue;
+            endPhaseReturns.remove(r);
+            CardInstance c = (CardInstance) r[0];
+            if (c.incarnation() != (int) r[1] || c.zone() != ZoneType.BANISHED) continue;
+            if (!c.data.isMonster()) { moveCard(c, ZoneType.GRAVEYARD, -1); continue; }   // Piège-Monstre (ocgcore : au Cimetière)
+            int controller = (int) r[5], seq = state.player(controller).freeMonsterZone();
+            if (seq < 0) { moveCard(c, ZoneType.GRAVEYARD, -1); continue; }
+            moveCard(c, ZoneType.MONSTER_ZONE, seq, controller);
+            BattlePosition pos = (BattlePosition) r[4];
+            c.setPosition(!pos.isFaceUp() && faceDownForbidden() ? BattlePosition.FACE_UP_DEFENSE : pos);
+            c.setTurnPlaced(state.turnNumber());
+        }
+    }
+
     /** Dimensionhole : le monstre revient dans sa zone, dans la même position. */
     private void returnMonstersAtStandby() {
         for (Object[] r : List.copyOf(standbySummons)) {                 // Revival Jam
@@ -6326,8 +6358,8 @@ public final class DuelEngine {
                 if (c.zone() == ZoneType.BANISHED) moveCard(c, ZoneType.GRAVEYARD, -1);
                 continue;
             }
-            // un Piège-Monstre banni n'est plus un monstre. shortcut: il reste banni au lieu de revenir en Zone Magie/Piège
-            if (!c.data.isMonster()) continue;
+            // un Piège-Monstre banni n'est plus un monstre : au retour, au Cimetière (ocgcore, move_to_field)
+            if (!c.data.isMonster()) { if (c.zone() == ZoneType.BANISHED) moveCard(c, ZoneType.GRAVEYARD, -1); continue; }
             moveCard(c, ZoneType.MONSTER_ZONE, seq, controller);
             BattlePosition pos = (BattlePosition) r[4];
             c.setPosition(!pos.isFaceUp() && faceDownForbidden() ? BattlePosition.FACE_UP_DEFENSE : pos);
@@ -10321,6 +10353,16 @@ public final class DuelEngine {
             if (seq < PlayerState.MONSTER_ZONES) blockMonsterZones(c, List.of(5 * was + seq));
         }
 
+        @Override public void banishUntilOpponentEndPhase(CardInstance c, int endPhases) {
+            if (c.zone() != ZoneType.MONSTER_ZONE || shielded(c) || restricted(c, EffectParts.RestrictionKind.CANNOT_BE_BANISHED)
+                    || !c.isToken() && banishForbidden(controller)) return;
+            int was = c.controller();
+            BattlePosition pos = c.position();
+            boolean token = c.isToken();
+            moveCard(c, ZoneType.BANISHED, -1);
+            if (!token && c.zone() == ZoneType.BANISHED) endPhaseReturns.add(new Object[]{c, c.incarnation(), 1 - controller, endPhases, pos, was});
+        }
+
         @Override public void banishUntilNextStandbyFreeingZone(CardInstance c, int player) {
             int before = fieldReturns.size();
             banishUntilNextStandby(c, player);
@@ -10514,6 +10556,7 @@ public final class DuelEngine {
             if (c.zone() == ZoneType.DECK && (ruleActive(EffectParts.RestrictionKind.DECK_LOCKED)          // Deck Lockdown
                     || ruleActive(EffectParts.RestrictionKind.NO_SEARCH))) return;                     // Thunder King Rai-Oh
             if (c.zone() == ZoneType.DECK && deckToHandLockTurn == state.turnNumber()) return;
+            if (!paying && shuffledInsteadOfHand(c)) { shuffleIntoDeckOf(c, c.owner); return; }
             ZoneType from = c.zone();
             int holder = c.controller();
             boolean monster = c.data.isMonster() && from == ZoneType.MONSTER_ZONE;

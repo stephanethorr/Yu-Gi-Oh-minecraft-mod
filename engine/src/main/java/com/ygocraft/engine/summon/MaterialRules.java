@@ -50,6 +50,7 @@ public final class MaterialRules {
         if (fusion.text().startsWith("Must be Special Summoned with")) return false;        // Masked HERO : jamais par Fusion
         var trio = NAMED_GROUP.matcher(fusion.text());                        // Vision HERO Trinity : « 3 "HERO" monsters »
         if (trio.find()) return materials.size() == Integer.parseInt(trio.group(1))
+                && (!differentNames(fusion) || materials.stream().map(CardData::name).distinct().count() == materials.size())
                 && materials.stream().allMatch(x -> inArchetype(x, trio.group(3))
                 && (trio.group(2) == null || x.monster().race() == race(trio.group(2))));
         MonsterRace twin = sameNameRace(fusion);                          // Pair Cycroid
@@ -143,6 +144,12 @@ public final class MaterialRules {
 
     /** « 1 "Ojama" monster + 1 "Ojama" monster » (Ojama Knight), « 2 "Gladiator Beast" monsters » (Essedarii) : deux monstres de l'archétype, sinon {@code null}. */
     private static final java.util.regex.Pattern NAMED_GROUP = java.util.regex.Pattern.compile("^([3-9]) (?:([A-Z][a-z-]+)-Type )?\"([^\"]+)\" monsters(?![^\\r\\n]* \\+)");
+
+    /** « 3 "X" monsters with different names » (Dante, Pilgrim of the Burning Abyss). */
+    private static boolean differentNames(CardData fusion) {
+        int line = fusion.text().indexOf('\n');
+        return fusion.text().substring(0, line < 0 ? fusion.text().length() : line).contains("with different names");
+    }
 
     private static String pairOf(CardData fusion) {
         var m = TWO_OF.matcher(fusion.text());
@@ -359,7 +366,9 @@ public final class MaterialRules {
         }
         if (pairOf(fusion) != null) return available.stream().filter(c -> fusionMaterial(fusion, c)).count() >= 2;
         var trio = NAMED_GROUP.matcher(fusion.text());
-        if (trio.find()) return available.stream().filter(c -> fusionMaterial(fusion, c)).count() >= Integer.parseInt(trio.group(1));
+        if (trio.find()) return available.stream().filter(c -> fusionMaterial(fusion, c)).map(CardData::name)
+                .collect(java.util.stream.Collectors.toCollection(differentNames(fusion) ? java.util.HashSet::new : ArrayList::new))
+                .size() >= Integer.parseInt(trio.group(1));
         if (onlyCount(fusion) > 0) return available.stream().filter(c -> fusionMaterial(fusion, c)).count() >= onlyCount(fusion);
         if (twoNormals(fusion)) return available.stream().filter(CardData::isNormalMonster).count() >= 2;
         List<Long> need = new ArrayList<>(fusion.monster().namedMaterials());
