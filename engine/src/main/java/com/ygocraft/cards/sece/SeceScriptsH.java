@@ -76,7 +76,7 @@ final class SeceScriptsH {
                     return m == null ? 0 : 100 * ctx.level(m);
                 }, ctx -> 0),
                 on("ward", CONTINUOUS).restriction(RestrictionKind.UNAFFECTED_BY_TRAPS_AURA, (ctx, c) -> c == ctx.equippedMonster(ctx.source())),
-                on("arm", IGNITION).hardOncePerTurn()
+                on("lance_arm", IGNITION).hardOncePerTurn()
                         .condition(ctx -> ctx.equippedMonster(ctx.source()) != null && me(ctx).freeSpellTrapZone() >= 0 && !tuners(ctx).isEmpty())
                         .resolve(ctx -> {
                             CardInstance holder = ctx.equippedMonster(ctx.source());

@@ -1662,6 +1662,8 @@
   "ygocraft.ui.action.activate.ravine#send": "Envoyer au Cim.",
   "ygocraft.select.equip_from_hand": "Choisissez le monstre de votre main à équiper",
   "ygocraft.ui.action.activate.arm": "Équiper (main)",
+  "ygocraft.ui.action.activate.beast_recall": "Recycl.+chercher",
+  "ygocraft.ui.action.activate.lance_arm": "Équiper (Deck)",
   "ygocraft.select.count": "Combien ?",
   "ygocraft.select.discard_to_negate": "Défaussez 1 carte pour annuler l'effet (ou aucune)",
   "ygocraft.select.odins_eye": "Main et cartes Posées adverses (vous les regardez)",

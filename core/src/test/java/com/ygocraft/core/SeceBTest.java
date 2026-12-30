@@ -227,13 +227,13 @@ class SeceBTest {
         RealDuel d = main();
         CardInstance ulti = d.summonedMonster("Ritual Beast Ulti-Cannahawk", 0), a = d.banished("Spiritual Beast Apelio", 0),
                 b = d.banished("Ritual Beast Ambush", 0), search = onDeck(d, "Ritual Beast Steeds", 0);
-        d.activate(0, ulti, "recall", a, b);
+        d.activate(0, ulti, "beast_recall", a, b);
         d.passThenPick(search);
         d.settle();
         assertEquals(ZoneType.GRAVEYARD, z(d, a));
         assertEquals(ZoneType.GRAVEYARD, z(d, b));
         assertEquals(ZoneType.HAND, z(d, search));
-        assertFalse(d.offer(0, ulti, "recall").isPresent(), "1 fois par tour");
+        assertFalse(d.offer(0, ulti, "beast_recall").isPresent(), "1 fois par tour");
     }
 
     // ------------------------------------------------------------------ Magie et Pièges
