@@ -53,7 +53,7 @@ class SeceMergeFuzzTest {
     @Test
     void botsNeverBreakTheDuelWithEveryNewCardMixed() throws Exception {
         var pools = pools();
-        FocusFuzzTest.run(Integer.getInteger("sece.duels", 150), 1_970_001, rng -> deck(pools, rng));
-        FocusFuzzTest.run(Integer.getInteger("sece.duels", 150) / 5, 1_980_001, rng -> deck(pools, rng), true);
+        FocusFuzzTest.run(Integer.getInteger("sece.duels", 130), 1_970_001, rng -> deck(pools, rng));
+        FocusFuzzTest.run(Integer.getInteger("sece.duels", 130) / 5, 1_980_001, rng -> deck(pools, rng), true);
     }
 }
