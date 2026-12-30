@@ -371,7 +371,8 @@ final class NechScriptsB {
                             if (!ctx.isStillValidTarget(t)) return;
                             boolean light = monsterUp(t) ? ctx.hasAttribute(t, Attribute.LIGHT)
                                     : t.data.monster().attribute() == Attribute.LIGHT;
-                            int n = t.data.monster().level();                 // Niveau ou Rang d'origine
+                            var md = t.data.monster();
+                            int n = md.rank() > 0 ? md.rank() : md.level();   // Niveau ou Rang d'origine
                             if (!ctx.destroy(t) || !light || n <= 0) return;
                             ctx.then();
                             boolean iChoose = ctx.tributesOf(ctx.source()).stream()
@@ -491,7 +492,7 @@ final class NechScriptsB {
                         (ctx, c) -> ctx.cardCounter(ctx.source(), "linked") == c.uid + 1),
                 on("left", TRIGGER).threatensMonsters(MonsterThreat.ANY_MONSTER).allowedInDamageStep()
                         .when((ctx, e) -> e instanceof DuelEvent.CardMoved m && m.uid() == ctx.source().uid && m.from().isOnField()
-                                && !m.to().isOnField())
+                                && !m.to().isOnField() && !ctx.wasNegatedWhenItLeftTheField(ctx.source()))
                         .resolve(ctx -> {
                             int linked = ctx.previousCardCounter(ctx.source(), "linked") - 1;
                             CardInstance m = linked < 0 ? null : ctx.state().card(linked);

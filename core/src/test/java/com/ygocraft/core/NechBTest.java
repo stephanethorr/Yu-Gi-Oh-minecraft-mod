@@ -497,4 +497,123 @@ class NechBTest {
         d.advanceTo(4, Phase.MAIN1);
         assertTrue(d.canUse(1, mst), "le verrou est levé");
     }
+
+    // ------------------------------------------------------------------ écran : ce qui est proposé, cibles, clés des boutons
+
+    @Test
+    void screenEquipIsOfferedFromHandAndFieldWithOnlySamuraiTargets() {
+        RealDuel d = start(3);
+        CardInstance wall = d.hand("Superheavy Samurai Soulshield Wall", 0);
+        CardInstance field = d.monster("Superheavy Samurai Soulbang Cannon", 0);
+        CardInstance host = d.monster("Superheavy Samurai Kabuto", 0);
+        d.monster("Celtic Guardian", 0);
+        d.monster("Superheavy Samurai Kabuto", 1);
+        var fromHand = d.offer(0, wall).orElseThrow();
+        assertEquals("equip_hand", fromHand.effectKey());
+        assertEquals(java.util.Set.of(field.uid, host.uid), java.util.Set.copyOf(fromHand.targetCandidates()));
+        var fromField = d.offer(0, field).orElseThrow();
+        assertEquals("equip_field", fromField.effectKey());
+        assertEquals(java.util.List.of(host.uid), fromField.targetCandidates(), "pas lui-même");
+    }
+
+    @Test
+    void screenGraveEffectsUseTheGraveKeys() {
+        RealDuel d = start(3);
+        CardInstance host = d.monster("Superheavy Samurai Kabuto", 0);
+        d.activate(0, d.monster("Superheavy Samurai Soulbreaker Armor", 0), host);
+        d.settle();
+        CardInstance breaker = d.grave("Superheavy Samurai Soulbreaker Armor", 0);
+        CardInstance strike = d.grave("Strike of the Monarchs", 0);
+        assertEquals("grave_break", d.offer(0, breaker).orElseThrow().effectKey());
+        assertEquals(java.util.List.of(host.uid), d.offer(0, breaker).orElseThrow().targetCandidates());
+        assertEquals("grave_decree", d.offer(0, strike).orElseThrow().effectKey());
+    }
+
+    @Test
+    void screenOasisAndLastChapterOnlyShowLegalGraveTargets() {
+        RealDuel d = start(3);
+        CardInstance oasis = d.setCard("Oasis of Dragon Souls", 0), chapter = d.hand("Last Chapter of the Noble Knights", 0);
+        d.monster("Celtic Guardian", 1);
+        CardInstance knight = d.grave("Noble Knight Artorigus", 0), arms = d.grave("Noble Arms - Gallatin", 0);
+        d.grave("Dark Hole", 0);
+        d.grave("Summoned Skull", 1);
+        assertEquals(java.util.List.of(knight.uid), d.offer(0, oasis).orElseThrow().targetCandidates());
+        assertEquals(java.util.Set.of(knight.uid, arms.uid), java.util.Set.copyOf(d.offer(0, chapter).orElseThrow().targetCandidates()));
+    }
+
+    // ------------------------------------------------------------------ autres cas limites
+
+    @Test
+    void oasisNegatedByRoyalDecreeLeavesItsMonsterAlone() {
+        RealDuel d = start(3);
+        CardInstance oasis = d.setCard("Oasis of Dragon Souls", 0), dead = d.grave("Summoned Skull", 0);
+        d.activate(0, oasis, dead);
+        d.settle();
+        d.activate(0, d.setCard("Royal Decree", 0));
+        d.settle();
+        d.activate(0, d.hand("Mystical Space Typhoon", 0), oasis);
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, dead));
+    }
+
+    @Test
+    void cannonBothAtOneThousandIsADraw() {
+        RealDuel d = start(4);
+        d.monster("Superheavy Samurai Kabuto", 0, BattlePosition.FACE_UP_DEFENSE);
+        CardInstance cannon = d.grave("Superheavy Samurai Soulbang Cannon", 0);
+        CardInstance target = d.setCard("Mirror Force", 0);
+        setLifePoints(d, 0, 1000);
+        setLifePoints(d, 1, 1000);
+        d.toBattle(4);
+        d.activate(1, d.setCard("Mystical Space Typhoon", 1), target);
+        d.activate(0, cannon);
+        d.passAll();
+        d.settle();
+        assertTrue(d.e.state().isOver());
+        assertEquals(2, d.e.state().winner(), "match nul");
+    }
+
+    @Test
+    void kabutoIgnoresYourOwnSpecialSummon() {
+        RealDuel d = start(3);
+        CardInstance kabuto = d.monster("Superheavy Samurai Kabuto", 0);
+        d.activate(0, d.hand("Monster Reborn", 0), d.grave("Celtic Guardian", 0));
+        d.settle();
+        assertEquals(BattlePosition.FACE_UP_ATTACK, now(d, kabuto).position());
+    }
+
+    @Test
+    void attackerAloneOffersNothingWhenFlipped() {
+        RealDuel d = start(3);
+        CardInstance attacker = d.monster("Geargiattacker", 0, BattlePosition.FACE_DOWN_DEFENSE);
+        d.setCard("Mirror Force", 1);
+        d.ok(0, new Action.FlipSummon(attacker.uid));
+        d.passAll();
+        assertTrue(d.decision() instanceof PendingDecision.OpenGameState);
+    }
+
+    @Test
+    void augerStillAllowsMachines() {
+        RealDuel d = start(3);
+        CardInstance auger = d.hand("Geargiauger", 0);
+        d.deck("Geargiarmor", 0);
+        CardInstance reborn = d.hand("Monster Reborn", 0), machine = d.grave("Geargiano", 0);
+        normal(d, 0, auger);
+        fire(d, auger);
+        d.settle();
+        d.activate(0, reborn, machine);
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, machine));
+    }
+
+    @Test
+    void lindbloomIgnoresDirectAttacks() {
+        RealDuel d = start(3);
+        d.monster("Lindbloom", 0);
+        CardInstance mine = d.monster("Celtic Guardian", 0);
+        d.toBattle(3);
+        attack(d, mine, null);
+        d.settle();
+        assertEquals(8000 - 1400, d.lp(1));
+    }
 }

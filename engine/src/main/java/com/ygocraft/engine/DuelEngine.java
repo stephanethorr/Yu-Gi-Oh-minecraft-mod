@@ -6327,7 +6327,7 @@ public final class DuelEngine {
                 && hasOwnRule(c, EffectParts.RestrictionKind.SKIPS_NEXT_BATTLE_PHASE_WHEN_IT_LEAVES))
             new Ctx(c, c.controller(), List.of()).beforeNextDraw(c.controller(), later -> later.noBattlePhaseThisTurn());
         leftFieldController.put(c, c.controller());
-        if (c.data.isMonster() && c.isFaceUp() && effectsNegated(c)) leftFieldNegated.add(c); else leftFieldNegated.remove(c);
+        if (c.isFaceUp() && effectsNegated(c)) leftFieldNegated.add(c); else leftFieldNegated.remove(c);   // Magies et Pièges aussi (Oasis)
         if (c.data.isMonster()) {
             leftFieldWater.put(c, new Ctx(c, c.controller(), List.of()).hasAttribute(c, com.ygocraft.engine.card.Attribute.WATER));
             leftFieldRace.put(c, raceOf(c));
