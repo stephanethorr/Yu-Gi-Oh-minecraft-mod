@@ -1308,10 +1308,12 @@ public final class DuelEngine {
     private void recordSynchroMaterials(CardInstance synchro, List<CardInstance> mats) {
         int kinds = 0;                                                      // Metaphys Horus
         for (CardInstance c : mats) {
-            if (c.data.monster().isTuner()) continue;
-            boolean normal = c.data.isNormalMonster() || c.isDormantGemini() || c.isToken();
+            boolean monster = c.data.isMonster();                           // sinon Piège-Monstre : Normal ou à Effet selon son texte
+            if (monster && c.data.monster().isTuner()) continue;
+            boolean normal = c.data.isNormalMonster() || c.isDormantGemini() || c.isToken()
+                    || !monster && !c.data.text().contains("Effect Monster");
             kinds |= (normal ? EffectContext.MATERIAL_NORMAL : EffectContext.MATERIAL_EFFECT)
-                    | (c.data.monster().isPendulum() ? EffectContext.MATERIAL_PENDULUM : 0);
+                    | (monster && c.data.monster().isPendulum() ? EffectContext.MATERIAL_PENDULUM : 0);
         }
         synchroKinds.put(synchro.uid, kinds);                               // validité : synchroSummoned
         synchroMaterials.put(synchro.uid, mats.stream().map(c -> new int[]{c.uid, state.card(c.uid) == null ? -1 : state.card(c.uid).incarnation()}).toList());

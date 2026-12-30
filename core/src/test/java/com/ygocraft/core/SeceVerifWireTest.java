@@ -37,4 +37,18 @@ class SeceVerifWireTest {
         assertEquals(ZoneType.HAND, k.zone(twinkle));
         assertTrue(k.w.seen(0, twinkle.uid).cardId() > 0);
     }
+
+    /** Plantage trouvé par la suite complète : un Piège-Monstre Matériel de Synchro n'a pas de stats de monstre imprimées. */
+    @Test
+    void aTrapMonsterCanBeSynchroMaterial() {
+        RealDuel d = TdgsKit.turn(3);
+        CardInstance apophis = d.setCard("Embodiment of Apophis", 0), zombie = d.monster("Plaguespreader Zombie", 0);
+        d.activate(0, apophis);
+        d.passAll();
+        TdgsKit.option(d, 0);                                       // Position d'Invocation
+        d.settle();
+        CardInstance brionac = TdgsKit.extra(d, "Brionac, Dragon of the Ice Barrier", 0);
+        SynchroTest.synchro(d, brionac, zombie, apophis);
+        assertEquals(ZoneType.MONSTER_ZONE, TdgsKit.zone(d, brionac));
+    }
 }
