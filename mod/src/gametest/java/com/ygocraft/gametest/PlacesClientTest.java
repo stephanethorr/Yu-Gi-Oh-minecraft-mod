@@ -125,7 +125,7 @@ public final class PlacesClientTest implements FabricClientGameTest {
             return v.getId();
         });
         ctx.waitFor(mc -> mc.level != null && mc.level.getEntity(id) instanceof Villager v
-                && BoosterVillagers.isBoosterMerchant(v), 600);
+                && BoosterVillagers.isBoosterMerchant(v), 2400);      // métier parfois pris tard (nouvel essai espacé par le jeu)
         world.getServer().runOnServer(server -> {
             ServerLevel level = player(server).level();
             level.getEntity(id).discard();
