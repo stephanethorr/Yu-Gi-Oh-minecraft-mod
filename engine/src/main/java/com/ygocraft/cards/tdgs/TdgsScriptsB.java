@@ -130,7 +130,7 @@ final class TdgsScriptsB {
                 on("atk", CONTINUOUS).scalingAura(Filters.self(), ctx -> darks(ctx) <= 1 ? -400 : darks(ctx) <= 4 ? 400 : 0, ctx -> 0),
                 on("hunt", IGNITION).threatensMonsters(MonsterThreat.ANY_MONSTER)
                         .condition(ctx -> monsterUp(ctx.source()) && darks(ctx) >= 5 && foe(ctx).monsters().stream().anyMatch(c -> !c.isFaceUp()))
-                        .cost(Cost.of(ctx -> monsterUp(ctx.source()), ctx -> ctx.sendToGraveyard(ctx.source())))
+                        .cost(Cost.sending(Cost.of(ctx -> monsterUp(ctx.source()), ctx -> ctx.sendToGraveyard(ctx.source()))))
                         .resolve(ctx -> ctx.destroyAll(foe(ctx).monsters().stream().filter(c -> !c.isFaceUp()).toList())));
 
         // Kinka-byo — Spirit : ramène un monstre Niveau 1, banni quand il quitte le Terrain.
@@ -166,7 +166,7 @@ final class TdgsScriptsB {
     /** Silent Strider / Noisy Gnat : envoyée de la main, le Niveau d'un monstre change jusqu'à la End Phase. */
     private static EffectDefinition.Builder level(String key, int delta) {
         return on(key, IGNITION).fromHand()
-                .cost(Cost.of(ctx -> ctx.source().zone() == ZoneType.HAND, ctx -> ctx.sendToGraveyard(ctx.source())))
+                .cost(Cost.sending(Cost.of(ctx -> ctx.source().zone() == ZoneType.HAND, ctx -> ctx.sendToGraveyard(ctx.source()))))
                 .target(Targeting.exactly(1, (ctx, c) -> monsterUp(c) && ctx.level(c) > 0 && ctx.level(c) + delta > 0))
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);

@@ -101,8 +101,8 @@ final class OrcsScriptsB {
         // Upstart Golden Ninja
         add(r, 58911105L, on("recruit", IGNITION).oncePerTurn().specialSummons()
                 .condition(ctx -> up(ctx.source()) && me(ctx).freeMonsterZone() >= 0 && inDeck(ctx, c -> recruit(ctx, c)))
-                .cost(Cost.choose("ygocraft.select.send_to_grave", ctx -> me(ctx).hand().stream().filter(c -> c.data.isTrap()).toList(), 1,
-                        (ctx, l) -> ctx.sendToGraveyard(l.getFirst())))
+                .cost(Cost.sending(Cost.choose("ygocraft.select.send_to_grave", ctx -> me(ctx).hand().stream().filter(c -> c.data.isTrap()).toList(), 1,
+                        (ctx, l) -> ctx.sendToGraveyard(l.getFirst()))))
                 .resolve(ctx -> {
                     List<CardInstance> found = me(ctx).deck().stream().filter(c -> recruit(ctx, c)).toList();
                     if (found.isEmpty() || me(ctx).freeMonsterZone() < 0) return;

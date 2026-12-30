@@ -105,10 +105,10 @@ final class ShspScriptsC {
         // Malicevorous Fork
         card(r, 61791132L, on("serve", EffectType.IGNITION).fromHand().specialSummons()
                 .condition(ctx -> ctx.source().zone() == ZoneType.HAND && room(ctx) && ctx.canBeSpecialSummoned(ctx.source()))
-                .cost(Cost.choose("ygocraft.select.send_to_graveyard",
+                .cost(Cost.sending(Cost.choose("ygocraft.select.send_to_graveyard",
                         ctx -> ctx.state().player(ctx.controller()).hand().stream()
                                 .filter(c -> c != ctx.source() && c.data.isMonster() && ctx.race(c) == MonsterRace.FIEND).toList(), 1,
-                        (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard)))
+                        (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard))))
                 .resolve(ctx -> {
                     CardInstance self = ctx.source();
                     if (self.zone() == ZoneType.HAND && room(ctx) && ctx.canBeSpecialSummoned(self))

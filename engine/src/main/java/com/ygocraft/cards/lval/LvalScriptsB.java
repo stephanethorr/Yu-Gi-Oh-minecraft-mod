@@ -66,13 +66,13 @@ final class LvalScriptsB {
                 .condition(ctx -> inHand(ctx) && ctx.state().phase() == Phase.MAIN2 && !bujinDeck(ctx).isEmpty()
                         && ctx.activationsThisTurn().stream().noneMatch(a -> a.player() == ctx.controller()
                         && !a.data().name().contains("Bujin")))
-                .cost(Cost.of(LvalScriptsB::inHand, ctx -> {
+                .cost(Cost.sending(Cost.of(LvalScriptsB::inHand, ctx -> {
                     int me = ctx.controller();
                     ctx.sendToGraveyard(ctx.source());
                     CardFilter others = (x, c) -> c.controller() == me && !bujin(c);
                     ctx.restrictThisTurn(RestrictionKind.CANNOT_BE_ACTIVATED, others);
                     ctx.restrictThisTurn(RestrictionKind.MONSTER_EFFECTS_CANNOT_BE_ACTIVATED, others);
-                }))
+                })))
                 .resolve(ctx -> {
                     var found = bujinDeck(ctx);
                     if (found.isEmpty()) return;
@@ -84,13 +84,13 @@ final class LvalScriptsB {
         add(r, 86868952L, on("swallow", EffectType.IGNITION).fromHand()
                 .condition(ctx -> inHand(ctx) && ctx.state().phase() == Phase.MAIN1 && ctx.canStillEnterBattlePhase())
                 .target(Targeting.exactly(1, (ctx, c) -> up(c) && bujin(c) && c.controller() == ctx.controller() && !ctx.hasExtraAttack(c)))
-                .cost(Cost.of(LvalScriptsB::inHand, ctx -> {
+                .cost(Cost.sending(Cost.of(LvalScriptsB::inHand, ctx -> {
                     ctx.sendToGraveyard(ctx.source());
                     // serment : les autres ne peuvent pas attaquer, même si l'effet est annulé
                     int uid = ctx.target(0).uid, body = ctx.target(0).incarnation(), me = ctx.controller();
                     ctx.restrictThisTurn(RestrictionKind.CANNOT_ATTACK,
                             (x, c) -> c.controller() == me && (c.uid != uid || c.incarnation() != body));
-                }))
+                })))
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);
                     if (ctx.isStillValidTarget(t) && up(t)) ctx.allowAttacks(t, 2);
@@ -99,13 +99,13 @@ final class LvalScriptsB {
         // Bujingi Fox
         add(r, 23857661L, on("grave_fox", EffectType.QUICK)
                 .condition(LvalScriptsB::inGrave)
-                .cost(Cost.choose("ygocraft.select.send_to_graveyard",
+                .cost(Cost.sending(Cost.choose("ygocraft.select.send_to_graveyard",
                         ctx -> !ctx.canBanishFromGraveyard() ? List.<CardInstance>of()
                                 : ctx.state().player(ctx.controller()).hand().stream().filter(c -> c.data.isMonster() && bujin(c)).toList(),
                         1, (ctx, l) -> {
                             ctx.banish(ctx.source());
                             l.forEach(ctx::sendToGraveyard);
-                        }))
+                        })))
                 .resolve(ctx -> ctx.preventAllDamageTo(ctx.controller(), ctx.state().turnNumber())).build());
 
         // Bujingi Hare
@@ -209,7 +209,7 @@ final class LvalScriptsB {
         add(r, 10860121L, on("pavo", EffectType.TRIGGER).optional().fromHand().hardOncePerTurn().allowedInDamageStep().specialSummons()
                 .when((ctx, e) -> inHand(ctx) && e instanceof DuelEvent.CardDestroyed d && d.byBattle() && lostBeast(ctx, ctx.state().card(d.uid())))
                 .condition(ctx -> inHand(ctx) && room(ctx) && !bujinDeck(ctx).isEmpty())
-                .cost(Cost.of(LvalScriptsB::inHand, ctx -> ctx.sendToGraveyard(ctx.source())))
+                .cost(Cost.sending(Cost.of(LvalScriptsB::inHand, ctx -> ctx.sendToGraveyard(ctx.source()))))
                 .resolve(ctx -> {
                     var found = bujinDeck(ctx).stream().filter(ctx::canBeSpecialSummoned).toList();
                     if (found.isEmpty() || !room(ctx)) return;

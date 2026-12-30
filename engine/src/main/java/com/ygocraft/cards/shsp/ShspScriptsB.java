@@ -354,7 +354,7 @@ final class ShspScriptsB {
     }
 
     private static Cost discardSelf() {
-        return Cost.of(ctx -> inHand(ctx), ctx -> ctx.sendToGraveyard(ctx.source()));
+        return Cost.sending(Cost.of(ctx -> inHand(ctx), ctx -> ctx.sendToGraveyard(ctx.source())));
     }
 
     private static Cost banishSelf() {

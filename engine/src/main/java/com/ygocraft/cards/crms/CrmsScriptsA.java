@@ -286,10 +286,10 @@ public final class CrmsScriptsA {
                 EffectDefinition.builder("twice", IGNITION)
                         .condition(ctx -> ctx.state().phase() == Phase.MAIN1 && ctx.state().turnPlayer() == ctx.controller()
                                 && ctx.source().zone() == ZoneType.SPELL_TRAP_ZONE && ctx.equippedMonster(ctx.source()) != null)
-                        .cost(Cost.of(ctx -> ctx.equippedMonster(ctx.source()) != null, ctx -> {
+                        .cost(Cost.sending(Cost.of(ctx -> ctx.equippedMonster(ctx.source()) != null, ctx -> {
                             ctx.setCostValue(ctx.equippedMonster(ctx.source()).uid);
                             ctx.sendToGraveyard(ctx.source());
-                        }))
+                        })))
                         .resolve(ctx -> {
                             CardInstance m = ctx.state().card(ctx.costValue());
                             if (m != null && faceUp(m)) ctx.allowAttacks(m, 2);

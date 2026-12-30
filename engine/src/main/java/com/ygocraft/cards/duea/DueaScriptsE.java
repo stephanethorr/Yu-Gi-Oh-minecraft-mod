@@ -73,7 +73,7 @@ final class DueaScriptsE {
         add(r, 83531441L,
                 on("descent", EffectType.IGNITION).oncePerTurn()
                         .condition(ctx -> up(ctx.source()))
-                        .cost(Cost.declaring(Cost.detachAnd(1, ctx -> !me(ctx).deck().isEmpty() && ctx.canSendDeckToGraveyard(), ctx -> {
+                        .cost(Cost.declaring(Cost.detachAnd(1, ctx -> ctx.canSendDeckToGraveyard(1), ctx -> {
                             int before = me(ctx).graveyard().size();
                             ctx.sendTopOfDeckToGraveyard(ctx.controller(), ctx.costValue() + 1);
                             ctx.setCardCounter(ctx.source(), "dante_sent", me(ctx).graveyard().size() - before);
@@ -244,7 +244,7 @@ final class DueaScriptsE {
         add(r, 57473560L,
                 on("procession", EffectType.TRIGGER).optional().allowedInDamageStep()
                         .when(DueaScriptsE::sentToGy)
-                        .condition(ctx -> ctx.canSendDeckToGraveyard() && !named(ctx, "Skull Servant").isEmpty()
+                        .condition(ctx -> !ctx.isRuleActive(RestrictionKind.NO_DECK_TO_GRAVEYARD) && !named(ctx, "Skull Servant").isEmpty()
                                 && !named(ctx, "The Lady in Wight").isEmpty())
                         .resolve(ctx -> {
                             List<CardInstance> servants = named(ctx, "Skull Servant"), ladies = named(ctx, "The Lady in Wight");

@@ -505,4 +505,41 @@ class DueaECardsTest {
         d.endTurn();
         assertFalse(d.canUse(0, now(d, visor)));
     }
+
+    // ------------------------------------------------------------ coûts « envoyer au Cimetière » des autres extensions
+
+    @Test
+    void handWrittenSendCostsNeedTheGraveyard() {
+        for (String seal : new String[] {null, "Macro Cosmos", "Dimensional Fissure"}) {
+            RealDuel d = main();
+            CardInstance armed = d.monster("Armed Dragon LV5", 0), charge = d.hand("Charge of the Light Brigade", 0);
+            d.hand("Summoned Skull", 0);
+            d.monster("Battle Ox", 1);
+            onDeck(d, "Lumina, Lightsworn Summoner", 0);
+            if (seal != null) field(d, seal, 1);
+            boolean payable = seal == null;
+            assertEquals(payable, d.canUse(0, armed), "Armed Dragon LV5 (monstre de la main envoyé) sous " + seal);
+            assertEquals(payable, d.canUse(0, charge), "Charge of the Light Brigade (3 cartes du Deck) sous " + seal);
+        }
+    }
+
+    @Test
+    void aMonsterSendingItselfCannotUnderDimensionalFissure() {   // Armed Dragon LV3 à la Standby Phase
+        for (boolean sealed : new boolean[] {false, true}) {
+            RealDuel d = main();
+            CardInstance lv3 = d.monster("Armed Dragon LV3", 0);
+            onDeck(d, "Armed Dragon LV5", 0);
+            d.endTurn();
+            if (sealed) field(d, "Dimensional Fissure", 1);
+            boolean offered = false;
+            for (int i = 0; i < 100 && d.e.state().turnNumber() < 5 || d.e.state().phase() == Phase.STANDBY && i < 120; i++) {
+                var x = d.decision();
+                if (x instanceof PendingDecision.PlaceTrigger t && t.trigger().uid() == lv3.uid) { offered = true; break; }
+                if (x instanceof PendingDecision.OpenGameState) d.ok(d.e.state().turnPlayer(), new Action.NextPhase());
+                else d.settleOneForTest();
+                if (d.e.state().turnNumber() == 5 && d.e.state().phase() == Phase.MAIN1) break;
+            }
+            assertEquals(!sealed, offered);
+        }
+    }
 }

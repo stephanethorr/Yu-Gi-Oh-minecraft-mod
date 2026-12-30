@@ -100,11 +100,11 @@ final class PrioScriptsF {
                 on("rescue", IGNITION).oncePerTurn()
                         .condition(ctx -> ctx.source().zone().isOnField() && ctx.source().isFaceUp() && !handLightsworn(ctx).isEmpty()
                                 && (graveLightsworn(ctx) > 0))
-                        .cost(Cost.choose("ygocraft.select.send_to_graveyard", PrioScriptsF::handLightsworn, 1,
+                        .cost(Cost.sending(Cost.choose("ygocraft.select.send_to_graveyard", PrioScriptsF::handLightsworn, 1,
                                 (ctx, chosen) -> {
                                     ctx.setCostValue(chosen.getFirst().uid);
                                     chosen.forEach(ctx::sendToGraveyard);
-                                }))
+                                })))
                         .target(Targeting.exactly(1, back).chosenAfterCost())
                         .resolve(ctx -> {
                             if (!ctx.source().zone().isOnField() || !ctx.source().isFaceUp()) return;

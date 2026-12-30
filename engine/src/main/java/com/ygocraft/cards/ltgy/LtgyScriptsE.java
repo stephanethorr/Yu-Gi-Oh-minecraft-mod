@@ -82,12 +82,12 @@ final class LtgyScriptsE {
                 on("only_xyz", EffectType.CONTINUOUS).restriction(RestrictionKind.SPECIAL_SUMMONED_ONLY_BY, (ctx, by) -> false).build(),
                 on("curse", EffectType.QUICK).oncePerTurn()
                         .condition(ctx -> up(ctx.source()) && ctx.source().position().isAttack())
-                        .cost(Cost.chooseSet("ygocraft.select.detach_and_send",
+                        .cost(Cost.sending(Cost.chooseSet("ygocraft.select.detach_and_send",
                                 ctx -> Stream.concat(ctx.source().overlayUnits().stream(), hand(ctx).stream()).toList(), 2,
                                 ctx -> !ctx.source().overlayUnits().isEmpty() && !hand(ctx).isEmpty(),
                                 (ctx, chosen) -> chosen.stream().filter(c -> c.zone() == ZoneType.OVERLAY).count() == 1,
                                 (ctx, chosen) -> chosen.stream().sorted((x, y) -> Boolean.compare(x.zone() == ZoneType.OVERLAY, y.zone() == ZoneType.OVERLAY))
-                                        .forEach(c -> { if (c.zone() == ZoneType.OVERLAY) ctx.detachMaterial(c); else ctx.sendToGraveyard(c); })))
+                                        .forEach(c -> { if (c.zone() == ZoneType.OVERLAY) ctx.detachMaterial(c); else ctx.sendToGraveyard(c); }))))
                         .target(Targeting.exactly(1, (ctx, c) -> c.zone().isOnField() && c.isFaceUp() && c.controller() == ctx.opponent()))
                         .resolve(ctx -> {
                             CardInstance me = ctx.source(), t = ctx.target(0);

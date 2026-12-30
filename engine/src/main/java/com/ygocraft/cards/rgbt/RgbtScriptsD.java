@@ -97,9 +97,9 @@ public final class RgbtScriptsD {
                         .resolve(RgbtScriptsD::recover),
                 on("discard", TRIGGER).optional()
                         .when(RgbtScriptsD::myDraw)
-                        .cost(Cost.choose("ygocraft.select.send_to_graveyard",
+                        .cost(Cost.sending(Cost.choose("ygocraft.select.send_to_graveyard",
                                 ctx -> in(me(ctx).hand(), c -> c.data.isMonster() && Filters.isArchetype(c, "Koa'ki Meiru")), 1,
-                                (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard)))
+                                (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard))))
                         .resolve(RgbtScriptsD::recover));
 
         // Koa'ki Meiru Guardian
@@ -140,8 +140,8 @@ public final class RgbtScriptsD {
                 upkeep("ygocraft.option.koaki_reveal", c -> c.data.isSpell() && c.data.spellType() == SpellType.CONTINUOUS),
                 on("freeze", IGNITION).destroysTargets().threatensMonsters(MonsterThreat.TARGETED_MONSTER)
                         .condition(ctx -> monsterUp(ctx.source()))
-                        .cost(Cost.choose("ygocraft.select.send_to_graveyard", ctx -> List.copyOf(me(ctx).hand()), 1,
-                                (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard)))
+                        .cost(Cost.sending(Cost.choose("ygocraft.select.send_to_graveyard", ctx -> List.copyOf(me(ctx).hand()), 1,
+                                (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard))))
                         .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.MONSTER_ZONE && ctx.wasSpecialSummoned(c)))
                         .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0)); }));
 

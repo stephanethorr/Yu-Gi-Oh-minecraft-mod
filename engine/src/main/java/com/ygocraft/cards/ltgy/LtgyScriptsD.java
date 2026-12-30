@@ -291,7 +291,7 @@ final class LtgyScriptsD {
                     CardInstance card = ctx.state().card(n.uid());
                     return card != null && (card.data.isSpell() || card.data.isTrap());
                 })
-                .cost(Cost.of(ctx -> ctx.source().zone() == ZoneType.HAND, ctx -> ctx.sendToGraveyard(ctx.source())))
+                .cost(Cost.sending(Cost.of(ctx -> ctx.source().zone() == ZoneType.HAND, ctx -> ctx.sendToGraveyard(ctx.source()))))
                 .resolve(ctx -> ctx.inflictDamage(ctx.opponent(), 1500)));
 
         // Dotedotengu — envoyée de votre possession au Cimetière par un effet adverse : 1 carte adverse en main.

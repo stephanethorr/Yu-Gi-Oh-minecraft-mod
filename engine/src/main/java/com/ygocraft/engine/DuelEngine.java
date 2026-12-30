@@ -1494,6 +1494,7 @@ public final class DuelEngine {
             mats.add(c);
         }
         if (!proc.materials().test(new Ctx(m, player, List.of()), mats)) return E_MATERIALS;
+        if (sends && mats.stream().anyMatch(c -> !new Ctx(m, player, List.of()).canReachGraveyard(c))) return E_MATERIALS;
         if (!mats.isEmpty() && !proc.selectsMaterials() && !sends && !hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_RETURNS_TO_HAND) && ruleActive(EffectParts.RestrictionKind.NO_TRIBUTES)) return E_TRIBUTES;
         if (proc.selectsMaterials() && state.player(player).freeMonsterZone() < 0) return E_NO_ZONE;
         CardInstance counters = null;                                                // Endymion
@@ -1678,6 +1679,7 @@ public final class DuelEngine {
                 : hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_BANISHES_ANY_CARD) ? (!ctx.canBanishFromGraveyard() ? List.<CardInstance>of()
                         : state.player(player).graveyard().stream().filter(c -> proc.banishFilter().test(ctx, c)).toList())
                 : !proc.sends() ? ctx.banishableGraveyardMonsters(proc.banishFilter()) : state.allCards().stream()
+                .filter(c -> !c.isToken() && ctx.canReachGraveyard(c))                  // « by sending … to the GY »
                 .filter(c -> (c != m || hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_CHECKS_CHOSEN)) && (c.controller() == player || c.zone().isOnField() && hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_SENDS_OPPONENT_CARDS))
                         && (c.zone().isOnField() || c.zone() == ZoneType.HAND) && proc.banishFilter().test(ctx, c)).toList();
         if (options.size() < proc.banishCount()) return E_MATERIALS;
@@ -8868,10 +8870,14 @@ public final class DuelEngine {
             return out;
         }
 
-        @Override public boolean canSendDeckToGraveyard() {
-            // tout le Deck, pas seulement le dessus : la réponse ne doit rien dire de l'ordre des cartes
-            return !cardRestrictionActive(EffectParts.RestrictionKind.NO_DECK_TO_GRAVEYARD)
-                    && state.player(controller).deck().stream().allMatch(this::canReachGraveyard);
+        @Override public boolean canSendDeckToGraveyard(int count) {
+            var deck = state.player(controller).deck();
+            if (deck.size() < count || cardRestrictionActive(EffectParts.RestrictionKind.NO_DECK_TO_GRAVEYARD)) return false;
+            if (count == 1 && cardRestrictionActive(EffectParts.RestrictionKind.DECKS_TURNED_OVER)) return canReachGraveyard(deck.getFirst());
+            // tout le Deck et tous ses monstres : la réponse ne dit rien de l'ordre du Deck, et Dimensional Fissure compte
+            // même si le Deck ne contient plus de monstre
+            return java.util.stream.Stream.concat(deck.stream(), state.allCards().stream().filter(c -> c.owner == controller && c.data.isMonster()))
+                    .allMatch(this::canReachGraveyard);
         }
 
         @Override public boolean sentToGraveyardThisTurn(CardInstance c) {

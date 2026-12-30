@@ -357,9 +357,9 @@ final class SpecialScriptsLot10 {
                         .resolve(ctx -> ctx.inflictDamage(ctx.opponent(), 600)).build(),
                 EffectDefinition.builder("exchange", IGNITION).oncePerTurn().specialSummons()
                         .condition(ctx -> onFieldFaceUp(ctx.source()))
-                        .cost(Cost.choose("ygocraft.select.send_to_graveyard", ctx -> me(ctx).monsters().stream()
+                        .cost(Cost.sending(Cost.choose("ygocraft.select.send_to_graveyard", ctx -> me(ctx).monsters().stream()
                                 .filter(c -> c.isFaceUp() && ctx.race(c) == MonsterRace.FAIRY && !Filters.hasName(c, "Athena")).toList(),
-                                1, (ctx, one) -> one.forEach(ctx::sendToGraveyard)))
+                                1, (ctx, one) -> one.forEach(ctx::sendToGraveyard))))
                         .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.controller() == ctx.controller()
                                 && c.data.isMonster() && ctx.race(c) == MonsterRace.FAIRY && !Filters.hasName(c, "Athena")
                                 && ctx.canBeSpecialSummoned(c)).chosenAfterCost())

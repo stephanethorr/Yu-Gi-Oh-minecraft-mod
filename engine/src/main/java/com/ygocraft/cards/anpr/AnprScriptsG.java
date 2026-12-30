@@ -93,8 +93,8 @@ final class AnprScriptsG {
                             return faceUp(ctx.source()) && t != null && t != ctx.source() && t.isFaceUp() && t.controller() == ctx.controller()
                                     && ctx.attacker() != null && ctx.canRetargetAttack(ctx.source());
                         })
-                        .cost(Cost.choose("ygocraft.select.send_graveyard", ctx -> ctx.state().player(ctx.controller()).spellTraps(), 1,
-                                (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard)))
+                        .cost(Cost.sending(Cost.choose("ygocraft.select.send_graveyard", ctx -> ctx.state().player(ctx.controller()).spellTraps(), 1,
+                                (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard))))
                         .resolve(ctx -> { if (faceUp(ctx.source())) ctx.retargetAttack(ctx.source()); }).build()));
 
         // Jester Confit — 1 seul ; depuis la main en Attaque ; à la prochaine End Phase adverse, lui et 1 monstre adverse en main.

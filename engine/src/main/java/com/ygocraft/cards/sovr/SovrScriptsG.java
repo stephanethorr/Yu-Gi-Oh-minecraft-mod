@@ -82,9 +82,9 @@ final class SovrScriptsG {
                         }).build(),
                 EffectDefinition.builder("negate", QUICK).allowedInDamageStep().destroysSpellTraps(ctx -> true)
                         .condition(ctx -> faceUp(ctx.source()) && monsterTargetedBySpellTrap(ctx))
-                        .cost(Cost.choose("ygocraft.select.send_graveyard", ctx -> ctx.state().player(ctx.controller()).spellTraps().stream()
+                        .cost(Cost.sending(Cost.choose("ygocraft.select.send_graveyard", ctx -> ctx.state().player(ctx.controller()).spellTraps().stream()
                                         .filter(c -> c.isFaceUp() && ctx.equippedMonster(c) != null).toList(), 1,
-                                (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard)))
+                                (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard))))
                         .resolve(ctx -> ctx.negateActivation(ctx.respondingTo())).build()));
 
         // Swap Frog — main en défaussant 1 EAU ; envoie 1 Aqua EAU Niveau 2- ; renvoie 1 monstre : 1 « Frog » Normal en plus.
@@ -113,10 +113,10 @@ final class SovrScriptsG {
                 EffectDefinition.builder("hand_summon", CONTINUOUS).handSpecialSummon(ctx -> ctx.state().player(ctx.controller()).graveyard().stream().noneMatch(c -> c.data.isMonster())).build(),
                 EffectDefinition.builder("devour", IGNITION)
                         .condition(ctx -> faceUp(ctx.source()))
-                        .cost(Cost.choose("ygocraft.select.send_graveyard", ctx -> ctx.state().player(ctx.controller()).spellTraps().stream()
+                        .cost(Cost.sending(Cost.choose("ygocraft.select.send_graveyard", ctx -> ctx.state().player(ctx.controller()).spellTraps().stream()
                                         .filter(c -> c.owner == ctx.controller() && c.data.spellType() == SpellType.EQUIP
                                                 && ctx.equippedMonster(c) == ctx.source()).toList(), 1,
-                                (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard)))
+                                (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard))))
                         .target(Targeting.upTo(3, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.opponent() && c.data.isMonster()
                                 && ctx.canBanishFromGraveyard()))
                         .resolve(ctx -> {
@@ -300,10 +300,10 @@ final class SovrScriptsG {
                         && !ctx.state().player(ctx.controller()).normalSummonUsed()
                         && (!mine(ctx, ZoneType.GRAVEYARD, SovrScriptsG::equipSpell).isEmpty()
                         || mine(ctx, ZoneType.DECK, SovrScriptsG::equipSpell).stream().anyMatch(ctx::addable)))
-                .cost(Cost.of(ctx -> !ctx.state().player(ctx.controller()).deck().isEmpty(), ctx -> {
+                .cost(Cost.milling(1, Cost.of(ctx -> !ctx.state().player(ctx.controller()).deck().isEmpty(), ctx -> {
                     ctx.sendTopOfDeckToGraveyard(ctx.controller(), 1);
                     ctx.banNormalSummons(ctx.controller(), ctx.state().turnNumber(), ctx.state().turnNumber(), true, false);
-                }))
+                })))
                 .resolve(ctx -> {
                     var p = ctx.state().player(ctx.controller());
                     List<CardInstance> list = Stream.concat(p.deck().stream(), p.graveyard().stream()).filter(SovrScriptsG::equipSpell).filter(ctx::addable).toList();

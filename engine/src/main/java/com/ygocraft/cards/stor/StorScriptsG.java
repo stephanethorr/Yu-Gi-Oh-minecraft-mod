@@ -189,7 +189,7 @@ final class StorScriptsG {
         card(r, 33883834L, on("squire", QUICK).fromHand().allowedInDamageStep()
                 .condition(ctx -> ctx.source().zone() == ZoneType.HAND
                         && ctx.state().damageTiming() == DamageStepTiming.BEFORE_CALCULATION && battlingSix(ctx) != null)
-                .cost(Cost.of(ctx -> ctx.source().zone() == ZoneType.HAND, ctx -> ctx.sendToGraveyard(ctx.source())))
+                .cost(Cost.sending(Cost.of(ctx -> ctx.source().zone() == ZoneType.HAND, ctx -> ctx.sendToGraveyard(ctx.source()))))
                 .resolve(ctx -> {
                     CardInstance m = battlingSix(ctx);
                     if (m == null) return;
@@ -406,7 +406,7 @@ final class StorScriptsG {
         // Barrier Resonator
         card(r, 89127526L, on("barrier", QUICK).fromHand().allowedInDamageStep()
                 .condition(ctx -> ctx.source().zone() == ZoneType.HAND)
-                .cost(Cost.of(ctx -> ctx.source().zone() == ZoneType.HAND, ctx -> ctx.sendToGraveyard(ctx.source())))
+                .cost(Cost.sending(Cost.of(ctx -> ctx.source().zone() == ZoneType.HAND, ctx -> ctx.sendToGraveyard(ctx.source()))))
                 .target(Targeting.exactly(1, (ctx, c) -> up(c) && c.controller() == ctx.controller() && ctx.isTuner(c)))
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);

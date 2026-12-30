@@ -41,7 +41,7 @@ final class DrevScriptsH {
         // Effect Veiler — Main Phase adverse, envoyée depuis la main : annule 1 monstre à Effet adverse jusqu'à la fin du tour.
         add(r, 97268402L, on("veil", QUICK).fromHand()
                 .condition(ctx -> ctx.source().zone() == ZoneType.HAND && ctx.state().turnPlayer() == ctx.opponent() && mainPhase(ctx))
-                .cost(Cost.of(ctx -> ctx.source().zone() == ZoneType.HAND, ctx -> ctx.sendToGraveyard(ctx.source())))
+                .cost(Cost.sending(Cost.of(ctx -> ctx.source().zone() == ZoneType.HAND, ctx -> ctx.sendToGraveyard(ctx.source()))))
                 .target(Targeting.exactly(1, (ctx, c) -> oppUp(ctx, c) && ctx.isEffectMonster(c)))
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);
@@ -62,10 +62,10 @@ final class DrevScriptsH {
         add(r, 23535429L, on("guard", QUICK).fromHand().allowedInDamageStep()
                 .condition(ctx -> ctx.source().zone() == ZoneType.HAND && ctx.state().battleStep() == BattleStep.DAMAGE
                         && ctx.damageNotYetCalculated() && defender(ctx) != null)
-                .cost(Cost.of(ctx -> ctx.source().zone() == ZoneType.HAND, ctx -> {
+                .cost(Cost.sending(Cost.of(ctx -> ctx.source().zone() == ZoneType.HAND, ctx -> {
                     ctx.setCostValue(defender(ctx).uid);
                     ctx.sendToGraveyard(ctx.source());
-                }))
+                })))
                 .resolve(ctx -> {
                     CardInstance d = ctx.state().card(ctx.costValue());
                     if (d != null && d.zone() == ZoneType.MONSTER_ZONE && d.isFaceUp())

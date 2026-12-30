@@ -81,11 +81,11 @@ public final class EojScriptsB {
     private static SimpleScript herald(long id, boolean spell) {
         return SimpleScript.of(id, EffectDefinition.builder("herald", QUICK).fromHand().allowedInDamageStep()
                 .condition(ctx -> MrdScripts.cardActivationBelow(ctx, spell, !spell) && ctx.respondingTo().controller() == ctx.opponent())
-                .cost(Cost.choose("ygocraft.select.hand_to_send", ctx -> me(ctx).hand().stream()
+                .cost(Cost.sending(Cost.choose("ygocraft.select.hand_to_send", ctx -> me(ctx).hand().stream()
                         .filter(c -> c != ctx.source() && c.data.isMonster() && ctx.race(c) == MonsterRace.FAIRY).toList(), 1, (ctx, one) -> {
                             ctx.sendToGraveyard(ctx.source());
                             one.forEach(ctx::sendToGraveyard);
-                        }))
+                        })))
                 .resolve(ctx -> ctx.negateActivation(ctx.respondingTo())).build());
     }
 

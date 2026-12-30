@@ -116,8 +116,8 @@ final class AbpfScriptsA {
                                 && ctx.state().turnPlayer() == ctx.controller() && ctx.source().zone() == ZoneType.GRAVEYARD
                                 && ctx.cardCounter(ctx.source(), "from_field") > 0)
                         .condition(ctx -> ctx.canBeSpecialSummoned(ctx.source()) && ctx.state().player(ctx.controller()).freeMonsterZone() >= 0)
-                        .cost(Cost.choose("ygocraft.select.send_to_grave", AbpfScriptsA::continuousSpells, 1,
-                                (ctx, one) -> one.forEach(ctx::sendToGraveyard)))
+                        .cost(Cost.sending(Cost.choose("ygocraft.select.send_to_grave", AbpfScriptsA::continuousSpells, 1,
+                                (ctx, one) -> one.forEach(ctx::sendToGraveyard))))
                         .resolve(ctx -> {
                             if (ctx.source().zone() == ZoneType.GRAVEYARD)
                                 ctx.specialSummon(ctx.source(), ctx.controller(), ctx.choosePosition(ctx.source()));

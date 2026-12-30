@@ -333,10 +333,10 @@ public final class RgbtScriptsF {
                 on("revive", EffectType.IGNITION).oncePerTurn().specialSummons()
                         .condition(ctx -> ctx.source().zone() == ZoneType.FIELD_ZONE && ctx.source().isFaceUp() && me(ctx).freeMonsterZone() >= 0
                                 && (!revivable(ctx, grave(ctx, ojamaMonster)).isEmpty() || !hand(ctx, ojamaMonster).isEmpty()))
-                        .cost(Cost.chooseSet("ygocraft.select.ojama_send", ctx -> hand(ctx, any), 1,
+                        .cost(Cost.sending(Cost.chooseSet("ygocraft.select.ojama_send", ctx -> hand(ctx, any), 1,
                                 ctx -> !revivable(ctx, grave(ctx, ojamaMonster)).isEmpty() || !hand(ctx, ojamaMonster).isEmpty(),
                                 (ctx, chosen) -> !revivable(ctx, grave(ctx, ojamaMonster)).isEmpty() || chosen.getFirst().data.isMonster(),
-                                (ctx, cards) -> cards.forEach(ctx::sendToGraveyard)))
+                                (ctx, cards) -> cards.forEach(ctx::sendToGraveyard))))
                         .resolve(ctx -> summonOne(ctx, revivable(ctx, grave(ctx, ojamaMonster)))),
                 rule("swap", RestrictionKind.SWAP_ORIGINAL_STATS,
                         (ctx, c) -> me(ctx).monsters().stream().anyMatch(m -> m.isFaceUp() && ojama(m))));

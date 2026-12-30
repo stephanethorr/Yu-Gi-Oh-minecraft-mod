@@ -1280,8 +1280,12 @@ public interface EffectContext {
 
     /** Envoie les {@code count} cartes du dessus du Deck de {@code player} au Cimetière (effet), dans l'ordre. */
     void sendTopOfDeckToGraveyard(int player, int count);
-    /** Faux sous une carte qui interdit d'envoyer du Deck au Cimetière : un tel coût ne peut pas être payé. */
-    boolean canSendDeckToGraveyard();
+    /**
+     * Peut-on payer « envoyez les {@code count} cartes du dessus de votre Deck au Cimetière » (EDOPro
+     * {@code IsPlayerCanDiscardDeckAsCost}) ? Non sous une interdiction, ni dès qu'une redirection vers le bannissement couvre le
+     * Deck, quelle que soit la carte du dessus ; seule exception : 1 carte, dessus du Deck face recto, qui seule compte.
+     */
+    boolean canSendDeckToGraveyard(int count);
 
     /** La carte vient de quitter le Terrain parce que sa propre règle {@code DESTROYED_UNLESS} l'a détruite (Earthbound Immortals). */
     boolean leftByOwnRule(CardInstance c);

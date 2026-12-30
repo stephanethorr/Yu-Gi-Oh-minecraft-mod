@@ -182,8 +182,8 @@ final class DrevScriptsB {
                 selfAtk(ctx -> 300 * (int) ctx.state().allCards().stream().filter(c -> faceDownSt.test(ctx, c)).count()),
                 on("destroy", IGNITION).destroysTargets()
                         .condition(ctx -> monsterUp(ctx.source()))
-                        .cost(Cost.choose("ygocraft.select.hand_to_send", ctx -> me(ctx).hand(), 1,
-                                (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard)))
+                        .cost(Cost.sending(Cost.choose("ygocraft.select.hand_to_send", ctx -> me(ctx).hand(), 1,
+                                (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard))))
                         .target(Targeting.exactly(1, faceDownSt))
                         .resolve(ctx -> {
                             CardInstance t = ctx.target(0);
@@ -315,9 +315,9 @@ final class DrevScriptsB {
         add(r, 54578613L, equipFromGrave(),
                 on("destroy", IGNITION).destroysTargets().threatensMonsters()
                         .condition(ctx -> monsterUp(ctx.source()))
-                        .cost(Cost.choose("ygocraft.select.send_field", ctx -> me(ctx).spellTraps().stream()
+                        .cost(Cost.sending(Cost.choose("ygocraft.select.send_field", ctx -> me(ctx).spellTraps().stream()
                                         .filter(c -> c.zone() == ZoneType.SPELL_TRAP_ZONE && dragunity(c)).toList(), 1,
-                                (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard)))
+                                (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard))))
                         .target(Targeting.exactly(1, (ctx, c) -> monsterUp(c) && c.controller() == ctx.opponent()))
                         .resolve(ctx -> {
                             CardInstance t = ctx.target(0);
@@ -394,7 +394,7 @@ final class DrevScriptsB {
         // Flamvell Baby
         add(r, 13761956L, on("boost", IGNITION).fromHand()
                 .condition(ctx -> ctx.source().zone() == ZoneType.HAND)
-                .cost(Cost.of(ctx -> ctx.source().zone() == ZoneType.HAND, ctx -> ctx.sendToGraveyard(ctx.source())))
+                .cost(Cost.sending(Cost.of(ctx -> ctx.source().zone() == ZoneType.HAND, ctx -> ctx.sendToGraveyard(ctx.source()))))
                 .target(Targeting.exactly(1, (ctx, c) -> monsterUp(c) && c.controller() == ctx.controller()
                         && ctx.hasAttribute(c, Attribute.FIRE)))
                 .resolve(ctx -> {

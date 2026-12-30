@@ -46,7 +46,7 @@ final class StonScriptsB {
     private static SimpleScript puppeteer(long id, MonsterRace a, MonsterRace b) {
         return SimpleScript.of(id, EffectDefinition.builder("steal", IGNITION).fromHand()
                 .condition(ctx -> ctx.source().zone() == ZoneType.HAND && ctx.controlCanChange() && me(ctx).freeMonsterZone() >= 0)
-                .cost(Cost.of(ctx -> ctx.source().zone() == ZoneType.HAND, ctx -> ctx.sendToGraveyard(ctx.source())))
+                .cost(Cost.sending(Cost.of(ctx -> ctx.source().zone() == ZoneType.HAND, ctx -> ctx.sendToGraveyard(ctx.source()))))
                 .target(Targeting.exactly(1, Filters.faceUpMonster().and(Filters.controlledByOpponent())
                         .and((ctx, c) -> ctx.race(c) == a || ctx.race(c) == b)))
                 .resolve(ctx -> {
@@ -147,7 +147,7 @@ final class StonScriptsB {
         add(r, puppeteer(87514539L, MonsterRace.FIEND, MonsterRace.ZOMBIE));
         add(r, SimpleScript.of(24508238L, EffectDefinition.builder("crow", EffectType.QUICK).fromHand().allowedInDamageStep()
                 .condition(ctx -> ctx.source().zone() == ZoneType.HAND && ctx.canBanishFromGraveyard())
-                .cost(Cost.of(ctx -> ctx.source().zone() == ZoneType.HAND, ctx -> ctx.sendToGraveyard(ctx.source())))
+                .cost(Cost.sending(Cost.of(ctx -> ctx.source().zone() == ZoneType.HAND, ctx -> ctx.sendToGraveyard(ctx.source()))))
                 .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.opponent()))
                 .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.banish(ctx.target(0)); }).build()));
 

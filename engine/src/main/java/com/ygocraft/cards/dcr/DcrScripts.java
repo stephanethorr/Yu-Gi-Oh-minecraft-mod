@@ -179,10 +179,10 @@ public final class DcrScripts {
         // (Cible choisie après le coût, comme EDOPro : une Magie envoyée par le coût peut être ciblée ; il faut déjà une Magie
         // au Cimetière pour activer la carte.)
         add(r, SimpleScript.of(29228529L, EffectDefinition.builder("activate", CARD_ACTIVATION)
-                .cost(EffectParts.Cost.choose("ygocraft.select.spell_to_send",
+                .cost(EffectParts.Cost.sending(EffectParts.Cost.choose("ygocraft.select.spell_to_send",
                         ctx -> ctx.state().player(ctx.controller()).hand().stream()
                                 .filter(c -> c != ctx.source() && c.data.isSpell()).toList(), 2,
-                        (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard)))
+                        (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard))))
                 .target(Targeting.exactly(1, Filters.cardInGraveyard().and(Filters.ownedByYou()).and((ctx, c) -> c.data.isSpell()))
                         .chosenAfterCost())
                 .resolve(ctx -> { if (!ctx.targets().isEmpty() && ctx.isStillValidTarget(ctx.target(0))) ctx.returnToHand(ctx.target(0)); })
@@ -448,11 +448,11 @@ public final class DcrScripts {
         // Points by an amount equal to the original ATK of the monster. (Envoi = coût, ATK imprimée : référence EDOPro.)
         add(r, SimpleScript.of(21070956L, EffectDefinition.builder("activate", CARD_ACTIVATION)
                 .recoversLp(EffectParts.DamageThreat.CONTROLLER)
-                .cost(EffectParts.Cost.choose("ygocraft.select.monster_to_send",
+                .cost(EffectParts.Cost.sending(EffectParts.Cost.choose("ygocraft.select.monster_to_send",
                         ctx -> ctx.state().player(ctx.controller()).monsters(), 1, (ctx, chosen) -> chosen.forEach(m -> {
                             ctx.setCardCounter(ctx.source(), "altar_lp", Math.max(0, m.data.monster().atk()));
                             ctx.sendToGraveyard(m);
-                        })))
+                        }))))
                 .resolve(ctx -> ctx.gainLifePoints(ctx.controller(), ctx.cardCounter(ctx.source(), "altar_lp"))).build()));
 
         // Arsenal Robber — Your opponent selects 1 Equip Spell Card from his/her Deck and sends it to the Graveyard.
@@ -657,8 +657,8 @@ public final class DcrScripts {
         // card to the Graveyard to target 1 monster your opponent controls; destroy that target.
         add(r, new SimpleScript(10755153L, List.of(guardianCondition("Shooting Star Bow - Ceal"),
                 EffectDefinition.builder("ceal", EffectType.IGNITION).threatensMonsters(EffectParts.MonsterThreat.TARGETED_MONSTER)
-                        .cost(EffectParts.Cost.choose("ygocraft.select.send_equip_cost", DcrScripts::myEquipsOnSource, 1,
-                                (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard)))
+                        .cost(EffectParts.Cost.sending(EffectParts.Cost.choose("ygocraft.select.send_equip_cost", DcrScripts::myEquipsOnSource, 1,
+                                (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard))))
                         .target(Targeting.exactly(1, Filters.monsterOnField().and(Filters.controlledByOpponent())))
                         .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0)); }).build())));
         // Guardian Grarl — … "Gravity Axe - Grarl". If this is the only card in your hand, you can Special Summon it (from
@@ -893,9 +893,9 @@ public final class DcrScripts {
 
     /** Coût « Send 1 card from your hand to the GY » (envoi, pas défausse ; une autre carte que celle-ci). */
     private static EffectParts.Cost sendOneFromHand() {
-        return EffectParts.Cost.choose("ygocraft.select.hand_to_send",
+        return EffectParts.Cost.sending(EffectParts.Cost.choose("ygocraft.select.hand_to_send",
                 ctx -> ctx.state().player(ctx.controller()).hand().stream().filter(c -> c != ctx.source()).toList(), 1,
-                (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard));
+                (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard)));
     }
 
     /** Activation d'une Magie d'Équipement : (coût), cible 1 monstre, s'équipe (modificateurs d'ATK / DEF). */

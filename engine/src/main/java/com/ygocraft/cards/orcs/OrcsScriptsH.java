@@ -77,9 +77,9 @@ final class OrcsScriptsH {
         // Koalo-Koala — envoyez 1 Bête de la main : détruit un monstre adverse.
         add(r, 7243511L, on("throw", IGNITION).destroysTargets().threatensMonsters(MonsterThreat.TARGETED_MONSTER)
                 .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.MONSTER_ZONE && c.controller() == ctx.opponent()))
-                .cost(Cost.choose("ygocraft.select.send", ctx -> hand(ctx).stream()
+                .cost(Cost.sending(Cost.choose("ygocraft.select.send", ctx -> hand(ctx).stream()
                         .filter(c -> c.data.isMonster() && ctx.race(c) == MonsterRace.BEAST).toList(), 1,
-                        (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard)))
+                        (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard))))
                 .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0)); }));
 
         // Dark Flattop — ranime un « Reactor » / SKY FIRE ; détruit : une Machine de Niveau 5 ou moins de la main.
@@ -223,13 +223,13 @@ final class OrcsScriptsH {
                 // shortcut: effet activé (et non procédure sans chaîne) ; à changer si une procédure « depuis le Cimetière » avec envoi existe
                 on("grave_rise", IGNITION).oncePerTurn().specialSummons()
                         .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && room(ctx) && ctx.canBeSpecialSummoned(ctx.source()))
-                        .cost(Cost.chooseSet("ygocraft.select.send", ctx -> hand(ctx).stream()
+                        .cost(Cost.sending(Cost.chooseSet("ygocraft.select.send", ctx -> hand(ctx).stream()
                                         .filter(c -> monster(ctx, c, Attribute.LIGHT) || monster(ctx, c, Attribute.DARK)).toList(), 2,
                                 ctx -> hand(ctx).stream().anyMatch(a -> monster(ctx, a, Attribute.LIGHT)
                                         && hand(ctx).stream().anyMatch(b -> b != a && monster(ctx, b, Attribute.DARK))),
                                 (ctx, s) -> s.stream().anyMatch(a -> monster(ctx, a, Attribute.LIGHT)
                                         && s.stream().anyMatch(b -> b != a && monster(ctx, b, Attribute.DARK))),
-                                (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard)))
+                                (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard))))
                         .resolve(ctx -> {
                             if (ctx.source().zone() == ZoneType.GRAVEYARD && room(ctx))
                                 ctx.specialSummon(ctx.source(), ctx.controller(), ctx.choosePosition(ctx.source()));

@@ -1032,9 +1032,9 @@ public final class MfcScripts {
                         .resolve(ctx -> ctx.negateActivation(ctx.respondingTo())).build(),
                 EffectDefinition.builder("shield_send", CARD_ACTIVATION).allowedInDamageStep()
                         .condition(MfcScripts::spellActivation)
-                        .cost(EffectParts.Cost.choose("ygocraft.select.spell_to_send", ctx -> ctx.state().player(ctx.controller()).hand()
+                        .cost(EffectParts.Cost.sending(EffectParts.Cost.choose("ygocraft.select.spell_to_send", ctx -> ctx.state().player(ctx.controller()).hand()
                                 .stream().filter(c -> c != ctx.source() && c.data.isSpell()).toList(), 1,
-                                (ctx, chosen) -> ctx.sendToGraveyard(chosen.getFirst())))
+                                (ctx, chosen) -> ctx.sendToGraveyard(chosen.getFirst()))))
                         .resolve(ctx -> ctx.negateActivation(ctx.respondingTo())).build())));
 
         // ------------------------------------------------------------------ Pièges Normaux
@@ -1267,10 +1267,10 @@ public final class MfcScripts {
                 })).build(),
                 EffectDefinition.builder("cannon", EffectType.IGNITION).inflictsDamage(EffectParts.DamageThreat.OPPONENT)
                         .condition(ctx -> ctx.cardCounter(ctx.source(), "standby") > 0)
-                        .cost(EffectParts.Cost.of(ctx -> faceUpOnField(ctx.source()), ctx -> {
+                        .cost(EffectParts.Cost.sending(EffectParts.Cost.of(ctx -> faceUpOnField(ctx.source()), ctx -> {
                             ctx.setCostValue(1000 * ctx.cardCounter(ctx.source(), "standby"));
                             ctx.sendToGraveyard(ctx.source());
-                        }))
+                        })))
                         .resolve(ctx -> ctx.inflictDamage(ctx.opponent(), ctx.costValue())).build())));
 
         // Continuous Destruction Punch — If the DEF of the attacked Defense Position monster on your side of the field is

@@ -199,8 +199,8 @@ final class GlasScriptsD {
         add(r, SimpleScript.of(27178262L, act().specialSummons()                                      // Cunning of the Six Samurai
                 .condition(ctx -> me(ctx).monsters().stream().anyMatch(c -> c.isFaceUp() && samurai(c)) && !samuraiInGraves(ctx, false).isEmpty())
                 .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && samurai(c) && ctx.canBeSpecialSummoned(c)))
-                .cost(Cost.choose("ygocraft.select.send_to_grave", ctx -> me(ctx).monsters().stream().filter(c -> c.isFaceUp() && samurai(c)).toList(), 1,
-                        (ctx, chosen) -> ctx.sendToGraveyard(chosen.getFirst())))
+                .cost(Cost.sending(Cost.choose("ygocraft.select.send_to_grave", ctx -> me(ctx).monsters().stream().filter(c -> c.isFaceUp() && samurai(c)).toList(), 1,
+                        (ctx, chosen) -> ctx.sendToGraveyard(chosen.getFirst()))))
                 .resolve(ctx -> {
                     CardInstance m = ctx.target(0);
                     if (ctx.isStillValidTarget(m)) ctx.specialSummon(m, ctx.controller(), ctx.choosePosition(m));

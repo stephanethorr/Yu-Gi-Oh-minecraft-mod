@@ -333,8 +333,8 @@ final class JotlScriptsC {
                         }),
                 on("swap", IGNITION).oncePerTurn()
                         .condition(ctx -> up(ctx.source()) && !formations(ctx).isEmpty())
-                        .cost(Cost.choose("ygocraft.select.send_to_graveyard", JotlScriptsC::myFormations, 1,
-                                (ctx, chosen) -> ctx.sendToGraveyard(chosen.getFirst())))
+                        .cost(Cost.sending(Cost.choose("ygocraft.select.send_to_graveyard", JotlScriptsC::myFormations, 1,
+                                (ctx, chosen) -> ctx.sendToGraveyard(chosen.getFirst()))))
                         .resolve(ctx -> setFromDeck(ctx, JotlScriptsC::formations)));
 
         // Kirin
@@ -363,11 +363,11 @@ final class JotlScriptsC {
         // Sword
         add(r, 70668285L, on("edge", IGNITION).oncePerTurn()
                 .condition(ctx -> up(ctx.source()))
-                .cost(Cost.choose("ygocraft.select.send_to_graveyard", ctx -> hand(ctx).stream().filter(JotlScriptsC::seraph).toList(), 1,
+                .cost(Cost.sending(Cost.choose("ygocraft.select.send_to_graveyard", ctx -> hand(ctx).stream().filter(JotlScriptsC::seraph).toList(), 1,
                         (ctx, chosen) -> {
                             ctx.setCostValue(ctx.originalAtk(chosen.getFirst()));
                             ctx.sendToGraveyard(chosen.getFirst());
-                        }))
+                        })))
                 .resolve(ctx -> {
                     if (up(ctx.source())) ctx.modifyStatsUntil(ctx.source(), ctx.costValue(), 0, EffectContext.Until.END_OF_TURN);
                 }));
@@ -375,8 +375,8 @@ final class JotlScriptsC {
         // Sage
         add(r, 44273680L, on("wisdom", IGNITION).oncePerTurn().specialSummons()
                 .condition(ctx -> up(ctx.source()) && freeZones(ctx) > 0 && !handSeraphs(ctx).isEmpty())
-                .cost(Cost.choose("ygocraft.select.send_to_graveyard", ctx -> hand(ctx).stream().filter(c -> c.data.isSpell()).toList(), 1,
-                        (ctx, chosen) -> ctx.sendToGraveyard(chosen.getFirst())))
+                .cost(Cost.sending(Cost.choose("ygocraft.select.send_to_graveyard", ctx -> hand(ctx).stream().filter(c -> c.data.isSpell()).toList(), 1,
+                        (ctx, chosen) -> ctx.sendToGraveyard(chosen.getFirst()))))
                 .resolve(ctx -> summonOne(ctx, handSeraphs(ctx))));
 
         // Scout

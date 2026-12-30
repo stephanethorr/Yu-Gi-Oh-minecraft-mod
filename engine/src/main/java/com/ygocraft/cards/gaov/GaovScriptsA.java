@@ -49,7 +49,7 @@ final class GaovScriptsA {
         r.register(new SimpleScript(2461031L, effects(2, ownStats(),
                 on("inz_level_up", IGNITION)
                         .condition(ctx -> holder(ctx) != null)
-                        .cost(Cost.of(ctx -> holder(ctx) != null, ctx -> ctx.sendToGraveyard(ctx.source())))
+                        .cost(Cost.sending(Cost.of(ctx -> holder(ctx) != null, ctx -> ctx.sendToGraveyard(ctx.source()))))
                         .target(Targeting.exactly(1, myLevelled).chosenAfterCost())
                         .resolve(ctx -> {
                             CardInstance t = ctx.target(0);
@@ -105,9 +105,9 @@ final class GaovScriptsA {
         CardFilter myUp = (ctx, c) -> c.zone().isOnField() && c.isFaceUp() && c.controller() == ctx.controller() && inzektor(c);
         r.register(SimpleScript.of(51549976L, on("activate", CARD_ACTIVATION).threatensMonsters().destroysSpellTraps(Condition.ALWAYS)
                 .condition(ctx -> ctx.state().allCards().stream().anyMatch(c -> c.zone().isOnField() && c.controller() == ctx.opponent()))
-                .cost(Cost.choose("ygocraft.select.send_field",
+                .cost(Cost.sending(Cost.choose("ygocraft.select.send_field",
                         ctx -> ctx.state().allCards().stream().filter(c -> myUp.test(ctx, c)).toList(), 5,
-                        (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard)))
+                        (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard))))
                 .resolve(ctx -> {
                     int foe = ctx.opponent();
                     ctx.destroyAll(ctx.state().allCards().stream().filter(c -> c.zone().isOnField() && c.controller() == foe).toList());

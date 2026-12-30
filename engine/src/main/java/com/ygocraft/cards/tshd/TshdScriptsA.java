@@ -71,9 +71,9 @@ final class TshdScriptsA {
                 .condition(ctx -> ctx.source().zone() == ZoneType.MONSTER_ZONE && ctx.source().isFaceUp() && ctx.respondingTo() != null
                         && ctx.respondingTo().controller() == ctx.opponent()
                         && (ctx.respondingTo().source().data.isMonster() || ctx.respondingTo().effect().type() == CARD_ACTIVATION))
-                .cost(Cost.choose("ygocraft.select.hand_to_send", ctx -> ctx.state().player(ctx.controller()).hand().stream()
+                .cost(Cost.sending(Cost.choose("ygocraft.select.hand_to_send", ctx -> ctx.state().player(ctx.controller()).hand().stream()
                                 .filter(c -> c.data.isMonster() && ctx.race(c) == MonsterRace.FAIRY).toList(), 1,
-                        (ctx, one) -> one.forEach(ctx::sendToGraveyard)))
+                        (ctx, one) -> one.forEach(ctx::sendToGraveyard))))
                 .resolve(ctx -> ctx.negateActivation(ctx.respondingTo())));
 
         dawn(r);

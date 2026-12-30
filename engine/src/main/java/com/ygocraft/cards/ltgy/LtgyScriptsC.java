@@ -118,7 +118,7 @@ final class LtgyScriptsC {
                 .condition(ctx -> ctx.state().damageTiming() == DamageStepTiming.BEFORE_CALCULATION && battler(ctx) != null
                         && ctx.cardCounter(ctx.source(), "rhino") != battleKey(ctx)
                         && !myFormations(ctx).isEmpty() && !rhinoFodder(ctx).isEmpty())
-                .cost(Cost.chooseSet("ygocraft.select.send_to_graveyard", ctx -> {
+                .cost(Cost.sending(Cost.chooseSet("ygocraft.select.send_to_graveyard", ctx -> {
                             List<CardInstance> out = new ArrayList<>(myFormations(ctx));
                             out.addAll(rhinoFodder(ctx));
                             return out;
@@ -128,7 +128,7 @@ final class LtgyScriptsC {
                             ctx.setCardCounter(ctx.source(), "rhino", battleKey(ctx));
                             for (CardInstance c : l) if (c.zone() == ZoneType.HAND) ctx.setCostValue(ctx.originalAtk(c));
                             l.forEach(ctx::sendToGraveyard);
-                        }))
+                        })))
                 .resolve(ctx -> {
                     CardInstance b = battler(ctx);
                     if (b != null) ctx.modifyStatsUntil(b, ctx.costValue(), 0, EffectContext.Until.END_OF_DAMAGE_CALCULATION);
@@ -137,13 +137,13 @@ final class LtgyScriptsC {
         // Buffalo : depuis le Cimetière, envoie 2 cartes (main / Terrain face recto).
         card(r, 92572371L, on("grave_stampede", EffectType.IGNITION).hardOncePerTurn().specialSummons()
                 .condition(ctx -> ctx.canBeSpecialSummoned(ctx.source()))
-                .cost(Cost.chooseSet("ygocraft.select.send_to_graveyard", LtgyScriptsC::buffaloFuel, 2,
+                .cost(Cost.sending(Cost.chooseSet("ygocraft.select.send_to_graveyard", LtgyScriptsC::buffaloFuel, 2,
                         ctx -> {
                             List<CardInstance> fuel = buffaloFuel(ctx);
                             return fuel.size() >= 2 && (room(ctx) || fuel.stream().anyMatch(c -> c.zone() == ZoneType.MONSTER_ZONE));
                         },
                         (ctx, l) -> room(ctx) || l.stream().anyMatch(c -> c.zone() == ZoneType.MONSTER_ZONE),
-                        (ctx, l) -> l.forEach(ctx::sendToGraveyard)))
+                        (ctx, l) -> l.forEach(ctx::sendToGraveyard))))
                 .resolve(ctx -> {
                     CardInstance me = ctx.source();
                     if (me.zone() == ZoneType.GRAVEYARD && room(ctx) && ctx.canBeSpecialSummoned(me))

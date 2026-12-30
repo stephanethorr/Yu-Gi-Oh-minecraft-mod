@@ -100,7 +100,7 @@ final class RgbtScriptsE {
         // Phoenixian Seed
         add(r, 96553688L, on("bloom", IGNITION).specialSummons()
                 .condition(ctx -> monsterUp(ctx.source()) && !handAmaryllis(ctx).isEmpty())
-                .cost(Cost.of(ctx -> monsterUp(ctx.source()), ctx -> ctx.sendToGraveyard(ctx.source())))
+                .cost(Cost.sending(Cost.of(ctx -> monsterUp(ctx.source()), ctx -> ctx.sendToGraveyard(ctx.source()))))
                 .resolve(ctx -> {
                     List<CardInstance> hand = handAmaryllis(ctx);
                     if (hand.isEmpty() || me(ctx).freeMonsterZone() < 0) return;
@@ -163,7 +163,7 @@ final class RgbtScriptsE {
         add(r, 59042331L, on("shelter", QUICK).fromHand().allowedInDamageStep()
                 .condition(ctx -> ctx.state().damageTiming() == DamageStepTiming.BEFORE_CALCULATION && ctx.source().zone() == ZoneType.HAND
                         && myBattler(ctx) != null)
-                .cost(Cost.of(ctx -> ctx.source().zone() == ZoneType.HAND, ctx -> ctx.sendToGraveyard(ctx.source())))
+                .cost(Cost.sending(Cost.of(ctx -> ctx.source().zone() == ZoneType.HAND, ctx -> ctx.sendToGraveyard(ctx.source()))))
                 .resolve(ctx -> {
                     CardInstance m = myBattler(ctx);
                     if (m == null) return;
