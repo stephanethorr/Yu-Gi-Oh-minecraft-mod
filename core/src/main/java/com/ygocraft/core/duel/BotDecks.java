@@ -57,15 +57,42 @@ public final class BotDecks {
         return switch (level) {
             case BEGINNER -> new Built(weak(pool, rng, applied), null);
             case CONFIRMED -> new Built(TestDecks.random(catalog, scripts, rng, setFilter, banlist), null);
-            case EXPERT -> themed(pool, rng, false, applied);
+            case EXPERT -> themed(pool, rng, false, applied, null);
             case MASTER -> {
                 Built a = archetype(pool, rng, applied);
-                yield a != null ? a : themed(pool, rng, true, applied);        // aucun archétype débloqué : thème construit
+                yield a != null ? a : themed(pool, rng, true, applied, null);  // aucun archétype débloqué : thème construit
             }
         };
     }
 
-    static List<CardData> pool(CardCatalog catalog, CardScriptRegistry scripts, Predicate<CardSetInfo> setFilter) {
+    /**
+     * Deck dont les monstres suivent le thème imposé (« attribute:WATER », « race:FISH », « archetype:Harpie »), à tous
+     * les niveaux ; thème trop pauvre dans les extensions débloquées (moins de 7 petits monstres) → deck ordinaire.
+     */
+    public static Built build(CardCatalog catalog, CardScriptRegistry scripts, RandomGenerator rng,
+                              Predicate<CardSetInfo> setFilter, BotDifficulty level, Banlist banlist, String theme) {
+        List<CardData> mine = pool(catalog, scripts, setFilter).stream().filter(c -> banlist.maxCopies(c.id(), 3) > 0)
+                .filter(c -> !c.isMonster() || mainMonster(c) && matches(c, theme)).toList();
+        if (lowLevel(mine.stream().filter(CardData::isMonster).toList()) < 7)
+            return build(catalog, scripts, rng, setFilter, level, banlist);
+        if (level == BotDifficulty.BEGINNER) return new Built(weak(mine, rng, banlist), theme);
+        return themed(mine, rng, level == BotDifficulty.MASTER, banlist, theme);
+    }
+
+    /** Ce monstre relève-t-il du thème ? */
+    public static boolean matches(CardData c, String theme) {
+        if (!c.isMonster()) return false;
+        int i = theme.indexOf(':');
+        String kind = theme.substring(0, Math.max(i, 0)), value = theme.substring(i + 1);
+        return switch (kind) {
+            case "attribute" -> value.equals(String.valueOf(c.monster().attribute()));
+            case "race" -> value.equals(String.valueOf(c.monster().race()));
+            case "archetype" -> c.name().contains(value);
+            default -> false;
+        };
+    }
+
+    public static List<CardData> pool(CardCatalog catalog, CardScriptRegistry scripts, Predicate<CardSetInfo> setFilter) {
         Map<Long, CardData> out = new LinkedHashMap<>();
         for (CardSetInfo set : catalog.sets()) {
             if (!setFilter.test(set)) continue;
@@ -129,7 +156,7 @@ public final class BotDecks {
     }
 
     /** Expert / Maître : un thème (Attribut ou Type) assez fourni, ses meilleurs monstres. */
-    private static Built themed(List<CardData> pool, RandomGenerator rng, boolean master, Banlist banlist) {
+    private static Built themed(List<CardData> pool, RandomGenerator rng, boolean master, Banlist banlist, String forced) {
         Map<String, List<CardData>> themes = new LinkedHashMap<>();
         for (CardData c : pool) {
             if (!mainMonster(c) || c.monster().level() > 8) continue;
@@ -138,9 +165,10 @@ public final class BotDecks {
         }
         List<String> rich = themes.entrySet().stream().filter(e -> lowLevel(e.getValue()) >= 7).map(Map.Entry::getKey).toList();
         if (rich.isEmpty()) rich = List.of(themes.entrySet().stream().max(Comparator.comparingInt(e -> e.getValue().size())).orElseThrow().getKey());
-        String theme = rich.get(rng.nextInt(rich.size()));
+        String theme = forced != null ? forced : rich.get(rng.nextInt(rich.size()));
         Comparator<CardData> byAtk = Comparator.comparingInt((CardData c) -> c.monster().atk()).reversed();
-        List<CardData> mine = themes.get(theme);
+        List<CardData> mine = forced == null ? themes.get(theme)
+                : pool.stream().filter(c -> mainMonster(c) && c.monster().level() <= 8).toList();   // pool déjà filtré
         List<CardData> low = mine.stream().filter(c -> c.monster().level() <= 4).sorted(byAtk).toList();
         List<CardData> high = mine.stream().filter(c -> c.monster().level() >= 5).sorted(byAtk).toList();
         List<CardData> spells = pool.stream().filter(c -> !c.isMonster()).toList();

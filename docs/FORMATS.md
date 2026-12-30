@@ -44,6 +44,15 @@ promo ou tin 150 (1 carte), gros booster de réimpression 100 (9 cartes) ; `pric
 `slots: []` = contenu fixe : on reçoit toute la liste (deck de démarrage ou de structure). Un produit spécial ne sort ni des
 coffres ni du Booster aléatoire.
 
+## `biomes/<nom>.json` — duellistes errants selon le lieu
+
+`{"rules": [{"id": "water", "priority": 10, "biomes": ["#minecraft:is_ocean"], "dimension": "minecraft:overworld",
+"night": false, "themes": ["attribute:WATER", "race:FISH"], "cards": ["89631139"]}]}`. Seuls `id` et `themes` sont
+obligatoires ; une condition absente convient toujours. Les règles de tous les fichiers (et datapacks) s'additionnent,
+les plus prioritaires du lieu sont tirées au sort. Le thème fait le deck du duelliste ; le battre donne (dans le plafond
+quotidien) un monstre du thème commun ou rare, ou une des `cards`, débloqué et non interdit. Nom affiché :
+`ygocraft.biome.<id>`.
+
 ## Config serveur
 Voir [`config/server.example.json`](config/server.example.json) → copiée dans `config/ygocraft/server.json`.
 

@@ -71,7 +71,9 @@ public class DuelistEntity extends PathfinderMob {
     public String challenge(ServerPlayer sp) {
         String err;
         if (isInDuel() && !sp.getUUID().equals(opponent)) err = "ygocraft.duelist.error.busy";
-        else err = DuelManager.get().startBotDuel(sp, persona().name(), difficulty(), true);
+        else if (DuelManager.get().isBusy(sp.getUUID())) err = "ygocraft.command.error.busy";   // avant d'annoncer la région
+        else err = DuelManager.get().startBotDuel(sp, persona().name(), difficulty(), true,
+                com.ygocraft.mod.biome.BiomeDuels.at((ServerLevel) level(), blockPosition(), sp));
         if (err != null) {
             sp.sendSystemMessage(Component.translatable(err));
             return err;
