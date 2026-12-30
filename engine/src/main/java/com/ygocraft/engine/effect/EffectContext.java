@@ -240,12 +240,17 @@ public interface EffectContext {
     boolean anotherMonsterAttackedThisBattlePhase(CardInstance c);
     /** Ce monstre a-t-il été Invoqué ce tour-ci (n'importe quelle Invocation, pas une Pose) ? */
     boolean summonedThisTurn(CardInstance c);
+    /** Invoqué Normalement (Sacrifice compris) ou Spécialement ce tour-ci ; une Invocation Flip ne compte pas (Cloudcastle). */
+    boolean normalOrSpecialSummonedThisTurn(CardInstance c);
     /** Attribut actuel du monstre (Scroll of Bewitchment compris). */
     com.ygocraft.engine.card.Attribute attribute(CardInstance c);
     /** « Also treated as … » compris (Elemental Mistress Doriado) : à utiliser pour tout test d'Attribut, jamais {@code attribute(c) ==}. */
     boolean hasAttribute(CardInstance c, com.ygocraft.engine.card.Attribute a);
     /** « becomes that Attribute » : cette carte seulement, jusqu'à la fin du tour ou tant qu'elle reste face recto. */
     void changeAttribute(CardInstance c, com.ygocraft.engine.card.Attribute a, boolean thisTurnOnly);
+    /** Attributs d'origine différents parmi les Matériels de ce Type utilisés pour son Invocation Synchro (Baxia). */
+    int synchroMaterialAttributeCount(CardInstance synchro, com.ygocraft.engine.card.MonsterRace race);
+
     /** Un Matériel non-Syntoniseur de l'Invocation Synchro de ce monstre avait cet Attribut (Genex Ally Triarm). */
     boolean synchroUsedAttribute(CardInstance synchro, com.ygocraft.engine.card.Attribute a);
     /** Cartes bannies par la procédure d'Invocation de ce monstre, encore bannies, avec leur position d'avant (D.D. Sprite). */
@@ -828,6 +833,8 @@ public interface EffectContext {
 
     /** Met ce monstre face recto dans la Zone Magie &amp; Piège de son propriétaire, comme Magie Continue (Crystal Blessing). */
     boolean placeAsSpell(CardInstance c);
+    /** « Activez 1 Magie de Terrain depuis votre Deck » : cette carte peut-elle l'être (interdictions, coût, « 1 par tour ») ? */
+    boolean canActivateFieldSpell(CardInstance c);
     /** Active cette Magie de Terrain depuis le Deck (Last Resort) ; faux si ce n'est pas permis. */
     boolean activateFieldSpell(CardInstance c);
     /** Les dommages de combat subis par {@code player} sont divisés par deux pour ce combat (Rainbow Ruins). */
