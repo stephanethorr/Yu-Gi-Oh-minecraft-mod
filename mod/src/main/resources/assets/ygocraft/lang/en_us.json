@@ -2093,5 +2093,13 @@
   "ygocraft.ui.action.activate.procession": "Send 2",
   "ygocraft.ui.action.activate.grave_crown": "Summon the King",
   "ygocraft.ui.action.activate.volt_search": "Search",
-  "ygocraft.ui.action.activate.inflate": "Inflate"
+  "ygocraft.ui.action.activate.inflate": "Inflate",
+  "ygocraft.ui.action.activate.negate_lock": "Negate all",
+  "ygocraft.ui.action.activate.parting": "Recover",
+  "ygocraft.ui.action.activate.wall_block": "Negate attack",
+  "ygocraft.ui.action.activate.grave_break": "DEF damage",
+  "ygocraft.ui.action.activate.grave_cannon": "Negate effect",
+  "ygocraft.ui.action.activate.grave_decree": "Change Attr.",
+  "ygocraft.ui.action.activate.fold": "Set face-down",
+  "ygocraft.ui.action.activate.unfold": "Destroy S/T"
 }

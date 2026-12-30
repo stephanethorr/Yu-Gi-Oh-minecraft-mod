@@ -2093,5 +2093,13 @@
   "ygocraft.ui.action.activate.procession": "Envoyer 2",
   "ygocraft.ui.action.activate.grave_crown": "Invoquer le Roi",
   "ygocraft.ui.action.activate.volt_search": "Chercher",
-  "ygocraft.ui.action.activate.inflate": "Gonfler"
+  "ygocraft.ui.action.activate.inflate": "Gonfler",
+  "ygocraft.ui.action.activate.negate_lock": "Annuler tout",
+  "ygocraft.ui.action.activate.parting": "Récupérer",
+  "ygocraft.ui.action.activate.wall_block": "Annuler attaque",
+  "ygocraft.ui.action.activate.grave_break": "Dommages DEF",
+  "ygocraft.ui.action.activate.grave_cannon": "Annuler effet",
+  "ygocraft.ui.action.activate.grave_decree": "Changer Attribut",
+  "ygocraft.ui.action.activate.fold": "Face verso",
+  "ygocraft.ui.action.activate.unfold": "Détruire M/P"
 }

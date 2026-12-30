@@ -5974,6 +5974,8 @@ public final class DuelEngine {
     /** Type actuel d'un monstre, effets compris (DNA Surgery, Parasite Paracide). */
     public MonsterRace currentRace(CardInstance c) { return raceOf(c); }
 
+    public com.ygocraft.engine.card.Attribute currentAttribute(CardInstance c) { return attributeOf(c); }
+
     /** Sacrifice : noté avec le Type du monstre à ce moment (Super Rejuvenation). */
     private final Map<Integer, Integer> tributedLife = new HashMap<>();   // uid → incarnation née du Sacrifice
 

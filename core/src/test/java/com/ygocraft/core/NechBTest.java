@@ -292,11 +292,13 @@ class NechBTest {
         d.settle();
         assertEquals(ZoneType.GRAVEYARD, zone(d, body));
         assertEquals(before, d.handSize(0), "Strike joué, 1 pioche");
-        assertTrue(d.e.state().card(foe.uid) != null);
         d.activate(0, strike);
         option(d, Attribute.WATER.ordinal());
         d.settle();
         assertEquals(ZoneType.BANISHED, zone(d, strike));
+        assertEquals(Attribute.WATER, d.e.currentAttribute(now(d, foe)));
+        d.advanceTo(4, Phase.MAIN1);
+        assertEquals(Attribute.EARTH, d.e.currentAttribute(now(d, foe)), "jusqu'à la fin du tour");
     }
 
     @Test
@@ -364,8 +366,8 @@ class NechBTest {
         assertEquals(ZoneType.GRAVEYARD, zone(d, mine), "1200 contre 2500");
         assertNotNull(bloom);
         assertEquals(b, d.lp(1));
-        assertEquals(1400, atk(d, foe) == 3000 ? 1400 : atk(d, foe), "rétabli après le Damage Step");
-        assertEquals(3000, atk(d, foe));
+        assertEquals(8000 - (2500 - 1200), d.lp(0), "ATK = DEF des deux côtés (sinon 1600)");
+        assertEquals(3000, atk(d, foe), "rétabli après le Damage Step");
     }
 
     @Test
@@ -391,5 +393,108 @@ class NechBTest {
         d.activate(0, flash, star);
         d.settle();
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, star));
+    }
+
+    // ------------------------------------------------------------------ cas limites
+
+    @Test
+    void strikeNeedsANormalSummonedLevel5() {
+        RealDuel d = start(3);
+        d.monster("Summoned Skull", 0);
+        d.monster("Celtic Guardian", 1);
+        assertFalse(d.canUse(0, d.setCard("Strike of the Monarchs", 0)), "posé par le test : pas Invoqué Normalement");
+    }
+
+    @Test
+    void zaborgWithOneTributeChoosesTheOpponentsCardsWhenTheTributeWasLight() {
+        RealDuel d = start(3);
+        CardInstance zaborg = d.hand("Zaborg the Mega Monarch", 0);
+        CardInstance first = d.hand("Summoned Skull", 0);
+        normal(d, 0, first, d.monster("Kuriboh", 0));
+        d.settle();
+        d.advanceTo(5, Phase.MAIN1);
+        CardInstance light = d.monster("Blue-Eyes White Dragon", 1);
+        CardInstance t1 = extra(d, "Stardust Dragon", 1);
+        for (int i = 0; i < 9; i++) extra(d, "Stardust Dragon", 1);
+        normal(d, 0, zaborg, first);
+        fire(d, zaborg, light);
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, light));
+        assertEquals(8, d.e.state().player(1).graveyard().stream().filter(c -> c.data.name().equals("Stardust Dragon")).count(),
+                "8 au plus (Niveau du détruit)");
+        assertNotNull(t1);
+    }
+
+    @Test
+    void zaborgSendsNothingForANonLightMonster() {
+        RealDuel d = start(3);
+        CardInstance zaborg = d.hand("Zaborg the Mega Monarch", 0);
+        CardInstance foe = d.monster("Summoned Skull", 1), theirs = extra(d, "Stardust Dragon", 1);
+        normal(d, 0, zaborg, d.monster("Kuriboh", 0), d.monster("Kuriboh", 0));
+        fire(d, zaborg, foe);
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, foe));
+        assertEquals(ZoneType.EXTRA_DECK, zone(d, theirs));
+    }
+
+    @Test
+    void wallGoesToTheGraveyardWhenItsTargetIsGone() {
+        RealDuel d = start(3);
+        CardInstance host = d.monster("Superheavy Samurai Kabuto", 0);
+        CardInstance wall = d.monster("Superheavy Samurai Soulshield Wall", 0);
+        d.activate(0, wall, host);
+        d.e.state().moveCard(host, ZoneType.GRAVEYARD, 0, -1);
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, wall));
+    }
+
+    @Test
+    void cannonOnlyInTheBattlePhaseWithADefendingSamurai() {
+        RealDuel d = start(4);
+        d.monster("Superheavy Samurai Kabuto", 0, BattlePosition.FACE_UP_DEFENSE);
+        CardInstance cannon = d.grave("Superheavy Samurai Soulbang Cannon", 0);
+        CardInstance target = d.setCard("Mirror Force", 0);
+        d.activate(1, d.setCard("Mystical Space Typhoon", 1), target);
+        assertFalse(d.canUse(0, cannon), "Main Phase");
+    }
+
+    @Test
+    void breakerNeedsAReducedDefense() {
+        RealDuel d = start(3);
+        d.monster("Superheavy Samurai Kabuto", 0);
+        assertFalse(d.canUse(0, d.grave("Superheavy Samurai Soulbreaker Armor", 0)));
+    }
+
+    @Test
+    void steamSynchronOnlyInTheOpponentsTurn() {
+        RealDuel d = start(3);
+        CardInstance steam = d.monster("Steam Synchron", 0);
+        d.monster("Celtic Guardian", 0);
+        d.monster("Kuriboh", 0);
+        extra(d, "Stardust Dragon", 0);
+        assertFalse(d.canUse(0, steam));
+    }
+
+    @Test
+    void gigantXgLetsTheOpponentActAgainAfterTheDamageStep() {
+        RealDuel d = start(3);
+        CardInstance xg = extra(d, "Geargiagear Gigant XG", 0);
+        d.e.state().moveCard(xg, ZoneType.MONSTER_ZONE, 0, 0);
+        xg.setPosition(BattlePosition.FACE_UP_ATTACK);
+        xg.setTurnPlaced(0);
+        d.e.state().moveCard(d.hand("Geargiano", 0), ZoneType.OVERLAY, 0, xg.uid);
+        CardInstance foe = d.monster("Kuriboh", 1), mst = d.setCard("Mystical Space Typhoon", 1);
+        CardInstance mine = d.setCard("Mirror Force", 0);
+        attack(d, xg, foe);
+        for (int i = 0; i < 3 && d.offer(0, xg).isEmpty(); i++) d.settleOneForTest();
+        d.activate(0, xg);
+        d.passAll();
+        d.settle();
+        d.advanceTo(3, Phase.MAIN2);
+        d.ok(0, new Action.NextPhase());
+        assertEquals(ZoneType.SPELL_TRAP_ZONE, zone(d, mine));
+        assertNotNull(mst);
+        d.advanceTo(4, Phase.MAIN1);
+        assertTrue(d.canUse(1, mst), "le verrou est levé");
     }
 }

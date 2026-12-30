@@ -155,7 +155,7 @@ final class NechScriptsB {
 
         // Geargiagear Gigant XG — pendant la Battle Step : annule et fait taire l'adversaire ; quitte le Terrain : récupère.
         card(r, 19891310L,
-                on("overdrive", QUICK)
+                on("negate_lock", QUICK)
                         .condition(ctx -> monsterUp(ctx.source()) && ctx.state().phase() == Phase.BATTLE
                                 && ctx.state().battleStep() == BattleStep.BATTLE && ctx.attacker() != null && machineBattle(ctx)
                                 && ctx.cardCounter(ctx.source(), "battle") != battleId(ctx))   // EDOPro : une fois par combat
@@ -247,7 +247,7 @@ final class NechScriptsB {
                         }));
 
         // Soulshield Wall — +1200 DEF ; porteur ciblé par une attaque : envoyez-la, annulez l'attaque, sa DEF devient 0.
-        soul(r, 31181711L, 1200, on("shield", TRIGGER).optional().allowedInDamageStep()
+        soul(r, 31181711L, 1200, on("wall_block", TRIGGER).optional().allowedInDamageStep()
                 .when((ctx, e) -> {
                     int t = e instanceof DuelEvent.AttackDeclared a ? a.targetUid()
                             : e instanceof DuelEvent.AttackRedirected b ? b.targetUid() : -1;
@@ -504,7 +504,7 @@ final class NechScriptsB {
 
         // Lindbloom — au calcul des dommages : l'ATK des deux combattants devient leur DEF (obligatoire).
         card(r, 52339733L, on("bloom", TRIGGER).allowedInDamageStep()
-                .when((ctx, e) -> e instanceof DuelEvent.PhaseChanged p && p.timing() == DamageStepTiming.CALCULATION
+                .when((ctx, e) -> e instanceof DuelEvent.PhaseChanged p && p.timing() == DamageStepTiming.BEFORE_CALCULATION
                         && monsterUp(ctx.source()) && ctx.attacker() != null && ctx.attackTarget() != null
                         && (mine(ctx, ctx.attacker()) != mine(ctx, ctx.attackTarget())))
                 .resolve(ctx -> {
