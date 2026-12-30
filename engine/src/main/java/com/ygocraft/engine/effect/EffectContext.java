@@ -329,6 +329,8 @@ public interface EffectContext {
      * en attendant, dans la même position (ce n'est pas une Invocation).
      */
     void banishUntilNextStandby(CardInstance c, int player);
+    /** « banish … until your opponent's n-th End Phase » (U.A. Penalty Box) : revient dans la n-ième End Phase de l'adversaire. */
+    void banishUntilOpponentEndPhase(CardInstance c, int endPhases);
     /** Comme {@link #banishUntilNextStandby}, sans réserver la zone : libre pour un autre monstre, retour dans une zone libre (Vivid Knight). */
     void banishUntilNextStandbyFreeingZone(CardInstance c, int player);
     /** Cette pioche vient d'un effet (pas de la pioche normale de la Draw Phase). */

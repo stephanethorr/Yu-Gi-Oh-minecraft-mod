@@ -530,6 +530,8 @@ public final class EffectParts {
         OPPONENT_SPECIAL_SUMMON_BLOCKED,
         /** une carte Monstre concernée qui devrait revenir du Terrain en main est bannie à la place (Degenerate Circuit) */
         BANISH_INSTEAD_OF_HAND,
+        /** un monstre concerné qui devrait revenir du Terrain en main par un effet de carte est mélangé dans le Deck (Dizzying Winds) */
+        SHUFFLED_INSTEAD_OF_HAND,
         /** les monstres à Compteur A, sauf « Alien Mars », ont leurs effets annulés */
         NEGATE_A_COUNTER_MONSTERS,
         /** tant que l'adversaire a un monstre face recto, l'attaquant concerné ne peut attaquer que celui de plus haute ATK */
