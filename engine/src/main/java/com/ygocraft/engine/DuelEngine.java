@@ -7668,7 +7668,7 @@ public final class DuelEngine {
         return c.data.isMonster() && c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp()
                 && (negatedThisTurnByFilter(c) || negatedByACounter(c) || negatedByOpponentMonster(c)
                 || negatedByFieldRule(c) || negatedByAura(c)
-                || trapRuleActive(EffectParts.RestrictionKind.NEGATE_MONSTER_EFFECTS) && !ignoresTraps(c));
+                || trapRuleActive(EffectParts.RestrictionKind.NEGATE_MONSTER_EFFECTS, c) && !ignoresTraps(c));
     }
 
     private boolean checkingNegators;
@@ -7705,7 +7705,7 @@ public final class DuelEngine {
         try {
             for (CardInstance src : state.allCards()) {
                 if (src.zone() != ZoneType.MONSTER_ZONE || !src.isFaceUp() || !hasOwnRule(src, EffectParts.RestrictionKind.NEGATE_FIELD_EFFECTS_OF)
-                        || effectsNegated(src)) continue;
+                        || effectsNegated(src) || ownShielded(c, src)) continue;
                 for (EffectDefinition e : effectsOf(src))
                     if (e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.NEGATE_FIELD_EFFECTS_OF
                             && e.restriction().affected().test(new Ctx(src, src.controller(), List.of()), c)) return true;
@@ -7730,7 +7730,7 @@ public final class DuelEngine {
             if ((int) f[0] >= state.turnNumber() && f[1] == EffectParts.RestrictionKind.NEGATE_EFFECTS_THIS_TURN
                     && !(((CardInstance) f[3]).data.isTrap() && (materialRule(c, EffectParts.RestrictionKind.UNAFFECTED_BY_TRAPS) || hasOwnRule(c, EffectParts.RestrictionKind.UNAFFECTED_BY_TRAPS)))
                     && ((EffectParts.CardFilter) f[2]).test(new Ctx((CardInstance) f[3], (int) f[4], List.of()), c)
-                    && !lowerLevelShield(c, (CardInstance) f[3])) return true;
+                    && !lowerLevelShield(c, (CardInstance) f[3]) && !ownShielded(c, (CardInstance) f[3])) return true;
         return false;
     }
 
@@ -7770,10 +7770,14 @@ public final class DuelEngine {
     }
 
     /** Piège face recto avec cette règle (Imperial Order…), et lui-même non annulé (Jinzo, Metal Detector). */
-    private boolean trapRuleActive(EffectParts.RestrictionKind kind) {
+    private boolean trapRuleActive(EffectParts.RestrictionKind kind) { return trapRuleActive(kind, null); }
+
+    /** {@code on} : un Piège auquel ce monstre est insensible (A Wild Monster Appears!) ne compte pas. */
+    private boolean trapRuleActive(EffectParts.RestrictionKind kind, CardInstance on) {
         if (!anyDeclares(kind)) return false;
         for (CardInstance src : state.allCards()) {
-            if (!src.zone().isOnField() || !src.isFaceUp() || !src.data.isTrap() || !mayDeclare(src, kind)) continue;
+            if (!src.zone().isOnField() || !src.isFaceUp() || !src.data.isTrap() || !mayDeclare(src, kind)
+                    || on != null && ownShielded(on, src)) continue;
             for (EffectDefinition e : effectsOf(src))       // trapsNegated (coûteux) seulement si la règle correspond
                 if (e.restriction() != null && e.restriction().kind() == kind && !trapsNegated(src)) return true;
         }
@@ -12035,7 +12039,7 @@ public final class DuelEngine {
         }
 
         @Override public void negateEffects(CardInstance c) {
-            if (!c.zone().isOnField()) return;
+            if (!c.zone().isOnField() || ownShielded(c, source)) return;
             silentMutation = true;
             negatedVictims.put(c.uid, c.incarnation());
         }
