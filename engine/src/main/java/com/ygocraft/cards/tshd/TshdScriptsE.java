@@ -93,8 +93,8 @@ final class TshdScriptsE {
         // Chaos Goddess
         add(r, 31385077L, on("raise", IGNITION).oncePerTurn().specialSummons()
                 .condition(ctx -> monsterUp(ctx.source()) && me(ctx).freeMonsterZone() >= 0)
-                .cost(Cost.choose("ygocraft.select.send_to_graveyard", ctx -> me(ctx).hand().stream()
-                        .filter(c -> c.data.isMonster() && ctx.hasAttribute(c, Attribute.LIGHT)).toList(), 1, (ctx, l) -> ctx.sendToGraveyard(l.getFirst())))
+                .cost(Cost.sending(Cost.choose("ygocraft.select.send_to_graveyard", ctx -> me(ctx).hand().stream()
+                        .filter(c -> c.data.isMonster() && ctx.hasAttribute(c, Attribute.LIGHT)).toList(), 1, (ctx, l) -> ctx.sendToGraveyard(l.getFirst()))))
                 .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller() && c.data.isMonster()
                         && ctx.level(c) >= 5 && ctx.hasAttribute(c, Attribute.DARK) && ctx.canBeSpecialSummoned(c)))
                 .resolve(ctx -> {

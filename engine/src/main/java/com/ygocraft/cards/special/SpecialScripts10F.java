@@ -51,11 +51,11 @@ final class SpecialScripts10F {
         r.register(SimpleScript.of(31038159L,
                 EffectDefinition.builder("recover", IGNITION).oncePerTurn()
                         .condition(ctx -> !dragons(ctx).isEmpty())
-                        .cost(Cost.choose("ygocraft.select.send_to_graveyard",
+                        .cost(Cost.sending(Cost.choose("ygocraft.select.send_to_graveyard",
                                 ctx -> mine(ctx, ZoneType.HAND).stream().filter(c -> dragon(ctx, c)).toList(), 1, (ctx, chosen) -> {
                                     ctx.setCostValue(chosen.getFirst().uid);
                                     ctx.sendToGraveyard(chosen.getFirst());
-                                }))
+                                })))
                         .resolve(ctx -> {
                             List<CardInstance> back = dragons(ctx).stream().filter(c -> c.uid != ctx.costValue()).toList();
                             if (!back.isEmpty()) ctx.returnToHand(ctx.select("ygocraft.select.add_to_hand", back, 1, 1).getFirst());
@@ -145,13 +145,13 @@ final class SpecialScripts10F {
         // Commander Covington — envoie Soldier, Sniper et Defender face recto : Invoque Machina Force de la main ou du Deck.
         r.register(SimpleScript.of(COVINGTON, EffectDefinition.builder("combine", IGNITION).specialSummons()
                 .condition(ctx -> !forces(ctx).isEmpty())
-                .cost(Cost.chooseSet("ygocraft.select.send_to_graveyard",
+                .cost(Cost.sending(Cost.chooseSet("ygocraft.select.send_to_graveyard",
                         ctx -> ctx.state().player(ctx.controller()).monsters().stream()
                                 .filter(c -> c.isFaceUp() && TRIO.stream().anyMatch(n -> Filters.hasName(c, n))).toList(),
                         3, ctx -> TRIO.stream().allMatch(n -> ctx.state().player(ctx.controller()).monsters().stream()
                                 .anyMatch(c -> c.isFaceUp() && Filters.hasName(c, n))),
                         (ctx, chosen) -> TRIO.stream().allMatch(n -> chosen.stream().anyMatch(c -> Filters.hasName(c, n))),
-                        (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard)))
+                        (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard))))
                 .resolve(ctx -> {
                     List<CardInstance> in = forces(ctx);
                     if (in.isEmpty() || ctx.state().player(ctx.controller()).freeMonsterZone() < 0) return;
@@ -188,7 +188,7 @@ final class SpecialScripts10F {
                         .attackCost(ctx -> ctx.state().player(ctx.controller()).lifePoints() > 1000, ctx -> ctx.payLifePoints(1000)).build(),
                 EffectDefinition.builder("split", IGNITION).specialSummons()
                         .condition(ctx -> ctx.state().player(ctx.controller()).monsters().size() <= 3)     // lui parti : 3 places
-                        .cost(Cost.of(ctx -> ctx.source().zone() == ZoneType.MONSTER_ZONE, ctx -> ctx.sendToGraveyard(ctx.source())))
+                        .cost(Cost.sending(Cost.of(ctx -> ctx.source().zone() == ZoneType.MONSTER_ZONE, ctx -> ctx.sendToGraveyard(ctx.source()))))
                         .target(Targeting.exactly(3, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller()
                                 && TRIO.stream().anyMatch(n -> Filters.hasName(c, n)) && ctx.canBeSpecialSummoned(c))
                                 .withSetRule((ctx, s) -> TRIO.stream().allMatch(n -> s.stream().anyMatch(c -> Filters.hasName(c, n)))))

@@ -88,10 +88,10 @@ final class TdgsScriptsD {
                 }),
                 on("gate", IGNITION).specialSummons()
                         .condition(ctx -> up(ctx.source()) && me(ctx).freeMonsterZone() >= 0 && !gated(ctx, ctx.cardCounter(ctx.source(), GATE)).isEmpty())
-                        .cost(Cost.of(ctx -> up(ctx.source()), ctx -> {
+                        .cost(Cost.sending(Cost.of(ctx -> up(ctx.source()), ctx -> {
                             ctx.setCostValue(ctx.cardCounter(ctx.source(), GATE));
                             ctx.sendToGraveyard(ctx.source());
-                        }))
+                        })))
                         .resolve(ctx -> {
                             var found = gated(ctx, ctx.costValue());
                             if (found.isEmpty() || me(ctx).freeMonsterZone() < 0) return;
@@ -181,7 +181,7 @@ final class TdgsScriptsD {
                 on("ward", QUICK).allowedInDamageStep()
                         .condition(ctx -> up(ctx.source()) && MrdScripts.opponentJustAttacked(ctx) && ctx.attackTarget() != null
                                 && is(ctx.attackTarget(), "Lightsworn") && ctx.attackTarget().isFaceUp() && me(ctx).deck().size() >= 2)
-                        .cost(Cost.of(ctx -> me(ctx).deck().size() >= 2, ctx -> ctx.sendTopOfDeckToGraveyard(ctx.controller(), 2)))
+                        .cost(Cost.milling(2, Cost.of(ctx -> me(ctx).deck().size() >= 2, ctx -> ctx.sendTopOfDeckToGraveyard(ctx.controller(), 2))))
                         .resolve(ctx -> ctx.negateAttack()));
 
         // Intercept — un monstre Invoqué avec 1 Sacrifice : prenez-en le contrôle.

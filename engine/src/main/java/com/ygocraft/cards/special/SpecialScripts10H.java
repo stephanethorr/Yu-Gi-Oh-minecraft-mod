@@ -28,9 +28,9 @@ final class SpecialScripts10H {
                 EffectDefinition.builder("activate", EffectType.CARD_ACTIVATION).build(),
                 EffectDefinition.builder("raid", EffectType.QUICK)
                         .condition(ctx -> faceUp(ctx.source()) && ctx.state().phase() == Phase.BATTLE)
-                        .cost(Cost.choose("ygocraft.select.send_field", ctx -> ctx.state().allCards().stream()
+                        .cost(Cost.sending(Cost.choose("ygocraft.select.send_field", ctx -> ctx.state().allCards().stream()
                                 .filter(c -> c != ctx.source() && c.controller() == ctx.controller() && c.zone().isOnField()).toList(), 1,
-                                (ctx, l) -> ctx.sendToGraveyard(l.getFirst())))
+                                (ctx, l) -> ctx.sendToGraveyard(l.getFirst()))))
                         .resolve(EffectContext::endBattlePhase).build()));
 
         // Transforming Sphere

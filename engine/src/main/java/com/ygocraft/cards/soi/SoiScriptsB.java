@@ -211,8 +211,8 @@ public final class SoiScriptsB {
                 .condition(ctx -> freeMonsterZones(me(ctx)) >= 3 && ctx.state().allCards().stream().anyMatch(c -> c.zone().isOnField() && c.isFaceUp()
                         && c.controller() == ctx.controller() && (Filters.hasName(c, "Uria, Lord of Searing Flames")
                         || Filters.hasName(c, "Hamon, Lord of Striking Thunder"))))
-                .cost(Cost.of(ctx -> me(ctx).hand().stream().filter(c -> c != ctx.source()).count() >= 2,
-                        ctx -> List.copyOf(me(ctx).hand()).forEach(ctx::sendToGraveyard)))
+                .cost(Cost.sending(Cost.of(ctx -> me(ctx).hand().stream().filter(c -> c != ctx.source()).count() >= 2,
+                        ctx -> List.copyOf(me(ctx).hand()).forEach(ctx::sendToGraveyard)), ctx -> me(ctx).hand()))
                 .resolve(ctx -> {
                     if (freeMonsterZones(me(ctx)) < 3) return;
                     for (int i = 0; i < 3; i++) ctx.specialSummonToken(MARTYR_TOKEN, ctx.controller(), BattlePosition.FACE_UP_ATTACK);

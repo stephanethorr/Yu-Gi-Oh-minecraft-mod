@@ -156,14 +156,14 @@ public final class CrvScriptsC {
         // Transcendent Wings — Send 1 face-up or face-down "Winged Kuriboh" you control and 2 cards from your hand to the GY;
         // Special Summon 1 "Winged Kuriboh LV10" from your hand or Deck.
         add(r, SimpleScript.of(25573054L, EffectDefinition.builder("activate", CARD_ACTIVATION).specialSummons()
-                .cost(Cost.chooseSet("ygocraft.select.send_to_graveyard", ctx -> {
+                .cost(Cost.sending(Cost.chooseSet("ygocraft.select.send_to_graveyard", ctx -> {
                             List<CardInstance> c = new ArrayList<>(wingedKuribohs(ctx));
                             for (CardInstance h : ctx.state().player(ctx.controller()).hand()) if (h != ctx.source()) c.add(h);
                             return c;
                         }, 3, CrvScriptsC::wingsPayable,
                         (ctx, chosen) -> chosen.stream().filter(c -> c.zone().isOnField()).count() == 1
                                 && lv10s(ctx).stream().anyMatch(l -> !chosen.contains(l)),
-                        (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard)))
+                        (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard))))
                 .resolve(ctx -> {
                     List<CardInstance> lv10 = lv10s(ctx);
                     if (lv10.isEmpty() || ctx.state().player(ctx.controller()).freeMonsterZone() < 0) return;

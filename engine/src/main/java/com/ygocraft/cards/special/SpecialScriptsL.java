@@ -98,7 +98,7 @@ final class SpecialScriptsL {
         // Ocean Dragon Lord - Neo-Daedalus — envoyez « Umi » : toutes les autres cartes des mains et du Terrain vont au Cimetière.
         r.register(new SimpleScript(10485110L, List.of(tributing("Levia-Dragon - Daedalus"), onlyProperly(),
                 EffectDefinition.builder("deluge", IGNITION).threatensMonsters((ctx, below) -> ctx.state().monstersOnField().size() > 1)
-                        .cost(EffectParts.Cost.of(ctx -> umi(ctx) != null, ctx -> ctx.sendToGraveyard(umi(ctx))))
+                        .cost(EffectParts.Cost.sending(EffectParts.Cost.of(ctx -> umi(ctx) != null, ctx -> ctx.sendToGraveyard(umi(ctx))), ctx -> java.util.Arrays.asList(umi(ctx))))
                         .resolve(ctx -> ctx.state().allCards().stream().filter(c -> c != ctx.source() && (c.zone().isOnField() || c.zone() == ZoneType.HAND))
                                 .toList().forEach(ctx::sendToGraveyard)).build())));
         // Amazoness Chain Master — détruite au combat : payez 1500 LP, prenez 1 monstre de la main adverse.

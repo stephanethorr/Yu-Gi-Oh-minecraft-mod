@@ -35,9 +35,9 @@ final class RgbtScriptsH {
         // One for One — Send 1 monster from your hand to the GY; Special Summon 1 Level 1 monster from your hand or Deck.
         r.register(SimpleScript.of(2295440L, activation().specialSummons()
                 .condition(ctx -> me(ctx).freeMonsterZone() >= 0)
-                .cost(Cost.choose("ygocraft.select.hand_to_send", ctx -> me(ctx).hand().stream()
+                .cost(Cost.sending(Cost.choose("ygocraft.select.hand_to_send", ctx -> me(ctx).hand().stream()
                         .filter(c -> c.data.isMonster() && levelOnes(ctx).stream().anyMatch(o -> o != c)).toList(), 1,
-                        (ctx, l) -> ctx.sendToGraveyard(l.getFirst())))
+                        (ctx, l) -> ctx.sendToGraveyard(l.getFirst()))))
                 .resolve(ctx -> {
                     if (me(ctx).freeMonsterZone() < 0) return;
                     List<CardInstance> chosen = ctx.select("ygocraft.select.special_summon", levelOnes(ctx), 1, 1);
@@ -51,18 +51,18 @@ final class RgbtScriptsH {
         // Magic Planter — Send 1 face-up Continuous Trap you control to the GY; draw 2 cards.
         r.register(SimpleScript.of(1073952L, activation().drawsCards()
                 .condition(ctx -> me(ctx).deck().size() >= 2)
-                .cost(Cost.choose("ygocraft.select.continuous_trap_to_send", ctx -> ctx.state().allCards().stream()
+                .cost(Cost.sending(Cost.choose("ygocraft.select.continuous_trap_to_send", ctx -> ctx.state().allCards().stream()
                         .filter(c -> c.controller() == ctx.controller() && c.zone().isOnField() && c.isFaceUp() && c.data.isTrap()
-                                && c.data.trapType() == TrapType.CONTINUOUS).toList(), 1, (ctx, l) -> ctx.sendToGraveyard(l.getFirst())))
+                                && c.data.trapType() == TrapType.CONTINUOUS).toList(), 1, (ctx, l) -> ctx.sendToGraveyard(l.getFirst()))))
                 .resolve(ctx -> ctx.draw(ctx.controller(), 2)).build()));
 
         // Wonder Clover — Select 1 face-up monster you control and send 1 Level 4 Plant monster from your hand to the GY. This
         // turn it can attack twice, but other monsters you control cannot declare an attack.
         r.register(SimpleScript.of(38568567L, activation()
                 .target(Targeting.exactly(1, Filters.faceUpMonster().and(Filters.controlledByYou())))
-                .cost(Cost.choose("ygocraft.select.hand_to_send", ctx -> me(ctx).hand().stream()
+                .cost(Cost.sending(Cost.choose("ygocraft.select.hand_to_send", ctx -> me(ctx).hand().stream()
                         .filter(c -> c.data.isMonster() && ctx.race(c) == MonsterRace.PLANT && ctx.level(c) == 4).toList(), 1,
-                        (ctx, l) -> ctx.sendToGraveyard(l.getFirst())))
+                        (ctx, l) -> ctx.sendToGraveyard(l.getFirst()))))
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);
                     if (!ctx.isStillValidTarget(t) || !t.isFaceUp()) return;

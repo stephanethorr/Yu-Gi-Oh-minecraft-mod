@@ -39,18 +39,18 @@ final class GenfScriptsB {
                 on("harden", QUICK).allowedInDamageStep()
                         .condition(ctx -> ctx.state().damageTiming() == DamageStepTiming.BEFORE_CALCULATION && up(ctx.source())
                                 && (ctx.attacker() == ctx.source() || ctx.attackTarget() == ctx.source()))
-                        .cost(Cost.choose("ygocraft.select.send_to_grave", ctx -> me(ctx).hand().stream().filter(CardInstance::isNormalMonster).toList(), 1,
-                                (ctx, l) -> ctx.sendToGraveyard(l.getFirst())))
+                        .cost(Cost.sending(Cost.choose("ygocraft.select.send_to_grave", ctx -> me(ctx).hand().stream().filter(CardInstance::isNormalMonster).toList(), 1,
+                                (ctx, l) -> ctx.sendToGraveyard(l.getFirst()))))
                         .resolve(ctx -> { if (up(ctx.source())) ctx.modifyStats(ctx.source(), 0, 1000); }));
 
         // Laval Magma Cannoneer — jusqu'à 2 fois par tour.
         add(r, 46404281L, on("cannon", IGNITION).inflictsDamage(DamageThreat.OPPONENT)
                 .condition(ctx -> up(ctx.source()) && !ctx.usedThisTurn("cannon2"))
-                .cost(Cost.choose("ygocraft.select.send_to_grave", ctx -> me(ctx).hand().stream()
+                .cost(Cost.sending(Cost.choose("ygocraft.select.send_to_grave", ctx -> me(ctx).hand().stream()
                         .filter(c -> c.data.isMonster() && ctx.hasAttribute(c, Attribute.FIRE)).toList(), 1, (ctx, l) -> {
                     ctx.markUsedThisTurn(ctx.usedThisTurn("cannon1") ? "cannon2" : "cannon1");
                     ctx.sendToGraveyard(l.getFirst());
-                }))
+                })))
                 .resolve(ctx -> ctx.inflictDamage(ctx.opponent(), 500)));
 
         // Gishki Diviner — nom déclaré à l'activation, comme Archfiend's Oath.
@@ -101,8 +101,8 @@ final class GenfScriptsB {
         add(r, 86690572L,
                 on("activate", CARD_ACTIVATION).allowedInDamageStep()
                         .condition(ctx -> MrdScripts.cardActivationBelow(ctx, false, true))
-                        .cost(Cost.choose("ygocraft.select.send_to_grave", ctx -> me(ctx).hand().stream()
-                                .filter(c -> c.data.isMonster() && Filters.isArchetype(c, "Laval")).toList(), 1, (ctx, l) -> ctx.sendToGraveyard(l.getFirst())))
+                        .cost(Cost.sending(Cost.choose("ygocraft.select.send_to_grave", ctx -> me(ctx).hand().stream()
+                                .filter(c -> c.data.isMonster() && Filters.isArchetype(c, "Laval")).toList(), 1, (ctx, l) -> ctx.sendToGraveyard(l.getFirst()))))
                         .resolve(ctx -> ctx.negateActivation(ctx.respondingTo())),
                 on("grave_rekindle", IGNITION)
                         .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && ctx.canBanishFromGraveyard())

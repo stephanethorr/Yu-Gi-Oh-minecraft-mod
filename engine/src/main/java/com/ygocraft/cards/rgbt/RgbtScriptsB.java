@@ -221,10 +221,10 @@ final class RgbtScriptsB {
         add(r, 85215458L, on("shadow", QUICK).fromHand().allowedInDamageStep()
                 .condition(ctx -> ctx.source().zone() == ZoneType.HAND && ctx.state().battleStep() == BattleStep.DAMAGE
                         && ctx.damageNotYetCalculated() && wingInBattle(ctx) != null)
-                .cost(Cost.of(ctx -> true, ctx -> {
+                .cost(Cost.sending(Cost.of(ctx -> true, ctx -> {
                     ctx.setCostValue(wingInBattle(ctx).uid);
                     ctx.sendToGraveyard(ctx.source());
-                }))
+                })))
                 .resolve(ctx -> {
                     CardInstance m = ctx.state().card(ctx.costValue());
                     if (m != null && m.zone() == ZoneType.MONSTER_ZONE && m.isFaceUp())
@@ -277,7 +277,7 @@ final class RgbtScriptsB {
         // lus sur lui) ; à lire aussi sur lui si une carte qui y répond (Muko) devient jouée avec Fake Feather.
         add(r, 22628574L, on("activate", CARD_ACTIVATION).threatensMonsters(MonsterThreat.ANY_MONSTER).drawsCards().specialSummons()
                 .inflictsDamage((ctx, p) -> ctx.trapThreatensDamage(ctx.state().card(ctx.costValue()), p))
-                .cost(Cost.chooseSet("ygocraft.select.feather",
+                .cost(Cost.sending(Cost.chooseSet("ygocraft.select.feather",
                         ctx -> Stream.concat(handWings(ctx).stream(), featherTraps(ctx).stream()).toList(), 2,
                         ctx -> !handWings(ctx).isEmpty() && !featherTraps(ctx).isEmpty(),
                         (ctx, chosen) -> chosen.stream().filter(RgbtScriptsB::blackwing).count() == 1
@@ -285,7 +285,7 @@ final class RgbtScriptsB {
                         (ctx, chosen) -> {
                             ctx.setCostValue(chosen.stream().filter(RgbtScriptsB::normalTrap).findFirst().orElseThrow().uid);
                             chosen.stream().filter(RgbtScriptsB::blackwing).forEach(ctx::sendToGraveyard);
-                        }))
+                        })))
                 .target(Targeting.copying(ctx -> ctx.trapTargeting(ctx.state().card(ctx.costValue()))))
                 .resolve(ctx -> ctx.copyTrap(ctx.state().card(ctx.costValue()))));
 

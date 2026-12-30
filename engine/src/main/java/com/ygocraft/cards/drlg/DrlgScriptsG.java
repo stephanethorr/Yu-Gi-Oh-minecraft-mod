@@ -268,8 +268,8 @@ final class DrlgScriptsG {
                 on("cut", EffectType.QUICK).oncePerTurn().destroysTargets().destroysSpellTraps(ctx -> true)
                         .threatensMonsters(MonsterThreat.TARGETED_MONSTER)
                         .condition(ctx -> faceUpMonster(ctx.source()))
-                        .cost(Cost.choose("ygocraft.select.send_to_grave", ctx -> ctx.state().player(ctx.controller()).hand(), 1,
-                                (ctx, chosen) -> ctx.sendToGraveyard(chosen.getFirst())))
+                        .cost(Cost.sending(Cost.choose("ygocraft.select.send_to_grave", ctx -> ctx.state().player(ctx.controller()).hand(), 1,
+                                (ctx, chosen) -> ctx.sendToGraveyard(chosen.getFirst()))))
                         .target(Targeting.exactly(1, (ctx, c) -> faceUpOnField(c)))
                         .resolve(ctx -> {
                             CardInstance t = ctx.target(0);

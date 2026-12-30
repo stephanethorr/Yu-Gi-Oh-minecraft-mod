@@ -61,7 +61,7 @@ public final class DcrScriptsH {
                 EffectDefinition.builder("desrook", EffectType.TRIGGER).optional().canMissTiming().fromHand().specialSummons()
                         .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && ctx.source().zone() == ZoneType.HAND
                                 && terrorking(ctx, d.uid()) != null)
-                        .cost(EffectParts.Cost.of(ctx -> ctx.source().zone() == ZoneType.HAND, ctx -> ctx.sendToGraveyard(ctx.source())))
+                        .cost(EffectParts.Cost.sending(EffectParts.Cost.of(ctx -> ctx.source().zone() == ZoneType.HAND, ctx -> ctx.sendToGraveyard(ctx.source()))))
                         .target(Targeting.exactly(1, (ctx, c) -> ctx.canBeSpecialSummoned(c) && ctx.recentEvents().stream()
                                 .anyMatch(e -> e instanceof DuelEvent.CardDestroyed d && d.uid() == c.uid && terrorking(ctx, c.uid) != null)))
                         .condition(ctx -> ctx.state().player(ctx.controller()).freeMonsterZone() >= 0)

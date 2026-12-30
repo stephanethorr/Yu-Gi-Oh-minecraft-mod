@@ -107,7 +107,7 @@ final class DrevScriptsC {
                 .condition(ctx -> ctx.source().zone() == ZoneType.HAND
                         && me(ctx).monsters().stream().anyMatch(c -> c.isFaceUp() && fabled(c))
                         && !deck(ctx, otherThanGrimro).isEmpty())
-                .cost(Cost.of(ctx -> ctx.source().zone() == ZoneType.HAND, ctx -> ctx.sendToGraveyard(ctx.source())))
+                .cost(Cost.sending(Cost.of(ctx -> ctx.source().zone() == ZoneType.HAND, ctx -> ctx.sendToGraveyard(ctx.source()))))
                 .resolve(ctx -> search(ctx, otherThanGrimro)));
 
         // Fabled Gallabas — DEF comparée à l'ATK de cette carte ; une carte face verso n'a pas de DEF connue.
@@ -185,7 +185,7 @@ final class DrevScriptsC {
         CardFilter nonTuner = (ctx, c) -> monsterUp(c) && c.controller() == ctx.controller() && fabled(c) && !isTuner(ctx, c);
         add(r, 8316661L, on("miztoji", IGNITION).fromHand()
                 .condition(ctx -> ctx.source().zone() == ZoneType.HAND)
-                .cost(Cost.of(ctx -> ctx.source().zone() == ZoneType.HAND, ctx -> ctx.sendToGraveyard(ctx.source())))
+                .cost(Cost.sending(Cost.of(ctx -> ctx.source().zone() == ZoneType.HAND, ctx -> ctx.sendToGraveyard(ctx.source()))))
                 .target(Targeting.exactly(1, nonTuner))
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);
@@ -406,10 +406,10 @@ final class DrevScriptsC {
                         .resolve(ctx -> ctx.destroyAll(foeSpellTraps(ctx))),
                 on("armor#hand", IGNITION).inflictsDamage(com.ygocraft.engine.effect.EffectParts.DamageThreat.OPPONENT)
                         .condition(ctx -> open.test(ctx) && !hand(ctx).isEmpty())
-                        .cost(Cost.of(ctx -> !hand(ctx).isEmpty(), ctx -> {
+                        .cost(Cost.sending(Cost.of(ctx -> !hand(ctx).isEmpty(), ctx -> {
                             ctx.markUsedThisTurn("decisive");
                             List.copyOf(hand(ctx)).forEach(ctx::sendToGraveyard);
-                        }))
+                        }), ctx -> hand(ctx)))
                         .resolve(ctx -> {
                             List<CardInstance> theirs = List.copyOf(ctx.state().player(ctx.opponent()).hand());
                             if (theirs.isEmpty()) return;

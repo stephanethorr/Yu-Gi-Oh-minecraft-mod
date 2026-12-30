@@ -112,7 +112,7 @@ final class PtdnScriptsB {
         add(r, SimpleScript.of(30042158L, EffectDefinition.builder("ouroboros", TRIGGER).optional().drawsCards().allowedInDamageStep()
                 .when((ctx, e) -> e instanceof DuelEvent.CardMoved m && m.uid() == ctx.source().uid && m.to() == ZoneType.BANISHED)
                 .condition(ctx -> !me(ctx).hand().isEmpty())
-                .cost(Cost.choose("ygocraft.select.send_to_graveyard", ctx -> me(ctx).hand(), 1, (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard)))
+                .cost(Cost.sending(Cost.choose("ygocraft.select.send_to_graveyard", ctx -> me(ctx).hand(), 1, (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard))))
                 .resolve(ctx -> ctx.draw(ctx.controller(), 1)).build()));
 
         // Volcanic Counter : au Cimetière, bannie quand vous subissez des dommages de combat.
@@ -134,14 +134,14 @@ final class PtdnScriptsB {
         add(r, SimpleScript.of(53927679L, EffectDefinition.builder("trooper", TRIGGER).optional().inflictsDamage((ctx, p) -> p == ctx.opponent())
                 .when((ctx, e) -> summoned(ctx, e))
                 .condition(ctx -> up(ctx.source()))
-                .cost(Cost.of(ctx -> up(ctx.source()), ctx -> ctx.sendToGraveyard(ctx.source())))
+                .cost(Cost.sending(Cost.of(ctx -> up(ctx.source()), ctx -> ctx.sendToGraveyard(ctx.source()))))
                 .resolve(ctx -> ctx.inflictDamage(ctx.opponent(), 1000)).build()));
 
         // Destiny HERO - Dunker
         add(r, SimpleScript.of(93431862L, EffectDefinition.builder("dunker", IGNITION).inflictsDamage((ctx, p) -> p == ctx.opponent())
                 .condition(ctx -> up(ctx.source()))
-                .cost(Cost.choose("ygocraft.select.send_to_graveyard", ctx -> me(ctx).hand().stream()
-                        .filter(c -> Filters.isArchetype(c, "Destiny HERO")).toList(), 1, (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard)))
+                .cost(Cost.sending(Cost.choose("ygocraft.select.send_to_graveyard", ctx -> me(ctx).hand().stream()
+                        .filter(c -> Filters.isArchetype(c, "Destiny HERO")).toList(), 1, (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard))))
                 .resolve(ctx -> ctx.inflictDamage(ctx.opponent(), 500)).build()));
 
         // Destiny HERO - Departed
@@ -295,7 +295,7 @@ final class PtdnScriptsB {
         add(r, SimpleScript.of(12298909L, rule("heal", RestrictionKind.EFFECT_DAMAGE_TO_RECOVERY, (ctx, c) -> false),
                 EffectDefinition.builder("shield", QUICK).allowedInDamageStep().threatensMonsters()
                         .condition(ctx -> up(ctx.source()) && ctx.respondingTo() != null && ctx.threatensMonsters(ctx.respondingTo()))
-                        .cost(Cost.choose("ygocraft.select.send_to_graveyard", ctx -> me(ctx).hand(), 1, (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard)))
+                        .cost(Cost.sending(Cost.choose("ygocraft.select.send_to_graveyard", ctx -> me(ctx).hand(), 1, (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard))))
                         .resolve(ctx -> {
                             var l = ctx.respondingTo();
                             if (l == null) return;

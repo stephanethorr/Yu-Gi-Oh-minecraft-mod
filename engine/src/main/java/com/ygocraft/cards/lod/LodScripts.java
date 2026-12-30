@@ -217,7 +217,7 @@ public final class LodScripts {
         // Emergency Provisions — Send any number of other Spell/Trap Cards you control to the Graveyard; gain 1000 LP for
         // each card sent to the Graveyard this way. (Magie Jeu-Rapide ; l'envoi est le coût, au moins 1 carte.)
         add(r, SimpleScript.of(53046408L, EffectDefinition.builder("activate", CARD_ACTIVATION)
-                .cost(EffectParts.Cost.chooseUpTo("ygocraft.select.provisions", LodScripts::otherSpellTrapsYouControl, 6,
+                .cost(EffectParts.Cost.sending(EffectParts.Cost.chooseUpTo("ygocraft.select.provisions", LodScripts::otherSpellTrapsYouControl, 6,
                         (ctx, chosen) -> {
                             int sent = 0;
                             for (CardInstance c : chosen) {
@@ -225,7 +225,7 @@ public final class LodScripts {
                                 if (c.zone() == ZoneType.GRAVEYARD) sent++;
                             }
                             ctx.setCostValue(sent);
-                        }))
+                        })))
                 .resolve(ctx -> { if (ctx.costValue() > 0) ctx.gainLifePoints(ctx.controller(), 1000 * ctx.costValue()); }).build()).recoversLp("activate", com.ygocraft.engine.effect.EffectParts.DamageThreat.CONTROLLER));
 
         // The Puppet Magic of Dark Ruler — Select 1 Fiend-Type monster from your Graveyard. Remove from play monsters on
@@ -909,8 +909,8 @@ public final class LodScripts {
         // Woodland Sprite — Send 1 Equip Card equipped to this card to the Graveyard. Inflict 500 points of damage to your
         // opponent's Life Points.
         add(r, SimpleScript.of(6979239L, EffectDefinition.builder("sprite", EffectType.IGNITION)
-                .cost(EffectParts.Cost.choose("ygocraft.select.equip_to_send", LodScripts::equipsOnSource, 1,
-                        (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard)))
+                .cost(EffectParts.Cost.sending(EffectParts.Cost.choose("ygocraft.select.equip_to_send", LodScripts::equipsOnSource, 1,
+                        (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard))))
                 .resolve(ctx -> ctx.inflictDamage(ctx.opponent(), 500)).build()).inflictsDamage("sprite", com.ygocraft.engine.effect.EffectParts.DamageThreat.OPPONENT));
 
         // Airknight Parshath — If this card attacks a Defense Position monster, inflict piercing battle damage. If this card

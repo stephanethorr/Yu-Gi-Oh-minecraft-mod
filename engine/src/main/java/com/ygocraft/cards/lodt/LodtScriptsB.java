@@ -162,10 +162,10 @@ final class LodtScriptsB {
                         .resolve(ctx -> { if (up(ctx.source())) ctx.returnToHand(ctx.source()); }).build(),
                 EffectDefinition.builder("honest", QUICK).fromHand().allowedInDamageStep()
                         .condition(ctx -> ctx.source().zone() == ZoneType.HAND && ctx.damageNotYetCalculated() && honestTarget(ctx) != null)
-                        .cost(Cost.of(ctx -> !ctx.isRuleActive(RestrictionKind.NO_DISCARD_COSTS), ctx -> {
+                        .cost(Cost.sending(Cost.of(ctx -> !ctx.isRuleActive(RestrictionKind.NO_DISCARD_COSTS), ctx -> {
                             ctx.setCostValue(honestTarget(ctx).uid);
                             ctx.sendToGraveyard(ctx.source());
-                        }))
+                        })))
                         .resolve(ctx -> {
                             CardInstance mine = ctx.state().card(ctx.costValue());
                             CardInstance other = mine == ctx.attacker() ? ctx.attackTarget() : ctx.attacker();

@@ -33,8 +33,8 @@ public final class AstScriptsF {
         // Avatar of The Pot — By sending 1 "Pot of Greed" from your hand to the Graveyard, draw 3 cards from your Deck.
         add(r, SimpleScript.of(99284890L, EffectDefinition.builder("avatar", EffectType.IGNITION)
                 .condition(ctx -> faceUpOnField(ctx.source()))
-                .cost(EffectParts.Cost.choose("ygocraft.select.send_to_graveyard", ctx -> ctx.state().player(ctx.controller()).hand().stream()
-                        .filter(c -> c.data.name().equals("Pot of Greed")).toList(), 1, (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard)))
+                .cost(EffectParts.Cost.sending(EffectParts.Cost.choose("ygocraft.select.send_to_graveyard", ctx -> ctx.state().player(ctx.controller()).hand().stream()
+                        .filter(c -> c.data.name().equals("Pot of Greed")).toList(), 1, (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard))))
                 .drawsCards().resolve(ctx -> ctx.draw(ctx.controller(), 3)).build()));
 
         // Lady Ninja Yae — By discarding 1 WIND monster from your hand to the Graveyard, return all Spell and Trap Cards on your

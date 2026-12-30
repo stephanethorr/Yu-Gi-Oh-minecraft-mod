@@ -343,10 +343,10 @@ final class SpecialScriptsLot06 {
                 EffectDefinition.builder("harvest", IGNITION)
                         .condition(ctx -> ctx.source().zone() == ZoneType.SPELL_TRAP_ZONE && ctx.source().isFaceUp()
                                 && ctx.cardCounter(ctx.source(), TREE) > 0 && !deckCrystals(ctx).isEmpty())
-                        .cost(Cost.of(ctx -> ctx.source().zone() == ZoneType.SPELL_TRAP_ZONE, ctx -> {
+                        .cost(Cost.sending(Cost.of(ctx -> ctx.source().zone() == ZoneType.SPELL_TRAP_ZONE, ctx -> {
                             ctx.setCostValue(ctx.cardCounter(ctx.source(), TREE));
                             ctx.sendToGraveyard(ctx.source());
-                        }))
+                        })))
                         .resolve(ctx -> place(ctx, ctx.costValue())).build()));
         // Counter Gem — toute la Zone Magie/Piège au Cimetière, les « Crystal Beast » du Cimetière reviennent jusqu'à l'End Phase.
         r.register(SimpleScript.of(11136371L, EffectDefinition.builder("activate", CARD_ACTIVATION)
@@ -367,8 +367,8 @@ final class SpecialScriptsLot06 {
         // au Cimetière » (coût), même résultat que le choix de la vraie carte.
         r.register(SimpleScript.of(47121070L, EffectDefinition.builder("activate", CARD_ACTIVATION).allowedInDamageStep()
                 .condition(ctx -> !deckCrystals(ctx).isEmpty() && !fallen(ctx).isEmpty())
-                .cost(Cost.of(ctx -> !fallen(ctx).isEmpty(), ctx -> fallen(ctx).stream()
-                        .filter(c -> c.zone() == ZoneType.SPELL_TRAP_ZONE).toList().forEach(ctx::sendToGraveyard)))
+                .cost(Cost.sending(Cost.of(ctx -> !fallen(ctx).isEmpty(), ctx -> fallen(ctx).stream()
+                        .filter(c -> c.zone() == ZoneType.SPELL_TRAP_ZONE).toList().forEach(ctx::sendToGraveyard)), ctx -> fallen(ctx).stream().filter(c -> c.zone() == ZoneType.SPELL_TRAP_ZONE).toList()))
                 .resolve(ctx -> {
                     place(ctx, 1);
                     ctx.restrictThisTurn(RestrictionKind.CONTROLLER_TAKES_NO_BATTLE_DAMAGE, (c2, c) -> true);

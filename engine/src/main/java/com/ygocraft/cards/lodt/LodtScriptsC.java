@@ -296,11 +296,11 @@ final class LodtScriptsC {
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.player() == ctx.controller()
                                 && (s.type() != SummonType.FLIP) && ctx.state().turnPlayer() == ctx.controller() && (ctx.state().phase() == Phase.MAIN1 || ctx.state().phase() == Phase.MAIN2)
                                 && up(ctx.source()) && ctx.cardCounter(ctx.source(), DCOUNTER) >= 2 && !named(ctx, s.uid()).isEmpty())
-                        .cost(Cost.of(ctx -> ctx.cardCounter(ctx.source(), DCOUNTER) >= 2, ctx -> {
+                        .cost(Cost.sending(Cost.of(ctx -> ctx.cardCounter(ctx.source(), DCOUNTER) >= 2, ctx -> {
                             for (DuelEvent e : ctx.recentEvents())
                                 if (e instanceof DuelEvent.Summoned s && s.player() == ctx.controller()) { ctx.setCostValue(s.uid()); break; }
                             ctx.sendToGraveyard(ctx.source());
-                        }))
+                        })))
                         .resolve(ctx -> {
                             List<CardInstance> found = named(ctx, ctx.costValue());
                             if (found.isEmpty()) return;

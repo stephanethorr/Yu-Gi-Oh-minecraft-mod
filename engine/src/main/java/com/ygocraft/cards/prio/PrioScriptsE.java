@@ -211,7 +211,7 @@ final class PrioScriptsE {
                 on("rank_up_c", QUICK).specialSummons()
                         .condition(ctx -> ctx.source().zone() == ZoneType.SPELL_TRAP_ZONE && ctx.source().isFaceUp()
                                 && ctx.state().battleStep() == BattleStep.BATTLE && !throneUpgrades(ctx).isEmpty())
-                        .cost(Cost.of(ctx -> ctx.source().zone() == ZoneType.SPELL_TRAP_ZONE, ctx -> ctx.sendToGraveyard(ctx.source())))
+                        .cost(Cost.sending(Cost.of(ctx -> ctx.source().zone() == ZoneType.SPELL_TRAP_ZONE, ctx -> ctx.sendToGraveyard(ctx.source()))))
                         .resolve(ctx -> {
                             CardInstance base = ctx.attackTarget();
                             if (!ctx.negateAttack() || base == null || !up(base) || base.controller() != ctx.controller()) return;

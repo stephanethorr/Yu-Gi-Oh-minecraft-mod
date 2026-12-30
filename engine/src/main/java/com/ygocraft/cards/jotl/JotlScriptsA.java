@@ -89,7 +89,7 @@ final class JotlScriptsA {
         add(r, 68601507L, on("crane", EffectType.QUICK).fromHand().allowedInDamageStep()
                 .condition(ctx -> ctx.source().zone() == ZoneType.HAND && ctx.state().damageTiming() == DamageStepTiming.BEFORE_CALCULATION
                         && battlingBujin(ctx) != null)
-                .cost(Cost.of(ctx -> ctx.source().zone() == ZoneType.HAND, ctx -> ctx.sendToGraveyard(ctx.source())))
+                .cost(Cost.sending(Cost.of(ctx -> ctx.source().zone() == ZoneType.HAND, ctx -> ctx.sendToGraveyard(ctx.source()))))
                 .resolve(ctx -> {
                     CardInstance m = battlingBujin(ctx);
                     if (m != null) ctx.modifyStatsUntil(m, 2 * ctx.originalAtk(m) - ctx.effectiveAtk(m), 0,
@@ -99,7 +99,7 @@ final class JotlScriptsA {
         // Bujingi Ophidian (pas de Battle Phase au 1er tour)
         add(r, 94096616L, on("direct", EffectType.IGNITION).fromHand()
                 .condition(ctx -> ctx.source().zone() == ZoneType.HAND && ctx.state().phase() == Phase.MAIN1 && ctx.state().turnNumber() > 1)
-                .cost(Cost.of(ctx -> ctx.source().zone() == ZoneType.HAND, ctx -> ctx.sendToGraveyard(ctx.source())))
+                .cost(Cost.sending(Cost.of(ctx -> ctx.source().zone() == ZoneType.HAND, ctx -> ctx.sendToGraveyard(ctx.source()))))
                 .target(Targeting.exactly(1, (ctx, c) -> up(c) && bujin(c) && c.controller() == ctx.controller()))
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);

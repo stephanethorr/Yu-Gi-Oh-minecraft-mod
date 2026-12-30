@@ -92,7 +92,7 @@ public final class PgdScripts {
                     return link != null && link.controller() == ctx.opponent() && link.effect().makesDiscard()
                             && (link.source().data.isMonster() || link.effect().type() == CARD_ACTIVATION);
                 })
-                .cost(EffectParts.Cost.of(ctx -> ctx.source().zone() == ZoneType.HAND, ctx -> ctx.sendToGraveyard(ctx.source())))
+                .cost(EffectParts.Cost.sending(EffectParts.Cost.of(ctx -> ctx.source().zone() == ZoneType.HAND, ctx -> ctx.sendToGraveyard(ctx.source()))))
                 .resolve(ctx -> ctx.negateActivation(ctx.respondingTo())).threatensMonsters(MonsterThreat.NEGATED_MONSTER).build()));
 
         // Gravekeeper's Chief — You can only control 1 face-up "Gravekeeper's Chief". Your GY is unaffected by

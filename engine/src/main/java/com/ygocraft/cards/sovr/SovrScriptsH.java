@@ -88,13 +88,13 @@ final class SovrScriptsH {
                 effectH("grow", CONTINUOUS).scalingAura(Filters.self(), ctx -> 600 * me(ctx).hand().size(), ctx -> 600 * me(ctx).hand().size()),
                 effectH("take", IGNITION).oncePerTurn()
                         .condition(ctx -> monsterUp(ctx.source()))
-                        .cost(Cost.choose("ygocraft.select.send_to_grave",
+                        .cost(Cost.sending(Cost.choose("ygocraft.select.send_to_grave",
                                 ctx -> me(ctx).hand().stream().filter(h -> h.data.isMonster() && foe(ctx).monsters().stream()
                                         .anyMatch(m -> m.isFaceUp() && ctx.level(m) == ctx.level(h))).toList(), 1,
                                 (ctx, chosen) -> {
                                     ctx.setCostValue(ctx.level(chosen.getFirst()));
                                     chosen.forEach(ctx::sendToGraveyard);
-                                }))
+                                })))
                         .target(Targeting.exactly(1, (ctx, c) -> stolen.test(ctx, c) && (ctx.costValue() > 0 ? ctx.level(c) == ctx.costValue()
                                 : me(ctx).hand().stream().anyMatch(h -> h.data.isMonster() && ctx.level(h) == ctx.level(c)))).chosenAfterCost())
                         .resolve(ctx -> {
@@ -353,9 +353,9 @@ final class SovrScriptsH {
         // Limit Impulse
         cardH(r, 82324105L, effectH("activate", CARD_ACTIVATION).specialSummons()
                 .condition(ctx -> freeZones(ctx) >= 2)
-                .cost(Cost.choose("ygocraft.select.send_to_grave",
+                .cost(Cost.sending(Cost.choose("ygocraft.select.send_to_grave",
                         ctx -> me(ctx).hand().stream().filter(c -> c != ctx.source()).toList(), 2,
-                        (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard)))
+                        (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard))))
                 .resolve(ctx -> {
                     if (freeZones(ctx) < 2) return;
                     int choice = ctx.chooseOption(ctx.controller(), "ygocraft.select.position",

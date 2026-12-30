@@ -93,8 +93,8 @@ final class SovrScriptsF {
         // Black Brutdrago
         add(r, 96029574L,
                 on("brut_break", IGNITION).oncePerTurn().destroysTargets().destroysSpellTraps(ctx -> true)
-                        .cost(Cost.choose("ygocraft.select.send_to_graveyard", ctx -> me(ctx).hand().stream().filter(CardInstance::isGemini).toList(),
-                                1, (ctx, l) -> ctx.sendToGraveyard(l.getFirst())))
+                        .cost(Cost.sending(Cost.choose("ygocraft.select.send_to_graveyard", ctx -> me(ctx).hand().stream().filter(CardInstance::isGemini).toList(),
+                                1, (ctx, l) -> ctx.sendToGraveyard(l.getFirst()))))
                         .target(Targeting.exactly(1, SovrScriptsF::oppSpellTrap))
                         .resolve(ctx -> {
                             if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0));
@@ -127,8 +127,8 @@ final class SovrScriptsF {
         add(r, 96872283L,
                 on("evoke", IGNITION).destroysTargets().destroysSpellTraps(ctx -> true)
                         .threatensMonsters(MonsterThreat.TARGETED_MONSTER)
-                        .cost(Cost.choose("ygocraft.select.send_to_graveyard", SovrScriptsF::equips, 1,
-                                (ctx, l) -> ctx.sendToGraveyard(l.getFirst())))
+                        .cost(Cost.sending(Cost.choose("ygocraft.select.send_to_graveyard", SovrScriptsF::equips, 1,
+                                (ctx, l) -> ctx.sendToGraveyard(l.getFirst()))))
                         .target(Targeting.exactly(1, (ctx, c) -> c.zone().isOnField() && c.controller() == ctx.opponent()))
                         .resolve(ctx -> {
                             if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0));

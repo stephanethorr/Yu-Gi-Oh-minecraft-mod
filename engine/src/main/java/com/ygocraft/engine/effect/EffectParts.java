@@ -42,6 +42,56 @@ public final class EffectParts {
             };
         }
 
+        /**
+         * Coût « envoyez … au Cimetière » : une carte qui serait bannie à la place (Macro Cosmos, Dimensional Fissure) ou un Jeton
+         * ne peut pas le payer (EDOPro {@code IsAbleToGraveAsCost}). Avec un choix, les candidats sont filtrés (les Matériels Xyz
+         * se détachent toujours) ; sans choix, c'est la source qui est envoyée.
+         */
+        static Cost sending(Cost inner) {
+            return sending(inner, ctx -> inner.choice(ctx) == null ? java.util.List.of(ctx.source()) : java.util.List.of());
+        }
+
+        /** {@link #sending(Cost)} : {@code sent} donne les cartes que le paiement envoie sans les faire choisir. */
+        static Cost sending(Cost inner, java.util.function.Function<EffectContext, java.util.List<com.ygocraft.engine.state.CardInstance>> sent) {
+            java.util.function.BiPredicate<EffectContext, com.ygocraft.engine.state.CardInstance> ok = (ctx, c) ->
+                    c.zone() == com.ygocraft.engine.state.ZoneType.OVERLAY || !c.isToken() && ctx.canReachGraveyard(c);
+            return guarded(inner, new Guard() {
+                public boolean canPay(EffectContext ctx) {
+                    CostChoice choice = inner.choice(ctx);
+                    if (!sent.apply(ctx).stream().allMatch(c -> c != null && ok.test(ctx, c))) return false;
+                    return choice == null || choice.candidates().stream().filter(c -> ok.test(ctx, c)).count() >= choice.min();
+                }
+                public CostChoice choice(EffectContext ctx) {
+                    CostChoice choice = inner.choice(ctx);
+                    if (choice == null) return null;
+                    var cards = choice.candidates().stream().filter(c -> ok.test(ctx, c)).toList();
+                    return new CostChoice(choice.promptKey(), cards, choice.min(), Math.min(choice.max(), cards.size()));
+                }
+            });
+        }
+
+        /** Coût « envoyez les {@code count} cartes du dessus du Deck au Cimetière » : voir {@link EffectContext#canSendDeckToGraveyard}. */
+        static Cost milling(int count, Cost inner) {
+            return guarded(inner, new Guard() {
+                public boolean canPay(EffectContext ctx) { return ctx.canSendDeckToGraveyard(count); }
+                public CostChoice choice(EffectContext ctx) { return inner.choice(ctx); }
+            });
+        }
+
+        private static Cost guarded(Cost inner, Guard guard) {
+            return new Cost() {
+                public boolean canPay(EffectContext ctx) { return inner.canPay(ctx) && guard.canPay(ctx); }
+                public void pay(EffectContext ctx) { inner.pay(ctx); }
+                public boolean tributes() { return inner.tributes(); }
+                public CostChoice choice(EffectContext ctx) { return guard.choice(ctx); }
+                public boolean chosenAllowed(EffectContext ctx, java.util.List<com.ygocraft.engine.state.CardInstance> chosen) { return inner.chosenAllowed(ctx, chosen); }
+                public void pay(EffectContext ctx, java.util.List<com.ygocraft.engine.state.CardInstance> chosen) { inner.pay(ctx, chosen); }
+                public Declaration declaration(EffectContext ctx) { return inner.declaration(ctx); }
+                public java.util.List<Declaration> declarations(EffectContext ctx) { return inner.declarations(ctx); }
+                public boolean keepsCostValue() { return inner.keepsCostValue(); }
+            };
+        }
+
         /** Coût sans choix qui Sacrifie une carte (« Tribute this card ») : impayable si la carte ne peut pas être Sacrifiée. */
         static Cost tributing(Cost inner) {
             return new Cost() {
@@ -127,7 +177,9 @@ public final class EffectParts {
             boolean discarding = promptKey.equals("ygocraft.select.discard_cost");
             boolean banishing = promptKey.startsWith("ygocraft.select.banish");     // par convention, les coûts qui bannissent
             boolean tributing = promptKey.startsWith("ygocraft.select.tribute");   // par convention, tous les choix de Sacrifice
-            java.util.function.Function<EffectContext, java.util.List<com.ygocraft.engine.state.CardInstance>> cards = !tributing
+            boolean sending = promptKey.equals("ygocraft.select.send_cost");     // « envoyer au Cimetière » : pas si la carte serait bannie
+            java.util.function.Function<EffectContext, java.util.List<com.ygocraft.engine.state.CardInstance>> cards = sending
+                    ? ctx -> candidates.apply(ctx).stream().filter(ctx::canReachGraveyard).toList() : !tributing
                     ? !banishing ? candidates : ctx -> ctx.canBanish() ? candidates.apply(ctx)
                             : candidates.apply(ctx).stream().filter(com.ygocraft.engine.state.CardInstance::isToken).toList()
                     : ctx -> tributable(ctx, candidates, count);
@@ -206,7 +258,7 @@ public final class EffectParts {
                 public void pay(EffectContext ctx) { one.pay(ctx); }
                 public boolean tributes() { return one.tributes(); }
                 public CostChoice choice(EffectContext ctx) {
-                    var cards = candidates.apply(ctx);
+                    var cards = one.choice(ctx).candidates();
                     return new CostChoice(promptKey, cards, 1, Math.min(max.applyAsInt(ctx), cards.size()));
                 }
                 public void pay(EffectContext ctx, java.util.List<com.ygocraft.engine.state.CardInstance> chosen) { payWith.accept(ctx, chosen); }
@@ -322,6 +374,11 @@ public final class EffectParts {
         static Cost payLp(int amount) {
             return of(ctx -> ctx.state().player(ctx.controller()).lifePoints() > amount, ctx -> ctx.payLifePoints(amount));
         }
+    }
+
+    private interface Guard {
+        boolean canPay(EffectContext ctx);
+        CostChoice choice(EffectContext ctx);
     }
 
     public record CostChoice(String promptKey, java.util.List<com.ygocraft.engine.state.CardInstance> candidates, int min, int max) {}

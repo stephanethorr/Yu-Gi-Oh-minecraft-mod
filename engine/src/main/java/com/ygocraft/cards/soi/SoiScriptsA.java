@@ -264,14 +264,14 @@ final class SoiScriptsA {
                                     && ctx.destroyedByBattleThisTurn(m).stream().anyMatch(v -> v.data.monster().level() >= 5)
                                     && !found(ctx, princess.apply(m), false).isEmpty();
                         })
-                        .cost(EffectParts.Cost.tributing(EffectParts.Cost.of(
+                        .cost(EffectParts.Cost.sending(EffectParts.Cost.tributing(EffectParts.Cost.of(
                                 ctx -> ctx.equippedMonster(ctx.source()) != null && ctx.canBeTributed(ctx.equippedMonster(ctx.source())),
                                 ctx -> {
                                     CardInstance m = ctx.equippedMonster(ctx.source());
                                     ctx.setCostValue(princess.apply(m).equals("Princess Pikeru") ? 1 : 2);
                                     ctx.tribute(m);
                                     if (ctx.source().zone().isOnField()) ctx.sendToGraveyard(ctx.source());
-                                })))
+                                }))))
                         .resolve(ctx -> summonProperly(ctx, ctx.costValue() == 1 ? "Princess Pikeru" : "Princess Curran", false)).build()));
 
         // Memory Crusher — If this card successfully attacks directly, inflict 100 damage to your opponent for each card in

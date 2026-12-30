@@ -181,7 +181,7 @@ final class GenfScriptsD {
                 on("unleash", EffectType.QUICK).threatensMonsters()
                         .condition(ctx -> ctx.source().zone().isOnField() && ctx.source().isFaceUp() && ctx.cardCounter(ctx.source(), COUNTER) >= 4
                                 && !foe(ctx).monsters().isEmpty())
-                        .cost(Cost.of(ctx -> true, ctx -> ctx.sendToGraveyard(ctx.source())))
+                        .cost(Cost.sending(Cost.of(ctx -> true, ctx -> ctx.sendToGraveyard(ctx.source()))))
                         .resolve(ctx -> ctx.destroyAll(List.copyOf(foe(ctx).monsters()))).build()));
 
         // Past Image

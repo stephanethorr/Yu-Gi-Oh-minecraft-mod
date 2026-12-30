@@ -79,7 +79,7 @@ final class ReduScriptsA {
         r.register(SimpleScript.of(52370835L, on("guard", EffectType.QUICK).fromHand().allowedInDamageStep()
                 .condition(ctx -> ctx.source().zone() == ZoneType.HAND
                         && ctx.state().player(ctx.controller()).monsters().stream().anyMatch(c -> c.isFaceUp() && heroic(c)))
-                .cost(Cost.of(ctx -> true, ctx -> ctx.sendToGraveyard(ctx.source())))
+                .cost(Cost.sending(Cost.of(ctx -> true, ctx -> ctx.sendToGraveyard(ctx.source()))))
                 .resolve(ctx -> {
                     ctx.restrictThisTurn(RestrictionKind.CONTROLLER_TAKES_NO_BATTLE_DAMAGE, (c2, c) -> true);
                     ctx.restrictThisTurn(RestrictionKind.CANNOT_BE_DESTROYED_BY_BATTLE,
@@ -309,10 +309,10 @@ final class ReduScriptsA {
                         }).build(),
                 on("judgment", EffectType.IGNITION).oncePerTurn()
                         .condition(ctx -> up(ctx.source()) && ctx.state().phase() != Phase.MAIN2)
-                        .cost(Cost.detachAnd(1, ctx -> relic(ctx) != null, ctx -> {
+                        .cost(Cost.sending(Cost.detachAnd(1, ctx -> relic(ctx) != null, ctx -> {
                             ctx.sendToGraveyard(relic(ctx));
                             ctx.noBattlePhaseThisTurn();
-                        }))
+                        }), ctx -> java.util.Arrays.asList(relic(ctx))))
                         .resolve(ctx -> ctx.halveLifePoints(ctx.opponent())).build()));
 
         // Gagagarevenge

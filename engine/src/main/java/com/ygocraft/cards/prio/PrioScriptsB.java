@@ -147,10 +147,10 @@ final class PrioScriptsB {
         add(r, 95239444L,
                 on("orea_look", EffectType.IGNITION).oncePerTurn()
                         .condition(ctx -> up(ctx.source()) && !orbPlants(ctx).isEmpty())
-                        .cost(Cost.choose("ygocraft.select.send_to_graveyard", PrioScriptsB::orbPlants, 1, (ctx, chosen) -> {
+                        .cost(Cost.sending(Cost.choose("ygocraft.select.send_to_graveyard", PrioScriptsB::orbPlants, 1, (ctx, chosen) -> {
                             ctx.setCardCounter(ctx.source(), "orea_level", ctx.level(chosen.getFirst()));
                             ctx.sendToGraveyard(chosen.getFirst());
-                        }))
+                        })))
                         .resolve(ctx -> {
                             int n = ctx.cardCounter(ctx.source(), "orea_level");
                             if (n < 1 || mine(ctx, ZoneType.DECK).size() < n) return;
@@ -444,7 +444,7 @@ final class PrioScriptsB {
                                 && ctx.respondingTo().effect().type() == EffectType.CARD_ACTIVATION
                                 && ctx.respondingTo().source().data.isTrap() && ctx.respondingTo().controller() == ctx.opponent()
                                 && mine(ctx, ZoneType.MONSTER_ZONE).stream().anyMatch(c -> c.isFaceUp() && ctx.race(c) == MonsterRace.PLANT))
-                        .cost(Cost.of(ctx -> ctx.source().zone() == ZoneType.HAND, ctx -> ctx.sendToGraveyard(ctx.source())))
+                        .cost(Cost.sending(Cost.of(ctx -> ctx.source().zone() == ZoneType.HAND, ctx -> ctx.sendToGraveyard(ctx.source()))))
                         .resolve(ctx -> ctx.negateActivation(ctx.respondingTo())));
 
         // Evo-Singularity

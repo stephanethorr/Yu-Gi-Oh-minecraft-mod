@@ -293,9 +293,9 @@ final class GaovScriptsC {
         // Beetron
         add(r, 30587695L, on("call", IGNITION).hardOncePerTurn().specialSummons()
                 .condition(ctx -> monsterUp(ctx.source()) && me(ctx).freeMonsterZone() >= 0)
-                .cost(Cost.choose("ygocraft.select.send_to_graveyard",
+                .cost(Cost.sending(Cost.choose("ygocraft.select.send_to_graveyard",
                         ctx -> me(ctx).spellTraps().stream().filter(CardInstance::isFaceUp).toList(), 1,
-                        (ctx, l) -> ctx.sendToGraveyard(l.getFirst())))
+                        (ctx, l) -> ctx.sendToGraveyard(l.getFirst()))))
                 .target(Targeting.exactly(1, (ctx, c) -> inMyGrave(ctx, c) && c.data.isMonster() && ctx.race(c) == MonsterRace.INSECT
                         && ctx.levelAtMost(c, 4) && ctx.canBeSpecialSummoned(c, BattlePosition.FACE_UP_DEFENSE)))
                 .resolve(ctx -> {

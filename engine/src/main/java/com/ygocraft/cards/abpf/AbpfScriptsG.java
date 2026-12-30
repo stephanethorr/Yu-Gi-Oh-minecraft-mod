@@ -120,9 +120,9 @@ final class AbpfScriptsG {
         // Codarus — envoyez 1 « Umi » face recto : jusqu'à 2 cartes adverses au Cimetière.
         add(r, 65496056L, on("tide", IGNITION)
                 .condition(ctx -> monsterUp(ctx.source()))
-                .cost(Cost.choose("ygocraft.select.send_graveyard", ctx -> me(ctx).spellTraps().stream()
+                .cost(Cost.sending(Cost.choose("ygocraft.select.send_graveyard", ctx -> me(ctx).spellTraps().stream()
                         .filter(c -> c.isFaceUp() && Filters.hasName(c, "Umi")).toList(), 1,
-                        (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard)))
+                        (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard))))
                 .target(Targeting.upTo(2, (ctx, c) -> c.zone().isOnField() && c.controller() == ctx.opponent()).chosenAfterCost())
                 .resolve(ctx -> ctx.targets().stream().filter(ctx::isStillValidTarget).toList().forEach(ctx::sendToGraveyard)));
 
@@ -145,10 +145,10 @@ final class AbpfScriptsG {
                 }),
                 on("breed", IGNITION).specialSummons()
                         .condition(ctx -> monsterUp(ctx.source()) && !dragons(ctx, ctx.cardCounter(ctx.source(), COUNTER)).isEmpty())
-                        .cost(Cost.of(ctx -> monsterUp(ctx.source()), ctx -> {
+                        .cost(Cost.sending(Cost.of(ctx -> monsterUp(ctx.source()), ctx -> {
                             ctx.setCostValue(ctx.cardCounter(ctx.source(), COUNTER));
                             ctx.sendToGraveyard(ctx.source());
-                        }))
+                        })))
                         .resolve(ctx -> {
                             List<CardInstance> list = dragons(ctx, ctx.costValue());
                             if (list.isEmpty()) return;

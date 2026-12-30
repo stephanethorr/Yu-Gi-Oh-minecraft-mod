@@ -268,7 +268,7 @@ final class CsocScriptsF {
                 on("lock", CONTINUOUS).restriction(RestrictionKind.NO_SEARCH, (ctx, c) -> false),
                 on("negate", QUICK).threatensMonsters(MonsterThreat.NEGATED_MONSTER)
                         .condition(ctx -> onFieldUp(ctx) && opponentSpecialSummonsOne(ctx))
-                        .cost(Cost.of(CsocScriptsF::onFieldUp, ctx -> ctx.sendToGraveyard(ctx.source())))
+                        .cost(Cost.sending(Cost.of(CsocScriptsF::onFieldUp, ctx -> ctx.sendToGraveyard(ctx.source()))))
                         .resolve(ctx -> ctx.beingSummoned().forEach(ctx::negateSummon)));
         // Arcana Force EX - The Light Ruler (J612)
         CardFilter any = (ctx, c) -> c.zone() == ZoneType.MONSTER_ZONE && c.controller() == ctx.controller();

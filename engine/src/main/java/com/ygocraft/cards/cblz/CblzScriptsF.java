@@ -71,7 +71,7 @@ final class CblzScriptsF {
         // Garbage Ogre — envoyez-le de la main : cherchez « Garbage Lord ».
         r.register(SimpleScript.of(18698739L, on("litter", EffectType.IGNITION).fromHand().hardOncePerTurn()
                 .condition(ctx -> ctx.source().zone() == ZoneType.HAND && !lords(ctx).isEmpty())
-                .cost(Cost.of(ctx -> true, ctx -> ctx.sendToGraveyard(ctx.source())))
+                .cost(Cost.sending(Cost.of(ctx -> true, ctx -> ctx.sendToGraveyard(ctx.source()))))
                 .resolve(ctx -> search(ctx, lords(ctx))).build()));
 
         // Orbital 7 — retourné : 1 compteur ; retirez-les : ATK 2000, pas d'attaque directe, au Cimetière à la End Phase ;
@@ -226,10 +226,10 @@ final class CblzScriptsF {
         r.register(SimpleScript.of(35112613L,
                 on("shell", EffectType.QUICK).fromHand().allowedInDamageStep()
                         .condition(ctx -> ctx.source().zone() == ZoneType.HAND)
-                        .cost(Cost.of(ctx -> ctx.state().player(ctx.controller()).lifePoints() > 2000, ctx -> {
+                        .cost(Cost.sending(Cost.of(ctx -> ctx.state().player(ctx.controller()).lifePoints() > 2000, ctx -> {
                             ctx.payLifePoints(2000);
                             ctx.sendToGraveyard(ctx.source());
-                        }))
+                        })))
                         .resolve(ctx -> ctx.preventAllDamageTo(ctx.controller(), ctx.state().turnNumber())).build(),
                 on("grave_fetch", EffectType.IGNITION).hardOncePerTurn()
                         .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD)
@@ -244,7 +244,7 @@ final class CblzScriptsF {
                 .when((ctx, e) -> ctx.source().zone() == ZoneType.HAND && e instanceof DuelEvent.CardMoved m && m.to() == ZoneType.BANISHED
                         && byGalaxyEyes(ctx, m.uid()))
                 .condition(ctx -> ctx.source().zone() == ZoneType.HAND)
-                .cost(Cost.of(ctx -> true, ctx -> ctx.sendToGraveyard(ctx.source())))
+                .cost(Cost.sending(Cost.of(ctx -> true, ctx -> ctx.sendToGraveyard(ctx.source()))))
                 .resolve(ctx -> ctx.inflictDamage(ctx.opponent(), 3000)).build()));
     }
 

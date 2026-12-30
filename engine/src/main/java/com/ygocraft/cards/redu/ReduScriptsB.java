@@ -285,7 +285,7 @@ final class ReduScriptsB {
                         .when((ctx, e) -> e instanceof DuelEvent.PhaseChanged p && p.phase() == Phase.END
                                 && ctx.state().turnPlayer() == ctx.controller() && ctx.source().zone() == ZoneType.MONSTER_ZONE)
                         .condition(ctx -> !deck(ctx, c -> c.data.isSpell()).isEmpty())
-                        .cost(Cost.chooseSet("ygocraft.select.alchemic_cost", ctx -> {
+                        .cost(Cost.sending(Cost.chooseSet("ygocraft.select.alchemic_cost", ctx -> {
                                     var all = new ArrayList<>(ctx.source().overlayUnits());
                                     all.addAll(hand(ctx, c -> true));
                                     return all;
@@ -295,7 +295,7 @@ final class ReduScriptsB {
                                 (ctx, chosen) -> chosen.forEach(c -> {
                                     if (c.zone() == ZoneType.OVERLAY) ctx.detachMaterial(c);
                                     else ctx.sendToGraveyard(c);
-                                })))
+                                }))))
                         .resolve(ctx -> {
                             var spells = deck(ctx, c -> c.data.isSpell());
                             if (spells.isEmpty()) return;

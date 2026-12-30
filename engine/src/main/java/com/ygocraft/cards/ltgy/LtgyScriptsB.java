@@ -57,10 +57,10 @@ final class LtgyScriptsB {
         // Little Fairy
         add(r, 45939611L, on("grow", EffectType.IGNITION)
                 .condition(ctx -> up(ctx.source()) && !ctx.usedThisTurn("fairy2"))
-                .cost(Cost.choose("ygocraft.select.send_to_graveyard", ctx -> ctx.state().player(ctx.controller()).hand(), 1, (ctx, l) -> {
+                .cost(Cost.sending(Cost.choose("ygocraft.select.send_to_graveyard", ctx -> ctx.state().player(ctx.controller()).hand(), 1, (ctx, l) -> {
                     ctx.markUsedThisTurn(ctx.usedThisTurn("fairy1") ? "fairy2" : "fairy1");
                     ctx.sendToGraveyard(l.getFirst());
-                }))
+                })))
                 .resolve(ctx -> {
                     CardInstance me = ctx.source();
                     if (up(me)) ctx.setCardCounter(me, EffectContext.LEVEL_COUNTER, ctx.cardCounter(me, EffectContext.LEVEL_COUNTER) + 1);

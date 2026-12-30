@@ -1573,6 +1573,7 @@ public final class DuelEngine {
             mats.add(c);
         }
         if (!proc.materials().test(new Ctx(m, player, List.of()), mats)) return E_MATERIALS;
+        if (sends && mats.stream().anyMatch(c -> !new Ctx(m, player, List.of()).canReachGraveyard(c))) return E_MATERIALS;
         if (!mats.isEmpty() && !proc.selectsMaterials() && !sends && !hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_RETURNS_TO_HAND) && ruleActive(EffectParts.RestrictionKind.NO_TRIBUTES)) return E_TRIBUTES;
         if (proc.selectsMaterials() && state.player(player).freeMonsterZone() < 0) return E_NO_ZONE;
         CardInstance counters = null;                                                // Endymion
@@ -1757,6 +1758,7 @@ public final class DuelEngine {
                 : hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_BANISHES_ANY_CARD) ? (!ctx.canBanishFromGraveyard() ? List.<CardInstance>of()
                         : state.player(player).graveyard().stream().filter(c -> proc.banishFilter().test(ctx, c)).toList())
                 : !proc.sends() ? ctx.banishableGraveyardMonsters(proc.banishFilter()) : state.allCards().stream()
+                .filter(c -> !c.isToken() && ctx.canReachGraveyard(c))                  // « by sending … to the GY »
                 .filter(c -> (c != m || hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_CHECKS_CHOSEN)) && (c.controller() == player || c.zone().isOnField() && hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_SENDS_OPPONENT_CARDS))
                         && (c.zone().isOnField() || c.zone() == ZoneType.HAND) && proc.banishFilter().test(ctx, c)).toList();
         if (options.size() < proc.banishCount()) return E_MATERIALS;
@@ -6173,7 +6175,7 @@ public final class DuelEngine {
             "shown_shine", EffectContext.A_COUNTER, EffectContext.FOG_COUNTER, EffectContext.ICE_COUNTER, "shown_greed",
             "shown_venom", "shown_hyper_venom", "shown_wedge", "shown_genex",
             "shown_chronicle", "shown_guard", "shown_karakuri", "shown_destiny",
-            "shown_string", "shown_pumpking", "shown_pumpkin", "shown_spellstone");
+            "shown_string", "shown_pumpking", "shown_pumpkin", "shown_spellstone", "shown_balloon");
 
     /** Gate Blocker : le joueur {@code placer} (son adversaire) ne place pas de Compteur sur une carte du Terrain. */
     private boolean counterBlocked(CardInstance c, String key, int placer) {
@@ -9376,6 +9378,16 @@ public final class DuelEngine {
             return out;
         }
 
+        @Override public boolean canSendDeckToGraveyard(int count) {
+            var deck = state.player(controller).deck();
+            if (deck.size() < count || cardRestrictionActive(EffectParts.RestrictionKind.NO_DECK_TO_GRAVEYARD)) return false;
+            if (count == 1 && cardRestrictionActive(EffectParts.RestrictionKind.DECKS_TURNED_OVER)) return canReachGraveyard(deck.getFirst());
+            // tout le Deck et tous ses monstres : la réponse ne dit rien de l'ordre du Deck, et Dimensional Fissure compte
+            // même si le Deck ne contient plus de monstre
+            return java.util.stream.Stream.concat(deck.stream(), state.allCards().stream().filter(c -> c.owner == controller && c.data.isMonster()))
+                    .allMatch(this::canReachGraveyard);
+        }
+
         @Override public boolean sentToGraveyardThisTurn(CardInstance c) {
             for (int[] g : new int[][]{turnOtherGraves.get(c.uid), turnMonsterGraves.get(c.uid)})
                 if (g != null && g[0] == c.incarnation() && g[1] == state.turnNumber() && c.zone() == ZoneType.GRAVEYARD) return true;
@@ -9781,7 +9793,8 @@ public final class DuelEngine {
         }
 
         @Override public boolean canReachGraveyard(CardInstance c) {
-            return !restricted(c, EffectParts.RestrictionKind.BANISH_INSTEAD);
+            if (noBanishing() && !c.isToken()) return true;                         // Imperial Iron Wall
+            return !restricted(c, EffectParts.RestrictionKind.BANISH_INSTEAD) && !banishedIfItLeaves(c, ZoneType.GRAVEYARD);
         }
         @Override public boolean canBeTributed(CardInstance c) { return tributesAllowed() && !cannotBeTributed(c, false); }
 

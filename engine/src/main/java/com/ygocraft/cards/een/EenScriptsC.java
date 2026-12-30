@@ -165,9 +165,9 @@ final class EenScriptsC {
         // card is face-up on the field, that monster cannot be destroyed by battle.
         r.register(new SimpleScript(83121692L, List.of(fusionOnly(),
                 EffectDefinition.builder("tempest", EffectType.IGNITION)
-                        .cost(Cost.choose("ygocraft.select.send_to_graveyard", ctx -> ctx.state().allCards().stream()
+                        .cost(Cost.sending(Cost.choose("ygocraft.select.send_to_graveyard", ctx -> ctx.state().allCards().stream()
                                 .filter(c -> c != ctx.source() && c.zone().isOnField() && c.controller() == ctx.controller()).toList(), 1,
-                                (ctx, one) -> one.forEach(ctx::sendToGraveyard)))
+                                (ctx, one) -> one.forEach(ctx::sendToGraveyard))))
                         .target(Targeting.exactly(1, Filters.monsterOnField().and(Filters.controlledByYou())).chosenAfterCost())
                         .resolve(ctx -> {
                             CardInstance t = ctx.target(0);

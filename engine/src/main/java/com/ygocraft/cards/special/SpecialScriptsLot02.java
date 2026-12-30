@@ -72,7 +72,7 @@ public final class SpecialScriptsLot02 {
                     return link != null && link.controller() == ctx.opponent() && link.effect().makesDiscard()
                             && (link.source().data.isMonster() || link.effect().type() == CARD_ACTIVATION);
                 })
-                .cost(Cost.of(ctx -> ctx.source().zone() == ZoneType.HAND, ctx -> ctx.sendToGraveyard(ctx.source())))
+                .cost(Cost.sending(Cost.of(ctx -> ctx.source().zone() == ZoneType.HAND, ctx -> ctx.sendToGraveyard(ctx.source()))))
                 .resolve(ctx -> {
                     ctx.negateActivation(ctx.respondingTo());
                     ctx.then();
