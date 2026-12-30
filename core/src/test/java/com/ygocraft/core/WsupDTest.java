@@ -655,4 +655,75 @@ class WsupDTest {
         assertEquals(ZoneType.HAND, zone(d, b));
         assertEquals(ZoneType.DECK, zone(d, small));
     }
+
+    // ------------------------------------------------------------ cas limites
+
+    @Test
+    void windsIgnoreReturnsPaidAsCost() {
+        RealDuel d = main();
+        d.monster("Mayosenju Daibak", 0);
+        CardInstance scale = d.hand("Yosenju Shinchu L", 0);
+        d.e.state().moveCard(scale, ZoneType.SPELL_TRAP_ZONE, 0, com.ygocraft.engine.state.PlayerState.PENDULUM_LEFT);
+        scale.setFaceUp(true);
+        CardInstance winds = d.setCard(WINDS, 0), slugger = d.monster(SLUGGER, 0), dunker = d.hand(DUNKER, 0);
+        d.activate(0, winds);
+        d.settle();
+        procedure(d, 0, dunker, slugger);
+        d.settle();
+        assertEquals(ZoneType.HAND, zone(d, slugger), "un coût n'est pas un effet");
+    }
+
+    @Test
+    void rebounderCallsAUaWhenSpecialSummonedOnTheOpponentsTurn() {
+        RealDuel d = main(4);
+        CardInstance reb = d.grave(REBOUNDER, 0), dead = d.grave(SLUGGER, 0);
+        CardInstance call = d.setCard("Call of the Haunted", 0);
+        normal(d, 1, d.hand("Battle Ox", 1));
+        d.windowFor(0);
+        d.activate(0, call, reb);
+        fire(d, reb);
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, dead));
+    }
+
+    @Test
+    void signedMonsterIsNoXyzMaterial() {
+        RealDuel d = main();
+        CardInstance first = d.monster(SLUGGER, 0), deal = d.hand(DEAL, 0);
+        CardInstance signed = onDeck(d, SLUGGER, 0);
+        d.activate(0, deal);
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, signed));
+        CardInstance volcano = extra(d, "Number 61: Volcasaurus", 0), other = d.monster(SLUGGER, 0);
+        assertFalse(d.submit(0, new Action.ProcedureSummon(volcano.uid, List.of(first.uid, signed.uid), Action.ANY_ZONE)).accepted());
+        d.ok(0, new Action.ProcedureSummon(volcano.uid, List.of(first.uid, other.uid), Action.ANY_ZONE));
+    }
+
+    @Test
+    void pilgrimCannotBeReborn() {
+        RealDuel d = main();
+        CardInstance dante = d.grave(PILGRIM, 0);
+        dante.markProperlySummoned();
+        CardInstance reborn = d.hand("Monster Reborn", 0);
+        assertFalse(d.canUse(0, reborn), "Fusion uniquement");
+    }
+
+    @Test
+    void penaltyBoxOncePerTurnAndCountsTheOpponentsCurrentEndPhase() {
+        RealDuel d = main(4);
+        CardInstance ua = d.monster(SLUGGER, 0), foe = d.monster("Battle Ox", 1), foe2 = d.monster("Battle Ox", 1);
+        CardInstance box = field(d, BOX, 0), box2 = field(d, BOX, 0);
+        attack(d, foe, ua);
+        fire(d, box);
+        d.settle();
+        assertEquals(ZoneType.BANISHED, zone(d, foe));
+        attack(d, foe2, ua);
+        d.settle();
+        assertNotEquals(ZoneType.BANISHED, zone(d, foe2), "une fois par tour, tous exemplaires");
+        d.endTurn();
+        assertEquals(ZoneType.BANISHED, zone(d, foe), "1re End Phase adverse : celle du tour en cours");
+        d.endTurn();
+        d.endTurn();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, foe));
+    }
 }

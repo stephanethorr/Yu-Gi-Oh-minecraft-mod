@@ -6040,7 +6040,7 @@ public final class DuelEngine {
     /** Renvoi à la main / au Deck par une carte, hors des actions des scripts (retours différés, remplacements) : Madolche Ticket. */
     /** Dizzying Winds of Yosen Village : « shuffle it into the Deck instead ». */
     private boolean shuffledInsteadOfHand(CardInstance c) {
-        return c.zone() == ZoneType.MONSTER_ZONE && c.data.isMonster() && !c.isToken()
+        return c.zone() == ZoneType.MONSTER_ZONE && !c.isToken()
                 && restricted(c, EffectParts.RestrictionKind.SHUFFLED_INSTEAD_OF_HAND);
     }
 

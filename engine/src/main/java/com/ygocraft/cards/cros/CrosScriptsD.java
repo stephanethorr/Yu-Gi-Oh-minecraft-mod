@@ -2,7 +2,6 @@ package com.ygocraft.cards.cros;
 
 import com.ygocraft.cards.crv.CrvScriptsC;
 import com.ygocraft.engine.DuelEngine;
-import com.ygocraft.engine.card.MonsterFrame;
 import com.ygocraft.engine.card.MonsterRace;
 import com.ygocraft.engine.effect.CardScriptRegistry;
 import com.ygocraft.engine.effect.EffectContext;
@@ -545,13 +544,13 @@ final class CrosScriptsD {
     }
 
     private static List<CardInstance> daiPool(EffectContext ctx) {
-        return me(ctx).deck().stream().filter(c -> c.data.isMonster() && c.data.monster().frame() == MonsterFrame.NORMAL
+        return me(ctx).deck().stream().filter(c -> c.data.isMonster() && c.data.isNormalMonster()
                 && c.data.monster().level() <= 4 && ctx.canBeSpecialSummoned(c)).toList();
     }
 
     private static List<CardInstance> melodyPool(EffectContext ctx) {
         return me(ctx).deck().stream().filter(c -> c.data.isMonster() && ctx.race(c) == MonsterRace.DRAGON
-                && c.data.monster().atk() >= 3000 && c.data.monster().def() <= 2500 && c.data.monster().def() >= 0).toList();
+                && c.data.monster().atk() >= 3000 && c.data.monster().def() <= 2500).toList();   // DEF « ? » : 0
     }
 
     // ------------------------------------------------------------------ aides
