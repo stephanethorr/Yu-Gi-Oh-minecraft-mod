@@ -1637,6 +1637,11 @@ public interface EffectContext {
 
     /** « You can Normal Summon 1 X this turn … in addition to your Normal Summon/Set » (Swap Frog) : Invocation seulement, pas de Pose. */
     void allowExtraNormalSummon(java.util.function.Predicate<CardInstance> which);
+    /** « You can Tribute Summon 1 monster in addition to your Normal Summon/Set this turn » (Card Advance) : Pose comprise. */
+    void grantExtraTributeSummon();
+    boolean extraTributeSummonGained();
+    /** Comme {@link #sentToGraveyardByOpponentThisTurn}, et la carte n'était pas sous le contrôle adverse (Dogu). */
+    boolean sentByOpponentFromMyPossessionThisTurn(CardInstance c);
 
     /** Détruite par un effet de carte et envoyée au Cimetière ce tour (Emergency Assistance). */
     boolean destroyedByEffectThisTurn(CardInstance c);
