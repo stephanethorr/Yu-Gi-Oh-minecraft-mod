@@ -172,6 +172,8 @@ public interface EffectContext {
     boolean specialSummonFromExtra(CardInstance c, BattlePosition position);
     /** {@link #specialSummonFromExtra} est-il possible (interdictions et conditions d'Invocation de la carte) ? */
     boolean canBeSpecialSummonedFromExtra(CardInstance c);
+    /** {@link #canBeSpecialSummoned} pour le joueur {@code player} (« each player Special Summons… »). */
+    boolean canBeSpecialSummonedBy(CardInstance c, int player, com.ygocraft.engine.state.BattlePosition pos);
     /** La Battle Phase de ce tour reste-t-elle possible (pas le 1er tour, ni sautée ou interdite) ? */
     boolean canStillEnterBattlePhase();
     /** Ce monstre peut-il déjà attaquer directement par une règle ou un effet ? */
@@ -494,6 +496,8 @@ public interface EffectContext {
     void lendFusionMaterials(java.util.Collection<CardInstance> lent);
     /** {@link #canBeSpecialSummonedFromExtra} pour une Invocation Fusion (« Must first be Fusion Summoned » permis). */
     boolean canBeFusionSummoned(CardInstance c);
+    /** « You can only control 1 … » : vous en contrôlez déjà un exemplaire face recto. */
+    boolean controlsUniqueCopy(CardInstance c);
     /** Invocation Fusion avec des Matériels {@code sent} déjà envoyés au Cimetière par un effet (Future Fusion). */
     /** « Special Summoned with "Dark Fusion" » : matériels (Terrain, main, ou Cimetière si bannis) envoyés vers {@code materialsTo}. */
     boolean darkFusionSummon(CardInstance fusion, List<CardInstance> materials, com.ygocraft.engine.state.ZoneType materialsTo);
@@ -631,6 +635,8 @@ public interface EffectContext {
 
     /** Ce maillon a-t-il été activé par un monstre depuis la Zone Monstre (même s'il l'a quittée en payant son coût) ? */
     boolean activatedFromMonsterZone(com.ygocraft.engine.chain.ChainLink link);
+    /** Maillon d'un monstre qui, à l'activation, était sur le Terrain après avoir été Invoqué Spécialement. */
+    boolean activatedBySpecialSummonedMonster(com.ygocraft.engine.chain.ChainLink link);
 
     /** Ce maillon a été activé en détachant un ou plusieurs de ses propres Matériels Xyz (Heraldry Record). */
     boolean detachedToActivate(com.ygocraft.engine.chain.ChainLink link);

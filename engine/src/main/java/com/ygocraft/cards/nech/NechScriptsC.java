@@ -254,7 +254,7 @@ final class NechScriptsC {
 
     private static boolean specialMonsterActivating(EffectContext ctx) {
         var link = ctx.respondingTo();
-        return link != null && ctx.activatedFromMonsterZone(link) && link.source() != ctx.source() && ctx.wasSpecialSummoned(link.source());
+        return link != null && link.source() != ctx.source() && ctx.activatedBySpecialSummonedMonster(link);
     }
 
     private static void sendShaddoll(EffectContext ctx) {
@@ -274,7 +274,7 @@ final class NechScriptsC {
                     if (fusions.isEmpty()) return;
                     CardInstance f = ctx.select("ygocraft.select.fusion_monster", fusions, 1, 1).getFirst();
                     ctx.reveal(f);
-                    search(ctx, c -> f.data.monster().namedMaterials().contains(c.data.id()));
+                    if (!search(ctx, c -> f.data.monster().namedMaterials().contains(c.data.id()))) return;   // « then »
                     List<CardInstance> polys = me(ctx).graveyard().stream().filter(c -> Filters.hasName(c, POLY) && ctx.addable(c)).toList();
                     if (polys.isEmpty()) return;
                     ctx.select("ygocraft.select.add_polymerization", polys, 0, 1).forEach(ctx::returnToHand);
@@ -331,8 +331,8 @@ final class NechScriptsC {
                                 ctx.changePosition(self, self.position().isAttack() ? BattlePosition.FACE_UP_DEFENSE : BattlePosition.FACE_UP_ATTACK);
                         }),
                 on("grave_goram#fall", EffectType.TRIGGER).allowedInDamageStep()
-                        .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.uid() == ctx.source().uid
-                                && ctx.source().zone() == ZoneType.GRAVEYARD && ctx.arrivedFrom(ctx.source()).isOnField())
+                        .when((ctx, e) -> e instanceof DuelEvent.CardMoved m && m.uid() == ctx.source().uid && m.from().isOnField()
+                                && m.to() == ZoneType.GRAVEYARD && ctx.destroyedOnFieldThisTurn(ctx.source()))
                         .resolve(ctx -> {
                             List<CardInstance> found = me(ctx).deck().stream().filter(c -> c.data.isMonster() && named(c, "Gogogo")).toList();
                             if (found.isEmpty()) return;
@@ -367,7 +367,7 @@ final class NechScriptsC {
         PlayerState ps = ctx.state().player(p);
         if (ps.freeMonsterZone() < 0) return List.of();
         return ps.banished().stream().filter(c -> c.data.isMonster() && c.isFaceUp()
-                && ctx.canBeSpecialSummoned(c, BattlePosition.FACE_DOWN_DEFENSE)).toList();
+                && ctx.canBeSpecialSummonedBy(c, p, BattlePosition.FACE_DOWN_DEFENSE)).toList();
     }
 
     private static List<CardInstance> reservable(EffectContext ctx) {
@@ -395,11 +395,13 @@ final class NechScriptsC {
         return me(ctx).deck().stream().anyMatch(c -> p.test(c) && ctx.addable(c));
     }
 
-    private static void search(EffectContext ctx, Predicate<CardInstance> p) {
+    private static boolean search(EffectContext ctx, Predicate<CardInstance> p) {
         List<CardInstance> found = me(ctx).deck().stream().filter(c -> p.test(c) && ctx.addable(c)).toList();
-        if (found.isEmpty()) return;
-        ctx.returnToHand(ctx.select("ygocraft.select.search_deck", found, 1, 1).getFirst());
+        if (found.isEmpty()) return false;
+        CardInstance c = ctx.select("ygocraft.select.search_deck", found, 1, 1).getFirst();
+        ctx.returnToHand(c);
         ctx.shuffleDeck(ctx.controller());
+        return me(ctx).hand().stream().anyMatch(h -> h.uid == c.uid);
     }
 
     private static void returnTarget(EffectContext ctx) {

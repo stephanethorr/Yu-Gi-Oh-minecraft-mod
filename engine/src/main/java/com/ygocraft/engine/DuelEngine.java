@@ -2422,6 +2422,8 @@ public final class DuelEngine {
         }
 
         activatingFromMonsterZone = c.data.isMonster() && c.zone() == ZoneType.MONSTER_ZONE && e.type() != EffectType.CARD_ACTIVATION;
+        int[] how = turnSummons.get(c.uid);                     // lu avant le coût : la carte peut quitter le Terrain
+        activatingSpecialMonster = activatingFromMonsterZone && how != null && how[0] == c.incarnation() && how[2] == 1;
         int lpBefore = lpPaidThisTurn[player];                               // Cash Back : taxes d'activation comprises
         if (c.zone() == ZoneType.HAND && player != state.turnPlayer() && c.data.isSpell() && c.data.spellType() == SpellType.QUICK_PLAY)
             oncePerDuel.add(player + ":" + EffectParts.RestrictionKind.QUICK_PLAY_FROM_HAND);   // Condemned Maiden : 1 fois par Duel
@@ -2553,6 +2555,8 @@ public final class DuelEngine {
         if (activatingFromMonsterZone) fieldMonsterLinks.add(link.number());
         else fieldMonsterLinks.remove(link.number());
         activatingFromMonsterZone = false;
+        if (activatingSpecialMonster) specialMonsterLinks.add(link.number());
+        else specialMonsterLinks.remove(link.number());
         if (damageAfterUse > 0) linkDamage.put(link.number(), damageAfterUse);
         if (isTrigger) state.chain().pushSimultaneous(link); else state.chain().push(link);
         if (e.type() == EffectType.CARD_ACTIVATION && (spellCard(c, e) || c.data.isTrap()))
@@ -2880,7 +2884,8 @@ public final class DuelEngine {
     private final Set<Integer> monsterTaxDone = new HashSet<>();        // General Raiho : cartes déjà interrogées pour ce maillon
     private CardInstance pendingMonsterTax;
     private final Set<Integer> fieldMonsterLinks = new HashSet<>();      // n° de maillons activés par un monstre depuis la Zone Monstre
-    private boolean activatingFromMonsterZone;
+    private boolean activatingFromMonsterZone, activatingSpecialMonster;
+    private final Set<Integer> specialMonsterLinks = new HashSet<>();    // … dont le monstre était Invoqué Spécialement
 
     /**
      * General Raiho of the Ice Barrier : à la résolution d'un effet activé par un monstre du Terrain adverse, son contrôleur
@@ -3585,6 +3590,7 @@ public final class DuelEngine {
         oaths.clear();
         linkOrigins.clear();
         fieldMonsterLinks.clear();
+        specialMonsterLinks.clear();
         trapShields.clear();
         damageRedirects.clear();
         damageToLpLinks.clear();
@@ -8642,6 +8648,8 @@ public final class DuelEngine {
             return !com.ygocraft.engine.summon.MaterialRules.fusionFirst(c.data) && canBeFusionSummoned(c);
         }
 
+        @Override public boolean controlsUniqueCopy(CardInstance c) { return uniqueCopyControlled(c, controller); }
+
         @Override public boolean canBeFusionSummoned(CardInstance c) {
             return c.zone() == ZoneType.EXTRA_DECK && c.owner == controller && !prohibited(c) && !onlySynchroBan(controller) && !summonForbidden(true, controller)
                     && !summonBlocked(c, controller) && !warlordsForbid(c, controller)
@@ -10197,6 +10205,7 @@ public final class DuelEngine {
         }
         @Override public boolean activatedFromGraveyard(ChainLink link) { return graveyardLinks.contains(link.number()); }
         @Override public boolean activatedFromMonsterZone(ChainLink link) { return fieldMonsterLinks.contains(link.number()); }
+        @Override public boolean activatedBySpecialSummonedMonster(ChainLink link) { return specialMonsterLinks.contains(link.number()); }
 
         @Override public void setFaceDownAgain(CardInstance c) {
             if (c.zone() != ZoneType.SPELL_TRAP_ZONE || !c.isFaceUp()) return;
@@ -11359,6 +11368,7 @@ public final class DuelEngine {
 
         private boolean procedureSummon(CardInstance monster, List<CardInstance> materials, SummonType type, ZoneType materialsTo) {
             if (summonForbidden(true, controller) || summonBlocked(monster, controller) || warlordsForbid(monster, controller)) return false;
+            if (uniqueCopyControlled(monster, controller)) return false;          // « You can only control 1 … »
             if (type == SummonType.FUSION && ruleActive(EffectParts.RestrictionKind.NO_FUSION_SUMMONS)) return false;   // Non-Fusion Area
             if (type == SummonType.SYNCHRO && ruleActive(EffectParts.RestrictionKind.NO_SYNCHRO_SUMMONS)) return false;   // Discord
             if ((type == SummonType.SYNCHRO || type == SummonType.XYZ) && state.turnNumber() <= noSynchroXyzUntil) return false;
@@ -11434,6 +11444,10 @@ public final class DuelEngine {
                 case FUSION, RITUAL -> scripts.has(c.data.id());        // Fusion/Rituel : à effet seulement s'ils en ont un
                 default -> true;
             };
+        }
+
+        @Override public boolean canBeSpecialSummonedBy(CardInstance c, int player, BattlePosition pos) {
+            return !summonForbidden(true, player) && new Ctx(source, player, List.of()).canBeSpecialSummoned(c, pos);
         }
 
         @Override public boolean canBeSpecialSummoned(CardInstance c, BattlePosition pos) {

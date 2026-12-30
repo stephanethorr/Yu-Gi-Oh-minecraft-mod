@@ -2093,5 +2093,14 @@
   "ygocraft.ui.action.activate.procession": "Envoyer 2",
   "ygocraft.ui.action.activate.grave_crown": "Invoquer le Roi",
   "ygocraft.ui.action.activate.volt_search": "Chercher",
-  "ygocraft.ui.action.activate.inflate": "Gonfler"
+  "ygocraft.ui.action.activate.inflate": "Gonfler",
+  "ygocraft.select.add_polymerization": "Ajouter 1 « Polymérisation » de votre Cimetière à votre main ? (facultatif)",
+  "ygocraft.select.deck_to_graveyard": "Choisissez la carte à envoyer de votre Deck au Cimetière",
+  "ygocraft.select.hand_card_to_send": "Choisissez la carte de votre main à envoyer au Cimetière",
+  "ygocraft.ui.action.activate.bear#hand": "Poser Vendeur",
+  "ygocraft.ui.action.activate.bear#poly": "Reprendre Poly",
+  "ygocraft.ui.action.activate.grave_substitute": "Rendre, piocher",
+  "ygocraft.ui.action.activate.vend": "Jouet",
+  "ygocraft.ui.action.activate.owl#fuse": "Fusion (500 LP)",
+  "ygocraft.ui.action.activate.grave_sabres": "Ressusciter"
 }
