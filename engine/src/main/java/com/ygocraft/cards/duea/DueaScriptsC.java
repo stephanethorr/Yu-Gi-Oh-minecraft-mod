@@ -160,8 +160,8 @@ final class DueaScriptsC {
                 on("shuffle", TRIGGER).optional()
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && s.type() == SummonType.SYNCHRO
                                 && ctx.synchroMaterialAttributeCount(ctx.source(), MonsterRace.WYRM) > 0)
-                        .target(new Targeting(1, 99, (ctx, c) -> c.zone().isOnField(),
-                                (ctx, l) -> l.size() <= ctx.synchroMaterialAttributeCount(ctx.source(), MonsterRace.WYRM)))
+                        .target(Targeting.copying(ctx -> Targeting.upTo(
+                                ctx.synchroMaterialAttributeCount(ctx.source(), MonsterRace.WYRM), (x, c) -> c.zone().isOnField())))
                         .resolve(ctx -> {
                             for (CardInstance t : List.copyOf(ctx.targets())) if (ctx.isStillValidTarget(t)) ctx.shuffleIntoDeckOf(t, t.owner);
                         }),
