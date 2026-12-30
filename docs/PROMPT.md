@@ -27,6 +27,7 @@ CI : le job « mod » est découpé (serveur + 3 lots client), ~20 min. Durée s
 À FAIRE : corriger ce que le propriétaire signale après avoir essayé les nouveautés (ROADMAP case 29). Il a aussi montré de
 l'intérêt pour d'autres moyens d'aller au Royaume des Ombres (plus tard, seulement s'il le demande).
 MÉNAGE : à la fin, lance toujours le workflow « Ménage des branches » (case Supprimer), le propriétaire l'a redemandé.
+PARALLÈLE : d'autres sessions du propriétaire peuvent pousser sur main pendant la tienne : `git fetch` avant de pousser.
 LIMITE DE SESSIONS : un agent peut être créé mais refusé au démarrage ; lui envoyer un message quand un autre finit.
 
 EFFETS (priorité) : teste comme un joueur et dis comment ça rend à l'écran (effet proposé, cibles, bouton, depuis la
