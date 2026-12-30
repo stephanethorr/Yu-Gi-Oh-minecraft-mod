@@ -2384,5 +2384,9 @@
   "ygocraft.config.s.shadow_realm.fragment_exit": "Fragment exit",
   "ygocraft.config.s.shadow_realm.fragment_exit.desc": "Handing soul fragments to the Guardian brings the player back.",
   "ygocraft.config.s.shadow_realm.fragments_needed": "Fragments needed",
-  "ygocraft.config.s.shadow_realm.fragments_needed.desc": "Number of soul fragments to hand over."
+  "ygocraft.config.s.shadow_realm.fragments_needed.desc": "Number of soul fragments to hand over.",
+  "ygocraft.ui.action.activate.zombie_discard": "Discard",
+  "ygocraft.ui.action.activate.zombie_mill": "Send Zombie",
+  "ygocraft.ui.action.activate.grave_search": "Search",
+  "ygocraft.select.marmite_summon": "Special Summon the drawn card?"
 }

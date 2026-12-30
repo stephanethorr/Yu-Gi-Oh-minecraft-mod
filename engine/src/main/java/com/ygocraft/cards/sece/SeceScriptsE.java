@@ -492,7 +492,7 @@ final class SeceScriptsE {
                     if (back == 3) ctx.draw(ctx.controller(), 2);
                 }));
         // Marmiting Captain
-        add(r, 48737767L, on("marmite", EffectType.TRIGGER).optional().canMissTiming().drawsCards()
+        add(r, 48737767L, on("marmite", EffectType.TRIGGER).optional().canMissTiming().drawsCards().specialSummons()
                 .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid
                         && (s.type() == com.ygocraft.engine.summon.SummonType.NORMAL || s.type() == com.ygocraft.engine.summon.SummonType.TRIBUTE))
                 .condition(ctx -> !me(ctx).hand().isEmpty())
