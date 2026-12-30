@@ -1290,7 +1290,7 @@ public final class DuelEngine {
         return e != null && e.getKey() == c.incarnation() && c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp() && e.getValue().contains(kind);
     }
 
-    private final Map<Integer, int[]> synchroKinds = new HashMap<>();   // uid du Synchro → {incarnation, natures des non-Syntoniseurs}
+    private final Map<Integer, Integer> synchroKinds = new HashMap<>();   // uid du Synchro → natures des non-Syntoniseurs
 
     private void recordSynchroMaterials(CardInstance synchro, List<CardInstance> mats) {
         int kinds = 0;                                                      // Metaphys Horus
@@ -1300,7 +1300,7 @@ public final class DuelEngine {
             kinds |= (normal ? EffectContext.MATERIAL_NORMAL : EffectContext.MATERIAL_EFFECT)
                     | (c.data.monster().isPendulum() ? EffectContext.MATERIAL_PENDULUM : 0);
         }
-        synchroKinds.put(synchro.uid, new int[]{synchro.incarnation(), kinds});
+        synchroKinds.put(synchro.uid, kinds);                               // validité : synchroSummoned
         synchroMaterials.put(synchro.uid, mats.stream().map(c -> new int[]{c.uid, state.card(c.uid) == null ? -1 : state.card(c.uid).incarnation()}).toList());
     }
 
@@ -9657,8 +9657,7 @@ public final class DuelEngine {
             return (int) tributedForSummon.get(controller).stream().filter(filter).count();
         }
         @Override public int synchroNonTunerKinds(CardInstance c) {
-            int[] k = synchroKinds.get(c.uid);
-            return k != null && k[0] == c.incarnation() && Integer.valueOf(c.incarnation()).equals(synchroSummoned.get(c.uid)) ? k[1] : 0;
+            return Integer.valueOf(c.incarnation()).equals(synchroSummoned.get(c.uid)) ? synchroKinds.getOrDefault(c.uid, 0) : 0;
         }
         @Override public void unaffectedByOtherCardsThisTurn(CardInstance c) {
             if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp() || shielded(c)) return;

@@ -509,8 +509,8 @@ final class SeceScriptsF {
 
     private static EffectDefinition.Builder synchroKind(String key, int kind) {
         return on(key, EffectType.TRIGGER).optional().allowedInDamageStep()
-                .when((ctx, e) -> summonedSelf(ctx, e) && ((DuelEvent.Summoned) e).type() == SummonType.SYNCHRO)
-                .condition(ctx -> (ctx.synchroNonTunerKinds(ctx.source()) & kind) != 0);
+                .when((ctx, e) -> summonedSelf(ctx, e) && ((DuelEvent.Summoned) e).type() == SummonType.SYNCHRO
+                        && (ctx.synchroNonTunerKinds(ctx.source()) & kind) != 0);      // « condition » reste libre pour chaque effet
     }
 
     private static List<CardInstance> jinzos(EffectContext ctx) {
