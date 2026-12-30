@@ -2110,5 +2110,13 @@
   "ygocraft.ui.action.activate.grave_freight": "Search Machine",
   "ygocraft.ui.action.activate.fetch": "Set Spell",
   "ygocraft.ui.action.activate.guiding_revive": "Revive",
-  "ygocraft.select.same_name_model": "Choose the name to Summon from your Deck"
+  "ygocraft.select.same_name_model": "Choose the name to Summon from your Deck",
+  "ygocraft.ui.action.activate.negate_lock": "Negate all",
+  "ygocraft.ui.action.activate.parting": "Recover",
+  "ygocraft.ui.action.activate.wall_block": "Negate attack",
+  "ygocraft.ui.action.activate.grave_break": "DEF damage",
+  "ygocraft.ui.action.activate.grave_cannon": "Negate effect",
+  "ygocraft.ui.action.activate.grave_decree": "Change Attr.",
+  "ygocraft.ui.action.activate.fold": "Set face-down",
+  "ygocraft.ui.action.activate.unfold": "Destroy S/T"
 }

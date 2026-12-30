@@ -2175,7 +2175,13 @@ public final class DuelEngine {
 
     private static final int MUTE_ALL = 2;
 
-    private boolean muted(int player) { return mutedPlayer == MUTE_ALL || mutedPlayer == player; }
+    private boolean muted(int player) { return mutedPlayer == MUTE_ALL || mutedPlayer == player || damageStepMuted == player; }
+
+    /** « … until the end of the Damage Step » (Geargiagear Gigant XG) : joueur muet et cartes annulées (uid → incarnation). */
+    private int damageStepMuted = -1;
+    private final Map<Integer, Integer> damageStepNegated = new HashMap<>();
+
+    private void endDamageStepLocks() { damageStepMuted = -1; damageStepNegated.clear(); }
 
     private boolean canActivate(int player, CardInstance c, EffectDefinition e) {
         if (!e.type().isActivated() || e.type().isTriggerLike()) return false; // déclencheurs : via pendingTriggers
@@ -4062,7 +4068,8 @@ public final class DuelEngine {
             if (c.zone() == ZoneType.MONSTER_ZONE && c.incarnation() == (Integer) m[1]) c.addStatModifier(-(Integer) m[2], -(Integer) m[3]);
         }
         // Armades : ses interdictions durent jusqu'à la fin de la Damage Step, déclencheurs des monstres détruits compris
-        if (pendingAttack != null && anyDeclares(EffectParts.RestrictionKind.MONSTER_EFFECTS_CANNOT_BE_ACTIVATED)) collectTriggers();
+        if (pendingAttack != null && (damageStepMuted >= 0 || anyDeclares(EffectParts.RestrictionKind.MONSTER_EFFECTS_CANNOT_BE_ACTIVATED))) collectTriggers();
+        endDamageStepLocks();
         pendingAttack = null;
         punch = null;
         graveLockVictims.clear();
@@ -6028,6 +6035,8 @@ public final class DuelEngine {
     /** Type actuel d'un monstre, effets compris (DNA Surgery, Parasite Paracide). */
     public MonsterRace currentRace(CardInstance c) { return raceOf(c); }
 
+    public com.ygocraft.engine.card.Attribute currentAttribute(CardInstance c) { return attributeOf(c); }
+
     /** Sacrifice : noté avec le Type du monstre à ce moment (Super Rejuvenation). */
     private final Map<Integer, Integer> tributedLife = new HashMap<>();   // uid → incarnation née du Sacrifice
 
@@ -6379,7 +6388,7 @@ public final class DuelEngine {
                 && hasOwnRule(c, EffectParts.RestrictionKind.SKIPS_NEXT_BATTLE_PHASE_WHEN_IT_LEAVES))
             new Ctx(c, c.controller(), List.of()).beforeNextDraw(c.controller(), later -> later.noBattlePhaseThisTurn());
         leftFieldController.put(c, c.controller());
-        if (c.data.isMonster() && c.isFaceUp() && effectsNegated(c)) leftFieldNegated.add(c); else leftFieldNegated.remove(c);
+        if (c.isFaceUp() && effectsNegated(c)) leftFieldNegated.add(c); else leftFieldNegated.remove(c);   // Magies et Pièges aussi (Oasis)
         if (c.data.isMonster()) {
             leftFieldWater.put(c, new Ctx(c, c.controller(), List.of()).hasAttribute(c, com.ygocraft.engine.card.Attribute.WATER));
             leftFieldRace.put(c, raceOf(c));
@@ -7505,6 +7514,7 @@ public final class DuelEngine {
         Integer victim = negatedVictims.get(c.uid);                     // Dark Ruler Ha Des, Twin-Headed Wolf
         if (victim != null && victim == c.incarnation()) return true;
         if (!c.zone().isOnField() || !c.isFaceUp()) return false;
+        if (damageStepNegated.getOrDefault(c.uid, -1) == c.incarnation()) return true;   // Geargiagear Gigant XG
         if (scriptureActive() && c.uid != scriptureUid) return true;                      // Forbidden Scripture
         if (state.phase() == Phase.BATTLE) {                                              // Double Tool C&D
             int[] bp = cardCounters.get(c.uid + ":" + NEGATED_BATTLE_PHASE);
@@ -7517,7 +7527,7 @@ public final class DuelEngine {
                 || negatedByFieldRule(c)                                   // Gate Blocker : Magies de Terrain
                 || (c.data.spellType() == SpellType.EQUIP && trapRuleActive(EffectParts.RestrictionKind.NEGATE_EQUIPS));
         if (c.zone() == ZoneType.SPELL_TRAP_ZONE && c.data.isMonster())          // monstre devenu Carte d'Équipement
-            return negatedCategoryThisTurn(EffectContext.NegatedCategory.EQUIP_CARDS) || trapRuleActive(EffectParts.RestrictionKind.NEGATE_EQUIPS);
+            return negatedCategoryThisTurn(EffectContext.NegatedCategory.EQUIP_CARDS) || negatedThisTurnByFilter(c) || trapRuleActive(EffectParts.RestrictionKind.NEGATE_EQUIPS);
         return flipEffectsNegated(c);
     }
 
@@ -11802,6 +11812,14 @@ public final class DuelEngine {
             events.add(new DuelEvent.SummonNegated(monster.uid));
             banish(monster);
             monster.clearProperlySummoned();
+        }
+
+        @Override public void muteUntilDamageStepEnds(int player) { silentMutation = true; damageStepMuted = player; }
+
+        @Override public void negateEffectsUntilDamageStepEnds(CardInstance c) {
+            if (!c.zone().isOnField() || !c.isFaceUp() || shielded(c)) return;
+            silentMutation = true;
+            damageStepNegated.put(c.uid, c.incarnation());
         }
 
         @Override public void negateEffects(CardInstance c) {

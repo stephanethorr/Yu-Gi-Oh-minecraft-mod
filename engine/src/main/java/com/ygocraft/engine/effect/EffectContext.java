@@ -1720,6 +1720,12 @@ public interface EffectContext {
     /** Ce joueur n'active plus rien jusqu'au retour à l'état libre (Evo-Karma, après une Invocation). */
     void muteUntilOpenState(int player);
 
+    /** « your opponent cannot activate cards or effects » jusqu'à la fin de la Damage Step (Geargiagear Gigant XG). */
+    void muteUntilDamageStepEnds(int player);
+
+    /** « negate the effects of [cette carte face recto] » jusqu'à la fin de la Damage Step. */
+    void negateEffectsUntilDamageStepEnds(CardInstance c);
+
     /** Nombre de fois que {@code player} a subi des dommages d'effet ce tour-ci. */
     int effectDamageCountThisTurn(int player);
 

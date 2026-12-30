@@ -2110,5 +2110,13 @@
   "ygocraft.ui.action.activate.grave_freight": "Chercher Machine",
   "ygocraft.ui.action.activate.fetch": "Poser Magie",
   "ygocraft.ui.action.activate.guiding_revive": "Ressusciter",
-  "ygocraft.select.same_name_model": "Choisissez le nom à Invoquer depuis le Deck"
+  "ygocraft.select.same_name_model": "Choisissez le nom à Invoquer depuis le Deck",
+  "ygocraft.ui.action.activate.negate_lock": "Annuler tout",
+  "ygocraft.ui.action.activate.parting": "Récupérer",
+  "ygocraft.ui.action.activate.wall_block": "Annuler attaque",
+  "ygocraft.ui.action.activate.grave_break": "Dommages DEF",
+  "ygocraft.ui.action.activate.grave_cannon": "Annuler effet",
+  "ygocraft.ui.action.activate.grave_decree": "Changer Attribut",
+  "ygocraft.ui.action.activate.fold": "Face verso",
+  "ygocraft.ui.action.activate.unfold": "Détruire M/P"
 }
