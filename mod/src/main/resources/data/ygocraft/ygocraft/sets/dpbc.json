@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "DPBC",
+  "name": {
+    "en": "Duelist Pack: Battle City"
+  },
+  "release_date": "2015-06-19",
+  "region": "TCG",
+  "category": "classic",
+  "card_count": 47,
+  "cards": "ygocraft:cards/dpbc.json",
+  "boosters": [
+    "ygocraft:dpbc_classic"
+  ],
+  "cover_card": 10000080
+}

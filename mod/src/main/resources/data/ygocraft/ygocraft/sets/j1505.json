@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "J1505",
+  "name": {
+    "en": "Weekly Shonen Jump April 2015 membership promotional card"
+  },
+  "release_date": "2015-05-07",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/j1505.json",
+  "boosters": [
+    "ygocraft:j1505_special"
+  ],
+  "cover_card": 1686814
+}

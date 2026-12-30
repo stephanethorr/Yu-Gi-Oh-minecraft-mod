@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "CROS",
+  "name": {
+    "en": "Crossed Souls"
+  },
+  "release_date": "2015-05-14",
+  "region": "TCG",
+  "category": "classic",
+  "card_count": 100,
+  "cards": "ygocraft:cards/cros.json",
+  "boosters": [
+    "ygocraft:cros_classic"
+  ],
+  "cover_card": 59438930
+}

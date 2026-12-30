@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "YS15",
+  "name": {
+    "en": "2-Player Starter Deck: Yuya & Declan"
+  },
+  "release_date": "2015-05-28",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 40,
+  "cards": "ygocraft:cards/ys15.json",
+  "boosters": [
+    "ygocraft:ys15_special"
+  ],
+  "cover_card": 56619314
+}

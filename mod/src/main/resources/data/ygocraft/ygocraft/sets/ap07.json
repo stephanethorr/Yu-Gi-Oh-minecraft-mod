@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "AP07",
+  "name": {
+    "en": "Astral Pack Seven"
+  },
+  "release_date": "2015-06-04",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 27,
+  "cards": "ygocraft:cards/ap07.json",
+  "boosters": [
+    "ygocraft:ap07_special"
+  ],
+  "cover_card": 91949988
+}

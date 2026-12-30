@@ -502,7 +502,13 @@ public final class SealedBoosters {
             new Bundled("ygocraft:thsf_classic", "The Secret Forces"),
             new Bundled("ygocraft:j1502_special", "Weekly Shonen Jump February 2015 membership promotional card"),
             new Bundled("ygocraft:yf07_special", "Yu-Gi-Oh! 5D's Volume 7 promotional card"),
-            new Bundled("ygocraft:pgl2_special", "Premium Gold: Return of the Bling"));
+            new Bundled("ygocraft:pgl2_special", "Premium Gold: Return of the Bling"),
+            new Bundled("ygocraft:wsup_classic", "World Superstars"),
+            new Bundled("ygocraft:j1505_special", "Weekly Shonen Jump April 2015 membership promotional card"),
+            new Bundled("ygocraft:cros_classic", "Crossed Souls"),
+            new Bundled("ygocraft:ys15_special", "2-Player Starter Deck: Yuya & Declan"),
+            new Bundled("ygocraft:ap07_special", "Astral Pack Seven"),
+            new Bundled("ygocraft:dpbc_classic", "Duelist Pack: Battle City"));
 
     /**
      * Ce qui peut se trouver tout seul (coffres, Booster aléatoire) : les extensions principales seulement, ni produit
