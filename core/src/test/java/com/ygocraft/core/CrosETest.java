@@ -156,6 +156,20 @@ class CrosETest {
     }
 
     @Test
+    void sophia_effet_de_defausse_sans_limite_par_tour() {
+        RealDuel d = fresh();
+        CardInstance one = d.hand(SOPHIA, 0), two = d.hand(SOPHIA, 0);
+        d.hand(MIRROR, 0);
+        d.hand(MIRROR, 0);
+        d.activate(0, one);
+        d.settle();
+        d.activate(0, two);
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, one));
+        assertEquals(ZoneType.GRAVEYARD, zone(d, two));
+    }
+
+    @Test
     void sophia_bannit_tout_le_reste_et_bloque_les_invocations() {
         RealDuel d = fresh();
         CardInstance sophia = d.hand(SOPHIA, 0), mirror = d.hand(MIRROR, 0);
@@ -437,6 +451,24 @@ class CrosETest {
             int roll = d.events(com.ygocraft.engine.event.DuelEvent.DiceRolled.class).getLast().value();
             assertEquals(roll, d.e.effectiveLevel(now(d, dead)), "dé " + roll);
         }
+    }
+
+    @Test
+    void diceversity_un_bonus_anterieur_qui_part_ne_rebaisse_pas_le_niveau() {
+        RealDuel d = fresh();
+        CardInstance lanius = d.hand("Raidraptor - Mimicry Lanius", 0), dice = d.setCard("Diceversity", 0);
+        d.ok(0, new Action.NormalSummon(lanius.uid, List.of()));
+        d.settle();
+        d.activate(0, lanius, "mimic_levels");
+        d.settle();
+        d.activate(0, dice);
+        d.settle();
+        d.activate(0, dice, "dice", lanius);
+        d.settle();
+        int roll = d.events(com.ygocraft.engine.event.DuelEvent.DiceRolled.class).getLast().value();
+        assertEquals(roll, d.e.effectiveLevel(now(d, lanius)));
+        d.endTurn();                                                       // le +1 « ce tour » expire
+        assertEquals(roll, d.e.effectiveLevel(now(d, lanius)), "dé " + roll);
     }
 
     @Test

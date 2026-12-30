@@ -1670,6 +1670,8 @@ public interface EffectContext {
 
     /** Compteur : modification permanente du Niveau tant que le monstre reste face recto sur le Terrain (Greed Quasar, Level Retuner). */
     String LEVEL_COUNTER = "level_mod";
+    /** « Son Niveau devient {@code level} » : efface les modifications de Niveau antérieures (Diceversity). */
+    void setLevelErasingPrior(CardInstance c, int level);
     /** Numéro du tour où la carte « cannot be used as Synchro Material this turn » (Cherry Inmato). */
     String NO_SYNCHRO_COUNTER = "no_synchro";
     /** Compteur : traité comme Syntoniseur tant que le monstre reste face recto sur le Terrain (Natural Tune). */

@@ -155,6 +155,8 @@ public final class DuelEngine {
     private final Set<String> specialSummonTriggers = new HashSet<>(); // « uid:effet » déclenchés par une Invocation Spéciale (Swallow Flip)
     private final Set<Integer> specialSummonLinks = new HashSet<>();
     private int[] negatedAttacker;   // {uid, incarnation} de la dernière attaque annulée (Double or Nothing!)
+    /** uid → {incarnation, bonus de Niveau effacés par un « devient Niveau N » ({@code EffectContext#setLevelErasingPrior})}. */
+    private final Map<Integer, Object[]> levelErased = new HashMap<>();
     private final Map<Integer, int[]> levelLoss = new HashMap<>();     // uid → {incarnation, Niveaux perdus} (Descending Lost Star)
     private final Set<Integer> doubledDamageLinks = new HashSet<>();   // dommages renvoyés ET doublés (Crimson Fire)
     private int protectedBattle = -1;                                  // attaque dont les monstres ne sont pas détruits (Fake Explosion)
@@ -7190,11 +7192,20 @@ public final class DuelEngine {
     }
 
     private int restrictions(CardInstance target, EffectParts.RestrictionKind kind) {
+        return restrictions(target, kind, Set.of(), null);
+    }
+
+    /** {@code skip} : sources ignorées (bonus de Niveau effacés) ; {@code seen} reçoit les sources comptées. */
+    private int restrictions(CardInstance target, EffectParts.RestrictionKind kind, Set<?> skip, Set<Object> seen) {
         int n = materialRule(target, kind) ? 1 : 0;
         for (Object[] f : floatingRestrictions)                  // « this turn » (A Feint Plan), même source partie
             if ((int) f[0] >= state.turnNumber() && f[1] == kind && !shieldedFrom(target, (CardInstance) f[3]) && !lowerLevelShield(target, (CardInstance) f[3])
                     && ((EffectParts.CardFilter) f[2]).test(new Ctx((CardInstance) f[3], (int) f[4], List.of()), target)
-                    && !ignoresTrapRule((CardInstance) f[3], target, kind) && !ignoresHoleTrap((CardInstance) f[3], target) && !ignoresSpellRule((CardInstance) f[3], (int) f[4], target, kind)) n++;
+                    && !ignoresTrapRule((CardInstance) f[3], target, kind) && !ignoresHoleTrap((CardInstance) f[3], target) && !ignoresSpellRule((CardInstance) f[3], (int) f[4], target, kind)
+                    && !skip.contains(f)) {
+                n++;
+                if (seen != null) seen.add(f);
+            }
         if (!anyDeclares(kind)) return n;
         for (CardInstance src : state.allCards()) {
             if (!src.zone().isOnField() || !src.isFaceUp() || !mayDeclare(src, kind)) continue;
@@ -7203,7 +7214,11 @@ public final class DuelEngine {
                 if (shieldedFrom(target, src)) continue;
                 if (src.data.isTrap() && !PLAYER_PROTECTIONS.contains(kind) && ignoresTraps(target)) continue;     // Wildheart
                 if (e.restriction().affected().test(new Ctx(src, src.controller(), List.of()), target)
-                        && !ignoresSpellRule(src, src.controller(), target, kind)) n++;
+                        && !ignoresSpellRule(src, src.controller(), target, kind)
+                        && !skip.contains(src.uid + ":" + src.incarnation())) {
+                    n++;
+                    if (seen != null) seen.add(src.uid + ":" + src.incarnation());
+                }
             }
         }
         return n;
@@ -7269,6 +7284,7 @@ public final class DuelEngine {
         cardCounters.remove(c.uid + ":" + EffectContext.LEVEL_COUNTER);
         cardCounters.remove(c.uid + ":" + LEVEL_FIXED_KEY);
         cardCounters.remove(c.uid + ":" + LEVEL_FINAL_KEY);
+        levelErased.remove(c.uid);
         silencedMonsters.remove(c.uid);        // Cyber Network : perdu face verso (RESET_TURN_SET)
         cardCounters.keySet().removeIf(k -> k.startsWith(c.uid + ":eot:"));
         cardCounters.keySet().removeIf(k -> k.startsWith(c.uid + ":ban:"));      // Number 18 : noms choisis
@@ -8218,12 +8234,33 @@ public final class DuelEngine {
         if (c.zone() == ZoneType.MONSTER_ZONE) for (var bonus : equipLevels.entrySet()) {          // Spellbook of Life
             CardInstance eq = state.card(bonus.getKey());
             if (eq != null && eq.incarnation() == bonus.getValue()[0] && eq.isFaceUp() && Integer.valueOf(c.uid).equals(eq.equippedToUid())
-                    && !effectsNegated(eq)) base += bonus.getValue()[1];
+                    && !effectsNegated(eq) && !erased(c).contains(eq.uid + ":" + eq.incarnation())) base += bonus.getValue()[1];
         }
-        if (c.zone() == ZoneType.MONSTER_ZONE) base += levelsAdded(c);
-        return Math.max(1, base + restrictions(c, EffectParts.RestrictionKind.LEVEL_PLUS_ONE)
-                - restrictions(c, EffectParts.RestrictionKind.LEVEL_MINUS_ONE)
-                - 2 * restrictions(c, EffectParts.RestrictionKind.LEVEL_MINUS_TWO));
+        Set<?> old = erased(c);
+        if (c.zone() == ZoneType.MONSTER_ZONE && !old.contains(c.uid + ":" + c.incarnation())) base += levelsAdded(c);
+        return Math.max(1, base + restrictions(c, EffectParts.RestrictionKind.LEVEL_PLUS_ONE, old, null)
+                - restrictions(c, EffectParts.RestrictionKind.LEVEL_MINUS_ONE, old, null)
+                - 2 * restrictions(c, EffectParts.RestrictionKind.LEVEL_MINUS_TWO, old, null));
+    }
+
+    private Set<?> erased(CardInstance c) {
+        Object[] v = levelErased.get(c.uid);
+        return v != null && (int) v[0] == c.incarnation() ? (Set<?>) v[1] : Set.of();
+    }
+
+    /** « Son Niveau devient N » (CHANGE_LEVEL) : les bonus déjà là sont effacés, ceux qui viendront s'ajoutent. */
+    private void eraseLevelBonuses(CardInstance c) {
+        Set<Object> old = new java.util.HashSet<>();
+        for (var kind : List.of(EffectParts.RestrictionKind.LEVEL_PLUS_ONE, EffectParts.RestrictionKind.LEVEL_MINUS_ONE,
+                EffectParts.RestrictionKind.LEVEL_MINUS_TWO)) restrictions(c, kind, Set.of(), old);
+        for (Integer uid : equipLevels.keySet()) {
+            CardInstance eq = state.card(uid);
+            if (eq != null && Integer.valueOf(c.uid).equals(eq.equippedToUid())) old.add(eq.uid + ":" + eq.incarnation());
+        }
+        if (levelsAdded(c) != 0) old.add(c.uid + ":" + c.incarnation());
+        levelErased.put(c.uid, new Object[]{c.incarnation(), old});
+        levelLoss.remove(c.uid);
+        cardCounters.remove(c.uid + ":" + EffectContext.LEVEL_COUNTER);
     }
 
     /** {@link EffectParts.RestrictionKind#LEVEL_PLUS_LEVELS_OF} : total des Niveaux des monstres que la carte additionne. */
@@ -11714,6 +11751,12 @@ public final class DuelEngine {
         @Override public int previousCardCounter(CardInstance c, String key) {
             int[] v = cardCounters.get(c.uid + ":" + key);
             return v == null || v[0] != c.incarnation() - 1 ? 0 : v[1];
+        }
+
+        @Override public void setLevelErasingPrior(CardInstance c, int level) {
+            silentMutation = true;
+            eraseLevelBonuses(c);
+            setCardCounter(c, LEVEL_FIXED_KEY, level);
         }
 
         @Override public void setCardCounter(CardInstance c, String key, int value) {
