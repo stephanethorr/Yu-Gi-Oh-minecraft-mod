@@ -100,9 +100,12 @@ class TutorialTest {
     void pendules() {
         start(Lesson.PENDULUM);
         play(new Action.ActivatePendulumScale(mine("Stargazer Magician").uid, com.ygocraft.engine.state.PlayerState.PENDULUM_LEFT));
+        while (!e.state().chain().isEmpty()) play(new Action.Pass());
         play(new Action.ActivatePendulumScale(mine("Timegazer Magician").uid, com.ygocraft.engine.state.PlayerState.PENDULUM_RIGHT));
+        while (!e.state().chain().isEmpty()) play(new Action.Pass());
         assertEquals(2, step);
         play(new Action.PendulumSummon(List.of(mine("Celtic Guardian").uid, mine("Summoned Skull").uid)));
+        play(new Action.Select(List.of()));                                       // aucun en Défense
         assertEquals(3, step);
         endTurn();
         attack("Summoned Skull", Action.DeclareAttack.DIRECT);
