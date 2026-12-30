@@ -1174,6 +1174,11 @@ public interface EffectContext {
      */
     boolean wasTributeSummoned(CardInstance c);
 
+    /** Sur le Terrain sans y avoir été Invoqué Spécialement : « Normal Summoned/Set » (Flip comprise). */
+    boolean wasNormalSummonedOrSet(CardInstance c);
+    /** « Send to the Graveyard » par le jeu (REASON_RULE) : aucune insensibilité ne l'empêche. */
+    void sendToGraveyardByRule(CardInstance c);
+
     /** Monstres de {@code player} envoyés du Terrain au Cimetière ce tour-ci (et qui y sont encore) : A Deal with Dark Ruler. */
     List<CardInstance> monstersSentToGraveyardThisTurn(int player);
     /** Un monstre de votre Terrain est allé dans votre Cimetière ce tour, même s'il n'y est plus (Last Will). */

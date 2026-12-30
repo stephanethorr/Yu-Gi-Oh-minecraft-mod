@@ -622,7 +622,7 @@ public final class DuelEngine {
             if (tc == null || tc.zone() != ZoneType.MONSTER_ZONE || tc.controller() != player && tc != lent && !stormTributable(player, tc) || cannotBeTributed(tc, true)) return E_TRIBUTES;
             if (tributeOnlyFor.containsKey(tc.uid) && !com.ygocraft.engine.effect.Filters.isArchetype(c, tributeOnlyFor.get(tc.uid))) return E_TRIBUTES;
             if (hasOwnRule(tc, EffectParts.RestrictionKind.TRIBUTABLE_ONLY_FOR) && !ownRuleAllows(tc, EffectParts.RestrictionKind.TRIBUTABLE_ONLY_FOR, c)) return E_TRIBUTES;
-            if (!set && hasOwnRule(c, EffectParts.RestrictionKind.TRIBUTES_MUST_MATCH) && !ownRuleAllows(c, EffectParts.RestrictionKind.TRIBUTES_MUST_MATCH, tc)) return E_TRIBUTES;
+            if ((!set || hasOwnRule(c, EffectParts.RestrictionKind.NEEDS_THREE_TRIBUTES)) && hasOwnRule(c, EffectParts.RestrictionKind.TRIBUTES_MUST_MATCH) && !ownRuleAllows(c, EffectParts.RestrictionKind.TRIBUTES_MUST_MATCH, tc)) return E_TRIBUTES;
             worth += tributeWorth(tc, c);
         }
         if (tributeUids.stream().map(state::card).filter(t -> t != lent && t.controller() != player).count() > 1) return E_TRIBUTES;   // Stormforth : 1 seul
@@ -861,6 +861,9 @@ public final class DuelEngine {
         if (summoned.data.isMonster() && effectiveLevel(summoned) >= 7                       // Advance Force
                 && state.allCards().stream().anyMatch(src -> src.zone().isOnField() && src.isFaceUp() && src.controller() == summoned.controller()
                 && !effectsNegated(src) && ownRuleAllows(src, EffectParts.RestrictionKind.DOUBLE_TRIBUTE_FOR_HIGH, tribute))) return 2;
+        for (CardInstance eq : state.allCards())                                            // Saqlifice
+            if (eq.zone() == ZoneType.SPELL_TRAP_ZONE && eq.isFaceUp() && Integer.valueOf(tribute.uid).equals(eq.equippedToUid())
+                    && !effectsNegated(eq) && ownRuleAllows(eq, EffectParts.RestrictionKind.EQUIP_DOUBLE_TRIBUTE, summoned)) return 2;
         if (!tribute.isFaceUp() || effectsNegated(tribute)) return 1;
         for (EffectDefinition e : effectsOf(tribute))
             if (e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.DOUBLE_TRIBUTE
@@ -1853,7 +1856,8 @@ public final class DuelEngine {
                     : EffectParts.RestrictionKind.OPPONENT_SPECIAL_SUMMON_BLOCKED;
             for (EffectDefinition e : effectsOf(src))
                 if (e.restriction() != null && e.restriction().kind() == kind
-                        && !effectsNegated(src) && e.restriction().affected().test(new Ctx(src, src.controller(), List.of()), monster)) return true;
+                        && (e.key().endsWith("_unnegatable") || !effectsNegated(src))          // « This effect cannot be negated »
+                        && e.restriction().affected().test(new Ctx(src, src.controller(), List.of()), monster)) return true;
         }
         return false;
     }
@@ -1940,6 +1944,9 @@ public final class DuelEngine {
     /** « Les effets de monstre ne peuvent pas être activés » : vaut aussi pour les déclencheurs et les FLIP. */
     /** Spell Wall : Invocation d'un Magicien qui ne peut pas être annulée. */
     private boolean summonCannotBeNegated(CardInstance m) { return guardedSummon(m) || restricted(m, EffectParts.RestrictionKind.SUMMONS_CANNOT_BE_NEGATED); }
+
+    /** Invoqués Spécialement (uid → incarnation) : tout autre monstre du Terrain a été Invoqué Normalement ou Posé. */
+    private final Map<Integer, Integer> specialIncarnations = new HashMap<>();
 
     /** Noble Knight Eachtar : Invocations protégées par un Matériel (uid → incarnation). */
     private final Map<Integer, Integer> guardedSummons = new HashMap<>();
@@ -5064,6 +5071,7 @@ public final class DuelEngine {
                     normalOrSpecialTurn.put(s.uid(), state.turnNumber());
                 }
                 turnSummons.put(s.uid(), new int[]{state.card(s.uid()).incarnation(), state.turnNumber(), s.type().isSpecial() ? 1 : 0, s.type().ordinal()});
+                if (s.type().isSpecial()) specialIncarnations.put(s.uid(), state.card(s.uid()).incarnation());
                 lastSummonTurn[s.player()] = state.turnNumber();
                 countSummon(s.player());
                 if (s.type().isSpecial()) specialSummons.add(new Object[]{state.turnNumber(), s.player(), state.card(s.uid()).data});
@@ -7331,7 +7339,7 @@ public final class DuelEngine {
         Object[] other = otherSpellTrapShield(monster);                       // Sonic Boom : tout sauf sa source
         if (other != null) return other[2] != spell && (spell.data.isSpell() || spell.data.isTrap());
         if (spell.data.isTrap()) return ignoresTraps(monster);                 // Elemental HERO Wildheart
-        if (!spell.data.isSpell()) return false;
+        if (!spell.data.isSpell() && !inPendulumZone(spell)) return false;      // en zone Pendule : effet de Magie
         if (immuneNow(monster)) return true;
         return restricted(monster, EffectParts.RestrictionKind.UNAFFECTED_BY_SPELLS)
                 || spellController != monster.controller() && restricted(monster, EffectParts.RestrictionKind.UNAFFECTED_BY_OPPONENT_SPELLS)
@@ -7351,6 +7359,7 @@ public final class DuelEngine {
 
     /** Lone Wolf : le monstre ignore les effets des monstres de l'adversaire de son contrôleur. */
     private boolean ignoresMonster(CardInstance source, int sourceController, CardInstance target) {
+        if (inPendulumZone(source)) return false;
         if (source.data.isMonster() && source != target && immuneNow(target)) return true;
         if (source != target && sourceController != target.controller() && opponentImmune(target)) return true;
         if (source.data.isMonster() && source.data.monster().isXyz() && source != target
@@ -7599,6 +7608,7 @@ public final class DuelEngine {
         if (set != null && set[0] == state.turnNumber()) base = set[1];
         if (c.zone() == ZoneType.MONSTER_ZONE && restricted(c, EffectParts.RestrictionKind.LEVEL_BECOMES_SEVEN)) base = 7;
         if (c.zone() == ZoneType.MONSTER_ZONE && restricted(c, EffectParts.RestrictionKind.LEVEL_BECOMES_FIVE)) base = 5;
+        if (c.zone() == ZoneType.MONSTER_ZONE && restricted(c, EffectParts.RestrictionKind.LEVEL_BECOMES_FOUR)) base = 4;
         if (c.zone() == ZoneType.MONSTER_ZONE) base += counter(c, EffectContext.LEVEL_COUNTER);      // Greed Quasar, Level Retuner
         int[] loss = levelLoss.get(c.uid);
         if (loss != null && loss[0] == c.incarnation() && c.zone() == ZoneType.MONSTER_ZONE) base -= loss[1];
@@ -8071,7 +8081,16 @@ public final class DuelEngine {
             // shortcut: les restrictions continues de monstres adverses (pas leurs auras d'ATK/DEF) touchent encore ce monstre ; à revoir si une carte du pool le montre.
             return !paying && !negatingSummon && source != null && target.zone() == ZoneType.MONSTER_ZONE && (shieldedFrom(target, source)
                     || ignoresSpell(source, controller, target) || ignoresMonster(source, controller, target) || ignoresHoleTrap(source, target)
+                    || lowerLevelActivation(target)
                     || targetImmune().contains(lifeKey(target)));
+        }
+
+        /** Qliphort : effet de monstre activé (maillon en cours) d'un Niveau/Rang d'origine inférieur au Niveau de la cible. */
+        private boolean lowerLevelActivation(CardInstance target) {
+            return resolving != null && resolving.source() == source && source != target && source.data.isMonster() && !inPendulumZone(source)
+                    && restricted(target, EffectParts.RestrictionKind.UNAFFECTED_BY_LOWER_LEVEL_ACTIVATIONS)
+                    && !source.data.monster().isLink()
+                    && (source.data.monster().isXyz() ? source.data.monster().rank() : source.data.monster().level()) < effectiveLevel(target);
         }
 
         /** Monstres insensibles au ciblage visés par l'effet de monstre en cours, ou par celui qui a posé l'effet différé qui agit. */
@@ -9434,6 +9453,15 @@ public final class DuelEngine {
         @Override public int tributeSummonMaterialsThisTurn() { return tributeSummonMaterials[controller]; }
         @Override public void markProperlySummoned(CardInstance c) { c.markProperlySummoned(); }
 
+        @Override public boolean wasNormalSummonedOrSet(CardInstance c) {
+            return c != null && c.zone() == ZoneType.MONSTER_ZONE && c.data.isMonster() && !c.isToken()
+                    && !Integer.valueOf(c.incarnation()).equals(specialIncarnations.get(c.uid));
+        }
+
+        @Override public void sendToGraveyardByRule(CardInstance c) {
+            if (c.zone() == ZoneType.HAND || c.zone() == ZoneType.MONSTER_ZONE) moveCard(c, ZoneType.GRAVEYARD, -1);
+        }
+
         @Override public boolean wasTributeSummoned(CardInstance c) {
             return c != null && c.zone() == ZoneType.MONSTER_ZONE && cardCounter(c, TRIBUTE_SUMMONED_KEY) == 1;
         }
@@ -10232,7 +10260,8 @@ public final class DuelEngine {
         /** Dodger Dragon (Invocation Normale) ; Sophia (toute Invocation). */
         private boolean summonNegationProof(CardInstance monster) {
             return summonCannotBeNegated(monster) || hasOwnRule(monster, EffectParts.RestrictionKind.SUMMON_CANNOT_BE_NEGATED)
-                    || hasOwnRule(monster, EffectParts.RestrictionKind.NORMAL_SUMMON_CANNOT_BE_NEGATED) && beingNormalSummoned(monster);
+                    || (hasOwnRule(monster, EffectParts.RestrictionKind.NORMAL_SUMMON_CANNOT_BE_NEGATED)
+                    || restricted(monster, EffectParts.RestrictionKind.NORMAL_SUMMONS_OF_CANNOT_BE_NEGATED)) && beingNormalSummoned(monster);
         }
 
         @Override public void negateSummon(CardInstance monster) {
