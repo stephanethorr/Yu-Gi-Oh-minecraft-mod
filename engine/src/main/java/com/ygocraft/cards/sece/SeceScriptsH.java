@@ -76,7 +76,7 @@ final class SeceScriptsH {
                     return m == null ? 0 : 100 * ctx.level(m);
                 }, ctx -> 0),
                 on("ward", CONTINUOUS).restriction(RestrictionKind.UNAFFECTED_BY_TRAPS_AURA, (ctx, c) -> c == ctx.equippedMonster(ctx.source())),
-                on("arm", IGNITION).hardOncePerTurn()
+                on("lance_arm", IGNITION).hardOncePerTurn()
                         .condition(ctx -> ctx.equippedMonster(ctx.source()) != null && me(ctx).freeSpellTrapZone() >= 0 && !tuners(ctx).isEmpty())
                         .resolve(ctx -> {
                             CardInstance holder = ctx.equippedMonster(ctx.source());
@@ -127,7 +127,8 @@ final class SeceScriptsH {
     }
 
     private static List<CardInstance> gems(EffectContext ctx) {
-        return java.util.stream.Stream.concat(me(ctx).deck().stream(), me(ctx).extraDeck().stream())
+        List<CardInstance> deck = ctx.canSendDeckToGraveyard(1) ? me(ctx).deck() : List.of();   // Constellar Diamond : Extra Deck seul
+        return java.util.stream.Stream.concat(deck.stream(), me(ctx).extraDeck().stream())
                 .filter(c -> c.data.isMonster() && Filters.isArchetype(c, "Gem-Knight")).toList();
     }
 

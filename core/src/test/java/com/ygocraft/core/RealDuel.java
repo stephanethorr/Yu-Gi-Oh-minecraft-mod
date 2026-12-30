@@ -405,7 +405,7 @@ final class RealDuel {
         for (CardInstance m : mats) {
             int level = e.effectiveLevel(m);
             sum += level;
-            out.append("\n  ").append(m).append(" Niveau ").append(level).append(m.data.monster().isTuner() ? " Tuner " : " non-Tuner ")
+            out.append("\n  ").append(m).append(" Niveau ").append(level).append(m.data.isMonster() && m.data.monster().isTuner() ? " Tuner " : " non-Tuner ")
                     .append(m.zone()).append(m.isFaceUp() ? "" : " face verso").append(" contrôlé par ").append(m.controller());
         }
         return out.append("\n  somme des Niveaux ").append(sum).toString();

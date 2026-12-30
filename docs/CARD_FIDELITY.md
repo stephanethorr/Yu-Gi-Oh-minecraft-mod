@@ -7,8 +7,8 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
 
 ## Écarts restants (connus)
 
-- **Last Minute Cancel** : un « Performapal » **Pendule** détruit revient en main (script et cœur EDOPro : la redirection passe avant
-  l'Extra Deck) ; aucune décision officielle de Konami consultée (Yugipedia hors d'accès).
+- **Envoi interdit du Deck au Cimetière** (Constellar Diamond, etc.) : des cartes d'extensions antérieures à SECE qui envoient du
+  Deck restent proposées (l'envoi, lui, est bien bloqué) : elles manquent à `DeckSendEffects` (excavations Sylvan, « dessus du Deck »…).
 
 Aucun (étape 22f). Corrigés depuis l'audit :
 

@@ -200,7 +200,7 @@ final class ThsfScriptsB {
 
         // Ulti-Cannahawk — 2 bannis « Ritual Beast » au Cimetière, puis 1 carte du Deck en main.
         List<EffectDefinition.Builder> cannahawk = ultiBase();
-        cannahawk.add(on("recall", IGNITION).oncePerTurn()
+        cannahawk.add(on("beast_recall", IGNITION).oncePerTurn()
                 .condition(ctx -> up(ctx.source()) && me(ctx).deck().stream().anyMatch(ThsfScriptsB::ritualBeast))
                 .target(Targeting.exactly(2, (ctx, c) -> c.zone() == ZoneType.BANISHED && c.isFaceUp() && c.owner == ctx.controller()
                         && ritualBeast(c)))

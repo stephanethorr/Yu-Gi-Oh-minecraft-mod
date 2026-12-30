@@ -103,6 +103,15 @@ public final class DeckSendEffects {
             e(96594609L, "ember"),   // Fire King Avatar Kirin
             e(96938986L, "call"),   // Resonance Insect
             e(97750534L, "entropy"),   // The Agent of Entropy - Uranus
+            e(9342162L, "cagna#gy"),   // Cagna, Malebranche of the Burning Abyss
+            e(10530913L, "sageq_dig"),   // Sylvan Sagequoia
+            e(27796375L, "sorc#banish"),   // Great Sorcerer of the Nekroz
+            e(49959355L, "zombie_mill"),   // Uni-Zombie
+            e(52198054L, "grave_reload"),   // Blaze Accelerator Reload
+            e(58820923L, "annihilate"),   // Number 95: Galaxy-Eyes Dark Matter Dragon
+            e(63942761L, "dredge"),   // Gishki Noellia
+            e(88123329L, "feed"),   // Spiritual Beast Rampengu
+            e(94432298L, "launch"),   // Void Launch
             e(99916754L, "seal")    // Naturia Exterio
     );
 }
