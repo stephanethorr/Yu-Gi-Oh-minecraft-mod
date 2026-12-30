@@ -1517,3 +1517,13 @@ est utilisé d'office.
 | Question au calcul des dommages, sans chaîne (`MAY_ZERO_PENDULUM_BATTLE_DAMAGE`) | Odd-Eyes Pendulum Dragon |
 | En zone Pendule, la carte EST une carte Magie (`SpellType.PENDULUM`, pas un monstre) ; imprimée : `printedCard()` / `isPendulumCard()` | tous les Pendules |
 | Activation ou Invocation annulée : Cimetière, pas l'Extra Deck (`annulled`) | tous les Pendules |
+
+# Duelist Alliance, lot D
+
+| Mécanique | Cartes |
+|---|---|
+| Insensible à tous les effets des cartes adverses (`UNAFFECTED_BY_OPPONENT_CARDS`, lu par `shielded`, restrictions comprises) | Stellarknight Alpha |
+| L’adversaire ne peut rien activer quand vous Invoquez (`OPPONENT_CANNOT_ACTIVATE_ON_OWN_SUMMON`) | Stellarknight Delteros |
+| Monstre Rituel non ciblable par l’autre joueur, sans verrou d’Invocation (`RITUAL_SHIELD_FROM_OTHER_PLAYER`) | Djinn Demolisher of Rituals |
+| « Tant que ce monstre est face recto, vous ne pouvez pas Invoquer… » (`restrictUntilEndOfTurn` + `Integer.MAX_VALUE`, filtre sur le monstre) | Satellarknight Skybridge |
+| Bonus « par Matériel » sur chaque monstre : une `StatAura` par bit du nombre | Hexatellarknight |

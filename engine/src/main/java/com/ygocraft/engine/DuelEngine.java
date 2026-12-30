@@ -2141,6 +2141,8 @@ public final class DuelEngine {
         if (silencedByWall(player)) return false;
         if (discardNow()) return false;
         boolean openState = state.chain().isEmpty() && responseWindow == null && pendingTriggers.isEmpty();
+        if (openState) summonSealed = -1;
+        if (player == summonSealed) return false;   // Stellarknight Delteros
         boolean hasPriority = openState ? player == state.turnPlayer() : player == state.priorityPlayer();
         if (!hasPriority) return false;
 
@@ -2598,6 +2600,7 @@ public final class DuelEngine {
         CardInstance c = state.card(t.uid());
         EffectDefinition e = c == null ? null : effect(c, t.key());
         if (e == null) return false;
+        if (t.player() == summonSealed && skippable(t, e)) return false;   // Stellarknight Delteros : les déclencheurs obligatoires passent
         Ctx ctx = new Ctx(c, t.player(), List.of());
         return e.targeting().isSatisfiable(ctx) && payable(e, ctx);
     }
@@ -2711,7 +2714,10 @@ public final class DuelEngine {
     private final java.util.Map<Integer, Integer> tributedAt = new java.util.HashMap<>(), effectTributedAt = new java.util.HashMap<>();
     private final Set<String> usedWhileFaceUp = new HashSet<>();        // « uid:incarnation:clé »
 
-    private void resolveChain() { continueResolving(); }
+    private void resolveChain() {
+        summonSealed = -1;   // toutes les activations de la chaîne sont faites ; une Invocation pendant la résolution scelle la suivante
+        continueResolving();
+    }
 
     /**
      * Un maillon se résout sur son propre thread virtuel : tant que le duel n'est pas modifié, un choix se fait par rejeu
@@ -3583,9 +3589,23 @@ public final class DuelEngine {
         return c.data.isTrap() && (c.data.trapType().staysOnField() || equipBonus.containsKey(c.uid));
     }
 
+    /** Stellarknight Delteros : joueur qui ne peut rien activer jusqu'à la fin de la chaîne née de l'Invocation adverse (-1 = aucun). */
+    private int summonSealed = -1;
+
+    private void sealSummons(List<DuelEvent> happened) {
+        if (!anyDeclares(EffectParts.RestrictionKind.OPPONENT_CANNOT_ACTIVATE_ON_OWN_SUMMON)) return;
+        for (DuelEvent e : happened) {
+            if (!(e instanceof DuelEvent.Summoned s) || s.type() == SummonType.FLIP) continue;
+            for (CardInstance m : state.player(s.player()).monsters())
+                if (m.isFaceUp() && !effectsNegated(m) && ownRuleAllows(m, EffectParts.RestrictionKind.OPPONENT_CANNOT_ACTIVATE_ON_OWN_SUMMON, m))
+                    summonSealed = DuelState.opponentOf(s.player());
+        }
+    }
+
     /** Fenêtre de réponse à une action (invocation, attaque) : l'adversaire répond, un seul « passer » suffit. */
     private void openResponseWindow(String trigger) {
         recentEvents = List.copyOf(events);
+        sealSummons(recentEvents);
         responseWindow = trigger;
         windowPassesNeeded = 1;
         state.setPriority(DuelState.opponentOf(state.turnPlayer()));
@@ -4912,6 +4932,7 @@ public final class DuelEngine {
         if (triggerScan >= events.size()) return;
         List<DuelEvent> happened = List.copyOf(events.subList(triggerScan, events.size()));
         triggerScan = events.size();
+        sealSummons(happened);
         Set<Integer> occasionSeen = new HashSet<>();
         for (DuelEvent ev : happened)          // Star Drawing : le Xyz gagne les effets « xyz_gain… » de ses Matériels, avant les déclencheurs
             if (ev instanceof DuelEvent.Summoned s && s.type() == SummonType.XYZ && state.card(s.uid()) != null) grantMaterialEffects(state.card(s.uid()), happened);
@@ -6453,7 +6474,7 @@ public final class DuelEngine {
 
     /** {@code target} ignore la carte {@code by} : Tenken, ou Dododo Bot pendant son attaque. */
     private boolean shieldedFrom(CardInstance target, CardInstance by) {
-        return phaseShielded(target, by) || by != target && (immuneNow(target) || foreverShielded(target)
+        return phaseShielded(target, by) || by != target && (by.controller() != target.controller() && opponentImmune(target) || immuneNow(target) || foreverShielded(target)
                 || standOffs.containsKey(target.uid) && by.uid != standOffs.get(target.uid)[3] && standOffHolds(target));
     }
 
@@ -7202,6 +7223,7 @@ public final class DuelEngine {
      */
     private boolean ignoresSpell(CardInstance spell, int spellController, CardInstance monster) {
         if (spell == monster) return false;
+        if (spellController != monster.controller() && opponentImmune(monster)) return true;
         Object[] other = otherSpellTrapShield(monster);                       // Sonic Boom : tout sauf sa source
         if (other != null) return other[2] != spell && (spell.data.isSpell() || spell.data.isTrap());
         if (spell.data.isTrap()) return ignoresTraps(monster);                 // Elemental HERO Wildheart
@@ -7212,9 +7234,21 @@ public final class DuelEngine {
                 || restrictedBySourceOpponent(monster, spellController, EffectParts.RestrictionKind.UNAFFECTED_BY_SOURCE_OPPONENT_SPELLS);
     }
 
+    private boolean checkingOpponentImmunity;
+
+    /** Stellarknight Alpha : ce monstre est insensible aux effets des cartes de l'adversaire de son contrôleur. */
+    private boolean opponentImmune(CardInstance c) {
+        if (checkingOpponentImmunity || c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp()
+                || !anyDeclares(EffectParts.RestrictionKind.UNAFFECTED_BY_OPPONENT_CARDS)) return false;
+        checkingOpponentImmunity = true;   // restricted() relit shieldedFrom
+        try { return restricted(c, EffectParts.RestrictionKind.UNAFFECTED_BY_OPPONENT_CARDS); }
+        finally { checkingOpponentImmunity = false; }
+    }
+
     /** Lone Wolf : le monstre ignore les effets des monstres de l'adversaire de son contrôleur. */
     private boolean ignoresMonster(CardInstance source, int sourceController, CardInstance target) {
         if (source.data.isMonster() && source != target && immuneNow(target)) return true;
+        if (source != target && sourceController != target.controller() && opponentImmune(target)) return true;
         if (source.data.isMonster() && source.data.monster().isXyz() && source != target
                 && restricted(target, EffectParts.RestrictionKind.UNAFFECTED_BY_XYZ_MONSTERS)) return true;   // Xyz Avenger
         return source.data.isMonster() && source != target && (sourceController != target.controller()
@@ -8186,6 +8220,8 @@ public final class DuelEngine {
         @Override public boolean canBeTargeted(CardInstance c) {
             if (doomed.contains(c.uid) || c.zone() == ZoneType.GRAVEYARD && necrovalleyAppliesTo(c) && !necroImmune()) return false;
             if (shieldedFromOpponentOfSource(c, controller)) return false;                // Metalsilver Armor
+            int[] djinn = cardCounters.get(c.uid + ":djinn_shield");                      // Djinn Demolisher of Rituals
+            if (djinn != null && djinn[0] == c.incarnation() && c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp() && djinn[1] - 1 != controller) return false;
             if (c.data.isMonster() && targetingLocked(controller)) return false;          // Force Resonator
             if (!c.zone().isOnField()) return true;
             return !restricted(c, EffectParts.RestrictionKind.CANNOT_BE_TARGETED)
@@ -8314,7 +8350,7 @@ public final class DuelEngine {
 
         @Override public CardInstance shuffleIntoDeckOf(CardInstance c, int player) {
             if (state.card(c.uid) != c) return null;                                    // déjà partie (Bait Doll copiée par Serial Spell) : ne pas la dupliquer
-            if (necroLocked(c) || stuckOnField(c)) return null;
+            if (shielded(c) || necroLocked(c) || stuckOnField(c)) return null;
             if (banishedIfItLeaves(c, ZoneType.DECK) || graveToDeckBanished(c)) { moveCard(c, ZoneType.BANISHED, -1); return null; }
             ZoneType from = c.zone();
             if (from.isOnField()) onLeaveField(c);
@@ -10910,6 +10946,7 @@ public final class DuelEngine {
             return true;
         }
         @Override public boolean attachMaterial(CardInstance card, CardInstance xyz) {
+            if (shielded(card)) return false;
             if (xyz.zone() != ZoneType.MONSTER_ZONE || !xyz.data.monster().isXyz()) return false;
             ZoneType from = card.zone();
             if (from.isOnField()) onLeaveField(card);
@@ -11021,7 +11058,11 @@ public final class DuelEngine {
                     effectiveLevel(ritual), tributes.stream().map(DuelEngine.this::effectiveLevel).toList()))
                 return false;
             if (!procedureSummon(ritual, tributes, SummonType.RITUAL)) return false;
-            if (!grave.isEmpty()) setCardCounter(ritual, "djinn_lock", controller + 1);
+            // le verrou d'Invocation Spéciale est celui du Djinn Releaser, pas celui du Demolisher ni des monstres « Rituel depuis le Cimetière »
+            if (tributes.stream().anyMatch(t -> hasOwnRule(t, EffectParts.RestrictionKind.RITUAL_TRIBUTE_FROM_GRAVEYARD)
+                    && !hasOwnRule(t, EffectParts.RestrictionKind.RITUAL_SHIELD_FROM_OTHER_PLAYER))) setCardCounter(ritual, "djinn_lock", controller + 1);
+            if (tributes.stream().anyMatch(t -> hasOwnRule(t, EffectParts.RestrictionKind.RITUAL_SHIELD_FROM_OTHER_PLAYER)))
+                setCardCounter(ritual, "djinn_shield", controller + 1);
             return true;
         }
 

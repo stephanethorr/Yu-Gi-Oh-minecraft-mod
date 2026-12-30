@@ -513,6 +513,8 @@ public final class EffectParts {
          * (ex. monstre équipé de Metallizing Parasite - Lunatite) ; ses propres Magies l'affectent normalement
          */
         UNAFFECTED_BY_OPPONENT_SPELLS,
+        /** insensibles à tous les effets (Magie, Piège, monstre) des cartes de l'adversaire de leur contrôleur (Stellarknight Alpha) */
+        UNAFFECTED_BY_OPPONENT_CARDS,
         /** le monstre concerné n'est pas affecté par les effets des monstres de l'adversaire de son contrôleur (Lone Wolf) */
         UNAFFECTED_BY_OPPONENT_MONSTER_EFFECTS, /** « unaffected by other monster effects » (Evilswarm Thanatos). */ UNAFFECTED_BY_OTHER_MONSTER_EFFECTS,
         /** « No Summon of a [filtre] monster can be negated » (Spell Wall), flottante */
@@ -1253,6 +1255,10 @@ public final class EffectParts {
         AWAKENS_EQUIPPED_GEMINI,
         /** règle de la carte : bannissable depuis le Cimetière comme Sacrifice d'un Rituel ; l'adversaire ne peut alors pas Invoquer Spécialement (Djinn) */
         RITUAL_TRIBUTE_FROM_GRAVEYARD,
+        /** règle de la carte, avec {@code RITUAL_TRIBUTE_FROM_GRAVEYARD} : le monstre Invoqué Rituellement avec elle ne peut pas être ciblé par les effets de l'autre joueur (Djinn Demolisher) */
+        RITUAL_SHIELD_FROM_OTHER_PLAYER,
+        /** tant que le filtre (évalué avec la carte) est vrai, l'adversaire ne peut rien activer quand son contrôleur Invoque Normalement ou Spécialement (Stellarknight Delteros) */
+        OPPONENT_CANNOT_ACTIVATE_ON_OWN_SUMMON,
         /** « If a [filtre] monster you control would be destroyed, banish 1 [filtre] monster from your GY instead » (Ghoulungulate) */
         GRAVE_BANISH_SUBSTITUTE,
         /** « If this card would be destroyed by a card effect, you can banish 1 … from your GY instead » : jamais au combat (Laval the Greater) */
