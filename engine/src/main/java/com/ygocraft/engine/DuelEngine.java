@@ -2307,6 +2307,7 @@ public final class DuelEngine {
                 } else if (e.key().equals(SCALE_KEY)) {
                     int zone = scaleZone >= 0 && ps.spellTrapZone(scaleZone) == null ? scaleZone : freePendulumZone(player);
                     moveCard(c, ZoneType.SPELL_TRAP_ZONE, zone, player);
+                    c.setTurnPlaced(state.turnNumber());
                     scaleZone = -1;
                 } else {
                     moveCard(c, ZoneType.SPELL_TRAP_ZONE, ps.freeSpellTrapZone(), player);
