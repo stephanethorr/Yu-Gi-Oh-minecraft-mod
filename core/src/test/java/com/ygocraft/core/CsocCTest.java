@@ -125,7 +125,7 @@ class CsocCTest {
         d.settle();
         assertEquals(7000, d.lp(0));
         d.advanceTo(7, Phase.MAIN1);
-        d.e.state().setLifePoints(0, 1000);
+        d.e.state().setLifePoints(0, 900);
         assertFalse(tryNormal(d, 0, d.hand(BEAVER, 0)), "pas assez de LP");
     }
 

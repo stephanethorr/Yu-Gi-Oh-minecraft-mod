@@ -449,7 +449,8 @@ final class NechScriptsA {
         // Ms. Judge
         card(r, 86767655L, rule("judge", RestrictionKind.COIN_NEGATES_OPPONENT_EFFECT, (ctx, c) -> true));
 
-        // Mono Synchron : la règle de Matériel est lue dans son texte (MaterialRules.synchro).
+        // Mono Synchron : la règle de Matériel est lue dans son texte (MaterialRules.synchro) ; script vide, sinon LC5D est verrouillée.
+        r.register(SimpleScript.of(56897896L));
 
         // Guiding Light
         card(r, 69865139L, on("guiding_revive", EffectType.TRIGGER).optional().specialSummons()

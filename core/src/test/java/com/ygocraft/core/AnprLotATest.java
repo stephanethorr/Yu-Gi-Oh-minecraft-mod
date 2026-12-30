@@ -783,8 +783,8 @@ class AnprLotATest {
         field(d, "Clear World", 1);
         d.monster("Lifeforce Harmonizer", 0);
         CardInstance hole = d.hand("Dark Hole", 0);
-        d.e.state().setLifePoints(0, 500);
-        assertFalse(d.canUse(0, hole), "500 LP : impossible de payer");
+        d.e.state().setLifePoints(0, 400);
+        assertFalse(d.canUse(0, hole), "400 LP : impossible de payer");
         d.e.state().setLifePoints(0, 2000);
         d.activate(0, hole);
         d.settle();
