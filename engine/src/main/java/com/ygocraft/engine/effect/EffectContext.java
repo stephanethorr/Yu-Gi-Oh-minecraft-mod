@@ -835,6 +835,12 @@ public interface EffectContext {
     List<CardData> equipSpellsWhenItLeftTheField(CardInstance c);
     /** Le monstre, sur le Terrain, a été Invoqué Spécialement depuis l'Extra Deck. */
     boolean wasSummonedFromExtra(CardInstance c);
+    /** Ce tour : les cartes des zones Pendule ne sont pas détruites par les effets adverses et les effets adverses qui les ciblent sont annulés. */
+    void wardPendulumZonesThisTurn();
+    /** Le monstre (encore en Zone Monstre) a été Invoqué Spécialement depuis le Main Deck. */
+    boolean wasSummonedFromDeck(CardInstance c);
+    /** Données des Matériels (Rituel, Fusion, Synchro, Xyz, contact) de l'Invocation de ce monstre ; vide sinon. */
+    List<com.ygocraft.engine.card.CardData> summonMaterialData(CardInstance c);
     /**
      * Stand-Off : tant que les deux monstres sont face recto en Position d'Attaque, ils ne sont pas détruits au combat, ne sont
      * affectés par aucun autre effet, ne peuvent ni attaquer ni changer de Position.
@@ -1658,6 +1664,9 @@ public interface EffectContext {
 
     /** « it is removed from play when removed from the field » : bannie au lieu de quitter le Terrain ailleurs. */
     void banishWhenItLeaves(CardInstance monster);
+
+    /** « place this card on the bottom of the Deck when it leaves the field » : sous le Deck au lieu d'aller ailleurs. */
+    void deckBottomWhenItLeaves(CardInstance monster);
 
     /** « Remove it from play when it is destroyed » : détruit (effet ou combat), il est banni au lieu d'aller au Cimetière. */
     void banishWhenDestroyed(CardInstance monster);

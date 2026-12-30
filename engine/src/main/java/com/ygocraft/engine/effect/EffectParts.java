@@ -1214,6 +1214,8 @@ public final class EffectParts {
         ONE_FEWER_TRIBUTE_SUMMON,
         /** « ce tour » : le joueur ne peut pas Invoquer Spécialement les monstres du filtre (Brotherhood of the Fire Fist - Horse Prince) */
         CONTROLLER_CANNOT_SPECIAL_SUMMON_MATCHING,
+        /** « You cannot Pendulum Summon monsters, except … » (Zefra) : son contrôleur seulement, pour l'Invocation Pendule */
+        CONTROLLER_CANNOT_PENDULUM_SUMMON_MATCHING,
         /** « ce tour » : le joueur ne peut Invoquer Spécialement que par Pendule (Pot of Riches) */
         CONTROLLER_CANNOT_SPECIAL_SUMMON_EXCEPT_PENDULUM,
         /** « ce tour » : le joueur ne peut pas Invoquer Normalement (Pose permise) les monstres du filtre (Lion Emperor) */
