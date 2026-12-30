@@ -7,6 +7,9 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
 
 ## Écarts restants (connus)
 
+- Cybernetic Fusion Support : agit avec Polymerization, Fusion Gate, Power Bond et les Fusions de `CrvScriptsC`, pas avec Flash
+  Fusion ni Super Polymerization (matériels imposés par leur texte ; même limite que Chain Material, ruling non vérifié).
+
 Aucun (étape 22f). Corrigés depuis l'audit :
 
 - **Choix d'option** dans le duel (boutons) : position Attaque / Défense proposée pour toutes les Invocations
