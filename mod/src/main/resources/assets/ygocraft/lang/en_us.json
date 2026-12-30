@@ -1,4 +1,6 @@
 {
+  "ygocraft.select.choose_monster": "Choose the monster to keep (others with that name are destroyed)",
+  "ygocraft.option.level_9": "Level 9",
   "ygocraft.admin.booster.done": "%1$s: %2$s booster(s) %3$s given.",
   "ygocraft.admin.error.booster_unavailable": "This booster does not exist or is not available on this server yet.",
   "ygocraft.admin.error.no_active_deck": "%s has no active deck.",

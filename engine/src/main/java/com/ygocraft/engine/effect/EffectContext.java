@@ -1466,6 +1466,10 @@ public interface EffectContext {
     void forbidSummonsOfLevel(int player, int minLevel, int turnNumber);
     /** Invocations Normales (ou par Sacrifice) par {@code player} ce tour d'un monstre nommé {@code name}. */
     int normalSummonsNamed(int player, String name);
+    /** {@code player} a-t-il Invoqué Normalement (ou par Sacrifice) ce tour un monstre hors de l'archétype ? */
+    boolean normalSummonedOutsideArchetypeThisTurn(int player, String archetype);
+    /** « Vous pouvez Invoquer par Pendule en utilisant leur Échelle ce tour, depuis l'Extra Deck seulement » (Harmonic Oscillation). */
+    void borrowPendulumScales(CardInstance left, CardInstance right);
 
     /** Ce monstre était-il d'Attribut EAU en quittant le Terrain ? */
     boolean wasWaterWhenItLeftTheField(CardInstance c);
