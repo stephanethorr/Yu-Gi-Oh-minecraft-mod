@@ -49,7 +49,7 @@ final class CrosScriptsA {
 
     private static List<CardInstance> scales(EffectContext ctx) { return me(ctx).pendulumScales(); }
 
-    private static boolean room(EffectContext ctx) { return !ctx.freeMonsterZoneCodes().isEmpty(); }
+    private static boolean room(EffectContext ctx) { return me(ctx).freeMonsterZone() >= 0; }
 
     private static List<CardInstance> deck(EffectContext ctx, CardFilter f) {
         return me(ctx).deck().stream().filter(c -> f.test(ctx, c)).toList();
