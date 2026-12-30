@@ -171,7 +171,7 @@ final class NechScriptsA {
                         .resolve(ctx -> {
                             List<CardInstance> models = litters(ctx);
                             if (models.isEmpty() || freeZones(ctx) < 2) return;
-                            String name = ctx.select("ygocraft.select.reveal", models, 1, 1).getFirst().data.name();
+                            String name = ctx.select("ygocraft.select.same_name_model", models, 1, 1).getFirst().data.name();
                             List<CardInstance> two = named(ctx, name).subList(0, 2);
                             List<BattlePosition> pos = two.stream().map(ctx::choosePosition).toList();
                             List<CardInstance> done = new ArrayList<>();

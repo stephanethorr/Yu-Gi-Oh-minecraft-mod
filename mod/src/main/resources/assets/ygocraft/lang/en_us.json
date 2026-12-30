@@ -2109,5 +2109,6 @@
   "ygocraft.ui.action.activate.whistle": "500 damage",
   "ygocraft.ui.action.activate.grave_freight": "Search Machine",
   "ygocraft.ui.action.activate.fetch": "Set Spell",
-  "ygocraft.ui.action.activate.guiding_revive": "Revive"
+  "ygocraft.ui.action.activate.guiding_revive": "Revive",
+  "ygocraft.select.same_name_model": "Choose the name to Summon from your Deck"
 }

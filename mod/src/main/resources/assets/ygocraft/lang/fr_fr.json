@@ -2109,5 +2109,6 @@
   "ygocraft.ui.action.activate.whistle": "500 dommages",
   "ygocraft.ui.action.activate.grave_freight": "Chercher Machine",
   "ygocraft.ui.action.activate.fetch": "Poser Magie",
-  "ygocraft.ui.action.activate.guiding_revive": "Ressusciter"
+  "ygocraft.ui.action.activate.guiding_revive": "Ressusciter",
+  "ygocraft.select.same_name_model": "Choisissez le nom à Invoquer depuis le Deck"
 }
