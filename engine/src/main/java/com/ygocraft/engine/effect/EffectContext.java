@@ -1741,6 +1741,9 @@ public interface EffectContext {
     boolean specialSummonedOtherAttributeThisTurn(int player, com.ygocraft.engine.card.Attribute attribute);
     /** « You can Tribute Summon 1 monster in addition to your Normal Summon/Set this turn » (Card Advance) : Pose comprise. */
     void grantExtraTributeSummon();
+    /** Somme des ATK d'origine des monstres sacrifiés par la procédure d'Invocation depuis la main (Legendary Maju Garzett). */
+    String PROCEDURE_ATK_COUNTER = "procedure_atk";
+
     /** Compteur posé par une procédure qui bannit : bits des Attributs communs à toutes les cartes bannies (ordinal). */
     String MATERIAL_ATTRIBUTES_COUNTER = "material_attributes";
     /** Valeur retenue par le coût ou la déclaration de ce maillon (Eradicator Epidemic Virus : type déclaré). */

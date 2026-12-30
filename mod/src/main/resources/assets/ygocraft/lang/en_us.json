@@ -2483,5 +2483,12 @@
   "ygocraft.ui.action.activate.horus_negate": "Negate effects",
   "ygocraft.ui.action.activate.horus_control": "Take control",
   "ygocraft.ui.action.activate.gift": "Draw 1",
-  "ygocraft.select.extra_net": "Extra Net: draw 1 card?"
+  "ygocraft.select.extra_net": "Extra Net: draw 1 card?",
+  "ygocraft.option.level_6": "Level 6",
+  "ygocraft.option.level_7": "Level 7",
+  "ygocraft.option.level_8": "Level 8",
+  "ygocraft.select.level_declare": "Declare a Level",
+  "ygocraft.select.lose_atk_def": "Choose the monster that loses ATK and DEF",
+  "ygocraft.select.equip_tuner_from_deck": "Choose the Tuner in your Deck to equip",
+  "ygocraft.ui.action.activate.shift#effect": "Redirect"
 }

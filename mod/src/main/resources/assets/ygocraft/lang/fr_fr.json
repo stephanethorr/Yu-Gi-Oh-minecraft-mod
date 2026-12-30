@@ -2483,5 +2483,12 @@
   "ygocraft.ui.action.activate.horus_negate": "Annuler effets",
   "ygocraft.ui.action.activate.horus_control": "Prendre contrôle",
   "ygocraft.ui.action.activate.gift": "Piocher 1",
-  "ygocraft.select.extra_net": "Extra Net : piocher 1 carte ?"
+  "ygocraft.select.extra_net": "Extra Net : piocher 1 carte ?",
+  "ygocraft.option.level_6": "Niveau 6",
+  "ygocraft.option.level_7": "Niveau 7",
+  "ygocraft.option.level_8": "Niveau 8",
+  "ygocraft.select.level_declare": "Déclarez un Niveau",
+  "ygocraft.select.lose_atk_def": "Choisissez le monstre qui perd ATK et DEF",
+  "ygocraft.select.equip_tuner_from_deck": "Choisissez le Syntoniseur de votre Deck à équiper",
+  "ygocraft.ui.action.activate.shift#effect": "Détourner"
 }

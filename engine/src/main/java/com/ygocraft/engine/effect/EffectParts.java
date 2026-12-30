@@ -931,6 +931,8 @@ public final class EffectParts {
         NOT_SPECIAL_SUMMONED_BY_MONSTER_EFFECTS,
         /** une fois par tour, non détruit par un effet qui ne le cible pas (Abyssal Kingshark) */
         ONCE_PER_TURN_UNTARGETED_INDESTRUCTIBLE,
+        /** « Once per turn, this card cannot be destroyed by Spell/Trap effects » (Blackwing - Kris). */
+        ONCE_PER_TURN_SPELL_TRAP_INDESTRUCTIBLE,
         /** règle du Sacrifice (filtre testé sur le Monstre Rituel) : il peut à lui seul payer tout le Rituel (Ritual Raven) */
         RITUAL_WHOLE_TRIBUTE,
         /** les monstres concernés perdent 500 ATK par Compteur Venin (Venom Swamp) */
@@ -957,6 +959,8 @@ public final class EffectParts {
         MONSTER_EFFECTS_CANNOT_BE_ACTIVATED,
         /** règle du monstre porteur : face recto, il n'est pas affecté par les effets des Pièges (Elemental HERO Wildheart) */
         UNAFFECTED_BY_TRAPS,
+        /** « unaffected by your opponent's Trap effects » (Rose Lover), donné ce tour par restrictThisTurn. */
+        UNAFFECTED_BY_OPPONENT_TRAPS,
         /** les cartes et effets activés par l'adversaire sont annulés à leur résolution et ces cartes détruites (The Fabled Unicore) */
         NEGATE_AND_DESTROY_OPPONENT_ACTIVATIONS,
         /** les monstres concernés ne peuvent pas être ciblés par les effets des monstres de l'adversaire (Secret Guards of the Ice Barrier) */
@@ -1505,6 +1509,8 @@ public final class EffectParts {
         CANNOT_BE_TARGETED_BY_SYNCHRO,
         /** face recto en Attaque : l'adversaire subit les dommages d'effet de SES cartes que le contrôleur aurait subis (Draco-Equiste) */
         REFLECTS_EFFECT_DAMAGE,
+        /** « Your opponent takes any effect damage you would have taken from their card effects, instead » (Number 14). */
+        REFLECTS_OPPONENT_EFFECT_DAMAGE,
         /** les monstres détruits au combat PAR un monstre concerné vont au-dessous du Deck de leur propriétaire (Amazoness Trainee) */
         BATTLE_VICTIMS_TO_DECK_BOTTOM,
         /** règle de la carte : la procédure « by banishing … from your Extra Deck » (Malefic Stardust Dragon) */
