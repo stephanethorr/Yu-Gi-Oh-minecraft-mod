@@ -466,4 +466,100 @@ class DueaBTest {
         assertEquals(1200, d.atk(mine));
         assertEquals(1800, d.e.effectiveDef(mine));
     }
+
+    // ------------------------------------------------------------------ cas limites
+
+    @Test void squamataTargetGoneBeforeResolutionDoesNothing() {
+        var d = new RealDuel();
+        var squamata = setMonster(d, "Shaddoll Squamata", 0);
+        var foe = d.monster("Beaver Warrior", 1);
+        var book = d.setCard("Compulsory Evacuation Device", 1);
+        flip(d, squamata);
+        trigger(d, squamata, foe);
+        d.windowFor(1);
+        d.activate(1, book, foe);
+        d.settle();
+        assertEquals(ZoneType.HAND, foe.zone());
+    }
+
+    @Test void falcoFlipNeedsRoomAndATarget() {
+        var d = new RealDuel();
+        var falco = setMonster(d, "Shaddoll Falco", 0);
+        d.grave("Shaddoll Falco", 0);
+        d.grave("Beaver Warrior", 0);
+        flip(d, falco);
+        d.settle();
+        assertEquals(1, d.where(0, ZoneType.MONSTER_ZONE, c -> true).size());
+    }
+
+    @Test void stolenShaddollSentByEffectTriggersForItsOwner() {
+        var d = new RealDuel();
+        var beast = d.monster("Shaddoll Beast", 0);
+        var steal = d.hand("Snatch Steal", 1);
+        d.advanceTo(2, Phase.MAIN1);
+        d.activate(1, steal, beast);
+        d.settle();
+        var hole = d.hand("Dark Hole", 1);
+        d.activate(1, hole);
+        d.passAll();
+        d.toTrigger(beast);
+        assertEquals(0, ((PendingDecision.PlaceTrigger) d.decision()).player(), "au propriétaire");
+    }
+
+    @Test void costSendIsNotACardEffect() {
+        var d = new RealDuel();
+        var falco = d.hand("Shaddoll Falco", 0);
+        var drop = d.hand("Lightning Vortex", 0);
+        d.monster("Beaver Warrior", 1);
+        d.activate(0, drop);
+        d.passThenPick(falco);
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, falco.zone(), "défausse comme coût : pas d'effet");
+    }
+
+    @Test void hippoTokensAreTheOnlyAttackTargetsThisTurn() {
+        var d = new RealDuel();
+        var mine = d.monster("Beaver Warrior", 0);
+        var carnival = d.setCard("Hippo Carnival", 0);
+        var atk = d.monster("Blue-Eyes White Dragon", 1);
+        d.toBattle(2);
+        d.ok(1, new Action.DeclareAttack(atk.uid, mine.uid));
+        d.windowFor(0);
+        d.activate(0, carnival);
+        d.settle();
+        assertEquals(3, tokens(d, 0).size());
+        assertFalse(d.submit(1, new Action.DeclareAttack(atk.uid, mine.uid)).accepted());
+        assertFalse(d.submit(1, new Action.DeclareAttack(atk.uid, -1)).accepted(), "pas d'attaque directe non plus");
+        assertTrue(d.submit(1, new Action.DeclareAttack(atk.uid, tokens(d, 0).getFirst().uid)).accepted());
+    }
+
+    @Test void negatedCurseLendsNothing() {
+        var d = new RealDuel();
+        var curse = d.hand("Curse of the Shadow Prison", 0);
+        d.activate(0, curse);
+        d.settle();
+        for (int i = 0; i < 3; i++) { mill(d, d.deck("Shaddoll Beast", 0)); d.settle(); }
+        extra(d, "El Shaddoll Winda", 0);
+        d.hand("Shaddoll Falco", 0);
+        d.monster("Dark Magician", 1);
+        var spell = d.hand("Shaddoll Fusion", 0);
+        var poly = d.hand("Polymerization", 0);
+        assertTrue(d.canUse(0, spell));
+        assertTrue(d.canUse(0, poly), "Polymérisation emprunte aussi le monstre adverse");
+        d.monster("Jinzo", 1);
+        d.e.state().moveCard(curse, ZoneType.GRAVEYARD, 0, -1);
+        assertFalse(d.canUse(0, spell));
+        assertFalse(d.canUse(0, poly));
+    }
+
+    @Test void delayedDestructionByEffectAlsoCountsAsCardEffect() {
+        var d = new RealDuel();
+        var beast = d.monster("Shaddoll Beast", 0);
+        var scorpion = d.monster("Steel Scorpion", 1);
+        d.toBattle(3);
+        d.ok(0, new Action.DeclareAttack(beast.uid, scorpion.uid));
+        d.toTrigger(beast);
+        assertEquals(ZoneType.GRAVEYARD, beast.zone(), "détruit 2 tours adverses plus tard");
+        assertTrue(d.e.state().turnNumber() > 3);
+    }
 }

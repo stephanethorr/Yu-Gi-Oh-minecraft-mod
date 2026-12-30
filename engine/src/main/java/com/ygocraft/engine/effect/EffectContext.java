@@ -475,6 +475,8 @@ public interface EffectContext {
      * @return true si le monstre a été Invoqué
      */
     boolean fusionSummon(CardInstance fusion, List<CardInstance> materials);
+    /** {@code c} est-il insensible à l'effet de la carte source (un tel monstre ne peut pas être emprunté comme Matériel) ? */
+    boolean unaffectedByThisEffect(CardInstance c);
     /** Comme {@link #fusionSummon}, avec en plus des Matériels hors de la main et du Terrain du contrôleur (Shaddoll Fusion, Prison de l'Ombre). */
     boolean fusionSummonWith(CardInstance fusion, List<CardInstance> materials, java.util.Collection<CardInstance> lent);
     /** Invocation Fusion avec des Matériels {@code sent} déjà envoyés au Cimetière par un effet (Future Fusion). */

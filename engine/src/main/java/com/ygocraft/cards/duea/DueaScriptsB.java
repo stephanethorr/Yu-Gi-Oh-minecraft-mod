@@ -178,7 +178,7 @@ public final class DueaScriptsB {
     /** Monstres adverses que la Prison de l'Ombre permet d'utiliser pour cette Fusion (1 au plus). */
     public static List<CardInstance> borrowable(EffectContext ctx, CardInstance fusion) {
         if (!shaddoll(fusion) || prison(ctx) == null) return List.of();
-        return ctx.state().player(ctx.opponent()).monsters().stream().filter(CardInstance::isFaceUp).toList();
+        return ctx.state().player(ctx.opponent()).monsters().stream().filter(c -> c.isFaceUp() && !ctx.unaffectedByThisEffect(c)).toList();
     }
 
     /** Paires de Matériels valides (les « Shaddoll » Fusion en demandent 2), au plus 1 monstre adverse. */
