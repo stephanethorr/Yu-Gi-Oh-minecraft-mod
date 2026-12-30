@@ -584,7 +584,8 @@ public final class DuelEngine {
         if (forbidden != null) return forbidden;
         // Hip Hippo : la 2e Invocation doit être une Invocation par Sacrifice d'un monstre de Niveau 7 ou plus
         if (!byEffect && !set && state.player(player).normalSummonUsed() && extraSummonSource(player, c) == null && !extraNamed(player, c)
-                && !extraTribute(player, c, tributeUids)) return E_ALREADY_SUMMONED;
+                && !extraTribute(player, c, tributeUids)
+                && !(extraTribute(player) && !tributeUids.isEmpty())) return E_ALREADY_SUMMONED;
         PlayerState ps = state.player(player);
         if (hasOwnRule(c, EffectParts.RestrictionKind.NORMAL_SUMMON_ONLY_WITHOUT_MONSTERS) && !ps.monsters().isEmpty())
             return E_INVALID_CARD;                                                   // Cave Dragon
