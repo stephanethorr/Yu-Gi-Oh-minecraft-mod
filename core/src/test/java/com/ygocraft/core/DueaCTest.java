@@ -401,7 +401,7 @@ class DueaCTest {
     }
 
     @Test
-    void popUpAppliesTheWhenActivatedEffectOfTheFieldSpell() {
+    void popUpDoesNotApplyTheWhenActivatedEffect() {
         RealDuel d = turn(3);
         TdgsKit.field(d, "Sogen", 1);
         var forest = onDeck(d, "Ancient Forest", 0);
@@ -409,7 +409,55 @@ class DueaCTest {
         d.activate(0, d.hand("Pop-Up", 0));
         d.settle();
         assertEquals(ZoneType.FIELD_ZONE, zone(d, forest));
-        assertEquals(ATK, now(d, sleeper).position());
+        assertEquals(DEF, now(d, sleeper).position(), "EDOPro ActivateFieldSpell : ni ciblage ni effet d'activation");
+    }
+
+    @Test
+    void popUpAsksNoDeclarationForArrayOfRevealingLight() {
+        RealDuel d = turn(3);
+        TdgsKit.field(d, "Sogen", 1);
+        var array = onDeck(d, "Array of Revealing Light", 0);
+        d.activate(0, d.hand("Pop-Up", 0));
+        d.settle();
+        assertEquals(ZoneType.FIELD_ZONE, zone(d, array));
+        var fresh = d.hand("Beaver Warrior", 0);
+        normal(d, 0, fresh);
+        d.passAll();
+        d.toBattle(3);
+        assertTrue(d.submit(0, new Action.DeclareAttack(fresh.uid, Action.DeclareAttack.DIRECT)).accepted(), "aucun Type déclaré");
+    }
+
+    @Test
+    void popUpPaysTheOncePerDuelCostOfTheSealOfOrichalcos() {
+        RealDuel d = turn(3);
+        TdgsKit.field(d, "Sogen", 1);
+        var seal = onDeck(d, "The Seal of Orichalcos", 0);
+        d.activate(0, d.hand("Pop-Up", 0));
+        d.settle();
+        assertEquals(ZoneType.FIELD_ZONE, zone(d, seal));
+        d.endTurn();
+        d.endTurn();
+        d.e.state().moveCard(now(d, seal), ZoneType.GRAVEYARD, 0, -1);
+        onDeck(d, "The Seal of Orichalcos", 0);
+        assertTrue(d.offer(0, d.hand("Pop-Up", 0)).isEmpty(), "1 par Duel : plus aucun Terrain activable");
+    }
+
+    @Test
+    void pranaFourBlocksEverySetByTheOpponentButNotByYou() {
+        RealDuel d = turn(3);
+        prana(d, BIAN, BIXI, PULAO, SUANNI);
+        var foe = d.monster("Beaver Warrior", 1);
+        var moonFoe = d.setCard("Book of Moon", 1);
+        var moonMine = d.setCard("Book of Moon", 0);
+        d.hand("Beaver Warrior", 0);
+        d.activate(0, moonMine, foe);
+        d.settle();
+        assertEquals(DOWN, now(d, foe).position(), "le contrôleur de Prana peut le retourner face verso");
+        var mine = d.monster("Gemini Elf", 0);
+        d.endTurn();
+        d.activate(1, moonFoe, mine);
+        d.settle();
+        assertEquals(ATK, now(d, mine).position(), "l'adversaire de Prana ne Pose aucun monstre, même par un effet");
     }
 
     @Test

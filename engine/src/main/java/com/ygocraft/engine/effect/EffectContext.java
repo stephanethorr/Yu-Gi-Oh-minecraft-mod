@@ -821,6 +821,8 @@ public interface EffectContext {
 
     /** Met ce monstre face recto dans la Zone Magie &amp; Piège de son propriétaire, comme Magie Continue (Crystal Blessing). */
     boolean placeAsSpell(CardInstance c);
+    /** « Activez 1 Magie de Terrain depuis votre Deck » : cette carte peut-elle l'être (interdictions, coût, « 1 par tour ») ? */
+    boolean canActivateFieldSpell(CardInstance c);
     /** Active cette Magie de Terrain depuis le Deck (Last Resort) ; faux si ce n'est pas permis. */
     boolean activateFieldSpell(CardInstance c);
     /** Les dommages de combat subis par {@code player} sont divisés par deux pour ce combat (Rainbow Ruins). */

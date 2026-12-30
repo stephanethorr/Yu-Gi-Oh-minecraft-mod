@@ -312,7 +312,7 @@ final class DueaScriptsC {
     }
 
     private static List<CardInstance> fieldSpells(EffectContext ctx) {
-        return deck(ctx).stream().filter(c -> c.data.isSpell() && c.data.spellType() == com.ygocraft.engine.card.SpellType.FIELD).toList();
+        return deck(ctx).stream().filter(ctx::canActivateFieldSpell).toList();
     }
 
     private static int darkMonsters(EffectContext ctx) {

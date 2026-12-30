@@ -1929,6 +1929,7 @@ public final class DuelEngine {
 
     /** Yang Zing Prana : la règle de l'adversaire interdit de Poser un monstre (son filtre dit quand elle vaut). */
     private boolean monsterSetForbidden(int player) {
+        if (!anyDeclares(EffectParts.RestrictionKind.OPPONENT_CANNOT_SET_MONSTERS)) return false;
         for (CardInstance src : state.allCards()) {
             if (src.controller() == player || !src.zone().isOnField() || !src.isFaceUp()
                     || !hasOwnRule(src, EffectParts.RestrictionKind.OPPONENT_CANNOT_SET_MONSTERS) || effectsNegated(src)) continue;
@@ -8138,7 +8139,7 @@ public final class DuelEngine {
         @Override public boolean faceDownAllowed() { return !noFaceDown(); }
 
         /** Light of Intervention, ou Searchlightman contre le joueur de cet effet. */
-        private boolean noFaceDown() { return faceDownForbidden() || cannotSet(controller); }
+        private boolean noFaceDown() { return faceDownForbidden() || cannotSet(controller) || monsterSetForbidden(controller); }   // Yang Zing Prana : effets compris
 
         @Override public boolean hideAmong(CardInstance monster, List<CardInstance> fromDeck) {
             if (monster.zone() != ZoneType.MONSTER_ZONE || monster.sequence() >= PlayerState.MONSTER_ZONES || noFaceDown()) return false;
@@ -8609,20 +8610,35 @@ public final class DuelEngine {
         }
 
         @Override public boolean activateFieldSpell(CardInstance c) {
-            if (c.zone() != ZoneType.DECK || restricted(c, EffectParts.RestrictionKind.CARD_CANNOT_BE_ACTIVATED)) return false;
+            if (!canActivateFieldSpell(c)) return false;
             CardInstance old = state.player(controller).fieldZone();
             if (old != null) sendToGraveyard(old);
             moveCard(c, ZoneType.FIELD_ZONE, 0, controller);
             c.setFaceUp(true);
             c.setTurnPlaced(state.turnNumber());
-            // l'effet « quand cette carte est activée » s'applique (Madolche Chateau, Ancient Forest)
-            if (!effectsNegated(c))
-                for (EffectDefinition e : effectsOf(c))
-                    if (e.type() == EffectType.CARD_ACTIVATION && e.resolution() != null) {
-                        e.resolution().resolve(new Ctx(c, controller, List.of()));
-                        break;
-                    }
+            // EDOPro Duel.ActivateFieldSpell : coût et « 1 par tour » de l'activation, ni ciblage ni effet « à l'activation »
+            EffectDefinition e = fieldActivation(c);
+            if (e != null) {
+                if (e.hardOncePerTurn()) hardOptUsed.add(hardKey(controller, c, e));
+                e.cost().pay(new Ctx(c, controller, List.of()));
+            }
             return true;
+        }
+
+        private EffectDefinition fieldActivation(CardInstance c) {
+            for (EffectDefinition e : effectsOf(c)) if (e.type() == EffectType.CARD_ACTIVATION) return e;
+            return null;
+        }
+
+        @Override public boolean canActivateFieldSpell(CardInstance c) {
+            if (c.zone() != ZoneType.DECK || !c.data.isSpell() || c.data.spellType() != SpellType.FIELD || prohibited(c)
+                    || nameLocked(controller, c) || cardRestrictionActive(EffectParts.RestrictionKind.NO_SPELLS)
+                    || trapRuleActive(EffectParts.RestrictionKind.SPELLS_MUST_BE_SET) || monsterSetRule()
+                    || restricted(c, EffectParts.RestrictionKind.CANNOT_BE_ACTIVATED)
+                    || restricted(c, EffectParts.RestrictionKind.CARD_CANNOT_BE_ACTIVATED)) return false;
+            EffectDefinition e = fieldActivation(c);
+            return e == null || (!e.hardOncePerTurn() || !hardOptUsed.contains(hardKey(controller, c, e)))
+                    && e.condition().test(new Ctx(c, controller, List.of())) && e.cost().canPay(new Ctx(c, controller, List.of()));
         }
 
         @Override public void reduceNextBattleDamageToZero(int player) { silentMutation = true; nextBattleDamageZero[player] = state.turnNumber(); }
