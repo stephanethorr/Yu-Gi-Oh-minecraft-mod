@@ -17,6 +17,7 @@ public final class SearchEffects {
             e(32354768L, "activate"),   // Oracle of Zefra
             e(58990362L, "zefraniu"),   // Zefraniu
             e(50155385L, "whisper"),   // Spiritual Whisper
+            e(61173621L, "chain#attack", "chain#grave"),   // Edge Imp Chain
             e(23893227L, "grave_core#search"),   // Cyber Dragon Core
             e(39246582L, "dog#search"),   // Fluffal Dog
             e(65331686L, "owl#search"),   // Fluffal Owl

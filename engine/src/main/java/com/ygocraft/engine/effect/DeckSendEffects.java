@@ -14,6 +14,7 @@ public final class DeckSendEffects {
     private static Map.Entry<Long, Set<String>> e(long id, String... keys) { return Map.entry(id, Set.of(keys)); }
 
     public static final Map<Long, Set<String>> KEYS = Map.ofEntries(
+            e(97567736L, "tomahawk_copy"),   // Edge Imp Tomahawk
             e(691925L, "activate"),   // Solar Recharge
             e(1050186L, "mill"),   // Satellarknight Unukalhai
             e(1409474L, "riddle"),   // Hazy Flame Sphynx

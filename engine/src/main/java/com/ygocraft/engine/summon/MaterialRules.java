@@ -50,7 +50,7 @@ public final class MaterialRules {
         if (fusion.text().startsWith("Must be Special Summoned with")) return false;        // Masked HERO : jamais par Fusion
         var trio = NAMED_GROUP.matcher(fusion.text());                        // Vision HERO Trinity : « 3 "HERO" monsters »
         if (trio.find()) return materials.size() == Integer.parseInt(trio.group(1))
-                && materials.stream().allMatch(x -> x.name().contains(trio.group(3))
+                && materials.stream().allMatch(x -> inArchetype(x, trio.group(3))
                 && (trio.group(2) == null || x.monster().race() == race(trio.group(2))));
         MonsterRace twin = sameNameRace(fusion);                          // Pair Cycroid
         if (twin != null) return materials.size() == 2 && materials.stream().allMatch(x -> x.monster().race() == twin)
@@ -216,6 +216,12 @@ public final class MaterialRules {
     private static final java.util.regex.Pattern ARCHETYPE = java.util.regex.Pattern.compile("^\"[^\"\n]+\" \\+ (\\d)( or more)? \"([^\"]+)\" monsters?\\b");
 
     /** « "X" + 2 "Ancient Gear" monsters » : nombre de matériels d'archétype en plus des nommés, 0 sinon. */
+    /** Nom qui contient {@code x}, ou « always treated as a(n) "x" card » (Edge Imp Frightfuloid). */
+    private static boolean inArchetype(CardData m, String x) {
+        return m.name().contains(x) || m.text().contains("always treated as a \"" + x + "\" card")
+                || m.text().contains("always treated as an \"" + x + "\" card");
+    }
+
     private static int archetypeCount(CardData fusion) {
         var m = ARCHETYPE.matcher(fusion.text());
         return m.find() ? Integer.parseInt(m.group(1)) : 0;
@@ -224,7 +230,7 @@ public final class MaterialRules {
     private static boolean ofArchetype(CardData fusion, CardData m) {
         var x = ARCHETYPE.matcher(fusion.text());
         return !fusion.monster().namedMaterials().isEmpty() && x.find() && m.isMonster()
-                && (m.name().contains(x.group(3)) || m.text().contains("always treated as an \"" + x.group(3) + "\" card"));
+                && inArchetype(m, x.group(3));
     }
 
     /** « "X" + 1+ &lt;Type&gt; monsters » (Chimeratech Overdragon) : autant de matériels génériques que voulu. */
@@ -277,7 +283,7 @@ public final class MaterialRules {
         if (sameNameRace(fusion) != null) return m.isMonster() && m.monster().race() == sameNameRace(fusion);
         if (pairOf(fusion) != null) return m.isMonster() && m.name().contains(pairOf(fusion));
         var trio = NAMED_GROUP.matcher(fusion.text());
-        if (trio.find()) return m.isMonster() && m.name().contains(trio.group(3))
+        if (trio.find()) return m.isMonster() && inArchetype(m, trio.group(3))
                 && (trio.group(2) == null || m.monster().race() == race(trio.group(2)));
         if (vanillaSynchroPair(fusion)) return fusion.monster().namedMaterials().contains(m.id()) || vanillaSynchro(m);
         var both = archetypePair(fusion);

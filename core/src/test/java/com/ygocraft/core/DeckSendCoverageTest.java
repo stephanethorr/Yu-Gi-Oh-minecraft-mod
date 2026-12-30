@@ -18,6 +18,7 @@ class DeckSendCoverageTest {
 
     /** Cartes dont le texte ressemble mais qui ne se bloquent pas en entier. */
     private static final Map<Long, String> EXEMPT = Map.ofEntries(
+            Map.entry(54407825L, "Earthshattering Event : interdit l'envoi, n'en fait aucun"),
             Map.entry(34086406L, "Lavalval Chain : seule l'option d'envoi disparaît"),
             Map.entry(47611119L, "Lapis Lazuli : reste l'Extra Deck"),
             Map.entry(76922029L, "Don Zaloog : reste la défausse"),

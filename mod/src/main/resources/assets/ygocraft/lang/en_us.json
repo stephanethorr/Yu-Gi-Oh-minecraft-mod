@@ -2499,5 +2499,21 @@
   "block.ygocraft.shadow_beacon": "Shadow Beacon",
   "ygocraft.ui.action.activate.chosen_final": "Shuffle all",
   "ygocraft.ui.action.activate.saber#field": "Tribute: Ritual",
-  "ygocraft.ui.action.activate.saber#hand": "Tribute: Ritual"
+  "ygocraft.ui.action.activate.saber#hand": "Tribute: Ritual",
+  "ygocraft.select.card_to_deck": "Choose 1 card to put back in your Deck",
+  "ygocraft.select.deck_top_or_bottom": "Put it on the top or the bottom of your Deck?",
+  "ygocraft.select.detach_material": "Choose the Xyz Material to detach",
+  "ygocraft.select.return_cost": "Choose the monster to return to your hand",
+  "ygocraft.select.send_from_deck": "Choose the card to send from your Deck to the Graveyard",
+  "ygocraft.select.xyz_monster": "Choose the Xyz Monster",
+  "ygocraft.ui.action.activate.soprano_fuse": "Fusion Summon",
+  "ygocraft.ui.action.activate.sheep_swap": "Summon Edge Imp",
+  "ygocraft.ui.action.activate.tomahawk_burn": "800 damage",
+  "ygocraft.ui.action.activate.tomahawk_copy": "Copy a name",
+  "ygocraft.ui.action.activate.copy": "Copy ATK/DEF",
+  "ygocraft.ui.action.activate.maul": "Destroy",
+  "ygocraft.ui.action.activate.factory": "Fusion Summon",
+  "ygocraft.ui.action.activate.raypierce_call": "Summon copy",
+  "ygocraft.ui.action.activate.shadow_box": "Special Summon",
+  "ygocraft.ui.action.activate.schuberta": "Banish cards"
 }
