@@ -906,6 +906,12 @@ public final class EffectParts {
         NEGATE_OPPONENT_ACTIVATIONS,
         /** le monstre concerné peut attaquer en Défense face recto, avec son ATK (Rampart Blaster, Total Defense Shogun) */
         CAN_ATTACK_IN_DEFENSE,
+        /** Attaque en Défense face recto avec sa DEF pour le calcul des dommages (Superheavy Samurai Big Benkei). */
+        ATTACKS_WITH_DEF,
+        /** « Its Level becomes 5 » tant que la carte source l'affecte (Superheavy Samurai Soulfire Suit). */
+        LEVEL_BECOMES_FIVE,
+        /** Les monstres détruits au combat par la carte visée retournent en main (Battleguard Rage). */
+        BATTLE_VICTIMS_TO_HAND,
         /** règle propre : Invocation / Pose Normale seulement en défaussant le reste de la main (1+) et en Sacrifiant 1 monstre de 2000+ ATK (Infernal Incinerator) */
         NORMAL_SUMMON_DISCARDS_HAND,
         /** règle propre : la procédure ENVOIE ses matériels (pas un Sacrifice) et marche depuis la main ou le Deck (Familiar-Possessed) */
