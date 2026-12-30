@@ -33,6 +33,7 @@ class WsupCTest {
         return d;
     }
 
+    /** Dark Hole : ne pas l'utiliser quand le texte exige un Cimetière sans Magie/Piège. */
     private static void destroy(RealDuel d, int p, CardInstance victim) {
         CardInstance r = d.hand("Dark Hole", p);
         d.activate(p, r);
@@ -181,9 +182,16 @@ class WsupCTest {
         RealDuel d = open();
         CardInstance g = d.monster(GLOVES, 0);
         for (String n : new String[]{OX, ELF, SKULL, BLUE, "Kuriboh"}) onDeck(d, n, 0);
-        destroy(d, 0, g);
+        normal(d, 0, d.hand(SKULL, 0), g);
+        fire(d, g);
+        d.passAll();
+        var q = assertInstanceOf(PendingDecision.SelectCards.class, d.decision());
+        assertEquals("ygocraft.select.order_top", q.promptKey());
+        var wanted = new java.util.ArrayList<>(q.candidates());
+        java.util.Collections.reverse(wanted);
+        d.ok(0, new Action.Select(wanted));
         d.settle();
-        assertEquals(ZoneType.GRAVEYARD, zone(d, g));
+        assertEquals(wanted, d.e.state().player(0).deck().subList(0, 5).stream().map(c -> c.uid).toList());
     }
 
     @Test void gigaglovesBanishesFromGraveOnDirectAttackAndZeroesTheAttackerOnASamurai() {
@@ -203,6 +211,16 @@ class WsupCTest {
         assertEquals(0, d.atk(ox));
         assertEquals(lp, d.lp(0));
         assertEquals(1, d.handSize(0));
+    }
+
+    @Test void gigaglovesStaysSilentWithASpellInTheGrave() {
+        RealDuel d = open();
+        CardInstance g = d.monster(GLOVES, 0);
+        for (int i = 0; i < 6; i++) onDeck(d, OX, 0);
+        d.grave("Pot of Greed", 0);
+        normal(d, 0, d.hand(SKULL, 0), g);
+        d.passAll();
+        assertInstanceOf(PendingDecision.OpenGameState.class, d.decision());
     }
 
     // -------------------------------------------------------------- Battleball
@@ -547,11 +565,23 @@ class WsupCTest {
     @Test void doomdogSearchesALevelEightFiendWhenItLeavesTheFieldForTheGrave() {
         RealDuel d = open();
         CardInstance dog = d.monster(DOOM, 0);
-        CardInstance f = onDeck(d, "Djinn Presider of Rituals", 0);
-        CardInstance g = onDeck(d, "Dark Ruler Ha Des", 0);
+        CardInstance big = onDeck(d, "Belial - Marquis of Darkness", 0), small = onDeck(d, SKULL, 0);
         destroy(d, 0, dog);
         d.settle();
         assertEquals(ZoneType.GRAVEYARD, zone(d, dog));
+        assertEquals(ZoneType.HAND, zone(d, big));
+        assertEquals(ZoneType.DECK, zone(d, small));
+    }
+
+    @Test void doomdogSentFromHandDoesNotSearch() {
+        RealDuel d = open();
+        CardInstance dog = d.hand(DOOM, 0);
+        CardInstance big = onDeck(d, "Belial - Marquis of Darkness", 0);
+        CardInstance p = d.monster(PENDRAGON, 0);
+        d.activate(0, p);
+        pick(d, dog);
+        d.settle();
+        assertEquals(ZoneType.DECK, zone(d, big));
     }
 
     // -------------------------------------------------------------- Humpty Grumpty
@@ -563,10 +593,101 @@ class WsupCTest {
         d.settle();
         assertFalse(now(d, h).isFaceUp());
         assertTrue(d.offer(0, h).isEmpty());
+        now(d, h).setPosition(BattlePosition.FACE_UP_ATTACK);
+        assertTrue(d.offer(0, h).isEmpty(), "1 fois par tour, même retourné face recto dans le même tour (EDOPro)");
+        now(d, h).setPosition(BattlePosition.FACE_DOWN_DEFENSE);
         d.endTurn();
         d.endTurn();
         d.ok(0, new Action.FlipSummon(h.uid));
         d.settle();
         assertEquals(1400 + 800, d.atk(h));
+    }
+
+    // -------------------------------------------------------------- cas limites
+
+    @Test void lizardrawDrawsWhenAnOpponentCardEffectDestroysAnAlly() {
+        RealDuel d = open();
+        CardInstance liz = d.monster(LIZ, 0);
+        d.monster(PAL, 0);
+        d.endTurn();
+        emptyHand(d, 0);
+        CardInstance r = d.hand("Fissure", 1);
+        d.activate(1, r);
+        d.passAll();
+        fire(d, liz);
+        d.settle();
+        assertEquals(1, d.handSize(0));
+    }
+
+    @Test void thunderhinoSavesAPalScaleButNotAFaceDownOrItself() {
+        RealDuel d = open();
+        CardInstance rhino = d.grave(RHINO, 0);
+        CardInstance sc = scale(d, 0, LIZ, LEFT);
+        CardInstance hidden = d.monster(PAL, 0, BattlePosition.FACE_DOWN_DEFENSE);
+        CardInstance other = d.monster(RHINO, 0);
+        d.endTurn();
+        CardInstance r = d.hand("Heavy Storm", 1);
+        d.activate(1, r);
+        d.passAll();
+        pick(d, rhino);
+        d.settle();
+        assertEquals(ZoneType.SPELL_TRAP_ZONE, zone(d, sc));
+        CardInstance rai = d.hand("Raigeki", 1);
+        d.activate(1, rai);
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, hidden));
+        assertEquals(ZoneType.GRAVEYARD, zone(d, other));
+    }
+
+    @Test void springooseBouncesAFaceUpPendulumMonsterToo() {
+        RealDuel d = open();
+        CardInstance goose = d.grave(GOOSE, 0);
+        CardInstance mon = d.monster(LIZ, 0), sc = scale(d, 0, "Performapal Trampolynx", RIGHT);
+        d.activate(0, goose, mon, sc);
+        d.settle();
+        assertEquals(ZoneType.HAND, zone(d, mon));
+        assertEquals(ZoneType.HAND, zone(d, sc));
+    }
+
+    @Test void onlyOnceAndNoAnswerForArrows() {
+        RealDuel d = open();
+        CardInstance a = d.setCard(ARROWS, 0);
+        CardInstance mst = d.hand(MST, 1);
+        d.setCard("Mirror Force", 1);
+        CardInstance bane = d.setCard("Book of Moon", 1);
+        d.monster(OX, 0);
+        d.ok(0, new Action.NextPhase());
+        d.activate(0, a);
+        assertTrue(d.offer(1, bane).isEmpty(), "aucune réponse à l'activation");
+        assertTrue(d.offer(1, mst).isEmpty());
+    }
+
+    @Test void pendragonDiscardOnlyOncePerTurn() {
+        RealDuel d = open();
+        CardInstance p = d.monster(PENDRAGON, 0);
+        CardInstance fodder = d.hand(OX, 0);
+        d.hand(OX, 0);
+        d.activate(0, p);
+        pick(d, fodder);
+        d.settle();
+        assertTrue(d.offer(0, p).isEmpty());
+    }
+
+    @Test void loseOneTurnAlsoHitsTheOpponentsSummonAndLeavesNormalSummonsAlone() {
+        RealDuel d = open();
+        CardInstance trap = d.setCard(LOSE, 0);
+        d.activate(0, trap);
+        d.passAll();
+        CardInstance ox = d.hand("Cyber Dragon", 0);
+        d.endTurn();
+        d.monster(OX, 0);
+        CardInstance c = d.hand("Cyber Dragon", 1);
+        procedure(d, 1, c);
+        d.settle();
+        assertEquals(BattlePosition.FACE_UP_DEFENSE, now(d, c).position());
+        CardInstance n = d.hand("Kuriboh", 1);
+        normal(d, 1, n);
+        d.settle();
+        assertEquals(BattlePosition.FACE_UP_ATTACK, now(d, n).position());
     }
 }

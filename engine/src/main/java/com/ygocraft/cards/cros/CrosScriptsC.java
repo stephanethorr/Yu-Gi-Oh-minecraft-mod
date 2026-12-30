@@ -347,7 +347,7 @@ final class CrosScriptsC {
                             if (self.zone() == ZoneType.HAND && ctx.canBeSpecialSummoned(self))
                                 ctx.specialSummon(self, ctx.controller(), ctx.choosePosition(self));
                         }),
-                on("pendragon_rage", IGNITION).oncePerTurn()
+                on("pendragon_rage", IGNITION).oncePerTurn().destroysSpellTraps(ctx -> true)
                         .condition(ctx -> up(ctx.source()) && !hand(ctx).isEmpty())
                         .cost(Cost.choose("ygocraft.select.discard_cost", ctx -> hand(ctx), 1, (ctx, chosen) -> ctx.discard(chosen.getFirst())))
                         .resolve(ctx -> {
@@ -380,7 +380,7 @@ final class CrosScriptsC {
                             if (fromDeck) ctx.shuffleDeck(ctx.controller());
                             if (sent && ctx.canBeSpecialSummoned(self)) ctx.specialSummon(self, ctx.controller(), ctx.choosePosition(self));
                         }),
-                on("saber_slash", TRIGGER).optional().allowedInDamageStep().destroysTargets()
+                on("saber_slash", TRIGGER).optional().allowedInDamageStep().threatensMonsters()
                         .when((ctx, e) -> {
                             if (!(e instanceof DuelEvent.CardDestroyed d) || !d.byBattle() || d.uid() == ctx.source().uid || !up(ctx.source())
                                     || ctx.attacker() != ctx.source() && ctx.attackTarget() != ctx.source()) return false;
@@ -408,7 +408,7 @@ final class CrosScriptsC {
                             if (!ctx.isStillValidTarget(t) || !ctx.destroy(t)) return;
                             if (up(ctx.source()) && mine(ctx, ctx.source())) ctx.giveControl(ctx.source(), ctx.opponent());
                         }),
-                on("pudding_rot", TRIGGER)
+                on("pudding_rot", TRIGGER).inflictsDamage(com.ygocraft.engine.effect.EffectParts.DamageThreat.CONTROLLER)
                         .when((ctx, e) -> myPhase(ctx, e, Phase.STANDBY) && up(ctx.source()))
                         .resolve(ctx -> ctx.inflictDamage(ctx.controller(), 300)));
 
