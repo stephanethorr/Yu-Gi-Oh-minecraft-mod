@@ -36,6 +36,8 @@ public final class MaterialRules {
     private static final java.util.regex.Pattern LEVELED = java.util.regex.Pattern.compile("^\"[^\n]*\" \\+ 1 Level (\\d) or higher ([A-Z][a-z-]+) monster");
 
     /** Fusion : matériels nommés = exactement ces cartes (un exemplaire par ID listé). Génériques : au moins 2. */
+    private static final java.util.regex.Pattern TWO_SYNCHROS_OF_ATTRIBUTE = java.util.regex.Pattern.compile("^2 ([A-Z]+) Synchro Monsters");
+
     public static boolean fusion(CardData fusion, List<CardData> materials) {
         if (!isFrame(fusion, MonsterFrame.FUSION) || materials.isEmpty() || !allMonsters(materials)) return false;
         if (materials.stream().anyMatch(MaterialRules::neverFusionMaterial)) return false;
@@ -44,6 +46,9 @@ public final class MaterialRules {
             return materials.size() == 2 && java.util.stream.IntStream.range(0, 2).anyMatch(i -> dragonSynchro(materials.get(i))
                     && materials.get(1 - i).monster().race() == MonsterRace.WARRIOR);
         List<Long> named = fusion.monster().namedMaterials();
+        var synchros = TWO_SYNCHROS_OF_ATTRIBUTE.matcher(fusion.text());      // Naturia Gaiastrio
+        if (synchros.find()) return materials.size() == 2 && materials.stream().allMatch(x -> isFrame(x, MonsterFrame.SYNCHRO)
+                && x.monster().attribute().name().equals(synchros.group(1)));
         if (vanillaSynchroPair(fusion))     // Gaia Drake
             return materials.size() == 2 && java.util.stream.IntStream.range(0, 2).anyMatch(i -> named.contains(materials.get(i).id())
                     && vanillaSynchro(materials.get(1 - i)));
@@ -272,7 +277,7 @@ public final class MaterialRules {
         if (group.find()) return Integer.parseInt(group.group(1));
         if (divine(fusion)) return 5;
         if (archetypePair(fusion) != null || sameNameRace(fusion) != null || pairOf(fusion) != null || archetypeAndAttribute(fusion) != null || fusion.text().startsWith(DRAGON_SYNCHRO_AND_WARRIOR)
-                || synchroPairRace(fusion) != null || vanillaSynchroPair(fusion)) return 2;
+                || synchroPairRace(fusion) != null || vanillaSynchroPair(fusion) || TWO_SYNCHROS_OF_ATTRIBUTE.matcher(fusion.text()).find()) return 2;
         if (onlyCount(fusion) > 0) return onlyCount(fusion);
         var trio = NAMED_GROUP.matcher(fusion.text());
         if (trio.find()) return Integer.parseInt(trio.group(1));
@@ -398,6 +403,9 @@ public final class MaterialRules {
      * Rituel : total des Niveaux des monstres sacrifiés ≥ Niveau du monstre Rituel (ou = si {@code exact}),
      * et aucun sacrifice superflu (on ne peut pas sacrifier un monstre dont on n'a pas besoin pour atteindre le total).
      */
+    /** Nekroz of Sophia : 3 monstres que vous contrôlez de Types différents, sans Niveaux à additionner. */
+    public static boolean ritualThreeTypes(CardData ritual) { return ritual.text().contains("by using 3 monsters you control with different Types"); }
+
     public static boolean ritual(CardData ritual, List<CardData> tributes, boolean exact) {
         if (!isFrame(ritual, MonsterFrame.RITUAL) || !allMonsters(tributes)) return false;
         return ritual(ritual, tributes, exact, ritual.monster().level(), tributes.stream().map(t -> t.monster().level()).toList());

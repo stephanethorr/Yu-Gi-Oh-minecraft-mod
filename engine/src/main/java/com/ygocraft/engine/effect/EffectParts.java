@@ -535,6 +535,10 @@ public final class EffectParts {
         SPECIAL_SUMMON_BLOCKED,
         /** l'adversaire du contrôleur de la source ne peut pas Invoquer Spécialement les monstres concernés (Vanity's Ruler) */
         OPPONENT_SPECIAL_SUMMON_BLOCKED,
+        /** aucun joueur ne peut Invoquer Spécialement depuis la main ou le Cimetière par un effet de Magie / Piège (Anoyatyllis) ; filtre non utilisé */
+        NO_HAND_GRAVE_SUMMON_BY_SPELL_TRAP,
+        /** seulement via restrictThisTurn : 1 Invocation Fusion Machine peut bannir main / Terrain / Cimetière (Cybernetic Fusion Support) */
+        CYBERNETIC_FUSION_SUPPORT,
         /** une carte Monstre concernée qui devrait revenir du Terrain en main est bannie à la place (Degenerate Circuit) */
         BANISH_INSTEAD_OF_HAND,
         /** un monstre concerné qui devrait revenir du Terrain en main par un effet de carte est mélangé dans le Deck (Dizzying Winds) */

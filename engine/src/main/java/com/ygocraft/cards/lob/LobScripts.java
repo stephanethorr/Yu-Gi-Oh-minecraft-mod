@@ -228,10 +228,109 @@ public final class LobScripts {
         for (var zone : List.of(me.deck(), me.graveyard())) for (CardInstance c : zone) if (c.data.isMonster() && !pool.contains(c)) pool.add(c);
     }
 
-    /** Chain Material : la Fusion est détruite à l'End Phase, et on n'attaque pas ce tour. */
+    private static boolean supported(EffectContext ctx, CardInstance fusion) {
+        return ctx.machineFusionSupport() && fusion.data.monster().race() == com.ygocraft.engine.card.MonsterRace.MACHINE;
+    }
+
+    /** Cybernetic Fusion Support : pour une Fusion Machine, main, Terrain et Cimetière (bannis). */
+    public static List<CardInstance> supportPool(EffectContext ctx, CardInstance fusion, List<CardInstance> pool) {
+        if (!supported(ctx, fusion)) return pool;
+        List<CardInstance> out = new java.util.ArrayList<>(pool);
+        var me = ctx.state().player(ctx.controller());
+        for (CardInstance c : me.hand()) if (c.data.isMonster() && c != ctx.source() && !out.contains(c)) out.add(c);
+        for (CardInstance c : me.monsters()) if (!out.contains(c)) out.add(c);
+        if (ctx.canBanishFromGraveyard(ctx.controller())) for (CardInstance c : me.graveyard()) if (c.data.isMonster() && !out.contains(c)) out.add(c);
+        return out;
+    }
+
+    /** Les Matériels sont-ils bannis par le support ? Obligatoire s'il y en a au Cimetière, sinon au choix (« you can »). */
+    public static boolean supportBanishes(EffectContext ctx, CardInstance fusion, List<CardInstance> mats) {
+        return supported(ctx, fusion) && (mats.stream().anyMatch(m -> m.zone() == ZoneType.GRAVEYARD)
+                || ctx.chooseOption(ctx.controller(), "ygocraft.select.fusion_support", List.of("ygocraft.option.yes", "ygocraft.option.no")) == 0);
+    }
+
+    /**
+     * Cybernetic Fusion Support ou Chain Material avec une Fusion qui impose ses Matériels (Flash Fusion, Super
+     * Polymerization) : comme dans EDOPro (EFFECT_CHAIN_MATERIAL), l'effet remplace ces Matériels par ses propres cartes
+     * (support : main / Terrain / Cimetière, Machine ; Chain Material : aussi le Deck), bannies.
+     */
+    public static List<CardInstance> supportOptions(EffectContext ctx) {
+        if (!ctx.machineFusionSupport() && !ctx.chainMaterial()
+                || ctx.isRuleActive(com.ygocraft.engine.effect.EffectParts.RestrictionKind.NO_FUSION_SUMMONS)) return List.of();
+        return ctx.state().player(ctx.controller()).extraDeck().stream()
+                .filter(f -> f.data.monster().frame() == com.ygocraft.engine.card.MonsterFrame.FUSION && !ctx.controlsUniqueCopy(f)
+                        && !f.data.text().contains("You do not use \"Polymerization\"")
+                        && (cyberCan(ctx, f) || chainCan(ctx, f))).toList();
+    }
+
+    private static List<CardInstance> chainPool(EffectContext ctx) {
+        List<CardInstance> pool = new java.util.ArrayList<>(ctx.state().player(ctx.controller()).hand().stream()
+                .filter(c -> c.data.isMonster() && c != ctx.source()).toList());
+        pool.addAll(ctx.state().player(ctx.controller()).monsters());
+        addChainMaterials(ctx, pool);
+        return pool;
+    }
+
+    private static boolean possible(EffectContext ctx, CardInstance fusion, List<CardInstance> pool) {
+        return com.ygocraft.engine.summon.MaterialRules.fusionPossible(fusion.data, pool.stream().map(ctx::materialData).toList());
+    }
+
+    private static boolean cyberCan(EffectContext ctx, CardInstance f) { return supported(ctx, f) && possible(ctx, f, supportPool(ctx, f, List.of())); }
+
+    private static boolean chainCan(EffectContext ctx, CardInstance f) { return ctx.chainMaterial() && possible(ctx, f, chainPool(ctx)); }
+
+    private static boolean yes(EffectContext ctx, String question) {
+        return ctx.chooseOption(ctx.controller(), question, List.of("ygocraft.option.yes", "ygocraft.option.no")) == 0;
+    }
+
+    /**
+     * Propose le support puis Chain Material pour la Fusion choisie (obligatoire s'il n'y a pas d'autre façon).
+     * @return false : à Invoquer avec les Matériels de la carte elle-même
+     */
+    public static boolean fuseByEffect(EffectContext ctx, CardInstance fusion, boolean otherwisePossible) {
+        boolean cyber = cyberCan(ctx, fusion), chain = chainCan(ctx, fusion);
+        if (cyber && (!otherwisePossible && !chain || yes(ctx, "ygocraft.select.fusion_support"))) chain = false;
+        else {
+            cyber = false;
+            if (chain && otherwisePossible) chain = yes(ctx, "ygocraft.select.fusion_chain");
+        }
+        if (!cyber && !chain) return false;
+        List<CardInstance> pool = (chain ? chainPool(ctx) : supportPool(ctx, fusion, List.of())).stream()
+                .filter(c -> com.ygocraft.engine.summon.MaterialRules.fusionMaterial(fusion.data, ctx.materialData(c))).toList();
+        List<CardInstance> mats = selectMaterials(ctx, fusion, pool, com.ygocraft.engine.summon.MaterialRules.fusionCount(fusion.data));
+        BattlePosition pos = ctx.choosePosition(fusion);
+        if (ctx.fusionSummonBanishing(fusion, mats)) {
+            ctx.summonedInPosition(fusion, pos);
+            if (chain) chainMaterialPrice(ctx, fusion);
+            else if (ctx.chainMaterial()) ctx.consumeMachineFusionSupport();      // sinon le moteur l'a déjà consommé
+        }
+        return true;
+    }
+
+    /** Zones d'une Fusion ordinaire (main + Terrain). */
+    public static final java.util.Set<ZoneType> HAND_AND_FIELD = java.util.Set.of(ZoneType.HAND, ZoneType.MONSTER_ZONE);
+
+    /**
+     * Chain Material est au choix (« you can ») : utilisé d'office seulement si des Matériels viennent d'une zone que la carte
+     * de Fusion ({@code normal}) ne permet pas, et que le support ne couvre pas.
+     */
+    public static boolean useChain(EffectContext ctx, CardInstance fusion, List<CardInstance> mats, java.util.Set<ZoneType> normal) {
+        return ctx.chainMaterial() && (mats.stream().anyMatch(m -> !normal.contains(m.zone())
+                && !(m.zone() != ZoneType.DECK && supported(ctx, fusion))) || yes(ctx, "ygocraft.select.fusion_chain"));
+    }
+
+    /** Avec Chain Material si le joueur le choisit (ou y est obligé), sinon par {@code invoke} de la carte de Fusion. */
+    public static boolean chainOr(EffectContext ctx, CardInstance fusion, List<CardInstance> mats, java.util.Set<ZoneType> normal,
+                                  java.util.function.Predicate<List<CardInstance>> invoke) {
+        if (!useChain(ctx, fusion, mats, normal)) return invoke.test(mats);
+        if (!ctx.fusionSummonBanishing(fusion, mats)) return false;
+        chainMaterialPrice(ctx, fusion);
+        return true;
+    }
+
+    /** Chain Material utilisé : la Fusion est détruite à l'End Phase (l'interdiction d'attaquer vient de l'activation). */
     public static void chainMaterialPrice(EffectContext ctx, CardInstance fusion) {
-        int uid = fusion.uid, p = ctx.controller();
-        ctx.restrictThisTurn(com.ygocraft.engine.effect.EffectParts.RestrictionKind.CANNOT_ATTACK, (c2, c) -> c.controller() == p);
+        int uid = fusion.uid;
         ctx.atEndPhase(c2 -> {
             CardInstance m = c2.state().card(uid);
             if (m != null && m.zone() == ZoneType.MONSTER_ZONE) c2.destroy(m);
@@ -286,24 +385,24 @@ public final class LobScripts {
         if (options.isEmpty()) return;
         CardInstance fusion = ctx.select("ygocraft.select.fusion_monster", options, 1, 1).getFirst();
         if (!com.ygocraft.cards.duea.DueaScriptsB.borrowable(ctx, fusion).isEmpty()) {          // Prison de l'Ombre
-            boolean chain = ctx.chainMaterial();
-            if (com.ygocraft.cards.duea.DueaScriptsB.summon(ctx, fusion, materialPool(ctx, fieldOnly),
-                    m -> banish || chain ? ctx.fusionSummonBanishing(fusion, m)
-                            : fieldOnly ? ctx.fusionSummonFromField(fusion, m) : ctx.fusionSummon(fusion, m)) && chain)
-                chainMaterialPrice(ctx, fusion);
+            com.ygocraft.cards.duea.DueaScriptsB.summon(ctx, fusion, materialPool(ctx, fieldOnly), m -> chainOr(ctx, fusion, m,
+                    fieldOnly ? java.util.Set.of(ZoneType.MONSTER_ZONE) : HAND_AND_FIELD, x -> banish ? ctx.fusionSummonBanishing(fusion, x)
+                            : fieldOnly ? ctx.fusionSummonFromField(fusion, x) : ctx.fusionSummon(fusion, x)));
             return;
         }
-        List<CardInstance> pool = materialPool(ctx, fieldOnly).stream()
+        List<CardInstance> pool = supportPool(ctx, fusion, materialPool(ctx, fieldOnly)).stream()
                 .filter(c -> com.ygocraft.engine.summon.MaterialRules.fusionMaterial(fusion.data, ctx.materialData(c))).toList();
         int n = com.ygocraft.engine.summon.MaterialRules.fusionCount(fusion.data);
         List<CardInstance> mats = selectMaterials(ctx, fusion, pool, n);
         BattlePosition pos = ctx.choosePosition(fusion);             // choisi avant toute modification
         // revérifie tout (matériels, zone)
-        boolean chain = ctx.chainMaterial();
-        if (banish || chain ? ctx.fusionSummonBanishing(fusion, mats)
+        boolean chain = useChain(ctx, fusion, mats, fieldOnly ? java.util.Set.of(ZoneType.MONSTER_ZONE) : HAND_AND_FIELD);
+        boolean support = !chain && supportBanishes(ctx, fusion, mats);
+        if (banish || chain || support ? ctx.fusionSummonBanishing(fusion, mats)
                 : fieldOnly ? ctx.fusionSummonFromField(fusion, mats) : ctx.fusionSummon(fusion, mats)) {
             ctx.summonedInPosition(fusion, pos);
             if (chain) chainMaterialPrice(ctx, fusion);
+            else if (support && ctx.chainMaterial()) ctx.consumeMachineFusionSupport();   // sinon le moteur l'a déjà consommé
         }
     }
 
@@ -322,7 +421,7 @@ public final class LobScripts {
         for (CardInstance f : ctx.state().player(ctx.controller()).extraDeck()) {
             if (f.data.monster().frame() != com.ygocraft.engine.card.MonsterFrame.FUSION || !which.test(f) || ctx.controlsUniqueCopy(f)) continue;
             if (f.data.text().contains("You do not use \"Polymerization\"")) continue;   // Canons X-Y-Z, Armityle : jamais par une Magie
-            List<CardInstance> own = new java.util.ArrayList<>(pool);
+            List<CardInstance> own = new java.util.ArrayList<>(supportPool(ctx, f, pool));
             own.addAll(com.ygocraft.cards.duea.DueaScriptsB.borrowable(ctx, f));   // Prison de l'Ombre
             if (com.ygocraft.engine.summon.MaterialRules.fusionPossible(f.data, own.stream().map(ctx::materialData).toList())) out.add(f);
         }

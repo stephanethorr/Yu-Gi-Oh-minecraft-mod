@@ -94,6 +94,11 @@ final class PtdnScriptsD {
 
         // Chain Material
         add(r, SimpleScript.of(39980304L, act().speed(com.ygocraft.engine.card.SpellSpeed.TWO)
+                .condition(ctx -> !ctx.hasAttackedThisTurn(ctx.controller()))
+                .cost(com.ygocraft.engine.effect.EffectParts.Cost.of(ctx -> !ctx.hasAttackedThisTurn(ctx.controller()), ctx -> {
+                    int p = ctx.controller();                      // « You cannot attack during the turn this card is activated »
+                    ctx.restrictThisTurn(RestrictionKind.CANNOT_ATTACK, (c2, c) -> c.controller() == p);
+                }))
                 .resolve(ctx -> ctx.restrictThisTurn(RestrictionKind.CHAIN_MATERIAL, (c2, c) -> false)).build()));
 
         // Alchemy Cycle

@@ -147,9 +147,10 @@ public final class DueaScriptsB {
                             List<CardInstance> fusions = options(ctx);
                             if (fusions.isEmpty()) return;
                             CardInstance f = ctx.select("ygocraft.select.fusion_monster", fusions, 1, 1).getFirst();
-                            boolean chain = ctx.chainMaterial();             // bannis au lieu d'être envoyés
-                            if (summon(ctx, f, pool(ctx), mats -> chain ? ctx.fusionSummonBanishing(f, mats) : ctx.fusionSummon(f, mats))
-                                    && chain) com.ygocraft.cards.lob.LobScripts.chainMaterialPrice(ctx, f);
+                            var zones = new java.util.HashSet<>(com.ygocraft.cards.lob.LobScripts.HAND_AND_FIELD);
+                            if (deckAllowed(ctx)) zones.add(ZoneType.DECK);
+                            summon(ctx, f, pool(ctx), mats -> com.ygocraft.cards.lob.LobScripts.chainOr(ctx, f, mats, zones,
+                                    m -> ctx.fusionSummon(f, m)));
                         }));
     }
 
@@ -157,11 +158,15 @@ public final class DueaScriptsB {
     private static List<CardInstance> pool(EffectContext ctx) {
         List<CardInstance> pool = new ArrayList<>(me(ctx).hand().stream().filter(c -> c != ctx.source() && c.data.isMonster()).toList());
         pool.addAll(me(ctx).monsters());
-        if (ctx.state().player(ctx.opponent()).monsters().stream()
-                .anyMatch(c -> ctx.wasSpecialSummoned(c) && ctx.arrivedFrom(c) == ZoneType.EXTRA_DECK))
+        if (deckAllowed(ctx))
             me(ctx).deck().stream().filter(c -> c.data.isMonster()).forEach(pool::add);
         if (ctx.chainMaterial()) com.ygocraft.cards.lob.LobScripts.addChainMaterials(ctx, pool);
         return pool;
+    }
+
+    private static boolean deckAllowed(EffectContext ctx) {
+        return ctx.state().player(ctx.opponent()).monsters().stream()
+                .anyMatch(c -> ctx.wasSpecialSummoned(c) && ctx.arrivedFrom(c) == ZoneType.EXTRA_DECK);
     }
 
     private static List<CardInstance> options(EffectContext ctx) { return options(ctx, pool(ctx)); }

@@ -373,6 +373,8 @@ public final class ThsfScriptsA {
         if (lent != null && pool.contains(lent) && !set.contains(lent)) return false;
         if (!room(ctx, set, 1)) return false;
         if (set.stream().anyMatch(t -> MaterialRules.ritualForbids(ritual.data, t.data, ctx.level(t)))) return false;
+        if (MaterialRules.ritualThreeTypes(ritual.data)) return ritual.zone() == ZoneType.HAND && set.size() == 3 && set.stream().allMatch(c -> c.zone() == ZoneType.MONSTER_ZONE
+                && c.controller() == ctx.controller()) && set.stream().map(ctx::race).distinct().count() == 3;
         return set.size() == 1 && ctx.ritualAlone(set.getFirst(), ritual)
                 || set.stream().mapToInt(ctx::level).sum() == ctx.level(ritual);
     }
@@ -392,6 +394,13 @@ public final class ThsfScriptsA {
         CardInstance lent = ctx.borrowedTribute();
         for (CardInstance c : pool)
             if (ctx.ritualAlone(c, ritual) && valid(ctx, ritual, List.of(c), pool)) return List.of(c);
+        if (MaterialRules.ritualThreeTypes(ritual.data)) {                           // toutes les combinaisons de 3
+            for (int i = 0; i < pool.size(); i++) for (int j = i + 1; j < pool.size(); j++) for (int k = j + 1; k < pool.size(); k++) {
+                List<CardInstance> three = List.of(pool.get(i), pool.get(j), pool.get(k));
+                if (valid(ctx, ritual, three, pool)) return three;
+            }
+            return null;
+        }
         List<CardInstance> picked = new ArrayList<>();
         if (lent != null && pool.contains(lent)) picked.add(lent);
         return solve(ctx, ritual, pool, 0, picked);

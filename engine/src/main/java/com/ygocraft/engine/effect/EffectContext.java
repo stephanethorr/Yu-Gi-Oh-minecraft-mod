@@ -455,6 +455,14 @@ public interface EffectContext {
     /** Chain Material actif pour le contrôleur : Matériels aussi du Deck et du Cimetière (bannis), Fusion détruite en End Phase. */
     boolean chainMaterial();
 
+    /** Cybernetic Fusion Support actif : la prochaine Fusion Machine peut bannir main / Terrain / Cimetière. */
+    boolean machineFusionSupport();
+
+    void consumeMachineFusionSupport();
+
+    /** Toutes les cartes encore suivies qui ont servi de Matériels à ce Synchro, où qu'elles soient. */
+    List<CardInstance> synchroMaterialCards(CardInstance synchro);
+
     /** Invocation Fusion avec des Matériels de l'un ou l'autre Terrain (Super Polymerization). */
     boolean fusionSummonFromEitherField(CardInstance fusion, List<CardInstance> materials);
 
