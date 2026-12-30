@@ -1080,7 +1080,7 @@ public final class DuelEngine {
         List<CardData> data = mats.stream().map(c -> c.data).toList();
         boolean ok = switch (frame) {
             case SYNCHRO -> state.turnNumber() > noSynchroXyzUntil && !ruleActive(EffectParts.RestrictionKind.NO_SYNCHRO_SUMMONS) && synchroFits(m, mats);   // Discord
-            case XYZ -> !xyzBarred(player) && (xyzFits(m, mats) || xyzOnTop(m, mats));
+            case XYZ -> !xyzBarred(player) && summonConditionMet(m, player) && (xyzFits(m, mats) || xyzOnTop(m, mats));
             default -> com.ygocraft.engine.summon.MaterialRules.link(m.data, data);
         };
         if (!ok) return E_MATERIALS;
@@ -1234,7 +1234,8 @@ public final class DuelEngine {
                     EffectParts.RestrictionKind.SYNCHRO_GUARD, EffectParts.RestrictionKind.SYNCHRO_HAND_PARTNER,
                     EffectParts.RestrictionKind.SYNCHRO_PIERCING, EffectParts.RestrictionKind.SYNCHRO_SILENCES,
                     EffectParts.RestrictionKind.SYNCHRO_BONUS_500, EffectParts.RestrictionKind.SYNCHRO_BATTLE_GUARD,
-                    EffectParts.RestrictionKind.SYNCHRO_TRAP_IMMUNE, EffectParts.RestrictionKind.SYNCHRO_SPELL_IMMUNE))
+                    EffectParts.RestrictionKind.SYNCHRO_TRAP_IMMUNE, EffectParts.RestrictionKind.SYNCHRO_SPELL_IMMUNE,
+                    EffectParts.RestrictionKind.SYNCHRO_CONTROL_LOCKED))
                 if (c.zone() == ZoneType.MONSTER_ZONE && !effectsNegated(c) && hasOwnRule(c, k)) out.add(k);
         return out;
     }
@@ -1250,6 +1251,7 @@ public final class DuelEngine {
             case SYNCHRO_BATTLE_GUARD -> grantMaterialRule(m, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_BATTLE);
             case SYNCHRO_TRAP_IMMUNE -> grantMaterialRule(m, EffectParts.RestrictionKind.UNAFFECTED_BY_TRAPS);
             case SYNCHRO_SPELL_IMMUNE -> grantMaterialRule(m, EffectParts.RestrictionKind.UNAFFECTED_BY_SPELLS);
+            case SYNCHRO_CONTROL_LOCKED -> grantMaterialRule(m, EffectParts.RestrictionKind.CONTROL_LOCKED);
             case SYNCHRO_SILENCES -> mutedPlayer = mutedPlayer == MUTE_ALL ? MUTE_ALL : DuelState.opponentOf(player);
             default -> {
                 negatedVictims.put(m.uid, m.incarnation());
@@ -7294,6 +7296,8 @@ public final class DuelEngine {
         def = Math.max(0, statsReversed() ? def - c.defModifier() - added : Math.max(0, def + c.defModifier()) + added);
         if (c.zone() == ZoneType.MONSTER_ZONE)
             for (int n = restrictions(c, EffectParts.RestrictionKind.HALVE_DEF); n > 0; n--) def = (def + 1) / 2;
+        if (c.zone() == ZoneType.MONSTER_ZONE)
+            def = Math.max(0, def - restrictions(c, EffectParts.RestrictionKind.LOSES_ORIGINAL_DEF) * originalStat(c, false));
         return def;
     }
 
@@ -8737,7 +8741,8 @@ public final class DuelEngine {
 
         private boolean xyzAllowed(CardInstance c) {
             return c.zone() == ZoneType.EXTRA_DECK && c.owner == controller && !prohibited(c) && !summonForbidden(true, controller)
-                    && !summonBlocked(c, controller) && !warlordsForbid(c, controller) && !xyzBarred(controller);
+                    && !summonBlocked(c, controller) && !warlordsForbid(c, controller) && !xyzBarred(controller)
+                    && summonConditionMet(c, controller);
         }
 
         @Override public void oneSummonWithoutTributeThisTurn(EffectParts.CardFilter affected) {

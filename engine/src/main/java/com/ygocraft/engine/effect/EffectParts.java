@@ -817,6 +817,8 @@ public final class EffectParts {
         EQUIPPED_ONLY_BY_ITSELF,
         /** la DEF des monstres concernés est divisée par 2, arrondie au supérieur (The Wicked Dreadroot) */
         HALVE_DEF,
+        /** les monstres concernés perdent autant de DEF que leur DEF d'origine (Night Dragolich) */
+        LOSES_ORIGINAL_DEF,
         /** les monstres concernés ne sont pas détruits par les cartes Magie, les Pièges restant sans limite (Evil HERO Infernal Sniper) */
         CANNOT_BE_DESTROYED_BY_SPELLS,
         /** … ne sont pas détruits par les effets de Piège (Jade Knight) */
@@ -1383,6 +1385,8 @@ public final class EffectParts {
         SYNCHRO_TRAP_IMMUNE,
         /** Matériel de Synchro : le monstre Synchro n'est pas affecté par les Magies (Pulao) */
         SYNCHRO_SPELL_IMMUNE,
+        /** « Possession of a Synchro Monster … that used this card as a Synchro Material cannot switch » (Taotie) */
+        SYNCHRO_CONTROL_LOCKED,
         /** « If [filtre] would be destroyed, you can send this card to the GY instead » : un envoi sauve toute la destruction simultanée (Yang Zing Prana) */
         SENT_INSTEAD_OF_DESTRUCTION_GROUP,
         /** l'adversaire du contrôleur de la source ne peut pas Poser de monstre ; filtre non utilisé (Yang Zing Prana) */

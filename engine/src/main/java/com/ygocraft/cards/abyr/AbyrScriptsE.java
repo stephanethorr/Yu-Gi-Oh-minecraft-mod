@@ -359,7 +359,7 @@ final class AbyrScriptsE {
                 equipFromField("equip", 1200, 0),
                 rule("unique", RestrictionKind.UNIQUE_FACE_UP, (ctx, c) -> false),
                 rule("guard", RestrictionKind.CANNOT_BE_DESTROYED_BY_OPPONENT_EFFECT, (ctx, c) -> ctx.equippedMonster(ctx.source()) != null
-                        && c.controller() == ctx.controller() && c.isFaceUp() && c.data.name().startsWith("ZW -")),
+                        && c.controller() == ctx.controller() && c.isFaceUp() && c.data.name().contains("ZW -")),
                 rule("instead", RestrictionKind.DESTROYED_INSTEAD_BY_EFFECT, (ctx, c) -> c == ctx.equippedMonster(ctx.source())));
 
         // ZW - Tornado Bringer
@@ -536,7 +536,7 @@ final class AbyrScriptsE {
 
     private static boolean heraldicBeast(CardInstance c) { return Filters.isArchetype(c, "Heraldic Beast"); }
 
-    private static boolean zw(CardInstance c) { return c.data.isMonster() && c.data.name().startsWith("ZW -"); }
+    private static boolean zw(CardInstance c) { return c.data.isMonster() && c.data.name().contains("ZW -"); }
 
     private static boolean endPhase(DuelEvent e) {
         return e instanceof DuelEvent.PhaseChanged p && p.phase() == Phase.END && p.step() == null && p.timing() == null;
