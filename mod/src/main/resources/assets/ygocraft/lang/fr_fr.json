@@ -2352,7 +2352,7 @@
   "ygocraft.shadow.dir.sw": "au sud-ouest",
   "ygocraft.config.tab.shadow_realm": "Ombres",
   "ygocraft.config.s.shadow_realm.enabled": "Royaume des ombres",
-  "ygocraft.config.s.shadow_realm.enabled.desc": "Un duel perdu contre un duelliste errant y envoie.",
+  "ygocraft.config.s.shadow_realm.enabled.desc": "Un duel perdu contre un duelliste errant y envoie 1 fois sur 4.",
   "ygocraft.config.s.shadow_realm.guardian_exit": "Sortie par le Gardien",
   "ygocraft.config.s.shadow_realm.guardian_exit.desc": "Battre le Gardien d’un sanctuaire ramène le joueur.",
   "ygocraft.config.s.shadow_realm.timed_exit": "Sortie après un délai",
