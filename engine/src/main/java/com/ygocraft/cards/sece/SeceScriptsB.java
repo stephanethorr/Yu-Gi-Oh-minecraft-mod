@@ -176,7 +176,7 @@ final class SeceScriptsB {
         add(r, 1516510L, on("runes", CONTINUOUS).onEvent((ctx, e) -> {
                     if (!(e instanceof DuelEvent.Summoned s) || s.uid() != ctx.source().uid || s.type() != SummonType.FUSION) return;
                     CardInstance me = ctx.source();
-                    for (CardInstance m : ctx.fusionMaterialsOf(me)) {
+                    for (CardInstance m : ctx.fusionMaterialsUsed(me)) {
                         if (Filters.nameOf(m).equals("Odd-Eyes Pendulum Dragon")) continue;
                         int level = m.data.monster().level();
                         if (level > 0) ctx.setCardCounter(me, "runes", level >= 5 ? 3 : 2);
@@ -235,7 +235,7 @@ final class SeceScriptsB {
         // Doggy Diver — procédure si tous vos monstres face recto sont Niveau 4 ; Matériel Xyz seulement pour un Xyz Guerrier.
         add(r, 1003028L, on("procedure", CONTINUOUS).handSpecialSummon(ctx -> {
                     var mine = me(ctx).monsters().stream().filter(CardInstance::isFaceUp).toList();
-                    return !ctx.state().player(ctx.opponent()).monsters().isEmpty() && !mine.isEmpty()
+                    return !ctx.usedOncePerDuel("procedure:" + ctx.source().data.id() + ":" + ctx.state().turnNumber()) && !ctx.state().player(ctx.opponent()).monsters().isEmpty() && !mine.isEmpty()
                             && mine.stream().allMatch(c -> ctx.level(c) == 4);
                 }),
                 rule("once_way", RestrictionKind.PROCEDURE_ONCE_PER_TURN, (ctx, c) -> false),

@@ -115,18 +115,18 @@ final class ThsfScriptsB {
         // Apelio — Effet Rapide : bannit 1 carte « Ritual Beast » du Cimetière, les « Ritual Beast » gagnent 500 ce tour.
         add(r, 86396750L, oncePerTurnSummon(), on("roar", QUICK).oncePerTurn().allowedInDamageStep()
                 .condition(ctx -> up(ctx.source()) && ctx.damageNotYetCalculated())
-                .cost(Cost.banishing(Cost.choose("ygocraft.select.banish_cost",
+                .cost(Cost.choose("ygocraft.select.banish_cost",
                         ctx -> me(ctx).graveyard().stream().filter(ThsfScriptsB::ritualBeast).toList(), 1,
-                        (ctx, l) -> l.forEach(ctx::banish))))
+                        (ctx, l) -> l.forEach(ctx::banish)))
                 .resolve(ctx -> ctx.restrictThisTurn(RestrictionKind.STATS_PLUS_500,
                         (c2, c) -> c.controller() == c2.controller() && up(c) && ritualBeast(c))));
 
         // Pettlephin — bannit 1 carte « Ritual Beast » de la main : renvoie 1 carte adverse ciblée.
         add(r, 13890468L, oncePerTurnSummon(), on("splash", IGNITION).oncePerTurn()
                 .condition(ctx -> up(ctx.source()))
-                .cost(Cost.banishing(Cost.choose("ygocraft.select.banish_cost",
+                .cost(Cost.choose("ygocraft.select.banish_cost",
                         ctx -> me(ctx).hand().stream().filter(ThsfScriptsB::ritualBeast).toList(), 1,
-                        (ctx, l) -> l.forEach(ctx::banish))))
+                        (ctx, l) -> l.forEach(ctx::banish)))
                 .target(Targeting.exactly(1, (ctx, c) -> c.zone().isOnField() && c.controller() == ctx.opponent()))
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);
@@ -234,8 +234,8 @@ final class ThsfScriptsB {
         // Bond — bannit 2 « Ritual Beast » : Invoque 1 « Ritual Beast » de l'Extra Deck en ignorant ses conditions.
         add(r, 75457624L, on("activate", CARD_ACTIVATION).specialSummons()
                 .condition(ctx -> !bondTargets(ctx).isEmpty())
-                .cost(Cost.banishing(Cost.choose("ygocraft.select.banish_cost", ThsfScriptsB::myBeasts, 2,
-                        (ctx, l) -> l.forEach(ctx::banish))))
+                .cost(Cost.choose("ygocraft.select.banish_cost", ThsfScriptsB::myBeasts, 2,
+                        (ctx, l) -> l.forEach(ctx::banish)))
                 .resolve(ctx -> {
                     List<CardInstance> found = bondTargets(ctx);
                     if (found.isEmpty()) return;

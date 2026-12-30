@@ -8801,6 +8801,12 @@ public final class DuelEngine {
 
         @Override public boolean destroyedByEffectOf(int uid, CardInstance by) { return Integer.valueOf(by.uid).equals(effectDestroyer.get(uid)); }
 
+        @Override public List<CardInstance> fusionMaterialsUsed(CardInstance fusion) {
+            Object[] f = fusions.get(fusion.uid);
+            if (f == null || (int) f[0] != fusion.incarnation()) return List.of();
+            return ((List<?>) f[1]).stream().map(u -> state.card((Integer) u)).filter(java.util.Objects::nonNull).toList();
+        }
+
         @Override public boolean fusedWithPendulumSummoned(CardInstance fusion) {
             return Integer.valueOf(fusion.incarnation()).equals(pendulumFusions.get(fusion.uid));
         }
