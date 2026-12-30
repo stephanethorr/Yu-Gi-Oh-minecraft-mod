@@ -1,0 +1,978 @@
+{
+  "format": 1,
+  "set": "DRL2",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-30",
+  "cards": [
+    {
+      "id": 53315891,
+      "set_number": "DRL2-EN001",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Timaeus the Knight of Destiny",
+        "fr": "Chevalier du Destin Timée"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        80019195,
+        85800949,
+        84565800
+      ],
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 10,
+      "atk": -1,
+      "def": -1,
+      "text": {
+        "en": "\"Legendary Knight Timaeus\" + \"Legendary Knight Critias\" + \"Legendary Knight Hermos\"\nMust be Special Summoned (from your Extra Deck) by sending the above cards you control to the Graveyard, and cannot be Special Summoned by other ways. (You do not use \"Polymerization\".) Unaffected by other cards' effects. Once per battle, if this card battles, during damage calculation (in either player's turn): You can make this card's ATK and DEF become equal to the ATK of the monster on the field with the highest ATK (your choice, if tied). When this card is destroyed by battle: You can Special Summon 3 \"Legendary Knight\" monsters from your hand, Deck, and/or Graveyard, ignoring their Summoning conditions.",
+        "fr": "\"Chevalier Légendaire Timée\" + \"Chevalier Légendaire Critias\" + \"Chevalier Légendaire Hermocrate\"\nUniquement Invocable Spécialement (depuis votre Extra Deck) en envoyant les cartes ci-dessus que vous contrôlez au Cimetière. (N'utilisez pas \"Polymérisation\".) Non affectée par les effets d'autres cartes. Une fois par combat, si cette carte combat, durant le calcul des dommages (Effet Rapide) : vous pouvez faire devenir l'ATK/DEF de cette carte égales à l'ATK du monstre sur le Terrain avec la plus haute ATK (en cas d'égalité, vous choisissez). Lorsque cette carte est détruite au combat : vous pouvez Invoquer Spécialement 3 monstres \"Chevalier Légendaire\" depuis votre main, Deck et/ou Cimetière, en ignorant leurs conditions d'Invocation."
+      },
+      "image": {
+        "id": 53315891
+      }
+    },
+    {
+      "id": 85800949,
+      "set_number": "DRL2-EN002",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Legendary Knight Critias",
+        "fr": "Chevalier Légendaire Critias"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 8,
+      "atk": 2800,
+      "def": 1800,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must be Special Summoned with \"Legend of Heart\". When this card is Special Summoned: You can target 1 face-up Spell/Trap on the field; banish that target. When this card is targeted for an attack: You can target 1 Trap in your GY; Set that target. It can be activated this turn.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Uniquement Invocable Spécialement avec \"Légende du Cœur\". Lorsque cette carte est Invoquée Spécialement : vous pouvez cibler 1 Magie/Piège face recto sur le Terrain ; bannissez la cible. Lorsque cette carte est ciblée par une attaque : vous pouvez cibler 1 Piège dans votre Cimetière ; Posez la cible. Elle peut être activée ce tour."
+      },
+      "image": {
+        "id": 85800949
+      }
+    },
+    {
+      "id": 22804644,
+      "set_number": "DRL2-EN003",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Doom Virus Dragon",
+        "fr": "Dragon du Virus Maudit"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        11082056,
+        57728570
+      ],
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "level": 4,
+      "atk": 1900,
+      "def": 1500,
+      "text": {
+        "en": "Must be Special Summoned with \"The Fang of Critias\", using \"Crush Card Virus\". If this card is Special Summoned: Look at your opponent's hand, all monsters they control, and all cards they draw until the end of their 3rd turn after this effect's activation, and destroy all those monsters with 1500 or more ATK.",
+        "fr": "Uniquement Invocable Spécialement avec \"Le Croc de Critias\", en utilisant \"Virus Broyeur de Carte\". Si cette carte est Invoquée Spécialement : regardez la main de votre adversaire, tous les monstres qu'il contrôle et toutes les cartes qu'il pioche jusqu'à la fin de son 3e tour après l'activation de cet effet, et détruisez tous ces monstres avec min. 1500 ATK."
+      },
+      "image": {
+        "id": 22804644
+      }
+    },
+    {
+      "id": 58293343,
+      "set_number": "DRL2-EN004",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Tyrant Burst Dragon",
+        "fr": "Dragon Explosion du Tyran"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        11082056,
+        57470761
+      ],
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 8,
+      "atk": 2900,
+      "def": 2500,
+      "text": {
+        "en": "Must be Special Summoned with \"The Fang of Critias\", using \"Tyrant Wing\". This card can attack all your opponent's monsters, once each. You can target 1 face-up monster you control; equip this monster to that target. It gains 400 ATK/DEF, also it can make 3 attacks during each Battle Phase.",
+        "fr": "Uniquement Invocable Spécialement avec \"Le Croc de Critias\", en utilisant \"Aile Tyran\". Cette carte peut attaquer une fois tous les monstres de votre adversaire. Vous pouvez cibler 1 monstre face recto que vous contrôlez ; équipez ce monstre à la cible. Il gagne 400 ATK/DEF, et aussi, il peut faire 3 attaques durant chaque Battle Phase."
+      },
+      "image": {
+        "id": 58293343
+      }
+    },
+    {
+      "id": 84687358,
+      "set_number": "DRL2-EN005",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Mirror Force Dragon",
+        "fr": "Dragon Force de Miroir"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        11082056,
+        44095762
+      ],
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 8,
+      "atk": 2800,
+      "def": 1200,
+      "text": {
+        "en": "Must be Special Summoned with \"The Fang of Critias\", using \"Mirror Force\". When a monster(s) you control is targeted for an attack or by an opponent's card effect (except during the Damage Step): You can destroy all cards your opponent controls.",
+        "fr": "Uniquement Invocable Spécialement avec \"Le Croc de Critias\", en utilisant \"Force de Miroir\". Lorsqu'un ou plusieurs monstres que vous contrôlez sont ciblés avec une attaque ou un effet de carte de l'adversaire (sauf durant la Damage Step) : vous pouvez détruire toutes les cartes contrôlées par votre adversaire."
+      },
+      "image": {
+        "id": 84687358
+      }
+    },
+    {
+      "id": 11082056,
+      "set_number": "DRL2-EN006",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "The Fang of Critias",
+        "fr": "Le Croc de Critias"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "(This card is also always treated as \"Legendary Dragon Critias\".)\r\nSend 1 Trap from your hand or field to the GY, that is listed on a Fusion Monster that can only be Special Summoned with \"The Fang of Critias\" (if that card is Set, reveal it), then Special Summon that Fusion Monster from your Extra Deck. You can only activate 1 \"The Fang of Critias\" per turn.",
+        "fr": "(Cette carte est toujours aussi traitée comme \"Dragon Légendaire Critias\".)\nEnvoyez 1 Piège depuis votre main ou Terrain au Cimetière, qui est listé sur un Monstre Fusion qui ne peut être Invoqué Spécialement qu'avec \"Le Croc de Critias\" (si la carte est Posée, révélez-la), puis Invoquez Spécialement le Monstre Fusion depuis votre Extra Deck. Vous ne pouvez activer qu'1 \"Le Croc de Critias\" par tour."
+      },
+      "image": {
+        "id": 11082056
+      }
+    },
+    {
+      "id": 57470761,
+      "set_number": "DRL2-EN007",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Tyrant Wing",
+        "fr": "Aile Tyran"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 Dragon monster on the field; equip this card to it. It gains 400 ATK/DEF, also it can make up to 2 attacks on monsters during each Battle Phase. Once per turn, during the End Phase, if the monster equipped with this card by this effect attacked an opponent's monster this turn: Destroy this card.",
+        "fr": "Ciblez 1 monstre Dragon sur le Terrain ; équipez-lui cette carte. Il gagne 400 ATK/DEF, et aussi, il peut faire max. 2 attaques sur des monstres durant chaque Battle Phase. Une fois par tour, durant la End Phase, si le monstre équipé avec cette carte par cet effet a attaqué un monstre de l'adversaire ce tour : détruisez cette carte."
+      },
+      "image": {
+        "id": 57470761
+      }
+    },
+    {
+      "id": 84565800,
+      "set_number": "DRL2-EN008",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Legendary Knight Hermos",
+        "fr": "Chevalier Légendaire Hermocrate"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 8,
+      "atk": 2800,
+      "def": 1800,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must be Special Summoned with \"Legend of Heart\". When this card is Special Summoned: You can target 1 face-up Spell/Trap on the field; banish that target. Once per turn, when this card is targeted for an attack: You can target 1 Effect Monster in your GY; until the End Phase of your next turn, this card's name becomes that target's original name, and replace this effect with that target's original effects.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Uniquement Invocable Spécialement avec \"Légende du Cœur\". Lorsque cette carte est Invoquée Spécialement : vous pouvez cibler 1 Magie/Piège face recto sur le Terrain ; bannissez la cible. Une fois par tour, lorsque cette carte est ciblée par une attaque : vous pouvez cibler 1 Monstre à Effet dans votre Cimetière ; jusqu'à la End Phase de votre prochain tour, le nom de cette carte devient le nom d'origine de la cible, et remplacez cet effet avec les effets d'origine de la cible."
+      },
+      "image": {
+        "id": 84565800
+      }
+    },
+    {
+      "id": 10960419,
+      "set_number": "DRL2-EN009",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Time Magic Hammer",
+        "fr": "Marteau de Magie Temporelle"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "level": 2,
+      "atk": 500,
+      "def": 400,
+      "text": {
+        "en": "Must be Special Summoned with \"The Claw of Hermos\", using a Spellcaster monster. If this card is Special Summoned: Target 1 other face-up monster on the field; equip this card to it. At the start of the Damage Step, if it battles an opponent's monster: You can roll a six-sided die, and banish that opponent's monster until the Standby Phase of the Nth turn after this effect's activation (N = the result).",
+        "fr": "Uniquement Invocable Spécialement avec \"La Griffe d'Hermocrate\", en utilisant un monstre Magicien. Si cette carte est Invoquée Spécialement : ciblez 1 autre monstre face recto sur le Terrain ; équipez-lui cette carte. Au début de la Damage Step, s'il combat un monstre de l'adversaire : vous pouvez lancer un dé à six faces, et bannissez le monstre de l'adversaire jusqu'à la Standby Phase du tour N après l'activation de cet effet (N = le résultat)."
+      },
+      "image": {
+        "id": 10960419
+      }
+    },
+    {
+      "id": 46354113,
+      "set_number": "DRL2-EN010",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Rocket Hermos Cannon",
+        "fr": "Canon à Roquettes Hermocrate"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1500,
+      "def": 1300,
+      "text": {
+        "en": "Must be Special Summoned with \"The Claw of Hermos\", using a Warrior monster. If this card is Special Summoned: Target 1 other face-up monster on the field; equip this card to it. It can make a second attack during each Battle Phase, also, if it attacks a Defense Position monster, inflict piercing battle damage to your opponent.",
+        "fr": "Uniquement Invocable Spécialement avec \"La Griffe d'Hermocrate\", en utilisant un monstre Guerrier. Si cette carte est Invoquée Spécialement : ciblez 1 autre monstre face recto sur le Terrain ; équipez-lui cette carte. Il peut faire une seconde attaque durant chaque Battle Phase, et aussi, s'il attaque un monstre en Position de Défense, infligez des dommages de combat perçants à votre adversaire."
+      },
+      "image": {
+        "id": 46354113
+      }
+    },
+    {
+      "id": 83743222,
+      "set_number": "DRL2-EN011",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Goddess Bow",
+        "fr": "La Déesse Archère - Artémis"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1500,
+      "def": 1600,
+      "text": {
+        "en": "Must be Special Summoned with \"The Claw of Hermos\", using a Warrior monster. If this card is Special Summoned: Target 1 other face-up monster on the field; equip this card to it. While this card is equipped to a monster by this effect, negate the first effect activated by your opponent during each Battle Phase, also, after that, the equipped monster can make a second attack during this Battle Phase.",
+        "fr": "Uniquement Invocable Spécialement avec \"La Griffe d'Hermocrate\", en utilisant un monstre Guerrier. Si cette carte est Invoquée Spécialement : ciblez 1 autre monstre face recto sur le Terrain ; équipez-lui cette carte. Tant que cette carte est équipée à un monstre par cet effet, annulez le premier effet activé par votre adversaire durant chaque Battle Phase, et aussi, après ça, le monstre équipé peut faire une seconde attaque durant cette Battle Phase."
+      },
+      "image": {
+        "id": 83743222
+      }
+    },
+    {
+      "id": 19747827,
+      "set_number": "DRL2-EN012",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Red-Eyes Black Dragon Sword",
+        "fr": "Épée de Dragon Noir aux Yeux Rouges"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "level": 7,
+      "atk": 2400,
+      "def": 2000,
+      "text": {
+        "en": "Must be Special Summoned with \"The Claw of Hermos\", using a Dragon monster. If this card is Special Summoned: Target 1 other face-up monster on the field; equip this card to it. It gains 1000 ATK, and 500 ATK/DEF for each Dragon monster on the field and in the GYs.",
+        "fr": "Uniquement Invocable Spécialement avec \"La Griffe d'Hermocrate\", en utilisant un monstre Dragon. Si cette carte est Invoquée Spécialement : ciblez 1 autre monstre face recto sur le Terrain ; équipez-lui cette carte. Il gagne 1000 ATK, et 500 ATK/DEF pour chaque monstre Dragon sur le Terrain et dans les Cimetières."
+      },
+      "image": {
+        "id": 19747827
+      }
+    },
+    {
+      "id": 46232525,
+      "set_number": "DRL2-EN013",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "The Claw of Hermos",
+        "fr": "La Griffe d'Hermocrate"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "(This card is also always treated as \"Legendary Dragon Hermos\".)\r\nSend 1 monster from your hand or field to the GY, of the Type that is listed on a Fusion Monster that can only be Special Summoned with \"The Claw of Hermos\" (if that card is Set, reveal it), then Special Summon that Fusion Monster from your Extra Deck. You can only activate 1 \"The Claw of Hermos\" per turn.",
+        "fr": "(Cette carte est toujours aussi traitée comme \"Dragon Légendaire Hermocrate\".)\nEnvoyez 1 monstre depuis votre main ou Terrain au Cimetière, du Type qui est listé sur un Monstre Fusion qui ne peut être Invoqué Spécialement qu'avec \"La Griffe d'Hermocrate\" (si la carte est Posée, révélez-la), puis Invoquez Spécialement le Monstre Fusion depuis votre Extra Deck. Vous ne pouvez activer qu'1 \"La Griffe d'Hermocrate\" par tour."
+      },
+      "image": {
+        "id": 46232525
+      }
+    },
+    {
+      "id": 36708764,
+      "set_number": "DRL2-EN014",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Roulette Spider",
+        "fr": "Arraignée à Roulette"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "When an opponent's monster declares an attack: Roll a six-sided die and apply the result.\n1: Halve your LP.\n2: Make that attack a direct attack.\n3: Choose 1 monster you control, change the attack target to it, and perform damage calculation.\n4: Choose 1 other monster your opponent controls, change the attack target to it, and perform damage calculation.\n5: Negate the attack, and if you do, inflict damage to your opponent equal to that monster's ATK.\n6: Destroy that opponent's monster.",
+        "fr": "Lorsqu'un monstre de l'adversaire déclare une attaque : lancez un dé à six faces et appliquez le résultat.\n1 : Divisez par deux vos LP.\n2 : Faites devenir l'attaque une attaque directe.\n3 : Choisissez 1 monstre que vous contrôlez, transférez-lui la cible de l'attaque et faites le calcul des dommages.\n4 : Choisissez 1 autre monstre contrôlé par votre adversaire, transférez-lui la cible de l'attaque et faites le calcul des dommages.\n5 : Annulez l'attaque, et si vous le faites, infligez des dommages à votre adversaire égaux à l'ATK du monstre.\n6 : Détruisez le monstre de l'adversaire."
+      },
+      "image": {
+        "id": 36708764
+      }
+    },
+    {
+      "id": 72621670,
+      "set_number": "DRL2-EN015",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Double Magical Arm Bind",
+        "fr": "Entrave du Double Bras Magique"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Tribute 2 monsters, then target 2 face-up monsters your opponent controls; take control of both targets until your End Phase.",
+        "fr": "Sacrifiez 2 monstres, puis ciblez 2 monstres face recto contrôlés par votre adversaire ; jusqu'à votre End Phase, prenez le contrôle des deux cibles."
+      },
+      "image": {
+        "id": 72621670
+      }
+    },
+    {
+      "id": 19025379,
+      "set_number": "DRL2-EN016",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Lord of the Red",
+        "fr": "Seigneur du Rouge"
+      },
+      "kind": "monster",
+      "frame": "ritual",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "dragon",
+      "level": 8,
+      "atk": 2400,
+      "def": 2100,
+      "text": {
+        "en": "You can Ritual Summon this card with \"Red-Eyes Transmigration\". Once per turn, during either player's turn, when a card or effect is activated, except \"Lord of the Red\": You can target 1 monster on the field; destroy it. Once per turn, during either player's turn, when a card or effect is activated, except \"Lord of the Red\": You can target 1 Spell/Trap Card on the field; destroy it.",
+        "fr": "Vous pouvez Invoquer Rituellement cette carte avec \"Transmigration des Yeux Rouges\". Une fois par tour, lorsqu'une carte ou un effet (\"Seigneur du Rouge\" exclu) est activé (Effet Rapide) : vous pouvez cibler 1 monstre sur le Terrain ; détruisez-le. Une fois par tour, lorsqu'une carte ou un effet (\"Seigneur du Rouge\" exclu) est activé (Effet Rapide) : vous pouvez cibler 1 Magie/Piège sur le Terrain ; détruisez-le."
+      },
+      "image": {
+        "id": 19025379
+      }
+    },
+    {
+      "id": 45410988,
+      "set_number": "DRL2-EN017",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Red-Eyes Transmigration",
+        "fr": "Transmigration des Yeux Rouges"
+      },
+      "kind": "spell",
+      "spell_type": "ritual",
+      "text": {
+        "en": "This card is used to Ritual Summon \"Lord of the Red\". You must also Tribute monsters from your hand or field, and/or banish \"Red-Eyes\" monsters from your Graveyard, except \"Red-Eyes B. Chick\", whose total Levels equal 8 or more.",
+        "fr": "Cette carte est utilisée pour Invoquer Rituellement \"Seigneur du Rouge\". Vous devez aussi Sacrifier des monstres depuis votre main ou Terrain, et/ou bannir des monstres \"Yeux Rouges\" depuis votre Cimetière, dont le Niveau total est égal à min. 8."
+      },
+      "image": {
+        "id": 45410988
+      }
+    },
+    {
+      "id": 71408082,
+      "set_number": "DRL2-EN018",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Paladin of Dark Dragon",
+        "fr": "Paladin du Dragon Noir"
+      },
+      "kind": "monster",
+      "frame": "ritual",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "level": 4,
+      "atk": 1900,
+      "def": 1200,
+      "text": {
+        "en": "You can Ritual Summon this card with \"Dark Dragon Ritual\". At the start of the Damage Step, if this card attacks a Defense Position monster: Destroy that monster. You can Tribute this card; Special Summon 1 \"Red-Eyes\" monster from your hand or Deck, except \"Red-Eyes B. Chick\". You can only use this effect of \"Paladin of Dark Dragon\" once per turn.",
+        "fr": "Vous pouvez Invoquer Rituellement cette carte avec \"Rituel du Dragon Noir\". Au début de la Damage Step, si cette carte attaque un monstre en Position de Défense : détruisez le monstre. Vous pouvez Sacrifier cette carte ; Invoquez Spécialement 1 monstre \"Yeux Rouges\" depuis votre main ou Deck. Vous ne pouvez utiliser cet effet de \"Paladin du Dragon Noir\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 71408082
+      }
+    },
+    {
+      "id": 18803791,
+      "set_number": "DRL2-EN019",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Dark Dragon Ritual",
+        "fr": "Rituel du Dragon Noir"
+      },
+      "kind": "spell",
+      "spell_type": "ritual",
+      "text": {
+        "en": "This card is used to Ritual Summon \"Paladin of Dark Dragon\". You must also Tribute monsters from your hand or field whose total Levels equal 4 or more. During your Main Phase, except the turn this card was sent to the Graveyard: You can banish this card from your Graveyard; add 1 \"Red-Eyes\" Spell/Trap Card from your Deck to your hand.",
+        "fr": "Cette carte est utilisée pour Invoquer Rituellement \"Paladin du Dragon Noir\". Vous devez aussi Sacrifier des monstres depuis votre main ou Terrain dont le Niveau total est égal à min. 4. Durant votre Main Phase, sauf le tour où cette carte a été envoyée au Cimetière : vous pouvez bannir cette carte depuis votre Cimetière ; ajoutez 1 Magie/Piège \"Yeux Rouges\" depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 18803791
+      }
+    },
+    {
+      "id": 44397496,
+      "set_number": "DRL2-EN020",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Red-Eyes Spirit",
+        "fr": "Esprit des Yeux Rouges"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 \"Red-Eyes\" monster in your GY; Special Summon it.",
+        "fr": "Ciblez 1 monstre \"Yeux Rouges\" dans votre Cimetière ; Invoquez-le Spécialement."
+      },
+      "image": {
+        "id": 44397496
+      }
+    },
+    {
+      "id": 71782404,
+      "set_number": "DRL2-EN021",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Red-Eyes Burn",
+        "fr": "Brûlure des Yeux Rouges"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "If a face-up \"Red-Eyes\" monster(s) you control, except \"Red-Eyes B. Chick\", is destroyed by battle or card effect: Target 1 of those monsters; both players take damage equal to its original ATK. You can only activate 1 \"Red-Eyes Burn\" per turn.",
+        "fr": "Si un ou plusieurs monstres \"Yeux Rouges\" face recto que vous contrôlez sont détruits au combat ou par un effet de carte : ciblez 1 de ces monstres ; chaque joueur reçoit des dommages égaux à son ATK d'origine. Vous ne pouvez activer qu'1 \"Brûlure des Yeux Rouges\" par tour."
+      },
+      "image": {
+        "id": 71782404
+      }
+    },
+    {
+      "id": 7171149,
+      "set_number": "DRL2-EN022",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Toon Ancient Gear Golem",
+        "fr": "Golem Rouages Ancients Toon"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "toon"
+      ],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 8,
+      "atk": 3000,
+      "def": 3000,
+      "text": {
+        "en": "Cannot attack the turn it is Summoned. While you control \"Toon World\" and your opponent controls no Toon monsters, this card can attack your opponent directly. If this card attacks a Defense Position monster, inflict piercing battle damage to your opponent. If this card attacks, your opponent cannot activate any Spell/Trap Cards until the end of the Damage Step.",
+        "fr": "Ne peut pas attaquer le tour où elle est Invoquée. Tant que vous contrôlez \"Monde des Toons\" et que votre adversaire ne contrôle aucun monstre Toon, cette carte peut attaquer directement votre adversaire. Si cette carte attaque un monstre en Position de Défense, infligez des dommages de combat perçants à votre adversaire. Si cette carte attaque, votre adversaire ne peut pas activer de Magies/Pièges jusqu'à la fin de la Damage Step."
+      },
+      "image": {
+        "id": 7171149
+      }
+    },
+    {
+      "id": 43175858,
+      "set_number": "DRL2-EN023",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Toon Kingdom",
+        "fr": "Royaume Toon"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "When this card is activated: Banish 3 cards from the top of your Deck, face-down. This card's name becomes \"Toon World\" while in the Field Zone. Your opponent cannot target Toon monsters you control with card effects. If a Toon monster(s) you control would be destroyed by battle or card effect, you can banish 1 card from the top of your Deck, face-down, for each of those monster(s) instead.",
+        "fr": "Lorsque cette carte est activée : bannissez face verso 3 cartes du dessus de votre Deck. Le nom de cette carte devient \"Monde des Toons\" tant qu'elle est dans la Zone Terrain. Votre adversaire ne peut pas cibler de monstres Toon que vous contrôlez avec des effets de carte. Si un ou plusieurs monstres Toon que vous contrôlez vont être détruits au combat ou par un effet de carte, vous pouvez bannir face verso 1 carte du dessus de votre Deck, pour chacun de ces monstres à la place."
+      },
+      "image": {
+        "id": 43175858
+      }
+    },
+    {
+      "id": 70560957,
+      "set_number": "DRL2-EN024",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Toon Rollback",
+        "fr": "Rembobinage Toon"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 Toon monster you control; it can make a second attack during each Battle Phase this turn.",
+        "fr": "Ciblez 1 monstre Toon que vous contrôlez ; durant chaque Battle Phase ce tour, il peut faire une seconde attaque."
+      },
+      "image": {
+        "id": 70560957
+      }
+    },
+    {
+      "id": 6958551,
+      "set_number": "DRL2-EN025",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Shadow Toon",
+        "fr": "Ombre Toon"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "If you control \"Toon World\": Target 1 face-up monster your opponent controls; inflict damage to your opponent equal to the ATK of that face-up monster. You can only activate 1 \"Shadow Toon\" per turn.",
+        "fr": "Si vous contrôlez \"Monde des Toons\" : ciblez 1 monstre face recto contrôlé par votre adversaire ; infligez des dommages à votre adversaire égaux à l'ATK du monstre face recto. Vous ne pouvez activer qu'1 \"Ombre Toon\" par tour."
+      },
+      "image": {
+        "id": 6958551
+      }
+    },
+    {
+      "id": 33453260,
+      "set_number": "DRL2-EN026",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Comic Hand",
+        "fr": "Main Comique"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "If you control \"Toon World\", equip to an opponent's monster. Take control of it. It is treated as a Toon monster. If your opponent controls no Toon monsters, it can attack your opponent directly. If \"Toon World\" is not on the field, destroy this card.",
+        "fr": "Si vous contrôlez \"Monde des Toons\", équipez cette carte à un monstre de l'adversaire. Prenez son contrôle. Il est traité comme un monstre Toon. Si votre adversaire ne contrôle aucun monstre Toon, il peut attaquer directement votre adversaire. Si \"Monde des Toons\" n'est pas sur le Terrain, détruisez cette carte."
+      },
+      "image": {
+        "id": 33453260
+      }
+    },
+    {
+      "id": 88032456,
+      "set_number": "DRL2-EN027",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Mimicat",
+        "fr": "Doppelganger le Mimétique"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "If you control \"Toon World\" and a Toon monster: Target 1 card in your opponent's GY; if it is a monster, Special Summon it to your field, or if it is a Spell/Trap, Set it to your field. You can only activate 1 \"Mimicat\" per turn.",
+        "fr": "Si vous contrôlez \"Monde des Toons\" et un monstre Toon : ciblez 1 carte dans le Cimetière de votre adversaire ; si c'est un monstre, Invoquez-le Spécialement sur votre Terrain, ou si c'est une Magie/Piège, Posez-le sur votre Terrain. Vous ne pouvez activer qu'1 \"Doppelganger le Mimétique\" par tour."
+      },
+      "image": {
+        "id": 88032456
+      }
+    },
+    {
+      "id": 79447365,
+      "set_number": "DRL2-EN028",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Toon Mask",
+        "fr": "Masque Toon"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "If you control \"Toon World\": Target 1 face-up monster your opponent controls; Special Summon 1 Toon monster from your hand or Deck, whose Level is less than or equal to the Level/Rank of that monster, ignoring its Summoning conditions.",
+        "fr": "Si vous contrôlez \"Monde des Toons\" : ciblez 1 monstre face recto contrôlé par votre adversaire ; Invoquez Spécialement 1 monstre Toon depuis votre main ou Deck, dont le Niveau est inférieur ou égal au Niveau/Rang du monstre, en ignorant ses conditions d'Invocation."
+      },
+      "image": {
+        "id": 79447365
+      }
+    },
+    {
+      "id": 5832914,
+      "set_number": "DRL2-EN029",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Toon Briefcase",
+        "fr": "Mallette Toon"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When your opponent Summons a monster(s) while you control a Toon monster: Shuffle that monster(s) into the Deck.",
+        "fr": "Lorsque votre adversaire Invoque un ou plusieurs monstres tant que vous contrôlez un monstre Toon : mélangez ces monstres dans le Deck."
+      },
+      "image": {
+        "id": 5832914
+      }
+    },
+    {
+      "id": 32231618,
+      "set_number": "DRL2-EN030",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Prediction Princess Coinorma",
+        "fr": "Piècorma, Princesse de la Prédiction"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "EARTH",
+      "race": "fairy",
+      "level": 3,
+      "atk": 800,
+      "def": 1400,
+      "text": {
+        "en": "FLIP: You can Special Summon 1 Level 3 or higher Flip monster from your hand or Deck in face-down Defense Position, also you cannot activate monster effects for the rest of this turn, except \"Prediction Princess\" monsters'.",
+        "fr": "FLIP : Vous pouvez Invoquer Spécialement 1 monstre Flip de min. Niveau 3 depuis votre main ou Deck en Position de Défense face verso, et aussi, vous ne pouvez pas activer d'effets de monstre (effets de monstres \"Princesse de la Prédiction\" exclus) le reste de ce tour."
+      },
+      "image": {
+        "id": 32231618
+      }
+    },
+    {
+      "id": 68625727,
+      "set_number": "DRL2-EN031",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Prediction Princess Petalelf",
+        "fr": "Pétalelfe, Princesse de la Prédiction"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "EARTH",
+      "race": "fairy",
+      "level": 3,
+      "atk": 800,
+      "def": 700,
+      "text": {
+        "en": "FLIP: You can change all face-up Attack Position monsters your opponent controls to face-up Defense Position. Monsters changed to Defense Position by this effect cannot change their battle positions.",
+        "fr": "FLIP : Vous pouvez changer tous les monstres en Position d'Attaque face recto contrôlés par votre adversaire en Position de Défense face recto. Les monstres changés en Position de Défense par cet effet ne peuvent pas changer de position de combat."
+      },
+      "image": {
+        "id": 68625727
+      }
+    },
+    {
+      "id": 5010422,
+      "set_number": "DRL2-EN032",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Prediction Princess Astromorrigan",
+        "fr": "Astromorrigan, Princesse de la Prédiction"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "DARK",
+      "race": "fairy",
+      "level": 3,
+      "atk": 1300,
+      "def": 0,
+      "text": {
+        "en": "FLIP: During the End Phase of this turn, destroy as many Defense Position monsters your opponent controls as possible, and if you do, inflict 500 damage to your opponent for each monster destroyed.",
+        "fr": "FLIP : Durant la End Phase de ce tour, détruisez autant de monstres en Position de Défense contrôlés par votre adversaire que possible, et si vous le faites, infligez 500 points de dommages à votre adversaire pour chaque monstre détruit."
+      },
+      "image": {
+        "id": 5010422
+      }
+    },
+    {
+      "id": 31118030,
+      "set_number": "DRL2-EN033",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Prediction Princess Arrowsylph",
+        "fr": "Flèchylphe, Princesse de la Prédiction"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "WIND",
+      "race": "fairy",
+      "level": 4,
+      "atk": 1000,
+      "def": 1400,
+      "text": {
+        "en": "FLIP: You can add 1 Ritual Spell Card from your Deck or Graveyard to your hand.",
+        "fr": "FLIP : Vous pouvez ajouter 1 Magie Rituelle depuis votre Deck ou Cimetière à votre main."
+      },
+      "image": {
+        "id": 31118030
+      }
+    },
+    {
+      "id": 67503139,
+      "set_number": "DRL2-EN034",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Prediction Princess Crystaldine",
+        "fr": "Cristaldine, Princesse de la Prédiction"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "WATER",
+      "race": "fairy",
+      "level": 5,
+      "atk": 1400,
+      "def": 2200,
+      "text": {
+        "en": "FLIP: You can add 1 Ritual Monster from your Deck or Graveyard to your hand.",
+        "fr": "FLIP : Vous pouvez ajouter 1 Monstre Rituel depuis votre Deck ou Cimetière à votre main."
+      },
+      "image": {
+        "id": 67503139
+      }
+    },
+    {
+      "id": 94997874,
+      "set_number": "DRL2-EN035",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Prediction Princess Tarotrei",
+        "fr": "Tarotrayon, Princesse de la Prédiction"
+      },
+      "kind": "monster",
+      "frame": "ritual",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 9,
+      "atk": 2700,
+      "def": 1200,
+      "text": {
+        "en": "You can Ritual Summon this card with \"Prediction Ritual\". Once per turn, during your End Phase: You can Special Summon 1 Flip monster from your hand or Graveyard in face-down Defense Position. You can only use 1 of the following effects of \"Prediction Princess Tarotrei\" per turn, and only once that turn.\n● During either player's turn: You can target 1 face-down monster on the field; change it to face-up Attack Position.\n● During either player's turn: You can target 1 face-up monster on the field; change it to face-down Defense Position.",
+        "fr": "Vous pouvez Invoquer Rituellement cette carte avec \"Rituel de la Prédiction\". Une fois par tour, durant votre End Phase : vous pouvez Invoquer Spécialement 1 monstre Flip depuis votre main ou Cimetière en Position de Défense face verso. Vous ne pouvez utiliser qu'1 des effets suivants de \"Tarotrayon, Princesse de la Prédiction\" par tour, et uniquement une fois le tour.\n●(Effet Rapide) : vous pouvez cibler 1 monstre face verso sur le Terrain ; changez-le en Position d'Attaque face recto.\n●(Effet Rapide) : vous pouvez cibler 1 monstre face recto sur le Terrain ; changez-le en Position de Défense face verso."
+      },
+      "image": {
+        "id": 94997874
+      }
+    },
+    {
+      "id": 30392583,
+      "set_number": "DRL2-EN036",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Prediction Ritual",
+        "fr": "Rituel de la Prédiction"
+      },
+      "kind": "spell",
+      "spell_type": "ritual",
+      "text": {
+        "en": "This card is used to Ritual Summon \"Prediction Princess Tarotrei\". You must also Tribute monsters from your hand or field whose total Levels equal 9 or more. During your Main Phase, except the turn this card was sent to the Graveyard: You can banish this card from your Graveyard; add 1 \"Prediction Princess\" monster from your Deck to your hand.",
+        "fr": "Cette carte est utilisée pour Invoquer Rituellement \"Tarotrayon, Princesse de la Prédiction\". Vous devez aussi Sacrifier des monstres depuis votre main ou Terrain dont le Niveau total est égal à min. 9. Durant votre Main Phase, sauf le tour où cette carte a été envoyée au Cimetière : vous pouvez bannir cette carte depuis votre Cimetière ; ajoutez 1 monstre \"Princesse de la Prédiction\" depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 30392583
+      }
+    },
+    {
+      "id": 67381587,
+      "set_number": "DRL2-EN037",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Black Cat-astrophe",
+        "fr": "Catastrophe du Chat Noir"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "During your opponent's Battle Phase, if you control 2 or more face-down Defense Position monsters: End the Battle Phase. You can banish this card from your Graveyard, then target 2 face-up monsters on the field, including at least 1 \"Prediction Princess\" monster; change them to face-down Defense Position.",
+        "fr": "Durant la Battle Phase de votre adversaire, si vous contrôlez min. 2 monstres en Position de Défense face verso : terminez la Battle Phase. Vous pouvez bannir cette carte depuis votre Cimetière, puis ciblez 2 monstres face recto sur le Terrain (min. 1 monstre \"Princesse de la Prédiction\" inclus) ; changez-les en Position de Défense face verso."
+      },
+      "image": {
+        "id": 67381587
+      }
+    },
+    {
+      "id": 93775296,
+      "set_number": "DRL2-EN038",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Reverse Reuse",
+        "fr": "Réutilisation de Retournement"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target up to 2 Flip monsters in your Graveyard; Special Summon them to your opponent's side of the field, in face-up or face-down Defense Position.",
+        "fr": "Ciblez max. 2 monstres Flip dans votre Cimetière ; Invoquez-les Spécialement sur le Terrain de votre adversaire, en Position de Défense face recto ou face verso."
+      },
+      "image": {
+        "id": 93775296
+      }
+    },
+    {
+      "id": 39260991,
+      "set_number": "DRL2-EN039",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Aquaactress Tetra",
+        "fr": "Aquactrice Tétra"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 1,
+      "atk": 300,
+      "def": 300,
+      "text": {
+        "en": "Once per turn: You can add 1 \"Aquarium\" card from your Deck to your hand.",
+        "fr": "Une fois par tour : vous pouvez ajouter 1 carte \"Aquarium\" depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 39260991
+      }
+    },
+    {
+      "id": 66668900,
+      "set_number": "DRL2-EN040",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Aquaactress Guppy",
+        "fr": "Aquactrice Guppy"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 2,
+      "atk": 600,
+      "def": 600,
+      "text": {
+        "en": "Once per turn: You can Special Summon 1 \"Aquaactress\" monster from your hand.",
+        "fr": "Une fois par tour : vous pouvez Invoquer Spécialement 1 monstre \"Aquactrice\" depuis votre main."
+      },
+      "image": {
+        "id": 66668900
+      }
+    },
+    {
+      "id": 92053608,
+      "set_number": "DRL2-EN041",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Aquaactress Arowana",
+        "fr": "Aquactrice Arowana"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 6,
+      "atk": 2000,
+      "def": 2000,
+      "text": {
+        "en": "Once per turn: You can add 1 \"Aquaactress\" monster from your Deck to your hand.",
+        "fr": "Une fois par tour : vous pouvez ajouter 1 monstre \"Aquactrice\" depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 92053608
+      }
+    },
+    {
+      "id": 29047353,
+      "set_number": "DRL2-EN042",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Aquarium Stage",
+        "fr": "Scène d'Aquarium"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "WATER monsters you control cannot be destroyed by battle with a non-WATER monster. \"Aquaactress\" monsters you control are unaffected by your opponent's monster effects. If this card is sent from the field to the Graveyard: You can target 1 Aqua-Type monster in your Graveyard; Special Summon it, also you cannot Special Summon monsters for the rest of this turn, except Aqua-Type monsters.",
+        "fr": "Les monstres EAU que vous contrôlez ne peuvent pas être détruits au combat avec un monstre non-EAU. Les monstres \"Aquactrice\" que vous contrôlez ne sont pas affectés par des effets de monstre de votre adversaire. Si cette carte est envoyée depuis le Terrain au Cimetière : vous pouvez cibler 1 monstre Aqua dans votre Cimetière ; Invoquez-le Spécialement, et aussi, vous ne pouvez pas Invoquer Spécialement de monstres (monstres Aqua exclus) le reste de ce tour."
+      },
+      "image": {
+        "id": 29047353
+      }
+    },
+    {
+      "id": 65446452,
+      "set_number": "DRL2-EN043",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Aquarium Set",
+        "fr": "Plateau d'Aquarium"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "All WATER monsters you control gain 300 ATK and DEF. All \"Aquaactress\" monsters you control gain 300 ATK and DEF. If this card is sent from the field to the Graveyard: You can target 1 Aqua-Type monster in your Graveyard; Special Summon it, also you cannot Special Summon monsters for the rest of this turn, except Aqua-Type monsters.",
+        "fr": "Tous les monstres EAU que vous contrôlez gagnent 300 ATK/DEF. Tous les monstres \"Aquactrice\" que vous contrôlez gagnent 300 ATK/DEF. Si cette carte est envoyée depuis le Terrain au Cimetière : vous pouvez cibler 1 monstre Aqua dans votre Cimetière ; Invoquez-le Spécialement, et aussi, vous ne pouvez pas Invoquer Spécialement de monstres (monstres Aqua exclus) le reste de ce tour."
+      },
+      "image": {
+        "id": 65446452
+      }
+    },
+    {
+      "id": 91831066,
+      "set_number": "DRL2-EN044",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Aquarium Lighting",
+        "fr": "Lumière d'Aquarium"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "If an \"Aquaactress\" monster you control battles an opponent's monster, during damage calculation: Your battling monster's ATK and DEF each become double its current ATK and DEF during that damage calculation only. If this card is sent from the field to the Graveyard: You can target 1 Aqua-Type monster in your Graveyard; Special Summon it, also you cannot Special Summon monsters for the rest of this turn, except Aqua-Type monsters. You can only control 1 \"Aquarium Lighting\".",
+        "fr": "Si un monstre \"Aquactrice\" que vous contrôlez combat un monstre de l'adversaire, durant le calcul des dommages : durant ce calcul des dommages uniquement, l'ATK/DEF de votre monstre combattant deviennent le double de son ATK/DEF actuelles. Si cette carte est envoyée depuis le Terrain au Cimetière : vous pouvez cibler 1 monstre Aqua dans votre Cimetière ; Invoquez-le Spécialement, et aussi, vous ne pouvez pas Invoquer Spécialement de monstres (monstres Aqua exclus) le reste de ce tour. Vous ne pouvez contrôler qu'1 \"Lumière d'Aquarium\"."
+      },
+      "image": {
+        "id": 91831066
+      }
+    },
+    {
+      "id": 28325165,
+      "set_number": "DRL2-EN045",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Aqua Story - Urashima",
+        "fr": "Histoire Aqua - Urashima"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "If you have an \"Aquaactress\" monster in your Graveyard: Target 1 monster on the field; until the end of this turn, its effects are negated, its ATK and DEF become 100, also it is unaffected by your opponent's card effects.",
+        "fr": "Si vous avez un monstre \"Aquactrice\" dans votre Cimetière : ciblez 1 monstre sur le Terrain ; jusqu'à la fin de ce tour, ses effets sont annulés, son ATK/DEF deviennent 100, et aussi, il n'est pas affecté par des effets de carte de votre adversaire."
+      },
+      "image": {
+        "id": 28325165
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "CORE",
+  "name": {
+    "en": "Clash of Rebellions"
+  },
+  "release_date": "2015-08-06",
+  "region": "TCG",
+  "category": "classic",
+  "card_count": 100,
+  "cards": "ygocraft:cards/core.json",
+  "boosters": [
+    "ygocraft:core_classic"
+  ],
+  "cover_card": 66574418
+}

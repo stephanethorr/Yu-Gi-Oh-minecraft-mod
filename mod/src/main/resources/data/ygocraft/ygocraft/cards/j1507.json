@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "J1507",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-30",
+  "cards": [
+    {
+      "id": 464362,
+      "set_number": "JUMP-EN073",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Frightfur Tiger",
+        "fr": "Tigre Frourreur"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 6,
+      "atk": 1900,
+      "def": 1200,
+      "text": {
+        "en": "\"Edge Imp Sabres\" + 1 or more \"Fluffal\" monsters\nWhen this card is Fusion Summoned: You can target cards on the field, up to the number of Fusion Materials used for its Fusion Summon; destroy them. All \"Frightfur\" monsters you control gain 300 ATK for each \"Fluffal\" monster and \"Frightfur\" monster you control. You can only control 1 \"Frightfur Tiger\".",
+        "fr": "\"Lames du Lutin Tranchant\" + 1 monstre \"Peluchimal\" ou plus\nLorsque cette carte est Invoquée par Fusion : vous pouvez cibler un nombre de cartes sur le Terrain, inférieur ou égal au nombre de Matériels de Fusion utilisés pour son Invocation Fusion ; détruisez-les. Tous les monstres \"Frourreur\" que vous contrôlez gagnent 300 ATK pour chaque monstre \"Peluchimal\" et monstre \"Frourreur\" que vous contrôlez. Vous ne pouvez contrôler qu'1 \"Tigre Frourreur\"."
+      },
+      "image": {
+        "id": 464362
+      }
+    }
+  ]
+}

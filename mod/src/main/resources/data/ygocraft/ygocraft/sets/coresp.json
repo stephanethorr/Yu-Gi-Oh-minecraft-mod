@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "CORESP",
+  "name": {
+    "en": "Clash of Rebellions Sneak Peek Participation Card"
+  },
+  "release_date": "2015-08-01",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/coresp.json",
+  "boosters": [
+    "ygocraft:coresp_special"
+  ],
+  "cover_card": 68182934
+}

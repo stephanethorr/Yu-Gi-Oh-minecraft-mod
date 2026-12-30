@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Crossed Souls: Advance Edition"
+  },
+  "category": "special",
+  "price": 1000,
+  "sets": [
+    "CRODE"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [],
+  "cover_card": 20773176,
+  "image_url": "https://images.ygoprodeck.com/images/sets/CROS.jpg"
+}

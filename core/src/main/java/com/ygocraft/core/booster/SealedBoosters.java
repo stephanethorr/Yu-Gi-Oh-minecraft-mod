@@ -508,7 +508,12 @@ public final class SealedBoosters {
             new Bundled("ygocraft:cros_classic", "Crossed Souls"),
             new Bundled("ygocraft:ys15_special", "2-Player Starter Deck: Yuya & Declan"),
             new Bundled("ygocraft:ap07_special", "Astral Pack Seven"),
-            new Bundled("ygocraft:dpbc_classic", "Duelist Pack: Battle City"));
+            new Bundled("ygocraft:dpbc_classic", "Duelist Pack: Battle City"),
+            new Bundled("ygocraft:j1507_special", "Weekly Shonen Jump July 2015 membership promotional card"),
+            new Bundled("ygocraft:crode_special", "Crossed Souls: Advance Edition"),
+            new Bundled("ygocraft:drl2_classic", "Dragons of Legend 2"),
+            new Bundled("ygocraft:coresp_special", "Clash of Rebellions Sneak Peek Participation Card"),
+            new Bundled("ygocraft:core_classic", "Clash of Rebellions"));
 
     /**
      * Ce qui peut se trouver tout seul (coffres, Booster aléatoire) : les extensions principales seulement, ni produit

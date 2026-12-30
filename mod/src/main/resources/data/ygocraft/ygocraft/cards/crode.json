@@ -1,0 +1,86 @@
+{
+  "format": 1,
+  "set": "CRODE",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-30",
+  "cards": [
+    {
+      "id": 20773176,
+      "set_number": "CROS-ENAE1",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Zefraxa, Flame Beast of the Nekroz",
+        "fr": "Zefraxa, Bête des Flammes des Nékroz"
+      },
+      "kind": "monster",
+      "frame": "pendulum",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "dragon",
+      "level": 5,
+      "scale": 7,
+      "atk": 2000,
+      "def": 1000,
+      "text": {
+        "en": "[ Pendulum Effect ] \nYou cannot Pendulum Summon monsters, except \"Nekroz\" and \"Zefra\" monsters. This effect cannot be negated.\n\n[ Monster Effect ] \nWhile this card is in your hand or Graveyard, if a face-up \"Nekroz\" or \"Zefra\" card(s), except \"Zefraxa, Flame Beast of the Nekroz\", is destroyed by battle or card effect while in your Monster Zone or Pendulum Zone: You can Special Summon this card. You can only use this effect of \"Zefraxa, Flame Beast of the Nekroz\" once per turn.",
+        "fr": "[ Pendulum Effect ] \nYou cannot Pendulum Summon monsters, except \"Nekroz\" and \"Zefra\" monsters. This effect cannot be negated.\n\n[ Monster Effect ] \nTant que cette carte est dans votre main ou Cimetière, si une ou plusieurs cartes \"Nékroz\" ou \"Zefra\" face recto (\"Zefraxa, Bête des Flammes des Nékroz\" exclu) sont détruites au combat ou par un effet de carte tant qu'elles sont dans votre Zone Monstre ou Zone Pendule : vous pouvez Invoquer Spécialement cette carte. Vous ne pouvez utiliser cet effet de \"Zefraxa, Bête des Flammes des Nékroz\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 20773176
+      }
+    },
+    {
+      "id": 98076754,
+      "set_number": "CROS-ENAE2",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Chosen of Zefra",
+        "fr": "Les Élus de Zefra"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "This card gains these effects depending on the number of face-up \"Zefra\" monsters with different names in your Extra Deck.\n● 3 or more: Monsters you control gain 100 ATK for each face-up card in any Extra Deck.\n● 5 or more: Monsters you control cannot be destroyed by an opponent's card effects.\n● 8 or more: Monsters you control cannot be targeted by an opponent's card effects.\n● 10: You can send this card to the Graveyard; shuffle all cards from your opponent's hand, field, and Graveyard into the Deck.",
+        "fr": "Cette carte gagne ces effets selon le nombre de monstres \"Zefra\" face recto de noms différents dans votre Extra Deck.\n●Min. 3 : Les monstres que vous contrôlez gagnent 100 ATK pour chaque carte face recto dans les Extra Decks.\n●Min. 5 : Les monstres que vous contrôlez ne peuvent pas être détruits par des effets de carte de votre adversaire.\n●Min. 8 : Les monstres que vous contrôlez ne peuvent pas être ciblés par des effets de carte de votre adversaire.\n●10 : Vous pouvez envoyer cette carte au Cimetière ; mélangez toutes les cartes depuis la main, Terrain et Cimetière de votre adversaire dans le Deck."
+      },
+      "image": {
+        "id": 98076754
+      }
+    },
+    {
+      "id": 31222701,
+      "set_number": "CROS-ENAE3",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Wavering Eyes",
+        "fr": "Yeux d'Hésitation"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Destroy as many cards in each player's Pendulum Zones as possible, then apply these effects, in sequence, depending on the number of cards destroyed by this effect.\n● 1 or more: Inflict 500 damage to your opponent.\n● 2 or more: You can add 1 Pendulum Monster from your Main Deck to your hand.\n● 3 or more: You can banish 1 card on the field.\n● 4: You can add 1 \"Wavering Eyes\" from your Deck to your hand.",
+        "fr": "Détruisez autant de cartes dans les Zones Pendule de chaque joueur que possible, puis appliquez ces effets, dans l'ordre, selon le nombre de cartes détruites par cet effet.\n●1+ : Infligez 500 points de dommages à votre adversaire.\n●2+ : Vous pouvez ajouter 1 Monstre Pendule depuis votre Main Deck à votre main.\n●3+ : Vous pouvez bannir 1 carte sur le Terrain.\n●4 : Vous pouvez ajouter 1 \"Yeux d'Hésitation\" depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 31222701
+      }
+    },
+    {
+      "id": 39387565,
+      "set_number": "CROS-ENAE4",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Return of the Red-Eyes",
+        "fr": "Le Retour des Yeux Rouges"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "If you control a \"Red-Eyes\" monster, except \"Red-Eyes B. Chick\": You can target 1 Normal Monster in your Graveyard; Special Summon it. If this card in your possession is destroyed by an opponent's card effect and sent to your Graveyard: You can target 1 \"Red-Eyes\" monster in your Graveyard, except \"Red-Eyes B. Chick\"; Special Summon it. You can only use each effect of \"Return of the Red-Eyes\" once per turn.",
+        "fr": "Si vous contrôlez un monstre \"Yeux Rouges\" : vous pouvez cibler 1 Monstre Normal dans votre Cimetière ; Invoquez-le Spécialement. Si cette carte en votre possession est détruite par un effet de carte de l'adversaire et envoyée à votre Cimetière : vous pouvez cibler 1 monstre \"Yeux Rouges\" dans votre Cimetière ; Invoquez-le Spécialement. Vous ne pouvez utiliser chaque effet de \"Le Retour des Yeux Rouges\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 39387565
+      }
+    }
+  ]
+}

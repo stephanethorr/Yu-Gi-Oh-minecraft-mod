@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "DRL2",
+  "name": {
+    "en": "Dragons of Legend 2"
+  },
+  "release_date": "2015-07-16",
+  "region": "TCG",
+  "category": "classic",
+  "card_count": 45,
+  "cards": "ygocraft:cards/drl2.json",
+  "boosters": [
+    "ygocraft:drl2_classic"
+  ],
+  "cover_card": 53315891
+}

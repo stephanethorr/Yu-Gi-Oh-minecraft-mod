@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "J1507",
+  "name": {
+    "en": "Weekly Shonen Jump July 2015 membership promotional card"
+  },
+  "release_date": "2015-07-01",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/j1507.json",
+  "boosters": [
+    "ygocraft:j1507_special"
+  ],
+  "cover_card": 464362
+}
