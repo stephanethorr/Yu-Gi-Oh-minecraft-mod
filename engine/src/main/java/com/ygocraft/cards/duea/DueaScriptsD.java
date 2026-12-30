@@ -206,9 +206,9 @@ final class DueaScriptsD {
                     return link != null && (link.source().data.isMonster() || link.effect().type() == EffectType.CARD_ACTIVATION)
                             && !ctx.state().player(ctx.controller()).deck().isEmpty();
                 })
-                .cost(Cost.choose("ygocraft.select.send_to_graveyard",
+                .cost(Cost.sending(Cost.choose("ygocraft.select.send_to_graveyard",
                         ctx -> ctx.state().player(ctx.controller()).monsters().stream().filter(c -> c.isFaceUp() && tellar(c)).toList(), 1,
-                        (ctx, one) -> one.forEach(ctx::sendToGraveyard)))
+                        (ctx, one) -> one.forEach(ctx::sendToGraveyard))))
                 .resolve(ctx -> {
                     ChainLink link = ctx.respondingTo();
                     if (link == null) return;
@@ -228,9 +228,9 @@ final class DueaScriptsD {
                 .when((ctx, e) -> e instanceof DuelEvent.AttackDeclared a && a.targetUid() >= 0 && ctx.state().card(a.targetUid()) != null
                         && tellarXyz(ctx.state().card(a.targetUid())) && ctx.state().card(a.targetUid()).controller() == ctx.controller())
                 .condition(ctx -> ctx.source().isFaceUp() && ctx.source().zone() == ZoneType.FIELD_ZONE)
-                .cost(Cost.choose("ygocraft.select.send_to_graveyard",
+                .cost(Cost.sending(Cost.choose("ygocraft.select.send_to_graveyard",
                         ctx -> ctx.state().player(ctx.controller()).hand().stream().filter(DueaScriptsD::tellar).toList(), 1,
-                        (ctx, one) -> one.forEach(ctx::sendToGraveyard)))
+                        (ctx, one) -> one.forEach(ctx::sendToGraveyard))))
                 .resolve(ctx -> {
                     if (ctx.source().isFaceUp() && ctx.source().zone() == ZoneType.FIELD_ZONE) ctx.negateAttack();
                 }).build());
@@ -355,10 +355,10 @@ final class DueaScriptsD {
         // Master Craftsman Gamil
         card(r, 25727454L, on("sharpen", EffectType.QUICK).fromHand().allowedInDamageStep()
                 .condition(ctx -> ctx.source().zone() == ZoneType.HAND && damageStepBeforeCalculation(ctx) && fighter(ctx) != null)
-                .cost(Cost.of(ctx -> true, ctx -> {
+                .cost(Cost.sending(Cost.of(ctx -> true, ctx -> {
                     ctx.setCostValue(fighter(ctx).uid);
                     ctx.sendToGraveyard(ctx.source());
-                }))
+                })))
                 .resolve(ctx -> {
                     CardInstance m = ctx.state().card(ctx.costValue());
                     if (m != null && monsterUp(m) && m == fighter(ctx)) ctx.modifyStatsUntil(m, 300, 0, EffectContext.Until.END_OF_TURN);

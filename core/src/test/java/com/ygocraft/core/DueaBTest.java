@@ -230,6 +230,26 @@ class DueaBTest {
         assertFalse(d.canUse(0, second));
     }
 
+    @Test void shaddollFusionUnderChainMaterialBanishesFromDeckAndGrave() {
+        var d = new RealDuel();
+        var winda = extra(d, "El Shaddoll Winda", 0);
+        var material = d.setCard("Chain Material", 0);
+        var falco = d.deck("Shaddoll Falco", 0);
+        var beast = d.grave("Shaddoll Beast", 0);
+        var spell = d.hand("Shaddoll Fusion", 0);
+        d.advanceTo(3, Phase.MAIN1);
+        d.activate(0, material);
+        d.settle();
+        d.activate(0, spell);
+        resolve(d, winda, falco, beast);
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, winda.zone());
+        assertEquals(ZoneType.BANISHED, falco.zone());
+        assertEquals(ZoneType.BANISHED, beast.zone());
+        d.advanceTo(4, Phase.MAIN1);
+        assertEquals(ZoneType.GRAVEYARD, winda.zone(), "détruite à l'End Phase");
+    }
+
     @Test void shaddollFusionUsesDeckOnlyAgainstExtraDeckSummon() {
         var d = new RealDuel();
         extra(d, "El Shaddoll Winda", 0);

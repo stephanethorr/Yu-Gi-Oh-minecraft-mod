@@ -47,7 +47,7 @@ final class DueaScriptsC {
     private static boolean yangZing(CardInstance c) { return Filters.isArchetype(c, "Yang Zing"); }
 
     private static Cost sendSelf() {
-        return Cost.of(ctx -> ctx.source().zone() == ZoneType.SPELL_TRAP_ZONE, ctx -> ctx.sendToGraveyard(ctx.source()));
+        return Cost.sending(Cost.of(ctx -> ctx.source().zone() == ZoneType.SPELL_TRAP_ZONE, ctx -> ctx.sendToGraveyard(ctx.source())));
     }
 
     private static boolean room(EffectContext ctx) { return ctx.state().player(ctx.controller()).monsters().size() < 5; }

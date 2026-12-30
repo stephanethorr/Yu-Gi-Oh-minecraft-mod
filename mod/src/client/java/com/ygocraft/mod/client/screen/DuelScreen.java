@@ -463,7 +463,7 @@ public final class DuelScreen extends Screen {
             case DuelView.Marker.ONE_TRIBUTE -> "1\u2605";
             case DuelView.Marker.PROCEDURE -> "\u2191";
             case DuelView.Marker.PENDULUM_SCALE -> "\u25C8" + m.value();
-            case DuelView.Marker.PROCEDURE_BLOCKED, DuelView.Marker.NO_SUMMON_BUTTON, DuelView.Marker.NO_SET_BUTTON -> "";
+            case DuelView.Marker.PROCEDURE_BLOCKED, DuelView.Marker.NO_SUMMON_BUTTON, DuelView.Marker.NO_SET_BUTTON, DuelView.Marker.PENDULUM_SUMMONABLE -> "";
             case DuelView.Marker.ONE_FEWER_TRIBUTE -> "-1\u2605";
             case DuelView.Marker.ONE_FEWER_TRIBUTE_SUMMON -> "-" + m.value() + "\u2605";
             case DuelView.Marker.MATERIALS -> "\u25C9" + m.value();

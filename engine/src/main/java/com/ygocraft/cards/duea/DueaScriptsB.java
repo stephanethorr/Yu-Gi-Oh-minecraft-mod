@@ -147,7 +147,9 @@ public final class DueaScriptsB {
                             List<CardInstance> fusions = options(ctx);
                             if (fusions.isEmpty()) return;
                             CardInstance f = ctx.select("ygocraft.select.fusion_monster", fusions, 1, 1).getFirst();
-                            summon(ctx, f, pool(ctx), mats -> ctx.fusionSummon(f, mats));
+                            boolean chain = ctx.chainMaterial();             // bannis au lieu d'être envoyés
+                            if (summon(ctx, f, pool(ctx), mats -> chain ? ctx.fusionSummonBanishing(f, mats) : ctx.fusionSummon(f, mats))
+                                    && chain) com.ygocraft.cards.lob.LobScripts.chainMaterialPrice(ctx, f);
                         }));
     }
 
@@ -158,6 +160,7 @@ public final class DueaScriptsB {
         if (ctx.state().player(ctx.opponent()).monsters().stream()
                 .anyMatch(c -> ctx.wasSpecialSummoned(c) && ctx.arrivedFrom(c) == ZoneType.EXTRA_DECK))
             me(ctx).deck().stream().filter(c -> c.data.isMonster()).forEach(pool::add);
+        if (ctx.chainMaterial()) com.ygocraft.cards.lob.LobScripts.addChainMaterials(ctx, pool);
         return pool;
     }
 

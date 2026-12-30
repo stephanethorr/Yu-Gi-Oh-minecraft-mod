@@ -121,7 +121,7 @@ final class DueaScriptsA {
         // Foucault's Cannon
         CardFilter faceUpSpellTrap = Filters.spellTrapOnField().and((ctx, c) -> c.isFaceUp());
         card(r, 43785278L,
-                on("pend_blast", EffectType.TRIGGER).optional().oncePerTurn().destroysTargets()
+                on("pend_blast", EffectType.TRIGGER).optional().oncePerTurn().destroysTargets().destroysSpellTraps(ctx -> !ctx.targets().isEmpty())
                         .when((ctx, e) -> e instanceof DuelEvent.PhaseChanged p && p.phase() == Phase.END && p.step() == null && p.timing() == null
                                 && ctx.source().turnPlaced() == ctx.state().turnNumber())
                         .target(Targeting.exactly(1, faceUpSpellTrap))

@@ -332,6 +332,44 @@ class DueaDTest {
         assertFalse(triggers(d, hexa));
     }
 
+    /** EDOPro {@code IsAbleToGraveAsCost} : Macro Cosmos bannirait la carte envoyée, le coût est impayable. */
+    @Test
+    void sendingCostsAreUnpayableUnderMacroCosmos() {
+        for (boolean sealed : new boolean[] {false, true}) {
+            RealDuel d = turn(2);
+            emptyHand(d, 0);
+            emptyHand(d, 1);
+            if (sealed) field(d, "Macro Cosmos", 1);
+            d.monster(VEGA, 0);
+            CardInstance nova = d.setCard(NOVA, 0), hole = d.hand("Dark Hole", 1);
+            d.activate(1, hole);
+            if (!sealed) d.windowFor(0);
+            assertEquals(!sealed, d.canUse(0, nova), "Stellarnova Alpha");
+
+            RealDuel h = turn(2);
+            emptyHand(h, 0);
+            emptyHand(h, 1);
+            if (sealed) field(h, "Macro Cosmos", 1);
+            CardInstance hexa = field(h, HEXA, 0), x = xyz(h, DELTEROS, 0, DENEB), elf = h.monster(ELF, 1);
+            h.hand(VEGA, 0);
+            attack(h, elf, x);
+            assertEquals(!sealed, triggers(h, hexa), "Hexatellarknight");
+
+            RealDuel g = turn(2);
+            emptyHand(g, 0);
+            emptyHand(g, 1);
+            if (sealed) field(g, "Macro Cosmos", 1);
+            CardInstance beaver = g.monster(BEAVER, 0), foe = g.monster(ELF, 1), gamil = g.hand(GAMIL, 0);
+            attack(g, foe, beaver);
+            boolean offered = false;
+            for (int i = 0; i < 20 && !offered && !(g.decision() instanceof PendingDecision.OpenGameState); i++) {
+                offered = g.canUse(0, gamil);
+                if (!offered) g.settleOneForTest();
+            }
+            assertEquals(!sealed, offered, "Master Craftsman Gamil");
+        }
+    }
+
     // ------------------------------------------------------------------ Castel
 
     @Test
