@@ -51,8 +51,8 @@ final class DrlgScriptsA {
                     com.ygocraft.cards.lob.LobScripts.supportOptions(ctx).stream().filter(c -> !options.contains(c)).forEach(options::add);
                     if (options.isEmpty()) return;
                     CardInstance f = ctx.select("ygocraft.select.fusion_monster", options, 1, 1).getFirst();
-                    if (com.ygocraft.cards.lob.LobScripts.useSupport(ctx, f, normal.contains(f))) {
-                        if (com.ygocraft.cards.lob.LobScripts.supportFuse(ctx, f)) ctx.destroyAtEndPhaseOfTurn(f, ctx.state().turnNumber());
+                    if (com.ygocraft.cards.lob.LobScripts.fuseByEffect(ctx, f, normal.contains(f))) {
+                        if (f.zone() == ZoneType.MONSTER_ZONE) ctx.destroyAtEndPhaseOfTurn(f, ctx.state().turnNumber());
                         return;
                     }
                     if (!com.ygocraft.cards.duea.DueaScriptsB.borrowable(ctx, f).isEmpty()) {          // Prison de l'Ombre

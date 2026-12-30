@@ -9616,8 +9616,12 @@ public final class DuelEngine {
                     || !chainMaterial() && !support && materials.stream().anyMatch(m -> m.zone() == ZoneType.GRAVEYARD)
                     || !com.ygocraft.engine.summon.MaterialRules.fusion(fusion.data, materials.stream().map(this::materialData).toList())) return false;
             if (!procedureSummon(fusion, moreMaterials(fusion, materials, false), SummonType.FUSION, ZoneType.BANISHED)) return false;
-            if (support) floatingRestrictions.removeIf(f -> f[1] == EffectParts.RestrictionKind.CYBERNETIC_FUSION_SUPPORT && (int) f[4] == controller);
+            if (support && !chainMaterial()) consumeMachineFusionSupport();    // avec Chain Material, le script dit lequel a servi
             return true;
+        }
+
+        @Override public void consumeMachineFusionSupport() {
+            floatingRestrictions.removeIf(f -> f[1] == EffectParts.RestrictionKind.CYBERNETIC_FUSION_SUPPORT && (int) f[4] == controller);
         }
 
         @Override public boolean machineFusionSupport() {

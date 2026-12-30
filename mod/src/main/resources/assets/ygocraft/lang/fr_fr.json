@@ -783,6 +783,7 @@
   "ygocraft.ui.action.activate.anchor": "Synchroniser",
   "ygocraft.ui.action.activate.magma": "Ranimer un Wyrm",
   "ygocraft.select.synchro_monster": "Choisissez un Monstre Synchro",
+  "ygocraft.select.fusion_chain": "Utiliser Matériel Chaîne (bannir depuis main, Terrain, Deck ou Cimetière) ?",
   "ygocraft.option.yes": "Oui",
   "ygocraft.option.no": "Non",
   "ygocraft.ui.dice": "Dé : %s",

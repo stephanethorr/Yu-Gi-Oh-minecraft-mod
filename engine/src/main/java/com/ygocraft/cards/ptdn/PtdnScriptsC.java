@@ -73,10 +73,7 @@ final class PtdnScriptsC {
                             com.ygocraft.cards.lob.LobScripts.supportOptions(ctx).stream().filter(c -> !options.contains(c)).forEach(options::add);
                             if (options.isEmpty()) return;
                             CardInstance f = ctx.select("ygocraft.select.fusion_monster", options, 1, 1).getFirst();
-                            if (com.ygocraft.cards.lob.LobScripts.useSupport(ctx, f, normal.contains(f))) {
-                                com.ygocraft.cards.lob.LobScripts.supportFuse(ctx, f);
-                                return;
-                            }
+                            if (com.ygocraft.cards.lob.LobScripts.fuseByEffect(ctx, f, normal.contains(f))) return;
                             List<CardInstance> pool = bothMonsters(ctx).filter(c -> c.isFaceUp() && MaterialRules.fusionMaterial(f.data, ctx.materialData(c))).toList();
                             int n = MaterialRules.fusionCount(f.data);
                             if (pool.size() < n) return;

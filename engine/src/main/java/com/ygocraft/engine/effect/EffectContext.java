@@ -456,6 +456,8 @@ public interface EffectContext {
     /** Cybernetic Fusion Support actif : la prochaine Fusion Machine peut bannir main / Terrain / Cimetière. */
     boolean machineFusionSupport();
 
+    void consumeMachineFusionSupport();
+
     /** Toutes les cartes encore suivies qui ont servi de Matériels à ce Synchro, où qu'elles soient. */
     List<CardInstance> synchroMaterialCards(CardInstance synchro);
 

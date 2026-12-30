@@ -783,6 +783,7 @@
   "ygocraft.ui.action.activate.anchor": "Synchro Summon",
   "ygocraft.ui.action.activate.magma": "Revive Wyrm",
   "ygocraft.select.synchro_monster": "Choose a Synchro Monster",
+  "ygocraft.select.fusion_chain": "Use Chain Material (banish from hand, field, Deck or GY)?",
   "ygocraft.option.yes": "Yes",
   "ygocraft.option.no": "No",
   "ygocraft.ui.dice": "Die: %s",

@@ -250,32 +250,60 @@ public final class LobScripts {
     }
 
     /**
-     * Cybernetic Fusion Support avec une Fusion qui impose ses Matériels (Flash Fusion, Super Polymerization) : comme dans
-     * EDOPro (EFFECT_CHAIN_MATERIAL), le support remplace ces Matériels par vos monstres main / Terrain / Cimetière, bannis.
+     * Cybernetic Fusion Support ou Chain Material avec une Fusion qui impose ses Matériels (Flash Fusion, Super
+     * Polymerization) : comme dans EDOPro (EFFECT_CHAIN_MATERIAL), l'effet remplace ces Matériels par ses propres cartes
+     * (support : main / Terrain / Cimetière, Machine ; Chain Material : aussi le Deck), bannies.
      */
     public static List<CardInstance> supportOptions(EffectContext ctx) {
-        if (!ctx.machineFusionSupport() || ctx.isRuleActive(com.ygocraft.engine.effect.EffectParts.RestrictionKind.NO_FUSION_SUMMONS))
-            return List.of();
+        if (!ctx.machineFusionSupport() && !ctx.chainMaterial()
+                || ctx.isRuleActive(com.ygocraft.engine.effect.EffectParts.RestrictionKind.NO_FUSION_SUMMONS)) return List.of();
         return ctx.state().player(ctx.controller()).extraDeck().stream()
-                .filter(f -> f.data.monster().frame() == com.ygocraft.engine.card.MonsterFrame.FUSION && supported(ctx, f)
-                        && !ctx.controlsUniqueCopy(f) && !f.data.text().contains("You do not use \"Polymerization\"")
-                        && com.ygocraft.engine.summon.MaterialRules.fusionPossible(f.data,
-                                supportPool(ctx, f, List.of()).stream().map(ctx::materialData).toList())).toList();
+                .filter(f -> f.data.monster().frame() == com.ygocraft.engine.card.MonsterFrame.FUSION && !ctx.controlsUniqueCopy(f)
+                        && !f.data.text().contains("You do not use \"Polymerization\"")
+                        && (cyberCan(ctx, f) || chainCan(ctx, f))).toList();
     }
 
-    /** La Fusion choisie passe-t-elle par le support ? Obligatoire si la carte ne peut pas seule, sinon au choix. */
-    public static boolean useSupport(EffectContext ctx, CardInstance fusion, boolean otherwisePossible) {
-        return supportOptions(ctx).contains(fusion) && (!otherwisePossible
-                || ctx.chooseOption(ctx.controller(), "ygocraft.select.fusion_support", List.of("ygocraft.option.yes", "ygocraft.option.no")) == 0);
+    private static List<CardInstance> chainPool(EffectContext ctx) {
+        List<CardInstance> pool = new java.util.ArrayList<>(ctx.state().player(ctx.controller()).hand().stream()
+                .filter(c -> c.data.isMonster() && c != ctx.source()).toList());
+        pool.addAll(ctx.state().player(ctx.controller()).monsters());
+        addChainMaterials(ctx, pool);
+        return pool;
     }
 
-    public static boolean supportFuse(EffectContext ctx, CardInstance fusion) {
-        List<CardInstance> pool = supportPool(ctx, fusion, List.of()).stream()
+    private static boolean possible(EffectContext ctx, CardInstance fusion, List<CardInstance> pool) {
+        return com.ygocraft.engine.summon.MaterialRules.fusionPossible(fusion.data, pool.stream().map(ctx::materialData).toList());
+    }
+
+    private static boolean cyberCan(EffectContext ctx, CardInstance f) { return supported(ctx, f) && possible(ctx, f, supportPool(ctx, f, List.of())); }
+
+    private static boolean chainCan(EffectContext ctx, CardInstance f) { return ctx.chainMaterial() && possible(ctx, f, chainPool(ctx)); }
+
+    private static boolean yes(EffectContext ctx, String question) {
+        return ctx.chooseOption(ctx.controller(), question, List.of("ygocraft.option.yes", "ygocraft.option.no")) == 0;
+    }
+
+    /**
+     * Propose le support puis Chain Material pour la Fusion choisie (obligatoire s'il n'y a pas d'autre façon).
+     * @return false : à Invoquer avec les Matériels de la carte elle-même
+     */
+    public static boolean fuseByEffect(EffectContext ctx, CardInstance fusion, boolean otherwisePossible) {
+        boolean cyber = cyberCan(ctx, fusion), chain = chainCan(ctx, fusion);
+        if (cyber && (!otherwisePossible && !chain || yes(ctx, "ygocraft.select.fusion_support"))) chain = false;
+        else {
+            cyber = false;
+            if (chain && otherwisePossible) chain = yes(ctx, "ygocraft.select.fusion_chain");
+        }
+        if (!cyber && !chain) return false;
+        List<CardInstance> pool = (chain ? chainPool(ctx) : supportPool(ctx, fusion, List.of())).stream()
                 .filter(c -> com.ygocraft.engine.summon.MaterialRules.fusionMaterial(fusion.data, ctx.materialData(c))).toList();
         List<CardInstance> mats = selectMaterials(ctx, fusion, pool, com.ygocraft.engine.summon.MaterialRules.fusionCount(fusion.data));
         BattlePosition pos = ctx.choosePosition(fusion);
-        if (!ctx.fusionSummonBanishing(fusion, mats)) return false;
-        ctx.summonedInPosition(fusion, pos);
+        if (ctx.fusionSummonBanishing(fusion, mats)) {
+            ctx.summonedInPosition(fusion, pos);
+            if (chain) chainMaterialPrice(ctx, fusion);
+            else if (ctx.chainMaterial()) ctx.consumeMachineFusionSupport();      // sinon le moteur l'a déjà consommé
+        }
         return true;
     }
 
