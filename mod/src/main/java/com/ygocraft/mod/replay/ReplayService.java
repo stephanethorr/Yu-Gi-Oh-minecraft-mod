@@ -15,6 +15,7 @@ import com.ygocraft.mod.data.CardDataReloader;
 import com.ygocraft.mod.duel.DuelManager;
 import com.ygocraft.mod.network.ModInfo;
 import com.ygocraft.mod.network.YgoNetworking;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -32,8 +33,11 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 
 /**
  * « Revoir ses duels » : enregistre chaque duel terminé et le rejoue sur l'écran de duel, en lecture seule. État en
@@ -45,7 +49,7 @@ public final class ReplayService {
     private static final String PREFIX = "replay:";
     private static final ExecutorService IO = Executors.newSingleThreadExecutor(r -> {
         Thread t = new Thread(r, "ygocraft-replay");
-        t.setDaemon(false);                                   // un arrêt du serveur attend les écritures en cours
+        t.setDaemon(true);                                    // sinon le jeu ne se ferme plus
         t.setPriority(Thread.NORM_PRIORITY - 1);
         return t;
     });
@@ -72,6 +76,12 @@ public final class ReplayService {
     private static int nextViewing;
 
     public static void init() {
+        // à l'arrêt du serveur : on attend les replays en cours d'écriture
+        ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
+            try { IO.submit(() -> { }).get(10, TimeUnit.SECONDS); }
+            catch (InterruptedException e) { Thread.currentThread().interrupt(); }
+            catch (ExecutionException | TimeoutException e) { YgoCraftMod.LOG.warn("Replays not fully saved", e); }
+        });
         ServerPlayConnectionEvents.DISCONNECT.register((listener, server) -> viewings.remove(listener.getPlayer().getUUID()));
     }
 
