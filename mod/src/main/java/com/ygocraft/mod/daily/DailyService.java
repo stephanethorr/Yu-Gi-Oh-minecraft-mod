@@ -1,6 +1,7 @@
 package com.ygocraft.mod.daily;
 
 import com.ygocraft.core.daily.DailyQuests;
+import com.ygocraft.core.daily.DuelStats;
 import com.ygocraft.core.duel.DuelSession;
 import com.ygocraft.engine.card.CardData;
 import com.ygocraft.engine.state.CardInstance;
@@ -16,15 +17,24 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 
 import java.time.LocalDate;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 /** Défis quotidiens côté serveur : vérification à la fin des duels et liste {@code /ygo daily}. */
 public final class DailyService {
     private DailyService() {}
 
+    private static final Map<String, DuelStats> STATS = new HashMap<>();   // thread serveur seulement
+
     public static void init() {
-        YgoEvents.DUEL_ENDED.register((duelId, winner, reason) -> onDuelEnd(duelId, reason));
+        YgoEvents.DUEL_ACTION.register((duelId, events) -> DuelManager.get().session(duelId).ifPresent(
+                s -> STATS.computeIfAbsent(duelId, k -> new DuelStats()).accept(events, s.engine().state())));
+        YgoEvents.DUEL_ENDED.register((duelId, winner, reason) -> {
+            onDuelEnd(duelId, reason);
+            STATS.remove(duelId);
+        });
         YgoEvents.PROFILE_READY.register(player -> {
             if (ServerConfigLoader.get().daily().enabled())
                 player.sendSystemMessage(Component.translatable("ygocraft.daily.hint"));
@@ -47,12 +57,15 @@ public final class DailyService {
             // 2v2 : les decks des deux coéquipiers comptent ensemble
             List<CardData> deck = state.allCards().stream().filter(c -> c.owner == seat && !c.isToken()).map(c -> c.data).toList();
             var summary = new DailyQuests.DuelSummary(state.winner() == seat, "surrender".equals(reason),
-                    ended.vsDuelist(), state.turnNumber(), deck);
-            for (var quest : DailyQuests.record(profile, cfg, LocalDate.now(), summary)) {
+                    ended.vsDuelist(), state.turnNumber(), deck, STATS.getOrDefault(duelId, new DuelStats()), seat,
+                    state.player(seat).lifePoints());
+            for (var quest : DailyQuests.record(profile, cfg, LocalDate.now(), formatDate(), summary)) {
                 if (cfg.reward() > 0) EconomyService.reward(member, cfg.reward(), "ygocraft.economy.reward.daily_quest");
             }
         }
     }
+
+    private static LocalDate formatDate() { return ServerConfigLoader.get().unlock().formatDate(LocalDate.now()); }
 
     private static int list(CommandSourceStack src, ServerPlayer player) {
         var cfg = ServerConfigLoader.get().daily();
@@ -67,14 +80,12 @@ public final class DailyService {
         }
         LocalDate today = LocalDate.now();
         src.sendSuccess(() -> Component.translatable("ygocraft.daily.title", cfg.minTurns()), false);
-        var quests = DailyQuests.of(today, cfg.count());
+        var quests = DailyQuests.of(today, formatDate(), cfg.count());
         for (var q : quests) {
             int done = DailyQuests.progress(profile, today, q.id());
             boolean complete = done >= q.target();
-            Component what = q.race() == null
-                    ? Component.translatable("ygocraft.daily.quest." + q.id(), q.target())
-                    : Component.translatable("ygocraft.daily.quest.win_race",
-                            Component.translatable("ygocraft.race." + q.race().name().toLowerCase(java.util.Locale.ROOT)));
+            Component what = Component.translatable("ygocraft.daily.quest." + q.label(),
+                    q.arg() == null ? q.target() : Component.translatable(q.arg()));
             Component line = Component.translatable(complete ? "ygocraft.daily.done" : "ygocraft.daily.todo",
                     what, done, q.target(), cfg.reward(), EconomyService.currencyName(player))
                     .withStyle(st -> st.withColor(complete ? 0x7FE08A : 0xF3E3BD));

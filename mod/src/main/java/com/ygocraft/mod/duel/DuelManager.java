@@ -283,6 +283,9 @@ public final class DuelManager {
         return Optional.of(new Counted(s, duelist));
     }
 
+    /** Le duel tant qu'il n'est pas libéré. */
+    public Optional<DuelSession> session(String id) { return Optional.ofNullable(duels.get(id)); }
+
     /** Identifiant du duel que ce joueur JOUE (ni spectateur, ni duel terminé). */
     public Optional<String> playing(UUID player) {
         String id = duelOf.get(player);
