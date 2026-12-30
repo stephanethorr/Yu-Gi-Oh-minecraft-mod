@@ -2413,5 +2413,17 @@
   "ygocraft.ui.action.activate.separate": "Défusionner",
   "ygocraft.ui.action.activate.grave_shrink": "Réduire (Cim.)",
   "ygocraft.ui.action.activate.grave_charge": "Charger (Cim.)",
-  "ygocraft.ui.action.activate.skilled": "Invoquer Gaia"
+  "ygocraft.ui.action.activate.skilled": "Invoquer Gaia",
+  "ygocraft.ui.action.activate.chaos": "Annuler",
+  "ygocraft.ui.action.activate.koga": "Baisser ATK",
+  "ygocraft.ui.action.activate.smart_call": "Excaver",
+  "ygocraft.ui.action.activate.smart_peek": "Voir le dessus",
+  "ygocraft.ui.action.activate.wind_attach": "Attacher",
+  "ygocraft.ui.action.activate.wind_rank": "Rang +1",
+  "ygocraft.ui.action.activate.reload": "Défausse/pioche",
+  "ygocraft.ui.action.activate.grave_reload": "Envoi Volcan.",
+  "ygocraft.ui.action.activate.blow#hand": "Équiper adverse",
+  "ygocraft.ui.action.activate.blow#field": "Équiper adverse",
+  "ygocraft.ui.action.activate.grave_jack": "Excaver",
+  "ygocraft.select.attach_material": "Choisissez le monstre à attacher comme Matériel"
 }

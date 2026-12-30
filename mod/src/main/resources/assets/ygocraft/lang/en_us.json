@@ -2413,5 +2413,17 @@
   "ygocraft.ui.action.activate.separate": "Unfuse",
   "ygocraft.ui.action.activate.grave_shrink": "Shrink (GY)",
   "ygocraft.ui.action.activate.grave_charge": "Charge (GY)",
-  "ygocraft.ui.action.activate.skilled": "Summon Gaia"
+  "ygocraft.ui.action.activate.skilled": "Summon Gaia",
+  "ygocraft.ui.action.activate.chaos": "Negate",
+  "ygocraft.ui.action.activate.koga": "Lower ATK",
+  "ygocraft.ui.action.activate.smart_call": "Excavate",
+  "ygocraft.ui.action.activate.smart_peek": "Look at top",
+  "ygocraft.ui.action.activate.wind_attach": "Attach",
+  "ygocraft.ui.action.activate.wind_rank": "Rank up",
+  "ygocraft.ui.action.activate.reload": "Discard, draw",
+  "ygocraft.ui.action.activate.grave_reload": "Send Volcanic",
+  "ygocraft.ui.action.activate.blow#hand": "Equip to foe",
+  "ygocraft.ui.action.activate.blow#field": "Equip to foe",
+  "ygocraft.ui.action.activate.grave_jack": "Excavate",
+  "ygocraft.select.attach_material": "Choose the monster to attach as Material"
 }
