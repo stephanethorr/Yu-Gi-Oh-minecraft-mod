@@ -456,6 +456,7 @@ public final class DuelScreen extends Screen {
             case DuelView.Marker.ATTACKS_IN_DEFENSE -> "\u2694";
             case DuelView.Marker.GEMINI_ACTIVE -> "\u2726";
             case DuelView.Marker.BORROWED_TRIBUTE -> "\u2620";
+            case DuelView.Marker.STORM_TRIBUTE -> "\u2694";
             case DuelView.Marker.BORROWED_MATERIAL -> "\u21C4";
             case DuelView.Marker.NO_TRIBUTE -> "0\u2605";
             case DuelView.Marker.NO_NORMAL_SUMMON -> "\u2718";
@@ -1278,7 +1279,8 @@ public final class DuelScreen extends Screen {
             boolean lent = c.zone() == ZoneType.MONSTER_ZONE && c.controller() != duel.bottomPlayer()   // Soul Exchange : ce monstre adverse est imposé
                     && duel.view().markersOf(c.uid()).stream().anyMatch(m -> m.key().equals(DuelView.Marker.BORROWED_TRIBUTE));
             if (lent && tributes == 1) { mine.clear(); mine.add(c.uid()); instead = false; break; }
-            if (lent) mine.add(c.uid());
+            if (lent || c.zone() == ZoneType.MONSTER_ZONE && c.controller() != duel.bottomPlayer()       // Stormforth : au choix
+                    && duel.view().markersOf(c.uid()).stream().anyMatch(m -> m.key().equals(DuelView.Marker.STORM_TRIBUTE))) mine.add(c.uid());
             if (c.controller() != duel.bottomPlayer()) continue;
             if (c.zone() == ZoneType.MONSTER_ZONE) mine.add(c.uid());
             else if (!set && card != null && !card.hidden() && c.zone() == ZoneType.SPELL_TRAP_ZONE && c.faceUp()

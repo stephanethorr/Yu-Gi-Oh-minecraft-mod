@@ -305,7 +305,7 @@ public final class MaterialRules {
     }
 
     private static final java.util.regex.Pattern TWO_TYPES =
-            java.util.regex.Pattern.compile("^1 ([A-Za-z-]+)-Type monster \\+ 1 ([A-Za-z-]+)-Type monster[ \\t]*(?=\\r|\\n|$)");
+            java.util.regex.Pattern.compile("^1 ([A-Za-z-]+?)(?:-Type)? monster \\+ 1 ([A-Za-z-]+?)(?:-Type)? monster[ \\t]*(?=\\r|\\n|$)");
 
     private static boolean typeOfPair(CardData fusion, CardData m) {
         var two = TWO_TYPES.matcher(fusion.text());

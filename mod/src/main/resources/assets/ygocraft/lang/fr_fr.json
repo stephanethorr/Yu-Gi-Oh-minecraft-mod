@@ -2057,5 +2057,12 @@
   "ygocraft.ui.action.activate.castel#tuck": "Mélanger",
   "ygocraft.ui.action.activate.wave": "Invoquer",
   "ygocraft.ui.action.activate.samurai_guard": "Protéger",
-  "ygocraft.ui.action.activate.wyrm_call": "Invoquer Wyrm"
+  "ygocraft.ui.action.activate.wyrm_call": "Invoquer Wyrm",
+  "ygocraft.ui.marker.storm_tribute": "Son adversaire peut Sacrifier un de ces monstres ce tour",
+  "ygocraft.select.that_six": "Le Six : changer ce résultat de dé ?",
+  "ygocraft.option.dice_six_1": "Compter un 1",
+  "ygocraft.option.dice_six_6": "Compter un 6",
+  "ygocraft.select.raiza_extra": "Cible à renvoyer en main (facultative)",
+  "ygocraft.select.raiza_top": "Choisissez la carte à placer tout au-dessus du Deck",
+  "ygocraft.ui.action.activate.seal_hand": "Sceller (main)"
 }

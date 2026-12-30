@@ -1658,6 +1658,16 @@ public interface EffectContext {
 
     /** « You can Normal Summon 1 X this turn … in addition to your Normal Summon/Set » (Swap Frog) : Invocation seulement, pas de Pose. */
     void allowExtraNormalSummon(java.util.function.Predicate<CardInstance> which);
+    /** Ce tour, 1 Invocation par Sacrifice en plus d'un monstre de Niveau 7 ou plus, face recto en Attaque (Hip Hippo). */
+    void allowExtraTributeSummon();
+    /** Ce tour, vous pouvez une fois Sacrifier 1 monstre adverse pour une Invocation par Sacrifice (The Monarchs Stormforth). */
+    void allowOpponentTributeThisTurn();
+    /** {@code c}, au Cimetière, y a été envoyée depuis le Deck par un effet de monstre (Felis). */
+    boolean sentFromDeckByMonsterEffect(CardInstance c);
+    /** {@code c} avait l'Attribut VENT quand elle a quitté le Terrain (Sacrifice de Raiza). */
+    boolean wasWindWhenItLeftTheField(CardInstance c);
+    /** {@code player} a Invoqué Spécialement ce tour un monstre sans cet Attribut (Mozarta). */
+    boolean specialSummonedOtherAttributeThisTurn(int player, com.ygocraft.engine.card.Attribute attribute);
 
     /** Détruite par un effet de carte et envoyée au Cimetière ce tour (Emergency Assistance). */
     boolean destroyedByEffectThisTurn(CardInstance c);
