@@ -224,7 +224,7 @@ final class NechScriptsD {
                         }).build()));
 
         // Laser Qlip
-        card(r, 43034264L,
+        card(r, 43034264L, on("activate", EffectType.CARD_ACTIVATION),
                 rule("extra", RestrictionKind.EXTRA_NORMAL_SUMMON, (ctx, c) -> qliMonster(c)),
                 rule("unstoppable", RestrictionKind.NORMAL_SUMMONS_OF_CANNOT_BE_NEGATED, (ctx, c) -> qliMonster(c)));
 
@@ -424,16 +424,16 @@ final class NechScriptsD {
 
         // Celestia
         CardFilter wyrm = Filters.faceUpMonster().and(Filters.race(MonsterRace.WYRM));
-        card(r, 43912676L,
+        card(r, 43912676L, on("activate", EffectType.CARD_ACTIVATION),
                 on("aura", EffectType.CONTINUOUS).scalingAura(wyrm, ctx -> 300, ctx -> 300),
                 on("sweep", EffectType.IGNITION).oncePerTurn().destroysTargets()
-                        .condition(ctx -> ctx.source().zone() == ZoneType.SPELL_TRAP_ZONE && wyrms(ctx).size() >= 3)
-                        .cost(Cost.banishing(Cost.chooseSet("ygocraft.select.banish", NechScriptsD::wyrms, 3,
+                        .condition(ctx -> ctx.source().zone() == ZoneType.FIELD_ZONE && wyrms(ctx).size() >= 3)
+                        .cost(Cost.chooseSet("ygocraft.select.banish", NechScriptsD::wyrms, 3,
                                 ctx -> wyrms(ctx).size() >= 3, (ctx, chosen) -> chosen.size() == 3,
-                                (ctx, chosen) -> chosen.forEach(ctx::banish))))
+                                (ctx, chosen) -> chosen.forEach(ctx::banish)))
                         .target(Targeting.exactly(1, (ctx, c) -> c.zone().isOnField()))
                         .resolve(ctx -> {
-                            if (ctx.source().zone() == ZoneType.SPELL_TRAP_ZONE && ctx.isStillValidTarget(ctx.target(0)))
+                            if (ctx.source().zone() == ZoneType.FIELD_ZONE && ctx.isStillValidTarget(ctx.target(0)))
                                 ctx.destroy(ctx.target(0));
                         }));
     }

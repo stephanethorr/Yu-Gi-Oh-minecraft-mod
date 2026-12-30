@@ -10294,6 +10294,8 @@ public final class DuelEngine {
                 if (ev instanceof DuelEvent.PhaseChanged p && p.phase() == Phase.STANDBY) afterStandby = true;
                 else if (afterStandby && ev instanceof DuelEvent.Summoned s && state.card(s.uid()) != null && state.card(s.uid()).zone() == ZoneType.MONSTER_ZONE)
                     out.add(state.card(s.uid()));
+            // Laser Qlip : rien à annuler (EDOPro, EFFECT_CANNOT_DISABLE_SUMMON : pas de fenêtre d'annulation)
+            out.removeIf(m -> restricted(m, EffectParts.RestrictionKind.NORMAL_SUMMONS_OF_CANNOT_BE_NEGATED) && beingNormalSummoned(m));
             return out;
         }
 
