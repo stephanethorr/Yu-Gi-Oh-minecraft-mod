@@ -2025,5 +2025,11 @@
   "ygocraft.ui.action.activate.redirect": "Redirect",
   "ygocraft.select.shine_save": "Remove 2 Shine Counters to save the card?",
   "ygocraft.select.shine_counter_from": "Remove 1 Shine Counter from which card?",
-  "ygocraft.ui.action.activate.grave_stone": "ATK (GY)"
+  "ygocraft.ui.action.activate.grave_stone": "ATK (GY)",
+  "ygocraft.ui.marker.storm_tribute": "Its opponent may Tribute one of these monsters this turn",
+  "ygocraft.select.that_six": "That Six: change this die result?",
+  "ygocraft.option.dice_six_1": "Treat as 1",
+  "ygocraft.option.dice_six_6": "Treat as 6",
+  "ygocraft.select.raiza_extra": "Target to return to hand (optional)",
+  "ygocraft.select.raiza_top": "Choose the card to place on the very top of the Deck"
 }

@@ -232,6 +232,8 @@ public final class DuelBot {
         List<CardInstance> out = new ArrayList<>(me.monsters().stream().filter(m -> !engine.cannotBeTributed(m, true)).toList());
         out.sort(Comparator.comparingInt(engine::effectiveAtk));
         CardInstance lent = engine.borrowedTribute(seat);
+        engine.state().player(1 - seat).monsters().stream().filter(m -> m != lent && engine.stormTributable(seat, m)
+                && !engine.cannotBeTributed(m, true)).findFirst().ifPresent(out::addFirst);
         if (lent == null || engine.cannotBeTributed(lent, true)) return out;
         if (me.freeMonsterZone() < 0) return new ArrayList<>();            // ce Sacrifice ne libère aucune de nos zones
         out.addFirst(lent);

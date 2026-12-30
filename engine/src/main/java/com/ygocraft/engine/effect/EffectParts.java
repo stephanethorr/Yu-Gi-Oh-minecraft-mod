@@ -561,6 +561,8 @@ public final class EffectParts {
         CANNOT_BE_DESTROYED_BY_OPPONENT_EFFECT,
         /** Archfiends : le contrôleur lance un dé quand un effet adverse cible la carte ; sur le résultat 3 l'effet est annulé et sa carte détruite */
         DICE_NEGATES_3,
+        /** That Six : à chaque dé lancé, le contrôleur peut changer le résultat ; filtre non utilisé */
+        DIE_RESULT_MAY_BE_CHANGED,
         /** … sur 2 ou 5 (Infernalqueen, Terrorking) */
         DICE_NEGATES_2_5,
         /** … sur 1, 3 ou 6 (Darkbishop, Skull Archfiend of Lightning) */
