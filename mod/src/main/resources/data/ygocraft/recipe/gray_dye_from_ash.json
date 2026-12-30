@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "ygocraft:ash_block"
+  ],
+  "result": {
+    "id": "minecraft:gray_dye",
+    "count": 2
+  }
+}

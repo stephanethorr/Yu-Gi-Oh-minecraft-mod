@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "ygocraft:block/ancient_bone_top",
+    "side": "ygocraft:block/ancient_bone"
+  }
+}

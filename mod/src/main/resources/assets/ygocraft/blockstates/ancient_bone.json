@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "ygocraft:block/ancient_bone"
+    },
+    "axis=x": {
+      "model": "ygocraft:block/ancient_bone",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z": {
+      "model": "ygocraft:block/ancient_bone",
+      "x": 90
+    }
+  }
+}

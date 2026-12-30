@@ -311,6 +311,16 @@ coffre) et zone de duel (plateforme à deux camps, table, duelliste, coffre) : s
 * **Duellistes d'un lieu** : étiquette `ygocraft.places.resident` = ne repart jamais et reste près de sa place.
 
 ---
+## 7 bis. Royaume des ombres (`mod/shadow/`, `core/shadow/ShadowRules`)
+
+* Un duel PERDU contre un duelliste errant envoie dans la dimension `ygocraft:shadow_realm` (inventaire jamais touché,
+  retour à la position exacte, pas de mort là-bas). État par joueur sauvegardé avec le monde (`ShadowStore`).
+* Sorties : une classe `ShadowExit` chacune (`ShadowRealm.EXITS`). Jamais d'envoi sans au moins une sortie activée.
+* Réglages `shadow_realm` de server.json ; opérateurs : `/ygo admin shadow send|return [joueur]`.
+* Monde : données dans `data/ygocraft/{dimension,worldgen}` ; éléments naturels `ShadowFeature`, ruines `ShadowRuin`
+  (code, un coffre dans chacune), envoi par `ShadowRealm.sendToShadowRealm` seul (événement `SHADOW_SENT`), rivières et lacs d'eau noire (sang dans l'ossuaire), sans océan.
+  Seul monstre : le spectre (`WraithEntity`, réglage `monsters`) ; duellistes errants en veste noire. En surface uniquement des blocs du mod ; le vanilla sombre n'apparaît que dans les ruines et le sous-sol.
+* Textures : `tools/ShadowArt`. Ciel : `ShadowSkyMixin` (décor).
 
 ## 8 & 9. Interface de duel et aides (à détailler à l'étape suivante)
 

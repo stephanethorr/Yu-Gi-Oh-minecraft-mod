@@ -1,0 +1,31 @@
+{
+  "has_precipitation": false,
+  "temperature": 1.0,
+  "downfall": 0.0,
+  "effects": {
+    "water_color": "#3f3f46"
+  },
+  "attributes": {},
+  "carvers": [],
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "ygocraft:blood_water",
+      "ygocraft:ash_dunes_rock",
+      "ygocraft:ash_dunes_spire",
+      "ygocraft:ash_dunes_ribcage",
+      "ygocraft:ash_dunes_dead_tree",
+      "ygocraft:ash_dunes_soul_crystals",
+      "ygocraft:ash_dunes_bone_spikes",
+      "ygocraft:ash_dunes_tufts"
+    ]
+  ]
+}

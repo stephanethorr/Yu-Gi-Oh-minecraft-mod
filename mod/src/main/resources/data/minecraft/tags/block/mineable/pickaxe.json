@@ -1,1 +1,15 @@
-{ "replace": false, "values": [ "ygocraft:orichalcum_ore", "ygocraft:duel_lift" ] }
+{
+  "replace": false,
+  "values": [
+    "ygocraft:orichalcum_ore",
+    "ygocraft:duel_lift",
+    "ygocraft:gloom_stone",
+    "ygocraft:gloom_bricks",
+    "ygocraft:cracked_gloom_bricks",
+    "ygocraft:rune_stone",
+    "ygocraft:ancient_bone",
+    "ygocraft:ancient_skull",
+    "ygocraft:soul_crystal",
+    "ygocraft:pale_bricks"
+  ]
+}

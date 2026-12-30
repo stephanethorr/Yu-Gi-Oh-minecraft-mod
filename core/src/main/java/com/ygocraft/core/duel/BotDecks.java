@@ -28,7 +28,9 @@ import java.util.random.RandomGenerator;
  *   <li>{@link BotDifficulty#EXPERT} : deck à THÈME (un Attribut ou un Type de monstre), les meilleurs monstres du
  *       thème, quelques monstres à Sacrifice, Magies/Pièges ;</li>
  *   <li>{@link BotDifficulty#MASTER} : deck à thème construit, 3 exemplaires des meilleurs monstres et les cartes
- *       incontournables disponibles (1 exemplaire chacune).</li>
+ *       incontournables disponibles (1 exemplaire chacune) ;</li>
+ *   <li>{@link BotDifficulty#LEGEND} : sans thème, les plus forts monstres et les meilleures destructions et pioches
+ *       disponibles, dans les limites de la banlist.</li>
  * </ul>
  */
 public final class BotDecks {
@@ -63,6 +65,7 @@ public final class BotDecks {
                 Built a = archetype(pool, rng, applied);
                 yield a != null ? a : themed(pool, rng, true, applied, null);  // aucun archétype débloqué : thème construit
             }
+            case LEGEND -> new Built(strongest(pool, rng, applied), null);
         };
     }
 
@@ -79,7 +82,42 @@ public final class BotDecks {
         if (lowLevel(mine.stream().filter(CardData::isMonster).toList()) < 7)
             return build(catalog, scripts, rng, setFilter, level, banlist);
         if (level == BotDifficulty.BEGINNER) return new Built(weak(mine, rng, limits), theme);
-        return themed(mine, rng, level == BotDifficulty.MASTER, limits, theme);
+        return themed(mine, rng, level.atLeast(BotDifficulty.MASTER), limits, theme);
+    }
+
+    /** Magies / Pièges les plus forts que les bots savent jouer, du meilleur au moins bon (s'ils sont disponibles). */
+    static final List<Long> POWER = List.of(12580477L, 83764718L, 55144522L, 79571449L, 18144506L, 19613556L, 45986603L,
+            4031928L, 53129443L, 44095762L, 53582587L, 5318639L, 29401950L, 84749824L, 97169186L, 56120475L, 70342110L,
+            66788016L, 69162969L, 83555666L, 4206964L, 94192409L, 87910978L, 70828912L, 97077563L, 44763025L, 41420027L,
+            62279055L, 60082869L, 72302403L);
+
+    /** Monarques : 1 Sacrifice, et leur Invocation détruit ou bannit. */
+    private static final List<Long> MONARCHS = List.of(9748752L, 73125233L, 51945556L, 4929256L, 26205777L);
+
+    private static final List<String> DRAWBACKS = List.of("cannot attack", "cannot be normal summoned", "destroy this card",
+            "you must", "pay ", "you take", "change this card to defense", "changed to defense", "cannot declare",
+            "your opponent draws", "end phase", "tribute this card", "you cannot", "cannot inflict");
+
+    /** ATK, moins un malus pour un texte qui bride le monstre. */
+    private static int power(CardData c) {
+        String t = c.isNormalMonster() || c.text() == null ? "" : c.text().toLowerCase(java.util.Locale.ROOT);
+        return c.monster().atk() - (DRAWBACKS.stream().anyMatch(t::contains) ? 900 : 0);
+    }
+
+    /** shortcut: pas d'Extra Deck (Synchro / Xyz demandent des matériels choisis) ; à ajouter si la Légende doit en jouer. */
+    private static DuelDeck strongest(List<CardData> pool, RandomGenerator rng, Map<String, Integer> banlist) {
+        Map<Long, CardData> byId = new HashMap<>();
+        pool.forEach(c -> byId.put(c.id(), c));
+        Comparator<CardData> byPower = Comparator.comparingInt(BotDecks::power).reversed();
+        List<CardData> low = pool.stream().filter(c -> mainMonster(c) && c.monster().level() <= 4).sorted(byPower).toList();
+        Fill f = new Fill(banlist);
+        for (long id : MONARCHS) if (byId.containsKey(id) && f.size() < 5) for (int k = 0; k < 2; k++) f.add(byId.get(id), 2);
+        if (f.size() < 4) f.best(pool.stream().filter(c -> mainMonster(c) && c.monster().level() >= 5 && c.monster().level() <= 6)
+                .sorted(byPower).toList(), 4, 2);
+        f.best(low, f.size() + 18, 3);
+        for (long id : POWER) if (byId.containsKey(id)) for (int k = 0; k < 2; k++) f.add(byId.get(id), 2);
+        f.best(low, 40, 3);
+        return f.deck(pool, rng);
     }
 
     /** Ce monstre relève-t-il du thème ? */

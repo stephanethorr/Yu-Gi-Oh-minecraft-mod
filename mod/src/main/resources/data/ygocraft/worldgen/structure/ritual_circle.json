@@ -1,0 +1,8 @@
+{
+  "type": "ygocraft:shadow_ruin",
+  "kind": "ritual_circle",
+  "biomes": "ygocraft:dead_woods",
+  "step": "top_layer_modification",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_thin"
+}

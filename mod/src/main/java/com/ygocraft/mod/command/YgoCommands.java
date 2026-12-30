@@ -12,7 +12,7 @@ import net.minecraft.server.level.ServerPlayer;
 /**
  * Commandes de test (en attendant la Table de duel et le Duel Disk) :
  * <ul>
- *   <li>{@code /ygo duel bot [beginner|confirmed|expert|master]} : duel contre le bot, au niveau choisi ;</li>
+ *   <li>{@code /ygo duel bot [beginner|confirmed|expert|master|legend]} : duel contre le bot, au niveau choisi ;</li>
  *   <li>{@code /ygo duel <joueur>} : défie un joueur, qui accepte avec {@code /ygo accept} ;</li>
  *   <li>{@code /ygo spectate <joueur>} : observe le duel d'un joueur (à moins de {@code duel.spectator_range} blocs) ;</li>
  *   <li>{@code /ygo duels} : liste des duels en cours, avec un bouton [Regarder] ;</li>
@@ -95,6 +95,11 @@ public final class YgoCommands {
                                     p.getYRot() + 180f, net.minecraft.world.entity.EntitySpawnReason.COMMAND, null, null);
                             return reply(ctx.getSource(), duelist == null ? "ygocraft.duelist.failed" : "ygocraft.duelist.spawned");
                         }))
+                .then(Commands.literal("shadow")                           // Royaume des ombres : comment sortir / sortir
+                        .executes(ctx -> reply(ctx.getSource(),
+                                com.ygocraft.mod.shadow.ShadowRealm.explain(ctx.getSource().getPlayerOrException())))
+                        .then(Commands.literal("leave").executes(ctx -> reply(ctx.getSource(),
+                                com.ygocraft.mod.shadow.ShadowRealm.leave(ctx.getSource().getPlayerOrException())))))
                 .then(Commands.literal("binder")                           // donner un Classeur : soi ou des joueurs (opérateurs)
                         .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                         .executes(ctx -> giveBinders(ctx.getSource(), java.util.List.of(ctx.getSource().getPlayerOrException())))
@@ -181,6 +186,19 @@ public final class YgoCommands {
                         com.ygocraft.mod.data.CardDataReloader.catalog()), builder);
         return Commands.literal("admin")
                 .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                .then(Commands.literal("shadow")
+                        .then(Commands.literal("return")                 // sans joueur : soi-même
+                                .executes(ctx -> reply(ctx.getSource(), com.ygocraft.mod.shadow.ShadowRealm
+                                        .adminReturn(ctx.getSource().getPlayerOrException())))
+                                .then(Commands.argument("player", EntityArgument.player())
+                                .executes(ctx -> reply(ctx.getSource(), com.ygocraft.mod.shadow.ShadowRealm
+                                        .adminReturn(EntityArgument.getPlayer(ctx, "player"))))))
+                        .then(Commands.literal("send")
+                                .executes(ctx -> reply(ctx.getSource(), com.ygocraft.mod.shadow.ShadowRealm
+                                        .send(ctx.getSource().getPlayerOrException()) ? null : "ygocraft.shadow.error.cannot_send"))
+                                .then(Commands.argument("player", EntityArgument.player())
+                                .executes(ctx -> reply(ctx.getSource(), com.ygocraft.mod.shadow.ShadowRealm
+                                        .send(EntityArgument.getPlayer(ctx, "player")) ? null : "ygocraft.shadow.error.cannot_send")))))
                 .then(Commands.literal("cards")
                         .then(Commands.argument("targets", EntityArgument.players())
                                 .executes(ctx -> giveCards(ctx.getSource(), EntityArgument.getPlayers(ctx, "targets"), null))
@@ -285,7 +303,7 @@ public final class YgoCommands {
         return node;
     }
 
-    /** {@code /ygo duel bot [beginner|confirmed|expert|master]} : duel d'entraînement contre le bot (Confirmé par défaut). */
+    /** {@code /ygo duel bot [beginner|confirmed|expert|master|legend]} : duel d'entraînement contre le bot (Confirmé par défaut). */
     private static com.mojang.brigadier.builder.LiteralArgumentBuilder<CommandSourceStack> botCommand() {
         var bot = Commands.literal("bot").executes(ctx -> reply(ctx.getSource(),
                 DuelManager.get().startBotDuel(ctx.getSource().getPlayerOrException())));

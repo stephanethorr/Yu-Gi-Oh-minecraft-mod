@@ -1,0 +1,30 @@
+{
+  "has_precipitation": false,
+  "temperature": 1.0,
+  "downfall": 0.0,
+  "effects": {
+    "water_color": "#3f3f46"
+  },
+  "attributes": {},
+  "carvers": [],
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "ygocraft:blood_water",
+      "ygocraft:stele_waste_rock",
+      "ygocraft:stele_waste_spire",
+      "ygocraft:stele_waste_dead_tree",
+      "ygocraft:stele_waste_soul_crystals",
+      "ygocraft:stele_waste_bone_spikes",
+      "ygocraft:stele_waste_tufts"
+    ]
+  ]
+}

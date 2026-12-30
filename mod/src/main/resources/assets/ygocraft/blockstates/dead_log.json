@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "ygocraft:block/dead_log"
+    },
+    "axis=x": {
+      "model": "ygocraft:block/dead_log",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z": {
+      "model": "ygocraft:block/dead_log",
+      "x": 90
+    }
+  }
+}

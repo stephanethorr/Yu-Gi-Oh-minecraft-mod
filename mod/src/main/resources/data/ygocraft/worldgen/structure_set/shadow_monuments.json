@@ -1,0 +1,26 @@
+{
+  "structures": [
+    {
+      "structure": "ygocraft:colosseum",
+      "weight": 1
+    },
+    {
+      "structure": "ygocraft:black_pyramid",
+      "weight": 1
+    },
+    {
+      "structure": "ygocraft:cathedral",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 18,
+    "separation": 9,
+    "salt": 33012877,
+    "exclusion_zone": {
+      "other_set": "ygocraft:shadow_sanctuaries",
+      "chunk_count": 3
+    }
+  }
+}

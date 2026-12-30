@@ -20,7 +20,8 @@ public record ServerConfig(Unlock unlock, Banlist banlist, boolean enforceBanlis
                            java.util.List<com.ygocraft.core.rules.BanRule> banRules, DeckRules deckRules,
                            Economy economy, Boosters boosters, Duel duel, Images images, String downloadUrl,
                            boolean requireClientMod, com.ygocraft.core.duelist.DuelistSpawnRules.Settings duelists,
-                           Set<MonsterFrame> bannedTypes, com.ygocraft.core.daily.DailyQuests.Settings daily) {
+                           Set<MonsterFrame> bannedTypes, com.ygocraft.core.daily.DailyQuests.Settings daily,
+                           com.ygocraft.core.shadow.ShadowRules.Settings shadow) {
 
     /** Types de monstres interdisables d'un bloc ({@code banlist.banned_types}, {@code /ygo config ban}). */
     public static final List<MonsterFrame> BANNABLE_TYPES = List.of(MonsterFrame.RITUAL, MonsterFrame.FUSION,
@@ -29,6 +30,7 @@ public record ServerConfig(Unlock unlock, Banlist banlist, boolean enforceBanlis
     public ServerConfig {
         bannedTypes = Set.copyOf(bannedTypes);
         if (duelists == null) duelists = com.ygocraft.core.duelist.DuelistSpawnRules.Settings.DEFAULTS;
+        if (shadow == null) shadow = com.ygocraft.core.shadow.ShadowRules.Settings.DEFAULTS;
     }
 
     /** Liste réellement appliquée aux decks (vide si {@code enforce_in_duels} est désactivé) : c'est aussi celle montrée aux joueurs. */
@@ -56,7 +58,7 @@ public record ServerConfig(Unlock unlock, Banlist banlist, boolean enforceBanlis
     /** Même config avec une autre liste de cartes interdites / limitées. */
     public ServerConfig withBanlist(Banlist newBanlist, boolean enforce) {
         return new ServerConfig(unlock, newBanlist, enforce, banRules, deckRules, economy, boosters, duel, images, downloadUrl,
-                requireClientMod, duelists, bannedTypes, daily);
+                requireClientMod, duelists, bannedTypes, daily, shadow);
     }
 
     /** Règle de déblocage. {@code mode} = "fixed" ou "progressive". */

@@ -62,6 +62,8 @@ public class DuelistRenderer extends HumanoidMobRenderer<DuelistEntity, DuelistR
         state.disk.clear();
         if (entity == armed) Minecraft.getInstance().getItemModelResolver().updateForTopItem(state.disk,
                 new ItemStack(YgoItems.DUEL_DISK), ItemDisplayContext.NONE, entity.level(), null, 0);
+        if (entity.level().dimension().equals(com.ygocraft.mod.shadow.ShadowRealm.DIMENSION))   // là-bas : veste noire
+            state.texture = state.texture.withPath(path -> path.replace(".png", "_shadow.png"));
     }
 
     @Override public Identifier getTextureLocation(State state) { return state.texture; }

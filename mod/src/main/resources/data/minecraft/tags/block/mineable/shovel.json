@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "ygocraft:shadow_sand",
+    "ygocraft:ash_block",
+    "ygocraft:shadow_dirt",
+    "ygocraft:ash_gravel",
+    "ygocraft:pale_sand"
+  ]
+}

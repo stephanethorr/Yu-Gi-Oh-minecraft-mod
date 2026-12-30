@@ -100,11 +100,19 @@ public class DuelistEntity extends PathfinderMob {
             if (step < 0 || "ygocraft.duelist.error.busy".equals(err)) sp.sendSystemMessage(Component.translatable(err));
             return err;
         }
-        opponent = sp.getUUID();
-        getNavigation().stop();
+        engage(sp);
         sp.sendSystemMessage(Component.translatable("ygocraft.duelist.accepted", persona().name()));
         return null;
     }
+
+    /** Le duel a commencé : immobile, tourné vers son adversaire jusqu'à la fin. */
+    protected void engage(ServerPlayer sp) {
+        opponent = sp.getUUID();
+        getNavigation().stop();
+    }
+
+    /** Un errant repart quand plus personne n'est proche ; le Gardien reste. */
+    protected boolean leavesWhenAlone() { return true; }
 
     // ------------------------------------------------------------------ comportement
 
@@ -126,7 +134,7 @@ public class DuelistEntity extends PathfinderMob {
             home = blockPosition();
             applyName();
         }
-        if (tickCount % 100 == 0) {
+        if (leavesWhenAlone() && tickCount % 100 == 0) {
             var s = com.ygocraft.mod.config.ServerConfigLoader.get().duelists();
             Player near = level.getNearestPlayer(this, s.despawnDistance());
             if (!resident && near == null && DuelistSpawnRules.shouldDespawn(Double.MAX_VALUE, isInDuel(), s)) { discard(); return; }

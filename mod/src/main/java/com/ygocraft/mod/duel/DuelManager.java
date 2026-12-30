@@ -73,6 +73,7 @@ public final class DuelManager {
     private final Map<String, com.ygocraft.core.millennium.MillenniumTally> tallies = new HashMap<>();   // objets du Millénium         // duelId → IA du bot (niveau)
     private final java.util.Set<String> wanderingDuels = new java.util.HashSet<>();   // duels contre un duelliste errant
     private final java.util.Map<String, com.ygocraft.core.biome.BiomeRules.Pick> biomeDuels = new java.util.HashMap<>();
+    private final java.util.Set<String> guardianDuels = new java.util.HashSet<>();   // contre le Gardien des ombres
     private final java.util.Set<String> noRewards = new java.util.HashSet<>();        // duels organisés sans récompenses
     private final Map<String, com.ygocraft.core.tutorial.Tutorial.Lesson> tutorials = new HashMap<>();   // duels guidés
     private final Map<UUID, Challenge> challenges = new HashMap<>();   // cible → défi reçu
@@ -553,6 +554,21 @@ public final class DuelManager {
         sendSleeves(id, me);
         return null;
     }
+    /** Duel contre le Gardien du Royaume des ombres : sans récompense, le gagner rend la liberté. */
+    public String startGuardianDuel(ServerPlayer player, String name) {
+        if (isBusy(player.getUUID())) return "ygocraft.command.error.busy";
+        if (!hasCards()) return "ygocraft.command.error.no_cards";
+        SplittableRandom rng = new SplittableRandom();
+        DuelDeck deck = deckFor(player, rng);
+        if (deck == null) return "ygocraft.deck.error.duel_refused";
+        BotDifficulty level = BotDifficulty.LEGEND;
+        String id = start(player.level().getServer(), player.getUUID(), player.getName().getString(),
+                UUID.randomUUID(), name, deck, botDeck(rng, level, null), true, level);
+        botAi.put(id, new DuelBot(level, rng.nextLong()));
+        guardianDuels.add(id);
+        noRewards.add(id);
+        return null;
+    }
 
     /** Niveau de l'IA du bot de ce duel (null si duel entre joueurs). */
     public BotDifficulty botLevel(String duelId) {
@@ -761,6 +777,7 @@ public final class DuelManager {
         botAi.remove(s.id());
         tallies.remove(s.id());
         wanderingDuels.remove(s.id());
+        guardianDuels.remove(s.id());
         biomeDuels.remove(s.id());
         rangeWatched.remove(s.id());
         noRewards.remove(s.id());
@@ -787,7 +804,11 @@ public final class DuelManager {
         if (wanderingDuels.contains(s.id())) {                       // victoire contre un duelliste errant
             int human = seats[0].equals(botOf.get(s.id())) ? 1 : 0;
             rewardWanderingWin(seats[human], botLevel(s.id()), winner == human, st.turnNumber(), surrendered, biomeDuels.get(s.id()));
+            if (server != null && !draw && winner != human)         // perdu (abandon compris) : au Royaume des ombres
+                com.ygocraft.mod.shadow.ShadowRealm.sendToShadowRealm(server, seats[human], "duel_lost");
         }
+        if (server != null && winner == 0 && guardianDuels.contains(s.id()))
+            com.ygocraft.mod.shadow.ShadowRealm.guardianBeaten(server, seats[0]);
         boolean rewards = !noRewards.contains(s.id());
         for (UUID member : s.duelists()) {                           // 2v2 : chacun des 4 joueurs
             if (!rewards) break;

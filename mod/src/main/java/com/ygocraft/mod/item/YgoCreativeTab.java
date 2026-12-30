@@ -38,6 +38,10 @@ public final class YgoCreativeTab {
                         out.accept(YgoBlocks.DUEL_TABLE_ITEM);
                         out.accept(YgoBlocks.TRADE_TABLE_ITEM);
                         out.accept(com.ygocraft.mod.places.Places.DUEL_LIFT_ITEM);
+                        com.ygocraft.mod.block.ShadowBlocks.ALL.forEach(out::accept);
+                        out.accept(com.ygocraft.mod.shadow.ShadowFluids.BLACK_WATER.bucket);
+                        out.accept(com.ygocraft.mod.shadow.ShadowFluids.BLOOD.bucket);
+                        out.accept(com.ygocraft.mod.shadow.FragmentExit.SOUL_FRAGMENT);
                         out.accept(SealedBoosterItem.create(SealedBoosters.RANDOM_ID, Component.translatable("item.ygocraft.sealed_booster.random")));
                         for (SealedBoosters.Bundled b : SealedBoosters.BUNDLED)        // un booster de chaque extension
                             out.accept(SealedBoosterItem.create(b.id(), Component.translatable("item.ygocraft.sealed_booster.named", b.setName())));

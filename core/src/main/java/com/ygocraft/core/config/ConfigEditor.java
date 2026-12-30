@@ -89,6 +89,11 @@ public final class ConfigEditor {
         add(s, Type.DECIMAL, "duelists.wild_chance");
         add(s, Type.BOOL, "daily.enabled");
         num(s, 0, ANY, "daily.count", "daily.reward", "daily.min_turns");
+        add(s, Type.BOOL, "shadow_realm.enabled", "shadow_realm.guardian_exit", "shadow_realm.timed_exit",
+                "shadow_realm.duelists", "shadow_realm.monsters",
+                "shadow_realm.fragment_exit");
+        num(s, 1, 64, "shadow_realm.fragments_needed");
+        num(s, 1, ANY, "shadow_realm.timed_exit_minutes");
         add(s, Type.BOOL, "client_requirement.required");
         add(s, Type.TEXT, "client_requirement.download_url");
         return List.copyOf(s);
