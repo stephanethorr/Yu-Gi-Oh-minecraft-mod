@@ -1601,7 +1601,9 @@ public final class DuelScreen extends Screen {
             if (c.zone() == ZoneType.EXTRA_DECK && c.controller() == me) cards.put(c.uid(), c.cardId());
         if (cards.isEmpty()) return;
         DuelPrompt p = duel.prompt();
-        if (mode != Mode.IDLE || p != null && p.kind() != PromptKind.OPEN) {      // un choix attend : lecture seule
+        boolean pendulumsOnly = cards.values().stream().map(DuelScreen::info)          // rien à Invoquer d'ici : on consulte
+                .allMatch(i -> i != null && "pendulum".equals(i.subtype()));
+        if (mode != Mode.IDLE || pendulumsOnly || p != null && p.kind() != PromptKind.OPEN) {   // un choix attend : lecture seule
             showPile(cards, Component.translatable("ygocraft.ui.pile.extra", cards.size()));
             return;
         }

@@ -1672,6 +1672,8 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
         ctx.runOnClient(mc -> screen(mc).testOpenExtraDeck());
         ctx.waitTicks(10);
         ctx.takeScreenshot("90_pendule_3_extra_deck");
+        check(!ctx.computeOnClient(mc -> screen(mc).testButtonKeys()).contains("ygocraft.prompt.confirm"),
+                "Extra Deck de Pendules seuls : simple consultation");
         ctx.runOnClient(mc -> screen(mc).testClearOverlays());
 
         // 4. au tour suivant : réinvocation depuis l'Extra Deck (la pile clignote, on coche la carte dans son panneau)
