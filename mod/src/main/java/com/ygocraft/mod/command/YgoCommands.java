@@ -38,6 +38,7 @@ public final class YgoCommands {
                         .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                         .executes(ctx -> unduel(ctx.getSource(), EntityArgument.getPlayer(ctx, "player")))));
         d.register(Commands.literal("ygo")
+                .then(com.ygocraft.mod.replay.ReplayService.command())
                 .then(Commands.literal("duel")
                         .then(botCommand())
                         .then(Commands.argument("player", EntityArgument.player()).executes(ctx -> {

@@ -129,15 +129,40 @@ public final class DuelSession {
         return DuelView.SPECTATOR;
     }
 
+    // ------------------------------------------------------------------ enregistrement (replay)
+
+    private final List<com.ygocraft.core.replay.Replay.Step> steps = new ArrayList<>();
+    private List<DuelDeck> replayDecks = List.of();
+    private int replayFirst;
+
+    /** Seul chemin vers le moteur : chaque action soumise est enregistrée. */
+    private SubmitResult play(int player, Action action) {
+        SubmitResult r = engine.submit(player, action);
+        steps.add(new com.ygocraft.core.replay.Replay.Step(player, action,
+                com.ygocraft.core.replay.Replay.check(engine.viewFor(0), engine.viewFor(1))));
+        return r;
+    }
+
+    /** Le duel tel qu'enregistré, pour le joueur du camp {@code viewer}. */
+    public com.ygocraft.core.replay.Replay replay(int viewer, String modVersion, long savedAt, long seed,
+                                                  com.ygocraft.engine.DuelConfig config) {
+        return new com.ygocraft.core.replay.Replay(modVersion, savedAt, viewer, seed, config.startingLp(), config.startingHand(),
+                replayFirst, names, memberNames, replayDecks, steps, engine.state().winner(), engine.state().turnNumber());
+    }
+
     // ------------------------------------------------------------------ cycle de vie
 
     public List<Outbound> start(DuelDeck deck0, DuelDeck deck1, int firstPlayer, long nowTick) {
+        replayDecks = List.of(deck0, deck1);
+        replayFirst = firstPlayer;
         List<DuelEvent> events = engine.start(deck0, deck1, firstPlayer);
         return opened(events, nowTick);
     }
 
     /** 2v2 : un Deck par Duelliste, dans l'ordre des équipes passées au constructeur. */
     public List<Outbound> startTag(List<DuelDeck> team0, List<DuelDeck> team1, int firstPlayer, long nowTick) {
+        replayDecks = java.util.stream.Stream.concat(team0.stream(), team1.stream()).toList();
+        replayFirst = firstPlayer;
         return opened(engine.startTag(team0, team1, firstPlayer), nowTick);
     }
 
@@ -190,7 +215,7 @@ public final class DuelSession {
     public List<Outbound> forfeit(UUID player, long nowTick) {
         int seat = seatOf(player);
         if (seat < 0 || closed) return List.of();
-        return broadcast(engine.submit(seat, new Action.Surrender()).events(), nowTick);
+        return broadcast(play(seat, new Action.Surrender()).events(), nowTick);
     }
 
     /** Duel arrêté sans vainqueur (API {@code cancelDuel}) : les écrans se ferment, le moteur n'est plus sollicité. */
@@ -214,7 +239,7 @@ public final class DuelSession {
         if (!from.equals(activeMember(seat))) return List.of(new Outbound(from, new ActionRejected(id, seq, E_PARTNER_ACTIVE)));
 
         PendingDecision asked = engine.pendingDecision();
-        SubmitResult r = engine.submit(seat, msg.action());
+        SubmitResult r = play(seat, msg.action());
         if (!r.accepted()) {
             ActionRejected no = new ActionRejected(id, seq, r.errorKey());
             // un choix refusé (l'écran l'a déjà fermé) ou un coût refusé (activation annulée) : on renvoie l'invite réelle
@@ -239,12 +264,12 @@ public final class DuelSession {
         if (absent.contains(activeMember(p))) return List.of();   // déconnecté : on attend son retour (ou l'abandon après le délai de grâce)
         SubmitResult r;
         if (++strikes[p] >= timeouts.maxStrikes()) {
-            r = engine.submit(p, new Action.Surrender());
+            r = play(p, new Action.Surrender());
         } else {
             var suggested = engine.pendingSuggestedSelection();
-            r = engine.submit(p, suggested != null && d instanceof PendingDecision.SelectCards ? new Action.Select(suggested) : defaultAction(d));
-            if (!r.accepted()) r = engine.submit(p, new Action.Pass());
-            if (!r.accepted()) r = engine.submit(p, new Action.Surrender());   // garde-fou : jamais de duel bloqué
+            r = play(p, suggested != null && d instanceof PendingDecision.SelectCards ? new Action.Select(suggested) : defaultAction(d));
+            if (!r.accepted()) r = play(p, new Action.Pass());
+            if (!r.accepted()) r = play(p, new Action.Surrender());   // garde-fou : jamais de duel bloqué
         }
         return broadcast(r.events(), nowTick);
     }
@@ -286,7 +311,7 @@ public final class DuelSession {
         List<DuelEvent> all = new ArrayList<>(events);
         for (int guard = 0; guard < 64; guard++) {
             if (!(engine.pendingDecision() instanceof PendingDecision.RespondWindow w) || !w.activatable().isEmpty()) break;
-            SubmitResult r = engine.submit(w.player(), new Action.Pass());
+            SubmitResult r = play(w.player(), new Action.Pass());
             if (!r.accepted()) break;
             all.addAll(r.events());
         }

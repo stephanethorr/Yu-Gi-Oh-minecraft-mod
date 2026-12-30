@@ -276,7 +276,7 @@ public final class ProtocolCodec {
 
     // ===================================================================== actions
 
-    static void writeAction(WireWriter w, Action a) {
+    public static void writeAction(WireWriter w, Action a) {
         switch (a) {
             case Action.NormalSummon s -> w.varInt(0).varInt(s.handUid()).intList(s.tributeUids()).varInt(s.zone());
             case Action.SetMonster s -> w.varInt(1).varInt(s.handUid()).intList(s.tributeUids()).varInt(s.zone());
@@ -296,7 +296,7 @@ public final class ProtocolCodec {
         }
     }
 
-    static Action readAction(WireReader r) {
+    public static Action readAction(WireReader r) {
         return switch (r.varInt()) {
             case 0 -> new Action.NormalSummon(r.varInt(), r.intList(), r.varInt());
             case 1 -> new Action.SetMonster(r.varInt(), r.intList(), r.varInt());

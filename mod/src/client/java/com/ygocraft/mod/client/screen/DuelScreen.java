@@ -85,6 +85,7 @@ public final class DuelScreen extends Screen {
     /** Reçoit une COPIE des choix : la sélection est effacée avant l'envoi (bug corrigé : on envoyait une liste vide). */
     private java.util.function.Consumer<List<Integer>> onPicksConfirmed = chosen -> {};
     private boolean confirmSurrender;
+    private final com.ygocraft.mod.client.replay.ReplayControls replayControls = new com.ygocraft.mod.client.replay.ReplayControls();
     private final float[] displayedLp = {-1, -1};     // LP affichés (animés vers la vraie valeur)
     private int startLp = 8000;
     private int autoPassSeq = -1, promptSeq = -1;
@@ -902,6 +903,11 @@ public final class DuelScreen extends Screen {
     private void drawPromptAndActions(GuiGraphicsExtractor g, DuelView v, int me) {
         DuelPrompt prompt = duel.prompt();
         Rect box = layout.promptBox;
+        if (duel.isReplay()) {
+            replayControls.draw(g, font, box, prompt, transparent(),
+                    (r, label, press) -> buttons.add(new UiButton(r, label, press)));
+            return;
+        }
         if (duel.isSpectator()) {
             Theme.panel(g, box, false, transparent());
             g.textWithWordWrap(font, Component.translatable("ygocraft.ui.spectating"), box.x() + 7, box.y() + 7, box.w() - 13, TEXT);

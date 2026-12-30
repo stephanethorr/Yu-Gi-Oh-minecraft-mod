@@ -114,7 +114,10 @@ public final class ClientDuelState {
 
     public String duelId() { return duelId; }
     public int seat() { return seat; }
-    public boolean isSpectator() { return seat == DuelView.SPECTATOR; }
+    public boolean isSpectator() { return seat < 0; }
+
+    /** Revoir un duel (lecture seule) : le serveur ouvre l'écran avec la place {@code -2 - camp}. */
+    public boolean isReplay() { return seat <= -2; }
     public List<String> playerNames() { return playerNames; }
 
     /** 2v2 : les 4 noms (camp 0 siège 0, camp 0 siège 1, camp 1 siège 0, camp 1 siège 1) ; vide en 1v1. */
@@ -162,5 +165,5 @@ public final class ClientDuelState {
     public DuelEvent pollAnimation() { return pendingAnimations.poll(); }
 
     /** Joueur affiché en bas de l'écran (soi-même, ou le joueur 0 pour un spectateur). */
-    public int bottomPlayer() { return isSpectator() ? 0 : seat; }
+    public int bottomPlayer() { return isReplay() ? -2 - seat : isSpectator() ? 0 : seat; }
 }
