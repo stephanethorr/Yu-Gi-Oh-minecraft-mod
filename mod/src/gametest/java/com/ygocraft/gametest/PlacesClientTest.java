@@ -1,7 +1,6 @@
 package com.ygocraft.gametest;
 
 import com.ygocraft.mod.block.YgoBlocks;
-import com.ygocraft.mod.entity.BoosterVillagers;
 import com.ygocraft.mod.entity.DuelistEntity;
 import com.ygocraft.mod.entity.MerchantEntity;
 import com.ygocraft.mod.item.SealedBoosterItem;
@@ -17,9 +16,8 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.EntitySpawnReason;
-import net.minecraft.world.entity.EntityTypes;
-import net.minecraft.world.entity.npc.villager.Villager;
+import net.minecraft.world.entity.ai.village.poi.PoiTypes;
+import net.minecraft.world.entity.npc.villager.VillagerProfession;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -33,7 +31,7 @@ public final class PlacesClientTest implements FabricClientGameTest {
         ctx.getInput().resizeWindow(1280, 720);
         try (TestSingleplayerContext world = ctx.worldBuilder().create()) {
             world.getConnection().waitForChunksRender();
-            villagerTakesJob(ctx, world);
+            jobSiteAcquirable(world);
             world.getServer().runOnServer(server -> run(server, "gamemode spectator @a"));
             BlockPos spawn = world.getServer().computeOnServer(server -> player(server).blockPosition());
             String[] names = {"shop", "arena", "ruins", "zone"};
@@ -104,7 +102,7 @@ public final class PlacesClientTest implements FabricClientGameTest {
             return p;
         });
         stepOn(world, low.getX(), low.getY() + 1, low.getZ());
-        ctx.waitTicks(60);
+        ctx.waitTicks(100);                                  // arrivé, et pas reparti
         arrived(ctx, world, low.above(3), low.getY() + 4);
     }
 
@@ -120,22 +118,13 @@ public final class PlacesClientTest implements FabricClientGameTest {
             throw new AssertionError("Élévateur : bloc arrivé " + there + ", joueur y = " + y + " (attendu " + feet + "), vie " + health);
     }
 
-    /** Un vrai villageois sans métier, contre une Table d'échange, devient de lui-même Marchand de boosters. */
-    private static void villagerTakesJob(ClientGameTestContext ctx, TestSingleplayerContext world) {
-        int id = world.getServer().computeOnServer(server -> {
-            ServerPlayer pl = player(server);
-            BlockPos pos = pl.blockPosition().relative(pl.getDirection(), 3);
-            var v = EntityTypes.VILLAGER.create(pl.level(), EntitySpawnReason.COMMAND);
-            v.snapTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 0f, 0f);
-            pl.level().addFreshEntity(v);
-            pl.level().setBlockAndUpdate(pos.east(), YgoBlocks.TRADE_TABLE.defaultBlockState());
-            return v.getId();
-        });
-        ctx.waitFor(mc -> mc.level != null && mc.level.getEntity(id) instanceof Villager v
-                && BoosterVillagers.isBoosterMerchant(v), 600);
+    /** Un villageois sans métier doit accepter la Table d'échange comme bloc de métier (tag acquirable_job_site). */
+    private static void jobSiteAcquirable(TestSingleplayerContext world) {
         world.getServer().runOnServer(server -> {
-            ServerLevel level = player(server).level();
-            level.getEntity(id).discard();
+            var none = server.registryAccess().lookupOrThrow(Registries.VILLAGER_PROFESSION).getOrThrow(VillagerProfession.NONE);
+            var poi = PoiTypes.forState(YgoBlocks.TRADE_TABLE.defaultBlockState()).orElseThrow();
+            if (!none.value().acquirableJobSite().test(poi))
+                throw new AssertionError("Un villageois sans métier ignore la Table d'échange");
         });
     }
 

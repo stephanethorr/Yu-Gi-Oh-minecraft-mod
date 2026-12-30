@@ -48,7 +48,7 @@ public final class DuelLifts {
     }
 
     private static final List<Ride> rides = new ArrayList<>();
-    private static final Map<UUID, BlockPos> standingOn = new HashMap<>();  // élévateur sous les pieds au tick précédent
+    private static final Map<UUID, BlockPos> standingOn = new HashMap<>();  // élévateur dont le joueur n'est pas redescendu
 
     static void init() {
         ServerTickEvents.END_SERVER_TICK.register(DuelLifts::tick);
@@ -88,13 +88,20 @@ public final class DuelLifts {
 
     private static void tick(MinecraftServer server) {
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+            BlockPos on = standingOn.get(p.getUUID());
+            if (on != null) {
+                // encore au-dessus (un saut ou un léger dépassement à l'arrivée ne compte pas comme « descendu »)
+                if (Math.abs(p.getX() - on.getX() - 0.5) < 0.8 && Math.abs(p.getZ() - on.getZ() - 0.5) < 0.8
+                        && Math.abs(p.getY() - on.getY() - 1) < 1.5) continue;
+                standingOn.remove(p.getUUID());
+            }
             if (p.isSpectator() || !p.onGround()) continue;
             ServerLevel level = p.level();
             BlockPos under = BlockPos.containing(p.getX(), p.getY() - 0.1, p.getZ());
             BlockState state = level.getBlockState(under);
-            if (!(state.getBlock() instanceof DuelLiftBlock)) { standingOn.remove(p.getUUID()); continue; }
-            if (under.equals(standingOn.put(p.getUUID(), under.immutable()))) continue;
-            if (start(level, under.immutable(), state)) rides.getLast().riders.add(p.getUUID());
+            if (!(state.getBlock() instanceof DuelLiftBlock)) continue;
+            standingOn.put(p.getUUID(), under);
+            if (start(level, under, state)) rides.getLast().riders.add(p.getUUID());
         }
         for (var it = rides.iterator(); it.hasNext(); ) {
             Ride ride = it.next();
