@@ -112,6 +112,16 @@ class SeceFStarTest {
     }
 
     @Test
+    void diamondBlocksTheSendingEffectOfAMultiEffectCardOnly() {
+        RealDuel d = turn(3);
+        diamond(d);
+        CardInstance unuk = d.hand("Satellarknight Unukalhai", 0);
+        d.deck("Satellarknight Altair", 0);
+        normal(d, 0, unuk);
+        d.assertNeverOffered(0, unuk);
+    }
+
+    @Test
     void diamondWithoutMaterialStopsBlocking() {
         RealDuel d = turn(3);
         CardInstance dm = diamond(d);
