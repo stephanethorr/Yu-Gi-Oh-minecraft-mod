@@ -190,6 +190,7 @@ public final class CareerScreen extends Screen {
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
+        ClientImages.get().tickRenderThread();                  // envoie au GPU la carte vedette téléchargée
         Theme.wall(g, width, height);
         Theme.panel(g, frame, false);
         Theme.band(g, frame);
