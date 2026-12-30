@@ -397,6 +397,33 @@ class CrosETest {
     }
 
     @Test
+    void primitive_butterfly_ajoute_un_niveau_sans_compter_deux_fois_les_bonus() {
+        RealDuel d = fresh();
+        CardInstance rebirth = d.setCard(REBIRTH, 0), dead = d.grave("Man-Eater Bug", 0), fly = d.monster("Primitive Butterfly", 0);
+        d.activate(0, rebirth, dead);
+        d.settle();
+        assertEquals(3, d.e.effectiveLevel(now(d, dead)));
+        d.activate(0, fly, "flutter");
+        d.settle();
+        assertEquals(4, d.e.effectiveLevel(now(d, dead)), "2 + 1 (Rebirth) + 1 (Butterfly)");
+    }
+
+    @Test
+    void marshalling_field_donne_exactement_le_niveau_declare() {
+        RealDuel d = fresh();
+        CardInstance rebirth = d.setCard(REBIRTH, 0), trap = d.setCard("Marshalling Field", 0), dead = d.grave("Mechanicalchaser", 0);
+        d.activate(0, rebirth, dead);
+        d.settle();
+        assertEquals(5, d.e.effectiveLevel(now(d, dead)));
+        d.activate(0, trap);
+        d.settle();
+        d.activate(0, trap, "muster");
+        TdgsKit.option(d, 3);
+        d.settle();
+        assertEquals(8, d.e.effectiveLevel(now(d, dead)));
+    }
+
+    @Test
     void powerful_rebirth_ramene_plus_fort_et_part_avec_le_monstre() {
         RealDuel d = fresh();
         CardInstance rebirth = d.setCard(REBIRTH, 0), dead = d.grave(FILLER, 0), big = d.grave("Gaia The Fierce Knight", 0);

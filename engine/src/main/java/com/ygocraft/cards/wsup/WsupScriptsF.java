@@ -327,7 +327,7 @@ final class WsupScriptsF {
                                         "ygocraft.option.level_8", "ygocraft.option.level_9"), (ctx, index) -> 5 + index))
                         .resolve(ctx -> {
                             if (!up(ctx.source())) return;
-                            for (CardInstance m : bigMachines(ctx)) ctx.setCardCounter(m, "level_fixed", ctx.costValue());
+                            for (CardInstance m : bigMachines(ctx)) ctx.setCardCounter(m, com.ygocraft.engine.DuelEngine.LEVEL_FINAL_KEY, ctx.costValue());
                         }),
                 on("cover", EffectType.CONTINUOUS).restriction(RestrictionKind.SENT_INSTEAD_OF_DESTRUCTION_GROUP,
                         (ctx, c) -> up(c) && c.controller() == ctx.controller() && c.data.isMonster() && c.data.monster().isXyz()

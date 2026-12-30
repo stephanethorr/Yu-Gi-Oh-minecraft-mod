@@ -281,7 +281,8 @@ final class CrosScriptsH {
                 on("procedure", CONTINUOUS).handSpecialSummon(ctx -> mine(ctx).isEmpty()),
                 on("flutter", IGNITION).oncePerTurn()
                         .condition(ctx -> monsterUp(ctx.source()) && !insects(ctx).isEmpty())
-                        .resolve(ctx -> insects(ctx).forEach(c -> ctx.setCardCounter(c, com.ygocraft.engine.DuelEngine.LEVEL_FIXED_KEY, ctx.level(c) + 1))));
+                        .resolve(ctx -> insects(ctx).forEach(c -> ctx.setCardCounter(c, EffectContext.LEVEL_COUNTER,
+                                ctx.cardCounter(c, EffectContext.LEVEL_COUNTER) + 1))));
 
         // Half Unbreak
         add(r, 981540L, on("activate", CARD_ACTIVATION).allowedInDamageStep()

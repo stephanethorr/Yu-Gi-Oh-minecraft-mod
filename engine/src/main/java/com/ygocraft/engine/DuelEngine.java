@@ -7268,6 +7268,7 @@ public final class DuelEngine {
         finalDef.remove(c.uid);
         cardCounters.remove(c.uid + ":" + EffectContext.LEVEL_COUNTER);
         cardCounters.remove(c.uid + ":" + LEVEL_FIXED_KEY);
+        cardCounters.remove(c.uid + ":" + LEVEL_FINAL_KEY);
         silencedMonsters.remove(c.uid);        // Cyber Network : perdu face verso (RESET_TURN_SET)
         cardCounters.keySet().removeIf(k -> k.startsWith(c.uid + ":eot:"));
         cardCounters.keySet().removeIf(k -> k.startsWith(c.uid + ":ban:"));      // Number 18 : noms choisis
@@ -8187,6 +8188,8 @@ public final class DuelEngine {
      */
     /** Compteur : « il devient de Niveau N » tant qu'il reste face recto sur le Terrain. */
     public static final String LEVEL_FIXED_KEY = "level_fixed";
+    /** « Devient Niveau N » définitif (Marshalling Field, CHANGE_LEVEL_FINAL) : plus aucun bonus ne s'y ajoute. */
+    public static final String LEVEL_FINAL_KEY = "level_final";
 
     /** Pain Painter : « cannot be used as Synchro Material, except for a Zombie Synchro » ce tour (compteur = n° du tour). */
     public static final String ZOMBIE_SYNCHRO_ONLY = "zombie_synchro_only";
@@ -8200,6 +8203,8 @@ public final class DuelEngine {
         int base = c.data.monster().level();
         if (c.zone() != ZoneType.HAND && c.zone() != ZoneType.MONSTER_ZONE) return base;
         if (c.zone() == ZoneType.MONSTER_ZONE && !c.isFaceUp()) return base;
+        int[] last = cardCounters.get(c.uid + ":" + LEVEL_FINAL_KEY);
+        if (last != null && last[0] == c.incarnation() && c.zone() == ZoneType.MONSTER_ZONE) return last[1];
         int[] fixed = cardCounters.get(c.uid + ":" + LEVEL_FIXED_KEY);        // Level Warrior, Emissary from Pandemonium
         if (fixed != null && fixed[0] == c.incarnation()) base = fixed[1];
         int[] set = levelThisTurn.get(c.uid);
