@@ -3,7 +3,7 @@
 ```
 Active le skill ponytail. Dépôt : stephanethorr/Yu-Gi-Oh-minecraft-mod (add_repo, accès push). Pars de main.
 Lis CLAUDE.md, docs/AGENT_START.md, docs/ARCHITECTURE.md, docs/ROADMAP.md, docs/worklists/ordre_chronologique.md.
-Tu es le CHEF, 6 à 8 agents en parallèle (Agent isolation "remote" sans subagent_type). Réponds court, dis-moi où tu en es si c'est long.
+Tu es le CHEF, 6 à 8 agents de cartes en parallèle (Agent isolation "remote" sans subagent_type). Réponds court, dis-moi où tu en es si c'est long.
 
 CAP : TOUTES les cartes, dans l'ordre de sortie, Pendules et Liens compris. Le portage (autres versions de Minecraft,
 NeoForge) vient seulement une fois toutes les cartes faites.
@@ -16,9 +16,16 @@ Agents de cartes et de vérification : modèle sonnet, effort low, réglés à c
 Attends le rapport de CHAQUE agent (compte-les par nom de lot) avant de fusionner.
 Interfaces : tout nouvel écran ou bouton passe par mod/client/api/Theme (docs/UI_NETWORK.md §6).
 
-PENDULES (depuis Duelist Alliance) : moteur et écran faits, mais aucun duel de test client joue une Pendule de bout en bout
-(captures sur vue préparée). Ajoute-le à DuelScreenClientTest (Échelles, Invocation, destruction → Extra Deck, réinvocation),
-corrige ce qu'il trouve et montre les captures au propriétaire (il ne peut pas tester ces cartes lui-même).
+CONSIGNES DU PROPRIÉTAIRE (2026-12-30) :
+- Vision : ce mod = à Yu-Gi-Oh! ce que Cobblemon est à Pokémon (présent dans le monde, extensible). Il le garde en projet perso.
+- Une fonction (hors cartes) = UN sous-agent dédié (sonnet, effort low), sa branche feat/<nom> et son paquet, pour qu'ils ne se
+  gênent pas ; le chef orchestre et fusionne. Chacun DOIT te rendre son rapport : relance ceux qui s'arrêtent sans le faire. Le
+  propriétaire parle parfois directement aux agents : avant de fusionner, relis les nouveaux commits de leur branche.
+- Montre-lui des CAPTURES de tout ce qui se voit (lignes dans .github/ci-show-screenshots.txt, décodées du journal CI).
+
+À FAIRE AVANT LES CARTES : ROADMAP case 26 (add-ons faciles : un sous-agent dédié), et corriger ce qu'il signale après avoir
+essayé les nouveautés (case 29). Il a aussi montré de l'intérêt pour d'autres moyens d'aller au Royaume des Ombres (plus tard,
+seulement s'il le demande).
 
 EFFETS (priorité) : teste comme un joueur et dis comment ça rend à l'écran (effet proposé, cibles, bouton, depuis la
 main ET le Cimetière). Un effet du Cimetière s'active en cliquant la carte ET avec le bouton en bas à gauche.
