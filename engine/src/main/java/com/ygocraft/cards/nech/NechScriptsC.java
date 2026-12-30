@@ -228,10 +228,8 @@ final class NechScriptsC {
                     List<CardInstance> fusions = DueaScriptsB.options(ctx, handAndField(ctx));
                     if (fusions.isEmpty()) return;
                     CardInstance f = ctx.select("ygocraft.select.fusion_monster", fusions, 1, 1).getFirst();
-                    boolean chain = ctx.chainMaterial();
-                    if (DueaScriptsB.summon(ctx, f, handAndField(ctx),
-                            mats -> chain ? ctx.fusionSummonBanishing(f, mats) : ctx.fusionSummon(f, mats)) && chain)
-                        LobScripts.chainMaterialPrice(ctx, f);
+                    DueaScriptsB.summon(ctx, f, handAndField(ctx), mats -> LobScripts.chainOr(ctx, f, mats, LobScripts.HAND_AND_FIELD,
+                            m -> ctx.fusionSummon(f, m)));
                 }));
     }
 

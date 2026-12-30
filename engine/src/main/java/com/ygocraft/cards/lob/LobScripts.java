@@ -307,10 +307,30 @@ public final class LobScripts {
         return true;
     }
 
-    /** Chain Material : la Fusion est détruite à l'End Phase, et on n'attaque pas ce tour. */
+    /** Zones d'une Fusion ordinaire (main + Terrain). */
+    public static final java.util.Set<ZoneType> HAND_AND_FIELD = java.util.Set.of(ZoneType.HAND, ZoneType.MONSTER_ZONE);
+
+    /**
+     * Chain Material est au choix (« you can ») : utilisé d'office seulement si des Matériels viennent d'une zone que la carte
+     * de Fusion ({@code normal}) ne permet pas, et que le support ne couvre pas.
+     */
+    public static boolean useChain(EffectContext ctx, CardInstance fusion, List<CardInstance> mats, java.util.Set<ZoneType> normal) {
+        return ctx.chainMaterial() && (mats.stream().anyMatch(m -> !normal.contains(m.zone())
+                && !(m.zone() != ZoneType.DECK && supported(ctx, fusion))) || yes(ctx, "ygocraft.select.fusion_chain"));
+    }
+
+    /** Avec Chain Material si le joueur le choisit (ou y est obligé), sinon par {@code invoke} de la carte de Fusion. */
+    public static boolean chainOr(EffectContext ctx, CardInstance fusion, List<CardInstance> mats, java.util.Set<ZoneType> normal,
+                                  java.util.function.Predicate<List<CardInstance>> invoke) {
+        if (!useChain(ctx, fusion, mats, normal)) return invoke.test(mats);
+        if (!ctx.fusionSummonBanishing(fusion, mats)) return false;
+        chainMaterialPrice(ctx, fusion);
+        return true;
+    }
+
+    /** Chain Material utilisé : la Fusion est détruite à l'End Phase (l'interdiction d'attaquer vient de l'activation). */
     public static void chainMaterialPrice(EffectContext ctx, CardInstance fusion) {
-        int uid = fusion.uid, p = ctx.controller();
-        ctx.restrictThisTurn(com.ygocraft.engine.effect.EffectParts.RestrictionKind.CANNOT_ATTACK, (c2, c) -> c.controller() == p);
+        int uid = fusion.uid;
         ctx.atEndPhase(c2 -> {
             CardInstance m = c2.state().card(uid);
             if (m != null && m.zone() == ZoneType.MONSTER_ZONE) c2.destroy(m);
@@ -365,11 +385,9 @@ public final class LobScripts {
         if (options.isEmpty()) return;
         CardInstance fusion = ctx.select("ygocraft.select.fusion_monster", options, 1, 1).getFirst();
         if (!com.ygocraft.cards.duea.DueaScriptsB.borrowable(ctx, fusion).isEmpty()) {          // Prison de l'Ombre
-            boolean chain = ctx.chainMaterial();
-            if (com.ygocraft.cards.duea.DueaScriptsB.summon(ctx, fusion, materialPool(ctx, fieldOnly),
-                    m -> banish || chain ? ctx.fusionSummonBanishing(fusion, m)
-                            : fieldOnly ? ctx.fusionSummonFromField(fusion, m) : ctx.fusionSummon(fusion, m)) && chain)
-                chainMaterialPrice(ctx, fusion);
+            com.ygocraft.cards.duea.DueaScriptsB.summon(ctx, fusion, materialPool(ctx, fieldOnly), m -> chainOr(ctx, fusion, m,
+                    fieldOnly ? java.util.Set.of(ZoneType.MONSTER_ZONE) : HAND_AND_FIELD, x -> banish ? ctx.fusionSummonBanishing(fusion, x)
+                            : fieldOnly ? ctx.fusionSummonFromField(fusion, x) : ctx.fusionSummon(fusion, x)));
             return;
         }
         List<CardInstance> pool = supportPool(ctx, fusion, materialPool(ctx, fieldOnly)).stream()
@@ -378,11 +396,13 @@ public final class LobScripts {
         List<CardInstance> mats = selectMaterials(ctx, fusion, pool, n);
         BattlePosition pos = ctx.choosePosition(fusion);             // choisi avant toute modification
         // revérifie tout (matériels, zone)
-        boolean chain = ctx.chainMaterial();
-        if (banish || chain || supportBanishes(ctx, fusion, mats) ? ctx.fusionSummonBanishing(fusion, mats)
+        boolean chain = useChain(ctx, fusion, mats, fieldOnly ? java.util.Set.of(ZoneType.MONSTER_ZONE) : HAND_AND_FIELD);
+        boolean support = !chain && supportBanishes(ctx, fusion, mats);
+        if (banish || chain || support ? ctx.fusionSummonBanishing(fusion, mats)
                 : fieldOnly ? ctx.fusionSummonFromField(fusion, mats) : ctx.fusionSummon(fusion, mats)) {
             ctx.summonedInPosition(fusion, pos);
             if (chain) chainMaterialPrice(ctx, fusion);
+            else if (support && ctx.chainMaterial()) ctx.consumeMachineFusionSupport();   // sinon le moteur l'a déjà consommé
         }
     }
 

@@ -305,10 +305,8 @@ final class SeceScriptsF {
                             List<CardInstance> fusions = nepheOptions(ctx);
                             if (forced == null || fusions.isEmpty()) return;
                             CardInstance f = ctx.select("ygocraft.select.fusion_monster", fusions, 1, 1).getFirst();
-                            boolean chain = ctx.chainMaterial();
-                            if (DueaScriptsB.summon(ctx, f, nephePool(ctx), forced,
-                                    mats -> chain ? ctx.fusionSummonBanishing(f, mats) : ctx.fusionSummon(f, mats)) && chain)
-                                LobScripts.chainMaterialPrice(ctx, f);
+                            DueaScriptsB.summon(ctx, f, nephePool(ctx), forced, mats -> LobScripts.chainOr(ctx, f, mats,
+                                    LobScripts.HAND_AND_FIELD, m -> ctx.fusionSummon(f, m)));
                         })).map(EffectDefinition.Builder::build), java.util.stream.Stream.of(
                         LobScripts.equipOnlyTo((ctx, c) -> Filters.isArchetype(c, "Shaddoll")))).toList()));
 

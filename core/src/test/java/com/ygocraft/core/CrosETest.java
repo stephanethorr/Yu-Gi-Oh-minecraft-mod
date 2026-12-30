@@ -484,6 +484,61 @@ class CrosETest {
     }
 
     @Test
+    void chain_material_interdit_l_attaque_des_l_activation_et_pas_apres_avoir_attaque() {
+        RealDuel d = turn(3);
+        CardInstance chain = d.setCard("Chain Material", 0), mine = d.monster(FILLER, 0);
+        d.activate(0, chain);
+        d.settle();
+        d.toBattle(3);
+        assertFalse(d.submit(0, new Action.DeclareAttack(mine.uid, Action.DeclareAttack.DIRECT)).accepted(), "sans même l'utiliser");
+        RealDuel e = turn(3);
+        CardInstance late = e.setCard("Chain Material", 0), attacker = e.monster(FILLER, 0);
+        attack(e, attacker, null);
+        e.passAll();
+        assertTrue(e.offer(0, late).isEmpty(), "plus activable après une attaque");
+    }
+
+    @Test
+    void chain_material_est_au_choix_avec_polymerization() {
+        for (boolean use : new boolean[]{false, true}) {
+            RealDuel d = fresh();
+            CardInstance chain = d.setCard("Chain Material", 0), poly = d.hand("Polymerization", 0);
+            CardInstance a = d.hand("Cyber Dragon", 0), b = d.hand("Cyber Dragon", 0);
+            CardInstance twin = extra(d, "Cyber Twin Dragon", 0);
+            d.activate(0, chain);
+            d.settle();
+            d.activate(0, poly);
+            d.passAll();
+            pick(d, a, b);
+            option(d, 0);                       // Position
+            option(d, use ? 0 : 1);             // Chain Material ?
+            d.settle();
+            assertEquals(ZoneType.MONSTER_ZONE, zone(d, twin));
+            assertEquals(use ? ZoneType.BANISHED : ZoneType.GRAVEYARD, zone(d, a));
+            d.advanceTo(2, Phase.MAIN1);
+            assertEquals(use ? ZoneType.GRAVEYARD : ZoneType.MONSTER_ZONE, zone(d, twin), "détruite à l'End Phase seulement s'il a servi");
+        }
+    }
+
+    @Test
+    void chain_material_est_au_choix_avec_power_bond() {
+        RealDuel d = fresh();
+        CardInstance chain = d.setCard("Chain Material", 0), bond = d.hand("Power Bond", 0);
+        CardInstance a = d.hand("Cyber Dragon", 0), b = d.hand("Cyber Dragon", 0);
+        CardInstance twin = extra(d, "Cyber Twin Dragon", 0);
+        d.activate(0, chain);
+        d.settle();
+        d.activate(0, bond);
+        d.passAll();
+        pick(d, a, b);
+        option(d, 0);
+        option(d, 1);                           // sans Chain Material
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, twin));
+        assertEquals(ZoneType.GRAVEYARD, zone(d, a));
+    }
+
+    @Test
     void fiend_griefing_melange_puis_envoie_un_demon() {
         RealDuel d = fresh();
         CardInstance trap = d.setCard(GRIEF, 0), theirs = d.grave(FILLER, 1), fiend = d.deck(PIRMAIS, 0);
