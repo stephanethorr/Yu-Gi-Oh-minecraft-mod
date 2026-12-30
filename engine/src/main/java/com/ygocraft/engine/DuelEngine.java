@@ -8200,6 +8200,10 @@ public final class DuelEngine {
         }
 
         @Override public boolean canBeSpecialSummonedFromExtra(CardInstance c) {
+            return !com.ygocraft.engine.summon.MaterialRules.fusionFirst(c.data) && canBeFusionSummoned(c);
+        }
+
+        @Override public boolean canBeFusionSummoned(CardInstance c) {
             return c.zone() == ZoneType.EXTRA_DECK && c.owner == controller && !prohibited(c) && !onlySynchroBan(controller) && !summonForbidden(true, controller)
                     && !summonBlocked(c, controller) && !warlordsForbid(c, controller)
                     // conditions propres à la carte (Number C88, Number 22) : la procédure ignorée ne les lève pas
@@ -10644,10 +10648,7 @@ public final class DuelEngine {
             try { return fusionSummon(fusion, materials); } finally { fieldOnlyFusion = false; }
         }
 
-        @Override public boolean fusionSummonWith(CardInstance fusion, List<CardInstance> materials, Collection<CardInstance> lent) {
-            fusionExtra = lent;
-            try { return fusionSummon(fusion, materials); } finally { fusionExtra = List.of(); }
-        }
+        @Override public void lendFusionMaterials(Collection<CardInstance> lent) { fusionExtra = lent; }
 
         @Override public boolean fusionSummon(CardInstance fusion, List<CardInstance> materials) {
             if (fusion.zone() != ZoneType.EXTRA_DECK || fusion.owner != controller || prohibited(fusion)) return false;

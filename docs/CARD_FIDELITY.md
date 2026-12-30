@@ -7,14 +7,6 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
 
 ## Écarts restants (connus)
 
-- **Curse of the Shadow Prison** (DUEA lot B) : le monstre adverse n'est proposé que par Shaddoll Fusion et Polymerization
-  (`LobScripts.fuse`, sans bannissement) ; Fusion Gate, Chain Material, Future Fusion et les autres effets de Fusion ne le
-  proposent pas. Raison : chaque effet de Fusion construit sa propre réserve de Matériels.
-- **El Shaddoll Winda / Construct** (DUEA lot B) : « Must first be Fusion Summoned » suit la règle d'Extra Deck par défaut,
-  comme les autres cartes du mod avec ce texte : un effet qui Invoque Spécialement depuis l'Extra Deck sans Fusion
-  (`specialSummonFromExtra` : Magical Scientist…) pourrait les Invoquer.
-
-
 Aucun (étape 22f). Corrigés depuis l'audit :
 
 - **Choix d'option** dans le duel (boutons) : position Attaque / Défense proposée pour toutes les Invocations

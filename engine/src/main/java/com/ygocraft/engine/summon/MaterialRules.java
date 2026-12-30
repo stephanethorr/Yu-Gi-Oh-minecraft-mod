@@ -18,6 +18,9 @@ import java.util.Map;
 public final class MaterialRules {
     private MaterialRules() {}
 
+    /** « Must first be Fusion Summoned » : depuis l'Extra Deck, seule une Invocation Fusion l'amène (EDOPro : aux.fuslimit). */
+    public static boolean fusionFirst(CardData m) { return m.text().contains("Must first be Fusion Summoned"); }
+
     public static boolean neverFusionMaterial(CardData m) {
         return noExtraMaterial(m) || m.text().contains("Cannot be used as Fusion Material") || m.text().contains("cannot be used as a Fusion Material");
     }

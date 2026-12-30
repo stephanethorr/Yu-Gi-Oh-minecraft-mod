@@ -147,7 +147,7 @@ public final class DueaScriptsB {
                             List<CardInstance> fusions = options(ctx);
                             if (fusions.isEmpty()) return;
                             CardInstance f = ctx.select("ygocraft.select.fusion_monster", fusions, 1, 1).getFirst();
-                            summon(ctx, f, pool(ctx));
+                            summon(ctx, f, pool(ctx), mats -> ctx.fusionSummon(f, mats));
                         }));
     }
 
@@ -186,7 +186,7 @@ public final class DueaScriptsB {
         List<CardInstance> foes = borrowable(ctx, f);
         List<CardInstance> all = new ArrayList<>(own);
         all.addAll(foes);
-        boolean fromExtra = ctx.canBeSpecialSummonedFromExtra(f);
+        boolean fromExtra = ctx.canBeFusionSummoned(f);
         boolean full = me(ctx).freeMonsterZone() < 0;
         List<List<CardInstance>> out = new ArrayList<>();
         for (int i = 0; i < all.size(); i++)
@@ -199,28 +199,35 @@ public final class DueaScriptsB {
         return out;
     }
 
-    /** Invocation Fusion d'un « Shaddoll » : choix des Matériels un par un, parmi ceux qui ont un partenaire. */
-    public static void summon(EffectContext ctx, CardInstance f, List<CardInstance> own) {
+    /**
+     * Invocation Fusion d'un « Shaddoll » par n'importe quel effet : choix des Matériels un par un parmi {@code own} (réserve
+     * de l'effet) et le monstre adverse de la Prison de l'Ombre ; {@code invoke} est l'Invocation propre à l'effet.
+     */
+    public static boolean summon(EffectContext ctx, CardInstance f, List<CardInstance> own,
+                                 java.util.function.Predicate<List<CardInstance>> invoke) {
         List<List<CardInstance>> pairs = pairs(ctx, f, own);
-        if (pairs.isEmpty()) return;
+        if (pairs.isEmpty()) return false;
         CardInstance first = ctx.select("ygocraft.select.fusion_materials",
                 pairs.stream().flatMap(List::stream).distinct().toList(), 1, 1).getFirst();
         List<CardInstance> partners = pairs.stream().filter(p -> p.contains(first))
                 .map(p -> p.get(p.get(0) == first ? 1 : 0)).distinct().toList();
         CardInstance second = ctx.select("ygocraft.select.fusion_materials", partners, 1, 1).getFirst();
         List<CardInstance> mats = List.of(first, second);
-        List<CardInstance> lent = new ArrayList<>(borrowable(ctx, f));
-        boolean usedFoe = mats.stream().anyMatch(lent::contains);
-        CardInstance curse = usedFoe ? prison(ctx) : null;
+        List<CardInstance> foes = borrowable(ctx, f);
+        CardInstance curse = mats.stream().anyMatch(foes::contains) ? prison(ctx) : null;
         boolean fromDeck = mats.stream().anyMatch(c -> c.zone() == ZoneType.DECK);
-        me(ctx).deck().forEach(lent::add);
+        List<CardInstance> lent = new ArrayList<>(foes);
+        lent.addAll(own);
+        ctx.lendFusionMaterials(lent);
         BattlePosition pos = ctx.choosePosition(f);
         int counters = curse == null ? 0 : ctx.cardCounter(curse, SPELLSTONE);
-        if (ctx.fusionSummonWith(f, mats, lent)) {
+        boolean done = invoke.test(mats);
+        if (done) {
             ctx.summonedInPosition(f, pos);
             if (curse != null) ctx.setCardCounter(curse, SPELLSTONE, counters - 3);
         }
         if (fromDeck) ctx.shuffleDeck(ctx.controller());
+        return done;
     }
 
     private static boolean ownMonster(EffectContext ctx, CardInstance c) { return mine(ctx, c, ZoneType.MONSTER_ZONE); }

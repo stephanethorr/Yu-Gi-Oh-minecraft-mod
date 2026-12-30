@@ -86,7 +86,7 @@ final class FetScriptsE {
 
     private static List<CardInstance> hexOptions(EffectContext ctx, Attribute attribute) {
         return ctx.state().player(ctx.controller()).extraDeck().stream()
-                .filter(f -> f.data.isMonster() && f.data.monster().frame() == MonsterFrame.FUSION && ctx.hasAttribute(f, attribute)
+                .filter(f -> f.data.isMonster() && f.data.monster().frame() == MonsterFrame.FUSION && ctx.hasAttribute(f, attribute) && !com.ygocraft.engine.summon.MaterialRules.fusionFirst(f.data)
                         && hexMaterials(ctx, f.data) != null).toList();   // Invocation hors procédure : specialSummonFromExtra vérifie le reste
     }
 

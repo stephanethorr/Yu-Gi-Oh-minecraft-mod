@@ -562,4 +562,61 @@ class DueaBTest {
         assertEquals(ZoneType.GRAVEYARD, beast.zone(), "détruit 2 tours adverses plus tard");
         assertTrue(d.e.state().turnNumber() > 3);
     }
+
+    // ------------------------------------------------------------------ Prison de l'Ombre : toute Invocation Fusion
+
+    /** Prison de l'Ombre à 3 compteurs, Winda à l'Extra Deck, Faucon à moi, Magicien Sombre adverse. */
+    private static CardInstance[] prisonSetup(RealDuel d, int mineZone) {
+        var curse = d.hand("Curse of the Shadow Prison", 0);
+        d.activate(0, curse);
+        d.settle();
+        for (int i = 0; i < 3; i++) { mill(d, d.deck("Shaddoll Beast", 0)); d.settle(); }
+        var winda = extra(d, "El Shaddoll Winda", 0);
+        var mine = mineZone == 0 ? d.hand("Shaddoll Falco", 0) : d.monster("Shaddoll Falco", 0);
+        return new CardInstance[]{curse, winda, mine, d.monster("Dark Magician", 1)};
+    }
+
+    @Test void prisonLendsThroughFusionGateAndMaterialsAreBanished() {
+        var d = new RealDuel();
+        var c = prisonSetup(d, 0);
+        var gate = d.hand("Fusion Gate", 0);
+        d.activate(0, gate);   // remplace le Terrain : la Prison part, plus d'emprunt
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, c[0].zone());
+        var other = new RealDuel();
+        var p = prisonSetup(other, 0);
+        var theirGate = other.hand("Fusion Gate", 1);
+        other.advanceTo(2, Phase.MAIN1);
+        other.activate(1, theirGate);
+        other.settle();
+        other.advanceTo(3, Phase.MAIN1);
+        other.activate(0, theirGate);
+        resolve(other, p[1], p[2], p[3]);
+        assertEquals(ZoneType.MONSTER_ZONE, p[1].zone());
+        assertEquals(ZoneType.BANISHED, p[3].zone());
+        assertEquals(0, counters(other, p[0]));
+    }
+
+    @Test void prisonLendsThroughFlashFusion() {
+        var d = new RealDuel();
+        var c = prisonSetup(d, 1);
+        var flash = d.hand("Flash Fusion", 0);
+        d.activate(0, flash);
+        resolve(d, c[1], c[2], c[3]);
+        assertEquals(ZoneType.MONSTER_ZONE, c[1].zone());
+        assertEquals(ZoneType.GRAVEYARD, c[3].zone());
+    }
+
+    // ------------------------------------------------------------------ « Must first be Fusion Summoned »
+
+    @Test void magicalScientistAndMetamorphosisCannotSummonShaddollFusions() {
+        var d = new RealDuel();
+        var scientist = d.monster("Magical Scientist", 0);
+        extra(d, "El Shaddoll Winda", 0);
+        extra(d, "El Shaddoll Construct", 0);
+        assertFalse(d.canUse(0, scientist));
+        var meta = d.hand("Metamorphosis", 0);
+        d.monster("Shaddoll Beast", 0);
+        assertFalse(d.canUse(0, meta), "Winda (Niveau 5) n'est pas proposée");
+    }
 }

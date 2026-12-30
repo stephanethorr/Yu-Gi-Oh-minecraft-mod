@@ -49,6 +49,11 @@ final class DrlgScriptsA {
                     var options = flashOptions(ctx);
                     if (options.isEmpty()) return;
                     CardInstance f = ctx.select("ygocraft.select.fusion_monster", options, 1, 1).getFirst();
+                    if (!com.ygocraft.cards.duea.DueaScriptsB.borrowable(ctx, f).isEmpty()) {          // Prison de l'Ombre
+                        if (com.ygocraft.cards.duea.DueaScriptsB.summon(ctx, f, ctx.state().player(ctx.controller()).monsters(),
+                                m -> ctx.fusionSummonFromField(f, m))) ctx.destroyAtEndPhaseOfTurn(f, ctx.state().turnNumber());
+                        return;
+                    }
                     var pool = ctx.state().player(ctx.controller()).monsters().stream()
                             .filter(c -> MaterialRules.fusionMaterial(f.data, ctx.materialData(c))).toList();
                     int n = MaterialRules.fusionCount(f.data);
@@ -77,6 +82,7 @@ final class DrlgScriptsA {
         var pool = ctx.state().player(ctx.controller()).monsters().stream().map(ctx::materialData).toList();
         return ctx.state().player(ctx.controller()).extraDeck().stream()
                 .filter(f -> f.data.monster().frame() == MonsterFrame.FUSION && !f.data.text().contains("You do not use \"Polymerization\"")
-                        && MaterialRules.fusionPossible(f.data, pool)).toList();
+                        && (MaterialRules.fusionPossible(f.data, pool) || MaterialRules.fusionPossible(f.data, java.util.stream.Stream.concat(
+                                pool.stream(), com.ygocraft.cards.duea.DueaScriptsB.borrowable(ctx, f).stream().map(ctx::materialData)).toList()))).toList();
     }
 }

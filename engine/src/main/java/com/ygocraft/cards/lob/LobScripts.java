@@ -278,8 +278,11 @@ public final class LobScripts {
         List<CardInstance> options = fusionOptions(ctx);
         if (options.isEmpty()) return;
         CardInstance fusion = ctx.select("ygocraft.select.fusion_monster", options, 1, 1).getFirst();
-        if (!banish && !ctx.chainMaterial() && !com.ygocraft.cards.duea.DueaScriptsB.borrowable(ctx, fusion).isEmpty()) {
-            com.ygocraft.cards.duea.DueaScriptsB.summon(ctx, fusion, materialPool(ctx));
+        if (!com.ygocraft.cards.duea.DueaScriptsB.borrowable(ctx, fusion).isEmpty()) {          // Prison de l'Ombre
+            boolean chain = ctx.chainMaterial();
+            if (com.ygocraft.cards.duea.DueaScriptsB.summon(ctx, fusion, materialPool(ctx),
+                    m -> banish || chain ? ctx.fusionSummonBanishing(fusion, m) : ctx.fusionSummon(fusion, m)) && chain)
+                chainMaterialPrice(ctx, fusion);
             return;
         }
         List<CardInstance> pool = materialPool(ctx).stream()
@@ -304,7 +307,7 @@ public final class LobScripts {
             if (f.data.monster().frame() != com.ygocraft.engine.card.MonsterFrame.FUSION) continue;
             if (f.data.text().contains("You do not use \"Polymerization\"")) continue;   // Canons X-Y-Z, Armityle : jamais par une Magie
             List<CardInstance> own = new java.util.ArrayList<>(pool);
-            if (!ctx.chainMaterial()) own.addAll(com.ygocraft.cards.duea.DueaScriptsB.borrowable(ctx, f));   // Prison de l'Ombre
+            own.addAll(com.ygocraft.cards.duea.DueaScriptsB.borrowable(ctx, f));   // Prison de l'Ombre
             if (com.ygocraft.engine.summon.MaterialRules.fusionPossible(f.data, own.stream().map(ctx::materialData).toList())) out.add(f);
         }
         return out;

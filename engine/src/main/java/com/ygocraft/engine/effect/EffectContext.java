@@ -477,8 +477,10 @@ public interface EffectContext {
     boolean fusionSummon(CardInstance fusion, List<CardInstance> materials);
     /** {@code c} est-il insensible à l'effet de la carte source (un tel monstre ne peut pas être emprunté comme Matériel) ? */
     boolean unaffectedByThisEffect(CardInstance c);
-    /** Comme {@link #fusionSummon}, avec en plus des Matériels hors de la main et du Terrain du contrôleur (Shaddoll Fusion, Prison de l'Ombre). */
-    boolean fusionSummonWith(CardInstance fusion, List<CardInstance> materials, java.util.Collection<CardInstance> lent);
+    /** Matériels permis en plus de la main et du Terrain pour les Invocations Fusion de cet effet (Deck, monstre adverse). */
+    void lendFusionMaterials(java.util.Collection<CardInstance> lent);
+    /** {@link #canBeSpecialSummonedFromExtra} pour une Invocation Fusion (« Must first be Fusion Summoned » permis). */
+    boolean canBeFusionSummoned(CardInstance c);
     /** Invocation Fusion avec des Matériels {@code sent} déjà envoyés au Cimetière par un effet (Future Fusion). */
     /** « Special Summoned with "Dark Fusion" » : matériels (Terrain, main, ou Cimetière si bannis) envoyés vers {@code materialsTo}. */
     boolean darkFusionSummon(CardInstance fusion, List<CardInstance> materials, com.ygocraft.engine.state.ZoneType materialsTo);

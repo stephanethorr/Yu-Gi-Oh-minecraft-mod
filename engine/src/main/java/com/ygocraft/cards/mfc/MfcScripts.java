@@ -849,7 +849,7 @@ public final class MfcScripts {
 
     private static List<CardInstance> scientistFusions(EffectContext ctx) {
         return ctx.state().player(ctx.controller()).extraDeck().stream().filter(c -> c.data.isMonster()
-                && c.data.monster().frame() == com.ygocraft.engine.card.MonsterFrame.FUSION && c.data.monster().levelAtMost(6)).toList();
+                && c.data.monster().frame() == com.ygocraft.engine.card.MonsterFrame.FUSION && c.data.monster().levelAtMost(6) && !com.ygocraft.engine.summon.MaterialRules.fusionFirst(c.data)).toList();
     }
 
     private static boolean cliffDamage(EffectContext ctx, DuelEvent e) {
