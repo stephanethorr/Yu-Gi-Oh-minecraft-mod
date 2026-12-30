@@ -2495,5 +2495,6 @@
   "ygocraft.select.level_declare": "Déclarez un Niveau",
   "ygocraft.select.lose_atk_def": "Choisissez le monstre qui perd ATK et DEF",
   "ygocraft.select.equip_tuner_from_deck": "Choisissez le Syntoniseur de votre Deck à équiper",
-  "ygocraft.ui.action.activate.shift#effect": "Détourner"
+  "ygocraft.ui.action.activate.shift#effect": "Détourner",
+  "block.ygocraft.shadow_beacon": "Balise des ombres"
 }

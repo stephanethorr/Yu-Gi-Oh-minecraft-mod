@@ -93,14 +93,29 @@ public final class GuardianExit implements ShadowExit {
         for (int i = 0; i < inv.getContainerSize(); i++) if (isCompass(inv.getItem(i))) inv.setItem(i, ItemStack.EMPTY);
     }
 
+    /** Sanctuaires déjà bâtis : la colonne de barres de l'End cède la place au rayon. */
+    private static void upgradeBeam(ServerLevel level, BlockPos at) {
+        var rod = net.minecraft.world.level.block.Blocks.END_ROD;
+        if (!level.getBlockState(at.above()).is(rod)) return;
+        for (BlockPos p = at.above(); level.getBlockState(p).is(rod); p = p.above()) level.removeBlock(p, false);
+        level.setBlockAndUpdate(at, com.ygocraft.mod.block.ShadowBeacon.BLOCK.defaultBlockState());
+    }
+
     /** Le prisonnier entre dans un sanctuaire sans Gardien : il y apparaît, devant le portail. */
     public static ShadowGuardianEntity summon(ServerPlayer player) {
         ServerLevel level = player.level();
         var start = level.structureManager().getStructureWithPieceAt(player.blockPosition(), SANCTUARY);
         if (start == null || !start.isValid()) return null;
-        var box = start.getBoundingBox();
+        // la boîte de la PIÈCE : celle de la structure est élargie de 12 blocs (beard_thin), le Gardien naissait sous terre
+        var box = start.getPieces().getFirst().getBoundingBox();
         BlockPos pos = new BlockPos((box.minX() + box.maxX()) / 2, box.minY() + 1, (box.minZ() + box.maxZ()) / 2 - 3);
-        if (!level.getEntitiesOfClass(ShadowGuardianEntity.class, new AABB(pos).inflate(20)).isEmpty()) return null;
+        upgradeBeam(level, new BlockPos(pos.getX(), box.minY() + 11, pos.getZ() - 3));
+        var there = level.getEntitiesOfClass(ShadowGuardianEntity.class, new AABB(pos).inflate(20));
+        if (!there.isEmpty()) {                                       // né sous terre avec l'ancien calcul : remonté
+            there.stream().filter(g -> g.getY() < pos.getY() - 2)
+                    .forEach(g -> g.snapTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 0f, 0f));
+            return null;
+        }
         return ShadowGuardianEntity.spawn(level, pos, 0f);
     }
 }

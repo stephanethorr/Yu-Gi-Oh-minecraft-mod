@@ -203,6 +203,20 @@ public final class ShadowClientTest implements FabricClientGameTest {
         world.getServer().waitFor(s -> !guardians(s).isEmpty(), 20 * 30);
         ctx.waitTicks(40);
         ctx.takeScreenshot("sh_01_gardien");
+        check(world.getServer().computeOnServer(s -> guardians(s).getFirst().getY() >= player(s).getY() - 2),
+                "le Gardien est sur le sol, pas dessous");
+        world.getServer().runOnServer(s -> {
+            var p = player(s);
+            p.teleportTo(p.level(), p.getX(), p.getY(), p.getZ() + 14, java.util.Set.of(), 180f, -30f, true);
+        });
+        world.getConnection().waitForChunksRender();
+        ctx.waitTicks(40);
+        ctx.takeScreenshot("sh_01b_rayon");
+        world.getServer().runOnServer(s -> {
+            var p = player(s);
+            p.teleportTo(p.level(), p.getX(), p.getY(), p.getZ() - 14, java.util.Set.of(), 180f, 0f, true);
+        });
+        ctx.waitTicks(20);
         world.getServer().runOnServer(s -> {
             if (guardians(s).getFirst().challenge(player(s)) != null) throw new AssertionError("Gardien : défi refusé");
         });

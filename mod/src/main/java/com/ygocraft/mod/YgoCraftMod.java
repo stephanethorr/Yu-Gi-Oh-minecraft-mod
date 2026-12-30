@@ -47,6 +47,7 @@ public final class YgoCraftMod implements ModInitializer {
         com.ygocraft.mod.item.YgoItems.init();
         com.ygocraft.mod.block.YgoBlocks.init();
         com.ygocraft.mod.block.ShadowBlocks.init();
+        com.ygocraft.mod.block.ShadowBeacon.init();
         com.ygocraft.mod.shadow.ShadowFluids.init();
         com.ygocraft.mod.shadow.ShadowRealm.init();
         com.ygocraft.mod.entity.BoosterVillagers.init();
