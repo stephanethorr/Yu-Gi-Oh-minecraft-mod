@@ -433,11 +433,7 @@ final class WsupScriptsF {
                         .resolve(ctx -> {
                             CardInstance t = ctx.target(0);
                             if (!up(ctx.source()) || !ctx.isStillValidTarget(t) || !up(t)) return;
-                            int roll = ctx.rollDie();                              // CHANGE_LEVEL : efface les modifications antérieures
-                            ctx.setCardCounter(t, EffectContext.LEVEL_COUNTER, 0);
-                            ctx.setCardCounter(t, "level_fixed", roll);
-                            int still = ctx.level(t) - roll;                       // bonus continus antérieurs (Powerful Rebirth)
-                            if (still != 0) ctx.setCardCounter(t, "level_fixed", roll - still);
+                            ctx.setLevelErasingPrior(t, ctx.rollDie());
                         }));
     }
 

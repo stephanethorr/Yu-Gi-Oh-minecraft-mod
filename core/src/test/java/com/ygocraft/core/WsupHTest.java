@@ -158,6 +158,32 @@ class WsupHTest {
     }
 
     @Test
+    void chocolatTriggersOnlyOncePerChain() {
+        RealDuel d = clean(1);
+        CardInstance choc = xyzWith(d, "Madolche Puddingcess Chocolat-a-la-Mode", 0, "Madolche Puddingcess", "Mystical Elf");
+        CardInstance a = d.grave("Madolche Chouxvalier", 0), b = d.grave("Madolche Mewfeuille", 0);
+        CardInstance one = d.setCard("Madolche Lesson", 0), two = d.setCard("Madolche Lesson", 0);
+        d.deck("Madolche Messengelato", 0);
+        d.deck("Madolche Magileine", 0);
+        d.activate(0, one, a);
+        d.windowFor(0);
+        d.activate(0, two, b);
+        int offers = 0;
+        for (int i = 0; i < 40 && !(d.decision() instanceof com.ygocraft.engine.decision.PendingDecision.OpenGameState); i++) {
+            var x = d.decision();
+            if (x instanceof com.ygocraft.engine.decision.PendingDecision.PlaceTrigger t && t.trigger().uid() == choc.uid) {
+                offers++;
+                d.ok(0, new Action.Activate(choc.uid, t.trigger().effectKey(), List.of()));
+            } else if (x instanceof com.ygocraft.engine.decision.PendingDecision.SelectCards q) d.ok(q.player(), new Action.Select(q.candidates().subList(0, q.min())));
+            else d.settleOneForTest();
+        }
+        assertTrue(d.e.state().player(0).graveyard().stream().noneMatch(c -> c.data.name().equals(a.data.name()) || c.data.name().equals(b.data.name())),
+                "deux mélanges dans la même chaîne");
+        assertEquals(1, offers, "une seule fois par chaîne");
+        assertEquals(1, choc.overlayUnits().size(), "un seul Matériel détaché");
+    }
+
+    @Test
     void chocolatOverlaysOnARank4Madolche() {
         assertTrue(com.ygocraft.engine.summon.MaterialRules.xyzOver(RealDuel.card("Madolche Puddingcess Chocolat-a-la-Mode"),
                 RealDuel.card("Madolche Queen Tiaramisu")));

@@ -7,10 +7,7 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
 
 ## Écarts restants (connus)
 
-- Diceversity : si un bonus de Niveau continu déjà présent au lancer (Powerful Rebirth) disparaît ensuite, le Niveau baisse d'autant (pas d'horodatage des effets de Niveau).
-- Madolche Puddingcess Chocolat-a-la-Mode : pas la limite « une fois par chaîne » d'EDOPro (absente du texte ; le moteur n'a pas ce genre de limite).
-
-Autres : aucun (étape 22f). Corrigés depuis l’audit :
+Aucun (étape 22f). Corrigés depuis l’audit :
 
 - **Choix d'option** dans le duel (boutons) : position Attaque / Défense proposée pour toutes les Invocations
   Spéciales — par effet (Monster Reborn, Polymerization, Elegant Egotist) et par procédure (Gate Guardian, Moths,
