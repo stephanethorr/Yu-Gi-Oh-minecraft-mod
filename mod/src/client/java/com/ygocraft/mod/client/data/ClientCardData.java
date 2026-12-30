@@ -169,6 +169,14 @@ public final class ClientCardData {
         return c != null && c.has("alias") ? c.get("alias").getAsLong() : id;
     }
 
+    /** Nom sous lequel la carte compte pour les limites (« name is always treated as "X" »), ou null si inconnue. */
+    public static synchronized String limitName(long id) {
+        String treated = com.ygocraft.core.catalog.CardCatalog.treatedName(englishText(id));
+        if (treated != null) return treated;
+        JsonObject c = raw.get(id);
+        return c == null ? null : c.getAsJsonObject("name").get("en").getAsString();
+    }
+
     private static String englishText(long id) {
         if (raw == null) load();
         JsonObject c = raw.get(id);

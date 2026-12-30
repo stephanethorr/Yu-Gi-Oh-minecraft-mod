@@ -7,10 +7,6 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
 
 ## Écarts restants (connus)
 
-- Fusion Substitute (« toujours traitée comme Polymerization ») : la limite de 3 exemplaires d'un deck reste comptée par carte
-  (`DeckValidator`), pas ensemble avec Polymerization (comme pour les « Harpie Lady » 1/2/3 et les autres cartes au nom
-  traité). En duel, le nom compte bien.
-
 Aucun (étape 22f). Corrigés depuis l'audit :
 
 - **Choix d'option** dans le duel (boutons) : position Attaque / Défense proposée pour toutes les Invocations
