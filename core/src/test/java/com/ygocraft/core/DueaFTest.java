@@ -381,4 +381,126 @@ class DueaFTest {
         assertEquals(8000 - 1100, lp(d, 0));
         assertEquals(ZoneType.GRAVEYARD, zone(d, kuriboh));
     }
+
+    // ------------------------------------------------------------------ cas limites
+
+    @Test
+    void goldenDragonMayTributeItself() {
+        RealDuel d = start(3);
+        CardInstance golden = d.monster("Golden Dragon Summoner", 0), foe = d.monster("Celtic Guardian", 1);
+        d.activate(0, golden);
+        pick(d, golden);
+        for (int i = 0; i < 3 && d.decision() instanceof PendingDecision.SelectCards; i++) pick(d, foe);
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, golden));
+        assertEquals(ZoneType.HAND, zone(d, foe));
+    }
+
+    @Test
+    void blueDragonDoesNothingWhenDiscarded() {
+        RealDuel d = start(3);
+        d.deck("Celtic Guardian", 0);
+        CardInstance blue = d.hand("Blue Dragon Summoner", 0);
+        d.e.state().moveCard(blue, ZoneType.GRAVEYARD, 0, -1);
+        d.settle();
+        assertFalse(d.decision() instanceof PendingDecision.PlaceTrigger);
+    }
+
+    @Test
+    void dracocensionNeedsAWyrmOfTheSameLevel() {
+        RealDuel d = start(3);
+        CardInstance spell = field(d, "Dracocension", 0);
+        d.monster("Alexandrite Dragon", 0);
+        d.deck("Bi'an, Earth of the Yang Zing", 0);
+        assertFalse(d.canUse(0, spell));
+    }
+
+    @Test
+    void howlingAnswersAnOpposingMonsterEffect() {
+        RealDuel d = start(4);
+        CardInstance warrior = d.monster("Celtic Guardian", 0);
+        CardInstance howl = d.setCard("Battleguard Howling", 0);
+        CardInstance golden = d.monster("Golden Dragon Summoner", 1), dragon = d.monster("Blue-Eyes White Dragon", 1);
+        d.activate(1, golden);
+        pick(d, golden);
+        for (int i = 0; i < 3 && d.decision() instanceof PendingDecision.SelectCards; i++) pick(d, warrior);
+        d.untilOffered(0, howl);
+        d.activate(0, howl, dragon);
+        d.settle();
+        assertEquals(8000 - 3000, lp(d, 1));
+        assertEquals(ZoneType.HAND, zone(d, dragon));
+    }
+
+    @Test
+    void benkeiNegatedNoDefenseAttack() {
+        RealDuel d = start(3);
+        CardInstance benkei = d.monster("Superheavy Samurai Big Benkei", 0, BattlePosition.FACE_UP_DEFENSE);
+        CardInstance foe = d.monster("Celtic Guardian", 1);
+        field(d, "Skill Drain", 1);
+        d.toBattle(3);
+        assertFalse(d.submit(0, new Action.DeclareAttack(benkei.uid, foe.uid)).accepted());
+    }
+
+    @Test
+    void soulfireGuardOnlyProtectsDefensePosition() {
+        RealDuel d = start(3);
+        CardInstance brawler = d.monster("Superheavy Samurai Blue Brawler", 0);
+        CardInstance suit = d.hand("Superheavy Samurai Soulfire Suit", 0);
+        assertFalse(d.offer(0, suit, "samurai_guard").isPresent());
+        assertTrue(d.offer(0, suit, "equip_hand").isPresent());
+    }
+
+    @Test
+    void equippedSoulfireGoesToTheGraveyardWithItsSamurai() {
+        RealDuel d = start(3);
+        CardInstance brawler = d.monster("Superheavy Samurai Blue Brawler", 0);
+        CardInstance suit = d.hand("Superheavy Samurai Soulfire Suit", 0);
+        d.activate(0, suit, brawler);
+        d.settle();
+        d.activate(0, d.hand("Dark Hole", 0));
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, suit));
+    }
+
+    @Test
+    void deskbot001NeedsTwoMachinesAtOnce() {
+        RealDuel d = start(3);
+        CardInstance dead = d.grave("Deskbot 001", 0), reborn = d.hand("Monster Reborn", 0), larva = d.grave("Cyber Larva", 0);
+        d.activate(0, reborn, larva);
+        d.settle();
+        assertFalse(d.decision() instanceof PendingDecision.PlaceTrigger);
+        assertEquals(ZoneType.GRAVEYARD, zone(d, dead));
+    }
+
+    @Test
+    void stegocyberNotOfferedOnOwnAttack() {
+        RealDuel d = start(3);
+        CardInstance stego = d.grave("Stegocyber", 0);
+        CardInstance mine = d.monster("Celtic Guardian", 0);
+        d.toBattle(3);
+        attack(d, mine, null);
+        for (int i = 0; i < 6; i++) {
+            assertFalse(d.canUse(0, stego));
+            if (d.decision() instanceof PendingDecision.RespondWindow w) d.ok(w.player(), new Action.Pass()); else break;
+        }
+    }
+
+    @Test
+    void faceOffNotOfferedOutsideTheDamageStep() {
+        RealDuel d = start(3);
+        CardInstance off = d.setCard("Face-Off", 1);
+        d.monster("Celtic Guardian", 1);
+        d.activate(0, d.hand("Raigeki", 0));
+        assertFalse(d.canUse(1, off));
+    }
+
+    @Test
+    void spyWithAnEmptyExtraDeckDoesNothing() {
+        RealDuel d = start(3);
+        CardInstance spy = d.hand("Spy-C-Spy", 0);
+        normal(d, 0, spy);
+        d.settle();
+        assertEquals(1200, atk(d, spy));
+        assertEquals(8000, lp(d, 0));
+    }
 }

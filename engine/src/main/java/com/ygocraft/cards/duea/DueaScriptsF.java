@@ -270,7 +270,7 @@ final class DueaScriptsF {
                 equip("equip_hand", ZoneType.HAND).fromHand(),
                 equip("equip_field", ZoneType.MONSTER_ZONE),
                 rule("five", RestrictionKind.LEVEL_BECOMES_FIVE, wearer),
-                on("guard", QUICK).fromHand().allowedInDamageStep()
+                on("samurai_guard", QUICK).fromHand().allowedInDamageStep()
                         .condition(ctx -> ctx.source().zone() == ZoneType.HAND
                                 && (ctx.state().damageTiming() == null || ctx.state().damageTiming() == DamageStepTiming.START
                                 || ctx.state().damageTiming() == DamageStepTiming.BEFORE_CALCULATION
@@ -315,7 +315,7 @@ final class DueaScriptsF {
         // Dracocension — 1 fois par tour : sacrifiez 1 Dragon avec un Niveau, Invoquez 1 Wyrm du même Niveau du Deck.
         card(r, 16960351L,
                 on("activate", CARD_ACTIVATION),
-                on("ascend", IGNITION).oncePerTurn().specialSummons()
+                on("wyrm_call", IGNITION).oncePerTurn().specialSummons()
                         .condition(ctx -> onFieldUp(ctx.source()))
                         .cost(Cost.choose("ygocraft.select.tribute", ctx -> ctx.state().player(ctx.controller()).monsters().stream()
                                         .filter(c -> ctx.race(c) == MonsterRace.DRAGON && c.data.monster().hasLevel()
