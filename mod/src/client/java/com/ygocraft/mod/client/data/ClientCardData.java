@@ -115,7 +115,8 @@ public final class ClientCardData {
         var m = java.util.regex.Pattern.compile("Tribute Summon(?:ing| of) an? \"?([\\w-]+)\"? monster").matcher(englishText(material));
         if (!englishText(material).contains("as 2 Tributes") || !m.find()) return false;
         JsonObject c = raw.get(summoned.id());
-        return summoned.attribute().equalsIgnoreCase(m.group(1)) || c != null && c.getAsJsonObject("name").get("en").getAsString().contains(m.group(1));
+        return summoned.attribute().equalsIgnoreCase(m.group(1)) || c != null && c.getAsJsonObject("name").get("en").getAsString().contains(m.group(1))
+                || c != null && m.group(1).equals("Qli") && c.getAsJsonObject("name").get("en").getAsString().contains("Apoqliphort");
     }
 
     /** Behemoth the King of All Animals : peut être Invoqué / Posé Normalement avec 1 Sacrifice (le serveur le revérifie). */
@@ -140,7 +141,8 @@ public final class ClientCardData {
         var m = java.util.regex.Pattern.compile("Tribute Summon an \"([^\"]+)\" monster face-up, you can Tribute this card instead").matcher(englishText(id));
         if (!m.find()) return false;
         JsonObject c = raw.get(summoned);
-        return c != null && c.getAsJsonObject("name").get("en").getAsString().contains(m.group(1));
+        return c != null && c.getAsJsonObject("name").get("en").getAsString().contains(m.group(1))
+                || c != null && m.group(1).equals("Qli") && c.getAsJsonObject("name").get("en").getAsString().contains("Apoqliphort");
     }
 
     /** Fusilier Dragon : peut être Invoqué / Posé Normalement sans Sacrifice (le serveur le revérifie). */

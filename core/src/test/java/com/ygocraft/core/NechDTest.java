@@ -627,5 +627,28 @@ class NechDTest {
         finish(d);
         assertEquals(b.uid, now(d, eq).equippedToUid());
     }
-}
 
+    // ------------------------------------------------------------------ écran
+
+    @Test
+    void screenLetsThePlayerChooseToTributeForAQliphort() {
+        RealDuel d = main();
+        CardInstance q = d.hand("Qliphort Shell", 0);
+        assertTrue(d.e.viewFor(0).markersOf(q.uid).stream()
+                .noneMatch(m -> m.key().equals(com.ygocraft.engine.state.DuelView.Marker.NO_TRIBUTE)));
+        // le client choisit alors de 0 (Invocation seulement) au nombre normal de Sacrifices
+        assertTrue(com.ygocraft.core.RealDuel.card("Qliphort Shell").text().contains("You can Normal Summon this card without Tributing"));
+    }
+
+    @Test
+    void effectVeilerDoesNotNegateAnImmuneQliphort() {
+        RealDuel d = main();
+        CardInstance q = d.hand("Qliphort Carrier", 0), veiler = d.hand("Effect Veiler", 1);
+        normal(d, 0, q);
+        d.activate(1, veiler, q);
+        finish(d);
+        assertEquals(ZoneType.GRAVEYARD, zone(d, veiler));
+        assertEquals(1800, atk(d, q), "Niveau 1 < 4 : pas annulé");
+        assertEquals(4, level(d, q));
+    }
+}

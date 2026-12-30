@@ -6586,6 +6586,21 @@ public final class DuelEngine {
     }
 
     /** {@code target} ignore la carte {@code by} : Tenken, ou Dododo Bot pendant son attaque. */
+    private boolean checkingLowerLevel;
+
+    /** Qliphort : insensible à l'effet activé de {@code by}, monstre d'un Niveau/Rang d'origine inférieur au Niveau actuel. */
+    private boolean lowerLevelShield(CardInstance target, CardInstance by) {
+        if (checkingLowerLevel || by == target || !by.data.isMonster() || by.data.monster().isLink() || inPendulumZone(by)
+                || target.zone() != ZoneType.MONSTER_ZONE || !anyDeclares(EffectParts.RestrictionKind.UNAFFECTED_BY_LOWER_LEVEL_ACTIVATIONS)) return false;
+        checkingLowerLevel = true;   // restricted() relit les restrictions « ce tour » (annulation)
+        try {
+            return restricted(target, EffectParts.RestrictionKind.UNAFFECTED_BY_LOWER_LEVEL_ACTIVATIONS)
+                    && (by.data.monster().isXyz() ? by.data.monster().rank() : by.data.monster().level()) < effectiveLevel(target);
+        } finally {
+            checkingLowerLevel = false;
+        }
+    }
+
     private boolean shieldedFrom(CardInstance target, CardInstance by) {
         return phaseShielded(target, by) || by != target && (by.controller() != target.controller() && opponentImmune(target) || immuneNow(target) || foreverShielded(target)
                 || standOffs.containsKey(target.uid) && by.uid != standOffs.get(target.uid)[3] && standOffHolds(target));
@@ -6634,7 +6649,7 @@ public final class DuelEngine {
     private int restrictions(CardInstance target, EffectParts.RestrictionKind kind) {
         int n = materialRule(target, kind) ? 1 : 0;
         for (Object[] f : floatingRestrictions)                  // « this turn » (A Feint Plan), même source partie
-            if ((int) f[0] >= state.turnNumber() && f[1] == kind && !shieldedFrom(target, (CardInstance) f[3])
+            if ((int) f[0] >= state.turnNumber() && f[1] == kind && !shieldedFrom(target, (CardInstance) f[3]) && !lowerLevelShield(target, (CardInstance) f[3])
                     && ((EffectParts.CardFilter) f[2]).test(new Ctx((CardInstance) f[3], (int) f[4], List.of()), target)
                     && !ignoresTrapRule((CardInstance) f[3], target, kind) && !ignoresHoleTrap((CardInstance) f[3], target) && !ignoresSpellRule((CardInstance) f[3], (int) f[4], target, kind)) n++;
         if (!anyDeclares(kind)) return n;
@@ -7536,7 +7551,8 @@ public final class DuelEngine {
         for (Object[] f : floatingRestrictions)
             if ((int) f[0] >= state.turnNumber() && f[1] == EffectParts.RestrictionKind.NEGATE_EFFECTS_THIS_TURN
                     && !(((CardInstance) f[3]).data.isTrap() && (materialRule(c, EffectParts.RestrictionKind.UNAFFECTED_BY_TRAPS) || hasOwnRule(c, EffectParts.RestrictionKind.UNAFFECTED_BY_TRAPS)))
-                    && ((EffectParts.CardFilter) f[2]).test(new Ctx((CardInstance) f[3], (int) f[4], List.of()), c)) return true;
+                    && ((EffectParts.CardFilter) f[2]).test(new Ctx((CardInstance) f[3], (int) f[4], List.of()), c)
+                    && !lowerLevelShield(c, (CardInstance) f[3])) return true;
         return false;
     }
 
@@ -7814,7 +7830,8 @@ public final class DuelEngine {
                     if (((EffectParts.CardFilter) f[2]).test(new Ctx((CardInstance) f[3], viewer, List.of()), h))
                         out.add(new DuelView.Marker(h.uid, DuelView.Marker.NO_TRIBUTE, 1));
         if (viewer != DuelView.SPECTATOR) for (CardInstance h : state.player(viewer).hand())   // Swift Gaia : idem (un spectateur n’a pas de main)
-            if (ownRuleAllows(h, EffectParts.RestrictionKind.MAY_NORMAL_SUMMON_WITHOUT_TRIBUTES_IF, h)
+            // Qliphort : Sacrifier reste un vrai choix (Niveau et ATK d'origine) ; l'écran propose alors de 0 au nombre normal
+            if (!hasOwnRule(h, EffectParts.RestrictionKind.LEVEL_BECOMES_FOUR) && ownRuleAllows(h, EffectParts.RestrictionKind.MAY_NORMAL_SUMMON_WITHOUT_TRIBUTES_IF, h)
                     || ownRuleAllows(h, EffectParts.RestrictionKind.MAY_SUMMON_OR_SET_WITHOUT_TRIBUTES_IF, h)
                     || SummonRules.tributesRequired(effectiveLevel(h)) > 0 && graveWaiver(h) != null) out.add(new DuelView.Marker(h.uid, DuelView.Marker.NO_TRIBUTE, 1));
         if (viewer != DuelView.SPECTATOR) {
@@ -8091,12 +8108,9 @@ public final class DuelEngine {
             return resolving != null && resolving.source().data.isMonster() && !inPendulumZone(resolving.source()) ? resolving.source() : null;
         }
 
-        /** Qliphort : effet de monstre activé (maillon en cours) d'un Niveau/Rang d'origine inférieur au Niveau de la cible. */
         private boolean lowerLevelActivation(CardInstance target) {
             CardInstance by = activatingMonster() != null ? activatingMonster() : deferredActivator;
-            return by == source && source != target && restricted(target, EffectParts.RestrictionKind.UNAFFECTED_BY_LOWER_LEVEL_ACTIVATIONS)
-                    && !source.data.monster().isLink()
-                    && (source.data.monster().isXyz() ? source.data.monster().rank() : source.data.monster().level()) < effectiveLevel(target);
+            return by == source && lowerLevelShield(target, source);
         }
 
         /** Monstres insensibles au ciblage visés par l'effet de monstre en cours, ou par celui qui a posé l'effet différé qui agit. */

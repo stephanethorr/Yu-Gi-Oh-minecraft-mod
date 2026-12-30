@@ -274,9 +274,8 @@ final class NechScriptsD {
 
     private static boolean foeActivation(EffectContext ctx) {
         var link = ctx.respondingTo();
-        return link != null && link.controller() == ctx.opponent()
-                && (link.source().data.isMonster() || link.effect().type() == EffectType.CARD_ACTIVATION
-                || link.source().data.isSpell() || link.source().data.isTrap());
+        return link != null && link.controller() == ctx.opponent()          // effet de monstre, ou activation d'une carte
+                && (link.source().data.isMonster() || link.effect().type() == EffectType.CARD_ACTIVATION);
     }
 
     private static boolean nobleArms(CardInstance c) {
