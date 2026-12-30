@@ -5,7 +5,7 @@
   "name": "YGOCraft client tests",
   "environment": "client",
   "entrypoints": {
-    "fabric-client-gametest": ["com.ygocraft.gametest.DuelScreenClientTest", "com.ygocraft.gametest.ThemeClientTest", "com.ygocraft.gametest.TutorialClientTest"]
+    "fabric-client-gametest": ["com.ygocraft.gametest.DuelScreenClientTest", "com.ygocraft.gametest.ThemeClientTest", "com.ygocraft.gametest.TutorialClientTest", "com.ygocraft.gametest.ReplayClientTest"]
   },
   "depends": {
     "ygocraft": "*"

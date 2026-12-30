@@ -82,6 +82,7 @@ public final class DuelManager {
 
     public static void init() {
         ServerTickEvents.END_SERVER_TICK.register(INSTANCE::tick);
+        com.ygocraft.mod.replay.ReplayService.init();
         ServerPlayConnectionEvents.DISCONNECT.register((listener, server) -> INSTANCE.onDisconnect(listener.getPlayer()));
         ServerPlayConnectionEvents.JOIN.register((listener, sender, server) -> INSTANCE.onJoin(listener.getPlayer()));
         com.ygocraft.mod.api.YgoEvents.PROFILE_READY.register(DuelManager::sendTutorialState);
@@ -317,11 +318,13 @@ public final class DuelManager {
         String id = UUID.randomUUID().toString();
         long seed = ThreadLocalRandom.current().nextLong();
         var cfg = com.ygocraft.mod.config.ServerConfigLoader.get().duel();
-        DuelEngine engine = new DuelEngine(cards, YgoCraftMod.SCRIPTS, new DuelConfig(startingLp, cfg.startingHand(), false), seed);
+        DuelConfig engineConfig = new DuelConfig(startingLp, cfg.startingHand(), false);
+        DuelEngine engine = new DuelEngine(cards, YgoCraftMod.SCRIPTS, engineConfig, seed);
         List<UUID> ids0 = team0.stream().map(ServerPlayer::getUUID).toList(), ids1 = team1.stream().map(ServerPlayer::getUUID).toList();
         String name0 = team0.get(0).getName().getString() + " & " + team0.get(1).getName().getString();
         String name1 = team1.get(0).getName().getString() + " & " + team1.get(1).getName().getString();
         List<String> memberNames = all.stream().map(p -> p.getName().getString()).toList();
+        com.ygocraft.mod.replay.ReplayService.started(id, seed, engineConfig);
         DuelSession session = new DuelSession(id, ids0, ids1, memberNames, engine,
                 new DuelSession.Timeouts(cfg.turnTimeoutSeconds() * 20, cfg.responseTimeoutSeconds() * 20, 3));
         session.setAutoPassWhenNoResponse(cfg.autoPassNoResponse());
@@ -597,7 +600,9 @@ public final class DuelManager {
         String id = UUID.randomUUID().toString();
         long seed = ThreadLocalRandom.current().nextLong();
         var cfg = com.ygocraft.mod.config.ServerConfigLoader.get().duel();
-        DuelEngine engine = new DuelEngine(cards, YgoCraftMod.SCRIPTS, new DuelConfig(startingLp, cfg.startingHand(), false), seed);
+        DuelConfig engineConfig = new DuelConfig(startingLp, cfg.startingHand(), false);
+        DuelEngine engine = new DuelEngine(cards, YgoCraftMod.SCRIPTS, engineConfig, seed);
+        com.ygocraft.mod.replay.ReplayService.started(id, seed, engineConfig);
         DuelSession session = new DuelSession(id, a, b, List.of(nameA, nameB), engine,
                 new DuelSession.Timeouts(cfg.turnTimeoutSeconds() * 20, cfg.responseTimeoutSeconds() * 20, 3));
         session.setAutoPassWhenNoResponse(cfg.autoPassNoResponse());
@@ -730,6 +735,7 @@ public final class DuelManager {
         rangeWatched.remove(s.id());
         noRewards.remove(s.id());
         tutorials.remove(s.id());
+        com.ygocraft.mod.replay.ReplayService.forget(s.id());
     }
 
 
@@ -744,6 +750,7 @@ public final class DuelManager {
         }
         var st = s.engine().state();
         int winner = st.winner();
+        com.ygocraft.mod.replay.ReplayService.finished(server, s, botOf.get(s.id()));
         boolean vsBot = botOf.containsKey(s.id()), draw = winner == 2;
         boolean surrendered = "surrender".equals(st.endReason());
         var eco = com.ygocraft.mod.config.ServerConfigLoader.get().economy();

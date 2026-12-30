@@ -85,6 +85,7 @@ public final class DuelScreen extends Screen {
     /** Reçoit une COPIE des choix : la sélection est effacée avant l'envoi (bug corrigé : on envoyait une liste vide). */
     private java.util.function.Consumer<List<Integer>> onPicksConfirmed = chosen -> {};
     private boolean confirmSurrender;
+    private final com.ygocraft.mod.client.replay.ReplayControls replayControls = new com.ygocraft.mod.client.replay.ReplayControls();
     private final float[] displayedLp = {-1, -1};     // LP affichés (animés vers la vraie valeur)
     private int startLp = 8000;
     private int autoPassSeq = -1, promptSeq = -1;
@@ -109,6 +110,7 @@ public final class DuelScreen extends Screen {
     @Override public boolean isPauseScreen() { return false; }          // le serveur intégré doit continuer (bot, délais)
     /** Un spectateur qui ferme l'écran le signale : le serveur n'arrête que les observations à distance (API). */
     @Override public void onClose() {
+        if (duel.isReplay()) { com.ygocraft.mod.client.replay.ReplayPlayback.stop(); super.onClose(); return; }
         if (duel.isSpectator() && duel.duelId() != null && duel.closed() == null && testSent == null)
             YgoClientNetworking.send(new DuelActionMsg(duel.duelId(), duel.seq(), new Action.Surrender()));
         super.onClose();
@@ -580,6 +582,7 @@ public final class DuelScreen extends Screen {
         drawLpPanel(g, layout.myLp, duel.campLabel(me), me, v, false);
         if (v.isTag()) drawPartnerHand(g, v, me);
         drawPhaseChips(g, v);
+        if (duel.isReplay()) return;                    // « Quitter » est dans les commandes de relecture
         // abandon (deux clics)
         Rect sur = new Rect(width - 90, 4, 86, 14);
         buttons.add(new UiButton(sur, Component.translatable(confirmSurrender ? "ygocraft.ui.surrender_confirm" : "ygocraft.ui.surrender"),
@@ -905,6 +908,11 @@ public final class DuelScreen extends Screen {
     private void drawPromptAndActions(GuiGraphicsExtractor g, DuelView v, int me) {
         DuelPrompt prompt = duel.prompt();
         Rect box = layout.promptBox;
+        if (duel.isReplay()) {
+            replayControls.draw(g, font, box, prompt, transparent(),
+                    (r, label, press) -> buttons.add(new UiButton(r, label, press)));
+            return;
+        }
         if (duel.isSpectator()) {
             Theme.panel(g, box, false, transparent());
             g.textWithWordWrap(font, Component.translatable("ygocraft.ui.spectating"), box.x() + 7, box.y() + 7, box.w() - 13, TEXT);

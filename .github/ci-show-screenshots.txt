@@ -21,3 +21,5 @@ ui_carriere_fr
 ui_inventaire_fr
 80_tutoriel
 13f_
+90_replay
+91_replay
