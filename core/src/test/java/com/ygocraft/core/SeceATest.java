@@ -96,6 +96,17 @@ class SeceATest {
     }
 
     @Test
+    void jigabyteRecruitsA1500And200MonsterWhenDestroyed() {
+        RealDuel d = main();
+        CardInstance jig = d.monster("Jigabyte", 0), inari = d.deck("Inari Fire", 0), twin = d.deck("Jigabyte", 0);
+        d.activate(0, d.hand("Dark Hole", 0));
+        run(d, inari);
+        assertEquals(ZoneType.MONSTER_ZONE, at(d, inari));
+        assertEquals(ZoneType.DECK, at(d, twin));
+        assertNotNull(jig);
+    }
+
+    @Test
     void toyKnightSummonsFromHandWhenOutnumberedThenCallsItsTwin() {
         RealDuel d = main();
         CardInstance a = d.hand("Toy Knight", 0), b = d.hand("Toy Knight", 0);
@@ -104,8 +115,18 @@ class SeceATest {
         procedure(d, 0, a);
         run(d, b);
         assertEquals(ZoneType.MONSTER_ZONE, at(d, b));
-        CardInstance inDeck = d.deck("Toy Knight", 0);
-        assertFalse(d.e.state().card(inDeck.uid).zone() == ZoneType.MONSTER_ZONE);
+    }
+
+    @Test
+    void toyKnightCannotComeFromTheDeck() {
+        RealDuel d = turn(2);
+        emptyHand(d, 0);
+        emptyHand(d, 1);
+        CardInstance rat = d.monster("Giant Rat", 0), knight = d.deck("Toy Knight", 0), other = d.deck("Beaver Warrior", 0);
+        attack(d, d.monster("Summoned Skull", 1), rat);
+        run(d, knight, other);
+        assertEquals(ZoneType.GRAVEYARD, at(d, rat));
+        assertEquals(ZoneType.DECK, at(d, knight));
     }
 
     @Test

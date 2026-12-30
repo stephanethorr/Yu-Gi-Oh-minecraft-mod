@@ -241,6 +241,44 @@ class ThsfATest {
         assertNotNull(attacker);
     }
 
+    @Test
+    void clausolasDoesNothingWhenItsTargetLeftBeforeResolution() {
+        CardInstance[] g = new CardInstance[1];
+        RealDuel o = opponentTurnWithGoyo(g);
+        CardInstance claus = o.monster("Nekroz of Clausolas", 0);
+        o.endTurn();
+        o.activate(0, claus, "seal", g[0]);
+        o.e.state().moveCard(g[0], ZoneType.GRAVEYARD, 1, -1);
+        o.passAll();
+        assertEquals(ZoneType.GRAVEYARD, at(o, g[0]));
+    }
+
+    @Test
+    void trishulaSetByReviveNeverOffersTheTripleBanishAndShieldNeedsANekrozTarget() {
+        RealDuel d = main();
+        d.hand("Gemini Elf", 1);
+        d.setCard("Mirror Force", 1);
+        d.grave("Kuriboh", 1);
+        d.monster("Nekroz of Trishula", 0);
+        assertTrue(d.decision() instanceof PendingDecision.OpenGameState, "pas Invoqué par Rituel : aucun déclencheur");
+        CardInstance trish = d.hand("Nekroz of Trishula", 0), plain = d.monster("Gemini Elf", 0);
+        CardInstance fodder = d.hand("Kuriboh", 1), brk = d.setCard("Raigeki Break", 1);
+        d.endTurn();
+        d.activate(1, brk, plain);
+        d.ok(1, new Action.Select(List.of(fodder.uid)));
+        assertFalse(d.canUse(0, trish), "la cible n'est pas un Nekroz");
+    }
+
+    @Test
+    void valkyrusIsNotOfferedOnYourOwnAttackAndNeedsANekrozInTheGraveyard() {
+        RealDuel d = turn(2);
+        emptyHand(d, 0);
+        emptyHand(d, 1);
+        CardInstance val = d.hand("Nekroz of Valkyrus", 0);
+        attack(d, d.monster("Gemini Elf", 1), null);
+        assertFalse(d.offer(0, val).isPresent(), "pas de Nekroz au Cimetière");
+    }
+
     // ------------------------------------------------------------------ Trishula
 
     @Test
