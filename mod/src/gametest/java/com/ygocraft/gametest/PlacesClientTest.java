@@ -76,7 +76,9 @@ public final class PlacesClientTest implements FabricClientGameTest {
             if (d.size() != 1 || d.getFirst().championStep() != step.index() || !d.getFirst().persona().id().equals(step.persona()))
                 throw new AssertionError("Arène : champions " + d);
             String refused = d.getFirst().challenge(player(server));
-            if (!"ygocraft.career.error.locked".equals(refused)) throw new AssertionError("Champion défié trop tôt : " + refused);
+            // serveur de test daté de 2002 : seule la 1re époque est arrivée, son boss reste fermé à un débutant
+            String expected = step.index() == 3 ? "ygocraft.career.error.locked" : "ygocraft.career.not_yet";
+            if (!expected.equals(refused)) throw new AssertionError("Champion défié trop tôt : " + refused);
             Vec3 eye = d.getFirst().position().add(Vec3.directionFromRotation(0, d.getFirst().getYRot()).scale(3.2));
             return String.format(Locale.ROOT, "tp @a %.2f %.2f %.2f %.1f 6", eye.x, eye.y, eye.z, d.getFirst().getYRot() + 180);
         });
