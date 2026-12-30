@@ -9,10 +9,10 @@ import net.minecraft.sounds.SoundEvents;
  * Petits effets partagés (ouverture de boosters, fin de duel) : rayons, étincelles, confettis, sons d'interface.
  * Tout est coupé par le réglage « Sons et animations » ({@code effects}) du joueur.
  */
-final class ClientFx {
+public final class ClientFx {
     private ClientFx() {}
 
-    static boolean on() { return com.ygocraft.mod.client.ClientConfig.current().effects(); }
+    public static boolean on() { return com.ygocraft.mod.client.ClientConfig.current().effects(); }
 
     // ------------------------------------------------------------------ sons (interface, pas de position)
     static void revealSuper() { if (on()) Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.AMETHYST_BLOCK_CHIME, 1.4f)); }
@@ -42,7 +42,7 @@ final class ClientFx {
 
     // ------------------------------------------------------------------ dessins
     /** Rayons de lumière tournant autour de ({@code cx}, {@code cy}). */
-    static void rays(GuiGraphicsExtractor g, float cx, float cy, float radius, int count, float angle, int argb) {
+    public static void rays(GuiGraphicsExtractor g, float cx, float cy, float radius, int count, float angle, int argb) {
         g.pose().pushMatrix();
         g.pose().translate(cx, cy);
         g.pose().rotate(angle);
@@ -55,7 +55,7 @@ final class ClientFx {
     }
 
     /** Étincelles qui scintillent autour d'un rectangle. */
-    static void sparkles(GuiGraphicsExtractor g, int x, int y, int w, int h, long now, int rgb, int count, int seed) {
+    public static void sparkles(GuiGraphicsExtractor g, int x, int y, int w, int h, long now, int rgb, int count, int seed) {
         java.util.SplittableRandom rng = new java.util.SplittableRandom(seed);
         for (int i = 0; i < count; i++) {
             double a = rng.nextDouble(Math.PI * 2), speed = 0.0007 + rng.nextDouble(0.0012), phase = rng.nextDouble(Math.PI * 2);
@@ -89,7 +89,7 @@ final class ClientFx {
     }
 
     /** Ressort amorti : 0 → 1 avec un léger dépassement (apparition « pop »). */
-    static float pop(float k) {
+    public static float pop(float k) {
         if (k <= 0) return 0;
         if (k >= 1) return 1;
         return (float) (Math.pow(2, -10 * k) * Math.sin((k * 10 - 0.75) * (2 * Math.PI / 3)) + 1);   // « easeOutElastic »

@@ -185,6 +185,8 @@ public final class DuelScreen extends Screen {
         }
         drawButtons(g, mouseX, mouseY);
         for (OptionIcon ic : inlineIcons) drawOptionIcon(g, ic);
+        g.nextStratum();                                 // effets du duel : sur le terrain, sous les panneaux
+        duelFx.draw(g);
         if (panelOpen()) {
             g.nextStratum();
             drawSelectPanel(g, mouseX, mouseY);
@@ -2240,6 +2242,7 @@ public final class DuelScreen extends Screen {
     private record FloatingText(String text, float x, float y, int color, long start) {}
     private final List<FloatingText> floating = new ArrayList<>();
     private final CoinDiceFx coinDiceFx = new CoinDiceFx();
+    private final com.ygocraft.mod.client.fx.DuelFx duelFx = new com.ygocraft.mod.client.fx.DuelFx();
 
     /** Fait glisser la carte depuis sa position précédente (pioche, invocation, retour en main…). */
     private Rect animated(CardView c, Rect target) {
@@ -2276,6 +2279,7 @@ public final class DuelScreen extends Screen {
         if (duel.view() == null) return;
         int me = duel.bottomPlayer();
         for (var ev = duel.pollAnimation(); ev != null; ev = duel.pollAnimation()) {
+            duelFx.accept(ev, duel::card, cardRects, layout, me);
             switch (ev) {
                 case com.ygocraft.engine.event.DuelEvent.AttackDeclared a -> {
                     lungeAttacker = a.attackerUid();
