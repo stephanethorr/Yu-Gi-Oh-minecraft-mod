@@ -13,6 +13,7 @@ class CrosEFuzzTest {
             "Nekroz of Sophia", "Nekroz Mirror", "Junk Anchor", "Junk Servant", "Junk Synchron", "Statue of Anguish Pattern",
             "Heavy Knight of the Flame", "Magma Dragon", "Juragedo", "Cybernetic Fusion Support", "Powerful Rebirth", "Guerilla Kite",
             "Dragoroar", "Fiend Griefing", "Void Vanishment", "Void Purification", "Polymerization", "Cyber Dragon", "Monster Reborn",
+            "Flash Fusion", "Super Polymerization",
             "Jiaotu, Darkness of the Yang Zing", "Suanni, Fire of the Yang Zing", "Bi'an, Earth of the Yang Zing", "Penguin Soldier"};
     private static final String[] EXTRA = {"El Shaddoll Anoyatyllis", "Ritual Beast Ulti-Gaiapelio", "Chaofeng, Phantom of the Yang Zing",
             "Naturia Gaiastrio", "Cyber Twin Dragon", "Junk Gardna", "Scrap Archfiend"};

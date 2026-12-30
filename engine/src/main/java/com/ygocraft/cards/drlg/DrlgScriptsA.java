@@ -44,11 +44,17 @@ final class DrlgScriptsA {
 
         // Flash Fusion
         r.register(SimpleScript.of(17236839L, EffectDefinition.builder("activate", EffectType.CARD_ACTIVATION).specialSummons()
-                .condition(ctx -> !flashOptions(ctx).isEmpty())
+                .condition(ctx -> !flashOptions(ctx).isEmpty() || !com.ygocraft.cards.lob.LobScripts.supportOptions(ctx).isEmpty())
                 .resolve(ctx -> {
-                    var options = flashOptions(ctx);
+                    var normal = flashOptions(ctx);
+                    var options = new java.util.ArrayList<>(normal);
+                    com.ygocraft.cards.lob.LobScripts.supportOptions(ctx).stream().filter(c -> !options.contains(c)).forEach(options::add);
                     if (options.isEmpty()) return;
                     CardInstance f = ctx.select("ygocraft.select.fusion_monster", options, 1, 1).getFirst();
+                    if (com.ygocraft.cards.lob.LobScripts.useSupport(ctx, f, normal.contains(f))) {
+                        if (com.ygocraft.cards.lob.LobScripts.supportFuse(ctx, f)) ctx.destroyAtEndPhaseOfTurn(f, ctx.state().turnNumber());
+                        return;
+                    }
                     if (!com.ygocraft.cards.duea.DueaScriptsB.borrowable(ctx, f).isEmpty()) {          // Prison de l'Ombre
                         if (com.ygocraft.cards.duea.DueaScriptsB.summon(ctx, f, ctx.state().player(ctx.controller()).monsters(),
                                 m -> ctx.fusionSummonFromField(f, m))) ctx.destroyAtEndPhaseOfTurn(f, ctx.state().turnNumber());

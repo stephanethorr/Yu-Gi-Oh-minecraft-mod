@@ -412,6 +412,42 @@ class CrosETest {
     }
 
     @Test
+    void cybernetic_fusion_support_avec_flash_fusion() {
+        RealDuel d = fresh();
+        CardInstance support = d.hand(SUPPORT, 0), flash = d.hand("Flash Fusion", 0);
+        CardInstance dragon1 = d.grave("Cyber Dragon", 0), dragon2 = d.hand("Cyber Dragon", 0);
+        CardInstance twin = extra(d, "Cyber Twin Dragon", 0);
+        assertTrue(d.offer(0, flash).isEmpty(), "rien sur le Terrain");
+        d.activate(0, support);
+        d.settle();
+        d.activate(0, flash);
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, twin));
+        assertEquals(ZoneType.BANISHED, zone(d, dragon1));
+        assertEquals(ZoneType.BANISHED, zone(d, dragon2));
+        d.advanceTo(2, Phase.MAIN1);
+        assertEquals(ZoneType.GRAVEYARD, zone(d, twin), "détruit à l'End Phase comme toute Fusion Instantanée");
+    }
+
+    @Test
+    void cybernetic_fusion_support_avec_super_polymerization() {
+        RealDuel d = fresh();
+        CardInstance support = d.hand(SUPPORT, 0), poly = d.hand("Super Polymerization", 0), cost = d.hand(FILLER, 0);
+        CardInstance dragon1 = d.grave("Cyber Dragon", 0), dragon2 = d.grave("Cyber Dragon", 0), theirs = d.monster("Cyber Dragon", 1);
+        CardInstance twin = extra(d, "Cyber Twin Dragon", 0);
+        assertTrue(d.offer(0, poly).isEmpty(), "un seul Cyber Dragon sur les Terrains");
+        d.activate(0, support);
+        d.settle();
+        d.activate(0, poly);
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, twin));
+        assertEquals(ZoneType.BANISHED, zone(d, dragon1));
+        assertEquals(ZoneType.BANISHED, zone(d, dragon2));
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, theirs), "le support n'utilise que vos monstres");
+        assertEquals(ZoneType.GRAVEYARD, zone(d, cost));
+    }
+
+    @Test
     void fiend_griefing_melange_puis_envoie_un_demon() {
         RealDuel d = fresh();
         CardInstance trap = d.setCard(GRIEF, 0), theirs = d.grave(FILLER, 1), fiend = d.deck(PIRMAIS, 0);

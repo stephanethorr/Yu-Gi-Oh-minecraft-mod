@@ -249,6 +249,36 @@ public final class LobScripts {
                 || ctx.chooseOption(ctx.controller(), "ygocraft.select.fusion_support", List.of("ygocraft.option.yes", "ygocraft.option.no")) == 0);
     }
 
+    /**
+     * Cybernetic Fusion Support avec une Fusion qui impose ses Matériels (Flash Fusion, Super Polymerization) : comme dans
+     * EDOPro (EFFECT_CHAIN_MATERIAL), le support remplace ces Matériels par vos monstres main / Terrain / Cimetière, bannis.
+     */
+    public static List<CardInstance> supportOptions(EffectContext ctx) {
+        if (!ctx.machineFusionSupport() || ctx.isRuleActive(com.ygocraft.engine.effect.EffectParts.RestrictionKind.NO_FUSION_SUMMONS))
+            return List.of();
+        return ctx.state().player(ctx.controller()).extraDeck().stream()
+                .filter(f -> f.data.monster().frame() == com.ygocraft.engine.card.MonsterFrame.FUSION && supported(ctx, f)
+                        && !ctx.controlsUniqueCopy(f) && !f.data.text().contains("You do not use \"Polymerization\"")
+                        && com.ygocraft.engine.summon.MaterialRules.fusionPossible(f.data,
+                                supportPool(ctx, f, List.of()).stream().map(ctx::materialData).toList())).toList();
+    }
+
+    /** La Fusion choisie passe-t-elle par le support ? Obligatoire si la carte ne peut pas seule, sinon au choix. */
+    public static boolean useSupport(EffectContext ctx, CardInstance fusion, boolean otherwisePossible) {
+        return supportOptions(ctx).contains(fusion) && (!otherwisePossible
+                || ctx.chooseOption(ctx.controller(), "ygocraft.select.fusion_support", List.of("ygocraft.option.yes", "ygocraft.option.no")) == 0);
+    }
+
+    public static boolean supportFuse(EffectContext ctx, CardInstance fusion) {
+        List<CardInstance> pool = supportPool(ctx, fusion, List.of()).stream()
+                .filter(c -> com.ygocraft.engine.summon.MaterialRules.fusionMaterial(fusion.data, ctx.materialData(c))).toList();
+        List<CardInstance> mats = selectMaterials(ctx, fusion, pool, com.ygocraft.engine.summon.MaterialRules.fusionCount(fusion.data));
+        BattlePosition pos = ctx.choosePosition(fusion);
+        if (!ctx.fusionSummonBanishing(fusion, mats)) return false;
+        ctx.summonedInPosition(fusion, pos);
+        return true;
+    }
+
     /** Chain Material : la Fusion est détruite à l'End Phase, et on n'attaque pas ce tour. */
     public static void chainMaterialPrice(EffectContext ctx, CardInstance fusion) {
         int uid = fusion.uid, p = ctx.controller();
