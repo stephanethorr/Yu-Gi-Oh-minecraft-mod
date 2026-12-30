@@ -1068,6 +1068,7 @@ public final class DuelEngine {
         if (prohibited(m)) return E_PROHIBITED;
         if (summonBlocked(m, player)) return E_SUMMON_FORBIDDEN;
         if (summonForbidden(true, player) || warlordsForbid(m, player)) return E_SUMMON_FORBIDDEN;
+        if (uniqueCopyControlled(m, player)) return E_INVALID_CARD;              // Number 52 : « You can only control 1 »
         com.ygocraft.engine.card.MonsterFrame frame = m.data.monster().frame();
         if (frame == com.ygocraft.engine.card.MonsterFrame.FUSION) return contactFusion(player, m, materialUids, wantedZone);
         if (frame != com.ygocraft.engine.card.MonsterFrame.SYNCHRO && frame != com.ygocraft.engine.card.MonsterFrame.XYZ
@@ -1397,7 +1398,7 @@ public final class DuelEngine {
         List<CardInstance> pool = state.player(player).monsters().stream().filter(c -> c.isFaceUp() && !c.isToken()).toList();
         for (CardInstance m : state.player(player).extraDeck()) {
             if (!m.data.isMonster() || m.data.monster().frame() != com.ygocraft.engine.card.MonsterFrame.XYZ
-                    || prohibited(m) || summonBlocked(m, player) || warlordsForbid(m, player)) continue;
+                    || prohibited(m) || summonBlocked(m, player) || warlordsForbid(m, player) || uniqueCopyControlled(m, player)) continue;
             for (int mask = 1; mask < 1 << pool.size(); mask++) {
                 List<CardInstance> mats = new ArrayList<>();
                 for (int i = 0; i < pool.size(); i++) if ((mask & 1 << i) != 0) mats.add(pool.get(i));
@@ -1622,6 +1623,7 @@ public final class DuelEngine {
         if (m.zone() == ZoneType.HAND && !payHandTax(player, m, true)) return E_HAND_TAX;   // Chain Energy
         if (counters != null) addSpellCounters(counters, -6);
         boolean back = hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_RETURNS_TO_HAND);             // Mist Condor
+        int materialAtk = mats.stream().filter(c -> c.data.isMonster()).mapToInt(c -> Math.max(0, c.data.monster().atk())).sum();   // Garzett : Jetons compris
         if (!proc.selectsMaterials()) for (CardInstance c : mats) {
             boolean theirs = c.controller() != player;
             moveCard(c, back ? ZoneType.HAND : ZoneType.GRAVEYARD, -1);
@@ -1645,6 +1647,7 @@ public final class DuelEngine {
         }
         if (ice) removeIceCounters(m, player, mats, 4);
         placeProcedureMonster(m, zone, side, SummonType.SPECIAL);
+        cardCounters.put(m.uid + ":" + EffectContext.PROCEDURE_ATK_COUNTER, new int[]{m.incarnation(), materialAtk});
         if (back) cardCounters.put(m.uid + ":returned", new int[]{m.incarnation(), 1});
         if (nsLock) state.player(player).setNormalSummonUsed(true);          // Lava Golem : plus d'Invocation Normale ce tour
         if (proc.selectsMaterials() && !mats.isEmpty())                       // Gradius' Option : lien vers le monstre choisi

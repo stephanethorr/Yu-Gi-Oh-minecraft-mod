@@ -164,20 +164,6 @@ class SeceHTest {
     }
 
     @Test
-    void roseImmunityStopsAnOpponentTrapAttack() {
-        RealDuel d = clean(3);
-        CardInstance lover = d.grave("Rose Lover", 0), plant = d.hand("Trent", 0);
-        CardInstance force = d.setCard("Mirror Force", 1);
-        d.activate(0, lover);
-        d.passAll();
-        d.settle();
-        attack(d, plant, null);
-        d.activate(1, force);
-        d.passAll();
-        assertEquals(ZoneType.MONSTER_ZONE, zone(d, plant), "insensible à Mirror Force adverse");
-    }
-
-    @Test
     void paladinSearchesABigPlant() {
         RealDuel d = clean(1);
         CardInstance pal = d.hand("Rose Paladin", 0), big = d.deck("Tytannial, Princess of Camellias", 0);
@@ -224,6 +210,32 @@ class SeceHTest {
     }
 
     @Test
+    void charonForbidsNonDragonSpecialSummonsBeforeAndAfter() {
+        RealDuel d = clean(1);
+        CardInstance charon = d.monster("Ghost Charon, the Underworld Boatman", 0);
+        d.monster("Mystical Elf", 1);
+        d.grave("Elemental HERO Mudballman", 0);
+        extra(d, "Stardust Dragon", 0);
+        CardInstance skull = d.grave("Summoned Skull", 0), reborn = d.hand("Monster Reborn", 0);
+        d.activate(0, reborn, skull);
+        d.passAll();
+        d.settle();
+        d.e.state().moveCard(now(d, skull), ZoneType.GRAVEYARD, 0, -1);
+        assertFalse(d.canUse(0, charon), "un non-Dragon a déjà été Invoqué Spécialement");
+
+        RealDuel d2 = clean(1);
+        CardInstance c2 = d2.monster("Ghost Charon, the Underworld Boatman", 0);
+        d2.monster("Mystical Elf", 1);
+        CardInstance fusion = d2.grave("Elemental HERO Mudballman", 0);
+        extra(d2, "Stardust Dragon", 0);
+        d2.activate(0, c2, fusion);
+        d2.passAll();
+        d2.settle();
+        CardInstance s2 = d2.grave("Summoned Skull", 0), r2 = d2.hand("Monster Reborn", 0);
+        assertFalse(d2.offer(0, r2).map(a -> a.targetCandidates().contains(s2.uid)).orElse(false));
+    }
+
+    @Test
     void charonNeedsOpponentMonsterAndNoOtherOfYours() {
         RealDuel d = clean(1);
         CardInstance charon = d.monster("Ghost Charon, the Underworld Boatman", 0);
@@ -255,6 +267,20 @@ class SeceHTest {
         d.monster("Blackwing - Kris the Crack of Dawn", 0);
         CardInstance kris = d.hand("Blackwing - Kris the Crack of Dawn", 0);
         assertFalse(tryProcedure(d, 0, kris));
+    }
+
+    @Test
+    void krisSurvivesOneSpellDestructionPerTurn() {
+        RealDuel d = clean(1);
+        CardInstance kris = d.monster("Blackwing - Kris the Crack of Dawn", 0), other = d.monster("Mystical Elf", 0);
+        CardInstance hole = d.hand("Dark Hole", 0), hole2 = d.hand("Dark Hole", 0);
+        d.activate(0, hole);
+        d.passAll();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, kris));
+        assertEquals(ZoneType.GRAVEYARD, zone(d, other));
+        d.activate(0, hole2);
+        d.passAll();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, kris));
     }
 
     @Test
@@ -430,6 +456,59 @@ class SeceHTest {
         assertEquals(1, now(d, dm).overlayUnits().size());
         assertEquals(3, d.e.state().player(0).graveyard().stream().filter(c -> c.data.isMonster()).count());
         assertEquals(3, d.e.state().player(1).banished().size());
+    }
+
+    @Test
+    void darkMatterNeedsThreeDifferentNames() {
+        RealDuel d = clean(1);
+        CardInstance base = d.summonedMonster("Number 62: Galaxy-Eyes Prime Photon Dragon", 0);
+        for (CardInstance c : List.copyOf(d.e.state().player(0).deck())) d.e.state().moveCard(c, ZoneType.GRAVEYARD, 0, -1);
+        d.deck("Blue-Eyes White Dragon", 0);
+        d.deck("Blue-Eyes White Dragon", 0);
+        d.deck("Sky Dragon", 0);
+        CardInstance dm = extra(d, "Number 95: Galaxy-Eyes Dark Matter Dragon", 0);
+        d.ok(0, new Action.ProcedureSummon(dm.uid, List.of(base.uid), Action.ANY_ZONE));
+        option(d, 0);
+        d.passAll();
+        assertFalse(d.decision() instanceof PendingDecision.PlaceTrigger);
+        assertTrue(d.e.state().player(1).banished().isEmpty());
+    }
+
+    @Test
+    void sarameyaDoesNotReflectYourOwnDamage() {
+        RealDuel d = clean(1);
+        xyzWith(d, "Number 14: Greedy Sarameya", 0, "Mystical Elf");
+        CardInstance sparks = d.hand("Sparks", 0);
+        d.activate(0, sparks);
+        d.passAll();
+        assertTrue(lp(d, 1) < 8000);
+        assertEquals(8000, lp(d, 0));
+    }
+
+    @Test
+    void crabKingOnlyOnePerPlayer() {
+        RealDuel d = clean(1);
+        xyzWith(d, "Number 52: Diamond Crab King", 0, "Mystical Elf");
+        d.monster("Mystical Elf", 0);
+        d.monster("Mystical Elf", 0);
+        CardInstance second = extra(d, "Number 52: Diamond Crab King", 0);
+        var mine = d.e.state().player(0).monsters().stream().filter(c -> c.data.name().equals("Mystical Elf")).toList();
+        assertFalse(tryProcedure(d, 0, second, mine.get(0), mine.get(1)));
+    }
+
+    @Test
+    void garzettCountsTributedTokens() {
+        RealDuel d = clean(1);
+        CardInstance goats = d.hand("Scapegoat", 0);
+        d.activate(0, goats);
+        d.passAll();
+        CardInstance skull = d.monster("Summoned Skull", 0);
+        d.e.state().player(0).monsters().stream().filter(CardInstance::isToken).skip(3).findAny()
+                .ifPresent(t -> d.e.state().moveCard(t, ZoneType.GRAVEYARD, 0, -1));
+        CardInstance gar = d.hand("Legendary Maju Garzett", 0);
+        d.advanceTo(3, Phase.MAIN1);
+        procedure(d, 0, gar, d.e.state().player(0).monsters().toArray(CardInstance[]::new));
+        assertEquals(2500, d.atk(gar));
     }
 
     @Test

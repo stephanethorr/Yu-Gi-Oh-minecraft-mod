@@ -96,8 +96,8 @@ final class SeceScriptsH {
                 }),
                 on("only", CONTINUOUS).restriction(RestrictionKind.CANNOT_BE_SPECIAL_SUMMONED, Filters.self()),
                 on("piercing", CONTINUOUS).restriction(RestrictionKind.PIERCING, Filters.self()),
-                on("devoured", CONTINUOUS).scalingAura(Filters.self(), ctx -> ctx.tributesOf(ctx.source()).stream()
-                        .filter(t -> t.data.isMonster()).mapToInt(t -> Math.max(0, t.data.monster().atk())).sum(), ctx -> 0));
+                on("devoured", CONTINUOUS).scalingAura(Filters.self(),
+                        ctx -> ctx.cardCounter(ctx.source(), EffectContext.PROCEDURE_ATK_COUNTER), ctx -> 0));
 
         // Soul Transition — aucun monstre Invoqué Spécialement : Sacrifiez 1 Niveau 4 Invoqué/Posé Normalement, piochez 2.
         add(r, 88197162L, on("activate", CARD_ACTIVATION).hardOncePerTurn().drawsCards()

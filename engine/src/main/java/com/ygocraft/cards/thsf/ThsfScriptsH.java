@@ -53,7 +53,7 @@ final class ThsfScriptsH {
                     if (s.uid() == ctx.source().uid) return true;
                     CardInstance m = ctx.state().card(s.uid());
                     return m != null && m.zone() == ZoneType.MONSTER_ZONE && m.isFaceUp() && m.controller() == ctx.opponent()
-                            && !ctx.levelAtMost(m, 4) && ctx.level(m) >= 5;
+                            && ctx.level(m) >= 5;
                 })
                 .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.MONSTER_ZONE && c.controller() == ctx.opponent()
                         && ctx.wasSpecialSummoned(c)))
@@ -82,7 +82,7 @@ final class ThsfScriptsH {
                 on("thorns", TRIGGER).optional().allowedInDamageStep().specialSummons()
                         .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.byBattle() && up(ctx.source())
                                 && ctx.destroyedByBattleThisTurn(ctx.source()).stream().anyMatch(c -> c.uid == d.uid()
-                                        && c.zone() == ZoneType.GRAVEYARD && c.owner != ctx.controller()))
+                                        && c.zone() == ZoneType.GRAVEYARD && ctx.controllerWhenItLeftTheField(c) == ctx.opponent()))
                         .condition(ctx -> !plants(ctx, handOrDeck(ctx)).isEmpty() && ctx.canBeTributed(ctx.source()))
                         .cost(Cost.of(ctx -> ctx.canBeTributed(ctx.source()), ctx -> ctx.tribute(ctx.source())))
                         .resolve(ctx -> {
@@ -273,7 +273,7 @@ final class ThsfScriptsH {
                 on("devour", TRIGGER).optional().allowedInDamageStep().threatensMonsters(MonsterThreat.ANY_MONSTER)
                         .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.byBattle() && up(ctx.source())
                                 && ctx.destroyedByBattleThisTurn(ctx.source()).stream().anyMatch(c -> c.uid == d.uid()
-                                        && c.zone() == ZoneType.GRAVEYARD && c.owner != ctx.controller()))
+                                        && c.zone() == ZoneType.GRAVEYARD && ctx.controllerWhenItLeftTheField(c) == ctx.opponent()))
                         .cost(Cost.of(ctx -> ctx.source().overlayUnits().size() > 0, ctx -> {
                             ctx.setCostValue(Math.max(0, ctx.destroyedByBattleThisTurn(ctx.source()).stream()
                                     .filter(c -> c.zone() == ZoneType.GRAVEYARD).mapToInt(ctx::originalAtk).max().orElse(0)));
@@ -353,7 +353,7 @@ final class ThsfScriptsH {
 
     private static List<CardInstance> bigPlants(EffectContext ctx) {
         return me(ctx).deck().stream().filter(c -> c.data.isMonster() && ctx.race(c) == MonsterRace.PLANT
-                && !ctx.levelAtMost(c, 6) && ctx.level(c) >= 7).toList();
+                && ctx.level(c) >= 7).toList();
     }
 
     private static com.ygocraft.engine.state.PlayerState me(EffectContext ctx) { return ctx.state().player(ctx.controller()); }
