@@ -469,7 +469,7 @@ final class CrosScriptsC {
     private static List<CardInstance> oddEyes(EffectContext ctx, List<CardInstance> gone) {
         List<CardInstance> all = new ArrayList<>(hand(ctx));
         if (!ctx.isRuleActive(RestrictionKind.NO_DECK_TO_GRAVEYARD)) all.addAll(deck(ctx));
-        all.addAll(ctx.state().allCards().stream().filter(c -> c.zone().isOnField() && c.isFaceUp() && mine(ctx, c)).toList());
+        all.addAll(ctx.state().allCards().stream().filter(c -> c.zone().isOnField() && mine(ctx, c)).toList());
         return all.stream().filter(c -> !gone.contains(c) && Filters.hasName(c, "Odd-Eyes Dragon")).toList();
     }
 
