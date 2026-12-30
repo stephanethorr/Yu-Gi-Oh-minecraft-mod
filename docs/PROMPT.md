@@ -23,13 +23,11 @@ CONSIGNES DU PROPRIÉTAIRE (2026-12-30) :
   propriétaire parle parfois directement aux agents : avant de fusionner, relis les nouveaux commits de leur branche.
 - Montre-lui des CAPTURES de tout ce qui se voit (lignes dans .github/ci-show-screenshots.txt, décodées du journal CI).
 
-CI TROP LENTE (dernier run de main : 32 min contre 18 avant, +80 %) : le job « mod » (tests du vrai client, un par fonction)
-est le goulot. PREMIÈRE tâche : le découper en jobs parallèles (serveur réel / tests client en 2 ou 3 lots) sans retirer de
-vérification.
-
-À FAIRE AVANT LES CARTES : ROADMAP case 26 (add-ons faciles : un sous-agent dédié), et corriger ce qu'il signale après avoir
-essayé les nouveautés (case 29). Il a aussi montré de l'intérêt pour d'autres moyens d'aller au Royaume des Ombres (plus tard,
-seulement s'il le demande).
+CI : le job « mod » est découpé (serveur + 3 lots client), ~20 min. Durée suivante à comparer à 20 min.
+À FAIRE : corriger ce que le propriétaire signale après avoir essayé les nouveautés (ROADMAP case 29). Il a aussi montré de
+l'intérêt pour d'autres moyens d'aller au Royaume des Ombres (plus tard, seulement s'il le demande).
+MÉNAGE : à la fin, lance toujours le workflow « Ménage des branches » (case Supprimer), le propriétaire l'a redemandé.
+LIMITE DE SESSIONS : un agent peut être créé mais refusé au démarrage ; lui envoyer un message quand un autre finit.
 
 EFFETS (priorité) : teste comme un joueur et dis comment ça rend à l'écran (effet proposé, cibles, bouton, depuis la
 main ET le Cimetière). Un effet du Cimetière s'active en cliquant la carte ET avec le bouton en bas à gauche.
