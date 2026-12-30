@@ -611,6 +611,30 @@ class SeceHTest {
     }
 
     @Test
+    void onlyOneLapisSpecialSummonPerTurn() {
+        RealDuel d = clean(1);
+        CardInstance one = d.summonedMonster("Gem-Knight Lady Lapis Lazuli", 0), two = d.summonedMonster("Gem-Knight Lady Lapis Lazuli", 0);
+        d.e.state().moveCard(one, ZoneType.GRAVEYARD, 0, -1);
+        d.e.state().moveCard(two, ZoneType.GRAVEYARD, 0, -1);
+        CardInstance r1 = d.hand("Monster Reborn", 0), r2 = d.hand("Monster Reborn", 0);
+        d.activate(0, r1, one);
+        d.passAll();
+        d.settle();
+        assertFalse(d.offer(0, r2).map(a -> a.targetCandidates().contains(two.uid)).orElse(false));
+    }
+
+    @Test
+    void frozenJusticeIsOfferedOnTheRank5() {
+        RealDuel d = clean(1);
+        CardInstance base = xyzWith(d, "Number 14: Greedy Sarameya", 0, "Mystical Elf");
+        CardInstance j = extra(d, "Number 21: Frozen Lady Justice", 0);
+        assertTrue(d.e.xyzOptions(0).stream().anyMatch(o -> o.extraUid() == j.uid && o.materialUids().contains(base.uid)));
+        d.ok(0, new Action.ProcedureSummon(j.uid, List.of(base.uid), Action.ANY_ZONE));
+        d.settle();
+        assertEquals(1, now(d, j).overlayUnits().size(), "le seul Matériel est détaché, seul l'ancien Xyz reste");
+    }
+
+    @Test
     void lapisNeedsFusionFirstAndFusionMaterials() {
         assertTrue(com.ygocraft.engine.summon.MaterialRules.fusionFirst(RealDuel.card("Gem-Knight Lady Lapis Lazuli")));
         assertTrue(com.ygocraft.engine.summon.MaterialRules.fusion(RealDuel.card("Gem-Knight Lady Lapis Lazuli"),

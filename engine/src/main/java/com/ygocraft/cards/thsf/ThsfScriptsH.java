@@ -274,12 +274,10 @@ final class ThsfScriptsH {
                         .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.byBattle() && up(ctx.source())
                                 && ctx.destroyedByBattleThisTurn(ctx.source()).stream().anyMatch(c -> c.uid == d.uid()
                                         && c.zone() == ZoneType.GRAVEYARD && ctx.controllerWhenItLeftTheField(c) == ctx.opponent()))
-                        .cost(Cost.of(ctx -> ctx.source().overlayUnits().size() > 0, ctx -> {
+                        .cost(Cost.choose("ygocraft.select.detach", ctx -> ctx.source().overlayUnits(), 1, (ctx, unit) -> {
                             ctx.setCostValue(Math.max(0, ctx.destroyedByBattleThisTurn(ctx.source()).stream()
                                     .filter(c -> c.zone() == ZoneType.GRAVEYARD).mapToInt(ctx::originalAtk).max().orElse(0)));
-                            List<CardInstance> units = ctx.source().overlayUnits();
-                            ctx.detachMaterial(units.size() == 1 ? units.getFirst()
-                                    : ctx.select("ygocraft.select.detach", units, 1, 1).getFirst());
+                            ctx.detachMaterial(unit.getFirst());
                         }))
                         .resolve(ctx -> ctx.destroyAll(ctx.state().monstersOnField().stream()
                                 .filter(c -> c.isFaceUp() && ctx.effectiveAtk(c) <= ctx.costValue()).toList())));
