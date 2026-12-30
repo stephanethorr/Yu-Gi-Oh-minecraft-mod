@@ -458,6 +458,17 @@ public final class MaterialRules {
     public static boolean synchro(CardData synchro, List<CardData> materials, List<Integer> levels, List<Boolean> tuning,
                                   java.util.function.BiPredicate<Integer, String> also) {
         if (!isFrame(synchro, MonsterFrame.SYNCHRO) || materials.size() < 2 || !allMonsters(materials)) return false;
+        for (CardData mono : materials) {                              // Mono Synchron : les AUTRES, Niveau 4 max, comptent Niveau 1
+            if (!mono.text().contains("the other Synchro Material(s) must be Level 4 or lower Warrior or Machine-Type monsters")) continue;
+            List<Integer> real = levels;
+            for (int i = 0; i < materials.size(); i++) {
+                CardData o = materials.get(i);
+                if (o != mono && (real.get(i) > 4 || o.monster().race() != MonsterRace.WARRIOR && o.monster().race() != MonsterRace.MACHINE)) return false;
+            }
+            levels = java.util.stream.IntStream.range(0, materials.size())
+                    .mapToObj(i -> materials.get(i) == mono ? real.get(i) : 1).toList();
+            break;
+        }
         if (materials.stream().anyMatch(m -> !m.monster().hasLevel())) return false;
         if (materials.stream().anyMatch(m -> !m.monster().hasLevel())) return false;
         long tuners = tuning.stream().filter(t -> t).count();
@@ -626,6 +637,10 @@ public final class MaterialRules {
     private static final java.util.regex.Pattern XYZ_OVER_LOW = java.util.regex.Pattern.compile(
             "During your Main Phase 2, you can also Xyz Summon this card by using a Rank (\\d+) or lower Xyz Monster");
 
+    /** « … by using a Rank 6 Spellcaster-Type Xyz Monster you control as the Xyz Material » (Ebon Illusion Magician). */
+    private static final java.util.regex.Pattern XYZ_OVER_TYPED = java.util.regex.Pattern.compile(
+            "You can also Xyz Summon this card by using a Rank (\\d+) ([A-Za-z-]+)-Type Xyz Monster you control as the Xyz Material");
+
     public static boolean onlyInMainPhase2(CardData xyz) { return XYZ_OVER_LOW.matcher(xyz.text()).find(); }
 
     /** « … by using a "Constellar" Xyz Monster you control as the Xyz Material, other than "…" » (Ptolemy M7). */
@@ -650,6 +665,9 @@ public final class MaterialRules {
     /** Avec le Rang actuel du Matériel (réduit par Yellow-Bellied Oni). */
     public static boolean xyzOver(CardData xyz, CardData material, int rank) {
         if (xyzOverNamed(xyz, material)) return true;
+        var typed = XYZ_OVER_TYPED.matcher(xyz.text());
+        if (typed.find()) return material.isMonster() && material.monster().isXyz()
+                && rank == Integer.parseInt(typed.group(1)) && material.monster().race() == race(typed.group(2));
         var low = XYZ_OVER_LOW.matcher(xyz.text());
         if (low.find()) return material.isMonster() && material.monster().isXyz() && rank <= Integer.parseInt(low.group(1));
         var m = XYZ_OVER.matcher(xyz.text());

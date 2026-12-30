@@ -769,6 +769,9 @@ public interface EffectContext {
     /** « Reduce its Rank by n » : tant qu'il reste face recto sur le Terrain. */
     void reduceRank(CardInstance c, int n);
     /** {@code player} a-t-il Invoqué Spécialement ce tour un monstre d'un autre Type que {@code race} (Kidmodo Dragon) ? */
+    /** A activé ce tour un effet de monstre qui n'est pas de cet Attribut (activation annulée exclue). */
+    boolean activatedMonsterEffectOfOtherAttributeThisTurn(int player, com.ygocraft.engine.card.Attribute attribute);
+
     boolean specialSummonedOtherRaceThisTurn(int player, com.ygocraft.engine.card.MonsterRace race);
     /** {@code player} a-t-il Invoqué Spécialement ce tour un monstre hors de l'archétype (même parti depuis) ? */
     boolean specialSummonedOutsideArchetypeThisTurn(int player, String archetype);
