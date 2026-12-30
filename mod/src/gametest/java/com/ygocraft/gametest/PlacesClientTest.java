@@ -78,7 +78,7 @@ public final class PlacesClientTest implements FabricClientGameTest {
         ServerLevel level = pl.level();
         int tables = 0, chests = 0, boosters = 0;
         int minX = Integer.MAX_VALUE, minZ = Integer.MAX_VALUE, maxX = Integer.MIN_VALUE, maxZ = Integer.MIN_VALUE;
-        for (BlockPos p : BlockPos.betweenClosed(at.offset(-32, 0, -32), at.offset(32, 8, 32))) {
+        for (BlockPos p : BlockPos.betweenClosed(at.offset(-32, 0, -32), at.offset(32, 12, 32))) {
             var state = level.getBlockState(p);
             if (state.isAir() || p.getY() <= at.getY() - 1) continue;
             minX = Math.min(minX, p.getX()); maxX = Math.max(maxX, p.getX());
@@ -104,7 +104,8 @@ public final class PlacesClientTest implements FabricClientGameTest {
             case "shop" -> {
                 if (merchants.size() != 1 || !merchants.getFirst().isNoAi() || merchants.getFirst().getCustomName() == null)
                     throw new AssertionError("Boutique : vendeur " + merchants);
-                front = Vec3.directionFromRotation(0, merchants.getFirst().getYRot());
+                float yaw = merchants.getFirst().getYRot();
+                front = Vec3.directionFromRotation(0, yaw).add(Vec3.directionFromRotation(0, yaw - 90).scale(0.45));   // trois quarts, côté terrasse
             }
             case "arena" -> {
                 if (tables != 1 || duelists.size() != 1 || duelists.getFirst().getCustomName() == null
@@ -117,7 +118,8 @@ public final class PlacesClientTest implements FabricClientGameTest {
             }
         }
         front = front.normalize();
-        double dist = name.equals("arena") ? 17 : 12, height = name.equals("arena") ? 12 : 7;
+        double dist = switch (name) { case "arena" -> 23; case "shop" -> 15; default -> 12; };
+        double height = switch (name) { case "arena" -> 19; case "shop" -> 8; default -> 7; };
         Vec3 eye = center.add(front.scale(dist)).add(0, height, 0);
         double yaw = Math.toDegrees(Math.atan2(front.x, -front.z));
         double pitch = Math.toDegrees(Math.atan2(height - 1, dist));

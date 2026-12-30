@@ -26,87 +26,156 @@ public class PlacesStructures {
     }
 
     static Model shop() {
-        Model m = new Model(11, 8, 10);
-        m.fill(1, 0, 1, 9, 0, 7, "spruce_planks");
-        m.fill(0, 0, 8, 10, 0, 9, "stone_bricks");              // parvis
-        m.fill(0, 1, 0, 10, 7, 9, "air");
-        // murs : soubassement de pierre, murs de terre cuite, ossature d'épicéa
-        m.walls(1, 1, 1, 9, 1, 7, "stone_bricks");
-        m.walls(1, 2, 1, 9, 3, 7, "white_terracotta");
-        m.walls(1, 4, 1, 9, 4, 7, "stripped_spruce_log", "axis", "x");
-        for (int x : new int[] {1, 9}) for (int z : new int[] {1, 7}) m.fill(x, 1, z, x, 4, z, "spruce_log");
-        m.fill(5, 1, 7, 5, 2, 7, "air");                        // porte ouverte
-        for (int x : new int[] {2, 3, 7, 8}) m.set(x, 2, 7, "glass");
-        for (int z : new int[] {3, 4, 5}) { m.set(1, 2, z, "glass"); m.set(9, 2, z, "glass"); }
-        // toit à deux pans (faîte est-ouest)
-        for (int i = 0; i < 4; i++) {
-            m.fill(0, 4 + i, 8 - i, 10, 4 + i, 8 - i, "dark_oak_stairs", "facing", "north");
-            m.fill(0, 4 + i, i, 10, 4 + i, i, "dark_oak_stairs", "facing", "south");
-            if (i > 0) for (int x : new int[] {1, 9}) m.fill(x, 4 + i, i + 1, x, 4 + i, 7 - i, "spruce_planks");
+        Model m = new Model(15, 12, 13);
+        m.fill(0, 1, 0, 14, 11, 12, "air");
+        // parvis usé et plancher
+        for (int x = 0; x <= 10; x++) for (int z = 9; z <= 12; z++)
+            m.set(x, 0, z, mix(x, z, "stone_bricks", "stone_bricks", "mossy_stone_bricks", "cracked_stone_bricks", "cobblestone"));
+        for (int x = 1; x <= 9; x++) for (int z = 1; z <= 8; z++) m.set(x, 0, z, (x + z) % 2 == 0 ? "spruce_planks" : "dark_oak_planks");
+        // murs : soubassement, torchis, ossature
+        m.walls(1, 1, 1, 9, 1, 8, "cobblestone");
+        m.walls(1, 2, 1, 9, 3, 8, "white_terracotta");
+        m.walls(1, 4, 1, 9, 4, 8, "stripped_spruce_log", "axis", "x");
+        for (int x : new int[] {1, 9}) {
+            m.fill(x, 4, 2, x, 4, 7, "stripped_spruce_log", "axis", "z");
+            for (int z : new int[] {1, 4, 8}) m.fill(x, 1, z, x, 4, z, "spruce_log");
+            for (int z : new int[] {2, 3, 5, 6}) m.set(x, 2, z, "glass_pane");
         }
-        m.fill(0, 7, 4, 10, 7, 4, "dark_oak_slab");
-        // auvent rayé au-dessus de l'entrée
-        for (int x = 2; x <= 8; x++) m.set(x, 3, 8, x % 2 == 0 ? "red_wool" : "white_wool");
+        // devanture ouverte sur toute la largeur
+        m.fill(3, 1, 8, 7, 3, 8, "air");
+        for (int x : new int[] {2, 8}) m.fill(x, 1, 8, x, 4, 8, "spruce_log");
+        // pignons (devant et derrière) et toit à faîte nord-sud
+        for (int i = 0; i < 5; i++) {
+            for (int z : new int[] {1, 8}) m.fill(1 + i, 5 + i, z, 9 - i, 5 + i, z, i % 2 == 0 ? "spruce_planks" : "stripped_spruce_wood");
+            m.fill(i, 4 + i, 0, i, 4 + i, 9, "dark_prismarine_stairs", "facing", "east");
+            m.fill(10 - i, 4 + i, 0, 10 - i, 4 + i, 9, "dark_prismarine_stairs", "facing", "west");
+        }
+        m.fill(5, 9, 0, 5, 9, 9, "dark_prismarine_slab");
+        for (int x : new int[] {4, 5, 6}) m.set(x, 6, 8, "purple_stained_glass");
+        m.set(5, 7, 8, "purple_stained_glass");
+        // cheminée qui fume
+        m.fill(2, 1, 2, 2, 8, 2, "bricks");
+        m.set(2, 9, 2, "campfire");
+        // auvent rayé sur poteaux
+        for (int x = 2; x <= 8; x++) m.set(x, 4, 9, x % 2 == 0 ? "red_wool" : "white_wool");
+        for (int x : new int[] {2, 8}) m.fill(x, 1, 9, x, 3, 9, "spruce_fence");
+        m.set(3, 3, 9, "lantern", "hanging", "true");
+        m.set(7, 3, 9, "lantern", "hanging", "true");
         // comptoir, étagères, réserve
-        m.fill(3, 1, 3, 7, 1, 3, "barrel", "facing", "up");
-        m.fill(2, 1, 2, 2, 3, 2, "bookshelf");
-        m.fill(8, 1, 2, 8, 3, 2, "bookshelf");
-        m.set(3, 2, 3, "amethyst_cluster", "facing", "up");
-        m.set(7, 2, 3, "flower_pot");
+        m.fill(3, 1, 6, 6, 1, 6, "barrel", "facing", "up");
+        m.set(3, 2, 6, "amethyst_cluster", "facing", "up");
+        m.set(6, 2, 6, "candle", "candles", "3", "lit", "true");
+        m.fill(3, 1, 2, 7, 3, 2, "bookshelf");
+        m.set(5, 2, 2, "gold_block");
+        m.fill(8, 1, 5, 8, 2, 5, "barrel", "facing", "west");
         m.chest(8, 1, 3, "west", "shop");
-        m.fill(3, 1, 5, 7, 1, 6, "red_carpet");
-        m.set(5, 3, 4, "lantern", "hanging", "true");
-        m.set(5, 4, 4, "spruce_fence");
-        m.set(5, 5, 4, "spruce_fence");
-        m.set(5, 6, 4, "spruce_planks");
-        m.set(1, 1, 9, "lantern");
-        m.set(9, 1, 9, "lantern");
-        m.entity(5.5, 1, 2.5, 0f, Map.of("id", "ygocraft:merchant", "NoAI", (byte) 1, "Silent", (byte) 1,
+        m.fill(4, 1, 7, 6, 1, 8, "red_carpet");
+        m.set(3, 4, 5, "shroomlight");
+        m.set(7, 4, 5, "shroomlight");
+        // grande carte en enseigne
+        m.fill(0, 1, 11, 2, 5, 11, "smooth_quartz");
+        m.fill(0, 2, 11, 2, 4, 11, "purple_wool");
+        m.set(1, 3, 11, "gold_block");
+        m.set(0, 4, 11, "yellow_wool");
+        m.set(2, 2, 11, "yellow_wool");
+        // jardinières, caisses
+        for (int z = 2; z <= 7; z++) if (z != 4) m.set(0, 1, z, "flowering_azalea_leaves", "persistent", "true");
+        m.set(9, 1, 9, "barrel", "facing", "up");
+        m.set(10, 1, 9, "barrel", "facing", "south");
+        m.set(9, 2, 9, "potted_red_tulip");
+        // terrasse de jeu à l'est : table, deux sièges, toile tendue
+        for (int x = 10; x <= 14; x++) for (int z = 2; z <= 8; z++) m.set(x, 0, z, "spruce_planks");
+        for (int x : new int[] {11, 14}) for (int z : new int[] {3, 7}) m.fill(x, 1, z, x, 3, z, "spruce_fence");
+        for (int x = 11; x <= 14; x++) for (int z = 3; z <= 7; z++)
+            if (x == 11 || x == 14 || z == 3 || z == 7) m.set(x, 4, z, (x + z) % 2 == 0 ? "purple_wool" : "white_wool");
+        m.set(12, 1, 5, "ygocraft:duel_table");
+        m.set(12, 1, 4, "spruce_stairs", "facing", "north");
+        m.set(12, 1, 6, "spruce_stairs", "facing", "south");
+        m.set(14, 1, 8, "lantern");
+        m.set(14, 1, 2, "composter");
+        m.entity(5.5, 1, 4.5, 0f, Map.of("id", "ygocraft:merchant", "NoAI", (byte) 1, "Silent", (byte) 1,
                 "PersistenceRequired", (byte) 1, "CustomName", Map.of("translate", "entity.ygocraft.merchant"),
                 "CustomNameVisible", (byte) 1));
         return m;
     }
 
     static Model arena() {
-        Model m = new Model(19, 8, 19);
-        m.fill(0, 1, 0, 18, 7, 18, "air");
-        for (int x = 0; x <= 18; x++) for (int z = 0; z <= 18; z++) {
-            int d = (x - 9) * (x - 9) + (z - 9) * (z - 9);
-            m.set(x, 0, z, d <= 9 ? "purpur_block" : d <= 16 ? "gold_block" : d <= 49 ? "polished_blackstone"
-                    : d <= 64 ? "chiseled_polished_blackstone" : "stone_bricks");
+        Model m = new Model(27, 12, 27);
+        final int c = 13;
+        m.fill(0, 1, 0, 26, 11, 26, "air");
+        for (int x = 0; x <= 26; x++) for (int z = 0; z <= 26; z++) {
+            int dx = x - c, dz = z - c;
+            double d = Math.sqrt(dx * dx + dz * dz);
+            if (d > 13.4) continue;
+            String out = Math.abs(dx) > Math.abs(dz) ? (dx > 0 ? "east" : "west") : (dz > 0 ? "south" : "north");
+            m.set(x, 0, z, d <= 8.4 ? mix(x, z, "smooth_sandstone", "smooth_sandstone", "cut_sandstone", "sandstone")
+                    : d <= 9.4 ? "chiseled_sandstone" : "stone_bricks");
+            if (d <= 5.3) {                                                  // plateau : camp rouge, camp bleu
+                m.set(x, 1, z, d > 4.3 ? "chiseled_polished_blackstone" : dx == 0 ? "gold_block"
+                        : dx < 0 ? "red_nether_bricks" : "dark_prismarine");
+            } else if (d > 8.4 && d <= 9.4) {
+                m.set(x, 1, z, "sandstone_wall");
+            } else if (d > 9.4 && d <= 12.4) {                               // trois rangs de gradins
+                int rank = d <= 10.4 ? 1 : d <= 11.4 ? 2 : 3;
+                for (int y = 1; y < rank; y++) m.set(x, y, z, "stone_bricks");
+                m.set(x, rank, z, mix(x, z, "stone_brick_stairs", "stone_brick_stairs", "mossy_stone_brick_stairs"), "facing", out);
+            } else if (d > 12.4) {                                           // mur extérieur à arcades
+                double sector = Math.atan2(dz, dx) / (Math.PI / 8);
+                boolean pillar = Math.abs(sector - Math.round(sector)) < 0.2;
+                m.fill(x, 1, z, x, 4, z, mix(x, z, "stone_bricks", "stone_bricks", "cracked_stone_bricks", "mossy_stone_bricks"));
+                if (pillar) {
+                    m.fill(x, 1, z, x, 8, z, "quartz_pillar");
+                    m.set(x, 9, z, "chiseled_quartz_block");
+                    m.set(x, 10, z, "lantern");
+                } else {
+                    m.set(x, 7, z, "smooth_sandstone");
+                    if (Math.floorMod((int) Math.floor(sector), 2) == 0) m.set(x, 6, z, dx < 0 ? "red_wool" : "blue_wool");
+                }
+            }
         }
-        // gradins est et ouest (deux rangs)
-        for (int z = 4; z <= 14; z++) {
-            m.set(2, 1, z, "stone_brick_stairs", "facing", "west");
-            m.set(1, 1, z, "stone_bricks");
-            m.set(1, 2, z, "stone_brick_stairs", "facing", "west");
-            m.set(16, 1, z, "stone_brick_stairs", "facing", "east");
-            m.set(17, 1, z, "stone_bricks");
-            m.set(17, 2, z, "stone_brick_stairs", "facing", "east");
+        // entrée au sud, entre deux tours
+        for (int x = c - 1; x <= c + 1; x++) for (int z = c + 8; z <= 26; z++) {
+            m.set(x, 0, z, "polished_blackstone");
+            m.fill(x, 1, z, x, 5, z, "air");
         }
-        // colonnes d'angle avec lanternes
-        for (int x : new int[] {2, 16}) for (int z : new int[] {2, 16}) {
-            m.fill(x, 1, z, x, 4, z, "quartz_pillar");
-            m.set(x, 5, z, "chiseled_quartz_block");
-            m.set(x, 6, z, "lantern");
+        for (int x : new int[] {c - 2, c + 2}) {
+            m.fill(x, 1, 25, x, 8, 26, "polished_blackstone_bricks");
+            m.set(x, 9, 26, "soul_lantern");
         }
-        // estrade du champion, au nord, sous un fronton ; le repère « champion » est posé dessus
-        m.fill(6, 1, 1, 12, 1, 3, "polished_blackstone_bricks");
-        m.fill(7, 1, 4, 11, 1, 4, "polished_blackstone_brick_stairs", "facing", "north");
-        for (int x : new int[] {6, 12}) m.fill(x, 2, 1, x, 4, 1, "quartz_pillar");
-        m.fill(6, 5, 1, 12, 5, 1, "quartz_block");
-        m.fill(8, 6, 1, 10, 6, 1, "quartz_slab");
-        m.set(9, 5, 1, "gold_block");
-        m.fill(8, 2, 1, 10, 4, 1, "purple_wool");
-        m.chest(11, 2, 2, "south", "arena");
-        m.entity(9.5, 2, 2.5, 0f, Map.of("id", "minecraft:marker", "Tags", List.of("ygocraft.places.champion")));
-        // la table de duel au centre et le duelliste de l'arène
-        m.set(9, 1, 9, "ygocraft:duel_table");
-        m.entity(9.5, 1, 6.5, 0f, Map.of("id", "ygocraft:duelist", "Tags", List.of("ygocraft.places.resident"),
+        m.fill(c - 1, 6, 26, c + 1, 7, 26, "polished_blackstone_bricks");
+        m.set(c, 7, 26, "gold_block");
+        // loge du champion au nord, escalier, trône et dais ; le repère « champion » est posé dessus
+        m.fill(c - 3, 1, 1, c + 3, 2, 4, "polished_blackstone_bricks");
+        m.fill(c - 3, 3, 1, c + 3, 3, 4, "polished_blackstone");
+        m.fill(c - 3, 4, 1, c + 3, 7, 4, "air");
+        for (int i = 0; i < 3; i++) {
+            m.fill(c - 1, 1, 7 - i, c + 1, 1 + i, 7 - i, "polished_blackstone_bricks");
+            m.fill(c - 1, 1 + i, 7 - i, c + 1, 1 + i, 7 - i, "polished_blackstone_brick_stairs", "facing", "north");
+        }
+        m.fill(c - 2, 4, 1, c + 2, 7, 1, "purple_wool");
+        for (int x : new int[] {c - 3, c + 3}) {
+            m.fill(x, 4, 1, x, 8, 1, "quartz_pillar");
+            m.fill(x, 4, 4, x, 8, 4, "quartz_pillar");
+        }
+        m.fill(c - 3, 9, 1, c + 3, 9, 4, "quartz_slab");
+        m.set(c, 8, 1, "gold_block");
+        m.set(c, 4, 2, "quartz_stairs", "facing", "north");
+        m.chest(c + 2, 4, 2, "south", "arena");
+        m.entity(c + 0.5, 4, 3.5, 0f, Map.of("id", "minecraft:marker", "Tags", List.of("ygocraft.places.champion")));
+        // la table de duel au centre, les feux de chaque camp et le duelliste de l'arène
+        m.set(c, 2, c, "ygocraft:duel_table");
+        for (int z : new int[] {c - 3, c + 3}) {
+            m.set(c - 3, 2, z, "lantern");
+            m.set(c + 3, 2, z, "soul_lantern");
+        }
+        m.entity(c + 0.5, 2, c - 2.5, 0f, Map.of("id", "ygocraft:duelist", "Tags", List.of("ygocraft.places.resident"),
                 "PersistenceRequired", (byte) 1));
-        // portail d'entrée au sud
-        for (int x : new int[] {6, 12}) { m.fill(x, 1, 17, x, 3, 17, "stone_brick_wall"); m.set(x, 4, 17, "lantern"); }
         return m;
+    }
+
+    /** Matériau varié mais toujours le même d'une génération à l'autre. */
+    static String mix(int x, int z, String... blocks) {
+        return blocks[Math.floorMod(x * 31 + z * 17 + x * z * 7, blocks.length)];
     }
 
     static Model ruins() {
