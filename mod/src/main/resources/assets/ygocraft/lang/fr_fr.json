@@ -416,6 +416,8 @@
   "ygocraft.ui.pick.discard": "Cartes à défausser : %s / %s",
   "ygocraft.ui.replay": "Rejeu !",
   "ygocraft.duel.error.discard": "Choisissez exactement le nombre de cartes demandé dans votre main.",
+  "block.ygocraft.duel_lift": "Élévateur de duel",
+  "ygocraft.lift.height": "Hauteur de l'élévateur : %s blocs",
   "block.ygocraft.duel_table": "Table de duel",
   "ygocraft.table.sat": "Vous vous asseyez à la Table de duel (place %s). En attente d'un adversaire… (Maj + clic droit : duel d'entraînement contre le bot)",
   "ygocraft.table.stood": "Vous quittez la Table de duel.",

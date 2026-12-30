@@ -179,8 +179,8 @@ public class PlacesStructures {
      * 5 zones Magie/Piège et 5 zones Monstre (une zone = une carte de 2 × 3 blocs), séparées par une ligne au milieu.
      */
     static Model zone() {
-        Model m = new Model(22, 15, 35);
-        m.fill(0, 1, 0, 21, 14, 34, "air");
+        Model m = new Model(22, 19, 35);
+        m.fill(0, 1, 0, 21, 18, 34, "air");
         for (int x = 2; x <= 19; x++) for (int z = 4; z <= 30; z++) {
             if ((x == 2 || x == 19) && (z == 4 || z == 30)) continue;                    // coins coupés
             boolean edge = x == 2 || x == 19 || z <= 7 || z >= 27;
@@ -204,24 +204,26 @@ public class PlacesStructures {
             m.set(x, 2, 17, "gold_block");
             for (int z : new int[] {11, 12, 13, 21, 22, 23}) m.set(x, 2, z, "black_concrete");
         }
-        camp(m, 7, 4, 14, "blue_concrete", "light_blue_concrete", "south");
-        camp(m, 27, 30, 7, "red_concrete", "pink_concrete", "north");
-        // escaliers d'accès, à chaque bout
-        for (int i = 0; i < 4; i++) for (int x = 9; x <= 12; x++) {
-            if (i > 0) { m.fill(x, 1, i, x, i, i, "gray_concrete"); m.fill(x, 1, 34 - i, x, i, 34 - i, "gray_concrete"); }
-            m.set(x, 1 + i, i, "polished_andesite_stairs", "facing", "south");
-            m.set(x, 1 + i, 34 - i, "polished_andesite_stairs", "facing", "north");
+        camp(m, 7, 4, "blue_concrete", "light_blue_concrete", "south");
+        camp(m, 27, 30, "red_concrete", "pink_concrete", "north");
+        // échelles sur les flancs : l'accès au terrain
+        for (int z : new int[] {9, 25}) {
+            m.fill(1, 1, z, 1, 3, z, "ladder", "facing", "west");
+            m.fill(20, 1, z, 20, 3, z, "ladder", "facing", "east");
         }
+        // un élévateur derrière chaque tour, au ras du sol : il monte jusqu'à son sommet
+        m.set(10, 0, 3, "ygocraft:duel_lift", "height", "11", "up", "false");
+        m.set(11, 0, 31, "ygocraft:duel_lift", "height", "11", "up", "false");
         // quatre mâts lumineux
         for (int x : new int[] {1, 20}) for (int z : new int[] {4, 30}) {
             String color = z == 4 ? "blue_concrete" : "red_concrete", light = z == 4 ? "pearlescent_froglight" : "ochre_froglight";
-            m.fill(x, 0, z, x, 8, z, "andesite_wall");
-            m.set(x, 9, z, color);
-            m.fill(x, 10, z - 1, x, 13, z + 1, color);
-            m.fill(x, 11, z, x, 13, z, light);
+            m.fill(x, 0, z, x, 12, z, "andesite_wall");
+            m.set(x, 13, z, color);
+            m.fill(x, 14, z - 1, x, 17, z + 1, color);
+            m.fill(x, 15, z, x, 17, z, light);
         }
         m.set(10, 4, 17, "ygocraft:duel_table");
-        m.chest(9, 8, 29, "north", "zone");
+        m.chest(9, 12, 29, "north", "zone");
         m.entity(11.0, 4, 10.5, 0f, Map.of("id", "ygocraft:duelist", "Tags", List.of("ygocraft.places.resident"),
                 "PersistenceRequired", (byte) 1));
         return m;
@@ -233,28 +235,20 @@ public class PlacesStructures {
         m.fill(x, 3, z, x + 1, 3, z + 2, block);
     }
 
-    /**
-     * Un bout de la zone : la tour-pupitre du duelliste (sommet à y = 7), {@code front} = rangée côté terrain,
-     * {@code steps} = colonne de l'escalier qui monte du sol du camp au sommet.
-     */
-    static void camp(Model m, int front, int back, int steps, String color, String stripe, String facing) {
+    /** Un bout de la zone : la tour-pupitre du duelliste (sommet à y = 11), {@code front} = rangée côté terrain. */
+    static void camp(Model m, int front, int back, String color, String stripe, String facing) {
         int step = front < back ? 1 : -1;                    // du terrain vers l'extérieur
-        for (int x = 8; x <= 13; x++) for (int z = front; z != back + step; z += step) m.fill(x, 4, z, x, 7, z, color);
-        for (int x = 9; x <= 12; x++) m.fill(x, 6, front - step, x, 7, front - step, color);     // nez en surplomb
+        for (int x = 8; x <= 13; x++) for (int z = front; z != back + step; z += step) m.fill(x, 4, z, x, 11, z, color);
+        for (int x = 9; x <= 12; x++) m.fill(x, 9, front - step, x, 11, front - step, color);    // nez en surplomb
         for (int x : new int[] {9, 12}) {                    // bandes claires sur les deux faces
-            m.fill(x, 4, back, x, 7, back, stripe);
-            m.fill(x, 6, front - step, x, 7, front - step, stripe);
+            m.fill(x, 4, back, x, 11, back, stripe);
+            m.fill(x, 9, front - step, x, 11, front - step, stripe);
         }
-        for (int x = 10; x <= 11; x++) m.set(x, 6, back, "black_concrete");
+        for (int x = 10; x <= 11; x++) m.set(x, 10, back, "black_concrete");
         // au sommet : garde-corps côté terrain, pupitre et poignées
-        for (int x = 9; x <= 12; x++) m.set(x, 8, front - step, x == 9 || x == 12 ? stripe : color);
-        for (int x = 10; x <= 11; x++) m.set(x, 8, front, "polished_blackstone_stairs", "facing", facing, "half", "top");
-        for (int x : new int[] {8, 13}) m.fill(x, 8, front, x, 8, front + step, "iron_bars");
-        for (int i = 0; i < 3; i++) {
-            int z = back - i * step;
-            if (i > 0) m.fill(steps, 4, z, steps, 3 + i, z, color);
-            m.set(steps, 4 + i, z, "polished_andesite_stairs", "facing", facing);
-        }
+        for (int x = 9; x <= 12; x++) m.set(x, 12, front - step, x == 9 || x == 12 ? stripe : color);
+        for (int x = 10; x <= 11; x++) m.set(x, 12, front, "polished_blackstone_stairs", "facing", facing, "half", "top");
+        for (int x : new int[] {8, 13}) m.fill(x, 12, front, x, 12, front + step, "iron_bars");
     }
 
     /** Matériau varié mais toujours le même d'une génération à l'autre. */

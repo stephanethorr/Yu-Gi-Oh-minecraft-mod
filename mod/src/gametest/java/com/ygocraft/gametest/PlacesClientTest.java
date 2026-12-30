@@ -51,6 +51,7 @@ public final class PlacesClientTest implements FabricClientGameTest {
                 ctx.waitTicks(40);
                 world.getConnection().waitForChunksRender();
                 ctx.takeScreenshot("places_" + name);
+                if (name.equals("zone")) lift(ctx, world, at);
                 if (name.equals("shop")) {                           // le vendeur, de près, sous l'auvent
                     world.getServer().runOnServer(server -> {
                         var m = player(server).level().getEntitiesOfClass(MerchantEntity.class, new AABB(at).inflate(32)).getFirst();
@@ -63,6 +64,43 @@ public final class PlacesClientTest implements FabricClientGameTest {
             }
         }
         generation(ctx);
+    }
+
+    /** Poser le pied sur un élévateur fait monter le joueur au sommet de la tour ; y reposer le pied le redescend. */
+    private static void lift(ClientGameTestContext ctx, TestSingleplayerContext world, BlockPos at) {
+        BlockPos base = world.getServer().computeOnServer(server -> {
+            ServerLevel level = player(server).level();
+            for (BlockPos p : BlockPos.betweenClosed(at.offset(-32, -1, -32), at.offset(32, -1, 32)))
+                if (level.getBlockState(p).is(Places.DUEL_LIFT)) return p.immutable();
+            throw new AssertionError("Zone de duel : aucun élévateur");
+        });
+        double ground = base.getY() + 1, top = base.getY() + 12;
+        world.getServer().runOnServer(server -> run(server, "gamemode survival @a"));
+        stepOn(world, base.getX(), ground, base.getZ());
+        ctx.waitTicks(25);
+        double middle = ctx.computeOnClient(mc -> mc.player.getY());
+        if (middle < ground + 2 || middle > top - 2) throw new AssertionError("Élévateur à mi-course : y = " + middle);
+        ctx.takeScreenshot("places_zone_elevateur");
+        ctx.waitTicks(60);
+        arrived(ctx, world, base.above(11), top);
+        world.getServer().runOnServer(server -> run(server, "tp @a ~ ~ " + (base.getZ() + (base.getZ() < at.getZ() ? 1.5 : -0.5))));
+        ctx.waitTicks(10);                                   // descendu du bloc, sur la tour
+        stepOn(world, base.getX(), top, base.getZ());
+        ctx.waitTicks(90);
+        arrived(ctx, world, base, ground);
+        world.getServer().runOnServer(server -> run(server, "gamemode spectator @a"));
+    }
+
+    private static void stepOn(TestSingleplayerContext world, int x, double y, int z) {
+        world.getServer().runOnServer(server -> run(server, String.format(Locale.ROOT, "tp @a %.1f %.2f %.1f 0 75", x + 0.5, y, z + 0.5)));
+    }
+
+    private static void arrived(ClientGameTestContext ctx, TestSingleplayerContext world, BlockPos block, double feet) {
+        double y = ctx.computeOnClient(mc -> mc.player.getY());
+        boolean there = world.getServer().computeOnServer(server -> player(server).level().getBlockState(block).is(Places.DUEL_LIFT));
+        float health = ctx.computeOnClient(mc -> mc.player.getHealth());
+        if (!there || Math.abs(y - feet) > 0.1 || health < 20)
+            throw new AssertionError("Élévateur : bloc arrivé " + there + ", joueur y = " + y + " (attendu " + feet + "), vie " + health);
     }
 
     /** Un vrai villageois sans métier, contre une Table d'échange, devient de lui-même Marchand de boosters. */
@@ -111,7 +149,7 @@ public final class PlacesClientTest implements FabricClientGameTest {
         ServerLevel level = pl.level();
         int tables = 0, chests = 0, boosters = 0;
         int minX = Integer.MAX_VALUE, minZ = Integer.MAX_VALUE, maxX = Integer.MIN_VALUE, maxZ = Integer.MIN_VALUE;
-        for (BlockPos p : BlockPos.betweenClosed(at.offset(-32, 0, -32), at.offset(32, 12, 32))) {
+        for (BlockPos p : BlockPos.betweenClosed(at.offset(-32, 0, -32), at.offset(32, 20, 32))) {
             var state = level.getBlockState(p);
             if (state.isAir() || p.getY() <= at.getY() - 1) continue;
             minX = Math.min(minX, p.getX()); maxX = Math.max(maxX, p.getX());
@@ -155,8 +193,8 @@ public final class PlacesClientTest implements FabricClientGameTest {
             }
         }
         front = front.normalize();
-        double dist = switch (name) { case "arena" -> 23; case "shop" -> 15; case "zone" -> 24; default -> 12; };
-        double height = switch (name) { case "arena" -> 19; case "shop" -> 8; case "zone" -> 16; default -> 7; };
+        double dist = switch (name) { case "arena" -> 23; case "shop" -> 15; case "zone" -> 30; default -> 12; };
+        double height = switch (name) { case "arena" -> 19; case "shop" -> 8; case "zone" -> 18; default -> 7; };
         Vec3 eye = center.add(front.scale(dist)).add(0, height, 0);
         double yaw = Math.toDegrees(Math.atan2(front.x, -front.z));
         double pitch = Math.toDegrees(Math.atan2(height - 1, dist));
