@@ -995,6 +995,8 @@ public final class EffectParts {
         DESTROYED_WHEN_FLIP_SUMMONED,
         /** règle propre : la procédure « by banishing … you control » prend les monstres de son Terrain, pas du Cimetière (Vampire Genesis) */
         PROCEDURE_BANISHES_FROM_FIELD,
+        /** la procédure par bannissement d'un monstre concerné peut AUSSI bannir les monstres concernés de votre Terrain (Void Expansion) */
+        PROCEDURE_ALSO_BANISHES_OWN_FIELD,
         /** Fusion contact : les matériels sont mélangés au Deck au lieu d'être bannis (Neos) ; filtre non utilisé */
         CONTACT_MATERIALS_TO_DECK,
         /** 1 attaque de plus par exemplaire de cette carte dans le Cimetière de son contrôleur (Chain Thrasher) */
@@ -1201,6 +1203,8 @@ public final class EffectParts {
         ONE_FEWER_TRIBUTE_SUMMON,
         /** « ce tour » : le joueur ne peut pas Invoquer Spécialement les monstres du filtre (Brotherhood of the Fire Fist - Horse Prince) */
         CONTROLLER_CANNOT_SPECIAL_SUMMON_MATCHING,
+        /** « ce tour » : le joueur ne peut Invoquer Spécialement que par Pendule (Pot of Riches) */
+        CONTROLLER_CANNOT_SPECIAL_SUMMON_EXCEPT_PENDULUM,
         /** « ce tour » : le joueur ne peut pas Invoquer Normalement (Pose permise) les monstres du filtre (Lion Emperor) */
         CONTROLLER_CANNOT_NORMAL_SUMMON_MATCHING,
         /** chaque joueur Invoque au plus 2 fois par tour (Summon Limit) ; filtre non utilisé */
@@ -1338,6 +1342,8 @@ public final class EffectParts {
         GRAVE_BANISH_SUBSTITUTE,
         /** « If this card would be destroyed by a card effect, you can banish 1 … from your GY instead » : jamais au combat (Laval the Greater) */
         GRAVE_BANISH_SUBSTITUTE_VS_EFFECT,
+        /** « if [filtre] monster(s) you control would be destroyed by a card effect, you can banish THIS card from your GY instead » (Void Seer) */
+        BANISH_SELF_INSTEAD_OF_EFFECT,
         /** « if this card would be destroyed by your opponent's card effect, you can discard 1 card instead » (Clear Vice Dragon) */
         DISCARD_INSTEAD_OF_OPPONENT_EFFECT,
         /**

@@ -1767,6 +1767,24 @@ public final class DuelEngine {
                 && procedureZone(player, (int) chosen.stream().filter(c -> c.zone() == ZoneType.MONSTER_ZONE && c.controller() == player).count());
     }
 
+    /** Les monstres du Terrain que Void Expansion permet de bannir à la place de ceux du Cimetière (ou avec eux). */
+    private List<CardInstance> withOwnFieldPayments(int player, CardInstance m, List<CardInstance> options) {
+        var kind = EffectParts.RestrictionKind.PROCEDURE_ALSO_BANISHES_OWN_FIELD;
+        if (!anyDeclares(kind)) return options;
+        List<CardInstance> out = new ArrayList<>(options);
+        for (CardInstance src : state.allCards()) {
+            if (src.controller() != player || !src.zone().isOnField() || !src.isFaceUp() || !mayDeclare(src, kind) || effectsNegated(src)) continue;
+            for (EffectDefinition e : effectsOf(src)) {
+                if (e.restriction() == null || e.restriction().kind() != kind) continue;
+                Ctx k = new Ctx(src, player, List.of());
+                if (!e.restriction().affected().test(k, m)) continue;
+                for (CardInstance f : state.player(player).monsters())
+                    if (!out.contains(f) && e.restriction().affected().test(k, f)) out.add(f);
+            }
+        }
+        return out;
+    }
+
     /** {@code probe} : vérifie seulement que les cartes à payer existent, sans ouvrir la demande (marqueur de l'écran). */
     private String banishingProcedure(int player, CardInstance m, EffectParts.SummonProcedure proc, boolean probe) {
         Ctx ctx = new Ctx(m, player, List.of());
@@ -1797,6 +1815,7 @@ public final class DuelEngine {
                 .filter(c -> !c.isToken() && ctx.canReachGraveyard(c))                  // « by sending … to the GY »
                 .filter(c -> (c != m || hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_CHECKS_CHOSEN)) && (c.controller() == player || c.zone().isOnField() && hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_SENDS_OPPONENT_CARDS))
                         && (c.zone().isOnField() || c.zone() == ZoneType.HAND) && proc.banishFilter().test(ctx, c)).toList();
+        if (!proc.sends() && !banishForbidden(player)) options = withOwnFieldPayments(player, m, options);     // Void Expansion
         if (options.size() < proc.banishCount()) return E_MATERIALS;
         if (hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_CHECKS_CHOSEN) && !proc.materials().test(ctx, options)) return E_MATERIALS;
         if (hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_DISTINCT_NAMES)
@@ -1887,6 +1906,7 @@ public final class DuelEngine {
     }
 
     private final int[] nonXyzSummonTurn = {-1, -1};                    // Message in a Bottle
+    private final int[] nonPendulumTurn = {-1, -1};                     // Pot of Riches : Invocation Spéciale non Pendule
     private final int[] specialSummonTurn = {-1, -1};                   // Scary Moth : dernier tour d'Invocation Spéciale
     private final List<Object[]> specialSummonData = new ArrayList<>();   // {tour, joueur, carte} : survit au départ du monstre
     private final List<int[]> specialSummonOrigins = new ArrayList<>();  // {tour, joueur, uid, hors Extra Deck, Type}
@@ -1904,9 +1924,12 @@ public final class DuelEngine {
     }
 
     /** « You cannot Special Summon … » ce tour-ci : sauf par la carte elle-même (Pot of Duality) ou par une carte du même nom. */
+    private boolean pendulumSummoning;                        // Pot of Riches : l'Invocation Pendule reste permise
+
     private boolean floatingSpecialSummonBan(int player) {
         return floatingRestrictions.stream().anyMatch(f -> (int) f[4] == player && (int) f[0] >= state.turnNumber()
-                && (f[1] == EffectParts.RestrictionKind.CONTROLLER_CANNOT_SPECIAL_SUMMON
+                && (f[1] == EffectParts.RestrictionKind.CONTROLLER_CANNOT_SPECIAL_SUMMON_EXCEPT_PENDULUM && !pendulumSummoning
+                || f[1] == EffectParts.RestrictionKind.CONTROLLER_CANNOT_SPECIAL_SUMMON
                         && (resolving == null || resolving.source() != f[3])
                 || f[1] == EffectParts.RestrictionKind.CONTROLLER_CANNOT_SPECIAL_SUMMON_EXCEPT_SAME_NAME
                         && (resolving == null || !resolving.source().data.name().equals(((CardInstance) f[3]).data.name()))));
@@ -2120,6 +2143,11 @@ public final class DuelEngine {
 
     /** Monstres que {@code player} peut Invoquer par Pendule maintenant (main et Extra Deck face recto) ; vide sinon. */
     public List<Integer> pendulumCandidates(int player) {
+        pendulumSummoning = true;
+        try { return pendulumCandidatesNow(player); } finally { pendulumSummoning = false; }
+    }
+
+    private List<Integer> pendulumCandidatesNow(int player) {
         PlayerState ps = state.player(player);
         List<CardInstance> scales = ps.pendulumScales();
         if (scales.size() < 2 || ps.pendulumSummonUsed() || summonForbidden(true, player)) return List.of();
@@ -2137,6 +2165,11 @@ public final class DuelEngine {
     public int pendulumScale(int uid) { return scaleOf(state.card(uid)); }
 
     private String pendulumSummon(int player, List<Integer> uids, List<Integer> zones) {
+        pendulumSummoning = true;
+        try { return pendulumSummonNow(player, uids, zones); } finally { pendulumSummoning = false; }
+    }
+
+    private String pendulumSummonNow(int player, List<Integer> uids, List<Integer> zones) {
         String err = requireOpenMainPhase(player);
         if (err != null) return err;
         PlayerState ps = state.player(player);
@@ -4904,6 +4937,12 @@ public final class DuelEngine {
                     if (e.restriction().affected().test(new Ctx(m, m.controller(), List.of()), h)) out.add(h);
             }
         if (destroyGroup.size() <= 1) out.addAll(ritualGraveSavers(m));      // Hymn of Light (groupe : savedByGraveRitual)
+        if (!battle && !noBanishing() && m.zone() == ZoneType.MONSTER_ZONE)   // Void Seer : se bannir du Cimetière à la place
+            for (CardInstance g : state.player(m.controller()).graveyard())
+                if (mayDeclare(g, EffectParts.RestrictionKind.BANISH_SELF_INSTEAD_OF_EFFECT))
+                    for (EffectDefinition e : effectsOf(g))
+                        if (e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.BANISH_SELF_INSTEAD_OF_EFFECT
+                                && e.restriction().affected().test(new Ctx(g, m.controller(), List.of()), m)) { out.add(g); break; }
         if (!noBanishing() && m.isFaceUp() && !effectsNegated(m) && hasOwnRule(m, EffectParts.RestrictionKind.EQUIP_GRAVE_BANISH_SUBSTITUTE))
             for (CardInstance g : state.player(m.controller()).graveyard())     // Life Stream Dragon
                 if (g.data.isSpell() && g.data.spellType() == SpellType.EQUIP) out.add(g);
@@ -5193,6 +5232,7 @@ public final class DuelEngine {
                 successCount[s.player()]++;
                 if (occasionSeen.add(s.player())) occasionCount[s.player()]++;
                 if (s.type().isSpecial()) specialSummonTurn[s.player()] = state.turnNumber();
+                if (s.type().isSpecial() && s.type() != SummonType.PENDULUM) nonPendulumTurn[s.player()] = state.turnNumber();
                 if (s.type().isSpecial()) {
                     Object[] from = arrivedFrom.get(s.uid());
                     specialSummonData.add(new Object[]{state.turnNumber(), s.player(), state.card(s.uid())});
@@ -6322,6 +6362,9 @@ public final class DuelEngine {
 
     private boolean damageBlocked(int player, CardInstance src, boolean battle) {
         if (ruleOfOpponentOf(player, EffectParts.RestrictionKind.OPPONENT_TAKES_NO_DAMAGE)) return true;
+        for (Object[] f : floatingRestrictions)                       // « your opponent takes no damage this turn » (A Wild Monster Appears!)
+            if ((int) f[0] >= state.turnNumber() && f[1] == EffectParts.RestrictionKind.OPPONENT_TAKES_NO_DAMAGE
+                    && (int) f[4] == DuelState.opponentOf(player)) return true;
         if (src == null) return false;
         for (Object[] f : floatingRestrictions)
             if ((int) f[0] >= state.turnNumber() && (int) f[4] == player && blocksDamage((EffectParts.RestrictionKind) f[1], battle)
@@ -6720,8 +6763,16 @@ public final class DuelEngine {
         }
     }
 
+    private final Map<Integer, int[]> ownShields = new HashMap<>();   // uid → {incarnation, joueur, uid de la carte exemptée} (A Wild Monster Appears!)
+
+    private boolean ownShielded(CardInstance target, CardInstance by) {
+        int[] s = ownShields.get(target.uid);
+        return s != null && s[0] == target.incarnation() && target.zone() == ZoneType.MONSTER_ZONE && target.isFaceUp()
+                && by.controller() == s[1] && by.uid != s[2];
+    }
+
     private boolean shieldedFrom(CardInstance target, CardInstance by) {
-        return phaseShielded(target, by) || by != target && (by.controller() != target.controller() && opponentImmune(target) || immuneNow(target) || foreverShielded(target)
+        return phaseShielded(target, by) || by != target && ownShielded(target, by) || by != target && (by.controller() != target.controller() && opponentImmune(target) || immuneNow(target) || foreverShielded(target)
                 || standOffs.containsKey(target.uid) && by.uid != standOffs.get(target.uid)[3] && standOffHolds(target));
     }
 
@@ -7492,7 +7543,8 @@ public final class DuelEngine {
     /** Stellarknight Alpha : ce monstre est insensible aux effets des cartes de l'adversaire de son contrôleur. */
     private boolean opponentImmune(CardInstance c) {
         if (checkingOpponentImmunity || c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp()
-                || !anyDeclares(EffectParts.RestrictionKind.UNAFFECTED_BY_OPPONENT_CARDS)) return false;
+                || !anyDeclares(EffectParts.RestrictionKind.UNAFFECTED_BY_OPPONENT_CARDS)
+                && floatingRestrictions.stream().noneMatch(f -> f[1] == EffectParts.RestrictionKind.UNAFFECTED_BY_OPPONENT_CARDS)) return false;
         checkingOpponentImmunity = true;   // restricted() relit shieldedFrom
         try { return restricted(c, EffectParts.RestrictionKind.UNAFFECTED_BY_OPPONENT_CARDS); }
         finally { checkingOpponentImmunity = false; }
@@ -7738,6 +7790,9 @@ public final class DuelEngine {
 
     /** Pain Painter : « cannot be used as Synchro Material, except for a Zombie Synchro » ce tour (compteur = n° du tour). */
     public static final String ZOMBIE_SYNCHRO_ONLY = "zombie_synchro_only";
+
+    /** Pour les tests : les effets de cette carte sont-ils annulés ? */
+    public boolean isNegated(int uid) { return effectsNegated(state.card(uid)); }
 
     public int effectiveLevel(CardInstance c) {
         if (mirrored(c) != null) return effectiveLevel(mirrored(c));
@@ -8190,6 +8245,12 @@ public final class DuelEngine {
         @Override public void shieldFromOtherCards(CardInstance c) {
             silentMutation = true;
             if (c.zone() == ZoneType.MONSTER_ZONE) foreverShields.put(c.uid, c.incarnation());
+        }
+
+        @Override public void unaffectedByYourOtherCards(CardInstance c) {
+            if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp()) return;
+            silentMutation = true;
+            ownShields.put(c.uid, new int[]{c.incarnation(), controller, source.uid});
         }
 
         @Override public void unaffectedByOtherSpellTrapsThisTurn(CardInstance c) {
@@ -10132,6 +10193,7 @@ public final class DuelEngine {
             }
         }
 
+        @Override public boolean nonPendulumSpecialSummonedThisTurn(int player) { return nonPendulumTurn[player] == state.turnNumber(); }
         @Override public boolean specialSummonedThisTurn(int player) { return specialSummonTurn[player] == state.turnNumber(); }
         @Override public boolean otherSpecialSummonedThisTurn(int player, CardInstance except) {
             return specialSummonOrigins.stream().anyMatch(s -> s[0] == state.turnNumber() && s[1] == player && s[2] != except.uid);
@@ -11644,9 +11706,9 @@ public final class DuelEngine {
             if (c.zone() == ZoneType.DECK && ruleActive(EffectParts.RestrictionKind.DECK_LOCKED)) return false;    // Deck Lockdown
             if (c.zone() == ZoneType.DECK && c.data.isMonster() && hasOwnRule(c, EffectParts.RestrictionKind.CANNOT_BE_SPECIAL_SUMMONED_FROM_DECK)) return false;
             if (c.zone() == ZoneType.HAND && c.data.isMonster() && hasOwnRule(c, EffectParts.RestrictionKind.CANNOT_BE_SPECIAL_SUMMONED_FROM_HAND)) return false;
-            if (c.data.isMonster() && !specialSummonConditionMet(c, controller)) return false;     // Guardians
+            if (c.data.isMonster() && properSummonInProgress != c && !specialSummonConditionMet(c, controller)) return false;     // Guardians
             if (pos.isFaceUp() && warlordsForbid(c, controller)) return false;                     // Rivalry of Warlords
-            if (c.data.isMonster() && hasOwnRule(c, EffectParts.RestrictionKind.SPECIAL_SUMMONED_ONLY_BY)
+            if (c.data.isMonster() && properSummonInProgress != c && hasOwnRule(c, EffectParts.RestrictionKind.SPECIAL_SUMMONED_ONLY_BY)
                     && !(source != c && ownRuleAllows(c, EffectParts.RestrictionKind.SPECIAL_SUMMONED_ONLY_BY, source))) return false;   // White Dragon Ninja
             if (c.data.isMonster() && hasOwnRule(c, EffectParts.RestrictionKind.SPECIAL_SUMMONED_ONLY_PROPERLY)
                     && properSummonInProgress != c) return false;                                          // Fushioh Richie
@@ -11693,6 +11755,18 @@ public final class DuelEngine {
             try {
                 if (!marked) c.markProperlySummoned();
                 return canBeSpecialSummoned(c);
+            } finally {
+                properSummonInProgress = null;
+                if (!marked) c.clearProperlySummoned();
+            }
+        }
+
+        @Override public boolean canBeSpecialSummonedIgnoringConditions(CardInstance c) {
+            boolean marked = c.properlySummoned();
+            properSummonInProgress = c;
+            try {
+                if (!marked) c.markProperlySummoned();
+                return canBeSpecialSummoned(c, BattlePosition.FACE_UP_ATTACK);
             } finally {
                 properSummonInProgress = null;
                 if (!marked) c.clearProperlySummoned();
