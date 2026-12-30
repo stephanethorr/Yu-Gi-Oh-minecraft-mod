@@ -38,6 +38,7 @@ public final class DeckSendEffects {
             e(27207573L, "activate"),   // Infestation Tool
             e(28985331L, "knight"),   // Armageddon Knight
             e(29216967L, "send"),   // Gimmick Puppet Scissor Arms
+            e(23649496L, "patriarch#grave"),   // Number 18: Heraldry Patriarch
             e(29515122L, "drill"),   // Digvorzhak, King of Heavy Industry
             e(30328508L, "squamata#flip", "grave_squamata#sent"),   // Shaddoll Squamata
             e(30575681L, "search"),   // Noble Knight Bedwyr

@@ -146,7 +146,7 @@ final class WsupScriptsF {
                         .condition(ctx -> up(ctx.source()) && !deck(ctx, WsupScriptsF::heraldrySpellTrap).isEmpty()
                                 && !ctx.normalSummonedOutsideArchetypeThisTurn(ctx.controller(), "Heraldic Beast")
                                 && ctx.specialSummonsThisTurn(ctx.controller()).stream().allMatch(d -> d.name().contains("Heraldic Beast")
-                                || d.monster().isXyz() && d.monster().race() == MonsterRace.PSYCHIC))
+                                || d.isMonster() && d.monster().isXyz() && d.monster().race() == MonsterRace.PSYCHIC))
                         .resolve(ctx -> {
                             if (up(ctx.source())) search(ctx, WsupScriptsF::heraldrySpellTrap);
                         }));
@@ -265,7 +265,7 @@ final class WsupScriptsF {
                         .when((ctx, e) -> e instanceof DuelEvent.CardMoved m && m.uid() == ctx.source().uid && m.from() == ZoneType.OVERLAY
                                 && m.to() == ZoneType.GRAVEYARD && ctx.sentAsCostBy(ctx.source()) != null && ctx.sentAsCostBy(ctx.source()).isMonster()
                                 && ctx.sentAsCostBy(ctx.source()).monster().isXyz())
-                        .target(Targeting.exactly(1, (ctx, c) -> up(c) && c.controller() == ctx.controller() && c.data.monster().isXyz()))
+                        .target(Targeting.exactly(1, (ctx, c) -> up(c) && c.controller() == ctx.controller() && c.data.isMonster() && c.data.monster().isXyz()))
                         .resolve(ctx -> {
                             CardInstance t = ctx.target(0);
                             if (ctx.isStillValidTarget(t) && up(t)) ctx.modifyStatsUntil(t, 500, 0, EffectContext.Until.END_OF_TURN);
