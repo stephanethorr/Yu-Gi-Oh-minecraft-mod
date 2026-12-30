@@ -616,4 +616,122 @@ class NechBTest {
         d.settle();
         assertEquals(8000 - 1400, d.lp(1));
     }
+
+    // ------------------------------------------------------------------ chaque phrase
+
+    private static CardInstance gigant(RealDuel d) {
+        CardInstance xg = extra(d, "Geargiagear Gigant XG", 0);
+        d.e.state().moveCard(xg, ZoneType.MONSTER_ZONE, 0, 0);
+        xg.setPosition(BattlePosition.FACE_UP_ATTACK);
+        xg.setTurnPlaced(0);
+        d.e.state().moveCard(d.hand("Geargiano", 0), ZoneType.OVERLAY, 0, xg.uid);
+        return xg;
+    }
+
+    @Test
+    void gigantXgNegatesOpposingAurasForTheDamageStepOnly() {
+        RealDuel d = start(3);
+        CardInstance xg = gigant(d), knight = d.monster("Command Knight", 1);
+        assertEquals(1600, atk(d, knight));
+        attack(d, xg, knight);
+        for (int i = 0; i < 3 && d.offer(0, xg).isEmpty(); i++) d.settleOneForTest();
+        d.activate(0, xg);
+        d.passAll();
+        d.settle();
+        assertEquals(8000 - (2500 - 1200), d.lp(1), "aura annulée pendant le Damage Step");
+    }
+
+    @Test
+    void strikeNegatesTheTargetUntilTheEndOfTheTurn() {
+        RealDuel d = start(3);
+        CardInstance body = d.hand("Summoned Skull", 0);
+        normal(d, 0, body, d.monster("Kuriboh", 0));
+        d.settle();
+        CardInstance knight = d.monster("Command Knight", 1), strike = d.hand("Strike of the Monarchs", 0);
+        d.activate(0, strike);
+        pick(d, body);
+        for (int i = 0; i < 2 && d.decision() instanceof PendingDecision.SelectCards; i++) pick(d, knight);
+        d.settle();
+        assertEquals(1200, atk(d, knight));
+        d.advanceTo(4, Phase.MAIN1);
+        assertEquals(1600, atk(d, knight));
+    }
+
+    @Test
+    void mk3SummonsWithEffectsNegated() {
+        RealDuel d = start(3);
+        CardInstance gear = d.setCard("Geargiagear", 0);
+        CardInstance mk3 = d.deck("Geargiano Mk-III", 0), other = d.deck("Geargiano", 0);
+        CardInstance revived = d.grave("Geargiattacker", 0);
+        d.activate(0, gear);
+        d.passAll();
+        if (d.decision() instanceof PendingDecision.SelectCards) pick(d, mk3, other);
+        for (int i = 0; i < 4 && d.decision() instanceof PendingDecision.SelectCards; i++) option(d, 0);
+        fire(d, mk3);
+        d.passAll();
+        pick(d, revived);
+        d.settle();
+        if (d.canUse(0, revived)) {
+            d.activate(0, revived);
+            d.settle();
+        }
+        assertEquals(BattlePosition.FACE_UP_DEFENSE, now(d, revived).position(), "effet annulé : ne se retourne pas");
+    }
+
+    @Test
+    void scalesOnlyOncePerTurn() {
+        RealDuel d = start(3);
+        CardInstance first = d.hand("Superheavy Samurai Scales", 0), second = d.hand("Superheavy Samurai Scales", 0);
+        CardInstance small = d.grave("Superheavy Samurai Kabuto", 0);
+        d.grave("Superheavy Samurai Kabuto", 0);
+        d.monster("Celtic Guardian", 1);
+        d.monster("Kuriboh", 1);
+        procedure(d, 0, first);
+        fire(d, first, small);
+        d.settle();
+        normal(d, 0, second);
+        d.passAll();
+        assertTrue(d.decision() instanceof PendingDecision.OpenGameState, "" + d.decision());
+    }
+
+    @Test
+    void zaborgLightTributeLetsItsControllerChooseBothExtraDecks() {
+        RealDuel d = start(3);
+        CardInstance first = d.hand("Cyber Dragon", 0);
+        normal(d, 0, first, d.monster("Kuriboh", 0));
+        d.settle();
+        d.advanceTo(5, Phase.MAIN1);
+        CardInstance light = d.monster("Command Knight", 1), body = d.monster("Blue-Eyes White Dragon", 1);
+        for (int i = 0; i < 10; i++) extra(d, "Stardust Dragon", 1);
+        normal(d, 0, d.hand("Zaborg the Mega Monarch", 0), first);
+        fire(d, d.onField(0, "Zaborg the Mega Monarch"), body);
+        var q = untilQuestion(d);
+        assertEquals(0, q.player(), "c'est Zaborg qui choisit les cartes adverses");
+        assertEquals(8, q.min());
+        d.ok(0, new Action.Select(q.candidates().subList(0, 8)));
+        d.settle();
+        assertEquals(8, d.e.state().player(1).graveyard().stream().filter(c -> c.data.name().equals("Stardust Dragon")).count());
+        assertNotNull(light);
+    }
+
+    @Test
+    void jormungardrCannotBeNormalSummonedAndHurtsOnlyOnce() {
+        RealDuel d = start(3);
+        CardInstance serpent = d.hand("Jormungardr the Nordic Serpent", 0);
+        assertFalse(tryNormal(d, 0, serpent));
+        d.monster("Odin, Father of the Aesir", 0);
+        procedure(d, 0, serpent);
+        d.settle();
+        d.advanceTo(4, Phase.MAIN1);
+        d.ok(1, new Action.ChangePosition(serpent.uid));
+        d.settle();
+        d.advanceTo(6, Phase.MAIN1);
+        d.ok(1, new Action.ChangePosition(serpent.uid));
+        d.settle();
+        d.advanceTo(8, Phase.MAIN1);
+        int lp = d.lp(1);
+        d.ok(1, new Action.ChangePosition(serpent.uid));
+        d.settle();
+        assertEquals(lp, d.lp(1));
+    }
 }
