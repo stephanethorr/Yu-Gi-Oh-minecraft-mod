@@ -52,7 +52,7 @@ public final class YgoEntities {
     public static void init() {
         FabricDefaultAttributeRegistry.register(WRAITH, WraithEntity.attributes());
         FabricDefaultAttributeRegistry.register(SHADOW_GUARDIAN, Mob.createMobAttributes()
-                .add(net.minecraft.world.entity.ai.attributes.Attributes.SCALE, 1.6));
+                .add(net.minecraft.world.entity.ai.attributes.Attributes.SCALE, 1.85));
         FabricDefaultAttributeRegistry.register(MERCHANT, Mob.createMobAttributes());
         FabricDefaultAttributeRegistry.register(DUELIST, Mob.createMobAttributes()
                 .add(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED, 0.3));
