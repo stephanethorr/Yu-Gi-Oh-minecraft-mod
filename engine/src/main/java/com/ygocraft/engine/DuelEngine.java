@@ -6703,7 +6703,7 @@ public final class DuelEngine {
             "shown_shine", EffectContext.A_COUNTER, EffectContext.FOG_COUNTER, EffectContext.ICE_COUNTER, "shown_greed",
             "shown_venom", "shown_hyper_venom", "shown_wedge", "shown_genex",
             "shown_chronicle", "shown_guard", "shown_karakuri", "shown_destiny",
-            "shown_string", "shown_pumpking", "shown_pumpkin", "shown_spellstone", "shown_balloon");
+            "shown_string", "shown_pumpking", "shown_pumpkin", "shown_spellstone", "shown_balloon", "shown_performage");
 
     /** Gate Blocker : le joueur {@code placer} (son adversaire) ne place pas de Compteur sur une carte du Terrain. */
     private boolean counterBlocked(CardInstance c, String key, int placer) {
@@ -7284,6 +7284,7 @@ public final class DuelEngine {
         cardCounters.remove(c.uid + ":" + EffectContext.LEVEL_COUNTER);
         cardCounters.remove(c.uid + ":" + LEVEL_FIXED_KEY);
         cardCounters.remove(c.uid + ":" + LEVEL_FINAL_KEY);
+        if (hasOwnRule(c, EffectParts.RestrictionKind.LEVEL_BECOMES_FOUR_IF_FREE)) cardCounters.remove(c.uid + ":" + NO_TRIBUTE_KEY);
         levelErased.remove(c.uid);
         silencedMonsters.remove(c.uid);        // Cyber Network : perdu face verso (RESET_TURN_SET)
         cardCounters.keySet().removeIf(k -> k.startsWith(c.uid + ":eot:"));
@@ -8227,7 +8228,8 @@ public final class DuelEngine {
         if (set != null && set[0] == state.turnNumber()) base = set[1];
         if (c.zone() == ZoneType.MONSTER_ZONE && restricted(c, EffectParts.RestrictionKind.LEVEL_BECOMES_SEVEN)) base = 7;
         if (c.zone() == ZoneType.MONSTER_ZONE && restricted(c, EffectParts.RestrictionKind.LEVEL_BECOMES_FIVE)) base = 5;
-        if (c.zone() == ZoneType.MONSTER_ZONE && restricted(c, EffectParts.RestrictionKind.LEVEL_BECOMES_FOUR)) base = 4;
+        if (c.zone() == ZoneType.MONSTER_ZONE && (restricted(c, EffectParts.RestrictionKind.LEVEL_BECOMES_FOUR)
+                || restricted(c, EffectParts.RestrictionKind.LEVEL_BECOMES_FOUR_IF_FREE))) base = 4;
         if (c.zone() == ZoneType.MONSTER_ZONE) base += counter(c, EffectContext.LEVEL_COUNTER);      // Greed Quasar, Level Retuner
         int[] loss = levelLoss.get(c.uid);
         if (loss != null && loss[0] == c.incarnation() && c.zone() == ZoneType.MONSTER_ZONE) base -= loss[1];

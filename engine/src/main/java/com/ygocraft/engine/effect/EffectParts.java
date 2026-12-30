@@ -1421,6 +1421,8 @@ public final class EffectParts {
         EQUIP_DOUBLE_TRIBUTE,
         /** Qliphort Invoqué sans Sacrifice ou Spécialement : son Niveau devient 4 */
         LEVEL_BECOMES_FOUR,
+        /** « If this card is Normal Summoned without Tributing, its Level becomes 4 » (Performapal Drummerilla) : comme LEVEL_BECOMES_FOUR, mais l'écran propose toujours l'Invocation sans Sacrifice */
+        LEVEL_BECOMES_FOUR_IF_FREE,
         /** Laser Qlip : les Invocations Normales des monstres acceptés par le filtre ne peuvent pas être annulées */
         NORMAL_SUMMONS_OF_CANNOT_BE_NEGATED,
         /**
