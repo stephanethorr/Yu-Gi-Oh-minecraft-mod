@@ -6,6 +6,7 @@ import com.ygocraft.engine.card.MonsterRace;
 import com.ygocraft.engine.effect.CardScriptRegistry;
 import com.ygocraft.engine.effect.EffectContext;
 import com.ygocraft.engine.effect.EffectDefinition;
+import com.ygocraft.engine.effect.EffectParts;
 import com.ygocraft.engine.effect.EffectParts.CardFilter;
 import com.ygocraft.engine.effect.EffectParts.Cost;
 import com.ygocraft.engine.effect.EffectParts.RestrictionKind;
@@ -268,13 +269,12 @@ final class CrosScriptsD {
                             CardInstance t = ctx.target(0);
                             if (ctx.isStillValidTarget(t) && t.zone().isOnField()) ctx.returnToHand(t);
                         }),
-                on("whirl_fade", EffectType.TRIGGER)
-                        .when((ctx, e) -> endPhase(e) && ctx.state().turnPlayer() == ctx.controller() && spellUp(ctx.source())
-                                && ctx.cardCounter(ctx.source(), "whirled") != ctx.state().turnNumber())
-                        .resolve(ctx -> {
-                            if (spellUp(ctx.source()) && ctx.cardCounter(ctx.source(), "whirled") != ctx.state().turnNumber())
-                                ctx.destroy(ctx.source());
-                        }));
+                // sans chaîne (EDOPro : effet continu de la End Phase)
+                on("whirl_fade", EffectType.CONTINUOUS).onEvent(EffectParts.EventListener.batch((ctx, events) -> {
+                    if (events.stream().anyMatch(CrosScriptsD::endPhase) && ctx.state().turnPlayer() == ctx.controller()
+                            && spellUp(ctx.source()) && ctx.cardCounter(ctx.source(), "whirled") != ctx.state().turnNumber())
+                        ctx.destroy(ctx.source());
+                })));
 
         // Dizzying Winds of Yosen Village
         add(r, 62681049L,
