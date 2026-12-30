@@ -1065,8 +1065,12 @@ public final class DuelEngine {
         if (frame != com.ygocraft.engine.card.MonsterFrame.SYNCHRO && frame != com.ygocraft.engine.card.MonsterFrame.XYZ
                 && frame != com.ygocraft.engine.card.MonsterFrame.LINK) return E_INVALID_CARD;
         if (new HashSet<>(materialUids).size() != materialUids.size()) return E_MATERIALS;
+        // « by discarding 1 "Rank-Up-Magic" » (Utopic Dragon) : la Magie à défausser est désignée avec le Matériel
+        CardInstance discarded = !com.ygocraft.engine.summon.MaterialRules.xyzOnTopDiscards(m.data) ? null
+                : rankUpSpells(player).stream().filter(c -> materialUids.contains(c.uid)).findFirst().orElse(null);
         List<CardInstance> mats = new ArrayList<>();
         for (int uid : materialUids) {
+            if (discarded != null && uid == discarded.uid) continue;
             CardInstance c = state.card(uid);
             boolean fromHand = frame == com.ygocraft.engine.card.MonsterFrame.SYNCHRO && c != null && c.zone() == ZoneType.HAND
                     && c.controller() == player && c.data.isMonster();
@@ -1083,6 +1087,8 @@ public final class DuelEngine {
             case XYZ -> !xyzBarred(player) && (xyzFits(m, mats) || xyzOnTop(m, mats));
             default -> com.ygocraft.engine.summon.MaterialRules.link(m.data, data);
         };
+        if (frame == com.ygocraft.engine.card.MonsterFrame.XYZ && com.ygocraft.engine.summon.MaterialRules.xyzOnTopDiscards(m.data)
+                && (discarded != null) != xyzOnTop(m, mats)) ok = false;
         if (!ok) return E_MATERIALS;
         List<Integer> zones = com.ygocraft.engine.summon.ExtraDeckZones.allowed(state, player, m.data, m.isFaceUp(), new HashSet<>(materialUids));
         if (zones.isEmpty()) return E_NO_ZONE;
@@ -1094,10 +1100,7 @@ public final class DuelEngine {
             default -> SummonType.LINK;
         };
         if (type == SummonType.XYZ) {
-            if (com.ygocraft.engine.summon.MaterialRules.xyzOnTopDiscards(m.data) && xyzOnTop(m, mats)) {
-                Ctx ctx = new Ctx(m, player, List.of());
-                ctx.discard(ctx.select(player, "ygocraft.select.discard_cost", rankUpSpells(player), 1, 1).getFirst());
-            }
+            if (discarded != null) new Ctx(m, player, List.of()).discard(discarded);
             placeXyz(player, m, mats, zone);
         } else {
             List<EffectParts.RestrictionKind> granted = type == SummonType.SYNCHRO ? materialGrants(mats) : List.of();
@@ -1379,8 +1382,12 @@ public final class DuelEngine {
                 for (int i = 0; i < pool.size(); i++) if ((mask & 1 << i) != 0) mats.add(pool.get(i));
                 if (!xyzFits(m, mats) && !xyzOnTop(m, mats)) continue;
                 Set<Integer> uids = mats.stream().map(c -> c.uid).collect(java.util.stream.Collectors.toSet());
-                if (!com.ygocraft.engine.summon.ExtraDeckZones.allowed(state, player, m.data, m.isFaceUp(), uids).isEmpty())
-                    out.add(new Action.ProcedureSummon(m.uid, mats.stream().map(c -> c.uid).toList(), Action.ANY_ZONE));
+                if (com.ygocraft.engine.summon.ExtraDeckZones.allowed(state, player, m.data, m.isFaceUp(), uids).isEmpty()) continue;
+                List<Integer> chosen = mats.stream().map(c -> c.uid).toList();
+                if (com.ygocraft.engine.summon.MaterialRules.xyzOnTopDiscards(m.data) && xyzOnTop(m, mats))
+                    rankUpSpells(player).forEach(s -> out.add(new Action.ProcedureSummon(m.uid,
+                            java.util.stream.Stream.concat(chosen.stream(), java.util.stream.Stream.of(s.uid)).toList(), Action.ANY_ZONE)));
+                else out.add(new Action.ProcedureSummon(m.uid, chosen, Action.ANY_ZONE));
             }
         }
         return out;
@@ -2217,6 +2224,7 @@ public final class DuelEngine {
         if ((e.type() == EffectType.CARD_ACTIVATION || c.data.isSpell() || c.data.isTrap())
                 && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_ACTIVATED)) return false;   // Fairy of the Spring, Sasuke Samurai #2
         if (e.type() == EffectType.CARD_ACTIVATION && restricted(c, EffectParts.RestrictionKind.CARD_CANNOT_BE_ACTIVATED)) return false;  // Eagle Eye
+        if (e.type() == EffectType.CARD_ACTIVATION && c.data.isSpell() && uniqueCopyControlled(c, c.controller())) return false;   // Xyz Change Tactics
         if (monsterEffectsBlocked(c)) return false;   // Level Modulation
         if (!state.chain().isEmpty() && state.chain().top().effect().type() == EffectType.CARD_ACTIVATION
                 && hasOwnRule(state.chain().top().source(), EffectParts.RestrictionKind.NO_RESPONSE_TO_ITS_ACTIVATION)) return false;   // Xing Zhen Hu
