@@ -510,6 +510,8 @@ public final class DuelScreen extends Screen {
             boolean deckTopShown = v.cards().stream().anyMatch(c -> c.zone() == ZoneType.DECK && c.controller() == seat);
             pile(g, layout.slot(mine, ZoneType.DECK, 0), v.deckSizes().get(p), !deckTopShown, p);   // Convulsion of Nature
             pile(g, layout.slot(mine, ZoneType.EXTRA_DECK, 0), v.extraSizes().get(p), true, p);
+            if (mine && choosingOnBoard() && v.cards().stream().anyMatch(c -> c.zone() == ZoneType.EXTRA_DECK && pickable.contains(c.uid())))
+                glow(g, layout.slot(true, ZoneType.EXTRA_DECK, 0));
             int player = p;
             for (ZoneType pileZone : List.of(ZoneType.GRAVEYARD, ZoneType.BANISHED)) {   // compteur en pastille
                 long n = v.cards().stream().filter(c -> c.zone() == pileZone && c.controller() == player).count();
@@ -1158,6 +1160,11 @@ public final class DuelScreen extends Screen {
                 int tributes = tributesFor(c, info);   // « (but can be Normal Set) »
                 acts.add(action("ygocraft.ui.action.set", () -> summon(c.uid(), tributes, true)));
             }
+            if (c.zone() == ZoneType.HAND && main && info.isPendulum())
+                for (int pz : new int[]{0, 4}) if (!occupied(ZoneType.SPELL_TRAP_ZONE, me, pz)) {      // 1re zone Pendule libre
+                    acts.add(action("ygocraft.ui.action.scale", () -> send(new Action.ActivatePendulumScale(c.uid(), pz))));
+                    break;
+                }
             if (c.zone() == ZoneType.HAND && main && info.isMonster() && ClientCardData.settableAsSpell(c.cardId()))
                 acts.add(action("ygocraft.ui.action.set_as_spell", () -> send(new Action.SetSpellTrap(c.uid()))));
             if (c.zone() == ZoneType.HAND && main && !info.isMonster())
@@ -1568,15 +1575,20 @@ public final class DuelScreen extends Screen {
         return monsters >= 2 && xyz || monsters >= 1 && (onTop || over);
     }
 
-    /** Invocation Pendule : choisir les monstres de la main (le serveur vérifie les Niveaux et les zones). */
+    /**
+     * Invocation Pendule : monstres de la main (cliqués sur le terrain) et Pendules face recto de l'Extra Deck (la pile
+     * clignote, on les coche dans son panneau). Le serveur vérifie les Niveaux et les zones.
+     */
     private void beginPendulum(DuelView v, int me) {
-        Set<Integer> hand = new HashSet<>();
+        Set<Integer> mine = new HashSet<>();
         for (CardView c : v.cards()) {
-            if (c.zone() != ZoneType.HAND || c.controller() != me || c.hidden()) continue;
+            if (c.controller() != me || c.hidden()) continue;
             CardInfo info = info(c.cardId());
-            if (info != null && info.isMonster() && !info.needsSpecialProcedure()) hand.add(c.uid());
+            if (info == null || !info.isMonster()) continue;
+            if (c.zone() == ZoneType.HAND && !info.needsSpecialProcedure()
+                    || c.zone() == ZoneType.EXTRA_DECK && c.faceUp() && info.isPendulum()) mine.add(c.uid());
         }
-        beginPick(hand, 1, Math.min(5, hand.size()), chosen -> send(new Action.PendulumSummon(chosen)), Mode.PENDULUM);
+        beginPick(mine, 1, Math.min(5, mine.size()), chosen -> send(new Action.PendulumSummon(chosen)), Mode.PENDULUM);
     }
 
     /** Clic sur son Extra Deck : panneau de ses cartes ; choisir un Synchro / Xyz / Lien lance le choix des matériels. */
@@ -1773,7 +1785,7 @@ public final class DuelScreen extends Screen {
     private boolean pickableInPiles() {
         DuelView v = duel.view();
         return v != null && choosingOnBoard() && v.cards().stream().anyMatch(c -> pickable.contains(c.uid())
-                && (c.zone() == ZoneType.GRAVEYARD || c.zone() == ZoneType.BANISHED));
+                && (c.zone() == ZoneType.GRAVEYARD || c.zone() == ZoneType.BANISHED || c.zone() == ZoneType.EXTRA_DECK));
     }
 
     private boolean pilePick;                    // pile ouverte PENDANT un choix : ses cartes valides sont sélectionnables
