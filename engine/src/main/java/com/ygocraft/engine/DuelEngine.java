@@ -8538,10 +8538,13 @@ public final class DuelEngine {
             int value = recordedTosses(1, 6).getFirst();
             // seuls des dés lancés avant (2e dé de Dice Jar) : la question reste possible, le rejeu relance les mêmes dés
             List<DuelEvent> since = events.subList(eventsAtStart, events.size());
-            boolean canAsk = answers instanceof ArrayList && !silentMutation && since.stream().allMatch(ev -> ev instanceof DuelEvent.DiceRolled);
+            // Duel déjà modifié : la question suspend le maillon (pas de rejeu), les événements restent ; sinon rejeu depuis le début
+            boolean dirty = silentMutation || onLinkThread() && linkRun.paused
+                    || !since.stream().allMatch(ev -> ev instanceof DuelEvent.DiceRolled);
+            boolean canAsk = onLinkThread() || answers instanceof ArrayList && !dirty;
             for (int p = 0; p < 2 && canAsk; p++) {
                 if (diceRerollGranted[p] != state.turnNumber() || diceRerollUsed[p] == state.turnNumber()) continue;
-                if (answerIndex >= answers.size()) since.clear();          // question nouvelle : le script sera rejoué depuis le début
+                if (!dirty && answerIndex >= answers.size()) since.clear();   // question nouvelle : le script sera rejoué depuis le début
                 if (chooseOption(p, "ygocraft.select.dice_reroll", List.of("ygocraft.option.dice_keep_" + value, "ygocraft.option.dice_reroll")) == 1) {
                     diceRerollUsed[p] = state.turnNumber();
                     value = recordedTosses(1, 6).getFirst();
@@ -8560,7 +8563,9 @@ public final class DuelEngine {
             for (CardInstance src : state.allCards()) {
                 if (src.zone() != ZoneType.SPELL_TRAP_ZONE || !src.isFaceUp() || sixUsed.contains(src.uid) || !mayDeclare(src, kind)
                         || effectsNegated(src)) continue;
-                if (answerIndex >= answers.size()) since.clear();
+                boolean dirty = silentMutation || onLinkThread() && linkRun.paused
+                        || !since.stream().allMatch(ev -> ev instanceof DuelEvent.DiceRolled);
+                if (!dirty && answerIndex >= answers.size()) since.clear();
                 int changed = value % 2 == 1 ? 6 : 1;
                 if (chooseOption(src.controller(), "ygocraft.select.that_six",
                         List.of("ygocraft.option.dice_keep_" + value, "ygocraft.option.dice_six_" + changed)) == 1) {

@@ -684,4 +684,58 @@ class DueaGTest {
         d.settle();
         assertEquals(ZoneType.HAND, zone(d, magician));
     }
+
+    /** Duel où « Graceful Dice » modifie (ou non) le Terrain AVANT de lancer deux dés. */
+    private static RealDuel twoDice(boolean mutateFirst) {
+        var reg = new com.ygocraft.engine.effect.CardScriptRegistry();
+        com.ygocraft.cards.duea.DueaScripts.registerAll(reg);
+        com.ygocraft.cards.dcr.DcrScripts.registerAll(reg);
+        reg.register(com.ygocraft.engine.effect.SimpleScript.of(RealDuel.card("Graceful Dice").id(),
+                com.ygocraft.engine.effect.EffectDefinition.builder("activate", com.ygocraft.engine.effect.EffectType.CARD_ACTIVATION)
+                        .resolve(ctx -> {
+                            var mine = ctx.state().player(ctx.controller()).monsters();
+                            if (mutateFirst) mine.forEach(m -> ctx.modifyStats(m, 1, 0));
+                            int a = ctx.rollDie(), b = ctx.rollDie();
+                            mine.forEach(m -> ctx.modifyStats(m, a * 100 + b * 10, 0));
+                        }).build()));
+        var e = new com.ygocraft.engine.DuelEngine(RealDuel.catalog(), reg, com.ygocraft.engine.DuelConfig.STANDARD, 7L);
+        e.start(RealDuel.fillerDeck(), RealDuel.fillerDeck(), 0);
+        RealDuel d = new RealDuel(e);
+        d.advanceTo(3, Phase.MAIN1);
+        emptyHand(d, 0);
+        emptyHand(d, 1);
+        return d;
+    }
+
+    private static void sixQuestions(boolean mutateFirst) {
+        RealDuel d = twoDice(mutateFirst);
+        CardInstance beaver = d.monster("Beaver Warrior", 0);
+        TdgsKit.field(d, "That Six", 0);
+        d.activate(0, d.hand("Graceful Dice", 0));
+        assertEquals("ygocraft.select.that_six", question(d).promptKey());
+        option(d, 0);                                           // garder le 1er dé
+        assertEquals("ygocraft.select.that_six", question(d).promptKey());
+        option(d, 1);                                           // changer le 2e
+        d.settle();
+        int boost = d.atk(beaver) - 1200 - (mutateFirst ? 1 : 0);
+        assertTrue(boost / 100 >= 1 && boost / 100 <= 6, "1er dé : " + boost);
+        assertTrue(boost % 100 == 10 || boost % 100 == 60, "2e dé changé en 1 ou 6, une seule modification : " + boost);
+    }
+
+    @Test void leSixDemandeMemeApresUneModificationDuDuel() { sixQuestions(true); }
+
+    @Test void leSixDemandePourChaqueDeAvecRejeu() { sixQuestions(false); }
+
+    @Test void diceReRollDemandeAussiApresUneModificationDuDuel() {
+        RealDuel d = twoDice(true);
+        CardInstance beaver = d.monster("Beaver Warrior", 0);
+        d.activate(0, d.setCard("Dice Re-Roll", 0));
+        d.passAll();
+        d.activate(0, d.hand("Graceful Dice", 0));
+        assertEquals("ygocraft.select.dice_reroll", question(d).promptKey());
+        option(d, 1);
+        d.settle();
+        int boost = d.atk(beaver) - 1201;
+        assertTrue(boost / 100 >= 1 && boost / 100 <= 6 && boost % 100 >= 10 && boost % 100 <= 60, "modifications non répétées : " + boost);
+    }
 }
