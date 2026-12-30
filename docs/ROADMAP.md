@@ -45,6 +45,8 @@ script (Extra Deck compris). Les tests `<Set>ScriptCoverageTest` comptent mainte
 27. [ ] **Monde « Cobblemon »** (consigne du propriétaire, 2026-12-30) : `feat/hologrammes`, `feat/lieux`, `feat/biomes`, à fusionner
         après les 5 `feat/*` précédentes ; puis un agent place les champions de la carrière dans les arènes (ancrage de `feat/lieux`).
 
+28. [ ] **Royaume des Ombres** (`feat/ombres`, parti de `feat/biomes`) : à fusionner après `feat/biomes`, captures à montrer au propriétaire.
+
 ## Tests (comment tout vérifier)
 
 - `./gradlew :engine:test :core:test` : tout (rapide, sans Minecraft).
@@ -59,6 +61,7 @@ script (Extra Deck compris). Les tests `<Set>ScriptCoverageTest` comptent mainte
   compilé que par la CI GitHub.
 
 ## Journal
+- 2026-12-30 : 6 agents cloud (109 cartes) + Pendule en duel réel + vérification : JUMP 11/2014 → Astral Pack Six (SDGR, LC05, LC5D, NECH, NKRT) ; non créés (règle 16) : NKRT Power-Up, NECH SE ; Denko Sekka, Zaborg, Herald of the Arc Light limités ; LP payables jusqu'à 0 ; `tools/progress.py`. En cours : branches `feat/*` (carrière, tutoriel, sons, replay, défis, hologrammes, lieux, biomes, Royaume des Ombres). REPRISE : première ligne de `ordre_chronologique.md` (SECE).
 - 2026-12-30 : 8 agents cloud (131 cartes) + vérification : YS14 → Duelist Alliance Deluxe (AP05, BP03) ; mécanique Pendule (moteur + écran) ; decks de test supprimés ; non créés (règle 16) : MP14, CT11 ; Winda, El Shaddoll Construct et Shaddoll Fusion limités. REPRISE : première ligne de `ordre_chronologique.md` (JUMP 11/2014).
 - 2026-12-29 : 8 agents cloud (156 cartes) + vérification (7 bugs) : FFSE → YZ05 (DRLG, PRIO, ZDC1, SDLI) ; non créés (règle 16) : FFSE, DL18 ; Soul Charge, Majesty's Fiend, And the Band Played On limitées ; 6 écarts annoncés tous corrigés ; CI rééquilibrée. REPRISE : première ligne de `ordre_chronologique.md` (YS14).
 - 2026-12-27 : 7 agents cloud (135 cartes) + 1 vérificateur : LVAL → PGLD (LVAL, SDCR, AP04, LVAL DE, PGLD) ; non créés (règle 16) : SP14, JUMP 03/2014 ; Hidden Temples of Necrovalley et Gravekeeper's Shaman limitées ; CI rééquilibrée. REPRISE : première ligne de `ordre_chronologique.md` (FFSE).

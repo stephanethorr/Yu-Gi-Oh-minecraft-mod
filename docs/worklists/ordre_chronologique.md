@@ -5,23 +5,13 @@ Produit spécial sans aucune carte nouvelle à sa date : ne pas le créer, retir
 Consigne du propriétaire (2026-12-23) : UNE SEULE liste (lots parallèles : tranches contiguës). Prendre toujours la PREMIÈRE ligne, spéciale ou classique, dans
 l'ordre de sortie TCG ; ne jamais avancer les classiques d'un côté et les spéciaux de l'autre. Une ligne validée (CI verte) est SUPPRIMÉE.
 
-Déjà dans le mod : tout ce qui est sorti jusqu'au 2014-09-11 (Duelist Alliance : Deluxe Edition, Pendules).
+Déjà dans le mod : tout ce qui est sorti jusqu'au 2014-12-05 (Astral Pack Six).
 
 Source : API YGOPRODeck (`cardsets.php`, relevé du 2026-12-26), nombre de cartes entre parenthèses. Prix et règles : `CLAUDE.md`, règle 16.
 Avant une ligne, vérifier qu'elle n'est pas déjà importée sous un autre nom ou un autre code. Plusieurs petites lignes voisines = un seul lot.
 
 ## Liste
 
-- [ ] 2014-10-08 · JUMP · Weekly Shonen Jump November 2014 membership promotional card (1)
-- [ ] 2014-10-16 · SDGR · Geargia Rampage Structure Deck (35)
-- [ ] 2014-10-23 · LC05 · Legendary Collection 5D's (5)
-- [ ] 2014-10-23 · LC5D · Legendary Collection 5D's Mega Pack (256)
-- [ ] 2014-11-01 · NECH · The New Challengers Sneak Peek Participation Card (1)
-- [ ] 2014-11-06 · NECH · The New Challengers (100)
-- [ ] 2014-11-20 · NKRT · Noble Knights of the Round Table Box Set (38)
-- [ ] 2014-11-20 · NKRT · Noble Knights of the Round Table Power-Up Pack (6)
-- [ ] 2014-12-04 · NECH · The New Challengers: Super Edition (14)
-- [ ] 2014-12-05 · AP06 · Astral Pack Six (28)
 - [ ] 2015-01-10 · SECE · Secrets of Eternity Sneak Peek Participation Card (1)
 - [ ] 2015-01-15 · SECE · Secrets of Eternity (100)
 - [ ] 2015-01-29 · SDHS · HERO Strike Structure Deck (45)

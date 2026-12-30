@@ -1,6 +1,6 @@
-# Liste conseillée — jusqu'à Duelist Alliance (septembre 2014)
+# Liste conseillée — jusqu'à The New Challengers (décembre 2014)
 
-Liste refaite à la fin de chaque extension terminée (dernière relecture : YS14 → Duelist Alliance Deluxe ; seules les cartes nouvelles ont été relues). Elle part des listes officielles de l’époque
+Liste refaite à la fin de chaque extension terminée (dernière relecture : JUMP 11/2014 → Astral Pack Six ; seules les cartes nouvelles ont été relues). Elle part des listes officielles de l’époque
 (2004-2006) et les adapte avec ce qu'on sait aujourd'hui de la force des cartes. Il y a moins de cartes qu'à l'époque,
 donc chaque carte qui pioche, retire ou vole pèse plus lourd. Elle s'applique toute seule (voir la fin du fichier).
 
@@ -73,6 +73,9 @@ sont refusés en duel. Les joueurs qui en ont sont prévenus à leur connexion.
 | El Shaddoll Winda | Verrou : chaque joueur n'a qu'une Invocation Spéciale par tour, et elle résiste aux effets adverses. |
 | El Shaddoll Construct | Détruit au début du combat tout monstre Invoqué Spécialement et remplit le Cimetière à chaque Invocation. |
 | Shaddoll Fusion | Fusion depuis le Deck dès que l'adversaire a un monstre de l'Extra Deck : ressources gratuites. |
+| Denko Sekka | Verrou : sans Magie/Piège posé de votre côté, plus personne ne peut activer les siens posés. |
+| Zaborg the Mega Monarch | Vide les Extra Decks au Cimetière à l'Invocation. |
+| Herald of the Arc Light | Bannit tout ce qui irait au Cimetière et annule une Magie/Piège ou un monstre. |
 | Hidden Temples of Necrovalley | Blocage : plus d'Invocation Spéciale hors « Gravekeeper's », pour les deux joueurs. |
 | Gravekeeper's Shaman | Annule les effets de monstre au Cimetière et les Magies de Terrain adverses. |
 | Mind Drain | Coupe tous les effets activés en main : des Decks entiers ne jouent plus. |
