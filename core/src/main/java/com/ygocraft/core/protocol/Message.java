@@ -187,6 +187,16 @@ public sealed interface Message {
     /** Pochettes des deux joueurs d'un duel (place 0, place 1), pour dessiner le dos de leurs cartes. */
     record DuelSleeves(String duelId, String sleeve0, String sleeve1) implements S2C {}
 
+    /**
+     * Hologrammes d'un duel pour les joueurs proches (voir {@code HologramScene}) : {@code monsters} = tous les monstres
+     * du Terrain (vue spectateur : face verso = {@code cardId} 0), liste vide = duel fini. Renvoyé 2x/s.
+     */
+    record HologramState(String duelId, String sleeve0, String sleeve1, List<Holo> monsters, List<HoloAttack> attacks) implements S2C {}
+    record Holo(int uid, long cardId, int camp, com.ygocraft.engine.state.BattlePosition position, double x, double y, double z,
+                float yaw, float scale, int atk, int def) {}
+    /** Le monstre {@code uid} attaque vers ce point. */
+    record HoloAttack(int uid, double x, double y, double z) {}
+
     /** Défi au Duel Disk (touche « Défier ») : duel ou échange. */
     /** {@code TAG_DUEL} : invitation dans le salon d'un duel 2v2 au Duel Disk (docs/TAG_DUEL.md). */
     enum ChallengeKind { DUEL, TRADE, TAG_DUEL }

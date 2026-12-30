@@ -91,6 +91,8 @@
   "ygocraft.duel.end.exodia": "All 5 pieces of Exodia the Forbidden One are assembled!",
   "ygocraft.settings.effects": "Sounds & animations (boosters, end of duel)",
   "ygocraft.settings.effects.hint": "Pack tearing, rare card sounds, flashes, victory confetti. Off: everything shows at once, silently.",
+  "ygocraft.settings.holograms": "Duel holograms",
+  "ygocraft.settings.holograms.hint": "Monsters on the field appear in the world in front of the Duelists. A face-down monster stays hidden.",
   "ygocraft.settings.transparent_duel": "Transparent duel background",
   "ygocraft.settings.transparent_duel.hint": "The world stays visible behind the board. Off: the pharaoh's tomb, opaque.",
   "ygocraft.ui.away.bar": "Duel in progress — %s to resume",

@@ -1816,13 +1816,13 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
         throw new AssertionError("Impossible d'atteindre une Battle Phase avec un attaquant");
     }
 
-    private static List<CardView> myAttackers(int me) {
+    static List<CardView> myAttackers(int me) {
         return YgoClientNetworking.DUEL.view().cards().stream()
                 .filter(c -> c.zone() == ZoneType.MONSTER_ZONE && c.controller() == me
                         && c.position() == com.ygocraft.engine.state.BattlePosition.FACE_UP_ATTACK).toList();
     }
 
-    private static void summonAnyMonster(ClientGameTestContext ctx, int me) {
+    static void summonAnyMonster(ClientGameTestContext ctx, int me) {
         for (CardView c : YgoClientNetworking.DUEL.view().cards().stream()
                 .filter(v -> v.zone() == ZoneType.HAND && v.controller() == me).toList()) {
             ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testClickCard(c.uid()));
@@ -1836,7 +1836,7 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
     }
 
     /** Passe toutes les fenêtres de réponse jusqu'à ce que ce soit à nous de jouer (ou fin du duel). */
-    private static void waitForOurTurn(ClientGameTestContext ctx) {
+    static void waitForOurTurn(ClientGameTestContext ctx) {
         for (int i = 0; i < 20 * 120; i++) {
             var p = YgoClientNetworking.DUEL.prompt();
             if (YgoClientNetworking.DUEL.closed() != null) return;

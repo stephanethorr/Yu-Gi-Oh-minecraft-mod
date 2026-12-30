@@ -1,1 +1,14 @@
-{ "variants": { "": { "model": "ygocraft:block/duel_table" } } }
+{
+  "variants": {
+    "part=6": { "model": "ygocraft:block/duel_table" },
+    "facing=north,part=1": { "model": "ygocraft:block/duel_table_big" },
+    "facing=east,part=1": { "model": "ygocraft:block/duel_table_big", "y": 90 },
+    "facing=south,part=1": { "model": "ygocraft:block/duel_table_big", "y": 180 },
+    "facing=west,part=1": { "model": "ygocraft:block/duel_table_big", "y": 270 },
+    "part=0": { "model": "ygocraft:block/duel_table_part" },
+    "part=2": { "model": "ygocraft:block/duel_table_part" },
+    "part=3": { "model": "ygocraft:block/duel_table_part" },
+    "part=4": { "model": "ygocraft:block/duel_table_part" },
+    "part=5": { "model": "ygocraft:block/duel_table_part" }
+  }
+}

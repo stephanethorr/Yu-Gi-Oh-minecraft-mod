@@ -123,6 +123,10 @@ public final class YgoClientNetworking {
                 if (context.client().gui.screen() instanceof com.ygocraft.mod.client.screen.BinderScreen b) b.update(deckState);
                 return;
             }
+            if (msg instanceof Message.HologramState holo) {            // monstres des duels proches, dans le monde
+                com.ygocraft.mod.client.render.HologramRenderer.update(holo);
+                return;
+            }
             if (msg instanceof Message.S2C s2c) {
                 boolean applied = DUEL.apply(s2c);
                 // Duel annulé (API) : on ferme l'écran, sans écran de résultat.

@@ -25,6 +25,7 @@ public final class BlockArt {
     public static void main(String[] args) throws IOException {
         Path assets = Path.of(args.length > 0 ? args[0] : "../mod/src/main/resources/assets/ygocraft");
         writeDuelTable(assets);
+        writeBigDuelTable(assets);
         writeTradeTable(assets);
     }
 
@@ -82,6 +83,40 @@ public final class BlockArt {
         cubes.add(cube(1.5, 13.25, 11.5, 3.5, 14.5, 14.5, deckSide, deckSide, deckSide, deckSide, deckTop, null));
         png(assets.resolve("textures/block/duel_table_model.png"), s.img);
         write(assets.resolve("models/block/duel_table.json"), blockModel("duel_table_model", cubes));
+    }
+
+    /**
+     * Grande Table de duel (3 × 2 blocs, posée par un joueur) : un seul modèle porté par le bloc principal (x 0..16,
+     * z 0..16), qui déborde à gauche, à droite et vers l'arrière (−z). Tapis 46×30 : par camp, 5 cases Monstre (au
+     * centre) et 5 cases Magie/Piège, au pas d'un demi-bloc (les hologrammes tombent dessus).
+     */
+    static void writeBigDuelTable(Path assets) throws IOException {
+        Sheet s = new Sheet(64);
+        s.noise(0, 0, 46, 30, FELT, FELT_D, FELT_L, 23);
+        s.border(0, 0, 46, 30, LINE);
+        s.fill(2, 14, 42, 1, LINE); s.fill(2, 15, 42, 1, FELT_D);                       // ligne centrale
+        for (int k = 0; k < 5; k++) {
+            for (int y : new int[]{8, 16}) s.border(4 + k * 8, y, 7, 6, LINE);          // Monstres
+            for (int y : new int[]{2, 22}) s.border(4 + k * 8, y, 7, 6, FELT_L);        // Magies / Pièges
+        }
+        wood(s, 0, 32, 48, 16, 24);
+        s.fill(48, 0, 3, 3, CARD_BACK); s.px(49, 1, CARD_BACK_L); s.px(48, 0, CARD_BACK_D);
+        s.fill(52, 0, 3, 2, PAGE); s.fill(52, 1, 3, 1, PAGE_D);
+
+        double[] leg = s.uv(0, 32, 3, 11), legEnd = s.uv(0, 32, 3, 3), bar = s.uv(0, 44, 40, 1), barEnd = s.uv(0, 44, 1, 1),
+                side = s.uv(0, 46, 48, 2), top = s.uv(0, 32, 48, 16), mat = s.uv(0, 0, 46, 30), matSide = s.uv(0, 0, 46, 1),
+                deckTop = s.uv(48, 0, 3, 3), deckSide = s.uv(52, 0, 3, 2);
+        List<Cube> cubes = new ArrayList<>();
+        for (double x : new double[]{-15, 28})
+            for (double z : new double[]{-15, 12})
+                cubes.add(cube(x, 0, z, x + 3, 11, z + 3, leg, leg, leg, leg, legEnd, legEnd));
+        for (double z : new double[]{-14, 13}) cubes.add(cube(-12, 3, z, 28, 4, z + 1, bar, bar, barEnd, barEnd, bar, bar));
+        cubes.add(cube(-16, 11, -16, 32, 13, 16, side, side, side, side, top, top));                 // plateau
+        cubes.add(cube(-15, 13, -15, 31, 13.25, 15, matSide, matSide, matSide, matSide, mat, null)); // tapis
+        cubes.add(cube(29, 13.25, -14, 31, 14.5, -11, deckSide, deckSide, deckSide, deckSide, deckTop, null));   // decks
+        cubes.add(cube(-15, 13.25, 11, -13, 14.5, 14, deckSide, deckSide, deckSide, deckSide, deckTop, null));
+        png(assets.resolve("textures/block/duel_table_big_model.png"), s.img);
+        write(assets.resolve("models/block/duel_table_big.json"), blockModel("duel_table_big_model", cubes));
     }
 
     // =========================================================================== Table d'échange

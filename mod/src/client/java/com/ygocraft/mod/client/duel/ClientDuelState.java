@@ -101,6 +101,7 @@ public final class ClientDuelState {
             case Message.ConfigState c -> { return false; }         // /ygo config (ConfigScreen)
             case Message.CardFilesOffer o -> { return false; }       // données de cartes (CardSyncClient)
             case Message.CardFileChunk c -> { return false; }
+            case Message.HologramState h -> { return false; }       // monstres dans le monde (HologramRenderer)
             case Message.ImageChunk c -> { return false; }           // image de secours (ServerImageFallback)
             case Message.MillenniumState m -> { return false; }      // objets du Millénium (ClientMillennium)
             case Message.MillenniumWearers m -> { return false; }

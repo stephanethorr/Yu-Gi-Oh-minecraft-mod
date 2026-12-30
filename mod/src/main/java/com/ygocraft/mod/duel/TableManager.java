@@ -109,6 +109,13 @@ public final class TableManager {
         }
     }
 
+    /** Table sur laquelle se joue ce duel : centre du bloc et dimension, ou null (hologrammes). */
+    static Map.Entry<String, Vec3> tableOfDuel(String duelId) {
+        for (Table t : tables.values())
+            if (duelId.equals(t.duelId)) return Map.entry(t.key.substring(0, t.key.indexOf('|')), t.pos);
+        return null;
+    }
+
     /** Pour les tests : ce joueur est-il dans le salon de cette table ? */
     public static boolean isSeated(String key, UUID player) {
         Table t = tables.get(key);

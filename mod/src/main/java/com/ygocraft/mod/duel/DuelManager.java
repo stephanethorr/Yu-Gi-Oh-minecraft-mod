@@ -89,6 +89,11 @@ public final class DuelManager {
 
     public boolean isBusy(UUID player) { return duelOf.containsKey(player); }
 
+    /** Duels non terminés (hologrammes). */
+    java.util.List<DuelSession> sessions() { return duels.values().stream().filter(s -> !s.isClosed()).toList(); }
+    /** {joueur 0, joueur 1} du duel, ou null. */
+    UUID[] seats(String duelId) { return seatsOf.get(duelId); }
+
     // ------------------------------------------------------------------ démarrage
 
     public String challenge(ServerPlayer from, ServerPlayer to) {
