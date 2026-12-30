@@ -38,7 +38,7 @@ public final class GuardianRenderer extends MobRenderer<ShadowGuardianEntity, Li
      * resserrée, cuisses épaisses, tête de taille normale. Unités de modèle ; le sol est à y = 24.
      */
     public static final class Model extends EntityModel<LivingEntityRenderState> {
-        private final ModelPart body, head, rightArm, leftArm, cape;
+        private final ModelPart body, head, rightArm, leftArm, rightLeg, leftLeg, cape;
 
         Model(ModelPart root) {
             super(root);
@@ -47,6 +47,8 @@ public final class GuardianRenderer extends MobRenderer<ShadowGuardianEntity, Li
             rightArm = body.getChild("right_arm");
             leftArm = body.getChild("left_arm");
             cape = body.getChild("cape");
+            rightLeg = root.getChild("right_leg");
+            leftLeg = root.getChild("left_leg");
         }
 
         static LayerDefinition layer() {
@@ -61,8 +63,9 @@ public final class GuardianRenderer extends MobRenderer<ShadowGuardianEntity, Li
                     .texOffs(50, 24).addBox(-6.5f, -1, -4, 13, 8, 8)            // taille
                     .texOffs(92, 24).addBox(-7, 4, -4.5f, 14, 2, 9)             // ceinture
                     .texOffs(138, 24).addBox(-9, -12.5f, -8.3f, 18, 14, 1)      // collier
-                    .texOffs(144, 44).addBox(-5, 6, -4.8f, 10, 17, 1)           // tablier devant
-                    .texOffs(144, 44).addBox(-5, 6, 3.8f, 10, 17, 1), PartPose.ZERO);
+                    .texOffs(0, 75).addBox(-9.5f, 5.5f, -5, 19, 9, 10)         // jupe de la tunique, presque aux genoux
+                    .texOffs(144, 44).addBox(-5, 6, -6.1f, 10, 17, 1)           // tablier devant
+                    .texOffs(144, 44).addBox(-5, 6, 5.1f, 10, 17, 1), PartPose.ZERO);
             body.addOrReplaceChild("head", CubeListBuilder.create()
                     .texOffs(224, 0).addBox(-4, -8, -4, 8, 8, 8)
                     .texOffs(184, 0).addBox(-5, -10, -4.7f, 10, 10, 10)        // capuche
@@ -78,7 +81,7 @@ public final class GuardianRenderer extends MobRenderer<ShadowGuardianEntity, Li
                         PartPose.offset(side * 15, -8, 0));
                 root.addOrReplaceChild(name + "_leg", CubeListBuilder.create()
                         .texOffs(80, 44).addBox(-4.5f, 0, -4.5f, 9, 10, 9)
-                        .texOffs(116, 44).addBox(-3.5f, 9, -3.5f, 7, 9, 7), PartPose.offset(side * 6, 6, 0));
+                        .texOffs(116, 44).addBox(-3.5f, 9, -3.5f, 7, 9, 7), PartPose.offset(side * 5.2f, 6, 0));
             }
             body.addOrReplaceChild("cape", CubeListBuilder.create()
                     .texOffs(166, 44).addBox(-12, 0, 0, 24, 30, 1), PartPose.offset(0, -12, 7.2f));
@@ -95,6 +98,7 @@ public final class GuardianRenderer extends MobRenderer<ShadowGuardianEntity, Li
             rightArm.zRot = 0.17f + breath * 0.02f;                             // bras écartés par la carrure
             leftArm.zRot = -rightArm.zRot;
             rightArm.xRot = leftArm.xRot = -0.12f;
+            rightLeg.xScale = rightLeg.zScale = leftLeg.xScale = leftLeg.zScale = 0.8f;    // jambes affinées
             cape.xRot = 0.1f + (float) Math.sin(state.ageInTicks * 0.04f) * 0.04f;
         }
     }

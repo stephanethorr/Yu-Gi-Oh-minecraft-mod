@@ -198,6 +198,14 @@ final class GuardianArt {
             if (x >= w - 4) return trim(y, w - 1 - x, 4);
             return rune(x, y, w) ? PURPLE_L : cloth(x);
         });
+        // jupe de la tunique : galon à triangles et bas déchiré
+        box(0, 75, 19, 9, 10, (f, x, y, w, h) -> {
+            if (f == TOP) return CLOTH_D;
+            if (f == BOTTOM) return -1;
+            if (y > h - 4 && (x / 2 * 5 + x / 7) % 4 < y - (h - 4)) return -1;
+            if (y >= h - 9 && y < h - 4) return trim(x, y - (h - 9), 5);
+            return cloth(x);
+        });
         // cape en lambeaux
         box(166, 44, 24, 30, 1, (f, x, y, w, h) -> {
             if (f != FRONT && f != BACK) return -1;
