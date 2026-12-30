@@ -509,6 +509,7 @@ class CrosETest {
             d.settle();
             d.activate(0, poly);
             d.passAll();
+            pick(d, twin);
             pick(d, a, b);
             option(d, 0);                       // Position
             option(d, use ? 0 : 1);             // Chain Material ?
@@ -530,6 +531,7 @@ class CrosETest {
         d.settle();
         d.activate(0, bond);
         d.passAll();
+        pick(d, twin);
         pick(d, a, b);
         option(d, 0);
         option(d, 1);                           // sans Chain Material
