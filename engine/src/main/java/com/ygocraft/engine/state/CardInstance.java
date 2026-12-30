@@ -177,6 +177,7 @@ public final class CardInstance {
             originalAtk.clear();
             originalDef.clear();
             nameOverride = null;
+            endCopy();                                                      // la copie finit aussi (CXyz Barian Hope)
             endCopy();
         }
         if (position == BattlePosition.FACE_UP_ATTACK && p == BattlePosition.FACE_UP_DEFENSE) turnedToDefense = true;

@@ -79,14 +79,14 @@ final class NechScriptsF {
                         }),
                 on("virgil_draw", EffectType.TRIGGER).optional().hardOncePerTurn().allowedInDamageStep().drawsCards()
                         .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.uid() == ctx.source().uid
-                                && ctx.source().zone() == ZoneType.GRAVEYARD)
+                                && ctx.source().zone() == ZoneType.GRAVEYARD && ctx.destroyedOnFieldThisTurn(ctx.source()))
                         .condition(ctx -> !me(ctx).deck().isEmpty())
                         .resolve(ctx -> ctx.draw(ctx.controller(), 1)));
         // Fire Lake
         add(r, 36006208L, on("activate", EffectType.CARD_ACTIVATION).allowedInDamageStep()
                 .destroysSpellTraps(ctx -> true)
                 .threatensMonsters()
-                .cost(Cost.sending(Cost.chooseSet("ygocraft.select.send_cost", NechScriptsF::abyssToSend, 2,
+                .cost(Cost.sending(Cost.chooseSet("ygocraft.select.send_abyss_two", NechScriptsF::abyssToSend, 2,
                         ctx -> abyssPairExists(ctx), (ctx, chosen) -> leavesTarget(ctx, chosen),
                         (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard))))
                 .target(new Targeting(1, 3, (ctx, c) -> c.zone().isOnField() && c != ctx.source()))
@@ -139,7 +139,7 @@ final class NechScriptsF {
         add(r, 72491806L, uaProcedure("U.A. Midfielder"), uaReturns(), uaOnce(),
                 on("midfield_swap", EffectType.QUICK).hardOncePerTurn().specialSummons()
                         .condition(ctx -> up(ctx.source()))
-                        .target(Targeting.exactly(1, (ctx, c) -> c != ctx.source() && up(c) && c.controller() == ctx.controller()
+                        .target(Targeting.exactly(1, (ctx, c) -> c != ctx.source() && monsterUp(c) && c.controller() == ctx.controller()
                                 && Filters.isArchetype(c, UA) && !uaInHand(ctx, Filters.nameOf(c)).isEmpty()))
                         .resolve(ctx -> {
                             CardInstance t = ctx.target(0);
@@ -156,7 +156,7 @@ final class NechScriptsF {
         add(r, 9485511L, uaProcedure("U.A. Goalkeeper"), uaReturns(), uaOnce(),
                 on("keeper_save", EffectType.QUICK).oncePerTurn()
                         .condition(ctx -> up(ctx.source()) && ctx.state().turnPlayer() != ctx.controller())
-                        .target(Targeting.exactly(1, (ctx, c) -> up(c) && c.controller() == ctx.controller() && Filters.isArchetype(c, UA)))
+                        .target(Targeting.exactly(1, (ctx, c) -> monsterUp(c) && c.controller() == ctx.controller() && Filters.isArchetype(c, UA)))
                         .resolve(ctx -> {
                             CardInstance t = ctx.target(0);
                             if (!ctx.isStillValidTarget(t)) return;
@@ -168,7 +168,7 @@ final class NechScriptsF {
         CardFilter worn = (ctx, c) -> c == ctx.equippedMonster(ctx.source());
         add(r, 35884610L,
                 on("activate", EffectType.CARD_ACTIVATION)
-                        .target(Targeting.exactly(1, (ctx, c) -> up(c) && uaOnly.test(ctx, c)))
+                        .target(Targeting.exactly(1, (ctx, c) -> monsterUp(c) && uaOnly.test(ctx, c)))
                         .resolve(ctx -> {
                             CardInstance t = ctx.target(0);
                             if (ctx.isStillValidTarget(t) && up(t)) ctx.equip(ctx.source(), t, 1000, 1000);
@@ -242,7 +242,7 @@ final class NechScriptsF {
                         .condition(ctx -> up(ctx.source()))
                         .cost(Cost.detach(1))
                         .target(Targeting.oneEach(
-                                (ctx, c) -> up(c) && c.controller() == ctx.controller() && c.data.monster().isXyz(),
+                                (ctx, c) -> monsterUp(c) && c.controller() == ctx.controller() && c.data.isMonster() && c.data.monster().isXyz(),
                                 (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller() && c.data.isMonster()
                                         && Filters.isArchetype(c, UTOPIA) && ctx.canBeSpecialSummoned(c)))
                         .resolve(ctx -> {
@@ -345,7 +345,7 @@ final class NechScriptsF {
                 }));
         // Block Spider
         add(r, 79636594L,
-                rule("web", RestrictionKind.CANNOT_BE_ATTACK_TARGET, (ctx, c) -> c != ctx.source() && up(c)
+                rule("web", RestrictionKind.CANNOT_BE_ATTACK_TARGET, (ctx, c) -> c != ctx.source() && monsterUp(c)
                         && c.controller() == ctx.controller() && ctx.race(c) == MonsterRace.INSECT),
                 on("spiders", EffectType.TRIGGER).optional().hardOncePerTurn().allowedInDamageStep().specialSummons()
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && s.type().isSpecial())
@@ -384,7 +384,7 @@ final class NechScriptsF {
 
     private static boolean utopiaOnMySide(EffectContext ctx, int uid) {
         CardInstance m = ctx.state().card(uid);
-        return m != null && up(m) && m.controller() == ctx.controller() && Filters.isArchetype(m, UTOPIA);
+        return m != null && monsterUp(m) && m.controller() == ctx.controller() && Filters.isArchetype(m, UTOPIA);
     }
 
     private static boolean noSet(EffectContext ctx) {
@@ -418,6 +418,8 @@ final class NechScriptsF {
     private static PlayerState me(EffectContext ctx) { return ctx.state().player(ctx.controller()); }
 
     private static boolean up(CardInstance c) { return c != null && c.zone().isOnField() && c.isFaceUp(); }
+
+    private static boolean monsterUp(CardInstance c) { return c != null && c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp(); }
 
     private static boolean room(EffectContext ctx) { return me(ctx).freeMonsterZone() >= 0; }
 

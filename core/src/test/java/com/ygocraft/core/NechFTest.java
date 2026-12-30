@@ -579,4 +579,46 @@ class NechFTest {
         assertEquals(lp - 500, d.lp(0));
         assertEquals(hand + 1, d.handSize(0));
     }
+
+    @Test
+    void uaCardsNeverTargetAUaSpellAsAMonster() {
+        RealDuel d = start();
+        var slugger = d.monster("U.A. Mighty Slugger", 0);
+        wear(d, slugger);
+        var keeper = d.monster(KEEPER, 0);
+        var stadium = field(d, "U.A. Stadium", 0);
+        d.endTurn();
+        d.untilOffered(0, keeper);
+        assertThrows(Throwable.class, () -> d.activate(0, keeper, stadium));
+    }
+
+    @Test
+    void barianHopeCopyEndsWhenTurnedFaceDown() {
+        RealDuel d = start();
+        var hope = barian(d);
+        var number = d.grave(UTOPIA, 0);
+        d.activate(0, hope, number);
+        d.settle();
+        now(d, hope).setPosition(DOWN);
+        assertEquals(HOPE, now(d, hope).data.name());
+    }
+
+    @Test
+    void utopiaBeyondSwapNeedsBothTargets() {
+        RealDuel d = start();
+        var beyond = d.summonedMonster(BEYOND, 0);
+        d.e.state().moveCard(d.grave("Jinzo", 0), ZoneType.OVERLAY, 0, beyond.uid);
+        assertFalse(d.canUse(0, beyond), "aucun monstre Utopie au Cimetière");
+        d.grave(UTOPIA, 0).markProperlySummoned();
+        assertTrue(d.canUse(0, beyond));
+    }
+
+    @Test
+    void utopicDragonAlsoUsesThreeLevelTenMonstersWithoutDiscarding() {
+        RealDuel d = start();
+        var rum = d.hand("Rank-Up-Magic Barian's Force", 0);
+        var utopia = d.summonedMonster(UTOPIA, 0);
+        assertFalse(tryProcedure(d, 0, extra(d, DRAGON, 0), now(d, utopia), rum, d.monster("Jinzo", 0)), "un seul monstre Utopie");
+        assertEquals(ZoneType.HAND, zone(d, rum));
+    }
 }

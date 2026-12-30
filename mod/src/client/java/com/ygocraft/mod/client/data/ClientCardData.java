@@ -150,6 +150,12 @@ public final class ClientCardData {
     public static synchronized boolean xyzOnTop(long id) { return englishText(id).contains("You can also Xyz Summon this card by"); }
     public static synchronized boolean xyzDiscards(long id) { return englishText(id).contains("You can also Xyz Summon this card by discarding 1 \"Rank-Up-Magic\""); }
 
+    public static synchronized boolean rankUpSpell(long id) {
+        if (raw == null) load();
+        JsonObject c = raw.get(id);
+        return c != null && "spell".equals(c.get("kind").getAsString()) && c.getAsJsonObject("name").get("en").getAsString().startsWith("Rank-Up-Magic");
+    }
+
     /** « … by using a Rank 5 or 6 Xyz Monster you control as material » (Gaia Dragon) : un seul monstre suffit. */
     public static synchronized boolean xyzOnXyz(long id) { return englishText(id).contains("Xyz Monster you control as material"); }
 
