@@ -4,6 +4,7 @@ import com.ygocraft.mod.client.api.Theme;
 import com.ygocraft.mod.client.duel.DuelLayout.Rect;
 import com.ygocraft.mod.client.screen.WalletHud;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
+import net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents;
 import net.fabricmc.fabric.api.client.screen.v1.Screens;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
@@ -32,6 +33,8 @@ public final class CareerButton {
             button.setTooltip(Tooltip.create(name));           // l'image seule : le nom au survol
             place(button, screen);
             Screens.getWidgets(screen).add(button);
+            // hors du panneau : un relâchement laissé à l'inventaire y jetterait la pile tenue
+            ScreenMouseEvents.allowMouseRelease(screen).register((s, e) -> !button.isMouseOver(e.x(), e.y()));
             // le livre de recettes décale le panneau : le bouton le suit
             ScreenEvents.beforeExtract(screen).register((s, g, mx, my, pt) -> place(button, s));
         });
