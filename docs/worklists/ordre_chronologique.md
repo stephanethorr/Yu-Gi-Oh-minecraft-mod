@@ -5,23 +5,18 @@ Produit spécial sans aucune carte nouvelle à sa date : ne pas le créer, retir
 Consigne du propriétaire (2026-12-23) : UNE SEULE liste (lots parallèles : tranches contiguës). Prendre toujours la PREMIÈRE ligne, spéciale ou classique, dans
 l'ordre de sortie TCG ; ne jamais avancer les classiques d'un côté et les spéciaux de l'autre. Une ligne validée (CI verte) est SUPPRIMÉE.
 
-Déjà dans le mod : tout ce qui est sorti jusqu'au 2015-03-30 (Demo Deck 2015, non créé).
+Déjà dans le mod : tout ce qui est sorti jusqu'au 2015-06-19 (Duelist Pack: Battle City).
 
 Source : API YGOPRODeck (`cardsets.php`, relevé du 2026-12-26), nombre de cartes entre parenthèses. Prix et règles : `CLAUDE.md`, règle 16.
 Avant une ligne, vérifier qu'elle n'est pas déjà importée sous un autre nom ou un autre code. Plusieurs petites lignes voisines = un seul lot.
 
 ## Liste
 
-- [ ] 2015-04-16 · WSUP · World Superstars (50)
-- [ ] 2015-05-07 · JUMP · Weekly Shonen Jump April 2015 membership promotional card (1)
-- [ ] 2015-05-09 · CROS · Crossed Souls Sneak Peek Participation Card (1)
-- [ ] 2015-05-14 · CROS · Crossed Souls (100)
-- [ ] 2015-05-28 · YS15 · 2-Player Starter Deck: Yuya & Declan (42)
-- [ ] 2015-05-29 · YS15 · Dark Legion Starter Deck (29)
-- [ ] 2015-05-29 · YS15 · Saber Force Starter Deck (28)
-- [ ] 2015-06-04 · AP07 · Astral Pack Seven (27)
-- [ ] 2015-06-12 · SP15 · Star Pack ARC-V (50)
-- [ ] 2015-06-19 · DPBC · Duelist Pack: Battle City (47)
+- [ ] 2015-07-01 · JUMP · Weekly Shonen Jump July 2015 membership promotional card (1)
+- [ ] 2015-07-02 · CROS · Crossed Souls: Advance Edition (4)
+- [ ] 2015-07-16 · DRL2 · Dragons of Legend 2 (45)
+- [ ] 2015-08-01 · CORE · Clash of Rebellions Sneak Peek Participation Card (1)
+- [ ] 2015-08-06 · CORE · Clash of Rebellions (100)
 
 Ensuite, ajouter les lignes suivantes (API `cardsets.php`), Liens compris. Le portage ne vient qu'une fois toutes les cartes faites.
 

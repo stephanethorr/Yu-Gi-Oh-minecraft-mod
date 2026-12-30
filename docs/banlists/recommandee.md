@@ -70,6 +70,8 @@ sont refusés en duel. Les joueurs qui en ont sont prévenus à leur connexion.
 
 | Carte | Pourquoi |
 |---|---|
+| Number 86: Heroic Champion - Rhongomyniad | Avec 5 Matériels, l'adversaire ne peut plus rien Invoquer : blocage. |
+| Lose 1 Turn | Met en Défense et annule les monstres Invoqués Spécialement : empêche de jouer. |
 | Nekroz of Trishula | Retire trois cartes adverses sans les détruire (Terrain, main, Cimetière) depuis la main. |
 | Nekroz of Brionac | Cherche n’importe quel Nekroz et renvoie des monstres de l’Extra Deck : le moteur d’un tour à lui seul. |
 | Masked HERO Dark Law | Tout ce que l’adversaire enverrait au Cimetière est banni et ses recherches lui coûtent une carte : blocage. |
