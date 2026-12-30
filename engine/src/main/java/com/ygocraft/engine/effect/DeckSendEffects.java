@@ -24,6 +24,7 @@ public final class DeckSendEffects {
             e(4334811L, "dump"),   // Scrap Recycler
             e(4904812L, "search"),   // Genex Undine
             e(6351548L, "dawn#field"),   // Dawn Knight
+            e(62017867L, "grave_gloves"),   // Superheavy Samurai Gigagloves
             e(6967870L, "cliff_mill"),   // Dark Scorpion - Cliff the Trap Remover
             e(7076131L, "activate"),   // Next to be Lost
             e(11722335L, "mill"),   // Worm Xex

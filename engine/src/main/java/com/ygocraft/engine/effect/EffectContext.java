@@ -740,6 +740,8 @@ public interface EffectContext {
     /** La carte a été Invoquée Normalement / Spécialement ou Posée pendant ce tour (Number 92: Heart-eartH Dragon). */
     boolean summonedOrSetThisTurn(CardInstance c);
     boolean synchroSummon(CardInstance synchro, List<CardInstance> materials, BattlePosition position);
+    /** « This Special Summon is treated as a Synchro Summon » : depuis l'Extra Deck, sans Matériels (Superheavy Samurai Battleball). */
+    boolean specialSummonTreatedAsSynchro(CardInstance synchro, BattlePosition position);
 
     /** {@link #controller()} a détruit ce tour un monstre en Position de Défense de son adversaire (Lineage of Destruction). */
     boolean destroyedDefenseMonsterThisTurn();

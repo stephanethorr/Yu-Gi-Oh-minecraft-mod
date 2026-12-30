@@ -710,6 +710,8 @@ public final class EffectParts {
         NEGATE_SPELLS,
         /** les Magies ne peuvent pas être activées et leurs effets sur le Terrain sont annulés (Spell Canceller) ; filtre non utilisé */
         NO_SPELLS,
+        /** « Spell/Trap Cards, and their effects, cannot be activated » (Anti-Magic Arrows) : les deux joueurs ; par restrictThisTurn, filtre testé sur la carte qui active */
+        NO_SPELL_TRAP_ACTIVATIONS,
         /** son contrôleur ne subit aucun dommage de combat des combats où se trouve le monstre concerné (Amazoness Fighter) */
         NO_BATTLE_DAMAGE_IN_ITS_BATTLES,
         /** aucun joueur ne subit de dommages de combat des combats où se trouve le monstre concerné (Dragon Shield) */
@@ -1366,6 +1368,8 @@ public final class EffectParts {
         OPPONENT_CANNOT_ACTIVATE_ON_OWN_SUMMON,
         /** « If a [filtre] monster you control would be destroyed, banish 1 [filtre] monster from your GY instead » (Ghoulungulate) */
         GRAVE_BANISH_SUBSTITUTE,
+        /** « If [filtre] card(s) you control would be destroyed by battle or card effect while this card is in your GY, you can banish this card instead » : un seul bannissement sauve tout le groupe (Performapal Thunderhino) */
+        BANISH_FROM_GRAVE_TO_GUARD,
         /** « If this card would be destroyed by a card effect, you can banish 1 … from your GY instead » : jamais au combat (Laval the Greater) */
         GRAVE_BANISH_SUBSTITUTE_VS_EFFECT,
         /** « if [filtre] monster(s) you control would be destroyed by a card effect, you can banish THIS card from your GY instead » (Void Seer) */
