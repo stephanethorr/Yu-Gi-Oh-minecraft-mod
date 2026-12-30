@@ -87,7 +87,10 @@ public final class CareerScreen extends Screen {
         var level = minecraft.level;
         if (level == null) return null;
         DuelistEntity e = YgoEntities.DUELIST.create(level, EntitySpawnReason.LOAD);
-        if (e != null) e.setUUID(DuelistRoster.uuidFor(s.duelist(), new SplittableRandom(s.index())));
+        if (e != null) {
+            e.setUUID(DuelistRoster.uuidFor(s.duelist(), new SplittableRandom(s.index())));
+            e.setId(-1000 - s.index());                          // exigé par le rendu ; négatif : aucune entité du monde
+        }
         DuelistRenderer.armed = e;
         return e;
     }
