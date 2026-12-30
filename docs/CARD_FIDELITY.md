@@ -7,6 +7,14 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
 
 ## Écarts restants (connus)
 
+- Duelist Alliance, lot E :
+  - Number 58: Burner Visor : « Retirer » exige que Visor puisse être Invoqué Spécialement (règle commune aux Unions) ;
+    un Visor arrivé sur le Terrain sans Invocation régulière (effet ignorant les conditions) resterait équipé, alors que le
+    jeu réel le permettrait.
+  - Dante, Traveler of the Burning Abyss et Wonder Balloons : sous « toute carte envoyée au Cimetière est bannie » (Macro
+    Cosmos), le coût « envoyer au Cimetière » reste payable (le moteur ne bloque pas ces coûts), alors qu'en vrai il ne l'est
+    pas ; Dante n'y gagne aucune ATK, Wonder Balloons compte les cartes envoyées.
+
 
 Aucun (étape 22f). Corrigés depuis l'audit :
 

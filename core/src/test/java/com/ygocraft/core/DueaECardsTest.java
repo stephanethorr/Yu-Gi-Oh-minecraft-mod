@@ -291,7 +291,7 @@ class DueaECardsTest {
         CardInstance gaia = d.monster(GAIA, 0), spark = onDeck(d, SPARK, 0);
         assertFalse(d.canUse(0, gaia), "aucun autre TÉNÈBRES (ni LUMIÈRE au Cimetière)");
         CardInstance skull = d.monster("Summoned Skull", 0), junk = d.hand("Battle Ox", 0);
-        d.activate(0, gaia, "warrior");
+        d.activate(0, gaia, "gaia_search");
         pick(d, skull);
         d.passAll();
         pick(d, spark);
@@ -302,14 +302,14 @@ class DueaECardsTest {
         assertEquals(ZoneType.GRAVEYARD, zone(d, junk));
         d.monster("Summoned Skull", 0);
         onDeck(d, SPARK, 0);
-        assertFalse(d.offer(0, gaia, "warrior").isPresent(), "une fois par tour");
+        assertFalse(d.offer(0, gaia, "gaia_search").isPresent(), "une fois par tour");
     }
 
     @Test
     void gaiaBoostLastsUntilTheEndOfTheOpponentsTurn() {
         RealDuel d = main();
         CardInstance gaia = d.monster(GAIA, 0), spark = d.grave(SPARK, 0);
-        d.activate(0, gaia, "polar", gaia);
+        d.activate(0, gaia, "gaia_boost", gaia);
         d.settle();
         assertEquals(ZoneType.BANISHED, zone(d, spark));
         assertEquals(2100, d.atk(now(d, gaia)));
@@ -447,5 +447,28 @@ class DueaECardsTest {
         CardInstance dispel = d.setCard(DISPEL, 1), cir = d.hand(CIR, 0);
         d.activate(0, cir);
         d.assertNeverOffered(1, dispel);
+    }
+
+    // ------------------------------------------------------------ cas limites
+
+    @Test
+    void sluggerAlsoStopsMonsterEffectsFromTheHand() {
+        RealDuel d = main();
+        CardInstance s = d.monster(SLUGGER, 0), kuriboh = d.hand("Kuriboh", 1);
+        attack(d, s, null);
+        for (int i = 0; i < 30 && d.decision() instanceof PendingDecision.RespondWindow w; i++) {
+            assertFalse(d.canUse(1, kuriboh));
+            d.ok(w.player(), new Action.Pass());
+        }
+        d.settle();
+        assertEquals(8000 - 2300, d.lp(1));
+    }
+
+    @Test
+    void danteCannotPayIfTheDeckCannotBeSentToTheGraveyard() {
+        RealDuel d = main();
+        CardInstance x = dante(d);
+        d.monster("Dimension Fortress Weapon", 1);
+        assertFalse(d.canUse(0, x));
     }
 }

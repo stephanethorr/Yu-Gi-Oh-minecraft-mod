@@ -3,8 +3,10 @@ package com.ygocraft.cards.duea;
 import com.ygocraft.engine.effect.CardScriptRegistry;
 import com.ygocraft.engine.effect.EffectContext;
 import com.ygocraft.engine.effect.EffectDefinition;
+import com.ygocraft.engine.effect.EffectParts.MonsterThreat;
 import com.ygocraft.engine.effect.EffectParts.CardFilter;
 import com.ygocraft.engine.effect.EffectParts.Cost;
+import com.ygocraft.engine.effect.EffectParts.DamageThreat;
 import com.ygocraft.engine.effect.EffectParts.RestrictionKind;
 import com.ygocraft.engine.effect.EffectParts.Targeting;
 import com.ygocraft.engine.effect.EffectType;
@@ -145,18 +147,19 @@ final class DueaScriptsE {
                 rule("lock_monsters", RestrictionKind.MONSTER_EFFECTS_CANNOT_BE_ACTIVATED, locked));
         // U.A. Perfect Ace
         add(r, 82419869L, uaProcedure("U.A. Perfect Ace"), uaReturns(), uaOnce(),
-                on("deny", EffectType.QUICK).oncePerTurn().allowedInDamageStep()
+                on("deny", EffectType.QUICK).oncePerTurn().allowedInDamageStep().threatensMonsters(MonsterThreat.NEGATED_MONSTER)
+                        .destroysSpellTraps(ctx -> true)
                         .condition(ctx -> up(ctx.source()) && ctx.state().turnPlayer() != ctx.controller() && ctx.respondingTo() != null)
                         .cost(Cost.choose("ygocraft.select.discard_cost", ctx -> me(ctx).hand(), 1, (ctx, l) -> ctx.discard(l.getFirst())))
                         .resolve(ctx -> { if (ctx.respondingTo() != null) ctx.negateActivation(ctx.respondingTo()); }));
         // U.A. Stadium
         add(r, 19814508L, on("activate", EffectType.CARD_ACTIVATION),
-                on("search", EffectType.TRIGGER).optional()
+                on("uast_search", EffectType.TRIGGER).optional()
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && (s.type() == SummonType.NORMAL || s.type() == SummonType.TRIBUTE)
                                 && uaOnMySide(ctx, s.uid()))
                         .condition(ctx -> !uaInDeck(ctx).isEmpty())
                         .resolve(ctx -> search(ctx, uaInDeck(ctx))),
-                on("cheer", EffectType.TRIGGER).oncePerTurn()
+                on("uast_boost", EffectType.TRIGGER).oncePerTurn()
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.type().isSpecial() && uaOnMySide(ctx, s.uid()))
                         .resolve(ctx -> List.copyOf(me(ctx).monsters()).stream().filter(CardInstance::isFaceUp)
                                 .forEach(m -> ctx.modifyStats(m, 500, 0))));
@@ -188,7 +191,7 @@ final class DueaScriptsE {
     private static void others(CardScriptRegistry r) {
         // Gaia, the Polar Knight
         add(r, 14882493L,
-                on("warrior", EffectType.IGNITION).hardOncePerTurn()
+                on("gaia_search", EffectType.IGNITION).hardOncePerTurn()
                         .condition(ctx -> up(ctx.source()) && !lightWarriors(ctx).isEmpty())
                         .cost(Cost.choose("ygocraft.select.tribute", ctx -> me(ctx).monsters().stream()
                                 .filter(c -> c != ctx.source() && ctx.hasAttribute(c, Attribute.DARK)).toList(), 1,
@@ -200,7 +203,7 @@ final class DueaScriptsE {
                             if (!me(ctx).hand().isEmpty())
                                 ctx.select("ygocraft.select.send_cost", List.copyOf(me(ctx).hand()), 1, 1).forEach(ctx::sendToGraveyard);
                         }),
-                on("polar", EffectType.IGNITION).hardOncePerTurn()
+                on("gaia_boost", EffectType.IGNITION).hardOncePerTurn()
                         .condition(ctx -> up(ctx.source()) && ctx.canBanishFromGraveyard())
                         .cost(Cost.choose("ygocraft.select.banish_graveyard",
                                 ctx -> ctx.banishableGraveyardMonsters((x, c) -> x.hasAttribute(c, Attribute.LIGHT)), 1,
@@ -229,7 +232,7 @@ final class DueaScriptsE {
                                 ctx.unequipAndSummon(ctx.source(), BattlePosition.FACE_UP_ATTACK);
                         }),
                 rule("direct", RestrictionKind.CAN_ATTACK_DIRECTLY, (ctx, c) -> c == ctx.equippedMonster(ctx.source())),
-                on("blast", EffectType.TRIGGER).optional().allowedInDamageStep()
+                on("visor_burn", EffectType.TRIGGER).optional().allowedInDamageStep().inflictsDamage(DamageThreat.OPPONENT)
                         .when((ctx, e) -> e instanceof DuelEvent.BattleDamage d && d.player() == ctx.opponent()
                                 && ctx.source().zone() == ZoneType.SPELL_TRAP_ZONE && ctx.equippedMonster(ctx.source()) != null
                                 && d.sourceUid() == ctx.equippedMonster(ctx.source()).uid)
@@ -271,7 +274,7 @@ final class DueaScriptsE {
                         }));
         // Batteryman 9-Volt
         add(r, 60549248L,
-                on("charge", EffectType.TRIGGER).optional().canMissTiming().hardOncePerTurn().allowedInDamageStep()
+                on("volt_search", EffectType.TRIGGER).optional().canMissTiming().hardOncePerTurn().allowedInDamageStep()
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid)
                         .condition(ctx -> !batteries(ctx).isEmpty())
                         .resolve(ctx -> {
@@ -284,7 +287,7 @@ final class DueaScriptsE {
                                 ctx.setFinalDef(self, 2 * ctx.originalDef(self));
                             }
                         }),
-                on("drained", EffectType.TRIGGER)
+                on("drained", EffectType.TRIGGER).threatensMonsters(MonsterThreat.ANY_MONSTER)
                         .when((ctx, e) -> endPhase(e) && up(ctx.source()) && ctx.state().turnPlayer() == ctx.controller())
                         .resolve(ctx -> { if (up(ctx.source())) ctx.destroy(ctx.source()); }));
         // Wonder Balloons
