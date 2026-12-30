@@ -2409,5 +2409,9 @@
   "ygocraft.ui.action.activate.sorc#tribute": "Search Ritual",
   "ygocraft.ui.action.activate.sorc#banish": "Send a Nekroz",
   "ygocraft.ui.action.activate.exa#tribute": "Search Ritual",
-  "ygocraft.ui.action.activate.exa#banish": "Summon banished"
+  "ygocraft.ui.action.activate.exa#banish": "Summon banished",
+  "ygocraft.ui.action.activate.separate": "Unfuse",
+  "ygocraft.ui.action.activate.grave_shrink": "Shrink (GY)",
+  "ygocraft.ui.action.activate.grave_charge": "Charge (GY)",
+  "ygocraft.ui.action.activate.skilled": "Summon Gaia"
 }

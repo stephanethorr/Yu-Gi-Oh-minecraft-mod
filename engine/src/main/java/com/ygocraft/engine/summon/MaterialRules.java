@@ -62,6 +62,9 @@ public final class MaterialRules {
         var two = TWO_TYPES.matcher(fusion.text());                           // Dark Gaia, Blaze Fenix
         if (two.find()) return materials.size() == 2 && java.util.stream.IntStream.range(0, 2).anyMatch(i ->
                 materials.get(i).monster().race() == race(two.group(1)) && materials.get(1 - i).monster().race() == race(two.group(2)));
+        var both = archetypePair(fusion);
+        if (both != null) return materials.size() == 2 && java.util.stream.IntStream.range(0, 2).anyMatch(i ->
+                materials.get(i).name().contains(both.group(1)) && materials.get(1 - i).name().contains(both.group(2)));
         var heroA = archetypeAndAttribute(fusion);
         if (heroA != null) return materials.size() == 2
                 && (archetypeOf(materials.get(0), heroA) && attributeOf(materials.get(1), heroA)
@@ -145,6 +148,14 @@ public final class MaterialRules {
         var m = TWO_OF.matcher(fusion.text());
         return fusion.monster().namedMaterials().isEmpty() && m.find() ? m.group(1) != null ? m.group(1) : m.group(2) : null;
     }
+
+    /** « 1 "A" monster + 1 "B" monster » (deux archétypes différents : Ritual Beast Ulti-) ; {@code null} sinon. */
+    private static java.util.regex.MatchResult archetypePair(CardData fusion) {
+        var m = ARCH_PAIR.matcher(fusion.text());
+        return m.find() && !m.group(1).equals(m.group(2)) ? m.toMatchResult() : null;
+    }
+
+    private static final java.util.regex.Pattern ARCH_PAIR = java.util.regex.Pattern.compile("^1 \"([^\"]+)\" monster \\+ 1 \"([^\"]+)\" monster");
 
     private static final java.util.regex.Pattern ARCH_ATTR = java.util.regex.Pattern.compile("^1 \"([^\"]+)\" monster \\+ 1 ([A-Z]+|[A-Z][a-z-]+(?=-Type))(?:-Type)? monster");
 
@@ -247,7 +258,7 @@ public final class MaterialRules {
         var group = N_OR_MORE_ARCHETYPE.matcher(fusion.text());
         if (group.find()) return Integer.parseInt(group.group(1));
         if (divine(fusion)) return 5;
-        if (sameNameRace(fusion) != null || pairOf(fusion) != null || archetypeAndAttribute(fusion) != null || fusion.text().startsWith(DRAGON_SYNCHRO_AND_WARRIOR)
+        if (archetypePair(fusion) != null || sameNameRace(fusion) != null || pairOf(fusion) != null || archetypeAndAttribute(fusion) != null || fusion.text().startsWith(DRAGON_SYNCHRO_AND_WARRIOR)
                 || synchroPairRace(fusion) != null || vanillaSynchroPair(fusion)) return 2;
         if (onlyCount(fusion) > 0) return onlyCount(fusion);
         var trio = NAMED_GROUP.matcher(fusion.text());
@@ -269,6 +280,8 @@ public final class MaterialRules {
         if (trio.find()) return m.isMonster() && m.name().contains(trio.group(3))
                 && (trio.group(2) == null || m.monster().race() == race(trio.group(2)));
         if (vanillaSynchroPair(fusion)) return fusion.monster().namedMaterials().contains(m.id()) || vanillaSynchro(m);
+        var both = archetypePair(fusion);
+        if (both != null) return m.isMonster() && (m.name().contains(both.group(1)) || m.name().contains(both.group(2)));
         var heroA = archetypeAndAttribute(fusion);
         if (heroA != null) return m.isMonster() && (archetypeOf(m, heroA) || attributeOf(m, heroA));
         if (onlyCount(fusion) > 0) return m.isMonster() && m.monster().race() == onlyRace(fusion);

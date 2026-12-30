@@ -971,6 +971,11 @@ public final class EffectParts {
         SYNCHRO_PIERCING,
         /** l'ATK des monstres concernés est doublée (Cyber Blader) */
         DOUBLE_ATK,
+        /** ATK et DEF des monstres concernés +500 par effet, « ce tour » (Spiritual Beast Apelio), aussi ceux arrivés ensuite */
+        STATS_PLUS_500,
+        /** 2 (ou 3) attaques par Battle Phase, les supplémentaires sur des monstres seulement (Rune-Eyes Pendulum Dragon) */
+        TWO_ATTACKS_ON_MONSTERS,
+        THREE_ATTACKS_ON_MONSTERS,
         /** aucune Invocation Fusion ; les Fusions « sans Polymerization » restent permises (Non-Fusion Area) ; filtre non utilisé */
         NO_FUSION_SUMMONS,
         /** le contrôleur de la carte ne peut ni Invoquer Normalement ni Poser de monstre (Boss Rush) ; filtre non utilisé */

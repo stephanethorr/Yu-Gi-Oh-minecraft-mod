@@ -2409,5 +2409,9 @@
   "ygocraft.ui.action.activate.sorc#tribute": "Chercher Rituel",
   "ygocraft.ui.action.activate.sorc#banish": "Envoyer Nekroz",
   "ygocraft.ui.action.activate.exa#tribute": "Chercher Rituel",
-  "ygocraft.ui.action.activate.exa#banish": "Invoquer banni"
+  "ygocraft.ui.action.activate.exa#banish": "Invoquer banni",
+  "ygocraft.ui.action.activate.separate": "Défusionner",
+  "ygocraft.ui.action.activate.grave_shrink": "Réduire (Cim.)",
+  "ygocraft.ui.action.activate.grave_charge": "Charger (Cim.)",
+  "ygocraft.ui.action.activate.skilled": "Invoquer Gaia"
 }
