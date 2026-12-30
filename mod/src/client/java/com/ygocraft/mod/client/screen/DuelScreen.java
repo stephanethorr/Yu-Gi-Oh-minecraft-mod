@@ -578,6 +578,7 @@ public final class DuelScreen extends Screen {
         drawLpPanel(g, layout.myLp, duel.campLabel(me), me, v, false);
         if (v.isTag()) drawPartnerHand(g, v, me);
         drawPhaseChips(g, v);
+        if (duel.isReplay()) return;                    // « Quitter » est dans les commandes de relecture
         // abandon (deux clics)
         Rect sur = new Rect(width - 90, 4, 86, 14);
         buttons.add(new UiButton(sur, Component.translatable(confirmSurrender ? "ygocraft.ui.surrender_confirm" : "ygocraft.ui.surrender"),
