@@ -2384,5 +2384,17 @@
   "ygocraft.config.s.shadow_realm.fragment_exit": "Sortie par les fragments",
   "ygocraft.config.s.shadow_realm.fragment_exit.desc": "Remettre des fragments d’âme au Gardien ramène le joueur.",
   "ygocraft.config.s.shadow_realm.fragments_needed": "Fragments nécessaires",
-  "ygocraft.config.s.shadow_realm.fragments_needed.desc": "Nombre de fragments d’âme à remettre."
+  "ygocraft.config.s.shadow_realm.fragments_needed.desc": "Nombre de fragments d’âme à remettre.",
+  "ygocraft.ui.action.activate.fusion": "Fusion",
+  "ygocraft.ui.action.activate.wendigo_guard": "Protéger",
+  "ygocraft.ui.action.activate.grave_wendigo": "Reprendre",
+  "ygocraft.ui.action.activate.obs_search": "Chercher Pendule",
+  "ygocraft.ui.action.activate.obs_tribute": "Sacrifier",
+  "ygocraft.ui.action.activate.grave_twinkle": "Reprendre",
+  "ygocraft.ui.action.activate.gogogo_guard": "Protéger",
+  "ygocraft.ui.action.activate.horus_immune": "Immunité",
+  "ygocraft.ui.action.activate.horus_negate": "Annuler effets",
+  "ygocraft.ui.action.activate.horus_control": "Prendre contrôle",
+  "ygocraft.ui.action.activate.gift": "Piocher 1",
+  "ygocraft.select.extra_net": "Extra Net : piocher 1 carte ?"
 }

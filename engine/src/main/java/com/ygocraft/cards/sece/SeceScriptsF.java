@@ -244,7 +244,7 @@ final class SeceScriptsF {
                                     List.of("ygocraft.option.level_plus_1", "ygocraft.option.level_plus_2"));
                             ctx.setCardCounter(t, EffectContext.LEVEL_COUNTER, ctx.cardCounter(t, EffectContext.LEVEL_COUNTER) + add);
                         }),
-                on("grave_return", EffectType.IGNITION).hardOncePerTurn()
+                on("grave_twinkle", EffectType.IGNITION).hardOncePerTurn()
                         .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD)
                         .cost(Cost.choose("ygocraft.select.banish_cost", ctx -> ctx.state().player(ctx.controller()).graveyard().stream()
                                 .filter(c -> c.data.isMonster() && Filters.isArchetype(c, "Constellar")).toList(), 1,
@@ -270,7 +270,7 @@ final class SeceScriptsF {
         // El Shaddoll Wendigo
         CardFilter own = (ctx, c) -> monsterZone(c) && c.controller() == ctx.controller();
         card(r, 74009824L,
-                on("guard", EffectType.QUICK).hardOncePerTurn().allowedInDamageStep()
+                on("wendigo_guard", EffectType.QUICK).hardOncePerTurn().allowedInDamageStep()
                         .condition(ctx -> ctx.source().zone() == ZoneType.MONSTER_ZONE && ctx.state().damageTiming() == null)
                         .target(Targeting.exactly(1, own))
                         .resolve(ctx -> {
@@ -314,15 +314,15 @@ final class SeceScriptsF {
 
         // Metaphys Horus
         card(r, 36898537L,
-                synchroKind("normal", EffectContext.MATERIAL_NORMAL)
+                synchroKind("horus_immune", EffectContext.MATERIAL_NORMAL)
                         .resolve(ctx -> { if (up(ctx.source())) ctx.unaffectedByOtherCardsThisTurn(ctx.source()); }),
-                synchroKind("effect", EffectContext.MATERIAL_EFFECT)
+                synchroKind("horus_negate", EffectContext.MATERIAL_EFFECT)
                         .target(Targeting.exactly(1, (ctx, c) -> c != ctx.source() && c.zone().isOnField() && c.isFaceUp()))
                         .resolve(ctx -> {
                             CardInstance t = ctx.target(0);
                             if (ctx.isStillValidTarget(t) && t.isFaceUp()) ctx.negateEffects(t);
                         }),
-                synchroKind("pendulum", EffectContext.MATERIAL_PENDULUM).threatensMonsters(MonsterThreat.ANY_MONSTER)
+                synchroKind("horus_control", EffectContext.MATERIAL_PENDULUM).threatensMonsters(MonsterThreat.ANY_MONSTER)
                         .condition(ctx -> ctx.controlCanChange() && room(ctx)
                                 && !ctx.state().player(ctx.opponent()).monsters().isEmpty())
                         .resolve(ctx -> {
@@ -389,12 +389,12 @@ final class SeceScriptsF {
                         ctx.setCardCounter(me, "obs_later", ctx.cardCounter(me, "obs_later") + 1);
                     }
                 })),
-                on("pendulum", EffectType.TRIGGER).optional().oncePerTurn()
+                on("obs_search", EffectType.TRIGGER).optional().oncePerTurn()
                         .when((ctx, e) -> endPhase(e))
                         .condition(ctx -> up(ctx.source()) && ctx.cardCounter(ctx.source(), "obs_turn") == ctx.state().turnNumber()
                                 && !earthPendulums(ctx).isEmpty())
                         .resolve(ctx -> search(ctx, earthPendulums(ctx))),
-                on("tribute", EffectType.TRIGGER).optional()
+                on("obs_tribute", EffectType.TRIGGER).optional()
                         .when((ctx, e) -> endPhase(e))
                         .condition(ctx -> up(ctx.source()) && ctx.cardCounter(ctx.source(), "obs_later") == 1
                                 && ctx.cardCounter(ctx.source(), "obs_player") == ctx.state().turnPlayer() + 1
@@ -458,7 +458,7 @@ final class SeceScriptsF {
                 on("activate", EffectType.CARD_ACTIVATION),
                 rule("shield", RestrictionKind.CONTROLLER_TAKES_NO_EFFECT_DAMAGE, (ctx, c) -> ctx.state()
                         .player(ctx.controller()).monsters().stream().filter(m -> up(m) && Filters.isArchetype(m, "Gogogo")).count() >= 2),
-                on("guard", EffectType.TRIGGER).optional().oncePerTurn()
+                on("gogogo_guard", EffectType.TRIGGER).optional().oncePerTurn()
                         .when((ctx, e) -> e instanceof DuelEvent.AttackDeclared a && ctx.source().isFaceUp()
                                 && gogogo(ctx, a) != null)
                         .cost(Cost.of(ctx -> true, ctx -> {

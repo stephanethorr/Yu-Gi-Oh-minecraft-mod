@@ -2384,5 +2384,17 @@
   "ygocraft.config.s.shadow_realm.fragment_exit": "Fragment exit",
   "ygocraft.config.s.shadow_realm.fragment_exit.desc": "Handing soul fragments to the Guardian brings the player back.",
   "ygocraft.config.s.shadow_realm.fragments_needed": "Fragments needed",
-  "ygocraft.config.s.shadow_realm.fragments_needed.desc": "Number of soul fragments to hand over."
+  "ygocraft.config.s.shadow_realm.fragments_needed.desc": "Number of soul fragments to hand over.",
+  "ygocraft.ui.action.activate.fusion": "Fusion",
+  "ygocraft.ui.action.activate.wendigo_guard": "Protect",
+  "ygocraft.ui.action.activate.grave_wendigo": "Recover",
+  "ygocraft.ui.action.activate.obs_search": "Search Pendulum",
+  "ygocraft.ui.action.activate.obs_tribute": "Tribute",
+  "ygocraft.ui.action.activate.grave_twinkle": "Recover",
+  "ygocraft.ui.action.activate.gogogo_guard": "Protect",
+  "ygocraft.ui.action.activate.horus_immune": "Immunity",
+  "ygocraft.ui.action.activate.horus_negate": "Negate effects",
+  "ygocraft.ui.action.activate.horus_control": "Take control",
+  "ygocraft.ui.action.activate.gift": "Draw 1",
+  "ygocraft.select.extra_net": "Extra Net: draw 1 card?"
 }

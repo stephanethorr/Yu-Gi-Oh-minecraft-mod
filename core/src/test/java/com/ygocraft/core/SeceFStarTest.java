@@ -169,7 +169,7 @@ class SeceFStarTest {
         CardInstance twinkle = d.grave("Constellar Twinkle", 0);
         d.assertNeverOffered(0, twinkle);
         CardInstance fuel = d.grave("Constellar Pollux", 0);
-        d.activate(0, twinkle, "grave_return");
+        d.activate(0, twinkle, "grave_twinkle");
         d.passThenPick(fuel);
         assertEquals(ZoneType.BANISHED, zone(d, fuel));
         assertEquals(ZoneType.HAND, zone(d, twinkle));
