@@ -1518,7 +1518,7 @@ public final class PgdScripts {
     private static List<CardInstance> fusionsOfLevel(EffectContext ctx, int level) {
         return ctx.state().player(ctx.controller()).extraDeck().stream()
                 .filter(f -> f.data.isMonster() && f.data.monster().frame() == com.ygocraft.engine.card.MonsterFrame.FUSION
-                        && f.data.monster().level() == level).toList();
+                        && f.data.monster().level() == level && !com.ygocraft.engine.summon.MaterialRules.fusionFirst(f.data)).toList();
     }
 
     static boolean controlsNecrovalley(EffectContext ctx) {
