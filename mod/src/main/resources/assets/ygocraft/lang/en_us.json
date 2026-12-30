@@ -1,4 +1,13 @@
 {
+  "ygocraft.ui.action.activate.amphis#summon": "Summon",
+  "ygocraft.ui.action.activate.onomatopia#call": "Summon",
+  "ygocraft.ui.action.activate.huyuk#zero": "ATK to 0",
+  "ygocraft.ui.action.activate.huyuk#destroy": "Destroy",
+  "ygocraft.ui.action.activate.augment": "Search",
+  "ygocraft.ui.action.activate.muster": "Level",
+  "ygocraft.ui.action.activate.dice": "Roll die",
+  "ygocraft.ui.action.activate.mirror#back": "To Deck",
+  "ygocraft.ui.action.activate.amphis#boost": "+800 ATK",
   "ygocraft.select.choose_monster": "Choose the monster to keep (others with that name are destroyed)",
   "ygocraft.option.level_9": "Level 9",
   "ygocraft.admin.booster.done": "%1$s: %2$s booster(s) %3$s given.",
