@@ -2064,5 +2064,13 @@
   "ygocraft.option.dice_six_6": "Treat as 6",
   "ygocraft.select.raiza_extra": "Target to return to hand (optional)",
   "ygocraft.select.raiza_top": "Choose the card to place on the very top of the Deck",
-  "ygocraft.ui.action.activate.seal_hand": "Seal (hand)"
+  "ygocraft.ui.action.activate.seal_hand": "Seal (hand)",
+  "ygocraft.select.card_count": "Look at how many cards?",
+  "ygocraft.option.draw_discard": "Draw 2, discard1",
+  "ygocraft.option.foe_discard": "Foe discards 1",
+  "ygocraft.option.light_back": "Recover LIGHT",
+  "ygocraft.ui.action.activate.exchange#activate": "Card + swap",
+  "ygocraft.ui.action.activate.exchange#field": "Swap",
+  "ygocraft.ui.action.activate.mid_search": "Search",
+  "ygocraft.ui.action.activate.mid_weaken": "-500 ATK"
 }

@@ -46,7 +46,7 @@ public final class RdsScriptsB {
                 .resolve(ctx -> onField(ctx, RdsScriptsB::faceUpContinuousTrap).forEach(ctx::destroy)).build()));
 
         // Spell Purification — Discard 1 card from your hand. Destroy all face-up Continuous Spell Cards.
-        add(r, SimpleScript.of(1669772L, EffectDefinition.builder("activate", CARD_ACTIVATION).cost(DISCARD_1)
+        add(r, SimpleScript.of(1669772L, EffectDefinition.builder("activate", CARD_ACTIVATION).destroysSpellTraps(ctx -> true).cost(DISCARD_1)
                 .resolve(ctx -> onField(ctx, RdsScriptsB::faceUpContinuousSpell).forEach(ctx::destroy)).build()));
 
         // Monster Reincarnation — Discard 1 card, then target 1 monster in your GY; add it to your hand.

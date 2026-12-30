@@ -1345,6 +1345,8 @@ public final class EffectParts {
         SYNCHRO_NON_TUNERS_FROM_HAND,
         /** au lieu d'être détruite, on peut bannir 1 Magie d'Équipement de son Cimetière (Life Stream Dragon) ; filtre non utilisé */
         EQUIP_GRAVE_BANISH_SUBSTITUTE,
+        /** règle de la carte : au lieu de détruire un Monstre Rituel de son joueur, la bannir depuis le Cimetière (Hymn of Light) */
+        GRAVE_SAVES_RITUALS,
         /** règle de la carte : aucune de ses Invocations ne peut être annulée (Sophia) ; filtre non utilisé */
         SUMMON_CANNOT_BE_NEGATED,
         /** les monstres concernés ne peuvent pas être détruits par les effets des monstres de l'adversaire (Soltite) */

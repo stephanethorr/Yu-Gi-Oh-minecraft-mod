@@ -1668,6 +1668,15 @@ public interface EffectContext {
     boolean wasWindWhenItLeftTheField(CardInstance c);
     /** {@code player} a Invoqué Spécialement ce tour un monstre sans cet Attribut (Mozarta). */
     boolean specialSummonedOtherAttributeThisTurn(int player, com.ygocraft.engine.card.Attribute attribute);
+    /** « You can Tribute Summon 1 monster in addition to your Normal Summon/Set this turn » (Card Advance) : Pose comprise. */
+    void grantExtraTributeSummon();
+    /** Compteur posé par une procédure qui bannit : bits des Attributs communs à toutes les cartes bannies (ordinal). */
+    String MATERIAL_ATTRIBUTES_COUNTER = "material_attributes";
+    /** Valeur retenue par le coût ou la déclaration de ce maillon (Eradicator Epidemic Virus : type déclaré). */
+    int costValueOf(com.ygocraft.engine.chain.ChainLink link);
+    boolean extraTributeSummonGained();
+    /** Comme {@link #sentToGraveyardByOpponentThisTurn}, et la carte n'était pas sous le contrôle adverse (Dogu). */
+    boolean sentByOpponentFromMyPossessionThisTurn(CardInstance c);
 
     /** Détruite par un effet de carte et envoyée au Cimetière ce tour (Emergency Assistance). */
     boolean destroyedByEffectThisTurn(CardInstance c);

@@ -186,7 +186,7 @@ final class RgbtScriptsH {
                 }).build()));
 
         // Reckoned Power — Reveal 1 "Iron Core of Koa'ki Meiru"; destroy all face-down Spells/Traps your opponent controls.
-        r.register(SimpleScript.of(11596936L, activation()
+        r.register(SimpleScript.of(11596936L, activation().destroysSpellTraps(ctx -> true)
                 .condition(ctx -> !hidden(ctx).isEmpty())
                 .cost(Cost.choose("ygocraft.select.reveal_iron_core", RgbtScriptsH::cores, 1, (ctx, l) -> ctx.reveal(l.getFirst())))
                 .threatensTraps((ctx, p) -> p == ctx.opponent())

@@ -2064,5 +2064,13 @@
   "ygocraft.option.dice_six_6": "Compter un 6",
   "ygocraft.select.raiza_extra": "Cible à renvoyer en main (facultative)",
   "ygocraft.select.raiza_top": "Choisissez la carte à placer tout au-dessus du Deck",
-  "ygocraft.ui.action.activate.seal_hand": "Sceller (main)"
+  "ygocraft.ui.action.activate.seal_hand": "Sceller (main)",
+  "ygocraft.select.card_count": "Regarder combien de cartes ?",
+  "ygocraft.option.draw_discard": "Piocher 2, 1 déf.",
+  "ygocraft.option.foe_discard": "Défausse adverse",
+  "ygocraft.option.light_back": "Reprendre LUM.",
+  "ygocraft.ui.action.activate.exchange#activate": "Carte + échange",
+  "ygocraft.ui.action.activate.exchange#field": "Échanger",
+  "ygocraft.ui.action.activate.mid_search": "Chercher",
+  "ygocraft.ui.action.activate.mid_weaken": "-500 ATK"
 }

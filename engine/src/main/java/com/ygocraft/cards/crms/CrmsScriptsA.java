@@ -147,7 +147,7 @@ public final class CrmsScriptsA {
         assault(r, 14553285L, "Arcanite Magician",
                 charge((ctx, e) -> summonedSelf(ctx, e)),
                 arcaneAura(),
-                EffectDefinition.builder("sweep", IGNITION).threatensMonsters(MonsterThreat.ANY_MONSTER)
+                EffectDefinition.builder("sweep", IGNITION).destroysSpellTraps(ctx -> true).threatensMonsters(MonsterThreat.ANY_MONSTER)
                         .condition(ctx -> faceUp(ctx.source()) && !foeCards(ctx).isEmpty())
                         .cost(MfcScripts.removeOwnCounters(2))
                         .resolve(ctx -> ctx.destroyAll(foeCards(ctx))).build());
