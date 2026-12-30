@@ -595,11 +595,30 @@ public final class MaterialRules {
     private static final java.util.regex.Pattern XYZ_ON_TOP =
             java.util.regex.Pattern.compile("You can also Xyz Summon this card by using a \"([^\"]+)\" you control as the Xyz Material");
 
-    /** Nom du monstre sur lequel ce Xyz peut aussi être Invoqué seul, ou null. */
-    public static String xyzOnTopOf(CardData xyz) {
-        var m = XYZ_ON_TOP.matcher(xyz.text());
-        return m.find() ? m.group(1) : null;
+    /** « … with "Number C101" through "Number C107" in its name » (CXyz Barian Hope). */
+    private static final java.util.regex.Pattern XYZ_ON_NUMBERS = java.util.regex.Pattern.compile(
+            "using 1 monster you control with \"Number C(\\d+)\" through \"Number C(\\d+)\" in its name as the Xyz Material");
+    /** « … by discarding 1 "Rank-Up-Magic" Spell Card and using a "Utopia" monster you control » (Utopic Dragon). */
+    private static final java.util.regex.Pattern XYZ_ON_DISCARDING = java.util.regex.Pattern.compile(
+            "by discarding 1 \"Rank-Up-Magic\" Spell Card and using a \"([^\"]+)\" monster you control as the Xyz Material");
+    private static final java.util.regex.Pattern NUMBER_C = java.util.regex.Pattern.compile("^Number C(\\d+):");
+
+    /** Ce Xyz peut-il aussi être Invoqué sur ce seul monstre ? */
+    public static boolean xyzOnTop(CardData xyz, CardData material) {
+        var named = XYZ_ON_TOP.matcher(xyz.text());
+        if (named.find()) return material.name().equals(named.group(1));
+        var range = XYZ_ON_NUMBERS.matcher(xyz.text());
+        if (range.find()) {
+            var n = NUMBER_C.matcher(material.name());
+            if (!n.find()) return false;
+            int no = Integer.parseInt(n.group(1));
+            return no >= Integer.parseInt(range.group(1)) && no <= Integer.parseInt(range.group(2));
+        }
+        var discarding = XYZ_ON_DISCARDING.matcher(xyz.text());
+        return discarding.find() && material.name().contains(discarding.group(1));
     }
+
+    public static boolean xyzOnTopDiscards(CardData xyz) { return XYZ_ON_DISCARDING.matcher(xyz.text()).find(); }
 
     /** « 2 Level 4 monsters », « 3+ Level 5 LIGHT monsters », « 2 or more Level 4 Dragon-Type monsters ». */
     private static final java.util.regex.Pattern XYZ_LINE = java.util.regex.Pattern.compile(

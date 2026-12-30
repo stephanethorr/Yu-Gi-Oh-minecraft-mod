@@ -1690,6 +1690,11 @@ public final class DuelScreen extends Screen {
                 CardInfo held = c.hidden() || c.zone() != ZoneType.HAND || c.controller() != duel.bottomPlayer() ? null : info(c.cardId());
                 if (held != null && held.isMonster()) mine.add(c.uid());
             }
+        if (ClientCardData.xyzDiscards(card.cardId()))                      // Number 99 : la « Magie-Rang-Plus » à défausser
+            for (CardView c : v.cards()) {
+                CardInfo held = c.hidden() || c.zone() != ZoneType.HAND || c.controller() != duel.bottomPlayer() ? null : info(c.cardId());
+                if (held != null && ClientCardData.rankUpSpell(c.cardId())) mine.add(c.uid());
+            }
         if (mine.isEmpty()) return;
         int min = java.util.Set.of("synchro", "xyz").contains(info.subtype())
                 && !ClientCardData.xyzOnTop(card.cardId()) && !ClientCardData.xyzOnXyz(card.cardId()) ? 2 : 1;

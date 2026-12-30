@@ -456,6 +456,8 @@ public interface EffectContext {
 
     /** Jusqu'à la End Phase, {@code c} prend le nom et les effets d'origine de {@code of} (Neo-Spacian Dark Panther). */
     void copyUntilEndPhase(CardInstance c, CardInstance of);
+    /** Même chose jusqu'à la End Phase du tour {@code lastTurn} ; les effets « keep_… » de la carte restent (CXyz Barian Hope). */
+    void copyUntil(CardInstance c, CardInstance of, int lastTurn);
 
     /** {ATK, DEF} du combattant {@code uid} au dernier calcul des dommages (même s'il a quitté le Terrain), sinon null. */
     int[] battleStats(int uid);
