@@ -4338,7 +4338,8 @@ public final class DuelEngine {
         Set<Integer> handKills = new HashSet<>();
         for (CardInstance c : destroyed) {
             CardInstance other = c == atk ? def : atk;
-            if (other != null && restricted(other, EffectParts.RestrictionKind.BATTLE_VICTIMS_TO_HAND)) handKills.add(c.uid);
+            if (other != null && restricted(other, EffectParts.RestrictionKind.BATTLE_VICTIMS_TO_HAND)
+                    || restricted(c, EffectParts.RestrictionKind.DESTROYED_TO_HAND)) handKills.add(c.uid);
         }
         for (CardInstance c : destroyed) {
             if (c.position() == null || c.incarnation() != onField.get(c)) continue;   // déjà parti du Terrain (effet résolu pendant le combat)
@@ -4792,8 +4793,10 @@ public final class DuelEngine {
                     || !hasOwnRule(c, EffectParts.RestrictionKind.MANDATORY_CHAIN_RESPONSE)) continue;
             for (EffectDefinition e : effectsOf(c))
                 if (e.type() == EffectType.QUICK && !e.optional() && state.chain().accepts(e.speedFor(c.data))
+                        && !(e.oncePerTurn() && softOptUsed.contains(softKey(c, e)))
                         && (state.battleStep() != BattleStep.DAMAGE || e.allowedInDamageStep())
                         && e.condition().test(new Ctx(c, c.controller(), List.of()))) {
+                    if (e.oncePerTurn()) softOptUsed.add(softKey(c, e));
                     pushLink(c.controller(), c, e, List.of(), List.of(), 0, 0, false, List.of());
                     return;
                 }
@@ -5163,6 +5166,13 @@ public final class DuelEngine {
                     turnFaceUpDestroyed.add(new Object[]{c, leftFieldController.getOrDefault(c, c.owner)});
             }
         for (DuelEvent ev : happened)
+            if (ev instanceof DuelEvent.CardDestroyed cd) {                 // Illusion Balloons : l'ancienne instance si la carte est au Deck
+                CardInstance c = state.card(cd.uid());
+                if (c == null) c = leftFieldZone.keySet().stream().filter(x -> x.uid == cd.uid()).findFirst().orElse(null);
+                if (c != null && !c.zone().isOnField() && leftFieldZone.get(c) == ZoneType.MONSTER_ZONE)
+                    monsterDestroyedTurn[leftFieldController.getOrDefault(c, c.owner)] = state.turnNumber();
+            }
+        for (DuelEvent ev : happened)
             if (ev instanceof DuelEvent.SentByEffect s && state.card(s.uid()) != null)
                 sentByEffect.put(s.uid(), new int[]{state.card(s.uid()).incarnation(), state.turnNumber(), s.byPlayer(), s.from().ordinal()});
             else if (ev instanceof DuelEvent.PositionChanged pc && pc.from() != null && !pc.from().isFaceUp()
@@ -5525,6 +5535,8 @@ public final class DuelEngine {
     private int battlePhaseLosses;                                     // taille de battleLosses au début de la Battle Phase
     private final int[] tributeSummonMaterials = new int[2];           // monstres Sacrifiés ce tour pour Invoquer / Poser (Advance Zone)
     private final List<Object[]> turnFaceUpDestroyed = new ArrayList<>();   // {CardData, contrôleur}
+
+    private final int[] monsterDestroyedTurn = new int[2];             // dernier tour où ce joueur a perdu un monstre par destruction
 
     private void startTurn(int player) {
         battleKills.clear();
@@ -6632,9 +6644,18 @@ public final class DuelEngine {
 
     /** Molting Escape, Silver Wing : un Équipement qui protège encore ce tour ; {@code shield_applied} le signale à la carte. */
     private boolean equipShield(CardInstance m, boolean byEffect) {
+        boolean beads = false;
         for (Map.Entry<Integer, int[]> en : equipBonus.entrySet()) {
             CardInstance eq = en.getValue()[0] == m.uid ? state.card(en.getKey()) : null;
             if (eq == null || !eq.zone().isOnField() || !eq.isFaceUp() || effectsNegated(eq)) continue;
+            if (byEffect && hasOwnRule(eq, EffectParts.RestrictionKind.EQUIP_SAVES_ONCE_FROM_EFFECTS)) {
+                // « the first time » : tous les exemplaires servent à la même destruction (ocgcore, INDESTRUCTABLE_COUNT)
+                Ctx worn = new Ctx(eq, eq.controller(), List.of());
+                beads |= worn.cardCounter(eq, "shield_turn") != state.turnNumber();
+                worn.setCardCounter(eq, "shield_turn", state.turnNumber());
+                continue;
+            }
+            if (beads) continue;
             int max = hasOwnRule(eq, EffectParts.RestrictionKind.EQUIP_SAVES_ONCE_ALSO_EFFECTS) ? 1 : byEffect ? 0
                     : hasOwnRule(eq, EffectParts.RestrictionKind.EQUIP_SAVES_ONCE) ? 1
                     : hasOwnRule(eq, EffectParts.RestrictionKind.EQUIP_SAVES_TWICE) ? 2 : 0;
@@ -6648,7 +6669,7 @@ public final class DuelEngine {
             ctx.setCardCounter(eq, "shield_applied", 1);
             return true;
         }
-        return false;
+        return beads;
     }
 
     private boolean reflecting(int player) { return pendingAttack != null && reflectAttack == attackSerial && reflectPlayer == player; }
@@ -8433,6 +8454,8 @@ public final class DuelEngine {
                 synchroKills.add(state.turnNumber() + ":" + controller);
             if (destination == ZoneType.DECK && !stuckOnField(c)) moveBackByEffect(c, ZoneType.DECK, 0);   // 0 = dessus du Deck de son propriétaire
             else if (destination == ZoneType.DECK) moveCard(c, ZoneType.GRAVEYARD, -1);
+            else if (destination == ZoneType.GRAVEYARD && !stuckOnField(c) && restricted(c, EffectParts.RestrictionKind.DESTROYED_TO_HAND))
+                moveBackByEffect(c, ZoneType.HAND, -1);                          // Last Minute Cancel
             else moveCard(c, destination, -1);
             destroyers.put(c.uid, new int[]{c.incarnation(), controller});
             effectDestroyed.put(c.uid, new int[]{c.incarnation(), state.turnNumber()});
@@ -9464,6 +9487,7 @@ public final class DuelEngine {
         @Override public List<CardInstance> faceUpDestroyedThisTurn() {
             return turnFaceUpDestroyed.stream().filter(d -> (int) d[1] == controller).map(d -> (CardInstance) d[0]).toList();
         }
+        @Override public boolean lostMonsterByDestructionThisTurn() { return monsterDestroyedTurn[controller] == state.turnNumber(); }
         @Override public boolean leftTheFieldEquipped(CardInstance c) { return leftFieldEquipped.containsKey(c) && !leftFieldLostTarget.contains(c); }
         @Override public int atkWhenItLeftTheField(CardInstance c) { return leftFieldAtk.getOrDefault(c, 0); }
 

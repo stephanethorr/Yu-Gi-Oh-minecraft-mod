@@ -1239,6 +1239,8 @@ public interface EffectContext {
 
     /** Monstres face recto de cet effet-ci (contrôleur) détruits sur le Terrain ce tour, Jetons et bannis compris (Brisote). */
     List<CardInstance> faceUpDestroyedThisTurn();
+    /** Un monstre que je contrôlais a été détruit sur le Terrain ce tour, face verso et Jetons compris, où qu'il soit allé (Illusion Balloons). */
+    boolean lostMonsterByDestructionThisTurn();
 
     /** Contrôleur de cette carte quand elle a quitté le Terrain si elle était alors équipée à un monstre, sinon -1 (Morale Boost). */
     int equipControllerWhenItLeftTheField(CardInstance c);
