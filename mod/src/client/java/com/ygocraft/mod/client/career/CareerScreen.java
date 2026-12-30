@@ -1,6 +1,14 @@
 package com.ygocraft.mod.client.career;
 
 import com.ygocraft.core.career.Career;
+import com.ygocraft.core.duelist.DuelistRoster;
+import com.ygocraft.mod.client.render.DuelistRenderer;
+import com.ygocraft.mod.entity.DuelistEntity;
+import com.ygocraft.mod.entity.YgoEntities;
+import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.world.entity.EntitySpawnReason;
+
+import java.util.SplittableRandom;
 import com.ygocraft.core.protocol.Message;
 import com.ygocraft.mod.client.ClientConfig;
 import com.ygocraft.mod.client.api.Theme;
@@ -24,6 +32,7 @@ public final class CareerScreen extends Screen {
     private Message.CareerState state;
     private int selected;                                       // palier affiché dans la fiche
     private Rect frame, path, detail;
+    private DuelistEntity model;                                // l'adversaire montré en 3D (jamais ajouté au monde)
 
     public CareerScreen(Message.CareerState state) {
         super(Component.translatable("ygocraft.career.title"));
@@ -63,6 +72,7 @@ public final class CareerScreen extends Screen {
         var steps = Career.eraOf(selected).steps();
         for (int i = 0; i < steps.size(); i++) addRenderableWidget(node(steps.get(i), i, steps.size()));
         Career.Step s = Career.step(selected);
+        model = preview(s);
         Button duel = Theme.widget(font, Component.translatable(done(selected) ? "ygocraft.career.beaten"
                         : open(selected) ? "ygocraft.career.duel" : "ygocraft.career.closed"), () -> challenge(s.index()),
                 detail.x() + 6, detail.y() + detail.h() - 22, detail.w() - 12, 17, Theme.Style.MAIN);
@@ -71,6 +81,19 @@ public final class CareerScreen extends Screen {
         addRenderableWidget(Theme.widget(font, Component.literal("✕"), this::onClose,
                 frame.x() + w - 18, frame.y() + 3, 13, 13, Theme.Style.DANGER));
     }
+
+    /** Le PNJ du duelliste, avec sa tenue (tirée de son UUID, donc toujours la même) et son Duel Disk. */
+    private DuelistEntity preview(Career.Step s) {
+        var level = minecraft.level;
+        if (level == null) return null;
+        DuelistEntity e = YgoEntities.DUELIST.create(level, EntitySpawnReason.LOAD);
+        if (e != null) e.setUUID(DuelistRoster.uuidFor(s.duelist(), new SplittableRandom(s.index())));
+        DuelistRenderer.armed = e;
+        return e;
+    }
+
+    @Override
+    public void removed() { DuelistRenderer.armed = null; }
 
     /** Porte d'une époque : arche de pierre, nom, avancement, cadenas tant qu'on n'y est pas arrivé. */
     private Button gate(Career.Era era, int x, int y, int w, int h) {
@@ -187,12 +210,12 @@ public final class CareerScreen extends Screen {
             Theme.fitted(g, font, Component.translatable("ygocraft.career.not_yet"),
                     new Rect(path.x() + 6, path.y() + 5, path.w() - 12, 20), Theme.RED);
         }
-        details(g);
+        details(g, mouseX, mouseY);
         super.extractRenderState(g, mouseX, mouseY, partialTick);
     }
 
-    /** Fiche : nom, difficulté, carte vedette, deck, récompenses. */
-    private void details(GuiGraphicsExtractor g) {
+    /** Fiche : nom, difficulté, adversaire en 3D, carte vedette, deck, récompenses. */
+    private void details(GuiGraphicsExtractor g, int mouseX, int mouseY) {
         Theme.panel(g, detail, false);
         Career.Step s = Career.step(selected);
         int x = detail.x() + 6, w = detail.w() - 12;
@@ -202,15 +225,20 @@ public final class CareerScreen extends Screen {
                 new Rect(x, y, w, 10), Theme.TEXT) + 4;
 
         int rewardTop = detail.y() + detail.h() - 48;              // récompenses au-dessus du bouton
-        int cardH = Math.min(rewardTop - y - 3, 96), cardW = cardH * 59 / 86;
+        int high = rewardTop - y - 3, half = w / 2;
+        Theme.inset(g, new Rect(x, y, half, high));
+        if (model != null) InventoryScreen.extractEntityInInventoryFollowsMouse(g, x + 1, y + 1, x + half - 1, y + high - 1,
+                Math.min((int) (high / 2.3f), half * 2 / 3), 0.0625f, mouseX, mouseY, model);
+
+        int cx = x + half + 4, cw = w - half - 4;
+        int cardH = Math.min(high - 24, cw * 86 / 59), cardW = cardH * 59 / 86, left = cx + (cw - cardW) / 2;
         var tex = ClientImages.small(s.card());
-        if (tex != null) g.blit(RenderPipelines.GUI_TEXTURED, tex.id(), x, y, 0f, 0f, cardW, cardH, tex.width(), tex.height(), tex.width(), tex.height());
-        else { g.fill(x, y, x + cardW, y + cardH, 0xFF7A4A22); g.outline(x, y, cardW, cardH, Theme.GOLD_DARK); }
+        if (tex != null) g.blit(RenderPipelines.GUI_TEXTURED, tex.id(), left, y, 0f, 0f, cardW, cardH, tex.width(), tex.height(), tex.width(), tex.height());
+        else { g.fill(left, y, left + cardW, y + cardH, 0xFF7A4A22); g.outline(left, y, cardW, cardH, Theme.GOLD_DARK); }
         var info = ClientCardData.get(s.card(), ClientConfig.cardLanguage());
-        int tx = x + cardW + 5, tw = x + w - tx;
-        int ty = info == null ? y : Theme.fitted(g, font, Component.literal(info.name()), new Rect(tx, y, tw, cardH / 2), Theme.TEXT) + 3;
+        if (info != null) Theme.fitted(g, font, Component.literal(info.name()), new Rect(cx, y + cardH + 2, cw, 11), Theme.TEXT);
         Theme.fitted(g, font, Component.translatable("ygocraft.career.deck", Component.translatable(Career.eraOf(selected).nameKey())),
-                new Rect(tx, ty, tw, y + cardH - ty), Theme.DIM);
+                new Rect(cx, y + cardH + 13, cw, high - cardH - 13), Theme.DIM);
 
         WalletHud.amount(g, font, s.money(), x, rewardTop, done(s.index()) ? Theme.DIM : Theme.GOLD);
         Theme.fitted(g, font, Component.translatable("ygocraft.career.boosters", s.boosters()),

@@ -86,11 +86,16 @@ public final class DuelDiskArmLayer extends RenderLayer<AvatarRenderState, Playe
         if (itemState.isEmpty()) return;
         pose.pushPose();
         getParentModel().translateToHand(state, HumanoidArm.LEFT, pose);
+        onForearm(pose, collector, light, itemState, state.outlineColor);
+        pose.popPose();
+    }
+
+    /** Pose le Duel Disk sur l'avant-bras gauche ({@code pose} déjà placé sur la main). */
+    static void onForearm(PoseStack pose, SubmitNodeCollector collector, int light, ItemStackRenderState disk, int outline) {
         pose.translate(0.0625f, 0.5f, 0.0f);               // milieu de l'avant-bras (centre du bras gauche)
         pose.mulPose(ARM_FRAME);
         pose.scale(1.0f, 1.0f, 1.0f);
-        itemState.submit(pose, collector, light, OverlayTexture.NO_OVERLAY, state.outlineColor);
-        pose.popPose();
+        disk.submit(pose, collector, light, OverlayTexture.NO_OVERLAY, outline);
     }
 
 }
