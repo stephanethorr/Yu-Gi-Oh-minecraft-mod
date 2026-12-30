@@ -84,6 +84,18 @@ class WsupETest {
     }
 
     @Test
+    void gaiastrio_ignore_ce_qui_cible_deux_cartes_ou_le_cimetiere() {
+        RealDuel d = fresh();
+        CardInstance gaia = d.monster(GAIA, 0), dead = d.grave(FILLER, 1);
+        d.hand(FILLER, 0);
+        CardInstance reborn = d.hand("Monster Reborn", 1);
+        d.advanceTo(2, Phase.MAIN1);
+        d.activate(1, reborn, dead);
+        d.windowFor(0);
+        assertTrue(d.offer(0, gaia).isEmpty(), "cible au Cimetière : pas sur le Terrain");
+    }
+
+    @Test
     void kite_inflige_500_en_quittant_le_terrain() {
         RealDuel d = fresh();
         CardInstance kite = d.monster(KITE, 0);

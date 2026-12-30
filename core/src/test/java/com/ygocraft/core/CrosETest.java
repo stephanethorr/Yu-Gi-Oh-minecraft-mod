@@ -28,6 +28,15 @@ class CrosETest {
         return d;
     }
 
+    /** Au tour adverse : il passe à la phase suivante jusqu'à votre première fenêtre de réponse. */
+    private static void yourWindow(RealDuel d) {
+        for (int i = 0; i < 6; i++) {
+            if (d.decision() instanceof PendingDecision.RespondWindow w) { if (w.player() == 0) return; d.ok(w.player(), new Action.Pass()); }
+            else d.ok(d.e.state().turnPlayer(), new Action.NextPhase());
+        }
+        fail("pas de fenêtre : " + d.decision());
+    }
+
     private static boolean offered(RealDuel d, CardInstance c, String key) { return d.offer(0, c, key).isPresent(); }
 
     // ------------------------------------------------------------------ Infernoid
@@ -52,13 +61,15 @@ class CrosETest {
     @Test
     void pirmais_bannit_seulement_au_tour_adverse() {
         RealDuel d = fresh();
-        CardInstance pirmais = d.monster(PIRMAIS, 0);
-        d.monster(FILLER, 0);
-        d.grave(FILLER, 1);
-        assertFalse(offered(d, pirmais, "inf_exile"));
+        CardInstance pirmais = d.monster(PIRMAIS, 0), cost = d.monster(FILLER, 0), dead = d.grave(FILLER, 1);
+        assertFalse(offered(d, pirmais, "inf_exile"), "pas à votre tour");
         d.advanceTo(2, Phase.MAIN1);
-        d.ok(1, new Action.NextPhase());
-        assertEquals(1, d.e.state().turnPlayer());
+        yourWindow(d);
+        d.activate(0, pirmais, "inf_exile", dead);
+        pick(d, cost);
+        d.settle();
+        assertEquals(ZoneType.BANISHED, zone(d, dead));
+        assertEquals(ZoneType.GRAVEYARD, zone(d, cost));
     }
 
     @Test
@@ -167,15 +178,19 @@ class CrosETest {
         RealDuel d = fresh();
         d.advanceTo(2, Phase.MAIN1);
         CardInstance sophia = d.hand(SOPHIA, 0), spell = d.hand(MIRROR, 0);
-        CardInstance tuner = d.monster("Junk Servant", 1), other = d.monster(FILLER, 1);
+        CardInstance tuner = d.monster("Junk Synchron", 1), other = d.monster("Gemini Elf", 1);
         CardInstance synchro = extra(d, "Scrap Archfiend", 1);
-        d.ok(1, new Action.NextPhase());
-        d.ok(1, new Action.NextPhase());
-        assertNotNull(synchro);
-        assertNotNull(tuner);
-        assertNotNull(other);
-        assertNotNull(spell);
-        assertNotNull(sophia);
+        CardInstance late = d.hand(FILLER, 1);
+        normal(d, 1, late);                      // une action adverse ouvre votre fenêtre
+        d.windowFor(0);
+        d.activate(0, sophia, "nk_sophia_lock");
+        pick(d, spell);
+        d.passAll();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, sophia));
+        assertEquals(ZoneType.GRAVEYARD, zone(d, spell));
+        assertFalse(d.submit(1, SynchroTest.summonOf(synchro, tuner, other)).accepted(), "Extra Deck verrouillé pendant la Main Phase 1");
+        d.advanceTo(2, Phase.MAIN2);
+        assertTrue(d.submit(1, SynchroTest.summonOf(synchro, tuner, other)).accepted(), "libre ensuite");
     }
 
     // ------------------------------------------------------------------ Anoyatyllis / Gaiapelio
@@ -221,7 +236,7 @@ class CrosETest {
         d.settle();
         assertEquals(ZoneType.BANISHED, zone(d, food));
         assertEquals(ZoneType.GRAVEYARD, zone(d, pot));
-        assertEquals(1, d.handSize(1) - 0, "rien de pioché : seulement la pioche du tour");
+        assertEquals(1, d.handSize(1), "seulement la pioche du tour : Pot of Greed annulé");
     }
 
     // ------------------------------------------------------------------ Chaofeng
@@ -314,16 +329,18 @@ class CrosETest {
         d.activate(0, first);
         d.settle();
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, first));
+        CardInstance heart = d.hand("Change of Heart", 1);
+        d.advanceTo(2, Phase.MAIN1);
+        assertTrue(d.offer(1, heart).orElseThrow().targetCandidates().contains(first.uid), "seule : ciblable");
+        d.advanceTo(3, Phase.MAIN1);
         d.activate(0, second);
         d.passAll();
         fire(d, first, target);
         d.settle();
         assertEquals(ZoneType.GRAVEYARD, zone(d, target));
-        CardInstance fissure = d.hand("Fissure", 1), trap = d.hand("Change of Heart", 1);
-        d.advanceTo(2, Phase.MAIN1);
-        var a = d.offer(1, trap);
-        a.ifPresent(x -> assertFalse(x.targetCandidates().contains(first.uid), "pas ciblable par l'adversaire"));
-        assertNotNull(fissure);
+        d.advanceTo(4, Phase.MAIN1);
+        var a = d.offer(1, heart);
+        assertTrue(a.isEmpty() || !a.get().targetCandidates().contains(first.uid), "intouchable avec une autre");
     }
 
     @Test
