@@ -696,7 +696,7 @@ class WsupCTest {
         CardInstance p = d.monster(PUDDING, 0);
         scale(d, 0, LIZ, LEFT);
         for (int i = 0; i < 5; i++) d.monster(OX, 1);
-        for (int i = 0; i < 6 && d.decision() instanceof PendingDecision.OpenGameState; i++) d.ok(0, new Action.NextPhase());
+        for (int i = 0; i < 6 && d.e.state().turnPlayer() == 0 && d.decision() instanceof PendingDecision.OpenGameState; i++) d.ok(0, new Action.NextPhase());
         assertFalse(d.decision() instanceof PendingDecision.PlaceTrigger t && t.trigger().uid() == p.uid);
     }
 }
