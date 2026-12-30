@@ -1483,6 +1483,12 @@ public final class EffectParts {
         LOOKS_AT_HAND_WHEN_TARGETED,
         /** « the other Synchro Material is 1 … in your hand » : filtre du partenaire (Malefic Parallel Gear) */
         SYNCHRO_PARTNER_FROM_HAND,
+        /** ce monstre Matériel permet, sans l'imposer, qu'UN autre Matériel soit un monstre de la main (filtre : ce monstre) (Tatsunoko) */
+        SYNCHRO_OPTIONAL_HAND_PARTNER,
+        /** règle de la carte : le joueur qui a le moins de LP ne subit aucun dommage (Chicken Game) ; filtre non utilisé */
+        LOWEST_LP_TAKES_NO_DAMAGE,
+        /** carte d'Équipement : annule le premier effet adverse de chaque Battle Phase, puis l'équipé peut attaquer deux fois (Goddess Bow) */
+        NEGATES_FIRST_OPPONENT_ACTIVATION_IN_BATTLE,
         /** ce Syntoniseur permet de prendre les non-Syntoniseurs dans la main (filtre : le Synchro ET la carte en main) (T.G. Cyber Magician) */
         SYNCHRO_NON_TUNERS_FROM_HAND,
         /** au lieu d'être détruite, on peut bannir 1 Magie d'Équipement de son Cimetière (Life Stream Dragon) ; filtre non utilisé */

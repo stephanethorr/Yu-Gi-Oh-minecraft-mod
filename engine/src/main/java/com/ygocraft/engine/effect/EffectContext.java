@@ -1744,6 +1744,13 @@ public interface EffectContext {
 
     /** Bannit ce monstre ; il revient face recto en Attaque à la prochaine Standby Phase de {@code player} (Future Visions). */
     void banishUntilStandbyInAttack(CardInstance c, int player);
+    /** Bannit ce monstre ; il revient (Zone libre) à la Standby Phase du {@code turns}-ième tour suivant (Time Magic Hammer). */
+    void banishUntilStandbyAfter(CardInstance c, int turns);
+    /**
+     * Jusqu'à la fin du tour {@code lastTurn} : {@code c} prend le nom d'origine de {@code model} et ses effets ; ceux
+     * d'origine de {@code c} à clé « replaceable_… » sont remplacés (Legendary Knight Hermos).
+     */
+    void replaceWithEffectsOf(CardInstance c, CardInstance model, int lastTurn);
     /** Jusqu'à la fin du tour, {@code c} peut activer 1 (et un seul) des effets activés de la carte {@code cardId} (Majestic Star). */
     /** Comme {@link #gainEffectsThisTurn}, tant que le monstre reste sur le Terrain (The Tyrant Neptune, Djinn). */
     void gainEffectsWhileOnField(CardInstance c, long cardId);

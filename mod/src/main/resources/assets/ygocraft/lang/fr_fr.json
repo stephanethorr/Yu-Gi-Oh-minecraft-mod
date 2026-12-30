@@ -1739,6 +1739,8 @@
   "ygocraft.select.discard_or_negate": "Défaussez 1 carte, ou rien pour que votre effet soit annulé",
   "ygocraft.select.banish_hand_card": "Bannir aussi 1 carte au hasard de la main adverse ?",
   "ygocraft.select.vylon_matter": "Vylon Matter : choisissez un effet",
+  "ygocraft.option.destroy_this": "Détruire cette carte",
+  "ygocraft.option.opponent_gains_1000": "L'adversaire gagne 1000 LP",
   "ygocraft.option.draw": "Piocher 1",
   "ygocraft.ui.action.activate.grave_yokai": "Niveau -1 (Cim.)",
   "ygocraft.ui.marker.attacks_in_defense": "Peut attaquer en Position de Défense",

@@ -1266,7 +1266,7 @@ public final class DuelEngine {
         long hand = mats.stream().filter(c -> c.zone() == ZoneType.HAND).count();
         CardInstance partner = mats.stream().filter(c -> c.zone() == ZoneType.MONSTER_ZONE && needsHandPartner(c)).findFirst().orElse(null);
         int need = partner != null && hasOwnRule(partner, EffectParts.RestrictionKind.TWO_SYNCHRO_PARTNERS_FROM_HAND) ? 2 : 1;
-        return partner == null ? hand == 0 || mats.stream().anyMatch(t -> mats.stream()
+        return partner == null ? hand == 0 || hand == 1 && mats.stream().anyMatch(this::allowsHandMaterial) || mats.stream().anyMatch(t -> mats.stream()
                 .allMatch(h -> h.zone() != ZoneType.HAND || handNonTuner(t, h, synchro))) : mats.size() == need + 1 && hand == need
                 && mats.stream().allMatch(h -> h.zone() != ZoneType.HAND || handPartnerOf(partner, h));
     }
@@ -1278,6 +1278,11 @@ public final class DuelEngine {
         if (a == null || a.controller() == player) return false;
         int[] lock = targetingLocks.get(a.uid);
         return lock != null && lock[0] == a.incarnation() && lock[1] == state.turnNumber();
+    }
+
+    private boolean allowsHandMaterial(CardInstance c) {
+        return c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp() && hasOwnRule(c, EffectParts.RestrictionKind.SYNCHRO_OPTIONAL_HAND_PARTNER)
+                && ownRuleAllows(c, EffectParts.RestrictionKind.SYNCHRO_OPTIONAL_HAND_PARTNER, c);
     }
 
     private boolean needsHandPartner(CardInstance c) {
@@ -1574,7 +1579,7 @@ public final class DuelEngine {
         }
         List<CardInstance> pool = new ArrayList<>(field);
         for (CardInstance h : state.player(player).hand())                                       // T.G. Cyber Magician
-            if (field.stream().anyMatch(t -> handNonTuner(t, h, m))) pool.add(h);
+            if (field.stream().anyMatch(t -> handNonTuner(t, h, m)) || h.data.isMonster() && field.stream().anyMatch(this::allowsHandMaterial)) pool.add(h);
         for (int mask = 3; mask < 1 << pool.size(); mask++) {
             List<CardInstance> mats = new ArrayList<>();
             for (int i = 0; i < pool.size(); i++) if ((mask & 1 << i) != 0) mats.add(pool.get(i));
@@ -3299,6 +3304,11 @@ public final class DuelEngine {
                 && restricted(src, EffectParts.RestrictionKind.NEGATE_ACTIVATIONS_ANYWHERE)) effectNegated = true;
         if (!fizzled && !effectNegated && !proof && graveyardEffectNegated(link)) effectNegated = true;          // The End of Anubis
         if (!fizzled && !effectNegated && !proof && opponentNegates(link, EffectParts.RestrictionKind.NEGATE_OPPONENT_ACTIVATIONS)) effectNegated = true;   // Cyber Blader
+        if (!fizzled && !effectNegated && !proof && state.phase() == Phase.BATTLE && negatedByEquipInBattle(link)) {
+            effectNegated = true;
+            annulScale(link);
+            events.add(new DuelEvent.ActivationNegated(link.number(), src.uid, -1, isCardActivation ? link.controller() : -1));
+        }
         if (!fizzled && !effectNegated && !proof && src.data.isTrap() && src.zone() == ZoneType.SPELL_TRAP_ZONE
                 && anyDeclares(EffectParts.RestrictionKind.NEGATE_ONE_OPPONENT_TRAP_PER_TURN) && negatesTrapOnce(link)) {
             effectNegated = true;                                                            // ZW - Eagle Claw
@@ -3396,6 +3406,24 @@ public final class DuelEngine {
             for (EffectDefinition e : effectsOf(c))
                 if (e.restriction() != null && e.restriction().kind() == kind
                         && !effectsNegated(c) && e.restriction().affected().test(new Ctx(c, c.controller(), List.of()), c)) return true;
+        }
+        return false;
+    }
+
+    /** Goddess Bow : premier effet adverse de la Battle Phase annulé ; l'équipé peut alors attaquer une seconde fois. */
+    private boolean negatedByEquipInBattle(ChainLink link) {
+        var kind = EffectParts.RestrictionKind.NEGATES_FIRST_OPPONENT_ACTIVATION_IN_BATTLE;
+        if (!anyDeclares(kind)) return false;
+        for (CardInstance c : List.copyOf(state.allCards())) {
+            if (c.controller() == link.controller() || !c.zone().isOnField() || !c.isFaceUp() || !hasOwnRule(c, kind) || effectsNegated(c)
+                    || softOptUsed.contains(c.uid + ":battle_negation")) continue;
+            Ctx own = new Ctx(c, c.controller(), List.of());
+            CardInstance holder = own.equippedMonster(c);
+            if (holder == null) continue;
+            softOptUsed.add(c.uid + ":battle_negation");
+            int uid = holder.uid, life = holder.incarnation();
+            own.restrictThisTurn(EffectParts.RestrictionKind.SECOND_ATTACK, (x, m) -> m.uid == uid && m.incarnation() == life);
+            return true;
         }
         return false;
     }
@@ -5915,7 +5943,7 @@ public final class DuelEngine {
         state.allCards().forEach(c -> c.setNameOverride(null));       // Elemental HERO Prisma
         permanentNames.forEach((uid, n) -> {                         // The Tyrant Neptune
             CardInstance c = state.card(uid);
-            if (c != null && c.incarnation() == (int) n[0]) c.setNameOverride((String) n[1]);
+            if (c != null && c.incarnation() == (int) n[0] && (n.length < 3 || (int) n[2] >= state.turnNumber())) c.setNameOverride((String) n[1]);
         });
         hardOptUsed.clear();
         lockedNames.clear();
@@ -6466,7 +6494,7 @@ public final class DuelEngine {
                 new Ctx(c, (int) r[2], List.of()).specialSummon(c, (int) r[2], (BattlePosition) r[3]);
         }
         for (Object[] r : List.copyOf(fieldReturns)) {
-            if ((int) r[2] != state.turnPlayer() || (int) r[6] >= state.turnNumber()) continue;
+            if ((int) r[2] >= 0 && (int) r[2] != state.turnPlayer() || (int) r[6] >= state.turnNumber()) continue;
             fieldReturns.remove(r);
             CardInstance c = (CardInstance) r[0];
             int seq = (int) r[3], controller = (int) r[5];
@@ -6720,6 +6748,8 @@ public final class DuelEngine {
 
     private boolean damageBlocked(int player, CardInstance src, boolean battle) {
         if (ruleOfOpponentOf(player, EffectParts.RestrictionKind.OPPONENT_TAKES_NO_DAMAGE)) return true;
+        if (state.player(player).lifePoints() < state.player(DuelState.opponentOf(player)).lifePoints()
+                && ruleActive(EffectParts.RestrictionKind.LOWEST_LP_TAKES_NO_DAMAGE)) return true;
         for (Object[] f : floatingRestrictions)                       // « your opponent takes no damage this turn » (A Wild Monster Appears!)
             if ((int) f[0] >= state.turnNumber() && f[1] == EffectParts.RestrictionKind.OPPONENT_TAKES_NO_DAMAGE
                     && (int) f[4] == DuelState.opponentOf(player)) return true;
@@ -7686,7 +7716,13 @@ public final class DuelEngine {
         if (gained == null) return all;
         List<EffectDefinition> more = new ArrayList<>(all);
         for (long[] g : gained)
-            if (g[0] == c.incarnation() && (g[1] == state.turnNumber() || g[1] == -1)) {   // -1 : tant qu'il reste sur le Terrain
+            if (g.length == 4 && g[3] == 2) {                                 // Legendary Knight Hermos : remplacement
+                if (g[0] != c.incarnation() || state.turnNumber() > g[1]) continue;
+                more.removeIf(o -> o.key().startsWith(REPLACEABLE));
+                scripts.effectsOf(g[2]).stream().filter(e -> e.summonProcedure() == null)
+                        .map(e -> more.stream().anyMatch(o -> o.key().equals(e.key())) ? e.withKey(e.key() + "_copy") : e)
+                        .forEach(more::add);
+            } else if (g[0] == c.incarnation() && (g[1] == state.turnNumber() || g[1] == -1)) {   // -1 : tant qu'il reste sur le Terrain
                 if (g.length > 4) scripts.effectsOf(g[2]).stream().filter(e -> e.key().startsWith(XYZ_GAIN))
                         .map(e -> e.withKey(e.key() + "_" + g[4])).forEach(more::add);
                 else if (g.length > 3)                                          // Majestic Star : effets activés seulement
@@ -7697,6 +7733,8 @@ public final class DuelEngine {
             }
         return more;
     }
+
+    private static final String REPLACEABLE = "replaceable_";
 
     /** Compteur d'une Magie du Cimetière dont l'effet s'activera de là au prochain tour de son propriétaire : n° du tour (Diamond Dude). */
     public static final String USABLE_FROM_GRAVE_KEY = "usable_from_grave";
@@ -12697,6 +12735,22 @@ public final class DuelEngine {
             silentMutation = true;
             c.setNameOverride(name);
             permanentNames.put(c.uid, new Object[]{c.incarnation(), name});
+        }
+
+        @Override public void replaceWithEffectsOf(CardInstance c, CardInstance model, int lastTurn) {
+            if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp()) return;
+            silentMutation = true;
+            c.setNameOverride(model.data.name());
+            permanentNames.put(c.uid, new Object[]{c.incarnation(), model.data.name(), lastTurn});
+            gainedEffects.computeIfAbsent(c.uid, k -> new ArrayList<>()).add(new long[]{c.incarnation(), lastTurn, model.data.id(), 2});
+        }
+
+        @Override public void banishUntilStandbyAfter(CardInstance c, int turns) {
+            int before = fieldReturns.size();
+            banishUntilNextStandbyFreeingZone(c, controller);
+            if (fieldReturns.size() == before) return;
+            fieldReturns.get(before)[2] = -1;                               // Standby Phase de l'un ou l'autre joueur
+            fieldReturns.get(before)[6] = state.turnNumber() + turns - 1;
         }
 
         @Override public void borrowActivatedEffects(CardInstance c, long cardId) {
