@@ -1094,6 +1094,10 @@ public final class DuelEngine {
             default -> SummonType.LINK;
         };
         if (type == SummonType.XYZ) {
+            if (com.ygocraft.engine.summon.MaterialRules.xyzOnTopDiscards(m.data) && xyzOnTop(m, mats)) {
+                Ctx ctx = new Ctx(m, player, List.of());
+                ctx.discard(ctx.select(player, "ygocraft.select.discard_cost", rankUpSpells(player), 1, 1).getFirst());
+            }
             placeXyz(player, m, mats, zone);
         } else {
             List<EffectParts.RestrictionKind> granted = type == SummonType.SYNCHRO ? materialGrants(mats) : List.of();
@@ -1124,7 +1128,7 @@ public final class DuelEngine {
         // les matériels quittent le terrain AVANT l'arrivée du Xyz, puis lui sont attachés
         List<CardInstance> held = new ArrayList<>();
         boolean guarded = materialProtects(mats, m);
-        boolean onTop = xyzOnTop(m, mats);                          // Utopia Ray : les matériels du monstre remplacé suivent
+        boolean onTop = mats.size() == 1 && com.ygocraft.engine.summon.MaterialRules.xyzOnTop(m.data, mats.getFirst().data);   // Utopia Ray : les matériels du monstre remplacé suivent
         // Xyz par-dessus un Xyz (Gaia Dragon) : ses Matériels passent au nouveau
         boolean transfer = rankUp || mats.size() == 1 && xyzOverNow(m.data, mats.getFirst().data, mats.getFirst().rank());
         for (CardInstance c : mats) {
@@ -1384,8 +1388,14 @@ public final class DuelEngine {
 
     /** « You can also Xyz Summon this card by using a "X" you control as the Xyz Material » (Number C39: Utopia Ray). */
     private boolean xyzOnTop(CardInstance m, List<CardInstance> mats) {
-        String name = com.ygocraft.engine.summon.MaterialRules.xyzOnTopOf(m.data);
-        return name != null && mats.size() == 1 && mats.getFirst().data.name().equals(name) && xyzUsable(mats) && xyzMaterialsAllowed(m, mats);
+        if (mats.size() != 1 || !com.ygocraft.engine.summon.MaterialRules.xyzOnTop(m.data, mats.getFirst().data)) return false;
+        return (!com.ygocraft.engine.summon.MaterialRules.xyzOnTopDiscards(m.data) || !rankUpSpells(m.owner).isEmpty())
+                && xyzUsable(mats) && xyzMaterialsAllowed(m, mats);
+    }
+
+    /** « by discarding 1 "Rank-Up-Magic" Spell Card » (Number 99: Utopic Dragon). */
+    private List<CardInstance> rankUpSpells(int player) {
+        return state.player(player).hand().stream().filter(c -> c.data.isSpell() && c.data.name().contains("Rank-Up-Magic")).toList();
     }
 
     /** Xyz Remora : « cannot be used as Xyz Material, except for the Xyz Summon of a WATER monster ». */
@@ -1934,7 +1944,19 @@ public final class DuelEngine {
     private boolean cannotSetSpellTraps(int player) {
         for (Object[] f : floatingRestrictions)   // Cold Feet
             if (f[1] == EffectParts.RestrictionKind.CONTROLLER_CANNOT_SET_SPELL_TRAPS && (int) f[4] == player && (int) f[0] >= state.turnNumber()) return true;
-        return cannotSet(player) || opponentForbids(player, EffectParts.RestrictionKind.OPPONENT_CANNOT_SET_SPELL_TRAPS);
+        return cannotSet(player) || opponentForbids(player, EffectParts.RestrictionKind.OPPONENT_CANNOT_SET_SPELL_TRAPS) || nobodyMaySetSpellTraps();
+    }
+
+    private boolean nobodyMaySetSpellTraps() {
+        if (!anyDeclares(EffectParts.RestrictionKind.NOBODY_CAN_SET_SPELL_TRAPS)) return false;
+        for (CardInstance src : state.allCards()) {
+            if (!src.zone().isOnField() || !src.isFaceUp() || !hasOwnRule(src, EffectParts.RestrictionKind.NOBODY_CAN_SET_SPELL_TRAPS)
+                    || effectsNegated(src)) continue;
+            for (EffectDefinition e : effectsOf(src))
+                if (e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.NOBODY_CAN_SET_SPELL_TRAPS
+                        && e.restriction().affected().test(new Ctx(src, src.controller(), List.of()), src)) return true;
+        }
+        return false;
     }
 
     /** « Les effets de monstre ne peuvent pas être activés » : vaut aussi pour les déclencheurs et les FLIP. */
@@ -5360,7 +5382,7 @@ public final class DuelEngine {
             else battleEndDue = true;          // Negate Attack : pas au milieu de sa résolution (Miracle Flipper), à la fin de la chaîne
         }
         if (p == Phase.END) {
-            state.monstersOnField().forEach(CardInstance::endCopy);              // Neo-Spacian Dark Panther
+            state.monstersOnField().forEach(c -> c.endCopy(state.turnNumber()));   // Neo-Spacian Dark Panther, CXyz Barian Hope
             for (int i = 0; i < 2; i++) if (state.player(i).fieldZone() != null) state.player(i).fieldZone().endCopy();   // Pseudo Space
             runPhaseHooks("end_phase");
         }
@@ -7076,6 +7098,10 @@ public final class DuelEngine {
                 .map(EffectDefinition::fromGraveyard).toList();
         if (c.isDisguised() && !c.isTrapMonster()) return List.of();           // un Piège-Monstre garde ses effets
         List<EffectDefinition> all = List.copyOf(c.scriptEffects(scripts));
+        if (c.isCopying()) {                                                   // « keep_… » : les effets que la copie ne remplace pas
+            List<EffectDefinition> kept = scripts.effectsOf(c.printedCard().id()).stream().filter(e -> e.key().startsWith("keep_")).toList();
+            if (!kept.isEmpty()) all = java.util.stream.Stream.concat(all.stream(), kept.stream()).toList();
+        }
         // Gemini endormi : seuls les restes d'un effet déjà appliqué (clés « linger_… ») existent
         if (dormant(c)) return all.stream().filter(e -> e.key().startsWith("linger_")).toList();
         List<long[]> gained = gainedEffects.get(c.uid);                          // Elemental HERO Divine Neos
@@ -11734,6 +11760,11 @@ public final class DuelEngine {
             if (c.zone() != ZoneType.MONSTER_ZONE && c.zone() != ZoneType.FIELD_ZONE || !c.isFaceUp() || of.isDisguised()) return;
             silentMutation = true;
             c.copy(of);
+        }
+
+        @Override public void copyUntil(CardInstance c, CardInstance of, int lastTurn) {
+            copyUntilEndPhase(c, of);
+            if (c.isCopying()) c.keepCopyUntil(lastTurn);
         }
 
         @Override public void halveLifePoints(int player) { changeLp(player, -(state.player(player).lifePoints() / 2)); }

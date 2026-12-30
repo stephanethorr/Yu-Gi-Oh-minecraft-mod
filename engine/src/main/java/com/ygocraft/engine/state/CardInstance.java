@@ -25,6 +25,7 @@ public final class CardInstance {
     private final CardData printed;
     private boolean token;
     private boolean copying;              // nom et effets d'une autre carte (copy)
+    private int copyUntil;                // dernier tour dont la End Phase met fin à la copie (CXyz Barian Hope)
     public final int owner;
 
     private int controller;
@@ -97,8 +98,13 @@ public final class CardInstance {
         data = printed.isSpell() ? CardData.spell(of.printed.id(), of.printed.name(), printed.spellType(), of.printed.text())
                 : CardData.monster(of.printed.id(), of.printed.name(), printed.monster(), of.printed.text());
         copying = true;
+        copyUntil = 0;
     }
     public void endCopy() { if (copying) { data = printed; copying = false; } }
+    /** End Phase du tour {@code turn} : la copie finit, sauf si elle doit durer plus longtemps. */
+    public void endCopy(int turn) { if (turn >= copyUntil) endCopy(); }
+    public void keepCopyUntil(int turn) { copyUntil = turn; }
+    public boolean isCopying() { return copying; }
     CardData printed() { return printed; }
     /** Hors du Terrain : joueur dont la main / le Deck contient la carte (le propriétaire, sauf carte prêtée). */
     public int controller() { return controller; }
