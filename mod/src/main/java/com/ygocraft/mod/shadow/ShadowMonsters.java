@@ -13,13 +13,13 @@ import net.minecraft.world.phys.AABB;
 import java.util.SplittableRandom;
 
 /**
- * Monstres du royaume ({@code shadow_realm.monsters}) : uniquement des spectres. Toutes les 10 s, un de plus près de chaque joueur, jusqu'à
- * {@link #CAP} dans les environs. Les biomes n'en font pas apparaître eux-mêmes : le serveur a ainsi le dernier mot.
+ * Monstres du royaume ({@code shadow_realm.monsters}) : uniquement des spectres. Toutes les 20 s, un de plus près de chaque joueur, jusqu'à
+ * {@link #CAP} dans les environs ; jamais dans un sanctuaire, on y est à l'abri. Les biomes n'en font pas apparaître eux-mêmes : le serveur a ainsi le dernier mot.
  */
 final class ShadowMonsters {
     private ShadowMonsters() {}
 
-    private static final int CAP = 6;
+    private static final int CAP = 4;
     private static final SplittableRandom RNG = new SplittableRandom();
 
     static void spawn(MinecraftServer server) {
@@ -33,6 +33,7 @@ final class ShadowMonsters {
             if (!level.hasChunk(x >> 4, z >> 4)) continue;
             BlockPos pos = ShadowRealm.freeAbove(level, x, z);
             if (!level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), Direction.UP)) continue;
+            if (level.structureManager().getStructureWithPieceAt(pos, GuardianExit.SANCTUARY).isValid()) continue;
             com.ygocraft.mod.entity.YgoEntities.WRAITH.spawn(level, pos.above(), EntitySpawnReason.NATURAL);
         }
     }

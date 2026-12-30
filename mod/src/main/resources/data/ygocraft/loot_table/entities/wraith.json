@@ -11,7 +11,7 @@
       ],
       "condition": {
         "type": "minecraft:random_chance",
-        "chance": 0.5
+        "chance": 0.25
       }
     }
   ],

@@ -246,7 +246,7 @@ public final class ShadowRealm {
         int now = server.getTickCount();
         if (now % 20 != 0) return;
         ShadowRules.Settings cfg = settings();
-        if (now % 200 == 0 && cfg.monsters()) ShadowMonsters.spawn(server);
+        if (now % 400 == 0 && cfg.monsters()) ShadowMonsters.spawn(server);
         for (ServerPlayer p : List.copyOf(server.getPlayerList().getPlayers())) {
             UUID u = p.getUUID();
             if (!p.isAlive() || DuelManager.get().isBusy(u)) continue;
