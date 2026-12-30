@@ -1694,7 +1694,7 @@ public final class DuelScreen extends Screen {
             cols = Math.max(1, Math.min(n, panelRoom() / (cw + 6)));
             rows = (n + cols - 1) / cols;
         }
-        Component title = pile ? pileTitle : Component.translatable(selectTitle);
+        Component title = pile ? pileTitle : mode == Mode.PENDULUM ? Component.translatable("ygocraft.ui.action.pendulum") : Component.translatable(selectTitle);
         int pw = Math.max(Math.max(220, Math.min(width - 8, font.width(title) + 56)), cols * (cw + 6) + 20), ph = 44 + rows * (ch + 6) + footer;
         int px = (width - pw) / 2, py = Math.max(4, (height - ph) / 2);
         g.fill(0, 0, width, height, 0x90000000);
