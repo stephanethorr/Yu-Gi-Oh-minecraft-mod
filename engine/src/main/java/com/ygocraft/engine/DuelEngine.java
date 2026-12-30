@@ -8139,7 +8139,7 @@ public final class DuelEngine {
         @Override public boolean faceDownAllowed() { return !noFaceDown(); }
 
         /** Light of Intervention, ou Searchlightman contre le joueur de cet effet. */
-        private boolean noFaceDown() { return faceDownForbidden() || cannotSet(controller) || monsterSetForbidden(controller); }   // Yang Zing Prana : effets compris
+        private boolean noFaceDown() { return faceDownForbidden() || cannotSet(controller); }
 
         @Override public boolean hideAmong(CardInstance monster, List<CardInstance> fromDeck) {
             if (monster.zone() != ZoneType.MONSTER_ZONE || monster.sequence() >= PlayerState.MONSTER_ZONES || noFaceDown()) return false;

@@ -443,21 +443,17 @@ class DueaCTest {
     }
 
     @Test
-    void pranaFourBlocksEverySetByTheOpponentButNotByYou() {
+    void pranaFourBlocksOnlyTheNormalSetNotSetsByEffect() {
         RealDuel d = turn(3);
         prana(d, BIAN, BIXI, PULAO, SUANNI);
-        var foe = d.monster("Beaver Warrior", 1);
-        var moonFoe = d.setCard("Book of Moon", 1);
-        var moonMine = d.setCard("Book of Moon", 0);
-        d.hand("Beaver Warrior", 0);
-        d.activate(0, moonMine, foe);
-        d.settle();
-        assertEquals(DOWN, now(d, foe).position(), "le contrôleur de Prana peut le retourner face verso");
+        var moon = d.setCard("Book of Moon", 1);
         var mine = d.monster("Gemini Elf", 0);
         d.endTurn();
-        d.activate(1, moonFoe, mine);
+        var card = d.hand("Beaver Warrior", 1);
+        assertFalse(d.submit(1, new Action.SetMonster(card.uid, List.of(), Action.ANY_ZONE)).accepted(), "CANNOT_MSET");
+        d.activate(1, moon, mine);
         d.settle();
-        assertEquals(ATK, now(d, mine).position(), "l'adversaire de Prana ne Pose aucun monstre, même par un effet");
+        assertEquals(DOWN, now(d, mine).position(), "EDOPro : un effet peut toujours retourner face verso");
     }
 
     @Test
