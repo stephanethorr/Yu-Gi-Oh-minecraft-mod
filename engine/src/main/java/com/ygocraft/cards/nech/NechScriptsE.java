@@ -9,6 +9,7 @@ import com.ygocraft.engine.effect.EffectContext;
 import com.ygocraft.engine.effect.EffectDefinition;
 import com.ygocraft.engine.effect.EffectParts.CardFilter;
 import com.ygocraft.engine.effect.EffectParts.Cost;
+import com.ygocraft.engine.effect.EffectParts.EventListener;
 import com.ygocraft.engine.effect.EffectParts.MonsterThreat;
 import com.ygocraft.engine.effect.EffectParts.RestrictionKind;
 import com.ygocraft.engine.effect.EffectParts.Targeting;
@@ -138,10 +139,13 @@ final class NechScriptsE {
         add(r, 42589641L,
                 rule("only_tellar_before", RestrictionKind.SUMMON_REQUIRES, (ctx, c) -> c.zone() != ZoneType.EXTRA_DECK
                         || ctx.specialSummonsThisTurn(ctx.controller()).stream().allMatch(d -> d.name().contains("tellarknight"))),
-                on("triverr_lock", CONTINUOUS).onEvent((ctx, e) -> {
-                    if (e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && s.type() == SummonType.XYZ)
-                        ctx.restrictThisTurn(RestrictionKind.CONTROLLER_CANNOT_SPECIAL_SUMMON_MATCHING,
-                                (x, c) -> c.data.isMonster() && !tellar(c));
+                on("triverr_lock", CONTINUOUS).onEvent(new EventListener() {
+                    public void on(EffectContext ctx, DuelEvent e) {
+                        if (e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && s.type() == SummonType.XYZ)
+                            ctx.restrictThisTurn(RestrictionKind.CONTROLLER_CANNOT_SPECIAL_SUMMON_MATCHING,
+                                    (x, c) -> c.data.isMonster() && !tellar(c));
+                    }
+                    public boolean evenIfNegated() { return true; }          // EDOPro : EFFECT_FLAG_CANNOT_DISABLE
                 }),
                 on("triverr_bounce", TRIGGER)
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && s.type() == SummonType.XYZ)
@@ -442,7 +446,9 @@ final class NechScriptsE {
                 on("herald_negate", QUICK).speed(SpellSpeed.TWO).allowedInDamageStep().destroysSpellTraps(ctx -> true)
                         .threatensMonsters(MonsterThreat.NEGATED_MONSTER)
                         .condition(ctx -> up(ctx.source()) && ctx.respondingTo() != null
-                                && (ctx.respondingTo().effect().type() == CARD_ACTIVATION || ctx.respondingTo().source().data.isMonster()))
+                                && (ctx.respondingTo().effect().type() == CARD_ACTIVATION
+                                // un monstre équipé qui s'active en Zone Magie & Piège est un effet de Magie
+                                || ctx.respondingTo().source().data.isMonster() && ctx.activationZone(ctx.respondingTo()) != ZoneType.SPELL_TRAP_ZONE))
                         .cost(Cost.tributeSelf())
                         .resolve(ctx -> {
                             var link = ctx.respondingTo();

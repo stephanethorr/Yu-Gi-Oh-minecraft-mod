@@ -432,4 +432,226 @@ class NechETest {
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, wyrm));
         assertEquals(ZoneType.DECK, zone(d, big));
     }
+
+    // ------------------------------------------------------------------ cas limites
+
+    @Test
+    void tellarTriggersAlsoFireOnSpecialSummon() {
+        RealDuel d = turn(3);
+        emptyHand(d, 0);
+        var p = d.grave("Satellarknight Procyon", 0);
+        d.hand("Satellarknight Vega", 0);
+        d.activate(0, d.hand("Monster Reborn", 0), p);
+        fire(d, p);
+        d.settle();
+        assertEquals(1, d.handSize(0), "envoi puis pioche");
+    }
+
+    @Test
+    void betelgeuseRecoversNothingIfItLeftBeforeResolving() {
+        RealDuel d = turn(3);
+        var other = d.grave("Satellarknight Vega", 0);
+        var b = d.hand("Satellarknight Betelgeuse", 0);
+        var trap = d.setCard("Compulsory Evacuation Device", 1);
+        summon(d, b);
+        fire(d, b, other);
+        d.windowFor(1);
+        d.activate(1, trap, now(d, b));
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, other), "Betelgeuse partie : rien");
+        assertEquals(ZoneType.HAND, zone(d, b));
+    }
+
+    @Test
+    void triverrRevivedByEffectDoesNotBounce() {
+        RealDuel d = turn(3);
+        var t = d.grave("Stellarknight Triverr", 0);
+        t.markProperlySummoned();
+        var foe = d.monster("Gemini Elf", 1);
+        d.activate(0, d.hand("Monster Reborn", 0), t);
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, foe));
+        assertFalse(d.canUse(0, now(d, t)), "plus de Matériel : pas d'envoi de carte");
+        d.activate(0, d.hand("Dark Hole", 0));
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, t), "sans Matériel : pas de relève");
+    }
+
+    @Test
+    void taotieNotOfferedWhenSentWithoutDestruction() {
+        RealDuel d = turn(3);
+        var t = d.monster("Taotie, Shadow of the Yang Zing", 0);
+        onDeck(d, "Bi'an, Earth of the Yang Zing", 0);
+        d.e.state().moveCard(t, ZoneType.GRAVEYARD, 0, -1);
+        d.passAll();
+        assertFalse(d.decision() instanceof PendingDecision.PlaceTrigger);
+    }
+
+    @Test
+    void jiaotuOneEffectPerTurn() {
+        RealDuel d = turn(3);
+        var j = d.monster("Jiaotu, Darkness of the Yang Zing", 0);
+        d.hand("Yang Zing Path", 0);
+        d.hand("Yang Zing Path", 0);
+        onDeck(d, "Jiaotu, Darkness of the Yang Zing", 0);
+        onDeck(d, "Taotie, Shadow of the Yang Zing", 0);
+        d.activate(0, j);
+        d.settle();
+        onDeck(d, "Bi'an, Earth of the Yang Zing", 0);
+        d.activate(0, d.hand("Dark Hole", 0));
+        d.passAll();
+        assertFalse(d.decision() instanceof PendingDecision.PlaceTrigger t && t.trigger().uid() == j.uid);
+    }
+
+    @Test
+    void brutalityNeedsAYangZingBattle() {
+        RealDuel d = turn(4);
+        var mine = d.monster("Beaver Warrior", 0);
+        var foe = d.monster("Gemini Elf", 1);
+        var trap = d.setCard("Yang Zing Brutality", 0);
+        attack(d, foe, mine);
+        for (int i = 0; i < 20; i++) {
+            assertFalse(d.canUse(0, trap));
+            if (d.decision() instanceof PendingDecision.OpenGameState) break;
+            d.settleOneForTest();
+        }
+    }
+
+    @Test
+    void merlinXyzFromGraveyardWithItsOwnButton() {
+        RealDuel d = turn(3);
+        var a = d.monster("Noble Knight Medraut", 0);
+        var b = d.monster("Noble Knight Borz", 0);
+        var m = d.grave("Merlin", 0);
+        var king = extra(d, "Artorigus, King of the Noble Knights", 0);
+        assertTrue(d.offer(0, m, "grave_xyz").isPresent());
+        assertTrue(d.offer(0, m, "grave_synchro").isEmpty(), "aucun Synchro Noble Knight");
+        d.activate(0, m, "grave_xyz");
+        pickThenSettle(d, king, a, b);
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, king));
+        assertEquals(ZoneType.BANISHED, zone(d, m));
+        assertEquals(2, d.e.state().card(king.uid).overlayUnits().size());
+    }
+
+    @Test
+    void sacredTreeSearchesWhenDiscardedAndPlantTributeSummonsInsect() {
+        RealDuel d = turn(3);
+        var tree = field(d, "Naturia Sacred Tree", 0);
+        var plant = d.monster("Naturia Pineapple", 0);
+        var insect = onDeck(d, "Naturia Butterfly", 0);
+        d.activate(0, tree, "tree#insect");
+        pickThenSettle(d, plant, insect);
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, insect));
+    }
+
+    @Test
+    void fenrirEquipsOnlyUtopia() {
+        RealDuel d = turn(3);
+        d.monster("Gemini Elf", 0);
+        var sword = d.hand("SZW - Fenrir Sword", 0);
+        assertFalse(d.canUse(0, sword));
+    }
+
+    @Test
+    void heraldNegatesAMonsterEffect() {
+        RealDuel d = turn(3);
+        d.summonedMonster("Herald of the Arc Light", 0);
+        var herald = d.onField(0, "Herald of the Arc Light");
+        var deneb = d.hand("Satellarknight Deneb", 0);
+        var vega = onDeck(d, "Satellarknight Vega", 0);
+        summon(d, deneb);
+        fire(d, deneb);
+        d.windowFor(0);
+        d.activate(0, herald);
+        d.settle();
+        assertEquals(ZoneType.DECK, zone(d, vega), "recherche annulée");
+        assertEquals(ZoneType.GRAVEYARD, zone(d, deneb), "et détruit");
+    }
+
+    @Test
+    void punchUsesTheHigherOriginalStatAndWorksOnDirectAttack() {
+        RealDuel d = turn(4);
+        var att = d.monster("Blue-Eyes White Dragon", 1);
+        var wall = d.monster("Big Shield Gardna", 1);
+        var trap = d.setCard("Punch-in-the-Box", 0);
+        int lp = d.lp(0);
+        attack(d, att, null);
+        d.windowFor(0);
+        d.activate(0, trap, att);
+        d.passThenPick(wall);
+        d.settle();
+        assertEquals(3000 - 2600, atk(d, att));
+        assertEquals(lp, d.lp(0));
+    }
+
+    @Test
+    void dragolichSparesWyrmsAndHandSummons() {
+        RealDuel d = turn(3);
+        d.monster("Night Dragolich", 0);
+        var fromHand = d.hand("Gemini Elf", 1);
+        d.e.state().moveCard(fromHand, ZoneType.GRAVEYARD, 1, -1);
+        var mats = new CardInstance[]{d.monster("Satellarknight Vega", 0), d.monster("Satellarknight Deneb", 0)};
+        var dr = extra(d, "Dark Rebellion Xyz Dragon", 0);
+        d.ok(0, new Action.ProcedureSummon(dr.uid, List.of(mats[0].uid, mats[1].uid), Action.ANY_ZONE));
+        d.settle();
+        assertEquals(DEF, now(d, dr).position(), "Dragon invoqué de l'Extra Deck");
+        var deneb = d.monster("Satellarknight Deneb", 0);
+        assertEquals(ATK, now(d, deneb).position());
+        d.activate(0, d.hand("Monster Reborn", 0), fromHand);
+        d.settle();
+        assertEquals(ATK, now(d, fromHand).position(), "du Cimetière : pas concerné");
+    }
+
+    @Test
+    void darkRebellionIgnoresZeroAtkMonsters() {
+        RealDuel d = turn(3);
+        var mats = new CardInstance[]{d.monster("Satellarknight Vega", 0), d.monster("Satellarknight Deneb", 0)};
+        var dr = extra(d, "Dark Rebellion Xyz Dragon", 0);
+        d.ok(0, new Action.ProcedureSummon(dr.uid, List.of(mats[0].uid, mats[1].uid), Action.ANY_ZONE));
+        d.settle();
+        d.monster("Jiaotu, Darkness of the Yang Zing", 1);
+        assertFalse(d.canUse(0, dr));
+    }
+
+    @Test
+    void shogiOnlyTargetsOtherLevelThreeBeastWarriors() {
+        RealDuel d = turn(3);
+        var a = d.monster("Shogi Lance", 0);
+        d.monster("Gemini Elf", 0);
+        assertFalse(d.canUse(0, a));
+    }
+
+    @Test
+    void unmaskedNotOfferedWhenDestroyedByEffect() {
+        RealDuel d = turn(3);
+        var u = d.monster("Unmasked Dragon", 0);
+        onDeck(d, "Night Dragolich", 0);
+        d.activate(0, d.hand("Dark Hole", 0));
+        d.passAll();
+        assertFalse(d.decision() instanceof PendingDecision.PlaceTrigger t && t.trigger().uid() == u.uid);
+    }
+
+    @Test
+    void triverrLockAppliesEvenUnderSkillDrain() {
+        RealDuel d = turn(3);
+        field(d, "Skill Drain", 1);
+        var mats = new CardInstance[]{d.monster("Satellarknight Vega", 0), d.monster("Satellarknight Deneb", 0), d.monster("Satellarknight Altair", 0)};
+        var triverr = extra(d, "Stellarknight Triverr", 0);
+        d.ok(0, new Action.ProcedureSummon(triverr.uid, List.of(mats[0].uid, mats[1].uid, mats[2].uid), Action.ANY_ZONE));
+        d.settle();
+        var elf = d.grave("Gemini Elf", 0);
+        assertFalse(d.offer(0, d.hand("Monster Reborn", 0)).map(a -> a.targetCandidates().contains(elf.uid)).orElse(false));
+    }
+
+    @Test
+    void heraldCannotNegateAnEquippedMonsterCardsEffect() {
+        RealDuel d = turn(3);
+        d.summonedMonster("Herald of the Arc Light", 0);
+        var herald = d.onField(0, "Herald of the Arc Light");
+        var hope = d.summonedMonster("Number 39: Utopia", 0);
+        var sword = d.hand("SZW - Fenrir Sword", 0);
+        d.activate(0, sword, hope);
+        d.windowFor(0);
+        assertTrue(d.canUse(0, herald), "activé depuis la main : effet de monstre");
+    }
 }
