@@ -127,7 +127,8 @@ final class SeceScriptsH {
     }
 
     private static List<CardInstance> gems(EffectContext ctx) {
-        return java.util.stream.Stream.concat(me(ctx).deck().stream(), me(ctx).extraDeck().stream())
+        List<CardInstance> deck = ctx.canSendDeckToGraveyard(1) ? me(ctx).deck() : List.of();   // Constellar Diamond : Extra Deck seul
+        return java.util.stream.Stream.concat(deck.stream(), me(ctx).extraDeck().stream())
                 .filter(c -> c.data.isMonster() && Filters.isArchetype(c, "Gem-Knight")).toList();
     }
 

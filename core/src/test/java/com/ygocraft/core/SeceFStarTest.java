@@ -97,6 +97,27 @@ class SeceFStarTest {
     }
 
     @Test
+    void diamondHidesTheOtherDeckSendsOfTheSetLots() {
+        RealDuel d = turn(3);
+        diamond(d);
+        CardInstance rampengu = d.monster("Spiritual Beast Rampengu", 0), zombie = d.monster("Uni-Zombie", 0);
+        extra(d, "Ritual Beast Ulti-Apelio", 0);
+        onDeck(d, "Spiritual Beast Apelio", 0);
+        onDeck(d, "Plaguespreader Zombie", 0);
+        assertTrue(d.offer(0, rampengu).isEmpty(), "Rampengu");
+        assertTrue(d.offer(0, zombie).stream().noneMatch(a -> a.toString().contains("zombie_mill")), "Uni-Zombie");
+    }
+
+    @Test
+    void diamondLeavesOnlyTheExtraDeckGemToLapisLazuli() {
+        RealDuel d = turn(3);
+        diamond(d);
+        CardInstance lapis = d.monster("Gem-Knight Lady Lapis Lazuli", 0);
+        onDeck(d, "Gem-Knight Garnet", 0);
+        assertTrue(d.offer(0, lapis).isEmpty(), "seul un Gem-Knight du Deck : rien à envoyer");
+    }
+
+    @Test
     void diamondBlocksDeckToGraveyardAndBanishesReturningCards() {
         RealDuel d = turn(3);
         diamond(d);
