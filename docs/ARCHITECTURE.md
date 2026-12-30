@@ -291,8 +291,6 @@ Toute modification passe par `EconomyService` (journalisée).
 * **Hologrammes** : les monstres apparaissent dans le monde. `HologramService` (serveur) envoie 2×/s aux joueurs proches
   une scène calculée par `core/hologram/HologramScene` depuis la seule vue spectateur (face verso = dos, sans
   identifiant, même pour son propriétaire) ; `HologramRenderer` (client) la dessine. Réglage joueur `holograms`.
-* **Monstre compagnon** : hors duel, le monstre du deck actif (`core/hologram/Companion`) suit son joueur, visible des
-  autres (`CompanionService` 1×/s, dessiné par `HologramRenderer`, aucune entité). Réglage joueur `companions`.
 * **Spectateurs** : reçoivent uniquement la `PublicView` (cartes face recto, nombre de cartes en main/deck,
   LP, chaîne). Le filtrage est fait **dans le moteur**, avant sérialisation.
 

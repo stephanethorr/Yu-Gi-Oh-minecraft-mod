@@ -42,7 +42,7 @@ public final class ProtocolCodec {
 
     // identifiants de messages
     static final int DUEL_ACTION = 1, COLLECTION_REQUEST = 2, DECK_EDIT = 3, SHOP_REQUEST = 4, BUY_BOOSTER = 5, TRADE_ACTION = 6, CARD_FILES_REQUEST = 7, BOOSTER_CONTENTS_REQUEST = 8, CHALLENGE_REQUEST = 9, CHALLENGE_ANSWER = 10, SET_SLEEVE = 11, SELL_SURPLUS = 12, LOBBY_ACTION = 13, DISK_INVITE = 14, DISK_PLAYERS_REQUEST = 15, SPECTATE_REQUEST = 16, IMAGE_REQUEST = 17, MILLENNIUM_ACTION = 18;
-    static final int COLLECTION_PAGE = 105, DECK_STATE = 106, SHOP_STATE = 107, BOOSTER_OPENED = 108, TRADE_STATE = 109, CARD_FILES_OFFER = 110, CARD_FILE_CHUNK = 111, BOOSTER_CONTENTS = 112, DISK_WEARERS = 113, CHALLENGE_OFFER = 114, DUEL_SLEEVES = 115, WALLET_STATE = 116, SURPLUS_SOLD = 117, LOBBY_STATE = 118, DISK_PLAYERS = 119, BANLIST_STATE = 120, IMAGE_CHUNK = 121, MILLENNIUM_STATE = 122, MILLENNIUM_WEARERS = 123, CONFIG_SAVE = 124, CONFIG_STATE = 125, HOLOGRAM_STATE = 130, COMPANION_STATE = 131;
+    static final int COLLECTION_PAGE = 105, DECK_STATE = 106, SHOP_STATE = 107, BOOSTER_OPENED = 108, TRADE_STATE = 109, CARD_FILES_OFFER = 110, CARD_FILE_CHUNK = 111, BOOSTER_CONTENTS = 112, DISK_WEARERS = 113, CHALLENGE_OFFER = 114, DUEL_SLEEVES = 115, WALLET_STATE = 116, SURPLUS_SOLD = 117, LOBBY_STATE = 118, DISK_PLAYERS = 119, BANLIST_STATE = 120, IMAGE_CHUNK = 121, MILLENNIUM_STATE = 122, MILLENNIUM_WEARERS = 123, CONFIG_SAVE = 124, CONFIG_STATE = 125, HOLOGRAM_STATE = 130;
     static final int DUEL_OPENED = 100, DUEL_SNAPSHOT = 101, DUEL_PROMPT = 102, ACTION_REJECTED = 103, DUEL_CLOSED = 104;
 
     // ===================================================================== messages
@@ -122,8 +122,6 @@ public final class ProtocolCodec {
                         ww.varInt(a.uid());
                         for (double d : new double[]{a.x(), a.y(), a.z()}) ww.varLong(Double.doubleToLongBits(d));
                     });
-            case Message.CompanionState c -> w.varInt(COMPANION_STATE)
-                    .list(c.companions(), (ww, x) -> ww.string(x.playerUuid()).varLong(x.cardId()));
             case Message.DuelSleeves s -> w.varInt(DUEL_SLEEVES).string(s.duelId()).string(s.sleeve0()).string(s.sleeve1());
             case Message.ChallengeAnswer a -> w.varInt(CHALLENGE_ANSWER).enumOrNull(a.kind()).bool(a.accept());
             case Message.ChallengeOffer o -> w.varInt(CHALLENGE_OFFER).string(o.fromName()).enumOrNull(o.kind()).varInt(o.seconds());
@@ -214,7 +212,6 @@ public final class ProtocolCodec {
                             (float) Double.longBitsToDouble(rr.varLong()), (float) Double.longBitsToDouble(rr.varLong()), rr.varInt(), rr.varInt())),
                     r.list(rr -> new Message.HoloAttack(rr.varInt(), Double.longBitsToDouble(rr.varLong()),
                             Double.longBitsToDouble(rr.varLong()), Double.longBitsToDouble(rr.varLong()))));
-            case COMPANION_STATE -> new Message.CompanionState(r.list(rr -> new Message.Companion(rr.string(), rr.varLong())));
             case DUEL_SLEEVES -> new Message.DuelSleeves(r.string(), r.string(), r.string());
             case CHALLENGE_ANSWER -> new Message.ChallengeAnswer(r.enumValue(Message.ChallengeKind.class), r.bool());
             case CHALLENGE_OFFER -> new Message.ChallengeOffer(r.string(), r.enumValue(Message.ChallengeKind.class), r.varInt());

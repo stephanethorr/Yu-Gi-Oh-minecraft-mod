@@ -19,6 +19,3 @@
 80_hologrammes
 81_hologrammes
 82_hologrammes
-83_compagnon
-84_compagnon
-85_compagnon

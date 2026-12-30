@@ -127,10 +127,6 @@ public final class YgoClientNetworking {
                 com.ygocraft.mod.client.render.HologramRenderer.update(holo);
                 return;
             }
-            if (msg instanceof Message.CompanionState companions) {     // monstres qui suivent les joueurs
-                com.ygocraft.mod.client.render.HologramRenderer.update(companions);
-                return;
-            }
             if (msg instanceof Message.S2C s2c) {
                 boolean applied = DUEL.apply(s2c);
                 // Duel annulé (API) : on ferme l'écran, sans écran de résultat.

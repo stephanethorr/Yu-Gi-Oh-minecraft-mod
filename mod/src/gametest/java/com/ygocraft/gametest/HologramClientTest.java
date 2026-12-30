@@ -46,12 +46,6 @@ public final class HologramClientTest implements FabricClientGameTest {
             move(world, 3.5, 1.2, 1, 40, 25);
             ctx.waitTicks(40);
             ctx.takeScreenshot("81_hologrammes_face_verso");
-
-            // compagnon : couverture Magie (Dark Hole) → monstre le plus fort du deck ; rien tant qu'on est en duel
-            var me = world.getServer().computeOnServer(server -> server.getPlayerList().getPlayers().getFirst().getUUID());
-            setDeck(world, 53129443L);
-            ctx.waitTicks(40);
-            expectCompanion(ctx, me, 0, "pendant le duel");
             world.getServer().runOnServer(server ->
                     DuelManager.get().playing(server.getPlayerList().getPlayers().getFirst().getUUID())
                             .ifPresent(id -> DuelManager.get().cancel(id, "test")));
@@ -59,23 +53,6 @@ public final class HologramClientTest implements FabricClientGameTest {
             if (ctx.computeOnClient(mc -> HologramRenderer.shown()) != 0)
                 throw new AssertionError("Hologrammes encore là après la fin du duel");
             ctx.setScreen(() -> null);
-
-            world.getServer().runOnServer(server -> server.getPlayerList().getPlayers().getFirst().teleportTo(home.x, home.y, home.z));
-            ctx.runOnClient(mc -> mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK));
-            look(world, 15);
-            ctx.waitTicks(80);
-            expectCompanion(ctx, me, 89631139L, "couverture Magie : Blue-Eyes attendu");
-            ctx.takeScreenshot("83_compagnon");
-            setDeck(world, 36996508L);                                  // on choisit Dark Magician
-            ctx.waitTicks(80);
-            expectCompanion(ctx, me, 36996508L, "couverture Dark Magician");
-            ctx.takeScreenshot("84_compagnon_couverture_choisie");
-            ctx.runOnClient(mc -> mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
-            ctx.takeScreenshot("85_compagnon_1re_personne");
-            world.getServer().runOnServer(server -> com.ygocraft.mod.profile.ProfileManager.get()
-                    .online(me).orElseThrow().setActiveDeck(null));     // le duel suivant prend un deck de prêt
-            ctx.waitTicks(40);
-            expectCompanion(ctx, me, 0, "plus de deck actif");
 
             // à la Table de duel (Maj + clic = contre le bot) : les monstres flottent au-dessus
             world.getServer().runOnServer(server -> server.getPlayerList().getPlayers().getFirst()
@@ -114,27 +91,6 @@ public final class HologramClientTest implements FabricClientGameTest {
                     if (!p.level().getBlockState(part).isAir()) throw new AssertionError("Morceau de table resté en " + part);
             });
         }
-    }
-
-    /** Deck actif de trois cartes (non jouable, mais le compagnon s'en moque) avec la couverture voulue. */
-    private static void setDeck(TestSingleplayerContext world, long cover) {
-        world.getServer().runOnServer(server -> {
-            var profile = com.ygocraft.mod.profile.ProfileManager.get()
-                    .online(server.getPlayerList().getPlayers().getFirst().getUUID()).orElseThrow();
-            profile.lock().lock();
-            try {
-                profile.putDeck(new com.ygocraft.core.deck.Deck("compagnon", "Compagnon",
-                        java.util.List.of(36996508L, 89631139L, 53129443L), java.util.List.of(), java.util.List.of(), cover));
-                profile.setActiveDeck("compagnon");
-            } finally {
-                profile.lock().unlock();
-            }
-        });
-    }
-
-    private static void expectCompanion(ClientGameTestContext ctx, java.util.UUID player, long wanted, String what) {
-        long got = ctx.computeOnClient(mc -> HologramRenderer.companionOf(player));
-        if (got != wanted) throw new AssertionError("Compagnon (" + what + ") : " + got + " au lieu de " + wanted);
     }
 
     private static void summonBothSides(ClientGameTestContext ctx) {
