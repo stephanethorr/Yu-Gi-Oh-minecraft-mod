@@ -383,7 +383,7 @@ public final class PgdScripts {
         // Trap Cards on your opponent's side of the field. (3 Sacrifices permis à la place de 2 ; effet déclenché obligatoire.)
         add(r, new SimpleScript(75285069L, List.of(
                 EffectDefinition.builder("three", EffectType.CONTINUOUS).restriction(RestrictionKind.MAY_TRIBUTE_THREE, (ctx, c) -> false).build(),
-                EffectDefinition.builder("moisture", EffectType.TRIGGER)
+                EffectDefinition.builder("moisture", EffectType.TRIGGER).destroysSpellTraps(ctx -> true)
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid
                                 && s.type() == com.ygocraft.engine.summon.SummonType.TRIBUTE && ctx.tributesForSummon(ctx.source()) == 3)
                         .threatensTraps((ctx, p) -> p == ctx.opponent() && ctx.state().player(p).spellTraps().stream().anyMatch(c -> c.data.isTrap()))

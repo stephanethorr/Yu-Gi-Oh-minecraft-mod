@@ -524,7 +524,7 @@ public final class MfcScripts {
 
         // Mega Ton Magical Cannon — Remove 10 Spell Counters on your side of the field. Destroy all cards on your opponent's
         // side of the field.
-        add(r, SimpleScript.of(32062913L, EffectDefinition.builder("activate", CARD_ACTIVATION).threatensMonsters(MonsterThreat.ANY_MONSTER)
+        add(r, SimpleScript.of(32062913L, EffectDefinition.builder("activate", CARD_ACTIVATION).destroysSpellTraps(ctx -> true).threatensMonsters(MonsterThreat.ANY_MONSTER)
                 .condition(ctx -> ctx.state().allCards().stream().anyMatch(c -> c.zone().isOnField() && c.controller() == ctx.opponent()))
                 .cost(removeOwnSpellCounters(10))
                 .resolve(ctx -> ctx.destroyAll(ctx.state().allCards().stream()
@@ -1043,7 +1043,7 @@ public final class MfcScripts {
         // Huge Revolution — This card can only be activated during your Main Phase when "People Running About", "Oppressed
         // People", and "United Resistance" are face-up on your side of the field. Send all cards in your opponent's hand to
         // the Graveyard and destroy all cards your opponent controls on the field. (Envoyer n'est pas défausser.)
-        add(r, SimpleScript.of(65396880L, EffectDefinition.builder("activate", CARD_ACTIVATION).threatensMonsters(MonsterThreat.ANY_MONSTER)
+        add(r, SimpleScript.of(65396880L, EffectDefinition.builder("activate", CARD_ACTIVATION).destroysSpellTraps(ctx -> true).threatensMonsters(MonsterThreat.ANY_MONSTER)
                 .condition(ctx -> ctx.state().turnPlayer() == ctx.controller()
                         && (ctx.state().phase() == Phase.MAIN1 || ctx.state().phase() == Phase.MAIN2)
                         && REVOLUTION.stream().allMatch(n -> ctx.state().player(ctx.controller()).monsters().stream()
@@ -1169,7 +1169,7 @@ public final class MfcScripts {
 
         // Disarmament — Destroy all Equip Cards on the field. (Magies d'Équipement et cartes devenues des Cartes
         // d'Équipement : monstres, Pièges.)
-        add(r, SimpleScript.of(20727787L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+        add(r, SimpleScript.of(20727787L, EffectDefinition.builder("activate", CARD_ACTIVATION).destroysSpellTraps(ctx -> true)
                 .condition(ctx -> !equipCards(ctx).isEmpty())
                 .resolve(ctx -> equipCards(ctx).forEach(ctx::destroy)).build()));
 

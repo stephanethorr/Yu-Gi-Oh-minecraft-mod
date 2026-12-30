@@ -502,4 +502,64 @@ class DueaHTest {
         d.advanceTo(4, Phase.MAIN1);
         assertEquals(3000, d.atk(victim));
     }
+
+    // ------------------------------------------------------------ Spirit Elimination / destructions de masse
+
+    @Test
+    void underSpiritEliminationTheFieldMonstersAreBanishedInstead() {
+        RealDuel d = turn(3);
+        CardInstance bls = d.hand(BLS, 0);
+        d.grave("Mystical Elf", 0);
+        d.grave("Summoned Skull", 0);
+        CardInstance dk = d.monster("Dark Magician", 0), dk2 = d.monster("Dark Grepher", 0), light = d.monster("Mystical Elf", 0);
+        CardInstance victim = d.monster("Celtic Guardian", 1);
+        d.activate(0, d.hand("Spirit Elimination", 0));
+        d.passAll();
+        procedure(d, 0, bls, dk, dk2);
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, bls));
+        assertEquals(ZoneType.BANISHED, zone(d, dk2));
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, light));
+        assertEquals(2, d.where(0, ZoneType.GRAVEYARD, c -> c.data.isMonster()).size(), "le Cimetière reste");
+        d.toTrigger(bls);
+        var t = (PendingDecision.PlaceTrigger) d.decision();
+        assertEquals("twilight_dark", t.trigger().effectKey());
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, victim));
+    }
+
+    @Test
+    void underSpiritEliminationThereMustBeAsManyFieldMonstersAsInTheGraveyard() {
+        RealDuel d = turn(3);
+        CardInstance bls = d.hand(BLS, 0);
+        d.grave("Mystical Elf", 0);
+        d.grave("Celtic Guardian", 0);
+        d.grave("Mystical Elf", 0);
+        d.grave("Summoned Skull", 0);
+        d.grave("Dark Magician", 0);
+        CardInstance dk = d.monster("Dark Magician", 0);
+        d.activate(0, d.hand("Spirit Elimination", 0));
+        d.passAll();
+        assertFalse(tryProcedure(d, 0, bls, dk), "1 monstre pour 2 au Cimetière");
+    }
+
+    @Test
+    void chakramIgnoresADestructionOfFaceUpCardsWhenYoursAreSet() {
+        RealDuel d = turn(4);
+        CardInstance chakram = d.hand("Artifact Chakram", 0);
+        d.setCard("Mirror Force", 0);
+        d.hand("Kuriboh", 1);
+        d.activate(1, d.hand("Malice Dispersion", 1));
+        for (int i = 0; i < 3 && d.decision() instanceof PendingDecision.SelectCards x; i++)
+            d.ok(x.player(), new Action.Select(x.candidates().subList(0, x.min())));
+        assertTrue(d.offer(0, chakram).isEmpty(), "Pièges Continus face recto seulement");
+    }
+
+    @Test
+    void chakramAnswersDeltaCrowWhichDestroysSetCards() {
+        RealDuel d = turn(4);
+        CardInstance chakram = d.hand("Artifact Chakram", 0);
+        d.setCard("Mirror Force", 0);
+        d.monster("Blackwing - Shura the Blue Flame", 1);
+        d.activate(1, d.setCard("Delta Crow - Anti Reverse", 1));
+        assertTrue(d.offer(0, chakram).isPresent());
+    }
 }

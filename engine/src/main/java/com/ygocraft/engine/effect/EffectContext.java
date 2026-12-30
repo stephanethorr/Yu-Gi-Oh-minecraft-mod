@@ -1639,6 +1639,10 @@ public interface EffectContext {
     void allowExtraNormalSummon(java.util.function.Predicate<CardInstance> which);
     /** « You can Tribute Summon 1 monster in addition to your Normal Summon/Set this turn » (Card Advance) : Pose comprise. */
     void grantExtraTributeSummon();
+    /** Compteur posé par une procédure qui bannit : bits des Attributs communs à toutes les cartes bannies (ordinal). */
+    String MATERIAL_ATTRIBUTES_COUNTER = "material_attributes";
+    /** Valeur retenue par le coût ou la déclaration de ce maillon (Eradicator Epidemic Virus : type déclaré). */
+    int costValueOf(com.ygocraft.engine.chain.ChainLink link);
     boolean extraTributeSummonGained();
     /** Comme {@link #sentToGraveyardByOpponentThisTurn}, et la carte n'était pas sous le contrôle adverse (Dogu). */
     boolean sentByOpponentFromMyPossessionThisTurn(CardInstance c);

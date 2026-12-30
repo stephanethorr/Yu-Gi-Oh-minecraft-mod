@@ -69,23 +69,32 @@ final class DueaScriptsH {
         return graveOf(ctx, ctx.controller()).stream().filter(c -> c.data.isMonster() && ctx.hasAttribute(c, a)).toList();
     }
 
-    /** Autant de LUMIÈRE que de TÉNÈBRES au Cimetière (au moins 1), et tous ceux d'un des deux Attributs sont choisis. */
+    /**
+     * Autant de LUMIÈRE que de TÉNÈBRES au Cimetière (au moins 1), et tous ceux d'un des deux Attributs sont choisis. Sous
+     * Spirit Elimination, ce sont les monstres face recto du Terrain qu'on bannit, tous ceux de l'Attribut, et au moins autant.
+     */
     private static boolean twilightMaterials(EffectContext ctx, List<CardInstance> chosen) {
-        List<CardInstance> light = graveMonsters(ctx, Attribute.LIGHT), dark = graveMonsters(ctx, Attribute.DARK);
-        return !light.isEmpty() && light.size() == dark.size() && (chosen.containsAll(light) || chosen.containsAll(dark));
+        int count = graveMonsters(ctx, Attribute.LIGHT).size();
+        if (count == 0 || count != graveMonsters(ctx, Attribute.DARK).size()) return false;
+        return Stream.of(Attribute.LIGHT, Attribute.DARK).anyMatch(a -> {
+            List<CardInstance> all = ctx.banishableGraveyardMonsters(Filters.attribute(a));
+            return all.size() >= count && chosen.containsAll(all);
+        });
     }
 
     private static boolean banishedForIt(EffectContext ctx, Attribute a) {
-        return ctx.banishedCardsForSummon(ctx.source()).keySet().stream().anyMatch(c -> c.data.isMonster() && c.data.monster().attribute() == a);
+        return (ctx.cardCounter(ctx.source(), EffectContext.MATERIAL_ATTRIBUTES_COUNTER) & 1 << a.ordinal()) != 0;
     }
 
     private static EffectDefinition.Builder twilightEffect(String key, Attribute a) {
         return on(key, EffectType.TRIGGER).optional()
                 .when((ctx, e) -> summonedSelf(ctx, e) && ctx.summonedByOwnProcedure(ctx.source()) && banishedForIt(ctx, a))
                 // « You cannot conduct your Battle Phase the turn you activate this effect » : seulement avant la Battle Phase
-                .condition(ctx -> ctx.state().phase() == Phase.MAIN1)
-                .cost(Cost.of(ctx -> ctx.state().phase() == Phase.MAIN1,
-                        ctx -> ctx.restrictThisTurn(RestrictionKind.NO_BATTLE_PHASE, (x, c) -> true)));
+                .condition(ctx -> ctx.state().phase() == Phase.MAIN1 && !ctx.usedThisTurn("twilight"))
+                .cost(Cost.of(ctx -> ctx.state().phase() == Phase.MAIN1 && !ctx.usedThisTurn("twilight"), ctx -> {
+                    ctx.markUsedThisTurn("twilight");           // LUMIÈRE ou TÉNÈBRES, jamais les deux pour une Invocation
+                    ctx.restrictThisTurn(RestrictionKind.NO_BATTLE_PHASE, (x, c) -> true);
+                }));
     }
 
     private static void eveningTwilight(CardScriptRegistry r) {
@@ -99,7 +108,7 @@ final class DueaScriptsH {
                         .target(Targeting.exactly(1, Filters.monsterOnField()))
                         .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.banish(ctx.target(0)); }).build(),
                 twilightEffect("twilight_dark", Attribute.DARK)
-                        .condition(ctx -> ctx.state().phase() == Phase.MAIN1 && !ctx.state().player(ctx.opponent()).hand().isEmpty())
+                        .condition(ctx -> ctx.state().phase() == Phase.MAIN1 && !ctx.usedThisTurn("twilight") && !ctx.state().player(ctx.opponent()).hand().isEmpty())
                         .resolve(ctx -> {
                             List<CardInstance> hand = ctx.state().player(ctx.opponent()).hand();
                             if (hand.isEmpty()) return;
@@ -305,12 +314,7 @@ final class DueaScriptsH {
     private static boolean wouldDestroyMyBackrow(EffectContext ctx) {
         var link = ctx.respondingTo();
         if (link == null || !ctx.destroysSpellTrapsOf(link)) return false;
-        int me = ctx.controller();
-        if (!link.targetUids().isEmpty())
-            return link.targetUids().stream().map(ctx.state()::card).anyMatch(c -> c != null && c.controller() == me
-                    && (c.zone() == ZoneType.SPELL_TRAP_ZONE || c.zone() == ZoneType.FIELD_ZONE));
-        var side = ctx.state().player(me);
-        return (!side.spellTraps().isEmpty() || side.fieldZone() != null) && SpecialScripts10D.wouldDestroy(ctx, link, me) > 0;
+        return SpecialScripts10D.spellTrapsDestroyed(ctx, link, ctx.controller()) > 0;
     }
 
     private static List<CardInstance> mySetBackrow(EffectContext ctx) {

@@ -268,7 +268,7 @@ final class RgbtScriptsB {
 
         // Delta Crow - Anti Reverse
         CardFilter foeSet = (ctx, c) -> Filters.spellTrapOnField().test(ctx, c) && !c.isFaceUp() && c.controller() == ctx.opponent();
-        add(r, 59839761L, on("activate", CARD_ACTIVATION).fromHand()
+        add(r, 59839761L, on("activate", CARD_ACTIVATION).destroysSpellTraps(ctx -> true).fromHand()
                 .condition(ctx -> (ctx.source().zone() == ZoneType.HAND ? myWings(ctx) == 3 : myWings(ctx) > 0)
                         && ctx.state().allCards().stream().anyMatch(c -> foeSet.test(ctx, c)))
                 .resolve(ctx -> ctx.destroyAll(ctx.state().allCards().stream().filter(c -> foeSet.test(ctx, c)).distinct().toList())));

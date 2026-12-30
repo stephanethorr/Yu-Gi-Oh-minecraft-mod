@@ -41,7 +41,7 @@ public final class AstScriptsB {
                 if (ctx.state().player(p).fieldZone() != null) doomed.add(ctx.state().player(p).fieldZone());
             }
             doomed.stream().filter(c -> c != ctx.source()).forEach(ctx::destroy);
-        }).threatensMonsters("activate", EffectParts.MonsterThreat.ANY_MONSTER).makesDiscard("activate"));
+        }).threatensMonsters("activate", EffectParts.MonsterThreat.ANY_MONSTER).makesDiscard("activate").destroysSpellTraps("activate", ctx -> true));
 
         // Delta Attacker — You can only activate this card while there are 3 Normal Monsters of the same name (except Tokens) on
         // your side of the field. The 3 Normal Monsters of the same name can attack your opponent's Life Points directly
@@ -51,7 +51,7 @@ public final class AstScriptsB {
             if (names.isEmpty()) return;
             ctx.restrictThisTurn(RestrictionKind.CAN_ATTACK_DIRECTLY, (c2, c) -> c.controller() == c2.controller()
                     && c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp() && !c.isToken() && c.isNormalMonster() && names.contains(c.data.name()));
-        }));
+        }).destroysSpellTraps("activate", ctx -> true));
 
         // Thousand Energy — Increase the original ATK and DEF of all face-up Level 2 Normal Monsters (except Tokens) on your side
         // of the field by 1000 points until the End Phase. Destroy all Level 2 Normal Monsters on your side of the field during

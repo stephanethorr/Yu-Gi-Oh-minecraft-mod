@@ -3295,6 +3295,11 @@ public final class DuelEngine {
             }
             pendingBanishProcedureUid = -1;
             payHandTax(player, m, true);
+            // Attributs communs à tout ce qui est banni, lus AVANT (un monstre du Terrain peut en avoir d'autres : Spirit Elimination)
+            int sharedAttributes = 0;
+            Ctx reading = new Ctx(m, player, List.of());
+            for (var a : com.ygocraft.engine.card.Attribute.values())
+                if (uids.stream().map(state::card).allMatch(c -> reading.hasAttribute(c, a))) sharedAttributes |= 1 << a.ordinal();
             int materialLevels = uids.stream().map(state::card).filter(c -> c.data.isMonster() && c.data.monster().hasLevel())
                     .mapToInt(c -> c.data.monster().level()).sum();
             List<int[]> gone = new ArrayList<>();
@@ -3311,6 +3316,7 @@ public final class DuelEngine {
             if (hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_BANISHES_FROM_DECK)) state.shuffleDeck(player, rng);
             cardCounters.put(m.uid + ":" + BANISHED_KEY, new int[]{m.incarnation(), uids.size()});
             cardCounters.put(m.uid + ":material_levels", new int[]{m.incarnation(), materialLevels});
+            cardCounters.put(m.uid + ":" + EffectContext.MATERIAL_ATTRIBUTES_COUNTER, new int[]{m.incarnation(), sharedAttributes});
             procedureSummons.put(m.uid, m.incarnation());
             askProcedurePosition(player, m);
             return null;
@@ -10447,6 +10453,8 @@ public final class DuelEngine {
             return state.monstersOnField().stream().anyMatch(m -> m.isTrapMonster() && threatensTrapsOf(link, m.controller())
                     && (link.targetUids().isEmpty() || link.targetUids().contains(m.uid)));
         }
+
+        @Override public int costValueOf(ChainLink link) { return costValues.getOrDefault(link.number(), 0); }
 
         @Override public boolean destroysSpellTrapsOf(ChainLink link) {
             if (link == null || link.effect().destroysSpellTraps() == null) return false;

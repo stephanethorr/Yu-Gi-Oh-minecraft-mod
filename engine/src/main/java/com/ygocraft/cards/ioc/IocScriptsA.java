@@ -90,7 +90,7 @@ public final class IocScriptsA {
 
         // Gigantes — (banishing 1 EARTH monster). If this card is destroyed by battle and sent to the GY: Destroy all Spells
         // and Traps on the field.
-        add(r, SimpleScript.of(47606319L, banishing(Attribute.EARTH), EffectDefinition.builder("gigantes", EffectType.TRIGGER)
+        add(r, SimpleScript.of(47606319L, banishing(Attribute.EARTH), EffectDefinition.builder("gigantes", EffectType.TRIGGER).destroysSpellTraps(ctx -> true)
                 .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.byBattle() && d.uid() == ctx.source().uid
                         && ctx.source().zone() == ZoneType.GRAVEYARD)
                 .resolve(ctx -> {
