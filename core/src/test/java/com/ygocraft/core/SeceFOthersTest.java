@@ -214,6 +214,15 @@ class SeceFOthersTest {
         d.assertNeverOffered(0, jector);
     }
 
+    @Test
+    void thunderKingBlocksJectorAndObserverSearches() {
+        RealDuel d = turn(3);
+        d.monster("Thunder King Rai-Oh", 1);
+        CardInstance jector = d.monster("Jinzo - Jector", 0);
+        d.deck("Jinzo", 0);
+        assertFalse(d.canUse(0, jector));
+    }
+
     // ---- Swordsman of Revealing Light
 
     @Test

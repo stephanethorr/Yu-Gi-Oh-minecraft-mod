@@ -207,6 +207,8 @@ public final class SearchEffects {
             e(96363153L, "activate"),   // Tuning
             e(84206435L, "activate"),   // Medallion of the Ice Barrier
             e(64734090L, "flip"),   // Gem-Turtle
-            e(92784374L, "flip")    // Gishki Ariel
+            e(92784374L, "flip"),   // Gishki Ariel
+            e(51916032L, "search"),   // Jinzo - Jector
+            e(12451640L, "obs_search", "obs_tribute")   // Frontline Observer
     );
 }

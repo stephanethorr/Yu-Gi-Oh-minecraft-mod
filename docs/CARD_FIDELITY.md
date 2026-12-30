@@ -7,6 +7,10 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
 
 ## Écarts restants (connus)
 
+- Stellarknight Constellar Diamond (envois du Deck au Cimetière interdits) : une carte à PLUSIEURS effets dont un envoie
+  du Deck au Cimetière reste activable (l'envoi n'a juste pas lieu) ; seules les cartes à un seul effet (Foolish Burial) et
+  les coûts « meule » sont refusés à l'activation, faute de déclaration « envoie du Deck » par effet.
+
 Aucun (étape 22f). Corrigés depuis l'audit :
 
 - **Choix d'option** dans le duel (boutons) : position Attaque / Défense proposée pour toutes les Invocations
