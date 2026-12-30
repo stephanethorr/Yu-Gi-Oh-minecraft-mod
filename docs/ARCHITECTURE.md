@@ -303,7 +303,7 @@ coffre) et zone de duel (plateforme à deux camps, table, duelliste, coffre) : s
 * **Dessin** : `tools/places/PlacesStructures.java` écrit `structure/places/*.nbt` (`java tools/places/PlacesStructures.java`).
 * **Ancrage du champion** : chaque arène pose une entité `minecraft:marker` étiquetée `ygocraft.places.champion` sur son
   estrade (`Places.championAnchors(level, zone)`, ou `@e[type=marker,tag=ygocraft.places.champion]`).
-* **Élévateur de duel** (`ygocraft:duel_lift`, états `height` 5-12 et `up`) : poser le pied dessus le fait monter ou
+* **Élévateur de duel** (`ygocraft:duel_lift`, états `height` 1-10, jamais au-delà de la limite du monde ; recette à l'orichalque et `up`) : poser le pied dessus le fait monter ou
   redescendre en travelling ; en haut sans personne autour, il redescend seul ; clic droit en bas = hauteur.
 * **Duellistes d'un lieu** : étiquette `ygocraft.places.resident` = ne repart jamais et reste près de sa place.
 

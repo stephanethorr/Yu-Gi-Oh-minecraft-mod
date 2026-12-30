@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "O": "ygocraft:orichalcum",
+    "P": "minecraft:piston",
+    "R": "minecraft:redstone"
+  },
+  "pattern": [
+    "IOI",
+    "IPI",
+    "IRI"
+  ],
+  "result": {
+    "id": "ygocraft:duel_lift"
+  }
+}

@@ -19,7 +19,7 @@ import net.minecraft.world.phys.BlockHitResult;
  * Clic droit quand il est en bas : change la hauteur. Le trajet lui-même est dans {@link DuelLifts}.
  */
 public final class DuelLiftBlock extends Block {
-    public static final IntegerProperty HEIGHT = IntegerProperty.create("height", 5, 12);
+    public static final IntegerProperty HEIGHT = IntegerProperty.create("height", 1, 10);
     public static final BooleanProperty UP = BooleanProperty.create("up");
 
     public DuelLiftBlock(Properties properties) {
@@ -36,7 +36,9 @@ public final class DuelLiftBlock extends Block {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (state.getValue(UP)) return InteractionResult.PASS;
         if (!level.isClientSide() && player instanceof ServerPlayer sp) {
-            int height = state.getValue(HEIGHT) == 12 ? 5 : state.getValue(HEIGHT) + 1;
+            int max = Math.min(10, level.getMaxY() - pos.getY());       // jamais au-dessus de la limite du monde
+            int height = state.getValue(HEIGHT) >= max ? Math.min(5, max) : state.getValue(HEIGHT) + 1;
+            if (height < 1) return InteractionResult.PASS;
             level.setBlockAndUpdate(pos, state.setValue(HEIGHT, height));
             sp.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("ygocraft.lift.height", height));
         }

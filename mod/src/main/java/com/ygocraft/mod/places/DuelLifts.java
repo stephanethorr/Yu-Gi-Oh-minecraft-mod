@@ -63,6 +63,11 @@ public final class DuelLifts {
     static boolean start(ServerLevel level, BlockPos pos, BlockState state) {
         boolean up = state.getValue(DuelLiftBlock.UP);
         int height = state.getValue(DuelLiftBlock.HEIGHT);
+        if (!up) {                                              // posé près du plafond du monde : trajet raccourci
+            height = Math.min(height, level.getMaxY() - pos.getY());
+            if (height < 1) return false;
+            state = state.setValue(DuelLiftBlock.HEIGHT, height);
+        }
         // tout le trajet doit être libre ; en montée, aussi les 2 blocs au-dessus de l'arrivée (la tête du passager)
         for (int dy = 1; dy <= (up ? height : height + 2); dy++) {
             BlockPos on = pos.above(up ? -dy : dy);

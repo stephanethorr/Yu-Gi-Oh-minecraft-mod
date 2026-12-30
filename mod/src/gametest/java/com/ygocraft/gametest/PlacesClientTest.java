@@ -70,11 +70,11 @@ public final class PlacesClientTest implements FabricClientGameTest {
     private static void lift(ClientGameTestContext ctx, TestSingleplayerContext world, BlockPos at) {
         BlockPos base = world.getServer().computeOnServer(server -> {
             ServerLevel level = player(server).level();
-            for (BlockPos p : BlockPos.betweenClosed(at.offset(-32, -1, -32), at.offset(32, -1, 32)))
+            for (BlockPos p : BlockPos.betweenClosed(at.offset(-32, 0, -32), at.offset(32, 0, 32)))
                 if (level.getBlockState(p).is(Places.DUEL_LIFT)) return p.immutable();
             throw new AssertionError("Zone de duel : aucun élévateur");
         });
-        double ground = base.getY() + 1, top = base.getY() + 12;
+        double ground = base.getY() + 1, top = base.getY() + 11;
         world.getServer().runOnServer(server -> run(server, "gamemode survival @a"));
         stepOn(world, base.getX(), ground, base.getZ());
         ctx.waitTicks(25);
@@ -82,13 +82,30 @@ public final class PlacesClientTest implements FabricClientGameTest {
         if (middle < ground + 2 || middle > top - 2) throw new AssertionError("Élévateur à mi-course : y = " + middle);
         ctx.takeScreenshot("places_zone_elevateur");
         ctx.waitTicks(60);
-        arrived(ctx, world, base.above(11), top);
+        arrived(ctx, world, base.above(10), top);
         world.getServer().runOnServer(server -> run(server, "tp @a ~ ~ " + (base.getZ() + (base.getZ() < at.getZ() ? 1.5 : -0.5))));
         ctx.waitTicks(10);                                   // descendu du bloc, sur la tour
         stepOn(world, base.getX(), top, base.getZ());
         ctx.waitTicks(90);
         arrived(ctx, world, base, ground);
+        worldCeiling(ctx, world, at);
         world.getServer().runOnServer(server -> run(server, "gamemode spectator @a"));
+    }
+
+    /** Posé à 3 blocs de la limite du monde, l'élévateur ne monte que de 3 ; sa recette existe. */
+    private static void worldCeiling(ClientGameTestContext ctx, TestSingleplayerContext world, BlockPos at) {
+        BlockPos low = world.getServer().computeOnServer(server -> {
+            ServerLevel level = player(server).level();
+            if (server.getRecipeManager().byKey(ResourceKey.create(Registries.RECIPE,
+                    Identifier.fromNamespaceAndPath("ygocraft", "duel_lift"))).isEmpty())
+                throw new AssertionError("Pas de recette d'élévateur");
+            BlockPos p = new BlockPos(at.getX(), level.getMaxY() - 3, at.getZ());
+            level.setBlockAndUpdate(p, Places.DUEL_LIFT.defaultBlockState());
+            return p;
+        });
+        stepOn(world, low.getX(), low.getY() + 1, low.getZ());
+        ctx.waitTicks(60);
+        arrived(ctx, world, low.above(3), low.getY() + 4);
     }
 
     private static void stepOn(TestSingleplayerContext world, int x, double y, int z) {

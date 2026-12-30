@@ -211,9 +211,9 @@ public class PlacesStructures {
             m.fill(1, 1, z, 1, 3, z, "ladder", "facing", "west");
             m.fill(20, 1, z, 20, 3, z, "ladder", "facing", "east");
         }
-        // un élévateur derrière chaque tour, au ras du sol : il monte jusqu'à son sommet
-        m.set(10, 0, 3, "ygocraft:duel_lift", "height", "11", "up", "false");
-        m.set(11, 0, 31, "ygocraft:duel_lift", "height", "11", "up", "false");
+        // un élévateur derrière chaque tour, une marche au-dessus du sol : il monte jusqu'à son sommet
+        m.set(10, 1, 3, "ygocraft:duel_lift", "height", "10", "up", "false");
+        m.set(11, 1, 31, "ygocraft:duel_lift", "height", "10", "up", "false");
         // quatre mâts lumineux
         for (int x : new int[] {1, 20}) for (int z : new int[] {4, 30}) {
             String color = z == 4 ? "blue_concrete" : "red_concrete", light = z == 4 ? "pearlescent_froglight" : "ochre_froglight";
