@@ -371,7 +371,7 @@ final class NechScriptsA {
 
         // Machina Megaform
         card(r, 51617185L,
-                on("grave_mega#field", EffectType.IGNITION).hardOncePerTurn().specialSummons()
+                on("mega#field", EffectType.IGNITION).hardOncePerTurn().specialSummons()
                         .condition(ctx -> up(ctx.source()) && ctx.canBeTributed(ctx.source()) && !machinas(ctx).isEmpty())
                         .cost(Cost.tributeSelf())
                         .resolve(ctx -> specialSummonOne(ctx, machinas(ctx))),
