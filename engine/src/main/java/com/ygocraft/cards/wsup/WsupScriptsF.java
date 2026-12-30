@@ -238,8 +238,9 @@ final class WsupScriptsF {
                             ctx.restrictThisTurn(RestrictionKind.SECOND_ATTACK, (c2, c) -> c.uid == uid && c.incarnation() == life);
                         }),
                 on("samurai#guard", EffectType.TRIGGER).optional().allowedInDamageStep()
-                        .when((ctx, e) -> e instanceof DuelEvent.AttackDeclared a && up(ctx.source()) && ctx.source().position().isAttack()
-                                && a.targetUid() != ctx.source().uid && ctx.attackTarget() != null && ctx.attackTarget().controller() == ctx.controller())
+                        .when((ctx, e) -> (e instanceof DuelEvent.AttackDeclared || e instanceof DuelEvent.AttackRedirected) && up(ctx.source())
+                                && ctx.source().position().isAttack() && ctx.attackTarget() != null && ctx.attackTarget() != ctx.source()
+                                && ctx.attackTarget().controller() == ctx.controller())
                         .resolve(ctx -> {
                             CardInstance me = ctx.source();
                             if (!up(me) || !me.position().isAttack()) return;
@@ -380,7 +381,7 @@ final class WsupScriptsF {
 
         // P.M. Captor — Effet Pendule : les Zombies de cette Invocation Pendule sont indestructibles ce tour.
         add(r, 13760677L,
-                on("captor#guard", EffectType.TRIGGER).optional().allowedInDamageStep()
+                on("pend_captor#guard", EffectType.TRIGGER).optional().allowedInDamageStep()
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.type() == SummonType.PENDULUM && s.player() == ctx.controller()
                                 && inPendulumZone(ctx.source()) && pendulumZombie(ctx, ctx.state().card(s.uid())))
                         .resolve(ctx -> {
@@ -509,9 +510,11 @@ final class WsupScriptsF {
 
     /** « Gagaga / Dododo / Gogogo » que vous contrôliez, détruits à l'instant et au Cimetière. */
     private static List<CardInstance> fallen(EffectContext ctx) {
+        var fromField = ctx.recentEvents().stream().filter(e -> e instanceof DuelEvent.CardMoved m && m.from().isOnField()
+                && m.to() == ZoneType.GRAVEYARD).map(e -> ((DuelEvent.CardMoved) e).uid()).collect(java.util.stream.Collectors.toSet());
         return ctx.recentEvents().stream().filter(DuelEvent.CardDestroyed.class::isInstance)
                 .map(e -> ctx.state().card(((DuelEvent.CardDestroyed) e).uid()))
-                .filter(c -> c != null && c.zone() == ZoneType.GRAVEYARD && c.data.isMonster() && threeGo(c)
+                .filter(c -> c != null && fromField.contains(c.uid) && c.zone() == ZoneType.GRAVEYARD && c.data.isMonster() && threeGo(c)
                         && ctx.controllerWhenItLeftTheField(c) == ctx.controller() && ctx.wasFaceUpWhenItLeftTheField(c)
                         && ctx.canBeSpecialSummoned(c)).distinct().toList();
     }

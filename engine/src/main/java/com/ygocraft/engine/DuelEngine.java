@@ -7061,6 +7061,7 @@ public final class DuelEngine {
         cardCounters.remove(c.uid + ":" + LEVEL_FIXED_KEY);
         silencedMonsters.remove(c.uid);        // Cyber Network : perdu face verso (RESET_TURN_SET)
         cardCounters.keySet().removeIf(k -> k.startsWith(c.uid + ":eot:"));
+        cardCounters.keySet().removeIf(k -> k.startsWith(c.uid + ":ban:"));      // Number 18 : noms choisis
         for (int[] eq : equipBonus.values()) if (eq[0] == c.uid) { eq[1] = 0; eq[2] = 0; }
         c.clearStatModifiers();
         cardCounters.put(c.uid + ":" + EffectContext.WAS_FACE_DOWN_COUNTER, new int[]{c.incarnation(), 1});

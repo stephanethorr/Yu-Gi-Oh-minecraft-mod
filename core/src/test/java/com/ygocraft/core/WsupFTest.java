@@ -113,6 +113,7 @@ class WsupFTest {
         d.activate(0, second);
         d.settle();
         normal(d, 0, nebra);
+        assertFalse(d.decision() instanceof PendingDecision.PlaceTrigger, "déjà un effet de ce nom ce tour");
         d.settle();
         assertEquals(0, d.where(0, ZoneType.HAND, c -> c.data.name().contains("Jet")).size());
     }
@@ -548,5 +549,70 @@ class WsupFTest {
         run(d);
         d.settle();
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, inExtra));
+    }
+
+    @Test void patriarchRetourneFaceVersoOublieLesNomsChoisis() {
+        RealDuel d = start();
+        CardInstance x = xyzWith(d, "Number 18: Heraldry Patriarch", 0, "Gogogo Golem", "Gogogo Giant");
+        CardInstance a = d.monster("Mystical Elf", 1);
+        d.monster("Mystical Elf", 1);
+        d.activate(0, x, "patriarch#choose");
+        run(d, a);
+        d.settle();
+        d.activate(0, d.hand("Book of Moon", 0), x);
+        d.settle();
+        d.advanceTo(4, Phase.MAIN1);
+        assertTrue(tryNormal(d, 1, d.hand("Mystical Elf", 1)));
+    }
+
+    @Test void captorEchelleRendSesZombiesIndestructibles() {
+        RealDuel d = start();
+        CardInstance left = d.hand("P.M. Captor", 0), right = d.hand("Lancephorhynchus", 0);      // Échelles 5 et 7 : Niveau 6
+        CardInstance low = d.hand("Dragoons of Draconia", 0);                                        // Échelle 2
+        CardInstance zombie = d.hand("P.M. Captor", 0);
+        d.activate(0, left, "pendulum_scale");
+        d.settle();
+        d.activate(0, low, "pendulum_scale");
+        d.settle();
+        d.ok(0, new Action.PendulumSummon(List.of(zombie.uid)));
+        run(d);
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, zombie));
+        CardInstance other = d.monster("Mystical Elf", 0);
+        d.activate(0, d.hand("Dark Hole", 0));
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, zombie), "indestructible ce tour");
+        assertEquals(ZoneType.GRAVEYARD, zone(d, other));
+    }
+
+    @Test void oscillationAfficheLeMonstreInvocableAuClient() {
+        RealDuel d = start();
+        CardInstance left = d.hand("Dragoons of Draconia", 1), right = d.hand("Lancephorhynchus", 1);
+        d.advanceTo(4, Phase.MAIN1);
+        d.activate(1, left, "pendulum_scale");
+        d.settle();
+        d.activate(1, right, "pendulum_scale");
+        d.settle();
+        d.advanceTo(5, Phase.MAIN1);
+        CardInstance inExtra = extra(d, "P.M. Captor", 0);
+        now(d, inExtra).setFaceUp(true);
+        d.activate(0, d.hand("Harmonic Oscillation", 0), left, right);
+        d.settle();
+        assertTrue(d.e.viewFor(0).markersOf(inExtra.uid).stream()
+                .anyMatch(m -> m.key().equals(com.ygocraft.engine.state.DuelView.Marker.PENDULUM_SUMMONABLE)));
+    }
+
+    @Test void captorDefenseurRecupereAussi() {
+        RealDuel d = start();
+        CardInstance captor = d.monster("P.M. Captor", 0, BattlePosition.FACE_UP_ATTACK);
+        CardInstance foe = d.monster("Mystical Elf", 1, BattlePosition.FACE_UP_ATTACK);
+        CardInstance pend = d.grave("Dragoons of Draconia", 0);
+        d.advanceTo(4, Phase.MAIN1);
+        d.toBattle(4);
+        attack(d, foe, captor);
+        d.toTrigger(captor);
+        run(d, pend);
+        d.settle();
+        assertEquals(ZoneType.HAND, zone(d, pend));
     }
 }
