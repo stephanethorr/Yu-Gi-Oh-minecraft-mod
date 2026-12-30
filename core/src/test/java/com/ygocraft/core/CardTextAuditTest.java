@@ -111,6 +111,7 @@ class CardTextAuditTest {
             Map.entry("74367458:special summon", "condition « Normal or Special Summoned », pas une Invocation"),
             Map.entry("55599882:and if you do, banish", "Bujintervention : bannit le monstre déjà détruit au combat, puis les homonymes (rien n'est détruit par l'effet)"),
             Map.entry("96930127:and if you do, banish", "Chain Dog : « banish it when it leaves the field » (banishWhenItLeaves), pas un envoi immédiat"),
+            Map.entry("10560119:and if you do, banish", "Fishborg Doctor : « banish it when it leaves the field » (banishWhenItLeaves), rien n'est détruit"),
             Map.entry("91148083:and if you do, banish", "détruit le monstre donné, puis bannit les AUTRES cartes adverses"),
             Map.entry("66499018:and if you do, banish", "Flame Tiger : « banish it when it leaves the field » (banishWhenItLeaves)"),
             Map.entry("60080151:and if you do, banish", "Memory of an Adversary : subit les dommages puis bannit l'attaquant (rien n'est détruit)"),

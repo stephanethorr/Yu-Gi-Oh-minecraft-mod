@@ -354,7 +354,7 @@ final class DueaScriptsD {
 
         // Master Craftsman Gamil
         card(r, 25727454L, on("sharpen", EffectType.QUICK).fromHand().allowedInDamageStep()
-                .condition(ctx -> ctx.source().zone() == ZoneType.HAND && ctx.damageNotYetCalculated() && fighter(ctx) != null)
+                .condition(ctx -> ctx.source().zone() == ZoneType.HAND && damageStepBeforeCalculation(ctx) && fighter(ctx) != null)
                 .cost(Cost.of(ctx -> true, ctx -> {
                     ctx.setCostValue(fighter(ctx).uid);
                     ctx.sendToGraveyard(ctx.source());
@@ -363,6 +363,11 @@ final class DueaScriptsD {
                     CardInstance m = ctx.state().card(ctx.costValue());
                     if (m != null && monsterUp(m) && m == fighter(ctx)) ctx.modifyStatsUntil(m, 300, 0, EffectContext.Until.END_OF_TURN);
                 }));
+    }
+
+    private static boolean damageStepBeforeCalculation(EffectContext ctx) {
+        var t = ctx.state().damageTiming();
+        return t == com.ygocraft.engine.phase.DamageStepTiming.START || t == com.ygocraft.engine.phase.DamageStepTiming.BEFORE_CALCULATION;
     }
 
     private static boolean fishborg(CardInstance c) { return c.isFaceUp() && Filters.isArchetype(c, "Fishborg"); }

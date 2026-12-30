@@ -432,6 +432,8 @@ class DueaDTest {
         CardInstance beaver = d.monster(BEAVER, 0), elf = d.monster(ELF, 1), gamil = d.hand(GAMIL, 0);
         assertFalse(d.canUse(0, gamil));
         attack(d, elf, beaver);
+        d.windowFor(0);
+        assertFalse(d.canUse(0, gamil), "Battle Step : pas encore la Damage Step");
         for (int i = 0; i < 20 && !d.canUse(0, gamil); i++) d.settleOneForTest();
         d.activate(0, gamil);
         finish(d);
@@ -454,6 +456,47 @@ class DueaDTest {
         finish(d);
         assertEquals(1, count(d, 1, ZoneType.DECK, "Cyber Dragon"));
         assertEquals(7000, d.lp(0));
+    }
+
+    @Test
+    void timeSpaceTrapHoleShufflesAnExtraDeckSummonBack() {
+        RealDuel d = turn(2);
+        emptyHand(d, 0);
+        emptyHand(d, 1);
+        CardInstance hole = d.setCard(HOLE, 0), a = d.monster(DENEB, 1), b = d.monster(VEGA, 1), x = extra(d, CASTEL, 1);
+        d.ok(1, new Action.ProcedureSummon(x.uid, java.util.List.of(a.uid, b.uid), Action.ANY_ZONE));
+        d.ok(1, new Action.Select(java.util.List.of(0)));
+        d.windowFor(0);
+        d.activate(0, hole);
+        finish(d);
+        assertEquals(1, count(d, 1, ZoneType.EXTRA_DECK, CASTEL));
+        assertEquals(7000, d.lp(0));
+    }
+
+    @Test
+    void alphaShieldsFromAnOpponentMonsterEffectToo() {
+        RealDuel d = main();
+        CardInstance vega = d.monster(VEGA, 0);
+        d.equip(ALPHA, 0, vega);
+        d.advanceTo(2, Phase.MAIN1);
+        CardInstance x = xyz(d, CASTEL, 1, DENEB, ALTAIR);
+        d.activate(1, x, "castel#tuck", vega);
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, vega));
+    }
+
+    @Test
+    void releaserUsedFromTheHandStillLocksTheOpponent() {
+        RealDuel d = main();
+        CardInstance releaser = d.hand("Djinn Releaser of Rituals", 0), rite = d.hand("Black Illusion Ritual", 0), boss = d.hand("Relinquished", 0);
+        d.activate(0, rite);
+        ritualWith(d, boss);
+        ritualWith(d, releaser);
+        finish(d);
+        d.advanceTo(2, Phase.MAIN1);
+        d.grave(BEAVER, 1);
+        CardInstance reborn = d.hand("Monster Reborn", 1);
+        assertFalse(d.canUse(1, reborn));
     }
 
     @Test
