@@ -370,9 +370,9 @@ public final class EffectParts {
                     ctx -> ctx.tribute(ctx.source())));
         }
 
-        /** « Pay N Life Points » (il faut en avoir plus que N), à réutiliser au lieu d'un payLp privé par extension. */
+        /** « Pay N Life Points » (on peut payer jusqu’à 0 : règle officielle, comme EDOPro), à réutiliser au lieu d'un payLp privé par extension. */
         static Cost payLp(int amount) {
-            return of(ctx -> ctx.state().player(ctx.controller()).lifePoints() > amount, ctx -> ctx.payLifePoints(amount));
+            return of(ctx -> ctx.state().player(ctx.controller()).lifePoints() >= amount, ctx -> ctx.payLifePoints(amount));
         }
     }
 
@@ -1668,7 +1668,7 @@ public final class EffectParts {
 
         /** « You can pay N LP to Special Summon this card (from your hand) when … », sans matériel (Andro Sphinx). */
         public static SummonProcedure payingLp(int lp, Condition condition) {
-            return new SummonProcedure(new NoMaterials(condition.and(ctx -> ctx.state().player(ctx.controller()).lifePoints() > lp)),
+            return new SummonProcedure(new NoMaterials(condition.and(ctx -> ctx.state().player(ctx.controller()).lifePoints() >= lp)),
                     true, 0, null, false, false, List.of(), false, false, false, lp);
         }
 

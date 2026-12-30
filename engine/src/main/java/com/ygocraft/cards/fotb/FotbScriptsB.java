@@ -199,7 +199,7 @@ final class FotbScriptsB {
                         .when((ctx, e) -> up(ctx.source()) && standbyOf(ctx, e, ctx.controller()))
                         .resolve(ctx -> {
                             if (!up(ctx.source())) return;
-                            if (me(ctx).lifePoints() > 500 && ctx.chooseOption(ctx.controller(), "ygocraft.select.upkeep",
+                            if (me(ctx).lifePoints() >= 500 && ctx.chooseOption(ctx.controller(), "ygocraft.select.upkeep",
                                     List.of("ygocraft.option.yes", "ygocraft.option.no")) == 0) ctx.payLifePoints(500);
                             else ctx.destroy(ctx.source());
                         }).build()));

@@ -226,7 +226,7 @@ final class LvalScriptsC {
                         && ctx.state().allCards().stream().anyMatch(c -> c.zone().isOnField() && c.isFaceUp()
                                 && c.controller() == ctx.controller() && Filters.hasName(c, "Gorgonic Ghoul"))
                         && ctx.canBeSpecialSummoned(ctx.source()))
-                .cost(Cost.of(ctx -> ctx.state().player(ctx.controller()).lifePoints() > 300, ctx -> {
+                .cost(Cost.of(ctx -> ctx.state().player(ctx.controller()).lifePoints() >= 300, ctx -> {
                     ctx.markUsedOncePerDuel(ghoulKey(ctx, ctx.usedOncePerDuel(ghoulKey(ctx, 1)) ? 2 : 1));
                     ctx.payLifePoints(300);
                 }))

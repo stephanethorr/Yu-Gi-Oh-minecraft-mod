@@ -186,7 +186,7 @@ final class SpecialScriptsLot06 {
                         .when((ctx, e) -> standbyOf(ctx, e, ctx.controller()))
                         .resolve(ctx -> {
                             if (ctx.source().zone() != ZoneType.MONSTER_ZONE) return;
-                            boolean pay = me(ctx).lifePoints() > 1000 && ctx.chooseOption(ctx.controller(), "ygocraft.select.upkeep",
+                            boolean pay = me(ctx).lifePoints() >= 1000 && ctx.chooseOption(ctx.controller(), "ygocraft.select.upkeep",
                                     List.of("ygocraft.option.pay_1000", "ygocraft.option.destroy_card")) == 0;
                             if (pay) ctx.payLifePoints(1000);
                             else ctx.destroy(ctx.source());

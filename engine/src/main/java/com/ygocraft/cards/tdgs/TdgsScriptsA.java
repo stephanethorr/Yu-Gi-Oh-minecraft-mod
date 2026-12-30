@@ -298,7 +298,7 @@ final class TdgsScriptsA {
         // Mind Master — 800 LP + 1 autre Psychique : Invoque 1 Psychique Niveau 4 ou moins du Deck.
         add(r, 96782886L,
                 on("call", IGNITION).specialSummons()
-                        .cost(Cost.choose("ygocraft.select.tribute_cost", ctx -> me(ctx).lifePoints() <= 800 ? List.of()
+                        .cost(Cost.choose("ygocraft.select.tribute_cost", ctx -> me(ctx).lifePoints() < 800 ? List.of()
                                 : me(ctx).monsters().stream().filter(c -> c.isFaceUp() && ctx.race(c) == MonsterRace.PSYCHIC
                                         && !c.data.name().equals("Mind Master") && ctx.canBeTributed(c)).toList(), 1,
                                 (ctx, chosen) -> { ctx.payLifePoints(800); chosen.forEach(ctx::tribute); }))
@@ -329,7 +329,7 @@ final class TdgsScriptsA {
                         .when((ctx, e) -> myPhase(ctx, e, Phase.STANDBY) && monsterUp(ctx.source()))
                         .resolve(ctx -> {
                             if (!monsterUp(ctx.source())) return;
-                            if (me(ctx).lifePoints() > 500) ctx.payLifePoints(500);
+                            if (me(ctx).lifePoints() >= 500) ctx.payLifePoints(500);
                             else ctx.destroy(ctx.source());
                         }),
                 rule("wall", RestrictionKind.CANNOT_ATTACK, (ctx, c) -> monsterUp(c) && ctx.race(c) != MonsterRace.PSYCHIC && ctx.effectiveAtk(c) <= 2000));
@@ -338,10 +338,10 @@ final class TdgsScriptsA {
         add(r, 21454943L,
                 on("drain", QUICK).allowedInDamageStep()
                         .condition(ctx -> ctx.state().battleStep() == BattleStep.DAMAGE && ctx.damageNotYetCalculated()
-                                && psychicFoe(ctx) != null && me(ctx).lifePoints() > 100)
+                                && psychicFoe(ctx) != null && me(ctx).lifePoints() >= 100)
                         .cost(Cost.declaring(Cost.of(EffectParts.Condition.ALWAYS, ctx -> ctx.payLifePoints(100 * (ctx.costValue() + 1))),
                                 "ygocraft.select.lp_amount",
-                                ctx -> java.util.stream.IntStream.rangeClosed(1, 5).filter(i -> me(ctx).lifePoints() > i * 100)
+                                ctx -> java.util.stream.IntStream.rangeClosed(1, 5).filter(i -> me(ctx).lifePoints() >= i * 100)
                                         .mapToObj(i -> "ygocraft.option.lp" + i).toList()))
                         .resolve(ctx -> {
                             CardInstance foe = psychicFoe(ctx);
@@ -353,7 +353,7 @@ final class TdgsScriptsA {
         // Psychic Snail — 800 LP : un autre Psychique attaque 2 fois ; cette carte n'attaque pas ce tour.
         add(r, 58453942L,
                 on("haste", IGNITION)
-                        .cost(Cost.of(ctx -> me(ctx).lifePoints() > 800 && ctx.source().attacksThisTurn() == 0, ctx -> {
+                        .cost(Cost.of(ctx -> me(ctx).lifePoints() >= 800 && ctx.source().attacksThisTurn() == 0, ctx -> {
                             ctx.payLifePoints(800);
                             ctx.forbidAttackUntilTurn(ctx.source(), ctx.state().turnNumber());
                         }))

@@ -398,7 +398,7 @@ public final class MrdScripts {
                                 && ctx.state().turnPlayer() == ctx.controller() && ctx.source().zone() == ZoneType.MONSTER_ZONE
                                 && ctx.source().isFaceUp() && ctx.state().player(ctx.opponent()).freeMonsterZone() >= 0
                                 && ctx.controlCanChange())
-                        .cost(EffectParts.Cost.of(ctx -> ctx.state().player(ctx.controller()).lifePoints() > 500, ctx -> ctx.payLifePoints(500)))
+                        .cost(EffectParts.Cost.of(ctx -> ctx.state().player(ctx.controller()).lifePoints() >= 500, ctx -> ctx.payLifePoints(500)))
                         .resolve(ctx -> { if (ctx.source().zone() == ZoneType.MONSTER_ZONE) ctx.giveControl(ctx.source(), ctx.opponent()); }).build())));
         // Dark Elf : This card requires a cost of 1000 of your own Life Points to attack.
         add(r, new SimpleScript(21417692L, List.of(

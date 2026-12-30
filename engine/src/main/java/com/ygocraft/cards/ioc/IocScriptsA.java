@@ -34,7 +34,7 @@ public final class IocScriptsA {
         add(r, SimpleScript.of(82301904L, procedure(), EffectDefinition.builder("chaos", EffectType.IGNITION).oncePerTurn()
                 .inflictsDamage(EffectParts.DamageThreat.OPPONENT)
                 .condition(ctx -> faceUpOnField(ctx.source()))
-                .cost(EffectParts.Cost.of(ctx -> ctx.state().player(ctx.controller()).lifePoints() > 1000, ctx -> {
+                .cost(EffectParts.Cost.of(ctx -> ctx.state().player(ctx.controller()).lifePoints() >= 1000, ctx -> {
                     ctx.payLifePoints(1000);
                     ctx.restrictThisTurn(RestrictionKind.CANNOT_BE_ACTIVATED,
                             (c2, c) -> c != c2.source() && c.controller() == c2.controller());

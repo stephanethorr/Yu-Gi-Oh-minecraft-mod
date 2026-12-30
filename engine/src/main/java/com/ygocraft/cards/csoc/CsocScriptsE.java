@@ -182,7 +182,7 @@ final class CsocScriptsE {
                 .condition(ctx -> ctx.state().damageTiming() == DamageStepTiming.BEFORE_CALCULATION && higherFoe(ctx))
                 .cost(Cost.of(ctx -> {
                     CardInstance[] b = battling(ctx);
-                    return b != null && me(ctx).lifePoints() > ctx.effectiveAtk(b[1]) - ctx.effectiveAtk(b[0]);
+                    return b != null && me(ctx).lifePoints() >= ctx.effectiveAtk(b[1]) - ctx.effectiveAtk(b[0]);
                 }, ctx -> {
                     CardInstance[] b = battling(ctx);
                     int diff = ctx.effectiveAtk(b[1]) - ctx.effectiveAtk(b[0]);

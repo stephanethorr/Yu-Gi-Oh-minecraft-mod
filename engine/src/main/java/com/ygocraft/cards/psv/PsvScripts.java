@@ -723,7 +723,7 @@ public final class PsvScripts {
                         .when((ctx, e) -> standbyOf(ctx, e, ctx.controller()))
                         .resolve(ctx -> {
                             if (!faceUpOnField(ctx.source())) return;
-                            boolean canPay = ctx.state().player(ctx.controller()).lifePoints() > 2000;
+                            boolean canPay = ctx.state().player(ctx.controller()).lifePoints() >= 2000;
                             int choice = canPay ? ctx.chooseOption(ctx.controller(), "ygocraft.select.upkeep",
                                     List.of("ygocraft.option.pay_2000", "ygocraft.option.destroy_card")) : 1;
                             if (choice == 0) ctx.payLifePoints(2000); else ctx.destroy(ctx.source());
@@ -977,7 +977,7 @@ public final class PsvScripts {
     }
 
     private static EffectParts.Cost payLp(int amount) {
-        return EffectParts.Cost.of(ctx -> ctx.state().player(ctx.controller()).lifePoints() > amount, ctx -> ctx.payLifePoints(amount));
+        return EffectParts.Cost.of(ctx -> ctx.state().player(ctx.controller()).lifePoints() >= amount, ctx -> ctx.payLifePoints(amount));
     }
 
     private static boolean faceUpOnField(CardInstance c) { return c.zone().isOnField() && c.isFaceUp(); }

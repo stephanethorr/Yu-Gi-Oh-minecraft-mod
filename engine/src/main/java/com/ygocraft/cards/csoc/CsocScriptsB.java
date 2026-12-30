@@ -190,7 +190,7 @@ final class CsocScriptsB {
                 on("overdrive", IGNITION).specialSummons()
                         .condition(ctx -> monsterUp(ctx.source()) && !ctx.usedWhileFaceUp("overdrive")
                                 && me(ctx).roomForMonster(2) && overdriven(ctx).size() >= 2)
-                        .cost(Cost.of(ctx -> me(ctx).lifePoints() > 2000, ctx -> {
+                        .cost(Cost.of(ctx -> me(ctx).lifePoints() >= 2000, ctx -> {
                             ctx.payLifePoints(2000);
                             ctx.markUsedWhileFaceUp("overdrive");
                         }))

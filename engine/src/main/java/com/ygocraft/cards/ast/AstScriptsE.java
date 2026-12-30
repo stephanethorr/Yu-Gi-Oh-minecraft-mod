@@ -44,7 +44,7 @@ public final class AstScriptsE {
         // attack if their ATK is less than or equal to the amount you paid.
         add(r, new SimpleScript(17078030L, List.of(
                 EffectDefinition.builder("activate", CARD_ACTIVATION)
-                        .cost(EffectParts.Cost.declaring(EffectParts.Cost.of(ctx -> ctx.state().player(ctx.controller()).lifePoints() > 1000,
+                        .cost(EffectParts.Cost.declaring(EffectParts.Cost.of(ctx -> ctx.state().player(ctx.controller()).lifePoints() >= 1000,
                                         ctx -> ctx.payLifePoints(1000 * (ctx.costValue() + 1))),
                                 "ygocraft.select.wall_amount", ctx -> amounts(ctx.state().player(ctx.controller()).lifePoints())))
                         .resolve(ctx -> ctx.setCardCounter(ctx.source(), "wall", 1000 * (ctx.costValue() + 1))).build(),
@@ -118,7 +118,7 @@ public final class AstScriptsE {
     /** « 1000 », « 2000 », … jusqu'à ce que vos LP soient épuisés (au plus 10 000 : les décors des duels ne vont pas plus loin). */
     private static List<String> amounts(int lp) {
         List<String> l = new ArrayList<>();
-        for (int a = 1000; a < lp && a <= 10_000; a += 1000) l.add("ygocraft.option.lp_" + a);
+        for (int a = 1000; a <= lp && a <= 10_000; a += 1000) l.add("ygocraft.option.lp_" + a);
         return l;
     }
 

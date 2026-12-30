@@ -91,7 +91,7 @@ public final class IocScriptsE {
                 EffectDefinition.builder("recycle", EffectType.TRIGGER).optional()
                         .when((ctx, e) -> onField(ctx.source()) && e instanceof DuelEvent.PhaseChanged p
                                 && p.phase() == com.ygocraft.engine.phase.Phase.STANDBY && ctx.state().turnPlayer() == ctx.controller())
-                        .cost(EffectParts.Cost.of(ctx -> ctx.state().player(ctx.controller()).lifePoints() > 300 && !nonMonsters(ctx).isEmpty(),
+                        .cost(EffectParts.Cost.of(ctx -> ctx.state().player(ctx.controller()).lifePoints() >= 300 && !nonMonsters(ctx).isEmpty(),
                                 ctx -> ctx.payLifePoints(300)))
                         .target(Targeting.exactly(1, (ctx, c) -> nonMonsters(ctx).contains(c)))
                         .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.sendToDeckBottom(ctx.target(0)); }).build())));
@@ -220,7 +220,7 @@ public final class IocScriptsE {
 
         // Dimension Fusion — Pay 2000 Life Points. Both players Special Summon as many of their removed from play monsters as possible.
         add(r, SimpleScript.of(23557835L, act().specialSummons()
-                .cost(EffectParts.Cost.of(ctx -> ctx.state().player(ctx.controller()).lifePoints() > 2000, ctx -> ctx.payLifePoints(2000)))
+                .cost(EffectParts.Cost.of(ctx -> ctx.state().player(ctx.controller()).lifePoints() >= 2000, ctx -> ctx.payLifePoints(2000)))
                 .resolve(ctx -> {
                     List<CardInstance> chosen = new java.util.ArrayList<>();
                     for (int p : new int[]{ctx.controller(), ctx.opponent()}) {        // chacun choisit les siens s'il manque de zones

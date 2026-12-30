@@ -42,7 +42,7 @@ public final class DcrScriptsF {
         // Sasuke Samurai #2 — Once per turn, during your Main Phase, you can pay 800 Life Points. If you do this, until the
         // End Phase, Spell and Trap Cards cannot be activated.
         add(r, SimpleScript.of(11760174L, EffectDefinition.builder("sasuke", EffectType.IGNITION).oncePerTurn()
-                .cost(EffectParts.Cost.of(ctx -> ctx.state().player(ctx.controller()).lifePoints() > 800, ctx -> ctx.payLifePoints(800)))
+                .cost(EffectParts.Cost.of(ctx -> ctx.state().player(ctx.controller()).lifePoints() >= 800, ctx -> ctx.payLifePoints(800)))
                 .resolve(ctx -> ctx.restrictThisTurn(RestrictionKind.CANNOT_BE_ACTIVATED, (c2, c) -> c.data.isSpell() || c.data.isTrap()))
                 .build()));
 

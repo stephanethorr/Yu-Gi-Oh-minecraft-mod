@@ -488,7 +488,7 @@ public final class MrlScripts {
         // Toll : Each player must pay 500 Life Points to declare an attack.
         add(r, new SimpleScript(82003859L, List.of(EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
                 EffectDefinition.builder("toll", EffectType.CONTINUOUS)
-                        .attackTax((ctx, c) -> true, ctx -> ctx.state().player(ctx.controller()).lifePoints() > 500,
+                        .attackTax((ctx, c) -> true, ctx -> ctx.state().player(ctx.controller()).lifePoints() >= 500,
                                 ctx -> ctx.payLifePoints(500)).build())));
         // Gravekeeper's Servant : Your opponent must send 1 card from the top of their Deck to the Graveyard to declare an attack.
         add(r, new SimpleScript(16762927L, List.of(EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
@@ -584,7 +584,7 @@ public final class MrlScripts {
                         .restriction(EffectParts.RestrictionKind.CANNOT_ATTACK,
                                 (ctx, c) -> c == ctx.source() && c.turnPlaced() == ctx.state().turnNumber()).build(),
                 EffectDefinition.builder("attack_cost", EffectType.CONTINUOUS)
-                        .attackCost(ctx -> ctx.state().player(ctx.controller()).lifePoints() > 500, ctx -> ctx.payLifePoints(500)).build(),
+                        .attackCost(ctx -> ctx.state().player(ctx.controller()).lifePoints() >= 500, ctx -> ctx.payLifePoints(500)).build(),
                 EffectDefinition.builder("world_gone", EffectType.TRIGGER)
                         .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && ctx.source().zone() == ZoneType.MONSTER_ZONE
                                 && ctx.state().card(d.uid()) != null && ctx.state().card(d.uid()).data.id() == TOON_WORLD)
@@ -720,12 +720,12 @@ public final class MrlScripts {
         // Malevolent Nuzzler : +700 ATK. When sent from the field to the GY: You can pay 500 LP; place this card on top of your Deck.
         add(r, new SimpleScript(99597615L, List.of(equipActivation(Filters.faceUpMonster(), 700, 0),
                 EffectDefinition.builder("return", EffectType.TRIGGER).optional().canMissTiming().when(MrlScripts::sentFromFieldToGraveyard)
-                        .cost(EffectParts.Cost.of(ctx -> ctx.state().player(ctx.controller()).lifePoints() > 500, ctx -> ctx.payLifePoints(500)))
+                        .cost(EffectParts.Cost.of(ctx -> ctx.state().player(ctx.controller()).lifePoints() >= 500, ctx -> ctx.payLifePoints(500)))
                         .resolve(MrlScripts::backOnTop).build())));
         // Horn of Light : +800 DEF. When sent from the field to the GY, if you pay 500 LP, this card returns to the top of your Deck.
         add(r, new SimpleScript(38552107L, List.of(equipActivation(Filters.faceUpMonster(), 0, 800),
                 EffectDefinition.builder("return", EffectType.TRIGGER).optional().canMissTiming().when(MrlScripts::sentFromFieldToGraveyard)
-                        .cost(EffectParts.Cost.of(ctx -> ctx.state().player(ctx.controller()).lifePoints() > 500, ctx -> ctx.payLifePoints(500)))
+                        .cost(EffectParts.Cost.of(ctx -> ctx.state().player(ctx.controller()).lifePoints() >= 500, ctx -> ctx.payLifePoints(500)))
                         .resolve(MrlScripts::backOnTop).build())));
         // Axe of Despair : +1000 ATK. When sent from the field to the GY: You can Tribute 1 monster; place this card on top of your Deck.
         add(r, new SimpleScript(40619825L, List.of(equipActivation(Filters.faceUpMonster(), 1000, 0),
@@ -810,7 +810,7 @@ public final class MrlScripts {
                         .when((ctx, e) -> e instanceof DuelEvent.PhaseChanged p && p.phase() == com.ygocraft.engine.phase.Phase.STANDBY
                                 && ctx.state().turnPlayer() == ctx.controller() && ctx.source().zone().isOnField() && ctx.source().isFaceUp())
                         .resolve(ctx -> {
-                            boolean canPay = ctx.state().player(ctx.controller()).lifePoints() > 100;
+                            boolean canPay = ctx.state().player(ctx.controller()).lifePoints() >= 100;
                             int choice = canPay ? ctx.chooseOption(ctx.controller(), "ygocraft.select.upkeep",
                                     List.of("ygocraft.option.pay_100", "ygocraft.option.destroy_card")) : 1;
                             if (choice == 0) ctx.payLifePoints(100);
@@ -942,7 +942,7 @@ public final class MrlScripts {
     }
 
     private static EffectParts.Cost payLp(int amount) {
-        return EffectParts.Cost.of(ctx -> ctx.state().player(ctx.controller()).lifePoints() > amount, ctx -> ctx.payLifePoints(amount));
+        return EffectParts.Cost.of(ctx -> ctx.state().player(ctx.controller()).lifePoints() >= amount, ctx -> ctx.payLifePoints(amount));
     }
 
     private static List<CardInstance> opponentHand(EffectContext ctx) { return ctx.state().player(ctx.opponent()).hand(); }

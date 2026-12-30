@@ -34,7 +34,7 @@ public final class AstScriptsM {
                 EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
                 EffectDefinition.builder("swap", EffectType.TRIGGER).optional()
                         .when((ctx, e) -> phaseOf(ctx, e, Phase.STANDBY, ctx.controller()))
-                        .cost(Cost.of(ctx -> ctx.state().player(ctx.controller()).lifePoints() > 700, ctx -> ctx.payLifePoints(700)))
+                        .cost(Cost.of(ctx -> ctx.state().player(ctx.controller()).lifePoints() >= 700, ctx -> ctx.payLifePoints(700)))
                         .target(Targeting.exactly(1, Filters.faceUpMonster().and(Filters.controlledByYou())
                                 .and(Filters.race(MonsterRace.WARRIOR, MonsterRace.MACHINE))))
                         .resolve(ctx -> {

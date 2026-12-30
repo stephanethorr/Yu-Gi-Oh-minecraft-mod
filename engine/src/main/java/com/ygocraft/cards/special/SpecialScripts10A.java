@@ -163,7 +163,7 @@ final class SpecialScripts10A {
                 rule("no_hand", RestrictionKind.CANNOT_BE_SPECIAL_SUMMONED_FROM_HAND, Filters.self()),
                 rule("no_deck", RestrictionKind.CANNOT_BE_SPECIAL_SUMMONED_FROM_DECK, Filters.self()),
                 on("ring", IGNITION).oncePerTurn()
-                        .condition(ctx -> up(ctx.source()) && ctx.state().player(ctx.controller()).lifePoints() > 1000)
+                        .condition(ctx -> up(ctx.source()) && ctx.state().player(ctx.controller()).lifePoints() >= 1000)
                         .cost(Cost.choose("ygocraft.select.discard_cost", ctx -> ctx.state().player(ctx.controller()).hand(), 1, (ctx, one) -> {
                             one.forEach(ctx::discard);
                             ctx.payLifePoints(1000);

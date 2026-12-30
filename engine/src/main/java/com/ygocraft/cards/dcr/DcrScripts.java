@@ -301,7 +301,7 @@ public final class DcrScripts {
         add(r, new SimpleScript(22796548L, List.of(activate(),
                 EffectDefinition.builder("oath", EffectType.IGNITION).oncePerTurn()
                         .cost(com.ygocraft.cards.mfc.MfcScripts.declareName(EffectParts.Cost.of(
-                                ctx -> ctx.state().player(ctx.controller()).lifePoints() > 500, ctx -> ctx.payLifePoints(500))))
+                                ctx -> ctx.state().player(ctx.controller()).lifePoints() >= 500, ctx -> ctx.payLifePoints(500))))
                         .condition(ctx -> !ctx.state().player(ctx.controller()).deck().isEmpty() && !ctx.allCardNames().isEmpty())
                         .resolve(ctx -> {
                             List<com.ygocraft.engine.card.CardData> all = ctx.allCardNames();
@@ -403,7 +403,7 @@ public final class DcrScripts {
         // Final Countdown — Pay 2000 Life Points. After 20 turns have passed (counting the turn you activate this card as the
         // 1st turn), you win the Duel. (À la fin du 20e tour, même si la carte a quitté le Cimetière ensuite.)
         add(r, SimpleScript.of(95308449L, EffectDefinition.builder("activate", CARD_ACTIVATION)
-                .cost(EffectParts.Cost.of(ctx -> ctx.state().player(ctx.controller()).lifePoints() > 2000, ctx -> ctx.payLifePoints(2000)))
+                .cost(EffectParts.Cost.of(ctx -> ctx.state().player(ctx.controller()).lifePoints() >= 2000, ctx -> ctx.payLifePoints(2000)))
                 .resolve(ctx -> {
                     int winner = ctx.controller();
                     ctx.atEndOfTurn(ctx.state().turnNumber() + 20 - 1, c2 -> c2.decideDuel(winner, "final_countdown"));
@@ -777,7 +777,7 @@ public final class DcrScripts {
     // ------------------------------------------------------------------ aides
 
     private static EffectParts.Cost payLp(int amount) {
-        return EffectParts.Cost.of(ctx -> ctx.state().player(ctx.controller()).lifePoints() > amount, ctx -> ctx.payLifePoints(amount));
+        return EffectParts.Cost.of(ctx -> ctx.state().player(ctx.controller()).lifePoints() >= amount, ctx -> ctx.payLifePoints(amount));
     }
 
     /** Zones de monstre libres et utilisables de ce joueur. */

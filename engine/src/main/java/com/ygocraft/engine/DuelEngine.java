@@ -2326,7 +2326,7 @@ public final class DuelEngine {
         }
         if (c.zone() == ZoneType.HAND && !canPayHandTax(player, c, false)) return false;  // Chain Energy
         if (e.type() == EffectType.CARD_ACTIVATION && spellTax(c) > 0
-                && state.player(player).lifePoints() <= spellTax(c) + (c.zone() == ZoneType.HAND ? handTax(c, false) : 0)) return false;
+                && state.player(player).lifePoints() < spellTax(c) + (c.zone() == ZoneType.HAND ? handTax(c, false) : 0)) return false;
         int tax = deckSpellTax(player, c, e);
         if (tax > 0 && deckSpells(player).size() < tax) return false;                       // Tyrant's Tantrum
         Ctx ctx = new Ctx(c, player, List.of());
@@ -4602,7 +4602,7 @@ public final class DuelEngine {
      * première) ; jamais une carte détruite en même temps.
      */
     private boolean guards(CardInstance guard, CardInstance m) {
-        if (!guard.isFaceUp() || effectsNegated(guard) || state.player(guard.controller()).lifePoints() <= 500) return false;
+        if (!guard.isFaceUp() || effectsNegated(guard) || state.player(guard.controller()).lifePoints() < 500) return false;
         for (EffectDefinition e : effectsOf(guard))
             if (e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.GUARDS_PAYING_500
                     && e.restriction().affected().test(new Ctx(guard, guard.controller(), List.of()), m)) return true;
@@ -6517,13 +6517,13 @@ public final class DuelEngine {
         return c.data.isSpell() ? 500 * restrictions(c, EffectParts.RestrictionKind.SPELL_ACTIVATION_COSTS_500) : 0;
     }
 
-    private boolean canPayHandTax(int player, CardInstance c, boolean summon) { int t = handTax(c, summon); return t == 0 || state.player(player).lifePoints() > t; }
+    private boolean canPayHandTax(int player, CardInstance c, boolean summon) { int t = handTax(c, summon); return t == 0 || state.player(player).lifePoints() >= t; }
 
     /** Paie la taxe si possible. @return false (rien payé) si le joueur ne peut pas la payer */
     private boolean payHandTax(int player, CardInstance c, boolean summon) {
         int t = handTax(c, summon);
         if (t == 0) return true;
-        if (state.player(player).lifePoints() <= t) return false;
+        if (state.player(player).lifePoints() < t) return false;
         lpPaidThisTurn[player] += t;
         changeLp(player, -t);
         return true;

@@ -87,7 +87,7 @@ final class SpecialScriptsP {
                 .condition(ctx -> !ctx.usedOncePerDuel("exchange_spirit")
                         && ctx.state().player(ctx.controller()).graveyard().size() >= 15
                         && ctx.state().player(ctx.opponent()).graveyard().size() >= 15)
-                .cost(EffectParts.Cost.of(ctx -> ctx.state().player(ctx.controller()).lifePoints() > 1000, ctx -> {
+                .cost(EffectParts.Cost.of(ctx -> ctx.state().player(ctx.controller()).lifePoints() >= 1000, ctx -> {
                     ctx.payLifePoints(1000);
                     ctx.markUsedOncePerDuel("exchange_spirit");
                 }))

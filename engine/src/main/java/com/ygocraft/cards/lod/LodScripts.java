@@ -1210,7 +1210,7 @@ public final class LodScripts {
         return EffectDefinition.builder("upkeep", EffectType.TRIGGER).when((ctx, e) -> standbyOf(ctx, e, ctx.controller()))
                 .resolve(ctx -> {
                     if (!faceUpOnField(ctx.source())) return;
-                    boolean canPay = lifePoints(ctx) > lp;
+                    boolean canPay = lifePoints(ctx) >= lp;
                     int choice = canPay ? ctx.chooseOption(ctx.controller(), "ygocraft.select.upkeep",
                             List.of("ygocraft.option.pay_" + lp, "ygocraft.option.destroy_card")) : 1;
                     if (choice == 0) ctx.payLifePoints(lp); else ctx.destroy(ctx.source());

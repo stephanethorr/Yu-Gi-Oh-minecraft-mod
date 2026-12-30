@@ -93,7 +93,7 @@ public final class AstScriptsJ {
         // The Agent of Creation - Venus — You can pay 500 LP; Special Summon 1 "Mystical Shine Ball" from your hand or Deck.
         add(r, SimpleScript.of(64734921L, EffectDefinition.builder("creation", EffectType.IGNITION).specialSummons()
                 .condition(ctx -> ctx.state().player(ctx.controller()).freeMonsterZone() >= 0 && !shineBalls(ctx).isEmpty())
-                .cost(Cost.of(ctx -> ctx.state().player(ctx.controller()).lifePoints() > 500, ctx -> ctx.payLifePoints(500)))
+                .cost(Cost.of(ctx -> ctx.state().player(ctx.controller()).lifePoints() >= 500, ctx -> ctx.payLifePoints(500)))
                 .resolve(ctx -> {
                     List<CardInstance> balls = shineBalls(ctx);
                     if (balls.isEmpty()) return;

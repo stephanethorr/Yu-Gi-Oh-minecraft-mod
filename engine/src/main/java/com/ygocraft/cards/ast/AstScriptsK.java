@@ -48,7 +48,7 @@ public final class AstScriptsK {
         // Normal Monsters, also, after that, shuffle the rest back into your Deck.
         add(r, SimpleScript.of(30531525L, EffectDefinition.builder("activate", CARD_ACTIVATION).specialSummons()
                 .condition(ctx -> freeZones(ctx) > 0 && ctx.state().player(ctx.controller()).deck().size() > 3)
-                .cost(Cost.of(ctx -> ctx.state().player(ctx.controller()).lifePoints() > 800, ctx -> ctx.payLifePoints(800)))
+                .cost(Cost.of(ctx -> ctx.state().player(ctx.controller()).lifePoints() >= 800, ctx -> ctx.payLifePoints(800)))
                 .resolve(ctx -> {
                     List<CardInstance> summonable = ctx.state().player(ctx.controller()).deck().stream().limit(4)
                             .filter(c -> c.isNormalMonster() && c.data.monster().levelAtMost(3) && ctx.canBeSpecialSummoned(c, UP)).toList();

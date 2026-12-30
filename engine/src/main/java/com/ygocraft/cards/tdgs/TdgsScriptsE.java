@@ -100,7 +100,7 @@ final class TdgsScriptsE {
                         .when((ctx, e) -> myPhase(ctx, e, Phase.END) && monsterUp(ctx.source()))
                         .resolve(ctx -> {
                             if (!monsterUp(ctx.source())) return;
-                            boolean pay = me(ctx).lifePoints() > 500 && ctx.chooseOption(ctx.controller(), "ygocraft.select.upkeep",
+                            boolean pay = me(ctx).lifePoints() >= 500 && ctx.chooseOption(ctx.controller(), "ygocraft.select.upkeep",
                                     List.of("ygocraft.option.pay", "ygocraft.option.destroy")) == 0;
                             if (pay) ctx.payLifePoints(500);
                             else ctx.destroy(ctx.source());

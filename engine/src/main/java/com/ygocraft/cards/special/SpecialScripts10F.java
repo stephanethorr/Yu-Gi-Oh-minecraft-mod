@@ -185,7 +185,7 @@ final class SpecialScripts10F {
                 EffectDefinition.builder("never_normal", CONTINUOUS).cannotNormalSummon().build(),
                 own("proper", RestrictionKind.SPECIAL_SUMMONED_ONLY_PROPERLY),
                 EffectDefinition.builder("toll", CONTINUOUS)
-                        .attackCost(ctx -> ctx.state().player(ctx.controller()).lifePoints() > 1000, ctx -> ctx.payLifePoints(1000)).build(),
+                        .attackCost(ctx -> ctx.state().player(ctx.controller()).lifePoints() >= 1000, ctx -> ctx.payLifePoints(1000)).build(),
                 EffectDefinition.builder("split", IGNITION).specialSummons()
                         .condition(ctx -> ctx.state().player(ctx.controller()).monsters().size() <= 3)     // lui parti : 3 places
                         .cost(Cost.sending(Cost.of(ctx -> ctx.source().zone() == ZoneType.MONSTER_ZONE, ctx -> ctx.sendToGraveyard(ctx.source()))))

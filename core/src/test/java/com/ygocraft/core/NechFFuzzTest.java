@@ -9,13 +9,13 @@ import java.util.SplittableRandom;
 
 /** Parties de bots avec les cartes du lot F (NECH), dont des Duels en Équipe. */
 class NechFFuzzTest {
-    private static final String[] MAIN = {NechFTest.RUBIC, NechFTest.ALICH, NechFTest.CALCAB, NechFTest.LAKE, NechFTest.MID,
+    static final String[] MAIN = {NechFTest.RUBIC, NechFTest.ALICH, NechFTest.CALCAB, NechFTest.LAKE, NechFTest.MID,
             NechFTest.KEEPER, NechFTest.JERSEY, NechFTest.CURSED, "Golden Bamboo Sword", "Broken Bamboo Sword", NechFTest.FAWN,
             "Nimble Momonga", NechFTest.SPIDER, NechFTest.SPIDER, "Basic Insect", NechFTest.SCOLD, NechFTest.DENKO, NechFTest.TACTICS,
             "U.A. Mighty Slugger", "Graff, Malebranche of the Burning Abyss", "Rank-Up-Magic Barian's Force", "Monster Reborn",
             "Dark Hole", "Mystical Space Typhoon", "Foolish Burial", "Mirror Force", "Trap Hole", "Beaver Warrior",
             "Celtic Guardian", "Jinzo"};
-    private static final String[] EXTRA = {NechFTest.VIRGIL, NechFTest.BEYOND, NechFTest.HOPE, NechFTest.DRAGON, NechFTest.UTOPIA,
+    static final String[] EXTRA = {NechFTest.VIRGIL, NechFTest.BEYOND, NechFTest.HOPE, NechFTest.DRAGON, NechFTest.UTOPIA,
             "Number C101: Silent Honor DARK"};
 
     private static DuelDeck deck(SplittableRandom rng) {

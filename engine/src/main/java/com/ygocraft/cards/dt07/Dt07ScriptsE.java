@@ -91,7 +91,7 @@ final class Dt07ScriptsE {
 
     private static List<CardInstance> photoRituals(EffectContext ctx) {
         return me(ctx).hand().stream().filter(c -> gishkiMonster(c) && c.data.monster().frame() == MonsterFrame.RITUAL
-                && ctx.ritualAllowed(c) && me(ctx).lifePoints() > ctx.level(c) * 500).toList();
+                && ctx.ritualAllowed(c) && me(ctx).lifePoints() >= ctx.level(c) * 500).toList();
     }
 
     private static List<CardInstance> gustos(EffectContext ctx) {

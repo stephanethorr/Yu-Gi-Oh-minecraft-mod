@@ -429,7 +429,7 @@ final class StorScriptsG {
 
         // Hope for Escape
         card(r, 80036543L, on("activate", CARD_ACTIVATION).drawsCards()
-                .condition(ctx -> lead(ctx) >= 1000 && ctx.state().player(ctx.controller()).lifePoints() > 1000)
+                .condition(ctx -> lead(ctx) >= 1000 && ctx.state().player(ctx.controller()).lifePoints() >= 1000)
                 .cost(Cost.payLp(1000))
                 .resolve(ctx -> { if (lead(ctx) >= 2000) ctx.draw(ctx.controller(), lead(ctx) / 2000); }));
 

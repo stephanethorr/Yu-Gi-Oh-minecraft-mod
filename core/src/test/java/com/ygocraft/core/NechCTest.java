@@ -204,8 +204,14 @@ class NechCTest {
         d.monster("Fluffal Bear", 0);
         d.hand("Edge Imp Sabres", 0);
         extra(d, "Frightfur Bear", 0);
-        setLifePoints(d, 0, 500);
+        setLifePoints(d, 0, 400);
         assertFalse(offered(d, 0, owl));
+        setLifePoints(d, 0, 500);                        // règle officielle : on peut payer jusqu'à 0 (et perdre)
+        assertTrue(offered(d, 0, owl));
+        d.activate(0, owl, "owl#fuse");
+        d.passAll();
+        assertEquals(0, d.lp(0));
+        assertEquals(1, d.e.state().winner(), "à 0 LP, le Duel est perdu");
     }
 
     // ------------------------------------------------------------------ Cat / Rabbit (Matériel Fusion)

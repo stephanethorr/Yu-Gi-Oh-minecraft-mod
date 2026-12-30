@@ -242,7 +242,7 @@ final class SovrScriptsA {
                                 && ctx.state().turnPlayer() == ctx.controller())
                         .resolve(ctx -> {
                             if (!up(ctx.source())) return;
-                            boolean pay = ctx.state().player(ctx.controller()).lifePoints() > 500 && ctx.chooseOption(ctx.controller(),
+                            boolean pay = ctx.state().player(ctx.controller()).lifePoints() >= 500 && ctx.chooseOption(ctx.controller(),
                                     "ygocraft.select.upkeep", List.of("ygocraft.option.pay_500", "ygocraft.option.destroy_card")) == 0;
                             if (pay) ctx.payLifePoints(500);
                             else ctx.destroy(ctx.source());

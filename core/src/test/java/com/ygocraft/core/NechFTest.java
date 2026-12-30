@@ -529,7 +529,7 @@ class NechFTest {
         assertFalse(d.canUse(0, scold), "une autre carte Posée");
         RealDuel s = start();
         var t = s.setCard(SCOLD, 0);
-        setLifePoints(s, 0, 3000);
+        setLifePoints(s, 0, 2900);
         s.monster("Celtic Guardian", 0);
         s.endTurn();
         s.activate(1, s.hand("Dark Hole", 1));

@@ -232,7 +232,7 @@ final class SovrScriptsH {
                                 && ctx.state().turnPlayer() == ctx.controller())
                         .resolve(ctx -> {
                             if (!up(ctx.source())) return;
-                            boolean pays = me(ctx).lifePoints() > 500 && ctx.chooseOption(ctx.controller(), "ygocraft.select.upkeep",
+                            boolean pays = me(ctx).lifePoints() >= 500 && ctx.chooseOption(ctx.controller(), "ygocraft.select.upkeep",
                                     List.of("ygocraft.option.pay_500", "ygocraft.option.destroy_card")) == 0;
                             if (pays) ctx.payLifePoints(500); else ctx.destroy(ctx.source());
                         }));
@@ -321,7 +321,7 @@ final class SovrScriptsH {
         // Appointer of the Red Lotus
         cardH(r, 43262273L, effectH("activate", CARD_ACTIVATION)
                 .condition(ctx -> !foe(ctx).hand().isEmpty())
-                .cost(Cost.of(ctx -> me(ctx).lifePoints() > 2000, ctx -> {
+                .cost(Cost.of(ctx -> me(ctx).lifePoints() >= 2000, ctx -> {
                     ctx.payLifePoints(2000);
                     me(ctx).hand().stream().filter(c -> c != ctx.source()).toList().forEach(ctx::reveal);
                 }))

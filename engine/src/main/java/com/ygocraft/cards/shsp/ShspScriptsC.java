@@ -287,7 +287,7 @@ final class ShspScriptsC {
         CardFilter impHand = (ctx, c) -> c.data.isMonster() && archfiend(c) && ctx.canBeSpecialSummoned(c);
         card(r, 84341431L,
                 on("toll", EffectType.CONTINUOUS).restriction(RestrictionKind.MAY_PAY_500_INSTEAD_OF_EFFECT,
-                        (ctx, c) -> c == ctx.source() && ctx.state().player(ctx.controller()).lifePoints() > 500
+                        (ctx, c) -> c == ctx.source() && ctx.state().player(ctx.controller()).lifePoints() >= 500
                                 && !ctx.usedWhileFaceUp("toll")),
                 on("heir", EffectType.TRIGGER).optional().allowedInDamageStep().specialSummons()
                         .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && !d.byBattle() && d.uid() == ctx.source().uid

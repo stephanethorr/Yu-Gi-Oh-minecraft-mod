@@ -1714,7 +1714,7 @@ public final class MfcScripts {
     }
 
     private static EffectParts.Cost payLp(int amount) {
-        return EffectParts.Cost.of(ctx -> ctx.state().player(ctx.controller()).lifePoints() > amount, ctx -> ctx.payLifePoints(amount));
+        return EffectParts.Cost.of(ctx -> ctx.state().player(ctx.controller()).lifePoints() >= amount, ctx -> ctx.payLifePoints(amount));
     }
 
     private static EffectDefinition activate() { return EffectDefinition.builder("activate", CARD_ACTIVATION).build(); }

@@ -95,7 +95,7 @@ final class TdgsScriptsC {
                 on("activate", CARD_ACTIVATION),
                 on("charge", TRIGGER).optional()
                         .when((ctx, e) -> up(ctx.source()) && psychicNormalSummon(ctx, e) != null)
-                        .cost(Cost.of(ctx -> me(ctx).lifePoints() > 500, ctx -> ctx.payLifePoints(500)))
+                        .cost(Cost.of(ctx -> me(ctx).lifePoints() >= 500, ctx -> ctx.payLifePoints(500)))
                         .resolve(ctx -> ctx.recentEvents().stream().map(e -> psychicNormalSummon(ctx, e)).filter(java.util.Objects::nonNull)
                                 .findFirst().ifPresent(m -> {
                                     int uid = m.uid, life = m.incarnation();

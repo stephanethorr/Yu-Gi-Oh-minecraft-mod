@@ -98,7 +98,7 @@ final class NechScriptsC {
                         .resolve(ctx -> search(ctx, c -> Filters.hasName(c, POLY))),
                 on("owl#fuse", EffectType.IGNITION).hardOncePerTurn().specialSummons()
                         .condition(ctx -> faceUpMonster(ctx.source()) && LobScripts.canFuse(ctx, NechScriptsC::frightfur, false))
-                        .cost(Cost.of(ctx -> me(ctx).lifePoints() > 500, ctx -> ctx.payLifePoints(500)))
+                        .cost(Cost.of(ctx -> me(ctx).lifePoints() >= 500, ctx -> ctx.payLifePoints(500)))
                         .resolve(ctx -> LobScripts.fuse(ctx, false, NechScriptsC::frightfur, false)));
 
         // Fluffal Cat — If this card is sent to the GY as a Fusion Material for a Fusion Summon: You can target 1

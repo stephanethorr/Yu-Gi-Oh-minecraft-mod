@@ -270,7 +270,7 @@ final class StorScriptsH {
                 on("unanswerable_pay", TRIGGER).optional()
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid
                                 && (s.type() == SummonType.NORMAL || s.type() == SummonType.TRIBUTE))
-                        .cost(Cost.of(ctx -> me(ctx).lifePoints() > 100, ctx -> {
+                        .cost(Cost.of(ctx -> me(ctx).lifePoints() >= 100, ctx -> {
                             int paid = me(ctx).lifePoints() - 100;
                             ctx.setCostValue(paid);
                             ctx.payLifePoints(paid);

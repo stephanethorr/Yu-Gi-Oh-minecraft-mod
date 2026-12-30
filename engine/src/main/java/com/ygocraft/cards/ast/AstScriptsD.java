@@ -85,7 +85,7 @@ public final class AstScriptsD {
         // attack your opponent directly this turn.
         add(r, SimpleScript.of(30190809L, EffectDefinition.builder("golem", EffectType.IGNITION).oncePerTurn().ignitionDuring(Phase.MAIN1)
                 .condition(ctx -> faceUpOnField(ctx.source()))
-                .cost(EffectParts.Cost.of(ctx -> ctx.state().player(ctx.controller()).lifePoints() > 800, ctx -> ctx.payLifePoints(800)))
+                .cost(EffectParts.Cost.of(ctx -> ctx.state().player(ctx.controller()).lifePoints() >= 800, ctx -> ctx.payLifePoints(800)))
                 .resolve(ctx -> ctx.restrictThisTurn(RestrictionKind.CAN_ATTACK_DIRECTLY, (c2, c) -> c == c2.source())).build()));
 
         // Emissary of the Oasis — While a face-up Level 3 or lower Normal Monster is on your side of the field, your opponent

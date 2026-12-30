@@ -750,7 +750,7 @@ public final class LonScripts {
     }
 
     private static EffectParts.Cost payLp(int amount) {
-        return EffectParts.Cost.of(ctx -> ctx.state().player(ctx.controller()).lifePoints() > amount, ctx -> ctx.payLifePoints(amount));
+        return EffectParts.Cost.of(ctx -> ctx.state().player(ctx.controller()).lifePoints() >= amount, ctx -> ctx.payLifePoints(amount));
     }
 
     /** On répond directement à l'ACTIVATION d'une carte Magie (pas à un effet d'une Magie déjà face recto). */
@@ -803,7 +803,7 @@ public final class LonScripts {
         return EffectDefinition.builder("upkeep", EffectType.TRIGGER).when((ctx, e) -> standbyOf(ctx, e, ctx.controller()))
                 .resolve(ctx -> {
                     if (!faceUpOnField(ctx.source())) return;
-                    boolean canPay = ctx.state().player(ctx.controller()).lifePoints() > lp;
+                    boolean canPay = ctx.state().player(ctx.controller()).lifePoints() >= lp;
                     int choice = canPay ? ctx.chooseOption(ctx.controller(), "ygocraft.select.upkeep",
                             List.of("ygocraft.option.pay_" + lp, "ygocraft.option.destroy_card")) : 1;
                     if (choice == 0) ctx.payLifePoints(lp); else ctx.destroy(ctx.source());

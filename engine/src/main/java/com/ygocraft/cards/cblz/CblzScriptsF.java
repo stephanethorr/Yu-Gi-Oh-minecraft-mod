@@ -226,7 +226,7 @@ final class CblzScriptsF {
         r.register(SimpleScript.of(35112613L,
                 on("shell", EffectType.QUICK).fromHand().allowedInDamageStep()
                         .condition(ctx -> ctx.source().zone() == ZoneType.HAND)
-                        .cost(Cost.sending(Cost.of(ctx -> ctx.state().player(ctx.controller()).lifePoints() > 2000, ctx -> {
+                        .cost(Cost.sending(Cost.of(ctx -> ctx.state().player(ctx.controller()).lifePoints() >= 2000, ctx -> {
                             ctx.payLifePoints(2000);
                             ctx.sendToGraveyard(ctx.source());
                         })))

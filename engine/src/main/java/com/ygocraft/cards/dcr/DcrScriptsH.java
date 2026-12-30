@@ -102,7 +102,7 @@ public final class DcrScriptsH {
                         .resolve(ctx -> {
                             if (!onField(ctx.source())) return;
                             if (pandemoniumOnField(ctx)) return;
-                            boolean canPay = ctx.state().player(ctx.controller()).lifePoints() > 500;
+                            boolean canPay = ctx.state().player(ctx.controller()).lifePoints() >= 500;
                             int choice = canPay ? ctx.chooseOption(ctx.controller(), "ygocraft.select.upkeep",
                                     List.of("ygocraft.option.pay_500", "ygocraft.option.destroy_card")) : 1;
                             if (choice == 0) ctx.payLifePoints(500); else ctx.destroy(ctx.source());
