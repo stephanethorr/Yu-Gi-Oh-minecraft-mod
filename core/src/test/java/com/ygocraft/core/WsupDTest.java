@@ -726,4 +726,24 @@ class WsupDTest {
         d.endTurn();
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, foe));
     }
+
+    @Test
+    void penaltyBoxSendsAReturningTrapMonsterToTheGraveyard() {
+        RealDuel d = main(2);
+        CardInstance apophis = d.setCard("Embodiment of Apophis", 1);
+        d.activate(1, apophis);
+        d.settle();
+        d.endTurn();
+        CardInstance ua = d.monster(SLUGGER, 0), box = field(d, BOX, 0);
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, apophis));
+        attack(d, ua, apophis);
+        fire(d, box);
+        d.settle();
+        assertEquals(ZoneType.BANISHED, zone(d, apophis));
+        d.endTurn();
+        d.endTurn();
+        d.endTurn();
+        d.endTurn();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, apophis));
+    }
 }

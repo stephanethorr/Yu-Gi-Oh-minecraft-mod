@@ -6247,7 +6247,8 @@ public final class DuelEngine {
             if ((int) r[3] > 0) continue;
             endPhaseReturns.remove(r);
             CardInstance c = (CardInstance) r[0];
-            if (c.incarnation() != (int) r[1] || c.zone() != ZoneType.BANISHED || !c.data.isMonster()) continue;
+            if (c.incarnation() != (int) r[1] || c.zone() != ZoneType.BANISHED) continue;
+            if (!c.data.isMonster()) { moveCard(c, ZoneType.GRAVEYARD, -1); continue; }   // Piège-Monstre (ocgcore : au Cimetière)
             int controller = (int) r[5], seq = state.player(controller).freeMonsterZone();
             if (seq < 0) { moveCard(c, ZoneType.GRAVEYARD, -1); continue; }
             moveCard(c, ZoneType.MONSTER_ZONE, seq, controller);
@@ -6277,8 +6278,8 @@ public final class DuelEngine {
                 if (c.zone() == ZoneType.BANISHED) moveCard(c, ZoneType.GRAVEYARD, -1);
                 continue;
             }
-            // un Piège-Monstre banni n'est plus un monstre. shortcut: il reste banni au lieu de revenir en Zone Magie/Piège
-            if (!c.data.isMonster()) continue;
+            // un Piège-Monstre banni n'est plus un monstre : au retour, au Cimetière (ocgcore, move_to_field)
+            if (!c.data.isMonster()) { if (c.zone() == ZoneType.BANISHED) moveCard(c, ZoneType.GRAVEYARD, -1); continue; }
             moveCard(c, ZoneType.MONSTER_ZONE, seq, controller);
             BattlePosition pos = (BattlePosition) r[4];
             c.setPosition(!pos.isFaceUp() && faceDownForbidden() ? BattlePosition.FACE_UP_DEFENSE : pos);
