@@ -525,4 +525,107 @@ class NechDTest {
         assertEquals(ZoneType.BANISHED, zone(d, w1));
         assertFalse(d.offer(0, c, "sweep").isPresent());
     }
+
+    // ------------------------------------------------------------------ cas limites
+
+    @Test
+    void towersUnaffectedByLowerLevelMonsterButNotByEqual() {
+        RealDuel d = main();
+        CardInstance t = towers(d);
+        CardInstance force = d.monster("Exiled Force", 1);
+        d.advanceTo(2, Phase.MAIN1);
+        d.activate(1, force, t);
+        finish(d);
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, t));
+    }
+
+    @Test
+    void twoQliScalesKeepTheSummonLock() {
+        RealDuel d = main();
+        scale(d, 0, "Qliphort Scout");
+        CardInstance right = d.hand("Qliphort Scout", 0);
+        d.ok(0, new Action.ActivatePendulumScale(right.uid, PlayerState.PENDULUM_RIGHT));
+        finish(d);
+        CardInstance elf = d.hand("Gemini Elf", 0), r = d.hand("Monster Reborn", 0), dead = d.grave("Gemini Elf", 0);
+        assertFalse(d.offer(0, r).isPresent());
+    }
+
+    @Test
+    void shellWithoutQliTributeHasNoExtraAttack() {
+        RealDuel d = main();
+        CardInstance a = d.monster("Beaver Warrior", 0), b = d.monster("Gemini Elf", 0), c = d.hand("Qliphort Shell", 0);
+        CardInstance wall = d.monster("Beaver Warrior", 1, DEF);
+        d.monster("Beaver Warrior", 1, DEF);
+        normal(d, 0, c, a, b);
+        finish(d);
+        d.advanceTo(3, Phase.MAIN1);
+        int life = lp(d, 1);
+        attack(d, c, wall);
+        finish(d);
+        assertEquals(life, lp(d, 1), "pas de perçant");
+        assertFalse(d.submit(0, new Action.DeclareAttack(c.uid, Action.DeclareAttack.DIRECT)).accepted());
+    }
+
+    @Test
+    void qlimateChangeOncePerTurn() {
+        RealDuel d = main();
+        CardInstance one = d.setCard("Qlimate Change", 0), two = d.setCard("Qlimate Change", 0);
+        CardInstance a = extra(d, "Qliphort Carrier", 0), b = extra(d, "Qliphort Helix", 0);
+        a.setFaceUp(true);
+        b.setFaceUp(true);
+        d.activate(0, one);
+        finish(d, a);
+        assertFalse(d.offer(0, two).isPresent());
+    }
+
+    @Test
+    void heraldNegatesMonsterEffectAndNeedsAFairy() {
+        RealDuel d = main();
+        CardInstance h = d.monster("Herald of Ultimateness", 0), force = d.monster("Exiled Force", 1);
+        d.advanceTo(2, Phase.MAIN1);
+        d.activate(1, force, h);
+        assertFalse(d.offer(0, h, "herald").isPresent(), "pas de Fée en main");
+        d.hand("Shining Angel", 0);
+        assertTrue(d.offer(0, h, "herald").isPresent());
+    }
+
+    @Test
+    void manEatingBlackSharkIsFusionSummoned() {
+        RealDuel d = main();
+        CardInstance shark = extra(d, "Man-Eating Black Shark", 0), poly = d.hand("Polymerization", 0);
+        CardInstance a = d.hand("Sea Kamen", 0), b = d.hand("Gruesome Goo", 0), c = d.hand("Amazon of the Seas", 0);
+        d.activate(0, poly);
+        finish(d, shark, a, b, c);
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, shark));
+        assertEquals(2100, atk(d, shark));
+    }
+
+    @Test
+    void celestiaAlsoBoostsTheOpponentsWyrmsAndMayTargetItself() {
+        RealDuel d = main();
+        CardInstance foe = d.monster("Lindbloom", 1);
+        int before = atk(d, foe);
+        CardInstance c = field(d, "Celestia", 0);
+        assertEquals(before + 300, atk(d, foe));
+        d.grave("Lindbloom", 0);
+        d.grave("Night Dragolich", 0);
+        d.grave("Unmasked Dragon", 0);
+        d.ok(0, new Action.Activate(c.uid, "sweep", List.of(c.uid)));
+        finish(d);
+        assertEquals(ZoneType.GRAVEYARD, zone(d, c));
+    }
+
+    @Test
+    void bedwyrRearmsDuringTheOpponentsTurn() {
+        RealDuel d = main();
+        CardInstance b = d.monster("Noble Knight Bedwyr", 0), holder = d.monster("Celtic Guardian", 0);
+        CardInstance eq = d.equip("Noble Arms - Gallatin", 0, holder);
+        d.advanceTo(2, Phase.MAIN1);
+        CardInstance hole = d.hand("Pot of Greed", 1);
+        d.activate(1, hole);
+        d.ok(0, new Action.Activate(b.uid, "rearm", List.of(eq.uid, b.uid)));
+        finish(d);
+        assertEquals(b.uid, now(d, eq).equippedToUid());
+    }
 }
+

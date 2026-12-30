@@ -2709,6 +2709,7 @@ public final class DuelEngine {
     private final Set<Integer> excavatedNow = new HashSet<>();        // cartes excavées par ce maillon, encore dans le Deck
     private final Map<Integer, Integer> excavatedSent = new HashMap<>();   // uid → incarnation au Cimetière
     private Set<Long> deferredImmune = Set.of();              // cartes que l'effet différé en cours ne touche pas (Confronting the "C")
+    private CardInstance deferredActivator;                   // monstre dont l'effet activé a posé l'effet différé en cours
 
     private static long lifeKey(CardInstance c) { return (long) c.uid << 32 | c.incarnation(); }
     private int effectActor = -1;                             // joueur dont un effet SANS chaîne agit (observateurs, différés)
@@ -8085,10 +8086,15 @@ public final class DuelEngine {
                     || targetImmune().contains(lifeKey(target)));
         }
 
+        /** Le monstre (pas une Échelle) dont l'effet activé se résout, sinon null. */
+        private CardInstance activatingMonster() {
+            return resolving != null && resolving.source().data.isMonster() && !inPendulumZone(resolving.source()) ? resolving.source() : null;
+        }
+
         /** Qliphort : effet de monstre activé (maillon en cours) d'un Niveau/Rang d'origine inférieur au Niveau de la cible. */
         private boolean lowerLevelActivation(CardInstance target) {
-            return resolving != null && resolving.source() == source && source != target && source.data.isMonster() && !inPendulumZone(source)
-                    && restricted(target, EffectParts.RestrictionKind.UNAFFECTED_BY_LOWER_LEVEL_ACTIVATIONS)
+            CardInstance by = activatingMonster() != null ? activatingMonster() : deferredActivator;
+            return by == source && source != target && restricted(target, EffectParts.RestrictionKind.UNAFFECTED_BY_LOWER_LEVEL_ACTIVATIONS)
                     && !source.data.monster().isLink()
                     && (source.data.monster().isXyz() ? source.data.monster().rank() : source.data.monster().level()) < effectiveLevel(target);
         }
@@ -8106,11 +8112,14 @@ public final class DuelEngine {
 
         private EffectParts.Resolution deferred(EffectParts.Resolution r) {
             Set<Long> immune = targetImmune();
-            if (immune.isEmpty()) return r;
+            CardInstance activator = activatingMonster();
+            if (immune.isEmpty() && activator == null) return r;
             return ctx -> {
                 Set<Long> outer = deferredImmune;
+                CardInstance outerActivator = deferredActivator;
                 deferredImmune = immune;
-                try { r.resolve(ctx); } finally { deferredImmune = outer; }
+                deferredActivator = activator;
+                try { r.resolve(ctx); } finally { deferredImmune = outer; deferredActivator = outerActivator; }
             };
         }
 

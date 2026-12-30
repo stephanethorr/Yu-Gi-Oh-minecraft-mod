@@ -409,7 +409,7 @@ final class NechScriptsD {
                 }));
 
         // Draw Muscle
-        card(r, 41367003L, on("activate", EffectType.CARD_ACTIVATION).hardOncePerTurn()
+        card(r, 41367003L, on("activate", EffectType.CARD_ACTIVATION).hardOncePerTurn().drawsCards()
                 .condition(ctx -> !ctx.state().player(ctx.controller()).deck().isEmpty())
                 .target(Targeting.exactly(1, NechScriptsD::lowDefender))
                 .resolve(ctx -> {
@@ -427,6 +427,7 @@ final class NechScriptsD {
         card(r, 43912676L, on("activate", EffectType.CARD_ACTIVATION),
                 on("aura", EffectType.CONTINUOUS).scalingAura(wyrm, ctx -> 300, ctx -> 300),
                 on("sweep", EffectType.IGNITION).oncePerTurn().destroysTargets()
+                        .threatensMonsters(MonsterThreat.ANY_MONSTER).destroysSpellTraps(ctx -> true)
                         .condition(ctx -> ctx.source().zone() == ZoneType.FIELD_ZONE && wyrms(ctx).size() >= 3)
                         .cost(Cost.chooseSet("ygocraft.select.banish", NechScriptsD::wyrms, 3,
                                 ctx -> wyrms(ctx).size() >= 3, (ctx, chosen) -> chosen.size() == 3,
