@@ -496,6 +496,8 @@ public interface EffectContext {
     /** Change la position SANS activer l'effet FLIP d'un monstre retourné (« Flip Effects are not activated »). */
     void flipWithoutEffect(CardInstance c, BattlePosition position);
     void modifyStats(CardInstance c, int atk, int def);
+    /** « This card gains (or loses) N ATK » par son propre effet : perdu pour de bon si ses effets sont annulés (RESET_DISABLE d'EDOPro). */
+    void modifyOwnAtk(int atk);
     void equip(CardInstance equipCard, CardInstance monster, int atkBonus, int defBonus);
 
     // ---- invocations « procédurales » (règles générales : summon.MaterialRules ; restrictions de la carte : le script) ----
@@ -1268,6 +1270,10 @@ public interface EffectContext {
 
     /** Monstres face recto de cet effet-ci (contrôleur) détruits sur le Terrain ce tour, Jetons et bannis compris (Brisote). */
     List<CardInstance> faceUpDestroyedThisTurn();
+    /** La carte de cet uid, même partie au Deck (nouvel uid) : telle qu'elle a quitté le Terrain ; null si inconnue. */
+    CardInstance departed(int uid);
+    /** Un monstre que je contrôlais a été détruit sur le Terrain ce tour, face verso et Jetons compris, où qu'il soit allé (Illusion Balloons). */
+    boolean lostMonsterByDestructionThisTurn();
 
     /** Contrôleur de cette carte quand elle a quitté le Terrain si elle était alors équipée à un monstre, sinon -1 (Morale Boost). */
     int equipControllerWhenItLeftTheField(CardInstance c);

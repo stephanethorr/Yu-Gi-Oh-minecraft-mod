@@ -990,6 +990,8 @@ public final class EffectParts {
         LEVEL_BECOMES_FIVE,
         /** Les monstres détruits au combat par la carte visée retournent en main (Battleguard Rage). */
         BATTLE_VICTIMS_TO_HAND,
+        /** un monstre concerné détruit au combat ou par un effet retourne en main au lieu d'aller au Cimetière (Last Minute Cancel) */
+        DESTROYED_TO_HAND,
         /** règle propre : Invocation / Pose Normale seulement en défaussant le reste de la main (1+) et en Sacrifiant 1 monstre de 2000+ ATK (Infernal Incinerator) */
         NORMAL_SUMMON_DISCARDS_HAND,
         /** règle propre : la procédure ENVOIE ses matériels (pas un Sacrifice) et marche depuis la main ou le Deck (Familiar-Possessed) */
@@ -1335,6 +1337,8 @@ public final class EffectParts {
         EQUIP_SAVES_ONCE,
         /** Carte d'Équipement : le monstre équipé n'est pas détruit 1 fois par tour, au combat ou par un effet (Noble Arms of Destiny) */
         EQUIP_SAVES_ONCE_ALSO_EFFECTS,
+        /** Carte d'Équipement : chaque tour, la 1re destruction du monstre équipé par un effet de carte est empêchée (Soulbeads) */
+        EQUIP_SAVES_ONCE_FROM_EFFECTS,
         /** … 2 fois par tour (Silver Wing) */
         EQUIP_SAVES_TWICE,
         /** Carte d'Équipement : le Gemini équipé est un Monstre à Effet et a ses effets (Supervise) */
