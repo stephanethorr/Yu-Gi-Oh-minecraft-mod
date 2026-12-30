@@ -93,7 +93,7 @@ final class ThsfScriptsH {
                             ctx.specialSummon(c, ctx.controller(), BattlePosition.FACE_UP_DEFENSE);
                             if (deck) ctx.shuffleDeck(ctx.controller());
                         }),
-                on("search", IGNITION).hardOncePerTurn()
+                on("search", IGNITION).fromHand().hardOncePerTurn()
                         .condition(ctx -> ctx.source().zone() == ZoneType.HAND && ctx.canReachGraveyard(ctx.source()) && !bigPlants(ctx).isEmpty())
                         .cost(Cost.sending(Cost.of(ctx -> true, ctx -> ctx.sendToGraveyard(ctx.source()))))
                         .resolve(ctx -> {
@@ -242,16 +242,13 @@ final class ThsfScriptsH {
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid
                                 && s.type() == com.ygocraft.engine.summon.SummonType.XYZ)
                         .condition(ctx -> differentDragons(ctx) >= 3 && ctx.state().player(ctx.opponent()).deck().size() > 2)
-                        .cost(Cost.sending(Cost.of(ctx -> differentDragons(ctx) >= 3, ctx -> {
-                            List<CardInstance> picked = new ArrayList<>();
-                            for (int i = 0; i < 3; i++) {
-                                List<CardInstance> left = dragons(ctx).stream()
-                                        .filter(c -> picked.stream().noneMatch(p -> p.data.name().equals(c.data.name()))).toList();
-                                picked.add(ctx.select("ygocraft.select.send_to_graveyard", left, 1, 1).getFirst());
-                            }
-                            picked.forEach(ctx::sendToGraveyard);
-                            ctx.shuffleDeck(ctx.controller());
-                        })))
+                        .cost(Cost.sending(Cost.chooseSet("ygocraft.select.send_to_graveyard", ThsfScriptsH::dragons, 3,
+                                ctx -> differentDragons(ctx) >= 3,
+                                (ctx, chosen) -> chosen.stream().map(c -> c.data.name()).distinct().count() == chosen.size(),
+                                (ctx, chosen) -> {
+                                    chosen.forEach(ctx::sendToGraveyard);
+                                    ctx.shuffleDeck(ctx.controller());
+                                })))
                         .resolve(ctx -> {
                             List<CardInstance> found = ctx.state().player(ctx.opponent()).deck().stream().filter(c -> c.data.isMonster()).toList();
                             if (found.size() < 3 || !ctx.canBanish()) return;

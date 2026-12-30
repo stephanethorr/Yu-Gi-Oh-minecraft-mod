@@ -1134,6 +1134,9 @@
       "attribute": "EARTH",
       "race": "rock",
       "level": 5,
+      "materials": [
+        99645428
+      ],
       "atk": 2400,
       "def": 1000,
       "text": {
