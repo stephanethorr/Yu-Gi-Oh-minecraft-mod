@@ -12,6 +12,7 @@ import com.ygocraft.engine.phase.BattleStep;
 import com.ygocraft.engine.phase.Phase;
 import com.ygocraft.engine.state.BattlePosition;
 import com.ygocraft.engine.effect.EffectDefinition;
+import com.ygocraft.engine.effect.EffectType;
 import com.ygocraft.engine.state.CardInstance;
 import com.ygocraft.engine.state.DuelState;
 import com.ygocraft.engine.state.PlayerState;
@@ -87,11 +88,14 @@ public final class DuelBot {
         // Expert+ : l'attaque qui échoue toute seule (notre monstre la gagne) ne coûte pas un Piège
         if (level.atLeast(BotDifficulty.EXPERT) && !opponentChain && trigger.startsWith("attack:")) {
             CardInstance target = s.card(engine.attackTarget());
-            if (target != null && target.isFaceUp() && defenseValue(engine, target) > engine.effectiveAtk(event)) return new Action.Pass();
+            if (target != null && target.zone() == ZoneType.MONSTER_ZONE && target.isFaceUp() && defenseValue(engine, target) > engine.effectiveAtk(event)) return new Action.Pass();
         }
         List<ActivatableEffect> ordered = new ArrayList<>(options);
-        if (level == BotDifficulty.MASTER && opponentChain)                  // Maître : Contre-Pièges d'abord
+        if (level.atLeast(BotDifficulty.MASTER) && opponentChain)            // Maître : Contre-Pièges d'abord
             ordered.sort(Comparator.comparingInt(e -> isCounter(s.card(e.uid())) ? 0 : 1));
+        // Légende : contre une seule menace, le piège de masse (Mirror Force…) est gardé s'il a une réponse plus ciblée
+        if (level == BotDifficulty.LEGEND && !opponentChain)
+            ordered.sort(Comparator.comparingInt(e -> isSweeper(engine, s, e) == (s.player(DuelState.opponentOf(seat)).monsters().size() >= 2) ? 0 : 1));
         for (ActivatableEffect e : ordered) {
             List<Integer> targets = pickTargets(engine, s, seat, e);
             if (worth(engine, s, seat, e, targets)) return new Action.Activate(e.uid(), e.effectKey(), targets);
@@ -104,11 +108,15 @@ public final class DuelBot {
     private Action openState(DuelEngine engine, DuelState s, int seat, List<ActivatableEffect> options) {
         PlayerState me = s.player(seat);
         if (s.phase() == Phase.MAIN1 || s.phase() == Phase.MAIN2) {
-            Optional<Action> a = flip(engine, s, seat)
+            boolean legend = level == BotDifficulty.LEGEND;
+            Optional<Action> a = (legend ? forLethal(engine, s, seat) : Optional.<Action>empty())
+                    .or(() -> flip(engine, s, seat))
                     .or(() -> synchro(engine, s, seat))
-                    .or(() -> spell(engine, s, seat, options))
+                    .or(() -> spell(engine, s, seat, options, false))
+                    .or(() -> legend ? monsterEffect(engine, s, seat, options) : Optional.empty())
                     .or(() -> pendulum(engine, s, seat, options))
                     .or(() -> bestSummon(engine, s, seat))
+                    .or(() -> legend ? spell(engine, s, seat, options, true) : Optional.empty())
                     .or(() -> positions(engine, s, seat));
             if (a.isPresent()) return a.get();
             for (CardInstance c : me.hand()) {
@@ -124,9 +132,16 @@ public final class DuelBot {
         return new Action.NextPhase();
     }
 
-    private Optional<Action> spell(DuelEngine engine, DuelState s, int seat, List<ActivatableEffect> options) {
-        for (ActivatableEffect e : options) {
-            if (!s.card(e.uid()).data.isSpell()) continue;
+    /**
+     * @param equips Légende seulement : les Équipements attendent l'Invocation, pour aller sur le meilleur monstre
+     */
+    private Optional<Action> spell(DuelEngine engine, DuelState s, int seat, List<ActivatableEffect> options, boolean equips) {
+        boolean legend = level == BotDifficulty.LEGEND;
+        List<ActivatableEffect> ordered = new ArrayList<>(options);
+        if (legend) ordered.sort(Comparator.comparingInt(e -> priority(engine, e)));
+        for (ActivatableEffect e : ordered) {
+            CardData d = s.card(e.uid()).data;
+            if (!d.isSpell() || legend && (d.spellType() == SpellType.EQUIP) != equips) continue;
             String key = s.turnNumber() + ":" + e.uid() + ":" + e.effectKey();
             if (used.contains(key)) continue;
             List<Integer> targets = pickTargets(engine, s, seat, e);
@@ -137,6 +152,43 @@ public final class DuelBot {
             return Optional.of(new Action.Activate(e.uid(), e.effectKey(), targets));
         }
         return Optional.empty();
+    }
+
+    /** Ordre des Magies : pioche, puis Magies / Pièges adverses, puis monstres adverses, puis Invocations, puis le reste. */
+    private static int priority(DuelEngine engine, ActivatableEffect e) {
+        EffectDefinition d = engine.effect(e.uid(), e.effectKey());
+        if (d == null) return 4;
+        return d.drawsCards() ? 0 : d.destroysSpellTraps() != null ? 1 : d.monsterThreat() != null ? 2 : d.specialSummons() ? 3 : 4;
+    }
+
+    /**
+     * Légende : effets d'Ignition de ses monstres qui piochent, détruisent ou blessent, sans Sacrifice ni paiement de LP.
+     * shortcut: le coût est lu dans le texte anglais ; les autres effets (boosts, déplacements) restent inutilisés.
+     */
+    private Optional<Action> monsterEffect(DuelEngine engine, DuelState s, int seat, List<ActivatableEffect> options) {
+        PlayerState them = s.player(DuelState.opponentOf(seat));
+        for (ActivatableEffect e : options) {
+            CardInstance c = s.card(e.uid());
+            EffectDefinition d = engine.effect(e.uid(), e.effectKey());
+            if (c.zone() != ZoneType.MONSTER_ZONE || d == null || d.type() != EffectType.IGNITION) continue;
+            if (!(d.drawsCards() || d.damageThreat() != null || d.destroysTargets() || d.monsterThreat() != null && !them.monsters().isEmpty()
+                    || d.destroysSpellTraps() != null && !them.spellTraps().isEmpty())) continue;
+            String t = text(c.data);
+            if (t.contains("tribute") || t.contains("pay ")) continue;
+            String key = s.turnNumber() + ":" + e.uid() + ":" + e.effectKey();
+            if (used.contains(key)) continue;
+            List<Integer> targets = pickTargets(engine, s, seat, e);
+            if (!worth(engine, s, seat, e, targets)) continue;
+            used.add(key);
+            return Optional.of(new Action.Activate(e.uid(), e.effectKey(), targets));
+        }
+        return Optional.empty();
+    }
+
+    /** Ce Piège détruit des monstres sans les cibler (Mirror Force, Torrential Tribute). */
+    private static boolean isSweeper(DuelEngine engine, DuelState s, ActivatableEffect e) {
+        EffectDefinition d = engine.effect(e.uid(), e.effectKey());
+        return e.maxTargets() == 0 && d != null && d.monsterThreat() != null && text(s.card(e.uid()).data).contains("monsters");
     }
 
     /** Invocation Pendule dès qu'elle est possible ; sinon pose une Échelle utile. */
@@ -361,6 +413,7 @@ public final class DuelBot {
      */
     private Optional<Action> attack(DuelEngine engine, DuelState s, int seat) {
         List<CardInstance> attackers = new ArrayList<>(s.player(seat).monsters());
+        if (level == BotDifficulty.LEGEND) return plannedAttack(engine, s, seat);
         if (level.atLeast(BotDifficulty.EXPERT)) attackers.sort(Comparator.comparingInt(engine::effectiveAtk));
         List<CardInstance> theirs = new ArrayList<>(s.player(DuelState.opponentOf(seat)).monsters());
         theirs.sort(Comparator.comparingInt((CardInstance t) -> threat(engine, t)).reversed());
@@ -388,6 +441,86 @@ public final class DuelBot {
                     if (t.isFaceUp() && t.position().isAttack() && engine.effectiveAtk(a) == engine.effectiveAtk(t)
                             && engine.effectiveAtk(t) >= 1500 && engine.canAttack(seat, a.uid, t.uid))
                         return Optional.of(new Action.DeclareAttack(a.uid, t.uid));
+        }
+        return Optional.empty();
+    }
+
+    // ------------------------------------------------------------------ plan d'attaque (Légende)
+
+    /** Un monstre adverse tel que le plan le voit : {@code value} à dépasser (inconnue, donc estimée, s'il est Posé). */
+    private record Foe(int uid, int value, boolean attackPosition, boolean hidden, int threat) {}
+
+    private record Plan(double score, boolean lethal, int attacker, int target) {}
+
+    private static final double LETHAL = 1e9;
+
+    private static List<Foe> foes(DuelEngine engine, DuelState s, int seat) {
+        return s.player(DuelState.opponentOf(seat)).monsters().stream()
+                .map(t -> new Foe(t.uid, defenseValue(engine, t), t.isFaceUp() && t.position().isAttack(), !t.isFaceUp(), threat(engine, t)))
+                .sorted(Comparator.comparingInt(Foe::threat).reversed()).toList();
+    }
+
+    /** La meilleure suite d'attaques : le létal d'abord, sinon le plus de menaces détruites et de dommages. */
+    private Optional<Action> plannedAttack(DuelEngine engine, DuelState s, int seat) {
+        Plan p = plan(engine, s.player(seat).monsters(), foes(engine, s, seat), 0, 0,
+                s.player(DuelState.opponentOf(seat)).lifePoints(), seat, true);
+        return p.attacker() < 0 ? Optional.empty() : Optional.of(new Action.DeclareAttack(p.attacker(), p.target()));
+    }
+
+    /**
+     * Recherche exhaustive (5 attaquants, 5 cibles au plus). {@code real} = premier coup d'une Battle Phase : le moteur
+     * doit l'accepter. Un monstre Posé n'est jamais compté dans un létal.
+     * shortcut: ni les Pièges adverses ni les attaques multiples ne sont prévus ; le plan est refait après chaque attaque.
+     */
+    private static Plan plan(DuelEngine engine, List<CardInstance> attackers, List<Foe> foes, int usedA, int gone, int lp,
+                             int seat, boolean real) {
+        Plan best = new Plan(0, false, -1, -1);
+        boolean clear = gone == (1 << foes.size()) - 1;
+        for (int i = 0; i < attackers.size(); i++) {
+            CardInstance a = attackers.get(i);
+            int atk = engine.effectiveAtk(a);
+            if ((usedA & 1 << i) != 0 || atk <= 0) continue;
+            for (int j = -1; j < foes.size(); j++) {
+                Foe f = j < 0 ? null : foes.get(j);
+                if (f != null && (gone & 1 << j) != 0) continue;
+                int target = f == null ? Action.DeclareAttack.DIRECT : f.uid();
+                if (real ? !engine.canAttack(seat, a.uid, target) : f == null && !clear) continue;
+                double gain;
+                int damage = 0, taken = 0;
+                if (f == null) gain = damage = atk;
+                else if (f.hidden()) {                              // sonder avec le plus fort : le plus de chances
+                    if (atk < 1000) continue;
+                    gain = 100 + atk / 10.0;
+                    taken = 1 << j;
+                } else if (atk > f.value()) {
+                    damage = f.attackPosition() ? atk - f.value() : 0;
+                    gain = 1000 + f.threat() + damage - atk / 1000.0;       // à dommages égaux, le plus petit suffisant
+                    taken = 1 << j;
+                } else continue;
+                if (damage >= lp) return new Plan(LETHAL, true, a.uid, target);
+                Plan next = plan(engine, attackers, foes, usedA | 1 << i, gone | taken, lp - damage, seat, false);
+                boolean lethal = next.lethal() && (f == null || !f.hidden());
+                double score = lethal ? LETHAL : gain + (next.lethal() ? 0 : next.score());
+                if (score > best.score()) best = new Plan(score, lethal, a.uid, target);
+            }
+        }
+        return best;
+    }
+
+    /**
+     * Légende, Main Phase 1 : si le létal est là en comptant ses monstres encore en Défense, il les passe en Attaque
+     * (ou les retourne) avant toute autre chose.
+     */
+    private Optional<Action> forLethal(DuelEngine engine, DuelState s, int seat) {
+        if (s.phase() != Phase.MAIN1 || s.turnNumber() <= 1) return Optional.empty();
+        List<CardInstance> ready = s.player(seat).monsters().stream().filter(m -> m.position() == BattlePosition.FACE_UP_ATTACK
+                || engine.canChangePosition(seat, m) || engine.canFlipSummon(seat, m)).toList();
+        if (!plan(engine, ready, foes(engine, s, seat), 0, 0, s.player(DuelState.opponentOf(seat)).lifePoints(), seat, false).lethal())
+            return Optional.empty();
+        for (CardInstance m : ready) {
+            if (m.position() == BattlePosition.FACE_UP_ATTACK || engine.effectiveAtk(m) <= 0) continue;
+            if (engine.canChangePosition(seat, m)) return Optional.of(new Action.ChangePosition(m.uid));
+            if (engine.canFlipSummon(seat, m)) return Optional.of(new Action.FlipSummon(m.uid));
         }
         return Optional.empty();
     }
@@ -449,7 +582,9 @@ public final class DuelBot {
             CardInstance c = s.card(uid);
             return c.zone().isOnField() && (c.controller() == seat) != good ? 1 : 0;
         });
-        Comparator<Integer> byValue = Comparator.comparingInt(uid -> value(engine, seat, s.card(uid)));
+        // Légende : à ATK égale, un monstre à effet visible est la plus grosse menace (ou le meilleur à reprendre)
+        Comparator<Integer> byValue = Comparator.comparingInt(uid -> value(engine, seat, s.card(uid))
+                + (level == BotDifficulty.LEGEND && effectMonster(s.card(uid), seat) ? 300 : 0));
         sorted.sort(side.thenComparing(byValue.reversed()));
         List<Integer> best = sorted.subList(0, Math.min(e.minTargets(), sorted.size()));
         if (engine.targetsAccepted(seat, e.uid(), e.effectKey(), best)) return best;
@@ -467,6 +602,11 @@ public final class DuelBot {
             chosen.removeLast();
         }
         return null;
+    }
+
+    private static boolean effectMonster(CardInstance c, int seat) {
+        boolean visible = c.controller() == seat || c.isFaceUp() || c.zone() == ZoneType.GRAVEYARD;
+        return visible && c.data.isMonster() && !c.data.isNormalMonster();
     }
 
     /** Valeur d'une carte telle que le bot peut la connaître : une carte adverse cachée n'est pas lue. */

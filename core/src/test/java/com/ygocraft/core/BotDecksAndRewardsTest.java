@@ -59,7 +59,7 @@ class BotDecksAndRewardsTest {
 
     @Test
     void qualityGrowsWithTheLevel() {
-        double[] avg = new double[4];
+        double[] avg = new double[BotDifficulty.values().length];
         for (BotDifficulty l : BotDifficulty.values()) {
             double sum = 0;
             for (long seed = 1; seed <= 30; seed++) sum += BotDecks.averageMonsterAtk(deck(l, seed), catalog::get);
@@ -163,6 +163,8 @@ class BotDecksAndRewardsTest {
                 "victoire très courte (avant le tour " + EconomyRules.MIN_TURNS_FOR_REWARD + ") : récompensée quand même");
         assertTrue(BotRewards.forDuel(eco, BotDifficulty.MASTER, true, 9, true, 0).isNone(), "abandon");
         assertTrue(BotRewards.boosterChance(BotDifficulty.MASTER) > BotRewards.boosterChance(BotDifficulty.EXPERT));
+        assertEquals(200, BotRewards.forDuel(eco, BotDifficulty.LEGEND, true, 5, false, 0.99).points());
+        assertTrue(BotRewards.boosterChance(BotDifficulty.LEGEND) > BotRewards.boosterChance(BotDifficulty.MASTER));
     }
 
     @Test

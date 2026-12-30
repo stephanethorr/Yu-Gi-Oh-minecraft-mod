@@ -484,7 +484,7 @@ public final class DuelManager {
         SplittableRandom rng = new SplittableRandom();
         DuelDeck deck = deckFor(player, rng);
         if (deck == null) return "ygocraft.deck.error.duel_refused";
-        BotDifficulty level = BotDifficulty.CONFIRMED;
+        BotDifficulty level = BotDifficulty.LEGEND;
         String id = start(player.level().getServer(), player.getUUID(), player.getName().getString(),
                 UUID.randomUUID(), name, deck, botDeck(rng, level, null), true, level);
         botAi.put(id, new DuelBot(level, rng.nextLong()));
