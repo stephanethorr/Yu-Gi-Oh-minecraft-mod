@@ -165,7 +165,7 @@ final class CrosScriptsD {
             return c.controller() == ctx.controller() && Filters.isArchetype(c, RAPTOR)
                     && extra.stream().anyMatch(x -> raptorRankUp(x, c) && ctx.rankUpSummonable(x, c));
         return c.controller() == ctx.opponent() && c.overlayUnits().isEmpty() && room(ctx)
-                && extra.stream().anyMatch(x -> raptorRankUp(x, c) && ctx.canBeSpecialSummoned(x));
+                && extra.stream().anyMatch(x -> raptorRankUp(x, c) && ctx.canBeSpecialSummonedFromExtra(x));
     }
 
     private static List<CardInstance> levelRaptors(EffectContext ctx) {
