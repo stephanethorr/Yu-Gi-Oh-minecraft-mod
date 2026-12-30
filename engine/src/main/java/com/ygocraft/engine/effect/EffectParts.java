@@ -931,6 +931,8 @@ public final class EffectParts {
         NOT_SPECIAL_SUMMONED_BY_MONSTER_EFFECTS,
         /** une fois par tour, non détruit par un effet qui ne le cible pas (Abyssal Kingshark) */
         ONCE_PER_TURN_UNTARGETED_INDESTRUCTIBLE,
+        /** « Once per turn, this card cannot be destroyed by Spell/Trap effects » (Blackwing - Kris). */
+        ONCE_PER_TURN_SPELL_TRAP_INDESTRUCTIBLE,
         /** règle du Sacrifice (filtre testé sur le Monstre Rituel) : il peut à lui seul payer tout le Rituel (Ritual Raven) */
         RITUAL_WHOLE_TRIBUTE,
         /** les monstres concernés perdent 500 ATK par Compteur Venin (Venom Swamp) */
@@ -957,6 +959,8 @@ public final class EffectParts {
         MONSTER_EFFECTS_CANNOT_BE_ACTIVATED,
         /** règle du monstre porteur : face recto, il n'est pas affecté par les effets des Pièges (Elemental HERO Wildheart) */
         UNAFFECTED_BY_TRAPS,
+        /** « unaffected by your opponent's Trap effects » (Rose Lover), donné ce tour par restrictThisTurn. */
+        UNAFFECTED_BY_OPPONENT_TRAPS,
         /** les cartes et effets activés par l'adversaire sont annulés à leur résolution et ces cartes détruites (The Fabled Unicore) */
         NEGATE_AND_DESTROY_OPPONENT_ACTIVATIONS,
         /** les monstres concernés ne peuvent pas être ciblés par les effets des monstres de l'adversaire (Secret Guards of the Ice Barrier) */
@@ -971,6 +975,11 @@ public final class EffectParts {
         SYNCHRO_PIERCING,
         /** l'ATK des monstres concernés est doublée (Cyber Blader) */
         DOUBLE_ATK,
+        /** ATK et DEF des monstres concernés +500 par effet, « ce tour » (Spiritual Beast Apelio), aussi ceux arrivés ensuite */
+        STATS_PLUS_500,
+        /** 2 (ou 3) attaques par Battle Phase, les supplémentaires sur des monstres seulement (Rune-Eyes Pendulum Dragon) */
+        TWO_ATTACKS_ON_MONSTERS,
+        THREE_ATTACKS_ON_MONSTERS,
         /** aucune Invocation Fusion ; les Fusions « sans Polymerization » restent permises (Non-Fusion Area) ; filtre non utilisé */
         NO_FUSION_SUMMONS,
         /** le contrôleur de la carte ne peut ni Invoquer Normalement ni Poser de monstre (Boss Rush) ; filtre non utilisé */
@@ -985,6 +994,8 @@ public final class EffectParts {
         LEVEL_BECOMES_FIVE,
         /** Les monstres détruits au combat par la carte visée retournent en main (Battleguard Rage). */
         BATTLE_VICTIMS_TO_HAND,
+        /** un monstre concerné détruit au combat ou par un effet retourne en main au lieu d'aller au Cimetière (Last Minute Cancel) */
+        DESTROYED_TO_HAND,
         /** règle propre : Invocation / Pose Normale seulement en défaussant le reste de la main (1+) et en Sacrifiant 1 monstre de 2000+ ATK (Infernal Incinerator) */
         NORMAL_SUMMON_DISCARDS_HAND,
         /** règle propre : la procédure ENVOIE ses matériels (pas un Sacrifice) et marche depuis la main ou le Deck (Familiar-Possessed) */
@@ -995,6 +1006,8 @@ public final class EffectParts {
         DESTROYED_WHEN_FLIP_SUMMONED,
         /** règle propre : la procédure « by banishing … you control » prend les monstres de son Terrain, pas du Cimetière (Vampire Genesis) */
         PROCEDURE_BANISHES_FROM_FIELD,
+        /** la procédure par bannissement d'un monstre concerné peut AUSSI bannir les monstres concernés de votre Terrain (Void Expansion) */
+        PROCEDURE_ALSO_BANISHES_OWN_FIELD,
         /** Fusion contact : les matériels sont mélangés au Deck au lieu d'être bannis (Neos) ; filtre non utilisé */
         CONTACT_MATERIALS_TO_DECK,
         /** 1 attaque de plus par exemplaire de cette carte dans le Cimetière de son contrôleur (Chain Thrasher) */
@@ -1201,6 +1214,8 @@ public final class EffectParts {
         ONE_FEWER_TRIBUTE_SUMMON,
         /** « ce tour » : le joueur ne peut pas Invoquer Spécialement les monstres du filtre (Brotherhood of the Fire Fist - Horse Prince) */
         CONTROLLER_CANNOT_SPECIAL_SUMMON_MATCHING,
+        /** « ce tour » : le joueur ne peut Invoquer Spécialement que par Pendule (Pot of Riches) */
+        CONTROLLER_CANNOT_SPECIAL_SUMMON_EXCEPT_PENDULUM,
         /** « ce tour » : le joueur ne peut pas Invoquer Normalement (Pose permise) les monstres du filtre (Lion Emperor) */
         CONTROLLER_CANNOT_NORMAL_SUMMON_MATCHING,
         /** chaque joueur Invoque au plus 2 fois par tour (Summon Limit) ; filtre non utilisé */
@@ -1269,6 +1284,8 @@ public final class EffectParts {
         MAY_SUMMON_OR_SET_WITHOUT_TRIBUTES_IF,
         /** aucune carte ne peut être envoyée du Deck au Cimetière (Dimension Fortress Weapon) ; filtre non utilisé */
         NO_DECK_TO_GRAVEYARD,
+        /** Stellarknight Constellar Diamond : toute carte revenant du Cimetière à la main est bannie (tant que {@code affected} accepte sa source). */
+        GRAVEYARD_TO_HAND_BANISHED,
         /** le monstre concerné peut attaquer 3 fois pendant chaque Battle Phase (Hydra Viper) */
         THIRD_ATTACK,
         /**
@@ -1324,6 +1341,8 @@ public final class EffectParts {
         EQUIP_SAVES_ONCE,
         /** Carte d'Équipement : le monstre équipé n'est pas détruit 1 fois par tour, au combat ou par un effet (Noble Arms of Destiny) */
         EQUIP_SAVES_ONCE_ALSO_EFFECTS,
+        /** Carte d'Équipement : chaque tour, la 1re destruction du monstre équipé par un effet de carte est empêchée (Soulbeads) */
+        EQUIP_SAVES_ONCE_FROM_EFFECTS,
         /** … 2 fois par tour (Silver Wing) */
         EQUIP_SAVES_TWICE,
         /** Carte d'Équipement : le Gemini équipé est un Monstre à Effet et a ses effets (Supervise) */
@@ -1338,6 +1357,8 @@ public final class EffectParts {
         GRAVE_BANISH_SUBSTITUTE,
         /** « If this card would be destroyed by a card effect, you can banish 1 … from your GY instead » : jamais au combat (Laval the Greater) */
         GRAVE_BANISH_SUBSTITUTE_VS_EFFECT,
+        /** « if [filtre] monster(s) you control would be destroyed by a card effect, you can banish THIS card from your GY instead » (Void Seer) */
+        BANISH_SELF_INSTEAD_OF_EFFECT,
         /** « if this card would be destroyed by your opponent's card effect, you can discard 1 card instead » (Clear Vice Dragon) */
         DISCARD_INSTEAD_OF_OPPONENT_EFFECT,
         /**
@@ -1396,6 +1417,10 @@ public final class EffectParts {
         SYNCHRO_HAND_PARTNER,
         /** règle du Matériel : à l'Invocation du Synchro, l'adversaire n'active ni carte ni effet (Kogarashi) */
         SYNCHRO_SILENCES,
+        /** règle du Matériel : l'Invocation Synchro qui l'utilise ne peut pas être annulée (Junk Giant) */
+        SYNCHRO_UNNEGATABLE,
+        /** face recto : l'adversaire ne peut attaquer qu'avec 1 seul monstre par Battle Phase (Masked HERO Divine Wind) ; filtre non utilisé */
+        OPPONENT_ONE_ATTACKER,
         /** Matériel de Synchro : le monstre Synchro gagne 500 ATK/DEF (Suanni) */
         SYNCHRO_BONUS_500,
         /** Matériel de Synchro : le monstre Synchro ne peut pas être détruit au combat (Bi'an) */
@@ -1429,10 +1454,20 @@ public final class EffectParts {
         GRAVE_SAVES_RITUALS,
         /** règle de la carte : aucune de ses Invocations ne peut être annulée (Sophia) ; filtre non utilisé */
         SUMMON_CANNOT_BE_NEGATED,
+        /** règle de la carte : seule son Invocation PAR PENDULE ne peut pas être annulée (Mayosenju Daibak) ; filtre non utilisé */
+        PENDULUM_SUMMON_CANNOT_BE_NEGATED,
+        /** règle de la carte : « Cannot be Special Summoned, except by Pendulum Summon » ; filtre non utilisé */
+        SPECIAL_SUMMONED_ONLY_BY_PENDULUM,
+        /** règle de la carte : sa procédure bannit dans la main et/ou le Cimetière de son joueur (Infernoid) ; filtre non utilisé */
+        PROCEDURE_BANISHES_HAND_OR_GRAVEYARD,
         /** les monstres concernés ne peuvent pas être détruits par les effets des monstres de l'adversaire (Soltite) */
         CANNOT_BE_DESTROYED_BY_OPPONENT_MONSTERS,
+        /** l'adversaire ne peut rien activer en réponse à l'activation d'une carte concernée (Dance Princess of the Nekroz) */
+        OPPONENT_CANNOT_RESPOND_TO_THIS_ACTIVATION,
         /** règle de la carte : comme Matériel Xyz, peut aussi compter comme Niveau 5 (Star Drawing) ; filtre non utilisé */
         MAY_BE_LEVEL_5_FOR_XYZ,
+        /** Satellarknight Capella (« ce tour ») : les monstres acceptés peuvent compter Niveau 5 pour un Xyz à 3 Matériels ou plus. */
+        LEVEL_5_FOR_XYZ_OF_THREE,
         /** ce tour, le joueur ne peut Invoquer Spécialement que par Invocation Xyz (Message in a Bottle) ; filtre non utilisé */
         CONTROLLER_SPECIAL_SUMMONS_ONLY_XYZ,
         /** règle de la carte : quittant le Terrain face recto, son contrôleur passe la Battle Phase de son prochain tour (Seigneurs Élémentaires) */
@@ -1474,6 +1509,8 @@ public final class EffectParts {
         CANNOT_BE_TARGETED_BY_SYNCHRO,
         /** face recto en Attaque : l'adversaire subit les dommages d'effet de SES cartes que le contrôleur aurait subis (Draco-Equiste) */
         REFLECTS_EFFECT_DAMAGE,
+        /** « Your opponent takes any effect damage you would have taken from their card effects, instead » (Number 14). */
+        REFLECTS_OPPONENT_EFFECT_DAMAGE,
         /** les monstres détruits au combat PAR un monstre concerné vont au-dessous du Deck de leur propriétaire (Amazoness Trainee) */
         BATTLE_VICTIMS_TO_DECK_BOTTOM,
         /** règle de la carte : la procédure « by banishing … from your Extra Deck » (Malefic Stardust Dragon) */

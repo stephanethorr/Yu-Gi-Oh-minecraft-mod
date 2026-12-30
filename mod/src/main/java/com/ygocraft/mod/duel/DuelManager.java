@@ -844,6 +844,7 @@ public final class DuelManager {
         long added = com.ygocraft.core.tutorial.Tutorial.reward(profile, lesson,
                 com.ygocraft.mod.config.ServerConfigLoader.get().economy().maxBalance());
         sendTutorialState(p);
+        com.ygocraft.mod.api.YgoEvents.TUTORIAL_COMPLETED.invoker().onComplete(player, lesson.id());
         if (added > 0) p.sendSystemMessage(Component.translatable("ygocraft.economy.reward", added,
                 com.ygocraft.mod.profile.EconomyService.currencyName(p), Component.translatable("ygocraft.tutorial.reward"),
                 profile.wallet()).withStyle(st -> st.withColor(0xFFD54F)));

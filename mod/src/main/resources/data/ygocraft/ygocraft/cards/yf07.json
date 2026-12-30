@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "YF07",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-30",
+  "cards": [
+    {
+      "id": 33698022,
+      "set_number": "YF07-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Black Rose Moonlight Dragon",
+        "fr": "Dragon Clair de Lune Rose Noire"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 7,
+      "atk": 2400,
+      "def": 1800,
+      "text": {
+        "en": "1 Tuner + 1 or more non-Tuner monsters\nIf this card is Special Summoned, or a Level 5 or higher monster(s) is Special Summoned to your opponent's side of the field: Target 1 Special Summoned monster your opponent controls; return that target to the hand. You can only use this effect of \"Black Rose Moonlight Dragon\" once per turn.",
+        "fr": "1 Syntoniseur + 1+ monstre non-Syntoniseur\n(Cette carte n'est pas traitée comme une carte \"Clair de Lune\".)\nSi cette carte est Invoquée Spécialement, ou si un ou plusieurs monstres de min. Niveau 5 sont Invoqués Spécialement sur le Terrain de votre adversaire : ciblez 1 monstre Invoqué Spécialement contrôlé par votre adversaire ; renvoyez la cible à la main. Vous ne pouvez utiliser cet effet de \"Dragon Clair de Lune Rose Noire\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 33698022
+      }
+    }
+  ]
+}

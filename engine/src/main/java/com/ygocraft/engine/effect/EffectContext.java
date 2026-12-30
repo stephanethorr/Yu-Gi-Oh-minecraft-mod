@@ -160,8 +160,20 @@ public interface EffectContext {
     boolean wasSpecialSummoned(CardInstance c);
     /** Ce monstre (l'exemplaire présent) a-t-il été Invoqué par Pendule ? */
     boolean wasPendulumSummoned(CardInstance c);
+
+    /** La Fusion a-t-elle été Invoquée avec un monstre Invoqué par Pendule qui était sur le Terrain ? */
+    boolean fusedWithPendulumSummoned(CardInstance fusion);
+
+    /** Les Matériels de la Fusion où qu'ils soient (aussi un Pendule parti face recto dans l'Extra Deck). */
+    List<CardInstance> fusionMaterialsUsed(CardInstance fusion);
     /** Échelle Pendule actuelle. */
     int pendulumScale(CardInstance c);
+    /** « … Pendulum Scale becomes N until the end of this turn » ({@code lostIfNegated} : perdu si ses effets sont annulés). */
+    void setPendulumScaleThisTurn(CardInstance c, int scale, boolean lostIfNegated);
+    /** Genre d'Invocation de ce monstre (l'exemplaire présent) si elle a eu lieu ce tour-ci, sinon null. */
+    com.ygocraft.engine.summon.SummonType summonTypeThisTurn(CardInstance c);
+    /** Nombre de règles / effets qui permettent à ce monstre d'attaquer directement (Yosenju Kama 2). */
+    int directAttackSources(CardInstance c);
     /** La dernière destruction par effet de la carte {@code uid} venait-elle de {@code by} (Hypnosister) ? */
     boolean destroyedByEffectOf(int uid, CardInstance by);
     /** Ce monstre a-t-il été Invoqué par sa propre procédure depuis la main (Gilasaurus) ? */
@@ -178,6 +190,8 @@ public interface EffectContext {
     boolean canStillEnterBattlePhase();
     /** Ce monstre peut-il déjà attaquer directement par une règle ou un effet ? */
     boolean hasDirectAttack(CardInstance c);
+    /** Nombre de cartes qui donnent cette restriction / capacité à {@code c} (Masked HERO Anki : une autre attaque directe ?). */
+    int restrictionCount(CardInstance c, EffectParts.RestrictionKind kind);
     /** Cartes de votre Cimetière envoyées là comme Matériels d'une Invocation Fusion. */
     List<CardInstance> fusionMaterialsInGraveyard();
     /** Matériels de l'Invocation Fusion de ce monstre, si TOUS sont dans votre Cimetière (sinon liste vide). */
@@ -482,6 +496,8 @@ public interface EffectContext {
     /** Change la position SANS activer l'effet FLIP d'un monstre retourné (« Flip Effects are not activated »). */
     void flipWithoutEffect(CardInstance c, BattlePosition position);
     void modifyStats(CardInstance c, int atk, int def);
+    /** « This card gains (or loses) N ATK » par son propre effet : perdu pour de bon si ses effets sont annulés (RESET_DISABLE d'EDOPro). */
+    void modifyOwnAtk(int atk);
     void equip(CardInstance equipCard, CardInstance monster, int atkBonus, int defBonus);
 
     // ---- invocations « procédurales » (règles générales : summon.MaterialRules ; restrictions de la carte : le script) ----
@@ -519,6 +535,11 @@ public interface EffectContext {
     boolean ritualSummon(CardInstance ritual, List<CardInstance> tributes, boolean exactLevels);
     /** Invocation Rituelle depuis la main sans Sacrifice : le prix est payé par la carte (Gishki Photomirror). */
     boolean ritualSummonWithoutTributes(CardInstance ritual);
+    /**
+     * Rituel(s) depuis la main ou le Cimetière, Invoqués ensemble ; {@code materials} : main/Terrain Sacrifiés, Cimetière bannis,
+     * Extra Deck envoyés au Cimetière. Les Niveaux sont vérifiés par le script (Nekroz).
+     */
+    boolean ritualSummonAll(List<CardInstance> rituals, List<CardInstance> materials);
     /** Rituel dont les Sacrifices sont des monstres face recto de l'un ou l'autre Terrain, Niveaux exacts (Forbidden Arts of the Gishki). */
     boolean ritualSummonFromEitherField(CardInstance ritual, List<CardInstance> tributes);
 
@@ -1224,6 +1245,16 @@ public interface EffectContext {
     /** Monstres que ce joueur a Sacrifiés ce tour pour une Invocation / Pose par Sacrifice (Advance Zone). */
     int tributeSummonMaterialsThisTurn();
 
+    /** Parmi eux, ceux que {@code filter} accepte (Qliphort Monolith). */
+    int tributedForSummonThisTurn(java.util.function.Predicate<com.ygocraft.engine.card.CardData> filter);
+
+    /** Natures des Matériels non-Syntoniseurs d'un monstre Invoqué par Synchro : bits {@link #MATERIAL_NORMAL}, _EFFECT, _PENDULUM (0 sinon). */
+    int synchroNonTunerKinds(CardInstance synchro);
+    int MATERIAL_NORMAL = 1, MATERIAL_EFFECT = 2, MATERIAL_PENDULUM = 4;
+
+    /** « This face-up card is unaffected by other card effects this turn » (Metaphys Horus) : la source garde les siens. */
+    void unaffectedByOtherCardsThisTurn(CardInstance c);
+
     /** L'Invocation compte comme « correctement » faite (Miracle Contact : CompleteProcedure d'EDOPro). */
     void markProperlySummoned(CardInstance c);
 
@@ -1239,6 +1270,10 @@ public interface EffectContext {
 
     /** Monstres face recto de cet effet-ci (contrôleur) détruits sur le Terrain ce tour, Jetons et bannis compris (Brisote). */
     List<CardInstance> faceUpDestroyedThisTurn();
+    /** La carte de cet uid, même partie au Deck (nouvel uid) : telle qu'elle a quitté le Terrain ; null si inconnue. */
+    CardInstance departed(int uid);
+    /** Un monstre que je contrôlais a été détruit sur le Terrain ce tour, face verso et Jetons compris, où qu'il soit allé (Illusion Balloons). */
+    boolean lostMonsterByDestructionThisTurn();
 
     /** Contrôleur de cette carte quand elle a quitté le Terrain si elle était alors équipée à un monstre, sinon -1 (Morale Boost). */
     int equipControllerWhenItLeftTheField(CardInstance c);
@@ -1548,6 +1583,12 @@ public interface EffectContext {
 
     /** Pourrait être Invoqué Spécialement par sa propre procédure (Fushioh Richie par Great Dezard), sans rien faire. */
     boolean canBeSpecialSummonedProperly(CardInstance c);
+    /** « It is unaffected by the effects of your cards, except for its own effects and this card's » : tant qu'il reste face recto. */
+    void unaffectedByYourOtherCards(CardInstance c);
+    /** Ce tour, {@code player} a-t-il Invoqué Spécialement autrement que par Pendule ? (Pot of Riches) */
+    boolean nonPendulumSpecialSummonedThisTurn(int player);
+    /** Pourrait-il être Invoqué par {@link #specialSummonIgnoringConditions} ? */
+    boolean canBeSpecialSummonedIgnoringConditions(CardInstance c);
     /** Invocation Spéciale « en ignorant les conditions » (Aquamirror Illusion) : la carte n'est PAS considérée bien Invoquée ensuite. */
     boolean specialSummonIgnoringConditions(CardInstance c, int controller, BattlePosition position);
 
@@ -1700,6 +1741,9 @@ public interface EffectContext {
     boolean specialSummonedOtherAttributeThisTurn(int player, com.ygocraft.engine.card.Attribute attribute);
     /** « You can Tribute Summon 1 monster in addition to your Normal Summon/Set this turn » (Card Advance) : Pose comprise. */
     void grantExtraTributeSummon();
+    /** Somme des ATK d'origine des monstres sacrifiés par la procédure d'Invocation depuis la main (Legendary Maju Garzett). */
+    String PROCEDURE_ATK_COUNTER = "procedure_atk";
+
     /** Compteur posé par une procédure qui bannit : bits des Attributs communs à toutes les cartes bannies (ordinal). */
     String MATERIAL_ATTRIBUTES_COUNTER = "material_attributes";
     /** Valeur retenue par le coût ou la déclaration de ce maillon (Eradicator Epidemic Virus : type déclaré). */

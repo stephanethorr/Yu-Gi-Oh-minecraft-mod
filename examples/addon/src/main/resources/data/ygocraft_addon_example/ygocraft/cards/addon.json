@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "set": "ADDN",
+  "cards": [
+    {
+      "id": 990000001,
+      "set_number": "ADDN-001",
+      "rarity": "common",
+      "name": { "en": "Small Windfall", "fr": "Petite Aubaine" },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": { "en": "Draw 1 card.", "fr": "Piochez 1 carte." }
+    }
+  ]
+}

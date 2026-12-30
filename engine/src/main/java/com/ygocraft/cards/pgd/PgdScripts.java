@@ -302,7 +302,7 @@ public final class PgdScripts {
 
     private static boolean zaloogCanDiscard(EffectContext ctx) { return !ctx.state().player(ctx.opponent()).hand().isEmpty(); }
 
-    private static boolean zaloogCanMill(EffectContext ctx) { return ctx.state().player(ctx.opponent()).deck().size() >= 2; }
+    private static boolean zaloogCanMill(EffectContext ctx) { return !ctx.isRuleActive(com.ygocraft.engine.effect.EffectParts.RestrictionKind.NO_DECK_TO_GRAVEYARD) && ctx.state().player(ctx.opponent()).deck().size() >= 2; }
 
     /** « If this card is Summoned » : Invocation Normale, par Sacrifice, Flip ou Spéciale (pas une Pose). */
     private static boolean summonedSelf(EffectContext ctx, DuelEvent e) {

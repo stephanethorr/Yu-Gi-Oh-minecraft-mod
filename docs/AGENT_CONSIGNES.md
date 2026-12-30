@@ -2,7 +2,7 @@
 
 **Tous tes messages et ton rapport au chef sont en français.**
 
-Branche `lot/<lettre>-<set>` partie de `origin/lot/base-<set>`. Lis CLAUDE.md, docs/AGENT_START.md (§3, §5, recettes),
+Branche EXACTEMENT `lot/<lettre minuscule>-<set>` (sinon `merge-lots.sh` ne la trouve pas), partie de `origin/lot/base-<set>`. Lis CLAUDE.md, docs/AGENT_START.md (§3, §5, recettes),
 ton `docs/worklists/lot-<lettre>.md` et
 `docs/AGENT_API.md` : signatures des aides, une par ligne, à chercher par `grep -i`, jamais lu en entier. Dans AGENT_START, les recettes se cherchent par `grep`, pas en relisant tout. Active le skill ponytail. PAS d'autres agents.
 Dans ton `lot-<lettre>.md`, « ≈ Carte (fichier:ligne) » = le script existant au texte le plus proche : pars de lui.
@@ -66,6 +66,10 @@ Pièges vus sur LTGY (les lire évite une relecture) :
 - Dans un `when`, `ctx.summonOccasionsThisTurn` compte les Invocations (simultanées = 1), `successfulSummonsThisTurn` les monstres.
 - Question de sélection : reprendre une clé `ygocraft.select.*` existante (`grep` dans fr_fr.json), `EffectLabelsTest` échoue sinon.
 - `ctx.endPhaseNow()` agit à la fin de la chaîne : dans un test, `d.passAll()` avant de vérifier (le tour peut être déjà fini).
+
+Pièges vus sur SECE : un Matériel peut être un Piège-Monstre (`data.monster()` nul : tester `isMonster()`) ; un choix dans un coût =
+`Cost.choose` / `chooseSet`, jamais `Cost.of` + `ctx.select` ; clé d'effet déjà prise = mauvais libellé sans échec : la préfixer ;
+une carte qui envoie du Deck au Cimetière va dans `DeckSendEffects`.
 
 Pièges vus sur PRIO :
 - Un déclencheur optionnel est proposé AUSSI en Damage Step : « except during the Damage Step » = tester `battleStep()` dans le `when`.

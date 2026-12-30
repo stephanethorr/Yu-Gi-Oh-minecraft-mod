@@ -49,12 +49,11 @@ final class Dt07ScriptsD {
 
         // Lavalval Chain — détachez 1 : envoyez 1 carte du Deck au Cimetière, ou placez 1 monstre du Deck au-dessus.
         r.register(SimpleScript.of(34086406L, on("forge", EffectType.IGNITION).oncePerTurn()
-                .condition(ctx -> up(ctx.source()) && !deck(ctx).isEmpty())
-                .cost(Cost.declaring(Cost.detach(1), "ygocraft.select.chain_effect",
-                        ctx -> deck(ctx).stream().anyMatch(c -> c.data.isMonster())
-                                ? List.of("ygocraft.option.deck_to_grave", "ygocraft.option.deck_to_top") : List.of("ygocraft.option.deck_to_grave")))
+                .condition(ctx -> up(ctx.source()) && !chainOptions(ctx).isEmpty())
+                .cost(Cost.declaring(Cost.detach(1), "ygocraft.select.chain_effect", Dt07ScriptsD::chainOptions))
                 .resolve(ctx -> {
-                    boolean top = ctx.costValue() == 1;
+                    // envoi interdit (Constellar Diamond) : la seule option proposée est « dessus du Deck »
+                    boolean top = ctx.costValue() == 1 || !ctx.canSendDeckToGraveyard(1);
                     var cards = deck(ctx).stream().filter(c -> !top || c.data.isMonster()).toList();
                     if (cards.isEmpty()) return;
                     CardInstance c = ctx.select(top ? "ygocraft.select.deck_top" : "ygocraft.select.send_to_grave", cards, 1, 1).getFirst();
@@ -126,4 +125,12 @@ final class Dt07ScriptsD {
     private static EffectDefinition.Builder on(String key, EffectType type) { return EffectDefinition.builder(key, type); }
 
     private static boolean up(CardInstance c) { return c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp(); }
+
+    /** Lavalval Chain : l'envoi disparaît tant que rien ne peut aller du Deck au Cimetière. */
+    private static List<String> chainOptions(com.ygocraft.engine.effect.EffectContext ctx) {
+        List<String> out = new java.util.ArrayList<>();
+        if (!deck(ctx).isEmpty() && ctx.canSendDeckToGraveyard(1)) out.add("ygocraft.option.deck_to_grave");
+        if (deck(ctx).stream().anyMatch(c -> c.data.isMonster())) out.add("ygocraft.option.deck_to_top");
+        return out;
+    }
 }

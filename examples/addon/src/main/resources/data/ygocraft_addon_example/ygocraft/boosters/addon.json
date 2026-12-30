@@ -1,0 +1,10 @@
+{
+  "format": 1,
+  "name": { "en": "Add-on Example Booster", "fr": "Booster d'exemple" },
+  "category": "classic",
+  "price": 10,
+  "sets": ["ADDN"],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [ { "count": 1, "weights": { "common": 1 } } ],
+  "cover_card": 990000001
+}

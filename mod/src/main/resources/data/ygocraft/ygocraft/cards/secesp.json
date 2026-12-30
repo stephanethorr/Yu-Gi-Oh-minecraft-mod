@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "set": "SECESP",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-30",
+  "cards": [
+    {
+      "id": 73779005,
+      "set_number": "SECE-ENSP1",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Dragoons of Draconia",
+        "fr": "Dragons de Draconia"
+      },
+      "kind": "monster",
+      "frame": "pendulum",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "beast_warrior",
+      "level": 4,
+      "scale": 2,
+      "atk": 1800,
+      "def": 200,
+      "text": {
+        "en": "[ Pendulum Effect ] \nOnce per turn, if a Normal Monster you control destroys an opponent's monster by battle, after damage calculation: You can add 1 Level 4 or higher Normal Monster from your Deck to your hand.\n\n[ Monster Effect ] \n''Armed with muskets and iron spears, these mounted land troops of the Draconia Empire are feared by the Reptier Kingdom and other bordering nations.''",
+        "fr": "[ Pendulum Effect ] \nOnce per turn, if a Normal Monster you control destroys an opponent's monster by battle, after damage calculation: You can add 1 Level 4 or higher Normal Monster from your Deck to your hand.\n\n[ Monster Effect ] \nArmées de fusils et de lances, ces troupes à cheval de l'Empire Draconia sont craintes par le Royaume Reptier et les autres nations frontalières."
+      },
+      "image": {
+        "id": 73779005
+      }
+    }
+  ]
+}

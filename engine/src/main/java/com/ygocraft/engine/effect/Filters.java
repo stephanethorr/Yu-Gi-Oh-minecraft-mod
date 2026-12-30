@@ -80,7 +80,9 @@ public final class Filters {
         return c.data.name().contains(x)
                 || x.equals("Gishki") && c.data.name().contains("Evigishki")       // noms composés du même archétype
                 || x.equals("Gusto") && c.data.name().contains("Daigusto")
+                || x.equals("Yosenju") && c.data.name().contains("Mayosenju")        // 魔妖仙獣
                 || x.equals("Noble Knight") && c.data.name().contains("Ignoble Knight")
+                || x.equals("Ritual Beast") && c.data.name().contains("Spiritual Beast")     // 霊獣 : « Spiritual Beast » en fait partie
                 || x.equals("Qli") && (c.data.name().contains("Apoqliphort") || c.data.name().equals("Saqlifice"))   // クリフォート
                 || t.contains("always treated as a \"" + x + "\" card") || t.contains("always treated as an \"" + x + "\" card");
     }
@@ -104,6 +106,10 @@ public final class Filters {
         }
         if (c.zone() == ZoneType.GRAVEYARD) return c.data.name();
         if (c.zone() == ZoneType.SPELL_TRAP_ZONE && c.isFaceUp() && c.data.text().contains("this card's name becomes \"Umi\"")) return "Umi";
+        if (c.zone() == ZoneType.SPELL_TRAP_ZONE && c.isFaceUp() && c.data.text().contains("\" while in the Spell & Trap Zone")) {   // Blaze Accelerator Reload
+            java.util.regex.Matcher s = FIELD_NAME.matcher(c.data.text());
+            return s.find() ? s.group(1) : c.data.name();
+        }
         if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp()) return c.data.name();
         if (c.nameOverride() != null) return c.nameOverride();
         if (c.data.text().startsWith("While this card is face-up on the field, its name")) {   // Pain Painter

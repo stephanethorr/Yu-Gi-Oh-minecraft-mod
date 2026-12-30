@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "YF07",
+  "name": {
+    "en": "Yu-Gi-Oh! 5D's Volume 7 promotional card"
+  },
+  "release_date": "2015-03-03",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/yf07.json",
+  "boosters": [
+    "ygocraft:yf07_special"
+  ],
+  "cover_card": 33698022
+}

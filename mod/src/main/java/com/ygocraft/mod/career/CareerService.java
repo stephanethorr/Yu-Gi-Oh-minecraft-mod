@@ -96,6 +96,7 @@ public final class CareerService {
         } finally {
             p.lock().unlock();
         }
+        YgoEvents.CAREER_STEP_WON.invoker().onWin(r.player(), r.step());
         var given = YgoApi.get().grantOnce(r.player(), step.grantId(), step.money(), Map.of(),
                 Map.of(Career.eraOf(r.step()).booster(), step.boosters()), "career");
         if (player != null) {

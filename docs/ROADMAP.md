@@ -35,12 +35,9 @@ script (Extra Deck compris). Les tests `<Set>ScriptCoverageTest` comptent mainte
         débloquées, docs/CARD_FIDELITY.md mis à jour (objectif : aucun écart connu).
         Quand TOUTE l'extension est finie (bilan, pas après un lot) : refaire la liste conseillée (voir AGENT_START §6 bis).
 
-26. [ ] **Add-ons faciles** (consigne du propriétaire, 2026-12-30) : un agent élargit ce qu'un autre
-        mod ou un datapack peut ajouter ou brancher, le plus possible : API `com.ygocraft.mod.api` + événements (duel, chaîne,
-        boosters, argent, échanges, carrière, défis, tutoriel, replays), données JSON (cartes, sets, boosters, banlist, duellistes,
-        carrière, défis, tutoriels, produits), scripts de cartes, commandes utilisables par les fonctions de datapack ; guide
-        `docs/ADDONS.md` et un add-on d'exemple testé en CI. Vérifier avec `ygoAcademy-` (`docs/BESOINS_YGOCRAFT.md`) que rien ne casse.
-        Les plugins Bukkit/Paper ne sont pas possibles (mod Fabric).
+26. [ ] **Add-ons : le reste** (socle fait, voir `docs/ADDONS.md` et `examples/addon`) : ouvrir en JSON les duellistes, la
+        carrière, les défis quotidiens et les leçons (définis en Java et affichés par le client : synchronisation à ajouter) ;
+        événement pour les replays.
 
 29. [ ] **Jamais essayé en jeu** (tests automatiques seulement ; à corriger selon les retours du propriétaire) : duel de carrière jusqu'à
         la récompense, clics de l'écran de carrière, replay en multijoueur (en 2v2 la main du partenaire adverse reste un compteur),
@@ -61,6 +58,7 @@ script (Extra Deck compris). Les tests `<Set>ScriptCoverageTest` comptent mainte
   compilé que par la CI GitHub.
 
 ## Journal
+- 2026-12-30 : CI « mod » découpée (32 → ~20 min) ; add-ons (socle, case 26) ; 8 agents cloud (163 cartes) + vérification : SECE → PGL2 ; non créés (règle 16) : SECE SE, DEM2 ; Nekroz of Trishula / Brionac et Masked HERO Dark Law limités. REPRISE : première ligne de `ordre_chronologique.md` (WSUP).
 - 2026-12-30 : 6 agents cartes (109) + Pendule en duel réel + vérification : JUMP 11/2014 → Astral Pack Six ; puis, à la demande du propriétaire, un agent par fonction : carrière solo, champions d'arène, tutoriel, sons, replay, défis, hologrammes, lieux, biomes, Royaume des Ombres, niveau « Légende ». REPRISE : case 26 (add-ons) et première ligne de `ordre_chronologique.md` (SECE).
 - 2026-12-30 : 8 agents cloud (131 cartes) + vérification : YS14 → Duelist Alliance Deluxe (AP05, BP03) ; mécanique Pendule (moteur + écran) ; decks de test supprimés ; non créés (règle 16) : MP14, CT11 ; Winda, El Shaddoll Construct et Shaddoll Fusion limités. REPRISE : première ligne de `ordre_chronologique.md` (JUMP 11/2014).
 - 2026-12-29 : 8 agents cloud (156 cartes) + vérification (7 bugs) : FFSE → YZ05 (DRLG, PRIO, ZDC1, SDLI) ; non créés (règle 16) : FFSE, DL18 ; Soul Charge, Majesty's Fiend, And the Band Played On limitées ; 6 écarts annoncés tous corrigés ; CI rééquilibrée. REPRISE : première ligne de `ordre_chronologique.md` (YS14).
@@ -70,4 +68,3 @@ script (Extra Deck compris). Les tests `<Set>ScriptCoverageTest` comptent mainte
 - 2026-12-26 : 8 agents cloud (165 cartes) + joueur / écran / fidélité : YF04 → Number Hunters (LTGY, HA07, AP02, YS13) ; non créés (règle 16) : BP02, DL16 ; Dragons Dirigeants (4 grands) et Spellbook of Judgment interdits, petits Dirigeants et Mind Drain limités ; attaque par glisser depuis la Main Phase 1 ; Duel Terminal / Duelist Pack / Hidden Arsenal hors des coffres. REPRISE : première ligne de `ordre_chronologique.md` (JOTL).
 - 2026-12-26 : 8 agents cloud (270 cartes) + joueur ×2 / écran / fidélité + écarts : ABYR → Cosmo Blazer (AP01, DT07b, SDOK, ZTIN, promos) ; non créés (règle 16) : ABYR SE, DL15, CT09 vague 2.5, SP13, CBLZ SE ; Ophion interdit, Abyss Dweller / Spellbook of Fate / Tiger King / Unification limités ; CI sur 5 machines. REPRISE : première ligne de `ordre_chronologique.md` (YF04).
 - 2026-12-26 : 8 agents cloud (172 cartes) + 4 agents tests joueur / écran / fidélité : BP01 → CT09 vague 2 (REDU, HA06, DT07) ; non créés (règle 16) : BATT, DL14, TU08, GLD5, RYMP, REDU SE, DT07 (1 carte), CT09 vague 2 ; Shock Master et Orichalcos interdits, Lavalval Chain et Soul Drain limités ; liste spéciale Duelist Genesis ; CI sur 4 machines. REPRISE : première ligne de `ordre_chronologique.md` (ABYR).
-- 2026-12-25 : 8 agents cloud (265 cartes) : HA05 → GAOV (DL13 → ORCS, SDDC, DT06, YS12, PRC1) ; non créés (règle 16) : DL13, SAAS, TU07, RYMP, ORCS SE, HA05 SE ; 59 cartes de blocage interdites ou limitées ; clic sur le Cimetière ; audit des cartes depuis LODT (8 agents). REPRISE : première ligne de `ordre_chronologique.md` (BP01).

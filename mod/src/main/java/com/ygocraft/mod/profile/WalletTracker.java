@@ -27,6 +27,7 @@ public final class WalletTracker {
                 long w = profile.wallet();
                 Long before = lastSent.put(p.getUUID(), w);
                 if (before == null || before != w) YgoNetworking.send(p, new Message.WalletState(w));
+                if (before != null && before != w) com.ygocraft.mod.api.YgoEvents.CURRENCY_CHANGED.invoker().onChange(p, before, w);
             }
             lastSent.keySet().removeIf(id -> server.getPlayerList().getPlayer(id) == null);
         });

@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Premium Gold: Return of the Bling"
+  },
+  "category": "special",
+  "price": 100,
+  "sets": [
+    "PGL2"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 9,
+      "weights": {
+        "rare": 26,
+        "secret_rare": 1
+      }
+    }
+  ],
+  "cover_card": 34492631,
+  "image_url": "https://images.ygoprodeck.com/images/sets/PGL2.jpg"
+}

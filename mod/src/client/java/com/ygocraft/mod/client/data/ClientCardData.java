@@ -417,6 +417,7 @@ public final class ClientCardData {
         token(48411997L, "Jurrac Token", "Jeton Jurrac", "FIRE", "dinosaur", 1, 0, 0);
         token(85771020L, "Asmo Token", "Jeton Asmo", "DARK", "fairy", 5, 1800, 1300);
         token(85771021L, "Deus Token", "Jeton Dée", "DARK", "fairy", 3, 1200, 1200);
+        token(34822851L, "Infernoid Token", "Jeton Infernoïde", "FIRE", "fiend", 1, 0, 0);
         token(15394084L, "Nordic Beast Token", "Jeton Bête Nordique", "EARTH", "beast", 3, 0, 0);
         token(40844553L, "Einherjar Token", "Jeton Einherjar", "EARTH", "warrior", 4, 1000, 1000);
         token(70391589L, "Siphon Token", "Jeton Siphon", "DARK", "spellcaster", 1, 0, 0);

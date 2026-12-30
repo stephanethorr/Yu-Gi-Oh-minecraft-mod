@@ -493,7 +493,8 @@ public final class MrlScripts {
         // Gravekeeper's Servant : Your opponent must send 1 card from the top of their Deck to the Graveyard to declare an attack.
         add(r, new SimpleScript(16762927L, List.of(EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
                 EffectDefinition.builder("servant", EffectType.CONTINUOUS)
-                        .attackTax(Filters.controlledByOpponent(), ctx -> !ctx.state().player(ctx.controller()).deck().isEmpty(),
+                        .attackTax(Filters.controlledByOpponent(), ctx -> !ctx.state().player(ctx.controller()).deck().isEmpty()
+                                        && !ctx.isRuleActive(com.ygocraft.engine.effect.EffectParts.RestrictionKind.NO_DECK_TO_GRAVEYARD),
                                 ctx -> {          // 2 exemplaires et 1 seule carte : le 2e n'a plus rien à envoyer
                             var deck = ctx.state().player(ctx.controller()).deck();
                             if (!deck.isEmpty()) ctx.sendToGraveyard(deck.getFirst());
@@ -677,6 +678,7 @@ public final class MrlScripts {
      */
     private static boolean canRitual(EffectContext ctx, CardInstance ritual, boolean exact, int total) {
         List<CardInstance> pool = tributePool(ctx, ritual);
+        pool.removeIf(t -> com.ygocraft.engine.summon.MaterialRules.ritualForbids(ritual.data, t.data, ctx.level(t)));   // « without using … »
         if (pool.stream().anyMatch(t -> ctx.ritualAlone(t, ritual))) return true;
         int need = total > 0 ? total : ctx.level(ritual);   // Niveaux actuels (A Legendary Ocean, Cost Down)
         boolean free = ctx.state().player(ctx.controller()).freeMonsterZone() >= 0;

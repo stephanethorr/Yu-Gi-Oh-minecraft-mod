@@ -62,6 +62,9 @@ public final class MaterialRules {
         var two = TWO_TYPES.matcher(fusion.text());                           // Dark Gaia, Blaze Fenix
         if (two.find()) return materials.size() == 2 && java.util.stream.IntStream.range(0, 2).anyMatch(i ->
                 materials.get(i).monster().race() == race(two.group(1)) && materials.get(1 - i).monster().race() == race(two.group(2)));
+        var both = archetypePair(fusion);
+        if (both != null) return materials.size() == 2 && java.util.stream.IntStream.range(0, 2).anyMatch(i ->
+                materials.get(i).name().contains(both.group(1)) && materials.get(1 - i).name().contains(both.group(2)));
         var heroA = archetypeAndAttribute(fusion);
         if (heroA != null) return materials.size() == 2
                 && (archetypeOf(materials.get(0), heroA) && attributeOf(materials.get(1), heroA)
@@ -145,6 +148,14 @@ public final class MaterialRules {
         var m = TWO_OF.matcher(fusion.text());
         return fusion.monster().namedMaterials().isEmpty() && m.find() ? m.group(1) != null ? m.group(1) : m.group(2) : null;
     }
+
+    /** « 1 "A" monster + 1 "B" monster » (deux archétypes différents : Ritual Beast Ulti-) ; {@code null} sinon. */
+    private static java.util.regex.MatchResult archetypePair(CardData fusion) {
+        var m = ARCH_PAIR.matcher(fusion.text());
+        return m.find() && !m.group(1).equals(m.group(2)) ? m.toMatchResult() : null;
+    }
+
+    private static final java.util.regex.Pattern ARCH_PAIR = java.util.regex.Pattern.compile("^1 \"([^\"]+)\" monster \\+ 1 \"([^\"]+)\" monster");
 
     private static final java.util.regex.Pattern ARCH_ATTR = java.util.regex.Pattern.compile("^1 \"([^\"]+)\" monster \\+ 1 ([A-Z]+|[A-Z][a-z-]+(?=-Type))(?:-Type)? monster");
 
@@ -247,7 +258,7 @@ public final class MaterialRules {
         var group = N_OR_MORE_ARCHETYPE.matcher(fusion.text());
         if (group.find()) return Integer.parseInt(group.group(1));
         if (divine(fusion)) return 5;
-        if (sameNameRace(fusion) != null || pairOf(fusion) != null || archetypeAndAttribute(fusion) != null || fusion.text().startsWith(DRAGON_SYNCHRO_AND_WARRIOR)
+        if (archetypePair(fusion) != null || sameNameRace(fusion) != null || pairOf(fusion) != null || archetypeAndAttribute(fusion) != null || fusion.text().startsWith(DRAGON_SYNCHRO_AND_WARRIOR)
                 || synchroPairRace(fusion) != null || vanillaSynchroPair(fusion)) return 2;
         if (onlyCount(fusion) > 0) return onlyCount(fusion);
         var trio = NAMED_GROUP.matcher(fusion.text());
@@ -269,6 +280,8 @@ public final class MaterialRules {
         if (trio.find()) return m.isMonster() && m.name().contains(trio.group(3))
                 && (trio.group(2) == null || m.monster().race() == race(trio.group(2)));
         if (vanillaSynchroPair(fusion)) return fusion.monster().namedMaterials().contains(m.id()) || vanillaSynchro(m);
+        var both = archetypePair(fusion);
+        if (both != null) return m.isMonster() && (m.name().contains(both.group(1)) || m.name().contains(both.group(2)));
         var heroA = archetypeAndAttribute(fusion);
         if (heroA != null) return m.isMonster() && (archetypeOf(m, heroA) || attributeOf(m, heroA));
         if (onlyCount(fusion) > 0) return m.isMonster() && m.monster().race() == onlyRace(fusion);
@@ -377,12 +390,22 @@ public final class MaterialRules {
 
     /** Même règle avec les Niveaux actuels du Rituel ({@code need}) et des Sacrifices ({@code levels}) : A Legendary Ocean, Cost Down. */
     public static boolean ritual(CardData ritual, List<CardData> tributes, boolean exact, int need, List<Integer> levels) {
+        for (int i = 0; i < tributes.size(); i++) if (ritualForbids(ritual, tributes.get(i), levels.get(i))) return false;
         if (!isFrame(ritual, MonsterFrame.RITUAL) || tributes.isEmpty() || !allMonsters(tributes)) return false;
         if (tributes.stream().anyMatch(t -> !t.monster().hasLevel())) return false;
         int sum = levels.stream().mapToInt(Integer::intValue).sum();
         if (exact ? sum != need : sum < need) return false;
         for (int l : levels) if (sum - l >= need) return false;   // superflu
         return true;
+    }
+
+    private static final java.util.regex.Pattern RITUAL_WITHOUT = java.util.regex.Pattern.compile(
+            "Ritual Summoned,? without using (?:any Level (\\d+) monsters|\"([^\"]+)\")");
+
+    /** « Must be Ritual Summoned, without using any Level 7 monsters / without using "Nekroz of Brionac" » ({@code level} actuel). */
+    public static boolean ritualForbids(CardData ritual, CardData tribute, int level) {
+        var m = RITUAL_WITHOUT.matcher(ritual.text());
+        return m.find() && (m.group(1) != null ? level == Integer.parseInt(m.group(1)) : tribute.name().equals(m.group(2)));
     }
 
     private static final java.util.regex.Pattern ONE_TUNER_AND_NAMED = java.util.regex.Pattern.compile("1 Tuner \\+ \"([^\"]+)\"");
@@ -667,11 +690,17 @@ public final class MaterialRules {
     private static final java.util.regex.Pattern XYZ_OVER_TYPED = java.util.regex.Pattern.compile(
             "You can also Xyz Summon this card by using a Rank (\\d+) ([A-Za-z-]+)-Type Xyz Monster you control as the Xyz Material");
 
-    public static boolean onlyInMainPhase2(CardData xyz) { return XYZ_OVER_LOW.matcher(xyz.text()).find(); }
+    public static boolean onlyInMainPhase2(CardData xyz) {
+        return XYZ_OVER_LOW.matcher(xyz.text()).find() || XYZ_OVER_EXCEPT.matcher(xyz.text()).find();
+    }
+
+    /** « During your Main Phase 2, you can also … by using a "X" Xyz Monster you control as the Xyz Material, except "Y" » (Constellar Diamond). */
+    private static final java.util.regex.Pattern XYZ_OVER_EXCEPT = java.util.regex.Pattern.compile(
+            "During your Main Phase 2, you can also Xyz Summon this card by using a \"([^\"]+)\" Xyz Monster you control as the Xyz Material, except \"([^\"]+)\"");
 
     /** « … by using a "Constellar" Xyz Monster you control as the Xyz Material, other than "…" » (Ptolemy M7). */
     private static final java.util.regex.Pattern XYZ_OVER_NAMED = java.util.regex.Pattern.compile(
-            "You can also Xyz Summon this card by using a \"([^\"]+)\" Xyz Monster you control as the Xyz Material, other than \"([^\"]+)\"");
+            "You can also Xyz Summon this card by using a \"([^\"]+)\" Xyz Monster you control as the Xyz Material(?:, other than \"([^\"]+)\")?");
 
     /** « cannot be used as an Xyz Material …, except for the Xyz Summon of a "Constellar" monster » (Constellar Siat). */
     private static final java.util.regex.Pattern XYZ_ONLY_FOR =
@@ -679,7 +708,7 @@ public final class MaterialRules {
 
     public static boolean xyzOverNamed(CardData xyz, CardData material) {
         var m = XYZ_OVER_NAMED.matcher(xyz.text());
-        return m.find() && material.isMonster() && material.monster().isXyz()
+        return m.find() && material.isMonster() && material.monster().isXyz() && !noXyzMaterial(material)
                 && material.name().contains(m.group(1)) && !material.name().equals(m.group(2));
     }
 
@@ -688,9 +717,24 @@ public final class MaterialRules {
         return xyzOver(xyz, material, material.isMonster() && material.monster().isXyz() ? material.monster().rank() : 0);
     }
 
+    /** « … by detaching 1 Xyz Material from a Rank 5 Xyz Monster you control, then using that Xyz Monster » (Number 21). */
+    private static final java.util.regex.Pattern XYZ_OVER_DETACH = java.util.regex.Pattern.compile(
+            "You can also Xyz Summon this card by detaching 1 Xyz Material from a Rank (\\d+) Xyz Monster you control, then using that Xyz Monster");
+
+    public static boolean xyzOverDetaches(CardData xyz) { return XYZ_OVER_DETACH.matcher(xyz.text()).find(); }
+
+    /** « Cannot be used as an Xyz Material for an Xyz Summon » (Number 95). */
+    private static boolean noXyzMaterial(CardData m) { return m.text().contains("Cannot be used as an Xyz Material for an Xyz Summon"); }
+
     /** Avec le Rang actuel du Matériel (réduit par Yellow-Bellied Oni). */
     public static boolean xyzOver(CardData xyz, CardData material, int rank) {
+        if (noXyzMaterial(material)) return false;
         if (xyzOverNamed(xyz, material)) return true;
+        var except = XYZ_OVER_EXCEPT.matcher(xyz.text());
+        if (except.find()) return material.isMonster() && material.monster().isXyz()
+                && material.name().contains(except.group(1)) && !material.name().equals(except.group(2));
+        var detach = XYZ_OVER_DETACH.matcher(xyz.text());
+        if (detach.find()) return material.isMonster() && material.monster().isXyz() && rank == Integer.parseInt(detach.group(1));
         var typed = XYZ_OVER_TYPED.matcher(xyz.text());
         if (typed.find()) return material.isMonster() && material.monster().isXyz()
                 && rank == Integer.parseInt(typed.group(1)) && material.monster().race() == race(typed.group(2));
@@ -709,7 +753,7 @@ public final class MaterialRules {
     /** Même règle avec les Niveaux ACTUELS des matériels (0 = pas de Niveau : Xyz, Lien). */
     public static boolean xyz(CardData xyz, List<CardData> materials, List<Integer> levels) {
         XyzLine line = xyzLine(xyz);
-        if (materials.stream().anyMatch(MaterialRules::noExtraMaterial)) return false;
+        if (materials.stream().anyMatch(m -> noExtraMaterial(m) || noXyzMaterial(m))) return false;
         for (CardData mat : materials) {                                                            // Constellar Siat
             var only = XYZ_ONLY_FOR.matcher(mat.text());
             if (only.find() && !xyz.name().contains(only.group(1))) return false;

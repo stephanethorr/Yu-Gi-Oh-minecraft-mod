@@ -46,6 +46,8 @@ class CardTextAuditTest {
 
     /** « id:motclé » ou « id:nombre » → raison (relue à la main). */
     static final Map<String, String> EXCEPTIONS = Map.ofEntries(
+            Map.entry("51194046:000", "Qliphort Monolith : texte d'ambiance (message d'erreur), aucun effet"),
+            Map.entry("51194046:666", "Qliphort Monolith : texte d'ambiance (message d'erreur), aucun effet"),
             Map.entry("20292186:destroy", "Artifact : « détruite » est la condition de retour, l'effet ne détruit rien"),
             Map.entry("48086335:destroy", "Artifact : « détruite » est la condition de retour"),
             Map.entry("11475049:destroy", "Artifact : « détruite » est la condition de retour"),
@@ -109,6 +111,7 @@ class CardTextAuditTest {
             Map.entry("98719226:300", "Compteurs A : perte appliquée par le moteur (aCounterLoss)"),
             Map.entry("51192573:300", "Compteurs A : perte appliquée par le moteur (aCounterLoss)"),
             Map.entry("74367458:special summon", "condition « Normal or Special Summoned », pas une Invocation"),
+            Map.entry("14799437:and if you do, banish", "Infernoid Onuncu : annule l'activation puis bannit la carte, rien n'est détruit"),
             Map.entry("55599882:and if you do, banish", "Bujintervention : bannit le monstre déjà détruit au combat, puis les homonymes (rien n'est détruit par l'effet)"),
             Map.entry("61488417:and if you do, banish", "Chiwen : « banish it when it leaves the field » (banishWhenItLeaves), pas un envoi immédiat"),
             Map.entry("96930127:and if you do, banish", "Chain Dog : « banish it when it leaves the field » (banishWhenItLeaves), pas un envoi immédiat"),
