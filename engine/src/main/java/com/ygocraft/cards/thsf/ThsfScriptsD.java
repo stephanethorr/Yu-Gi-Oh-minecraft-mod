@@ -55,7 +55,7 @@ final class ThsfScriptsD {
 
     /** « During the End Phase, if this card was Normal / Special Summoned this turn: Return it to the hand. » */
     private static EffectDefinition returnAtEndPhase(boolean normal) {
-        return on("homeward", EffectType.TRIGGER).oncePerTurn()
+        return on("yos_home", EffectType.TRIGGER).oncePerTurn()
                 .when((ctx, e) -> {
                     if (!(e instanceof DuelEvent.PhaseChanged p) || p.phase() != Phase.END || p.step() != null || p.timing() != null
                             || !up(ctx.source())) return false;
@@ -68,7 +68,7 @@ final class ThsfScriptsD {
 
     /** « If this card is Normal Summoned, you can: Immediately after this effect resolves, Normal Summon 1 "Yosenju" monster… » */
     private static EffectDefinition chain(String self) {
-        return on("follow", EffectType.TRIGGER).optional()
+        return on("yos_follow", EffectType.TRIGGER).optional()
                 .when((ctx, e) -> summonedSelf(ctx, e, true) && !summonable(ctx, self).isEmpty())
                 .resolve(ctx -> ctx.normalSummonNow(c -> yosenju(c) && !Filters.hasName(c, self), false)).build();
     }
@@ -79,7 +79,7 @@ final class ThsfScriptsD {
 
     /** « If this card is Normal Summoned: Change it to Defense Position. » (obligatoire) */
     private static EffectDefinition defendOnSummon() {
-        return on("brace", EffectType.TRIGGER)
+        return on("yos_brace", EffectType.TRIGGER)
                 .when((ctx, e) -> summonedSelf(ctx, e, true) && ctx.source().position().isAttack())
                 .resolve(ctx -> {
                     if (up(ctx.source()) && ctx.source().position().isAttack())
@@ -90,7 +90,7 @@ final class ThsfScriptsD {
     static void register(CardScriptRegistry r) {
         // Mayosenju Daibak
         add(r, 93368494L,
-                on("pend_rally", EffectType.TRIGGER).optional()
+                on("pend_mayo_rally", EffectType.TRIGGER).optional()
                         .when((ctx, e) -> e instanceof DuelEvent.AttackDeclared a && ctx.state().card(a.attackerUid()) != null
                                 && myYosenju(ctx, ctx.state().card(a.attackerUid())))
                         .resolve(ctx -> {
@@ -100,7 +100,7 @@ final class ThsfScriptsD {
                         }).build(),
                 on("pendulum_only", EffectType.CONTINUOUS).restriction(RestrictionKind.SPECIAL_SUMMONED_ONLY_BY_PENDULUM, Filters.self()).build(),
                 on("unstoppable", EffectType.CONTINUOUS).restriction(RestrictionKind.PENDULUM_SUMMON_CANNOT_BE_NEGATED, Filters.self()).build(),
-                on("gale", EffectType.TRIGGER).optional().allowedInDamageStep().threatensMonsters(MonsterThreat.TARGETED_MONSTER)
+                on("mayo_gale", EffectType.TRIGGER).optional().allowedInDamageStep().threatensMonsters(MonsterThreat.TARGETED_MONSTER)
                         .when((ctx, e) -> summonedSelf(ctx, e, false))
                         .target(new Targeting(1, 2, (ctx, c) -> c.zone().isOnField(), null))
                         .resolve(ctx -> ctx.targets().stream().filter(t -> ctx.isStillValidTarget(t) && t.zone().isOnField())
@@ -108,13 +108,13 @@ final class ThsfScriptsD {
                 returnAtEndPhase(false));
         // Yosenju Misak
         add(r, 39853199L,
-                on("cleave", EffectType.TRIGGER).optional().allowedInDamageStep().threatensMonsters(MonsterThreat.ANY_MONSTER)
+                on("yos_cleave", EffectType.TRIGGER).optional().allowedInDamageStep().threatensMonsters(MonsterThreat.ANY_MONSTER)
                         .when((ctx, e) -> e instanceof DuelEvent.PhaseChanged p && p.timing() == DamageStepTiming.START && victim(ctx) != null)
                         .resolve(ctx -> {
                             CardInstance v = victim(ctx);
                             if (v != null) ctx.destroy(v);
                         }).build(),
-                on("strike", EffectType.TRIGGER).optional().destroysTargets().destroysSpellTraps(ctx -> true)
+                on("yos_strike", EffectType.TRIGGER).optional().destroysTargets().destroysSpellTraps(ctx -> true)
                         .threatensMonsters(MonsterThreat.TARGETED_MONSTER)
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && s.type() == SummonType.PENDULUM)
                         .target(Targeting.exactly(1, (ctx, c) -> c.zone().isOnField() && c.controller() == ctx.opponent()))
@@ -122,10 +122,10 @@ final class ThsfScriptsD {
                 returnAtEndPhase(false));
         // Yosenju Kama 1
         add(r, 65247798L, chain(KAMA1),
-                on("gust", EffectType.IGNITION).threatensMonsters(MonsterThreat.TARGETED_MONSTER)
-                        .condition(ctx -> up(ctx.source()) && !ctx.usedWhileFaceUp("gust")
+                on("yos_gust", EffectType.IGNITION).threatensMonsters(MonsterThreat.TARGETED_MONSTER)
+                        .condition(ctx -> up(ctx.source()) && !ctx.usedWhileFaceUp("yos_gust")
                                 && ctx.state().player(ctx.controller()).monsters().stream().anyMatch(c -> c != ctx.source() && myYosenju(ctx, c)))
-                        .cost(Cost.of(ctx -> true, ctx -> ctx.markUsedWhileFaceUp("gust")))
+                        .cost(Cost.of(ctx -> true, ctx -> ctx.markUsedWhileFaceUp("yos_gust")))
                         .target(Targeting.exactly(1, (ctx, c) -> c.zone().isOnField() && c.isFaceUp() && c.controller() == ctx.opponent()))
                         .resolve(ctx -> {
                             CardInstance t = ctx.target(0);
@@ -141,7 +141,7 @@ final class ThsfScriptsD {
                 returnAtEndPhase(true));
         // Yosenju Kama 3
         add(r, 28630501L, chain(KAMA3),
-                on("scout", EffectType.TRIGGER).optional().canMissTiming().hardOncePerTurn().allowedInDamageStep()
+                on("yos_scout", EffectType.TRIGGER).optional().canMissTiming().hardOncePerTurn().allowedInDamageStep()
                         .when((ctx, e) -> {
                             if (!(e instanceof DuelEvent.BattleDamage d) || d.player() != ctx.opponent() || d.sourceUid() == ctx.source().uid
                                     || !up(ctx.source())) return false;
@@ -159,7 +159,7 @@ final class ThsfScriptsD {
                         (ctx, c) -> c != ctx.source() && up(ctx.source()) && myYosenju(ctx, c)).build());
         // Yosenju Shinchu R
         add(r, 91420254L,
-                on("pend_surge", EffectType.IGNITION).oncePerTurn()
+                on("pend_yos_surge", EffectType.IGNITION).oncePerTurn()
                         .condition(ctx -> ctx.pendulumScale(ctx.source()) != 11 && inPendulum(ctx, ctx.source())
                                 && ctx.state().player(ctx.controller()).pendulumScales().stream().anyMatch(c -> c != ctx.source() && yosenju(c)))
                         .resolve(ctx -> {

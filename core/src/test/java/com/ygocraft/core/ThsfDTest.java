@@ -64,16 +64,16 @@ class ThsfDTest {
         RealDuel d = turn(1);
         CardInstance k1 = d.monster(KAMA1, 0);
         CardInstance foe = d.monster(FILLER, 1), hidden = d.setCard("Trap Hole", 1);
-        assertTrue(d.offer(0, k1, "gust").isEmpty(), "pas d'autre « Yosenju »");
+        assertTrue(d.offer(0, k1, "yos_gust").isEmpty(), "pas d'autre « Yosenju »");
         d.monster(KAMA2, 0);
-        var offer = d.offer(0, k1, "gust").orElseThrow();
+        var offer = d.offer(0, k1, "yos_gust").orElseThrow();
         assertFalse(offer.targetCandidates().contains(hidden.uid));
-        d.activate(0, k1, "gust", foe);
+        d.activate(0, k1, "yos_gust", foe);
         d.passAll();
         assertEquals(ZoneType.HAND, zone(d, foe));
         d.monster(FILLER, 1);
         d.advanceTo(3, Phase.MAIN1);
-        assertTrue(d.offer(0, k1, "gust").isEmpty(), "plus jamais tant qu'il reste face recto");
+        assertTrue(d.offer(0, k1, "yos_gust").isEmpty(), "plus jamais tant qu'il reste face recto");
     }
 
     @Test
@@ -170,7 +170,7 @@ class ThsfDTest {
         d.e.state().player(0).setPendulumSummonUsed(false);
         // Échelles 3 et 5 : Niveau 4 seulement ; on monte R à 11 pour permettre le Niveau 6
         CardInstance r = d.e.state().player(0).pendulumScales().get(1);
-        d.activate(0, r, "pend_surge");
+        d.activate(0, r, "pend_yos_surge");
         d.passAll();
         assertEquals(11, d.e.pendulumScale(r.uid));
         pendulum(d, high);
@@ -201,7 +201,7 @@ class ThsfDTest {
         emptyHand(d, 0);
         CardInstance l = scale(d, L, 0);
         CardInstance r = scale(d, R, 0);
-        d.activate(0, r, "pend_surge");
+        d.activate(0, r, "pend_yos_surge");
         d.passAll();
         CardInstance daibak = d.hand(DAIBAK, 0);
         CardInstance a = d.monster(FILLER, 1), b = d.setCard("Trap Hole", 1);
@@ -222,7 +222,7 @@ class ThsfDTest {
         emptyHand(d, 0);
         scale(d, L, 0);
         CardInstance r = scale(d, R, 0);
-        d.activate(0, r, "pend_surge");
+        d.activate(0, r, "pend_yos_surge");
         d.passAll();
         CardInstance daibak = d.hand(DAIBAK, 0);
         CardInstance judgment = d.setCard("Solemn Judgment", 1);
@@ -332,16 +332,16 @@ class ThsfDTest {
         RealDuel d = turn(1);
         emptyHand(d, 0);
         CardInstance r = scale(d, R, 0);
-        assertTrue(d.offer(0, r, "pend_surge").isEmpty(), "pas de « Yosenju » dans l'autre zone");
+        assertTrue(d.offer(0, r, "pend_yos_surge").isEmpty(), "pas de « Yosenju » dans l'autre zone");
         scale(d, L, 0);
-        d.activate(0, r, "pend_surge");
+        d.activate(0, r, "pend_yos_surge");
         d.passAll();
         assertEquals(11, d.e.pendulumScale(r.uid));
         CardInstance other = d.grave(FILLER, 0);
         CardInstance reborn = d.hand("Monster Reborn", 0);
         var offer = d.offer(0, reborn);
         assertTrue(offer.isEmpty() || !offer.get().targetCandidates().contains(other.uid), "non « Yosenju » interdit");
-        assertTrue(d.offer(0, r, "pend_surge").isEmpty());
+        assertTrue(d.offer(0, r, "pend_yos_surge").isEmpty());
         d.advanceTo(2, Phase.MAIN1);
         assertEquals(5, d.e.pendulumScale(r.uid));
     }
@@ -440,7 +440,7 @@ class ThsfDTest {
         CardInstance antra = d.monster("Infernoid Antra", 0);
         CardInstance foe = d.monster(KAMA1, 1);
         CardInstance move = d.setCard(MOVE, 1);
-        d.activate(0, antra, "bounce", foe);
+        d.activate(0, antra, "inf_bounce", foe);
         d.windowFor(1);
         d.activate(1, move);
         d.passAll();

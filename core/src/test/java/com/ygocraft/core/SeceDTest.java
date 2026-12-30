@@ -128,15 +128,15 @@ class SeceDTest {
         RealDuel d = turn(1);
         CardInstance antra = d.monster(ANTRA, 0);
         CardInstance foe = d.monster(FILLER, 1), hidden = d.setCard("Trap Hole", 1), mine = d.monster(FILLER, 0);
-        var offer = d.offer(0, antra, "bounce").orElseThrow();
+        var offer = d.offer(0, antra, "inf_bounce").orElseThrow();
         assertTrue(offer.targetCandidates().contains(foe.uid));
         assertFalse(offer.targetCandidates().contains(hidden.uid), "face verso");
         assertFalse(offer.targetCandidates().contains(mine.uid), "adversaire seulement");
-        d.activate(0, antra, "bounce", foe);
+        d.activate(0, antra, "inf_bounce", foe);
         d.passAll();
         assertEquals(ZoneType.HAND, zone(d, foe));
         d.monster(FILLER, 1);
-        assertTrue(d.offer(0, antra, "bounce").isEmpty(), "une fois par tour");
+        assertTrue(d.offer(0, antra, "inf_bounce").isEmpty(), "une fois par tour");
     }
 
     @Test
@@ -144,14 +144,14 @@ class SeceDTest {
         RealDuel d = turn(1);
         CardInstance antra = d.monster(ANTRA, 0), fodder = d.monster(FILLER, 0);
         CardInstance theirs = d.grave(FILLER, 1), mine = d.grave(FILLER, 0);
-        assertTrue(d.offer(0, antra, "exile").isEmpty(), "pas à votre tour (Antra)");
+        assertTrue(d.offer(0, antra, "inf_exile").isEmpty(), "pas à votre tour (Antra)");
         d.advanceTo(2, Phase.MAIN1);
         d.ok(1, new Action.NextPhase());
         d.windowFor(0);
-        var offer = d.offer(0, antra, "exile").orElseThrow();
+        var offer = d.offer(0, antra, "inf_exile").orElseThrow();
         assertTrue(offer.targetCandidates().contains(theirs.uid));
         assertFalse(offer.targetCandidates().contains(mine.uid));
-        d.activate(0, antra, "exile", theirs);
+        d.activate(0, antra, "inf_exile", theirs);
         pick(d, fodder);
         d.passAll();
         assertEquals(ZoneType.BANISHED, zone(d, theirs));
@@ -165,7 +165,7 @@ class SeceDTest {
         CardInstance theirs = d.grave(FILLER, 1);
         d.ok(1, new Action.NextPhase());
         d.windowFor(0);
-        d.activate(0, antra, "exile", theirs);
+        d.activate(0, antra, "inf_exile", theirs);
         if (d.decision() instanceof PendingDecision.SelectCards) pick(d, antra);
         d.e.state().moveCard(theirs, ZoneType.HAND, 1, -1);          // partie avant la résolution
         d.passAll();
@@ -178,14 +178,14 @@ class SeceDTest {
         RealDuel d = turn(3);
         CardInstance h = d.monster(HARMADIK, 0);
         CardInstance mine = d.monster(FILLER, 0), foe = d.monster(FILLER, 1, BattlePosition.FACE_DOWN_DEFENSE);
-        var offer = d.offer(0, h, "smite").orElseThrow();
+        var offer = d.offer(0, h, "inf_smite").orElseThrow();
         assertTrue(offer.targetCandidates().contains(mine.uid), "n'importe quel monstre du Terrain");
         assertTrue(offer.targetCandidates().contains(foe.uid));
-        d.activate(0, h, "smite", foe);
+        d.activate(0, h, "inf_smite", foe);
         d.passAll();
         assertEquals(ZoneType.GRAVEYARD, zone(d, foe));
         d.monster(FILLER, 1);
-        assertTrue(d.offer(0, h, "smite").isEmpty(), "une fois par tour");
+        assertTrue(d.offer(0, h, "inf_smite").isEmpty(), "une fois par tour");
         d.toBattle(3);
         assertFalse(d.submit(0, new Action.DeclareAttack(h.uid, d.e.state().player(1).monsters().getFirst().uid)).accepted(),
                 "ne peut pas attaquer ce tour");
@@ -202,19 +202,19 @@ class SeceDTest {
         d.passAll();
         d.ok(0, new Action.NextPhase());
         d.settle();
-        assertTrue(d.offer(0, h, "smite").isEmpty());
+        assertTrue(d.offer(0, h, "inf_smite").isEmpty());
     }
 
     @Test
     void patrulea_detruit_une_magie_piege() {
         RealDuel d = turn(1);
         CardInstance p = d.monster(PATRULEA, 0);
-        assertTrue(d.offer(0, p, "shatter").isEmpty(), "aucune Magie/Piège");
+        assertTrue(d.offer(0, p, "inf_shatter").isEmpty(), "aucune Magie/Piège");
         CardInstance trap = d.setCard("Trap Hole", 1);
         CardInstance foe = d.monster(FILLER, 1);
-        var offer = d.offer(0, p, "shatter").orElseThrow();
+        var offer = d.offer(0, p, "inf_shatter").orElseThrow();
         assertFalse(offer.targetCandidates().contains(foe.uid));
-        d.activate(0, p, "shatter", trap);
+        d.activate(0, p, "inf_shatter", trap);
         d.passAll();
         assertEquals(ZoneType.GRAVEYARD, zone(d, trap));
     }
@@ -330,7 +330,7 @@ class SeceDTest {
         int hand = d.handSize(1);
         d.activate(1, pot);
         d.windowFor(0);
-        d.activate(0, onuncu, "negate");
+        d.activate(0, onuncu, "inf_negate");
         pick(d, fodder);
         d.passAll();
         assertEquals(ZoneType.BANISHED, zone(d, pot));
@@ -344,9 +344,9 @@ class SeceDTest {
         CardInstance onuncu = d.monster(ONUNCU, 1);
         CardInstance antra = d.monster(ANTRA, 0);
         CardInstance foe = d.monster(FILLER, 1);
-        d.activate(0, antra, "bounce", foe);
+        d.activate(0, antra, "inf_bounce", foe);
         d.windowFor(1);
-        assertTrue(d.offer(1, onuncu, "negate").isEmpty());
+        assertTrue(d.offer(1, onuncu, "inf_negate").isEmpty());
     }
 
     // ------------------------------------------------------------------ Yosenju Magat / Tsujik
@@ -393,13 +393,13 @@ class SeceDTest {
         CardInstance other = d.monster(FILLER, 0), foeYosen = d.monster(MAGAT, 1);
         normal(d, 0, t);
         d.passAll();
-        var offer = d.offer(0, t, "blade_field").orElseThrow();
+        var offer = d.offer(0, t, "yos_blade_field").orElseThrow();
         assertTrue(offer.targetCandidates().contains(foeYosen.uid), "n'importe quel « Yosenju » du Terrain");
         assertFalse(offer.targetCandidates().contains(other.uid));
-        d.activate(0, t, "blade_field", t);
+        d.activate(0, t, "yos_blade_field", t);
         d.passAll();
         assertEquals(2000, d.atk(t));
-        assertTrue(d.offer(0, t, "blade_field").isEmpty(), "une fois par tour");
+        assertTrue(d.offer(0, t, "yos_blade_field").isEmpty(), "une fois par tour");
         d.advanceTo(2, Phase.MAIN1);
         assertEquals(ZoneType.HAND, zone(d, t));
     }
@@ -409,14 +409,14 @@ class SeceDTest {
         RealDuel d = turn(3);
         CardInstance t = d.hand(TSUJIK, 0);
         CardInstance mine = d.monster(MAGAT, 0), foe = d.monster("Summoned Skull", 1);       // 2000 contre 2500
-        assertTrue(d.offer(0, t, "blade_hand").isEmpty(), "pas hors combat");
+        assertTrue(d.offer(0, t, "yos_blade_hand").isEmpty(), "pas hors combat");
         d.toBattle(3);
         attack(d, mine, foe);
         boolean used = false;
         for (int i = 0; i < 30 && !used; i++) {
-            if (d.decision() instanceof PendingDecision.RespondWindow w && w.player() == 0 && d.offer(0, t, "blade_hand").isPresent()
+            if (d.decision() instanceof PendingDecision.RespondWindow w && w.player() == 0 && d.offer(0, t, "yos_blade_hand").isPresent()
                     && d.e.state().damageTiming() != null) {
-                d.activate(0, t, "blade_hand");
+                d.activate(0, t, "yos_blade_hand");
                 used = true;
             } else d.settleOneForTest();
         }
@@ -436,7 +436,7 @@ class SeceDTest {
         d.toBattle(3);
         attack(d, mine, null);
         for (int i = 0; i < 15 && !(d.decision() instanceof PendingDecision.OpenGameState); i++) {
-            assertTrue(d.offer(0, t, "blade_hand").isEmpty());
+            assertTrue(d.offer(0, t, "yos_blade_hand").isEmpty());
             d.settleOneForTest();
         }
     }

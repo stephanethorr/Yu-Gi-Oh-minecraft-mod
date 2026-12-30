@@ -71,7 +71,7 @@ final class SeceScriptsD {
 
     /** « You can Tribute 1 monster, then target 1 card in your opponent's GY; banish it. » */
     private static EffectDefinition banishEffect(boolean oppTurnOnly) {
-        return on("exile", EffectType.QUICK).oncePerTurn()
+        return on("inf_exile", EffectType.QUICK).oncePerTurn()
                 .condition(ctx -> onFieldUp(ctx.source()) && (!oppTurnOnly || ctx.state().turnPlayer() == ctx.opponent())
                         && ctx.canBanishFromGraveyard())
                 .cost(tributeOne())
@@ -105,7 +105,7 @@ final class SeceScriptsD {
     static void register(CardScriptRegistry r) {
         // Infernoid Antra
         r.register(new SimpleScript(26034577L, nomi(1, true,
-                on("bounce", EffectType.IGNITION).oncePerTurn().condition(ctx -> onFieldUp(ctx.source()))
+                on("inf_bounce", EffectType.IGNITION).oncePerTurn().condition(ctx -> onFieldUp(ctx.source()))
                         .threatensMonsters(MonsterThreat.TARGETED_MONSTER)
                         .target(Targeting.exactly(1, (ctx, c) -> c.zone().isOnField() && c.isFaceUp() && c.controller() == ctx.opponent()))
                         .resolve(ctx -> {
@@ -114,12 +114,12 @@ final class SeceScriptsD {
                         }).build())));
         // Infernoid Harmadik / Patrulea
         r.register(new SimpleScript(52038272L, nomi(1, true,
-                strike("smite", (ctx, c) -> c.zone() == ZoneType.MONSTER_ZONE, false))));
+                strike("inf_smite", (ctx, c) -> c.zone() == ZoneType.MONSTER_ZONE, false))));
         r.register(new SimpleScript(89423971L, nomi(1, true,
-                strike("shatter", Filters.spellTrapOnField(), true))));
+                strike("inf_shatter", Filters.spellTrapOnField(), true))));
         // Infernoid Piaty : dommages de combat en attaquant un monstre → 1 carte au hasard de la main adverse au Cimetière.
         r.register(new SimpleScript(25811989L, nomi(2, false,
-                on("pluck", EffectType.TRIGGER).optional().allowedInDamageStep()
+                on("inf_pluck", EffectType.TRIGGER).optional().allowedInDamageStep()
                         .when((ctx, e) -> e instanceof DuelEvent.BattleDamage d && d.player() == ctx.opponent()
                                 && d.sourceUid() == ctx.source().uid && ctx.attacker() == ctx.source() && ctx.attackTarget() != null
                                 && !ctx.state().player(ctx.opponent()).hand().isEmpty())
@@ -134,7 +134,7 @@ final class SeceScriptsD {
                             && ctx.attackTarget() != null && ctx.attackTarget().controller() == ctx.opponent())
                         ctx.setCardCounter(ctx.source(), ATTACKED, ctx.state().turnNumber());
                 }).build(),
-                on("devour", EffectType.TRIGGER).optional().oncePerTurn().destroysSpellTraps(ctx -> true)
+                on("inf_devour", EffectType.TRIGGER).optional().oncePerTurn().destroysSpellTraps(ctx -> true)
                         .threatensMonsters(MonsterThreat.ANY_MONSTER)
                         .when((ctx, e) -> e instanceof DuelEvent.PhaseChanged p && p.phase() == Phase.BATTLE && p.step() == BattleStep.END
                                 && onFieldUp(ctx.source()) && ctx.cardCounter(ctx.source(), ATTACKED) == ctx.state().turnNumber())
@@ -144,7 +144,7 @@ final class SeceScriptsD {
                         }).build())));
         // Infernoid Attondel : détruit un monstre au combat (envoyé au Cimetière) → seconde attaque.
         r.register(new SimpleScript(88301393L, nomi(2, false,
-                on("again", EffectType.TRIGGER).optional().allowedInDamageStep()
+                on("inf_again", EffectType.TRIGGER).optional().allowedInDamageStep()
                         .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.byBattle() && onFieldUp(ctx.source())
                                 && ctx.attacker() == ctx.source() && ctx.cardCounter(ctx.source(), AGAIN) != ctx.state().turnNumber()
                                 && ctx.destroyedByBattleThisTurn(ctx.source()).stream().anyMatch(c -> c.uid == d.uid()
@@ -159,7 +159,7 @@ final class SeceScriptsD {
 
         // Yosenju Magat
         add(r, 49249907L,
-                on("call", EffectType.TRIGGER).optional().specialSummons()
+                on("yos_call", EffectType.TRIGGER).optional().specialSummons()
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid
                                 && (s.type() == SummonType.NORMAL || s.type() == SummonType.TRIBUTE)
                                 && ctx.state().player(ctx.controller()).freeMonsterZone() >= 0 && !magatPool(ctx).isEmpty())
@@ -173,7 +173,7 @@ final class SeceScriptsD {
                 returnAtEndPhase(false));
         // Yosenju Tsujik
         add(r, 25244515L,
-                on("blade_hand", EffectType.QUICK).fromHand().allowedInDamageStep().hardOncePerTurn()
+                on("yos_blade_hand", EffectType.QUICK).fromHand().allowedInDamageStep().hardOncePerTurn()
                         .condition(ctx -> ctx.source().zone() == ZoneType.HAND && ctx.damageNotYetCalculated() && fighter(ctx) != null)
                         .cost(Cost.sending(Cost.of(ctx -> !ctx.isRuleActive(RestrictionKind.NO_DISCARD_COSTS), ctx -> {
                             ctx.setCostValue(fighter(ctx).uid);
@@ -184,7 +184,7 @@ final class SeceScriptsD {
                             if (m != null && onFieldUp(m) && m.controller() == ctx.controller())
                                 ctx.modifyStatsUntil(m, 1000, 0, EffectContext.Until.END_OF_TURN);
                         }).build(),
-                on("blade_field", EffectType.IGNITION).hardOncePerTurn().condition(ctx -> onFieldUp(ctx.source()))
+                on("yos_blade_field", EffectType.IGNITION).hardOncePerTurn().condition(ctx -> onFieldUp(ctx.source()))
                         .target(Targeting.exactly(1, (ctx, c) -> onFieldUp(c) && yosenju(c)))
                         .resolve(ctx -> {
                             CardInstance t = ctx.target(0);
@@ -214,10 +214,10 @@ final class SeceScriptsD {
 
     private static List<EffectDefinition> nomi3() {
         List<EffectDefinition> out = nomi(3, false,
-                on("purge", EffectType.TRIGGER).optional().canMissTiming().threatensMonsters(MonsterThreat.ANY_MONSTER)
+                on("inf_purge", EffectType.TRIGGER).optional().canMissTiming().threatensMonsters(MonsterThreat.ANY_MONSTER)
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && !others(ctx).isEmpty())
                         .resolve(ctx -> ctx.destroyAll(others(ctx))).build(),
-                on("negate", EffectType.QUICK).oncePerTurn().allowedInDamageStep().destroysSpellTraps(ctx -> false)
+                on("inf_negate", EffectType.QUICK).oncePerTurn().allowedInDamageStep().destroysSpellTraps(ctx -> false)
                         .condition(ctx -> onFieldUp(ctx.source()) && spellTrap(ctx))
                         .cost(tributeOne())
                         .resolve(ctx -> {
@@ -227,7 +227,7 @@ final class SeceScriptsD {
                             if (ctx.state().card(c.uid) == c && (c.zone().isOnField() || c.zone() == ZoneType.GRAVEYARD
                                     && link.effect().key().startsWith("grave_"))) ctx.banish(c);
                         }).build());
-        out.removeIf(d -> d.key().equals("exile"));      // Onuncu n'a pas l'effet de bannissement du Cimetière
+        out.removeIf(d -> d.key().equals("inf_exile"));      // Onuncu n'a pas l'effet de bannissement du Cimetière
         return out;
     }
 
@@ -250,7 +250,7 @@ final class SeceScriptsD {
 
     /** « During the End Phase, if this card was Normal / Special Summoned this turn: Return it to the hand. » */
     static EffectDefinition returnAtEndPhase(boolean normal) {
-        return on("homeward", EffectType.TRIGGER).oncePerTurn()
+        return on("yos_home", EffectType.TRIGGER).oncePerTurn()
                 .when((ctx, e) -> e instanceof DuelEvent.PhaseChanged p && p.phase() == Phase.END && p.step() == null && p.timing() == null
                         && summonedThatWay(ctx, normal))
                 .resolve(ctx -> { if (ctx.source().zone() == ZoneType.MONSTER_ZONE && ctx.source().isFaceUp()) ctx.returnToHand(ctx.source()); })
