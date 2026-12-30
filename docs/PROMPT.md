@@ -9,15 +9,16 @@ CAP : TOUTES les cartes, dans l'ordre de sortie, Pendules et Liens compris. Le p
 NeoForge) vient seulement une fois toutes les cartes faites.
 
 AVANT : CI de main verte.
-D'ABORD (consigne du propriétaire, 2026-12-29, il ne s'en sert pas) : SUPPRIME les decks de test : commande /decktest,
-ygocraft/test_decks.json, ManualTestDecksTest, CLAUDE.md règle 18 et toute mention (docs, AGENT_CONSIGNES). N'en crée plus.
-Retire ensuite cette consigne du prompt suivant.
 Prochaine ligne : la première de ordre_chronologique.md, puis la liste, sans trou.
 tools/import-lot.py, branche neuve lot/base-<set>, tools/split-lots.py, docs/AGENT_CONSIGNES.md,
 prompts de 3 lignes aux agents avec ton id de session. Prompts, messages et rapports entre agents EN FRANÇAIS (CLAUDE.md, règle 20).
 Agents de cartes et de vérification : modèle sonnet, effort low, réglés à chaque lancement.
 Attends le rapport de CHAQUE agent (compte-les par nom de lot) avant de fusionner.
 Interfaces : tout nouvel écran ou bouton passe par mod/client/api/Theme (docs/UI_NETWORK.md §6).
+
+PENDULES (depuis Duelist Alliance) : moteur et écran faits, mais aucun duel de test client joue une Pendule de bout en bout
+(captures sur vue préparée). Ajoute-le à DuelScreenClientTest (Échelles, Invocation, destruction → Extra Deck, réinvocation),
+corrige ce qu'il trouve et montre les captures au propriétaire (il ne peut pas tester ces cartes lui-même).
 
 EFFETS (priorité) : teste comme un joueur et dis comment ça rend à l'écran (effet proposé, cibles, bouton, depuis la
 main ET le Cimetière). Un effet du Cimetière s'active en cliquant la carte ET avec le bouton en bas à gauche.
