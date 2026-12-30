@@ -471,4 +471,38 @@ class DueaECardsTest {
         d.monster("Dimension Fortress Weapon", 1);
         assertFalse(d.canUse(0, x));
     }
+
+    @Test
+    void noSendingCostWhenTheCardWouldBeBanished() {
+        for (String seal : new String[] {"Macro Cosmos", "Dimensional Fissure"}) {
+            RealDuel d = main();
+            CardInstance x = dante(d);
+            field(d, seal, 1);
+            assertFalse(d.canUse(0, x), "Dante sous " + seal);
+        }
+        RealDuel d = main();
+        CardInstance balloons = field(d, BALLOONS, 0);
+        CardInstance monster = d.hand("Battle Ox", 0), spell = d.hand("Dark Hole", 0);
+        field(d, "Dimensional Fissure", 1);
+        d.activate(0, balloons);
+        var q = (PendingDecision.SelectCards) d.decision();
+        assertEquals(java.util.List.of(spell.uid), q.candidates(), "le monstre serait banni");
+        assertNotEquals(monster.uid, spell.uid);
+        RealDuel e = main();
+        CardInstance b = field(e, BALLOONS, 0);
+        e.hand("Dark Hole", 0);
+        field(e, "Macro Cosmos", 1);
+        assertFalse(e.canUse(0, b), "Wonder Balloons sous Macro Cosmos");
+    }
+
+    @Test
+    void burnerVisorNotProperlySummonedCannotUnequip() {       // EDOPro : limite de réanimation aussi en Zone Magie/Piège
+        RealDuel d = main();
+        CardInstance host = d.monster("Number 39: Utopia", 0), visor = d.monster(VISOR, 0);
+        d.activate(0, visor, host);
+        d.settle();
+        d.endTurn();
+        d.endTurn();
+        assertFalse(d.canUse(0, now(d, visor)));
+    }
 }

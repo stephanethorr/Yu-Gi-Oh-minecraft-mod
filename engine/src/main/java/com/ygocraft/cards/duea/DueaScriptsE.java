@@ -226,7 +226,7 @@ final class DueaScriptsE {
                         }),
                 on("visor#unequip", EffectType.IGNITION).oncePerTurn().specialSummons()
                         .condition(ctx -> ctx.source().zone() == ZoneType.SPELL_TRAP_ZONE && ctx.equippedMonster(ctx.source()) != null
-                                && room(ctx))
+                                && room(ctx) && ctx.canBeSpecialSummoned(ctx.source()))
                         .resolve(ctx -> {
                             if (ctx.source().zone() == ZoneType.SPELL_TRAP_ZONE && room(ctx))
                                 ctx.unequipAndSummon(ctx.source(), BattlePosition.FACE_UP_ATTACK);

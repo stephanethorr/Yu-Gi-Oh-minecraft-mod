@@ -8868,7 +8868,11 @@ public final class DuelEngine {
             return out;
         }
 
-        @Override public boolean canSendDeckToGraveyard() { return !cardRestrictionActive(EffectParts.RestrictionKind.NO_DECK_TO_GRAVEYARD); }
+        @Override public boolean canSendDeckToGraveyard() {
+            // tout le Deck, pas seulement le dessus : la réponse ne doit rien dire de l'ordre des cartes
+            return !cardRestrictionActive(EffectParts.RestrictionKind.NO_DECK_TO_GRAVEYARD)
+                    && state.player(controller).deck().stream().allMatch(this::canReachGraveyard);
+        }
 
         @Override public boolean sentToGraveyardThisTurn(CardInstance c) {
             for (int[] g : new int[][]{turnOtherGraves.get(c.uid), turnMonsterGraves.get(c.uid)})
@@ -9275,7 +9279,8 @@ public final class DuelEngine {
         }
 
         @Override public boolean canReachGraveyard(CardInstance c) {
-            return !restricted(c, EffectParts.RestrictionKind.BANISH_INSTEAD);
+            if (noBanishing() && !c.isToken()) return true;                         // Imperial Iron Wall
+            return !restricted(c, EffectParts.RestrictionKind.BANISH_INSTEAD) && !banishedIfItLeaves(c, ZoneType.GRAVEYARD);
         }
         @Override public boolean canBeTributed(CardInstance c) { return tributesAllowed() && !cannotBeTributed(c, false); }
 

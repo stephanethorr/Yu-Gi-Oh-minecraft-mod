@@ -127,7 +127,9 @@ public final class EffectParts {
             boolean discarding = promptKey.equals("ygocraft.select.discard_cost");
             boolean banishing = promptKey.startsWith("ygocraft.select.banish");     // par convention, les coûts qui bannissent
             boolean tributing = promptKey.startsWith("ygocraft.select.tribute");   // par convention, tous les choix de Sacrifice
-            java.util.function.Function<EffectContext, java.util.List<com.ygocraft.engine.state.CardInstance>> cards = !tributing
+            boolean sending = promptKey.equals("ygocraft.select.send_cost");     // « envoyer au Cimetière » : pas si la carte serait bannie
+            java.util.function.Function<EffectContext, java.util.List<com.ygocraft.engine.state.CardInstance>> cards = sending
+                    ? ctx -> candidates.apply(ctx).stream().filter(ctx::canReachGraveyard).toList() : !tributing
                     ? !banishing ? candidates : ctx -> ctx.canBanish() ? candidates.apply(ctx)
                             : candidates.apply(ctx).stream().filter(com.ygocraft.engine.state.CardInstance::isToken).toList()
                     : ctx -> tributable(ctx, candidates, count);
@@ -206,7 +208,7 @@ public final class EffectParts {
                 public void pay(EffectContext ctx) { one.pay(ctx); }
                 public boolean tributes() { return one.tributes(); }
                 public CostChoice choice(EffectContext ctx) {
-                    var cards = candidates.apply(ctx);
+                    var cards = one.choice(ctx).candidates();
                     return new CostChoice(promptKey, cards, 1, Math.min(max.applyAsInt(ctx), cards.size()));
                 }
                 public void pay(EffectContext ctx, java.util.List<com.ygocraft.engine.state.CardInstance> chosen) { payWith.accept(ctx, chosen); }
