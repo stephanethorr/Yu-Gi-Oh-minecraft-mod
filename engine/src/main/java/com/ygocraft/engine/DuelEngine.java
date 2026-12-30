@@ -4043,6 +4043,10 @@ public final class DuelEngine {
         if (targetUid == Action.DeclareAttack.DIRECT && restricted(atk, EffectParts.RestrictionKind.CANNOT_ATTACK_DIRECTLY)) return E_CANNOT_ATTACK;
         if (targetUid == Action.DeclareAttack.DIRECT && atk.attacksThisTurn() > 0 && atk.uid != replayAttacker
                 && restricted(atk, EffectParts.RestrictionKind.ATTACKS_MONSTERS_PER_FUSION_MATERIAL)) return E_CANNOT_ATTACK;   // seulement les monstres
+        if (targetUid == Action.DeclareAttack.DIRECT && atk.attacksThisTurn() > 0 && atk.uid != replayAttacker
+                && (restricted(atk, EffectParts.RestrictionKind.TWO_ATTACKS_ON_MONSTERS) || restricted(atk, EffectParts.RestrictionKind.THREE_ATTACKS_ON_MONSTERS))
+                && !restricted(atk, EffectParts.RestrictionKind.SECOND_ATTACK) && !restricted(atk, EffectParts.RestrictionKind.THIRD_ATTACK))
+            return E_CANNOT_ATTACK;
         for (EffectDefinition ef : effectsOf(atk)) {          // coût d'attaque (ex. Dark Elf : 1000 LP)
             if (ef.attackCost() == null) continue;
             if (!ef.attackCost().canPay().test(new Ctx(atk, player, List.of()))) return E_CANNOT_ATTACK;
@@ -4564,6 +4568,8 @@ public final class DuelEngine {
         int[] second = cardCounters.get(atk.uid + ":" + EffectContext.SECOND_ATTACK_COUNTER);
         int base = restricted(atk, EffectParts.RestrictionKind.SECOND_ATTACK) || second != null && second[0] == atk.incarnation() ? 2 : 1;
         if (restricted(atk, EffectParts.RestrictionKind.THIRD_ATTACK)) base = 3;          // Hydra Viper
+        if (restricted(atk, EffectParts.RestrictionKind.TWO_ATTACKS_ON_MONSTERS)) base = Math.max(base, 2);
+        if (restricted(atk, EffectParts.RestrictionKind.THREE_ATTACKS_ON_MONSTERS)) base = 3;
         if (restricted(atk, EffectParts.RestrictionKind.ATTACKS_MONSTERS_PER_FUSION_MATERIAL)                  // Chimeratech Overdragon
                 && (atk.attacksThisTurn() == 0 || attackedTargets.containsKey(atk.uid))) base = Math.max(base, fusionMaterialCount(atk));
         if (restricted(atk, EffectParts.RestrictionKind.ATTACKS_PER_FUSION_MATERIAL)) base = Math.max(base, fusionMaterialCount(atk));   // Frightfur Wolf
@@ -6413,6 +6419,7 @@ public final class DuelEngine {
     private final Map<Integer, Integer> deckByMonster = new HashMap<>();   // Felis : envoyée du Deck par un effet de monstre (uid → incarnation)
     private final Map<Integer, Object[]> controlLinks = new HashMap<>(); // carte source → {monstre, incarnation, ancien contrôleur}
     private final Map<Integer, Integer> fusionMaterials = new HashMap<>(); // Matériel (uid) → incarnation au Cimetière
+    private final Map<Integer, Integer> pendulumFusions = new HashMap<>();   // Fusion (uid) → incarnation : faite avec un monstre Invoqué par Pendule
     private final Map<Integer, Object[]> fusions = new HashMap<>();      // Fusion (uid) → {incarnation, uids des Matériels}
 
     /** Ce qu'on sait d'une carte au moment où elle a quitté le Terrain, reporté sur sa nouvelle instance (Deck). */
@@ -7321,7 +7328,7 @@ public final class DuelEngine {
                 && !effectsNegated(c)) return originalAtk(c);
         FinalStat fin = finalStat(c, true);                          // Triangle Ecstasy Spark, Cybernetic Magician
         if (fin != null) return withFinal(c, fin, true);
-        int added = auraBonus(c, true, Set.of()) - negatedEquipBonus(c, true, Set.of());
+        int added = auraBonus(c, true, Set.of()) - negatedEquipBonus(c, true, Set.of()) + plus500(c);
         int atk = Math.max(0, statsReversed() ? originalAtk(c) - c.atkModifier() - added : Math.max(0, originalAtk(c) + c.atkModifier()) + added);
         if (c.zone() == ZoneType.MONSTER_ZONE)                       // Cyber Blader puis Mirror Wall (arrondi au supérieur)
             for (int n = restrictions(c, EffectParts.RestrictionKind.DOUBLE_ATK); n > 0; n--) atk *= 2;
@@ -7329,6 +7336,10 @@ public final class DuelEngine {
             for (int n = restrictions(c, EffectParts.RestrictionKind.HALVE_ATK); n > 0; n--) atk = (atk + 1) / 2;
         return atk;
     }
+    private int plus500(CardInstance c) {
+        return c.zone() == ZoneType.MONSTER_ZONE ? 500 * restrictions(c, EffectParts.RestrictionKind.STATS_PLUS_500) : 0;
+    }
+
     /** Super Crashbug : ATK et DEF actuelles échangées (deux échanges s'annulent). */
     private boolean statsSwapped(CardInstance c) {
         return c.zone() == ZoneType.MONSTER_ZONE && restrictions(c, EffectParts.RestrictionKind.SWAP_STATS) % 2 == 1;
@@ -7436,7 +7447,7 @@ public final class DuelEngine {
                 && !effectsNegated(c)) return originalStat(c, false);
         FinalStat fin = finalStat(c, false);
         if (fin != null) return withFinal(c, fin, false);
-        int added = auraBonus(c, false, Set.of()) - negatedEquipBonus(c, false, Set.of());
+        int added = auraBonus(c, false, Set.of()) - negatedEquipBonus(c, false, Set.of()) + plus500(c);
         int def = originalStat(c, false);
         def = Math.max(0, statsReversed() ? def - c.defModifier() - added : Math.max(0, def + c.defModifier()) + added);
         if (c.zone() == ZoneType.MONSTER_ZONE)
@@ -8789,6 +8800,10 @@ public final class DuelEngine {
         @Override public int pendulumScale(CardInstance c) { return scaleOf(c); }
 
         @Override public boolean destroyedByEffectOf(int uid, CardInstance by) { return Integer.valueOf(by.uid).equals(effectDestroyer.get(uid)); }
+
+        @Override public boolean fusedWithPendulumSummoned(CardInstance fusion) {
+            return Integer.valueOf(fusion.incarnation()).equals(pendulumFusions.get(fusion.uid));
+        }
 
         @Override public boolean wasPendulumSummoned(CardInstance c) {
             int[] s = turnSummons.get(c.uid);
@@ -11568,6 +11583,8 @@ public final class DuelEngine {
                     : ps.freeMonsterZone() >= 0;
             if (!roomNow && !freesZone || materialsTo == ZoneType.BANISHED && noBanishing()) return false;
             if (type == SummonType.RITUAL) for (CardInstance m : materials) recordTribute(m, controller);
+            // lu avant que les Matériels quittent le Terrain (Rune-Eyes Pendulum Dragon)
+            boolean pendulumMaterial = type == SummonType.FUSION && materials.stream().anyMatch(m -> m.zone() == ZoneType.MONSTER_ZONE && wasPendulumSummoned(m));
             if (type == SummonType.RITUAL && ruleActive(EffectParts.RestrictionKind.RITUAL_TRIBUTES_TO_DECK)) {     // Samsara
                 for (CardInstance m : materials) if (m.data.isExtraDeck()) moveCard(m, ZoneType.EXTRA_DECK, -1); else sendToDeckBottom(m);
                 shuffleDeck(0);
@@ -11594,6 +11611,7 @@ public final class DuelEngine {
             if (type == SummonType.FUSION) {
                 for (CardInstance m : materials) if (m.zone() == ZoneType.GRAVEYARD) fusionMaterials.put(m.uid, m.incarnation());
                 fusions.put(monster.uid, new Object[]{monster.incarnation(), materials.stream().map(m -> m.uid).toList()});
+                if (pendulumMaterial) pendulumFusions.put(monster.uid, monster.incarnation());
             }
             noteSummonKind(monster, type);
             events.add(new DuelEvent.Summoned(monster.uid, controller, type));

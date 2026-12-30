@@ -160,6 +160,9 @@ public interface EffectContext {
     boolean wasSpecialSummoned(CardInstance c);
     /** Ce monstre (l'exemplaire présent) a-t-il été Invoqué par Pendule ? */
     boolean wasPendulumSummoned(CardInstance c);
+
+    /** La Fusion a-t-elle été Invoquée avec un monstre Invoqué par Pendule qui était sur le Terrain ? */
+    boolean fusedWithPendulumSummoned(CardInstance fusion);
     /** Échelle Pendule actuelle. */
     int pendulumScale(CardInstance c);
     /** La dernière destruction par effet de la carte {@code uid} venait-elle de {@code by} (Hypnosister) ? */

@@ -2384,5 +2384,8 @@
   "ygocraft.config.s.shadow_realm.fragment_exit": "Fragment exit",
   "ygocraft.config.s.shadow_realm.fragment_exit.desc": "Handing soul fragments to the Guardian brings the player back.",
   "ygocraft.config.s.shadow_realm.fragments_needed": "Fragments needed",
-  "ygocraft.config.s.shadow_realm.fragments_needed.desc": "Number of soul fragments to hand over."
+  "ygocraft.config.s.shadow_realm.fragments_needed.desc": "Number of soul fragments to hand over.",
+  "ygocraft.ui.action.activate.separate": "Unfuse",
+  "ygocraft.ui.action.activate.grave_shrink": "Shrink (GY)",
+  "ygocraft.ui.action.activate.grave_charge": "Charge (GY)"
 }
