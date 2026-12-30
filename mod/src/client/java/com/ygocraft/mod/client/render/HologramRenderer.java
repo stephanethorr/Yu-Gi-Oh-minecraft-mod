@@ -51,9 +51,19 @@ public final class HologramRenderer {
 
     private static final Map<String, Duel> duels = new HashMap<>();
 
+    /** Monstre compagnon : derrière et à droite de son joueur, avec un léger retard. */
+    private static final class Follower {
+        long cardId, born, last;
+        Vec3 pos;
+        Follower(long cardId, long born) { this.cardId = cardId; this.born = born; this.last = born; }
+    }
+
+    private static final Map<java.util.UUID, Follower> companions = new HashMap<>();
+    private static long companionsSeen;
+
     public static void init() {
         LevelRenderEvents.COLLECT_SUBMITS.register(HologramRenderer::render);
-        ClientPlayConnectionEvents.DISCONNECT.register((listener, client) -> duels.clear());
+        ClientPlayConnectionEvents.DISCONNECT.register((listener, client) -> { duels.clear(); companions.clear(); });
     }
 
     private static long now() { return System.nanoTime() / 1_000_000; }
@@ -87,22 +97,67 @@ public final class HologramRenderer {
         }
     }
 
+    public static void update(Message.CompanionState msg) {
+        long now = now();
+        companionsSeen = now;
+        Map<java.util.UUID, Follower> next = new HashMap<>();
+        for (Message.Companion c : msg.companions()) {
+            java.util.UUID id = java.util.UUID.fromString(c.playerUuid());
+            Follower f = companions.get(id);
+            next.put(id, f != null && f.cardId == c.cardId() ? f : new Follower(c.cardId(), now));     // nouveau : réapparaît
+        }
+        companions.clear();
+        companions.putAll(next);
+    }
+
+    /** Carte du compagnon de ce joueur, ou 0 (test client). */
+    public static long companionOf(java.util.UUID player) {
+        Follower f = companions.get(player);
+        return f == null ? 0 : f.cardId;
+    }
+
     /** Nombre de monstres affichés (test client). */
     public static int shown() {
         return (int) duels.values().stream().flatMap(d -> d.monsters.values().stream()).filter(m -> m.dies == Long.MAX_VALUE).count();
     }
 
     private static void render(LevelRenderContext ctx) {
-        if (duels.isEmpty() || !ClientConfig.current().holograms()) return;
+        if (duels.isEmpty() && companions.isEmpty()) return;
         ClientImages.get().tickRenderThread();          // aucun écran ouvert : les illustrations se chargent quand même
         long now = now();
         Vec3 camera = ctx.levelState().cameraRenderState.pos;
+        if (now - companionsSeen > STALE_MS) companions.clear();
+        if (ClientConfig.current().companions())
+            companions.forEach((player, f) -> follow(ctx, camera, player, f, now));
+        if (!ClientConfig.current().holograms()) return;
         for (Iterator<Duel> it = duels.values().iterator(); it.hasNext(); ) {
             Duel d = it.next();
             d.monsters.values().removeIf(m -> now - m.dies > VANISH_MS);
             if (now - d.seen > STALE_MS) { it.remove(); continue; }
             for (Monster m : d.monsters.values()) draw(ctx, camera, d, m, now);
         }
+    }
+
+    private static void follow(LevelRenderContext ctx, Vec3 camera, java.util.UUID id, Follower f, long now) {
+        Minecraft mc = Minecraft.getInstance();
+        var player = mc.level == null ? null : mc.level.getPlayerByUUID(id);
+        if (player == null || player.isInvisible() || player.isSpectator()) { f.pos = null; return; }
+        float partial = mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
+        double yaw = Math.toRadians(player.getPreciseBodyRotation(partial));
+        Vec3 forward = new Vec3(-Math.sin(yaw), 0, Math.cos(yaw)), right = new Vec3(-forward.z, 0, forward.x);
+        // assez loin sur le côté : hors du champ en vue à la 1re personne, sans cacher le joueur à la 3e
+        Vec3 target = player.getPosition(partial).add(right.scale(1.2)).add(forward.scale(-0.4));
+        float k = (float) (1 - Math.exp(-(now - f.last) / 180.0));
+        f.pos = f.pos == null || f.pos.distanceTo(target) > 6 ? target : f.pos.lerp(target, k);
+        f.last = now;
+        float appear = Math.min(1f, (now - f.born) / (float) APPEAR_MS);
+        PoseStack pose = ctx.poseStack();
+        pose.pushPose();
+        pose.translate(f.pos.x - camera.x, f.pos.y - camera.y + 0.15, f.pos.z - camera.z);
+        pose.scale(0.75f, 0.75f, 0.75f);
+        float facing = (float) Math.atan2(camera.x - f.pos.x, camera.z - f.pos.z);
+        art(ctx, pose, f.cardId, id.hashCode() & 1023, null, facing, false, 0x60D8FF, (int) (190 * appear), appear, 0, now);
+        pose.popPose();
     }
 
     private static void draw(LevelRenderContext ctx, Vec3 camera, Duel d, Monster m, long now) {
@@ -131,7 +186,7 @@ public final class HologramRenderer {
         if (h.cardId() == 0) back(ctx, pose, d.sleeves[h.camp() == 1 ? 1 : 0], alpha, appear, now, h.uid());
         else {
             float facing = (float) (Math.atan2(camera.x - pos.x, camera.z - pos.z) + Math.toRadians(h.yaw()));
-            art(ctx, pose, h, facing, defense, color, alpha, appear, vanish, now);
+            art(ctx, pose, h.cardId(), h.uid(), h.atk() + " / " + h.def(), facing, defense, color, alpha, appear, vanish, now);
         }
         pose.popPose();
     }
@@ -149,13 +204,12 @@ public final class HologramRenderer {
         });
     }
 
-    private static void art(LevelRenderContext ctx, PoseStack pose, Message.Holo h, float facing, boolean defense, int color, int alpha,
-                            float appear, float vanish, long now) {
-        var tex = ClientImages.small(h.cardId());
+    private static void art(LevelRenderContext ctx, PoseStack pose, long cardId, int uid, String stats, float facing, boolean defense,
+                            int color, int alpha, float appear, float vanish, long now) {
+        var tex = ClientImages.small(cardId);
         float half = (defense ? 0.34f : 0.46f) * (0.3f + 0.7f * appear);
-        float cy = (defense ? 0.62f : 0.82f) * appear + (float) Math.sin(now / 420.0 + h.uid()) * 0.04f;
+        float cy = (defense ? 0.62f : 0.82f) * appear + (float) Math.sin(now / 420.0 + uid) * 0.04f;
         int pieces = vanish > 0 ? 3 : 1;                                    // détruit : l'image vole en éclats
-        String stats = h.atk() + " / " + h.def();
         pose.pushPose();
         pose.rotate(Axis.YP, facing);                                       // tournée vers celui qui regarde
             float size = 2 * half / pieces;
@@ -186,7 +240,7 @@ public final class HologramRenderer {
                     upright(p, c, l - t, b, l, top, 0.001f, frame);
                     upright(p, c, r, b, r + t, top, 0.001f, frame);
                 });
-            if (appear >= 1f) text(ctx, pose, stats, cy - half - 0.05f, alpha);
+            if (appear >= 1f && stats != null) text(ctx, pose, stats, cy - half - 0.05f, alpha);
         }
         pose.popPose();
     }

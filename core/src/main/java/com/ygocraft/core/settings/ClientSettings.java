@@ -26,24 +26,25 @@ import java.util.Locale;
  * @param effects           sons et animations (ouverture de boosters, fin de duel) ; activé par défaut
  * @param transparentDuel   fond du duel transparent (le monde reste visible derrière le terrain) ; non par défaut
  * @param holograms         monstres des duels en hologramme dans le monde ; activé par défaut
+ * @param companions        monstres compagnons qui suivent les joueurs hors duel ; activé par défaut
  * @param millenniumTab     onglet des emplacements du Millénium visible dans l'inventaire (bouton œil) ; oui par défaut
  */
 public record ClientSettings(boolean responsePrompts, boolean highlightPlayable, boolean autoPassWhenNone,
                              String cardLanguage, int imageCacheMb, String sleeve, boolean customBack, String customBackUrl,
-                             boolean pixelArt, boolean effects, boolean transparentDuel, boolean millenniumTab, boolean holograms) {
+                             boolean pixelArt, boolean effects, boolean transparentDuel, boolean millenniumTab, boolean holograms, boolean companions) {
 
     public static final String AUTO = "auto";
     /** Langues proposées dans l'écran de réglages (les données de carte retombent sur l'anglais si besoin). */
     public static final List<String> LANGUAGES = List.of(AUTO, "fr", "en", "de", "it", "es", "pt");
-    public static final ClientSettings DEFAULT = new ClientSettings(true, true, true, AUTO, 1024, Sleeves.CLASSIC, true, "", true, true, false, true, true);
+    public static final ClientSettings DEFAULT = new ClientSettings(true, true, true, AUTO, 1024, Sleeves.CLASSIC, true, "", true, true, false, true, true, true);
 
     public ClientSettings(boolean responsePrompts, boolean highlightPlayable, boolean autoPassWhenNone, String cardLanguage, int imageCacheMb,
                           String sleeve) {
-        this(responsePrompts, highlightPlayable, autoPassWhenNone, cardLanguage, imageCacheMb, sleeve, true, "", true, true, false, true, true);
+        this(responsePrompts, highlightPlayable, autoPassWhenNone, cardLanguage, imageCacheMb, sleeve, true, "", true, true, false, true, true, true);
     }
 
     public ClientSettings(boolean responsePrompts, boolean highlightPlayable, boolean autoPassWhenNone, String cardLanguage, int imageCacheMb) {
-        this(responsePrompts, highlightPlayable, autoPassWhenNone, cardLanguage, imageCacheMb, Sleeves.CLASSIC, true, "", true, true, false, true, true);
+        this(responsePrompts, highlightPlayable, autoPassWhenNone, cardLanguage, imageCacheMb, Sleeves.CLASSIC, true, "", true, true, false, true, true, true);
     }
 
     public ClientSettings {
@@ -61,23 +62,25 @@ public record ClientSettings(boolean responsePrompts, boolean highlightPlayable,
         return sep > 0 ? g.substring(0, sep) : g;
     }
 
-    public ClientSettings withResponsePrompts(boolean v) { return new ClientSettings(v, highlightPlayable, autoPassWhenNone, cardLanguage, imageCacheMb, sleeve, customBack, customBackUrl, pixelArt, effects, transparentDuel, millenniumTab, holograms); }
-    public ClientSettings withHighlightPlayable(boolean v) { return new ClientSettings(responsePrompts, v, autoPassWhenNone, cardLanguage, imageCacheMb, sleeve, customBack, customBackUrl, pixelArt, effects, transparentDuel, millenniumTab, holograms); }
-    public ClientSettings withAutoPassWhenNone(boolean v) { return new ClientSettings(responsePrompts, highlightPlayable, v, cardLanguage, imageCacheMb, sleeve, customBack, customBackUrl, pixelArt, effects, transparentDuel, millenniumTab, holograms); }
-    public ClientSettings withCardLanguage(String v) { return new ClientSettings(responsePrompts, highlightPlayable, autoPassWhenNone, v, imageCacheMb, sleeve, customBack, customBackUrl, pixelArt, effects, transparentDuel, millenniumTab, holograms); }
-    public ClientSettings withSleeve(String v) { return new ClientSettings(responsePrompts, highlightPlayable, autoPassWhenNone, cardLanguage, imageCacheMb, v, customBack, customBackUrl, pixelArt, effects, transparentDuel, millenniumTab, holograms); }
-    public ClientSettings withCustomBack(boolean v) { return new ClientSettings(responsePrompts, highlightPlayable, autoPassWhenNone, cardLanguage, imageCacheMb, sleeve, v, customBackUrl, pixelArt, effects, transparentDuel, millenniumTab, holograms); }
-    public ClientSettings withCustomBackUrl(String v) { return new ClientSettings(responsePrompts, highlightPlayable, autoPassWhenNone, cardLanguage, imageCacheMb, sleeve, customBack, v, pixelArt, effects, transparentDuel, millenniumTab, holograms); }
+    public ClientSettings withResponsePrompts(boolean v) { return new ClientSettings(v, highlightPlayable, autoPassWhenNone, cardLanguage, imageCacheMb, sleeve, customBack, customBackUrl, pixelArt, effects, transparentDuel, millenniumTab, holograms, companions); }
+    public ClientSettings withHighlightPlayable(boolean v) { return new ClientSettings(responsePrompts, v, autoPassWhenNone, cardLanguage, imageCacheMb, sleeve, customBack, customBackUrl, pixelArt, effects, transparentDuel, millenniumTab, holograms, companions); }
+    public ClientSettings withAutoPassWhenNone(boolean v) { return new ClientSettings(responsePrompts, highlightPlayable, v, cardLanguage, imageCacheMb, sleeve, customBack, customBackUrl, pixelArt, effects, transparentDuel, millenniumTab, holograms, companions); }
+    public ClientSettings withCardLanguage(String v) { return new ClientSettings(responsePrompts, highlightPlayable, autoPassWhenNone, v, imageCacheMb, sleeve, customBack, customBackUrl, pixelArt, effects, transparentDuel, millenniumTab, holograms, companions); }
+    public ClientSettings withSleeve(String v) { return new ClientSettings(responsePrompts, highlightPlayable, autoPassWhenNone, cardLanguage, imageCacheMb, v, customBack, customBackUrl, pixelArt, effects, transparentDuel, millenniumTab, holograms, companions); }
+    public ClientSettings withCustomBack(boolean v) { return new ClientSettings(responsePrompts, highlightPlayable, autoPassWhenNone, cardLanguage, imageCacheMb, sleeve, v, customBackUrl, pixelArt, effects, transparentDuel, millenniumTab, holograms, companions); }
+    public ClientSettings withCustomBackUrl(String v) { return new ClientSettings(responsePrompts, highlightPlayable, autoPassWhenNone, cardLanguage, imageCacheMb, sleeve, customBack, v, pixelArt, effects, transparentDuel, millenniumTab, holograms, companions); }
 
-    public ClientSettings withTransparentDuel(boolean v) { return new ClientSettings(responsePrompts, highlightPlayable, autoPassWhenNone, cardLanguage, imageCacheMb, sleeve, customBack, customBackUrl, pixelArt, effects, v, millenniumTab, holograms); }
+    public ClientSettings withTransparentDuel(boolean v) { return new ClientSettings(responsePrompts, highlightPlayable, autoPassWhenNone, cardLanguage, imageCacheMb, sleeve, customBack, customBackUrl, pixelArt, effects, v, millenniumTab, holograms, companions); }
 
-    public ClientSettings withEffects(boolean v) { return new ClientSettings(responsePrompts, highlightPlayable, autoPassWhenNone, cardLanguage, imageCacheMb, sleeve, customBack, customBackUrl, pixelArt, v, transparentDuel, millenniumTab, holograms); }
+    public ClientSettings withEffects(boolean v) { return new ClientSettings(responsePrompts, highlightPlayable, autoPassWhenNone, cardLanguage, imageCacheMb, sleeve, customBack, customBackUrl, pixelArt, v, transparentDuel, millenniumTab, holograms, companions); }
 
-    public ClientSettings withMillenniumTab(boolean v) { return new ClientSettings(responsePrompts, highlightPlayable, autoPassWhenNone, cardLanguage, imageCacheMb, sleeve, customBack, customBackUrl, pixelArt, effects, transparentDuel, v, holograms); }
+    public ClientSettings withMillenniumTab(boolean v) { return new ClientSettings(responsePrompts, highlightPlayable, autoPassWhenNone, cardLanguage, imageCacheMb, sleeve, customBack, customBackUrl, pixelArt, effects, transparentDuel, v, holograms, companions); }
 
-    public ClientSettings withPixelArt(boolean v) { return new ClientSettings(responsePrompts, highlightPlayable, autoPassWhenNone, cardLanguage, imageCacheMb, sleeve, customBack, customBackUrl, v, effects, transparentDuel, millenniumTab, holograms); }
+    public ClientSettings withPixelArt(boolean v) { return new ClientSettings(responsePrompts, highlightPlayable, autoPassWhenNone, cardLanguage, imageCacheMb, sleeve, customBack, customBackUrl, v, effects, transparentDuel, millenniumTab, holograms, companions); }
 
-    public ClientSettings withHolograms(boolean v) { return new ClientSettings(responsePrompts, highlightPlayable, autoPassWhenNone, cardLanguage, imageCacheMb, sleeve, customBack, customBackUrl, pixelArt, effects, transparentDuel, millenniumTab, v); }
+    public ClientSettings withHolograms(boolean v) { return new ClientSettings(responsePrompts, highlightPlayable, autoPassWhenNone, cardLanguage, imageCacheMb, sleeve, customBack, customBackUrl, pixelArt, effects, transparentDuel, millenniumTab, v, companions); }
+
+    public ClientSettings withCompanions(boolean v) { return new ClientSettings(responsePrompts, highlightPlayable, autoPassWhenNone, cardLanguage, imageCacheMb, sleeve, customBack, customBackUrl, pixelArt, effects, transparentDuel, millenniumTab, holograms, v); }
 
     /** URL d'image acceptée : https uniquement, 512 caractères au plus, sans espaces ; sinon vide. */
     public static String cleanUrl(String url) {
@@ -118,7 +121,8 @@ public record ClientSettings(boolean responsePrompts, boolean highlightPlayable,
                 bool(o, "effects", DEFAULT.effects),
                 bool(o, "transparent_duel", DEFAULT.transparentDuel),
                 bool(o, "millennium_tab", DEFAULT.millenniumTab),
-                bool(o, "holograms", DEFAULT.holograms));
+                bool(o, "holograms", DEFAULT.holograms),
+                bool(o, "companions", DEFAULT.companions));
     }
 
     public String toJson() {
@@ -136,6 +140,7 @@ public record ClientSettings(boolean responsePrompts, boolean highlightPlayable,
         o.addProperty("transparent_duel", transparentDuel);
         o.addProperty("millennium_tab", millenniumTab);
         o.addProperty("holograms", holograms);
+        o.addProperty("companions", companions);
         return GSON.toJson(o);
     }
 

@@ -197,6 +197,10 @@ public sealed interface Message {
     /** Le monstre {@code uid} attaque vers ce point. */
     record HoloAttack(int uid, double x, double y, double z) {}
 
+    /** Monstres compagnons des joueurs proches : remplace la liste précédente. Renvoyé 1x/s. */
+    record CompanionState(List<Companion> companions) implements S2C {}
+    record Companion(String playerUuid, long cardId) {}
+
     /** Défi au Duel Disk (touche « Défier ») : duel ou échange. */
     /** {@code TAG_DUEL} : invitation dans le salon d'un duel 2v2 au Duel Disk (docs/TAG_DUEL.md). */
     enum ChallengeKind { DUEL, TRADE, TAG_DUEL }
