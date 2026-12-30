@@ -782,6 +782,8 @@ public final class DuelEngine {
             spendOneSummonWithoutTributes(c);
         payHandTax(player, c, !set);
 
+        // Legion the Fiend Jester : lu avant les Sacrifices (il peut être sacrifié pour sa propre Invocation en plus)
+        CardInstance extraSource = !set && !byEffect && ps.normalSummonUsed() ? extraSummonSource(player, c, !tributeUids.isEmpty()) : null;
         if (discardsHand) for (CardInstance h : List.copyOf(ps.hand())) if (h != c) new Ctx(c, player, List.of()).paying().discard(h);
         for (int t : tributeUids) {
             CardInstance tc = state.card(t);                    // retourné au Deck (Kristya) : uid changé
@@ -813,6 +815,8 @@ public final class DuelEngine {
         else if (!byEffect && !set && extraNamed(player, c)) extraNamed[player] = null;         // Swap Frog : l'Invocation en plus d'abord
         else if (!byEffect && !set && state.player(player).normalSummonUsed() && extraSummonSource(player, c) == null
                 && extraTribute(player, c, tributeUids)) extraTributeTurn[player] = -1;    // Hip Hippo : consommée
+        else if (extraSource != null && !extraSource.zone().isOnField() && hasOwnRule(extraSource, EffectParts.RestrictionKind.EXTRA_TRIBUTE_SUMMON))
+            extraSummonTurns.put(player + ":" + extraSource.data.name(), state.turnNumber());
         else if (!byEffect) useNormalSummon(player, c, set || faceUpDefense);
         else if (state.chain().isEmpty() && !silent) summonedByEffect = c;     // maillon 1 : l'adversaire pourra répondre à l'Invocation
         if (required > 0) cardCounters.put(c.uid + ":" + TRIBUTES_KEY, new int[]{c.incarnation(), required});   // Moisture Creature

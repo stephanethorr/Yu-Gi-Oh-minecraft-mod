@@ -114,6 +114,15 @@ class WsupHTest {
         assertNotNull(hole);
     }
 
+    @Test
+    void tzolkinIsNotATargetWhileAFaceUpSynchroIsThere() {
+        RealDuel d = clean(1);
+        CardInstance tz = d.summonedMonster("Ultimaya Tzolkin", 0);
+        d.summonedMonster("Stardust Dragon", 0);
+        CardInstance book = d.hand("Book of Moon", 0);
+        assertFalse(d.offer(0, book).orElseThrow().targetCandidates().contains(tz.uid));
+    }
+
     // ---- Madolche Puddingcess Chocolat-a-la-Mode ----
 
     @Test
@@ -224,6 +233,7 @@ class WsupHTest {
         attack(d, bot, foe);
         d.untilOffered(0, bot);
         d.activate(0, bot, "circuit");
+        assertTrue(d.offer(0, bot, "circuit").isEmpty(), "une fois par combat");
         d.passAll();
         d.settle();
         assertEquals(ZoneType.GRAVEYARD, zone(d, sent));
@@ -381,6 +391,27 @@ class WsupHTest {
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, breaker));
     }
 
+    @Test
+    void clearWingNegatesMobiusAndGainsItsAtk() {
+        RealDuel d = clean(1);
+        CardInstance wing = d.summonedMonster("Clear Wing Synchro Dragon", 0);
+        CardInstance trap = d.setCard("Dimensional Prison", 1);
+        CardInstance food = d.monster("Mystical Elf", 0);
+        CardInstance mobius = d.hand("Mobius the Frost Monarch", 0);
+        normal(d, 0, mobius, food);
+        d.toTrigger(mobius);
+        var t = (PendingDecision.PlaceTrigger) d.decision();
+        d.ok(0, new Action.Activate(mobius.uid, t.trigger().effectKey(), List.of(trap.uid)));
+        d.windowFor(0);
+        d.activate(0, wing, "wing_field");
+        run(d);
+        assertEquals(ZoneType.GRAVEYARD, zone(d, mobius));
+        assertEquals(ZoneType.SPELL_TRAP_ZONE, zone(d, trap), "effet annulé");
+        assertEquals(2500 + 2400, d.atk(wing));
+        d.endTurn();
+        assertEquals(2500, d.atk(wing), "jusqu'à la fin du tour");
+    }
+
     // ---- The Winged Dragon of Ra - Sphere Mode ----
 
     @Test
@@ -464,6 +495,20 @@ class WsupHTest {
     }
 
     @Test
+    void jesterTributedForItsOwnExtraSummonStillCountsOncePerTurn() {
+        RealDuel d = clean(1);
+        CardInstance jester = d.monster("Legion the Fiend Jester", 0), other = d.monster("Legion the Fiend Jester", 0);
+        normal(d, 0, d.hand("Kuriboh", 0));
+        run(d);
+        CardInstance mage = d.hand("Dark Magician", 0), food = d.monster("Mystical Elf", 0);
+        d.ok(0, new Action.NormalSummon(mage.uid, List.of(jester.uid, food.uid)));
+        run(d);
+        CardInstance mage2 = d.hand("Dark Magician", 0), f2 = d.monster("Mystical Elf", 0), f3 = d.monster("Mystical Elf", 0);
+        assertFalse(d.submit(0, new Action.NormalSummon(mage2.uid, List.of(f2.uid, f3.uid))).accepted());
+        assertNotNull(other);
+    }
+
+    @Test
     void jesterSearchesASpellcasterNormalWhenSentFromField() {
         RealDuel d = clean(1);
         CardInstance jester = d.monster("Legion the Fiend Jester", 0);
@@ -504,6 +549,25 @@ class WsupHTest {
 
     private static int counters(RealDuel d, CardInstance c) {
         return d.e.viewFor(0).markersOf(c.uid).stream().filter(m -> m.key().equals("shown_counter")).mapToInt(m -> m.value()).sum();
+    }
+
+    @Test
+    void boxerMayRemoveACounterWhenDestroyedByBattle() {
+        RealDuel d = clean(3);
+        CardInstance boxer = d.monster("BOXer", 0, ATK);
+        CardInstance a = d.monster("Kuriboh", 1, ATK);
+        attack(d, boxer, a);
+        run(d);
+        d.endTurn();
+        CardInstance big = d.monster("Blue-Eyes White Dragon", 1, ATK);
+        d.toBattle(4);
+        d.ok(1, new Action.DeclareAttack(big.uid, boxer.uid));
+        d.passAll();
+        pick(d, boxer);
+        d.passAll();
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, boxer));
+        assertEquals(0, counters(d, boxer));
     }
 
     @Test
