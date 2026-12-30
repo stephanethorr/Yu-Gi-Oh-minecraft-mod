@@ -73,8 +73,8 @@ final class WsupScriptsF {
                         }),
                 on("huyuk#destroy", EffectType.IGNITION).destroysTargets().threatensMonsters()
                         .condition(ctx -> up(ctx.source()))
-                        .cost(Cost.tributing(Cost.choose("ygocraft.select.tribute_cost", ctx -> ctx.state().player(ctx.controller()).monsters().stream()
-                                .filter(c -> up(c) && chrono(c) && ctx.canBeTributed(c)).toList(), 1, (ctx, l) -> ctx.tribute(l.getFirst()))))
+                        .cost(Cost.choose("ygocraft.select.tribute_cost", ctx -> ctx.state().player(ctx.controller()).monsters().stream()
+                                .filter(c -> up(c) && chrono(c) && ctx.canBeTributed(c)).toList(), 1, (ctx, l) -> ctx.tribute(l.getFirst())))
                         .target(Targeting.exactly(1, (ctx, c) -> up(c) && c.controller() == ctx.opponent() && altered(ctx, c)))
                         .resolve(ctx -> {
                             CardInstance t = ctx.target(0);
@@ -352,7 +352,7 @@ final class WsupScriptsF {
                             if (ctx.isStillValidTarget(t) && up(t)) ctx.equip(ctx.source(), t, 0, 0);
                         }),
                 on("mirror", EffectType.TRIGGER).allowedInDamageStep()
-                        .when((ctx, e) -> e instanceof DuelEvent.PhaseChanged p && p.timing() == DamageStepTiming.CALCULATION
+                        .when((ctx, e) -> e instanceof DuelEvent.PhaseChanged p && p.timing() == DamageStepTiming.BEFORE_CALCULATION
                                 && up(ctx.source()) && mirrored(ctx) != null)
                         .resolve(ctx -> {
                             CardInstance foe = up(ctx.source()) ? mirrored(ctx) : null;
