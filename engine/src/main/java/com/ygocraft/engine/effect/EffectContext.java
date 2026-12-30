@@ -269,6 +269,8 @@ public interface EffectContext {
     boolean specialSummonToken(com.ygocraft.engine.card.CardData token, int player, BattlePosition position);
     /** Embodiment of Apophis : ce Piège face recto est Invoqué Spécialement comme ce monstre et reste aussi un Piège. */
     boolean specialSummonAsTrapMonster(com.ygocraft.engine.card.MonsterData as, BattlePosition position);
+    /** Cette carte, depuis le Cimetière, Invoquée comme ce Monstre Normal, sans rester un Piège (Shadow Veil). */
+    boolean specialSummonAsNormalMonster(com.ygocraft.engine.card.MonsterData as, BattlePosition position);
     /** Comme {@link #fusionSummon}, mais les Matériels sont bannis (Fusion Gate). */
     boolean fusionSummonBanishing(CardInstance fusion, List<CardInstance> materials);
     /** Miracle Fusion, Dragon's Mirror : Matériels bannis depuis votre Terrain ou votre Cimetière (pas la main). */

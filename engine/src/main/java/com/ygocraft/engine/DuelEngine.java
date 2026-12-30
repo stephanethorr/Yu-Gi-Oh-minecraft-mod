@@ -4454,6 +4454,7 @@ public final class DuelEngine {
         if (restricted(atk, EffectParts.RestrictionKind.THIRD_ATTACK)) base = 3;          // Hydra Viper
         if (restricted(atk, EffectParts.RestrictionKind.ATTACKS_MONSTERS_PER_FUSION_MATERIAL)                  // Chimeratech Overdragon
                 && (atk.attacksThisTurn() == 0 || attackedTargets.containsKey(atk.uid))) base = Math.max(base, fusionMaterialCount(atk));
+        if (restricted(atk, EffectParts.RestrictionKind.ATTACKS_PER_FUSION_MATERIAL)) base = Math.max(base, fusionMaterialCount(atk));   // Frightfur Wolf
         if (restricted(atk, EffectParts.RestrictionKind.EXTRA_ATTACK_PER_EQUIP))   // Armed Samurai - Ben Kei
             base += (int) equipBonus.entrySet().stream().filter(en -> en.getValue()[0] == atk.uid && state.card(en.getKey()) != null
                     && state.card(en.getKey()).zone().isOnField() && state.card(en.getKey()).isFaceUp()).count();
@@ -9134,6 +9135,23 @@ public final class DuelEngine {
             return true;
         }
 
+        @Override public boolean specialSummonAsNormalMonster(com.ygocraft.engine.card.MonsterData as, BattlePosition position) {
+            int zone = state.player(controller).freeMonsterZone();
+            CardData d = source.printedCard();
+            CardData monster = new CardData(d.id(), d.name(), com.ygocraft.engine.card.CardKind.MONSTER, as, null, null, d.text(), d.art());
+            if (source.zone() != ZoneType.GRAVEYARD || zone < 0 || summonForbidden(true, controller)
+                    || summonBlocked(state.detached(monster, controller), controller)) return false;
+            moveCard(source, ZoneType.MONSTER_ZONE, zone, controller);
+            source.disguise(monster);
+            inDuelStamp = -1;
+            source.setFaceUp(true);
+            source.setPosition(position);
+            source.setTurnPlaced(state.turnNumber());
+            source.markSummonedThisTurn();
+            events.add(new DuelEvent.Summoned(source.uid, controller, SummonType.SPECIAL));
+            return true;
+        }
+
         @Override public boolean fusionSummonBanishing(CardInstance fusion, List<CardInstance> materials) {
             if (fusion.zone() != ZoneType.EXTRA_DECK || fusion.owner != controller || prohibited(fusion) || !materialsUsable(materials, true)
                     || !com.ygocraft.engine.summon.MaterialRules.fusion(fusion.data, materials.stream().map(this::materialData).toList())) return false;
@@ -11311,6 +11329,9 @@ public final class DuelEngine {
         /** Un monstre interdit de Fusion garde ses données plus la mention que {@code MaterialRules} refuse. */
         @Override public CardData materialData(CardInstance c) {
             CardData d = EffectContext.super.materialData(c);
+            if (c.isDormantGemini() && d.monster() != null)          // Gemini traité comme Monstre Normal (First of the Dragons)
+                d = new CardData(d.id(), d.name(), d.kind(), d.monster().withFrame(com.ygocraft.engine.card.MonsterFrame.NORMAL),
+                        d.spellType(), d.trapType(), d.text(), d.art());
             if (c.isTrapMonster() && c.zone() == ZoneType.MONSTER_ZONE && d.text().contains("substitute this monster for 1 Fusion Material that lists an Attribute"))
                 d = new CardData(d.id(), d.name(), d.kind(), d.monster(), d.spellType(), d.trapType(),
                         d.text() + "\n" + com.ygocraft.engine.summon.MaterialRules.ANY_ATTRIBUTE, d.art());

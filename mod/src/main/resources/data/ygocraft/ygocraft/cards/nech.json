@@ -1160,6 +1160,9 @@
       },
       "kind": "monster",
       "frame": "fusion",
+      "materials": [
+        30068120
+      ],
       "abilities": [],
       "attribute": "DARK",
       "race": "fiend",

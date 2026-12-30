@@ -15,6 +15,10 @@ public final class SearchEffects {
 
     public static final Map<Long, Set<String>> KEYS = Map.ofEntries(
             e(23893227L, "grave_core#search"),   // Cyber Dragon Core
+            e(39246582L, "dog#search"),   // Fluffal Dog
+            e(65331686L, "owl#search"),   // Fluffal Owl
+            e(70245411L, "grave_vendor#search"),   // Toy Vendor
+            e(66127916L, "activate"),   // Fusion Reserve
             e(86686671L, "repair#search", "repair#both"),   // Cyber Repair Plant
             e(14472500L, "gokipon"),   // Gokipon
             e(34460239L, "activate"),   // Generation Shift

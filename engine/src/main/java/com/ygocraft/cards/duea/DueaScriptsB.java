@@ -164,9 +164,11 @@ public final class DueaScriptsB {
         return pool;
     }
 
-    private static List<CardInstance> options(EffectContext ctx) {
+    private static List<CardInstance> options(EffectContext ctx) { return options(ctx, pool(ctx)); }
+
+    /** Monstres Fusion « Shaddoll » que la réserve {@code pool} permet d'Invoquer. */
+    public static List<CardInstance> options(EffectContext ctx, List<CardInstance> pool) {
         if (ctx.isRuleActive(RestrictionKind.NO_FUSION_SUMMONS)) return List.of();
-        List<CardInstance> pool = pool(ctx);
         return me(ctx).extraDeck().stream()
                 .filter(f -> f.data.monster().frame() == MonsterFrame.FUSION && shaddoll(f) && !pairs(ctx, f, pool).isEmpty()).toList();
     }
@@ -241,7 +243,7 @@ public final class DueaScriptsB {
         return me.zone() == ZoneType.MONSTER_ZONE && foe != null && foe.zone() == ZoneType.MONSTER_ZONE && ctx.wasSpecialSummoned(foe) ? foe : null;
     }
 
-    private static EffectDefinition.Builder recover(String key) {
+    public static EffectDefinition.Builder recover(String key) {
         return on(key, EffectType.TRIGGER).optional().allowedInDamageStep()
                 .when((ctx, e) -> e instanceof DuelEvent.CardMoved m && m.uid() == ctx.source().uid && m.to() == ZoneType.GRAVEYARD && inGrave(ctx))
                 .target(Targeting.exactly(1, (ctx, c) -> mine(ctx, c, ZoneType.GRAVEYARD) && spellTrap(c)))
