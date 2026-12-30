@@ -2511,5 +2511,6 @@
   "ygocraft.ui.action.activate.maul": "Détruire",
   "ygocraft.ui.action.activate.factory": "Fusionner",
   "ygocraft.ui.action.activate.raypierce_call": "Invoquer copie",
-  "ygocraft.ui.action.activate.shadow_box": "Invoquer"
+  "ygocraft.ui.action.activate.shadow_box": "Invoquer",
+  "ygocraft.ui.action.activate.requiem": "Bannir"
 }
