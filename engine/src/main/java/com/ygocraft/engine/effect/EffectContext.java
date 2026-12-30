@@ -1567,6 +1567,12 @@ public interface EffectContext {
 
     /** Pourrait être Invoqué Spécialement par sa propre procédure (Fushioh Richie par Great Dezard), sans rien faire. */
     boolean canBeSpecialSummonedProperly(CardInstance c);
+    /** « It is unaffected by the effects of your cards, except for its own effects and this card's » : tant qu'il reste face recto. */
+    void unaffectedByYourOtherCards(CardInstance c);
+    /** Ce tour, {@code player} a-t-il Invoqué Spécialement autrement que par Pendule ? (Pot of Riches) */
+    boolean nonPendulumSpecialSummonedThisTurn(int player);
+    /** Pourrait-il être Invoqué par {@link #specialSummonIgnoringConditions} ? */
+    boolean canBeSpecialSummonedIgnoringConditions(CardInstance c);
     /** Invocation Spéciale « en ignorant les conditions » (Aquamirror Illusion) : la carte n'est PAS considérée bien Invoquée ensuite. */
     boolean specialSummonIgnoringConditions(CardInstance c, int controller, BattlePosition position);
 

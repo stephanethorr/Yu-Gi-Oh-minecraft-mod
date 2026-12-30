@@ -2454,5 +2454,9 @@
   "ygocraft.ui.action.activate.blow#hand": "Equip to foe",
   "ygocraft.ui.action.activate.blow#field": "Equip to foe",
   "ygocraft.ui.action.activate.grave_jack": "Excavate",
-  "ygocraft.select.attach_material": "Choose the monster to attach as Material"
+  "ygocraft.select.attach_material": "Choose the monster to attach as Material",
+  "ygocraft.ui.action.activate.zombie_discard": "Discard",
+  "ygocraft.ui.action.activate.zombie_mill": "Send Zombie",
+  "ygocraft.ui.action.activate.grave_search": "Search",
+  "ygocraft.select.marmite_summon": "Special Summon the drawn card?"
 }
