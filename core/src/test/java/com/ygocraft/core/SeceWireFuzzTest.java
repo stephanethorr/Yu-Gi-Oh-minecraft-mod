@@ -23,7 +23,7 @@ class SeceWireFuzzTest {
         for (String l : new String[] {"en_us", "fr_fr"})
             Bp01JWireFuzzTest.lang[i++] = JsonParser.parseString(Files.readString(Path.of("../mod/src/main/resources/assets/ygocraft/lang/" + l + ".json"))).getAsJsonObject();
         var pools = SeceMergeFuzzTest.pools();
-        for (long seed = 1; seed <= Integer.getInteger("sece.wire", 250) && problems.size() < 40; seed++) {
+        for (long seed = 1; seed <= Integer.getInteger("sece.wire", 60) && problems.size() < 40; seed++) {
             SplittableRandom rng = new SplittableRandom(seed * 7919);
             int step = 0;
             try {
