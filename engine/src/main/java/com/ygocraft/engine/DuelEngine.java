@@ -1920,6 +1920,10 @@ public final class DuelEngine {
         if (onlySynchroBan(player) && !(monster.zone() == ZoneType.EXTRA_DECK && monster.data.monster().frame() == com.ygocraft.engine.card.MonsterFrame.SYNCHRO)) return true;
         if (levelLocked(monster, player) || summonBanned(monster, player, EffectParts.RestrictionKind.CONTROLLER_CANNOT_SPECIAL_SUMMON_MATCHING)) return true;
         if (restricted(monster, EffectParts.RestrictionKind.SPECIAL_SUMMON_BLOCKED)) return true;
+        for (Object[] f : floatingRestrictions)          // verrou « ce tour » posé sur l'adversaire (Nekroz of Sophia)
+            if (f[1] == EffectParts.RestrictionKind.OPPONENT_SPECIAL_SUMMON_BLOCKED && (int) f[4] != player && (int) f[0] >= state.turnNumber()
+                    && ((EffectParts.CardFilter) f[2]).test(new Ctx((CardInstance) f[3], (int) f[4], List.of()), monster)) return true;
+        if (handGraveSpellTrapBan(monster)) return true;
         if (monster.zone() != ZoneType.EXTRA_DECK) for (Object[] f : floatingRestrictions)          // Masked Chameleon
             if (f[1] == EffectParts.RestrictionKind.CONTROLLER_CANNOT_SPECIAL_SUMMON_NON_EXTRA && (int) f[4] == player
                     && (int) f[0] >= state.turnNumber() && (resolving == null || resolving.source() != f[3])) return true;
@@ -1938,6 +1942,14 @@ public final class DuelEngine {
                         && e.restriction().affected().test(new Ctx(src, src.controller(), List.of()), monster)) return true;
         }
         return false;
+    }
+
+    /** El Shaddoll Anoyatyllis : ni depuis la main ni depuis le Cimetière par un effet de Magie / Piège. */
+    private boolean handGraveSpellTrapBan(CardInstance monster) {
+        if (monster.zone() != ZoneType.HAND && monster.zone() != ZoneType.GRAVEYARD) return false;
+        CardInstance by = resolving != null ? resolving.source() : summonQuery;
+        return by != null && (by.data.isSpell() || by.data.isTrap() || by.zone() == ZoneType.SPELL_TRAP_ZONE) && !by.isTrapMonster()
+                && ruleActive(EffectParts.RestrictionKind.NO_HAND_GRAVE_SUMMON_BY_SPELL_TRAP);
     }
 
     private final int[] nonXyzSummonTurn = {-1, -1};                    // Message in a Bottle
@@ -9599,9 +9611,22 @@ public final class DuelEngine {
         }
 
         @Override public boolean fusionSummonBanishing(CardInstance fusion, List<CardInstance> materials) {
+            boolean support = machineFusionSupport() && fusion.data.monster().race() == com.ygocraft.engine.card.MonsterRace.MACHINE;
             if (fusion.zone() != ZoneType.EXTRA_DECK || fusion.owner != controller || prohibited(fusion) || !materialsUsable(materials, true)
+                    || !chainMaterial() && !support && materials.stream().anyMatch(m -> m.zone() == ZoneType.GRAVEYARD)
                     || !com.ygocraft.engine.summon.MaterialRules.fusion(fusion.data, materials.stream().map(this::materialData).toList())) return false;
-            return procedureSummon(fusion, moreMaterials(fusion, materials, false), SummonType.FUSION, ZoneType.BANISHED);
+            if (!procedureSummon(fusion, moreMaterials(fusion, materials, false), SummonType.FUSION, ZoneType.BANISHED)) return false;
+            if (support) floatingRestrictions.removeIf(f -> f[1] == EffectParts.RestrictionKind.CYBERNETIC_FUSION_SUPPORT && (int) f[4] == controller);
+            return true;
+        }
+
+        @Override public boolean machineFusionSupport() {
+            return floatingRestrictions.stream().anyMatch(f -> f[1] == EffectParts.RestrictionKind.CYBERNETIC_FUSION_SUPPORT
+                    && (int) f[4] == controller && (int) f[0] >= state.turnNumber());
+        }
+
+        @Override public List<CardInstance> synchroMaterialCards(CardInstance synchro) {
+            return synchroMaterials.getOrDefault(synchro.uid, List.of()).stream().map(m -> state.card(m[0])).filter(java.util.Objects::nonNull).toList();
         }
 
         @Override public boolean fusionSummonBanishingFromFieldOrGraveyard(CardInstance fusion, List<CardInstance> materials) {
@@ -11745,7 +11770,8 @@ public final class DuelEngine {
             if (!own.isEmpty() && !materialsUsable(own, true) || tributes.stream().anyMatch(t -> !grave.contains(t) && cannotBeTributed(t, false))
                     || new HashSet<>(tributes).size() != tributes.size()) return false;
             if (tributes.stream().anyMatch(t -> com.ygocraft.engine.summon.MaterialRules.ritualForbids(ritual.data, t.data, effectiveLevel(t)))) return false;
-            if (!(tributes.size() == 1 && ritualAlone(tributes.getFirst(), ritual))
+            if (com.ygocraft.engine.summon.MaterialRules.ritualThreeTypes(ritual.data)) { if (!threeTypes(tributes)) return false; }
+            else if (!(tributes.size() == 1 && ritualAlone(tributes.getFirst(), ritual))
                     && !com.ygocraft.engine.summon.MaterialRules.ritual(ritual.data, tributes.stream().map(m -> m.data).toList(), exactLevels,
                     effectiveLevel(ritual), tributes.stream().map(DuelEngine.this::effectiveLevel).toList()))
                 return false;
@@ -11762,8 +11788,16 @@ public final class DuelEngine {
                 setCardCounter(ritual, "djinn_shield", controller + 1);
         }
 
+        /** « using 3 monsters you control with different Types » (Nekroz of Sophia). */
+        private boolean threeTypes(List<CardInstance> m) {
+            return m.size() == 3 && m.stream().allMatch(c -> c.zone() == ZoneType.MONSTER_ZONE && c.controller() == controller)
+                    && m.stream().map(this::race).distinct().count() == 3;
+        }
+
         @Override public boolean ritualSummonAll(List<CardInstance> rituals, List<CardInstance> materials) {
             if (rituals.isEmpty() || new HashSet<>(rituals).size() != rituals.size() || new HashSet<>(materials).size() != materials.size()) return false;
+            if (rituals.stream().anyMatch(r -> com.ygocraft.engine.summon.MaterialRules.ritualThreeTypes(r.data))
+                    && (rituals.size() != 1 || !threeTypes(materials))) return false;
             for (CardInstance r : rituals)
                 if (r.zone() != ZoneType.HAND && r.zone() != ZoneType.GRAVEYARD || r.controller() != controller || materials.contains(r)
                         || prohibited(r) || !ritualAllowed(r) || materials.stream().anyMatch(m ->
@@ -11874,7 +11908,8 @@ public final class DuelEngine {
                 if (!m.data.isMonster()) return false;
                 boolean onField = m.zone() == ZoneType.MONSTER_ZONE && m.controller() == controller;
                 boolean inHand = handAllowed && m.zone() == ZoneType.HAND && m.controller() == controller;
-                boolean chained = handAllowed && m.owner == controller && (m.zone() == ZoneType.DECK || m.zone() == ZoneType.GRAVEYARD) && chainMaterial();
+                boolean chained = handAllowed && m.owner == controller && (m.zone() == ZoneType.DECK && chainMaterial()
+                        || m.zone() == ZoneType.GRAVEYARD && (chainMaterial() || machineFusionSupport()));
                 if (!onField && !inHand && !chained && !fusionExtra.contains(m)) return false;
             }
             return true;

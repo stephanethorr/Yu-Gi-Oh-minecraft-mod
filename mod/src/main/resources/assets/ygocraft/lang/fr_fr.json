@@ -763,6 +763,7 @@
   "ygocraft.select.fusion_extra": "Choisissez un Monstre Fusion de votre Extra Deck",
   "ygocraft.select.defusion": "Invoquer aussi les Matériels Fusion ?",
   "ygocraft.select.masquerade_hand": "Envoyer 1 carte au hasard de la main de l'adversaire au Cimetière et diviser ses LP par deux ?",
+  "ygocraft.select.send_fiend_too": "Envoyer aussi 1 monstre Démon de votre Deck au Cimetière ?",
   "ygocraft.option.yes": "Oui",
   "ygocraft.option.no": "Non",
   "ygocraft.ui.dice": "Dé : %s",

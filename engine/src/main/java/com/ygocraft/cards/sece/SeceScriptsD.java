@@ -27,7 +27,7 @@ import java.util.List;
 import java.util.stream.IntStream;
 
 /** Secrets of Eternity, lot D : « Infernoid », « Yosenju », Pendulum Shift, Double Trap Hole. */
-final class SeceScriptsD {
+public final class SeceScriptsD {
     private SeceScriptsD() {}
 
     private static final String ATTACKED = "infernoid_attacked", DOUBLE = "double_trap_", AGAIN = "attondel_again";
@@ -56,7 +56,7 @@ final class SeceScriptsD {
     }
 
     /** « Cannot be Normal Summoned/Set. Must be Special Summoned … by banishing N "Infernoid" monster(s) … » + l'effet de bannissement. */
-    private static List<EffectDefinition> nomi(int count, boolean oppTurnOnly, EffectDefinition... more) {
+    public static List<EffectDefinition> nomi(int count, boolean oppTurnOnly, EffectDefinition... more) {
         CardFilter material = (ctx, c) -> c != ctx.source() && infernoid(c);
         List<EffectDefinition> out = new ArrayList<>();
         out.add(on("procedure", EffectType.CONTINUOUS).cannotNormalSummon().banishingProcedure(count, material).build());
