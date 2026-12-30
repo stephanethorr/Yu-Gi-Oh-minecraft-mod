@@ -7,6 +7,7 @@ import com.ygocraft.engine.effect.EffectContext;
 import com.ygocraft.engine.effect.EffectDefinition;
 import com.ygocraft.engine.effect.EffectParts.CardFilter;
 import com.ygocraft.engine.effect.EffectParts.Cost;
+import com.ygocraft.engine.effect.EffectParts.MonsterThreat;
 import com.ygocraft.engine.effect.EffectParts.RestrictionKind;
 import com.ygocraft.engine.effect.EffectParts.Targeting;
 import com.ygocraft.engine.effect.EffectType;
@@ -157,7 +158,7 @@ final class DueaScriptsC {
 
         // Baxia, Brightness of the Yang Zing
         add(r, 83755611L,
-                on("shuffle", TRIGGER).optional()
+                on("baxia_shuffle", TRIGGER).optional()
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && s.type() == SummonType.SYNCHRO
                                 && ctx.synchroMaterialAttributeCount(ctx.source(), MonsterRace.WYRM) > 0)
                         .target(Targeting.copying(ctx -> Targeting.upTo(
@@ -165,7 +166,8 @@ final class DueaScriptsC {
                         .resolve(ctx -> {
                             for (CardInstance t : List.copyOf(ctx.targets())) if (ctx.isStillValidTarget(t)) ctx.shuffleIntoDeckOf(t, t.owner);
                         }),
-                on("swap", IGNITION).oncePerTurn().specialSummons()
+                on("baxia_swap", IGNITION).oncePerTurn().specialSummons()
+                        .threatensMonsters(MonsterThreat.ANY_MONSTER)
                         .condition(ctx -> up(ctx.source()))
                         .target(Targeting.oneEach(
                                 (ctx, c) -> c.zone().isOnField() && c.controller() == ctx.controller()
@@ -204,7 +206,8 @@ final class DueaScriptsC {
                 rule("no_set", RestrictionKind.OPPONENT_CANNOT_SET_MONSTERS, (ctx, c) -> attributes(ctx) >= 4),
                 rule("stand", RestrictionKind.FORCED_ATTACK,
                         (ctx, c) -> up(c) && c.controller() == ctx.opponent() && attributes(ctx) >= 4),
-                on("wipe", IGNITION)
+                on("prana_wipe", IGNITION)
+                        .threatensMonsters(MonsterThreat.ANY_MONSTER)
                         .destroysSpellTraps(ctx -> true)
                         .condition(ctx -> onFieldUp(ctx.source()) && attributes(ctx) >= 5 && !others(ctx).isEmpty())
                         .cost(sendSelf())
@@ -235,7 +238,7 @@ final class DueaScriptsC {
         add(r, 77783947L,
                 on("activate", CARD_ACTIVATION),
                 rule("frenzy", RestrictionKind.MUST_ATTACK, (ctx, c) -> up(c) && c.controller() == ctx.opponent()),
-                on("unleash", QUICK).specialSummons()
+                on("zing_unleash", QUICK).specialSummons()
                         .condition(ctx -> onFieldUp(ctx.source()) && mainOrBattle(ctx) && !synchros(ctx, withZing).isEmpty()
                                 && ctx.state().chain().links().stream().noneMatch(l -> l.source() == ctx.source()))
                         .cost(sendSelf())
@@ -254,7 +257,7 @@ final class DueaScriptsC {
         // Pilgrim Reaper
         add(r, 45742626L,
                 on("atk", CONTINUOUS).scalingAura(Filters.self(), ctx -> 200 * darkMonsters(ctx), ctx -> 200 * darkMonsters(ctx)),
-                on("reap", IGNITION).hardOncePerTurn()
+                on("reaper_mill", IGNITION).hardOncePerTurn()
                         .condition(ctx -> up(ctx.source()) && (!ctx.state().player(0).deck().isEmpty() || !ctx.state().player(1).deck().isEmpty()))
                         .cost(Cost.detach(1))
                         .resolve(ctx -> {

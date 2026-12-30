@@ -8615,6 +8615,13 @@ public final class DuelEngine {
             moveCard(c, ZoneType.FIELD_ZONE, 0, controller);
             c.setFaceUp(true);
             c.setTurnPlaced(state.turnNumber());
+            // l'effet « quand cette carte est activée » s'applique (Madolche Chateau, Ancient Forest)
+            if (!effectsNegated(c))
+                for (EffectDefinition e : effectsOf(c))
+                    if (e.type() == EffectType.CARD_ACTIVATION && e.resolution() != null) {
+                        e.resolution().resolve(new Ctx(c, controller, List.of()));
+                        break;
+                    }
             return true;
         }
 

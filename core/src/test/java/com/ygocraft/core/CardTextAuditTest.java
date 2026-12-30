@@ -110,6 +110,7 @@ class CardTextAuditTest {
             Map.entry("51192573:300", "Compteurs A : perte appliquée par le moteur (aCounterLoss)"),
             Map.entry("74367458:special summon", "condition « Normal or Special Summoned », pas une Invocation"),
             Map.entry("55599882:and if you do, banish", "Bujintervention : bannit le monstre déjà détruit au combat, puis les homonymes (rien n'est détruit par l'effet)"),
+            Map.entry("61488417:and if you do, banish", "Chiwen : « banish it when it leaves the field » (banishWhenItLeaves), pas un envoi immédiat"),
             Map.entry("96930127:and if you do, banish", "Chain Dog : « banish it when it leaves the field » (banishWhenItLeaves), pas un envoi immédiat"),
             Map.entry("91148083:and if you do, banish", "détruit le monstre donné, puis bannit les AUTRES cartes adverses"),
             Map.entry("66499018:and if you do, banish", "Flame Tiger : « banish it when it leaves the field » (banishWhenItLeaves)"),

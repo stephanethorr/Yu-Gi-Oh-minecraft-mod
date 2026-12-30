@@ -228,13 +228,13 @@ class DueaCTest {
         var fodder = d.monster("Beaver Warrior", 0);
         var back = d.grave(SUANNI, 0);
         var tooBig = d.grave("Blue-Eyes White Dragon", 0);
-        var o = d.offer(0, baxia, "swap").orElseThrow();
+        var o = d.offer(0, baxia, "baxia_swap").orElseThrow();
         assertFalse(o.targetCandidates().contains(tooBig.uid));
-        d.activate(0, baxia, "swap", fodder, back);
+        d.activate(0, baxia, "baxia_swap", fodder, back);
         d.settle();
         assertEquals(ZoneType.GRAVEYARD, zone(d, fodder));
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, back));
-        assertTrue(d.offer(0, baxia, "swap").isEmpty(), "une fois par tour");
+        assertTrue(d.offer(0, baxia, "baxia_swap").isEmpty(), "une fois par tour");
     }
 
     @Test
@@ -309,7 +309,7 @@ class DueaCTest {
         var p = prana(d, BIAN, BIXI, PULAO, SUANNI, CHIWEN);
         var mine = d.monster("Beaver Warrior", 0);
         var foe = d.monster("Beaver Warrior", 1);
-        d.activate(0, p, "wipe");
+        d.activate(0, p, "prana_wipe");
         d.settle();
         assertEquals(ZoneType.GRAVEYARD, zone(d, mine));
         assertEquals(ZoneType.GRAVEYARD, zone(d, foe));
@@ -336,7 +336,7 @@ class DueaCTest {
         var tuner = d.monster(CHIWEN, 0);
         var s = d.monster(SUANNI, 0);
         var b = d.monster(BIAN, 0);
-        d.activate(0, card, "unleash");
+        d.activate(0, card, "zing_unleash");
         d.settle();
         assertEquals(ZoneType.GRAVEYARD, zone(d, card));
         assertTrue(zone(d, baxia) == ZoneType.MONSTER_ZONE || zone(d, tuner) == ZoneType.MONSTER_ZONE);
@@ -354,7 +354,7 @@ class DueaCTest {
         assertEquals(200, atk(d, r));
         assertEquals(200, def(d, r));
         int a = d.e.state().player(0).deck().size(), b = d.e.state().player(1).deck().size();
-        d.activate(0, r, "reap");
+        d.activate(0, r, "reaper_mill");
         d.settle();
         assertEquals(a - 5, d.e.state().player(0).deck().size());
         assertEquals(b - 5, d.e.state().player(1).deck().size());
@@ -398,6 +398,18 @@ class DueaCTest {
         d.activate(0, pop);
         d.settle();
         assertEquals(ZoneType.FIELD_ZONE, zone(d, yami));
+    }
+
+    @Test
+    void popUpAppliesTheWhenActivatedEffectOfTheFieldSpell() {
+        RealDuel d = turn(3);
+        TdgsKit.field(d, "Sogen", 1);
+        var forest = onDeck(d, "Ancient Forest", 0);
+        var sleeper = d.monster("Beaver Warrior", 1, BattlePosition.FACE_UP_DEFENSE);
+        d.activate(0, d.hand("Pop-Up", 0));
+        d.settle();
+        assertEquals(ZoneType.FIELD_ZONE, zone(d, forest));
+        assertEquals(ATK, now(d, sleeper).position());
     }
 
     @Test
