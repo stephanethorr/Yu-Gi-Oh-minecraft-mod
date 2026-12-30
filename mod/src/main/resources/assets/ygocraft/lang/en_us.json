@@ -2596,5 +2596,13 @@
   "ygocraft.ui.action.activate.factory": "Fusion Summon",
   "ygocraft.ui.action.activate.raypierce_call": "Summon copy",
   "ygocraft.ui.action.activate.shadow_box": "Special Summon",
-  "ygocraft.ui.action.activate.schuberta": "Banish cards"
+  "ygocraft.ui.action.activate.schuberta": "Banish cards",
+  "ygocraft.select.remove_counter_instead": "Remove 1 counter instead of being destroyed?",
+  "ygocraft.select.set_card": "Choose a card to Set",
+  "ygocraft.ui.action.activate.feather": "Attach",
+  "ygocraft.ui.action.activate.prank": "Search",
+  "ygocraft.ui.action.activate.ogre#field": "Destroy it",
+  "ygocraft.ui.action.activate.ogre#hand": "Destroy it",
+  "ygocraft.ui.action.activate.wing_field": "Negate (field)",
+  "ygocraft.ui.action.activate.wing_target": "Negate (target)"
 }

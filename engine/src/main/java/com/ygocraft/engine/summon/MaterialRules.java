@@ -510,7 +510,8 @@ public final class MaterialRules {
     /** {@code also} : le matériel n° i compte aussi comme {@code need} (Attribut « also treated as », Sphere of Chaos). */
     public static boolean synchro(CardData synchro, List<CardData> materials, List<Integer> levels, List<Boolean> tuning,
                                   java.util.function.BiPredicate<Integer, String> also) {
-        if (!isFrame(synchro, MonsterFrame.SYNCHRO) || materials.size() < 2 || !allMonsters(materials)) return false;
+        if (!isFrame(synchro, MonsterFrame.SYNCHRO) || materials.size() < 2 || !allMonsters(materials)
+                || synchro.text().contains("Cannot be Synchro Summoned")) return false;
         for (CardData mono : materials) {                              // Mono Synchron : les AUTRES, Niveau 4 max, comptent Niveau 1
             if (!mono.text().contains("the other Synchro Material(s) must be Level 4 or lower Warrior or Machine-Type monsters")) continue;
             List<Integer> real = levels;
@@ -735,6 +736,10 @@ public final class MaterialRules {
     private static final java.util.regex.Pattern XYZ_ONLY_FOR =
             java.util.regex.Pattern.compile("except for the Xyz Summon of a \"([^\"]+)\" monster");
 
+    /** « … by using a Rank 4 or lower "Madolche" Xyz Monster you control as the material » (Chocolat-a-la-Mode). */
+    private static final java.util.regex.Pattern XYZ_OVER_NAMED_LOW = java.util.regex.Pattern.compile(
+            "You can also Xyz Summon this card by using a Rank (\\d+) or lower \"([^\"]+)\" Xyz Monster you control as the material");
+
     public static boolean xyzOverNamed(CardData xyz, CardData material) {
         var m = XYZ_OVER_NAMED.matcher(xyz.text());
         return m.find() && material.isMonster() && material.monster().isXyz() && !noXyzMaterial(material)
@@ -759,6 +764,9 @@ public final class MaterialRules {
     public static boolean xyzOver(CardData xyz, CardData material, int rank) {
         if (noXyzMaterial(material)) return false;
         if (xyzOverNamed(xyz, material)) return true;
+        var namedLow = XYZ_OVER_NAMED_LOW.matcher(xyz.text());
+        if (namedLow.find()) return material.isMonster() && material.monster().isXyz() && rank <= Integer.parseInt(namedLow.group(1))
+                && material.name().contains(namedLow.group(2));
         var except = XYZ_OVER_EXCEPT.matcher(xyz.text());
         if (except.find()) return material.isMonster() && material.monster().isXyz()
                 && material.name().contains(except.group(1)) && !material.name().equals(except.group(2));

@@ -93,15 +93,21 @@ public final class AstScriptsE {
                             CardInstance t = ctx.target(0);
                             if (ctx.isStillValidTarget(t) && ctx.source().zone().isOnField()
                                     && ctx.specialSummon(t, ctx.controller(), BattlePosition.FACE_UP_DEFENSE))
+                            {
                                 ctx.setCardCounter(ctx.source(), "linked", t.uid + 1);
+                                ctx.setCardCounter(t, "soul_link", ctx.source().uid + 1);
+                            }
                         }).build(),
-                EffectDefinition.builder("left", EffectType.TRIGGER).threatensMonsters(MonsterThreat.ANY_MONSTER)
-                        .when((ctx, e) -> e instanceof DuelEvent.CardMoved m && m.uid() == ctx.source().uid && m.from().isOnField() && !m.to().isOnField())
-                        .resolve(ctx -> destroyLinked(ctx, ctx.previousCardCounter(ctx.source(), "linked"))).build(),
-                EffectDefinition.builder("monster_destroyed", EffectType.TRIGGER)
-                        .when((ctx, e) -> faceUpOnField(ctx.source()) && e instanceof DuelEvent.CardDestroyed d
-                                && ctx.cardCounter(ctx.source(), "linked") == d.uid() + 1)
-                        .resolve(ctx -> { if (ctx.source().zone().isOnField()) ctx.destroy(ctx.source()); }).build())));
+                // EDOPro : deux effets continus, sans chaîne.
+                EffectDefinition.builder("left", EffectType.CONTINUOUS).onEvent(EffectParts.EventListener.alsoJustLeftField((ctx, e) -> {
+                    if (e instanceof DuelEvent.CardMoved m && m.uid() == ctx.source().uid && m.from().isOnField() && !m.to().isOnField()
+                            && !ctx.wasNegatedWhenItLeftTheField(ctx.source()))
+                        destroyLinked(ctx, ctx.previousCardCounter(ctx.source(), "linked"), ctx.source().uid);
+                })).build(),
+                EffectDefinition.builder("monster_destroyed", EffectType.CONTINUOUS).onEvent((ctx, e) -> {
+                    if (faceUpOnField(ctx.source()) && e instanceof DuelEvent.CardDestroyed d
+                            && ctx.cardCounter(ctx.source(), "linked") == d.uid() + 1) ctx.destroy(ctx.source());
+                }).build())));
 
         // Armor Break — Negate the activation of an Equip Spell Card and destroy it.
         add(r, SimpleScript.of(79649195L, EffectDefinition.builder("activate", CARD_ACTIVATION)
@@ -132,9 +138,10 @@ public final class AstScriptsE {
                 && ctx.wasFaceUpWhenItLeftTheField(c) && ctx.controllerWhenItLeftTheField(c) == ctx.controller();
     }
 
-    private static void destroyLinked(EffectContext ctx, int linked) {
+    /** Le monstre lié, seulement s'il n'a pas quitté le Terrain depuis (marqueur), même face verso. */
+    private static void destroyLinked(EffectContext ctx, int linked, int by) {
         if (linked <= 0) return;
         CardInstance m = ctx.state().card(linked - 1);
-        if (m != null && m.zone() == ZoneType.MONSTER_ZONE && m.isFaceUp()) ctx.destroy(m);
+        if (m != null && m.zone() == ZoneType.MONSTER_ZONE && ctx.cardCounter(m, "soul_link") == by + 1) ctx.destroy(m);
     }
 }

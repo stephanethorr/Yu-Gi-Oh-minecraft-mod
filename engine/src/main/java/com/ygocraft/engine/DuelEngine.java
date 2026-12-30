@@ -486,10 +486,15 @@ public final class DuelEngine {
      * Brain Research Lab : carte face recto qui permet à {@code c} une Invocation Normale en plus. Elle vaut aussi quand
      * l'Invocation Normale du tour a servi à un monstre concerné et que {@code c} ne l'est pas (l'ordre ne compte pas).
      */
-    private CardInstance extraSummonSource(int player, CardInstance c) {
+    private CardInstance extraSummonSource(int player, CardInstance c) { return extraSummonSource(player, c, true); }
+
+    /** {@code tribute} : l'Invocation demandée est face recto par Sacrifice (Jester). */
+    private CardInstance extraSummonSource(int player, CardInstance c, boolean tribute) {
         for (CardInstance src : state.allCards()) {
-            if (!src.zone().isOnField() || !src.isFaceUp() || src.controller() != player || effectsNegated(src)
-                    || !hasOwnRule(src, EffectParts.RestrictionKind.EXTRA_NORMAL_SUMMON)) continue;
+            if (!src.zone().isOnField() || !src.isFaceUp() || src.controller() != player || effectsNegated(src)) continue;
+            if (tribute && hasOwnRule(src, EffectParts.RestrictionKind.EXTRA_TRIBUTE_SUMMON)
+                    && !usedExtra(player, src) && ownRuleAllows(src, EffectParts.RestrictionKind.EXTRA_TRIBUTE_SUMMON, c)) return src;
+            if (!hasOwnRule(src, EffectParts.RestrictionKind.EXTRA_NORMAL_SUMMON)) continue;
             Integer used = extraSummonTurns.get(player + ":" + src.data.name());
             if (used != null && used == state.turnNumber()) continue;
             CardInstance first = normalSlot[player] != null && (int) normalSlot[player][1] == state.turnNumber() ? (CardInstance) normalSlot[player][0] : null;
@@ -497,6 +502,11 @@ public final class DuelEngine {
                     || first != null && first != src && ownRuleAllows(src, EffectParts.RestrictionKind.EXTRA_NORMAL_SUMMON, first)) return src;
         }
         return null;
+    }
+
+    private boolean usedExtra(int player, CardInstance src) {
+        Integer used = extraSummonTurns.get(player + ":" + src.data.name());
+        return used != null && used == state.turnNumber();
     }
 
     private boolean extraTribute(int player, CardInstance c, List<Integer> tributeUids) {
@@ -533,7 +543,7 @@ public final class DuelEngine {
 
     /** L'Invocation Normale est prise et rien d'autre qu'un Sacrifice (Card Advance) ne permet celle-ci. */
     private boolean onlyByExtraTribute(int player, CardInstance c, boolean set) {
-        return state.player(player).normalSummonUsed() && (set || extraSummonSource(player, c) == null && !extraNamed(player, c));
+        return state.player(player).normalSummonUsed() && (set || extraSummonSource(player, c) == null && !extraNamed(player, c));   // Sacrifice : vérifié avec la liste
     }
 
     private void useNormalSummon(int player) {
@@ -559,6 +569,7 @@ public final class DuelEngine {
     /** Ce qui interdit d'Invoquer / Poser ce monstre de la main quels que soient les Sacrifices (null = rien). */
     private String normalSummonForbidden(int player, CardInstance c, boolean set, boolean byEffect) {
         if (prohibited(c)) return E_PROHIBITED;
+        if (set && hasOwnRule(c, EffectParts.RestrictionKind.TRIBUTE_SUMMON_EITHER_SIDE)) return E_SUMMON_FORBIDDEN;
         if ((!set || faceDownForbidden()) && summonForbidden(false, player)) return E_SUMMON_FORBIDDEN;
         if (!set && levelLocked(c, player)) return E_SUMMON_FORBIDDEN;
         if (summonLocked(player) || opponentForbids(player, EffectParts.RestrictionKind.OPPONENT_CANNOT_SUMMON_OR_SET_MONSTERS))
@@ -593,7 +604,7 @@ public final class DuelEngine {
         String forbidden = normalSummonForbidden(player, c, set, byEffect);
         if (forbidden != null) return forbidden;
         // Hip Hippo : la 2e Invocation doit être une Invocation par Sacrifice d'un monstre de Niveau 7 ou plus
-        if (!byEffect && !set && state.player(player).normalSummonUsed() && extraSummonSource(player, c) == null && !extraNamed(player, c)
+        if (!byEffect && !set && state.player(player).normalSummonUsed() && extraSummonSource(player, c, !tributeUids.isEmpty()) == null && !extraNamed(player, c)
                 && !extraTribute(player, c, tributeUids)
                 && !(extraTribute(player) && !tributeUids.isEmpty())) return E_ALREADY_SUMMONED;
         PlayerState ps = state.player(player);
@@ -609,6 +620,7 @@ public final class DuelEngine {
                 return E_TRIBUTES;
         }
         if (hasOwnRule(c, EffectParts.RestrictionKind.NEEDS_THREE_TRIBUTES) && tributeUids.size() != 3) return E_TRIBUTES;
+        int side = tributeSide(c, tributeUids, player);          // Ra Sphere : le Terrain d'où viennent les 3 Sacrifices
         if (!byEffect && tributeUids.isEmpty() && onlyByExtraTribute(player, c, set)) return E_ALREADY_SUMMONED;   // Card Advance : par Sacrifice
         int required = tributesNeeded(c, tributeUids, set);
         boolean castle = !set && required > 0 && tributeUids.size() == 1 && tributedInstead(state.card(tributeUids.getFirst()), c, player);
@@ -629,23 +641,31 @@ public final class DuelEngine {
         int worth = castle ? required : 0;
         if (!castle) for (int t : tributeUids) {
             CardInstance tc = state.card(t);
-            if (tc == null || tc.zone() != ZoneType.MONSTER_ZONE || tc.controller() != player && tc != lent && !stormTributable(player, tc) || cannotBeTributed(tc, true)) return E_TRIBUTES;
+            if (tc == null || tc.zone() != ZoneType.MONSTER_ZONE || tc.controller() != side && tc != lent && !stormTributable(player, tc) || cannotBeTributed(tc, true)) return E_TRIBUTES;
             if (tributeOnlyFor.containsKey(tc.uid) && !com.ygocraft.engine.effect.Filters.isArchetype(c, tributeOnlyFor.get(tc.uid))) return E_TRIBUTES;
             if (hasOwnRule(tc, EffectParts.RestrictionKind.TRIBUTABLE_ONLY_FOR) && !ownRuleAllows(tc, EffectParts.RestrictionKind.TRIBUTABLE_ONLY_FOR, c)) return E_TRIBUTES;
             if ((!set || hasOwnRule(c, EffectParts.RestrictionKind.NEEDS_THREE_TRIBUTES)) && hasOwnRule(c, EffectParts.RestrictionKind.TRIBUTES_MUST_MATCH) && !ownRuleAllows(c, EffectParts.RestrictionKind.TRIBUTES_MUST_MATCH, tc)) return E_TRIBUTES;
             worth += tributeWorth(tc, c);
         }
-        if (tributeUids.stream().map(state::card).filter(t -> t != lent && t.controller() != player).count() > 1) return E_TRIBUTES;   // Stormforth : 1 seul
+        if (tributeUids.stream().map(state::card).filter(t -> t != lent && t.controller() != side).count() > 1) return E_TRIBUTES;   // Stormforth : 1 seul
         if (worth < required) return E_TRIBUTES;
         if (!castle) for (int t : tributeUids) if (worth - tributeWorth(state.card(t), c) >= required && (required == 0
                 || !ownRuleAllows(c, EffectParts.RestrictionKind.MAY_TRIBUTE_ANY_NUMBER_OF, state.card(t)))) return E_TRIBUTES;   // Sacrifice superflu
-        if (required == 0 && ps.freeMonsterZone() < 0) return E_NO_ZONE;
-        List<CardInstance> own = tributeUids.stream().map(state::card).filter(t -> t != lent && t.controller() == player && !castle).toList();   // seuls vos monstres libèrent vos zones
-        if (!ps.roomForMonster(own.size())) return E_NO_ZONE;                          // Kaiser Colosseum, Sacrifices compris
+        PlayerState dest = state.player(side);
+        if (required == 0 && dest.freeMonsterZone() < 0) return E_NO_ZONE;
+        List<CardInstance> own = tributeUids.stream().map(state::card).filter(t -> t != lent && t.controller() == side && !castle).toList();   // seuls les monstres de ce Terrain libèrent ses zones
+        if (!dest.roomForMonster(own.size())) return E_NO_ZONE;                          // Kaiser Colosseum, Sacrifices compris
         // tous les Sacrifices peuvent être dans des zones devenues inutilisables : il faut une zone après les Sacrifices
-        if (ps.freeMonsterZone() < 0 && own.stream()
-                .noneMatch(t -> t.sequence() < PlayerState.MONSTER_ZONES && !ps.monsterZoneBlocked(t.sequence()))) return E_NO_ZONE;
+        if (dest.freeMonsterZone() < 0 && own.stream()
+                .noneMatch(t -> t.sequence() < PlayerState.MONSTER_ZONES && !dest.monsterZoneBlocked(t.sequence()))) return E_NO_ZONE;
         return canPayHandTax(player, c, !set) ? null : E_HAND_TAX;               // Chain Energy
+    }
+
+    /** Terrain d'arrivée d'une Invocation Normale : le vôtre, sauf 3 Sacrifices adverses d'un Râ Mode Sphère. */
+    private int tributeSide(CardInstance c, List<Integer> tributeUids, int player) {
+        if (tributeUids.isEmpty() || !hasOwnRule(c, EffectParts.RestrictionKind.TRIBUTE_SUMMON_EITHER_SIDE)) return player;
+        CardInstance t = state.card(tributeUids.getFirst());
+        return t == null || t.controller() == player ? player : DuelState.opponentOf(player);
     }
 
     private CardInstance tributeFree;                         // Mausoleum of the Emperor : pendant l'Invocation par son effet
@@ -750,7 +770,8 @@ public final class DuelEngine {
             if (discount != null) graveDiscountTurns.put(player + ":" + discount.data.id(), state.turnNumber());
         }
         CardInstance lentNow = borrowedTribute(player);
-        if (tributeUids.stream().map(state::card).anyMatch(t -> t != lentNow && t.controller() != player)) stormUsed[player] = state.turnNumber();
+        int side = tributeSide(c, tributeUids, player);
+        if (side == player && tributeUids.stream().map(state::card).anyMatch(t -> t != lentNow && t.controller() != player)) stormUsed[player] = state.turnNumber();
         boolean discardsHand = hasOwnRule(c, EffectParts.RestrictionKind.NORMAL_SUMMON_DISCARDS_HAND);
         boolean noTribute = !discardsHand && required == 0 && SummonRules.tributesRequired(effectiveLevel(c)) > 0
                 && (hasOwnRule(c, EffectParts.RestrictionKind.MAY_SUMMON_WITHOUT_TRIBUTES) || !set && tributeUids.isEmpty()
@@ -766,6 +787,8 @@ public final class DuelEngine {
             spendOneSummonWithoutTributes(c);
         payHandTax(player, c, !set);
 
+        // Legion the Fiend Jester : lu avant les Sacrifices (il peut être sacrifié pour sa propre Invocation en plus)
+        CardInstance extraSource = !set && !byEffect && ps.normalSummonUsed() ? extraSummonSource(player, c, !tributeUids.isEmpty()) : null;
         if (discardsHand) for (CardInstance h : List.copyOf(ps.hand())) if (h != c) new Ctx(c, player, List.of()).paying().discard(h);
         for (int t : tributeUids) {
             CardInstance tc = state.card(t);                    // retourné au Deck (Kristya) : uid changé
@@ -780,8 +803,9 @@ public final class DuelEngine {
         }
         // zone choisie par le joueur (glisser-déposer) si elle est libre après les sacrifices, sinon la première libre
         // sans la limite de Kaiser Colosseum : vérifiée avant les Sacrifices, elle peut revenir avec eux (Spell Canceller sacrifié)
-        int zone = wantedZone >= 0 && wantedZone < PlayerState.MONSTER_ZONES && ps.monsterZoneUsable(wantedZone) ? wantedZone : ps.freeMonsterZoneUncapped();
-        moveCard(c, ZoneType.MONSTER_ZONE, zone, player);
+        PlayerState dest = state.player(side);
+        int zone = wantedZone >= 0 && wantedZone < PlayerState.MONSTER_ZONES && side == player && dest.monsterZoneUsable(wantedZone) ? wantedZone : dest.freeMonsterZoneUncapped();
+        moveCard(c, ZoneType.MONSTER_ZONE, zone, side);
         cardCounters.put(c.uid + ":" + EffectContext.NORMAL_SUMMONED_COUNTER, new int[]{c.incarnation(), 1});
         // Light of Intervention : au lieu d'être Posé, le monstre est Invoqué Normalement en Défense face recto
         boolean faceUpDefense = set && faceDownForbidden();
@@ -796,6 +820,8 @@ public final class DuelEngine {
         else if (!byEffect && !set && extraNamed(player, c)) extraNamed[player] = null;         // Swap Frog : l'Invocation en plus d'abord
         else if (!byEffect && !set && state.player(player).normalSummonUsed() && extraSummonSource(player, c) == null
                 && extraTribute(player, c, tributeUids)) extraTributeTurn[player] = -1;    // Hip Hippo : consommée
+        else if (extraSource != null && !extraSource.zone().isOnField() && hasOwnRule(extraSource, EffectParts.RestrictionKind.EXTRA_TRIBUTE_SUMMON))
+            extraSummonTurns.put(player + ":" + extraSource.data.name(), state.turnNumber());
         else if (!byEffect) useNormalSummon(player, c, set || faceUpDefense);
         else if (state.chain().isEmpty() && !silent) summonedByEffect = c;     // maillon 1 : l'adversaire pourra répondre à l'Invocation
         if (required > 0) cardCounters.put(c.uid + ":" + TRIBUTES_KEY, new int[]{c.incarnation(), required});   // Moisture Creature
@@ -1075,7 +1101,9 @@ public final class DuelEngine {
         if (summonForbidden(true, player) || warlordsForbid(m, player)) return E_SUMMON_FORBIDDEN;
         if (uniqueCopyControlled(m, player)) return E_INVALID_CARD;              // Number 52 : « You can only control 1 »
         com.ygocraft.engine.card.MonsterFrame frame = m.data.monster().frame();
-        if (frame == com.ygocraft.engine.card.MonsterFrame.FUSION) return contactFusion(player, m, materialUids, wantedZone);
+        if (frame == com.ygocraft.engine.card.MonsterFrame.FUSION
+                || frame == com.ygocraft.engine.card.MonsterFrame.SYNCHRO && summonProcedureOf(m.data) != null)   // Ultimaya Tzolkin
+            return contactFusion(player, m, materialUids, wantedZone);
         if (frame != com.ygocraft.engine.card.MonsterFrame.SYNCHRO && frame != com.ygocraft.engine.card.MonsterFrame.XYZ
                 && frame != com.ygocraft.engine.card.MonsterFrame.LINK) return E_INVALID_CARD;
         if (new HashSet<>(materialUids).size() != materialUids.size()) return E_MATERIALS;
@@ -1589,8 +1617,8 @@ public final class DuelEngine {
             Ctx paying = new Ctx(m, player, List.of()).paying();
             mats.forEach(paying::sendToDeckBottom);
             mats.stream().map(c -> c.owner).distinct().forEach(paying::shuffleDeck);
-        } else if (!either && banishForbidden(player)) return E_MATERIALS;
-        else for (CardInstance c : mats) moveCard(c, either ? ZoneType.GRAVEYARD : ZoneType.BANISHED, -1);
+        } else if (proc.sends() ? mats.stream().anyMatch(c -> !ctx.canReachGraveyard(c)) : !either && banishForbidden(player)) return E_MATERIALS;
+        else for (CardInstance c : mats) moveCard(c, either || proc.sends() ? ZoneType.GRAVEYARD : ZoneType.BANISHED, -1);
         List<CardData> used = mats.stream().map(c -> c.data).toList();
         placeProcedureMonster(m, zone, player, SummonType.SPECIAL);
         noteMaterials(m, used);
@@ -4889,12 +4917,18 @@ public final class DuelEngine {
     }
 
     private String substitutePrompt(CardInstance victim, List<CardInstance> subs) {
-        if (subs.size() == 1 && subs.getFirst() == victim) return "ygocraft.select.pay_500_instead";
+        if (subs.size() == 1 && subs.getFirst() == victim)
+            return hasOwnRule(victim, EffectParts.RestrictionKind.MAY_REMOVE_COUNTER_INSTEAD) ? "ygocraft.select.remove_counter_instead" : "ygocraft.select.pay_500_instead";
         if (subs.stream().allMatch(s -> hasOwnRule(s, EffectParts.RestrictionKind.SENT_INSTEAD_OF_DESTRUCTION_GROUP))) return "ygocraft.select.send_instead_group";
         return subs.stream().allMatch(s -> canHostInstead(s, victim)) ? "ygocraft.select.equip_instead" : "ygocraft.select.destroy_instead";
     }
 
     private void useSubstitute(CardInstance sub, CardInstance victim, boolean may) {
+        if (sub == victim && hasOwnRule(victim, EffectParts.RestrictionKind.MAY_REMOVE_COUNTER_INSTEAD)) {   // BOXer
+            Ctx payer = new Ctx(victim, victim.controller(), List.of());
+            payer.setCardCounter(victim, "shown_counter", payer.cardCounter(victim, "shown_counter") - 1);
+            return;
+        }
         if (sub == victim) {                                                  // Archfiend Giant
             Ctx payer = new Ctx(victim, victim.controller(), List.of());
             payer.markUsedWhileFaceUp("toll");
@@ -5069,6 +5103,7 @@ public final class DuelEngine {
                 || hasOwnRule(m, EffectParts.RestrictionKind.MAY_DETACH_INSTEAD_IN_BATTLE)
                 || hasOwnRule(m, EffectParts.RestrictionKind.MAY_DETACH_ANY_INSTEAD)
                 || hasOwnRule(m, EffectParts.RestrictionKind.MAY_TRIBUTE_INSTEAD)
+                || hasOwnRule(m, EffectParts.RestrictionKind.MAY_REMOVE_COUNTER_INSTEAD)
                 || hasOwnRule(m, EffectParts.RestrictionKind.MAY_PAY_500_INSTEAD_OF_EFFECT)) && !effectsNegated(m)
                 || m.isFaceUp() && restricted(m, EffectParts.RestrictionKind.GRANTS_DETACH_INSTEAD);
     }
@@ -5090,6 +5125,8 @@ public final class DuelEngine {
         if (m.isFaceUp() && restricted(m, EffectParts.RestrictionKind.GRANTS_DETACH_INSTEAD)) out.addAll(m.overlayUnits());   // Maestroke
         if (!battle && m.isFaceUp() && !effectsNegated(m) && ownRuleAllows(m, EffectParts.RestrictionKind.MAY_PAY_500_INSTEAD_OF_EFFECT, m))
             out.add(m);                                                       // Archfiend Giant : lui-même (payer au lieu d'être détruit)
+        if (m.isFaceUp() && !effectsNegated(m) && hasOwnRule(m, EffectParts.RestrictionKind.MAY_REMOVE_COUNTER_INSTEAD)
+                && new Ctx(m, m.controller(), List.of()).cardCounter(m, "shown_counter") > 0) out.add(m);   // BOXer
         if (m.isFaceUp() && !effectsNegated(m))                              // Zanji : un autre Six Samurai à sa place
             for (EffectDefinition e : effectsOf(m)) {
                 if (e.restriction() == null || e.restriction().kind() != EffectParts.RestrictionKind.DESTROYS_INSTEAD_OF_SELF) continue;
@@ -5273,6 +5310,17 @@ public final class DuelEngine {
         if (both) battleDamageTo(DuelState.opponentOf(player), amount, sourceUid);
     }
 
+    /** Half Unbreak : les dommages de {@code player} impliquant {@code a} ou {@code b} sont divisés par 2 (arrondi au supérieur). */
+    private int halvedForOwn(int player, int amount, CardInstance a, CardInstance b) {
+        for (Object[] f : floatingRestrictions) {
+            if ((int) f[0] < state.turnNumber() || f[1] != EffectParts.RestrictionKind.HALVE_OWN_BATTLE_DAMAGE_WITH || (int) f[4] != player) continue;
+            Ctx c = new Ctx((CardInstance) f[3], player, List.of());
+            var filter = (EffectParts.CardFilter) f[2];
+            if (a != null && filter.test(c, a) || b != null && filter.test(c, b)) amount = (amount + 1) / 2;
+        }
+        return amount;
+    }
+
     private void battleDamageTo(int player, int amount, int sourceUid) {
         if (battlerRule(player, EffectParts.RestrictionKind.REFLECT_BATTLE_DAMAGE)) player = DuelState.opponentOf(player);   // Amazoness Swords Woman
         else if (reflecting(player)) player = DuelState.opponentOf(player);                                                  // Dimension Wall
@@ -5283,6 +5331,8 @@ public final class DuelEngine {
         if (damageBlocked(player, state.card(sourceUid), true)) return;                                          // Spirit Barrier
         if (damageToLp(player, false)) { if (amount > 0 && !noBattleDamage[player]) changeLp(player, amount); return; }   // Rainbow Life
         if (halvedBattleDamage[player] || halvedBattleTurn[player] == state.turnNumber() || halvedAllDamage[player] == state.turnNumber()) amount /= 2;
+        if (pendingAttack != null) amount = halvedForOwn(player, amount, state.card(pendingAttack[0]),
+                pendingAttack[1] == Action.DeclareAttack.DIRECT ? null : state.card(pendingAttack[1]));
         if (amount <= 0 || noBattleDamage[player]) return;                 // ex. Kuriboh
         if (nextBattleDamageZero[player] == state.turnNumber()) { nextBattleDamageZero[player] = 0; return; }   // Mistral
         if (pendingAttack != null && sourceUid == pendingAttack[0]
@@ -5509,7 +5559,9 @@ public final class DuelEngine {
         runEventWatches(happened);
         // observateurs sans chaîne (Great Dezard, Mucus Yolk) : cartes face recto sur le Terrain, non annulées ; aussi celles
         // qui viennent d'aller du Terrain au Cimetière, pour les observateurs qui le demandent (Different Dimension Gate)
-        Set<Integer> justToGrave = new HashSet<>(), handToGrave = new HashSet<>();
+        Set<Integer> justToGrave = new HashSet<>(), handToGrave = new HashSet<>(), justLeft = new HashSet<>();
+        for (DuelEvent ev : happened)
+            if (ev instanceof DuelEvent.CardMoved m && m.from().isOnField() && !m.to().isOnField()) justLeft.add(m.uid());
         for (DuelEvent ev : happened)
             if (ev instanceof DuelEvent.CardMoved m && m.to() == ZoneType.GRAVEYARD) {
                 if (m.from().isOnField()) justToGrave.add(m.uid());
@@ -5518,11 +5570,13 @@ public final class DuelEngine {
         for (CardInstance c : List.copyOf(state.allCards())) {
             boolean fromHand = c.zone() == ZoneType.GRAVEYARD && handToGrave.contains(c.uid);
             boolean inGrave = fromHand || c.zone() == ZoneType.GRAVEYARD && justToGrave.contains(c.uid);
-            if (!inGrave && (!c.zone().isOnField() || !c.isFaceUp())) continue;
-            boolean negated = !inGrave && effectsNegated(c);
+            boolean left = !c.zone().isOnField() && justLeft.contains(c.uid);
+            if (!inGrave && !left && (!c.zone().isOnField() || !c.isFaceUp())) continue;
+            boolean negated = !inGrave && !left && effectsNegated(c);
             for (EffectDefinition e : effectsOf(c)) {
                 if (e.listener() == null || negated && !e.listener().evenIfNegated()) continue;
-                if (inGrave && !(fromHand ? e.listener().alsoSentFromHand() : e.listener().alsoJustSentToGraveyard())) continue;
+                if (left && !e.listener().alsoJustLeftField() && !(inGrave && e.listener().alsoJustSentToGraveyard())) continue;
+                if (!left && inGrave && !(fromHand ? e.listener().alsoSentFromHand() : e.listener().alsoJustSentToGraveyard())) continue;
                 Ctx ctx = new Ctx(c, c.controller(), List.of());
                 List<DuelEvent> batch = happened;
                 asEffectOf(ctx.controller, () -> e.listener().onAll(ctx, batch));
@@ -7387,6 +7441,7 @@ public final class DuelEngine {
             if (a > d && piercing(atk)) out[defender] = a - d;
             else if (a < d) out[attacker] = d - a;
         }
+        for (int p = 0; p < 2; p++) out[p] = halvedForOwn(p, out[p], atk, def);
         for (int n = restrictions(atk, EffectParts.RestrictionKind.HALVE_BATTLE_DAMAGE_DEALT); n > 0; n--) out[defender] /= 2;
         if (def != null) for (int n = restrictions(def, EffectParts.RestrictionKind.HALVE_BATTLE_DAMAGE_DEALT); n > 0; n--) out[attacker] /= 2;
         if (out[defender] > 0 && restricted(atk, EffectParts.RestrictionKind.BATTLE_DAMAGE_DEALT_IS_1000)) out[defender] = 1000;
@@ -7416,9 +7471,10 @@ public final class DuelEngine {
         for (CardInstance c : state.allCards()) {
             if (c.zone() != ZoneType.HAND && !c.zone().isOnField()) continue;
             for (EffectDefinition e : effectsOf(c)) {
-                if (e.winCondition() != null && e.winCondition().test(new Ctx(c, c.owner, List.of()))) {
-                    wins[c.owner] = true;
-                    if (EXODIA_WIN.equals(e.key())) exodia[c.owner] = true;
+                int who = c.zone().isOnField() ? c.controller() : c.owner;
+                if (e.winCondition() != null && e.winCondition().test(new Ctx(c, who, List.of()))) {
+                    wins[who] = true;
+                    if (EXODIA_WIN.equals(e.key())) exodia[who] = true;
                 }
             }
         }

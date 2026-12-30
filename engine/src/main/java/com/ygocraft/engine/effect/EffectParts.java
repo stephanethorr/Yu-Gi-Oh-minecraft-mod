@@ -1223,6 +1223,14 @@ public final class EffectParts {
         COUNTER_INSTEAD_OF_BATTLE_DESTRUCTION,
         /** … même chose pour une destruction par un effet de carte (Metal Shooter) */
         COUNTER_INSTEAD_OF_EFFECT_DESTRUCTION,
+        /** « If this card would be destroyed by battle or card effect, you can remove 1 counter from this card instead » (BOXer) : demandé. */
+        MAY_REMOVE_COUNTER_INSTEAD,
+        /** « Requires 3 Tributes from either side of the field to Normal Summon to that side (cannot be Normal Set) » (Ra Sphere Mode). */
+        TRIBUTE_SUMMON_EITHER_SIDE,
+        /** « you can Tribute Summon 1 [filtre] monster in face-up Attack Position, in addition to your Normal Summon » (Legion the Fiend Jester) */
+        EXTRA_TRIBUTE_SUMMON,
+        /** les dommages de combat de SON joueur impliquant le monstre concerné sont divisés par 2 (Half Unbreak) */
+        HALVE_OWN_BATTLE_DAMAGE_WITH,
         /** l'effet de VOS cartes qui cible la carte concernée est annulé et sa carte détruite (Arcana Force 0, Face) */
         NEGATE_OWN_EFFECTS_TARGETING,
         /** l'effet des cartes de l'ADVERSAIRE qui cible la carte concernée est annulé et sa carte détruite (Arcana Force 0, Pile) */
@@ -1694,6 +1702,16 @@ public final class EffectParts {
                 public void on(EffectContext ctx, com.ygocraft.engine.event.DuelEvent e) { l.on(ctx, e); }
                 public boolean alsoJustSentToGraveyard() { return true; }
                 public boolean alsoSentFromHand() { return true; }
+            };
+        }
+
+        /** Appelé aussi pour le lot où la carte vient de quitter le Terrain, où qu'elle aille (EDOPro : EVENT_LEAVE_FIELD continu). */
+        default boolean alsoJustLeftField() { return false; }
+
+        static EventListener alsoJustLeftField(EventListener l) {
+            return new EventListener() {
+                public void on(EffectContext ctx, com.ygocraft.engine.event.DuelEvent e) { l.on(ctx, e); }
+                public boolean alsoJustLeftField() { return true; }
             };
         }
 

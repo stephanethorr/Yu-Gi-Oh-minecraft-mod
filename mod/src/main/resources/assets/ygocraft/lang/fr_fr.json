@@ -2596,5 +2596,13 @@
   "ygocraft.ui.action.activate.factory": "Fusionner",
   "ygocraft.ui.action.activate.raypierce_call": "Invoquer copie",
   "ygocraft.ui.action.activate.shadow_box": "Invoquer",
-  "ygocraft.ui.action.activate.requiem": "Bannir"
+  "ygocraft.ui.action.activate.requiem": "Bannir",
+  "ygocraft.select.remove_counter_instead": "Retirer 1 compteur au lieu d'être détruit ?",
+  "ygocraft.select.set_card": "Choisissez une carte à Poser",
+  "ygocraft.ui.action.activate.feather": "Attacher",
+  "ygocraft.ui.action.activate.prank": "Chercher",
+  "ygocraft.ui.action.activate.ogre#field": "Le détruire",
+  "ygocraft.ui.action.activate.ogre#hand": "Le détruire",
+  "ygocraft.ui.action.activate.wing_field": "Annuler effet",
+  "ygocraft.ui.action.activate.wing_target": "Annuler cible"
 }
