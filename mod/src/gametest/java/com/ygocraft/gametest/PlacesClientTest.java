@@ -1,6 +1,7 @@
 package com.ygocraft.gametest;
 
 import com.ygocraft.mod.block.YgoBlocks;
+import com.ygocraft.mod.entity.BoosterVillagers;
 import com.ygocraft.mod.entity.DuelistEntity;
 import com.ygocraft.mod.entity.MerchantEntity;
 import com.ygocraft.mod.item.SealedBoosterItem;
@@ -16,6 +17,9 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -29,6 +33,7 @@ public final class PlacesClientTest implements FabricClientGameTest {
         ctx.getInput().resizeWindow(1280, 720);
         try (TestSingleplayerContext world = ctx.worldBuilder().create()) {
             world.getConnection().waitForChunksRender();
+            villagerTakesJob(ctx, world);
             world.getServer().runOnServer(server -> run(server, "gamemode spectator @a"));
             BlockPos spawn = world.getServer().computeOnServer(server -> player(server).blockPosition());
             String[] names = {"shop", "arena", "ruins"};
@@ -46,9 +51,37 @@ public final class PlacesClientTest implements FabricClientGameTest {
                 ctx.waitTicks(40);
                 world.getConnection().waitForChunksRender();
                 ctx.takeScreenshot("places_" + name);
+                if (name.equals("shop")) {                           // le vendeur, de près, sous l'auvent
+                    world.getServer().runOnServer(server -> {
+                        var m = player(server).level().getEntitiesOfClass(MerchantEntity.class, new AABB(at).inflate(32)).getFirst();
+                        Vec3 eye = m.position().add(Vec3.directionFromRotation(0, m.getYRot()).scale(3.5));
+                        run(server, String.format(Locale.ROOT, "tp @a %.2f %.2f %.2f %.1f 8", eye.x, eye.y + 0.3, eye.z, m.getYRot() + 180));
+                    });
+                    ctx.waitTicks(20);
+                    ctx.takeScreenshot("places_shop_vendeur");
+                }
             }
         }
         generation(ctx);
+    }
+
+    /** Un vrai villageois sans métier, contre une Table d'échange, devient de lui-même Marchand de boosters. */
+    private static void villagerTakesJob(ClientGameTestContext ctx, TestSingleplayerContext world) {
+        int id = world.getServer().computeOnServer(server -> {
+            ServerPlayer pl = player(server);
+            BlockPos pos = pl.blockPosition().relative(pl.getDirection(), 3);
+            var v = EntityTypes.VILLAGER.create(pl.level(), EntitySpawnReason.COMMAND);
+            v.snapTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 0f, 0f);
+            pl.level().addFreshEntity(v);
+            pl.level().setBlockAndUpdate(pos.east(), YgoBlocks.TRADE_TABLE.defaultBlockState());
+            return v.getId();
+        });
+        ctx.waitFor(mc -> mc.level != null && mc.level.getEntity(id) instanceof Villager v
+                && BoosterVillagers.isBoosterMerchant(v), 600);
+        world.getServer().runOnServer(server -> {
+            ServerLevel level = player(server).level();
+            level.getEntity(id).discard();
+        });
     }
 
     /** Dans un monde normal, chacun des trois lieux se génère quelque part à portée (comme {@code /locate}). */

@@ -303,7 +303,7 @@ coffre) : structures de l'Overworld en datapack, sous `data/ygocraft/…/places`
 * **Dessin** : `tools/places/PlacesStructures.java` écrit `structure/places/*.nbt` (`java tools/places/PlacesStructures.java`).
 * **Ancrage du champion** : chaque arène pose une entité `minecraft:marker` étiquetée `ygocraft.places.champion` sur son
   estrade (`Places.championAnchors(level, zone)`, ou `@e[type=marker,tag=ygocraft.places.champion]`).
-* **Duellistes d'un lieu** : étiquette `ygocraft.places.resident` = ne repart jamais.
+* **Duellistes d'un lieu** : étiquette `ygocraft.places.resident` = ne repart jamais et reste près de sa place.
 
 ---
 

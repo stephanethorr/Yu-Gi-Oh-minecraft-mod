@@ -309,7 +309,7 @@ public class PlacesStructures {
                     for (Object e : l) nbt(out, e);
                 }
                 case Map<?, ?> map -> {
-                    for (var e : map.entrySet()) {
+                    for (var e : new java.util.TreeMap<Object, Object>(map).entrySet()) {   // ordre stable : mêmes octets à chaque fois
                         out.writeByte(type(e.getValue()));
                         out.writeUTF((String) e.getKey());
                         nbt(out, e.getValue());

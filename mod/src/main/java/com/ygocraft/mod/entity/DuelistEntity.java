@@ -106,8 +106,8 @@ public class DuelistEntity extends PathfinderMob {
             var s = com.ygocraft.mod.config.ServerConfigLoader.get().duelists();
             Player near = level.getNearestPlayer(this, s.despawnDistance());
             if (!resident && near == null && DuelistSpawnRules.shouldDespawn(Double.MAX_VALUE, isInDuel(), s)) { discard(); return; }
-            if (home != null && opponent == null && distanceToSqr(home.getX() + 0.5, home.getY(), home.getZ() + 0.5) > 40 * 40)
-                getNavigation().moveTo(home.getX() + 0.5, home.getY(), home.getZ() + 0.5, 0.6);   // rentre au village
+            if (home != null && opponent == null && distanceToSqr(home.getX() + 0.5, home.getY(), home.getZ() + 0.5) > (resident ? 4 * 4 : 40 * 40))
+                getNavigation().moveTo(home.getX() + 0.5, home.getY(), home.getZ() + 0.5, 0.6);   // rentre au village (ou au lieu)
         }
     }
 
