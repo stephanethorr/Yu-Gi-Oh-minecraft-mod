@@ -631,4 +631,102 @@ class NechATest {
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, other));
         assertEquals(ZoneType.GRAVEYARD, zone(d, kuri), "FEU : non");
     }
+
+    // ------------------------------------------------------------------ cas limites
+
+    @Test
+    void msJudgeThenAnEffectThatAsksAQuestionReplaysCleanly() {
+        int tails = 0;
+        for (long seed = 1; seed < 20; seed++) {
+            RealDuel d = new RealDuel(seed);
+            d.advanceTo(1, Phase.MAIN1);
+            emptyHand(d, 0);
+            emptyHand(d, 1);
+            d.monster("Ms. Judge", 1);
+            CardInstance solo = d.hand("1st Movement Solo", 0), canon = d.hand("Canon the Melodious Diva", 0);
+            d.hand("Aria the Melodious Diva", 0);
+            d.activate(0, solo);
+            finish(d, canon);
+            var coins = d.events(DuelEvent.CoinTossed.class);
+            assertEquals(2, coins.size(), "les pièces ne sont lancées qu'une fois malgré le choix");
+            boolean negated = coins.stream().allMatch(DuelEvent.CoinTossed::heads);
+            assertEquals(negated ? ZoneType.HAND : ZoneType.MONSTER_ZONE, zone(d, canon));
+            if (!negated) tails++;
+        }
+        assertTrue(tails > 0);
+    }
+
+    @Test
+    void elegyNormalSummonedGivesNoBonus() {
+        RealDuel d = main();
+        CardInstance fairy = d.monster("Canon the Melodious Diva", 0), elegy = d.hand("Elegy the Melodious Diva", 0);
+        normal(d, 0, elegy, d.monster("Kuriboh", 0));
+        d.passAll();
+        assertEquals(1400, d.atk(fairy));
+        d.activate(0, d.hand("Dark Hole", 0));
+        finish(d);
+        assertEquals(ZoneType.GRAVEYARD, zone(d, fairy), "non Invoqué Spécialement : détruit");
+    }
+
+    @Test
+    void shopinaKeepsLightMonsterEffects() {
+        RealDuel d = main();
+        CardInstance shopina = d.monster("Shopina the Melodious Maestra", 0), target = d.grave("Aria the Melodious Diva", 0);
+        CardInstance canon = d.monster("Canon the Melodious Diva", 0);
+        d.activate(0, shopina, target);
+        finish(d);
+        assertTrue(d.canUse(0, canon));
+    }
+
+    @Test
+    void fenrirCannotBeRebornWithoutItsOwnSummon() {
+        RealDuel d = main();
+        CardInstance fenrir = d.grave("Fenrir the Nordic Wolf", 0), reborn = d.hand("Monster Reborn", 0);
+        d.grave("Gemini Elf", 0);
+        d.summonedMonster("Thor, Lord of the Aesir", 0);
+        assertFalse(d.offer(0, reborn).orElseThrow().targetCandidates().contains(fenrir.uid));
+    }
+
+    @Test
+    void railcarOnlyInMainPhase1AndWatchDogNotAfterASpecialSummon() {
+        RealDuel d = third();
+        CardInstance car = d.monster("Ruffian Railcar", 0);
+        toMain2(d);
+        assertFalse(d.canUse(0, car));
+
+        RealDuel e = third();
+        CardInstance dog = e.hand("Watch Dog", 0), elf = e.grave("Gemini Elf", 0);
+        e.hand("Dark Hole", 0);
+        onDeck(e, "Messenger of Peace", 0);
+        normal(e, 0, dog);
+        e.passAll();
+        e.activate(0, e.hand("Monster Reborn", 0), elf);
+        finish(e);
+        toMain2(e);
+        assertFalse(e.canUse(0, dog), "Invocation Spéciale déjà faite ce tour");
+    }
+
+    @Test
+    void monoSynchronRefusesALevel5Partner() {
+        RealDuel d = main();
+        CardInstance mono = d.monster("Mono Synchron", 0), big = d.monster("Junk Warrior", 0), formula = extra(d, "Formula Synchron", 0);
+        assertFalse(d.submit(0, SynchroTest.summonOf(formula, mono, big)).accepted());
+    }
+
+    @Test
+    void fenrirEachPlayerKeepsItsOwnProtection() {
+        RealDuel d = turn(1);
+        emptyHand(d, 0);
+        emptyHand(d, 1);
+        CardInstance thor = d.summonedMonster("Thor, Lord of the Aesir", 0), kuriboh = d.hand("Kuriboh", 0);
+        CardInstance fenrir = d.monster("Fenrir the Nordic Wolf", 1);
+        d.toBattle(2);
+        int lp0 = d.lp(0), lp1 = d.lp(1);
+        attack(d, fenrir, thor);                                    // 4000 contre 3500
+        d.untilOffered(0, kuriboh);
+        d.activate(0, kuriboh);
+        finish(d);
+        assertEquals(lp0, d.lp(0), "protégé par Kuriboh");
+        assertEquals(lp1 - 500, d.lp(1), "l'autre subit quand même");
+    }
 }

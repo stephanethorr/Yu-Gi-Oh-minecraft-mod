@@ -2930,7 +2930,7 @@ public final class DuelEngine {
     }
 
     /** Ms. Judge : cartes face recto adverses présentes à l'activation de ce maillon. */
-    private final Map<ChainLink, Set<Integer>> coinWitnesses = new java.util.IdentityHashMap<>();
+    private final Map<ChainLink, Map<Integer, Integer>> coinWitnesses = new java.util.IdentityHashMap<>();
     private final Object[] coinUsed = new Object[2];                             // par joueur : {tour, maillon}
     /** Effets de monstre activés ce tour (joueur, bit d'Attribut, maillon) ; une activation annulée ne compte pas (Shopina). */
     private final List<int[]> monsterActivations = new ArrayList<>();
@@ -2944,26 +2944,38 @@ public final class DuelEngine {
             monsterActivations.add(new int[]{state.turnNumber(), link.controller(), bits, link.number()});
         }
         if (!anyDeclares(EffectParts.RestrictionKind.COIN_NEGATES_OPPONENT_EFFECT)) return;
-        Set<Integer> seen = new HashSet<>();
+        Map<Integer, Integer> seen = new java.util.LinkedHashMap<>();                 // uid → incarnation
         for (CardInstance j : state.player(1 - link.controller()).monsters())
-            if (j.isFaceUp() && mayDeclare(j, EffectParts.RestrictionKind.COIN_NEGATES_OPPONENT_EFFECT)) seen.add(j.uid);
+            if (j.isFaceUp() && mayDeclare(j, EffectParts.RestrictionKind.COIN_NEGATES_OPPONENT_EFFECT)) seen.put(j.uid, j.incarnation());
         coinWitnesses.put(link, seen);
     }
 
     /** Ms. Judge : 1re candidate (face recto depuis l'activation, non annulée, pas déjà utilisée ce tour) ; 2 Face = annule. */
     private boolean coinNegates(ChainLink link, Ctx rctx) {
-        Set<Integer> seen = coinWitnesses.get(link);
+        Map<Integer, Integer> seen = coinWitnesses.get(link);
         if (seen == null) return false;
-        for (int uid : seen) {
-            CardInstance j = state.card(uid);
-            if (j == null || j.zone() != ZoneType.MONSTER_ZONE || !j.isFaceUp() || j.controller() == link.controller() || effectsNegated(j)) continue;
+        for (var w : seen.entrySet()) {
+            CardInstance j = state.card(w.getKey());
+            if (j == null || j.incarnation() != w.getValue() || j.zone() != ZoneType.MONSTER_ZONE || !j.isFaceUp() || j.controller() == link.controller() || effectsNegated(j)) continue;
             int p = j.controller();
-            if (coinUsed[p] instanceof Object[] u && (int) u[0] == state.turnNumber() && u[1] != link) continue;
+            if (coinUsed[p] instanceof Object[] u && (int) u[0] == state.turnNumber()) {
+                if (u[1] != link) continue;
+                rctx.answerIndex = (int) u[3];        // maillon relancé après un choix de l'effet : mêmes pièces, déjà annoncées
+                return (boolean) u[2];
+            }
             List<Boolean> coins = rctx.tossCoinsFor(p, 2);
-            coinUsed[p] = new Object[]{state.turnNumber(), link};
-            return coins.get(0) && coins.get(1);
+            boolean negate = coins.get(0) && coins.get(1);
+            coinUsed[p] = new Object[]{state.turnNumber(), link, negate, rctx.answerIndex};
+            return negate;
         }
         return false;
+    }
+
+    /** Un maillon dont l'effet est remplacé reste vu par les mêmes témoins. */
+    private void replaceLink(ChainLink old, ChainLink now) {
+        state.chain().replace(old, now);
+        var seen = coinWitnesses.remove(old);
+        if (seen != null) coinWitnesses.put(now, seen);
     }
 
     private boolean resolveLink(ChainLink link) {
@@ -4930,7 +4942,15 @@ public final class DuelEngine {
                 && restricted(atk, EffectParts.RestrictionKind.DOUBLE_DIRECT_ATTACK_DAMAGE) ? 2 : 1;
     }
 
+    /** « Both players take any battle damage involving this card » (Fenrir) : chaque joueur, avec ses propres protections. */
     private void battleDamage(int player, int amount, int sourceUid) {
+        boolean both = battlerRule(0, EffectParts.RestrictionKind.BOTH_TAKE_BATTLE_DAMAGE)
+                || battlerRule(1, EffectParts.RestrictionKind.BOTH_TAKE_BATTLE_DAMAGE);
+        battleDamageTo(player, amount, sourceUid);
+        if (both) battleDamageTo(DuelState.opponentOf(player), amount, sourceUid);
+    }
+
+    private void battleDamageTo(int player, int amount, int sourceUid) {
         if (battlerRule(player, EffectParts.RestrictionKind.REFLECT_BATTLE_DAMAGE)) player = DuelState.opponentOf(player);   // Amazoness Swords Woman
         else if (reflecting(player)) player = DuelState.opponentOf(player);                                                  // Dimension Wall
         if (battlerRule(player, EffectParts.RestrictionKind.NO_BATTLE_DAMAGE_IN_ITS_BATTLES)) return;                        // Amazoness Fighter
@@ -4962,10 +4982,8 @@ public final class DuelEngine {
         else events.add(new DuelEvent.BattleDamage(player, amount, sourceUid, victim));
         countBattleDamage(player);
         changeLp(player, -amount);
-        int foe = DuelState.opponentOf(player);
-        if (battlerRule(player, EffectParts.RestrictionKind.SHARED_BATTLE_DAMAGE)
-                || !noBattleDamage[foe] && (battlerRule(player, EffectParts.RestrictionKind.BOTH_TAKE_BATTLE_DAMAGE)      // Fenrir
-                        || battlerRule(foe, EffectParts.RestrictionKind.BOTH_TAKE_BATTLE_DAMAGE))) {
+        if (battlerRule(player, EffectParts.RestrictionKind.SHARED_BATTLE_DAMAGE)) {
+            int foe = DuelState.opponentOf(player);
             countBattleDamage(foe);                                           // Heroic Retribution Sword
             events.add(new DuelEvent.BattleDamage(foe, amount, sourceUid, victim));
             changeLp(foe, -amount);
@@ -10576,7 +10594,7 @@ public final class DuelEngine {
             if (link.targetUids().size() != 1 || !isAppropriateTarget(link, newTarget)) return false;
             ChainLink moved = new ChainLink(link.number(), link.source(), link.effect(), link.controller(), link.speed(),
                     List.of(newTarget.uid), List.of(newTarget.incarnation()));
-            state.chain().replace(link, moved);
+            replaceLink(link, moved);
             silentMutation = true;
             return true;
         }
@@ -10857,13 +10875,13 @@ public final class DuelEngine {
 
         @Override public void replaceEffect(ChainLink link, EffectParts.Resolution effect) {
             silentMutation = true;
-            state.chain().replace(link, new ChainLink(link.number(), link.source(),
+            replaceLink(link, new ChainLink(link.number(), link.source(),
                     EffectDefinition.builder(link.effect().key(), link.effect().type()).resolve(effect).build(), link.controller(), link.speed(), List.of(), List.of()));
         }
 
         @Override public void replaceEffectDestroyingSpellTraps(ChainLink link, EffectParts.Resolution effect) {
             silentMutation = true;
-            state.chain().replace(link, new ChainLink(link.number(), link.source(), EffectDefinition.builder(link.effect().key(), link.effect().type())
+            replaceLink(link, new ChainLink(link.number(), link.source(), EffectDefinition.builder(link.effect().key(), link.effect().type())
                     .destroysSpellTraps(c -> true).resolve(effect).build(), link.controller(), link.speed(), List.of(), List.of()));
         }
 
