@@ -98,7 +98,7 @@ final class CrosScriptsB {
                                                   Predicate<List<CardInstance>> keep) {
         if (ctx.isRuleActive(RestrictionKind.NO_FUSION_SUMMONS)) return List.of();
         return where(me(ctx).extraDeck(), f -> f.data.monster().frame() == MonsterFrame.FUSION && arch(f, archetype)
-                && ctx.canBeFusionSummoned(f) && !ctx.controlsUniqueCopy(f) && !sets(ctx, f, pool, keep).isEmpty());
+                && !ctx.controlsUniqueCopy(f) && !sets(ctx, f, pool, keep).isEmpty());
     }
 
     private static List<CardInstance> pickSet(EffectContext ctx, List<List<CardInstance>> sets) {
@@ -139,10 +139,10 @@ final class CrosScriptsB {
                         }));
 
         // Schuberta the Melodious Maestra — effet rapide, une fois tant qu'elle reste face recto.
-        add(r, 57594700L, on("requiem", EffectType.QUICK).allowedInDamageStep()
-                .condition(ctx -> upMonster(ctx.source()) && !ctx.usedWhileFaceUp("requiem")
+        add(r, 57594700L, on("schuberta", EffectType.QUICK).allowedInDamageStep()
+                .condition(ctx -> upMonster(ctx.source()) && !ctx.usedWhileFaceUp("schuberta")
                         && (ctx.state().damageTiming() == null || ctx.damageNotYetCalculated()))
-                .cost(Cost.of(ctx -> !ctx.usedWhileFaceUp("requiem"), ctx -> ctx.markUsedWhileFaceUp("requiem")))
+                .cost(Cost.of(ctx -> !ctx.usedWhileFaceUp("schuberta"), ctx -> ctx.markUsedWhileFaceUp("schuberta")))
                 .target(new Targeting(1, 3, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && ctx.canBanishFromGraveyard(ctx.controller())))
                 .resolve(ctx -> {
                     int banished = 0;
@@ -318,9 +318,9 @@ final class CrosScriptsB {
                 on("grave_rise", EffectType.TRIGGER).optional().hardOncePerTurn().specialSummons().allowedInDamageStep()
                         .when((ctx, e) -> {
                             CardInstance self = ctx.source();
-                            if (!sentToGraveyard(ctx, e) || !(e instanceof DuelEvent.CardMoved m)) return false;
-                            if (m.from().isOnField() && ctx.wasDestroyedByBattleThisTurn(self)) return true;
-                            return self.owner == ctx.controller() && ctx.destroyedByEffectThisTurn(self)
+                            if (self.zone() != ZoneType.GRAVEYARD) return false;
+                            if (e instanceof DuelEvent.CardDestroyed d) return d.byBattle() && d.uid() == self.uid;
+                            return sentToGraveyard(ctx, e) && self.owner == ctx.controller() && ctx.destroyedByEffectThisTurn(self)
                                     && ctx.sentByOpponentFromMyPossessionThisTurn(self);
                         })
                         .condition(ctx -> inZone(ctx, ZoneType.GRAVEYARD) && me(ctx).freeMonsterZone() >= 0 && ctx.canBeSpecialSummoned(ctx.source()))
@@ -370,8 +370,9 @@ final class CrosScriptsB {
         if (c.zone() != ZoneType.GRAVEYARD || c.owner != ctx.controller() || !monsterOf(c, "Fluffal") || !ctx.addable(c)) return false;
         for (DuelEvent e : ctx.recentEvents())
             if (e instanceof DuelEvent.CardDestroyed d && d.uid() == c.uid && ctx.wasFaceUpWhenItLeftTheField(c))
-                return d.byBattle() ? ctx.state().turnPlayer() == ctx.opponent() : ctx.destroyedOnFieldByOpponentThisTurn(c)
-                        || ctx.sentByOpponentFromMyPossessionThisTurn(c);
+                return d.byBattle() ? ctx.state().turnPlayer() == ctx.opponent()
+                        : ctx.destroyedByEffectThisTurn(c) && ctx.recentEvents().stream().anyMatch(x ->
+                        x instanceof DuelEvent.SentByEffect sent && sent.uid() == c.uid && sent.byPlayer() == ctx.opponent());
         return false;
     }
 
@@ -388,7 +389,7 @@ final class CrosScriptsB {
                             if (inZone(ctx, ZoneType.SPELL_TRAP_ZONE) && ctx.source().isFaceUp())
                                 LobScripts.fuse(ctx, false, CrosScriptsB::frightfur, false);
                         }),
-                on("grave_factory", EffectType.TRIGGER).optional().hardOncePerTurn().allowedInDamageStep()
+                on("factory_return", EffectType.TRIGGER).optional().hardOncePerTurn().allowedInDamageStep()
                         .when(CrosScriptsB::sentToGraveyard)
                         .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.BANISHED && c.owner == ctx.controller()
                                 && c.isFaceUp() && Filters.hasName(c, "Frightfur Fusion") && ctx.addable(c)))

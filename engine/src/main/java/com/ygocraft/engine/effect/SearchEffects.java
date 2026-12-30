@@ -14,6 +14,7 @@ public final class SearchEffects {
     private static Map.Entry<Long, Set<String>> e(long id, String... keys) { return Map.entry(id, Set.of(keys)); }
 
     public static final Map<Long, Set<String>> KEYS = Map.ofEntries(
+            e(61173621L, "chain#attack", "chain#grave"),   // Edge Imp Chain
             e(23893227L, "grave_core#search"),   // Cyber Dragon Core
             e(39246582L, "dog#search"),   // Fluffal Dog
             e(65331686L, "owl#search"),   // Fluffal Owl
