@@ -110,22 +110,6 @@ final class SeceScriptsG {
         if (fromDeck) ctx.shuffleDeck(ctx.controller());
     }
 
-    /** « This card gains … ATK » : total retenu sur la carte, perdu si elle est retournée face verso, muet si ses effets sont annulés. */
-    private static EffectDefinition.Builder ownPower() {
-        return on("power", CONTINUOUS).scalingAura(Filters.self(), ctx -> ctx.cardCounter(ctx.source(), "power"), ctx -> 0);
-    }
-
-    private static EffectDefinition.Builder powerLost() {
-        return on("power_lost", CONTINUOUS).onEvent(EffectParts.EventListener.evenIfNegated((ctx, e) -> {
-            if (e instanceof DuelEvent.PositionChanged p && p.uid() == ctx.source().uid && !p.position().isFaceUp())
-                ctx.setCardCounter(ctx.source(), "power", 0);
-        }));
-    }
-
-    private static void addPower(EffectContext ctx, int atk) {
-        ctx.setCardCounter(ctx.source(), "power", ctx.cardCounter(ctx.source(), "power") + atk);
-    }
-
     /** Un monstre adverse vient de déclarer une attaque. */
     private static boolean opponentDeclares(EffectContext ctx) {
         return ctx.attacker() != null && ctx.attacker().controller() == ctx.opponent() && ctx.attacker().zone() == ZoneType.MONSTER_ZONE
@@ -136,11 +120,11 @@ final class SeceScriptsG {
 
     private static boolean pendulum(CardInstance c) { return c.data.isMonster() && c.data.monster().isPendulum(); }
 
-    /** Mon Monstre Pendule face recto qui vient de détruire au combat le monstre adverse {@code victimUid}, sinon null. */
+    /** Mon Monstre Pendule face recto qui vient de détruire au combat {@code victimUid}, sinon null. */
     private static CardInstance pendulumKiller(EffectContext ctx, int victimUid) {
-        return monsters(ctx).stream().filter(c -> up(c) && pendulum(c) && c.uid != victimUid
-                && (c == ctx.attacker() || c == ctx.attackTarget())
-                && ctx.destroyedByBattleThisTurn(c).stream().anyMatch(v -> v.uid == victimUid)).findFirst().orElse(null);
+        CardInstance a = ctx.attacker(), d = ctx.attackTarget();
+        CardInstance killer = a != null && a.uid != victimUid ? a : d != null && d.uid != victimUid ? d : null;
+        return killer != null && up(killer) && mine(ctx, killer) && pendulum(killer) ? killer : null;
     }
 
     private static void performapals(CardScriptRegistry r) {
@@ -149,8 +133,8 @@ final class SeceScriptsG {
                 on("pend_muffler", TRIGGER).optional().canMissTiming().allowedInDamageStep().specialSummons()
                         .when((ctx, e) -> {
                             if (!(e instanceof DuelEvent.CardDestroyed d) || !d.byBattle() || !spellUp(ctx.source())) return false;
-                            CardInstance c = ctx.state().card(d.uid());
-                            return c != null && pendulum(c) && ctx.controllerWhenItLeftTheField(c) == ctx.controller();
+                            CardInstance c = ctx.departed(d.uid());
+                            return c != null && c.isPendulumCard() && ctx.controllerWhenItLeftTheField(c) == ctx.controller();
                         })
                         .condition(ctx -> room(ctx) && ctx.canBeSpecialSummoned(ctx.source()))
                         .resolve(ctx -> {
@@ -159,11 +143,9 @@ final class SeceScriptsG {
                         }),
                 on("muffler_again", TRIGGER).optional().oncePerTurn().allowedInDamageStep()
                         .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.byBattle() && up(ctx.source())
-                                && ctx.state().card(d.uid()) != null
-                                && ctx.controllerWhenItLeftTheField(ctx.state().card(d.uid())) == ctx.opponent()
                                 && pendulumKiller(ctx, d.uid()) != null)
                         // « that monster » : retenu à l'activation
-                        .cost(Cost.of(ctx -> true, ctx -> ctx.setCostValue(up(ctx.attacker()) && mine(ctx, ctx.attacker())
+                        .cost(Cost.of(ctx -> true, ctx -> ctx.setCostValue(ctx.attacker() != null && up(ctx.attacker()) && mine(ctx, ctx.attacker())
                                 ? ctx.attacker().uid : ctx.attackTarget().uid)))
                         .resolve(ctx -> {
                             CardInstance m = ctx.state().card(ctx.costValue());
@@ -342,7 +324,7 @@ final class SeceScriptsG {
                         .condition(ctx -> up(ctx.source()) && !summonable(ctx, hand(ctx), samurai).isEmpty())
                         .cost(Cost.tributeSelf())
                         .resolve(ctx -> summonOne(ctx, summonable(ctx, hand(ctx), samurai))),
-                on("grave_flute", QUICK).hardOncePerTurn().allowedInDamageStep()
+                on("grave_flute", QUICK).hardOncePerTurn().threatensMonsters(EffectParts.MonsterThreat.ANY_MONSTER).destroysSpellTraps(ctx -> true).allowedInDamageStep()
                         .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && ctx.respondingTo() != null
                                 && ctx.respondingTo().targetUids().stream().map(ctx.state()::card)
                                 .anyMatch(t -> t != null && samuraiUp(ctx, t)))
@@ -430,7 +412,6 @@ final class SeceScriptsG {
         // Raidraptor - Rise Falcon
         card(r, 73887236L,
                 rule("sweep", RestrictionKind.ATTACKS_ALL_SPECIAL_SUMMONED, Filters.self()),
-                ownPower(), powerLost(),
                 on("falcon_rise", IGNITION).oncePerTurn()
                         .condition(ctx -> up(ctx.source()))
                         .cost(Cost.detach(1))
@@ -438,7 +419,7 @@ final class SeceScriptsG {
                                 && ctx.effectiveAtk(c) > 0))
                         .resolve(ctx -> {
                             CardInstance t = ctx.target(0);
-                            if (up(ctx.source()) && ctx.isStillValidTarget(t) && up(t)) addPower(ctx, ctx.effectiveAtk(t));
+                            if (up(ctx.source()) && ctx.isStillValidTarget(t) && up(t)) ctx.modifyOwnAtk(ctx.effectiveAtk(t));
                         }));
 
         // Raidraptor - Nest
@@ -473,11 +454,10 @@ final class SeceScriptsG {
         card(r, 2948263L,
                 on("procedure", CONTINUOUS).summonProcedure((ctx, mats) -> mats.size() == 1 && is(mats.getFirst(), "Gogogo")),
                 rule("only_way", RestrictionKind.CANNOT_BE_SPECIAL_SUMMONED, Filters.self()),
-                on("golden", CONTINUOUS).onEvent(EffectParts.EventListener.evenIfNegated((ctx, e) -> {
+                on("golden", CONTINUOUS).onEvent((ctx, e) -> {
                     if (e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && ctx.summonedByOwnProcedure(ctx.source()))
-                        addPower(ctx, 2 * ctx.tributesOf(ctx.source()).stream().mapToInt(c -> Math.max(0, ctx.originalAtk(c))).sum());
-                })),
-                ownPower(), powerLost(),
+                        ctx.modifyOwnAtk(2 * ctx.tributesOf(ctx.source()).stream().mapToInt(c -> Math.max(0, ctx.originalAtk(c))).sum());
+                }),
                 rule("half", RestrictionKind.HALVE_BATTLE_DAMAGE_DEALT, Filters.self()),
                 rule("must", RestrictionKind.MANDATORY_CHAIN_RESPONSE, Filters.self()),
                 on("golden_negate", QUICK).oncePerTurn().allowedInDamageStep()
@@ -485,7 +465,7 @@ final class SeceScriptsG {
                                 && ctx.activatedFromMonsterZone(ctx.respondingTo()))
                         .resolve(ctx -> {
                             if (!up(ctx.source()) || ctx.effectiveAtk(ctx.source()) < 1500 || ctx.respondingTo() == null) return;
-                            addPower(ctx, -1500);
+                            ctx.modifyOwnAtk(-1500);
                             ctx.negateEffect(ctx.respondingTo());
                         }));
 
@@ -506,11 +486,10 @@ final class SeceScriptsG {
 
         // Dododo Swordsman
         card(r, 75421661L,
-                on("sword_drawn", CONTINUOUS).onEvent(EffectParts.EventListener.evenIfNegated((ctx, e) -> {
+                on("sword_drawn", CONTINUOUS).onEvent((ctx, e) -> {
                     if (e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && s.type() == SummonType.FLIP)
-                        ctx.setCardCounter(ctx.source(), "power", 3500);
-                })),
-                ownPower(), powerLost(),
+                        ctx.modifyOwnAtk(3500);
+                }),
                 on("sword_slash", FLIP).optional().destroysTargets().threatensMonsters(EffectParts.MonsterThreat.TARGETED_MONSTER)
                         .target(Targeting.upTo(2, (ctx, c) -> up(c)))
                         .resolve(ctx -> ctx.destroyAll(ctx.targets().stream().filter(t -> ctx.isStillValidTarget(t) && up(t)).toList())));
