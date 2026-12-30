@@ -12041,9 +12041,9 @@ public final class DuelEngine {
                     && dragonsToTribute(controller).isEmpty())))
                     || (hasOwnRule(c, EffectParts.RestrictionKind.NOT_REVIVED_THE_TURN_SENT) && sentToGraveyardThisTurn(c)))) return false;
             summonQuery = source;
-            boolean forbidden = summonForbidden(true, controller);
+            boolean forbidden = summonForbidden(true, controller) || summonBlocked(c, controller);
             summonQuery = null;
-            return c.data.isMonster() && !prohibited(c) && !onlySynchroBan(controller) && !forbidden && !summonBlocked(c, controller) && (!needsProcedure || c.properlySummoned());
+            return c.data.isMonster() && !prohibited(c) && !onlySynchroBan(controller) && !forbidden && (!needsProcedure || c.properlySummoned());
         }
 
         /** Tyrant Dragon : Dragons que ce joueur peut Sacrifier (aucun sous Mask of Restrict). */

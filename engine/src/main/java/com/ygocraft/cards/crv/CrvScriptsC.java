@@ -47,9 +47,9 @@ public final class CrvScriptsC {
     /** Monstres Fusion de l'Extra Deck du filtre {@code kind} dont les Matériels nommés sont disponibles. */
     private static List<CardInstance> fusionOptions(EffectContext ctx, CardFilter kind, boolean fieldOrGrave) {
         if (ctx.isRuleActive(RestrictionKind.NO_FUSION_SUMMONS)) return List.of();                 // Non-Fusion Area
-        List<com.ygocraft.engine.card.CardData> pool = materialPool(ctx, fieldOrGrave).stream().map(ctx::materialData).toList();
         return ctx.state().player(ctx.controller()).extraDeck().stream()
-                .filter(f -> f.data.monster().frame() == MonsterFrame.FUSION && kind.test(ctx, f) && MaterialRules.fusionPossible(f.data, pool)).toList();
+                .filter(f -> f.data.monster().frame() == MonsterFrame.FUSION && kind.test(ctx, f) && MaterialRules.fusionPossible(f.data,
+                        com.ygocraft.cards.lob.LobScripts.supportPool(ctx, f, materialPool(ctx, fieldOrGrave)).stream().map(ctx::materialData).toList())).toList();
     }
 
     public static boolean canFuse(EffectContext ctx, CardFilter kind, boolean fieldOrGrave) {
@@ -64,12 +64,12 @@ public final class CrvScriptsC {
         List<CardInstance> options = fusionOptions(ctx, kind, fieldOrGrave);
         if (options.isEmpty()) return null;
         CardInstance fusion = ctx.select("ygocraft.select.fusion_monster", options, 1, 1).getFirst();
-        List<CardInstance> pool = materialPool(ctx, fieldOrGrave).stream()
+        List<CardInstance> pool = com.ygocraft.cards.lob.LobScripts.supportPool(ctx, fusion, materialPool(ctx, fieldOrGrave)).stream()
                 .filter(c -> MaterialRules.fusionMaterial(fusion.data, ctx.materialData(c))).toList();
         List<CardInstance> mats = ctx.select("ygocraft.select.fusion_materials", pool, MaterialRules.fusionCount(fusion.data), MaterialRules.fusionCount(fusion.data));
         BattlePosition pos = ctx.choosePosition(fusion);             // choisi avant toute modification
         boolean chain = ctx.chainMaterial();
-        boolean ok = chain ? ctx.fusionSummonBanishing(fusion, mats)
+        boolean ok = chain || com.ygocraft.cards.lob.LobScripts.supportBanishes(ctx, fusion, mats) ? ctx.fusionSummonBanishing(fusion, mats)
                 : fieldOrGrave ? ctx.fusionSummonBanishingFromFieldOrGraveyard(fusion, mats) : ctx.fusionSummon(fusion, mats);
         if (!ok) return null;
         if (chain) com.ygocraft.cards.lob.LobScripts.chainMaterialPrice(ctx, fusion);

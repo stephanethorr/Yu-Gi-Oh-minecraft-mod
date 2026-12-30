@@ -764,6 +764,7 @@
   "ygocraft.select.defusion": "Also Summon the Fusion Materials?",
   "ygocraft.select.masquerade_hand": "Send 1 random card from your opponent's hand to the GY and halve their LP?",
   "ygocraft.select.send_fiend_too": "Also send 1 Fiend monster from your Deck to the GY?",
+  "ygocraft.select.fusion_support": "Banish the Fusion Materials (Cybernetic Fusion Support)?",
   "ygocraft.option.yes": "Yes",
   "ygocraft.option.no": "No",
   "ygocraft.ui.dice": "Die: %s",

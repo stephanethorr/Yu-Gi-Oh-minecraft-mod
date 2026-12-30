@@ -271,7 +271,8 @@ final class CrosScriptsE {
                         .resolve(ctx -> {
                             for (int uid : new int[]{ctx.costValue() / 100_000, ctx.costValue() % 100_000}) {
                                 CardInstance c = ctx.state().card(uid);
-                                if (c != null && c.zone() == ZoneType.MONSTER_ZONE && ctx.canBanish()) ctx.banish(c);
+                                if (c != null && (c.zone() == ZoneType.MONSTER_ZONE || c.zone() == ZoneType.GRAVEYARD) && ctx.canBanish())
+                                    ctx.banish(c);
                             }
                         }).build());
 
@@ -349,8 +350,7 @@ final class CrosScriptsE {
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);
                     if (!ctx.isStillValidTarget(t) || t.zone() != ZoneType.GRAVEYARD) return;
-                    ctx.shuffleIntoDeckOf(t, t.owner);
-                    if (t.zone() != ZoneType.DECK && t.zone() != ZoneType.EXTRA_DECK) return;
+                    if (ctx.shuffleIntoDeckOf(t, t.owner) == null) return;
                     List<CardInstance> fiends = ctx.state().player(ctx.controller()).deck().stream().filter(c -> c.data.isMonster()
                             && c.data.monster().race() == MonsterRace.FIEND && ctx.canReachGraveyard(c)).toList();
                     if (fiends.isEmpty() || ctx.chooseOption(ctx.controller(), "ygocraft.select.send_fiend_too",
@@ -366,17 +366,24 @@ final class CrosScriptsE {
                 && !Filters.hasName(c, "Void Vanishment") && !Filters.hasName(c, "Null and Void")).toList();
     }
 
-    /** Votre « Infernoid » qui vient de combattre un monstre adverse, puis ce monstre ({@code null} sinon). */
+    /**
+     * Votre « Infernoid » qui vient de combattre un monstre adverse, puis ce monstre ({@code null} sinon). Le moteur détruit les
+     * monstres avant de relever les déclencheurs : un monstre détruit au combat (au Cimetière) reste bannissable.
+     */
     private static List<CardInstance> duel(EffectContext ctx) {
         int[] b = ctx.lastBattle();
         if (b == null || b[1] < 0) return null;
         for (int i = 0; i < 2; i++) {
             CardInstance mine = ctx.state().card(b[i]), foe = ctx.state().card(b[1 - i]);
-            if (mine != null && foe != null && mine.zone() == ZoneType.MONSTER_ZONE && foe.zone() == ZoneType.MONSTER_ZONE
-                    && mine.controller() == ctx.controller() && foe.controller() == ctx.opponent() && arch(mine, "Infernoid"))
-                return List.of(mine, foe);
+            if (mine != null && foe != null && involved(ctx, mine, ctx.controller()) && involved(ctx, foe, ctx.opponent())
+                    && arch(mine, "Infernoid")) return List.of(mine, foe);
         }
         return null;
+    }
+
+    private static boolean involved(EffectContext ctx, CardInstance c, int player) {
+        return c.zone() == ZoneType.MONSTER_ZONE ? c.controller() == player
+                : c.zone() == ZoneType.GRAVEYARD && ctx.wasDestroyedByBattleThisTurn(c) && ctx.controllerWhenItLeftTheField(c) == player;
     }
 
     private static void monsters(CardScriptRegistry r) {
