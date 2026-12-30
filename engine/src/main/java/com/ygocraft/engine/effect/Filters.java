@@ -104,6 +104,10 @@ public final class Filters {
         }
         if (c.zone() == ZoneType.GRAVEYARD) return c.data.name();
         if (c.zone() == ZoneType.SPELL_TRAP_ZONE && c.isFaceUp() && c.data.text().contains("this card's name becomes \"Umi\"")) return "Umi";
+        if (c.zone() == ZoneType.SPELL_TRAP_ZONE && c.isFaceUp() && c.data.text().contains("\" while in the Spell & Trap Zone")) {   // Blaze Accelerator Reload
+            java.util.regex.Matcher s = FIELD_NAME.matcher(c.data.text());
+            return s.find() ? s.group(1) : c.data.name();
+        }
         if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp()) return c.data.name();
         if (c.nameOverride() != null) return c.nameOverride();
         if (c.data.text().startsWith("While this card is face-up on the field, its name")) {   // Pain Painter

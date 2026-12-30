@@ -2384,5 +2384,16 @@
   "ygocraft.config.s.shadow_realm.fragment_exit": "Fragment exit",
   "ygocraft.config.s.shadow_realm.fragment_exit.desc": "Handing soul fragments to the Guardian brings the player back.",
   "ygocraft.config.s.shadow_realm.fragments_needed": "Fragments needed",
-  "ygocraft.config.s.shadow_realm.fragments_needed.desc": "Number of soul fragments to hand over."
+  "ygocraft.config.s.shadow_realm.fragments_needed.desc": "Number of soul fragments to hand over.",
+  "ygocraft.ui.action.activate.chaos": "Negate",
+  "ygocraft.ui.action.activate.koga": "Lower ATK",
+  "ygocraft.ui.action.activate.smart_call": "Excavate",
+  "ygocraft.ui.action.activate.smart_peek": "Look at top",
+  "ygocraft.ui.action.activate.wind_attach": "Attach",
+  "ygocraft.ui.action.activate.wind_rank": "Rank up",
+  "ygocraft.ui.action.activate.reload": "Discard, draw",
+  "ygocraft.ui.action.activate.grave_reload": "Send Volcanic",
+  "ygocraft.ui.action.activate.blow#hand": "Equip to foe",
+  "ygocraft.ui.action.activate.blow#field": "Equip to foe",
+  "ygocraft.ui.action.activate.grave_jack": "Excavate"
 }

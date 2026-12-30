@@ -186,12 +186,13 @@ final class SeceScriptsC {
                         ctx -> 500 * foe(ctx).monsters().size(), ctx -> 0).build(),
                 on("koga", EffectType.QUICK).oncePerTurn().allowedInDamageStep()
                         .condition(ctx -> up(ctx.source()))
-                        .cost(Cost.banishing(Cost.choose("ygocraft.select.banish",
-                                ctx -> me(ctx).graveyard().stream().filter(c -> c.data.isMonster() && is(c, "HERO")).toList(), 1,
+                        .cost(Cost.choose("ygocraft.select.banish",
+                                ctx -> !ctx.canBanish() || !ctx.canBanishFromGraveyard() ? List.<CardInstance>of()
+                                        : me(ctx).graveyard().stream().filter(c -> c.data.isMonster() && is(c, "HERO")).toList(), 1,
                                 (ctx, one) -> {
                                     ctx.setCostValue(Math.max(0, one.getFirst().data.monster().atk()));
                                     ctx.banish(one.getFirst());
-                                })))
+                                }))
                         .target(Targeting.exactly(1, (ctx, c) -> up(c)))
                         .resolve(ctx -> {
                             CardInstance t = ctx.target(0);
@@ -213,8 +214,9 @@ final class SeceScriptsC {
                 on("law", EffectType.TRIGGER).optional().oncePerTurn()
                         .when((ctx, e) -> {
                             if (ctx.state().phase() == Phase.DRAW || ctx.state().battleStep() == BattleStep.DAMAGE
-                                    || !(e instanceof DuelEvent.CardMoved m) || m.from() != ZoneType.DECK || m.to() != ZoneType.HAND) return false;
-                            CardInstance c = ctx.state().card(m.uid());
+                                    || !(e instanceof DuelEvent.CardDrawn || e instanceof DuelEvent.CardMoved m
+                                    && m.from() == ZoneType.DECK && m.to() == ZoneType.HAND)) return false;
+                            CardInstance c = ctx.state().card(e instanceof DuelEvent.CardDrawn d ? d.uid() : ((DuelEvent.CardMoved) e).uid());
                             return c != null && c.owner == ctx.opponent() && up(ctx.source());
                         })
                         .condition(ctx -> !foe(ctx).hand().isEmpty())

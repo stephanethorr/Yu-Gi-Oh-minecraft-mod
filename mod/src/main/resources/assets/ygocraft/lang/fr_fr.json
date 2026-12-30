@@ -2384,5 +2384,16 @@
   "ygocraft.config.s.shadow_realm.fragment_exit": "Sortie par les fragments",
   "ygocraft.config.s.shadow_realm.fragment_exit.desc": "Remettre des fragments d’âme au Gardien ramène le joueur.",
   "ygocraft.config.s.shadow_realm.fragments_needed": "Fragments nécessaires",
-  "ygocraft.config.s.shadow_realm.fragments_needed.desc": "Nombre de fragments d’âme à remettre."
+  "ygocraft.config.s.shadow_realm.fragments_needed.desc": "Nombre de fragments d’âme à remettre.",
+  "ygocraft.ui.action.activate.chaos": "Annuler",
+  "ygocraft.ui.action.activate.koga": "Baisser ATK",
+  "ygocraft.ui.action.activate.smart_call": "Excaver",
+  "ygocraft.ui.action.activate.smart_peek": "Voir le dessus",
+  "ygocraft.ui.action.activate.wind_attach": "Attacher",
+  "ygocraft.ui.action.activate.wind_rank": "Rang +1",
+  "ygocraft.ui.action.activate.reload": "Défausse/pioche",
+  "ygocraft.ui.action.activate.grave_reload": "Envoi Volcan.",
+  "ygocraft.ui.action.activate.blow#hand": "Équiper adverse",
+  "ygocraft.ui.action.activate.blow#field": "Équiper adverse",
+  "ygocraft.ui.action.activate.grave_jack": "Excaver"
 }
