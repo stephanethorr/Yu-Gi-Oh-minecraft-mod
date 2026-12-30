@@ -2236,6 +2236,8 @@ public final class DuelEngine {
             if (c == null || c.controller() != player || !c.data.isMonster()) return E_INVALID_CARD;
             if (!pendulumLevel(c, s1, s2)) return E_PENDULUM_SCALES;
             if (!canBePendulumSummoned(c, player)) return E_SUMMON_FORBIDDEN;
+            if (hasOwnRule(c, EffectParts.RestrictionKind.SPECIAL_SUMMON_ONCE_PER_TURN_BY_NAME) && uids.stream().filter(u -> u != uid)
+                    .map(state::card).anyMatch(o -> o != null && o.data.name().equals(c.data.name()))) return E_SUMMON_FORBIDDEN;
             if (c.zone() == ZoneType.HAND) fromHand.add(c);
             else if (c.zone() == ZoneType.EXTRA_DECK && c.isFaceUp() && c.data.monster().isPendulum()) fromExtra.add(c);
             else return E_INVALID_CARD;

@@ -370,6 +370,13 @@ public final class EffectParts {
                     ctx -> ctx.tribute(ctx.source())));
         }
 
+        /** « You can Tribute this card from your hand or face-up from your side of the field » (Zefrasaber). */
+        static Cost tributeSelfFromHandOrField() {
+            return tributing(of(ctx -> (ctx.source().zone() == com.ygocraft.engine.state.ZoneType.HAND
+                    || ctx.source().zone() == com.ygocraft.engine.state.ZoneType.MONSTER_ZONE && ctx.source().isFaceUp())
+                    && ctx.canBeTributed(ctx.source()), ctx -> ctx.tribute(ctx.source())));
+        }
+
         /** « Pay N Life Points » (on peut payer jusqu’à 0 : règle officielle, comme EDOPro), à réutiliser au lieu d'un payLp privé par extension. */
         static Cost payLp(int amount) {
             return of(ctx -> ctx.state().player(ctx.controller()).lifePoints() >= amount, ctx -> ctx.payLifePoints(amount));

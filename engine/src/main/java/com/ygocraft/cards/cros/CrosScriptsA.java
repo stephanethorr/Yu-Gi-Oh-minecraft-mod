@@ -158,6 +158,26 @@ final class CrosScriptsA {
         return ctx.tributesAllowed() && rituals(ctx).stream().anyMatch(r -> solve(ctx, r) != null);
     }
 
+    /** « You can Tribute this card from your hand or face-up from your side of the field » : une clé par zone, « 1 par tour » partagé. */
+    private static EffectDefinition.Builder saber(String key, ZoneType from) {
+        return on(key, EffectType.IGNITION).hardOncePerTurn().specialSummons()
+                .condition(ctx -> ctx.source().zone() == from && (from == ZoneType.HAND || ctx.source().isFaceUp()) && canZefrasaber(ctx))
+                .cost(Cost.tributeSelfFromHandOrField())
+                .resolve(ctx -> {
+                    List<CardInstance> options = rituals(ctx).stream().filter(m -> solve(ctx, m) != null).toList();
+                    if (options.isEmpty() || !ctx.tributesAllowed()) return;
+                    CardInstance ritual = ctx.select("ygocraft.select.ritual_monster", options, 1, 1).getFirst();
+                    List<CardInstance> pool = tributePool(ctx, ritual), tributes = null;
+                    for (int attempt = 0; attempt < 8 && tributes == null; attempt++) {
+                        List<CardInstance> pick = ctx.select("ygocraft.select.ritual_tributes", pool, 1, pool.size());
+                        if (validTributes(ctx, ritual, pick)) tributes = pick;
+                    }
+                    if (tributes == null) tributes = solve(ctx, ritual);
+                    BattlePosition pos = ctx.choosePosition(ritual);
+                    if (ctx.ritualSummon(ritual, tributes, true)) ctx.summonedInPosition(ritual, pos);
+                });
+    }
+
     // ------------------------------------------------------------------ Oracle of Zefra
 
     private static boolean zefraSummon(EffectContext ctx, DuelEvent e, SummonType type) {
@@ -266,24 +286,7 @@ final class CrosScriptsA {
                         }));
 
         // Zefrasaber, Swordmaster of the Nekroz
-        card(r, 84388461L, lock("Nekroz"),
-                on("zefrasaber", EffectType.IGNITION).hardOncePerTurn().specialSummons()
-                        .condition(ctx -> (ctx.source().zone() == ZoneType.HAND
-                                || ctx.source().zone() == ZoneType.MONSTER_ZONE && ctx.source().isFaceUp()) && canZefrasaber(ctx))
-                        .cost(Cost.tributeSelf())
-                        .resolve(ctx -> {
-                            List<CardInstance> options = rituals(ctx).stream().filter(m -> solve(ctx, m) != null).toList();
-                            if (options.isEmpty() || !ctx.tributesAllowed()) return;
-                            CardInstance ritual = ctx.select("ygocraft.select.ritual_monster", options, 1, 1).getFirst();
-                            List<CardInstance> pool = tributePool(ctx, ritual), tributes = null;
-                            for (int attempt = 0; attempt < 8 && tributes == null; attempt++) {
-                                List<CardInstance> pick = ctx.select("ygocraft.select.ritual_tributes", pool, 1, pool.size());
-                                if (validTributes(ctx, ritual, pick)) tributes = pick;
-                            }
-                            if (tributes == null) tributes = solve(ctx, ritual);
-                            BattlePosition pos = ctx.choosePosition(ritual);
-                            if (ctx.ritualSummon(ritual, tributes, true)) ctx.summonedInPosition(ritual, pos);
-                        }));
+        card(r, 84388461L, lock("Nekroz"), saber("saber#hand", ZoneType.HAND).fromHand(), saber("saber#field", ZoneType.MONSTER_ZONE));
 
         // Zefraxa, Flame Beast of the Nekroz : depuis la main ou le Cimetière.
         card(r, 20773176L, lock("Nekroz"),
@@ -328,7 +331,8 @@ final class CrosScriptsA {
                         .condition(ctx -> {
                             List<CardInstance> s = scales(ctx);
                             return s.size() == 2 && s.stream().allMatch(CrosScriptsA::zefra)
-                                    && Set.of(ctx.pendulumScale(s.get(0)), ctx.pendulumScale(s.get(1))).equals(Set.of(1, 7));
+                                    && Math.min(ctx.pendulumScale(s.get(0)), ctx.pendulumScale(s.get(1))) == 1
+                                    && Math.max(ctx.pendulumScale(s.get(0)), ctx.pendulumScale(s.get(1))) == 7;
                         })
                         .resolve(ctx -> {
                             for (CardInstance m : List.copyOf(me(ctx).monsters()))
