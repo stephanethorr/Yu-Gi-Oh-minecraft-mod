@@ -59,6 +59,7 @@ public final class SettingsScreen extends Screen {
             update(c -> c.withCustomBack(!c.customBack()));
             com.ygocraft.mod.client.image.ClientImages.reloadCardBack();
         }));
+        rows.add(toggle("ygocraft.settings.holograms", s.holograms(), () -> update(c -> c.withHolograms(!c.holograms()))));
         return rows;
     }
 

@@ -42,7 +42,7 @@ public final class ProtocolCodec {
 
     // identifiants de messages
     static final int DUEL_ACTION = 1, COLLECTION_REQUEST = 2, DECK_EDIT = 3, SHOP_REQUEST = 4, BUY_BOOSTER = 5, TRADE_ACTION = 6, CARD_FILES_REQUEST = 7, BOOSTER_CONTENTS_REQUEST = 8, CHALLENGE_REQUEST = 9, CHALLENGE_ANSWER = 10, SET_SLEEVE = 11, SELL_SURPLUS = 12, LOBBY_ACTION = 13, DISK_INVITE = 14, DISK_PLAYERS_REQUEST = 15, SPECTATE_REQUEST = 16, IMAGE_REQUEST = 17, MILLENNIUM_ACTION = 18;
-    static final int COLLECTION_PAGE = 105, DECK_STATE = 106, SHOP_STATE = 107, BOOSTER_OPENED = 108, TRADE_STATE = 109, CARD_FILES_OFFER = 110, CARD_FILE_CHUNK = 111, BOOSTER_CONTENTS = 112, DISK_WEARERS = 113, CHALLENGE_OFFER = 114, DUEL_SLEEVES = 115, WALLET_STATE = 116, SURPLUS_SOLD = 117, LOBBY_STATE = 118, DISK_PLAYERS = 119, BANLIST_STATE = 120, IMAGE_CHUNK = 121, MILLENNIUM_STATE = 122, MILLENNIUM_WEARERS = 123, CONFIG_SAVE = 124, CONFIG_STATE = 125, TUTORIAL_STATE = 141;
+    static final int COLLECTION_PAGE = 105, DECK_STATE = 106, SHOP_STATE = 107, BOOSTER_OPENED = 108, TRADE_STATE = 109, CARD_FILES_OFFER = 110, CARD_FILE_CHUNK = 111, BOOSTER_CONTENTS = 112, DISK_WEARERS = 113, CHALLENGE_OFFER = 114, DUEL_SLEEVES = 115, WALLET_STATE = 116, SURPLUS_SOLD = 117, LOBBY_STATE = 118, DISK_PLAYERS = 119, BANLIST_STATE = 120, IMAGE_CHUNK = 121, MILLENNIUM_STATE = 122, MILLENNIUM_WEARERS = 123, CONFIG_SAVE = 124, CONFIG_STATE = 125, TUTORIAL_STATE = 141, HOLOGRAM_STATE = 130;
     static final int CAREER_CHALLENGE = 30, CAREER_STATE = 140;
     static final int DUEL_OPENED = 100, DUEL_SNAPSHOT = 101, DUEL_PROMPT = 102, ACTION_REJECTED = 103, DUEL_CLOSED = 104;
 
@@ -116,6 +116,16 @@ public final class ProtocolCodec {
             case Message.BanlistState b -> w.varInt(BANLIST_STATE).list(sortedIds(b.banlist().forbidden()), WireWriter::varLong)
                     .list(sortedIds(b.banlist().limited()), WireWriter::varLong).list(sortedIds(b.banlist().semiLimited()), WireWriter::varLong);
             case Message.SurplusSold s -> w.varInt(SURPLUS_SOLD).varInt(s.sold()).varLong(s.credited()).string(s.errorKey());
+            case Message.HologramState h -> w.varInt(HOLOGRAM_STATE).string(h.duelId()).string(h.sleeve0()).string(h.sleeve1())
+                    .list(h.monsters(), (ww, x) -> {
+                        ww.varInt(x.uid()).varLong(x.cardId()).varInt(x.camp()).enumOrNull(x.position());
+                        for (double d : new double[]{x.x(), x.y(), x.z(), x.yaw(), x.scale()}) ww.varLong(Double.doubleToLongBits(d));
+                        ww.varInt(x.atk()).varInt(x.def());
+                    })
+                    .list(h.attacks(), (ww, a) -> {
+                        ww.varInt(a.uid());
+                        for (double d : new double[]{a.x(), a.y(), a.z()}) ww.varLong(Double.doubleToLongBits(d));
+                    });
             case Message.DuelSleeves s -> w.varInt(DUEL_SLEEVES).string(s.duelId()).string(s.sleeve0()).string(s.sleeve1());
             case Message.ChallengeAnswer a -> w.varInt(CHALLENGE_ANSWER).enumOrNull(a.kind()).bool(a.accept());
             case Message.ChallengeOffer o -> w.varInt(CHALLENGE_OFFER).string(o.fromName()).enumOrNull(o.kind()).varInt(o.seconds());
@@ -203,6 +213,12 @@ public final class ProtocolCodec {
             case BANLIST_STATE -> new Message.BanlistState(new com.ygocraft.core.rules.Banlist(Set.copyOf(r.list(WireReader::varLong, 100_000)),
                     Set.copyOf(r.list(WireReader::varLong, 100_000)), Set.copyOf(r.list(WireReader::varLong, 100_000))));
             case SURPLUS_SOLD -> new Message.SurplusSold(r.varInt(), r.varLong(), r.string());
+            case HOLOGRAM_STATE -> new Message.HologramState(r.string(), r.string(), r.string(),
+                    r.list(rr -> new Message.Holo(rr.varInt(), rr.varLong(), rr.varInt(), rr.enumOrNull(BattlePosition.class),
+                            Double.longBitsToDouble(rr.varLong()), Double.longBitsToDouble(rr.varLong()), Double.longBitsToDouble(rr.varLong()),
+                            (float) Double.longBitsToDouble(rr.varLong()), (float) Double.longBitsToDouble(rr.varLong()), rr.varInt(), rr.varInt())),
+                    r.list(rr -> new Message.HoloAttack(rr.varInt(), Double.longBitsToDouble(rr.varLong()),
+                            Double.longBitsToDouble(rr.varLong()), Double.longBitsToDouble(rr.varLong()))));
             case DUEL_SLEEVES -> new Message.DuelSleeves(r.string(), r.string(), r.string());
             case CHALLENGE_ANSWER -> new Message.ChallengeAnswer(r.enumValue(Message.ChallengeKind.class), r.bool());
             case CHALLENGE_OFFER -> new Message.ChallengeOffer(r.string(), r.enumValue(Message.ChallengeKind.class), r.varInt());

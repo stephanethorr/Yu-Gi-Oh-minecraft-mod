@@ -283,11 +283,14 @@ Toute modification passe par `EconomyService` (journalisée).
 
 ## 7. Table de duel, Duel Disks, spectateurs
 
-* **Table de duel** (bloc + BlockEntity) : deux places. Deux joueurs à côté qui cliquent → choix du deck →
+* **Table de duel** (bloc, 3 × 2 blocs quand un joueur la pose ; d'un seul bloc pour les anciennes) : deux places. Deux joueurs à côté qui cliquent → choix du deck →
   validation → duel. Les autres joueurs dans un rayon configurable peuvent cliquer pour **observer**.
 * **Duel Disk** (item) : clic droit en visant un joueur à ≤ `duel_disk.max_range` blocs (défaut 15,
   borné 10-20) → demande de duel ; s'ils s'éloignent au-delà pendant le duel → avertissement, puis
   abandon après `leave_grace_seconds`.
+* **Hologrammes** : les monstres apparaissent dans le monde. `HologramService` (serveur) envoie 2×/s aux joueurs proches
+  une scène calculée par `core/hologram/HologramScene` depuis la seule vue spectateur (face verso = dos, sans
+  identifiant, même pour son propriétaire) ; `HologramRenderer` (client) la dessine. Réglage joueur `holograms`.
 * **Spectateurs** : reçoivent uniquement la `PublicView` (cartes face recto, nombre de cartes en main/deck,
   LP, chaîne). Le filtrage est fait **dans le moteur**, avant sérialisation.
 

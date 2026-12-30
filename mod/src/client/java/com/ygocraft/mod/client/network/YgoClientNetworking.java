@@ -133,6 +133,10 @@ public final class YgoClientNetworking {
                 if (context.client().gui.screen() instanceof com.ygocraft.mod.client.screen.BinderScreen b) b.update(deckState);
                 return;
             }
+            if (msg instanceof Message.HologramState holo) {            // monstres des duels proches, dans le monde
+                com.ygocraft.mod.client.render.HologramRenderer.update(holo);
+                return;
+            }
             if (msg instanceof Message.S2C s2c) {
                 if (com.ygocraft.mod.client.replay.ReplayPlayback.receive(s2c)) return;   // replay envoyé par le serveur
                 boolean applied = DUEL.apply(s2c);

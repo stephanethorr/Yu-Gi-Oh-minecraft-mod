@@ -23,3 +23,6 @@ ui_inventaire_fr
 13f_
 90_replay
 91_replay
+80_hologrammes
+81_hologrammes
+82_hologrammes

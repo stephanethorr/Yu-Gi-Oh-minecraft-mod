@@ -60,6 +60,7 @@ public final class YgoCraftMod implements ModInitializer {
         com.ygocraft.mod.millennium.MillenniumService.init();
         DuelManager.init();
         com.ygocraft.mod.daily.DailyService.init();
+        com.ygocraft.mod.duel.HologramService.init();
         com.ygocraft.mod.data.CardDataReloader.register();
         com.ygocraft.mod.config.ServerConfigLoader.init();
         com.ygocraft.mod.profile.ProfileManager.init();

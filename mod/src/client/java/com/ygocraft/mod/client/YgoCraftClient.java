@@ -25,6 +25,7 @@ public final class YgoCraftClient implements ClientModInitializer {
         com.ygocraft.mod.client.screen.MillenniumInventory.init();    // bulles et quêtes dans l'inventaire
         com.ygocraft.mod.client.render.MerchantRenderer.init();
         com.ygocraft.mod.client.render.DuelistRenderer.init();
+        com.ygocraft.mod.client.render.HologramRenderer.init();   // monstres des duels dans le monde
         com.ygocraft.mod.client.challenge.ChallengeKeys.init();
         com.ygocraft.mod.client.screen.WalletHud.init();
         com.ygocraft.mod.client.career.CareerButton.init();
