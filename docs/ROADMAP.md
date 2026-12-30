@@ -32,6 +32,13 @@ script (Extra Deck compris). Les tests `<Set>ScriptCoverageTest` comptent mainte
         débloquées, docs/CARD_FIDELITY.md mis à jour (objectif : aucun écart connu).
         Quand TOUTE l'extension est finie (bilan, pas après un lot) : refaire la liste conseillée (voir AGENT_START §6 bis).
 
+26. [ ] **Add-ons faciles** (consigne du propriétaire, 2026-12-30) : après la fusion de `feat/*`, un agent élargit ce qu'un autre
+        mod ou un datapack peut ajouter ou brancher, le plus possible : API `com.ygocraft.mod.api` + événements (duel, chaîne,
+        boosters, argent, échanges, carrière, défis, tutoriel, replays), données JSON (cartes, sets, boosters, banlist, duellistes,
+        carrière, défis, tutoriels, produits), scripts de cartes, commandes utilisables par les fonctions de datapack ; guide
+        `docs/ADDONS.md` et un add-on d'exemple testé en CI. Vérifier avec `ygoAcademy-` (`docs/BESOINS_YGOCRAFT.md`) que rien ne casse.
+        Les plugins Bukkit/Paper ne sont pas possibles (mod Fabric).
+
 ## Tests (comment tout vérifier)
 
 - `./gradlew :engine:test :core:test` : tout (rapide, sans Minecraft).
