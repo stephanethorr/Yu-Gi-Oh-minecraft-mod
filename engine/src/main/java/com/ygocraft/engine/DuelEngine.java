@@ -268,6 +268,11 @@ public final class DuelEngine {
     private boolean tag;
     private final int[] campTurns = new int[2];                       // tours déjà commencés par chaque camp
 
+    private boolean keepDeckOrder;
+
+    /** Duels guidés : les decks ne sont pas mélangés au départ (le premier id est le dessus du Deck). Avant {@link #start}. */
+    public void keepDeckOrder() { keepDeckOrder = true; }
+
     public List<DuelEvent> start(DuelDeck deck0, DuelDeck deck1, int firstPlayer) {
         events.clear();
         stepBreaks.clear();
@@ -276,7 +281,7 @@ public final class DuelEngine {
         for (int p = 0; p < 2; p++) {
             for (long id : decks[p].main()) state.createCard(cards.get(id), p, ZoneType.DECK);
             for (long id : decks[p].extra()) state.createCard(cards.get(id), p, ZoneType.EXTRA_DECK);
-            state.shuffleDeck(p, rng);
+            if (!keepDeckOrder) state.shuffleDeck(p, rng);
             for (int i = 0; i < config.startingHand(); i++) draw(p);
         }
         startTurn(firstPlayer);

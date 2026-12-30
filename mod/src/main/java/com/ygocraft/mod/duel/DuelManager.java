@@ -73,6 +73,7 @@ public final class DuelManager {
     private final Map<String, com.ygocraft.core.millennium.MillenniumTally> tallies = new HashMap<>();   // objets du Millénium         // duelId → IA du bot (niveau)
     private final java.util.Set<String> wanderingDuels = new java.util.HashSet<>();   // duels contre un duelliste errant
     private final java.util.Set<String> noRewards = new java.util.HashSet<>();        // duels organisés sans récompenses
+    private final Map<String, com.ygocraft.core.tutorial.Tutorial.Lesson> tutorials = new HashMap<>();   // duels guidés
     private final Map<UUID, Challenge> challenges = new HashMap<>();   // cible → défi reçu
     private MinecraftServer server;
     private CardRepository cards = id -> Optional.empty();
@@ -83,6 +84,7 @@ public final class DuelManager {
         ServerTickEvents.END_SERVER_TICK.register(INSTANCE::tick);
         ServerPlayConnectionEvents.DISCONNECT.register((listener, server) -> INSTANCE.onDisconnect(listener.getPlayer()));
         ServerPlayConnectionEvents.JOIN.register((listener, sender, server) -> INSTANCE.onJoin(listener.getPlayer()));
+        com.ygocraft.mod.api.YgoEvents.PROFILE_READY.register(DuelManager::sendTutorialState);
     }
 
     public void setCardRepository(CardRepository repository) { this.cards = repository; }
@@ -263,12 +265,13 @@ public final class DuelManager {
     public boolean cancel(String duelId, String reason) {
         DuelSession s = duelId == null ? null : duels.get(duelId);
         if (s == null || s.isClosed()) return false;
+        boolean tutorial = tutorials.containsKey(duelId);
         dispatch(s.cancel());
         seatsOf.remove(duelId);
         release(s);
         duels.remove(duelId);
         YgoCraftMod.LOG.info("Duel {} cancelled ({})", duelId, reason);
-        com.ygocraft.mod.api.YgoEvents.DUEL_ENDED.invoker().onEnd(duelId, null, DuelSession.REASON_CANCELLED);
+        if (!tutorial) com.ygocraft.mod.api.YgoEvents.DUEL_ENDED.invoker().onEnd(duelId, null, DuelSession.REASON_CANCELLED);
         return true;
     }
 
@@ -494,6 +497,32 @@ public final class DuelManager {
                 Component.translatable(level.translationKey())));
         return new com.ygocraft.mod.api.YgoApi.DuelStart(id, null, List.of(), List.of());
     }
+    /**
+     * Duel guidé (/ygo tutorial), à la demande du joueur seulement : deck imposé, adversaire scripté, sans délai,
+     * récompense, progression ni événement d'API. « Abandonner » le quitte à tout moment. @return null ou clé d'erreur
+     */
+    public String startTutorial(ServerPlayer player, com.ygocraft.core.tutorial.Tutorial.Lesson lesson) {
+        if (isBusy(player.getUUID())) return "ygocraft.command.error.busy";
+        if (!hasCards()) return "ygocraft.command.error.no_cards";
+        server = player.level().getServer();
+        String id = UUID.randomUUID().toString();
+        UUID me = player.getUUID(), bot = UUID.randomUUID();
+        DuelEngine engine = lesson.engine(cards, YgoCraftMod.SCRIPTS, 1);
+        DuelSession session = new DuelSession(id, me, bot, List.of(player.getName().getString(), "Prof"), engine,
+                new DuelSession.Timeouts(3600 * 20, 3600 * 20, 3));
+        session.setAutoPassWhenNoResponse(true);
+        session.setSeatTag(1, lesson.tag());
+        duels.put(id, session);
+        stopRemote(me);
+        duelOf.put(me, id);
+        botOf.put(id, bot);
+        seatsOf.put(id, new UUID[]{me, bot});
+        tutorials.put(id, lesson);
+        noRewards.add(id);
+        dispatch(session.start(lesson.playerDeck(), lesson.opponentDeck(), 0, server.getTickCount()));
+        sendSleeves(id, me);
+        return null;
+    }
 
     /** Niveau de l'IA du bot de ce duel (null si duel entre joueurs). */
     public BotDifficulty botLevel(String duelId) {
@@ -700,6 +729,7 @@ public final class DuelManager {
         wanderingDuels.remove(s.id());
         rangeWatched.remove(s.id());
         noRewards.remove(s.id());
+        tutorials.remove(s.id());
     }
 
 
@@ -707,6 +737,11 @@ public final class DuelManager {
     private void finishDuel(DuelSession s) {
         UUID[] seats = seatsOf.remove(s.id());
         if (seats == null) return;
+        var lesson = tutorials.get(s.id());
+        if (lesson != null) {                                        // duel guidé : seule récompense, une fois par leçon
+            if (s.engine().state().winner() == 0 && !"deck_out".equals(s.engine().state().endReason())) rewardTutorial(seats[0], lesson);
+            return;
+        }
         var st = s.engine().state();
         int winner = st.winner();
         boolean vsBot = botOf.containsKey(s.id()), draw = winner == 2;
@@ -737,6 +772,24 @@ public final class DuelManager {
         UUID winnerId = winner == 0 || winner == 1 ? seats[winner] : null;
         com.ygocraft.mod.api.YgoEvents.DUEL_ENDED.invoker().onEnd(s.id(), winnerId, st.endReason());
     }
+    /** Montre ou cache le bouton des duels guidés dans l'inventaire du joueur. */
+    private static void sendTutorialState(ServerPlayer player) {
+        com.ygocraft.mod.profile.ProfileManager.get().online(player.getUUID()).ifPresent(profile ->
+                YgoNetworking.send(player, new Message.TutorialState(com.ygocraft.core.tutorial.Tutorial.next(profile) != null)));
+    }
+
+    private void rewardTutorial(UUID player, com.ygocraft.core.tutorial.Tutorial.Lesson lesson) {
+        var profile = com.ygocraft.mod.profile.ProfileManager.get().online(player).orElse(null);
+        ServerPlayer p = server == null ? null : server.getPlayerList().getPlayer(player);
+        if (profile == null || p == null) return;
+        long added = com.ygocraft.core.tutorial.Tutorial.reward(profile, lesson,
+                com.ygocraft.mod.config.ServerConfigLoader.get().economy().maxBalance());
+        sendTutorialState(p);
+        if (added > 0) p.sendSystemMessage(Component.translatable("ygocraft.economy.reward", added,
+                com.ygocraft.mod.profile.EconomyService.currencyName(p), Component.translatable("ygocraft.tutorial.reward"),
+                profile.wallet()).withStyle(st -> st.withColor(0xFFD54F)));
+    }
+
     /** Points (et parfois un booster scellé) selon le niveau du duelliste battu, dans la limite quotidienne. */
     private void rewardWanderingWin(UUID player, BotDifficulty level, boolean won, int turns, boolean surrendered) {
         if (level == null) return;
@@ -803,7 +856,9 @@ public final class DuelManager {
         if (now < at) return;
         botNextMove.remove(s.id());
         DuelBot ai = botAi.get(s.id());
-        Action choice = ai != null ? ai.choose(s.engine(), seat) : SimpleBot.choose(s.engine(), seat);
+        var lesson = tutorials.get(s.id());
+        Action choice = lesson != null ? com.ygocraft.core.tutorial.Tutorial.opponent(lesson, s.engine(), seat)
+                : ai != null ? ai.choose(s.engine(), seat) : SimpleBot.choose(s.engine(), seat);
         for (Action a : List.of(choice, new Action.NextPhase(), new Action.Pass())) {
             List<Outbound> out = s.handle(bot, new Message.DuelActionMsg(s.id(), s.seq(), a), now);
             boolean rejected = out.size() == 1 && out.getFirst().message() instanceof Message.ActionRejected;

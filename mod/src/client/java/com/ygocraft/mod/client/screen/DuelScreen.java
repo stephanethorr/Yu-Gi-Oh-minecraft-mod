@@ -185,6 +185,7 @@ public final class DuelScreen extends Screen {
         }
         drawButtons(g, mouseX, mouseY);
         for (OptionIcon ic : inlineIcons) drawOptionIcon(g, ic);
+        com.ygocraft.mod.client.tutorial.TutorialOverlay.draw(g, font, duel, layout.oppHand, height);
         if (panelOpen()) {
             g.nextStratum();
             drawSelectPanel(g, mouseX, mouseY);

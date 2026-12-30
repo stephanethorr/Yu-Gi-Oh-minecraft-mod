@@ -42,7 +42,7 @@ public final class ProtocolCodec {
 
     // identifiants de messages
     static final int DUEL_ACTION = 1, COLLECTION_REQUEST = 2, DECK_EDIT = 3, SHOP_REQUEST = 4, BUY_BOOSTER = 5, TRADE_ACTION = 6, CARD_FILES_REQUEST = 7, BOOSTER_CONTENTS_REQUEST = 8, CHALLENGE_REQUEST = 9, CHALLENGE_ANSWER = 10, SET_SLEEVE = 11, SELL_SURPLUS = 12, LOBBY_ACTION = 13, DISK_INVITE = 14, DISK_PLAYERS_REQUEST = 15, SPECTATE_REQUEST = 16, IMAGE_REQUEST = 17, MILLENNIUM_ACTION = 18;
-    static final int COLLECTION_PAGE = 105, DECK_STATE = 106, SHOP_STATE = 107, BOOSTER_OPENED = 108, TRADE_STATE = 109, CARD_FILES_OFFER = 110, CARD_FILE_CHUNK = 111, BOOSTER_CONTENTS = 112, DISK_WEARERS = 113, CHALLENGE_OFFER = 114, DUEL_SLEEVES = 115, WALLET_STATE = 116, SURPLUS_SOLD = 117, LOBBY_STATE = 118, DISK_PLAYERS = 119, BANLIST_STATE = 120, IMAGE_CHUNK = 121, MILLENNIUM_STATE = 122, MILLENNIUM_WEARERS = 123, CONFIG_SAVE = 124, CONFIG_STATE = 125;
+    static final int COLLECTION_PAGE = 105, DECK_STATE = 106, SHOP_STATE = 107, BOOSTER_OPENED = 108, TRADE_STATE = 109, CARD_FILES_OFFER = 110, CARD_FILE_CHUNK = 111, BOOSTER_CONTENTS = 112, DISK_WEARERS = 113, CHALLENGE_OFFER = 114, DUEL_SLEEVES = 115, WALLET_STATE = 116, SURPLUS_SOLD = 117, LOBBY_STATE = 118, DISK_PLAYERS = 119, BANLIST_STATE = 120, IMAGE_CHUNK = 121, MILLENNIUM_STATE = 122, MILLENNIUM_WEARERS = 123, CONFIG_SAVE = 124, CONFIG_STATE = 125, TUTORIAL_STATE = 141;
     static final int CAREER_CHALLENGE = 30, CAREER_STATE = 140;
     static final int DUEL_OPENED = 100, DUEL_SNAPSHOT = 101, DUEL_PROMPT = 102, ACTION_REJECTED = 103, DUEL_CLOSED = 104;
 
@@ -102,6 +102,7 @@ public final class ProtocolCodec {
             case Message.CareerChallenge c -> w.varInt(CAREER_CHALLENGE).varInt(c.step());
             case Message.CareerState c -> w.varInt(CAREER_STATE).bool(c.open()).varInt(c.cleared()).varInt(c.playable());
             case Message.MillenniumAction a -> w.varInt(MILLENNIUM_ACTION).enumOrNull(a.op()).varInt(a.index());
+            case Message.TutorialState t -> w.varInt(TUTORIAL_STATE).bool(t.pending());
             case Message.MillenniumState ms -> w.varInt(MILLENNIUM_STATE).list(ms.stats(), WireWriter::varLong)
                     .varInt(ms.claimed()).varInt(ms.equipped()).varInt(ms.hidden()).varInt(ms.charged()).varInt(ms.order());
             case Message.MillenniumWearers mw -> w.varInt(MILLENNIUM_WEARERS).list(mw.wearers(), (ww, x) -> ww.string(x.playerUuid()).varInt(x.shown()));
@@ -190,6 +191,7 @@ public final class ProtocolCodec {
             case CAREER_CHALLENGE -> new Message.CareerChallenge(r.varInt());
             case CAREER_STATE -> new Message.CareerState(r.bool(), r.varInt(), r.varInt());
             case MILLENNIUM_ACTION -> new Message.MillenniumAction(r.enumValue(Message.MillenniumOp.class), r.varInt());
+            case TUTORIAL_STATE -> new Message.TutorialState(r.bool());
             case MILLENNIUM_STATE -> new Message.MillenniumState(r.list(WireReader::varLong), r.varInt(), r.varInt(), r.varInt(), r.varInt(), r.varInt());
             case MILLENNIUM_WEARERS -> new Message.MillenniumWearers(r.list(rr -> new Message.MillenniumWearer(rr.string(), rr.varInt())));
             case IMAGE_CHUNK -> new Message.ImageChunk(r.varInt(), r.varInt(), r.varInt(), r.bytes());

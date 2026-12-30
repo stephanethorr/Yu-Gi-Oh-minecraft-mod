@@ -56,6 +56,10 @@ public final class YgoClientNetworking {
                 com.ygocraft.mod.client.data.CardSyncClient.onOffer(offer);
                 return;
             }
+            if (msg instanceof Message.TutorialState t) {              // bouton des duels guidés dans l'inventaire
+                com.ygocraft.mod.client.tutorial.TutorialButton.set(t.pending());
+                return;
+            }
             if (msg instanceof Message.MillenniumState st) {           // objets du Millénium : progression, emplacements
                 com.ygocraft.mod.client.millennium.ClientMillennium.update(st);
                 return;
