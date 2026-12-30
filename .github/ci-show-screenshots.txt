@@ -18,3 +18,4 @@
 00b_classeur
 ui_carriere_fr
 ui_inventaire_fr
+places_
