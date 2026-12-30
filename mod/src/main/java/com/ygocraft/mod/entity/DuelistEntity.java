@@ -39,10 +39,30 @@ public class DuelistEntity extends PathfinderMob {
 
     public DuelistPersona persona() { return DuelistRoster.forUuid(getUUID()); }
 
-    /** Nom affiché : « Kael Ravel, Dompteur de dragons » (nom propre + archétype traduit). */
+    private static final String CHAMPION_PREFIX = "ygocraft.champion.";
+
+    /** Palier de carrière que ce champion d'arène fait jouer (-1 : duelliste ordinaire). Gardé en étiquette d'entité. */
+    public int championStep() {
+        for (String tag : entityTags())
+            if (tag.startsWith(CHAMPION_PREFIX)) return Integer.parseInt(tag.substring(CHAMPION_PREFIX.length()));
+        return -1;
+    }
+
+    /** Champion d'arène : immobile sur son estrade, intouchable, ne repart jamais. */
+    public void becomeChampion(int step) {
+        addTag(CHAMPION_PREFIX + step);
+        addTag(com.ygocraft.mod.places.Places.RESIDENT_TAG);
+        setNoAi(true);
+        applyName();
+    }
+
+    /** Nom affiché : « Kael Ravel, Dompteur de dragons » (nom propre + archétype traduit) ; « …, champion : époque ». */
     public void applyName() {
         DuelistPersona p = persona();
-        setCustomName(Component.translatable("entity.ygocraft.duelist.named", p.name(), Component.translatable(p.archetypeKey())));
+        var era = com.ygocraft.core.career.Career.eraOf(championStep());
+        setCustomName(era != null
+                ? Component.translatable("entity.ygocraft.duelist.champion", p.name(), Component.translatable(era.nameKey()))
+                : Component.translatable("entity.ygocraft.duelist.named", p.name(), Component.translatable(p.archetypeKey())));
         setCustomNameVisible(true);
     }
 
@@ -70,10 +90,12 @@ public class DuelistEntity extends PathfinderMob {
     /** Clic droit d'un joueur (côté serveur) : duel contre le bot. @return null si le duel a commencé, sinon la clé d'erreur */
     public String challenge(ServerPlayer sp) {
         String err;
+        int step = championStep();
         if (isInDuel() && !sp.getUUID().equals(opponent)) err = "ygocraft.duelist.error.busy";
+        else if (step >= 0) err = com.ygocraft.mod.career.CareerService.challenge(sp, step);   // il envoie son propre message
         else err = DuelManager.get().startBotDuel(sp, persona().name(), difficulty(), true);
         if (err != null) {
-            sp.sendSystemMessage(Component.translatable(err));
+            if (step < 0 || "ygocraft.duelist.error.busy".equals(err)) sp.sendSystemMessage(Component.translatable(err));
             return err;
         }
         opponent = sp.getUUID();
@@ -114,7 +136,7 @@ public class DuelistEntity extends PathfinderMob {
     /** Les joueurs ne peuvent pas le blesser (un duelliste ne se bat qu'aux cartes). */
     @Override
     public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
-        if (source.getEntity() instanceof Player) return false;
+        if (source.getEntity() instanceof Player || championStep() >= 0) return false;
         return super.hurtServer(level, source, amount);
     }
 

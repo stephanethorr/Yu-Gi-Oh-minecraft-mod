@@ -66,6 +66,18 @@ class CareerTest {
     }
 
     @Test
+    void chaqueAreneTientUnBossToujoursLeMeme() {
+        var seen = new java.util.HashSet<Integer>();
+        for (long pos = 0; pos < 200; pos++) {
+            Career.Step s = Career.championAt(pos * 274877906944L);      // positions espacées en x
+            assertTrue(s.boss());
+            assertSame(s, Career.championAt(pos * 274877906944L));
+            seen.add(s.index());
+        }
+        assertEquals(Career.ERAS.size(), seen.size());
+    }
+
+    @Test
     void seulesLesEpoquesArriveesSontJouables() {
         var lob = new CardSetInfo("LOB", "LOB", LocalDate.parse("2002-03-08"), CardSetInfo.CLASSIC, 126);
         var tdgs = new CardSetInfo("TDGS", "TDGS", LocalDate.parse("2008-09-02"), CardSetInfo.CLASSIC, 100);
