@@ -677,7 +677,7 @@ public final class MaterialRules {
         var a = attribute(q);
         if (q.startsWith("\"")) return materials.stream().allMatch(m -> m.name().contains(q.substring(1, q.length() - 1))
                 || q.equals("\"Noble Knight\"") && m.name().contains("Ignoble Knight"));   // « "Six Samurai" monsters »
-        if (q.equals("Normal")) return materials.stream().allMatch(m -> m.monster().frame() == MonsterFrame.NORMAL);
+        if (q.equals("Normal")) return materials.stream().allMatch(m -> m.isNormalMonster());
         return materials.stream().allMatch(m -> a != null ? m.monster().attribute() == a : m.monster().race() == race(q));
     }
 

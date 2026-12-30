@@ -158,6 +158,12 @@ public interface EffectContext {
     boolean canBeSpecialSummonedWithout(CardInstance c, CardInstance gone);
     /** Ce monstre du Terrain y est-il arrivé par Invocation Spéciale ? */
     boolean wasSpecialSummoned(CardInstance c);
+    /** Ce monstre (l'exemplaire présent) a-t-il été Invoqué par Pendule ? */
+    boolean wasPendulumSummoned(CardInstance c);
+    /** Échelle Pendule actuelle. */
+    int pendulumScale(CardInstance c);
+    /** La dernière destruction par effet de la carte {@code uid} venait-elle de {@code by} (Hypnosister) ? */
+    boolean destroyedByEffectOf(int uid, CardInstance by);
     /** Ce monstre a-t-il été Invoqué par sa propre procédure depuis la main (Gilasaurus) ? */
     boolean summonedByOwnProcedure(CardInstance c);
     /** Votre carte a-t-elle été détruite dans la zone Monstre par une carte de l'adversaire ce tour-ci (et est-elle au Cimetière) ? */

@@ -2047,7 +2047,7 @@ public final class DuelEngine {
         if (c.data.isTrap() && jinzoNegates(c)) return false;   // Jinzo
         if (c.data.isTrap() && e.type() == EffectType.CARD_ACTIVATION && trapsLockedByAttacker(player)) return false;   // Torapart
         if (e.type() == EffectType.CARD_ACTIVATION && (spellCard(c, e) || c.data.isTrap()) && spellTrapsLockedByAttacker(player)) return false;
-        if (!state.chain().isEmpty() && state.chain().top().effect().key().startsWith("unanswerable")) return false;   // Ra : sans réponse possible
+        if (!state.chain().isEmpty() && state.chain().top().effect().key().contains("unanswerable")) return false;   // Ra : sans réponse possible
         if (spellCard(c, e) && cardRestrictionActive(EffectParts.RestrictionKind.NO_SPELLS)) return false;    // Spell Canceller
         if (spellCard(c, e) && e.type() == EffectType.CARD_ACTIVATION && !(c.zone().isOnField() && c.turnPlaced() < state.turnNumber()
                 && (state.turnPlayer() == c.controller() || c.turnPlaced() < state.turnNumber() - 1))
@@ -2595,6 +2595,8 @@ public final class DuelEngine {
     private final Set<CardInstance> leftFieldTuner = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());   // Black Potan
     private final Set<CardInstance> leftFieldNegated = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>()); // Puddingcess
     private final Map<Integer, int[]> turnOtherGraves = new HashMap<>();   // envoyée au Cimetière d'ailleurs que d'une zone Monstre : uid → {incarnation, tour}
+    private final Map<Integer, Integer> effectDestroyer = new HashMap<>();   // uid détruit → uid de la carte dont l'effet l'a détruit
+    private final Map<Integer, int[]> pendulumShielded = new HashMap<>();   // uid → {incarnation, tour}
     private final Map<Integer, int[]> destroyers = new HashMap<>();   // uid → {incarnation après la destruction, joueur} (Balloon Lizard)
     private final Map<Integer, int[]> turnMonsterGraves = new HashMap<>();   // uid → {incarnation au Cimetière, tour, contrôleur, propriétaire} (A Deal with Dark Ruler)
     private final Map<Integer, int[]> turnDestroyed = new HashMap<>();    // uid → {incarnation au Cimetière, tour}
@@ -3732,6 +3734,11 @@ public final class DuelEngine {
                 && (!attackedTargets.containsKey(atk.uid) || attackedTargets.get(atk.uid).contains(targetUid)
                 || oppMonsters.stream().noneMatch(m -> m.uid == targetUid && isLightTarget(m))))
             return E_CANNOT_ATTACK;                                       // Thousand Arms : ensuite, d'autres LUMIÈRE face recto seulement
+        if (restricted(atk, EffectParts.RestrictionKind.ATTACKS_ALL_SPECIAL_SUMMONED) && atk.attacksThisTurn() > 0 && atk.uid != replayAttacker
+                && (!attackedTargets.containsKey(atk.uid) || attackedTargets.get(atk.uid).contains(targetUid)
+                || attackedTargets.get(atk.uid).stream().anyMatch(u -> !specialSummoned(state.card(u)))
+                || oppMonsters.stream().noneMatch(m -> m.uid == targetUid && specialSummoned(m))))
+            return E_CANNOT_ATTACK;
         if (targetUid == Action.DeclareAttack.DIRECT && restricted(atk, EffectParts.RestrictionKind.CANNOT_ATTACK_DIRECTLY)) return E_CANNOT_ATTACK;
         if (targetUid == Action.DeclareAttack.DIRECT && atk.attacksThisTurn() > 0 && atk.uid != replayAttacker
                 && restricted(atk, EffectParts.RestrictionKind.ATTACKS_MONSTERS_PER_FUSION_MATERIAL)) return E_CANNOT_ATTACK;   // seulement les monstres
@@ -4205,6 +4212,11 @@ public final class DuelEngine {
         return f != null && (int) f[0] == c.incarnation() ? ((List<?>) f[1]).size() : 0;
     }
 
+    private boolean specialSummoned(CardInstance c) {
+        int[] s = c == null ? null : turnSummons.get(c.uid);
+        return s != null && s[0] == c.incarnation() && s[2] == 1;
+    }
+
     private int attacksAllowed(CardInstance atk) {
         if (restricted(atk, EffectParts.RestrictionKind.ATTACKS_ALL_MONSTERS)) {    // Asura Priest : chaque monstre une fois
             Set<Integer> done = attackedTargets.getOrDefault(atk.uid, Set.of());
@@ -4217,6 +4229,14 @@ public final class DuelEngine {
             long remaining = state.player(DuelState.opponentOf(atk.controller())).monsters().stream()
                     .filter(m -> !done.contains(m.uid) && isLightTarget(m)).count();
             return Math.max(1, done.size() + (int) remaining);
+        }
+        if (restricted(atk, EffectParts.RestrictionKind.ATTACKS_ALL_SPECIAL_SUMMONED)) {
+            Set<Integer> done = attackedTargets.getOrDefault(atk.uid, Set.of());
+            if (done.stream().allMatch(u -> specialSummoned(state.card(u)))) {
+                long remaining = state.player(DuelState.opponentOf(atk.controller())).monsters().stream()
+                        .filter(m -> !done.contains(m.uid) && specialSummoned(m)).count();
+                if (done.size() + remaining > 1) return (int) (done.size() + remaining);
+            }
         }
         int[] second = cardCounters.get(atk.uid + ":" + EffectContext.SECOND_ATTACK_COUNTER);
         int base = restricted(atk, EffectParts.RestrictionKind.SECOND_ATTACK) || second != null && second[0] == atk.incarnation() ? 2 : 1;
@@ -4814,7 +4834,7 @@ public final class DuelEngine {
             else if (ev instanceof DuelEvent.SpellTrapSet ss) noteArrival(ss.uid());
             else if (ev instanceof DuelEvent.Summoned s && state.card(s.uid()) != null) {
                 if (s.type() != SummonType.FLIP) noteArrival(s.uid());
-                turnSummons.put(s.uid(), new int[]{state.card(s.uid()).incarnation(), state.turnNumber(), s.type().isSpecial() ? 1 : 0});
+                turnSummons.put(s.uid(), new int[]{state.card(s.uid()).incarnation(), state.turnNumber(), s.type().isSpecial() ? 1 : 0, s.type().ordinal()});
                 lastSummonTurn[s.player()] = state.turnNumber();
                 countSummon(s.player());
                 if (s.type().isSpecial()) specialSummons.add(new Object[]{state.turnNumber(), s.player(), state.card(s.uid()).data});
@@ -5501,7 +5521,7 @@ public final class DuelEngine {
         if (from != ZoneType.GRAVEYARD && !from.isOnField() || moved.zone() != ZoneType.HAND && moved.zone() != ZoneType.DECK) return;
         Ctx info = new Ctx(c, c.owner, List.of());                             // ce qu'elle était : lu sur l'ancienne instance
         events.add(new DuelEvent.ReturnedByEffect(moved.uid, from, from.isOnField() ? info.controllerWhenItLeftTheField(c) : c.owner,
-                from == ZoneType.GRAVEYARD || info.wasFaceUpWhenItLeftTheField(c)));
+                from == ZoneType.GRAVEYARD || info.wasFaceUpWhenItLeftTheField(c), resolving == null ? -1 : resolving.controller()));
     }
 
     private void moveCard(CardInstance c, ZoneType to, int sequence, int controller) {
@@ -7898,6 +7918,8 @@ public final class DuelEngine {
             }
             if (c.controller() != controller && setInsteadOfDestruction(c)) return false;   // Tiki Soul
             if (destination == ZoneType.GRAVEYARD) askPlaceAsSpell(c, false);
+            if (pendulumShield(c)) return false;
+            effectDestroyer.put(c.uid, source.uid);
             events.add(new DuelEvent.CardDestroyed(c.uid, false));
             ZoneType from = c.zone();
             if (from == ZoneType.MONSTER_ZONE && !c.position().isAttack() && c.controller() != controller)
@@ -7996,6 +8018,18 @@ public final class DuelEngine {
                     && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_TARGETED_BY_SYNCHRO))
                     && (c.controller() == controller || !restricted(c, EffectParts.RestrictionKind.CANNOT_BE_TARGETED_BY_OPPONENT)
                     && (source.data.isMonster() || !restricted(c, EffectParts.RestrictionKind.CANNOT_BE_TARGETED_BY_OPPONENT_SPELLS_TRAPS)));
+        }
+
+        /** Timegazer Magician : bouclier d'une fois par tour sur chaque carte de la zone Pendule du contrôleur. */
+        private boolean pendulumShield(CardInstance c) {
+            if (!inPendulumZone(c) || c.controller() == controller) return false;
+            boolean guard = state.player(c.controller()).monsters().stream().anyMatch(m -> m.isFaceUp() && !effectsNegated(m)
+                    && hasOwnRule(m, EffectParts.RestrictionKind.PENDULUM_ZONE_SHIELD));
+            if (!guard) return false;
+            int[] used = pendulumShielded.get(c.uid);
+            if (used != null && used[0] == c.incarnation() && used[1] == state.turnNumber()) return false;
+            pendulumShielded.put(c.uid, new int[]{c.incarnation(), state.turnNumber()});
+            return true;
         }
 
         @Override public boolean destroyAnywhere(CardInstance c) {
@@ -8233,6 +8267,15 @@ public final class DuelEngine {
         @Override public boolean wasSpecialSummoned(CardInstance c) {
             int[] s = turnSummons.get(c.uid);
             return s != null && s[0] == c.incarnation() && s[2] == 1;
+        }
+
+        @Override public int pendulumScale(CardInstance c) { return scaleOf(c); }
+
+        @Override public boolean destroyedByEffectOf(int uid, CardInstance by) { return Integer.valueOf(by.uid).equals(effectDestroyer.get(uid)); }
+
+        @Override public boolean wasPendulumSummoned(CardInstance c) {
+            int[] s = turnSummons.get(c.uid);
+            return s != null && s[0] == c.incarnation() && s[3] == SummonType.PENDULUM.ordinal();
         }
 
         @Override public boolean summonedByOwnProcedure(CardInstance c) {
@@ -9445,7 +9488,7 @@ public final class DuelEngine {
         private void returnedByEffect(CardInstance c, ZoneType from) {
             if (paying || from != ZoneType.GRAVEYARD && !from.isOnField()) return;
             boolean faceUp = from == ZoneType.GRAVEYARD || wasFaceUpWhenItLeftTheField(c);
-            events.add(new DuelEvent.ReturnedByEffect(c.uid, from, from.isOnField() ? controllerWhenItLeftTheField(c) : c.owner, faceUp));
+            events.add(new DuelEvent.ReturnedByEffect(c.uid, from, from.isOnField() ? controllerWhenItLeftTheField(c) : c.owner, faceUp, controller));
         }
 
         @Override public void draw(int player, int count) {
@@ -10304,7 +10347,8 @@ public final class DuelEngine {
 
         @Override public boolean hasExtraAttack(CardInstance c) {
             return !restricted(c, EffectParts.RestrictionKind.ATTACKS_ALL_MONSTERS)
-                    && !restricted(c, EffectParts.RestrictionKind.ATTACKS_ALL_LIGHT_MONSTERS) && attacksAllowed(c) > 1;
+                    && !restricted(c, EffectParts.RestrictionKind.ATTACKS_ALL_LIGHT_MONSTERS)
+                    && !restricted(c, EffectParts.RestrictionKind.ATTACKS_ALL_SPECIAL_SUMMONED) && attacksAllowed(c) > 1;
         }
 
         @Override public int battleDamageTimesThisTurn(int player) {

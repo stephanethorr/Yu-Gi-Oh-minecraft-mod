@@ -58,7 +58,14 @@ public record CardData(long id, String name, CardKind kind, MonsterData monster,
     public boolean isExtraDeck() { return isMonster() && monster.frame().isExtraDeck(); }
     public boolean isGemini() { return isMonster() && monster.abilities().contains(MonsterAbility.GEMINI); }
 
-    public boolean isNormalMonster() { return isMonster() && monster.frame() == MonsterFrame.NORMAL; }
+    public boolean isNormalMonster() { return isMonster() && (monster.frame() == MonsterFrame.NORMAL || isNormalPendulum()); }
+
+    /** Pendule Normal : sa partie « Effet de Monstre » n'est qu'un texte d'ambiance entre guillemets. */
+    private boolean isNormalPendulum() {
+        if (monster.frame() != MonsterFrame.PENDULUM || !monster.abilities().stream().allMatch(a -> a == MonsterAbility.PENDULUM)) return false;
+        int i = text.indexOf("[ Monster Effect ]");
+        return text.substring(i < 0 ? 0 : i + "[ Monster Effect ]".length()).strip().startsWith("''");
+    }
 
     /**
      * La carte demande un script : tout sauf les Monstres Normaux et les monstres d'Extra Deck (Fusion…) dont le texte
