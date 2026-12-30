@@ -113,10 +113,10 @@ jobs:
         include:                  # le dernier lot prend tout le reste (tout nouveau test y va)
           - lot: duel
             args: -PclientTests=DuelScreen
-          - lot: habillage
-            args: -PclientTests=Theme
+          - lot: ombres             # à lui seul ~15 min
+            args: -PclientTests=Shadow
           - lot: monde
-            args: -PclientTestsExcept=DuelScreen,Theme
+            args: -PclientTestsExcept=DuelScreen,Shadow
     steps:
       - uses: actions/checkout@v4
 
