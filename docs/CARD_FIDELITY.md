@@ -7,6 +7,9 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
 
 ## Écarts restants (connus)
 
+- U.A. Penalty Box : un Piège-Monstre banni reste banni au lieu de revenir (le moteur ne sait pas rendre un Piège-Monstre
+  après un bannissement temporaire, comme pour Dimensionhole).
+
 Aucun (étape 22f). Corrigés depuis l'audit :
 
 - **Choix d'option** dans le duel (boutons) : position Attaque / Défense proposée pour toutes les Invocations
