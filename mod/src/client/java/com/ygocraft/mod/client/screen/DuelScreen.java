@@ -910,7 +910,7 @@ public final class DuelScreen extends Screen {
                 promptSeq = prompt.seq();
                 if (mode == Mode.PILE_VIEW) endPick();
             }
-            actionTop = layout.actionArea.y() + layout.actionArea.h() - 36;
+            actionTop = layout.actionArea.y() + layout.actionArea.h() - (v.isTag() ? 54 : 36);
             replayControls.draw(g, font, layout, prompt, transparent(),
                     (r, label, press) -> buttons.add(new UiButton(r, label, press)));
             return;

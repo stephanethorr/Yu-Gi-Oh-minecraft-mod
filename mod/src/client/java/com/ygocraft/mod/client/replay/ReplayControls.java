@@ -61,9 +61,11 @@ public final class ReplayControls {
         // favori : à la place du bouton d'abandon, absent en relecture
         int screen = Minecraft.getInstance().getWindow().getGuiScaledWidth();
         button(out, screen - 90, 4, 86, 14, ReplayPlayback.kept() ? "kept" : "keep", ReplayPlayback::toggleKept);
-        button(out, side.x(), side.y() + side.h() - 34, side.w(), 16, ReplayPlayback.showMine() ? "my_hand_on" : "my_hand_off",
+        var view = com.ygocraft.mod.client.network.YgoClientNetworking.DUEL.view();
+        int bottom = side.y() + side.h() - (view != null && view.isTag() ? 18 : 0);     // 2v2 : « main du partenaire » dessous
+        button(out, side.x(), bottom - 34, side.w(), 16, ReplayPlayback.showMine() ? "my_hand_on" : "my_hand_off",
                 ReplayPlayback::toggleMine);
-        button(out, side.x(), side.y() + side.h() - 17, side.w(), 16, ReplayPlayback.showTheirs() ? "opp_hand_on" : "opp_hand_off",
+        button(out, side.x(), bottom - 17, side.w(), 16, ReplayPlayback.showTheirs() ? "opp_hand_on" : "opp_hand_off",
                 ReplayPlayback::toggleTheirs);
     }
 
