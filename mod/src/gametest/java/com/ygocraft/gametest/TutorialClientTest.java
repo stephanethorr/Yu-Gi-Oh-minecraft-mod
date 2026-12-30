@@ -14,6 +14,12 @@ public final class TutorialClientTest implements FabricClientGameTest {
         ctx.getInput().resizeWindow(1280, 720);
         try (TestSingleplayerContext world = ctx.worldBuilder().create()) {
             world.getConnection().waitForChunksRender();
+            ctx.waitTicks(40);                                                  // profil chargé, bouton annoncé
+            ctx.setScreen(() -> new net.minecraft.client.gui.screens.inventory.InventoryScreen(
+                    net.minecraft.client.Minecraft.getInstance().player));
+            ctx.waitTicks(10);
+            ctx.takeScreenshot("80_tutoriel_bouton");
+            ctx.setScreen(() -> null);
             String error = world.getServer().computeOnServer(server ->
                     DuelManager.get().startTutorial(server.getPlayerList().getPlayers().getFirst(), Lesson.SPELLS));
             if (error != null) throw new AssertionError("Duel guidé refusé : " + error);

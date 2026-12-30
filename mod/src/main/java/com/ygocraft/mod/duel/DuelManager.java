@@ -84,6 +84,7 @@ public final class DuelManager {
         ServerTickEvents.END_SERVER_TICK.register(INSTANCE::tick);
         ServerPlayConnectionEvents.DISCONNECT.register((listener, server) -> INSTANCE.onDisconnect(listener.getPlayer()));
         ServerPlayConnectionEvents.JOIN.register((listener, sender, server) -> INSTANCE.onJoin(listener.getPlayer()));
+        com.ygocraft.mod.api.YgoEvents.PROFILE_READY.register(DuelManager::sendTutorialState);
     }
 
     public void setCardRepository(CardRepository repository) { this.cards = repository; }
@@ -745,12 +746,19 @@ public final class DuelManager {
         UUID winnerId = winner == 0 || winner == 1 ? seats[winner] : null;
         com.ygocraft.mod.api.YgoEvents.DUEL_ENDED.invoker().onEnd(s.id(), winnerId, st.endReason());
     }
+    /** Montre ou cache le bouton des duels guidés dans l'inventaire du joueur. */
+    private static void sendTutorialState(ServerPlayer player) {
+        com.ygocraft.mod.profile.ProfileManager.get().online(player.getUUID()).ifPresent(profile ->
+                YgoNetworking.send(player, new Message.TutorialState(com.ygocraft.core.tutorial.Tutorial.next(profile) != null)));
+    }
+
     private void rewardTutorial(UUID player, com.ygocraft.core.tutorial.Tutorial.Lesson lesson) {
         var profile = com.ygocraft.mod.profile.ProfileManager.get().online(player).orElse(null);
         ServerPlayer p = server == null ? null : server.getPlayerList().getPlayer(player);
         if (profile == null || p == null) return;
         long added = com.ygocraft.core.tutorial.Tutorial.reward(profile, lesson,
                 com.ygocraft.mod.config.ServerConfigLoader.get().economy().maxBalance());
+        sendTutorialState(p);
         if (added > 0) p.sendSystemMessage(Component.translatable("ygocraft.economy.reward", added,
                 com.ygocraft.mod.profile.EconomyService.currencyName(p), Component.translatable("ygocraft.tutorial.reward"),
                 profile.wallet()).withStyle(st -> st.withColor(0xFFD54F)));

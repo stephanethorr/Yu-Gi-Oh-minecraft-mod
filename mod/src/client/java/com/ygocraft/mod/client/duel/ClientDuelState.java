@@ -104,6 +104,7 @@ public final class ClientDuelState {
             case Message.ImageChunk c -> { return false; }           // image de secours (ServerImageFallback)
             case Message.MillenniumState m -> { return false; }      // objets du Millénium (ClientMillennium)
             case Message.MillenniumWearers m -> { return false; }
+            case Message.TutorialState t -> { return false; }            // bouton de l'inventaire
             case DuelClosed c -> {
                 if (!c.duelId().equals(duelId)) return false;
                 closed = c;

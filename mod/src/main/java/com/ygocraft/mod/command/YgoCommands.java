@@ -149,6 +149,14 @@ public final class YgoCommands {
             }
             return 1;
         });
+        root.then(Commands.literal("next").executes(ctx -> {              // bouton de l'inventaire
+            ServerPlayer p = ctx.getSource().getPlayerOrException();
+            var profile = com.ygocraft.mod.profile.ProfileManager.get().online(p.getUUID()).orElse(null);
+            if (profile == null) return reply(ctx.getSource(), "ygocraft.command.error.profile_loading");
+            var lesson = com.ygocraft.core.tutorial.Tutorial.next(profile);
+            String error = lesson == null ? null : DuelManager.get().startTutorial(p, lesson);
+            return error == null ? 1 : reply(ctx.getSource(), error);
+        }));
         for (var lesson : com.ygocraft.core.tutorial.Tutorial.Lesson.values())
             root.then(Commands.literal(lesson.id()).executes(ctx -> {
                 String error = DuelManager.get().startTutorial(ctx.getSource().getPlayerOrException(), lesson);

@@ -89,6 +89,9 @@ class TutorialTest {
         assertEquals(0, Tutorial.reward(p, Lesson.SUMMON, max));
         assertEquals(Tutorial.REWARD, Tutorial.reward(p, Lesson.CHAIN, max));
         assertEquals(2 * Tutorial.REWARD, p.wallet());
+        assertEquals(Lesson.SPELLS, Tutorial.next(p));                            // le bouton propose la suivante
+        Tutorial.reward(p, Lesson.SPELLS, max);
+        assertNull(Tutorial.next(p));                                             // tout réussi : le bouton disparaît
     }
 
     @Test

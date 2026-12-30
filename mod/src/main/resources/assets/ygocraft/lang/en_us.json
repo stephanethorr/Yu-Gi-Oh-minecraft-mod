@@ -1943,6 +1943,7 @@
   "ygocraft.option.level_5": "Level 5",
   "ygocraft.select.detach_or_hand": "Detach Material(s) (or 1 hand card: Xyz Override)",
   "ygocraft.tutorial.list": "Guided duels (optional; %s points the first time you complete each):",
+  "ygocraft.tutorial.button": "Guided duel",
   "ygocraft.tutorial.reward": "guided duel completed",
   "ygocraft.tutorial.start": "[Start]",
   "ygocraft.tutorial.done": "Lesson complete, well done!",

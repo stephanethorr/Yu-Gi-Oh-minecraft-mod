@@ -44,12 +44,25 @@ public final class Tutorial {
         p.lock().lock();
         try {
             long before = p.wallet();
-            ProfileGrants.apply(p, "ygocraft:tutorial/" + lesson.id(), REWARD, Map.of(), Map.of(), maxBalance, c -> false, b -> false);
+            ProfileGrants.apply(p, grantId(lesson), REWARD, Map.of(), Map.of(), maxBalance, c -> false, b -> false);
             return p.wallet() - before;
         } finally {
             p.lock().unlock();
         }
     }
+
+    /** Première leçon pas encore réussie, ou {@code null} (une leçon ajoutée par une mise à jour réapparaît ici). */
+    public static Lesson next(PlayerProfile p) {
+        p.lock().lock();
+        try {
+            for (Lesson l : Lesson.values()) if (!p.grants().contains(grantId(l))) return l;
+            return null;
+        } finally {
+            p.lock().unlock();
+        }
+    }
+
+    private static String grantId(Lesson l) { return "ygocraft:tutorial/" + l.id(); }
 
     public enum Lesson {
         SUMMON(1900, deck(CELTIC, SKULL, SOLDIER, IMP, ELF), deck(HINOTAMA, ELF, ELF, ELF, ELF),

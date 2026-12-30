@@ -21,6 +21,7 @@ public final class YgoCraftClient implements ClientModInitializer {
         com.ygocraft.mod.client.render.DuelDiskArmLayer.init();
         com.ygocraft.mod.client.render.MillenniumOrbitLayer.init();   // objets du Millénium derrière le joueur
         com.ygocraft.mod.client.millennium.ClientMillennium.init();
+        com.ygocraft.mod.client.tutorial.TutorialButton.init();
         com.ygocraft.mod.client.screen.MillenniumInventory.init();    // bulles et quêtes dans l'inventaire
         com.ygocraft.mod.client.render.MerchantRenderer.init();
         com.ygocraft.mod.client.render.DuelistRenderer.init();
