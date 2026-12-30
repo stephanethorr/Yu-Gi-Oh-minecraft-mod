@@ -60,7 +60,7 @@ public final class DailyService {
                     ended.vsDuelist(), state.turnNumber(), deck, STATS.getOrDefault(duelId, new DuelStats()), seat,
                     state.player(seat).lifePoints());
             for (var quest : DailyQuests.record(profile, cfg, LocalDate.now(), formatDate(), summary)) {
-                if (cfg.reward() > 0) EconomyService.reward(member, cfg.reward(), "ygocraft.economy.reward.daily_quest");
+                if (quest.reward(cfg.reward()) > 0) EconomyService.reward(member, quest.reward(cfg.reward()), "ygocraft.economy.reward.daily_quest");
             }
         }
     }
@@ -87,7 +87,7 @@ public final class DailyService {
             Component what = Component.translatable("ygocraft.daily.quest." + q.label(),
                     q.arg() == null ? q.target() : Component.translatable(q.arg()));
             Component line = Component.translatable(complete ? "ygocraft.daily.done" : "ygocraft.daily.todo",
-                    what, done, q.target(), cfg.reward(), EconomyService.currencyName(player))
+                    what, done, q.target(), q.reward(cfg.reward()), EconomyService.currencyName(player))
                     .withStyle(st -> st.withColor(complete ? 0x7FE08A : 0xF3E3BD));
             src.sendSuccess(() -> line, false);
         }

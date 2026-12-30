@@ -1467,7 +1467,7 @@
   "ygocraft.config.s.daily.count": "Challenges per day",
   "ygocraft.config.s.daily.count.desc": "How many challenges are offered each day.",
   "ygocraft.config.s.daily.reward": "Reward per challenge",
-  "ygocraft.config.s.daily.reward.desc": "Points earned, once a day per challenge.",
+  "ygocraft.config.s.daily.reward.desc": "Medium challenge; easy: half, hard: double. Once a day.",
   "ygocraft.config.s.daily.min_turns": "Minimum turns",
   "ygocraft.config.s.daily.min_turns.desc": "A shorter duel does not count for challenges.",
   "ygocraft.config.s.duelists.enabled": "Wandering duelists",

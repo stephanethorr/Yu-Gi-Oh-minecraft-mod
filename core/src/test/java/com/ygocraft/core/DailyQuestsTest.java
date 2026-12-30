@@ -81,6 +81,7 @@ class DailyQuestsTest {
         assertEquals(today, DailyQuests.of(DAY, FORMAT, 3));
         assertEquals(List.of(0, 1, 2), today.stream().map(DailyQuests.Quest::tier).toList());
         assertTrue(DailyQuests.all().size() >= 40);
+        assertEquals(List.of(50L, 100L, 200L), today.stream().map(q -> q.reward(100)).toList());
         assertTrue(DailyQuests.of(DAY, LocalDate.of(2002, 6, 1), 100).stream()
                 .noneMatch(q -> q.id().equals("synchro") || q.id().equals("xyz")));
     }

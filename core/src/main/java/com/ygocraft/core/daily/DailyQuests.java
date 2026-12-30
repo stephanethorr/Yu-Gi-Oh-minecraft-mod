@@ -36,7 +36,10 @@ public final class DailyQuests {
      * @param measure  ce qu'un duel ajoute à la progression
      */
     public record Quest(String id, int tier, int target, LocalDate from, String label, String arg,
-                        ToIntFunction<DuelSummary> measure) {}
+                        ToIntFunction<DuelSummary> measure) {
+        /** {@code base} ({@code daily.reward}) est le prix d'un défi moyen : un facile vaut la moitié, un difficile le double. */
+        public long reward(long base) { return tier == 0 ? base / 2 : tier == 1 ? base : base * 2; }
+    }
 
     /** Ce qu'un duel terminé a été pour un joueur. {@code deck} : ses cartes (hors jetons), {@code camp} : 0 ou 1. */
     public record DuelSummary(boolean won, boolean surrendered, boolean vsDuelist, int turns, Collection<CardData> deck,
@@ -56,16 +59,19 @@ public final class DailyQuests {
         p.add(new Quest("play_3", 0, 3, null, "play", null, d -> 1));
         p.add(new Quest("win", 0, 1, null, "win", null, d -> d.won() ? 1 : 0));
         total(p, "damage_5000", Stat.DAMAGE, 5000, "damage");
-        total(p, "damage_10000", Stat.DAMAGE, 10000, "damage");
         total(p, "special_5", Stat.SPECIAL, 5, "special");
         total(p, "tribute_2", Stat.TRIBUTE, 2, "tribute");
         total(p, "kills_5", Stat.KILLS, 5, "kills");
         total(p, "spells_5", Stat.SPELLS, 5, "spells");
         total(p, "traps_3", Stat.TRAPS, 3, "traps");
         total(p, "effects_5", Stat.EFFECTS, 5, "effects");
-        total(p, "spells_10", Stat.SPELLS, 10, "spells");
-        total(p, "traps_5", Stat.TRAPS, 5, "traps");
         // moyens
+        sum(p, "damage_10000", 1, Stat.DAMAGE, 10000, "damage", null);
+        sum(p, "spells_10", 1, Stat.SPELLS, 10, "spells", null);
+        sum(p, "traps_5", 1, Stat.TRAPS, 5, "traps", null);
+        win(p, "long", 1, d -> d.turns() >= 15);
+        win(p, "no_trap", 1, d -> d.stat(Stat.TRAPS) == 0);
+        win(p, "no_special", 1, d -> d.stat(Stat.SPECIAL) == 0);
         sum(p, "effects_10", 1, Stat.EFFECTS, 10, "effects", null);
         sum(p, "fusion_2", 1, Stat.FUSION, 2, "fusions", null);
         sum(p, "synchro_3", 1, Stat.SYNCHRO, 3, "synchros", LocalDate.of(2008, 8, 1));
@@ -91,10 +97,7 @@ public final class DailyQuests {
         best(p, "turn_8000", 2, Stat.BEST_TURN, 8000, "turn", null);
         win(p, "low_lp", 2, d -> d.lifePoints() <= 1000);
         win(p, "fast", 2, d -> d.turns() <= 8);
-        win(p, "long", 2, d -> d.turns() >= 15);
         win(p, "no_spell", 2, d -> d.stat(Stat.SPELLS) == 0);
-        win(p, "no_trap", 2, d -> d.stat(Stat.TRAPS) == 0);
-        win(p, "no_special", 2, d -> d.stat(Stat.SPECIAL) == 0);
         return List.copyOf(p);
     }
 

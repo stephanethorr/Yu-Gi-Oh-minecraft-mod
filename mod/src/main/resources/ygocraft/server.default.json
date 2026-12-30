@@ -127,7 +127,7 @@
   },
 
   "daily": {
-    "_comment": "Défis quotidiens (/ygo daily) : count défis par jour (un facile, un moyen, un difficile), reward Points par défi, une seule fois par jour. min_turns : un duel plus court ne compte pas (abandon immédiat, duel arrangé). enabled false = désactivés.",
+    "_comment": "Défis quotidiens (/ygo daily) : count défis par jour (un facile, un moyen, un difficile), reward Points pour un défi moyen (facile : la moitié, difficile : le double), une seule fois par jour. min_turns : un duel plus court ne compte pas (abandon immédiat, duel arrangé). enabled false = désactivés.",
     "enabled": true,
     "count": 3,
     "reward": 100,
