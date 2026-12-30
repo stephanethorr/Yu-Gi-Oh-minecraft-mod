@@ -28,6 +28,7 @@ class GraveActivationTest {
             var effects = RealDuel.scripts().effectsOf(c.id());
             if (effects.isEmpty() || !FROM_GRAVE.matcher(c.text()).find()) continue;
             if (c.text().contains("Ritual Summon")) continue;   // Djinn : banni comme Sacrifice Rituel, pas activé
+            if (c.text().contains("from your Graveyard instead")) continue;   // Void Seer : remplacement (règle moteur), rien à activer
             checked++;
             boolean reachable = effects.stream().map(EffectDefinition::type).anyMatch(t -> t == EffectType.TRIGGER)
                     || effects.stream().anyMatch(e -> (e.type() == EffectType.IGNITION || e.type() == EffectType.QUICK)
