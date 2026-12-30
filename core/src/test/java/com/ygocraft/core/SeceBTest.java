@@ -794,4 +794,23 @@ class SeceBTest {
         d.passAll();
         assertEquals(Phase.BATTLE, d.e.state().phase(), "la Battle Phase adverse n'est pas concernée");
     }
+
+    // ------------------------------------------------------------------ lecture des Matériels (MaterialRules)
+
+    @Test
+    void fusionMaterialsAreRead() {
+        for (String name : List.of("Ritual Beast Ulti-Apelio", "Ritual Beast Ulti-Pettlephin", "Ritual Beast Ulti-Cannahawk")) {
+            var ulti = RealDuel.card(name);
+            var tamer = RealDuel.card("Ritual Beast Tamer Lara");
+            var spirit = RealDuel.card("Spiritual Beast Apelio");
+            assertEquals(2, com.ygocraft.engine.summon.MaterialRules.fusionCount(ulti), name);
+            assertTrue(com.ygocraft.engine.summon.MaterialRules.fusion(ulti, List.of(spirit, tamer)), name);
+            assertFalse(com.ygocraft.engine.summon.MaterialRules.fusion(ulti, List.of(tamer, tamer)), name);
+        }
+        var rune = RealDuel.card("Rune-Eyes Pendulum Dragon");
+        var odd = RealDuel.card("Odd-Eyes Pendulum Dragon");
+        assertEquals(2, com.ygocraft.engine.summon.MaterialRules.fusionCount(rune));
+        assertTrue(com.ygocraft.engine.summon.MaterialRules.fusion(rune, List.of(odd, RealDuel.card("Gemini Elf"))));
+        assertFalse(com.ygocraft.engine.summon.MaterialRules.fusion(rune, List.of(odd, RealDuel.card("Beaver Warrior"))));
+    }
 }
