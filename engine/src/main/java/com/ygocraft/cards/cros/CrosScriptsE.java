@@ -158,7 +158,7 @@ final class CrosScriptsE {
         add(r, 56655675L,
                 on("procedure", EffectType.CONTINUOUS).summonProcedure((ctx, mats) -> mats.size() == 3 && oneEachBeast(mats)).build(),
                 rule("only_extra", RestrictionKind.SPECIAL_SUMMONED_ONLY_PROPERLY, (ctx, c) -> false),
-                on("gaia_negate", EffectType.QUICK)
+                on("gaia_negate", EffectType.QUICK).allowedInDamageStep()
                         .condition(ctx -> up(ctx.source()) && ctx.wasSpecialSummoned(ctx.source()) && ctx.respondingTo() != null
                                 && (ctx.respondingTo().effect().type() == EffectType.CARD_ACTIVATION || monsterEffect(ctx.respondingTo())))
                         .cost(Cost.choose("ygocraft.select.banish_hand_card", ctx -> ctx.state().player(ctx.controller()).hand().stream()

@@ -259,7 +259,7 @@ class Bp01WireFuzzTest {
     private static final String[] COMMON = {"Dark Hole", "Mystical Space Typhoon", "Raigeki Break", "Monster Reborn", "Book of Moon", "Mirror Force", "Pot of Greed", "Mystic Tomato"};
 
     static void play(int duels, long seed, String letter, String... help) {
-        List<CardData> cards = lot(letter);
+        List<CardData> cards = java.util.Arrays.stream(letter.split("\\+")).flatMap(l -> lot(l).stream()).toList();   // « a+b » : deux lots mêlés
         List<CardData> main = cards.stream().filter(c -> !c.isExtraDeck()).toList();
         List<CardData> extra = new ArrayList<>(cards.stream().filter(CardData::isExtraDeck).toList());
         for (String h : help) if (RealDuel.card(h).isExtraDeck()) extra.add(RealDuel.card(h));

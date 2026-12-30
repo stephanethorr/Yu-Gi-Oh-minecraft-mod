@@ -239,6 +239,27 @@ class CrosETest {
         assertEquals(1, d.handSize(1), "seulement la pioche du tour : Pot of Greed annulé");
     }
 
+    @Test
+    void gaiapelio_annule_aussi_pendant_le_damage_step() {
+        RealDuel d = fresh();
+        CardInstance ulti = d.monster("Ritual Beast Ulti-Apelio", 0), tamer = d.monster("Ritual Beast Tamer Lara", 0),
+                spirit = d.monster("Spiritual Beast Apelio", 0), gaia = extra(d, GAIA, 0);
+        procedure(d, 0, gaia, ulti, tamer, spirit);
+        d.passAll();
+        d.hand("Ritual Beast Tamer Elder", 0);
+        CardInstance foe = d.monster(FILLER, 1), rush = d.setCard("Rush Recklessly", 1);
+        d.toBattle(3);
+        d.ok(0, new Action.DeclareAttack(gaia.uid, foe.uid));
+        d.untilOffered(1, rush);
+        while (d.e.state().battleStep() != com.ygocraft.engine.phase.BattleStep.DAMAGE) {
+            d.settleOneForTest();
+            d.untilOffered(1, rush);
+        }
+        d.activate(1, rush, foe);
+        d.windowFor(0);
+        assertTrue(d.canUse(0, gaia), "Gaiapelio répond en Damage Step");
+    }
+
     // ------------------------------------------------------------------ Chaofeng
 
     @Test
