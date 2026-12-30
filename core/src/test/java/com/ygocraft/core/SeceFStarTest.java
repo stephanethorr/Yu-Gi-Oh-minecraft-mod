@@ -118,6 +118,55 @@ class SeceFStarTest {
     }
 
     @Test
+    void diamondAlsoLocksOlderCards() {
+        RealDuel d = turn(3);
+        diamond(d);
+        CardInstance reasoning = d.hand("Reasoning", 0), gate = d.hand("Monster Gate", 0), alsei = d.monster("Sylvan Hermitree", 0);
+        CardInstance catapult = d.setCard("Catapult Zone", 0), rock = d.monster("Giant Soldier of Stone", 0);
+        d.monster("Celtic Guardian", 0);
+        CardInstance other = onDeck(d, "Giant Soldier of Stone", 0);
+        onDeck(d, "Celtic Guardian", 0);
+        catapult.setFaceUp(true);
+        assertTrue(d.offer(0, reasoning).isEmpty(), "Reasoning");
+        assertTrue(d.offer(0, gate).isEmpty(), "Monster Gate");
+        assertTrue(d.offer(0, alsei).isEmpty(), "Sylvan Hermitree");
+        d.endTurn();
+        d.toBattle(d.e.state().turnNumber());
+        CardInstance foe = d.monster("Summoned Skull", 1);
+        attack(d, foe, rock);
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, rock), "Catapult Zone ne sauve plus");
+        assertEquals(ZoneType.DECK, zone(d, other));
+    }
+
+    @Test
+    void diamondStopsAttacksThatGravekeepersServantTaxes() {
+        RealDuel d = turn(3);
+        diamond(d);
+        CardInstance servant = d.setCard("Gravekeeper's Servant", 1);
+        servant.setFaceUp(true);
+        CardInstance attacker = d.monster("Summoned Skull", 0);
+        onDeck(d, "Celtic Guardian", 0);
+        d.toBattle(3);
+        assertFalse(d.submit(0, new Action.DeclareAttack(attacker.uid, Action.DeclareAttack.DIRECT)).accepted());
+    }
+
+    @Test
+    void diamondLeavesSusanowoOnlyTheSearch() {
+        RealDuel d = turn(3);
+        diamond(d);
+        CardInstance susanowo = d.summonedMonster("Bujintei Susanowo", 0);
+        CardInstance unit = d.hand("Celtic Guardian", 0);
+        d.e.state().moveCard(unit, ZoneType.OVERLAY, 0, susanowo.uid);
+        CardInstance bujin = onDeck(d, "Bujin Yamato", 0);
+        d.activate(0, susanowo);
+        pick(d, unit);
+        d.passAll();
+        pick(d, bujin);
+        assertEquals(ZoneType.HAND, zone(d, bujin), "ni question ni envoi");
+    }
+
+    @Test
     void diamondBlocksDeckToGraveyardAndBanishesReturningCards() {
         RealDuel d = turn(3);
         diamond(d);

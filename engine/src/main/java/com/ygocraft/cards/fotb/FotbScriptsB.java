@@ -219,7 +219,8 @@ final class FotbScriptsB {
     }
 
     private static List<CardInstance> scattershots(EffectContext ctx) {
-        return java.util.stream.Stream.concat(me(ctx).hand().stream(), me(ctx).deck().stream())
+        List<CardInstance> deck = ctx.isRuleActive(com.ygocraft.engine.effect.EffectParts.RestrictionKind.NO_DECK_TO_GRAVEYARD) ? List.of() : me(ctx).deck();
+        return java.util.stream.Stream.concat(me(ctx).hand().stream(), deck.stream())
                 .filter(c -> Filters.hasName(c, SCATTERSHOT)).toList();
     }
 

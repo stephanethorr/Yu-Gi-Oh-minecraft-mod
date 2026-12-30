@@ -177,7 +177,7 @@ final class SovrScriptsG {
     /** « 1 Level 2 or lower WATER Aqua monster from your Deck or face-up field ». */
     private static List<CardInstance> swapFood(EffectContext ctx) {
         var p = ctx.state().player(ctx.controller());
-        return Stream.concat(p.deck().stream(), p.monsters().stream().filter(CardInstance::isFaceUp))
+        return Stream.concat(ctx.isRuleActive(RestrictionKind.NO_DECK_TO_GRAVEYARD) ? Stream.<CardInstance>empty() : p.deck().stream(), p.monsters().stream().filter(CardInstance::isFaceUp))
                 .filter(c -> c.data.isMonster() && ctx.level(c) >= 1 && ctx.levelAtMost(c, 2) && ctx.race(c) == MonsterRace.AQUA
                         && ctx.hasAttribute(c, Attribute.WATER)).toList();
     }

@@ -7,9 +7,6 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
 
 ## Écarts restants (connus)
 
-- **Envoi interdit du Deck au Cimetière** (Constellar Diamond, etc.) : des cartes d'extensions antérieures à SECE qui envoient du
-  Deck restent proposées (l'envoi, lui, est bien bloqué) : elles manquent à `DeckSendEffects` (excavations Sylvan, « dessus du Deck »…).
-
 Aucun (étape 22f). Corrigés depuis l'audit :
 
 - **Choix d'option** dans le duel (boutons) : position Attaque / Défense proposée pour toutes les Invocations

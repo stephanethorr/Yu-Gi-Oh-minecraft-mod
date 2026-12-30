@@ -119,7 +119,7 @@ final class JotlScriptsA {
                             var found = deck(ctx, c -> bujinMonster(c));
                             if (found.isEmpty()) return;
                             CardInstance c = ctx.select("ygocraft.select.susanowo_card", found, 1, 1).getFirst();
-                            if (ctx.chooseOption(ctx.controller(), "ygocraft.select.susanowo",
+                            if (ctx.isRuleActive(RestrictionKind.NO_DECK_TO_GRAVEYARD) || ctx.chooseOption(ctx.controller(), "ygocraft.select.susanowo",
                                     List.of("ygocraft.option.add_to_hand", "ygocraft.option.deck_to_grave")) == 0) {
                                 ctx.reveal(c);
                                 ctx.returnToHand(c);
@@ -195,7 +195,7 @@ final class JotlScriptsA {
                         .resolve(ctx -> {
                             if (!ctx.source().zone().isOnField() || !ctx.source().isFaceUp()) return;
                             var me = ctx.state().player(ctx.controller());
-                            var food = java.util.stream.Stream.concat(me.hand().stream(), me.deck().stream())
+                            var food = java.util.stream.Stream.concat(me.hand().stream(), ctx.isRuleActive(RestrictionKind.NO_DECK_TO_GRAVEYARD) ? java.util.stream.Stream.<CardInstance>empty() : me.deck().stream())
                                     .filter(c -> c.data.isMonster() && Filters.isArchetype(c, "Vampire") && c.data.monster().attribute() == Attribute.DARK)
                                     .toList();
                             if (food.isEmpty()) return;

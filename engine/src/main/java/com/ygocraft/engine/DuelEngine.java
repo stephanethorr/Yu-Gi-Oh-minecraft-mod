@@ -5058,7 +5058,8 @@ public final class DuelEngine {
                         if (g.data.isMonster() && !out.contains(g) && e.restriction().affected().test(k, g)) out.add(g);
                 }
             }
-        if (battle) for (CardInstance src : state.player(m.controller()).spellTraps()) {          // Catapult Zone : depuis le Deck
+        if (battle && !cardRestrictionActive(EffectParts.RestrictionKind.NO_DECK_TO_GRAVEYARD))
+            for (CardInstance src : state.player(m.controller()).spellTraps()) {          // Catapult Zone : depuis le Deck
             if (!src.isFaceUp() || effectsNegated(src) || softOptUsed.contains(src.uid + ":deck_substitute")) continue;
             for (EffectDefinition e : effectsOf(src)) {
                 if (e.restriction() == null || e.restriction().kind() != EffectParts.RestrictionKind.SEND_FROM_DECK_INSTEAD_IN_BATTLE) continue;

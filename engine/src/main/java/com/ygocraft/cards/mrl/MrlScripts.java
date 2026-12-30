@@ -493,7 +493,8 @@ public final class MrlScripts {
         // Gravekeeper's Servant : Your opponent must send 1 card from the top of their Deck to the Graveyard to declare an attack.
         add(r, new SimpleScript(16762927L, List.of(EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
                 EffectDefinition.builder("servant", EffectType.CONTINUOUS)
-                        .attackTax(Filters.controlledByOpponent(), ctx -> !ctx.state().player(ctx.controller()).deck().isEmpty(),
+                        .attackTax(Filters.controlledByOpponent(), ctx -> !ctx.state().player(ctx.controller()).deck().isEmpty()
+                                        && !ctx.isRuleActive(com.ygocraft.engine.effect.EffectParts.RestrictionKind.NO_DECK_TO_GRAVEYARD),
                                 ctx -> {          // 2 exemplaires et 1 seule carte : le 2e n'a plus rien à envoyer
                             var deck = ctx.state().player(ctx.controller()).deck();
                             if (!deck.isEmpty()) ctx.sendToGraveyard(deck.getFirst());

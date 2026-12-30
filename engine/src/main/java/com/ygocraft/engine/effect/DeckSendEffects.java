@@ -6,6 +6,7 @@ import java.util.Set;
 /**
  * Effets qui envoient des cartes du Deck au Cimetière : non proposés tant que c'est interdit (Stellarknight Constellar
  * Diamond). Une carte nouvelle qui envoie du Deck s'ajoute ici (les effets obligatoires sont ignorés d'office).
+ * {@code DeckSendCoverageTest} les repère par leur texte.
  */
 public final class DeckSendEffects {
     private DeckSendEffects() {}
@@ -112,6 +113,37 @@ public final class DeckSendEffects {
             e(63942761L, "dredge"),   // Gishki Noellia
             e(88123329L, "feed"),   // Spiritual Beast Rampengu
             e(94432298L, "launch"),   // Void Launch
+            e(2407147L, "flow"),   // Laval Volcano Handmaiden
+            e(10406322L, "declare"),   // Alsei, the Sylvan High Protector
+            e(10753491L, "sprout"),   // Sylvan Cherubsprout
+            e(11682713L, "slash"),   // Sylvan Bladefender
+            e(13093792L, "dude"),   // Destiny HERO - Diamond Dude
+            e(15381252L, "soul"),   // Berserker Soul
+            e(16404809L, "bandit"),   // Kuribandit
+            e(17189677L, "activate"),   // Snake Rain
+            e(18631392L, "weigh"),   // Ma'at
+            e(20579538L, "sprout_tribute"),   // Sylvan Princessprout
+            e(21496848L, "maw"),   // Evigishki Tetrogre
+            e(22796548L, "oath"),   // Archfiend's Oath
+            e(25824484L, "hermit"),   // Sylvan Hermitree
+            e(26400609L, "ruler#discard"),   // Tidal, Dragon Ruler of Waterfalls
+            e(36046926L, "leaf"),   // Sylvan Marshalleaf
+            e(41201555L, "mill"),   // Koa'ki Meiru Gravirose
+            e(43040603L, "activate"),   // Monster Gate
+            e(47077318L, "fall"),   // Sylvan Mikorange
+            e(47741109L, "fall", "bloom"),   // Sylvan Snapdrassinagon
+            e(49838105L, "slide"),   // Sylvan Waterslide
+            e(53670497L, "ashes_mill"),   // Hieratic Seal From the Ashes
+            e(55348096L, "activate"),   // Arsenal Robber
+            e(58577036L, "activate"),   // Reasoning
+            e(60990740L, "grave_jack"),   // Absolute King Back Jack
+            e(62434031L, "flower"),   // Sylvan Flowerknight
+            e(63018036L, "activate"),   // Iron Core Immediate Disposal
+            e(63257623L, "peas"),   // Sylvan Peaskeeper
+            e(70222318L, "mountain"),   // Mount Sylvania
+            e(73136204L, "lotus"),   // Sylvan Lotuswain
+            e(99429730L, "oak"),   // Sylvan Guardioak
+            e(99641328L, "flipped_spores"),   // Sylvan Komushroomo
             e(99916754L, "seal")    // Naturia Exterio
     );
 }

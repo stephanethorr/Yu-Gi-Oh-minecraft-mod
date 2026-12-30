@@ -59,7 +59,7 @@ final class SodScriptsF {
                     MonsterRace race = races.get(ctx.costValue() / atts.size());
                     int p = ctx.opponent();
                     List<CardInstance> pool = new ArrayList<>(ctx.state().player(p).hand());
-                    pool.addAll(ctx.state().player(p).deck());
+                    if (!ctx.isRuleActive(EffectParts.RestrictionKind.NO_DECK_TO_GRAVEYARD)) pool.addAll(ctx.state().player(p).deck());
                     List<CardInstance> ok = pool.stream().filter(c -> c.data.isMonster() && ctx.hasAttribute(c, att) && ctx.race(c) == race).toList();
                     ctx.selectRevealed(p, "ygocraft.select.send_to_graveyard", ok, 1, 1).forEach(ctx::sendToGraveyard);
                 }).build()));
