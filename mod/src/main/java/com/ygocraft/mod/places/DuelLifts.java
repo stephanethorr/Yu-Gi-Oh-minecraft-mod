@@ -59,11 +59,15 @@ public final class DuelLifts {
         });
     }
 
-    /** Lance le trajet de l'élévateur en {@code pos}. @return false si l'arrivée est occupée */
+    /** Lance le trajet de l'élévateur en {@code pos}. @return false si le trajet est bouché */
     static boolean start(ServerLevel level, BlockPos pos, BlockState state) {
         boolean up = state.getValue(DuelLiftBlock.UP);
-        BlockPos to = pos.above((up ? -1 : 1) * state.getValue(DuelLiftBlock.HEIGHT));
-        if (!level.getBlockState(to).canBeReplaced()) return false;
+        int height = state.getValue(DuelLiftBlock.HEIGHT);
+        // tout le trajet doit être libre ; en montée, aussi les 2 blocs au-dessus de l'arrivée (la tête du passager)
+        for (int dy = 1; dy <= (up ? height : height + 2); dy++) {
+            BlockPos on = pos.above(up ? -dy : dy);
+            if (!level.getBlockState(on).getCollisionShape(level, on).isEmpty()) return false;
+        }
         CompoundTag tag = new CompoundTag();
         tag.put("block_state", NbtUtils.writeBlockState(state));
         tag.putInt("teleport_duration", 2);                                 // interpolation côté client
