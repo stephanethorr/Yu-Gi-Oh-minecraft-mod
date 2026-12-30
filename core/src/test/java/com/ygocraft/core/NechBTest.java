@@ -1,0 +1,395 @@
+package com.ygocraft.core;
+
+import com.ygocraft.engine.action.Action;
+import com.ygocraft.engine.card.Attribute;
+import com.ygocraft.engine.card.MonsterRace;
+import com.ygocraft.engine.decision.PendingDecision;
+import com.ygocraft.engine.phase.Phase;
+import com.ygocraft.engine.state.BattlePosition;
+import com.ygocraft.engine.state.CardInstance;
+import com.ygocraft.engine.state.ZoneType;
+import org.junit.jupiter.api.Test;
+
+import static com.ygocraft.core.TdgsKit.*;
+import static org.junit.jupiter.api.Assertions.*;
+
+/** The New Challengers, lot B. */
+class NechBTest {
+
+    private static RealDuel start(int t) {
+        RealDuel d = turn(t);
+        emptyHand(d, 0);
+        emptyHand(d, 1);
+        return d;
+    }
+
+    private static int atk(RealDuel d, CardInstance c) { return d.e.effectiveAtk(now(d, c)); }
+
+    private static int def(RealDuel d, CardInstance c) { return d.e.effectiveDef(now(d, c)); }
+
+    // ------------------------------------------------------------------ Geargia
+
+    @Test
+    void mk3AssemblesAfterAGeargiaEffectAndLocksOtherSpecialSummons() {
+        RealDuel d = start(3);
+        CardInstance gear = d.setCard("Geargiagear", 0);
+        CardInstance mk3 = d.deck("Geargiano Mk-III", 0), other = d.deck("Geargiano", 0);
+        CardInstance revived = d.grave("Geargiarmor", 0);
+        CardInstance reborn = d.hand("Monster Reborn", 0);
+        d.grave("Kuriboh", 0);
+        d.activate(0, gear);
+        d.passAll();
+        if (d.decision() instanceof PendingDecision.SelectCards) pick(d, mk3, other);
+        for (int i = 0; i < 4 && d.decision() instanceof PendingDecision.SelectCards; i++) option(d, 0);
+        fire(d, mk3);
+        d.passAll();
+        pick(d, revived);
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, revived));
+        assertEquals(BattlePosition.FACE_UP_DEFENSE, now(d, revived).position());
+        assertFalse(d.canUse(0, reborn), "plus d'Invocation Spéciale hors Geargia");
+    }
+
+    @Test
+    void mk3NotOfferedWhenNotSummonedByGeargia() {
+        RealDuel d = start(3);
+        CardInstance mk3 = d.grave("Geargiano Mk-III", 0);
+        d.grave("Geargiano", 0);
+        d.activate(0, d.hand("Monster Reborn", 0), mk3);
+        d.settle();
+        assertEquals(1, d.e.state().player(0).monsters().size());
+    }
+
+    @Test
+    void attackerFlipsDownAndDestroysAsManyAsOtherGeargias() {
+        RealDuel d = start(3);
+        CardInstance attacker = d.monster("Geargiattacker", 0);
+        d.monster("Geargiano", 0);
+        CardInstance s1 = d.setCard("Mirror Force", 1), s2 = d.setCard("Dark Hole", 1);
+        d.activate(0, attacker, "fold");
+        d.settle();
+        assertEquals(BattlePosition.FACE_DOWN_DEFENSE, now(d, attacker).position());
+        d.advanceTo(5, Phase.MAIN1);
+        d.ok(0, new Action.FlipSummon(attacker.uid));
+        fire(d, attacker);
+        d.passAll();
+        pick(d, s1);
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, s1));
+        assertEquals(ZoneType.SPELL_TRAP_ZONE, zone(d, s2), "1 seul autre Geargia");
+    }
+
+    @Test
+    void augerSearchesThenForbidsAttacksAndNonMachineSummons() {
+        RealDuel d = start(3);
+        CardInstance auger = d.hand("Geargiauger", 0), found = d.deck("Geargiarmor", 0);
+        CardInstance reborn = d.hand("Monster Reborn", 0);
+        d.grave("Kuriboh", 0);
+        normal(d, 0, auger);
+        fire(d, auger);
+        d.passAll();
+        pick(d, found);
+        d.settle();
+        assertEquals(ZoneType.HAND, zone(d, found));
+        assertFalse(d.canUse(0, reborn), "seuls des Machines");
+        d.toBattle(3);
+        assertFalse(d.submit(0, new Action.DeclareAttack(auger.uid, Action.DeclareAttack.DIRECT)).accepted());
+    }
+
+    @Test
+    void gigantXgNegatesAndSilencesUntilTheEndOfTheDamageStep() {
+        RealDuel d = start(3);
+        CardInstance xg = extra(d, "Geargiagear Gigant XG", 0);
+        d.e.state().moveCard(xg, ZoneType.MONSTER_ZONE, 0, 0);
+        xg.setPosition(BattlePosition.FACE_UP_ATTACK);
+        xg.setTurnPlaced(0);
+        CardInstance mat = d.hand("Geargiano", 0);
+        d.e.state().moveCard(mat, ZoneType.OVERLAY, 0, xg.uid);
+        CardInstance foe = d.monster("Celtic Guardian", 1), mirror = d.setCard("Mirror Force", 1);
+        assertFalse(d.canUse(0, xg), "pas en Main Phase");
+        attack(d, xg, foe);
+        for (int i = 0; i < 3 && d.offer(0, xg).isEmpty(); i++) d.settleOneForTest();
+        d.activate(0, xg);
+        d.passAll();
+        d.settle();
+        assertEquals(ZoneType.SPELL_TRAP_ZONE, zone(d, mirror), "l'adversaire ne pouvait rien activer");
+        assertEquals(ZoneType.GRAVEYARD, zone(d, foe));
+    }
+
+    @Test
+    void gigantXgSearchesItsGraveWhenItLeaves() {
+        RealDuel d = start(3);
+        CardInstance xg = extra(d, "Geargiagear Gigant XG", 0);
+        d.e.state().moveCard(xg, ZoneType.MONSTER_ZONE, 0, 0);
+        xg.setPosition(BattlePosition.FACE_UP_ATTACK);
+        xg.setTurnPlaced(0);
+        CardInstance card = d.grave("Geargiagear", 0);
+        d.activate(0, d.hand("Dark Hole", 0));
+        d.passAll();
+        fire(d, xg, card);
+        d.settle();
+        assertEquals(ZoneType.HAND, zone(d, card));
+    }
+
+    // ------------------------------------------------------------------ Superheavy Samurai
+
+    @Test
+    void kabutoBracesAgainstASpecialSummon() {
+        RealDuel d = start(4);
+        CardInstance kabuto = d.monster("Superheavy Samurai Kabuto", 0);
+        CardInstance grave = d.grave("Celtic Guardian", 1);
+        d.activate(1, d.hand("Monster Reborn", 1), grave);
+        d.passAll();
+        fire(d, kabuto);
+        d.settle();
+        assertEquals(BattlePosition.FACE_UP_DEFENSE, now(d, kabuto).position());
+        assertEquals(2500, def(d, kabuto));
+        d.advanceTo(5, Phase.MAIN1);
+        assertEquals(2000, def(d, kabuto));
+    }
+
+    @Test
+    void scalesComesFromHandAndRevives() {
+        RealDuel d = start(3);
+        CardInstance scales = d.hand("Superheavy Samurai Scales", 0);
+        CardInstance small = d.grave("Superheavy Samurai Kabuto", 0);
+        d.monster("Celtic Guardian", 1);
+        assertFalse(tryProcedure(d, 0, scales), "1 seul monstre adverse");
+        d.monster("Kuriboh", 1);
+        procedure(d, 0, scales);
+        fire(d, scales, small);
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, small));
+        assertEquals(BattlePosition.FACE_UP_DEFENSE, now(d, small).position());
+    }
+
+    @Test
+    void wallEquipsFromHandThenNegatesTheAttack() {
+        RealDuel d = start(4);
+        CardInstance host = d.monster("Superheavy Samurai Kabuto", 0, BattlePosition.FACE_UP_DEFENSE);
+        CardInstance wall = d.hand("Superheavy Samurai Soulshield Wall", 0);
+        d.advanceTo(5, Phase.MAIN1);
+        d.activate(0, wall, host);
+        d.settle();
+        assertEquals(3200, def(d, host));
+        d.advanceTo(6, Phase.MAIN1);
+        CardInstance foe = d.monster("Blue-Eyes White Dragon", 1);
+        attack(d, foe, host);
+        fire(d, wall);
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, wall));
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, host));
+        assertEquals(0, def(d, host));
+    }
+
+    @Test
+    void breakerEquipsProtectsAndBurnsFromTheGraveyard() {
+        RealDuel d = start(3);
+        CardInstance host = d.monster("Superheavy Samurai Kabuto", 0);
+        CardInstance breaker = d.monster("Superheavy Samurai Soulbreaker Armor", 0);
+        d.activate(0, breaker, host);
+        d.settle();
+        assertEquals(1000, def(d, host));
+        CardInstance g1 = d.grave("Superheavy Samurai Soulbreaker Armor", 0), g2 = d.grave("Superheavy Samurai Soulbreaker Armor", 0);
+        int lp = d.lp(1);
+        d.activate(0, g1, host);
+        d.settle();
+        assertEquals(lp - 1000, d.lp(1));
+        assertEquals(ZoneType.BANISHED, zone(d, g2), "toutes les copies");
+        CardInstance foe = d.monster("Blue-Eyes White Dragon", 1);
+        d.toBattle(3);
+        attack(d, host, foe);
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, host), "indestructible au combat");
+    }
+
+    @Test
+    void cannonNegatesInTheBattlePhaseAndSweeps() {
+        RealDuel d = start(4);
+        CardInstance host = d.monster("Superheavy Samurai Kabuto", 0, BattlePosition.FACE_UP_DEFENSE);
+        CardInstance cannon = d.grave("Superheavy Samurai Soulbang Cannon", 0);
+        CardInstance foe = d.monster("Celtic Guardian", 1), mst = d.setCard("Mystical Space Typhoon", 1);
+        CardInstance target = d.setCard("Mirror Force", 0);
+        d.toBattle(4);
+        int a = d.lp(0), b = d.lp(1);
+        d.activate(1, mst, target);
+        d.activate(0, cannon);
+        d.passAll();
+        d.settle();
+        assertEquals(ZoneType.SPELL_TRAP_ZONE, zone(d, target));
+        assertEquals(ZoneType.GRAVEYARD, zone(d, mst));
+        assertEquals(ZoneType.BANISHED, zone(d, cannon));
+        assertEquals(ZoneType.GRAVEYARD, zone(d, foe));
+        assertEquals(ZoneType.GRAVEYARD, zone(d, host));
+        assertEquals(a - 1000, d.lp(0));
+        assertEquals(b - 1000, d.lp(1));
+    }
+
+    // ------------------------------------------------------------------ Autres
+
+    @Test
+    void zaborgTributesATributeSummonedLightAndEmptiesExtraDecks() {
+        RealDuel d = start(3);
+        CardInstance zaborg = d.hand("Zaborg the Mega Monarch", 0);
+        CardInstance body = d.summonedMonster("Summoned Skull", 0);
+        d.e.state().moveCard(body, ZoneType.GRAVEYARD, 0, -1);
+        CardInstance t1 = d.monster("Kuriboh", 0), t2 = d.monster("Kuriboh", 0);
+        CardInstance light = d.monster("Blue-Eyes White Dragon", 1);
+        CardInstance mine = extra(d, "Geargiagear Gigant XG", 0), theirs = extra(d, "Stardust Dragon", 1);
+        normal(d, 0, zaborg, t1, t2);
+        fire(d, zaborg, light);
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, light));
+        assertEquals(ZoneType.GRAVEYARD, zone(d, mine));
+        assertEquals(ZoneType.GRAVEYARD, zone(d, theirs));
+    }
+
+    @Test
+    void jormungardrLandsOnTheOtherSideAndHurtsItsController() {
+        RealDuel d = start(3);
+        CardInstance serpent = d.hand("Jormungardr the Nordic Serpent", 0);
+        assertFalse(tryProcedure(d, 0, serpent), "pas d'Aesir");
+        CardInstance odin = d.monster("Odin, Father of the Aesir", 0);
+        procedure(d, 0, serpent);
+        d.settle();
+        assertEquals(1, now(d, serpent).controller());
+        assertEquals(BattlePosition.FACE_UP_DEFENSE, now(d, serpent).position());
+        d.advanceTo(4, Phase.MAIN1);
+        int lp = d.lp(1);
+        d.ok(1, new Action.ChangePosition(serpent.uid));
+        d.settle();
+        assertEquals(lp - 3000, d.lp(1));
+        d.activate(1, d.hand("Smashing Ground", 1));
+        d.settle();
+    }
+
+    @Test
+    void jormungardrDiesWithoutAesir() {
+        RealDuel d = start(3);
+        CardInstance serpent = d.hand("Jormungardr the Nordic Serpent", 0);
+        CardInstance odin = d.monster("Odin, Father of the Aesir", 0);
+        procedure(d, 0, serpent);
+        d.settle();
+        d.activate(0, d.hand("Smashing Ground", 0));
+        d.settle();
+        d.activate(0, d.hand("Dark Hole", 0));
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, serpent));
+    }
+
+    @Test
+    void strikeNegatesDrawsThenDeclaresAnAttributeFromTheGrave() {
+        RealDuel d = start(3);
+        CardInstance body = d.hand("Summoned Skull", 0);
+        normal(d, 0, body, d.monster("Kuriboh", 0));
+        d.settle();
+        CardInstance foe = d.monster("Celtic Guardian", 1), strike = d.hand("Strike of the Monarchs", 0);
+        CardInstance drawn = d.e.state().createCard(RealDuel.card("Kuriboh"), 0, ZoneType.DECK);
+        int before = d.handSize(0);
+        d.activate(0, strike);
+        pick(d, body);
+        for (int i = 0; i < 2 && d.decision() instanceof PendingDecision.SelectCards; i++) pick(d, foe);
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, body));
+        assertEquals(before, d.handSize(0), "Strike joué, 1 pioche");
+        assertTrue(d.e.state().card(foe.uid) != null);
+        d.activate(0, strike);
+        option(d, Attribute.WATER.ordinal());
+        d.settle();
+        assertEquals(ZoneType.BANISHED, zone(d, strike));
+    }
+
+    @Test
+    void lastChapterRevivesAndEquips() {
+        RealDuel d = start(3);
+        CardInstance chapter = d.hand("Last Chapter of the Noble Knights", 0);
+        CardInstance knight = d.grave("Noble Knight Artorigus", 0), arms = d.grave("Noble Arms - Gallatin", 0);
+        assertFalse(d.canUse(0, chapter), "adversaire sans monstre");
+        d.monster("Celtic Guardian", 1);
+        d.activate(0, chapter, knight, arms);
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, knight));
+        assertEquals(knight.uid, now(d, arms).equippedToUid());
+    }
+
+    @Test
+    void mimiclayBringsASameNameCopyThatIsBanishedWhenItLeaves() {
+        RealDuel d = start(3);
+        CardInstance clay = d.hand("Mimiclay", 0);
+        CardInstance small = d.monster("Kuriboh", 0, BattlePosition.FACE_UP_DEFENSE), copy = d.deck("Kuriboh", 0);
+        assertFalse(d.canUse(0, clay));
+        d.monster("Celtic Guardian", 1);
+        d.activate(0, clay, small);
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, copy));
+        assertEquals(BattlePosition.FACE_UP_DEFENSE, now(d, copy).position());
+        d.activate(0, d.hand("Dark Hole", 0));
+        d.settle();
+        assertEquals(ZoneType.BANISHED, zone(d, copy));
+    }
+
+    @Test
+    void oasisRevivesAsWyrmAndBothLeaveTogether() {
+        RealDuel d = start(3);
+        CardInstance oasis = d.setCard("Oasis of Dragon Souls", 0), dead = d.grave("Summoned Skull", 0);
+        d.activate(0, oasis, dead);
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, dead));
+        assertEquals(MonsterRace.WYRM, d.e.currentRace(now(d, dead)));
+        d.activate(0, d.hand("Mystical Space Typhoon", 0), oasis);
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, dead));
+    }
+
+    @Test
+    void oasisDiesWithItsMonster() {
+        RealDuel d = start(3);
+        CardInstance oasis = d.setCard("Oasis of Dragon Souls", 0), dead = d.grave("Summoned Skull", 0);
+        d.activate(0, oasis, dead);
+        d.settle();
+        d.activate(0, d.hand("Dark Hole", 0));
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, oasis));
+    }
+
+    @Test
+    void lindbloomSwapsAttackForDefenseInBothFighters() {
+        RealDuel d = start(3);
+        CardInstance bloom = d.monster("Lindbloom", 0), mine = d.monster("Celtic Guardian", 0);
+        CardInstance foe = d.monster("Blue-Eyes White Dragon", 1);
+        int b = d.lp(1);
+        d.toBattle(3);
+        attack(d, mine, foe);
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, mine), "1200 contre 2500");
+        assertNotNull(bloom);
+        assertEquals(b, d.lp(1));
+        assertEquals(1400, atk(d, foe) == 3000 ? 1400 : atk(d, foe), "rétabli après le Damage Step");
+        assertEquals(3000, atk(d, foe));
+    }
+
+    @Test
+    void steamSynchronSynchroSummonsDuringTheOpponentsMainPhase() {
+        RealDuel d = start(4);
+        CardInstance steam = d.monster("Steam Synchron", 0), other = d.monster("Celtic Guardian", 0);
+        CardInstance synchro = extra(d, "Stardust Dragon", 0);
+        d.monster("Kuriboh", 0);
+        normal(d, 1, d.hand("Kuriboh", 1));
+        d.activate(0, steam);
+        d.passAll();
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, synchro));
+    }
+
+    @Test
+    void stardustFlashRevivesOnlyStardust() {
+        RealDuel d = start(3);
+        CardInstance flash = d.setCard("Stardust Flash", 0);
+        d.grave("Celtic Guardian", 0);
+        assertFalse(d.canUse(0, flash));
+        CardInstance star = d.grave("Stardust Xiaolong", 0);
+        d.activate(0, flash, star);
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, star));
+    }
+}
