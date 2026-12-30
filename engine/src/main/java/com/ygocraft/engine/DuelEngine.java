@@ -1964,6 +1964,24 @@ public final class DuelEngine {
         return level > Math.min(s1, s2) && level < Math.max(s1, s2);
     }
 
+    /** Monstres que {@code player} peut Invoquer par Pendule maintenant (main et Extra Deck face recto) ; vide sinon. */
+    public List<Integer> pendulumCandidates(int player) {
+        PlayerState ps = state.player(player);
+        List<CardInstance> scales = ps.pendulumScales();
+        if (scales.size() < 2 || ps.pendulumSummonUsed() || summonForbidden(true, player)) return List.of();
+        int s1 = scaleOf(scales.get(0)), s2 = scaleOf(scales.get(1));
+        List<Integer> out = new ArrayList<>();
+        for (CardInstance c : state.allCards())
+            if (c.controller() == player && c.data.isMonster() && (c.zone() == ZoneType.HAND
+                    || c.zone() == ZoneType.EXTRA_DECK && c.isFaceUp() && c.data.monster().isPendulum())
+                    && pendulumLevel(c, s1, s2) && new Ctx(c, player, List.of()).canBeSpecialSummoned(c, BattlePosition.FACE_UP_ATTACK))
+                out.add(c.uid);
+        return out;
+    }
+
+    /** Échelle actuelle d'une carte (imprimée, ou modifiée par son Effet Pendule). */
+    public int pendulumScale(int uid) { return scaleOf(state.card(uid)); }
+
     private String pendulumSummon(int player, List<Integer> uids) {
         String err = requireOpenMainPhase(player);
         if (err != null) return err;
@@ -2008,9 +2026,15 @@ public final class DuelEngine {
         ps.setPendulumSummonUsed(true);
         for (Map.Entry<CardInstance, Integer> en : placement.entrySet())
             placeProcedureMonster(en.getKey(), en.getValue(), player, SummonType.PENDULUM);
-        openResponseWindow("summon:" + placement.keySet().iterator().next().uid);
+        // Attaque ou Défense face recto, au choix pour chacun : une question (cocher ceux mis en Défense), puis la fenêtre
+        pendulumArrivals = placement.keySet().stream().map(c -> c.uid).toList();
+        procedureSummonEvents = events.stream().filter(ev -> ev instanceof DuelEvent.Summoned).toList();
+        pendingSelect = new PendingDecision.SelectCards(player, "ygocraft.select.pendulum_defense", pendulumArrivals,
+                placement.keySet().stream().map(c -> c.data.id()).toList(), 0, placement.size());
         return null;
     }
+
+    private List<Integer> pendulumArrivals = List.of();
 
     private int scaleZone = -1;
 
@@ -2483,7 +2507,7 @@ public final class DuelEngine {
      */
     private void holdOrReleaseTriggers() {
         boolean summonWindow = state.chain().isEmpty() && responseWindow != null && responseWindow.startsWith("summon:");
-        boolean positionPending = pendingPositionUid >= 0;                  // Invocation par procédure : fenêtre à venir
+        boolean positionPending = pendingPositionUid >= 0 || !pendulumArrivals.isEmpty();                  // Invocation par procédure : fenêtre à venir
         if (heldTriggers.isEmpty()) {
             if (pendingTriggers.isEmpty() || !positionPending && !(summonWindow && summonNegatorAvailable())) return;
             negatedSummons.clear();
@@ -3303,6 +3327,16 @@ public final class DuelEngine {
             cardCounters.put(m.uid + ":material_levels", new int[]{m.incarnation(), materialLevels});
             procedureSummons.put(m.uid, m.incarnation());
             askProcedurePosition(player, m);
+            return null;
+        }
+        if (!pendulumArrivals.isEmpty()) {                    // Invocation Pendule : les monstres cochés vont en Défense
+            for (int uid : uids) state.card(uid).setPosition(BattlePosition.FACE_UP_DEFENSE);
+            openResponseWindow("summon:" + pendulumArrivals.getFirst());
+            pendulumArrivals = List.of();
+            List<DuelEvent> happened = new ArrayList<>(procedureSummonEvents);
+            happened.addAll(recentEvents);
+            recentEvents = List.copyOf(happened);
+            procedureSummonEvents = List.of();
             return null;
         }
         if (pendingPositionUid >= 0) {                        // position choisie après une Invocation par procédure
@@ -7502,6 +7536,8 @@ public final class DuelEngine {
         for (int p = 0; p < 2; p++)
             for (CardInstance c : state.player(p).pendulumScales())
                 out.add(new DuelView.Marker(c.uid, DuelView.Marker.PENDULUM_SCALE, scaleOf(c)));
+        if (viewer == state.turnPlayer() && state.phase().isMain())
+            for (int uid : pendulumCandidates(viewer)) out.add(new DuelView.Marker(uid, DuelView.Marker.PENDULUM_SUMMONABLE, 1));
         if (viewer != DuelView.SPECTATOR) {                             // ce que l'écran ne doit pas deviner d'après le texte
             for (CardInstance h : state.player(viewer).hand())          // Blizzard Princess, Girastag : 1 Sacrifice possible
                 if (SummonRules.tributesRequired(effectiveLevel(h)) == 2 && state.player(viewer).monsters().stream()

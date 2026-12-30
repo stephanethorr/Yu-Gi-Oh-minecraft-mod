@@ -375,6 +375,43 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             } else {
                 System.out.println("[YGOCraft test] aucune carte face recto sur le Terrain : marqueurs non capturés");
             }
+            // ---------------------------------------------------------------- Pendules : zones, Échelles, Invocation, Extra Deck
+            var base = YgoClientNetworking.DUEL.view();
+            int pMe = YgoClientNetworking.DUEL.bottomPlayer();
+            var cards = new java.util.ArrayList<>(base.cards().stream().filter(c -> c.zone() != ZoneType.SPELL_TRAP_ZONE).toList());
+            var atk = com.ygocraft.engine.state.BattlePosition.FACE_UP_ATTACK;
+            var markers = new java.util.ArrayList<com.ygocraft.engine.state.DuelView.Marker>();
+            long[][] scales = {{900, 94415058L, pMe, 5}, {901, 20409757L, pMe, 6}, {902, 43785278L, 1 - pMe, 5}, {903, 4239451L, 1 - pMe, 6}};
+            for (long[] sc : scales) {
+                cards.add(new CardView((int) sc[0], sc[1], (int) sc[2], ZoneType.SPELL_TRAP_ZONE, (int) sc[3], atk, true, 0, 0));
+                markers.add(new com.ygocraft.engine.state.DuelView.Marker((int) sc[0],
+                        com.ygocraft.engine.state.DuelView.Marker.PENDULUM_SCALE, sc[0] == 900 ? 1 : sc[0] == 901 ? 8 : sc[0] == 902 ? 2 : 3));
+            }
+            cards.add(new CardView(910, 17390179L, pMe, ZoneType.HAND, 9, atk, false, 0, 0));
+            cards.add(new CardView(911, 16178681L, pMe, ZoneType.EXTRA_DECK, 0, atk, true, 0, 0));
+            cards.add(new CardView(912, 78835747L, 1 - pMe, ZoneType.EXTRA_DECK, 0, atk, true, 0, 0));
+            for (int uid : new int[]{910, 911}) markers.add(new com.ygocraft.engine.state.DuelView.Marker(uid,
+                    com.ygocraft.engine.state.DuelView.Marker.PENDULUM_SUMMONABLE, 1));
+            var pend = new com.ygocraft.engine.state.DuelView(base.viewer(), base.turnNumber(), base.turnPlayer(), base.phase(),
+                    base.lifePoints(), base.handSizes(), base.deckSizes(), base.extraSizes(), cards, base.chain(), markers);
+            ctx.runOnClient(mc -> YgoClientNetworking.DUEL.apply(new com.ygocraft.core.protocol.Message.DuelSnapshot(
+                    YgoClientNetworking.DUEL.duelId(), YgoClientNetworking.DUEL.seq(), pend, java.util.List.of())));
+            ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testClearOverlays());
+            ctx.waitTicks(10);
+            ctx.takeScreenshot("13_zones_pendule");
+            ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testBeginPendulum());
+            ctx.waitTicks(5);
+            var offered = ctx.computeOnClient(mc -> ((DuelScreen) mc.gui.screen()).testSelectCandidates());
+            if (!offered.containsAll(java.util.List.of(910, 911)) || offered.size() != 2)
+                throw new AssertionError("Invocation Pendule : main + Extra Deck face recto attendus, proposés " + offered);
+            ctx.takeScreenshot("14_invocation_pendule");
+            ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testClearOverlays());
+            ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testClickZone(false, ZoneType.EXTRA_DECK));
+            ctx.waitTicks(5);
+            ctx.takeScreenshot("15_extra_adverse_face_recto");
+            ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testClosePile());
+            ctx.runOnClient(mc -> YgoClientNetworking.DUEL.apply(new com.ygocraft.core.protocol.Message.DuelSnapshot(
+                    YgoClientNetworking.DUEL.duelId(), YgoClientNetworking.DUEL.seq(), base, java.util.List.of())));
 
             graveyardTargetsAndDirectAttack(ctx);
             consultDuringChoices(ctx);

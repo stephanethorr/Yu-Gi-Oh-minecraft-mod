@@ -51,6 +51,8 @@ public record DuelView(int viewer, int turnNumber, int turnPlayer, String phase,
         public static final String DIRECT_ATTACK = "direct_attack";
         /** Échelle Pendule actuelle d'une carte en zone Pendule. */
         public static final String PENDULUM_SCALE = "pendulum_scale";
+        /** Ce monstre (main ou Extra Deck face recto) peut être Invoqué par Pendule maintenant. */
+        public static final String PENDULUM_SUMMONABLE = "pendulum_summonable";
         /** Battle Phase : ce monstre en Défense peut attaquer MAINTENANT un monstre adverse (Total Defense Shogun). */
         public static final String ATTACKS_IN_DEFENSE = "attacks_in_defense";
         /** Main du joueur : ce monstre peut être Invoqué Normalement sans Sacrifice ce tour (Ancient Gear Factory). */

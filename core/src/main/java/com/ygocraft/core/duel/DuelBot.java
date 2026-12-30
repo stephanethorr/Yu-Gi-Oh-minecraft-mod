@@ -107,6 +107,7 @@ public final class DuelBot {
             Optional<Action> a = flip(engine, s, seat)
                     .or(() -> synchro(engine, s, seat))
                     .or(() -> spell(engine, s, seat, options))
+                    .or(() -> pendulum(engine, s, seat, options))
                     .or(() -> bestSummon(engine, s, seat))
                     .or(() -> positions(engine, s, seat));
             if (a.isPresent()) return a.get();
@@ -134,6 +135,31 @@ public final class DuelBot {
             // Débutant : ne voit pas toujours ce qu'il pourrait faire de sa carte ce tour
             if (level == BotDifficulty.BEGINNER && rng.nextBoolean()) continue;
             return Optional.of(new Action.Activate(e.uid(), e.effectKey(), targets));
+        }
+        return Optional.empty();
+    }
+
+    /** Invocation Pendule dès qu'elle est possible ; sinon pose une Échelle utile. */
+    private Optional<Action> pendulum(DuelEngine engine, DuelState s, int seat, List<ActivatableEffect> options) {
+        PlayerState me = s.player(seat);
+        List<Integer> ready = engine.pendulumCandidates(seat);
+        int free = (int) java.util.stream.IntStream.range(0, PlayerState.MONSTER_ZONES).filter(me::monsterZoneUsable).count();
+        if (!ready.isEmpty() && free > 0) {
+            List<Integer> chosen = ready.stream()
+                    .sorted(Comparator.comparingInt((Integer u) -> s.card(u).data.monster().atk()).reversed())
+                    .limit(free).toList();
+            String key = s.turnNumber() + ":pendulum";
+            if (used.add(key)) return Optional.of(new Action.PendulumSummon(chosen));
+        }
+        List<CardInstance> scales = me.pendulumScales();
+        for (ActivatableEffect e : options) {
+            if (!e.effectKey().equals(DuelEngine.SCALE_KEY) || scales.size() >= 2) continue;
+            CardInstance c = s.card(e.uid());
+            if (!scales.isEmpty() && me.hand().stream().noneMatch(m -> m != c && m.data.isMonster() && m.data.monster().level() > Math.min(
+                    c.data.monster().pendulumScale(), engine.pendulumScale(scales.getFirst().uid)) && m.data.monster().level() < Math.max(
+                    c.data.monster().pendulumScale(), engine.pendulumScale(scales.getFirst().uid)))) continue;
+            if (used.add(s.turnNumber() + ":" + e.uid() + ":scale"))
+                return Optional.of(new Action.Activate(e.uid(), e.effectKey(), List.of()));
         }
         return Optional.empty();
     }

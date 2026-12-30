@@ -82,7 +82,7 @@ final class DueaScriptsA {
                 on("pendulum_scale", EffectType.CARD_ACTIVATION).condition(ctx -> ctx.state().player(ctx.controller()).monsters().isEmpty()),
                 battleLock(c -> c.data.isTrap()),
                 scaleBecomes4(),
-                on("shield", EffectType.CONTINUOUS).restriction(RestrictionKind.PENDULUM_ZONE_SHIELD, Filters.self()));
+                on("magician_shield", EffectType.CONTINUOUS).restriction(RestrictionKind.PENDULUM_ZONE_SHIELD, Filters.self()));
 
         // Aether, the Empowering Dragon
         card(r, 56804361L,
@@ -96,7 +96,7 @@ final class DueaScriptsA {
 
         // Odd-Eyes Dragon
         card(r, 53025096L,
-                on("burn", EffectType.TRIGGER).allowedInDamageStep().inflictsDamage(DamageThreat.OPPONENT)
+                on("eyes_burn", EffectType.TRIGGER).allowedInDamageStep().inflictsDamage(DamageThreat.OPPONENT)
                         .when((ctx, e) -> killed(ctx, e, ctx.source()) != null)
                         .resolve(ctx -> {
                             for (DuelEvent ev : ctx.triggerEvents()) {
@@ -153,7 +153,7 @@ final class DueaScriptsA {
         card(r, 78835747L,
                 on("pend_light", EffectType.CONTINUOUS).scalingAura((ctx, c) -> monsterUp(c) && c.controller() == ctx.controller()
                         && ctx.hasAttribute(c, com.ygocraft.engine.card.Attribute.LIGHT), ctx -> 300, ctx -> 0),
-                on("sting", EffectType.IGNITION).oncePerTurn()
+                on("kaleido_sting", EffectType.IGNITION).oncePerTurn()
                         .condition(ctx -> monsterUp(ctx.source()) && ctx.state().phase() == Phase.MAIN1 && ctx.state().turnNumber() > 1)
                         .target(Targeting.exactly(1, (ctx, c) -> monsterUp(c) && c.controller() == ctx.controller()))
                         .resolve(ctx -> {
@@ -190,7 +190,7 @@ final class DueaScriptsA {
         card(r, 22200403L,
                 on("trance", EffectType.CONTINUOUS).scalingAura(Filters.self(), ctx -> scaleCount(ctx) >= 1 ? 800 : 0,
                         ctx -> scaleCount(ctx) >= 1 ? 800 : 0),
-                on("crush", EffectType.TRIGGER).allowedInDamageStep().threatensMonsters(MonsterThreat.ANY_MONSTER)
+                on("hyp_crush", EffectType.TRIGGER).allowedInDamageStep().threatensMonsters(MonsterThreat.ANY_MONSTER)
                         .when((ctx, e) -> e instanceof DuelEvent.PhaseChanged p && p.timing() == DamageStepTiming.START
                                 && scaleCount(ctx) >= 2 && pendulumFoe(ctx) != null)
                         .resolve(ctx -> {
@@ -199,7 +199,7 @@ final class DueaScriptsA {
                         }),
                 on("lure", EffectType.CONTINUOUS).restriction(RestrictionKind.MUST_BE_ATTACKED,
                         (ctx, c) -> c == ctx.source() && scaleCount(ctx) >= 3),
-                on("feast", EffectType.TRIGGER).allowedInDamageStep().drawsCards()
+                on("hyp_draw", EffectType.TRIGGER).allowedInDamageStep().drawsCards()
                         .when((ctx, e) -> scaleCount(ctx) >= 4 && e instanceof DuelEvent.CardDestroyed d
                                 && ctx.state().card(d.uid()) != null && ctx.state().card(d.uid()).data.isMonster()
                                 && (d.byBattle() ? ctx.destroyedByBattleThisTurn(ctx.source()).stream().anyMatch(c -> c.uid == d.uid())
@@ -225,7 +225,7 @@ final class DueaScriptsA {
 
         // Doomstar Magician
         card(r, 58369990L,
-                on("eclipse", EffectType.IGNITION).oncePerTurn().destroysTargets()
+                on("eclipse", EffectType.IGNITION).oncePerTurn().destroysTargets().drawsCards()
                         .condition(ctx -> monsterUp(ctx.source()))
                         .cost(Cost.choose("ygocraft.select.discard",
                                 ctx -> new ArrayList<>(ctx.state().player(ctx.controller()).hand()), 1,

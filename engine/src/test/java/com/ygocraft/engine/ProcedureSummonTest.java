@@ -176,6 +176,7 @@ class ProcedureSummonTest {
         SubmitResult r = e.submit(0, new Action.PendulumSummon(List.of(p5.uid, l4.uid)));
         ok(r);
         assertEquals(2, r.events().stream().filter(ev -> ev instanceof DuelEvent.Summoned s && s.type() == SummonType.PENDULUM).count());
+        ok(e.submit(0, new Action.Select(List.of())));
         e.submit(1, new Action.Pass());
         assertFalse(e.state().player(0).normalSummonUsed(), "l'Invocation Pendule n'utilise pas l'Invocation Normale");
         CardInstance l7 = inHand(e, L7);

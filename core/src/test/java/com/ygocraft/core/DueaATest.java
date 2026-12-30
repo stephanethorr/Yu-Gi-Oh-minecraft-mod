@@ -71,7 +71,10 @@ class DueaATest {
         scale(d, 0, "Timegazer Magician", RIGHT);      // Magician des deux côtés : 1 et 8
         CardInstance beaver = d.hand("Beaver Warrior", 0), flash = d.hand("Flash Knight", 0);
         d.ok(0, new Action.PendulumSummon(List.of(beaver.uid, flash.uid)));
+        d.ok(0, new Action.Select(List.of(flash.uid)));       // Flash Knight en Défense
         d.passAll();
+        assertEquals(BattlePosition.FACE_UP_DEFENSE, now(d, flash).position());
+        assertEquals(BattlePosition.FACE_UP_ATTACK, now(d, beaver).position());
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, beaver));
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, flash));
         // une seule fois par tour
@@ -82,7 +85,7 @@ class DueaATest {
         d.e.state().moveCard(now(d, flash), ZoneType.EXTRA_DECK, 0, -1);
         now(d, flash).setFaceUp(true);
         d.ok(0, new Action.PendulumSummon(List.of(flash.uid)));
-        d.passAll();
+        finish(d);
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, flash));
     }
 
@@ -96,6 +99,7 @@ class DueaATest {
                 && m.key().equals(DuelView.Marker.PENDULUM_SCALE)).findFirst().orElseThrow().value());
         assertFalse(d.submit(0, new Action.PendulumSummon(List.of(beaver.uid))).accepted(), "Niveau 4 pas strictement entre 4 et 7");
         assertTrue(d.submit(0, new Action.PendulumSummon(List.of(skull.uid))).accepted(), "Niveau 6");
+        finish(d);
     }
 
     @Test
@@ -183,6 +187,7 @@ class DueaATest {
         scale(d, 0, "Timegazer Magician", RIGHT);
         CardInstance aether = d.hand("Aether, the Empowering Dragon", 0), foe = d.monster("Gemini Elf", 1);
         d.ok(0, new Action.PendulumSummon(List.of(aether.uid)));
+        d.ok(0, new Action.Select(List.of()));
         fire(d, aether, foe);
         finish(d);
         assertEquals(ZoneType.HAND, zone(d, foe));
@@ -313,6 +318,7 @@ class DueaATest {
         scale(d, 1, "Timegazer Magician", RIGHT);
         CardInstance summoned = d.hand("Gemini Elf", 1);
         d.ok(1, new Action.PendulumSummon(List.of(summoned.uid)));
+        d.ok(1, new Action.Select(List.of()));
         finish(d);
         scale(d, 0, "Flash Knight", LEFT);
         // 3 Échelles : les monstres adverses doivent attaquer Hypnosœur

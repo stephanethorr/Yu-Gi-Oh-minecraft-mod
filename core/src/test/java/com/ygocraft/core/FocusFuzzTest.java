@@ -201,6 +201,14 @@ class FocusFuzzTest {
                 List<Action.ProcedureSummon> synchros = new ArrayList<>(e.synchroOptions(p));
                 synchros.addAll(e.xyzOptions(p));
                 if (!synchros.isEmpty() && rng.nextBoolean() && accept(e, p, synchros.get(rng.nextInt(synchros.size())))) return true;
+                List<Integer> pendulums = e.pendulumCandidates(p);
+                if (!pendulums.isEmpty() && rng.nextBoolean()
+                        && accept(e, p, new Action.PendulumSummon(pick(pendulums, 1, 3, rng)))) return true;
+                for (CardInstance h : e.state().player(p).hand())
+                    if (h.data.isMonster() && h.data.monster().isPendulum() && rng.nextInt(3) == 0
+                            && accept(e, p, new Action.ActivatePendulumScale(h.uid, rng.nextBoolean()
+                            ? com.ygocraft.engine.state.PlayerState.PENDULUM_LEFT : com.ygocraft.engine.state.PlayerState.PENDULUM_RIGHT)))
+                        return true;
                 List<CardInstance> mine = e.state().player(p).monsters();
                 for (CardInstance h : e.state().player(p).hand()) {
                     if (h.data.isMonster()) {
