@@ -71,6 +71,7 @@ public final class YgoCraftMod implements ModInitializer {
         com.ygocraft.mod.api.YgoApiImpl.init();
         com.ygocraft.mod.trade.TradeManager.init();
         com.ygocraft.mod.career.CareerService.init();
+        com.ygocraft.mod.career.Champions.init();
         LOG.info("YGOCraft initialised: {} card scripts registered", SCRIPTS.size());
         // TODO(étape suivante) : YgoRegistries.init(); CardDataReloader.register(); ServerConfigLoader; ProfileManager…
     }

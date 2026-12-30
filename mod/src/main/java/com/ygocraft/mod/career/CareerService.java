@@ -52,23 +52,36 @@ public final class CareerService {
         return Career.playable(CardDataReloader.catalog().sets().stream().toList(), ServerConfigLoader.unlockPolicy()::isSetUnlocked);
     }
 
-    /** Le client ne demande qu'un palier : tout est revérifié ici. */
-    public static void onChallenge(ServerPlayer player, Message.CareerChallenge msg) {
+    /** Le client ne demande qu'un palier : tout est revérifié dans {@link #challenge}. */
+    public static void onChallenge(ServerPlayer player, Message.CareerChallenge msg) { challenge(player, msg.step()); }
+
+    /** Défi d'un palier, depuis l'écran ou auprès du champion d'une arène. @return null si le duel a commencé, sinon la clé d'erreur (déjà envoyée) */
+    public static String challenge(ServerPlayer player, int index) {
         PlayerProfile p = ProfileManager.get().online(player.getUUID()).orElse(null);
-        if (p == null) return;
-        Career.Step step = Career.step(msg.step());
-        String error;
-        if (step == null || step.index() > p.careerCleared() || step.index() >= playable()) error = "ygocraft.career.error.locked";
-        else {
-            var unlock = ServerConfigLoader.unlockPolicy();
-            Career.Era era = Career.eraOf(step.index());
-            Predicate<CardSetInfo> sets = s -> era.covers(s) && unlock.isSetUnlocked(s);
-            server = player.level().getServer();
-            var start = DuelManager.get().startCareerDuel(player, step.duelist().name(), step.level(), sets, step.card());
-            error = start.errorKey();
-            if (start.duelId() != null) DUELS.put(start.duelId(), new Running(player.getUUID(), step.index()));
+        if (p == null) return refuse(player, "ygocraft.command.error.profile_loading");
+        Career.Step step = Career.step(index);
+        if (step == null) return refuse(player, "ygocraft.career.closed");
+        if (step.index() >= playable()) return refuse(player, "ygocraft.career.not_yet");
+        int cleared = p.careerCleared();
+        if (step.index() > cleared) {
+            Career.Step next = Career.step(cleared);
+            return refuse(player, "ygocraft.career.error.locked", next.duelist().name(),
+                    Component.translatable(Career.eraOf(cleared).nameKey()));
         }
-        if (error != null) player.sendSystemMessage(Component.translatable(error));
+        var unlock = ServerConfigLoader.unlockPolicy();
+        Career.Era era = Career.eraOf(step.index());
+        Predicate<CardSetInfo> sets = s -> era.covers(s) && unlock.isSetUnlocked(s);
+        server = player.level().getServer();
+        var start = DuelManager.get().startCareerDuel(player, step.duelist().name(), step.level(), sets, step.card());
+        if (start.errorKey() != null) return refuse(player, start.errorKey());
+        if (start.duelId() != null) DUELS.put(start.duelId(), new Running(player.getUUID(), step.index()));
+        if (step.index() < cleared) player.sendSystemMessage(Component.translatable("ygocraft.career.rematch"));
+        return null;
+    }
+
+    private static String refuse(ServerPlayer player, String key, Object... args) {
+        player.sendSystemMessage(Component.translatable(key, args));
+        return key;
     }
 
     private static void win(Running r) {

@@ -88,6 +88,12 @@ public final class Career {
         return x == null ? null : x.steps().get(index - x.steps().getFirst().index());
     }
 
+    /** Boss qui tient l'arène placée à {@code seed} (sa position) : toujours le même, d'une partie à l'autre. */
+    public static Step championAt(long seed) {
+        Era x = ERAS.get(new java.util.SplittableRandom(seed).nextInt(ERAS.size()));
+        return x.steps().getLast();
+    }
+
     /**
      * Paliers jouables sur ce serveur : les époques à la suite dont une extension classique est débloquée (la carrière
      * s'arrête à la première époque pas encore arrivée).

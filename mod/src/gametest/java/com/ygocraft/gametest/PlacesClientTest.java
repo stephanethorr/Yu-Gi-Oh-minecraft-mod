@@ -10,6 +10,12 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderSet;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.util.Unit;
+import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -23,6 +29,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.Locale;
+import java.util.Optional;
 
 /** Lieux à découvrir : chaque structure est posée par {@code /place}, son contenu vérifié, puis capturée (« places_… »). */
 public final class PlacesClientTest implements FabricClientGameTest {
@@ -43,13 +50,14 @@ public final class PlacesClientTest implements FabricClientGameTest {
                 world.getConnection().waitForChunksRender();
                 world.getServer().runOnServer(server ->
                         run(server, "place structure ygocraft:places/" + name + " " + at.getX() + " " + at.getY() + " " + at.getZ()));
-                ctx.waitTicks(20);                                   // les duellistes prennent leur nom au premier tick
+                ctx.waitTicks(40);                                   // noms au premier tick ; champion posé chaque seconde
                 String view = world.getServer().computeOnServer(server -> check(server, name, at));
                 world.getServer().runOnServer(server -> run(server, view));
                 ctx.waitTicks(40);
                 world.getConnection().waitForChunksRender();
                 ctx.takeScreenshot("places_" + name);
                 if (name.equals("zone")) lift(ctx, world, at);
+                if (name.equals("arena")) champion(ctx, world, at);
                 if (name.equals("shop")) {                           // le vendeur, de près, sous l'auvent
                     world.getServer().runOnServer(server -> {
                         var m = player(server).level().getEntitiesOfClass(MerchantEntity.class, new AABB(at).inflate(32)).getFirst();
@@ -62,6 +70,53 @@ public final class PlacesClientTest implements FabricClientGameTest {
             }
         }
         generation(ctx);
+        championSurvivesReload(ctx);
+    }
+
+    /** Le boss de carrière se tient sur l'estrade ; un joueur qui débute ne peut pas encore le défier. */
+    private static void champion(ClientGameTestContext ctx, TestSingleplayerContext world, BlockPos at) {
+        String view = world.getServer().computeOnServer(server -> {
+            var d = champions(player(server).level(), at);
+            var anchor = Places.championAnchors(player(server).level(), new AABB(at).inflate(32)).getFirst();
+            var step = com.ygocraft.core.career.Career.championAt(anchor.blockPosition().asLong());
+            if (d.size() != 1 || d.getFirst().championStep() != step.index() || !d.getFirst().persona().id().equals(step.persona()))
+                throw new AssertionError("Arène : champions " + d);
+            String refused = d.getFirst().challenge(player(server));
+            // serveur de test daté de 2002 : seule la 1re époque est arrivée, son boss reste fermé à un débutant
+            String expected = step.index() == 3 ? "ygocraft.career.error.locked" : "ygocraft.career.not_yet";
+            if (!expected.equals(refused)) throw new AssertionError("Champion défié trop tôt : " + refused);
+            Vec3 eye = d.getFirst().position().add(Vec3.directionFromRotation(0, d.getFirst().getYRot()).scale(3.2));
+            return String.format(Locale.ROOT, "tp @a %.2f %.2f %.2f %.1f 6", eye.x, eye.y, eye.z, d.getFirst().getYRot() + 180);
+        });
+        world.getServer().runOnServer(server -> run(server, view));
+        ctx.waitTicks(30);
+        ctx.takeScreenshot("places_arena_champion");
+    }
+
+    /** Fermer puis rouvrir le monde : toujours un seul champion dans l'arène. */
+    private static void championSurvivesReload(ClientGameTestContext ctx) {
+        TestSingleplayerContext world = ctx.worldBuilder().create();
+        var save = world.getWorldSave();
+        BlockPos at;
+        try (world) {
+            world.getConnection().waitForChunksRender();
+            at = world.getServer().computeOnServer(server -> player(server).blockPosition()).offset(20, 0, 20);
+            world.getServer().runOnServer(server ->
+                    run(server, "place structure ygocraft:places/arena " + at.getX() + " " + at.getY() + " " + at.getZ()));
+            ctx.waitTicks(60);
+        }
+        try (TestSingleplayerContext again = save.open()) {
+            again.getConnection().waitForChunksRender();
+            ctx.waitTicks(60);
+            again.getServer().runOnServer(server -> {
+                int n = champions(player(server).level(), at).size();
+                if (n != 1) throw new AssertionError("Champions après rechargement : " + n);
+            });
+        }
+    }
+
+    private static java.util.List<? extends DuelistEntity> champions(ServerLevel level, BlockPos at) {
+        return level.getEntitiesOfClass(DuelistEntity.class, new AABB(at).inflate(32), d -> d.championStep() >= 0);
     }
 
     /** Poser le pied sur un élévateur fait monter le joueur au sommet de la tour ; y reposer le pied le redescend. */
@@ -146,6 +201,29 @@ public final class PlacesClientTest implements FabricClientGameTest {
                 return out.toString();
             });
             System.out.println("[YGOCraft test] lieux générés : " + found);
+            world.getServer().runOnServer(PlacesClientTest::cartographerMaps);
+        }
+    }
+
+    /** Les quatre cartes du cartographe : proposées à son niveau, et chacune trouve bien son lieu. */
+    private static void cartographerMaps(MinecraftServer server) {
+        ServerLevel level = server.overworld();
+        var trades = level.registryAccess().lookupOrThrow(Registries.VILLAGER_TRADE);
+        for (String name : new String[] {"shop", "arena", "ruins", "zone"}) {
+            var key = ResourceKey.create(Registries.VILLAGER_TRADE,
+                    Identifier.fromNamespaceAndPath("ygocraft", "cartographer/" + name + "_map"));
+            var trade = trades.getOrThrow(key);
+            var tag = net.minecraft.tags.TagKey.create(Registries.VILLAGER_TRADE, Identifier.fromNamespaceAndPath("minecraft",
+                    "cartographer/level_" + (name.equals("shop") || name.equals("arena") ? 2 : 3)));
+            if (!trade.is(tag)) throw new AssertionError("Carte absente du cartographe : " + name);
+            var params = new LootParams.Builder(level)
+                    .withParameter(LootContextParams.ORIGIN, Vec3.ZERO)
+                    .withParameter(LootContextParams.THIS_ENTITY, player(server))
+                    .withParameter(LootContextParams.ADDITIONAL_COST_COMPONENT_ALLOWED, Unit.INSTANCE)
+                    .create(LootContextParamSets.VILLAGER_TRADE);
+            var offer = trade.value().getOffer(new LootContext.Builder(params).create(Optional.empty()));
+            if (offer == null || !offer.getResult().has(DataComponents.MAP_ID))
+                throw new AssertionError("Carte du cartographe sans lieu : " + name);
         }
     }
 
@@ -173,7 +251,7 @@ public final class PlacesClientTest implements FabricClientGameTest {
         if (chests != 1 || boosters < 1) throw new AssertionError(name + " : coffres " + chests + ", boosters " + boosters);
         AABB area = new AABB(at).inflate(32);
         var merchants = level.getEntitiesOfClass(MerchantEntity.class, area);
-        var duelists = level.getEntitiesOfClass(DuelistEntity.class, area, d -> d.entityTags().contains(Places.RESIDENT_TAG));
+        var duelists = level.getEntitiesOfClass(DuelistEntity.class, area, d -> d.entityTags().contains(Places.RESIDENT_TAG) && d.championStep() < 0);
         var anchors = Places.championAnchors(level, area);
         Vec3 center = new Vec3((minX + maxX + 1) / 2.0, at.getY(), (minZ + maxZ + 1) / 2.0);
         Vec3 front = new Vec3(1, 0, 1);                              // ruines : de trois quarts
