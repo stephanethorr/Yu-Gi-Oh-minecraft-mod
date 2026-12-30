@@ -240,6 +240,28 @@ class WsupDTest {
         assertFalse(loaded.canUse(0, set), "il a un Matériel");
     }
 
+    @Test
+    void falconsAreXyzSummonedWithThreeWingedBeastsOfTheirRank() {
+        for (String name : new String[] {BLAZE, REVO}) {
+            RealDuel d = main();
+            CardInstance x = extra(d, name, 0);
+            CardInstance a = d.monster(MIMIC, 0), b = d.monster(VANISH, 0), c = d.monster(SHARP, 0);
+            assertFalse(d.submit(0, new Action.ProcedureSummon(x.uid, List.of(a.uid, b.uid, c.uid), Action.ANY_ZONE)).accepted(),
+                    "Niveau 4 : " + name);
+        }
+        RealDuel d = main();
+        CardInstance blaze = extra(d, BLAZE, 0);
+        CardInstance a = d.monster(SHARP, 0), b = d.monster(SHARP, 0), c = d.monster(SHARP, 0);
+        CardInstance mimic = d.hand(MIMIC, 0);
+        normal(d, 0, mimic);
+        d.settle();
+        d.activate(0, mimic, "mimic_levels");
+        d.settle();
+        d.ok(0, new Action.ProcedureSummon(blaze.uid, List.of(a.uid, b.uid, c.uid), Action.ANY_ZONE));
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, blaze), "Niveau 4 + 1");
+    }
+
     // ------------------------------------------------------------ Yosenju
 
     @Test

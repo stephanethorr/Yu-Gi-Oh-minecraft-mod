@@ -13,6 +13,7 @@ import com.ygocraft.engine.effect.EffectParts.RestrictionKind;
 import com.ygocraft.engine.effect.EffectParts.Targeting;
 import com.ygocraft.engine.effect.EffectType;
 import com.ygocraft.engine.effect.Filters;
+import com.ygocraft.engine.effect.EffectParts.MonsterThreat;
 import com.ygocraft.engine.effect.SimpleScript;
 import com.ygocraft.engine.event.DuelEvent;
 import com.ygocraft.engine.phase.DamageStepTiming;
@@ -85,6 +86,7 @@ final class CrosScriptsD {
                 rule("blaze_direct", RestrictionKind.CAN_ATTACK_DIRECTLY,
                         (ctx, c) -> c == ctx.source() && !c.overlayUnits().isEmpty()),
                 on("blaze_strike", EffectType.TRIGGER).optional().allowedInDamageStep()
+                        .threatensMonsters(MonsterThreat.TARGETED_MONSTER).destroysTargets()
                         .when((ctx, e) -> inflictedBySource(ctx, e))
                         .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.MONSTER_ZONE && c.controller() == ctx.opponent()))
                         .resolve(ctx -> {
@@ -92,6 +94,7 @@ final class CrosScriptsD {
                             if (ctx.isStillValidTarget(t)) ctx.destroy(t);
                         }),
                 on("blaze_sweep", EffectType.IGNITION).oncePerTurn().inflictsDamage((ctx, p) -> p == ctx.opponent())
+                        .threatensMonsters(MonsterThreat.ANY_MONSTER)
                         .condition(ctx -> up(ctx.source()) && !specialSummonedFoes(ctx).isEmpty())
                         .cost(Cost.detach(1))
                         .resolve(ctx -> {
@@ -124,6 +127,7 @@ final class CrosScriptsD {
                             if (!v.data.monster().isLink()) ctx.setFinalDef(v, 0);
                         }),
                 on("revo_break", EffectType.IGNITION).oncePerTurn().inflictsDamage((ctx, p) -> p == ctx.opponent())
+                        .threatensMonsters(MonsterThreat.TARGETED_MONSTER).destroysTargets()
                         .condition(ctx -> up(ctx.source()) && ctx.source().overlayUnits().stream()
                                 .anyMatch(c -> c.data.isMonster() && c.data.monster().isXyz() && Filters.isArchetype(c, RAPTOR)))
                         .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.MONSTER_ZONE && c.controller() == ctx.opponent()))
@@ -332,7 +336,7 @@ final class CrosScriptsD {
         add(r, 18386170L,
                 rule("fusion_only", RestrictionKind.SPECIAL_SUMMONED_ONLY_BY, (ctx, by) -> false),
                 rule("pilgrim_veil", RestrictionKind.CANNOT_BE_TARGETED_BY_OPPONENT, Filters.self()),
-                on("pilgrim_draw", EffectType.QUICK).oncePerTurn()
+                on("pilgrim_draw", EffectType.QUICK).oncePerTurn().drawsCards()
                         .condition(ctx -> up(ctx.source()) && !me(ctx).deck().isEmpty())
                         .cost(Cost.sending(Cost.choose("ygocraft.select.send_to_graveyard",
                                 ctx -> me(ctx).hand().stream().filter(c -> Filters.isArchetype(c, ABYSS)).toList(), 1,
@@ -395,6 +399,7 @@ final class CrosScriptsD {
         add(r, 71279983L, uaProcedure("U.A. Dreadnought Dunker"), uaReturns(), uaOnce(),
                 rule("dunk_pierce", RestrictionKind.PIERCING, Filters.self()),
                 on("dunk_break", EffectType.TRIGGER).optional().allowedInDamageStep()
+                        .threatensMonsters(MonsterThreat.TARGETED_MONSTER).destroysTargets().destroysSpellTraps(ctx -> true)
                         .when((ctx, e) -> inflictedBySource(ctx, e))
                         .target(Targeting.exactly(1, (ctx, c) -> c.zone().isOnField()))
                         .resolve(ctx -> {
@@ -509,7 +514,7 @@ final class CrosScriptsD {
 
         // Flowerbot
         add(r, 45010690L,
-                on("flower", EffectType.TRIGGER).allowedInDamageStep()
+                on("flower", EffectType.TRIGGER).allowedInDamageStep().drawsCards()
                         .when(CrosScriptsD::sentToGy)
                         .resolve(ctx -> {
                             if (me(ctx).deck().isEmpty()) { ctx.draw(ctx.controller(), 1); return; }
