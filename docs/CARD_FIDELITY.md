@@ -1503,3 +1503,13 @@ est utilisé d'office.
 | Deux survies au combat par tour | `TWICE_PER_TURN_BATTLE_INDESTRUCTIBLE` | Shield Wing |
 | Jusqu'au prochain combat de ce monstre | `Until.END_OF_NEXT_BATTLE` | Gauntlet Warrior |
 | Effets / nom donnés tant qu'il reste sur le Terrain | `gainEffectsWhileOnField`, `rename` | The Tyrant Neptune, Djinn |
+
+# Duelist Alliance, lot D
+
+| Mécanique | Cartes |
+|---|---|
+| Insensible à tous les effets des cartes adverses (`UNAFFECTED_BY_OPPONENT_CARDS`, lu par `shielded`, restrictions comprises) | Stellarknight Alpha |
+| L’adversaire ne peut rien activer quand vous Invoquez (`OPPONENT_CANNOT_ACTIVATE_ON_OWN_SUMMON`) | Stellarknight Delteros |
+| Monstre Rituel non ciblable par l’autre joueur, sans verrou d’Invocation (`RITUAL_SHIELD_FROM_OTHER_PLAYER`) | Djinn Demolisher of Rituals |
+| « Tant que ce monstre est face recto, vous ne pouvez pas Invoquer… » (`restrictUntilEndOfTurn` + `Integer.MAX_VALUE`, filtre sur le monstre) | Satellarknight Skybridge |
+| Bonus « par Matériel » sur chaque monstre : une `StatAura` par bit du nombre | Hexatellarknight |

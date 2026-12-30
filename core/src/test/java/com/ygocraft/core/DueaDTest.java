@@ -533,4 +533,28 @@ class DueaDTest {
         d.settle();
         assertEquals(0, d.handSize(0));
     }
+
+    @Test
+    void supplySquadCountsTokensAndBattleDestruction() {
+        RealDuel d = main();
+        field(d, SQUAD, 0);
+        CardInstance goat = d.hand("Scapegoat", 0), hole = d.hand("Dark Hole", 0);
+        d.activate(0, goat);
+        d.settle();
+        d.activate(0, hole);
+        d.settle();
+        assertEquals(1, d.handSize(0), "Jetons détruits");
+    }
+
+    @Test
+    void supplySquadDrawsOnBattleLoss() {
+        RealDuel d = turn(2);
+        emptyHand(d, 0);
+        emptyHand(d, 1);
+        field(d, SQUAD, 0);
+        CardInstance beaver = d.monster(BEAVER, 0), elf = d.monster(ELF, 1);
+        attack(d, elf, beaver);
+        d.settle();
+        assertEquals(1, d.handSize(0));
+    }
 }

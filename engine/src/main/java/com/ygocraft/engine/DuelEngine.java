@@ -10619,6 +10619,7 @@ public final class DuelEngine {
             return true;
         }
         @Override public boolean attachMaterial(CardInstance card, CardInstance xyz) {
+            if (shielded(card)) return false;
             if (xyz.zone() != ZoneType.MONSTER_ZONE || !xyz.data.monster().isXyz()) return false;
             ZoneType from = card.zone();
             if (from.isOnField()) onLeaveField(card);
