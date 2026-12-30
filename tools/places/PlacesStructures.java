@@ -9,7 +9,7 @@ import java.util.Map;
 import java.util.zip.GZIPOutputStream;
 
 /**
- * Dessine les trois « lieux » (boutique de cartes, arène de duel, ruines) et écrit leurs modèles de structure dans
+ * Dessine les quatre « lieux » (boutique de cartes, arène de duel, ruines, zone de duel) et écrit leurs modèles de structure dans
  * mod/src/main/resources/data/ygocraft/structure/places/. À relancer après une retouche, depuis la racine du dépôt :
  * {@code java tools/places/PlacesStructures.java}. Repères : x vers l'est, y vers le haut (0 = le sol), z vers le sud
  * (les entrées sont au sud).
@@ -23,6 +23,7 @@ public class PlacesStructures {
         shop().write(dir.resolve("shop.nbt"));
         arena().write(dir.resolve("arena.nbt"));
         ruins().write(dir.resolve("ruins.nbt"));
+        zone().write(dir.resolve("zone.nbt"));
     }
 
     static Model shop() {
@@ -171,6 +172,61 @@ public class PlacesStructures {
         m.entity(c + 0.5, 2, c - 2.5, 0f, Map.of("id", "ygocraft:duelist", "Tags", List.of("ygocraft.places.resident"),
                 "PersistenceRequired", (byte) 1));
         return m;
+    }
+
+    /** Plateforme de duel surélevée : camp bleu au nord, camp rouge au sud, terrain en dalles de verre. */
+    static Model zone() {
+        Model m = new Model(15, 13, 31);
+        m.fill(0, 1, 0, 14, 12, 30, "air");
+        for (int x = 2; x <= 12; x++) for (int z = 5; z <= 25; z++) {
+            if ((x == 2 || x == 12) && (z == 5 || z == 25)) continue;                    // coins coupés
+            String camp = z <= 8 ? "blue_concrete" : z >= 22 ? "red_concrete" : "light_gray_concrete";
+            m.set(x, 0, z, "polished_deepslate");
+            m.set(x, 1, z, "gray_concrete");
+            m.set(x, 2, z, camp);
+            boolean edge = x == 2 || x == 12 || z <= 8 || z >= 22;
+            if (edge) m.set(x, 1, z, camp);
+            // terrain : dalles de verre sur fond sombre, joints clairs
+            m.set(x, 3, z, edge ? camp : (x - 3) % 3 == 2 || (z - 9) % 4 == 3 ? "smooth_stone" : "light_gray_stained_glass");
+            if (!edge) m.set(x, 2, z, x % 3 == 1 && z % 4 == 1 ? "sea_lantern" : "polished_deepslate");
+        }
+        // emblème maison sur les deux grands flancs : une carte entre deux traits
+        for (int x : new int[] {2, 12}) {
+            m.fill(x, 1, 14, x, 3, 16, "black_concrete");
+            m.set(x, 2, 15, "gold_block");
+            for (int z : new int[] {11, 12, 18, 19}) m.set(x, 2, z, "black_concrete");
+        }
+        camp(m, 8, 5, "blue_concrete", "light_blue_concrete", "south");
+        camp(m, 22, 25, "red_concrete", "pink_concrete", "north");
+        // escaliers d'accès, à chaque bout
+        for (int i = 0; i < 4; i++) for (int x = 6; x <= 8; x++) {
+            if (i > 0) { m.fill(x, 1, 1 + i, x, i, 1 + i, "gray_concrete"); m.fill(x, 1, 29 - i, x, i, 29 - i, "gray_concrete"); }
+            m.set(x, 1 + i, 1 + i, "polished_andesite_stairs", "facing", "south");
+            m.set(x, 1 + i, 29 - i, "polished_andesite_stairs", "facing", "north");
+        }
+        // quatre mâts lumineux
+        for (int x : new int[] {1, 13}) for (int z : new int[] {5, 25}) {
+            String color = z == 5 ? "blue_concrete" : "red_concrete", light = z == 5 ? "pearlescent_froglight" : "ochre_froglight";
+            m.fill(x, 0, z, x, 6, z, "andesite_wall");
+            m.set(x, 7, z, color);
+            m.fill(x, 8, z - 1, x, 11, z + 1, color);
+            m.fill(x, 9, z, x, 11, z, light);
+        }
+        m.set(7, 4, 15, "ygocraft:duel_table");
+        m.chest(5, 5, 24, "north", "zone");
+        m.entity(7.5, 4, 11.5, 0f, Map.of("id", "ygocraft:duelist", "Tags", List.of("ygocraft.places.resident"),
+                "PersistenceRequired", (byte) 1));
+        return m;
+    }
+
+    /** Un bout de la zone : sol du camp surélevé et pupitre du duelliste, {@code front} = rangée côté terrain. */
+    static void camp(Model m, int front, int back, String color, String stripe, String facing) {
+        int step = front < back ? 1 : -1;                    // du terrain vers l'extérieur
+        for (int x = 4; x <= 10; x++) for (int z = front; z != back + step; z += step) m.set(x, 4, z, color);
+        for (int x = 4; x <= 10; x++) m.set(x, 5, front, x % 2 == 0 ? stripe : color);
+        for (int x = 5; x <= 9; x++) m.set(x, 6, front, x % 2 == 0 ? stripe : color);
+        m.set(7, 6, front + step, "polished_blackstone_stairs", "facing", facing, "half", "top");     // pupitre
+        for (int x : new int[] {4, 10}) m.fill(x, 5, front + step, x, 5, front + 2 * step, "iron_bars");
     }
 
     /** Matériau varié mais toujours le même d'une génération à l'autre. */

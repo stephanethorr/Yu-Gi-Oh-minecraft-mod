@@ -36,7 +36,7 @@ public final class PlacesClientTest implements FabricClientGameTest {
             villagerTakesJob(ctx, world);
             world.getServer().runOnServer(server -> run(server, "gamemode spectator @a"));
             BlockPos spawn = world.getServer().computeOnServer(server -> player(server).blockPosition());
-            String[] names = {"shop", "arena", "ruins"};
+            String[] names = {"shop", "arena", "ruins", "zone"};
             for (int i = 0; i < names.length; i++) {
                 String name = names[i];
                 BlockPos at = spawn.offset((i + 1) * 96, 0, 0);
@@ -91,7 +91,7 @@ public final class PlacesClientTest implements FabricClientGameTest {
                 ServerLevel level = server.overworld();
                 var registry = level.registryAccess().lookupOrThrow(Registries.STRUCTURE);
                 StringBuilder out = new StringBuilder();
-                for (String name : new String[] {"shop", "arena", "ruins"}) {
+                for (String name : new String[] {"shop", "arena", "ruins", "zone"}) {
                     var structure = registry.getOrThrow(ResourceKey.create(Registries.STRUCTURE,
                             Identifier.fromNamespaceAndPath("ygocraft", "places/" + name)));
                     var hit = level.getChunkSource().getGenerator().findNearestMapStructure(level,
@@ -146,13 +146,17 @@ public final class PlacesClientTest implements FabricClientGameTest {
                     throw new AssertionError("Arène : tables " + tables + ", duellistes " + duelists + ", repères " + anchors.size());
                 front = center.subtract(anchors.getFirst().position()).multiply(1, 0, 1);
             }
+            case "zone" -> {
+                if (tables != 1 || duelists.size() != 1) throw new AssertionError("Zone de duel : tables " + tables + ", duellistes " + duelists);
+                front = maxX - minX < maxZ - minZ ? new Vec3(1, 0, 0.45) : new Vec3(0.45, 0, 1);   // de flanc, un peu de biais
+            }
             default -> {
                 if (tables != 1) throw new AssertionError("Ruines : tables " + tables);
             }
         }
         front = front.normalize();
-        double dist = switch (name) { case "arena" -> 23; case "shop" -> 15; default -> 12; };
-        double height = switch (name) { case "arena" -> 19; case "shop" -> 8; default -> 7; };
+        double dist = switch (name) { case "arena" -> 23; case "shop" -> 15; case "zone" -> 24; default -> 12; };
+        double height = switch (name) { case "arena" -> 19; case "shop" -> 8; case "zone" -> 14; default -> 7; };
         Vec3 eye = center.add(front.scale(dist)).add(0, height, 0);
         double yaw = Math.toDegrees(Math.atan2(front.x, -front.z));
         double pitch = Math.toDegrees(Math.atan2(height - 1, dist));
