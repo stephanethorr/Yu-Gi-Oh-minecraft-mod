@@ -1798,6 +1798,7 @@
   "ygocraft.ui.action.activate.bomb": "Destroy a card",
   "ygocraft.ui.action.activate.grave_drop#grave": "Summon it",
   "ygocraft.ui.action.activate.grave_drop#hand": "Summon it",
+  "ygocraft.select.send_instead_group": "Send this card to the GY to save your monsters? (none allowed)",
   "ygocraft.select.detach_save": "Which monster do you save by detaching 1 Xyz Material? (none = none)",
   "ygocraft.ui.action.activate.egg#damage": "800 damage",
   "ygocraft.ui.action.activate.egg#level": "Level 8",

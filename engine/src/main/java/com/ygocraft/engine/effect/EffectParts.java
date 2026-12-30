@@ -1298,6 +1298,18 @@ public final class EffectParts {
         SYNCHRO_HAND_PARTNER,
         /** règle du Matériel : à l'Invocation du Synchro, l'adversaire n'active ni carte ni effet (Kogarashi) */
         SYNCHRO_SILENCES,
+        /** Matériel de Synchro : le monstre Synchro gagne 500 ATK/DEF (Suanni) */
+        SYNCHRO_BONUS_500,
+        /** Matériel de Synchro : le monstre Synchro ne peut pas être détruit au combat (Bi'an) */
+        SYNCHRO_BATTLE_GUARD,
+        /** Matériel de Synchro : le monstre Synchro n'est pas affecté par les Pièges (Bixi) */
+        SYNCHRO_TRAP_IMMUNE,
+        /** Matériel de Synchro : le monstre Synchro n'est pas affecté par les Magies (Pulao) */
+        SYNCHRO_SPELL_IMMUNE,
+        /** « If [filtre] would be destroyed, you can send this card to the GY instead » : un envoi sauve toute la destruction simultanée (Yang Zing Prana) */
+        SENT_INSTEAD_OF_DESTRUCTION_GROUP,
+        /** l'adversaire du contrôleur de la source ne peut pas Poser de monstre ; filtre non utilisé (Yang Zing Prana) */
+        OPPONENT_CANNOT_SET_MONSTERS,
         // ---- TSHD / 2010, lot F ----
         /** règle de la carte elle-même : deux fois par tour non détruite au combat (Shield Wing) */
         TWICE_PER_TURN_BATTLE_INDESTRUCTIBLE,

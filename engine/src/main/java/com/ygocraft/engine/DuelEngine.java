@@ -119,6 +119,9 @@ public final class DuelEngine {
     private int mutedPlayer = -1;                                                  // n'active rien jusqu'à l'état libre (Kogarashi)
     /** Dernier ajout du Deck à la main par un effet : uid → {incarnation, carte de l'effet}. */
     private final Map<Integer, Object[]> addedFromDeck = new HashMap<>();
+    /** uid → incarnation et règles que les Matériels ont données à ce Synchro (Yang Zing) ; perdues face verso. */
+    private final Map<Integer, Map.Entry<Integer, java.util.EnumSet<EffectParts.RestrictionKind>>> materialRules = new HashMap<>();
+    private final Map<Integer, Integer> normalOrSpecialTurn = new HashMap<>();       // uid → tour (hors Flip)
     private final Map<Integer, Integer> synchroPiercing = new HashMap<>();           // uid → incarnation (Needle Soldier)
     private final Map<Integer, int[]> synchroGuards = new HashMap<>();              // uid → {incarnation, tour d'utilisation, perte d'ATK/DEF}
     private final Map<Integer, int[]> lentMaterials = new HashMap<>();             // uid → {incarnation, tour, joueur} (Synchro Material)
@@ -536,7 +539,7 @@ public final class DuelEngine {
         if (!set && levelLocked(c, player)) return E_SUMMON_FORBIDDEN;
         if (summonLocked(player) || opponentForbids(player, EffectParts.RestrictionKind.OPPONENT_CANNOT_SUMMON_OR_SET_MONSTERS))
             return E_SUMMON_FORBIDDEN;                                           // Non Aggression Area, Judgment of the Pharaoh (Pose comprise)
-        if (set && cannotSet(player)) return E_SUMMON_FORBIDDEN;                 // Searchlightman
+        if (set && (cannotSet(player) || monsterSetForbidden(player))) return E_SUMMON_FORBIDDEN;                 // Searchlightman
         if (!set && (restricted(c, EffectParts.RestrictionKind.NO_NORMAL_SUMMON)                           // Narrow Pass
                 || hasOwnRule(c, EffectParts.RestrictionKind.NO_NORMAL_SUMMON))) return E_SUMMON_FORBIDDEN;   // « (but can be Normal Set) »
         if (!set && !summonConditionMet(c, player)) return E_SUMMON_FORBIDDEN;     // Guardians (la Pose reste permise)
@@ -1190,7 +1193,9 @@ public final class DuelEngine {
         for (CardInstance c : mats)
             for (EffectParts.RestrictionKind k : List.of(EffectParts.RestrictionKind.SYNCHRO_BONUS_ATK_300,
                     EffectParts.RestrictionKind.SYNCHRO_GUARD, EffectParts.RestrictionKind.SYNCHRO_HAND_PARTNER,
-                    EffectParts.RestrictionKind.SYNCHRO_PIERCING, EffectParts.RestrictionKind.SYNCHRO_SILENCES))
+                    EffectParts.RestrictionKind.SYNCHRO_PIERCING, EffectParts.RestrictionKind.SYNCHRO_SILENCES,
+                    EffectParts.RestrictionKind.SYNCHRO_BONUS_500, EffectParts.RestrictionKind.SYNCHRO_BATTLE_GUARD,
+                    EffectParts.RestrictionKind.SYNCHRO_TRAP_IMMUNE, EffectParts.RestrictionKind.SYNCHRO_SPELL_IMMUNE))
                 if (c.zone() == ZoneType.MONSTER_ZONE && !effectsNegated(c) && hasOwnRule(c, k)) out.add(k);
         return out;
     }
@@ -1202,12 +1207,31 @@ public final class DuelEngine {
             case SYNCHRO_BONUS_ATK_300 -> new Ctx(m, player, List.of()).modifyStats(m, 300, 0);
             case SYNCHRO_GUARD -> synchroGuards.put(m.uid, new int[]{m.incarnation(), -1, 400});
             case SYNCHRO_PIERCING -> synchroPiercing.put(m.uid, m.incarnation());
+            case SYNCHRO_BONUS_500 -> new Ctx(m, player, List.of()).modifyStats(m, 500, 500);
+            case SYNCHRO_BATTLE_GUARD -> grantMaterialRule(m, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_BATTLE);
+            case SYNCHRO_TRAP_IMMUNE -> grantMaterialRule(m, EffectParts.RestrictionKind.UNAFFECTED_BY_TRAPS);
+            case SYNCHRO_SPELL_IMMUNE -> grantMaterialRule(m, EffectParts.RestrictionKind.UNAFFECTED_BY_SPELLS);
             case SYNCHRO_SILENCES -> mutedPlayer = mutedPlayer == MUTE_ALL ? MUTE_ALL : DuelState.opponentOf(player);
             default -> {
                 negatedVictims.put(m.uid, m.incarnation());
                 banishOnLeave.put(m.uid, m.incarnation());
             }
         }
+    }
+
+    private void grantMaterialRule(CardInstance m, EffectParts.RestrictionKind kind) {
+        var e = materialRules.get(m.uid);
+        if (e == null || e.getKey() != m.incarnation()) {
+            e = Map.entry(m.incarnation(), java.util.EnumSet.noneOf(EffectParts.RestrictionKind.class));
+            materialRules.put(m.uid, e);
+        }
+        e.getValue().add(kind);
+    }
+
+    private boolean materialRule(CardInstance c, EffectParts.RestrictionKind kind) {
+        if (materialRules.isEmpty()) return false;
+        var e = materialRules.get(c.uid);
+        return e != null && e.getKey() == c.incarnation() && c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp() && e.getValue().contains(kind);
     }
 
     private void recordSynchroMaterials(CardInstance synchro, List<CardInstance> mats) {
@@ -1900,6 +1924,18 @@ public final class DuelEngine {
     private boolean controllerRule(int player, EffectParts.RestrictionKind kind) {
         for (CardInstance src : state.allCards())
             if (src.controller() == player && src.zone().isOnField() && src.isFaceUp() && hasOwnRule(src, kind) && !effectsNegated(src)) return true;
+        return false;
+    }
+
+    /** Yang Zing Prana : la règle de l'adversaire interdit de Poser un monstre (son filtre dit quand elle vaut). */
+    private boolean monsterSetForbidden(int player) {
+        for (CardInstance src : state.allCards()) {
+            if (src.controller() == player || !src.zone().isOnField() || !src.isFaceUp()
+                    || !hasOwnRule(src, EffectParts.RestrictionKind.OPPONENT_CANNOT_SET_MONSTERS) || effectsNegated(src)) continue;
+            for (EffectDefinition e : effectsOf(src))
+                if (e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.OPPONENT_CANNOT_SET_MONSTERS
+                        && e.restriction().affected().test(new Ctx(src, src.controller(), List.of()), src)) return true;
+        }
         return false;
     }
 
@@ -4280,6 +4316,7 @@ public final class DuelEngine {
 
     private String substitutePrompt(CardInstance victim, List<CardInstance> subs) {
         if (subs.size() == 1 && subs.getFirst() == victim) return "ygocraft.select.pay_500_instead";
+        if (subs.stream().allMatch(s -> hasOwnRule(s, EffectParts.RestrictionKind.SENT_INSTEAD_OF_DESTRUCTION_GROUP))) return "ygocraft.select.send_instead_group";
         return subs.stream().allMatch(s -> canHostInstead(s, victim)) ? "ygocraft.select.equip_instead" : "ygocraft.select.destroy_instead";
     }
 
@@ -4368,7 +4405,8 @@ public final class DuelEngine {
                     || e.restriction().kind() == EffectParts.RestrictionKind.OPTIONAL_DESTROYED_INSTEAD_BY_EFFECT
                     || e.restriction().kind() == EffectParts.RestrictionKind.SENT_INSTEAD_OF_LONE_MONSTER && destroyGroup.size() <= 1
                     || e.restriction().kind() == EffectParts.RestrictionKind.SENT_INSTEAD_OF_ONE_DESTRUCTION && destroyGroup.size() <= 1
-                            && !bothBattlersDie())
+                            && !bothBattlersDie()
+                    || e.restriction().kind() == EffectParts.RestrictionKind.SENT_INSTEAD_OF_DESTRUCTION_GROUP && destroyGroup.size() <= 1)
                     && e.restriction().affected().test(new Ctx(guard, guard.controller(), List.of()), m)) return true;
         return false;
     }
@@ -4480,6 +4518,9 @@ public final class DuelEngine {
                 if (!guard.overlayUnits().isEmpty() && detachGuards(guard, m)) out.addAll(guard.overlayUnits());
         for (CardInstance guard : state.player(m.controller()).spellTraps())        // Pyramid of Wonders
             if (guard.isFaceUp() && hasOwnRule(guard, EffectParts.RestrictionKind.SENT_INSTEAD_OF_LONE_MONSTER) && optionalGuard(guard, m)
+                    && !out.contains(guard)) out.add(guard);
+        for (CardInstance guard : state.player(m.controller()).spellTraps())        // Yang Zing Prana (groupe : voir sendToSave)
+            if (guard.isFaceUp() && hasOwnRule(guard, EffectParts.RestrictionKind.SENT_INSTEAD_OF_DESTRUCTION_GROUP) && optionalGuard(guard, m)
                     && !out.contains(guard)) out.add(guard);
         for (int p = 0; p < 2; p++)                                                 // Sinister Yorishiro : des deux côtés
             for (CardInstance guard : state.player(p).spellTraps())
@@ -4796,7 +4837,10 @@ public final class DuelEngine {
             else if (ev instanceof DuelEvent.MonsterSet ms) noteArrival(ms.uid());
             else if (ev instanceof DuelEvent.SpellTrapSet ss) noteArrival(ss.uid());
             else if (ev instanceof DuelEvent.Summoned s && state.card(s.uid()) != null) {
-                if (s.type() != SummonType.FLIP) noteArrival(s.uid());
+                if (s.type() != SummonType.FLIP) {
+                    noteArrival(s.uid());
+                    normalOrSpecialTurn.put(s.uid(), state.turnNumber());
+                }
                 turnSummons.put(s.uid(), new int[]{state.card(s.uid()).incarnation(), state.turnNumber(), s.type().isSpecial() ? 1 : 0});
                 lastSummonTurn[s.player()] = state.turnNumber();
                 countSummon(s.player());
@@ -5753,6 +5797,7 @@ public final class DuelEngine {
 
     private static final String NEW_ATTRIBUTE = "shown_new_attribute";
     private final Map<Integer, int[]> attributeChanges = new HashMap<>(); // uid → {incarnation, ordre, Attribut, dernier tour}
+    private final Map<Integer, Map<com.ygocraft.engine.card.MonsterRace, Integer>> synchroRaceAttributes = new HashMap<>(); // Type → Attributs d'origine (bits)
     private final Map<Integer, Integer> synchroAttributes = new HashMap<>(); // uid du Synchro → Attributs des non-Syntoniseurs (bits)
     private final Map<Integer, List<int[]>> procedureBanished = new HashMap<>(); // uid → {uid banni, incarnation, position}
 
@@ -5761,6 +5806,10 @@ public final class DuelEngine {
         for (CardInstance c : mats)
             if (!c.data.monster().isTuner() && counter(c, EffectContext.TUNER_COUNTER) == 0) mask |= 1 << attributeOf(c).ordinal();
         synchroAttributes.put(synchro.uid, mask);
+        var byRace = new java.util.EnumMap<com.ygocraft.engine.card.MonsterRace, Integer>(com.ygocraft.engine.card.MonsterRace.class);
+        for (CardInstance c : mats)
+            byRace.merge(raceOf(c), 1 << c.data.monster().attribute().ordinal(), (a, b) -> a | b);
+        synchroRaceAttributes.put(synchro.uid, byRace);
     }
 
     private final Map<Integer, int[]> attributeStamps = new HashMap<>(); // uid → {incarnation, ordre, Attribut}
@@ -6315,7 +6364,7 @@ public final class DuelEngine {
     }
 
     private int restrictions(CardInstance target, EffectParts.RestrictionKind kind) {
-        int n = 0;
+        int n = materialRule(target, kind) ? 1 : 0;
         for (Object[] f : floatingRestrictions)                  // « this turn » (A Feint Plan), même source partie
             if ((int) f[0] >= state.turnNumber() && f[1] == kind && !shieldedFrom(target, (CardInstance) f[3])
                     && ((EffectParts.CardFilter) f[2]).test(new Ctx((CardInstance) f[3], (int) f[4], List.of()), target)
@@ -6350,7 +6399,7 @@ public final class DuelEngine {
         Object[] other = trap == null || !trap.data.isTrap() ? null : otherSpellTrapShield(target);
         if (other != null && other[2] != trap) return true;
         return trap != null && trap != target && trap.data.isTrap() && target.zone() == ZoneType.MONSTER_ZONE && target.isFaceUp()
-                && kind != EffectParts.RestrictionKind.UNAFFECTED_BY_TRAPS && hasOwnRule(target, EffectParts.RestrictionKind.UNAFFECTED_BY_TRAPS)
+                && kind != EffectParts.RestrictionKind.UNAFFECTED_BY_TRAPS && (materialRule(target, EffectParts.RestrictionKind.UNAFFECTED_BY_TRAPS) || hasOwnRule(target, EffectParts.RestrictionKind.UNAFFECTED_BY_TRAPS))
                 && restricted(target, EffectParts.RestrictionKind.UNAFFECTED_BY_TRAPS);
     }
 
@@ -6378,6 +6427,7 @@ public final class DuelEngine {
      * un bonus déjà effacé.
      */
     private void turnFaceDown(CardInstance c) {
+        materialRules.remove(c.uid);                        // Matériels de Synchro : perdu face verso
         negatedVictims.remove(c.uid);                       // une annulation ne survit pas au retournement face verso
         levelThisTurn.remove(c.uid);
         attributeChanges.remove(c.uid);                     // l'Attribut changé se perd face verso
@@ -7027,7 +7077,7 @@ public final class DuelEngine {
 
     /** Ce monstre face recto n'est pas affecté par les effets des Pièges (Skill Drain compris). */
     private boolean ignoresTraps(CardInstance c) {
-        return c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp() && (immuneNow(c) || otherSpellTrapShield(c) != null || hasOwnRule(c, EffectParts.RestrictionKind.UNAFFECTED_BY_TRAPS)
+        return c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp() && (immuneNow(c) || otherSpellTrapShield(c) != null || materialRule(c, EffectParts.RestrictionKind.UNAFFECTED_BY_TRAPS) || hasOwnRule(c, EffectParts.RestrictionKind.UNAFFECTED_BY_TRAPS)
                 && !effectsNegatedBesidesSkillDrain(c) && !negatedThisTurnByFilter(c)
                 || trapAura(c));
     }
@@ -7154,7 +7204,7 @@ public final class DuelEngine {
     private boolean negatedThisTurnByFilter(CardInstance c) {
         for (Object[] f : floatingRestrictions)
             if ((int) f[0] >= state.turnNumber() && f[1] == EffectParts.RestrictionKind.NEGATE_EFFECTS_THIS_TURN
-                    && !(((CardInstance) f[3]).data.isTrap() && hasOwnRule(c, EffectParts.RestrictionKind.UNAFFECTED_BY_TRAPS))
+                    && !(((CardInstance) f[3]).data.isTrap() && (materialRule(c, EffectParts.RestrictionKind.UNAFFECTED_BY_TRAPS) || hasOwnRule(c, EffectParts.RestrictionKind.UNAFFECTED_BY_TRAPS)))
                     && ((EffectParts.CardFilter) f[2]).test(new Ctx((CardInstance) f[3], (int) f[4], List.of()), c)) return true;
         return false;
     }
@@ -7726,6 +7776,7 @@ public final class DuelEngine {
             exposed.removeIf(c -> restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_EFFECT));   // Energy Bravery part aussi
             exposed.removeAll(savedByShine(exposed));                                                          // Lightsworn Sanctuary
             try {
+                if (exposed.size() > 1) sendToSave(exposed);
                 if (exposed.size() > 1) detachToSave(exposed);
                 if (exposed.size() > 1) exposed.forEach(c -> askPlaceAsSpell(c, true));
                 exposed.forEach(one);
@@ -7742,6 +7793,22 @@ public final class DuelEngine {
         }
 
         /** Lead Yoke, destruction simultanée : on choisit AVANT toute destruction lequel des monstres un Matériel sauve. */
+        /** Yang Zing Prana : une carte envoyée au Cimetière sauve tous les monstres concernés de la destruction simultanée. */
+        private void sendToSave(List<CardInstance> exposed) {
+            for (int p = 0; p < 2; p++)
+                for (CardInstance guard : List.copyOf(state.player(p).spellTraps())) {
+                    if (!guard.isFaceUp() || doomed.contains(guard.uid) || exposed.contains(guard)
+                            || !hasOwnRule(guard, EffectParts.RestrictionKind.SENT_INSTEAD_OF_DESTRUCTION_GROUP) || effectsNegated(guard)) continue;
+                    int owner = p;
+                    List<CardInstance> saved = exposed.stream().filter(m -> m.controller() == owner && effectsOf(guard).stream()
+                            .anyMatch(e -> e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.SENT_INSTEAD_OF_DESTRUCTION_GROUP
+                                    && e.restriction().affected().test(new Ctx(guard, guard.controller(), List.of()), m))).toList();
+                    if (saved.isEmpty() || mayAsk() && select(p, "ygocraft.select.send_instead_group", List.of(guard), 0, 1).isEmpty()) continue;
+                    DuelEngine.this.moveCard(guard, ZoneType.GRAVEYARD, -1);
+                    exposed.removeAll(saved);
+                }
+        }
+
         private void detachToSave(List<CardInstance> doomed) {
             for (int p = 0; p < 2; p++)
                 for (CardInstance guard : List.copyOf(state.player(p).monsters())) {
@@ -8448,6 +8515,10 @@ public final class DuelEngine {
             return s != null && s[0] == c.incarnation() && s[1] == state.turnNumber();
         }
 
+        @Override public boolean normalOrSpecialSummonedThisTurn(CardInstance c) {
+            return summonedThisTurn(c) && Integer.valueOf(state.turnNumber()).equals(normalOrSpecialTurn.get(c.uid));
+        }
+
         @Override public com.ygocraft.engine.card.Attribute attribute(CardInstance c) { return attributeOf(c); }
 
         @Override public boolean hasAttribute(CardInstance c, com.ygocraft.engine.card.Attribute a) {
@@ -8467,6 +8538,11 @@ public final class DuelEngine {
         @Override public void changeAttribute(CardInstance c, com.ygocraft.engine.card.Attribute a, boolean thisTurnOnly) {
             attributeChanges.put(c.uid, new int[]{c.incarnation(), ++clock, a.ordinal(), thisTurnOnly ? state.turnNumber() : Integer.MAX_VALUE});
             if (!thisTurnOnly) setCardCounter(c, NEW_ATTRIBUTE, a.ordinal() + 1);     // marqueur à l'écran
+        }
+
+        @Override public int synchroMaterialAttributeCount(CardInstance synchro, com.ygocraft.engine.card.MonsterRace race) {
+            if (!Integer.valueOf(synchro.incarnation()).equals(synchroSummoned.get(synchro.uid))) return 0;
+            return Integer.bitCount(synchroRaceAttributes.getOrDefault(synchro.uid, Map.of()).getOrDefault(race, 0));
         }
 
         @Override public boolean synchroUsedAttribute(CardInstance synchro, com.ygocraft.engine.card.Attribute a) {

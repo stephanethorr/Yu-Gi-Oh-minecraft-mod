@@ -1798,6 +1798,7 @@
   "ygocraft.ui.action.activate.bomb": "Détruire",
   "ygocraft.ui.action.activate.grave_drop#grave": "L'Invoquer",
   "ygocraft.ui.action.activate.grave_drop#hand": "L'Invoquer",
+  "ygocraft.select.send_instead_group": "Envoyer cette carte au Cimetière pour sauver vos monstres ? (aucune possible)",
   "ygocraft.select.detach_save": "Quel monstre sauver en détachant 1 Matériel Xyz ? (aucun possible)",
   "ygocraft.ui.action.activate.egg#damage": "800 dommages",
   "ygocraft.ui.action.activate.egg#level": "Niveau 8",
