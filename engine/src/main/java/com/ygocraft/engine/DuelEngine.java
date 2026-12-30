@@ -1320,8 +1320,7 @@ public final class DuelEngine {
         if (pendingBanishProcedureUid >= 0) {                 // « un de chaque » (The Atmosphere) : mêmes règles qu'à la réponse
             CardInstance m = state.card(pendingBanishProcedureUid);
             var proc = summonProcedureOf(m.data);
-            return proc.eachMatched(new Ctx(m, m.controller(), List.of()), uids.stream().map(state::card).toList())
-                    && (!hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_CHECKS_CHOSEN) || minimalMaterials(m, m.controller(), proc, uids));
+            return procedureSelectionAllowed(m, m.controller(), proc, uids);
         }
         if (pendingAfterCost == null) return true;
         CardInstance c = (CardInstance) pendingAfterCost[0];
@@ -1729,6 +1728,16 @@ public final class DuelEngine {
         List<CardInstance> chosen = uids.stream().map(state::card).toList();
         return proc.materials().test(ctx, chosen) && chosen.stream().noneMatch(x ->
                 proc.materials().test(ctx, chosen.stream().filter(c -> c != x).toList()));
+    }
+
+    /** Règle d'ensemble des cartes payées pour une procédure : mêmes conditions à la réponse et pour les bots (zone comprise). */
+    private boolean procedureSelectionAllowed(CardInstance m, int player, EffectParts.SummonProcedure proc, List<Integer> uids) {
+        List<CardInstance> chosen = uids.stream().map(state::card).toList();
+        return proc.eachMatched(new Ctx(m, player, List.of()), chosen)
+                && (!hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_CHECKS_CHOSEN) || minimalMaterials(m, player, proc, uids))
+                && (!hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_DISTINCT_NAMES)
+                || chosen.stream().map(c -> c.data.name()).distinct().count() == chosen.size())
+                && procedureZone(player, (int) chosen.stream().filter(c -> c.zone() == ZoneType.MONSTER_ZONE && c.controller() == player).count());
     }
 
     /** {@code probe} : vérifie seulement que les cartes à payer existent, sans ouvrir la demande (marqueur de l'écran). */
@@ -3429,11 +3438,7 @@ public final class DuelEngine {
         if (pendingBanishProcedureUid >= 0) {                 // cartes bannies pour Invoquer ce monstre depuis la main
             CardInstance m = state.card(pendingBanishProcedureUid);
             var proc = summonProcedureOf(m.data);
-            if (!proc.eachMatched(new Ctx(m, player, List.of()), uids.stream().map(state::card).toList())
-                    || hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_CHECKS_CHOSEN) && !minimalMaterials(m, player, proc, uids)
-                    || hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_DISTINCT_NAMES)
-                    && uids.stream().map(u -> state.card(u).data.name()).distinct().count() != uids.size()
-                    || !procedureZone(player, (int) uids.stream().map(state::card).filter(c -> c.zone() == ZoneType.MONSTER_ZONE && c.controller() == player).count())) {
+            if (!procedureSelectionAllowed(m, player, proc, uids)) {
                 pendingSelect = s;
                 return E_BAD_SELECTION;
             }
