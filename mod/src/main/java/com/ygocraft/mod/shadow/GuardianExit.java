@@ -3,6 +3,14 @@ package com.ygocraft.mod.shadow;
 import com.ygocraft.core.shadow.ShadowRules;
 import com.ygocraft.mod.entity.ShadowGuardianEntity;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.GlobalPos;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.item.component.LodestoneTracker;
+import java.util.Optional;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -21,6 +29,11 @@ public final class GuardianExit implements ShadowExit {
 
     @Override
     public void explain(ServerPlayer player, ShadowStore.Prisoner prisoner, ShadowRules.Settings s) {
+        point(player);
+    }
+
+    /** Dit où attend le Gardien et donne la boussole qui y mène (reprise à la sortie). */
+    static void point(ServerPlayer player) {
         BlockPos found = player.level().findNearestMapStructure(SANCTUARY, player.blockPosition(), 100, false);
         if (found == null) {                                   // monde sans structures : le Gardien vient à lui
             BlockPos near = player.blockPosition().relative(player.getDirection(), 4);
@@ -31,6 +44,7 @@ public final class GuardianExit implements ShadowExit {
                 player.sendSystemMessage(Component.translatable("ygocraft.shadow.hint.guardian_here"));
             return;
         }
+        giveCompass(player, found);
         double dx = found.getX() - player.getX(), dz = found.getZ() - player.getZ();
         String[] dirs = {"e", "se", "s", "sw", "w", "nw", "n", "ne"};                 // est = +x, sud = +z
         String dir = dirs[Math.floorMod((int) Math.round(Math.atan2(dz, dx) / (Math.PI / 4)), 8)];
@@ -42,6 +56,31 @@ public final class GuardianExit implements ShadowExit {
     @Override
     public void tick(ServerPlayer player, ShadowStore.Prisoner prisoner, ShadowRules.Settings s) {
         if (prisoner.seconds() % 2 == 0) summon(player);
+    }
+
+    private static final String COMPASS_TAG = "ygocraft_soul_compass";
+
+    private static boolean isCompass(ItemStack stack) {
+        CustomData data = stack.get(DataComponents.CUSTOM_DATA);
+        return data != null && data.copyTag().contains(COMPASS_TAG);
+    }
+
+    private static void giveCompass(ServerPlayer player, BlockPos sanctuary) {
+        removeCompass(player);                                        // une seule, à jour
+        ItemStack compass = new ItemStack(Items.COMPASS);
+        compass.set(DataComponents.LODESTONE_TRACKER, new LodestoneTracker(
+                Optional.of(GlobalPos.of(ShadowRealm.DIMENSION, sanctuary)), false));
+        compass.set(DataComponents.ITEM_MODEL, net.minecraft.resources.Identifier.fromNamespaceAndPath("ygocraft", "soul_compass"));
+        compass.set(DataComponents.ITEM_NAME, Component.translatable("item.ygocraft.soul_compass"));
+        CompoundTag tag = new CompoundTag();
+        tag.putBoolean(COMPASS_TAG, true);
+        compass.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
+        player.getInventory().add(compass);            // inventaire plein : pas de boussole, /ygo shadow la redonnera
+    }
+
+    static void removeCompass(ServerPlayer player) {
+        var inv = player.getInventory();
+        for (int i = 0; i < inv.getContainerSize(); i++) if (isCompass(inv.getItem(i))) inv.setItem(i, ItemStack.EMPTY);
     }
 
     /** Le prisonnier entre dans un sanctuaire sans Gardien : il y apparaît, devant le portail. */

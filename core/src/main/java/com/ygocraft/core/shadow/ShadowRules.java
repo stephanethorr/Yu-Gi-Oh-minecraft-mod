@@ -4,13 +4,17 @@ package com.ygocraft.core.shadow;
 public final class ShadowRules {
     private ShadowRules() {}
 
-    /** @param duelists des duellistes errants y apparaissent ; @param monsters des monstres y apparaissent */
+    /**
+     * @param duelists     des duellistes errants y apparaissent
+     * @param monsters     des spectres y apparaissent
+     * @param fragmentExit sortir en remettant {@code fragments} fragments d'âme au Gardien
+     */
     public record Settings(boolean enabled, boolean guardianExit, boolean timedExit, int timedExitMinutes,
-                           boolean duelists, boolean monsters) {
-        public static final Settings DEFAULTS = new Settings(true, true, true, 20, true, true);
+                           boolean duelists, boolean monsters, boolean fragmentExit, int fragments) {
+        public static final Settings DEFAULTS = new Settings(true, true, true, 45, true, true, true, 5);
 
         /** Un duel perdu envoie dans le royaume : jamais sans au moins une sortie (on ne reste pas coincé). */
-        public boolean sends() { return enabled && (guardianExit || timedExit); }
+        public boolean sends() { return enabled && (guardianExit || timedExit || fragmentExit); }
 
         public boolean timedExitOpen(long secondsInside) { return timedExit && secondsInside >= timedExitMinutes * 60L; }
     }

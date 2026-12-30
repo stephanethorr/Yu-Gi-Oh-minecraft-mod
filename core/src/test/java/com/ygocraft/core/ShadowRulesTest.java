@@ -15,21 +15,22 @@ class ShadowRulesTest {
     @Test
     void neverSendsWithoutAnExit() {
         assertTrue(Settings.DEFAULTS.sends());
-        assertFalse(new Settings(false, true, true, 20, true, true).sends());
-        assertFalse(new Settings(true, false, false, 20, true, true).sends());
-        assertTrue(new Settings(true, false, true, 20, true, true).sends());
+        assertFalse(new Settings(false, true, true, 20, true, true, false, 5).sends());
+        assertFalse(new Settings(true, false, false, 20, true, true, false, 5).sends());
+        assertTrue(new Settings(true, false, true, 20, true, true, false, 5).sends());
+        assertTrue(new Settings(true, false, false, 20, true, true, true, 5).sends());
     }
 
     @Test
     void timedExitOpensAfterTheDelay() {
-        assertFalse(Settings.DEFAULTS.timedExitOpen(20 * 60 - 1));
-        assertTrue(Settings.DEFAULTS.timedExitOpen(20 * 60));
-        assertFalse(new Settings(true, true, false, 20, true, true).timedExitOpen(Long.MAX_VALUE));
+        assertFalse(Settings.DEFAULTS.timedExitOpen(45 * 60 - 1));
+        assertTrue(Settings.DEFAULTS.timedExitOpen(45 * 60));
+        assertFalse(new Settings(true, true, false, 20, true, true, false, 5).timedExitOpen(Long.MAX_VALUE));
     }
 
     @Test
     void nobodyStaysStuck() {
-        Settings on = Settings.DEFAULTS, off = new Settings(false, true, true, 20, true, true);
+        Settings on = Settings.DEFAULTS, off = new Settings(false, true, true, 20, true, true, false, 5);
         assertEquals(Step.SEND, ShadowRules.step(on, true, false, false, false));
         assertEquals(Step.FORGET, ShadowRules.step(off, true, false, false, false));
         assertEquals(Step.NOTHING, ShadowRules.step(on, false, true, true, false));
@@ -44,7 +45,7 @@ class ShadowRulesTest {
     void readFromServerJson() {
         var read = ServerConfigParser.parse(new StringReader(
                 "{\"shadow_realm\": {\"guardian_exit\": false, \"timed_exit_minutes\": 5, \"monsters\": false}}"), Banlist.NONE).config().shadow();
-        assertEquals(new Settings(true, false, true, 5, true, false), read);
+        assertEquals(new Settings(true, false, true, 5, true, false, true, 5), read);
         assertEquals(Settings.DEFAULTS, ServerConfigParser.parse(new StringReader("{}"), Banlist.NONE).config().shadow());
     }
 }

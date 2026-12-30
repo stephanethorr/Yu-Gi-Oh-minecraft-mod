@@ -2172,5 +2172,14 @@
   "ygocraft.config.s.shadow_realm.monsters": "Monstres dans le royaume",
   "ygocraft.config.s.shadow_realm.monsters.desc": "Des spectres y apparaissent autour des joueurs.",
   "block.ygocraft.pale_bricks": "Briques blafardes",
-  "entity.ygocraft.wraith": "Spectre"
+  "entity.ygocraft.wraith": "Spectre",
+  "item.ygocraft.soul_fragment": "Fragment d’âme",
+  "item.ygocraft.soul_compass": "Boussole des âmes",
+  "ygocraft.shadow.hint.fragments": "Ou remets au Gardien %s fragments d’âme (coffres des ruines, spectres), un en main. Tu en as %s.",
+  "ygocraft.shadow.fragments.missing": "Il te manque des fragments d’âme : %s sur %s.",
+  "ygocraft.shadow.fragments.given": "Le Gardien recueille les âmes et t’ouvre le passage.",
+  "ygocraft.config.s.shadow_realm.fragment_exit": "Sortie par les fragments",
+  "ygocraft.config.s.shadow_realm.fragment_exit.desc": "Remettre des fragments d’âme au Gardien ramène le joueur.",
+  "ygocraft.config.s.shadow_realm.fragments_needed": "Fragments nécessaires",
+  "ygocraft.config.s.shadow_realm.fragments_needed.desc": "Nombre de fragments d’âme à remettre."
 }

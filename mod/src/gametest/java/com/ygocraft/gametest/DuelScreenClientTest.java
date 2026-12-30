@@ -1717,6 +1717,11 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
         boolean free = world.getServer().computeOnServer(server -> !((com.ygocraft.mod.entity.DuelistEntity)
                 server.getPlayerList().getPlayers().getFirst().level().getEntity(duelistId)).isInDuel());
         if (!free) throw new AssertionError("Le duelliste reste bloqué en duel après l'abandon");
+        // abandonner contre un errant, c'est perdre : envoi au Royaume des ombres prévu, annulé ici pour la suite
+        String cancelled = world.getServer().computeOnServer(server ->
+                com.ygocraft.mod.shadow.ShadowRealm.adminReturn(server.getPlayerList().getPlayers().getFirst()));
+        if (!"ygocraft.shadow.admin.returned".equals(cancelled))
+            throw new AssertionError("Défaite contre un errant : envoi au royaume attendu, " + cancelled);
         ctx.setScreen(() -> null);
         world.getServer().runOnServer(server -> server.getPlayerList().getPlayers().getFirst().level().getEntity(duelistId).discard());
         villageSection(ctx, world);

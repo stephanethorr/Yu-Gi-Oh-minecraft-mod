@@ -140,7 +140,8 @@ public final class ServerConfigParser {
         return new com.ygocraft.core.shadow.ShadowRules.Settings(bool(o, "enabled", d.enabled()),
                 bool(o, "guardian_exit", d.guardianExit()), bool(o, "timed_exit", d.timedExit()),
                 positive(o, "timed_exit_minutes", d.timedExitMinutes(), w),
-                bool(o, "duelists", d.duelists()), bool(o, "monsters", d.monsters()));
+                bool(o, "duelists", d.duelists()), bool(o, "monsters", d.monsters()),
+                bool(o, "fragment_exit", d.fragmentExit()), positive(o, "fragments_needed", d.fragments(), w));
     }
 
     // ------------------------------------------------------------------ lecture tolérante

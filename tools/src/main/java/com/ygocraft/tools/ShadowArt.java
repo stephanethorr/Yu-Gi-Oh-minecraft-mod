@@ -65,14 +65,15 @@ public final class ShadowArt {
         liquid(assets, "blood", 0x5E060A, 0x9C1218, 0xEC);
         sky(assets);
         ItemArt.png(assets.resolve("textures/entity/wraith.png"), wraith());
+        ItemArt.png(assets.resolve("textures/item/soul_fragment.png"), soul());
+        for (int i = 0; i < 32; i++)
+            ItemArt.png(assets.resolve(String.format("textures/item/soul_compass_%02d.png", i)), compass(i));
+        ItemArt.png(assets.resolve("textures/entity/shadow_guardian.png"), GuardianArt.skin());
         // duellistes errants du royaume : la même tenue, veste noire
         for (var d : com.ygocraft.core.duelist.DuelistRoster.ALL)
             ItemArt.png(assets.resolve(d.texturePath().replace(".png", "_shadow.png")),
                     EntityArt.duelist(new com.ygocraft.core.duelist.DuelistPersona(d.id(), d.name(), d.archetype(), d.skin(),
                             d.hair(), 0x17171B, d.accent(), d.pants(), d.boots())));
-        // Gardien : même gabarit que les duellistes, capuche noire et yeux pâles
-        ItemArt.png(assets.resolve("textures/entity/shadow_guardian.png"), EntityArt.duelist(new com.ygocraft.core.duelist.DuelistPersona(
-                "shadow_guardian", "Gardien", "fiend", 0x7C7C84, 0x0E0E10, 0x141418, 0xE6E6F0, 0x1C1C22, 0x0C0C10)));
     }
 
     /** Spectre (64×64) : tunique noire, visage d'ombre sous la capuche, mains pâles, bas en lambeaux. */
@@ -94,6 +95,60 @@ public final class ShadowArt {
     private static void cloth(java.awt.image.BufferedImage img, SplittableRandom r, int x0, int y0, int w, int h, int rgb) {
         for (int y = y0; y < y0 + h; y++)
             for (int x = x0; x < x0 + w; x++) img.setRGB(x, y, argb(rgb, (x % 3 == 0 ? -5 : 0) + r.nextInt(-3, 4)));
+    }
+
+    /** Fragment d'âme : une flamme violette à la queue enroulée, cœur clair, deux yeux. */
+    private static java.awt.image.BufferedImage soul() {
+        String[] art = {
+                "................",
+                ".........o......",
+                "........oxo.....",
+                "........oxo.....",
+                "......oooxxo....",
+                ".....oxxxxxxo...",
+                "....oxxllllxxo..",
+                "...oxxllwwllxo..",
+                "...oxlwwwwwwlo..",
+                "...oxlwkwwkwlo..",
+                "...oxllwwwwlxo..",
+                "....oxllwwlxo...",
+                ".....oxxllxo....",
+                "..o...oxxxo.....",
+                "..oo.oxxoo......",
+                "...ooooo........"};
+        var img = new java.awt.image.BufferedImage(16, 16, java.awt.image.BufferedImage.TYPE_INT_ARGB);
+        for (int y = 0; y < 16; y++)
+            for (int x = 0; x < 16; x++) {
+                int c = switch (art[y].charAt(x)) {
+                    case 'o' -> 0xFF3B1463;
+                    case 'x' -> 0xFF7A35C9;
+                    case 'l' -> 0xFFB47CFF;
+                    case 'w' -> 0xFFEBD9FF;
+                    case 'k' -> 0xFF2A0B4A;
+                    default -> 0;
+                };
+                img.setRGB(x, y, c);
+            }
+        return img;
+    }
+
+    /** Boussole des âmes : boîtier sombre cerclé de violet ; image 16 = aiguille vers le haut (comme le jeu). */
+    private static java.awt.image.BufferedImage compass(int frame) {
+        var img = new java.awt.image.BufferedImage(16, 16, java.awt.image.BufferedImage.TYPE_INT_ARGB);
+        for (int y = 0; y < 16; y++)
+            for (int x = 0; x < 16; x++) {
+                double d = Math.hypot(x - 7.5, y - 7.5);
+                if (d > 7.6) continue;
+                img.setRGB(x, y, d > 6.5 ? 0xFF2A0F4A : d > 5.4 ? (x + y < 15 ? 0xFFB47CFF : 0xFF7A35C9)
+                        : d > 4.6 ? 0xFF120A1C : 0xFF1F1530);
+            }
+        double a = 2 * Math.PI * (frame - 16) / 32;
+        for (double k = -3.5; k <= 4.5; k += 0.5) {
+            int x = (int) Math.floor(8 + Math.sin(a) * k), y = (int) Math.floor(8 - Math.cos(a) * k);
+            img.setRGB(x, y, k > 2.5 ? 0xFFF1E6FF : k > 0 ? 0xFFC45CFF : 0xFF6E6A7E);
+        }
+        img.setRGB(7, 7, 0xFFEBD9FF);
+        return img;
     }
 
     /** Astres du ciel (64×64, fond transparent). */

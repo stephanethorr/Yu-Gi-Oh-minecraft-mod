@@ -2172,5 +2172,14 @@
   "ygocraft.config.s.shadow_realm.monsters": "Monsters in the realm",
   "ygocraft.config.s.shadow_realm.monsters.desc": "Wraiths appear around players there.",
   "block.ygocraft.pale_bricks": "Pale Bricks",
-  "entity.ygocraft.wraith": "Wraith"
+  "entity.ygocraft.wraith": "Wraith",
+  "item.ygocraft.soul_fragment": "Soul Fragment",
+  "item.ygocraft.soul_compass": "Soul Compass",
+  "ygocraft.shadow.hint.fragments": "Or hand the Guardian %s soul fragments (ruin chests, wraiths), holding one. You have %s.",
+  "ygocraft.shadow.fragments.missing": "Not enough soul fragments: %s of %s.",
+  "ygocraft.shadow.fragments.given": "The Guardian gathers the souls and opens the way.",
+  "ygocraft.config.s.shadow_realm.fragment_exit": "Fragment exit",
+  "ygocraft.config.s.shadow_realm.fragment_exit.desc": "Handing soul fragments to the Guardian brings the player back.",
+  "ygocraft.config.s.shadow_realm.fragments_needed": "Fragments needed",
+  "ygocraft.config.s.shadow_realm.fragments_needed.desc": "Number of soul fragments to hand over."
 }

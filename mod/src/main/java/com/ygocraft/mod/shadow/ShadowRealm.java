@@ -43,7 +43,7 @@ public final class ShadowRealm {
     public static final ResourceKey<Level> DIMENSION = ResourceKey.create(Registries.DIMENSION, id("shadow_realm"));
 
     /** Les moyens de sortie ; en ajouter un = une classe de plus ici. */
-    static final List<ShadowExit> EXITS = List.of(new GuardianExit(), new TimedExit());
+    static final List<ShadowExit> EXITS = List.of(new GuardianExit(), new FragmentExit(), new TimedExit());
 
     static final StructureType<ShadowRuin> RUIN_TYPE = () -> ShadowRuin.CODEC;
     static final StructurePieceType RUIN_PIECE = (ctx, tag) -> new ShadowRuin.Piece(tag);
@@ -167,6 +167,7 @@ public final class ShadowRealm {
     public static void bringBack(ServerPlayer p, ShadowStore.Prisoner s) {
         MinecraftServer server = p.level().getServer();
         ShadowStore.put(server, p.getUUID(), null);
+        GuardianExit.removeCompass(p);
         Identifier dim = Identifier.tryParse(s.dim());
         ServerLevel level = s.dim().isEmpty() || dim == null ? null
                 : server.getLevel(ResourceKey.create(Registries.DIMENSION, dim));

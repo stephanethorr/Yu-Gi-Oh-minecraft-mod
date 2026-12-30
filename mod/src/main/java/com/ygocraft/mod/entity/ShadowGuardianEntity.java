@@ -14,8 +14,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
 /**
- * Le Gardien des sanctuaires du Royaume des ombres : un duelliste immobile et invulnérable, qui ne s'en va jamais.
- * Le battre rend la liberté au prisonnier ({@code ShadowRealm.guardianBeaten}).
+ * Le Gardien des sanctuaires du Royaume des ombres : un géant immobile, intuable et inoffensif, qui ne fait que tourner
+ * la tête. Chaque prisonnier a son propre duel avec lui, même en même temps que d'autres. Le battre rend la liberté.
  */
 public class ShadowGuardianEntity extends DuelistEntity {
     public ShadowGuardianEntity(EntityType<? extends ShadowGuardianEntity> type, Level level) {
@@ -49,18 +49,20 @@ public class ShadowGuardianEntity extends DuelistEntity {
 
     @Override
     public String challenge(ServerPlayer player) {
-        String err = isInDuel() ? "ygocraft.duelist.error.busy"
-                : DuelManager.get().startGuardianDuel(player, title().getString());
+        if (com.ygocraft.mod.shadow.FragmentExit.offer(player, com.ygocraft.mod.config.ServerConfigLoader.get().shadow())) return null;
+        String err = DuelManager.get().startGuardianDuel(player, title().getString());
         if (err != null) {
             player.sendSystemMessage(Component.translatable(err));
             return err;
         }
-        engage(player);
         player.sendSystemMessage(Component.translatable("ygocraft.shadow.guardian.accepted"));
         return null;
     }
 
     @Override protected boolean leavesWhenAlone() { return false; }
+
+    @Override public boolean isPushable() { return false; }
+    @Override protected void doPush(net.minecraft.world.entity.Entity other) {}
 
     @Override
     public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {

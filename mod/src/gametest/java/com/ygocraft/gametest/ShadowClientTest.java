@@ -59,7 +59,8 @@ public final class ShadowClientTest implements FabricClientGameTest {
 
     private static String inventory(MinecraftServer s) {
         var inv = player(s).getInventory();
-        return java.util.stream.IntStream.range(0, inv.getContainerSize()).mapToObj(i -> inv.getItem(i).toString())
+        return java.util.stream.IntStream.range(0, inv.getContainerSize())        // la boussole prêtée ne compte pas
+                .mapToObj(i -> inv.getItem(i).is(net.minecraft.world.item.Items.COMPASS) ? "0 minecraft:air" : inv.getItem(i).toString())
                 .collect(Collectors.joining(","));
     }
 
@@ -117,7 +118,7 @@ public final class ShadowClientTest implements FabricClientGameTest {
         }), "prisonnier après réouverture du monde");
 
         ServerConfig original = world.getServer().computeOnServer(s -> ServerConfigLoader.get());
-        world.getServer().runOnServer(s -> ServerConfigLoader.set(withShadow(original, new ShadowRules.Settings(true, true, true, 0, false, false))));
+        world.getServer().runOnServer(s -> ServerConfigLoader.set(withShadow(original, new ShadowRules.Settings(true, true, true, 0, false, false, false, 5))));
         check(world.getServer().computeOnServer(s -> ShadowRealm.leave(player(s))) == null, "sortie après le délai");
         world.getServer().runOnServer(s -> ServerConfigLoader.set(original));
         waitRealm(world, false);
@@ -128,7 +129,7 @@ public final class ShadowClientTest implements FabricClientGameTest {
         // royaume coupé pendant qu'on y est : retour ; commande opérateur : envoi puis retour
         world.getServer().runCommand("ygo admin shadow send @p");
         waitRealm(world, true);
-        world.getServer().runOnServer(s -> ServerConfigLoader.set(withShadow(original, new ShadowRules.Settings(false, true, true, 20, false, false))));
+        world.getServer().runOnServer(s -> ServerConfigLoader.set(withShadow(original, new ShadowRules.Settings(false, true, true, 20, false, false, false, 5))));
         waitRealm(world, false);
         world.getServer().runOnServer(s -> ServerConfigLoader.set(original));
         world.getServer().runCommand("ygo admin shadow send @p");
@@ -139,7 +140,7 @@ public final class ShadowClientTest implements FabricClientGameTest {
 
         // monstres coupés : un générateur du royaume reste en place mais ne produit rien
         world.getServer().runOnServer(s -> ServerConfigLoader.set(withShadow(original,
-                new ShadowRules.Settings(true, true, true, 20, false, false))));
+                new ShadowRules.Settings(true, true, true, 20, false, false, false, 5))));
         world.getServer().runCommand("ygo admin shadow send @p");
         waitRealm(world, true);
         BlockPos spawnerAt = world.getServer().computeOnServer(s -> {
@@ -160,6 +161,28 @@ public final class ShadowClientTest implements FabricClientGameTest {
         world.getServer().runCommand("ygo admin shadow return @p");
         waitRealm(world, false);
         world.getServer().runOnServer(s -> ServerConfigLoader.set(original));
+
+        // les fragments d'âme : la boussole est prêtée à l'arrivée, cinq fragments remis au Gardien libèrent
+        world.getServer().runCommand("ygo admin shadow send @p");
+        waitRealm(world, true);
+        check(world.getServer().computeOnServer(s -> compasses(s) == 1), "boussole des âmes à l'arrivée");
+        world.getServer().runOnServer(s -> {
+            ServerPlayer p = player(s);
+            var guardian = ShadowGuardianEntity.spawn(p.level(), p.blockPosition().offset(2, 0, 0), 0f);
+            p.getInventory().setItem(p.getInventory().getSelectedSlot(),
+                    new net.minecraft.world.item.ItemStack(com.ygocraft.mod.shadow.FragmentExit.SOUL_FRAGMENT, 4));
+            guardian.challenge(p);                                   // pas assez : on reste, rien n'est pris
+            if (!ShadowRealm.inRealm(p) || DuelManager.get().isBusy(p.getUUID()) || p.getMainHandItem().getCount() != 4)
+                throw new AssertionError("Fragments insuffisants mal traités");
+            p.getMainHandItem().grow(2);
+            guardian.challenge(p);
+            guardian.discard();
+        });
+        waitRealm(world, false);
+        check(world.getServer().computeOnServer(s -> compasses(s) == 0 && player(s).getMainHandItem().getCount() == 1),
+                "fragments remis : retour, boussole reprise");
+        world.getServer().runOnServer(s -> player(s).getInventory().setItem(player(s).getInventory().getSelectedSlot(),
+                net.minecraft.world.item.ItemStack.EMPTY));
 
         // le Gardien : il apparaît dans un sanctuaire, on peut le défier, le battre ramène
         world.getServer().runCommand("ygo admin shadow send @p");
@@ -192,6 +215,12 @@ public final class ShadowClientTest implements FabricClientGameTest {
         waitRealm(world, false);
         check(true, "Gardien battu : retour");
         return world;
+    }
+
+    private static int compasses(MinecraftServer s) {
+        var inv = player(s).getInventory();
+        return (int) java.util.stream.IntStream.range(0, inv.getContainerSize())
+                .filter(i -> inv.getItem(i).is(net.minecraft.world.item.Items.COMPASS)).count();
     }
 
     private static List<ShadowGuardianEntity> guardians(MinecraftServer s) {
@@ -303,6 +332,9 @@ public final class ShadowClientTest implements FabricClientGameTest {
             }
         });
         shot(ctx, world, "sh_51_duellistes", 300.5, 100, 300.5, 0, 0);
+        world.getServer().runOnServer(s -> ShadowGuardianEntity.spawn(s.getLevel(ShadowRealm.DIMENSION),
+                new BlockPos(300, 100, 303), 180f).setNoAi(true));
+        shot(ctx, world, "sh_52_gardien_geant", 300.5, 100.6, 298.5, 0, -4);
         // rivières et lacs : la première eau en s'éloignant, dans les dunes (eau noire) puis l'ossuaire (sang)
         for (String biome : List.of("ash_dunes", "ossuary")) {
             var liquid = biome.equals("ossuary") ? com.ygocraft.mod.shadow.ShadowFluids.BLOOD : com.ygocraft.mod.shadow.ShadowFluids.BLACK_WATER;

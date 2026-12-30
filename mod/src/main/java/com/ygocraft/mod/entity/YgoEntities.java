@@ -39,7 +39,7 @@ public final class YgoEntities {
     /** Gardien des sanctuaires du Royaume des ombres. */
     public static final EntityType<ShadowGuardianEntity> SHADOW_GUARDIAN = Registry.register(BuiltInRegistries.ENTITY_TYPE, GUARDIAN_KEY,
             EntityType.Builder.<ShadowGuardianEntity>of(ShadowGuardianEntity::new, MobCategory.MISC)
-                    .sized(0.7f, 2.3f).fireImmune().clientTrackingRange(10).build(GUARDIAN_KEY));
+                    .sized(1.2f, 2.2f).fireImmune().clientTrackingRange(10).build(GUARDIAN_KEY));
 
     private static final ResourceKey<EntityType<?>> WRAITH_KEY =
             ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(YgoCraftMod.MOD_ID, "wraith"));
@@ -52,7 +52,7 @@ public final class YgoEntities {
     public static void init() {
         FabricDefaultAttributeRegistry.register(WRAITH, WraithEntity.attributes());
         FabricDefaultAttributeRegistry.register(SHADOW_GUARDIAN, Mob.createMobAttributes()
-                .add(net.minecraft.world.entity.ai.attributes.Attributes.SCALE, 1.2));
+                .add(net.minecraft.world.entity.ai.attributes.Attributes.SCALE, 1.7));
         FabricDefaultAttributeRegistry.register(MERCHANT, Mob.createMobAttributes());
         FabricDefaultAttributeRegistry.register(DUELIST, Mob.createMobAttributes()
                 .add(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED, 0.3));

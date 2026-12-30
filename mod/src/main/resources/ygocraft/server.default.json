@@ -127,13 +127,15 @@
   },
 
   "shadow_realm": {
-    "_comment": "Royaume des ombres : un duel PERDU contre un duelliste errant envoie dans une dimension sombre (inventaire intact, retour au point de départ). enabled = false : personne n'y est envoyé (ceux qui y sont rentrent). guardian_exit : battre le Gardien d'un sanctuaire. timed_exit : sortie sans duel après timed_exit_minutes (/ygo shadow leave). Sans aucune sortie activée, l'envoi est coupé. duelists : des duellistes errants y apparaissent ; monsters : des spectres y apparaissent, seuls monstres du royaume, et les générateurs des monuments en produisent (jamais en difficulté paisible). Opérateurs : /ygo admin shadow send|return [joueur].",
+    "_comment": "Royaume des ombres : un duel PERDU contre un duelliste errant envoie dans une dimension sombre (inventaire intact, retour au point de départ). enabled = false : personne n'y est envoyé (ceux qui y sont rentrent). guardian_exit : battre le Gardien d'un sanctuaire. fragment_exit : lui remettre fragments_needed fragments d'âme (coffres des ruines, spectres). timed_exit : sortie sans duel après timed_exit_minutes (/ygo shadow leave). Sans aucune sortie activée, l'envoi est coupé. duelists : des duellistes errants y apparaissent ; monsters : des spectres y apparaissent, seuls monstres du royaume, et les générateurs des monuments en produisent (jamais en difficulté paisible). Opérateurs : /ygo admin shadow send|return [joueur].",
     "enabled": true,
     "guardian_exit": true,
     "timed_exit": true,
-    "timed_exit_minutes": 20,
+    "timed_exit_minutes": 45,
     "duelists": true,
-    "monsters": true
+    "monsters": true,
+    "fragment_exit": true,
+    "fragments_needed": 5
   },
 
   "client_requirement": {
