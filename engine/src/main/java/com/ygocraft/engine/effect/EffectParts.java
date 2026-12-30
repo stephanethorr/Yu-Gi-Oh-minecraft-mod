@@ -1091,6 +1091,8 @@ public final class EffectParts {
         TRIBUTES_MUST_MATCH,
         /** les monstres concernés ne peuvent pas être ciblés par les Magies/Pièges de l'adversaire de leur contrôleur (Belial) */
         CANNOT_BE_TARGETED_BY_OPPONENT_SPELLS_TRAPS,
+        /** les monstres concernés ne peuvent pas être ciblés par des effets de Magie/Piège, des deux joueurs (Augmented Heraldry) */
+        CANNOT_BE_TARGETED_BY_SPELLS_TRAPS,
         /** règle de la carte elle-même : les cartes bannies par sa procédure d'Invocation ont des noms différents (Rainbow Dark Dragon) */
         PROCEDURE_DISTINCT_NAMES,
         /** règle propre : ne peut être Sacrifié pour une Invocation Sacrifice que d'un monstre qui passe le filtre (Jetons Doomsday) */
@@ -1235,6 +1237,8 @@ public final class EffectParts {
         CONTROLLER_CANNOT_SPECIAL_SUMMON_EXCEPT_PENDULUM,
         /** « ce tour » : le joueur ne peut pas Invoquer Normalement (Pose permise) les monstres du filtre (Lion Emperor) */
         CONTROLLER_CANNOT_NORMAL_SUMMON_MATCHING,
+        /** « ce tour » : le joueur ne peut ni Invoquer Normalement ni Poser les monstres du filtre (Fusion Conscription) */
+        CONTROLLER_CANNOT_NORMAL_SUMMON_OR_SET_MATCHING,
         /** chaque joueur Invoque au plus 2 fois par tour (Summon Limit) ; filtre non utilisé */
         SUMMON_LIMIT_TWO,
         /** les cartes ne vont en main depuis le Deck que par la pioche, aucune Invocation Spéciale depuis le Deck (Deck Lockdown) ; filtre non utilisé */

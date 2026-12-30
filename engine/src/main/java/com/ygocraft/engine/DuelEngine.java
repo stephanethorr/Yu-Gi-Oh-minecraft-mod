@@ -575,6 +575,7 @@ public final class DuelEngine {
         if (controllerRule(player, EffectParts.RestrictionKind.CONTROLLER_CANNOT_NORMAL_SUMMON_OR_SET)) return E_SUMMON_FORBIDDEN;   // Boss Rush
         if (normalSummonBanned(player, set, false)) return E_SUMMON_FORBIDDEN;                                  // Spell Gear, Tour of Doom
         if (!set && summonBanned(c, player, EffectParts.RestrictionKind.CONTROLLER_CANNOT_NORMAL_SUMMON_MATCHING)) return E_SUMMON_FORBIDDEN;
+        if (summonBanned(c, player, EffectParts.RestrictionKind.CONTROLLER_CANNOT_NORMAL_SUMMON_OR_SET_MATCHING)) return E_SUMMON_FORBIDDEN;
         return null;
     }
 
@@ -2218,6 +2219,32 @@ public final class DuelEngine {
         return level > Math.min(s1, s2) && level < Math.max(s1, s2);
     }
 
+    /** Harmonic Oscillation : {tour, uid A, incarnation A, uid B, incarnation B} des Échelles adverses empruntées. */
+    private final int[][] borrowedScales = new int[2][];
+
+    /** Jeux d'Échelles utilisables : les siennes, et les empruntées ({échelle, échelle, 1 = Extra Deck seulement}). */
+    private List<int[]> scaleSets(int player) {
+        List<int[]> sets = new ArrayList<>();
+        List<CardInstance> own = state.player(player).pendulumScales();
+        if (own.size() == 2) sets.add(new int[]{scaleOf(own.get(0)), scaleOf(own.get(1)), 0});
+        int[] b = borrowedScales[player];
+        if (b != null && b[0] == state.turnNumber()) {
+            CardInstance x = state.card(b[1]), y = state.card(b[3]);
+            if (inPendulumZone(x) && x.incarnation() == b[2] && inPendulumZone(y) && y.incarnation() == b[4])
+                sets.add(new int[]{scaleOf(x), scaleOf(y), 1});
+        }
+        return sets;
+    }
+
+    private boolean fitsScales(CardInstance c, int[] set) {
+        return (set[2] == 0 || c.zone() == ZoneType.EXTRA_DECK) && pendulumLevel(c, set[0], set[1]);
+    }
+
+    /** Ces monstres peuvent-ils être Invoqués ensemble par Pendule (un même jeu d'Échelles) ? */
+    public boolean sameScales(int player, List<Integer> uids) {
+        return scaleSets(player).stream().anyMatch(set -> uids.stream().allMatch(u -> fitsScales(state.card(u), set)));
+    }
+
     private boolean pendulumSummoning;
 
     private boolean canBePendulumSummoned(CardInstance c, int player) {
@@ -2234,14 +2261,13 @@ public final class DuelEngine {
 
     private List<Integer> pendulumCandidatesNow(int player) {
         PlayerState ps = state.player(player);
-        List<CardInstance> scales = ps.pendulumScales();
-        if (scales.size() < 2 || ps.pendulumSummonUsed() || summonForbidden(true, player)) return List.of();
-        int s1 = scaleOf(scales.get(0)), s2 = scaleOf(scales.get(1));
+        List<int[]> sets = scaleSets(player);
+        if (sets.isEmpty() || ps.pendulumSummonUsed() || summonForbidden(true, player)) return List.of();
         List<Integer> out = new ArrayList<>();
         for (CardInstance c : state.allCards())
             if (c.controller() == player && c.data.isMonster() && (c.zone() == ZoneType.HAND
                     || c.zone() == ZoneType.EXTRA_DECK && c.isFaceUp() && c.data.monster().isPendulum())
-                    && pendulumLevel(c, s1, s2) && canBePendulumSummoned(c, player))
+                    && sets.stream().anyMatch(set -> fitsScales(c, set)) && canBePendulumSummoned(c, player))
                 out.add(c.uid);
         return out;
     }
@@ -2260,15 +2286,14 @@ public final class DuelEngine {
         PlayerState ps = state.player(player);
         if (summonForbidden(true, player)) return E_SUMMON_FORBIDDEN;
         if (ps.pendulumSummonUsed()) return E_ALREADY_SUMMONED;
-        List<CardInstance> scales = ps.pendulumScales();
-        if (scales.size() < 2) return E_PENDULUM_SCALES;
-        int s1 = scaleOf(scales.get(0)), s2 = scaleOf(scales.get(1));
+        List<int[]> sets = scaleSets(player);
+        if (sets.isEmpty()) return E_PENDULUM_SCALES;
         if (uids.isEmpty() || new HashSet<>(uids).size() != uids.size()) return E_MATERIALS;
         List<CardInstance> fromHand = new ArrayList<>(), fromExtra = new ArrayList<>();
         for (int uid : uids) {
             CardInstance c = state.card(uid);
             if (c == null || c.controller() != player || !c.data.isMonster()) return E_INVALID_CARD;
-            if (!pendulumLevel(c, s1, s2)) return E_PENDULUM_SCALES;
+            if (sets.stream().noneMatch(set -> fitsScales(c, set))) return E_PENDULUM_SCALES;
             if (!canBePendulumSummoned(c, player)) return E_SUMMON_FORBIDDEN;
             if (hasOwnRule(c, EffectParts.RestrictionKind.SPECIAL_SUMMON_ONCE_PER_TURN_BY_NAME) && uids.stream().filter(u -> u != uid)
                     .map(state::card).anyMatch(o -> o != null && o.data.name().equals(c.data.name()))) return E_SUMMON_FORBIDDEN;
@@ -2276,6 +2301,7 @@ public final class DuelEngine {
             else if (c.zone() == ZoneType.EXTRA_DECK && c.isFaceUp() && c.data.monster().isPendulum()) fromExtra.add(c);
             else return E_INVALID_CARD;
         }
+        if (!sameScales(player, uids)) return E_PENDULUM_SCALES;
         // cases : choisies par le joueur, sinon attribuées (main → zones principales libres ; Extra Deck → zones autorisées)
         if (!zones.isEmpty() && zones.size() != uids.size()) return E_NO_ZONE;
         List<Integer> mainFree = new ArrayList<>();
@@ -7166,6 +7192,7 @@ public final class DuelEngine {
         cardCounters.remove(c.uid + ":" + LEVEL_FIXED_KEY);
         silencedMonsters.remove(c.uid);        // Cyber Network : perdu face verso (RESET_TURN_SET)
         cardCounters.keySet().removeIf(k -> k.startsWith(c.uid + ":eot:"));
+        cardCounters.keySet().removeIf(k -> k.startsWith(c.uid + ":ban:"));      // Number 18 : noms choisis
         for (int[] eq : equipBonus.values()) if (eq[0] == c.uid) { eq[1] = 0; eq[2] = 0; }
         c.clearStatModifiers();
         cardCounters.put(c.uid + ":" + EffectContext.WAS_FACE_DOWN_COUNTER, new int[]{c.incarnation(), 1});
@@ -8508,6 +8535,12 @@ public final class DuelEngine {
         @Override public List<DuelEvent> recentEvents() { return recentEvents; }
         @Override public int effectiveAtk(CardInstance c) { return DuelEngine.this.effectiveAtk(c); }
         @Override public int effectiveDef(CardInstance c) { return DuelEngine.this.effectiveDef(c); }
+        @Override public int[] statsDuringCalculation(CardInstance c) {
+            DamageStepTiming now = state.damageTiming();
+            state.setDamageTiming(DamageStepTiming.CALCULATION);
+            try { return new int[]{DuelEngine.this.effectiveAtk(c), DuelEngine.this.effectiveDef(c)}; }
+            finally { state.setDamageTiming(now); }
+        }
 
         /** Incarnation de chaque cible au moment de l'activation (uid → incarnation). */
         private final Map<Integer, Integer> expectedIncarnation = new HashMap<>();
@@ -8931,6 +8964,7 @@ public final class DuelEngine {
                     && !(source.data.isMonster() && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_TARGETED_BY_MONSTERS))
                     && !(source.data.isMonster() && c.controller() != controller && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_TARGETED_BY_OPPONENT_MONSTERS))
                     && !(source.data.isTrap() && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_TARGETED_BY_TRAPS))
+                    && !((!source.data.isMonster() || inPendulumZone(source)) && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_TARGETED_BY_SPELLS_TRAPS))
                     && !(source.data.isTrap() && c.controller() != controller && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_TARGETED_BY_OPPONENT_TRAPS))
                     && !(source.data.isMonster() && source.data.monster().frame() == com.ygocraft.engine.card.MonsterFrame.SYNCHRO
                     && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_TARGETED_BY_SYNCHRO))
@@ -11780,6 +11814,14 @@ public final class DuelEngine {
         }
 
         @Override public int normalSummonCount(int player) { return normalSummonCount[player]; }
+        @Override public void borrowPendulumScales(CardInstance a, CardInstance b) {
+            silentMutation = true;
+            borrowedScales[controller] = new int[]{state.turnNumber(), a.uid, a.incarnation(), b.uid, b.incarnation()};
+        }
+        @Override public boolean normalSummonedOutsideArchetypeThisTurn(int player, String archetype) {
+            String prefix = player + ":" + state.turnNumber() + ":";
+            return normalSummonNames.keySet().stream().anyMatch(k -> k.startsWith(prefix) && !k.substring(prefix.length()).contains(archetype));
+        }
         @Override public int normalSummonsNamed(int player, String name) {
             return normalSummonNames.getOrDefault(player + ":" + state.turnNumber() + ":" + name, 0);
         }

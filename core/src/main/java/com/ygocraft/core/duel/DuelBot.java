@@ -199,7 +199,8 @@ public final class DuelBot {
         if (!ready.isEmpty() && free > 0) {
             List<Integer> chosen = ready.stream()
                     .sorted(Comparator.comparingInt((Integer u) -> s.card(u).data.monster().atk()).reversed())
-                    .limit(free).toList();
+                    .collect(java.util.ArrayList::new, (l, u) -> { l.add(u); if (l.size() > free || !engine.sameScales(seat, l)) l.removeLast(); },
+                            java.util.ArrayList::addAll);
             String key = s.turnNumber() + ":pendulum";
             if (used.add(key)) return Optional.of(new Action.PendulumSummon(chosen));
         }
