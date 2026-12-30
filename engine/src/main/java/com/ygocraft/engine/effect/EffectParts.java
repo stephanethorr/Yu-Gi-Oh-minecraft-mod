@@ -1396,6 +1396,10 @@ public final class EffectParts {
         SYNCHRO_HAND_PARTNER,
         /** règle du Matériel : à l'Invocation du Synchro, l'adversaire n'active ni carte ni effet (Kogarashi) */
         SYNCHRO_SILENCES,
+        /** règle du Matériel : l'Invocation Synchro qui l'utilise ne peut pas être annulée (Junk Giant) */
+        SYNCHRO_UNNEGATABLE,
+        /** face recto : l'adversaire ne peut attaquer qu'avec 1 seul monstre par Battle Phase (Masked HERO Divine Wind) ; filtre non utilisé */
+        OPPONENT_ONE_ATTACKER,
         /** Matériel de Synchro : le monstre Synchro gagne 500 ATK/DEF (Suanni) */
         SYNCHRO_BONUS_500,
         /** Matériel de Synchro : le monstre Synchro ne peut pas être détruit au combat (Bi'an) */

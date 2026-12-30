@@ -1250,7 +1250,7 @@ public final class DuelEngine {
                     EffectParts.RestrictionKind.SYNCHRO_PIERCING, EffectParts.RestrictionKind.SYNCHRO_SILENCES,
                     EffectParts.RestrictionKind.SYNCHRO_BONUS_500, EffectParts.RestrictionKind.SYNCHRO_BATTLE_GUARD,
                     EffectParts.RestrictionKind.SYNCHRO_TRAP_IMMUNE, EffectParts.RestrictionKind.SYNCHRO_SPELL_IMMUNE,
-                    EffectParts.RestrictionKind.SYNCHRO_CONTROL_LOCKED))
+                    EffectParts.RestrictionKind.SYNCHRO_CONTROL_LOCKED, EffectParts.RestrictionKind.SYNCHRO_UNNEGATABLE))
                 if (c.zone() == ZoneType.MONSTER_ZONE && !effectsNegated(c) && hasOwnRule(c, k)) out.add(k);
         return out;
     }
@@ -1259,6 +1259,7 @@ public final class DuelEngine {
         synchroDoneTurn[player] = state.turnNumber();
         if (hasOwnRule(m, EffectParts.RestrictionKind.NO_ACTIVATIONS_ON_ITS_SYNCHRO_SUMMON) && !effectsNegated(m)) mutedPlayer = MUTE_ALL;   // Star Eater
         for (EffectParts.RestrictionKind k : granted) switch (k) {
+            case SYNCHRO_UNNEGATABLE -> guardedSummons.put(m.uid, m.incarnation());
             case SYNCHRO_BONUS_ATK_300 -> new Ctx(m, player, List.of()).modifyStats(m, 300, 0);
             case SYNCHRO_GUARD -> synchroGuards.put(m.uid, new int[]{m.incarnation(), -1, 400});
             case SYNCHRO_PIERCING -> synchroPiercing.put(m.uid, m.incarnation());
@@ -3864,6 +3865,7 @@ public final class DuelEngine {
 
     // ---------------------------------------------------------------- combat
 
+    private final int[][] firstAttacker = new int[2][];   // {tour, uid, incarnation} du premier attaquant du tour, par joueur
     private int[] queuedAttack;   // {tour, attaquant, cible} : glissé en Main Phase 1, déclarée à l'entrée en Battle Phase
 
     private String declareAttack(int player, int attackerUid, int targetUid) {
@@ -3916,6 +3918,8 @@ public final class DuelEngine {
         }
         if (!replay) {
             atk.markAttacked();
+            if (firstAttacker[player] == null || firstAttacker[player][0] != state.turnNumber())
+                firstAttacker[player] = new int[]{state.turnNumber(), atk.uid, atk.incarnation()};
             battleAttackers.add(atk.uid);
             attackedOnTurn.put(atk.uid, state.turnNumber());
             if (targetUid == Action.DeclareAttack.DIRECT) directDeclarations.add(new int[]{atk.uid, atk.incarnation()});
@@ -4020,6 +4024,10 @@ public final class DuelEngine {
                 || guardedAgainst(targetUid, atk)) {
             return E_CANNOT_ATTACK;
         }
+        int[] lone = firstAttacker[player];                                     // Divine Wind : 1 seul attaquant par Battle Phase
+        if (lone != null && lone[0] == state.turnNumber() && (lone[1] != atk.uid || lone[2] != atk.incarnation())
+                && oppMonsters.stream().anyMatch(m -> m.isFaceUp() && hasOwnRule(m, EffectParts.RestrictionKind.OPPONENT_ONE_ATTACKER)
+                && !effectsNegated(m))) return E_CANNOT_ATTACK;
         int[] only = attackOnly.get(atk.uid);                                   // Great Poseidon Beetle
         if (only != null && only[0] == atk.incarnation() && only[1] == state.turnNumber() && only[2] != targetUid) return E_CANNOT_ATTACK;
         if (targetUid != Action.DeclareAttack.DIRECT && restricted(atk, EffectParts.RestrictionKind.ONLY_ATTACKS_HIGHEST_ATK)) {
@@ -8825,6 +8833,8 @@ public final class DuelEngine {
         @Override public boolean canStillEnterBattlePhase() {
             return state.turnNumber() > 1 && noBattlePhaseTurn != state.turnNumber() && !battlePhaseBarred();
         }
+
+        @Override public int restrictionCount(CardInstance c, EffectParts.RestrictionKind kind) { return restrictions(c, kind); }
 
         @Override public boolean hasDirectAttack(CardInstance c) { return restricted(c, EffectParts.RestrictionKind.CAN_ATTACK_DIRECTLY); }
 

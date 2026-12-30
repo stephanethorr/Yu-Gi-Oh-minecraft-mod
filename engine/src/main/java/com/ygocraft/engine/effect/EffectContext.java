@@ -178,6 +178,8 @@ public interface EffectContext {
     boolean canStillEnterBattlePhase();
     /** Ce monstre peut-il déjà attaquer directement par une règle ou un effet ? */
     boolean hasDirectAttack(CardInstance c);
+    /** Nombre de cartes qui donnent cette restriction / capacité à {@code c} (Masked HERO Anki : une autre attaque directe ?). */
+    int restrictionCount(CardInstance c, EffectParts.RestrictionKind kind);
     /** Cartes de votre Cimetière envoyées là comme Matériels d'une Invocation Fusion. */
     List<CardInstance> fusionMaterialsInGraveyard();
     /** Matériels de l'Invocation Fusion de ce monstre, si TOUS sont dans votre Cimetière (sinon liste vide). */
