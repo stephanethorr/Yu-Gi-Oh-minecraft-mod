@@ -301,6 +301,23 @@ class ThsfDTest {
     }
 
     @Test
+    void shinchu_l_refus_sur_destruction_multiple_pas_de_seconde_question() {
+        RealDuel d = turn(1);
+        CardInstance l = scale(d, L, 0);
+        CardInstance a = d.monster(KAMA1, 0), b = d.monster(KAMA2, 0);
+        d.advanceTo(2, Phase.MAIN1);
+        d.activate(1, d.hand("Dark Hole", 1));
+        d.passAll();
+        var q = (PendingDecision.SelectCards) d.decision();
+        d.ok(q.player(), new Action.Select(List.of()));
+        d.passAll();
+        assertFalse(d.decision() instanceof PendingDecision.SelectCards, "refusé une fois pour toute la destruction");
+        assertEquals(ZoneType.GRAVEYARD, zone(d, a));
+        assertEquals(ZoneType.GRAVEYARD, zone(d, b));
+        assertEquals(ZoneType.SPELL_TRAP_ZONE, zone(d, l));
+    }
+
+    @Test
     void shinchu_l_refuse_le_remplacement() {
         RealDuel d = turn(1);
         CardInstance l = scale(d, L, 0);
@@ -446,5 +463,97 @@ class ThsfDTest {
         d.passAll();
         assertEquals(ZoneType.GRAVEYARD, zone(d, antra));
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, foe));
+    }
+
+    // ------------------------------------------------------------------ cas limites
+
+    @Test
+    void terrain_un_seul_compteur_pour_une_invocation_pendule_et_aucun_pour_un_flip() {
+        RealDuel d = turn(1);
+        emptyHand(d, 0);
+        CardInstance g = d.hand(GROUNDS, 0);
+        d.activate(0, g);
+        d.passAll();
+        scale(d, L, 0);
+        CardInstance r = scale(d, R, 0);
+        d.activate(0, r, "pend_yos_surge");
+        d.passAll();
+        CardInstance a = d.hand(KAMA1, 0), b = d.hand(KAMA2, 0);
+        pendulum(d, a, b);
+        d.settle();
+        d.passAll();
+        assertEquals(1, counters(d, g), "Invoqués ensemble : 1 seul");
+        CardInstance hidden = d.monster(KAMA3, 0, TdgsKit.DOWN);
+        d.advanceTo(3, Phase.MAIN1);
+        d.ok(0, new Action.FlipSummon(hidden.uid));
+        d.settle();
+        d.passAll();
+        assertEquals(1, counters(d, g), "Flip : rien");
+    }
+
+    @Test
+    void daibak_invoque_normalement_renvoie_et_reste_sur_le_terrain() {
+        RealDuel d = turn(1);
+        emptyHand(d, 0);
+        CardInstance daibak = d.hand(DAIBAK, 0), x = d.monster(FILLER, 0), y = d.monster(FILLER, 0);
+        CardInstance foe = d.monster(FILLER, 1);
+        normal(d, 0, daibak, x, y);
+        fire(d, daibak, foe);
+        d.passAll();
+        d.settle();
+        assertEquals(ZoneType.HAND, zone(d, foe));
+        toEnd(d);
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, daibak), "Invoqué Normalement : pas de retour");
+    }
+
+    @Test
+    void daibak_cible_qui_part_avant_la_resolution() {
+        RealDuel d = turn(1);
+        emptyHand(d, 0);
+        CardInstance daibak = d.hand(DAIBAK, 0), x = d.monster(FILLER, 0), y = d.monster(FILLER, 0);
+        CardInstance foe = d.monster(FILLER, 1), trap = d.setCard("Trap Hole", 1);
+        normal(d, 0, daibak, x, y);
+        fire(d, daibak, foe, trap);
+        d.e.state().moveCard(foe, ZoneType.GRAVEYARD, 1, -1);
+        d.passAll();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, foe));
+        assertEquals(ZoneType.HAND, zone(d, trap));
+    }
+
+    @Test
+    void kama_chaine_avec_un_monstre_a_sacrifice() {
+        RealDuel d = turn(1);
+        emptyHand(d, 0);
+        CardInstance k1 = d.hand(KAMA1, 0), big = d.hand(MISAK, 0);
+        d.monster(FILLER, 0);
+        normal(d, 0, k1);
+        fire(d, k1);
+        d.passAll();
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, big), "Niveau 6 : 1 Sacrifice");
+    }
+
+    @Test
+    void kama_refuse_le_declencheur() {
+        RealDuel d = turn(1);
+        emptyHand(d, 0);
+        CardInstance k1 = d.hand(KAMA1, 0), k2 = d.hand(KAMA2, 0);
+        normal(d, 0, k1);
+        d.settle();
+        d.passAll();
+        assertEquals(ZoneType.HAND, zone(d, k2));
+    }
+
+    @Test
+    void terrain_et_retour_a_la_end_phase_ne_se_declenche_pas_apres_flip_face_verso() {
+        RealDuel d = turn(1);
+        emptyHand(d, 0);
+        CardInstance k = d.hand(KAMA2, 0);
+        normal(d, 0, k);
+        d.settle();
+        d.passAll();
+        d.e.state().card(k.uid).setPosition(TdgsKit.DOWN);
+        toEnd(d);
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, k), "face verso à la End Phase : rien ne le renvoie");
     }
 }

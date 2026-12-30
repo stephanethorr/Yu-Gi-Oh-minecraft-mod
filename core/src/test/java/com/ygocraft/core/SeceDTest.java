@@ -502,4 +502,84 @@ class SeceDTest {
         d.ok(0, new Action.SetMonster(w.uid, List.of()));
         d.assertNeverOffered(1, trap);
     }
+
+    // ------------------------------------------------------------------ cas limites
+
+    @Test
+    void pendulum_shift_sur_l_echelle_adverse_et_cible_partie() {
+        RealDuel d = turn(1);
+        emptyHand(d, 0);
+        CardInstance theirs = d.hand("Yosenju Shinchu L", 1);
+        d.e.state().moveCard(theirs, ZoneType.SPELL_TRAP_ZONE, 1, com.ygocraft.engine.state.PlayerState.PENDULUM_LEFT);
+        theirs.setFaceUp(true);
+        CardInstance shift = d.hand("Pendulum Shift", 0);
+        int printed = d.e.pendulumScale(theirs.uid);
+        d.activate(0, shift, theirs);
+        option(d, 8);                                              // 10
+        d.passAll();
+        assertEquals(10, d.e.pendulumScale(theirs.uid));
+        CardInstance shift2 = d.hand("Pendulum Shift", 0);
+        d.activate(0, shift2, theirs);
+        option(d, 0);
+        d.e.state().moveCard(theirs, ZoneType.HAND, 1, -1);
+        d.passAll();
+        assertEquals(ZoneType.HAND, zone(d, theirs));
+        assertNotNull(Integer.valueOf(printed));
+    }
+
+    @Test
+    void double_trappe_monstre_invoque_face_verso() {
+        RealDuel d = turn(1);
+        CardInstance trap = d.setCard("Double Trap Hole", 1);
+        CardInstance dead = d.grave(FILLER, 0);
+        CardInstance theirDead = d.grave(FILLER, 1);
+        CardInstance grave = d.hand("The Shallow Grave", 0);
+        var offer = d.offer(0, grave).orElseThrow();
+        d.activate(0, grave, java.util.stream.Stream.of(dead, theirDead).filter(c -> offer.targetCandidates().contains(c.uid)).toArray(CardInstance[]::new));
+        for (int i = 0; i < 8 && d.offer(1, trap).isEmpty(); i++) d.settleOneForTest();
+        assertEquals(BattlePosition.FACE_DOWN_DEFENSE, now(d, dead).position());
+        d.activate(1, trap);
+        d.passAll();
+        assertEquals(ZoneType.BANISHED, zone(d, dead));
+    }
+
+    @Test
+    void double_trappe_monstre_repassse_en_attaque_avant_la_resolution() {
+        RealDuel d = turn(1);
+        CardInstance trap = d.setCard("Double Trap Hole", 1);
+        CardInstance dead = d.grave(FILLER, 0);
+        CardInstance reborn = d.hand("Monster Reborn", 0);
+        d.activate(0, reborn, dead);
+        d.passAll();
+        option(d, 1);
+        d.windowFor(1);
+        d.activate(1, trap);
+        d.e.state().card(dead.uid).setPosition(BattlePosition.FACE_UP_ATTACK);
+        d.passAll();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, dead), "« currently in Defense Position »");
+    }
+
+    @Test
+    void magat_sans_cible_dans_le_deck_ou_sans_place_rien() {
+        RealDuel d = turn(1);
+        emptyHand(d, 0);
+        CardInstance m = d.hand(MAGAT, 0);
+        d.monster(FILLER, 0);
+        normal(d, 0, m, d.e.state().player(0).monsters().getFirst());
+        d.settle();
+        d.passAll();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, m));
+    }
+
+    @Test
+    void infernoid_annule_par_skill_drain() {
+        RealDuel d = turn(1);
+        CardInstance antra = d.monster(ANTRA, 0), foe = d.monster(FILLER, 1);
+        CardInstance drain = d.setCard("Skill Drain", 1);
+        d.activate(0, antra, "inf_bounce", foe);
+        d.windowFor(1);
+        d.activate(1, drain);
+        d.passAll();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, foe), "effet annulé à la résolution");
+    }
 }

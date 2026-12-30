@@ -4609,6 +4609,7 @@ public final class DuelEngine {
         return null;
     }
 
+    private final Set<Integer> declinedScales = new HashSet<>();        // carte Pendule refusée pour toute la destruction groupée
     private Set<CardInstance> destroyGroup = Set.of();                  // cartes détruites ensemble (Ctx.destroyAll)
 
     /**
@@ -4868,7 +4869,8 @@ public final class DuelEngine {
             if (guard.isFaceUp() && hasOwnRule(guard, EffectParts.RestrictionKind.SENT_INSTEAD_OF_DESTRUCTION_GROUP) && optionalGuard(guard, m)
                     && !out.contains(guard)) out.add(guard);
         for (CardInstance guard : state.player(m.controller()).pendulumScales())    // Yosenju Shinchu L : « destroy this card instead »
-            if (!destroyGroup.contains(guard) && optionalGuard(guard, m) && !out.contains(guard)) out.add(guard);
+            if (!destroyGroup.contains(guard) && !declinedScales.contains(guard.uid) && optionalGuard(guard, m) && !out.contains(guard))
+                out.add(guard);
         for (int p = 0; p < 2; p++)                                                 // Sinister Yorishiro : des deux côtés
             for (CardInstance guard : state.player(p).spellTraps())
                 if (guard.isFaceUp() && hasOwnRule(guard, EffectParts.RestrictionKind.SENT_INSTEAD_OF_ONE_DESTRUCTION) && optionalGuard(guard, m)
@@ -8305,7 +8307,7 @@ public final class DuelEngine {
                 if (exposed.size() > 1) detachToSave(exposed);
                 if (exposed.size() > 1) exposed.forEach(c -> askPlaceAsSpell(c, true));
                 exposed.forEach(one);
-            } finally { destroyGroup = outer; askedInGroup.clear(); }
+            } finally { destroyGroup = outer; askedInGroup.clear(); declinedScales.clear(); }
         }
 
         private final Set<Integer> askedInGroup = new HashSet<>();
@@ -8339,7 +8341,11 @@ public final class DuelEngine {
                     if (exposed.contains(guard) || destroyGroup.contains(guard)) continue;
                     List<CardInstance> saved = exposed.stream().filter(m -> m.zone() == ZoneType.MONSTER_ZONE
                             && m.controller() == guard.controller() && optionalGuard(guard, m)).toList();
-                    if (saved.isEmpty() || mayAsk() && select(p, "ygocraft.select.destroy_instead", List.of(guard), 0, 1).isEmpty()) continue;
+                    if (saved.isEmpty()) continue;
+                    if (mayAsk() && select(p, "ygocraft.select.destroy_instead", List.of(guard), 0, 1).isEmpty()) {
+                        declinedScales.add(guard.uid);
+                        continue;
+                    }
                     events.add(new DuelEvent.CardDestroyed(guard.uid, false));
                     DuelEngine.this.graveByEffect(guard);
                     exposed.removeAll(saved);
