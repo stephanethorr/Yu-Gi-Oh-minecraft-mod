@@ -42,6 +42,9 @@ script (Extra Deck compris). Les tests `<Set>ScriptCoverageTest` comptent mainte
         `docs/ADDONS.md` et un add-on d'exemple testé en CI. Vérifier avec `ygoAcademy-` (`docs/BESOINS_YGOCRAFT.md`) que rien ne casse.
         Les plugins Bukkit/Paper ne sont pas possibles (mod Fabric).
 
+27. [ ] **Monde « Cobblemon »** (consigne du propriétaire, 2026-12-30) : `feat/hologrammes`, `feat/lieux`, `feat/biomes`, à fusionner
+        après les 5 `feat/*` précédentes ; puis un agent place les champions de la carrière dans les arènes (ancrage de `feat/lieux`).
+
 ## Tests (comment tout vérifier)
 
 - `./gradlew :engine:test :core:test` : tout (rapide, sans Minecraft).
