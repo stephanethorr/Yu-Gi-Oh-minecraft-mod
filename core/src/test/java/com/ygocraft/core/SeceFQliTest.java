@@ -182,13 +182,13 @@ class SeceFQliTest {
         CardInstance q = d.monster("Qliphort Scout", 0);
         CardInstance trap = d.setCard("Re-qliate", 0);
         trap.setFaceUp(true);
-        CardInstance bug = d.hand("Exiled Force", 0);
-        normal(d, 0, bug);
+        CardInstance knight = d.hand("Command Knight", 0);   // +400 ATK à vos Guerriers, lui compris
+        CardInstance mate = d.monster("Celtic Guardian", 0);
+        normal(d, 0, knight);
         d.settle();
-        CardInstance foe = d.monster("Celtic Guardian", 1);
-        d.activate(0, bug, foe);          // le coût se paie, l'effet annulé ne fait rien
-        d.passAll();
-        assertEquals(ZoneType.MONSTER_ZONE, zone(d, foe));
+        assertEquals(1400, d.atk(mate), "effet annulé jusqu'à la fin du tour");
+        d.endTurn();
+        assertEquals(1800, d.atk(mate));
         assertEquals(ZoneType.SPELL_TRAP_ZONE, zone(d, trap));
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, q));
     }
@@ -208,6 +208,19 @@ class SeceFQliTest {
         d.activate(0, hole);
         d.passAll();
         assertTrue(banished(d, dead), "bannie en quittant le Terrain");
+    }
+
+    @Test
+    void reqliateIgnoresHighNormalAndLowSpecialSummons() {
+        RealDuel d = turn(3);
+        d.monster("Qliphort Scout", 0);
+        d.setCard("Re-qliate", 0).setFaceUp(true);
+        CardInstance dead = d.grave("Celtic Guardian", 0);
+        d.activate(0, d.hand("Monster Reborn", 0), dead);
+        d.settle();
+        d.activate(0, d.hand("Dark Hole", 0));
+        d.passAll();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, dead), "pas bannie : Niveau 4");
     }
 
     @Test

@@ -2352,8 +2352,22 @@ public final class DuelEngine {
     /** Thunder King Rai-Oh, Mistake, Deck Lockdown : un effet qui cherche (hors déclenchement obligatoire) ne s'active pas. */
     private boolean searchForbidden(CardInstance c, EffectDefinition e) {
         Set<String> keys = com.ygocraft.engine.effect.SearchEffects.KEYS.get(c.data.id());
-        return keys != null && keys.contains(e.key()) && (!e.type().isTriggerLike() || e.optional())
-                && (ruleActive(EffectParts.RestrictionKind.NO_SEARCH) || ruleActive(EffectParts.RestrictionKind.DECK_LOCKED));
+        boolean voluntary = !e.type().isTriggerLike() || e.optional();
+        return keys != null && keys.contains(e.key()) && voluntary
+                && (ruleActive(EffectParts.RestrictionKind.NO_SEARCH) || ruleActive(EffectParts.RestrictionKind.DECK_LOCKED))
+                || voluntary && onlySendsDeckToGraveyard(c, e) && cardRestrictionActive(EffectParts.RestrictionKind.NO_DECK_TO_GRAVEYARD);
+    }
+
+    private static final java.util.regex.Pattern SENDS_DECK = java.util.regex.Pattern.compile(
+            "(?i)send[^.:;]{0,80}(from (your |their )?Deck to the (GY|Graveyard)|top (\\d+ )?cards? (of|from) [^.:;]{0,30}Deck to the (GY|Graveyard))");
+
+    /**
+     * Stellarknight Constellar Diamond : la carte n'a qu'UN effet activable et il envoie du Deck au Cimetière (Foolish
+     * Burial) : il ne peut pas être activé. Les cartes à plusieurs effets restent activables, l'envoi n'a juste pas lieu.
+     */
+    private boolean onlySendsDeckToGraveyard(CardInstance c, EffectDefinition e) {
+        return SENDS_DECK.matcher(c.data.text()).find()
+                && effectsOf(c).stream().filter(x -> x.type() != EffectType.CONTINUOUS).allMatch(x -> x.key().equals(e.key()));
     }
 
     private CardInstance lpToCounter;                                        // coût en cours : LP remplacés par un Compteur
