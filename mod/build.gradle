@@ -68,3 +68,21 @@ processResources {
 }
 
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8'; options.release = 25 }
+
+// CI : un lot de tests client par machine. -PclientTests=A,B ne lance que les classes A et B ; -PclientTestsExcept=A,B
+// lance toutes les autres (un nouveau test n'est donc jamais oublié). Sans propriété : toutes.
+tasks.named('processGametestResources') {
+    def only = providers.gradleProperty('clientTests').getOrElse('')
+    def except = providers.gradleProperty('clientTestsExcept').getOrElse('')
+    inputs.property 'clientTests', only
+    inputs.property 'clientTestsExcept', except
+    if (only || except) doLast {
+        def file = new File(destinationDir, 'fabric.mod.json')
+        def json = new groovy.json.JsonSlurper().parse(file)
+        def names = (only ?: except).split(',').collect { "com.ygocraft.gametest.${it}ClientTest".toString() }
+        def all = json.entrypoints['fabric-client-gametest']
+        assert all.containsAll(names) : "test client inconnu : ${names - all}"
+        json.entrypoints['fabric-client-gametest'] = only ? names : all - names
+        file.text = groovy.json.JsonOutput.toJson(json)
+    }
+}
