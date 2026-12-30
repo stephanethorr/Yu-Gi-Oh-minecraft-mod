@@ -12,7 +12,7 @@ import net.minecraft.server.level.ServerPlayer;
 /**
  * Commandes de test (en attendant la Table de duel et le Duel Disk) :
  * <ul>
- *   <li>{@code /ygo duel bot [beginner|confirmed|expert|master]} : duel contre le bot, au niveau choisi ;</li>
+ *   <li>{@code /ygo duel bot [beginner|confirmed|expert|master|legend]} : duel contre le bot, au niveau choisi ;</li>
  *   <li>{@code /ygo duel <joueur>} : défie un joueur, qui accepte avec {@code /ygo accept} ;</li>
  *   <li>{@code /ygo spectate <joueur>} : observe le duel d'un joueur (à moins de {@code duel.spectator_range} blocs) ;</li>
  *   <li>{@code /ygo duels} : liste des duels en cours, avec un bouton [Regarder] ;</li>
@@ -269,7 +269,7 @@ public final class YgoCommands {
         return node;
     }
 
-    /** {@code /ygo duel bot [beginner|confirmed|expert|master]} : duel d'entraînement contre le bot (Confirmé par défaut). */
+    /** {@code /ygo duel bot [beginner|confirmed|expert|master|legend]} : duel d'entraînement contre le bot (Confirmé par défaut). */
     private static com.mojang.brigadier.builder.LiteralArgumentBuilder<CommandSourceStack> botCommand() {
         var bot = Commands.literal("bot").executes(ctx -> reply(ctx.getSource(),
                 DuelManager.get().startBotDuel(ctx.getSource().getPlayerOrException())));

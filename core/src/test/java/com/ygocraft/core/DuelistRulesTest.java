@@ -55,7 +55,7 @@ class DuelistRulesTest {
             assertSame(DuelistRoster.difficultyFor(u), DuelistRoster.difficultyFor(u));
             count.merge(DuelistRoster.difficultyFor(u), 1, Integer::sum);
         }
-        int[] expected = {35, 30, 25, 10};
+        int[] expected = {35, 30, 25, 10, 0};
         for (var d : com.ygocraft.core.duel.BotDifficulty.values()) {
             double pct = 100.0 * count.getOrDefault(d, 0) / n;
             assertEquals(expected[d.ordinal()], pct, 2.5, d + " : " + pct + " %");

@@ -15,10 +15,10 @@ import java.time.LocalDate;
 public final class BotRewards {
     private BotRewards() {}
 
-    /** Multiplicateur de {@code win_reward} par niveau : Débutant ¼, Confirmé ½, Expert 1, Maître 1,5. */
-    static final double[] POINTS = {0.25, 0.5, 1.0, 1.5};
+    /** Multiplicateur de {@code win_reward} par niveau : Débutant ¼, Confirmé ½, Expert 1, Maître 1,5, Légende 2. */
+    static final double[] POINTS = {0.25, 0.5, 1.0, 1.5, 2.0};
     /** Probabilité de gagner aussi un booster scellé. */
-    static final double[] BOOSTER = {0.0, 0.05, 0.15, 0.35};
+    static final double[] BOOSTER = {0.0, 0.05, 0.15, 0.35, 0.5};
 
     public record Reward(long points, boolean booster) {
         public static final Reward NONE = new Reward(0, false);
