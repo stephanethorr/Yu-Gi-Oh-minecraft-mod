@@ -1,0 +1,11 @@
+{"rules": [
+  {"id": "nether", "priority": 30, "themes": ["attribute:FIRE", "race:FIEND", "race:PYRO", "race:ZOMBIE"], "dimension": "minecraft:the_nether"},
+  {"id": "end", "priority": 30, "themes": ["race:DRAGON", "attribute:DARK", "race:SPELLCASTER"], "dimension": "minecraft:the_end"},
+  {"id": "night", "priority": 20, "themes": ["attribute:DARK", "race:ZOMBIE", "race:FIEND"], "dimension": "minecraft:overworld", "night": true},
+  {"id": "water", "priority": 10, "themes": ["attribute:WATER", "race:FISH", "race:AQUA"], "biomes": ["#minecraft:is_ocean", "#minecraft:is_beach", "#minecraft:is_river"], "dimension": "minecraft:overworld"},
+  {"id": "forest", "priority": 10, "themes": ["race:INSECT", "race:PLANT", "race:BEAST"], "biomes": ["#minecraft:is_forest", "#minecraft:is_jungle", "minecraft:swamp", "minecraft:mangrove_swamp"], "dimension": "minecraft:overworld"},
+  {"id": "desert", "priority": 10, "themes": ["attribute:EARTH", "race:ROCK", "race:ZOMBIE"], "biomes": ["minecraft:desert", "#minecraft:is_badlands", "#minecraft:is_savanna"], "dimension": "minecraft:overworld"},
+  {"id": "mountain", "priority": 10, "themes": ["attribute:WIND", "race:WINGED_BEAST", "race:DRAGON"], "biomes": ["#minecraft:is_mountain", "#minecraft:is_hill"], "dimension": "minecraft:overworld"},
+  {"id": "snow", "priority": 10, "themes": ["attribute:WATER", "race:WARRIOR"], "biomes": ["minecraft:snowy_plains", "minecraft:ice_spikes", "#minecraft:is_taiga"], "dimension": "minecraft:overworld"},
+  {"id": "plains", "priority": 10, "themes": ["attribute:LIGHT", "race:WARRIOR", "race:FAIRY"], "biomes": ["minecraft:plains", "minecraft:sunflower_plains", "minecraft:meadow"], "dimension": "minecraft:overworld"}
+]}

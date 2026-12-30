@@ -114,6 +114,30 @@ class BotDecksAndRewardsTest {
     }
 
     @Test
+    void biomeThemeShapesTheDeckAtEveryLevelAndTheReward() {
+        var none = com.ygocraft.core.rules.Banlist.NONE;
+        for (BotDifficulty l : BotDifficulty.values()) {
+            var built = BotDecks.build(catalog, scripts, new SplittableRandom(3), s -> true, l, none, "attribute:WATER");
+            assertEquals("attribute:WATER", built.theme());
+            assertEquals(40, built.deck().main().size());
+            assertTrue(built.deck().main().stream().map(catalog::get).filter(c -> c.isMonster())
+                    .allMatch(c -> BotDecks.matches(c, "attribute:WATER")), l.name());
+        }
+        var rule = new com.ygocraft.core.biome.BiomeRules.Rule("water", 0, java.util.List.of(), null, null,
+                java.util.List.of("attribute:WATER"), java.util.List.of());
+        var pick = new com.ygocraft.core.biome.BiomeRules.Pick(rule, "attribute:WATER");
+        var unlock = new com.ygocraft.core.rules.UnlockPolicy(java.time.LocalDate.MAX, java.util.Set.of(), java.util.Set.of());
+        var rng = new SplittableRandom(5);
+        long first = com.ygocraft.core.biome.BiomeRules.reward(pick, catalog, scripts, unlock, none, rng);
+        assertTrue(BotDecks.matches(catalog.get(first), "attribute:WATER"));
+        var all = catalog.all().stream().map(c -> c.id()).collect(java.util.stream.Collectors.toSet());
+        var forbidAll = new com.ygocraft.core.rules.Banlist(all, java.util.Set.of(), java.util.Set.of());
+        assertNull(com.ygocraft.core.biome.BiomeRules.reward(pick, catalog, scripts, unlock, forbidAll, rng), "interdites");
+        var nothing = new com.ygocraft.core.rules.UnlockPolicy(java.time.LocalDate.MIN, java.util.Set.of(), java.util.Set.of());
+        assertNull(com.ygocraft.core.biome.BiomeRules.reward(pick, catalog, scripts, nothing, none, rng), "pas débloquées");
+    }
+
+    @Test
     void masterUsesAvailableStaplesButOnlyUnlockedSets() {
         var d = deck(BotDifficulty.MASTER, 7);
         assertTrue(d.main().contains(12580477L) && d.main().contains(83764718L), "Raigeki et Monster Reborn");

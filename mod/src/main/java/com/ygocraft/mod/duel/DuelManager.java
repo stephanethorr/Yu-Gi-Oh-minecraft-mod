@@ -72,6 +72,7 @@ public final class DuelManager {
     private final Map<String, DuelBot> botAi = new HashMap<>();
     private final Map<String, com.ygocraft.core.millennium.MillenniumTally> tallies = new HashMap<>();   // objets du Millénium         // duelId → IA du bot (niveau)
     private final java.util.Set<String> wanderingDuels = new java.util.HashSet<>();   // duels contre un duelliste errant
+    private final java.util.Map<String, com.ygocraft.core.biome.BiomeRules.Pick> biomeDuels = new java.util.HashMap<>();
     private final java.util.Set<String> noRewards = new java.util.HashSet<>();        // duels organisés sans récompenses
     private final Map<String, com.ygocraft.core.tutorial.Tutorial.Lesson> tutorials = new HashMap<>();   // duels guidés
     private final Map<UUID, Challenge> challenges = new HashMap<>();   // cible → défi reçu
@@ -479,15 +480,22 @@ public final class DuelManager {
      *                  d'entraînement (deck aléatoire, aucune récompense)
      */
     public String startBotDuel(ServerPlayer player, String botName, BotDifficulty level, boolean wandering) {
+        return startBotDuel(player, botName, level, wandering, null);
+    }
+
+    /** @param biome thème de la région du duelliste errant (deck et carte gagnée), ou null */
+    public String startBotDuel(ServerPlayer player, String botName, BotDifficulty level, boolean wandering,
+                               com.ygocraft.core.biome.BiomeRules.Pick biome) {
         if (isBusy(player.getUUID())) return "ygocraft.command.error.busy";
         if (!hasCards()) return "ygocraft.command.error.no_cards";
         SplittableRandom rng = new SplittableRandom();
         DuelDeck deck = deckFor(player, rng);
         if (deck == null) return "ygocraft.deck.error.duel_refused";
         String id = start(player.level().getServer(), player.getUUID(), player.getName().getString(),
-                UUID.randomUUID(), botName, deck, wandering ? botDeck(rng, level) : randomDeck(rng), true, level);
+                UUID.randomUUID(), botName, deck, wandering ? botDeck(rng, level, biome) : randomDeck(rng), true, level);
         botAi.put(id, new DuelBot(level, rng.nextLong()));
         if (wandering) wanderingDuels.add(id);
+        if (biome != null) biomeDuels.put(id, biome);
         player.sendSystemMessage(Component.translatable("ygocraft.bot.level_announce", botName,
                 Component.translatable(level.translationKey())));
         return null;
@@ -689,8 +697,10 @@ public final class DuelManager {
     private boolean hasCards() { return CardDataReloader.catalog().size() > 0; }
 
     /** Deck d'un duelliste errant : qualité selon son niveau, cartes des extensions débloquées seulement. */
-    private DuelDeck botDeck(SplittableRandom rng, BotDifficulty level) {
+    private DuelDeck botDeck(SplittableRandom rng, BotDifficulty level, com.ygocraft.core.biome.BiomeRules.Pick biome) {
         var unlock = com.ygocraft.mod.config.ServerConfigLoader.unlockPolicy();
+        if (biome != null) return com.ygocraft.core.duel.BotDecks.build(CardDataReloader.catalog(), YgoCraftMod.SCRIPTS, rng,
+                unlock::isSetUnlocked, level, banlist(), biome.theme()).deck();
         return com.ygocraft.core.duel.BotDecks.build(CardDataReloader.catalog(), YgoCraftMod.SCRIPTS, rng,
                 unlock::isSetUnlocked, level, banlist()).deck();
     }
@@ -751,6 +761,7 @@ public final class DuelManager {
         botAi.remove(s.id());
         tallies.remove(s.id());
         wanderingDuels.remove(s.id());
+        biomeDuels.remove(s.id());
         rangeWatched.remove(s.id());
         noRewards.remove(s.id());
         tutorials.remove(s.id());
@@ -775,7 +786,7 @@ public final class DuelManager {
         var eco = com.ygocraft.mod.config.ServerConfigLoader.get().economy();
         if (wanderingDuels.contains(s.id())) {                       // victoire contre un duelliste errant
             int human = seats[0].equals(botOf.get(s.id())) ? 1 : 0;
-            rewardWanderingWin(seats[human], botLevel(s.id()), winner == human, st.turnNumber(), surrendered);
+            rewardWanderingWin(seats[human], botLevel(s.id()), winner == human, st.turnNumber(), surrendered, biomeDuels.get(s.id()));
         }
         boolean rewards = !noRewards.contains(s.id());
         for (UUID member : s.duelists()) {                           // 2v2 : chacun des 4 joueurs
@@ -817,7 +828,8 @@ public final class DuelManager {
     }
 
     /** Points (et parfois un booster scellé) selon le niveau du duelliste battu, dans la limite quotidienne. */
-    private void rewardWanderingWin(UUID player, BotDifficulty level, boolean won, int turns, boolean surrendered) {
+    private void rewardWanderingWin(UUID player, BotDifficulty level, boolean won, int turns, boolean surrendered,
+                                    com.ygocraft.core.biome.BiomeRules.Pick biome) {
         if (level == null) return;
         var cfg = com.ygocraft.mod.config.ServerConfigLoader.get();
         var r = com.ygocraft.core.economy.BotRewards.forDuel(cfg.economy(), level, won, turns, surrendered,
@@ -829,6 +841,7 @@ public final class DuelManager {
             if (p != null) p.sendSystemMessage(Component.translatable("ygocraft.duelist.reward.daily_cap", cfg.duelists().rewardDailyCap()));
             return;
         }
+        if (biome != null && p != null) com.ygocraft.mod.biome.BiomeDuels.reward(p, biome, ThreadLocalRandom.current());
         if (r.points() > 0) com.ygocraft.mod.profile.EconomyService.reward(player, r.points(), "ygocraft.economy.reward.duelist");
         if (r.booster() && p != null) {
             var stack = com.ygocraft.mod.item.SealedBoosterItem.create(com.ygocraft.core.booster.SealedBoosters.RANDOM_ID,
