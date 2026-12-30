@@ -426,7 +426,8 @@ public final class BinderScreen extends Screen {
         Component replay = Component.translatable("ygocraft.replay.button");      // revoir ses duels
         int wr = font.width(replay) + 12;
         buttons.add(new UiButton("tab:replay", new Rect(x - wd - 3 - wc - 3 - wg - 3 - wr, TAB_Y, wr, TAB_H), replay, false,
-                com.ygocraft.mod.client.replay.ReplayControls::openList));
+                
+                () -> net.minecraft.client.Minecraft.getInstance().gui.setScreen(new com.ygocraft.mod.client.replay.ReplayListScreen(this))));
     }
 
     private int tabsLeft() {

@@ -5,6 +5,7 @@ import com.ygocraft.core.replay.ReplayOp;
 import com.ygocraft.engine.action.Action;
 import com.ygocraft.engine.state.ZoneType;
 import com.ygocraft.mod.client.network.YgoClientNetworking;
+import com.ygocraft.mod.client.replay.ReplayPlayback;
 import com.ygocraft.mod.client.screen.DuelScreen;
 import com.ygocraft.mod.duel.DuelManager;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
@@ -57,7 +58,7 @@ public final class ReplayClientTest implements FabricClientGameTest {
             int first = position(ctx);
             if (first != 1) throw new AssertionError("La relecture doit commencer à l'étape 1 : " + first);
             for (int i = 0; i < 3; i++) {
-                ctx.runOnClient(mc -> send(new Action.Select(List.of(ReplayOp.NEXT_TURN))));
+                ctx.runOnClient(mc -> ReplayPlayback.control(ReplayOp.NEXT_TURN));
                 ctx.waitTicks(10);
             }
             if (position(ctx) <= first) throw new AssertionError("La relecture n'avance pas");
@@ -74,7 +75,10 @@ public final class ReplayClientTest implements FabricClientGameTest {
             });
             ctx.waitTicks(60);                                               // illustrations
             ctx.takeScreenshot("90_replay");
-            ctx.runOnClient(mc -> send(new Action.Surrender()));             // Quitter
+            ctx.runOnClient(mc -> ReplayPlayback.toggleKept());              // favori : écrit sur ce PC
+            ctx.waitTicks(20);
+            if (!ctx.computeOnClient(mc -> ReplayPlayback.kept())) throw new AssertionError("Favori non enregistré");
+            ctx.runOnClient(mc -> mc.gui.screen().onClose());
             ctx.waitTicks(10);
             if (ctx.computeOnClient(mc -> mc.gui.screen() instanceof DuelScreen)) throw new AssertionError("Quitter doit fermer l'écran");
 
@@ -85,7 +89,7 @@ public final class ReplayClientTest implements FabricClientGameTest {
             ctx.waitTicks(20);
             if (!ctx.computeOnClient(mc -> ((com.ygocraft.mod.client.screen.BinderScreen) mc.gui.screen()).testClick("tab:replay")))
                 throw new AssertionError("Bouton de relecture absent du Classeur");
-            ctx.waitForScreen(net.minecraft.client.gui.screens.ChatScreen.class);
+            ctx.waitForScreen(com.ygocraft.mod.client.replay.ReplayListScreen.class);
             ctx.waitTicks(20);
             ctx.takeScreenshot("91_replay_liste");
             ctx.setScreen(() -> null);

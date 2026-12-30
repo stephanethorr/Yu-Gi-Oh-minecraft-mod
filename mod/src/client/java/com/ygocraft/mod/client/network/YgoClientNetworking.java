@@ -124,6 +124,7 @@ public final class YgoClientNetworking {
                 return;
             }
             if (msg instanceof Message.S2C s2c) {
+                if (com.ygocraft.mod.client.replay.ReplayPlayback.receive(s2c)) return;   // replay envoyé par le serveur
                 boolean applied = DUEL.apply(s2c);
                 // Duel annulé (API) : on ferme l'écran, sans écran de résultat.
                 if (s2c instanceof Message.DuelClosed c && c.reasonKey().equals("ygocraft.duel.end." + DuelSession.REASON_CANCELLED)) {

@@ -4,11 +4,10 @@ import com.mojang.brigadier.arguments.LongArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.ygocraft.core.duel.DuelSession;
 import com.ygocraft.core.protocol.Message;
-import com.ygocraft.core.replay.ReplayOp;
+import com.ygocraft.core.replay.Replay;
 import com.ygocraft.core.replay.ReplayPlayer;
 import com.ygocraft.core.replay.ReplayStore;
 import com.ygocraft.engine.DuelConfig;
-import com.ygocraft.engine.action.Action;
 import com.ygocraft.engine.card.CardRepository;
 import com.ygocraft.mod.YgoCraftMod;
 import com.ygocraft.mod.data.CardDataReloader;
@@ -16,7 +15,6 @@ import com.ygocraft.mod.duel.DuelManager;
 import com.ygocraft.mod.network.ModInfo;
 import com.ygocraft.mod.network.YgoNetworking;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.ClickEvent;
@@ -30,8 +28,10 @@ import java.time.Instant;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
@@ -56,23 +56,8 @@ public final class ReplayService {
 
     private record Recording(long seed, DuelConfig config) {}
 
-    private static final class Viewing {
-        final String id;
-        final Message.DuelOpened opened;
-        final ReplayPlayer.Result result;
-        final List<Integer> turns;
-        int index, seq;
-
-        Viewing(String id, Message.DuelOpened opened, ReplayPlayer.Result result) {
-            this.id = id;
-            this.opened = opened;
-            this.result = result;
-            this.turns = result.frames().stream().map(f -> f.view().turnNumber()).toList();
-        }
-    }
-
     private static final Map<String, Recording> recordings = new HashMap<>();
-    private static final Map<UUID, Viewing> viewings = new HashMap<>();
+    private static final Set<UUID> loading = new HashSet<>();                  // une relecture en préparation par joueur
     private static int nextViewing;
 
     public static void init() {
@@ -82,7 +67,6 @@ public final class ReplayService {
             catch (InterruptedException e) { Thread.currentThread().interrupt(); }
             catch (ExecutionException | TimeoutException e) { YgoCraftMod.LOG.warn("Replays not fully saved", e); }
         });
-        ServerPlayConnectionEvents.DISCONNECT.register((listener, server) -> viewings.remove(listener.getPlayer().getUUID()));
     }
 
     // ------------------------------------------------------------------ enregistrement
@@ -155,56 +139,33 @@ public final class ReplayService {
         MinecraftServer server = player.level().getServer();
         UUID uuid = player.getUUID();
         if (DuelManager.get().isBusy(uuid)) { player.sendSystemMessage(Component.translatable("ygocraft.command.error.busy")); return; }
+        if (!loading.add(uuid)) return;
         ReplayStore store = store(server);
         CardRepository cards = CardDataReloader.catalog();
         IO.execute(() -> {
             var replay = store.load(uuid, id).orElse(null);
             var result = replay == null ? null : ReplayPlayer.play(replay, cards, YgoCraftMod.SCRIPTS);
             server.execute(() -> {
+                loading.remove(uuid);
                 ServerPlayer p = server.getPlayerList().getPlayer(uuid);
                 if (p == null || DuelManager.get().isBusy(uuid)) return;
                 if (replay == null) { p.sendSystemMessage(Component.translatable("ygocraft.replay.missing")); return; }
-                if (result.frames().isEmpty()) {
-                    p.sendSystemMessage(Component.translatable("ygocraft.replay.diverged", replay.modVersion()));
-                    return;
-                }
                 if (result.diverged()) p.sendSystemMessage(Component.translatable("ygocraft.replay.diverged", replay.modVersion()));
-                String duelId = PREFIX + ++nextViewing;
-                Viewing v = new Viewing(duelId, new Message.DuelOpened(duelId, -2 - replay.viewer(), replay.names(),
-                        List.of("", ""), replay.memberNames()), result);
-                viewings.put(uuid, v);
-                YgoNetworking.send(p, v.opened);
-                show(p, v, true);
+                if (result.frames().isEmpty()) return;
+                send(p, replay, result.frames());
             });
         });
     }
 
-    // ------------------------------------------------------------------ lecture
-
-    /** @return true si l'action visait une relecture (elle n'est alors pas transmise aux duels). */
-    public static boolean onAction(ServerPlayer player, Message.DuelActionMsg msg) {
-        if (!msg.duelId().startsWith(PREFIX)) return false;
-        Viewing v = viewings.get(player.getUUID());
-        if (v == null || !v.id.equals(msg.duelId())) return true;
-        if (msg.action() instanceof Action.Surrender || DuelManager.get().isBusy(player.getUUID())) {
-            viewings.remove(player.getUUID());
-            YgoNetworking.send(player, new Message.DuelClosed(v.id, -1, "ygocraft.duel.end." + DuelSession.REASON_CANCELLED));
-        } else if (msg.action() instanceof Action.Select s && s.uids().size() == 1) {
-            int target = ReplayOp.target(s.uids().getFirst(), v.index, v.turns);
-            if (target == v.index) return true;
-            boolean forward = target == v.index + 1;
-            v.index = target;
-            if (!forward) YgoNetworking.send(player, v.opened);     // saut ou retour : l'écran repart de zéro
-            show(player, v, forward);
-        }
-        return true;
-    }
-
-    private static void show(ServerPlayer player, Viewing v, boolean animate) {
-        var frame = v.result.frames().get(v.index);
-        v.seq++;
-        YgoNetworking.send(player, new Message.DuelSnapshot(v.id, v.seq, frame.view(), animate ? frame.events() : List.of()));
-        YgoNetworking.send(player, new Message.DuelPrompt(v.id, v.seq, Message.PromptKind.WAIT, -1,
-                (v.index + 1) + "/" + v.result.frames().size(), false, List.of(), 0));
+    /** Les images vues par ce joueur, d'un bloc : la lecture (et le favori) se font chez lui. */
+    private static void send(ServerPlayer player, Replay replay, List<ReplayPlayer.Frame> frames) {
+        String id = PREFIX + ++nextViewing;
+        YgoNetworking.send(player, new Message.DuelOpened(id, -2 - replay.viewer(), replay.names(), List.of("", ""),
+                replay.memberNames()));
+        for (int i = 0; i < frames.size(); i++)
+            YgoNetworking.send(player, new Message.DuelSnapshot(id, i, frames.get(i).view(), frames.get(i).events()));
+        // invite finale : l'envoi est complet, avec la date du duel (nom du favori)
+        YgoNetworking.send(player, new Message.DuelPrompt(id, frames.size(), Message.PromptKind.WAIT, -1,
+                Long.toString(replay.savedAt()), false, List.of(), 0));
     }
 }

@@ -110,6 +110,7 @@ public final class DuelScreen extends Screen {
     @Override public boolean isPauseScreen() { return false; }          // le serveur intégré doit continuer (bot, délais)
     /** Un spectateur qui ferme l'écran le signale : le serveur n'arrête que les observations à distance (API). */
     @Override public void onClose() {
+        if (duel.isReplay()) { com.ygocraft.mod.client.replay.ReplayPlayback.stop(); super.onClose(); return; }
         if (duel.isSpectator() && duel.duelId() != null && duel.closed() == null && testSent == null)
             YgoClientNetworking.send(new DuelActionMsg(duel.duelId(), duel.seq(), new Action.Surrender()));
         super.onClose();

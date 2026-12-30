@@ -633,7 +633,6 @@ public final class DuelManager {
     // ------------------------------------------------------------------ messages & ticks
 
     public void onDuelAction(ServerPlayer player, Message.DuelActionMsg action) {
-        if (com.ygocraft.mod.replay.ReplayService.onAction(player, action)) return;
         DuelSession s = duels.get(action.duelId());
         if (s == null || !action.duelId().equals(duelOf.get(player.getUUID()))) return;
         // écran fermé par un spectateur à distance (il n'a aucune autre action possible)

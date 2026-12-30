@@ -5,6 +5,8 @@ import com.ygocraft.core.duel.DuelBot;
 import com.ygocraft.core.duel.DuelSession;
 import com.ygocraft.core.duel.TestDecks;
 import com.ygocraft.core.protocol.Message;
+import com.ygocraft.core.protocol.ProtocolException;
+import com.ygocraft.core.replay.FavoriteReplay;
 import com.ygocraft.core.replay.Replay;
 import com.ygocraft.core.replay.ReplayOp;
 import com.ygocraft.core.replay.ReplayPlayer;
@@ -110,6 +112,18 @@ class ReplayTest {
         assertEquals(r.steps(), store.load(player, list.getFirst().id()).orElseThrow().steps());
         assertEquals(r.decks(), list.getFirst().replay().decks());
         assertTrue(store.load(player, 999).isEmpty());
+    }
+
+    @Test
+    void favoriteKeepsOnlyWhatThePlayerSaw() {
+        Recorded r = record(5, 0);
+        var frames = ReplayPlayer.play(r.replay(), RealDuel.catalog(), RealDuel.scripts()).frames();
+        List<Message.DuelSnapshot> snapshots = new ArrayList<>();
+        for (int i = 0; i < frames.size(); i++)
+            snapshots.add(new Message.DuelSnapshot("replay:1", i, frames.get(i).view(), frames.get(i).events()));
+        var favorite = new FavoriteReplay(42, new Message.DuelOpened("replay:1", -2, List.of("A", "B")), snapshots);
+        assertEquals(favorite, FavoriteReplay.decode(favorite.encode()));
+        assertThrows(ProtocolException.class, () -> FavoriteReplay.decode(new byte[]{1, 2, 3}));
     }
 
     @Test

@@ -1,6 +1,6 @@
 package com.ygocraft.core.replay;
 
-/** Commandes de relecture, envoyées comme {@code Action.Select([op])} sur le duel « replay:… ». */
+/** Commandes de relecture (écran du client). */
 public final class ReplayOp {
     private ReplayOp() {}
 
