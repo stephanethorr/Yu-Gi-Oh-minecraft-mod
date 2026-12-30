@@ -2031,5 +2031,6 @@
   "ygocraft.option.dice_six_1": "Treat as 1",
   "ygocraft.option.dice_six_6": "Treat as 6",
   "ygocraft.select.raiza_extra": "Target to return to hand (optional)",
-  "ygocraft.select.raiza_top": "Choose the card to place on the very top of the Deck"
+  "ygocraft.select.raiza_top": "Choose the card to place on the very top of the Deck",
+  "ygocraft.ui.action.activate.seal_hand": "Seal (hand)"
 }

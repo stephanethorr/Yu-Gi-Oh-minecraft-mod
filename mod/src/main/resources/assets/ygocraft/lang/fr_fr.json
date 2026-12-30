@@ -2031,5 +2031,6 @@
   "ygocraft.option.dice_six_1": "Compter un 1",
   "ygocraft.option.dice_six_6": "Compter un 6",
   "ygocraft.select.raiza_extra": "Cible à renvoyer en main (facultative)",
-  "ygocraft.select.raiza_top": "Choisissez la carte à placer tout au-dessus du Deck"
+  "ygocraft.select.raiza_top": "Choisissez la carte à placer tout au-dessus du Deck",
+  "ygocraft.ui.action.activate.seal_hand": "Sceller (main)"
 }

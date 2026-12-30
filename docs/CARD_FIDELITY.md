@@ -7,6 +7,10 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
 
 ## Écarts restants (connus)
 
+- **That Six** : si l'effet qui lance le dé a déjà modifié le Duel avant de lancer (ou si le dé est lancé hors d'une résolution
+  rejouable), la question n'est pas posée et le résultat reste tel quel (même limite que Dice Re-Roll : la question oblige à
+  rejouer le script depuis le début).
+
 
 Aucun (étape 22f). Corrigés depuis l'audit :
 

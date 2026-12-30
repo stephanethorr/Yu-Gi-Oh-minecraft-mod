@@ -572,4 +572,116 @@ class DueaGTest {
         }
         assertNotNull(d);
     }
+
+    // ---- Cas limites
+
+    @Test void stormforthAussiPourUnePoseParSacrifice() {
+        RealDuel d = start();
+        CardInstance theirs = d.monster("Dark Magician", 1);
+        d.activate(0, d.hand("The Monarchs Stormforth", 0));
+        d.passAll();
+        CardInstance skull = d.hand("Summoned Skull", 0);
+        d.ok(0, new Action.SetMonster(skull.uid, List.of(theirs.uid)));
+        assertEquals(ZoneType.GRAVEYARD, zone(d, theirs));
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, skull));
+    }
+
+    @Test void stormforthNeSertPasALAdversaire() {
+        RealDuel d = start();
+        CardInstance mine = d.monster("Dark Magician", 0);
+        d.activate(0, d.hand("The Monarchs Stormforth", 0));
+        d.passAll();
+        d.advanceTo(4, Phase.MAIN1);
+        assertFalse(d.submit(1, new Action.NormalSummon(d.hand("Summoned Skull", 1).uid, List.of(mine.uid))).accepted());
+    }
+
+    @Test void hipHippoUneFoisParTourEtNiveau7Minimum() {
+        RealDuel d = start();
+        CardInstance hippo = d.hand("Performapal Hip Hippo", 0);
+        CardInstance skull = d.hand("Summoned Skull", 0);
+        CardInstance beaver = d.monster("Beaver Warrior", 0);
+        normal(d, 0, hippo);
+        d.passAll();
+        assertFalse(d.submit(0, new Action.NormalSummon(skull.uid, List.of(beaver.uid))).accepted(), "Niveau 6");
+    }
+
+    @Test void swordFishJetonsSimultanesUneSeuleFois() {
+        RealDuel d = start();
+        CardInstance foe = d.monster("Dark Magician", 1);
+        d.monster("Performapal Sword Fish", 0);
+        d.activate(0, d.hand("Scapegoat", 0));
+        d.settle();
+        assertEquals(1900, d.atk(foe));
+    }
+
+    @Test void whipSnakeCibleRetourneeFaceVersoNEchangeRien() {
+        RealDuel d = start();
+        CardInstance snake = d.monster("Performapal Whip Snake", 0);
+        CardInstance target = d.monster("Dark Magician", 1);
+        CardInstance book = d.setCard("Book of Moon", 1);
+        d.activate(0, snake, target);
+        d.activate(1, book, target);
+        d.settle();
+        d.advanceTo(3, Phase.MAIN2);
+        assertEquals(2500, now(d, target).originalAtk());
+        assertFalse(now(d, target).isFaceUp());
+    }
+
+    @Test void felisCibleRetireeAvantResolutionNeMeulePas() {
+        RealDuel d = start();
+        CardInstance felis = d.monster("Felis, Lightsworn Archer", 0);
+        CardInstance target = d.monster("Dark Magician", 1);
+        CardInstance escape = d.setCard("Compulsory Evacuation Device", 1);
+        int size = d.e.state().player(0).deck().size();
+        d.activate(0, felis, target);
+        d.activate(1, escape, target);
+        d.settle();
+        assertEquals(ZoneType.HAND, zone(d, target));
+        assertEquals(size, d.e.state().player(0).deck().size());
+    }
+
+    @Test void lanceaUneSeuleFoisParTourEtNeRevientPasDetruiteASonTour() {
+        RealDuel d = start();
+        CardInstance first = d.hand("Artifact Lancea", 1);
+        CardInstance second = d.hand("Artifact Lancea", 1);
+        d.activate(0, d.hand("Pot of Greed", 0));
+        d.activate(1, first);
+        d.settle();
+        d.activate(0, d.hand("Pot of Greed", 0));
+        assertFalse(d.canUse(1, second));
+        d.settle();
+        CardInstance own = d.setCard("Artifact Lancea", 0);
+        d.activate(0, d.hand("Mystical Space Typhoon", 0), own);
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, own));
+    }
+
+    @Test void skeeterSousSkillDrainNeChangeRien() {
+        RealDuel d = start();
+        CardInstance skeeter = d.monster("Performapal Skeeter Skimmer", 1);
+        CardInstance attacker = d.monster("Dark Magician", 0);
+        TdgsKit.field(d, "Skill Drain", 1);
+        attack(d, attacker, skeeter);
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, skeeter));
+    }
+
+    @Test void panzerCibleParLEnvoiSansDestructionNeSeDeclenchePas() {
+        RealDuel d = start();
+        CardInstance panzer = d.summonedMonster("Panzer Dragon", 0);
+        d.setCard("Mirror Force", 1);
+        CardInstance skull = d.hand("Summoned Skull", 0);
+        normal(d, 0, skull, panzer);
+        assertFalse(offered(d, panzer));
+    }
+
+    @Test void ventdraPoseFaceVersoDetruitePeutRappeler() {
+        RealDuel d = start();
+        CardInstance ventdra = d.monster("Ventdra, the Empowered Warrior", 0, BattlePosition.FACE_DOWN_DEFENSE);
+        CardInstance magician = d.grave("Dark Magician", 0);
+        d.activate(0, d.hand("Dark Hole", 0));
+        fire(d, ventdra, magician);
+        d.settle();
+        assertEquals(ZoneType.HAND, zone(d, magician));
+    }
 }

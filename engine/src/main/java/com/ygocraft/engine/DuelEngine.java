@@ -7984,6 +7984,7 @@ public final class DuelEngine {
             moveCard(c, ZoneType.GRAVEYARD, -1);
             destroyers.put(c.uid, new int[]{c.incarnation(), controller});
             effectDestroyed.put(c.uid, new int[]{c.incarnation(), state.turnNumber()});
+            if (from == ZoneType.DECK) deckSent(c);
             events.add(new DuelEvent.SentByEffect(c.uid, from, controller));
             return true;
         }
