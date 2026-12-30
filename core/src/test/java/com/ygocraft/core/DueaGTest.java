@@ -698,6 +698,15 @@ class DueaGTest {
                             int a = ctx.rollDie(), b = ctx.rollDie();
                             mine.forEach(m -> ctx.modifyStats(m, a * 100 + b * 10, 0));
                         }).build()));
+        com.ygocraft.cards.lod.LodScripts.registerAll(reg);
+        reg.register(com.ygocraft.engine.effect.SimpleScript.of(RealDuel.card("Pot of Greed").id(),
+                com.ygocraft.engine.effect.EffectDefinition.builder("activate", com.ygocraft.engine.effect.EffectType.CARD_ACTIVATION)
+                        .resolve(ctx -> {
+                            var mine = ctx.state().player(ctx.controller()).monsters();
+                            if (mutateFirst) mine.forEach(m -> ctx.modifyStats(m, 1, 0));
+                            boolean heads = ctx.tossCoin();
+                            mine.forEach(m -> ctx.modifyStats(m, heads ? 100 : 0, 0));
+                        }).build()));
         var e = new com.ygocraft.engine.DuelEngine(RealDuel.catalog(), reg, com.ygocraft.engine.DuelConfig.STANDARD, 7L);
         e.start(RealDuel.fillerDeck(), RealDuel.fillerDeck(), 0);
         RealDuel d = new RealDuel(e);
@@ -737,5 +746,17 @@ class DueaGTest {
         d.settle();
         int boost = d.atk(beaver) - 1201;
         assertTrue(boost / 100 >= 1 && boost / 100 <= 6 && boost % 100 >= 10 && boost % 100 <= 60, "modifications non répétées : " + boost);
+    }
+
+    @Test void secondCoinTossDemandeAussiApresUneModificationDuDuel() {
+        RealDuel d = twoDice(true);
+        CardInstance beaver = d.monster("Beaver Warrior", 0);
+        TdgsKit.field(d, "Second Coin Toss", 0);
+        d.activate(0, d.hand("Pot of Greed", 0));
+        assertEquals("ygocraft.select.second_coin_toss", question(d).promptKey());
+        option(d, 1);
+        d.settle();
+        int boost = d.atk(beaver) - 1201;
+        assertTrue(boost == 0 || boost == 100, "modification non répétée : " + boost);
     }
 }

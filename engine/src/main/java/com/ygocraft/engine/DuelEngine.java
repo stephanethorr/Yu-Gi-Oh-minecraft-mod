@@ -9637,7 +9637,7 @@ public final class DuelEngine {
         @Override public List<Boolean> tossCoins(int n) {
             List<Boolean> result = recordedTosses(n);
             // Second Coin Toss : le joueur voit le résultat et peut tout relancer (avant que le lancer soit annoncé)
-            boolean canAsk = answers instanceof ArrayList && events.size() == eventsAtStart && !silentMutation
+            boolean canAsk = mayAsk()                       // Duel déjà modifié : la question suspend le maillon
                     && secondTossUsed[controller] != state.turnNumber() && maySecondToss(controller);
             if (canAsk) {
                 int heads = (int) result.stream().filter(b -> b).count();
