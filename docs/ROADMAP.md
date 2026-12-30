@@ -8,6 +8,9 @@ dans git (`git log`). Le journal garde ses 10 dernières lignes.
 CAP (consigne du propriétaire, 2026-12-27) : TOUTES les cartes, dans l'ordre de sortie, Pendules et Liens compris. Le portage (autres versions de
 Minecraft, NeoForge) vient seulement après.
 
+VISION (consigne du propriétaire, 2026-12-30) : ce mod doit être à Yu-Gi-Oh! ce que Cobblemon est à Pokémon dans Minecraft
+(présent dans le monde, pas seulement dans des menus ; extensible par datapacks et add-ons).
+
 Lots parallèles (consigne du propriétaire, 2026-12-23) : un chef, jusqu'à 10 sessions, une branche/des fichiers/des codes par lot ; le chef fusionne, reteste tout et pousse sur `main`.
 
 PRIORITÉ (consigne du propriétaire, 2026-12-17) : AUCUNE nouvelle extension tant qu'une carte d'une extension déjà importée n'a pas de
