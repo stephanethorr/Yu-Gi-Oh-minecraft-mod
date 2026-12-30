@@ -135,13 +135,13 @@ final class WsupScriptsG {
                             CardInstance s = ctx.source();
                             if (s.zone() == ZoneType.HAND && room(ctx)) ctx.specialSummon(s, ctx.controller(), BattlePosition.FACE_UP_DEFENSE);
                         }),
-                on("recruit", EffectType.TRIGGER).optional().hardOncePerTurn()
+                on("recruit", EffectType.TRIGGER).optional().canMissTiming().hardOncePerTurn()
                         .when(WsupScriptsG::specialSummonedSelf)
                         .condition(ctx -> !deck(ctx, c -> c.data.isMonster() && arch(c, "Galaxy")).isEmpty())
                         .resolve(ctx -> search(ctx, deck(ctx, c -> c.data.isMonster() && arch(c, "Galaxy")))));
 
         // Photon Stream of Destruction
-        add(r, 72044448L, on("activate", EffectType.CARD_ACTIVATION).destroysSpellTraps(ctx -> false)
+        add(r, 72044448L, on("activate", EffectType.CARD_ACTIVATION)
                 .condition(ctx -> hasUp(ctx, ctx.controller(), c -> arch(c, "Galaxy-Eyes")) && ctx.canBanish()
                         && (ctx.state().turnPlayer() == ctx.controller() || ctx.state().player(ctx.controller()).monsters().stream()
                         .anyMatch(c -> c.isFaceUp() && Filters.hasName(c, "Galaxy-Eyes Photon Dragon"))))
@@ -200,7 +200,7 @@ final class WsupScriptsG {
                         }),
                 on("kaiser_atk", EffectType.CONTINUOUS).scalingAura(Filters.self(),
                         ctx -> 100 * ctx.source().overlayUnits().size(), ctx -> 0),
-                on("kaiser_revive", EffectType.TRIGGER).optional().allowedInDamageStep().specialSummons()
+                on("kaiser_revive", EffectType.TRIGGER).optional().canMissTiming().allowedInDamageStep().specialSummons()
                         .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.uid() == ctx.source().uid
                                 && ctx.source().zone() == ZoneType.GRAVEYARD && ctx.destroyedBy(ctx.source()) == ctx.opponent()
                                 && ctx.controllerWhenItLeftTheField(ctx.source()) == ctx.source().owner
@@ -222,7 +222,7 @@ final class WsupScriptsG {
                 on("procedure", EffectType.CONTINUOUS).handSpecialSummon(ctx -> monsters(ctx, ctx.controller()).isEmpty()
                         && !monsters(ctx, ctx.opponent()).isEmpty()),
                 rule("pierce", RestrictionKind.PIERCING, Filters.self()),
-                on("halberd", EffectType.TRIGGER).optional().allowedInDamageStep()
+                on("halberd", EffectType.TRIGGER).optional().canMissTiming().allowedInDamageStep()
                         .when((ctx, e) -> e instanceof DuelEvent.BattleDamage d && d.sourceUid() == ctx.source().uid
                                 && d.player() == ctx.opponent() && d.amount() > 0)
                         .condition(ctx -> !deck(ctx, WsupScriptsG::heroic).isEmpty())
@@ -267,7 +267,7 @@ final class WsupScriptsG {
 
     private static void seraphs(CardScriptRegistry r) {
         // Star Seraph Scepter
-        add(r, 38331564L, on("scepter_call", EffectType.TRIGGER).optional().allowedInDamageStep()
+        add(r, 38331564L, on("scepter_call", EffectType.TRIGGER).optional().canMissTiming().allowedInDamageStep()
                 .when((ctx, e) -> summonedSelf(ctx, e, SummonType.NORMAL, SummonType.TRIBUTE) || specialSummonedSelf(ctx, e))
                 .condition(ctx -> !deck(ctx, c -> c.data.isMonster() && seraph(c) && c.data.id() != SCEPTER).isEmpty())
                 .resolve(ctx -> search(ctx, deck(ctx, c -> c.data.isMonster() && seraph(c) && c.data.id() != SCEPTER))),
@@ -283,7 +283,7 @@ final class WsupScriptsG {
                 }));
 
         // Star Seraph Scale
-        add(r, 64726269L, on("scale_call", EffectType.TRIGGER).optional().specialSummons()
+        add(r, 64726269L, on("scale_call", EffectType.TRIGGER).optional().canMissTiming().specialSummons()
                 .when(WsupScriptsG::specialSummonedSelf)
                 .condition(ctx -> room(ctx) && !handSeraphs(ctx).isEmpty())
                 .resolve(ctx -> {
@@ -389,7 +389,7 @@ final class WsupScriptsG {
                             CardInstance self = ctx.source();
                             if (self.zone() == ZoneType.SPELL_TRAP_ZONE) ctx.specialSummonAsTrapMonster(door, ctx.choosePosition(self));
                         }),
-                on("door_burn", EffectType.TRIGGER).optional()
+                on("door_burn", EffectType.TRIGGER).optional().oncePerTurn().inflictsDamage(com.ygocraft.engine.effect.EffectParts.DamageThreat.OPPONENT)
                         .when((ctx, e) -> e instanceof DuelEvent.PhaseChanged p && p.phase() == Phase.STANDBY
                                 && ctx.state().turnPlayer() == ctx.controller() && up(ctx.source()) && ctx.source().isTrapMonster())
                         .condition(ctx -> up(ctx.source()))

@@ -1154,6 +1154,8 @@ public final class DuelEngine {
         // les matériels quittent le terrain AVANT l'arrivée du Xyz, puis lui sont attachés
         List<CardInstance> held = new ArrayList<>();
         boolean guarded = materialProtects(mats, m);
+        negatedMaterials.clear();
+        mats.stream().filter(this::effectsNegated).forEach(c -> negatedMaterials.add(c.uid));
         boolean onTop = mats.size() == 1 && com.ygocraft.engine.summon.MaterialRules.xyzOnTop(m.data, mats.getFirst().data);   // Utopia Ray : les matériels du monstre remplacé suivent
         // Xyz par-dessus un Xyz (Gaia Dragon) : ses Matériels passent au nouveau
         boolean transfer = rankUp || mats.size() == 1 && xyzOverNow(m.data, mats.getFirst().data, mats.getFirst().rank());
@@ -5298,7 +5300,7 @@ public final class DuelEngine {
         int n = 0;
         for (CardInstance unit : xyz.overlayUnits())
             // « using this card on the field » : pas un Matériel repris sous l'ancien Xyz (montée de Rang)
-            if (scripts.effectsOf(unit.data.id()).stream().anyMatch(e -> e.key().startsWith(XYZ_GAIN)
+            if (!negatedMaterials.contains(unit.uid) && scripts.effectsOf(unit.data.id()).stream().anyMatch(e -> e.key().startsWith(XYZ_GAIN)
                     && (!e.key().startsWith(XYZ_GAIN_THREE) || xyz.overlayUnits().size() >= 3))
                     && happened.stream().noneMatch(e -> e instanceof DuelEvent.CardMoved m && m.uid() == unit.uid && m.from() == ZoneType.OVERLAY))
                 gainedEffects.computeIfAbsent(xyz.uid, k -> new ArrayList<>())
@@ -5307,6 +5309,8 @@ public final class DuelEngine {
 
     /** Préfixe des effets qu'un Matériel donne au monstre Xyz Invoqué avec lui. */
     private static final String XYZ_GAIN = "xyz_gain";
+    /** Matériels dont les effets étaient annulés quand ils ont été utilisés : ils ne donnent rien. */
+    private final Set<Integer> negatedMaterials = new HashSet<>();
     /** … seulement si le Xyz a été Invoqué avec 3 monstres ou plus (Star Seraphs). */
     private static final String XYZ_GAIN_THREE = "xyz_gain3";
 

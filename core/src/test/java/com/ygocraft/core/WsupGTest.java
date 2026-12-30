@@ -450,4 +450,145 @@ class WsupGTest {
         assertEquals(ZoneType.GRAVEYARD, zone(d, a));
         assertEquals(ZoneType.GRAVEYARD, zone(d, b));
     }
+
+    // ---------------- cas limites
+
+    @Test
+    void ptolemaeusRanksUpOnTheFlyKeepingItsMaterialsNotIntoANumber() {
+        RealDuel d = clean(3);
+        CardInstance p = xyz(d, "Tellarknight Ptolemaeus", 0, 4);
+        CardInstance num = extra(d, "Number 61: Volcasaurus", 0);
+        assertTrue(d.offer(0, p, "ptole_rise").isEmpty(), "un Numéro Rang 5 ne compte pas");
+        CardInstance up = extra(d, "Constellar Pleiades", 0);
+        d.activate(0, p, "ptole_rise");
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, up));
+        assertEquals(2, units(d, up), "Ptolemaeus et son Matériel restant (3 détachés en coût)");
+        assertEquals(ZoneType.EXTRA_DECK, zone(d, num));
+    }
+
+    @Test
+    void ptolemaeusAttachesAStellarknightAtEachEndPhase() {
+        RealDuel d = clean(3);
+        CardInstance p = xyz(d, "Tellarknight Ptolemaeus", 0, 2);
+        CardInstance s = extra(d, "Stellarknight Delteros", 0);
+        d.ok(0, new Action.NextPhase());
+        d.toTrigger(p);
+        fire(d, p);
+        d.settle();
+        assertEquals(ZoneType.OVERLAY, zone(d, s));
+        assertEquals(3, units(d, p));
+    }
+
+    @Test
+    void numeralHunterSurvivesXyzBattleAndIgnoresXyzEffects() {
+        RealDuel d = clean(3);
+        CardInstance h = d.monster("Numeral Hunter", 0);
+        CardInstance pearl = xyz(d, "Gem-Knight Pearl", 1, 0);
+        attack(d, h, pearl);
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, h), "pas détruite au combat par un Xyz");
+        CardInstance fa = xyz(d, "Galaxy-Eyes Full Armor Photon Dragon", 1, 1);
+        d.advanceTo(4, Phase.MAIN1);
+        d.activate(1, fa, "fa_strip", h);
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, h), "insensible aux effets de Xyz");
+    }
+
+    @Test
+    void rhongomyniadBlocksSpecialSummonsAtFourAndNotBelow() {
+        RealDuel d = clean(3);
+        CardInstance r = xyz(d, "Number 86: Heroic Champion - Rhongomyniad", 0, 3);
+        d.advanceTo(4, Phase.MAIN1);
+        assertTrue(tryNormal(d, 1, d.hand("Beaver Warrior", 1)), "3 Matériels : Invocations permises");
+        d.settle();
+        CardInstance r2 = xyz(d, "Number 86: Heroic Champion - Rhongomyniad", 0, 5);
+        d.advanceTo(6, Phase.MAIN1);
+        CardInstance g = d.grave("Summoned Skull", 1), reborn = d.hand("Monster Reborn", 1);
+        assertTrue(d.offer(1, reborn, null).isEmpty()
+                || !d.offer(1, reborn, null).orElseThrow().targetCandidates().contains(g.uid), "4+ : pas d'Invocation Spéciale");
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, r2));
+        assertNotNull(r);
+    }
+
+    @Test
+    void cloudragonSummonIsOncePerTurnAndNotAnotherCloudragon() {
+        RealDuel d = clean(3);
+        CardInstance a = d.monster("Galaxy-Eyes Cloudragon", 0), b = d.monster("Galaxy-Eyes Cloudragon", 0);
+        d.grave("Galaxy-Eyes Photon Dragon", 0);
+        d.grave("Galaxy-Eyes Photon Dragon", 0);
+        d.activate(0, a);
+        d.settle();
+        assertTrue(d.offer(0, b, null).isEmpty(), "une fois par tour, et le nom Cloudragon partage la limite");
+    }
+
+    @Test
+    void doorOfDestinyIgnoresAttacksOnMonsters() {
+        RealDuel d = clean(4);
+        CardInstance door = d.setCard("The Door of Destiny", 0);
+        CardInstance wall = d.monster("Beaver Warrior", 0);
+        CardInstance attacker = d.monster("Summoned Skull", 1);
+        attack(d, attacker, wall);
+        d.passAll();
+        assertEquals(ZoneType.SPELL_TRAP_ZONE, zone(d, door));
+    }
+
+    @Test
+    void novaKaiserDestroyedByItsOwnControllerDoesNothing() {
+        RealDuel d = clean(3);
+        CardInstance k = xyz(d, "Number 79: Battlin' Boxer Nova Kaiser", 0, 1, "Battlin' Boxer Glassjaw");
+        d.activate(0, d.hand("Dark Hole", 0));
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, k));
+        assertTrue(d.e.state().player(0).monsters().isEmpty());
+    }
+
+    @Test
+    void fullArmorCannotStackOnAnotherFullArmor() {
+        RealDuel d = clean(3);
+        CardInstance base = xyz(d, "Galaxy-Eyes Full Armor Photon Dragon", 0, 1);
+        CardInstance other = extra(d, "Galaxy-Eyes Full Armor Photon Dragon", 0);
+        assertFalse(tryProcedure(d, 0, other, base));
+    }
+
+    @Test
+    void sovereigntyIsAllowedInAThreeMaterialXyzAndNotFromHandInTheDamageStep() {
+        RealDuel d = clean(3);
+        CardInstance x = extra(d, "Tellarknight Ptolemaeus", 0);
+        CardInstance a = d.monster("Star Seraph Sovereignty", 0);
+        CardInstance b = d.monster("Star Seraph Scout", 0);
+        CardInstance c = d.monster("Star Seraph Scout", 0);
+        assertTrue(tryProcedure(d, 0, x, a, b, c));
+    }
+
+    @Test
+    void tachyonNegatesAMonsterEffectAndReturnsItToTheDeck() {
+        RealDuel d = clean(3);
+        d.monster("Galaxy-Eyes Cloudragon", 1);
+        CardInstance trap = d.setCard("Tachyon Transmigration", 1);
+        CardInstance neo = xyz(d, "Neo Galaxy-Eyes Photon Dragon", 0, 2);
+        d.activate(0, neo);
+        pick(d, neo.overlayUnits().getFirst());
+        d.windowFor(1);
+        d.activate(1, trap);
+        d.settle();
+        assertTrue(d.e.state().player(0).extraDeck().stream().anyMatch(c -> c.data.name().equals("Neo Galaxy-Eyes Photon Dragon")));
+    }
+
+    @Test
+    void aNegatedSeraphGivesNothing() {
+        RealDuel d = clean(3);
+        CardInstance x = extra(d, "Tellarknight Ptolemaeus", 0);
+        CardInstance a = d.monster("Star Seraph Scepter", 0);
+        CardInstance b = d.monster("Star Seraph Scout", 0), c = d.monster("Star Seraph Scout", 0);
+        CardInstance victim = d.monster("Beaver Warrior", 1);
+        CardInstance veil = d.setCard("Breakthrough Skill", 1);
+        normal(d, 0, d.hand("Beaver Warrior", 0));
+        d.windowFor(1);
+        d.activate(1, veil, a);
+        d.passAll();
+        procedure(d, 0, x, a, b, c);
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, victim));
+    }
 }

@@ -75,12 +75,13 @@ final class CrosScriptsG {
                         .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && !ctx.sentToGraveyardThisTurn(ctx.source())
                                 && ctx.canBanishFromGraveyard())
                         .cost(Cost.banishing(Cost.of(EffectContext::canBanishFromGraveyard, ctx -> ctx.banish(ctx.source()))))
-                        .target(Targeting.exactly(1, (ctx, c) -> c.zone().isOnField() && c.isFaceUp() && !c.data.isMonster()
+                        .target(Targeting.exactly(1, (ctx, c) -> c.zone().isOnField() && c.isFaceUp()
                                 && c.zone() != ZoneType.MONSTER_ZONE && c != ctx.source()))
                         .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0)); }));
 
         // Number S39: Utopia Prime
         add(r, 86532744L, on("prime", EffectType.IGNITION).threatensMonsters(MonsterThreat.ANY_MONSTER)
+                .inflictsDamage(com.ygocraft.engine.effect.EffectParts.DamageThreat.OPPONENT)
                 .condition(ctx -> up(ctx.source())
                         && ctx.state().player(ctx.opponent()).lifePoints() >= ctx.state().player(ctx.controller()).lifePoints() + 3000
                         && !specials(ctx).isEmpty())
