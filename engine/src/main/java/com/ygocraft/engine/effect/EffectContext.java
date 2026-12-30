@@ -475,6 +475,8 @@ public interface EffectContext {
      * @return true si le monstre a été Invoqué
      */
     boolean fusionSummon(CardInstance fusion, List<CardInstance> materials);
+    /** Comme {@link #fusionSummon}, avec en plus des Matériels hors de la main et du Terrain du contrôleur (Shaddoll Fusion, Prison de l'Ombre). */
+    boolean fusionSummonWith(CardInstance fusion, List<CardInstance> materials, java.util.Collection<CardInstance> lent);
     /** Invocation Fusion avec des Matériels {@code sent} déjà envoyés au Cimetière par un effet (Future Fusion). */
     /** « Special Summoned with "Dark Fusion" » : matériels (Terrain, main, ou Cimetière si bannis) envoyés vers {@code materialsTo}. */
     boolean darkFusionSummon(CardInstance fusion, List<CardInstance> materials, com.ygocraft.engine.state.ZoneType materialsTo);

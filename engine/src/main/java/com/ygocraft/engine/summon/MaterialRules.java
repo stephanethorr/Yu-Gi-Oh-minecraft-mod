@@ -152,7 +152,10 @@ public final class MaterialRules {
 
     private static boolean archetypeOf(CardData m, java.util.regex.MatchResult r) { return m.name().contains(r.group(1)); }
 
-    private static boolean attributeOf(CardData m, java.util.regex.MatchResult r) { return m.monster().attribute().name().equals(r.group(2)) || m.monster().race() == race(r.group(2)); }
+    /** Marque posée par le moteur sur le Noyau des Marionnettes de l'Ombre Invoqué en monstre : vaut l'Attribut demandé. */
+    public static final String ANY_ATTRIBUTE = "Stands for any Attribute on a Shaddoll Fusion.";
+
+    private static boolean attributeOf(CardData m, java.util.regex.MatchResult r) { return r.group(1).equals("Shaddoll") && m.text().contains(ANY_ATTRIBUTE) || m.monster().attribute().name().equals(r.group(2)) || m.monster().race() == race(r.group(2)); }
 
     private static final java.util.regex.Pattern N_OR_MORE_ARCHETYPE =
             java.util.regex.Pattern.compile("^(\\d) or more ([A-Z][a-z-]+?)-Type \"([^\"]+)\" monsters");

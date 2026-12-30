@@ -31,6 +31,7 @@ import com.ygocraft.engine.summon.SummonType;
 
 import java.util.concurrent.SynchronousQueue;
 import java.util.ArrayDeque;
+import java.util.Collection;
 import java.util.ArrayList;
 import java.util.Deque;
 import java.util.HashMap;
@@ -7506,7 +7507,10 @@ public final class DuelEngine {
         private void moveCard(CardInstance c, ZoneType to, int sequence, int owner) {
             boolean offChain = resolving == null && c.zone() == ZoneType.MONSTER_ZONE && to != ZoneType.MONSTER_ZONE && to != ZoneType.OVERLAY
                     && c.controller() != controller;
+            ZoneType from = c.zone();
             DuelEngine.this.moveCard(c, to, sequence, owner);
+            if (to == ZoneType.GRAVEYARD && c.zone() == ZoneType.GRAVEYARD && from != ZoneType.GRAVEYARD && !paying && !ruleMaterials)
+                events.add(new DuelEvent.GraveByCardEffect(c.uid, from));
             if (offChain) removedBy.put(c.uid, new int[]{c.incarnation(), controller});
         }
 
@@ -7918,6 +7922,8 @@ public final class DuelEngine {
         private boolean paying;                                 // paiement d'un coût : ce n'est PAS un effet
 
         Ctx paying() { paying = true; return this; }
+        private boolean ruleMaterials;                          // Matériels Synchro : envoyés par la règle, pas par l'effet
+        private Collection<CardInstance> fusionExtra = List.of();     // Matériels Fusion permis en plus (Deck, monstre adverse)
 
         @Override public boolean canBeTargeted(CardInstance c) {
             if (doomed.contains(c.uid) || c.zone() == ZoneType.GRAVEYARD && necrovalleyAppliesTo(c) && !necroImmune()) return false;
@@ -8310,7 +8316,9 @@ public final class DuelEngine {
             List<EffectParts.RestrictionKind> granted = materialGrants(materials);
             noteSynchroAttributes(synchro, materials);
             boolean guarded = materialProtects(materials, synchro);
+            ruleMaterials = true;
             materials.forEach(c -> moveCard(c, ZoneType.GRAVEYARD, -1));
+            ruleMaterials = false;
             recordSynchroMaterials(synchro, materials);
             placeProcedureMonster(synchro, zone, controller, SummonType.SYNCHRO);
             if (guarded) guardedSummons.put(synchro.uid, synchro.incarnation());
@@ -10627,6 +10635,11 @@ public final class DuelEngine {
             try { return fusionSummon(fusion, materials); } finally { fieldOnlyFusion = false; }
         }
 
+        @Override public boolean fusionSummonWith(CardInstance fusion, List<CardInstance> materials, Collection<CardInstance> lent) {
+            fusionExtra = lent;
+            try { return fusionSummon(fusion, materials); } finally { fusionExtra = List.of(); }
+        }
+
         @Override public boolean fusionSummon(CardInstance fusion, List<CardInstance> materials) {
             if (fusion.zone() != ZoneType.EXTRA_DECK || fusion.owner != controller || prohibited(fusion)) return false;
             if (summonProcedureOf(fusion.data) != null) return false;   // « (You do not use "Polymerization".) » : XYZ-Dragon Cannon…
@@ -10745,6 +10758,9 @@ public final class DuelEngine {
         /** Un monstre interdit de Fusion garde ses données plus la mention que {@code MaterialRules} refuse. */
         @Override public CardData materialData(CardInstance c) {
             CardData d = EffectContext.super.materialData(c);
+            if (c.isTrapMonster() && c.zone() == ZoneType.MONSTER_ZONE && d.text().contains("substitute this monster for 1 Fusion Material that lists an Attribute"))
+                d = new CardData(d.id(), d.name(), d.kind(), d.monster(), d.spellType(), d.trapType(),
+                        d.text() + "\n" + com.ygocraft.engine.summon.MaterialRules.ANY_ATTRIBUTE, d.art());
             return !c.zone().isOnField() || !restricted(c, EffectParts.RestrictionKind.CANNOT_BE_FUSION_MATERIAL) ? d
                     : new CardData(d.id(), d.name(), d.kind(), d.monster(), d.spellType(), d.trapType(),
                     d.text() + "\nCannot be used as Fusion Material.", d.art());
@@ -10757,7 +10773,7 @@ public final class DuelEngine {
                 boolean onField = m.zone() == ZoneType.MONSTER_ZONE && m.controller() == controller;
                 boolean inHand = handAllowed && m.zone() == ZoneType.HAND && m.controller() == controller;
                 boolean chained = handAllowed && m.owner == controller && (m.zone() == ZoneType.DECK || m.zone() == ZoneType.GRAVEYARD) && chainMaterial();
-                if (!onField && !inHand && !chained) return false;
+                if (!onField && !inHand && !chained && !fusionExtra.contains(m)) return false;
             }
             return true;
         }
@@ -10789,7 +10805,9 @@ public final class DuelEngine {
                 shuffleDeck(0);
                 shuffleDeck(1);
             } else for (CardInstance m : materials) {
+                ruleMaterials = type != SummonType.FUSION && type != SummonType.RITUAL;
                 moveCard(m, type == SummonType.RITUAL && m.zone() == ZoneType.GRAVEYARD ? ZoneType.BANISHED : materialsTo, -1);
+                ruleMaterials = false;
                 if (type == SummonType.RITUAL && m.zone() == ZoneType.GRAVEYARD)       // Ascending Soul, Dawn of the Herald
                     tributedFor.put(m.uid, new int[]{m.incarnation(), monster.uid});
             }
