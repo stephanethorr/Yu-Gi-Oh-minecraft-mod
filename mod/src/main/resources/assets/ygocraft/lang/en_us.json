@@ -1,4 +1,8 @@
 {
+  "filled_map.ygocraft.shop": "Card Shop Map",
+  "filled_map.ygocraft.arena": "Duel Arena Map",
+  "filled_map.ygocraft.ruins": "Duel Ruins Map",
+  "filled_map.ygocraft.zone": "Duel Zone Map",
   "ygocraft.admin.card.done": "%s received the card %s.",
   "ygocraft.admin.card.received": "You received the card %s.",
   "ygocraft.admin.error.unknown_card": "No card with this ID in the mod.",

@@ -1,0 +1,39 @@
+{
+  "wants": {
+    "id": "minecraft:emerald",
+    "count": 12
+  },
+  "additional_wants": {
+    "id": "minecraft:compass"
+  },
+  "gives": {
+    "id": "minecraft:filled_map",
+    "components": {
+      "minecraft:item_name": {
+        "translate": "filled_map.ygocraft.arena"
+      }
+    }
+  },
+  "given_item_modifier": [
+    {
+      "type": "minecraft:exploration_map",
+      "decoration": "minecraft:red_x",
+      "destination": "#ygocraft:on_arena_maps",
+      "search_radius": 100
+    },
+    {
+      "type": "minecraft:filtered",
+      "item_filter": {
+        "predicates": {
+          "minecraft:map_id": {}
+        }
+      },
+      "on_fail": {
+        "type": "minecraft:discard"
+      }
+    }
+  ],
+  "max_uses": 12,
+  "reputation_discount": 0.2,
+  "xp": 5
+}

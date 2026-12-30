@@ -11,6 +11,12 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderSet;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.util.Unit;
+import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -25,6 +31,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.Locale;
+import java.util.Optional;
 
 /** Lieux à découvrir : chaque structure est posée par {@code /place}, son contenu vérifié, puis capturée (« places_… »). */
 public final class PlacesClientTest implements FabricClientGameTest {
@@ -150,6 +157,29 @@ public final class PlacesClientTest implements FabricClientGameTest {
                 return out.toString();
             });
             System.out.println("[YGOCraft test] lieux générés : " + found);
+            world.getServer().runOnServer(PlacesClientTest::cartographerMaps);
+        }
+    }
+
+    /** Les quatre cartes du cartographe : proposées à son niveau, et chacune trouve bien son lieu. */
+    private static void cartographerMaps(MinecraftServer server) {
+        ServerLevel level = server.overworld();
+        var trades = level.registryAccess().lookupOrThrow(Registries.VILLAGER_TRADE);
+        for (String name : new String[] {"shop", "arena", "ruins", "zone"}) {
+            var key = ResourceKey.create(Registries.VILLAGER_TRADE,
+                    Identifier.fromNamespaceAndPath("ygocraft", "cartographer/" + name + "_map"));
+            var trade = trades.getOrThrow(key);
+            var tag = net.minecraft.tags.TagKey.create(Registries.VILLAGER_TRADE, Identifier.fromNamespaceAndPath("minecraft",
+                    "cartographer/level_" + (name.equals("shop") || name.equals("arena") ? 2 : 3)));
+            if (!trade.is(tag)) throw new AssertionError("Carte absente du cartographe : " + name);
+            var params = new LootParams.Builder(level)
+                    .withParameter(LootContextParams.ORIGIN, Vec3.ZERO)
+                    .withParameter(LootContextParams.THIS_ENTITY, player(server))
+                    .withParameter(LootContextParams.ADDITIONAL_COST_COMPONENT_ALLOWED, Unit.INSTANCE)
+                    .create(LootContextParamSets.VILLAGER_TRADE);
+            var offer = trade.value().getOffer(new LootContext.Builder(params).create(Optional.empty()));
+            if (offer == null || !offer.getResult().has(DataComponents.MAP_ID))
+                throw new AssertionError("Carte du cartographe sans lieu : " + name);
         }
     }
 
