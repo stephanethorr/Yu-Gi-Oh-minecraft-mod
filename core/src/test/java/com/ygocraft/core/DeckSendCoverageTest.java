@@ -18,6 +18,7 @@ class DeckSendCoverageTest {
 
     /** Cartes dont le texte ressemble mais qui ne se bloquent pas en entier. */
     private static final Map<Long, String> EXEMPT = Map.ofEntries(
+            Map.entry(19221310L, "Odd-Eyes Saber Dragon : reste la main et le Terrain (le Deck est filtré dans le script)"),
             Map.entry(34086406L, "Lavalval Chain : seule l'option d'envoi disparaît"),
             Map.entry(47611119L, "Lapis Lazuli : reste l'Extra Deck"),
             Map.entry(76922029L, "Don Zaloog : reste la défausse"),

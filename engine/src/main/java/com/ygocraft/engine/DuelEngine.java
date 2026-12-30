@@ -1705,6 +1705,25 @@ public final class DuelEngine {
      * Destructions remplacées par le retrait de Compteurs Magie : renvoie les cartes sauvées (compteurs retirés).
      * shortcut: appliqué tout seul (« you can ») et carte par carte au combat ; demander au joueur quand un cas l'exigera.
      */
+    /** Cartes du Cimetière qu'on peut bannir pour que {@code victim} (et les autres cartes concernées) ne soit pas détruite. */
+    private List<CardInstance> graveGuards(CardInstance victim) {
+        if (!victim.zone().isOnField() || !victim.isFaceUp() || noBanishing()
+                || !anyDeclares(EffectParts.RestrictionKind.BANISH_FROM_GRAVE_TO_GUARD)) return List.of();
+        return state.player(victim.controller()).graveyard().stream().filter(g -> guardsFromGrave(g, victim)).toList();
+    }
+
+    private boolean guardsFromGrave(CardInstance guard, CardInstance victim) {
+        if (!mayDeclare(guard, EffectParts.RestrictionKind.BANISH_FROM_GRAVE_TO_GUARD)) return false;
+        for (EffectDefinition e : effectsOf(guard))
+            if (e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.BANISH_FROM_GRAVE_TO_GUARD
+                    && e.restriction().affected().test(new Ctx(guard, victim.controller(), List.of()), victim)) return true;
+        return false;
+    }
+
+    private final Map<Integer, Integer> guardChoice = new HashMap<>();   // joueur → gardien choisi pour le combat en cours
+    private final int[] graveGuardAsked = {-1, -1};
+    private int pendingGuard = -1;
+
     private List<CardInstance> savedBySpellCounters(List<CardInstance> doomed) {
         List<CardInstance> saved = new ArrayList<>();
         for (CardInstance c : doomed)
@@ -2320,6 +2339,9 @@ public final class DuelEngine {
         if ((e.type() == EffectType.CARD_ACTIVATION || c.data.isSpell() || c.data.isTrap())
                 && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_ACTIVATED)) return false;   // Fairy of the Spring, Sasuke Samurai #2
         if (e.type() == EffectType.CARD_ACTIVATION && restricted(c, EffectParts.RestrictionKind.CARD_CANNOT_BE_ACTIVATED)) return false;  // Eagle Eye
+        // Anti-Magic Arrows : Magies et Pièges (échelles Pendule, effets sur le Terrain et au Cimetière, Pièges-Monstres compris)
+        if ((spellCard(c, e) || c.data.isTrap() || c.isTrapMonster() || c.zone() == ZoneType.SPELL_TRAP_ZONE)
+                && ruleActive(EffectParts.RestrictionKind.NO_SPELL_TRAP_ACTIVATIONS)) return false;
         if (e.type() == EffectType.CARD_ACTIVATION && c.data.isSpell() && uniqueCopyControlled(c, c.controller())) return false;   // Xyz Change Tactics
         if (monsterEffectsBlocked(c)) return false;   // Level Modulation
         if (!state.chain().isEmpty() && state.chain().top().effect().type() == EffectType.CARD_ACTIVATION
@@ -3601,6 +3623,12 @@ public final class DuelEngine {
             damageCalculation();
             return null;
         }
+        if (pendingGuard >= 0) {                              // carte du Cimetière bannie à la place (combat)
+            guardChoice.put(pendingGuard, uids.isEmpty() ? -1 : uids.getFirst());
+            pendingGuard = -1;
+            damageCalculation();
+            return null;
+        }
         if (pendingUnionVictim >= 0) {                        // Union choisie pour protéger un monstre au combat
             unionChoice.put(pendingUnionVictim, uids.isEmpty() ? -1 : uids.getFirst());
             pendingUnionVictim = -1;
@@ -4364,6 +4392,17 @@ public final class DuelEngine {
             return;
         }
         for (CardInstance v : battleLosers(atk, def)) {
+            int p = v.controller();
+            List<CardInstance> guards = graveGuardAsked[p] == attackSerial ? List.of() : graveGuards(v);
+            if (guards.isEmpty()) continue;
+            graveGuardAsked[p] = attackSerial;
+            guardChoice.remove(p);
+            pendingGuard = p;
+            pendingSelect = new PendingDecision.SelectCards(p, "ygocraft.select.destroy_instead",
+                    guards.stream().map(c -> c.uid).toList(), guards.stream().map(c -> c.data.id()).toList(), 0, 1);
+            return;
+        }
+        for (CardInstance v : battleLosers(atk, def)) {
             if (!mayBePlacedAsSpell(v) || Integer.valueOf(attackSerial).equals(spellAsked.get(v.uid))) continue;
             spellAsked.put(v.uid, attackSerial);
             spellDeclined.remove(v.uid);
@@ -4459,10 +4498,17 @@ public final class DuelEngine {
             if (other != null && restricted(other, EffectParts.RestrictionKind.BATTLE_VICTIMS_TO_HAND)
                     || restricted(c, EffectParts.RestrictionKind.DESTROYED_TO_HAND)) handKills.add(c.uid);
         }
+        Set<Integer> guardsUsed = new HashSet<>();
         for (CardInstance c : destroyed) {
             if (c.position() == null || c.incarnation() != onField.get(c)) continue;   // déjà parti du Terrain (effet résolu pendant le combat)
             if (spendsCounterInstead(c, EffectParts.RestrictionKind.COUNTER_INSTEAD_OF_BATTLE_DESTRUCTION)) continue;   // Des Mosquito
             if (!savedBySpellCounters(List.of(c)).isEmpty()) continue;
+            CardInstance guard = state.card(guardChoice.getOrDefault(c.controller(), -1));
+            if (guard != null && (guard.zone() == ZoneType.GRAVEYARD || guardsUsed.contains(guard.uid)) && !noBanishing()
+                    && (guardsUsed.contains(guard.uid) || guardsFromGrave(guard, c))) {
+                if (guardsUsed.add(guard.uid)) moveCard(guard, ZoneType.BANISHED, -1);
+                continue;
+            }
             if (spendsGuardCounter(c)) continue;                                  // Card Guard
             CardInstance sub = battleSubstitute(c);             // ex. Relinquished : le monstre équipé est détruit à sa place
             if (sub != null) for (CardInstance other : otherSubstitutes(c)) {           // War Arms : tous les monstres équipés
@@ -4525,6 +4571,7 @@ public final class DuelEngine {
             runBattleDestructionWatches(c);
         }
         unionChoice.clear();
+        guardChoice.clear();
         secondUnit.clear();
         battleSurvivors.clear();
         deckTopChoice.clear();
@@ -8500,6 +8547,7 @@ public final class DuelEngine {
                     .filter(c -> !restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_EFFECT)).toList()));
             exposed.removeIf(c -> restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_EFFECT));   // Energy Bravery part aussi
             exposed.removeAll(savedByShine(exposed));                                                          // Lightsworn Sanctuary
+            savedByGraveGuard(exposed);
             if (cards.size() > 1) savedByGraveRitual(exposed);                                                 // Hymn of Light
             try {
                 if (exposed.size() > 1) sendToSave(exposed);
@@ -8511,6 +8559,22 @@ public final class DuelEngine {
         }
 
         private final Set<Integer> askedInGroup = new HashSet<>();
+
+        /** « banish this card from your GY instead » : retire de {@code doomed} les cartes sauvées (Performapal Thunderhino). */
+        private void savedByGraveGuard(List<CardInstance> doomed) {
+            for (int p = 0; p < 2; p++) {
+                int player = p;
+                List<CardInstance> saved = doomed.stream().filter(c -> c.controller() == player && !graveGuards(c).isEmpty()).toList();
+                if (saved.isEmpty()) continue;
+                List<CardInstance> guards = graveGuards(saved.getFirst());
+                CardInstance guard = !mayAsk() ? guards.getFirst()
+                        : select(p, "ygocraft.select.destroy_instead", guards, 0, 1).stream().findFirst().orElse(null);
+                if (guard == null) continue;
+                List<CardInstance> covered = saved.stream().filter(c -> guardsFromGrave(guard, c)).toList();
+                DuelEngine.this.moveCard(guard, ZoneType.BANISHED, -1);
+                doomed.removeAll(covered);
+            }
+        }
 
         /** Destruction simultanée : une seule carte bannie sauve tous les Monstres Rituels de son joueur. */
         private void savedByGraveRitual(List<CardInstance> doomed) {
@@ -8657,6 +8721,11 @@ public final class DuelEngine {
             Integer shielded = resolving == null ? null : trapShields.get(resolving.number());
             if (shielded != null && c.data.isTrap() && c.controller() == shielded) return false;   // Fake Trap
             if (!destroyGroup.contains(c) && !savedBySpellCounters(List.of(c)).isEmpty()) return false;   // destructions groupées : vues par destroyAll
+            if (!destroyGroup.contains(c)) {
+                List<CardInstance> one = new ArrayList<>(List.of(c));
+                savedByGraveGuard(one);
+                if (one.isEmpty()) return false;
+            }
             List<CardInstance> subs = equipSubstitutes(c, false);       // Y-Dragon Head : l'Union est détruite à sa place
             boolean may = mayDecline(c);                                        // « you can … instead »
             boolean optional = may || allOptional(c, subs);
@@ -9205,6 +9274,17 @@ public final class DuelEngine {
 
         @Override public List<List<CardInstance>> synchroMaterialSets(CardInstance synchro) {
             return synchro.zone() == ZoneType.EXTRA_DECK && synchro.owner == controller ? synchroSets(controller, synchro) : List.of();
+        }
+
+        @Override public boolean specialSummonTreatedAsSynchro(CardInstance synchro, BattlePosition position) {
+            if (!canBeSpecialSummonedFromExtra(synchro) || ruleActive(EffectParts.RestrictionKind.NO_SYNCHRO_SUMMONS)
+                    || state.turnNumber() <= noSynchroXyzUntil) return false;
+            List<Integer> allowed = com.ygocraft.engine.summon.ExtraDeckZones.allowed(state, controller, synchro.data, false);
+            if (allowed.isEmpty()) return false;
+            placeProcedureMonster(synchro, allowed.getFirst(), controller, SummonType.SYNCHRO);
+            synchro.setPosition(position);
+            synchroSummoned.put(synchro.uid, synchro.incarnation());
+            return true;
         }
 
         @Override public boolean synchroSummon(CardInstance synchro, List<CardInstance> materials, BattlePosition position) {
