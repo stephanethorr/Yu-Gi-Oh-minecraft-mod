@@ -77,5 +77,7 @@ public final class BuiltinCardScripts implements CardScriptProvider {
         com.ygocraft.cards.prio.PrioScripts.registerAll(registry);
         com.ygocraft.cards.duea.DueaScripts.registerAll(registry);
         com.ygocraft.cards.nech.NechScripts.registerAll(registry);
+        com.ygocraft.cards.sece.SeceScripts.registerAll(registry);
+        com.ygocraft.cards.thsf.ThsfScripts.registerAll(registry);
     }
 }

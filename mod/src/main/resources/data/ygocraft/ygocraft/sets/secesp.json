@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "SECESP",
+  "name": {
+    "en": "Secrets of Eternity Sneak Peek Participation Card"
+  },
+  "release_date": "2015-01-10",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/secesp.json",
+  "boosters": [
+    "ygocraft:secesp_special"
+  ],
+  "cover_card": 73779005
+}

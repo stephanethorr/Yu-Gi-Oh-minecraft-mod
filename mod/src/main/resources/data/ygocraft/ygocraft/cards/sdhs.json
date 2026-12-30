@@ -1,0 +1,953 @@
+{
+  "format": 1,
+  "set": "SDHS",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-30",
+  "cards": [
+    {
+      "id": 50720316,
+      "set_number": "SDHS-EN001",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Elemental HERO Shadow Mist",
+        "fr": "Brume de l'Ombre, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1000,
+      "def": 1500,
+      "text": {
+        "en": "If this card is Special Summoned: You can add 1 \"Change\" Quick-Play Spell Card from your Deck to your hand. If this card is sent to the GY: You can add 1 \"HERO\" monster from your Deck to your hand, except \"Elemental HERO Shadow Mist\". You can only use 1 \"Elemental HERO Shadow Mist\" effect per turn, and only once that turn.",
+        "fr": "Si cette carte est Invoquée Spécialement : vous pouvez ajouter 1 Carte Magie Jeu-Rapide \"Change\" depuis votre Deck à votre main. Si cette carte est envoyée au Cimetière : vous pouvez ajouter 1 monstre \"HÉROS\" (\"Brume de l'Ombre, HÉROS Élémentaire\" exclu) depuis votre Deck à votre main. Vous ne pouvez utiliser qu'1 effet de \"Brume de l'Ombre, HÉROS Élémentaire\" par tour, et uniquement une fois le tour."
+      },
+      "image": {
+        "id": 50720316
+      }
+    },
+    {
+      "id": 37195861,
+      "set_number": "SDHS-EN002",
+      "rarity": "common",
+      "name": {
+        "en": "Elemental HERO Ocean",
+        "fr": "Océan, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1500,
+      "def": 1200,
+      "text": {
+        "en": "Once per turn, during your Standby Phase: You can target 1 \"HERO\" monster you control or in your Graveyard; return that target to the hand.",
+        "fr": "Une fois par tour, durant votre Standby Phase : vous pouvez cibler 1 monstre \"HÉROS\" que vous contrôlez ou dans votre Cimetière ; renvoyez la cible à la main."
+      },
+      "image": {
+        "id": 37195861
+      }
+    },
+    {
+      "id": 75434695,
+      "set_number": "SDHS-EN003",
+      "rarity": "common",
+      "name": {
+        "en": "Elemental HERO Woodsman",
+        "fr": "Noueux, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1000,
+      "def": 2000,
+      "text": {
+        "en": "Once per turn, during your Standby Phase: You can add 1 \"Polymerization\" from your Deck or Graveyard to your hand.",
+        "fr": "Une fois par tour, durant votre Standby Phase : vous pouvez ajouter 1 \"Polymérisation\" depuis votre Deck ou Cimetière à votre main."
+      },
+      "image": {
+        "id": 75434695
+      }
+    },
+    {
+      "id": 9327502,
+      "set_number": "SDHS-EN004",
+      "rarity": "common",
+      "name": {
+        "en": "Elemental HERO Voltic",
+        "fr": "Voltaïque, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "thunder",
+      "level": 4,
+      "atk": 1000,
+      "def": 1500,
+      "text": {
+        "en": "When this card inflicts battle damage to your opponent: You can target 1 of your banished \"Elemental HERO\" monsters; Special Summon that target.",
+        "fr": "Lorsque cette carte inflige des dommages de combat à votre adversaire : vous pouvez cibler 1 de vos monstres \"HÉROS Élémentaire\" bannis ; Invoquez Spécialement la cible."
+      },
+      "image": {
+        "id": 9327502
+      }
+    },
+    {
+      "id": 98266377,
+      "set_number": "SDHS-EN005",
+      "rarity": "common",
+      "name": {
+        "en": "Elemental HERO Heat",
+        "fr": "Chaleur, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "pyro",
+      "level": 4,
+      "atk": 1600,
+      "def": 1200,
+      "text": {
+        "en": "This card gains 200 ATK for each \"Elemental HERO\" monster you control.",
+        "fr": "Cette carte gagne 200 ATK pour chaque monstre \"HÉROS Élémentaire\" que vous contrôlez."
+      },
+      "image": {
+        "id": 98266377
+      }
+    },
+    {
+      "id": 21844577,
+      "set_number": "SDHS-EN006",
+      "rarity": "common",
+      "name": {
+        "en": "Elemental HERO Avian",
+        "fr": "Avian, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "warrior",
+      "level": 3,
+      "atk": 1000,
+      "def": 1000,
+      "text": {
+        "en": "A winged Elemental HERO who wheels through the sky and manipulates the wind. His signature move, Featherbreak, gives villainy a blow from sky-high.",
+        "fr": "Un HÉROS Élémentaire ailé qui tournoie dans le ciel et manipule les vents. Son attaque spécifique, Fracas de Plume, fait voler l'infamie en morceaux."
+      },
+      "image": {
+        "id": 21844577
+      }
+    },
+    {
+      "id": 89943724,
+      "set_number": "SDHS-EN007",
+      "rarity": "common",
+      "name": {
+        "en": "Elemental HERO Neos"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 7,
+      "atk": 2500,
+      "def": 2000,
+      "text": {
+        "en": "''A new Elemental HERO has arrived from Neo-Space! When he initiates a Contact Fusion with a Neo-Spacian his unknown powers are unleashed.''"
+      },
+      "image": {
+        "id": 89943724
+      }
+    },
+    {
+      "id": 69884162,
+      "set_number": "SDHS-EN008",
+      "rarity": "common",
+      "name": {
+        "en": "Elemental HERO Neos Alius",
+        "fr": "Nouveau Néos, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "gemini"
+      ],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1900,
+      "def": 1300,
+      "text": {
+        "en": "This card is treated as a Normal Monster while face-up on the field or in the GY. While this card is a Normal Monster on the field, you can Normal Summon it to have it become an Effect Monster with this effect.\r\n● This card's name becomes \"Elemental HERO Neos\" while on the field.",
+        "fr": "Cette carte est traitée comme un Monstre Normal tant qu'elle est face recto sur le Terrain ou dans le Cimetière. Tant que cette carte est un Monstre Normal sur le Terrain, vous pouvez l'Invoquer Normalement pour qu'elle devienne un Monstre à Effet avec cet effet.\n●Le nom de cette carte devient \"Néos, HÉROS Élémentaire\" tant qu'elle est sur le Terrain."
+      },
+      "image": {
+        "id": 69884162
+      }
+    },
+    {
+      "id": 59793705,
+      "set_number": "SDHS-EN009",
+      "rarity": "common",
+      "name": {
+        "en": "Elemental HERO Bladedge",
+        "fr": "Tranchant, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 7,
+      "atk": 2600,
+      "def": 1800,
+      "text": {
+        "en": "If this card attacks a Defense Position monster, inflict piercing battle damage to your opponent.",
+        "fr": "Si cette carte attaque un monstre en Position de Défense, infligez des dommages de combat perçants."
+      },
+      "image": {
+        "id": 59793705
+      }
+    },
+    {
+      "id": 89252153,
+      "set_number": "SDHS-EN010",
+      "rarity": "common",
+      "name": {
+        "en": "Elemental HERO Necroshade",
+        "fr": "Nécrombre, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 5,
+      "atk": 1600,
+      "def": 1800,
+      "text": {
+        "en": "Once, while this card is in the Graveyard, 1 Level 5 or higher \"Elemental HERO\" monster you Normal Summon can be Summoned without Tributing.",
+        "fr": "Une fois, tant que cette carte est dans le Cimetière, vous pouvez Invoquer Normalement 1 monstre \"HÉROS Élémentaire\" de min. Niveau 5 sans Sacrifice."
+      },
+      "image": {
+        "id": 89252153
+      }
+    },
+    {
+      "id": 86188410,
+      "set_number": "SDHS-EN011",
+      "rarity": "common",
+      "name": {
+        "en": "Elemental HERO Wildheart",
+        "fr": "Cœur Farouche, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1500,
+      "def": 1600,
+      "text": {
+        "en": "This card is unaffected by Trap effects.",
+        "fr": "Non affectée par des effets de Piège."
+      },
+      "image": {
+        "id": 86188410
+      }
+    },
+    {
+      "id": 79979666,
+      "set_number": "SDHS-EN012",
+      "rarity": "common",
+      "name": {
+        "en": "Elemental HERO Bubbleman",
+        "fr": "Bubbleman, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "warrior",
+      "level": 4,
+      "atk": 800,
+      "def": 1200,
+      "text": {
+        "en": "If this is the only card in your hand, you can Special Summon it (from your hand). When this card is Summoned: You can draw 2 cards. You must control no other cards and have no cards in your hand to activate and to resolve this effect.",
+        "fr": "Si c'est la seule carte dans votre main, vous pouvez l'Invoquer Spécialement (depuis votre main). Lorsque cette carte est Invoquée : vous pouvez piocher 2 cartes. Vous ne devez contrôler aucune autre carte et n'avoir aucune carte dans votre main pour activer et résoudre cet effet."
+      },
+      "image": {
+        "id": 79979666
+      }
+    },
+    {
+      "id": 80344569,
+      "set_number": "SDHS-EN013",
+      "rarity": "common",
+      "name": {
+        "en": "Neo-Spacian Grand Mole",
+        "fr": "Taupe Géante Néo-Spacien"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 3,
+      "atk": 900,
+      "def": 300,
+      "text": {
+        "en": "At the start of the Damage Step, if this card battles an opponent's monster: You can return both the opponent's monster and this card to the hand.",
+        "fr": "Au début de la Damage Step, si cette carte combat un monstre de l'adversaire : vous pouvez renvoyer le monstre de l'adversaire ainsi que cette carte à la main."
+      },
+      "image": {
+        "id": 80344569
+      }
+    },
+    {
+      "id": 37742478,
+      "set_number": "SDHS-EN014",
+      "rarity": "common",
+      "name": {
+        "en": "Honest",
+        "fr": "Ange de Loyauté"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 4,
+      "atk": 1100,
+      "def": 1900,
+      "text": {
+        "en": "During your Main Phase: You can return this face-up card from the field to the hand. During the Damage Step, when a LIGHT monster you control battles (Quick Effect): You can send this card from your hand to the GY; that monster gains ATK equal to the ATK of the opponent's monster it is battling, until the end of this turn.",
+        "fr": "Durant votre Main Phase : vous pouvez renvoyer cette carte face recto depuis le Terrain à la main. Durant la Damage Step, lorsqu'un monstre LUMIÈRE que vous contrôlez combat (Effet Rapide) : vous pouvez envoyer cette carte depuis votre main au Cimetière ; jusqu'à la fin de ce tour, le monstre gagne une ATK égale à l'ATK du monstre de l'adversaire qu'il combat."
+      },
+      "image": {
+        "id": 37742478
+      }
+    },
+    {
+      "id": 85087012,
+      "set_number": "SDHS-EN015",
+      "rarity": "common",
+      "name": {
+        "en": "Card Trooper",
+        "fr": "Soldat de Carte"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 3,
+      "atk": 400,
+      "def": 400,
+      "text": {
+        "en": "Once per turn: You can choose a number from 1 to 3, then send that many cards from the top of your Deck to the GY; this card gains 500 ATK for each card sent to the GY this way, until the end of this turn. If this card you control is destroyed and sent to your GY: Draw 1 card.",
+        "fr": "Une fois par tour : vous pouvez choisir un nombre entre 1 et 3, puis envoyez autant de cartes du dessus de votre Deck au Cimetière ; jusqu'à la fin de ce tour, cette carte gagne 500 ATK pour chaque carte envoyée au Cimetière de cette façon. Si cette carte que vous contrôlez est détruite et envoyée à votre Cimetière : piochez 1 carte."
+      },
+      "image": {
+        "id": 85087012
+      }
+    },
+    {
+      "id": 57116034,
+      "set_number": "SDHS-EN016",
+      "rarity": "common",
+      "name": {
+        "en": "Winged Kuriboh"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 1,
+      "atk": 300,
+      "def": 200,
+      "text": {
+        "en": "If this card on the field is destroyed and sent to the Graveyard: For the rest of this turn, you take no battle damage."
+      },
+      "image": {
+        "id": 57116034
+      }
+    },
+    {
+      "id": 423585,
+      "set_number": "SDHS-EN017",
+      "rarity": "common",
+      "name": {
+        "en": "Summoner Monk",
+        "fr": "Prêtre Invocateur"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 800,
+      "def": 1600,
+      "text": {
+        "en": "While this card is face-up on the field, it cannot be Tributed. If this card is Normal or Flip Summoned: Change this card to Defense Position. Once per turn: You can discard 1 Spell; Special Summon 1 Level 4 monster from your Deck, but that monster cannot attack this turn.",
+        "fr": "Tant que cette carte est face recto sur le Terrain, elle ne peut pas être Sacrifiée. Si cette carte est Invoquée Normalement ou par Flip : changez cette carte en Position de Défense. Une fois par tour : vous pouvez défausser 1 Magie ; Invoquez Spécialement 1 monstre de Niveau 4 depuis votre Deck, mais le monstre ne peut pas attaquer ce tour."
+      },
+      "image": {
+        "id": 423585
+      }
+    },
+    {
+      "id": 40410110,
+      "set_number": "SDHS-EN018",
+      "rarity": "common",
+      "name": {
+        "en": "Homunculus the Alchemic Being",
+        "fr": "Homunculus, l'Etre Alchimique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "plant",
+      "level": 4,
+      "atk": 1800,
+      "def": 1600,
+      "text": {
+        "en": "Once per turn: You can change the Attribute of this card.",
+        "fr": "Une fois par tour : vous pouvez changer l'Attribut de cette carte."
+      },
+      "image": {
+        "id": 40410110
+      }
+    },
+    {
+      "id": 93600443,
+      "set_number": "SDHS-EN019",
+      "rarity": "common",
+      "name": {
+        "en": "Mask Change II",
+        "fr": "Changement de Masque II"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Discard 1 card, then target 1 face-up monster you control that has a Level; send it to the Graveyard, also, after that, if it left the field by this effect, Special Summon from your Extra Deck, 1 \"Masked HERO\" monster with the same Attribute, but a higher Level than, the Attribute/Level the monster had when it was on the field (its original Attribute/Level, if face-down. This Special Summon is treated as a Special Summon with \"Mask Change\"). You can only activate 1 \"Mask Change II\" per turn.",
+        "fr": "Défaussez 1 carte, puis ciblez 1 monstre face recto que vous contrôlez qui a un Niveau ; envoyez-le au Cimetière, et aussi, après ça, s'il a quitté le Terrain par cet effet, Invoquez Spécialement 1 monstre \"HÉROS Masqué\" du même Attribut que le monstre avait lorsqu'il était sur le Terrain, mais d'un Niveau supérieur à celui que le monstre avait lorsqu'il était sur le Terrain (son Attribut/Niveau d'origine, si face verso) depuis votre Extra Deck. (Ceci est traité comme une Invocation Spéciale avec \"Changement de Masque\".) Vous ne pouvez activer qu'1 \"Changement de Masque II\" par tour."
+      },
+      "image": {
+        "id": 93600443
+      }
+    },
+    {
+      "id": 84536654,
+      "set_number": "SDHS-EN020",
+      "rarity": "common",
+      "name": {
+        "en": "Form Change",
+        "fr": "Changement de Forme"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Target 1 \"HERO\" Fusion Monster you control; return it to the Extra Deck, then Special Summon from your Extra Deck, 1 \"Masked HERO\" monster with the same Level as that monster's original Level, but with a different name. (This Special Summon is treated as a Special Summon with \"Mask Change\".)",
+        "fr": "Ciblez 1 Monstre de Fusion \"HÉROS\" que vous contrôlez ; renvoyez-le à l'Extra Deck, puis Invoquez Spécialement 1 monstre \"HÉROS Masqué\" du même Niveau que le Niveau d'origine du monstre mais de nom différent, depuis votre Extra Deck. (Cette Invocation Spéciale est traitée comme une Invocation Spéciale avec \"Changement de Masque\".)"
+      },
+      "image": {
+        "id": 84536654
+      }
+    },
+    {
+      "id": 87819421,
+      "set_number": "SDHS-EN021",
+      "rarity": "common",
+      "name": {
+        "en": "Mask Charge",
+        "fr": "Chargement de Masque"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 \"HERO\" monster and 1 \"Change\" Quick-Play Spell Card in your Graveyard; add them to your hand.",
+        "fr": "Ciblez 1 monstre \"HÉROS\" et 1 Carte Magie Jeu-Rapide \"Change\" dans votre Cimetière ; ajoutez-les à votre main."
+      },
+      "image": {
+        "id": 87819421
+      }
+    },
+    {
+      "id": 21143940,
+      "set_number": "SDHS-EN022",
+      "rarity": "common",
+      "name": {
+        "en": "Mask Change",
+        "fr": "Changement de Masque"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Target 1 \"HERO\" monster you control; send it to the GY, also, after that, if it left the field by this effect, Special Summon 1 \"Masked HERO\" monster from your Extra Deck with the same Attribute that the sent monster had when it was on the field (its original Attribute, if face-down).",
+        "fr": "Ciblez 1 monstre \"HÉROS\" que vous contrôlez ; envoyez-le au Cimetière, et aussi, après ça, s'il a quitté le Terrain par cet effet, Invoquez Spécialement 1 monstre \"HÉROS Masqué\" du même Attribut que le monstre envoyé avait lorsqu'il était sur le Terrain (son Attribut d'origine, si face verso) depuis votre Extra Deck."
+      },
+      "image": {
+        "id": 21143940
+      }
+    },
+    {
+      "id": 24094653,
+      "set_number": "SDHS-EN023",
+      "rarity": "common",
+      "name": {
+        "en": "Polymerization",
+        "fr": "Polymérisation"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Fusion Summon 1 Fusion Monster from your Extra Deck, using monsters from your hand or field as Fusion Material.",
+        "fr": "Invoquez par Fusion 1 Monstre Fusion depuis votre Extra Deck, en utilisant des monstres depuis votre main ou Terrain comme Matériel Fusion."
+      },
+      "image": {
+        "id": 24094653
+      }
+    },
+    {
+      "id": 45906428,
+      "set_number": "SDHS-EN024",
+      "rarity": "common",
+      "name": {
+        "en": "Miracle Fusion",
+        "fr": "Fusion Miraculeuse"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Fusion Summon 1 \"Elemental HERO\" Fusion Monster from your Extra Deck, by banishing Fusion Materials listed on it from your field or your GY.",
+        "fr": "Invoquez par Fusion 1 Monstre Fusion \"HÉROS Élémentaire\" depuis votre Extra Deck, en bannissant les Matériels Fusion mentionnés sur celui-ci depuis votre Terrain ou Cimetière."
+      },
+      "image": {
+        "id": 45906428
+      }
+    },
+    {
+      "id": 54283059,
+      "set_number": "SDHS-EN025",
+      "rarity": "common",
+      "name": {
+        "en": "Parallel World Fusion",
+        "fr": "Monde de Fusion Parallèle"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Fusion Summon 1 \"Elemental HERO\" Fusion Monster from your Extra Deck, by shuffling your banished Fusion Materials listed on it into your Deck. You cannot Special Summon monsters except by this card's effect, during the turn you activate this card.",
+        "fr": "Invoquez par Fusion 1 Monstre de Fusion \"HÉROS Élémentaire\" depuis votre Extra Deck, en mélangeant vos Matériels de Fusion bannis listés sur celui-ci dans votre Deck. Durant le tour où vous activez cette carte, vous ne pouvez Invoquer Spécialement de monstres sauf par l'effet de cette carte."
+      },
+      "image": {
+        "id": 54283059
+      }
+    },
+    {
+      "id": 8949584,
+      "set_number": "SDHS-EN026",
+      "rarity": "common",
+      "name": {
+        "en": "A Hero Lives",
+        "fr": "Héros Vivant"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "If you control no face-up monsters: Pay half your LP; Special Summon 1 Level 4 or lower \"Elemental HERO\" monster from your Deck.",
+        "fr": "Si vous ne contrôlez aucun monstre face recto : payez la moitié de vos LP ; Invoquez Spécialement 1 monstre \"HÉROS Élémentaire\" de max. Niveau 4 depuis votre Deck."
+      },
+      "image": {
+        "id": 8949584
+      }
+    },
+    {
+      "id": 75141056,
+      "set_number": "SDHS-EN027",
+      "rarity": "common",
+      "name": {
+        "en": "Hero Mask",
+        "fr": "Masque du Héros"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 face-up monster you control; send 1 \"Elemental HERO\" monster from your Deck to the Graveyard, and if you do, that target's name becomes the sent monster's name, until the End Phase.",
+        "fr": "Ciblez 1 monstre face recto que vous contrôlez ; envoyez 1 monstre \"HÉROS Élémentaire\" depuis votre Deck au Cimetière, et si vous le faites, le nom de la cible devient le nom du monstre envoyé jusqu'à la End Phase."
+      },
+      "image": {
+        "id": 75141056
+      }
+    },
+    {
+      "id": 74825788,
+      "set_number": "SDHS-EN028",
+      "rarity": "common",
+      "name": {
+        "en": "H - Heated Heart",
+        "fr": "H - Cœur Passionné"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 face-up monster you control; until the end of this turn, it gains 500 ATK, and if it attacks a Defense Position monster, inflict piercing battle damage to your opponent.",
+        "fr": "Ciblez 1 monstre face recto que vous contrôlez ; jusqu'à la fin de ce tour, il gagne 500 ATK, et s'il attaque un monstre en Position de Défense, infligez des dommages de combat perçants à votre adversaire."
+      },
+      "image": {
+        "id": 74825788
+      }
+    },
+    {
+      "id": 213326,
+      "set_number": "SDHS-EN029",
+      "rarity": "common",
+      "name": {
+        "en": "E - Emergency Call",
+        "fr": "E - Appel de Détresse"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Add 1 \"Elemental HERO\" monster from your Deck to your hand.",
+        "fr": "Ajoutez 1 monstre \"HÉROS Élémentaire\" depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 213326
+      }
+    },
+    {
+      "id": 37318031,
+      "set_number": "SDHS-EN030",
+      "rarity": "common",
+      "name": {
+        "en": "R - Righteous Justice",
+        "fr": "R - Justice Vertueuse"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Destroy Spell/Trap Cards equal to the number of \"Elemental HERO\" cards you control.",
+        "fr": "Détruisez un nombre de Magies/Pièges sur le Terrain égal au nombre de cartes \"HÉROS Élémentaire\" que vous contrôlez."
+      },
+      "image": {
+        "id": 37318031
+      }
+    },
+    {
+      "id": 63703130,
+      "set_number": "SDHS-EN031",
+      "rarity": "common",
+      "name": {
+        "en": "O - Oversoul",
+        "fr": "O - Au-delà de l'Âme"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 \"Elemental HERO\" Normal Monster in your Graveyard; Special Summon that target.",
+        "fr": "Ciblez 1 Monstre Normal \"HÉROS Élémentaire\" dans votre Cimetière ; Invoquez Spécialement la cible."
+      },
+      "image": {
+        "id": 63703130
+      }
+    },
+    {
+      "id": 32807846,
+      "set_number": "SDHS-EN032",
+      "rarity": "common",
+      "name": {
+        "en": "Reinforcement of the Army",
+        "fr": "Renfort de l'Armée"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Add 1 Level 4 or lower Warrior monster from your Deck to your hand.",
+        "fr": "Ajoutez 1 monstre Guerrier de max. Niveau 4 depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 32807846
+      }
+    },
+    {
+      "id": 95281259,
+      "set_number": "SDHS-EN033",
+      "rarity": "common",
+      "name": {
+        "en": "The Warrior Returning Alive",
+        "fr": "Le Guerrier Réincarné"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 Warrior-Type monster in your Graveyard; add that target to your hand.",
+        "fr": "Ciblez 1 monstre Guerrier dans votre Cimetière ; ajoutez la cible à votre main."
+      },
+      "image": {
+        "id": 95281259
+      }
+    },
+    {
+      "id": 98645731,
+      "set_number": "SDHS-EN034",
+      "rarity": "common",
+      "name": {
+        "en": "Pot of Duality",
+        "fr": "Pot de Dualité"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Excavate the top 3 cards of your Deck, add 1 of them to your hand, also, after that, shuffle the rest back into your Deck. You can only activate 1 \"Pot of Duality\" per turn. You cannot Special Summon during the turn you activate this card.",
+        "fr": "Dévoilez les 3 cartes du dessus de votre Deck, ajoutez-en 1 à votre main, et aussi, après ça, mélangez les cartes restantes dans votre Deck. Vous ne pouvez activer qu'1 \"Pot de Dualité\" par tour. Vous ne pouvez pas Invoquer Spécialement durant le tour où vous activez cette carte."
+      },
+      "image": {
+        "id": 98645731
+      }
+    },
+    {
+      "id": 22020907,
+      "set_number": "SDHS-EN035",
+      "rarity": "common",
+      "name": {
+        "en": "Hero Signal",
+        "fr": "Signal du Héros"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When a monster you control is destroyed by battle and sent to the Graveyard: Special Summon 1 Level 4 or lower \"Elemental HERO\" monster from your hand or Deck.",
+        "fr": "Lorsqu'un monstre que vous contrôlez est détruit au combat et envoyé au Cimetière : Invoquez Spécialement 1 monstre \"HÉROS Élémentaire\" de max. Niveau 4 depuis votre main ou Deck."
+      },
+      "image": {
+        "id": 22020907
+      }
+    },
+    {
+      "id": 37412656,
+      "set_number": "SDHS-EN036",
+      "rarity": "common",
+      "name": {
+        "en": "Hero Blast",
+        "fr": "Explosion Héroïque"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 \"Elemental HERO\" Normal Monster in your Graveyard; add that target to your hand, then if your opponent controls any monsters with ATK less than or equal to that target's ATK, destroy 1 of them.",
+        "fr": "Ciblez 1 Monstre Normal \"HÉROS Élémentaire\" dans votre Cimetière ; ajoutez la cible à votre main, puis si votre adversaire contrôle des monstres avec une ATK inférieure ou égale à l'ATK de la cible, détruisez-en 1."
+      },
+      "image": {
+        "id": 37412656
+      }
+    },
+    {
+      "id": 97077563,
+      "set_number": "SDHS-EN037",
+      "rarity": "common",
+      "name": {
+        "en": "Call of the Haunted",
+        "fr": "Appel de l'Être Hanté"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Activate this card by targeting 1 monster in your GY; Special Summon that target in Attack Position. When this card leaves the field, destroy that monster. When that monster is destroyed, destroy this card.",
+        "fr": "Activez cette carte en ciblant 1 monstre dans votre Cimetière ; Invoquez Spécialement la cible en Position d'Attaque. Lorsque cette carte quitte le Terrain, détruisez le monstre. Lorsque le monstre est détruit, détruisez cette carte."
+      },
+      "image": {
+        "id": 97077563
+      }
+    },
+    {
+      "id": 29401950,
+      "set_number": "SDHS-EN038",
+      "rarity": "common",
+      "name": {
+        "en": "Bottomless Trap Hole",
+        "fr": "Trappe sans Fond"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When your opponent Summons a monster(s) with 1500 or more ATK: Destroy that monster(s) with 1500 or more ATK, and if you do, banish it.",
+        "fr": "Lorsque votre adversaire Invoque un ou plusieurs monstres avec min. 1500 ATK : détruisez ces monstres avec min. 1500 ATK, et si vous le faites, bannissez-les."
+      },
+      "image": {
+        "id": 29401950
+      }
+    },
+    {
+      "id": 94192409,
+      "set_number": "SDHS-EN039",
+      "rarity": "common",
+      "name": {
+        "en": "Compulsory Evacuation Device",
+        "fr": "Dispositif d'Évacuation Obligatoire"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 monster on the field; return that target to the hand.",
+        "fr": "Ciblez 1 monstre sur le Terrain ; renvoyez la cible à la main."
+      },
+      "image": {
+        "id": 94192409
+      }
+    },
+    {
+      "id": 78621186,
+      "set_number": "SDHS-EN040",
+      "rarity": "common",
+      "name": {
+        "en": "Battleguard Howling",
+        "fr": "Hurlement de Garde"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When a Warrior monster you control is targeted for an attack, or by an opponent's monster effect: Target 1 face-up monster your opponent controls; inflict damage to your opponent equal to the original ATK of the face-up monster you targeted with this card, and if you do, return it to the hand.",
+        "fr": "Lorsqu'un monstre Guerrier que vous contrôlez est ciblé par une attaque ou un effet de monstre de l'adversaire : ciblez 1 monstre face recto contrôlé par votre adversaire ; infligez des dommages à votre adversaire égaux à l'ATK d'origine du monstre face recto que vous avez ciblé avec cette carte, et si vous le faites, renvoyez-le à la main."
+      },
+      "image": {
+        "id": 78621186
+      }
+    },
+    {
+      "id": 23204029,
+      "set_number": "SDHS-EN041",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Contrast HERO Chaos",
+        "fr": "Chaos, HÉROS du Contraste"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 9,
+      "atk": 3000,
+      "def": 2600,
+      "text": {
+        "en": "2 \"Masked HERO\" monsters\n(This card is always treated as an \"Elemental HERO\" card.)\nMust be Fusion Summoned and cannot be Special Summoned by other ways. While face-up on the field, this card is also LIGHT-Attribute. Once per turn, during either player's turn: You can target 1 face-up card on the field; negate that target's effects until the end of this turn.",
+        "fr": "2 monstres \"HÉROS Masqué\"\n(Cette carte est toujours traitée comme une carte \"HÉROS Élémentaire\".)\nUniquement Invocable par Fusion et non Invocable Spécialement autrement. Tant que cette carte est face recto sur le Terrain, elle est aussi LUMIÈRE. Une fois par tour, durant le tour de chaque joueur : vous pouvez cibler 1 carte face recto sur le Terrain ; jusqu'à la fin de ce tour, annulez les effets de la cible."
+      },
+      "image": {
+        "id": 23204029
+      }
+    },
+    {
+      "id": 50608164,
+      "set_number": "SDHS-EN042",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Masked HERO Koga",
+        "fr": "Koga, HÉROS Masqué"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 8,
+      "atk": 2500,
+      "def": 1800,
+      "text": {
+        "en": "Must be Special Summoned with \"Mask Change\" and cannot be Special Summoned by other ways. This card gains 500 ATK for each monster your opponent controls. Once per turn, during either player's turn: You can banish 1 \"HERO\" monster from your Graveyard, then target 1 face-up monster on the field; that target loses ATK equal to the ATK of the monster banished to activate this effect, until the end of this turn.",
+        "fr": "Uniquement Invocable Spécialement avec \"Changement de Masque\" et non Invocable Spécialement autrement. Cette carte gagne 500 ATK pour chaque monstre contrôlé par votre adversaire. Une fois par tour, durant le tour de chaque joueur : vous pouvez bannir 1 monstre \"HÉROS\" depuis votre Cimetière, puis ciblez 1 monstre face recto sur le Terrain ; jusqu'à la fin de ce tour, la cible perd une ATK égale à l'ATK du monstre banni pour activer cet effet."
+      },
+      "image": {
+        "id": 50608164
+      }
+    },
+    {
+      "id": 22093873,
+      "set_number": "SDHS-EN043",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Masked HERO Divine Wind",
+        "fr": "Vent Divin, HÉROS Masqué"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "warrior",
+      "level": 8,
+      "atk": 2700,
+      "def": 1900,
+      "text": {
+        "en": "Must be Special Summoned with \"Mask Change\" and cannot be Special Summoned by other ways. Cannot be destroyed by battle. Your opponent can attack with only 1 monster during each Battle Phase. When this card destroys an opponent's monster by battle and sends it to the Graveyard: You can draw 1 card.",
+        "fr": "Uniquement Invocable Spécialement avec \"Changement de Masque\" et non Invocable Spécialement autrement. Non destructible au combat. Votre adversaire ne peut attaquer qu'avec 1 monstre durant chaque Battle Phase. Lorsque cette carte détruit un monstre de votre adversaire au combat et l'envoie au Cimetière : vous pouvez piocher 1 carte."
+      },
+      "image": {
+        "id": 22093873
+      }
+    },
+    {
+      "id": 58481572,
+      "set_number": "SDHS-EN044",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Masked HERO Dark Law",
+        "fr": "Loi des Ténèbres, HÉROS Masqué"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 6,
+      "atk": 2400,
+      "def": 1800,
+      "text": {
+        "en": "Must be Special Summoned by \"Mask Change\". Any card sent to your opponent's GY is banished instead. Once per turn, if your opponent adds a card(s) from their Deck to their hand (except during the Draw Phase or the Damage Step): You can banish 1 random card from your opponent's hand.",
+        "fr": "Uniquement Invocable Spécialement avec \"Changement de Masque\". Les cartes envoyées au Cimetière de votre adversaire sont bannies à la place. Une fois par tour, si votre adversaire ajoute une ou plusieurs cartes depuis son Deck à sa main (sauf durant la Draw Phase ou la Damage Step) : vous pouvez bannir 1 carte au hasard depuis la main de votre adversaire."
+      },
+      "image": {
+        "id": 58481572
+      }
+    },
+    {
+      "id": 3642509,
+      "set_number": "SDHS-EN045",
+      "rarity": "common",
+      "name": {
+        "en": "Elemental HERO Great Tornado",
+        "fr": "Grande Tornade, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "warrior",
+      "level": 8,
+      "atk": 2800,
+      "def": 2200,
+      "text": {
+        "en": "1 \"Elemental HERO\" monster + 1 WIND monster\nMust be Fusion Summoned and cannot be Special Summoned by other ways. If this card is Fusion Summoned: Halve the ATK and DEF of all face-up monsters your opponent currently controls.",
+        "fr": "1 monstre \"HÉROS Élémentaire\" + 1 monstre VENT\nUniquement Invocable par Fusion et non Invocable Spécialement autrement. Si cette carte est Invoquée par Fusion : divisez par deux l'ATK/DEF de tous les monstres face recto actuellement contrôlés par votre adversaire."
+      },
+      "image": {
+        "id": 3642509
+      }
+    }
+  ]
+}

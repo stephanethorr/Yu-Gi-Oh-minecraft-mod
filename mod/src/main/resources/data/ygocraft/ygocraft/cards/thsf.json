@@ -1,0 +1,1336 @@
+{
+  "format": 1,
+  "set": "THSF",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-30",
+  "cards": [
+    {
+      "id": 93368494,
+      "set_number": "THSF-EN001",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Mayosenju Daibak",
+        "fr": "Mayosenju Daibak"
+      },
+      "kind": "monster",
+      "frame": "pendulum",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "beast",
+      "level": 10,
+      "scale": 7,
+      "atk": 3000,
+      "def": 300,
+      "text": {
+        "en": "[ Pendulum Effect ] \nWhen a \"Yosenju\" monster you control declares an attack: You can have that attacking monster gain 300 ATK until the end of the Battle Phase.\n\n[ Monster Effect ] \nCannot be Special Summoned, except by Pendulum Summon. This card's Pendulum Summon cannot be negated. If this card is Normal or Special Summoned: You can target up to 2 cards on the field; return them to the hand. Once per turn, during the End Phase, if this card was Special Summoned this turn: Return it to the hand.",
+        "fr": "[ Pendulum Effect ] \nWhen a \"Yosenju\" monster you control declares an attack: You can have that attacking monster gain 300 ATK until the end of the Battle Phase.\n\n[ Monster Effect ] \nNon Invocable Spécialement, sauf par Invocation Pendule. L'Invocation Pendule de cette carte ne peut pas être annulée. Si cette carte est Invoquée Normalement ou Spécialement : vous pouvez cibler max. 2 cartes sur le Terrain ; renvoyez-les à la main. Une fois par tour, durant la End Phase, si cette carte a été Invoquée Spécialement ce tour : renvoyez-la à la main."
+      },
+      "image": {
+        "id": 93368494
+      }
+    },
+    {
+      "id": 39853199,
+      "set_number": "THSF-EN002",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Yosenju Misak",
+        "fr": "Yosenju Misak"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "beast",
+      "level": 6,
+      "atk": 2300,
+      "def": 200,
+      "text": {
+        "en": "At the start of the Damage Step, if this card battles a face-up non-WIND monster: You can destroy that monster. When this card is Pendulum Summoned: You can target 1 card your opponent controls; destroy it. During the End Phase, if this card was Special Summoned this turn: Return it to the hand.",
+        "fr": "Au début de la Damage Step, si cette carte combat un monstre non-VENT face recto : vous pouvez détruire le monstre. Lorsque cette carte est Invoquée par Pendulation : vous pouvez cibler 1 carte contrôlée par votre adversaire ; détruisez-la. Durant la End Phase, si cette carte a été Invoquée Spécialement ce tour : renvoyez-la à la main."
+      },
+      "image": {
+        "id": 39853199
+      }
+    },
+    {
+      "id": 65247798,
+      "set_number": "THSF-EN003",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Yosenju Kama 1",
+        "fr": "Yosenju Kama 1"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "beast_warrior",
+      "level": 4,
+      "atk": 1600,
+      "def": 500,
+      "text": {
+        "en": "If this card is Normal Summoned, you can: Immediately after this effect resolves, Normal Summon 1 \"Yosenju\" monster from your hand, except \"Yosenju Kama 1\". If you control another \"Yosenju\" monster: You can target 1 face-up card your opponent controls; return it to the hand. This effect can only be used once while this card is face-up on the field. Once per turn, during the End Phase, if this card was Normal Summoned this turn: Return it to the hand.",
+        "fr": "Si cette carte est Invoquée Normalement, vous pouvez : immédiatement après la résolution de cet effet, Invoquez Normalement 1 monstre \"Yosenju\" (\"Yosenju Kama 1\" exclu) depuis votre main. Si vous contrôlez un autre monstre \"Yosenju\" : vous pouvez cibler 1 carte face recto contrôlée par votre adversaire ; renvoyez-la à la main. Cet effet ne peut être utilisé qu'une fois tant que cette carte est face recto sur le Terrain. Une fois par tour, durant la End Phase, si cette carte a été Invoquée Normalement ce tour : renvoyez-la à la main."
+      },
+      "image": {
+        "id": 65247798
+      }
+    },
+    {
+      "id": 92246806,
+      "set_number": "THSF-EN004",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Yosenju Kama 2",
+        "fr": "Yosenju Kama 2"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "beast_warrior",
+      "level": 4,
+      "atk": 1800,
+      "def": 200,
+      "text": {
+        "en": "If this card is Normal Summoned, you can: Immediately after this effect resolves, Normal Summon 1 \"Yosenju\" monster from your hand, except \"Yosenju Kama 2\". This card can attack your opponent directly, but when it does so using this effect, the battle damage inflicted to your opponent is halved. Once per turn, during the End Phase, if this card was Normal Summoned this turn: Return it to the hand.",
+        "fr": "Si cette carte est Invoquée Normalement, vous pouvez : immédiatement après la résolution de cet effet, Invoquez Normalement 1 monstre \"Yosenju\" (\"Yosenju Kama 2\" exclu) depuis votre main. Cette carte peut attaquer directement votre adversaire, mais lorsqu'elle le fait en utilisant cet effet, les dommages de combat infligés à votre adversaire sont divisés par deux. Une fois par tour, durant la End Phase, si cette carte a été Invoquée Normalement ce tour : renvoyez-la à la main."
+      },
+      "image": {
+        "id": 92246806
+      }
+    },
+    {
+      "id": 28630501,
+      "set_number": "THSF-EN005",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Yosenju Kama 3",
+        "fr": "Yosenju Kama 3"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "beast_warrior",
+      "level": 4,
+      "atk": 1500,
+      "def": 800,
+      "text": {
+        "en": "If this card is Normal Summoned, you can: Immediately after this effect resolves, Normal Summon 1 \"Yosenju\" monster from your hand, except \"Yosenju Kama 3\". When another \"Yosenju\" monster you control inflicts battle damage to your opponent: You can add 1 \"Yosenju\" card from your Deck to your hand, except \"Yosenju Kama 3\". You can only use this effect of \"Yosenju Kama 3\" once per turn. Once per turn, during the End Phase, if this card was Normal Summoned this turn: Return it to the hand.",
+        "fr": "Si cette carte est Invoquée Normalement, vous pouvez : immédiatement après la résolution de cet effet, Invoquez Normalement 1 monstre \"Yosenju\" (\"Yosenju Kama 3\" exclu) depuis votre main. Lorsqu'un autre monstre \"Yosenju\" que vous contrôlez inflige des dommages de combat à votre adversaire : vous pouvez ajouter 1 carte \"Yosenju\" (\"Yosenju Kama 3\" exclu) depuis votre Deck à votre main. Vous ne pouvez utiliser cet effet de \"Yosenju Kama 3\" qu'une fois par tour. Une fois par tour, durant la End Phase, si cette carte a été Invoquée Normalement ce tour : renvoyez-la à la main."
+      },
+      "image": {
+        "id": 28630501
+      }
+    },
+    {
+      "id": 65025250,
+      "set_number": "THSF-EN006",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Yosenju Shinchu L",
+        "fr": "Yosenju Shinchu G"
+      },
+      "kind": "monster",
+      "frame": "pendulum",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "rock",
+      "level": 4,
+      "scale": 3,
+      "atk": 0,
+      "def": 2100,
+      "text": {
+        "en": "[ Pendulum Effect ] \nIf a \"Yosenju\" monster(s) you control would be destroyed by battle or card effect, you can destroy this card instead.\n\n[ Monster Effect ] \nIf this card is Normal Summoned: Change it to Defense Position. Your opponent cannot target \"Yosenju\" monsters you control with card effects, except this one.",
+        "fr": "[ Pendulum Effect ] \nIf a \"Yosenju\" monster(s) you control would be destroyed by battle or card effect, you can destroy this card instead.\n\n[ Monster Effect ] \nSi cette carte est Invoquée Normalement : changez-la en Position de Défense. Votre adversaire ne peut pas cibler de monstres \"Yosenju\" que vous contrôlez (celui-ci exclu) avec des effets de carte."
+      },
+      "image": {
+        "id": 65025250
+      }
+    },
+    {
+      "id": 91420254,
+      "set_number": "THSF-EN007",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Yosenju Shinchu R",
+        "fr": "Yosenju Shinchu D"
+      },
+      "kind": "monster",
+      "frame": "pendulum",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "rock",
+      "level": 4,
+      "scale": 5,
+      "atk": 0,
+      "def": 2100,
+      "text": {
+        "en": "[ Pendulum Effect ] \nOnce per turn, if you have a \"Yosenju\" card in your other Pendulum Zone: You can make this card's Pendulum Scale become 11 until the end of this turn, also you cannot Special Summon monsters for the rest of this turn, except \"Yosenju\" monsters (even if this card leaves the field).\n\n[ Monster Effect ] \nIf this card is Normal Summoned: Change it to Defense Position. Monsters your opponent controls cannot target face-up \"Yosenju\" monsters for attacks, except this one.",
+        "fr": "[ Pendulum Effect ] \nOnce per turn, if you have a \"Yosenju\" card in your other Pendulum Zone: You can make this card's Pendulum Scale become 11 until the end of this turn, also you cannot Special Summon monsters for the rest of this turn, except \"Yosenju\" monsters (even if this card leaves the field).\n\n[ Monster Effect ] \nSi cette carte est Invoquée Normalement : changez-la en Position de Défense. Les monstres contrôlés par votre adversaire ne peuvent pas cibler de monstres \"Yosenju\" face recto (celui-ci exclu) avec une attaque."
+      },
+      "image": {
+        "id": 91420254
+      }
+    },
+    {
+      "id": 27918963,
+      "set_number": "THSF-EN008",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Yosen Training Grounds",
+        "fr": "Terrain d'Entraînement Yosen"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Each time a \"Yosenju\" monster(s) is Normal or Special Summoned, place 1 Yosen Counter on this card. You can remove any number of Yosen Counters from this card; apply this effect, depending on the number of Yosen Counters removed. You can only use this effect of \"Yosen Training Grounds\" once per turn.\n● 1 Counter: All \"Yosenju\" monsters you currently control gain 300 ATK until the end of this turn (even if this card leaves the field).\n● 3 Counters: Add 1 \"Yosenju\" card from your Deck or Graveyard to your hand.",
+        "fr": "Chaque fois qu'un ou plusieurs monstres \"Yosenju\" sont Invoqués Normalement ou Spécialement, placez 1 Compteur Yosen sur cette carte. Vous pouvez retirer un nombre de votre choix de Compteurs Yosen de cette carte ; appliquez cet effet, selon le nombre de Compteurs Yosen retirés. Vous ne pouvez utiliser cet effet de \"Terrain d'Entraînement Yosen\" qu'une fois par tour.\n●1 Compteur : Jusqu'à la fin de ce tour, tous les monstres \"Yosenju\" que vous contrôlez actuellement gagnent 300 ATK (même si cette carte quitte le Terrain).\n●3 Compteurs : Ajoutez 1 carte \"Yosenju\" depuis votre Deck ou Cimetière à votre main."
+      },
+      "image": {
+        "id": 27918963
+      }
+    },
+    {
+      "id": 54903668,
+      "set_number": "THSF-EN009",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Yosenjus' Secret Move",
+        "fr": "Coup Secret Yosenju"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "When a Spell/Trap Card, or monster effect, is activated while you control at least 1 \"Yosenju\" card, and all face-up monsters you control are \"Yosenju\" monsters: Negate the activation, and if you do, destroy that card.",
+        "fr": "Lorsqu'une Carte Magie/Piège ou un effet de monstre est activé tant que vous contrôlez min. 1 carte \"Yosenju\", et que tous les monstres face recto que vous contrôlez sont des monstres \"Yosenju\" : annulez l'activation, et si vous le faites, détruisez la carte."
+      },
+      "image": {
+        "id": 54903668
+      }
+    },
+    {
+      "id": 90307777,
+      "set_number": "THSF-EN010",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Shurit, Strategist of the Nekroz",
+        "fr": "Shurit, Stratégiste Nékroz"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "warrior",
+      "level": 3,
+      "atk": 300,
+      "def": 1800,
+      "text": {
+        "en": "If you Ritual Summon exactly 1 \"Nekroz\" Ritual Monster with a card effect that requires use of monsters, this card can be used as the entire requirement. If this card is Tributed by a card effect: You can add 1 Warrior \"Nekroz\" Ritual Monster from your Deck to your hand. You can only use this effect of \"Shurit, Strategist of the Nekroz\" once per turn.",
+        "fr": "Si vous Invoquez Rituellement exactement 1 Monstre Rituel \"Nékroz\" avec un effet de carte qui nécessite l'utilisation de monstres, cette carte peut être utilisée pour l'ensemble de cette nécessité. Si cette carte est Sacrifiée par un effet de carte : vous pouvez ajouter 1 Monstre Rituel \"Nékroz\" Guerrier depuis votre Deck à votre main. Vous ne pouvez utiliser cet effet de \"Shurit, Stratégiste Nékroz\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 90307777
+      }
+    },
+    {
+      "id": 27796375,
+      "set_number": "THSF-EN011",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Great Sorcerer of the Nekroz",
+        "fr": "Grand Sorcier Nékroz"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1500,
+      "def": 800,
+      "text": {
+        "en": "If this card is Tributed by a card effect: You can add 1 Spellcaster-Type \"Nekroz\" Ritual Monster from your Deck to your hand. If this card is banished: You can send 1 \"Nekroz\" monster from your Deck to the Graveyard, except \"Great Sorcerer of the Nekroz\". You can only use 1 \"Great Sorcerer of the Nekroz\" effect per turn, and only once that turn.",
+        "fr": "Si cette carte est Sacrifiée par un effet de carte : vous pouvez ajouter 1 Monstre Rituel \"Nékroz\" de Type Magicien depuis votre Deck à votre main. Si cette carte est bannie : vous pouvez envoyer 1 monstre \"Nékroz\" (\"Grand Sorcier Nékroz\" exclu) depuis votre Deck au Cimetière. Vous ne pouvez utiliser qu'1 effet de \"Grand Sorcier Nékroz\" par tour, et uniquement une fois le tour."
+      },
+      "image": {
+        "id": 27796375
+      }
+    },
+    {
+      "id": 53180020,
+      "set_number": "THSF-EN012",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Exa, Enforcer of the Nekroz",
+        "fr": "Exa, Exécuteur Nékroz"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "dragon",
+      "level": 5,
+      "atk": 2000,
+      "def": 1000,
+      "text": {
+        "en": "If this card is Tributed by a card effect: You can add 1 Dragon-Type \"Nekroz\" Ritual Monster from your Deck to your hand. If this card is banished: You can target 1 of your banished \"Nekroz\" monsters, except this card; Special Summon that monster. You can only use 1 \"Exa, Enforcer of the Nekroz\" effect per turn, and only once that turn.",
+        "fr": "Si cette carte est Sacrifiée par un effet de carte : vous pouvez ajouter 1 Monstre Rituel \"Nékroz\" de Type Dragon depuis votre Deck à votre main. Si cette carte est bannie : vous pouvez cibler 1 de vos monstres \"Nékroz\" bannis (cette carte exclue) ; Invoquez Spécialement le monstre. Vous ne pouvez utiliser qu'1 effet de \"Exa, Exécuteur Nékroz\" par tour, et uniquement une fois le tour."
+      },
+      "image": {
+        "id": 53180020
+      }
+    },
+    {
+      "id": 99185129,
+      "set_number": "THSF-EN013",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Nekroz of Clausolas",
+        "fr": "Nékroz de Claíomh Solais"
+      },
+      "kind": "monster",
+      "frame": "ritual",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "warrior",
+      "level": 3,
+      "atk": 1200,
+      "def": 2300,
+      "text": {
+        "en": "You can Ritual Summon this card with any \"Nekroz\" Ritual Spell. Must be Ritual Summoned. You can only use each of these effects of \"Nekroz of Clausolas\" once per turn.\r\n● You can discard this card; add 1 \"Nekroz\" Spell/Trap from your Deck to your hand.\r\n● (Quick Effect): You can target 1 face-up monster on the field that was Special Summoned from the Extra Deck; until the end of this turn, that target's ATK becomes 0, also that target's effects are negated.",
+        "fr": "Vous pouvez Invoquer Rituellement cette carte avec une Magie Rituelle \"Nékroz\". Uniquement Invocable Rituellement. Vous ne pouvez utiliser chacun de ces effets de \"Nékroz de Claíomh Solais\" qu'une fois par tour.\n●Vous pouvez défausser cette carte ; ajoutez 1 Magie/Piège \"Nékroz\" depuis votre Deck à votre main.\n●(Effet Rapide) : vous pouvez cibler 1 monstre face recto sur le Terrain qui a été Invoqué Spécialement depuis l'Extra Deck ; jusqu'à la fin de ce tour, l'ATK de la cible devient 0, et aussi, les effets de la cible sont annulés."
+      },
+      "image": {
+        "id": 99185129
+      }
+    },
+    {
+      "id": 26674724,
+      "set_number": "THSF-EN014",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Nekroz of Brionac",
+        "fr": "Nékroz de Brionac"
+      },
+      "kind": "monster",
+      "frame": "ritual",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "warrior",
+      "level": 6,
+      "atk": 2300,
+      "def": 1400,
+      "text": {
+        "en": "You can Ritual Summon this card with any \"Nekroz\" Ritual Spell. Must be Ritual Summoned, without using \"Nekroz of Brionac\". You can only use each of these effects of \"Nekroz of Brionac\" once per turn.\r\n● You can discard this card; add 1 \"Nekroz\" monster from your Deck to your hand, except \"Nekroz of Brionac\".\r\n● You can target up to 2 face-up monsters on the field that were Special Summoned from the Extra Deck; shuffle them into the Deck.",
+        "fr": "Vous pouvez Invoquer Rituellement cette carte avec une Magie Rituelle \"Nékroz\". Uniquement Invocable Rituellement, sans utiliser \"Nékroz de Brionac\". Vous ne pouvez utiliser chacun de ces effets de \"Nékroz de Brionac\" qu'une fois par tour.\n●Vous pouvez défausser cette carte ; ajoutez 1 monstre \"Nékroz\" (\"Nékroz de Brionac\" exclu) depuis votre Deck à votre main.\n●Vous pouvez cibler max. 2 monstres face recto sur le Terrain qui ont été Invoqués Spécialement depuis l'Extra Deck ; mélangez-les dans le Deck."
+      },
+      "image": {
+        "id": 26674724
+      }
+    },
+    {
+      "id": 52068432,
+      "set_number": "THSF-EN015",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Nekroz of Trishula",
+        "fr": "Nékroz de Trishula"
+      },
+      "kind": "monster",
+      "frame": "ritual",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "warrior",
+      "level": 9,
+      "atk": 2700,
+      "def": 2000,
+      "text": {
+        "en": "You can Ritual Summon this card with any \"Nekroz\" Ritual Spell. Must be Ritual Summoned, without using any Level 9 monsters. You can only use each of these effects of \"Nekroz of Trishula\" once per turn.\r\n● When a card or effect is activated that targets a \"Nekroz\" monster(s) you control (Quick Effect): You can discard this card; negate the activation.\r\n● When this card is Ritual Summoned, you can: Banish exactly 3 of your opponent's cards, 1 each from their hand, field, and GY. (The card in the hand is chosen at random.)",
+        "fr": "Vous pouvez Invoquer Rituellement cette carte avec une Magie Rituelle \"Nékroz\". Uniquement Invocable Rituellement, sans utiliser des monstres de Niveau 9. Vous ne pouvez utiliser chacun de ces effets de \"Nékroz de Trishula\" qu'une fois par tour.\n●Lorsqu'une carte ou un effet qui cible un ou plusieurs monstres \"Nékroz\" que vous contrôlez est activé (Effet Rapide) : vous pouvez défausser cette carte ; annulez l'activation.\n●Lorsque cette carte est Invoquée Rituellement, vous pouvez : bannissez exactement 3 des cartes de votre adversaire, 1 depuis sa main, 1 depuis son Terrain et 1 depuis son Cimetière. (La carte dans la main est choisie au hasard.)"
+      },
+      "image": {
+        "id": 52068432
+      }
+    },
+    {
+      "id": 89463537,
+      "set_number": "THSF-EN016",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Nekroz of Unicore",
+        "fr": "Nékroz d'Unicore"
+      },
+      "kind": "monster",
+      "frame": "ritual",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 2300,
+      "def": 1000,
+      "text": {
+        "en": "You can Ritual Summon this card with any \"Nekroz\" Ritual Spell. Must be Ritual Summoned. You can discard this card, then target 1 \"Nekroz\" card in your GY, except \"Nekroz of Unicore\"; add it to your hand. You can only use this effect of \"Nekroz of Unicore\" once per turn. Negate the effects of face-up monsters on the field that were Special Summoned from the Extra Deck.",
+        "fr": "Vous pouvez Invoquer Rituellement cette carte avec une Magie Rituelle \"Nékroz\". Uniquement Invocable Rituellement. Vous pouvez défausser cette carte, puis ciblez 1 carte \"Nékroz\" (\"Nékroz d'Unicore\" exclu) dans votre Cimetière ; ajoutez-la à votre main. Vous ne pouvez utiliser cet effet de \"Nékroz d'Unicore\" qu'une fois par tour. Annulez les effets des monstres face recto sur le Terrain qui ont été Invoqués Spécialement depuis l'Extra Deck."
+      },
+      "image": {
+        "id": 89463537
+      }
+    },
+    {
+      "id": 25857246,
+      "set_number": "THSF-EN017",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Nekroz of Valkyrus",
+        "fr": "Nékroz de Valkyrus"
+      },
+      "kind": "monster",
+      "frame": "ritual",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "spellcaster",
+      "level": 8,
+      "atk": 2900,
+      "def": 1700,
+      "text": {
+        "en": "You can Ritual Summon this card with any \"Nekroz\" Ritual Spell. Must be Ritual Summoned, without using any Level 8 monsters. You can only use each of these effects of \"Nekroz of Valkyrus\" once per turn.\r\n● When an opponent's monster declares an attack: You can banish 1 \"Nekroz\" card from your GY and discard this card; negate the attack, then end the Battle Phase.\r\n● During your Main Phase: You can Tribute up to 2 monsters from your hand and/or field, and if you do, draw the same number of cards you Tributed.",
+        "fr": "Vous pouvez Invoquer Rituellement cette carte avec une Magie Rituelle \"Nékroz\". Uniquement Invocable Rituellement, sans utiliser des monstres de Niveau 8. Vous ne pouvez utiliser chacun de ces effets de \"Nékroz de Valkyrus\" qu'une fois par tour.\n●Lorsqu'un monstre de l'adversaire déclare une attaque : vous pouvez bannir 1 carte \"Nékroz\" depuis votre Cimetière et défausser cette carte ; annulez l'attaque, puis terminez la Battle Phase.\n●Durant votre Main Phase : vous pouvez Sacrifier max. 2 monstres depuis votre main et/ou Terrain, et si vous le faites, piochez le même nombre de cartes que vous avez Sacrifiées."
+      },
+      "image": {
+        "id": 25857246
+      }
+    },
+    {
+      "id": 52846880,
+      "set_number": "THSF-EN018",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Nekroz of Catastor",
+        "fr": "Nékroz de Kalidor"
+      },
+      "kind": "monster",
+      "frame": "ritual",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "dragon",
+      "level": 5,
+      "atk": 2200,
+      "def": 1200,
+      "text": {
+        "en": "You can Ritual Summon this card with any \"Nekroz\" Ritual Spell Card. Must be Ritual Summoned without using \"Nekroz of Catastor\", and cannot be Special Summoned by other ways. You can discard this card, then target 1 \"Nekroz\" monster in your Graveyard; Special Summon it. You can only use this effect of \"Nekroz of Catastor\" once per turn. At the start of the Damage Step, if a \"Nekroz\" monster you control battles an opponent's face-up monster that was Special Summoned from the Extra Deck: Destroy that monster.",
+        "fr": "Vous pouvez Invoquer Rituellement cette carte avec une Carte Magie Rituelle \"Nékroz\". Uniquement Invocable Rituellement sans utiliser \"Nékroz de Kalidor\", et non Invocable Spécialement autrement. Vous pouvez défausser cette carte, puis ciblez 1 monstre \"Nékroz\" dans votre Cimetière ; Invoquez-le Spécialement. Vous ne pouvez utiliser cet effet de \"Nékroz de Kalidor\" qu'une fois par tour. Au début de la Damage Step, si un monstre \"Nékroz\" que vous contrôlez combat un monstre face recto de votre adversaire qui a été Invoqué Spécialement depuis l'Extra Deck : détruisez le monstre."
+      },
+      "image": {
+        "id": 52846880
+      }
+    },
+    {
+      "id": 88240999,
+      "set_number": "THSF-EN019",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Nekroz of Decisive Armor",
+        "fr": "Nékroz d'Armure Invincible"
+      },
+      "kind": "monster",
+      "frame": "ritual",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "dragon",
+      "level": 10,
+      "atk": 3300,
+      "def": 2300,
+      "text": {
+        "en": "You can Ritual Summon this card with any \"Nekroz\" Ritual Spell Card. Must be Ritual Summoned without using any Level 10 monsters, and cannot be Special Summoned by other ways. You can only use each of these effects of \"Nekroz of Decisive Armor\" once per turn.\n● During either player's turn: You can discard this card, then target 1 \"Nekroz\" monster you control; it gains 1000 ATK and DEF until the end of this turn.\n● You can target 1 Set card your opponent controls; destroy it, and if you do, banish it.",
+        "fr": "Vous pouvez Invoquer Rituellement cette carte avec une Carte Magie Rituelle \"Nékroz\". Uniquement Invocable Rituellement sans utiliser de monstres de Niveau 10, et non Invocable Spécialement autrement. Vous ne pouvez utiliser chacun de ces effets de \"Nékroz d'Armure Invincible\" qu'une fois par tour.\n●Durant le tour de chaque joueur : vous pouvez défausser cette carte, puis ciblez 1 monstre \"Nékroz\" que vous contrôlez ; jusqu'à la fin de ce tour, il gagne 1000 ATK/DEF.\n●Vous pouvez cibler 1 carte Posée contrôlée par votre adversaire ; détruisez-la, et si vous le faites, bannissez-la."
+      },
+      "image": {
+        "id": 88240999
+      }
+    },
+    {
+      "id": 14735698,
+      "set_number": "THSF-EN020",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Nekroz Mirror",
+        "fr": "Miroir Nékroz"
+      },
+      "kind": "spell",
+      "spell_type": "ritual",
+      "text": {
+        "en": "This card can be used to Ritual Summon any \"Nekroz\" Ritual Monster. Tribute monsters from your hand or field, and/or banish \"Nekroz\" monsters from your GY, then Ritual Summon 1 \"Nekroz\" Ritual Monster from your hand whose Level exactly equals the total Levels of those monsters. You can only use this effect of \"Nekroz Mirror\" once per turn. If you control no monsters: You can banish this card and 1 \"Nekroz\" monster from your GY; add 1 \"Nekroz\" Spell from your Deck to your hand.",
+        "fr": "Cette carte peut être utilisée pour Invoquer Rituellement un Monstre Rituel \"Nékroz\". Sacrifiez des monstres depuis votre main ou Terrain, et/ou bannissez des monstres \"Nékroz\" depuis votre Cimetière, puis Invoquez Rituellement 1 Monstre Rituel \"Nékroz\" depuis votre main dont le Niveau est exactement égal à la somme des Niveaux de ces monstres. Vous ne pouvez utiliser cet effet de \"Miroir Nékroz\" qu'une fois par tour. Si vous ne contrôlez aucun monstre : vous pouvez bannir cette carte et 1 monstre \"Nékroz\" depuis votre Cimetière ; ajoutez 1 Magie \"Nékroz\" depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 14735698
+      }
+    },
+    {
+      "id": 51124303,
+      "set_number": "THSF-EN021",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Nekroz Kaleidoscope",
+        "fr": "Kaléidoscope Nékroz"
+      },
+      "kind": "spell",
+      "spell_type": "ritual",
+      "text": {
+        "en": "This card can be used to Ritual Summon any number of \"Nekroz\" Ritual Monsters. Tribute 1 monster from your hand or field, or send 1 monster from your Extra Deck to the GY, also after that, Ritual Summon any number of \"Nekroz\" monsters whose total Levels exactly equal the Level of that monster. You can only use this effect of \"Nekroz Kaleidoscope\" once per turn. If you control no monsters: You can banish this card and 1 \"Nekroz\" monster from your GY; add 1 \"Nekroz\" Spell from your Deck to your hand.",
+        "fr": "Cette carte peut être utilisée pour Invoquer Rituellement un nombre de votre choix de Monstres Rituels \"Nékroz\". Sacrifiez 1 monstre depuis votre main ou Terrain, ou envoyez 1 monstre depuis votre Extra Deck au Cimetière, et aussi, après ça, Invoquez Rituellement un nombre de votre choix de monstres \"Nékroz\" dont le Niveau total est exactement égal au Niveau du monstre. Vous ne pouvez utiliser cet effet de \"Kaléidoscope Nékroz\" qu'une fois par tour. Si vous ne contrôlez aucun monstre : vous pouvez bannir cette carte et 1 monstre \"Nékroz\" depuis votre Cimetière ; ajoutez 1 Magie \"Nékroz\" depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 51124303
+      }
+    },
+    {
+      "id": 87118301,
+      "set_number": "THSF-EN022",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Ritual Beast Tamer Lara",
+        "fr": "Lara, Dompteur Bête Spirituelle"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "psychic",
+      "level": 1,
+      "atk": 100,
+      "def": 2000,
+      "text": {
+        "en": "If this card is Normal Summoned: You can target 1 \"Ritual Beast\" monster in your Graveyard; Special Summon it. You can only Special Summon \"Ritual Beast Tamer Lara(s)\" once per turn.",
+        "fr": "Si cette carte est Invoquée Normalement : vous pouvez cibler 1 monstre \"Bête Spirituelle\" dans votre Cimetière ; Invoquez-le Spécialement. Vous ne pouvez Invoquer Spécialement un ou plusieurs \"Lara, Dompteur Bête Spirituelle\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 87118301
+      }
+    },
+    {
+      "id": 14513016,
+      "set_number": "THSF-EN023",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Ritual Beast Tamer Elder",
+        "fr": "Elder, Dompteur Bête Spirituelle"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "psychic",
+      "level": 2,
+      "atk": 200,
+      "def": 1000,
+      "text": {
+        "en": "After you Normal Summon this card, you can Normal Summon 1 \"Ritual Beast\" monster during your Main Phase this turn, in addition to your Normal Summon/Set. (You can only gain this effect once per turn.) You can only Special Summon \"Ritual Beast Tamer Elder(s)\" once per turn.",
+        "fr": "Après que vous avez Invoqué Normalement cette carte, vous pouvez Invoquer Normalement 1 monstre \"Bête Spirituelle\" durant votre Main Phase ce tour, en plus de votre Invocation Normale ou Pose Normale. (Vous ne pouvez gagner cet effet qu'une fois par tour.) Vous ne pouvez Invoquer Spécialement un ou plusieurs \"Elder, Dompteur Bête Spirituelle\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 14513016
+      }
+    },
+    {
+      "id": 40907115,
+      "set_number": "THSF-EN024",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Ritual Beast Tamer Wen",
+        "fr": "Wen, Dompteur Bête Spirituelle"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "psychic",
+      "level": 3,
+      "atk": 1500,
+      "def": 1000,
+      "text": {
+        "en": "If this card is Normal Summoned: You can target 1 of your banished \"Ritual Beast\" monsters; Special Summon it. You can only Special Summon \"Ritual Beast Tamer Wen(s)\" once per turn.",
+        "fr": "Si cette carte est Invoquée Normalement : vous pouvez cibler 1 de vos monstres \"Bête Spirituelle\" bannis ; Invoquez-le Spécialement. Vous ne pouvez Invoquer Spécialement un ou plusieurs \"Wen, Dompteur Bête Spirituelle\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 40907115
+      }
+    },
+    {
+      "id": 86396750,
+      "set_number": "THSF-EN025",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Spiritual Beast Apelio",
+        "fr": "Apelio, Avatar Bête Spirituelle"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "pyro",
+      "level": 4,
+      "atk": 1800,
+      "def": 200,
+      "text": {
+        "en": "Once per turn, during either player's turn: You can banish 1 \"Ritual Beast\" card from your Graveyard; for the rest of this turn, all \"Ritual Beast\" monsters you control will gain 500 ATK and DEF. You can only Special Summon \"Spiritual Beast Apelio(s)\" once per turn.",
+        "fr": "Une fois par tour, durant le tour de chaque joueur : vous pouvez bannir 1 carte \"Bête Spirituelle\" depuis votre Cimetière ; le reste de ce tour, tous les monstres \"Bête Spirituelle\" que vous contrôlez vont gagner 500 ATK/DEF. Vous ne pouvez Invoquer Spécialement un ou plusieurs \"Apelio, Avatar Bête Spirituelle\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 86396750
+      }
+    },
+    {
+      "id": 13890468,
+      "set_number": "THSF-EN026",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Spiritual Beast Pettlephin",
+        "fr": "Pettlephin, Avatar Bête Spirituelle"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "aqua",
+      "level": 4,
+      "atk": 0,
+      "def": 2000,
+      "text": {
+        "en": "Once per turn: You can banish 1 \"Ritual Beast\" card from your hand, then target 1 card your opponent controls; return it to the hand. You can only Special Summon \"Spiritual Beast Pettlephin(s)\" once per turn.",
+        "fr": "Une fois par tour : vous pouvez bannir 1 carte \"Bête Spirituelle\" depuis votre main, puis ciblez 1 carte contrôlée par votre adversaire ; renvoyez-la à la main. Vous ne pouvez Invoquer Spécialement un ou plusieurs \"Pettlephin, Avatar Bête Spirituelle\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 13890468
+      }
+    },
+    {
+      "id": 49885567,
+      "set_number": "THSF-EN027",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Spiritual Beast Cannahawk",
+        "fr": "Cannahawk, Avatar Bête Spirituelle"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "thunder",
+      "level": 4,
+      "atk": 1400,
+      "def": 600,
+      "text": {
+        "en": "Once per turn: You can banish 1 \"Ritual Beast\" card from your Deck, face-up. During your second Standby Phase after this effect's activation, add the card banished by this effect to your hand. You can only Special Summon \"Spiritual Beast Cannahawk(s)\" once per turn.",
+        "fr": "Une fois par tour : vous pouvez bannir face recto 1 carte \"Bête Spirituelle\" depuis votre Deck. Durant votre seconde Standby Phase après l'activation de cet effet, ajoutez la carte bannie par cet effet à votre main. Vous ne pouvez Invoquer Spécialement un ou plusieurs \"Cannahawk, Avatar Bête Spirituelle\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 49885567
+      }
+    },
+    {
+      "id": 86274272,
+      "set_number": "THSF-EN028",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Ritual Beast Ulti-Apelio",
+        "fr": "Apelio, Bête Spirituelle Ultime"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "pyro",
+      "level": 6,
+      "atk": 2600,
+      "def": 400,
+      "text": {
+        "en": "1 \"Ritual Beast Tamer\" monster + 1 \"Spiritual Beast\" monster\nMust be Special Summoned (from your Extra Deck) by banishing the above cards you control, and cannot be Special Summoned by other ways. (You do not use \"Polymerization\".) If this card attacks, it is unaffected by other cards' effects until the end of the Damage Step. During either player's turn: You can return this card you control to the Extra Deck, then target 2 of your banished monsters (1 \"Ritual Beast Tamer\" monster and 1 \"Spiritual Beast\" monster); Special Summon them in Defense Position.",
+        "fr": "1 monstre \"Dompteur Bête Spirituelle\" + 1 monstre \"Avatar Bête Spirituelle\"\nUniquement Invocable Spécialement (depuis votre Extra Deck) en bannissant les cartes ci-dessus que vous contrôlez, et non Invocable Spécialement autrement. (N'utilisez pas \"Polymérisation\".) Si cette carte attaque, jusqu'à la fin de la Damage Step, elle n'est pas affectée par d'autres effets de carte. Durant le tour de chaque joueur : vous pouvez renvoyer cette carte que vous contrôlez à l'Extra Deck, puis ciblez 2 de vos monstres bannis (1 monstre \"Dompteur Bête Spirituelle\" et 1 monstre \"Avatar Bête Spirituelle\") ; Invoquez-les Spécialement en Position de Défense."
+      },
+      "image": {
+        "id": 86274272
+      }
+    },
+    {
+      "id": 12678870,
+      "set_number": "THSF-EN029",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Ritual Beast Ulti-Pettlephin",
+        "fr": "Pettlephin, Bête Spirituelle Ultime"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "aqua",
+      "level": 6,
+      "atk": 200,
+      "def": 2800,
+      "text": {
+        "en": "1 \"Ritual Beast Tamer\" monster + 1 \"Spiritual Beast\" monster\nMust be Special Summoned (from your Extra Deck) by banishing the above cards you control, and cannot be Special Summoned by other ways. (You do not use \"Polymerization\".) Cannot be destroyed by card effects. During either player's turn: You can return this card you control to the Extra Deck, then target 2 of your banished monsters (1 \"Ritual Beast Tamer\" monster and 1 \"Spiritual Beast\" monster); Special Summon them in Defense Position.",
+        "fr": "1 monstre \"Dompteur Bête Spirituelle\" + 1 monstre \"Avatar Bête Spirituelle\"\nUniquement Invocable Spécialement (depuis votre Extra Deck) en bannissant les cartes ci-dessus que vous contrôlez, et non Invocable Spécialement autrement. (N'utilisez pas \"Polymérisation\".) Non destructible par des effets de carte. Durant le tour de chaque joueur : vous pouvez renvoyer cette carte que vous contrôlez à l'Extra Deck, puis ciblez 2 de vos monstres bannis (1 monstre \"Dompteur Bête Spirituelle\" et 1 monstre \"Avatar Bête Spirituelle\") ; Invoquez-les Spécialement en Position de Défense."
+      },
+      "image": {
+        "id": 12678870
+      }
+    },
+    {
+      "id": 48063985,
+      "set_number": "THSF-EN030",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Ritual Beast Ulti-Cannahawk",
+        "fr": "Cannahawk, Bête Spirituelle Ultime"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "thunder",
+      "level": 6,
+      "atk": 1400,
+      "def": 1600,
+      "text": {
+        "en": "1 \"Ritual Beast Tamer\" monster + 1 \"Spiritual Beast\" monster\nMust be Special Summoned (from your Extra Deck) by banishing the above cards you control, and cannot be Special Summoned by other ways. (You do not use \"Polymerization\".) Once per turn: You can target 2 of your banished \"Ritual Beast\" cards; return them to the Graveyard, and if you do, add 1 \"Ritual Beast\" card from your Deck to your hand. During either player's turn: You can return this card you control to the Extra Deck, then target 2 of your banished monsters (1 \"Ritual Beast Tamer\" monster and 1 \"Spiritual Beast\" monster); Special Summon them in Defense Position.",
+        "fr": "1 monstre \"Dompteur Bête Spirituelle\" + 1 monstre \"Avatar Bête Spirituelle\"\nUniquement Invocable Spécialement (depuis votre Extra Deck) en bannissant les cartes ci-dessus que vous contrôlez, et non Invocable Spécialement autrement. (N'utilisez pas \"Polymérisation\".) Une fois par tour : vous pouvez cibler 2 de vos cartes \"Bête Spirituelle\" bannies ; renvoyez-les au Cimetière, et si vous le faites, ajoutez 1 carte \"Bête Spirituelle\" depuis votre Deck à votre main. Durant le tour de chaque joueur : vous pouvez renvoyer cette carte que vous contrôlez à l'Extra Deck, puis ciblez 2 de vos monstres bannis (1 monstre \"Dompteur Bête Spirituelle\" et 1 monstre \"Avatar Bête Spirituelle\") ; Invoquez-les Spécialement en Position de Défense."
+      },
+      "image": {
+        "id": 48063985
+      }
+    },
+    {
+      "id": 75457624,
+      "set_number": "THSF-EN031",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Ritual Beast's Bond",
+        "fr": "Lien Bête Spirituelle"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Banish 2 \"Ritual Beast\" monsters you control; Special Summon 1 \"Ritual Beast\" monster from your Extra Deck, ignoring its Summoning conditions.",
+        "fr": "Bannissez 2 monstres \"Bête Spirituelle\" que vous contrôlez ; Invoquez Spécialement 1 monstre \"Bête Spirituelle\" depuis votre Extra Deck, en ignorant ses conditions d'Invocation."
+      },
+      "image": {
+        "id": 75457624
+      }
+    },
+    {
+      "id": 11556339,
+      "set_number": "THSF-EN032",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Ritual Beast Steeds",
+        "fr": "Destriers Bête Spirituelle"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "If you control a \"Ritual Beast\" monster: Destroy monsters on the field up to the number of \"Ritual Beast\" monsters you currently control.",
+        "fr": "Si vous contrôlez un monstre \"Bête Spirituelle\" : détruisez un nombre de monstres sur le Terrain, inférieur ou égal au nombre de monstres \"Bête Spirituelle\" que vous contrôlez actuellement."
+      },
+      "image": {
+        "id": 11556339
+      }
+    },
+    {
+      "id": 95492061,
+      "set_number": "THSF-EN033",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Manju of the Ten Thousand Hands",
+        "fr": "Manju des Dix Mille Mains"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 4,
+      "atk": 1400,
+      "def": 1000,
+      "text": {
+        "en": "When this card is Normal or Flip Summoned: You can add 1 Ritual Monster or 1 Ritual Spell from your Deck to your hand.",
+        "fr": "Lorsque cette carte est Invoquée Normalement ou par Flip : vous pouvez ajouter 1 Monstre Rituel ou 1 Magie Rituelle depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 95492061
+      }
+    },
+    {
+      "id": 4906301,
+      "set_number": "THSF-EN034",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Necro Gardna",
+        "fr": "Protecteur Mortuaire"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 3,
+      "atk": 600,
+      "def": 1300,
+      "text": {
+        "en": "During your opponent's turn: You can banish this card from your Graveyard; negate the next attack this turn from a monster your opponent controls (this is a Quick Effect).",
+        "fr": "Durant le tour de votre adversaire : vous pouvez bannir cette carte depuis votre Cimetière ; ce tour, annulez la prochaine attaque de monstre contrôlé par votre adversaire (ceci est un Effet Rapide)."
+      },
+      "image": {
+        "id": 4906301
+      }
+    },
+    {
+      "id": 28985331,
+      "set_number": "THSF-EN035",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Armageddon Knight",
+        "fr": "Chevalier Armageddon"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1400,
+      "def": 1200,
+      "text": {
+        "en": "When this card is Summoned: You can send 1 DARK monster from your Deck to the GY.",
+        "fr": "Lorsque cette carte est Invoquée : vous pouvez envoyer 1 monstre TÉNÈBRES depuis votre Deck au Cimetière."
+      },
+      "image": {
+        "id": 28985331
+      }
+    },
+    {
+      "id": 8903700,
+      "set_number": "THSF-EN036",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Djinn Releaser of Rituals",
+        "fr": "Démon Jinn, Juge des Rituels"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 3,
+      "atk": 1200,
+      "def": 2000,
+      "text": {
+        "en": "When you Ritual Summon a monster, you can banish this card from your Graveyard as 1 of the monsters required for the Ritual Summon. If a player Ritual Summons using this card, the other player cannot Special Summon while that Ritual Summoned monster is face-up on the field.",
+        "fr": "Lorsque vous Invoquez Rituellement un monstre, vous pouvez bannir cette carte depuis votre Cimetière comme 1 des monstres requis pour l'Invocation Rituelle. Si un joueur Invoque Rituellement en utilisant cette carte, l'autre joueur ne peut pas Invoquer Spécialement tant que le monstre Invoqué Rituellement est face recto sur le Terrain."
+      },
+      "image": {
+        "id": 8903700
+      }
+    },
+    {
+      "id": 34358408,
+      "set_number": "THSF-EN037",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Djinn Presider of Rituals",
+        "fr": "Démon Jinn, Maître des Rituels"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1800,
+      "def": 1400,
+      "text": {
+        "en": "When you Ritual Summon a monster, you can banish this card from your Graveyard as 1 of the monsters required for the Ritual Summon. If the monster Ritual Summoned using this card destroys a monster by battle, the controller of the Ritual Monster draws 1 card.",
+        "fr": "Lorsque vous Invoquez Rituellement un monstre, vous pouvez bannir cette carte depuis votre Cimetière comme 1 des monstres requis pour l'Invocation Rituelle. Si le monstre Invoqué Rituellement en utilisant cette carte détruit un monstre au combat, le contrôleur du Monstre Rituel pioche 1 carte."
+      },
+      "image": {
+        "id": 34358408
+      }
+    },
+    {
+      "id": 77153811,
+      "set_number": "THSF-EN038",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Djinn Cursenchanter of Rituals",
+        "fr": "Démon Jinn, Nécromancien des Rituels"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1700,
+      "def": 1000,
+      "text": {
+        "en": "When you Ritual Summon a monster, you can banish this card from your Graveyard as 1 of the monsters required for the Ritual Summon. While the monster Ritual Summoned using this card is face-up on the field, Synchro Monsters' effects are negated.",
+        "fr": "Lorsque vous Invoquez Rituellement un monstre, vous pouvez bannir cette carte depuis votre Cimetière comme 1 des monstres requis pour l'Invocation Rituelle. Tant que le monstre Invoqué Rituellement en utilisant cette carte est face recto sur le Terrain, les effets des Monstres Synchro sont annulés."
+      },
+      "image": {
+        "id": 77153811
+      }
+    },
+    {
+      "id": 4141820,
+      "set_number": "THSF-EN039",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Djinn Prognosticator of Rituals",
+        "fr": "Démon Jinn, Prophète des Rituels"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 3,
+      "atk": 400,
+      "def": 300,
+      "text": {
+        "en": "When you Ritual Summon a monster, you can banish this card from your GY as 1 of the monsters required for the Ritual Summon. If you Ritual Summon using this card, if that Ritual Summoned monster inflicts battle damage to your opponent, they discard 1 card.",
+        "fr": "Lorsque vous Invoquez Rituellement un monstre, vous pouvez bannir cette carte depuis votre Cimetière comme 1 des monstres requis pour l'Invocation Rituelle. Si vous Invoquez Rituellement en utilisant cette carte, si le monstre Invoqué Rituellement inflige des dommages de combat à votre adversaire, il défausse 1 carte."
+      },
+      "image": {
+        "id": 4141820
+      }
+    },
+    {
+      "id": 30492798,
+      "set_number": "THSF-EN040",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Djinn Disserere of Rituals",
+        "fr": "Démon Jinn, Exorciste des Rituels"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 1,
+      "atk": 200,
+      "def": 200,
+      "text": {
+        "en": "When you Ritual Summon a monster, you can banish this card from your GY as 1 of the monsters required for the Ritual Summon. The monster Ritual Summoned using this card is unaffected by Trap effects.",
+        "fr": "Lorsque vous Invoquez Rituellement un monstre, vous pouvez bannir cette carte depuis votre Cimetière comme 1 des monstres requis pour l'Invocation Rituelle. Le monstre Invoqué Rituellement en utilisant cette carte n'est pas affecté par des effets de Piège."
+      },
+      "image": {
+        "id": 30492798
+      }
+    },
+    {
+      "id": 66399675,
+      "set_number": "THSF-EN041",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Gishki Chain",
+        "fr": "Chaîne Gishki"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "sea_serpent",
+      "level": 4,
+      "atk": 1800,
+      "def": 1000,
+      "text": {
+        "en": "If this card is Normal Summoned: Look at the top 3 cards of your Deck, you can reveal 1 Ritual Monster or 1 Ritual Spell Card among them and add it to your hand, also after that, place any remaining cards on the top of your Deck in any order.",
+        "fr": "Si cette carte est Invoquée Normalement : regardez les 3 cartes du dessus de votre Deck, vous pouvez révéler 1 Monstre Rituel ou 1 Carte Magie Rituelle parmi elles, et ajoutez-la à votre main, et aussi, après ça, placez les cartes restantes au-dessus de votre Deck dans l'ordre de votre choix."
+      },
+      "image": {
+        "id": 66399675
+      }
+    },
+    {
+      "id": 29888389,
+      "set_number": "THSF-EN042",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Gishki Shadow",
+        "fr": "Ombre Gishki"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "sea_serpent",
+      "level": 4,
+      "atk": 1200,
+      "def": 1000,
+      "text": {
+        "en": "If you Ritual Summon exactly 1 WATER Ritual Monster with a card effect that requires use of monsters, this card can be used as the entire requirement. You can discard this card; add 1 \"Gishki\" Ritual Spell Card from your Deck to your hand.",
+        "fr": "Si vous Invoquez Rituellement exactement 1 Monstre Rituel EAU avec un effet de carte qui nécessite l'utilisation de monstres, cette carte peut être utilisée pour l'ensemble de cette nécessité. Vous pouvez défausser cette carte ; ajoutez 1 Carte Magie Rituelle \"Gishki\" depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 29888389
+      }
+    },
+    {
+      "id": 63942761,
+      "set_number": "THSF-EN043",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Gishki Noellia",
+        "fr": "Noellia Gishki"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1700,
+      "def": 1000,
+      "text": {
+        "en": "When this card is Normal Summoned: You can excavate the top 5 cards of your Deck, send any excavated Ritual Spell Cards and \"Gishki\" monsters to the Graveyard, also place the other cards on the bottom of your Deck in any order.",
+        "fr": "Lorsque cette carte est Invoquée Normalement : vous pouvez dévoiler les 5 cartes du dessus de votre Deck, envoyez les monstres \"Gishki\" et Cartes Magie Rituelle dévoilés au Cimetière, et aussi, placez les autres cartes au-dessous de votre Deck dans l'ordre de votre choix."
+      },
+      "image": {
+        "id": 63942761
+      }
+    },
+    {
+      "id": 45812361,
+      "set_number": "THSF-EN044",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Cardcar D",
+        "fr": "Voiturcarte D"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 2,
+      "atk": 800,
+      "def": 400,
+      "text": {
+        "en": "Cannot be Special Summoned. During your Main Phase 1, if this card was Normal Summoned this turn: You can Tribute this card; draw 2 cards, then it becomes the End Phase. You cannot Special Summon during the turn you activate this effect.",
+        "fr": "Non Invocable Spécialement. Durant votre Main Phase 1, si cette carte a été Invoquée Normalement ce tour : vous pouvez Sacrifier cette carte ; piochez 2 cartes, puis passez à la End Phase. Vous ne pouvez pas Invoquer Spécialement durant le tour où vous activez cet effet."
+      },
+      "image": {
+        "id": 45812361
+      }
+    },
+    {
+      "id": 47106439,
+      "set_number": "THSF-EN045",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Gishki Vision",
+        "fr": "Vision Gishki"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "sea_serpent",
+      "level": 2,
+      "atk": 700,
+      "def": 500,
+      "text": {
+        "en": "If you Ritual Summon exactly 1 WATER Ritual Monster with a card effect that requires use of monsters, this card can be used as the entire requirement. You can discard this card; add 1 \"Gishki\" Ritual Monster from your Deck to your hand.",
+        "fr": "Si vous Invoquez Rituellement exactement 1 Monstre Rituel EAU avec un effet de carte qui nécessite l'utilisation de monstres, cette carte peut être utilisée pour l'ensemble de cette nécessité. Vous pouvez défausser cette carte ; ajoutez 1 Monstre Rituel \"Gishki\" depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 47106439
+      }
+    },
+    {
+      "id": 27632240,
+      "set_number": "THSF-EN046",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Altitude Knight",
+        "fr": "Chevalier de l'Altitude"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1400,
+      "def": 1200,
+      "text": {
+        "en": "Once per turn, if another monster on the field returns to the hand or Main Deck: Send 1 WIND monster from your Deck to the Graveyard.",
+        "fr": "Une fois par tour, si un autre monstre sur le Terrain est renvoyé à la main ou Main Deck : envoyez 1 monstre VENT depuis votre Deck au Cimetière."
+      },
+      "image": {
+        "id": 27632240
+      }
+    },
+    {
+      "id": 21044178,
+      "set_number": "THSF-EN047",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Abyss Dweller",
+        "fr": "Résident des Abysses"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "sea_serpent",
+      "rank": 4,
+      "atk": 1700,
+      "def": 1400,
+      "text": {
+        "en": "2 Level 4 monsters\nWhile this card has a material attached that was originally WATER, all WATER monsters you control gain 500 ATK. Once per turn (Quick Effect): You can detach 1 material from this card; your opponent cannot activate any card effects in their GY this turn.",
+        "fr": "2 monstres de Niveau 4\nTant que cette carte a un Matériel attaché qui était EAU à l'origine, tous les monstres EAU que vous contrôlez gagnent 500 ATK. Une fois par tour (Effet Rapide) : vous pouvez détacher 1 Matériel de cette carte ; ce tour, votre adversaire ne peut pas activer d'effets de carte dans son Cimetière."
+      },
+      "image": {
+        "id": 21044178
+      }
+    },
+    {
+      "id": 5758500,
+      "set_number": "THSF-EN048",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Soul Release",
+        "fr": "Libération d'Âme"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target up to 5 cards in any GY(s); banish them.",
+        "fr": "Ciblez max. 5 cartes dans les Cimetières ; bannissez-les."
+      },
+      "image": {
+        "id": 5758500
+      }
+    },
+    {
+      "id": 68073522,
+      "set_number": "THSF-EN049",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Soul Absorption",
+        "fr": "Absorption de l'Âme"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "If a card(s) is banished: Gain 500 LP for each.",
+        "fr": "Si une ou plusieurs cartes sont bannies : gagnez 500 LP pour chacune d'elles."
+      },
+      "image": {
+        "id": 68073522
+      }
+    },
+    {
+      "id": 54351224,
+      "set_number": "THSF-EN050",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Ritual Weapon",
+        "fr": "Arme Rituelle"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Equip only to a Level 6 or lower Ritual Monster. It gains 1500 ATK and DEF.",
+        "fr": "Équipable uniquement à un Monstre Rituel de max. Niveau 6. Il gagne 1500 ATK/DEF."
+      },
+      "image": {
+        "id": 54351224
+      }
+    },
+    {
+      "id": 48976825,
+      "set_number": "THSF-EN051",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Burial from a Different Dimension",
+        "fr": "Enterrement d'une Autre Dimension"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Target up to 3 banished monsters; return them to the GY.",
+        "fr": "Ciblez max. 3 monstres bannis ; renvoyez-les au Cimetière."
+      },
+      "image": {
+        "id": 48976825
+      }
+    },
+    {
+      "id": 46052429,
+      "set_number": "THSF-EN052",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Advanced Ritual Art",
+        "fr": "Art du Rituel Avancé"
+      },
+      "kind": "spell",
+      "spell_type": "ritual",
+      "text": {
+        "en": "This card is used to Ritual Summon any 1 Ritual Monster. You must also send Normal Monsters from your Deck to the GY whose total Levels equal the Level of that Ritual Monster.",
+        "fr": "Cette carte est utilisée pour Invoquer Rituellement 1 Monstre Rituel. Vous devez aussi envoyer des Monstres Normaux depuis votre Deck au Cimetière dont le Niveau total est égal au Niveau du Monstre Rituel."
+      },
+      "image": {
+        "id": 46052429
+      }
+    },
+    {
+      "id": 96729612,
+      "set_number": "THSF-EN053",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Preparation of Rites",
+        "fr": "Préparation des Rites"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Add 1 Level 7 or lower Ritual Monster from your Deck to your hand, then you can add 1 Ritual Spell from your GY to your hand.",
+        "fr": "Ajoutez 1 Monstre Rituel de max. Niveau 7 depuis votre Deck à votre main, puis vous pouvez ajouter 1 Magie Rituelle depuis votre Cimetière à votre main."
+      },
+      "image": {
+        "id": 96729612
+      }
+    },
+    {
+      "id": 88301833,
+      "set_number": "THSF-EN054",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Ascending Soul",
+        "fr": "Âme Ascendante"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Once per turn, when a Ritual Monster(s) is Ritual Summoned: You can target 1 monster in your Graveyard that was Tributed for the Ritual Summon; add that target to your hand.",
+        "fr": "Une fois par tour, lorsqu'un ou plusieurs Monstres Rituels sont Invoqués Rituellement : vous pouvez cibler 1 monstre dans votre Cimetière qui a été Sacrifié pour l'Invocation Rituelle ; ajoutez la cible à votre main."
+      },
+      "image": {
+        "id": 88301833
+      }
+    },
+    {
+      "id": 25796442,
+      "set_number": "THSF-EN055",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Ritual Cage",
+        "fr": "Cage Rituelle"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "You take no battle damage from attacks involving a Ritual Monster you control. Ritual Monsters you control cannot be targeted by, or destroyed by, monster effects.",
+        "fr": "Vous ne recevez aucun dommage de combat des attaques impliquant un Monstre Rituel que vous contrôlez. Les Monstres Rituels que vous contrôlez ne peuvent être ni ciblés ni détruits par des effets de monstre."
+      },
+      "image": {
+        "id": 25796442
+      }
+    },
+    {
+      "id": 15854426,
+      "set_number": "THSF-EN056",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Divine Wind of Mist Valley",
+        "fr": "Vent Divin de la Vallée de Brume"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "Once per turn, if a WIND monster you control returns to the hand (except during the Damage Step): You can Special Summon 1 Level 4 or lower WIND monster from your Deck.",
+        "fr": "Une fois par tour, si un monstre VENT que vous contrôlez est renvoyé à la main (sauf durant la Damage Step) : vous pouvez Invoquer Spécialement 1 monstre VENT de max. Niveau 4 depuis votre Deck."
+      },
+      "image": {
+        "id": 15854426
+      }
+    },
+    {
+      "id": 57103969,
+      "set_number": "THSF-EN057",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Fire Formation - Tenki",
+        "fr": "Formation Feu - Tenki"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "When this card is activated: You can add 1 Level 4 or lower Beast-Warrior monster from your Deck to your hand. All Beast-Warrior monsters you control gain 100 ATK. You can only activate 1 \"Fire Formation - Tenki\" per turn.",
+        "fr": "Lorsque cette carte est activée : vous pouvez ajouter 1 monstre Bête-Guerrier de max. Niveau 4 depuis votre Deck à votre main. Tous les monstres Bête-Guerrier que vous contrôlez gagnent 100 ATK. Vous ne pouvez activer qu'1 \"Formation Feu - Tenki\" par tour."
+      },
+      "image": {
+        "id": 57103969
+      }
+    },
+    {
+      "id": 51452091,
+      "set_number": "THSF-EN058",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Royal Decree",
+        "fr": "Décret Royal"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Negate all other Trap effects on the field.",
+        "fr": "Annulez tous les autres effets de Piège sur le Terrain."
+      },
+      "image": {
+        "id": 51452091
+      }
+    },
+    {
+      "id": 5851097,
+      "set_number": "THSF-EN059",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Vanity's Emptiness",
+        "fr": "Espace de Négation"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Neither player can Special Summon monsters. If a card is sent from the Deck or the field to your Graveyard: Destroy this card.",
+        "fr": "Aucun joueur ne peut Invoquer Spécialement de monstres. Si une carte est envoyée depuis le Deck ou Terrain à votre Cimetière : détruisez cette carte."
+      },
+      "image": {
+        "id": 5851097
+      }
+    },
+    {
+      "id": 78910579,
+      "set_number": "THSF-EN060",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Aquamirror Cycle",
+        "fr": "Cycle Aquamiroir"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 WATER monster you control and 2 WATER monsters in your Graveyard; shuffle the first target into the Deck, and if you do, add the second targets to your hand.",
+        "fr": "Ciblez 1 monstre EAU que vous contrôlez et 2 monstres EAU dans votre Cimetière ; mélangez la première cible dans le Deck, et si vous le faites, ajoutez les secondes cibles à votre main."
+      },
+      "image": {
+        "id": 78910579
+      }
+    }
+  ]
+}

@@ -1,1 +1,164 @@
 # Cartes importées pas encore scriptées (travail à plusieurs) : tolérées par les tests. Vider à la fin.
+73779005 Dragoons of Draconia
+33823832 Performapal Fire Mufflerlion
+69211541 Performapal Partnaga
+96606246 Performapal Friendonkey
+22091345 Performapal Spikeagle
+65195959 Performapal Stamp Turtle
+91584698 Performapal Trump Witch
+27978707 Superheavy Samurai Flutist
+64373401 Superheavy Samurai Trumpeter
+90361010 Superheavy Samurai Soulpiercer
+27756115 Superheavy Samurai Soulbeads
+53251824 Raidraptor - Vanishing Lanius
+26034577 Infernoid Antra
+52038272 Infernoid Harmadik
+89423971 Infernoid Patrulea
+25811989 Infernoid Piaty
+51316684 Infernoid Seitsemas
+88301393 Infernoid Attondel
+14799437 Infernoid Onuncu
+51194046 Qliphort Monolith
+87588741 Qliphort Cephalopod
+13073850 Qliphort Stealth
+40061558 Apoqliphort Skybase
+86466163 Satellarknight Capella
+13851202 Satellarknight Rigel
+49249907 Yosenju Magat
+25244515 Yosenju Tsujik
+52738610 Dance Princess of the Nekroz
+88123329 Spiritual Beast Rampengu
+15521027 Morphtronic Smartfon
+51916032 Jinzo - Jector
+88901771 Skilled Blue Magician
+14309486 Koa'ki Meiru Overload
+40894584 Jigabyte
+87288189 Caius the Mega Monarch
+13683298 Thunderclap Skywolf
+40672993 Lightning Rod Lord
+76066541 Dragon Dowser
+12451640 Frontline Observer
+49959355 Uni-Zombie
+75944053 Deskbot 003
+12338068 Legendary Maju Garzett
+48737767 Marmiting Captain
+74122412 Nekroz of Gungnir
+1516510 Rune-Eyes Pendulum Dragon
+47611119 Gem-Knight Lady Lapis Lazuli
+74009824 El Shaddoll Wendigo
+494922 Superheavy Samurai Warlord Susanowo
+36898537 Metaphys Horus
+73887236 Raidraptor - Rise Falcon
+9272381 Stellarknight Constellar Diamond
+36776089 Sky Cavalry Centaurea
+62161698 Illusion Balloons
+8559793 Raidraptor - Nest
+35544402 Constellar Twinkle
+61948106 Gottoms' Second Call
+8437145 Void Seer
+34822850 Void Expansion
+60226558 Nephe Shaddoll Fusion
+97211663 Nekroz Cycle
+33609262 Tenacity of the Monarchs
+60004971 Dragunity Divine Lance
+96598015 Pot of Riches
+23587624 A Wild Monster Appears!
+69982329 Pendulum Shift
+95376428 Extra Net
+22765132 Performapal Call
+58169731 Wall of Disruption
+95254840 Last Minute Cancel
+21648584 Raidraptor - Readiness
+57047293 Eye of the Void
+94432298 Void Launch
+20426907 Re-qliate
+57815601 Ritual Beast Ambush
+83319610 Zenmaiday
+25704359 Unpossessed
+52198054 Blaze Accelerator Reload
+88197162 Soul Transition
+15582767 Echo Oscillation
+51976476 Double Trap Hole
+164710 Mischief of the Gnomes
+36553319 Farfa, Malebranche of the Burning Abyss
+62957424 Libic, Malebranche of the Burning Abyss
+9342162 Cagna, Malebranche of the Burning Abyss
+35330871 Malacoda, Netherlord of the Burning Abyss
+62835876 Good & Evil in the Burning Abyss
+98229575 U.A. Playmaker
+34614289 U.A. Blockbacker
+61613388 U.A. Turnover Tactics
+2948263 Gogogo Golem - Golden Form
+39432962 Dododo Witch
+75421661 Dododo Swordsman
+1826676 Toy Knight
+38210374 Explossum
+64605089 Swordsman of Revealing Light
+1003028 Doggy Diver
+37198732 Level Lifter
+63583431 Gogogo Talisman
+36376145 Soul Strike
+50720316 Elemental HERO Shadow Mist
+93600443 Mask Change II
+84536654 Form Change
+87819421 Mask Charge
+23204029 Contrast HERO Chaos
+50608164 Masked HERO Koga
+22093873 Masked HERO Divine Wind
+58481572 Masked HERO Dark Law
+7194917 Number 52: Diamond Crab King
+93368494 Mayosenju Daibak
+39853199 Yosenju Misak
+65247798 Yosenju Kama 1
+92246806 Yosenju Kama 2
+28630501 Yosenju Kama 3
+65025250 Yosenju Shinchu L
+91420254 Yosenju Shinchu R
+27918963 Yosen Training Grounds
+54903668 Yosenjus' Secret Move
+90307777 Shurit, Strategist of the Nekroz
+27796375 Great Sorcerer of the Nekroz
+53180020 Exa, Enforcer of the Nekroz
+99185129 Nekroz of Clausolas
+26674724 Nekroz of Brionac
+52068432 Nekroz of Trishula
+89463537 Nekroz of Unicore
+25857246 Nekroz of Valkyrus
+52846880 Nekroz of Catastor
+88240999 Nekroz of Decisive Armor
+14735698 Nekroz Mirror
+51124303 Nekroz Kaleidoscope
+87118301 Ritual Beast Tamer Lara
+14513016 Ritual Beast Tamer Elder
+40907115 Ritual Beast Tamer Wen
+86396750 Spiritual Beast Apelio
+13890468 Spiritual Beast Pettlephin
+49885567 Spiritual Beast Cannahawk
+86274272 Ritual Beast Ulti-Apelio
+12678870 Ritual Beast Ulti-Pettlephin
+48063985 Ritual Beast Ulti-Cannahawk
+75457624 Ritual Beast's Bond
+11556339 Ritual Beast Steeds
+95486586 Elemental HERO Core
+33698022 Black Rose Moonlight Dragon
+34492631 Junk Giant
+60990740 Absolute King Back Jack
+89252157 Rose Lover
+96385345 Rose Paladin
+23379054 Ghost Charon, the Underworld Boatman
+81105204 Blackwing - Kris the Crack of Dawn
+55610595 Blackwing - Pinaki the Waxing Moon
+69764158 Peropero Cerperus
+96163807 Tristan, Knight of the Underworld
+22657402 Isolde, Belle of the Underworld
+59642500 Masked HERO Anki
+81983656 Blackwing Tamer - Obsidian Hawk Joe
+95040215 Blackwing - Nothung the Starlight
+21435914 Dragocytos Corrupted Nethersoul Dragon
+58820923 Number 95: Galaxy-Eyes Dark Matter Dragon
+84224627 Cat Shark
+21313376 Number 14: Greedy Sarameya
+57707471 Number 21: Frozen Lady Justice
+83102080 Parallel Twister
+20590784 Stardust Re-Spark
+46565218 Santa Claws

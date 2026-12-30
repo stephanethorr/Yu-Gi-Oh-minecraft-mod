@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Secrets of Eternity Sneak Peek Participation Card"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "SECESP"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "ultra_rare": 3
+      }
+    }
+  ],
+  "cover_card": 73779005,
+  "image_url": "https://images.ygoprodeck.com/images/sets/SECE.jpg"
+}

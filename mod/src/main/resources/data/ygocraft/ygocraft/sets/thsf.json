@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "THSF",
+  "name": {
+    "en": "The Secret Forces"
+  },
+  "release_date": "2015-02-12",
+  "region": "TCG",
+  "category": "classic",
+  "card_count": 60,
+  "cards": "ygocraft:cards/thsf.json",
+  "boosters": [
+    "ygocraft:thsf_classic"
+  ],
+  "cover_card": 93368494
+}

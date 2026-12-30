@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "SDHS",
+  "name": {
+    "en": "HERO Strike Structure Deck"
+  },
+  "release_date": "2015-01-29",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 45,
+  "cards": "ygocraft:cards/sdhs.json",
+  "boosters": [
+    "ygocraft:sdhs_special"
+  ],
+  "cover_card": 23204029
+}
