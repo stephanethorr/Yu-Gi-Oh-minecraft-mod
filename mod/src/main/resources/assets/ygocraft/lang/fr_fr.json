@@ -2387,5 +2387,6 @@
   "ygocraft.config.s.shadow_realm.fragments_needed.desc": "Nombre de fragments d’âme à remettre.",
   "ygocraft.ui.action.activate.separate": "Défusionner",
   "ygocraft.ui.action.activate.grave_shrink": "Réduire (Cim.)",
-  "ygocraft.ui.action.activate.grave_charge": "Charger (Cim.)"
+  "ygocraft.ui.action.activate.grave_charge": "Charger (Cim.)",
+  "ygocraft.ui.action.activate.skilled": "Invoquer Gaia"
 }

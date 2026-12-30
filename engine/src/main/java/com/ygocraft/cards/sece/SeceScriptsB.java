@@ -176,11 +176,11 @@ final class SeceScriptsB {
         add(r, 1516510L, on("runes", CONTINUOUS).onEvent((ctx, e) -> {
                     if (!(e instanceof DuelEvent.Summoned s) || s.uid() != ctx.source().uid || s.type() != SummonType.FUSION) return;
                     CardInstance me = ctx.source();
-                    for (CardInstance m : ctx.fusionMaterialsUsed(me)) {
-                        if (Filters.nameOf(m).equals("Odd-Eyes Pendulum Dragon")) continue;
-                        int level = m.data.monster().level();
-                        if (level > 0) ctx.setCardCounter(me, "runes", level >= 5 ? 3 : 2);
-                    }
+                    // le Magicien (un substitut d'Odd-Eyes ne l'est pas) ; 2 Magiciens substituables : le plus haut Niveau
+                    int level = ctx.fusionMaterialsUsed(me).stream()
+                            .filter(m -> !Filters.nameOf(m).equals("Odd-Eyes Pendulum Dragon") && m.data.monster().race() == MonsterRace.SPELLCASTER)
+                            .mapToInt(m -> m.data.monster().level()).max().orElse(0);
+                    if (level > 0) ctx.setCardCounter(me, "runes", level >= 5 ? 3 : 2);
                     if (ctx.fusedWithPendulumSummoned(me)) ctx.setCardCounter(me, "runes_ward", ctx.state().turnNumber());
                 }),
                 rule("twice", RestrictionKind.TWO_ATTACKS_ON_MONSTERS, (ctx, c) -> c == ctx.source() && ctx.cardCounter(c, "runes") == 2),
@@ -245,9 +245,11 @@ final class SeceScriptsB {
         add(r, 13683298L, on("clap", TRIGGER).optional().allowedInDamageStep().threatensMonsters(MonsterThreat.ANY_MONSTER)
                 .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && s.type().isSpecial()
                         && ctx.arrivedFrom(ctx.source()) == ZoneType.GRAVEYARD)
-                .condition(ctx -> !ctx.battlePhaseThisTurn()
-                        && ctx.state().player(ctx.opponent()).monsters().stream().anyMatch(CardInstance::isFaceUp))
-                .cost(Cost.of(ctx -> !ctx.battlePhaseThisTurn(), EffectContext::noBattlePhaseThisTurn))
+                .condition(ctx -> ctx.state().player(ctx.opponent()).monsters().stream().anyMatch(CardInstance::isFaceUp))
+                // « your Battle Phase » : rien à payer pendant le tour adverse
+                .cost(Cost.of(ctx -> ctx.state().turnPlayer() != ctx.controller() || !ctx.battlePhaseThisTurn(), ctx -> {
+                    if (ctx.state().turnPlayer() == ctx.controller()) ctx.noBattlePhaseThisTurn();
+                }))
                 .resolve(ctx -> ctx.destroyAll(ctx.state().player(ctx.opponent()).monsters().stream().filter(CardInstance::isFaceUp).toList())));
     }
 
