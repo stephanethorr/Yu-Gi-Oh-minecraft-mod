@@ -298,7 +298,7 @@ final class CrosScriptsH {
 
     private static EffectDefinition.Builder ogre(String key) {
         boolean hand = key.endsWith("#hand");
-        return on(key, QUICK).hardOncePerTurn().allowedInDamageStep()
+        return on(key, QUICK).hardOncePerTurn().allowedInDamageStep().threatensMonsters(EffectParts.MonsterThreat.ANY_MONSTER)
                 .condition(ctx -> {
                     var l = ctx.respondingTo();
                     return l != null && l.source().zone().isOnField() && ctx.source().zone() == (hand ? ZoneType.HAND : ZoneType.MONSTER_ZONE)

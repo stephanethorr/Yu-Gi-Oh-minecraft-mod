@@ -15,6 +15,8 @@ public final class DeckSendEffects {
 
     public static final Map<Long, Set<String>> KEYS = Map.ofEntries(
             e(691925L, "activate"),   // Solar Recharge
+            e(22227683L, "circuit"),   // Deskbot 004
+            e(63060238L, "blaze#send"),   // Elemental HERO Blazeman
             e(1050186L, "mill"),   // Satellarknight Unukalhai
             e(1409474L, "riddle"),   // Hazy Flame Sphynx
             e(2061963L, "mill"),   // Number 104: Masquerade

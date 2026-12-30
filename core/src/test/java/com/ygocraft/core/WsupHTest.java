@@ -45,23 +45,53 @@ class WsupHTest {
     // ---- Ultimaya Tzolkin ----
 
     @Test
-    void tzolkinIsSummonedBySendingAndNotBySynchroNorEffect() {
+    void tzolkinIsSummonedBySendingATunerAndANonTunerOfTheSameLevel() {
         RealDuel d = clean(1);
         CardInstance tz = extra(d, "Ultimaya Tzolkin", 0);
-        CardInstance tuner = d.monster("Junk Archer", 0), other = d.monster("Summoned Skull", 0);
-        assertFalse(tryProcedure(d, 0, tz, tuner, other), "Junk Archer n'est pas un Syntoniseur");
-        CardInstance tu = d.monster("Krebons", 0);
-        assertFalse(tryProcedure(d, 0, tz, tu, other), "Niveau < 5");
-        assertTrue(com.ygocraft.engine.summon.MaterialRules.synchro(RealDuel.card("Ultimaya Tzolkin"),
-                List.of(RealDuel.card("Turret Warrior"), RealDuel.card("Summoned Skull"))) == false, "jamais Invoqué Synchro");
+        CardInstance tuner = d.monster("Quickdraw Synchron", 0), skull = d.monster("Summoned Skull", 0);
+        assertFalse(tryProcedure(d, 0, tz, tuner, skull), "Niveaux 5 et 6");
+        CardInstance turret = d.monster("Turret Warrior", 0);
+        assertFalse(tryProcedure(d, 0, tz, skull, turret), "aucun Syntoniseur");
+        CardInstance low = d.monster("Krebons", 0), low2 = d.monster("Kuriboh", 0);
+        assertFalse(tryProcedure(d, 0, tz, low, low2), "Niveau < 5");
+        procedure(d, 0, tz, tuner, turret);
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, tz));
+        assertEquals(ZoneType.GRAVEYARD, zone(d, tuner));
+        assertEquals(ZoneType.GRAVEYARD, zone(d, turret));
+        assertEquals(12, d.e.effectiveLevel(now(d, tz)));
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, skull));
     }
 
     @Test
-    void tzolkinProcedureLevels() {
+    void tzolkinIsNeverSynchroSummonedNorRevived() {
+        var tz = RealDuel.card("Ultimaya Tzolkin");
+        assertFalse(com.ygocraft.engine.summon.MaterialRules.synchro(tz, List.of(RealDuel.card("Turbo Synchron"), RealDuel.card("Summoned Skull")),
+                List.of(6, 6), List.of(true, false)));
         RealDuel d = clean(1);
-        CardInstance tz = extra(d, "Ultimaya Tzolkin", 0);
-        CardInstance t = d.monster("Turbo Synchron", 0), n = d.monster("Summoned Skull", 0);
-        assertFalse(tryProcedure(d, 0, tz, t, n), "Niveaux différents");
+        CardInstance dead = d.grave("Ultimaya Tzolkin", 0);
+        CardInstance reborn = d.hand("Monster Reborn", 0);
+        assertFalse(d.canUse(0, reborn), "seulement par ses propres matériels");
+        assertNotNull(dead);
+    }
+
+    @Test
+    void tzolkinAloneCanBeAttacked() {
+        RealDuel d = clean(2);
+        CardInstance tz = d.summonedMonster("Ultimaya Tzolkin", 0);
+        CardInstance foe = d.monster("Summoned Skull", 1, ATK);
+        d.toBattle(2);
+        assertTrue(d.submit(1, new Action.DeclareAttack(foe.uid, tz.uid)).accepted());
+    }
+
+    @Test
+    void tzolkinBesideASynchroCannotBeAttacked() {
+        RealDuel d = clean(2);
+        CardInstance tz = d.summonedMonster("Ultimaya Tzolkin", 0);
+        d.summonedMonster("Stardust Dragon", 0);
+        CardInstance foe = d.monster("Summoned Skull", 1, ATK);
+        d.toBattle(2);
+        assertFalse(d.submit(1, new Action.DeclareAttack(foe.uid, tz.uid)).accepted());
     }
 
     @Test
@@ -128,22 +158,34 @@ class WsupHTest {
 
     // ---- Mecha Phantom Beast Jaculuslan ----
 
+    /** Jeton « Mecha Phantom Beast » (+1 Niveau aux autres) (les « Mecha Phantom Beast » ajoutent les Niveaux des Jetons, au moins 1). */
+    private static CardInstance smallToken(RealDuel d, int p) {
+        var data = com.ygocraft.engine.card.CardData.monster(31533705L, "Mecha Phantom Beast Token",
+                new com.ygocraft.engine.card.MonsterData(com.ygocraft.engine.card.MonsterFrame.NORMAL, java.util.Set.of(),
+                        com.ygocraft.engine.card.Attribute.WIND, com.ygocraft.engine.card.MonsterRace.MACHINE, 0, 0, 0), "");
+        CardInstance t = d.e.state().createToken(data, p, d.e.state().player(p).freeMonsterZone());
+        t.setPosition(DEF);
+        return t;
+    }
+
     @Test
     void jaculuslanDiscardsAsManyAsTributedTokens() {
         RealDuel d = clean(1);
-        CardInstance t1 = LtgyABeastTest.token(d, 0), t2 = LtgyABeastTest.token(d, 0);
         d.hand("Mystical Elf", 1);
         d.hand("Summoned Skull", 1);
-        d.hand("Kuriboh", 1);
-        CardInstance tuner = d.monster("Mecha Phantom Beast Coltwing", 0);
-        CardInstance non = d.monster("Mecha Phantom Beast Blue Impala", 0);
+        CardInstance t1 = smallToken(d, 0);
+        CardInstance tuner = d.monster("Mecha Phantom Beast Warbluran", 0), non = d.monster("Mecha Phantom Beast Hamstrat", 0),
+                non2 = d.monster("Mecha Phantom Beast Stealthray", 0);
         CardInstance jac = extra(d, "Mecha Phantom Beast Jaculuslan", 0);
-        assertNotNull(tuner);
-        assertNotNull(non);
-        d.e.state().moveCard(jac, ZoneType.MONSTER_ZONE, 0, 4);
-        jac.setPosition(ATK);
-        assertNotNull(t1);
-        assertNotNull(t2);
+        d.synchro(0, jac, tuner, non, non2);                        // 1 + (3+1) + (3+1) : le Jeton ajoute 1 Niveau
+        d.toTrigger(jac);
+        var t = (PendingDecision.PlaceTrigger) d.decision();
+        d.ok(0, new Action.Activate(jac.uid, t.trigger().effectKey(), List.of()));
+        pickIfAsked(d, t1);
+        d.passAll();
+        d.settle();
+        assertEquals(1, d.handSize(1), "1 carte au hasard sur 2");
+        assertTrue(d.e.state().player(0).monsters().stream().noneMatch(c -> c.uid == t1.uid), "le Jeton est Sacrifié");
     }
 
     @Test
@@ -310,17 +352,6 @@ class WsupHTest {
     // ---- Clear Wing Synchro Dragon ----
 
     @Test
-    void clearWingNegatesLevel5EffectAndGains() {
-        RealDuel d = clean(2);
-        CardInstance wing = d.summonedMonster("Clear Wing Synchro Dragon", 0);
-        CardInstance foe = d.monster("Mobius the Frost Monarch", 1);
-        CardInstance trap = d.setCard("Dimensional Prison", 0);
-        assertNotNull(trap);
-        assertNotNull(foe);
-        assertNotNull(wing);
-    }
-
-    @Test
     void clearWingStopsAMonsterEffectTargetingALevel5() {
         RealDuel d = clean(1);
         CardInstance wing = d.summonedMonster("Clear Wing Synchro Dragon", 0);
@@ -340,11 +371,14 @@ class WsupHTest {
     void clearWingNegatesAndDestroysAFieldEffectAndGainsItsAtk() {
         RealDuel d = clean(1);
         CardInstance wing = d.summonedMonster("Clear Wing Synchro Dragon", 0);
-        CardInstance breaker = d.monster("Dark Magician of Chaos", 0);
-        CardInstance bot = d.monster("Cyber Dragon", 1);
-        assertNotNull(wing);
-        assertNotNull(breaker);
-        assertNotNull(bot);
+        CardInstance breaker = d.hand("Breaker the Magical Warrior", 0);
+        normal(d, 0, breaker);
+        d.toTrigger(breaker);
+        var t = (PendingDecision.PlaceTrigger) d.decision();
+        d.ok(0, new Action.Activate(breaker.uid, t.trigger().effectKey(), List.of()));
+        assertTrue(d.offer(0, wing, "wing_field").isEmpty(), "Breaker est de Niveau 4 : pas assez haut");
+        run(d);
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, breaker));
     }
 
     // ---- The Winged Dragon of Ra - Sphere Mode ----

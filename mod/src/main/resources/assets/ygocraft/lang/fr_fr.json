@@ -2503,6 +2503,6 @@
   "ygocraft.ui.action.activate.prank": "Chercher",
   "ygocraft.ui.action.activate.ogre#field": "Le détruire",
   "ygocraft.ui.action.activate.ogre#hand": "Le détruire",
-  "ygocraft.ui.action.activate.wing_field": "Annuler (Terrain)",
-  "ygocraft.ui.action.activate.wing_target": "Annuler (cible)"
+  "ygocraft.ui.action.activate.wing_field": "Annuler effet",
+  "ygocraft.ui.action.activate.wing_target": "Annuler cible"
 }
