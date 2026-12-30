@@ -1,0 +1,4 @@
+{
+  "placement": { "type": "minecraft:random_spread", "spacing": 32, "separation": 12, "salt": 902154313 },
+  "structures": [ { "structure": "ygocraft:places/ruins", "weight": 1 } ]
+}

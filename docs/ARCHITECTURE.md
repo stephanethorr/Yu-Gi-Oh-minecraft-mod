@@ -293,6 +293,20 @@ Toute modification passe par `EconomyService` (journalisée).
 
 ---
 
+## 7 bis. Lieux à découvrir (`places`)
+
+Boutique de cartes (vendeur, coffre), arène (table de duel, duelliste, coffre, estrade du champion) et ruines (table,
+coffre) : structures de l'Overworld en datapack, sous `data/ygocraft/…/places`.
+
+* **Rareté** : un datapack remplace `worldgen/structure_set/places_{shop,arena,ruins}.json` (`spacing` / `separation`
+  en chunks) ; **biomes** : `tags/worldgen/biome/has_structure/places/*.json` ; **butin** : `loot_table/chests/places/*.json`.
+* **Dessin** : `tools/places/PlacesStructures.java` écrit `structure/places/*.nbt` (`java tools/places/PlacesStructures.java`).
+* **Ancrage du champion** : chaque arène pose une entité `minecraft:marker` étiquetée `ygocraft.places.champion` sur son
+  estrade (`Places.championAnchors(level, zone)`, ou `@e[type=marker,tag=ygocraft.places.champion]`).
+* **Duellistes d'un lieu** : étiquette `ygocraft.places.resident` = ne repart jamais.
+
+---
+
 ## 8 & 9. Interface de duel et aides (à détailler à l'étape suivante)
 
 * `DuelScreen` (client, `Screen` dédié, pas de conteneur) : terrain 2×(5 monstres + 5 M/P + Terrain + Extra/GY/Deck/Bannies),
