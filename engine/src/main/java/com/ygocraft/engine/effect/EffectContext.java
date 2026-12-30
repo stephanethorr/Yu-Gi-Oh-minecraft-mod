@@ -168,6 +168,12 @@ public interface EffectContext {
     List<CardInstance> fusionMaterialsUsed(CardInstance fusion);
     /** Échelle Pendule actuelle. */
     int pendulumScale(CardInstance c);
+    /** « … Pendulum Scale becomes N until the end of this turn » ({@code lostIfNegated} : perdu si ses effets sont annulés). */
+    void setPendulumScaleThisTurn(CardInstance c, int scale, boolean lostIfNegated);
+    /** Genre d'Invocation de ce monstre (l'exemplaire présent) si elle a eu lieu ce tour-ci, sinon null. */
+    com.ygocraft.engine.summon.SummonType summonTypeThisTurn(CardInstance c);
+    /** Nombre de règles / effets qui permettent à ce monstre d'attaquer directement (Yosenju Kama 2). */
+    int directAttackSources(CardInstance c);
     /** La dernière destruction par effet de la carte {@code uid} venait-elle de {@code by} (Hypnosister) ? */
     boolean destroyedByEffectOf(int uid, CardInstance by);
     /** Ce monstre a-t-il été Invoqué par sa propre procédure depuis la main (Gilasaurus) ? */

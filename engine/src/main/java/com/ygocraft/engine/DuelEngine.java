@@ -1786,6 +1786,9 @@ public final class DuelEngine {
                         java.util.stream.Stream.concat(state.player(player).hand().stream(), state.player(player).monsters().stream())
                                 .filter(c -> c != m && proc.banishFilter().test(ctx, c)),
                         ctx.banishableGraveyardMonsters(proc.banishFilter()).stream()).distinct().toList()
+                : hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_BANISHES_HAND_OR_GRAVEYARD) ? java.util.stream.Stream.concat(     // Infernoid
+                        state.player(player).hand().stream().filter(c -> c != m && proc.banishFilter().test(ctx, c)),
+                        ctx.banishableGraveyardMonsters(proc.banishFilter()).stream().filter(c -> c != m)).toList()
                 : fromExtra ? state.player(player).extraDeck().stream().filter(c -> proc.banishFilter().test(ctx, c)).toList()
                 : fromDeck ? java.util.stream.Stream.concat(fromHand ? state.player(player).hand().stream().filter(c -> c != m)
                         : java.util.stream.Stream.empty(), state.player(player).deck().stream()).filter(c -> proc.banishFilter().test(ctx, c)).toList()
@@ -2119,6 +2122,14 @@ public final class DuelEngine {
         return level > Math.min(s1, s2) && level < Math.max(s1, s2);
     }
 
+    private boolean pendulumSummoning;
+
+    private boolean canBePendulumSummoned(CardInstance c, int player) {
+        pendulumSummoning = true;
+        try { return new Ctx(c, player, List.of()).canBeSpecialSummoned(c, BattlePosition.FACE_UP_ATTACK); }
+        finally { pendulumSummoning = false; }
+    }
+
     /** Monstres que {@code player} peut Invoquer par Pendule maintenant (main et Extra Deck face recto) ; vide sinon. */
     public List<Integer> pendulumCandidates(int player) {
         PlayerState ps = state.player(player);
@@ -2129,7 +2140,7 @@ public final class DuelEngine {
         for (CardInstance c : state.allCards())
             if (c.controller() == player && c.data.isMonster() && (c.zone() == ZoneType.HAND
                     || c.zone() == ZoneType.EXTRA_DECK && c.isFaceUp() && c.data.monster().isPendulum())
-                    && pendulumLevel(c, s1, s2) && new Ctx(c, player, List.of()).canBeSpecialSummoned(c, BattlePosition.FACE_UP_ATTACK))
+                    && pendulumLevel(c, s1, s2) && canBePendulumSummoned(c, player))
                 out.add(c.uid);
         return out;
     }
@@ -2152,7 +2163,7 @@ public final class DuelEngine {
             CardInstance c = state.card(uid);
             if (c == null || c.controller() != player || !c.data.isMonster()) return E_INVALID_CARD;
             if (!pendulumLevel(c, s1, s2)) return E_PENDULUM_SCALES;
-            if (!new Ctx(c, player, List.of()).canBeSpecialSummoned(c, BattlePosition.FACE_UP_ATTACK)) return E_SUMMON_FORBIDDEN;
+            if (!canBePendulumSummoned(c, player)) return E_SUMMON_FORBIDDEN;
             if (c.zone() == ZoneType.HAND) fromHand.add(c);
             else if (c.zone() == ZoneType.EXTRA_DECK && c.isFaceUp() && c.data.monster().isPendulum()) fromExtra.add(c);
             else return E_INVALID_CARD;
@@ -4628,6 +4639,7 @@ public final class DuelEngine {
         return null;
     }
 
+    private final Set<Integer> declinedScales = new HashSet<>();        // carte Pendule refusée pour toute la destruction groupée
     private Set<CardInstance> destroyGroup = Set.of();                  // cartes détruites ensemble (Ctx.destroyAll)
 
     /**
@@ -4729,7 +4741,8 @@ public final class DuelEngine {
             return;
         }
         if (sub.zone() == ZoneType.HAND) { new Ctx(victim, victim.controller(), List.of()).paying().discard(sub); return; }
-        if (!(sub.zone() == ZoneType.SPELL_TRAP_ZONE && (may || optionalGuard(sub, victim)))) events.add(new DuelEvent.CardDestroyed(sub.uid, false));
+        if (inPendulumZone(sub) || !(sub.zone() == ZoneType.SPELL_TRAP_ZONE && (may || optionalGuard(sub, victim))))
+            events.add(new DuelEvent.CardDestroyed(sub.uid, false));
         graveByEffect(sub);
     }
 
@@ -4886,6 +4899,9 @@ public final class DuelEngine {
         for (CardInstance guard : state.player(m.controller()).spellTraps())        // Yang Zing Prana (groupe : voir sendToSave)
             if (guard.isFaceUp() && hasOwnRule(guard, EffectParts.RestrictionKind.SENT_INSTEAD_OF_DESTRUCTION_GROUP) && optionalGuard(guard, m)
                     && !out.contains(guard)) out.add(guard);
+        for (CardInstance guard : state.player(m.controller()).pendulumScales())    // Yosenju Shinchu L : « destroy this card instead »
+            if (!destroyGroup.contains(guard) && !declinedScales.contains(guard.uid) && optionalGuard(guard, m) && !out.contains(guard))
+                out.add(guard);
         for (int p = 0; p < 2; p++)                                                 // Sinister Yorishiro : des deux côtés
             for (CardInstance guard : state.player(p).spellTraps())
                 if (guard.isFaceUp() && hasOwnRule(guard, EffectParts.RestrictionKind.SENT_INSTEAD_OF_ONE_DESTRUCTION) && optionalGuard(guard, m)
@@ -7238,8 +7254,14 @@ public final class DuelEngine {
         return out;
     }
 
+    /** « This card's Pendulum Scale becomes N until the end of this turn » : uid → {incarnation, tour, Échelle, annulable}. */
+    private final Map<Integer, int[]> scaleOverrides = new HashMap<>();
+
     /** Échelle Pendule actuelle (« pend_scale4 » : l'Échelle devient 4 tant que sa condition est vraie). */
     private int scaleOf(CardInstance c) {
+        int[] set = scaleOverrides.get(c.uid);
+        if (set != null && set[0] == c.incarnation() && set[1] == state.turnNumber() && inPendulumZone(c)
+                && !(set[3] == 1 && effectsNegated(c))) return set[2];
         if (inPendulumZone(c) && !effectsNegated(c))
             for (EffectDefinition e : effectsOf(c))
                 if (e.key().equals(PEND + "scale4") && e.condition().test(new Ctx(c, c.controller(), List.of()))) return 4;
@@ -8317,10 +8339,11 @@ public final class DuelEngine {
             if (cards.size() > 1) savedByGraveRitual(exposed);                                                 // Hymn of Light
             try {
                 if (exposed.size() > 1) sendToSave(exposed);
+                if (exposed.size() > 1) scaleToSave(exposed);
                 if (exposed.size() > 1) detachToSave(exposed);
                 if (exposed.size() > 1) exposed.forEach(c -> askPlaceAsSpell(c, true));
                 exposed.forEach(one);
-            } finally { destroyGroup = outer; askedInGroup.clear(); }
+            } finally { destroyGroup = outer; askedInGroup.clear(); declinedScales.clear(); }
         }
 
         private final Set<Integer> askedInGroup = new HashSet<>();
@@ -8345,6 +8368,24 @@ public final class DuelEngine {
             boolean yes = !select(c.controller(), "ygocraft.select.place_as_spell", List.of(c), 0, 1).isEmpty();
             if (yes) spellDeclined.remove(c.uid); else spellDeclined.add(c.uid);
             if (group) askedInGroup.add(c.uid);
+        }
+
+        /** Yosenju Shinchu L, destruction simultanée : la carte Pendule détruite sauve tous les monstres concernés. */
+        private void scaleToSave(List<CardInstance> exposed) {
+            for (int p = 0; p < 2; p++)
+                for (CardInstance guard : List.copyOf(state.player(p).pendulumScales())) {
+                    if (exposed.contains(guard) || destroyGroup.contains(guard)) continue;
+                    List<CardInstance> saved = exposed.stream().filter(m -> m.zone() == ZoneType.MONSTER_ZONE
+                            && m.controller() == guard.controller() && optionalGuard(guard, m)).toList();
+                    if (saved.isEmpty()) continue;
+                    if (mayAsk() && select(p, "ygocraft.select.destroy_instead", List.of(guard), 0, 1).isEmpty()) {
+                        declinedScales.add(guard.uid);
+                        continue;
+                    }
+                    events.add(new DuelEvent.CardDestroyed(guard.uid, false));
+                    DuelEngine.this.graveByEffect(guard);
+                    exposed.removeAll(saved);
+                }
         }
 
         /** Lead Yoke, destruction simultanée : on choisit AVANT toute destruction lequel des monstres un Matériel sauve. */
@@ -8824,6 +8865,18 @@ public final class DuelEngine {
 
         @Override public int pendulumScale(CardInstance c) { return scaleOf(c); }
 
+        @Override public void setPendulumScaleThisTurn(CardInstance c, int scale, boolean lostIfNegated) {
+            silentMutation = true;
+            scaleOverrides.put(c.uid, new int[]{c.incarnation(), state.turnNumber(), scale, lostIfNegated ? 1 : 0});
+        }
+
+        @Override public SummonType summonTypeThisTurn(CardInstance c) {
+            int[] s = turnSummons.get(c.uid);
+            return s != null && s[0] == c.incarnation() && s[1] == state.turnNumber() ? SummonType.values()[s[3]] : null;
+        }
+
+        @Override public int directAttackSources(CardInstance c) { return restrictions(c, EffectParts.RestrictionKind.CAN_ATTACK_DIRECTLY); }
+
         @Override public boolean destroyedByEffectOf(int uid, CardInstance by) { return Integer.valueOf(by.uid).equals(effectDestroyer.get(uid)); }
 
         @Override public List<CardInstance> fusionMaterialsUsed(CardInstance fusion) {
@@ -8865,6 +8918,7 @@ public final class DuelEngine {
                     && !(hasOwnRule(c, EffectParts.RestrictionKind.SPECIAL_SUMMONED_ONLY_BY)
                             && !(source != c && ownRuleAllows(c, EffectParts.RestrictionKind.SPECIAL_SUMMONED_ONLY_BY, source)))
                     && !hasOwnRule(c, EffectParts.RestrictionKind.SPECIAL_SUMMONED_ONLY_PROPERLY)
+                    && !hasOwnRule(c, EffectParts.RestrictionKind.SPECIAL_SUMMONED_ONLY_BY_PENDULUM)
                     && !com.ygocraft.engine.summon.ExtraDeckZones.allowed(state, controller, c.data, false).isEmpty();
         }
 
@@ -10482,7 +10536,8 @@ public final class DuelEngine {
         private boolean summonNegationProof(CardInstance monster) {
             return summonCannotBeNegated(monster) || hasOwnRule(monster, EffectParts.RestrictionKind.SUMMON_CANNOT_BE_NEGATED)
                     || (hasOwnRule(monster, EffectParts.RestrictionKind.NORMAL_SUMMON_CANNOT_BE_NEGATED)
-                    || restricted(monster, EffectParts.RestrictionKind.NORMAL_SUMMONS_OF_CANNOT_BE_NEGATED)) && beingNormalSummoned(monster);
+                    || restricted(monster, EffectParts.RestrictionKind.NORMAL_SUMMONS_OF_CANNOT_BE_NEGATED)) && beingNormalSummoned(monster)
+                    || beingPendulumSummonProof(monster);
         }
 
         @Override public void negateSummon(CardInstance monster) {
@@ -10516,8 +10571,14 @@ public final class DuelEngine {
                 else if (afterStandby && ev instanceof DuelEvent.Summoned s && state.card(s.uid()) != null && state.card(s.uid()).zone() == ZoneType.MONSTER_ZONE)
                     out.add(state.card(s.uid()));
             // Laser Qlip : rien à annuler (EDOPro, EFFECT_CANNOT_DISABLE_SUMMON : pas de fenêtre d'annulation)
-            out.removeIf(m -> restricted(m, EffectParts.RestrictionKind.NORMAL_SUMMONS_OF_CANNOT_BE_NEGATED) && beingNormalSummoned(m));
+            out.removeIf(m -> restricted(m, EffectParts.RestrictionKind.NORMAL_SUMMONS_OF_CANNOT_BE_NEGATED) && beingNormalSummoned(m)
+                    || beingPendulumSummonProof(m));
             return out;
+        }
+
+        /** Mayosenju Daibak : son Invocation par Pendule ne peut pas être annulée. */
+        private boolean beingPendulumSummonProof(CardInstance c) {
+            return wasPendulumSummoned(c) && summonedThisTurn(c) && hasOwnRule(c, EffectParts.RestrictionKind.PENDULUM_SUMMON_CANNOT_BE_NEGATED);
         }
 
         @Override public boolean beingNormalSummoned(CardInstance c) {
@@ -11732,6 +11793,8 @@ public final class DuelEngine {
             if (pos.isFaceUp() && warlordsForbid(c, controller)) return false;                     // Rivalry of Warlords
             if (c.data.isMonster() && hasOwnRule(c, EffectParts.RestrictionKind.SPECIAL_SUMMONED_ONLY_BY)
                     && !(source != c && ownRuleAllows(c, EffectParts.RestrictionKind.SPECIAL_SUMMONED_ONLY_BY, source))) return false;   // White Dragon Ninja
+            if (c.data.isMonster() && hasOwnRule(c, EffectParts.RestrictionKind.SPECIAL_SUMMONED_ONLY_BY_PENDULUM)
+                    && !pendulumSummoning) return false;                                                   // Mayosenju Daibak
             if (c.data.isMonster() && hasOwnRule(c, EffectParts.RestrictionKind.SPECIAL_SUMMONED_ONLY_PROPERLY)
                     && properSummonInProgress != c) return false;                                          // Fushioh Richie
             if (c.data.isMonster() && (ownRuleAllows(c, EffectParts.RestrictionKind.CANNOT_BE_SPECIAL_SUMMONED, c) && properSummonInProgress != c       // Spirit ; filtre : Evil HERO, Alexander

@@ -1438,6 +1438,12 @@ public final class EffectParts {
         GRAVE_SAVES_RITUALS,
         /** règle de la carte : aucune de ses Invocations ne peut être annulée (Sophia) ; filtre non utilisé */
         SUMMON_CANNOT_BE_NEGATED,
+        /** règle de la carte : seule son Invocation PAR PENDULE ne peut pas être annulée (Mayosenju Daibak) ; filtre non utilisé */
+        PENDULUM_SUMMON_CANNOT_BE_NEGATED,
+        /** règle de la carte : « Cannot be Special Summoned, except by Pendulum Summon » ; filtre non utilisé */
+        SPECIAL_SUMMONED_ONLY_BY_PENDULUM,
+        /** règle de la carte : sa procédure bannit dans la main et/ou le Cimetière de son joueur (Infernoid) ; filtre non utilisé */
+        PROCEDURE_BANISHES_HAND_OR_GRAVEYARD,
         /** les monstres concernés ne peuvent pas être détruits par les effets des monstres de l'adversaire (Soltite) */
         CANNOT_BE_DESTROYED_BY_OPPONENT_MONSTERS,
         /** l'adversaire ne peut rien activer en réponse à l'activation d'une carte concernée (Dance Princess of the Nekroz) */
