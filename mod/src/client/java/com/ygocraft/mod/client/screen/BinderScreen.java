@@ -258,8 +258,7 @@ public final class BinderScreen extends Screen {
         banIcons.clear();
         menuOf.clear();
         Runnable menu = null;                        // liste déroulante ouverte, dessinée en dernier
-        String player = Minecraft.getInstance().getUser() == null ? "" : Minecraft.getInstance().getUser().getName();
-        Component heading = Component.translatable("ygocraft.binder.heading", player);
+        Component heading = heading();
         g.text(font, heading, 12, 9, GOLD, true);
         g.text(font, statsText(heading), 12 + font.width(heading) + 20, 9, TEXT, true);
 
@@ -434,10 +433,19 @@ public final class BinderScreen extends Screen {
     /** « Revoir », réduit à une icône quand la ligne de titre n'a plus la place (très petites fenêtres). */
     private Component replayLabel() {
         Component full = Component.translatable("ygocraft.replay.button");
-        String player = net.minecraft.client.Minecraft.getInstance().getUser() == null ? ""
-                : net.minecraft.client.Minecraft.getInstance().getUser().getName();
-        int heading = 12 + font.width(Component.translatable("ygocraft.binder.heading", player)) + 20;
+        int heading = 12 + font.width(fullHeading()) + 20;
         return heading <= tabsLeftWithoutReplay() - 3 - (font.width(full) + 12) - 4 ? full : Component.literal("▶");
+    }
+
+    private static Component fullHeading() {
+        var user = net.minecraft.client.Minecraft.getInstance().getUser();
+        return Component.translatable("ygocraft.binder.heading", user == null ? "" : user.getName());
+    }
+
+    /** « Classeur de X », ou « Classeur » quand les onglets ne laissent pas la place. */
+    private Component heading() {
+        Component full = fullHeading();
+        return 12 + font.width(full) + 20 <= tabsLeft() - 4 ? full : Component.translatable("ygocraft.binder.title");
     }
 
     private int tabsLeftWithoutReplay() {
@@ -1196,10 +1204,7 @@ public final class BinderScreen extends Screen {
             for (int j = i + 1; j < buttons.size(); j++)
                 if (overlaps(r, buttons.get(j).rect())) problems.add(a.key() + " chevauche " + buttons.get(j).key());
         }
-        int statsRight = 12 + font.width(Component.translatable("ygocraft.binder.heading",
-                Minecraft.getInstance().getUser() == null ? "" : Minecraft.getInstance().getUser().getName())) + 20
-                + font.width(statsText(Component.translatable("ygocraft.binder.heading",
-                        Minecraft.getInstance().getUser() == null ? "" : Minecraft.getInstance().getUser().getName())));
+        int statsRight = 12 + font.width(heading()) + 20 + font.width(statsText(heading()));
         if (statsRight > tabsLeft() - 4) problems.add("ligne de titre trop longue (" + statsRight + " > " + (tabsLeft() - 4) + ")");
         if (deckMode && deckList != null && deckList.h() < 3 * DECK_ROW_H)
             problems.add("liste du deck trop petite (" + deckList.h() + " px)");
