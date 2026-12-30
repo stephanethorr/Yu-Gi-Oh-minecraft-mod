@@ -318,7 +318,7 @@ final class CrosScriptsC {
                 equip("equip_hand", ZoneType.HAND).fromHand(),
                 equip("equip_field", ZoneType.MONSTER_ZONE),
                 on("gauntlet_def", CONTINUOUS).aura(new com.ygocraft.engine.effect.EffectParts.StatAura((ctx, c) -> c == ctx.equippedMonster(ctx.source()), 0, 400)),
-                on("gauntlet_double", QUICK).allowedInDamageStep()
+                on("gauntlet_double", QUICK).allowedInDamageStep().fromHand()
                         .condition(ctx -> ctx.source().zone() == ZoneType.HAND && ctx.state().battleStep() == BattleStep.DAMAGE
                                 && ctx.state().damageTiming() != DamageStepTiming.AFTER_CALCULATION
                                 && ctx.state().damageTiming() != DamageStepTiming.DESTRUCTION_PENDING
