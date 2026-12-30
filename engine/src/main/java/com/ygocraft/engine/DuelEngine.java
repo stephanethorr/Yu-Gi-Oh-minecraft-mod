@@ -2341,7 +2341,7 @@ public final class DuelEngine {
         if (e.type() == EffectType.CARD_ACTIVATION && restricted(c, EffectParts.RestrictionKind.CARD_CANNOT_BE_ACTIVATED)) return false;  // Eagle Eye
         // Anti-Magic Arrows : Magies et Pièges (échelles Pendule, effets sur le Terrain et au Cimetière, Pièges-Monstres compris)
         if ((spellCard(c, e) || c.data.isTrap() || c.isTrapMonster() || c.zone() == ZoneType.SPELL_TRAP_ZONE)
-                && ruleActive(EffectParts.RestrictionKind.NO_SPELL_TRAP_ACTIVATIONS)) return false;
+                && restricted(c, EffectParts.RestrictionKind.NO_SPELL_TRAP_ACTIVATIONS)) return false;
         if (e.type() == EffectType.CARD_ACTIVATION && c.data.isSpell() && uniqueCopyControlled(c, c.controller())) return false;   // Xyz Change Tactics
         if (monsterEffectsBlocked(c)) return false;   // Level Modulation
         if (!state.chain().isEmpty() && state.chain().top().effect().type() == EffectType.CARD_ACTIVATION

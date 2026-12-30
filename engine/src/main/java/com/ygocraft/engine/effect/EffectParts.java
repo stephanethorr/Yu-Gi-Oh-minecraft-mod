@@ -703,7 +703,7 @@ public final class EffectParts {
         NEGATE_SPELLS,
         /** les Magies ne peuvent pas être activées et leurs effets sur le Terrain sont annulés (Spell Canceller) ; filtre non utilisé */
         NO_SPELLS,
-        /** « Spell/Trap Cards, and their effects, cannot be activated » (Anti-Magic Arrows) : les deux joueurs ; filtre non utilisé */
+        /** « Spell/Trap Cards, and their effects, cannot be activated » (Anti-Magic Arrows) : les deux joueurs ; par restrictThisTurn, filtre testé sur la carte qui active */
         NO_SPELL_TRAP_ACTIVATIONS,
         /** son contrôleur ne subit aucun dommage de combat des combats où se trouve le monstre concerné (Amazoness Fighter) */
         NO_BATTLE_DAMAGE_IN_ITS_BATTLES,
