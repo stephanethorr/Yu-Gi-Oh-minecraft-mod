@@ -53,6 +53,9 @@ les plus prioritaires du lieu sont tirées au sort. Le thème fait le deck du du
 quotidien) un monstre du thème commun ou rare, ou une des `cards`, débloqué et non interdit. Nom affiché :
 `ygocraft.biome.<id>`.
 
+## `banlists/<nom>.json`
+`forbidden`, `limited`, `semi_limited` : listes d'`id`, ajoutées à la liste du serveur (voir [ADDONS.md](ADDONS.md)).
+
 ## Config serveur
 Voir [`config/server.example.json`](config/server.example.json) → copiée dans `config/ygocraft/server.json`.
 

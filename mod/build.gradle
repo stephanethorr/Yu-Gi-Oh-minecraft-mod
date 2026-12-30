@@ -9,12 +9,31 @@ plugins {
 base { archivesName = 'ygocraft' }
 java { toolchain { languageVersion = JavaLanguageVersion.of(25) } }
 
+// Add-on d'exemple (examples/addon) : compilé contre le mod, chargé par le serveur de test de la CI, jamais dans le .jar.
+sourceSets {
+    addon {
+        java.srcDirs = ['../examples/addon/src/main/java']
+        resources.srcDirs = ['../examples/addon/src/main/resources']
+        compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+        runtimeClasspath += output + sourceSets.main.runtimeClasspath
+    }
+}
+
 loom {
     splitEnvironmentSourceSets()
     mods {
         ygocraft {
             sourceSet sourceSets.main
             sourceSet sourceSets.client
+        }
+        ygocraft_addon_example {
+            sourceSet sourceSets.addon
+        }
+    }
+    runs {
+        addonServer {
+            server()
+            source sourceSets.addon
         }
     }
 }
@@ -29,6 +48,9 @@ fabricApi {
         eula = true
     }
 }
+
+// les tests client chargent aussi l'add-on d'exemple (créé après configureTests, qui déclare « gametest »)
+sourceSets.gametest.runtimeClasspath += sourceSets.addon.output
 
 dependencies {
     minecraft "com.mojang:minecraft:${minecraft_version}"

@@ -36,7 +36,8 @@ public final class YgoApiImpl implements YgoApi {
     private static MinecraftServer server;
 
     public static void init() {
-        ServerLifecycleEvents.SERVER_STARTED.register(started -> {
+        // dès STARTING : l'API est prête quand les add-ons reçoivent SERVER_STARTED, quel que soit l'ordre des mods
+        ServerLifecycleEvents.SERVER_STARTING.register(started -> {
             server = started;
             YgoApi.Holder.set(new YgoApiImpl());
         });

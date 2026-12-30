@@ -29,3 +29,4 @@ ui_inventaire_fr
 places_
 92_replay
 sh_
+90_addon_
