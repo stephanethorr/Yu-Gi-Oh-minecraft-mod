@@ -43,6 +43,7 @@ public final class YgoCommands {
                         .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                         .executes(ctx -> unduel(ctx.getSource(), EntityArgument.getPlayer(ctx, "player")))));
         d.register(Commands.literal("ygo")
+                .then(tutorialCommand())                                   // duels guidés, jamais obligatoires
                 .then(Commands.literal("duel")
                         .then(botCommand())
                         .then(Commands.argument("player", EntityArgument.player()).executes(ctx -> {
@@ -134,6 +135,25 @@ public final class YgoCommands {
                         .then(Commands.argument("player", EntityArgument.player()).executes(ctx -> reply(ctx.getSource(),
                                 DuelManager.get().spectatePlayer(ctx.getSource().getPlayerOrException(),
                                         EntityArgument.getPlayer(ctx, "player")))))));
+    }
+
+    /** {@code /ygo tutorial} : la liste cliquable des leçons ; {@code /ygo tutorial <leçon>} : en lance une. */
+    private static com.mojang.brigadier.builder.LiteralArgumentBuilder<CommandSourceStack> tutorialCommand() {
+        var root = Commands.literal("tutorial").executes(ctx -> {
+            ctx.getSource().sendSuccess(() -> Component.translatable("ygocraft.tutorial.list"), false);
+            for (var lesson : com.ygocraft.core.tutorial.Tutorial.Lesson.values()) {
+                Component start = Component.translatable("ygocraft.tutorial.start").withStyle(st -> st.withColor(0x55FF55)
+                        .withUnderlined(true).withClickEvent(new net.minecraft.network.chat.ClickEvent.RunCommand("ygo tutorial " + lesson.id())));
+                ctx.getSource().sendSuccess(() -> Component.translatable(lesson.nameKey()).append(" ").append(start), false);
+            }
+            return 1;
+        });
+        for (var lesson : com.ygocraft.core.tutorial.Tutorial.Lesson.values())
+            root.then(Commands.literal(lesson.id()).executes(ctx -> {
+                String error = DuelManager.get().startTutorial(ctx.getSource().getPlayerOrException(), lesson);
+                return error == null ? 1 : reply(ctx.getSource(), error);
+            }));
+        return root;
     }
 
     /**
