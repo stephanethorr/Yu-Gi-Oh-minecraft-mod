@@ -2496,5 +2496,8 @@
   "ygocraft.select.lose_atk_def": "Choose the monster that loses ATK and DEF",
   "ygocraft.select.equip_tuner_from_deck": "Choose the Tuner in your Deck to equip",
   "ygocraft.ui.action.activate.shift#effect": "Redirect",
-  "block.ygocraft.shadow_beacon": "Shadow Beacon"
+  "block.ygocraft.shadow_beacon": "Shadow Beacon",
+  "ygocraft.ui.action.activate.chosen_final": "Shuffle all",
+  "ygocraft.ui.action.activate.saber#field": "Tribute: Ritual",
+  "ygocraft.ui.action.activate.saber#hand": "Tribute: Ritual"
 }

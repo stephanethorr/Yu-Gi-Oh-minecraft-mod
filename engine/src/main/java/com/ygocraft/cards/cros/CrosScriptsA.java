@@ -76,7 +76,7 @@ final class CrosScriptsA {
         CardFilter mine = (ctx, c) -> c != ctx.source() && c.controller() == ctx.controller() && c.isFaceUp()
                 && (c.zone() == ZoneType.MONSTER_ZONE || inPendulumZone(ctx, c)) && arch(c, "tellarknight");
         CardFilter theirs = (ctx, c) -> c.zone().isOnField() && c.controller() == ctx.opponent() && c.isFaceUp() == faceUp;
-        return on(key, EffectType.TRIGGER).optional().hardOncePerTurn().destroysTargets()
+        return on(key, EffectType.TRIGGER).optional().hardOncePerTurn().destroysTargets().threatensMonsters()
                 .when((ctx, e) -> summoned(ctx, e, SummonType.NORMAL, SummonType.TRIBUTE, SummonType.FLIP, SummonType.PENDULUM))
                 .target(Targeting.oneEach(mine, theirs))
                 .resolve(ctx -> {
@@ -420,7 +420,7 @@ final class CrosScriptsA {
         // Zefra Divine Strike
         CardFilter banishable = (ctx, c) -> c.isFaceUp() && c.data.isMonster() && zefra(c);
         card(r, 35561352L,
-                on("activate", EffectType.CARD_ACTIVATION)
+                on("activate", EffectType.CARD_ACTIVATION).threatensMonsters()
                         .condition(ctx -> {
                             var link = ctx.respondingTo();
                             return link != null && (link.effect().type() == EffectType.CARD_ACTIVATION || link.source().data.isMonster())

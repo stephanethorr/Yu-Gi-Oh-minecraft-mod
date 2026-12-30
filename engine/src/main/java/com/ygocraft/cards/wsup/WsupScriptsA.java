@@ -77,11 +77,14 @@ final class WsupScriptsA {
                             if (!ctx.isStillValidTarget(t) || !t.isFaceUp()) return;
                             int uid = t.uid, life = t.incarnation();
                             ctx.allowAttacks(t, 2);
-                            ctx.restrictThisTurn(RestrictionKind.CARD_CANNOT_BE_ACTIVATED, (c2, c) -> {
+                            CardFilter during = (c2, c) -> {
                                 CardInstance a = c2.attacker();
                                 return c.controller() != c2.controller() && c2.state().phase() == Phase.BATTLE && a != null
                                         && a.uid == uid && a.incarnation() == life && a.attacksThisTurn() >= 2;
-                            });
+                            };
+                            // « cards or effects » : activations de cartes et effets de monstre (EDOPro)
+                            ctx.restrictThisTurn(RestrictionKind.CARD_CANNOT_BE_ACTIVATED, during);
+                            ctx.restrictThisTurn(RestrictionKind.MONSTER_EFFECTS_CANNOT_BE_ACTIVATED, during);
                         }));
 
         // Spiritual Whisper
@@ -102,6 +105,6 @@ final class WsupScriptsA {
 
         // Pendulum Impenetrable
         card(r, 60434189L,
-                on("activate", EffectType.CARD_ACTIVATION).resolve(EffectContext::wardPendulumZonesThisTurn));
+                on("activate", EffectType.CARD_ACTIVATION).resolve(EffectContext::negateTargetingAndProtectPendulumZonesThisTurn));
     }
 }

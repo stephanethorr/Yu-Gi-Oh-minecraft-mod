@@ -836,7 +836,7 @@ public interface EffectContext {
     /** Le monstre, sur le Terrain, a été Invoqué Spécialement depuis l'Extra Deck. */
     boolean wasSummonedFromExtra(CardInstance c);
     /** Ce tour : les cartes des zones Pendule ne sont pas détruites par les effets adverses et les effets adverses qui les ciblent sont annulés. */
-    void wardPendulumZonesThisTurn();
+    void negateTargetingAndProtectPendulumZonesThisTurn();
     /** Le monstre (encore en Zone Monstre) a été Invoqué Spécialement depuis le Main Deck. */
     boolean wasSummonedFromDeck(CardInstance c);
     /** Données des Matériels (Rituel, Fusion, Synchro, Xyz, contact) de l'Invocation de ce monstre ; vide sinon. */

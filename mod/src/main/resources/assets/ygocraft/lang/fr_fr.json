@@ -2496,5 +2496,8 @@
   "ygocraft.select.lose_atk_def": "Choisissez le monstre qui perd ATK et DEF",
   "ygocraft.select.equip_tuner_from_deck": "Choisissez le Syntoniseur de votre Deck à équiper",
   "ygocraft.ui.action.activate.shift#effect": "Détourner",
-  "block.ygocraft.shadow_beacon": "Balise des ombres"
+  "block.ygocraft.shadow_beacon": "Balise des ombres",
+  "ygocraft.ui.action.activate.chosen_final": "Tout mélanger",
+  "ygocraft.ui.action.activate.saber#field": "Rituel (sacr.)",
+  "ygocraft.ui.action.activate.saber#hand": "Rituel (sacr.)"
 }

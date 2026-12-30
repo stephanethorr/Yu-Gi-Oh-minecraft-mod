@@ -10877,7 +10877,7 @@ public final class DuelEngine {
 
         @Override public List<CardData> equipSpellsWhenItLeftTheField(CardInstance c) { return leftFieldEquipSpells.getOrDefault(c, List.of()); }
 
-        @Override public void wardPendulumZonesThisTurn() {
+        @Override public void negateTargetingAndProtectPendulumZonesThisTurn() {
             silentMutation = true;
             pendulumWardTurn[controller] = state.turnNumber();
         }

@@ -256,4 +256,111 @@ class CrosABTest {
         d.passAll();
         assertNotEquals(ZoneType.SPELL_TRAP_ZONE, zone(d, mine));
     }
+
+    // ------------------------------------------------------------------ cas limites
+
+    @Test
+    void oracleFusionModeSummonsFromHandAfterAZefraMaterial() {
+        RealDuel d = main();
+        CrosATest.oracleUp(d);
+        CardInstance fz = p(d, 0).fieldZone();
+        CardInstance naga = d.monster(NAGA, 0), core = d.hand(THUBAN, 0), winda = extra(d, "El Shaddoll Construct", 0);
+        CardInstance spare = d.hand("Beaver Warrior", 0), poly = d.hand("Polymerization", 0);
+        d.activate(0, poly);
+        while (!(d.decision() instanceof PendingDecision.PlaceTrigger t && t.trigger().uid() == fz.uid)) {
+            if (d.decision() instanceof PendingDecision.SelectCards q) {
+                var picked = java.util.stream.Stream.of(winda, naga, core).map(c -> c.uid).filter(q.candidates()::contains).limit(q.max()).toList();
+                d.ok(q.player(), new Action.Select(picked.isEmpty() ? q.candidates().subList(0, q.min()) : picked));
+            } else d.settleOneForTest();
+        }
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, winda));
+        fire(d, fz);
+        d.passAll();
+        done(d, spare);
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, spare));
+    }
+
+    @Test
+    void zefraxaReturnsWhenAZefraIsDestroyedByBattle() {
+        RealDuel d = main();
+        CardInstance xa = d.grave(ZEFRAXA, 0), victim = d.monster(WENDI, 0), big = d.monster("Summoned Skull", 1);
+        d.advanceTo(2, com.ygocraft.engine.phase.Phase.MAIN1);
+        d.toBattle(2);
+        attack(d, big, victim);
+        for (int i = 0; i < 6 && !triggerFor(d, xa); i++) d.settleOneForTest();
+        fire(d, xa);
+        d.passAll();
+        done(d);
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, xa));
+    }
+
+    @Test
+    void zefraPathStopsOpponentSummonsFromTheGraveyardToo() {
+        RealDuel d = scaled();
+        CardInstance path = d.setCard("Zefra Path", 0);
+        d.activate(0, path);
+        d.passAll();
+        d.grave("Summoned Skull", 1);
+        CardInstance reborn = d.hand("Monster Reborn", 1);
+        d.advanceTo(2, com.ygocraft.engine.phase.Phase.MAIN1);
+        assertFalse(offered(d, reborn));
+    }
+
+    @Test
+    void chosenProtectsMonstersFromOpponentEffects() {
+        for (int names : new int[]{4, 5, 8}) {
+            RealDuel d = main();
+            CardInstance trap = d.setCard("Chosen of Zefra", 0), m = d.monster("Beaver Warrior", 0);
+            List<String> all = List.of(THUBAN, XCITON, NAGA, CORE, ZEFRAXI, NIU, SABER, ZEFRAXA);
+            for (int i = 0; i < names; i++) inExtra(d, all.get(i), 0);
+            d.activate(0, trap);
+            d.passAll();
+            CardInstance snipe = d.hand("Smashing Ground", 1);
+            d.advanceTo(2, com.ygocraft.engine.phase.Phase.MAIN1);
+            d.activate(1, snipe);
+            d.passAll();
+            assertEquals(names >= 5 ? ZoneType.MONSTER_ZONE : ZoneType.GRAVEYARD, zone(d, m), "" + names);
+            CardInstance typhoon = d.hand("Raigeki Break", 1);
+            assertNotNull(typhoon);
+            if (names >= 8) {
+                CardInstance brain = d.hand("Change of Heart", 1);
+                assertFalse(d.offer(1, brain).map(a -> a.targetCandidates().contains(m.uid)).orElse(false), "non ciblable");
+            }
+        }
+    }
+
+    @Test
+    void ghostrickBreakNeedsAFaceUpGhostrick() {
+        CardInstance[] c = new CardInstance[4];
+        RealDuel d = ghostrickSetup(c, false);
+        d.ok(0, new Action.NextPhase());
+        d.advanceTo(2, com.ygocraft.engine.phase.Phase.MAIN1);
+        CardInstance hole = d.hand("Dark Hole", 1);
+        d.activate(1, hole);
+        d.passAll();
+        assertFalse(breakOffered(d, c[0]));
+    }
+
+    @Test
+    void hiFiveBlocksMonsterEffectsOnlyDuringTheSecondAttack() {
+        RealDuel d = main();
+        d.advanceTo(3, com.ygocraft.engine.phase.Phase.MAIN1);
+        CardInstance xyz = d.monster("Number 39: Utopia", 0), five = d.setCard("Hi-Five the Sky", 0), kuri = d.hand("Kuriboh", 1);
+        d.toBattle(3);
+        attack(d, xyz, null);
+        boolean offeredOnFirst = false;
+        for (int i = 0; i < 12 && !(d.decision() instanceof PendingDecision.OpenGameState); i++) {
+            offeredOnFirst |= d.offer(1, kuri).isPresent();
+            d.settleOneForTest();
+        }
+        assertTrue(offeredOnFirst, "Kuriboh pendant la 1re attaque");
+        d.activate(0, five, xyz);
+        d.passAll();
+        d.ok(0, new Action.DeclareAttack(xyz.uid, Action.DeclareAttack.DIRECT));
+        for (int i = 0; i < 12 && !(d.decision() instanceof PendingDecision.OpenGameState); i++) {
+            assertFalse(d.offer(1, kuri).isPresent(), "rien pendant la 2e attaque");
+            d.settleOneForTest();
+        }
+        assertEquals(8000 - 5000, lp(d, 1));
+    }
 }
