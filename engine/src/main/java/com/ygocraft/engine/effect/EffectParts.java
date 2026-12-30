@@ -1355,6 +1355,17 @@ public final class EffectParts {
         BATTLE_VICTIMS_TO_DECK_TOP,
         /** un monstre Sacrifié accepté par le filtre compte pour 2 quand on Invoque un Niveau 7 ou plus (Advance Force) */
         DOUBLE_TRIBUTE_FOR_HIGH,
+        /** Saqlifice : le monstre équipé par cette carte compte pour 2 Sacrifices pour les monstres acceptés par le filtre */
+        EQUIP_DOUBLE_TRIBUTE,
+        /** Qliphort Invoqué sans Sacrifice ou Spécialement : son Niveau devient 4 */
+        LEVEL_BECOMES_FOUR,
+        /** Laser Qlip : les Invocations Normales des monstres acceptés par le filtre ne peuvent pas être annulées */
+        NORMAL_SUMMONS_OF_CANNOT_BE_NEGATED,
+        /**
+         * Qliphort : insensible aux effets ACTIVÉS des monstres dont le Niveau/Rang d'origine est inférieur au Niveau actuel
+         * de la carte (le filtre dit quand : Invoquée Normalement / Posée)
+         */
+        UNAFFECTED_BY_LOWER_LEVEL_ACTIVATIONS,
         /** règle de la carte : pas d'Invocation Spéciale depuis la main (The Big Saturn) */
         CANNOT_BE_SPECIAL_SUMMONED_FROM_HAND,
         /** règle de la carte : la procédure « by banishing … from your Deck » (Malefic Blue-Eyes White Dragon) */

@@ -1304,6 +1304,8 @@ public final class DuelScreen extends Screen {
         CardInfo summoned = card == null || card.hidden() ? null : info(card.cardId());
         if (min >= 2 && summoned != null && mine.stream().map(duel::card).anyMatch(c -> !c.hidden() && c.faceUp()
                 && ClientCardData.countsAsTwo(c.cardId(), summoned))) min--;   // Double Coston, Steelswarm Genome
+        else if (!set && min >= 2 && summoned != null && duel.view().cards().stream().anyMatch(c -> c.zone() == ZoneType.SPELL_TRAP_ZONE
+                && c.controller() == duel.bottomPlayer() && c.faceUp() && ClientCardData.countsAsTwo(c.cardId(), summoned))) min--;   // Saqlifice
         if (min == 2 && summoned != null && summoned.level() >= 7                                              // Advance Force
                 && duel.view().cards().stream().anyMatch(c -> c.zone() == ZoneType.SPELL_TRAP_ZONE && c.controller() == duel.bottomPlayer()
                 && c.faceUp() && ClientCardData.doublesHighTributes(c.cardId()))
