@@ -482,7 +482,7 @@ public final class DuelManager {
         String id = UUID.randomUUID().toString();
         UUID me = player.getUUID(), bot = UUID.randomUUID();
         DuelEngine engine = lesson.engine(cards, YgoCraftMod.SCRIPTS, 1);
-        DuelSession session = new DuelSession(id, me, bot, List.of(player.getName().getString(), "Professeur"), engine,
+        DuelSession session = new DuelSession(id, me, bot, List.of(player.getName().getString(), "Prof"), engine,
                 new DuelSession.Timeouts(3600 * 20, 3600 * 20, 3));
         session.setAutoPassWhenNoResponse(true);
         session.setSeatTag(1, lesson.tag());
