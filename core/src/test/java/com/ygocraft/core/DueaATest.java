@@ -269,8 +269,11 @@ class DueaATest {
         d.toBattle(3);
         attack(d, flash, foe);
         CardInstance card = d.e.state().player(0).spellTrapZone(LEFT);
-        fire(d, card);
-        finish(d);
+        d.passAll();
+        var ask = (PendingDecision.SelectCards) d.decision();
+        assertEquals("ygocraft.select.pendulum_guard", ask.promptKey());
+        assertTrue(d.e.state().chain().isEmpty(), "sans chaîne (ocgcore)");
+        d.ok(0, new Action.Select(List.of(card.uid)));
         d.settle();
         assertEquals(before, lp(d, 0));
         assertEquals(ZoneType.EXTRA_DECK, zone(d, flash), "détruit au combat quand même");
@@ -398,5 +401,59 @@ class DueaATest {
         finish(d, cost);
         assertEquals(ZoneType.EXTRA_DECK, zone(d, theirs));
         assertEquals(hand, d.e.state().player(0).hand().size(), "défausse 1, pioche 1");
+    }
+
+    // ------------------------------------------------------------------ correctif : cases, annulations, Magie en zone Pendule
+
+    @Test
+    void thePlayerChoosesEachZoneOfAPendulumSummon() {
+        RealDuel d = main();
+        scale(d, 0, "Stargazer Magician", LEFT);
+        scale(d, 0, "Timegazer Magician", RIGHT);
+        CardInstance a = d.hand("Beaver Warrior", 0), b = d.hand("Flash Knight", 0);
+        CardInstance up = d.e.state().createCard(RealDuel.card("Flash Knight"), 0, ZoneType.EXTRA_DECK);
+        up.setFaceUp(true);
+        assertFalse(d.submit(0, new Action.PendulumSummon(List.of(a.uid, b.uid), List.of(2, 2))).accepted(), "même case");
+        assertFalse(d.submit(0, new Action.PendulumSummon(List.of(a.uid), List.of(5))).accepted(), "main : pas de zone Extra");
+        d.ok(0, new Action.PendulumSummon(List.of(a.uid, b.uid, up.uid), List.of(4, 1, 5)));
+        finish(d);
+        assertEquals(4, now(d, a).sequence());
+        assertEquals(1, now(d, b).sequence());
+        assertEquals(5, now(d, up).sequence());
+    }
+
+    @Test
+    void negatedScaleActivationGoesToTheGraveyard() {
+        RealDuel d = main();
+        CardInstance knight = d.hand("Flash Knight", 0), judgment = d.setCard("Solemn Judgment", 1);
+        d.ok(0, new Action.ActivatePendulumScale(knight.uid, LEFT));
+        d.windowFor(1);
+        d.activate(1, judgment);
+        finish(d);
+        assertEquals(ZoneType.GRAVEYARD, zone(d, knight), "ocgcore : activation annulée = pas d'Extra Deck");
+    }
+
+    @Test
+    void negatedPendulumSummonSendsToTheGraveyard() {
+        RealDuel d = main();
+        scale(d, 0, "Stargazer Magician", LEFT);
+        scale(d, 0, "Timegazer Magician", RIGHT);
+        CardInstance knight = d.hand("Flash Knight", 0), judgment = d.setCard("Solemn Judgment", 1);
+        d.ok(0, new Action.PendulumSummon(List.of(knight.uid)));
+        d.ok(0, new Action.Select(List.of()));
+        d.windowFor(1);
+        d.activate(1, judgment);
+        finish(d);
+        assertEquals(ZoneType.GRAVEYARD, zone(d, knight));
+    }
+
+    @Test
+    void aScaleIsASpellCardAndNotAMonster() {
+        RealDuel d = main();
+        CardInstance knight = scale(d, 0, "Flash Knight", LEFT);
+        assertTrue(now(d, knight).data.isSpell());
+        assertFalse(now(d, knight).data.isMonster());
+        d.e.state().moveCard(now(d, knight), ZoneType.EXTRA_DECK, 0, -1);
+        assertTrue(now(d, knight).data.isMonster(), "redevient un monstre hors de la zone Pendule");
     }
 }

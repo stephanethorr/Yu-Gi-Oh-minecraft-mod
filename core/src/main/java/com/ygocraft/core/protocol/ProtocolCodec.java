@@ -292,7 +292,7 @@ public final class ProtocolCodec {
             case Action.Select se -> w.varInt(11).intList(se.uids());
             case Action.ActivatePendulumScale ps -> w.varInt(12).varInt(ps.handUid()).varInt(ps.zone());
             case Action.ProcedureSummon pr -> w.varInt(13).varInt(pr.extraUid()).intList(pr.materialUids()).varInt(pr.zone());
-            case Action.PendulumSummon pe -> w.varInt(14).intList(pe.uids());
+            case Action.PendulumSummon pe -> w.varInt(14).intList(pe.uids()).intList(pe.zones());
         }
     }
 
@@ -312,7 +312,7 @@ public final class ProtocolCodec {
             case 11 -> new Action.Select(r.intList());
             case 12 -> new Action.ActivatePendulumScale(r.varInt(), r.varInt());
             case 13 -> new Action.ProcedureSummon(r.varInt(), r.intList(), r.varInt());
-            case 14 -> new Action.PendulumSummon(r.intList());
+            case 14 -> new Action.PendulumSummon(r.intList(), r.intList());
             default -> throw new ProtocolException("unknown action");
         };
     }

@@ -143,7 +143,7 @@ public final class PlayerState {
         List<CardInstance> out = new ArrayList<>();
         for (int i : new int[]{PENDULUM_LEFT, PENDULUM_RIGHT}) {
             CardInstance c = spellTrapZones[i];
-            if (c != null && c.isFaceUp() && c.data.isMonster() && c.data.monster().isPendulum()) out.add(c);
+            if (c != null && c.isFaceUp() && c.isPendulumCard()) out.add(c);
         }
         return out;
     }

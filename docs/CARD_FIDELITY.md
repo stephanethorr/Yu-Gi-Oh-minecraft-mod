@@ -7,16 +7,6 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
 
 ## Écarts restants (connus)
 
-- **Invocation Pendule** : les zones Monstre sont attribuées automatiquement (le joueur ne choisit pas la case) ; sans
-  effet de colonne ni de Lien aujourd'hui.
-- **Échelle annulée** (activation annulée) : le Pendule va face recto dans l'Extra Deck (comme une carte détruite en zone
-  Pendule), lecture non confirmée par un ruling.
-- **Odd-Eyes Pendulum Dragon** (« réduire les dommages à 0 ») : proposé comme un déclencheur en Damage Step auquel rien
-  ne peut répondre (EDOPro : choix sans chaîne) ; le journal montre un maillon.
-- **Filtres anciens** testant `data.isSpell()` sur le Terrain : une Échelle (carte Magie) n'est pas vue par ceux qui
-  visent des Magies d'un genre précis (Continue, Équipement) — sans objet pour une Échelle, qui n'a aucun de ces genres.
-
-
 Aucun (étape 22f). Corrigés depuis l'audit :
 
 - **Choix d'option** dans le duel (boutons) : position Attaque / Défense proposée pour toutes les Invocations
@@ -1524,3 +1514,6 @@ est utilisé d'office.
 | Attaque tous les monstres Invoqués Spécialement (`ATTACKS_ALL_SPECIAL_SUMMONED`) | Performapal Kaleidoscorp |
 | Invoqué par Pendule (`ctx.wasPendulumSummoned`), détruit par cette carte (`ctx.destroyedByEffectOf`) | Hypnosister, Aether |
 | Échelle actuelle (`ctx.pendulumScale`, marqueur `pendulum_scale`) | Pendulum Back |
+| Question au calcul des dommages, sans chaîne (`MAY_ZERO_PENDULUM_BATTLE_DAMAGE`) | Odd-Eyes Pendulum Dragon |
+| En zone Pendule, la carte EST une carte Magie (`SpellType.PENDULUM`, pas un monstre) ; imprimée : `printedCard()` / `isPendulumCard()` | tous les Pendules |
+| Activation ou Invocation annulée : Cimetière, pas l'Extra Deck (`annulled`) | tous les Pendules |

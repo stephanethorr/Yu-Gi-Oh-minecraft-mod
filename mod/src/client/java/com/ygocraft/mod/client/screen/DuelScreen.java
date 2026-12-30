@@ -51,7 +51,7 @@ public final class DuelScreen extends Screen {
     // couleurs ARGB (l'alpha est obligatoire)
     private static final int TEXT = Theme.TEXT, DIM = Theme.DIM, GOLD = Theme.GOLD, RED = Theme.RED, GREEN = Theme.GREEN, BACK = 0xFF5A3A1E;
 
-    private enum Mode { IDLE, TRIBUTES, TARGETS, ATTACK, DISCARD, SELECT, EXTRA_VIEW, MATERIALS, PENDULUM, PILE_VIEW }
+    private enum Mode { IDLE, TRIBUTES, TARGETS, ATTACK, DISCARD, SELECT, EXTRA_VIEW, MATERIALS, PENDULUM, PENDULUM_ZONE, PILE_VIEW }
 
     private record UiButton(Rect rect, Component label, Runnable onClick) {
         /** Couleur selon l'action : lapis = ce qui fait avancer le duel, ocre = abandonner. */
@@ -160,6 +160,7 @@ public final class DuelScreen extends Screen {
         drawTable(g);
         drawSlots(g);
         drawBlockedZones(g, v, me);
+        for (int z : legalZones()) Theme.frame(g, layout.slot(true, ZoneType.MONSTER_ZONE, z), GREEN);
         layoutCards(v, me);
         consumeEvents();
         hoveredUid = -1;
@@ -1346,13 +1347,17 @@ public final class DuelScreen extends Screen {
             case SELECT -> "ygocraft.ui.pick.select";
             case MATERIALS -> "ygocraft.ui.pick.materials";
             case PENDULUM -> "ygocraft.ui.pick.pendulum";
+            case PENDULUM_ZONE -> "ygocraft.ui.pick.pendulum_zone";
             case EXTRA_VIEW -> "ygocraft.ui.zone.extra";
             default -> "ygocraft.ui.pick.targets";
         };
-        int hintY = Theme.header(g, font, box, Component.translatable(key, picks.size(), pickMax));
+        CardView placing = mode == Mode.PENDULUM_ZONE && zonesChosen.size() < zonesFor.size() ? duel.card(zonesFor.get(zonesChosen.size())) : null;
+        CardInfo placed = placing == null ? null : info(placing.cardId());
+        int hintY = Theme.header(g, font, box, placed != null ? Component.translatable(key, placed.name())
+                : Component.translatable(key, picks.size(), pickMax));
         if (pickableInPiles()) Theme.fitted(g, font, Component.translatable("ygocraft.ui.pick.in_piles"),
                 new Rect(box.x() + 7, hintY, box.w() - 13, box.y() + box.h() - (folded ? 60 : 42) - hintY), TEXT);
-        if (mode != Mode.ATTACK)
+        if (mode != Mode.ATTACK && mode != Mode.PENDULUM_ZONE)
             buttons.add(new UiButton(new Rect(box.x() + 3, box.y() + box.h() - 39, box.w() - 6, 16),
                     Component.translatable("ygocraft.prompt.confirm"), () -> {
                 if (picks.size() >= pickMin && picks.size() <= pickMax) { confirmPicks(); }
@@ -1578,8 +1583,54 @@ public final class DuelScreen extends Screen {
         if (cards.isEmpty()) return;
         selectShown.clear();
         selectShown.putAll(cards);
-        beginPick(new HashSet<>(cards.keySet()), 1, Math.min(5, cards.size()), chosen -> send(new Action.PendulumSummon(chosen)), Mode.PENDULUM);
+        beginPick(new HashSet<>(cards.keySet()), 1, Math.min(5, cards.size()), this::beginPendulumZones, Mode.PENDULUM);
     }
+
+    private List<Integer> zonesFor = List.of();                       // monstres à placer, dans l'ordre
+    private final List<Integer> zonesChosen = new ArrayList<>();
+
+    /** Invocation Pendule, 2e temps : le joueur choisit la case de chaque monstre, l'un après l'autre. */
+    private void beginPendulumZones(List<Integer> monsters) {
+        zonesFor = monsters;
+        zonesChosen.clear();
+        beginPick(Set.of(), 0, 0, x -> {}, Mode.PENDULUM_ZONE);
+        if (legalZones().isEmpty()) endPick();
+    }
+
+    /** Cases où peut aller le monstre en cours : main → zones principales libres ; Extra Deck → aussi une zone Extra. */
+    private List<Integer> legalZones() {
+        DuelView v = duel.view();
+        List<Integer> out = new ArrayList<>();
+        if (v == null || mode != Mode.PENDULUM_ZONE || zonesChosen.size() >= zonesFor.size()) return out;
+        int me = duel.bottomPlayer();
+        CardView c = duel.card(zonesFor.get(zonesChosen.size()));
+        long blocked = v.markers().stream().filter(m -> m.key().equals(DuelView.BLOCKED_ZONES)).mapToLong(DuelView.Marker::value)
+                .reduce(0, (a, b) -> a | b);
+        for (int i = 0; i < 5; i++)
+            if (!occupied(ZoneType.MONSTER_ZONE, me, i) && (blocked >> (me * 5 + i) & 1) == 0) out.add(i);
+        boolean emzTaken = occupied(ZoneType.MONSTER_ZONE, me, 5) || occupied(ZoneType.MONSTER_ZONE, me, 6)
+                || zonesChosen.stream().anyMatch(z -> z >= 5);
+        if (c != null && c.zone() == ZoneType.EXTRA_DECK && !emzTaken)
+            for (int z = 5; z <= 6; z++) if (!occupied(ZoneType.MONSTER_ZONE, 1 - me, 11 - z)) out.add(z);
+        out.removeAll(zonesChosen);
+        return out;
+    }
+
+    private void clickZone(double x, double y) {
+        for (int z : legalZones()) {
+            if (!layout.slot(true, ZoneType.MONSTER_ZONE, z).contains(x, y)) continue;
+            zonesChosen.add(z);
+            if (zonesChosen.size() == zonesFor.size()) {
+                send(new Action.PendulumSummon(zonesFor, zonesChosen));
+                endPick();
+            } else if (legalZones().isEmpty()) endPick();             // plus de case : on recommence
+            return;
+        }
+    }
+
+    public List<Integer> testLegalZones() { return legalZones(); }
+
+    public void testPickCards(List<Integer> uids) { picks.addAll(uids); confirmPicks(); }
 
     public void testBeginPendulum() { if (duel.view() != null) beginPendulum(duel.view(), duel.bottomPlayer()); }
 
@@ -1969,6 +2020,7 @@ public final class DuelScreen extends Screen {
             return true;
         }
         if (revealRect != null && revealRect.contains(x, y)) { reveals.pollFirst(); return true; }   // carte révélée : fermer
+        if (mode == Mode.PENDULUM_ZONE) { clickZone(x, y); return true; }
         if (mode == Mode.PILE_VIEW) {                                 // consultation : un clic hors du panneau le ferme
             for (Map.Entry<Integer, Rect> e : selectRects.entrySet())     // clic sur une carte = son détail reste affiché
                 if (e.getValue().contains(x, y)) {

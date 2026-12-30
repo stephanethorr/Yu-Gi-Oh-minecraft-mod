@@ -393,7 +393,7 @@ public final class DuelEngine {
             case Action.Select s -> select(player, s.uids());
             case Action.ActivatePendulumScale p -> activatePendulumScale(player, p.handUid(), p.zone());
             case Action.ProcedureSummon p -> procedureSummon(player, p.extraUid(), p.materialUids(), p.zone());
-            case Action.PendulumSummon p -> pendulumSummon(player, p.uids());
+            case Action.PendulumSummon p -> pendulumSummon(player, p.uids(), p.zones());
         };
         if (error != null) {
             if (linkRun == null) {
@@ -1982,7 +1982,7 @@ public final class DuelEngine {
     /** Échelle actuelle d'une carte (imprimée, ou modifiée par son Effet Pendule). */
     public int pendulumScale(int uid) { return scaleOf(state.card(uid)); }
 
-    private String pendulumSummon(int player, List<Integer> uids) {
+    private String pendulumSummon(int player, List<Integer> uids, List<Integer> zones) {
         String err = requireOpenMainPhase(player);
         if (err != null) return err;
         PlayerState ps = state.player(player);
@@ -2002,19 +2002,23 @@ public final class DuelEngine {
             else if (c.zone() == ZoneType.EXTRA_DECK && c.isFaceUp() && c.data.monster().isPendulum()) fromExtra.add(c);
             else return E_INVALID_CARD;
         }
-        // attribution des zones : main → zones principales libres ; Extra Deck → zones autorisées restantes
+        // cases : choisies par le joueur, sinon attribuées (main → zones principales libres ; Extra Deck → zones autorisées)
+        if (!zones.isEmpty() && zones.size() != uids.size()) return E_NO_ZONE;
         List<Integer> mainFree = new ArrayList<>();
         for (int i = 0; i < PlayerState.MONSTER_ZONES; i++) if (ps.monsterZoneUsable(i)) mainFree.add(i);
-        if (fromHand.size() > mainFree.size()) return E_NO_ZONE;
         if (!ps.roomForMonster(1 - fromHand.size() - fromExtra.size())) return E_NO_ZONE;   // Kaiser Colosseum
         Map<CardInstance, Integer> placement = new java.util.LinkedHashMap<>();
-        for (int i = 0; i < fromHand.size(); i++) placement.put(fromHand.get(i), mainFree.get(i));
-        Set<Integer> taken = new HashSet<>(placement.values());
+        List<CardInstance> order = new ArrayList<>(fromHand);
+        order.addAll(fromExtra);
+        Set<Integer> taken = new HashSet<>();
         boolean emzUsed = ps.usesExtraMonsterZone();
-        for (CardInstance c : fromExtra) {
+        for (CardInstance c : order) {
+            List<Integer> allowed = c.zone() == ZoneType.HAND ? mainFree
+                    : com.ygocraft.engine.summon.ExtraDeckZones.allowed(state, player, c.data, true);
+            Integer wanted = zones.isEmpty() ? null : zones.get(uids.indexOf(c.uid));
             Integer z = null;
-            for (int cand : com.ygocraft.engine.summon.ExtraDeckZones.allowed(state, player, c.data, true)) {
-                if (taken.contains(cand) || (cand >= PlayerState.EMZ_LEFT && emzUsed)) continue;
+            for (int cand : allowed) {
+                if (wanted != null && cand != wanted || taken.contains(cand) || (cand >= PlayerState.EMZ_LEFT && emzUsed)) continue;
                 z = cand;
                 break;
             }
@@ -2071,7 +2075,7 @@ public final class DuelEngine {
         if (c.data.isTrap() && jinzoNegates(c)) return false;   // Jinzo
         if (c.data.isTrap() && e.type() == EffectType.CARD_ACTIVATION && trapsLockedByAttacker(player)) return false;   // Torapart
         if (e.type() == EffectType.CARD_ACTIVATION && (spellCard(c, e) || c.data.isTrap()) && spellTrapsLockedByAttacker(player)) return false;
-        if (!state.chain().isEmpty() && state.chain().top().effect().key().contains("unanswerable")) return false;   // Ra : sans réponse possible
+        if (!state.chain().isEmpty() && state.chain().top().effect().key().startsWith("unanswerable")) return false;   // Ra : sans réponse possible
         if (spellCard(c, e) && cardRestrictionActive(EffectParts.RestrictionKind.NO_SPELLS)) return false;    // Spell Canceller
         if (spellCard(c, e) && e.type() == EffectType.CARD_ACTIVATION && !(c.zone().isOnField() && c.turnPlaced() < state.turnNumber()
                 && (state.turnPlayer() == c.controller() || c.turnPlaced() < state.turnNumber() - 1))
@@ -2819,19 +2823,22 @@ public final class DuelEngine {
                 || (e.targeting().afterCost() && e.targeting().min() > 0 && link.targetUids().isEmpty());
         // effet d'une Magie/d'un Piège annulé sur le Terrain (Imperial Order, Jinzo…) : il ne se résout pas
         boolean proof = cannotBeNegated(src) || unnegatable(link);
-        boolean effectNegated = !fizzled && !proof && (flipEffectsNegated(src) || (!src.data.isMonster() && effectsNegated(src))
+        boolean monsterSource = src.data.isMonster() && !e.key().startsWith(PEND) && !e.key().equals(SCALE_KEY);
+        boolean effectNegated = !fizzled && !proof && (flipEffectsNegated(src) || (!monsterSource && effectsNegated(src))
                 || skillDrained(src)                                                  // monstre encore face recto sur le Terrain
                 || src.zone() == ZoneType.MONSTER_ZONE && negatedVictims.getOrDefault(src.uid, -1) == src.incarnation()   // negateEffects (Defenders Intersect)
                 || negatedEffectLinks.contains(link.number()));                       // Jar Robber
         // Magie / Piège qui cible une carte protégée (Freed, Frontier Wiseman, Tyrant Dragon) : effet annulé, carte détruite
         if (!fizzled && !effectNegated && !proof && targetsProtectedCard(link)) {
             effectNegated = true;
+            annulScale(link);
             events.add(new DuelEvent.ActivationNegated(link.number(), src.uid, -1, isCardActivation ? link.controller() : -1));
             if (src.zone().isOnField()) new Ctx(src, link.controller(), List.of()).destroy(src);
         }
         CardInstance gardna = fizzled || effectNegated || proof ? null : shieldedLinks.get(link.number());
         if (gardna != null) {                                                        // Mid Shield Gardna
             effectNegated = true;
+            annulScale(link);
             events.add(new DuelEvent.ActivationNegated(link.number(), src.uid, -1, isCardActivation ? link.controller() : -1));
             Ctx g = new Ctx(gardna, gardna.controller(), List.of());
             if (src.zone().isOnField()) g.sendToGraveyard(src);
@@ -2839,25 +2846,28 @@ public final class DuelEngine {
         }
         if (!fizzled && !effectNegated && !proof && keptSpellNegated(link)) {   // Silent Swordsman LV3, Rare Metalmorph
             effectNegated = true;
+            annulScale(link);
             events.add(new DuelEvent.ActivationNegated(link.number(), src.uid, -1, isCardActivation ? link.controller() : -1));
         }
         if (!fizzled && !effectNegated && !proof && monsterEffectTargetsProtected(link)) effectNegated = true;   // Chaos Command Magician
         if (!fizzled && !effectNegated && !proof && targetedUnderSkillPrisoner(link)) effectNegated = true;
-        if (!fizzled && !effectNegated && !proof && src.data.isMonster() && (src.zone() == ZoneType.MONSTER_ZONE || src.zone() == ZoneType.GRAVEYARD)
+        if (!fizzled && !effectNegated && !proof && monsterSource && (src.zone() == ZoneType.MONSTER_ZONE || src.zone() == ZoneType.GRAVEYARD)
                 && restricted(src, EffectParts.RestrictionKind.NEGATE_ACTIVATED_MONSTER_EFFECTS)) effectNegated = true;
-        if (!fizzled && !effectNegated && !proof && src.data.isMonster() && e.type() != EffectType.CARD_ACTIVATION
+        if (!fizzled && !effectNegated && !proof && monsterSource && e.type() != EffectType.CARD_ACTIVATION
                 && restricted(src, EffectParts.RestrictionKind.NEGATE_ACTIVATIONS_ANYWHERE)) effectNegated = true;
         if (!fizzled && !effectNegated && !proof && graveyardEffectNegated(link)) effectNegated = true;          // The End of Anubis
         if (!fizzled && !effectNegated && !proof && opponentNegates(link, EffectParts.RestrictionKind.NEGATE_OPPONENT_ACTIVATIONS)) effectNegated = true;   // Cyber Blader
         if (!fizzled && !effectNegated && !proof && src.data.isTrap() && src.zone() == ZoneType.SPELL_TRAP_ZONE
                 && anyDeclares(EffectParts.RestrictionKind.NEGATE_ONE_OPPONENT_TRAP_PER_TURN) && negatesTrapOnce(link)) {
             effectNegated = true;                                                            // ZW - Eagle Claw
+            annulScale(link);
             events.add(new DuelEvent.ActivationNegated(link.number(), src.uid, 1 - link.controller()));
         }
         if (!fizzled && !effectNegated && !proof && anyDeclares(EffectParts.RestrictionKind.NEGATES_RESOLVING_THEN_SENT))
             effectNegated = negatedByScale(src);                                             // Abyss-scale : annule puis part au Cimetière
         if (!fizzled && !proof && opponentNegates(link, EffectParts.RestrictionKind.NEGATE_AND_DESTROY_OPPONENT_ACTIVATIONS)) {   // The Fabled Unicore
             effectNegated = true;
+            annulScale(link);
             events.add(new DuelEvent.ActivationNegated(link.number(), src.uid, 1 - link.controller(), isCardActivation ? link.controller() : -1));
             if (src.zone().isOnField()) new Ctx(src, link.controller(), List.of()).destroy(src);
         }
@@ -2884,7 +2894,8 @@ public final class DuelEngine {
         if (!fizzled && !effectNegated) destroyFragileTargets(link);
         events.add(new DuelEvent.ChainLinkResolved(link.number(), src.uid, fizzled));
         flushAdditions();
-        if (isCardActivation && src.zone().isOnField() && src.isFaceUp() && !staysOnField(src)) {   // face verso : Malfunction
+        if (isCardActivation && src.zone().isOnField() && src.isFaceUp()
+                && (!staysOnField(src) || Integer.valueOf(src.incarnation()).equals(annulled.get(src.uid)))) {   // face verso : Malfunction
             moveCard(src, ZoneType.GRAVEYARD, -1);
         }
         Integer useDamage = linkDamage.remove(link.number());
@@ -2911,6 +2922,7 @@ public final class DuelEngine {
             int die = rctx.rollDieFor(t.controller());
             for (int v : set) {
                 if (v != die) continue;
+                annulScale(link);
                 events.add(new DuelEvent.ActivationNegated(link.number(), link.source().uid, resolving == null ? -1 : resolving.controller(),
                     link.effect().type() == EffectType.CARD_ACTIVATION ? link.controller() : -1));
                 if (link.source().zone().isOnField()) new Ctx(t, t.controller(), List.of()).destroy(link.source());
@@ -3234,6 +3246,15 @@ public final class DuelEngine {
         if (s == warlordQuestion) {                           // Type gardé (Rivalry of Warlords)
             warlordQuestion = null;
             keepOnly(warlordQuestionRule, player, kindOf(warlordQuestionRule, state.card(uids.getFirst())));
+            return null;
+        }
+        if (pendingPendulumGuard != null) {                   // Odd-Eyes Pendulum Dragon : « réduire à 0 ? »
+            if (!uids.isEmpty()) {
+                hardOptUsed.add((String) pendingPendulumGuard[0]);
+                noBattleDamage[(int) pendingPendulumGuard[1]] = true;
+            }
+            pendingPendulumGuard = null;
+            damageCalculation();
             return null;
         }
         if (pendingSpellVictim >= 0) {                        // Pumprincess détruite au combat
@@ -3998,6 +4019,7 @@ public final class DuelEngine {
         for (int uid : lastBattle) battleStats.put(uid, new int[]{effectiveAtk(state.card(uid)), effectiveDef(state.card(uid))});
         turnBattlers.put(atk.uid, new int[]{atk.incarnation(), state.turnNumber()});
         if (def != null) turnBattlers.put(def.uid, new int[]{def.incarnation(), state.turnNumber()});
+        if (askPendulumGuard(atk, def)) return;
         boolean weaker = def != null && def.position().isDefense() && effectiveAtk(atk) < effectiveDef(def);   // Destruction Punch
         List<CardInstance> destroyed = new ArrayList<>();
         // Ancient Lamp : l'attaquant peut être renvoyé sur un monstre de son propre camp
@@ -5591,8 +5613,10 @@ public final class DuelEngine {
         if (to == ZoneType.HAND && from.isOnField() && c.data.isMonster() && !c.data.isExtraDeck() && !wall
                 && restricted(c, EffectParts.RestrictionKind.BANISH_INSTEAD_OF_HAND)) to = ZoneType.BANISHED;
         if (to == ZoneType.HAND && from.isOnField() && !wall && resolving != null && banishedByReturner(c)) to = ZoneType.BANISHED;
-        // un monstre Pendule qui quitte le terrain pour le Cimetière va face recto dans l'Extra Deck de son propriétaire
-        if (to == ZoneType.GRAVEYARD && from.isOnField() && c.data.isMonster() && c.data.monster().isPendulum()) to = ZoneType.EXTRA_DECK;
+        // un monstre Pendule qui quitte le terrain pour le Cimetière va face recto dans l'Extra Deck de son propriétaire —
+        // sauf activation ou Invocation annulée (ocgcore : STATUS_ACTIVATE_DISABLED / SUMMON_DISABLED)
+        if (to == ZoneType.GRAVEYARD && from.isOnField() && c.isPendulumCard()
+                && !Integer.valueOf(c.incarnation()).equals(annulled.get(c.uid))) to = ZoneType.EXTRA_DECK;
         if (!wall && (to == ZoneType.GRAVEYARD && restricted(c, EffectParts.RestrictionKind.BANISH_INSTEAD) || to != ZoneType.OVERLAY && banishedIfItLeaves(c, to)))
             to = ZoneType.BANISHED;   // Banisher of the Light, Dark Magician of Chaos
         // une carte de l'Extra Deck (Fusion…) qui serait renvoyée dans la main ou le Deck retourne dans l'Extra Deck
@@ -5663,6 +5687,29 @@ public final class DuelEngine {
     private final Set<Integer> spellDeclined = new HashSet<>();        // « you can » refusé : va au Cimetière
     private final Map<Integer, Integer> spellAsked = new HashMap<>();   // uid → attaque pour laquelle la question a été posée
     private int pendingSpellVictim = -1;
+    private Object[] pendingPendulumGuard;                                 // {clé « une fois par tour », joueur}
+    private final Map<Integer, Integer> guardAsked = new HashMap<>();      // uid → attaque pour laquelle la question a été posée
+
+    private boolean askPendulumGuard(CardInstance atk, CardInstance def) {
+        int[] damage = null;
+        for (CardInstance mine : def == null ? List.of(atk) : List.of(atk, def)) {
+            int p = mine.controller();
+            if (!mine.isPendulumCard()) continue;
+            for (CardInstance scale : state.player(p).pendulumScales()) {
+                String key = p + ":" + scale.data.id() + ":pend_guard";
+                if (!hasOwnRule(scale, EffectParts.RestrictionKind.MAY_ZERO_PENDULUM_BATTLE_DAMAGE) || effectsNegated(scale)
+                        || hardOptUsed.contains(key) || Integer.valueOf(attackSerial).equals(guardAsked.get(scale.uid))) continue;
+                if (damage == null) damage = predictedBattleDamage();
+                if (damage[p] <= 0) continue;
+                guardAsked.put(scale.uid, attackSerial);
+                pendingPendulumGuard = new Object[]{key, p};
+                pendingSelect = new PendingDecision.SelectCards(p, "ygocraft.select.pendulum_guard",
+                        List.of(scale.uid), List.of(scale.data.id()), 0, 1);
+                return true;
+            }
+        }
+        return false;
+    }
 
     private boolean mayBePlacedAsSpell(CardInstance c) {
         return c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp() && hasOwnRule(c, EffectParts.RestrictionKind.MAY_BE_PLACED_AS_SPELL_WHEN_DESTROYED)
@@ -6797,10 +6844,18 @@ public final class DuelEngine {
     /** Effets de la carte : aucun si elle est déguisée en Monstre Normal (Magical Hats). */
     private static final String BORROWED = "borrowed_";
 
+    /** uid → incarnation d'une carte dont l'activation ou l'Invocation vient d'être annulée. */
+    private final Map<Integer, Integer> annulled = new HashMap<>();
+
+    /** Activation d'Échelle annulée : la carte ira au Cimetière, pas dans l'Extra Deck. */
+    private void annulScale(ChainLink link) {
+        if (link.effect().key().equals(SCALE_KEY)) annulled.put(link.source().uid, link.source().incarnation());
+    }
+
     public static final String SCALE_KEY = "pendulum_scale", PEND = "pend_";
     private static final EffectDefinition DEFAULT_SCALE = EffectDefinition.builder(SCALE_KEY, EffectType.CARD_ACTIVATION).resolve(ctx -> {}).build();
 
-    private static boolean isPendulumCard(CardInstance c) { return c.data.isMonster() && c.data.monster().isPendulum(); }
+    private static boolean isPendulumCard(CardInstance c) { return c.isPendulumCard(); }
 
     private static boolean inPendulumZone(CardInstance c) {
         return c.zone() == ZoneType.SPELL_TRAP_ZONE && c.sequence() >= PlayerState.PENDULUM_LEFT && isPendulumCard(c);
@@ -6829,7 +6884,7 @@ public final class DuelEngine {
         if (inPendulumZone(c) && !effectsNegated(c))
             for (EffectDefinition e : effectsOf(c))
                 if (e.key().equals(PEND + "scale4") && e.condition().test(new Ctx(c, c.controller(), List.of()))) return 4;
-        return c.data.monster().pendulumScale();
+        return c.printedCard().monster().pendulumScale();
     }
 
     private List<EffectDefinition> allEffectsOf(CardInstance c) {
@@ -9765,6 +9820,7 @@ public final class DuelEngine {
             if (link == null || activationUnnegatable(link)) return;
             negatedLinks.add(link.number());
             activationNegated(link);
+            annulScale(link);
             events.add(new DuelEvent.ActivationNegated(link.number(), link.source().uid, resolving == null ? -1 : resolving.controller(),
                     link.effect().type() == EffectType.CARD_ACTIVATION ? link.controller() : -1));
             if (link.source().zone().isOnField()) destroy(link.source());
@@ -9774,6 +9830,7 @@ public final class DuelEngine {
             if (link == null || activationUnnegatable(link)) return false;
             negatedLinks.add(link.number());
             activationNegated(link);
+            annulScale(link);
             events.add(new DuelEvent.ActivationNegated(link.number(), link.source().uid, resolving == null ? -1 : resolving.controller(),
                     link.effect().type() == EffectType.CARD_ACTIVATION ? link.controller() : -1));
             return true;
@@ -9857,6 +9914,7 @@ public final class DuelEngine {
         @Override public void negateSummon(CardInstance monster) {
             if (monster.zone() != ZoneType.MONSTER_ZONE) return;
             if (summonNegationProof(monster)) return;
+            annulled.put(monster.uid, monster.incarnation());
             events.add(new DuelEvent.SummonNegated(monster.uid));
             negatingSummon = true;
             destroy(monster);
@@ -9867,6 +9925,7 @@ public final class DuelEngine {
         @Override public void negateSummonToHand(CardInstance monster) {
             if (monster.zone() != ZoneType.MONSTER_ZONE) return;
             if (summonNegationProof(monster)) return;
+            annulled.put(monster.uid, monster.incarnation());
             events.add(new DuelEvent.SummonNegated(monster.uid));
             returnToHand(monster);
             monster.clearProperlySummoned();
@@ -11295,6 +11354,7 @@ public final class DuelEngine {
         @Override public void negateSummonAndBanish(CardInstance monster) {
             if (monster.zone() != ZoneType.MONSTER_ZONE) return;
             if (summonNegationProof(monster)) return;
+            annulled.put(monster.uid, monster.incarnation());
             events.add(new DuelEvent.SummonNegated(monster.uid));
             banish(monster);
             monster.clearProperlySummoned();

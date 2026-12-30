@@ -133,10 +133,7 @@ final class DueaScriptsA {
         // Odd-Eyes Pendulum Dragon
         CardFilter small = (ctx, c) -> pendulum(c) && c.data.monster().atk() <= 1500;
         card(r, 16178681L,
-                on("pend_unanswerable_guard", EffectType.TRIGGER).optional().hardOncePerTurn().allowedInDamageStep()
-                        .when((ctx, e) -> e instanceof DuelEvent.PhaseChanged p && p.timing() == DamageStepTiming.BEFORE_CALCULATION
-                                && mayHurt(ctx))
-                        .resolve(ctx -> ctx.preventBattleDamage(ctx.controller())),
+                on("pend_guard", EffectType.CONTINUOUS).restriction(RestrictionKind.MAY_ZERO_PENDULUM_BATTLE_DAMAGE, Filters.self()),
                 on("pend_search", EffectType.TRIGGER).optional().hardOncePerTurn().destroysTargets()
                         .when((ctx, e) -> e instanceof DuelEvent.PhaseChanged p && p.phase() == Phase.END && p.step() == null && p.timing() == null
                                 && ctx.state().turnPlayer() == ctx.controller() && !deck(ctx, small).isEmpty())
@@ -272,17 +269,5 @@ final class DueaScriptsA {
         CardInstance self = ctx.source(), a = ctx.attacker(), t = ctx.attackTarget();
         CardInstance foe = a == self ? t : t == self ? a : null;
         return foe != null && foe.zone() == ZoneType.MONSTER_ZONE && ctx.wasPendulumSummoned(foe) ? foe : null;
-    }
-
-    /** Odd-Eyes Pendulum Dragon : l'attaque implique un de vos Pendules et vous infligerait des dommages. */
-    private static boolean mayHurt(EffectContext ctx) {
-        CardInstance a = ctx.attacker(), t = ctx.attackTarget();
-        if (a == null || t == null) return false;
-        CardInstance mine = a.controller() == ctx.controller() ? a : t, foe = mine == a ? t : a;
-        if (!pendulum(mine) || mine.controller() != ctx.controller()) return false;
-        int foeStat = foe == a || foe.position().isAttack() ? ctx.effectiveAtk(foe) : ctx.effectiveDef(foe);
-        if (mine == a) return foeStat > ctx.effectiveAtk(mine);
-        // en Défense, vous ne subissez des dommages que d'une attaque perçante
-        return ctx.effectiveAtk(foe) > (mine.position().isAttack() ? ctx.effectiveAtk(mine) : ctx.effectiveDef(mine));
     }
 }

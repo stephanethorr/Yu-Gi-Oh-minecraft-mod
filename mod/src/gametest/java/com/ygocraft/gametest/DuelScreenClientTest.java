@@ -405,6 +405,11 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             if (!offered.containsAll(java.util.List.of(910, 911)) || offered.size() != 2)
                 throw new AssertionError("Invocation Pendule : main + Extra Deck face recto attendus, proposés " + offered);
             ctx.takeScreenshot("14_invocation_pendule");
+            ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testPickCards(java.util.List.of(910, 911)));
+            ctx.waitTicks(5);
+            var zones = ctx.computeOnClient(mc -> ((DuelScreen) mc.gui.screen()).testLegalZones());
+            if (zones.isEmpty()) throw new AssertionError("Choix des cases Pendule : aucune case proposée");
+            ctx.takeScreenshot("14b_choix_des_cases");
             ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testClearOverlays());
             ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testClickZone(false, ZoneType.EXTRA_DECK));
             ctx.waitTicks(5);

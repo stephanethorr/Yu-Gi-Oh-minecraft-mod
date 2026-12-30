@@ -49,6 +49,8 @@ public record CardData(long id, String name, CardKind kind, MonsterData monster,
         return new CardData(id, name, CardKind.TRAP, null, null, type, text);
     }
 
+    /** Ce monstre Pendule en zone Pendule : une carte Magie, pas un monstre (ocgcore : TYPE_PENDULUM + TYPE_SPELL). */
+    public CardData asPendulumScale() { return new CardData(id, name, CardKind.SPELL, null, SpellType.PENDULUM, null, text, art); }
     /** Un Piège-Monstre (Embodiment of Apophis) est à la fois un monstre et un Piège : voir {@link #asTrapMonster}. */
     public boolean isMonster() { return kind == CardKind.MONSTER || monster != null; }
     /** Ce Piège une fois Invoqué comme monstre (« This card is also still a Trap Card. »). */
