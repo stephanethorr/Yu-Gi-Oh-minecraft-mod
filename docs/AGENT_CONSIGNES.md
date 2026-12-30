@@ -47,6 +47,11 @@ Chaque aller-retour relit tout ton contexte : groupe les commandes et les lectur
 - Scripts de référence EDOPro : `tools/edopro.sh <passcode> <passcode> …` (5 cartes par appel, pas de `curl` un par un), pour chaque carte.
 - Effet activé au Cimetière : clé préfixée `grave_` (sinon pas de bouton).
 
+Aucun écart n'est accepté (8 rapports renvoyés la dernière fois) : avant le rapport, relis tes lignes « écart / limite /
+non vérifié » et fais-les. Coût « envoyer au Cimetière » = `EffectParts.Cost.sending(…)` / `Cost.milling(n, …)` (jamais
+`sendToGraveyard` à la main dans un coût) ; « envoyée au Cimetière par un effet de carte » = événement `GraveByCardEffect`.
+Java 25 manquant pour `tools/mod-compile.sh` : `apt-get install -y openjdk-25-jdk-headless`.
+
 Pièges : balayage de `state.allCards()` = `anyDeclares(kind)` puis `mayDeclare()` avant `effectsOf()`/`effectsNegated()` ;
 pas de recherche linéaire sur le catalogue ; un FLIP se résout après la Damage Step (`ctx.attacker()` vide) ; NPE du fuzz :
 Jetons et Pièges-Monstres disparus, cartes sans ATK/DEF, limites de zone ; textes de cartes sur plusieurs lignes ;
