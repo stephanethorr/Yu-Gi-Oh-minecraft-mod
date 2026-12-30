@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "PGL2",
+  "name": {
+    "en": "Premium Gold: Return of the Bling"
+  },
+  "release_date": "2015-03-19",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 91,
+  "cards": "ygocraft:cards/pgl2.json",
+  "boosters": [
+    "ygocraft:pgl2_special"
+  ],
+  "cover_card": 34492631
+}

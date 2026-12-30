@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Yu-Gi-Oh! 5D's Volume 7 promotional card"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "YF07"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "ultra_rare": 3
+      }
+    }
+  ],
+  "cover_card": 33698022,
+  "image_url": "https://images.ygoprodeck.com/images/sets/YF07.jpg"
+}

@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "SECE",
+  "name": {
+    "en": "Secrets of Eternity"
+  },
+  "release_date": "2015-01-15",
+  "region": "TCG",
+  "category": "classic",
+  "card_count": 100,
+  "cards": "ygocraft:cards/sece.json",
+  "boosters": [
+    "ygocraft:sece_classic"
+  ],
+  "cover_card": 14799437
+}
