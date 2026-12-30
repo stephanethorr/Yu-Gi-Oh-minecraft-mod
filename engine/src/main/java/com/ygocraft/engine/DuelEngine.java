@@ -6586,18 +6586,21 @@ public final class DuelEngine {
     }
 
     /** {@code target} ignore la carte {@code by} : Tenken, ou Dododo Bot pendant son attaque. */
-    private boolean checkingLowerLevel;
+    private int checkingLowerLevel = -1;   // uid de la cible en cours de vérification
 
     /** Qliphort : insensible à l'effet activé de {@code by}, monstre d'un Niveau/Rang d'origine inférieur au Niveau actuel. */
     private boolean lowerLevelShield(CardInstance target, CardInstance by) {
-        if (checkingLowerLevel || by == target || !by.data.isMonster() || by.data.monster().isLink() || inPendulumZone(by)
-                || target.zone() != ZoneType.MONSTER_ZONE || !anyDeclares(EffectParts.RestrictionKind.UNAFFECTED_BY_LOWER_LEVEL_ACTIVATIONS)) return false;
-        checkingLowerLevel = true;   // restricted() relit les restrictions « ce tour » (annulation)
+        if (by == target || !by.data.isMonster() || by.data.monster().isLink() || inPendulumZone(by) || target.zone() != ZoneType.MONSTER_ZONE
+                || !anyDeclares(EffectParts.RestrictionKind.UNAFFECTED_BY_LOWER_LEVEL_ACTIVATIONS)) return false;
+        int lower = by.data.monster().isXyz() ? by.data.monster().rank() : by.data.monster().level();
+        // l'immunité ne peut pas être annulée par l'effet même auquel elle résiste (Effect Veiler) : on ne la revérifie pas en boucle
+        if (checkingLowerLevel == target.uid) return lower < (target.originalAtk() == 1800 ? 4 : target.data.monster().level());
+        if (checkingLowerLevel >= 0) return false;
+        checkingLowerLevel = target.uid;
         try {
-            return restricted(target, EffectParts.RestrictionKind.UNAFFECTED_BY_LOWER_LEVEL_ACTIVATIONS)
-                    && (by.data.monster().isXyz() ? by.data.monster().rank() : by.data.monster().level()) < effectiveLevel(target);
+            return restricted(target, EffectParts.RestrictionKind.UNAFFECTED_BY_LOWER_LEVEL_ACTIVATIONS) && lower < effectiveLevel(target);
         } finally {
-            checkingLowerLevel = false;
+            checkingLowerLevel = -1;
         }
     }
 
