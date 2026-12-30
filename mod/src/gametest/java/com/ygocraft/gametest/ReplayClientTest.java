@@ -77,6 +77,18 @@ public final class ReplayClientTest implements FabricClientGameTest {
             ctx.runOnClient(mc -> send(new Action.Surrender()));             // Quitter
             ctx.waitTicks(10);
             if (ctx.computeOnClient(mc -> mc.gui.screen() instanceof DuelScreen)) throw new AssertionError("Quitter doit fermer l'écran");
+
+            // bouton du Classeur : la liste des duels s'affiche dans le chat ouvert
+            world.getServer().runOnServer(server ->
+                    com.ygocraft.mod.collection.CollectionService.openFor(server.getPlayerList().getPlayers().getFirst()));
+            ctx.waitForScreen(com.ygocraft.mod.client.screen.BinderScreen.class);
+            ctx.waitTicks(20);
+            if (!ctx.computeOnClient(mc -> ((com.ygocraft.mod.client.screen.BinderScreen) mc.gui.screen()).testClick("tab:replay")))
+                throw new AssertionError("Bouton de relecture absent du Classeur");
+            ctx.waitForScreen(net.minecraft.client.gui.screens.ChatScreen.class);
+            ctx.waitTicks(20);
+            ctx.takeScreenshot("91_replay_liste");
+            ctx.setScreen(() -> null);
         }
     }
 

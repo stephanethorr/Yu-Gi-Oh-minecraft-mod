@@ -2094,6 +2094,7 @@
   "ygocraft.ui.action.activate.grave_crown": "Summon the King",
   "ygocraft.ui.action.activate.volt_search": "Search",
   "ygocraft.ui.action.activate.inflate": "Inflate",
+  "ygocraft.replay.button": "Replays",
   "ygocraft.replay.title": "Replay",
   "ygocraft.replay.position": "Step %s / %s",
   "ygocraft.replay.previous": "◀ Back",

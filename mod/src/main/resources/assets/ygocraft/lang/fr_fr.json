@@ -2094,6 +2094,7 @@
   "ygocraft.ui.action.activate.grave_crown": "Invoquer le Roi",
   "ygocraft.ui.action.activate.volt_search": "Chercher",
   "ygocraft.ui.action.activate.inflate": "Gonfler",
+  "ygocraft.replay.button": "Revoir",
   "ygocraft.replay.title": "Relecture",
   "ygocraft.replay.position": "Étape %s / %s",
   "ygocraft.replay.previous": "◀ Précédent",

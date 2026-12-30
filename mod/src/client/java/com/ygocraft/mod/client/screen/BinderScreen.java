@@ -423,12 +423,17 @@ public final class BinderScreen extends Screen {
         int wg = font.width(gear) + 12;
         buttons.add(new UiButton("tab:settings", new Rect(x - wd - 3 - wc - 3 - wg, TAB_Y, wg, TAB_H), gear, false,
                 () -> net.minecraft.client.Minecraft.getInstance().gui.setScreen(new SettingsScreen(this))));
+        Component replay = Component.translatable("ygocraft.replay.button");      // revoir ses duels
+        int wr = font.width(replay) + 12;
+        buttons.add(new UiButton("tab:replay", new Rect(x - wd - 3 - wc - 3 - wg - 3 - wr, TAB_Y, wr, TAB_H), replay, false,
+                com.ygocraft.mod.client.replay.ReplayControls::openList));
     }
 
     private int tabsLeft() {
         return width - 12 - (font.width(Component.translatable("ygocraft.binder.tab.decks")) + 12) - 3
                 - (font.width(Component.translatable("ygocraft.binder.tab.collection")) + 12)
-                - 3 - (font.width(Component.translatable("ygocraft.binder.settings")) + 12);
+                - 3 - (font.width(Component.translatable("ygocraft.binder.settings")) + 12)
+                - 3 - (font.width(Component.translatable("ygocraft.replay.button")) + 12);
     }
 
     /** Barre du haut, de droite à gauche : sens du tri, clé de tri, Filtres, puis types de carte. */

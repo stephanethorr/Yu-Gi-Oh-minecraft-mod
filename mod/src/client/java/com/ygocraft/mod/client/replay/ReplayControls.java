@@ -26,6 +26,13 @@ public final class ReplayControls {
         void add(DuelLayout.Rect rect, Component label, Runnable press);
     }
 
+    /** La liste arrive dans le chat : on l'ouvre pour que les liens [Revoir] soient cliquables. */
+    public static void openList() {
+        var mc = net.minecraft.client.Minecraft.getInstance();
+        mc.player.connection.sendCommand("ygo replay");
+        mc.gui.setScreen(new net.minecraft.client.gui.screens.ChatScreen("", false));
+    }
+
     public void draw(GuiGraphicsExtractor g, Font font, DuelLayout.Rect box, DuelPrompt prompt, boolean glass, Buttons out) {
         Theme.panel(g, box, true, glass);
         int y = Theme.header(g, font, box, Component.translatable("ygocraft.replay.title"));
