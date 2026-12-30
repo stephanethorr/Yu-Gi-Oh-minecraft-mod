@@ -3298,7 +3298,8 @@ public final class DuelEngine {
     /** La carte elle-même porte cette règle, où qu'elle soit. */
     /** Blindly Loyal Goblin : face recto sur le Terrain, son contrôle ne change pas. */
     private boolean controlLocked(CardInstance c) {
-        return c.zone().isOnField() && c.isFaceUp() && hasOwnRule(c, EffectParts.RestrictionKind.CONTROL_LOCKED);
+        return c.zone().isOnField() && c.isFaceUp() && (hasOwnRule(c, EffectParts.RestrictionKind.CONTROL_LOCKED)
+                || materialRule(c, EffectParts.RestrictionKind.CONTROL_LOCKED));
     }
 
     /** Guardians : « Cannot be Summoned unless you control a face-up … » ({@code player} : celui qui l'Invoquerait). */

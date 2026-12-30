@@ -171,17 +171,21 @@ class NechETest {
         RealDuel d = turn(4);
         var t = d.monster("Taotie, Shadow of the Yang Zing", 0);
         var chiwen = d.monster("Chiwen, Light of the Yang Zing", 0);
-        var yazi = extra(d, "Goyo Guardian", 0);
-        d.activate(1, d.hand("Pot of Greed", 1));
+        var bixi = d.monster("Bixi, Water of the Yang Zing", 0);
+        var yazi = extra(d, "Baxia, Brightness of the Yang Zing", 0);
+        normal(d, 1, d.hand("Beaver Warrior", 1));
         d.windowFor(0);
         d.activate(0, t);
         d.passAll();
         d.settle();
-        assertEquals(ZoneType.MONSTER_ZONE, zone(d, yazi), "Chiwen (1, Syntoniseur) + Taotie (5) = 6");
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, yazi), "Chiwen (1, Syntoniseur) + Taotie (5) + Bixi (2) = 8");
         assertEquals(ZoneType.GRAVEYARD, zone(d, chiwen));
-        d.windowFor(1);
         var take = d.hand("Change of Heart", 1);
-        assertFalse(d.offer(1, take).map(a -> a.targetCandidates().contains(yazi.uid)).orElse(false));
+        if (d.offer(1, take).map(a -> a.targetCandidates().contains(yazi.uid)).orElse(false)) {
+            d.activate(1, take, yazi);
+            d.settle();
+        }
+        assertEquals(0, now(d, yazi).controller(), "le contrôle ne change pas");
     }
 
     @Test
