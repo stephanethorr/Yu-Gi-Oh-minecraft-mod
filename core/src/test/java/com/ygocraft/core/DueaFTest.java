@@ -503,4 +503,16 @@ class DueaFTest {
         assertEquals(1200, atk(d, spy));
         assertEquals(8000, lp(d, 0));
     }
+
+    @Test
+    void deskbot001IgnoresTwoSeparateChainLinks() {
+        RealDuel d = start(3);
+        CardInstance dead = d.grave("Deskbot 001", 0), a = d.grave("Cyber Larva", 0), b = d.grave("Cyber Larva", 0);
+        CardInstance reborn = d.hand("Monster Reborn", 0), call = d.setCard("Call of the Haunted", 0);
+        d.activate(0, reborn, a);
+        d.untilOffered(0, call);
+        d.activate(0, call, b);
+        d.passAll();
+        assertFalse(d.decision() instanceof PendingDecision.PlaceTrigger p && p.trigger().uid() == dead.uid, "pas en même temps");
+    }
 }

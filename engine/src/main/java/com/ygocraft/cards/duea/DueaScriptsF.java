@@ -258,9 +258,9 @@ final class DueaScriptsF {
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);
                     if (!ctx.isStillValidTarget(t) || !t.isFaceUp()) return;
-                    int before = ctx.state().player(ctx.opponent()).lifePoints();
+                    int before = lpTotal(ctx);
                     ctx.inflictDamage(ctx.opponent(), Math.max(0, t.data.monster().atk()));
-                    if (ctx.state().player(ctx.opponent()).lifePoints() < before) ctx.returnToHand(t);
+                    if (lpTotal(ctx) < before) ctx.returnToHand(t);
                 }));
 
         // Superheavy Samurai Soulfire Suit — s'équipe (main ou Terrain), Niveau 5 ; défaussée : -800 DEF et indestructible.
@@ -365,6 +365,11 @@ final class DueaScriptsF {
                     CardInstance src = l.source();
                     if (src.zone().isOnField() || src.zone() == ZoneType.HAND) ctx.destroyAnywhere(src);
                 }));
+    }
+
+    /** Total des LP : sert à savoir si des dommages ont bien été infligés (même renvoyés). */
+    private static int lpTotal(EffectContext ctx) {
+        return ctx.state().player(0).lifePoints() + ctx.state().player(1).lifePoints();
     }
 
     private static boolean controls(EffectContext ctx, Attribute a) {
