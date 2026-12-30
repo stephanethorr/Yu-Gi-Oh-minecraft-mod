@@ -82,7 +82,13 @@ public final class ClientCardData {
     public static synchronized boolean contactFusion(long id) {
         return englishText(id).contains("by banishing the above cards you control") || contactEitherField(id)
                 || englishText(id).contains("by shuffling the above cards you control into the Deck")                       // Neos
-                || englishText(id).contains("by returning the above cards you control to the Deck");                        // Gaiodiaz
+                || englishText(id).contains("by returning the above cards you control to the Deck")                         // Gaiodiaz
+                || englishText(id).contains("by sending 2 Level 5 or higher monsters you control");                         // Ultimaya Tzolkin
+    }
+
+    /** « Requires 3 Tributes from either side of the field to Normal Summon » (Râ Mode Sphère). */
+    public static synchronized boolean tributesEitherSide(long id) {
+        return englishText(id).contains("Tributes from either side of the field to Normal Summon");
     }
 
     public static synchronized boolean handSynchroPartner(long id) {
@@ -106,7 +112,7 @@ public final class ClientCardData {
 
     /** Ulevo, Meteo the Matchless, Xexex, Eternia : Invoqués seulement avec 3 Sacrifices, jamais Posés (le serveur le revérifie). */
     public static synchronized boolean mustTributeThree(long id) {
-        return englishText(id).contains("must be Tribute Summoned by offering 3") || englishText(id).contains("must be Tribute Summoned by Tributing 3")
+        return englishText(id).contains("must be Tribute Summoned by offering 3") || tributesEitherSide(id) || englishText(id).contains("must be Tribute Summoned by Tributing 3")
                 || englishText(id).matches("(?s).*Requires 3 (\"[^\"]+\" )?Tributes to Normal Summon.*");      // Obelisk, Hercules
     }
 

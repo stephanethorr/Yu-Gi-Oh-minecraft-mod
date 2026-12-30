@@ -146,7 +146,7 @@ final class CrosScriptsH {
         // Deskbot 004
         add(r, 22227683L,
                 on("circuit", QUICK).allowedInDamageStep()
-                        .condition(ctx -> monsterUp(ctx.source()) && ctx.state().damageTiming() == com.ygocraft.engine.phase.DamageStepTiming.CALCULATION
+                        .condition(ctx -> monsterUp(ctx.source()) && ctx.state().damageTiming() == com.ygocraft.engine.phase.DamageStepTiming.BEFORE_CALCULATION
                                 && battlingOpponent(ctx) && ctx.cardCounter(ctx.source(), "battle") != battleKey(ctx)
                                 && deck(ctx).stream().anyMatch(c -> deskbot(c) && !Filters.hasName(c, "Deskbot 004") && ctx.canReachGraveyard(c)))
                         .cost(Cost.of(ctx -> ctx.cardCounter(ctx.source(), "battle") != battleKey(ctx),
@@ -218,7 +218,7 @@ final class CrosScriptsH {
                         .resolve(CrosScriptsH::clearWingResolve));
 
         // Sea Dragoons of Draconia (effet Pendule)
-        add(r, 82114013L, on("tide", TRIGGER).optional().hardOncePerTurn().specialSummons().allowedInDamageStep()
+        add(r, 82114013L, on("pend_tide", TRIGGER).optional().hardOncePerTurn().specialSummons().allowedInDamageStep()
                 .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.byBattle()
                         && ctx.state().player(ctx.controller()).pendulumScales().contains(ctx.source()))
                 .condition(ctx -> ctx.state().player(ctx.controller()).pendulumScales().contains(ctx.source()) && room(ctx)
@@ -248,14 +248,18 @@ final class CrosScriptsH {
                                 ctx.setCardCounter(t, "rebone", ctx.source().uid + 1);
                             }
                         }),
-                on("left", CONTINUOUS).onEvent((ctx, e) -> {
-                    if (!(e instanceof DuelEvent.CardMoved m) || !m.from().isOnField() || m.to().isOnField()) return;
-                    if (m.uid() == ctx.source().uid) {
-                        int uid = ctx.previousCardCounter(ctx.source(), "linked") - 1;
-                        CardInstance t = uid < 0 ? null : ctx.state().card(uid);
-                        if (t != null && t.zone() == ZoneType.MONSTER_ZONE && ctx.cardCounter(t, "rebone") == ctx.source().uid + 1) ctx.banish(t);
-                    } else if (up(ctx.source()) && ctx.cardCounter(ctx.source(), "linked") == m.uid() + 1) ctx.destroy(ctx.source());
-                }));
+                // Comme Soul Resurrection : déclencheurs obligatoires (le Piège peut avoir quitté le Terrain pour n'importe où).
+                on("left", TRIGGER).threatensMonsters(EffectParts.MonsterThreat.ANY_MONSTER)
+                        .when((ctx, e) -> e instanceof DuelEvent.CardMoved m && m.uid() == ctx.source().uid && m.from().isOnField() && !m.to().isOnField())
+                        .resolve(ctx -> {
+                            int uid = ctx.previousCardCounter(ctx.source(), "linked") - 1;
+                            CardInstance t = uid < 0 ? null : ctx.state().card(uid);
+                            if (t != null && t.zone() == ZoneType.MONSTER_ZONE && ctx.cardCounter(t, "rebone") == ctx.source().uid + 1) ctx.banish(t);
+                        }),
+                on("monster_left", TRIGGER)
+                        .when((ctx, e) -> up(ctx.source()) && e instanceof DuelEvent.CardMoved m && m.from() == ZoneType.MONSTER_ZONE
+                                && ctx.cardCounter(ctx.source(), "linked") == m.uid() + 1)
+                        .resolve(ctx -> { if (ctx.source().zone().isOnField()) ctx.destroy(ctx.source()); }));
 
         // Pendulum Rising
         add(r, 74926274L, on("activate", CARD_ACTIVATION).hardOncePerTurn().specialSummons()

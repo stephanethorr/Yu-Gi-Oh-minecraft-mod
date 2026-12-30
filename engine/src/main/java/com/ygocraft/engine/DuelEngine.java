@@ -5180,6 +5180,17 @@ public final class DuelEngine {
         if (both) battleDamageTo(DuelState.opponentOf(player), amount, sourceUid);
     }
 
+    /** Half Unbreak : les dommages de {@code player} impliquant {@code a} ou {@code b} sont divisés par 2 (arrondi au supérieur). */
+    private int halvedForOwn(int player, int amount, CardInstance a, CardInstance b) {
+        for (Object[] f : floatingRestrictions) {
+            if ((int) f[0] < state.turnNumber() || f[1] != EffectParts.RestrictionKind.HALVE_OWN_BATTLE_DAMAGE_WITH || (int) f[4] != player) continue;
+            Ctx c = new Ctx((CardInstance) f[3], player, List.of());
+            var filter = (EffectParts.CardFilter) f[2];
+            if (a != null && filter.test(c, a) || b != null && filter.test(c, b)) amount = (amount + 1) / 2;
+        }
+        return amount;
+    }
+
     private void battleDamageTo(int player, int amount, int sourceUid) {
         if (battlerRule(player, EffectParts.RestrictionKind.REFLECT_BATTLE_DAMAGE)) player = DuelState.opponentOf(player);   // Amazoness Swords Woman
         else if (reflecting(player)) player = DuelState.opponentOf(player);                                                  // Dimension Wall
@@ -5190,6 +5201,8 @@ public final class DuelEngine {
         if (damageBlocked(player, state.card(sourceUid), true)) return;                                          // Spirit Barrier
         if (damageToLp(player, false)) { if (amount > 0 && !noBattleDamage[player]) changeLp(player, amount); return; }   // Rainbow Life
         if (halvedBattleDamage[player] || halvedBattleTurn[player] == state.turnNumber() || halvedAllDamage[player] == state.turnNumber()) amount /= 2;
+        if (pendingAttack != null) amount = halvedForOwn(player, amount, state.card(pendingAttack[0]),
+                pendingAttack[1] == Action.DeclareAttack.DIRECT ? null : state.card(pendingAttack[1]));
         if (amount <= 0 || noBattleDamage[player]) return;                 // ex. Kuriboh
         if (nextBattleDamageZero[player] == state.turnNumber()) { nextBattleDamageZero[player] = 0; return; }   // Mistral
         if (pendingAttack != null && sourceUid == pendingAttack[0]
@@ -7235,12 +7248,7 @@ public final class DuelEngine {
             if (a > d && piercing(atk)) out[defender] = a - d;
             else if (a < d) out[attacker] = d - a;
         }
-        for (Object[] f : floatingRestrictions) {                                        // Half Unbreak : les dommages de SON joueur
-            if ((int) f[0] < state.turnNumber() || f[1] != EffectParts.RestrictionKind.HALVE_OWN_BATTLE_DAMAGE_WITH) continue;
-            Ctx c = new Ctx((CardInstance) f[3], (int) f[4], List.of());
-            var filter = (EffectParts.CardFilter) f[2];
-            if (filter.test(c, atk) || def != null && filter.test(c, def)) out[(int) f[4]] = (out[(int) f[4]] + 1) / 2;
-        }
+        for (int p = 0; p < 2; p++) out[p] = halvedForOwn(p, out[p], atk, def);
         for (int n = restrictions(atk, EffectParts.RestrictionKind.HALVE_BATTLE_DAMAGE_DEALT); n > 0; n--) out[defender] /= 2;
         if (def != null) for (int n = restrictions(def, EffectParts.RestrictionKind.HALVE_BATTLE_DAMAGE_DEALT); n > 0; n--) out[attacker] /= 2;
         if (out[defender] > 0 && restricted(atk, EffectParts.RestrictionKind.BATTLE_DAMAGE_DEALT_IS_1000)) out[defender] = 1000;

@@ -49,7 +49,7 @@ final class DpbcScriptsH {
         return ctx.state().player(ctx.controller()).extraDeck().stream().filter(c -> synchro(c)
                 && (Filters.isArchetype(c, "Power Tool") || c.data.monster().race() == MonsterRace.DRAGON
                         && (c.data.monster().level() == 7 || c.data.monster().level() == 8))
-                && ctx.canBeSpecialSummoned(c)).toList();
+                && ctx.canBeSpecialSummonedFromExtra(c)).toList();
     }
 
     private static boolean shielded(EffectContext ctx) {
@@ -88,7 +88,7 @@ final class DpbcScriptsH {
                             List<CardInstance> found = tzolkinCalls(ctx);
                             if (found.isEmpty()) return;
                             CardInstance c = ctx.select("ygocraft.select.special_summon", found, 1, 1).getFirst();
-                            ctx.specialSummon(c, ctx.controller(), ctx.choosePosition(c));
+                            ctx.specialSummonFromExtra(c, ctx.choosePosition(c));
                         }),
                 on("no_attack_on", CONTINUOUS).restriction(RestrictionKind.CANNOT_BE_ATTACK_TARGET,
                         (ctx, c) -> c == ctx.source() && shielded(ctx)),

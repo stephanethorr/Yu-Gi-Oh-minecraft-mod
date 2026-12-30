@@ -1305,7 +1305,11 @@ public final class DuelScreen extends Screen {
             if (lent && tributes == 1) { mine.clear(); mine.add(c.uid()); instead = false; break; }
             if (lent || c.zone() == ZoneType.MONSTER_ZONE && c.controller() != duel.bottomPlayer()       // Stormforth : au choix
                     && duel.view().markersOf(c.uid()).stream().anyMatch(m -> m.key().equals(DuelView.Marker.STORM_TRIBUTE))) mine.add(c.uid());
-            if (c.controller() != duel.bottomPlayer()) continue;
+            if (c.controller() != duel.bottomPlayer()) {
+                if (c.zone() == ZoneType.MONSTER_ZONE && card != null && !card.hidden() && ClientCardData.tributesEitherSide(card.cardId()))
+                    mine.add(c.uid());                                   // Râ Mode Sphère : 3 d'un même côté (le serveur le vérifie)
+                continue;
+            }
             if (c.zone() == ZoneType.MONSTER_ZONE) mine.add(c.uid());
             else if (!set && card != null && !card.hidden() && c.zone() == ZoneType.SPELL_TRAP_ZONE && c.faceUp()
                     && ClientCardData.tributedInstead(c.cardId(), card.cardId()) && duel.view().markersOf(c.uid()).stream()
@@ -1689,7 +1693,7 @@ public final class DuelScreen extends Screen {
         DuelView v = duel.view();
         CardView card = duel.card(extraUid);
         CardInfo info = card == null || card.hidden() ? null : info(card.cardId());
-        boolean contact = info != null && "fusion".equals(info.subtype()) && ClientCardData.contactFusion(card.cardId());   // XYZ-Dragon Cannon
+        boolean contact = info != null && ("fusion".equals(info.subtype()) || "synchro".equals(info.subtype())) && ClientCardData.contactFusion(card.cardId());   // XYZ-Dragon Cannon
         boolean procedure = contact || info != null && java.util.Set.of("synchro", "xyz", "link").contains(info.subtype());
         if (!procedure || p == null || p.kind() != PromptKind.OPEN || !v.phase().startsWith("MAIN")) return;   // simple consultation
         Set<Integer> mine = new HashSet<>();
