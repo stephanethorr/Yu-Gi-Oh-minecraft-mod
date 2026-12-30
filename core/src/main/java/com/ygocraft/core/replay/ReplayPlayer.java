@@ -20,6 +20,10 @@ public final class ReplayPlayer {
     /** {@code diverged} : le mod a changé depuis l'enregistrement ; les images s'arrêtent avant la divergence. */
     public record Result(List<Frame> frames, boolean diverged) {}
 
+    private static DuelView seen(DuelView camp0, DuelView camp1, int viewer) {
+        return viewer == 0 ? ReplayViews.reveal(camp0, camp1) : ReplayViews.reveal(camp1, camp0);
+    }
+
     public static Result play(Replay r, CardRepository cards, CardScriptRegistry scripts) {
         List<Frame> frames = new ArrayList<>();
         try {
@@ -27,12 +31,12 @@ public final class ReplayPlayer {
             var d = r.decks();
             var events = d.size() == 4 ? engine.startTag(d.subList(0, 2), d.subList(2, 4), r.firstPlayer())
                     : engine.start(d.get(0), d.get(1), r.firstPlayer());
-            frames.add(new Frame(engine.viewFor(r.viewer()), List.copyOf(events)));
+            frames.add(new Frame(seen(engine.viewFor(0), engine.viewFor(1), r.viewer()), List.copyOf(events)));
             for (Replay.Step step : r.steps()) {
                 SubmitResult result = engine.submit(step.player(), step.action());
                 DuelView view0 = engine.viewFor(0), view1 = engine.viewFor(1);
                 if (Replay.check(view0, view1) != step.check()) return new Result(frames, true);
-                DuelView view = r.viewer() == 0 ? view0 : view1;
+                DuelView view = seen(view0, view1, r.viewer());
                 if (!result.events().isEmpty() || !view.equals(frames.getLast().view()))
                     frames.add(new Frame(view, List.copyOf(result.events())));
             }

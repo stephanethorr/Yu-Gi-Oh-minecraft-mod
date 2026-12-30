@@ -27,3 +27,4 @@ ui_inventaire_fr
 81_hologrammes
 82_hologrammes
 places_
+92_replay

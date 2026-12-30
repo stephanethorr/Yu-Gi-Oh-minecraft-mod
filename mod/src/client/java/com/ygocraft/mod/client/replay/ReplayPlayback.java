@@ -4,6 +4,8 @@ import com.ygocraft.core.duel.DuelSession;
 import com.ygocraft.core.protocol.Message;
 import com.ygocraft.core.replay.FavoriteReplay;
 import com.ygocraft.core.replay.ReplayOp;
+import com.ygocraft.core.replay.ReplayViews;
+import com.ygocraft.engine.state.DuelView;
 import com.ygocraft.mod.client.network.YgoClientNetworking;
 import com.ygocraft.mod.client.screen.DuelScreen;
 import net.minecraft.client.Minecraft;
@@ -22,6 +24,7 @@ public final class ReplayPlayback {
     private static List<Integer> turns = List.of();
     private static int index;
     private static boolean kept;
+    private static boolean showMine = true, showTheirs = true;           // gardé d'une relecture à l'autre
     private static Message.DuelOpened receiving;
     private static final List<Message.DuelSnapshot> received = new ArrayList<>();
 
@@ -62,7 +65,28 @@ public final class ReplayPlayback {
 
     public static void control(int op) {
         if (replay == null) return;
-        int target = ReplayOp.target(op, index, turns);
+        goTo(ReplayOp.target(op, index, turns));
+    }
+
+    public static void seek(int target) {
+        if (replay != null) goTo(Math.clamp(target, 0, turns.size() - 1));
+    }
+
+    public static boolean showMine() { return showMine; }
+
+    public static boolean showTheirs() { return showTheirs; }
+
+    public static void toggleMine() {
+        showMine = !showMine;
+        if (replay != null) show(false, false);
+    }
+
+    public static void toggleTheirs() {
+        showTheirs = !showTheirs;
+        if (replay != null) show(false, false);
+    }
+
+    private static void goTo(int target) {
         if (target == index) return;
         boolean forward = target == index + 1;
         index = target;
@@ -74,7 +98,8 @@ public final class ReplayPlayback {
         var frame = replay.frames().get(index);
         String id = replay.opened().duelId();
         if (reopen) duel.apply(replay.opened());
-        duel.apply(new Message.DuelSnapshot(id, index, frame.view(), animate ? frame.events() : List.of()));
+        DuelView view = ReplayViews.hide(frame.view(), -2 - replay.opened().seat(), showMine, showTheirs);
+        duel.apply(new Message.DuelSnapshot(id, index, view, animate ? frame.events() : List.of()));
         duel.apply(new Message.DuelPrompt(id, index, Message.PromptKind.WAIT, -1,
                 (index + 1) + "/" + replay.frames().size(), false, List.of(), 0));
     }

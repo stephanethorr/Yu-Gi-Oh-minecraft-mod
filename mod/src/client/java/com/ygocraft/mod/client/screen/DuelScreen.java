@@ -909,7 +909,12 @@ public final class DuelScreen extends Screen {
         DuelPrompt prompt = duel.prompt();
         Rect box = layout.promptBox;
         if (duel.isReplay()) {
-            replayControls.draw(g, font, box, prompt, transparent(),
+            if (prompt != null && prompt.seq() != promptSeq) {      // autre image : une pile ouverte ne vaut plus
+                promptSeq = prompt.seq();
+                if (mode == Mode.PILE_VIEW) endPick();
+            }
+            actionTop = layout.actionArea.y() + layout.actionArea.h() - (v.isTag() ? 54 : 36);
+            replayControls.draw(g, font, layout, prompt, transparent(),
                     (r, label, press) -> buttons.add(new UiButton(r, label, press)));
             return;
         }
@@ -1904,7 +1909,7 @@ public final class DuelScreen extends Screen {
         if (cards.isEmpty()) return;
         Map<Integer, Long> shown = new LinkedHashMap<>();
         for (CardView c : cards) shown.put(c.uid(), c.cardId());
-        String key = zone == ZoneType.EXTRA_DECK ? "ygocraft.ui.pile.extra_opp"
+        String key = zone == ZoneType.EXTRA_DECK ? "ygocraft.ui.pile.extra_" + (duel.isReplay() ? mine ? "replay_mine" : "replay_opp" : "opp")
                 : (zone == ZoneType.GRAVEYARD ? "ygocraft.ui.pile.graveyard_" : "ygocraft.ui.pile.banished_") + (mine ? "mine" : "opp");
         showPile(shown, Component.translatable(key, cards.size()));
     }
@@ -2050,6 +2055,7 @@ public final class DuelScreen extends Screen {
             return true;
         }
         if (revealRect != null && revealRect.contains(x, y)) { reveals.pollFirst(); return true; }   // carte révélée : fermer
+        if (duel.isReplay() && replayControls.click(x, y)) return true;
         if (mode == Mode.PENDULUM_ZONE) { clickZone(x, y); return true; }
         if (mode == Mode.PILE_VIEW) {                                 // consultation : un clic hors du panneau le ferme
             for (Map.Entry<Integer, Rect> e : selectRects.entrySet())     // clic sur une carte = son détail reste affiché
@@ -2079,7 +2085,10 @@ public final class DuelScreen extends Screen {
         }
         // terrain accessible (même pendant un choix) : Extra Deck, Cimetières, bannies
         Rect extraPile = layout.slot(true, ZoneType.EXTRA_DECK, 0);
-        if (extraPile != null && extraPile.contains(x, y)) { openExtraDeck(); return true; }
+        if (extraPile != null && extraPile.contains(x, y)) {
+            if (duel.isReplay()) openPile(true, ZoneType.EXTRA_DECK); else openExtraDeck();
+            return true;
+        }
         if (clickPile(x, y)) return true;
         for (Map.Entry<Integer, Rect> e : cardRects.entrySet()) {
             if (!e.getValue().contains(x, y)) continue;
