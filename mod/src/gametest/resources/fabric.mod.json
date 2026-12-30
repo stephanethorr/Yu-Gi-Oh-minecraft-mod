@@ -5,7 +5,7 @@
   "name": "YGOCraft client tests",
   "environment": "client",
   "entrypoints": {
-    "fabric-client-gametest": ["com.ygocraft.gametest.DuelScreenClientTest", "com.ygocraft.gametest.ThemeClientTest", "com.ygocraft.gametest.TutorialClientTest", "com.ygocraft.gametest.ReplayClientTest", "com.ygocraft.gametest.HologramClientTest", "com.ygocraft.gametest.PlacesClientTest", "com.ygocraft.gametest.ShadowClientTest", "com.ygocraft.gametest.AddonClientTest"]
+    "fabric-client-gametest": ["com.ygocraft.gametest.DuelScreenClientTest", "com.ygocraft.gametest.ThemeClientTest", "com.ygocraft.gametest.TutorialClientTest", "com.ygocraft.gametest.ReplayClientTest", "com.ygocraft.gametest.HologramClientTest", "com.ygocraft.gametest.PlacesClientTest", "com.ygocraft.gametest.ShadowClientTest"]
   },
   "depends": {
     "ygocraft": "*"

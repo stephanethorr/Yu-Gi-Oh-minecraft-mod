@@ -1,7 +1,7 @@
 # Faire un add-on YGOCraft
 
 Trois niveaux, du plus simple au plus puissant. Tout ce qui suit est montré par l'add-on [`examples/addon`](../examples/addon),
-chargé par les serveurs de test de la CI. (Les plugins Bukkit/Paper ne sont pas possibles : YGOCraft est un mod Fabric.)
+chargé par le serveur de test de la CI. (Les plugins Bukkit/Paper ne sont pas possibles : YGOCraft est un mod Fabric.)
 
 ## 1. Datapack (aucun code)
 
