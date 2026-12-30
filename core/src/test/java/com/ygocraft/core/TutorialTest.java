@@ -82,6 +82,16 @@ class TutorialTest {
     }
 
     @Test
+    void recompenseUneSeuleFoisParLecon() {
+        var p = new com.ygocraft.core.profile.PlayerProfile(java.util.UUID.randomUUID());
+        long max = 1_000_000;
+        assertEquals(Tutorial.REWARD, Tutorial.reward(p, Lesson.SUMMON, max));
+        assertEquals(0, Tutorial.reward(p, Lesson.SUMMON, max));
+        assertEquals(Tutorial.REWARD, Tutorial.reward(p, Lesson.CHAIN, max));
+        assertEquals(2 * Tutorial.REWARD, p.wallet());
+    }
+
+    @Test
     void invoquer() {
         start(Lesson.SUMMON);
         play(new Action.NormalSummon(mine("Celtic Guardian").uid, List.of()));

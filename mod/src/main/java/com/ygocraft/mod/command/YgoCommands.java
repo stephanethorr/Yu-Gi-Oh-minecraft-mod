@@ -140,7 +140,8 @@ public final class YgoCommands {
     /** {@code /ygo tutorial} : la liste cliquable des leçons ; {@code /ygo tutorial <leçon>} : en lance une. */
     private static com.mojang.brigadier.builder.LiteralArgumentBuilder<CommandSourceStack> tutorialCommand() {
         var root = Commands.literal("tutorial").executes(ctx -> {
-            ctx.getSource().sendSuccess(() -> Component.translatable("ygocraft.tutorial.list"), false);
+            ctx.getSource().sendSuccess(() -> Component.translatable("ygocraft.tutorial.list",
+                    com.ygocraft.core.tutorial.Tutorial.REWARD), false);
             for (var lesson : com.ygocraft.core.tutorial.Tutorial.Lesson.values()) {
                 Component start = Component.translatable("ygocraft.tutorial.start").withStyle(st -> st.withColor(0x55FF55)
                         .withUnderlined(true).withClickEvent(new net.minecraft.network.chat.ClickEvent.RunCommand("ygo tutorial " + lesson.id())));

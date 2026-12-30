@@ -709,7 +709,12 @@ public final class DuelManager {
     /** Fin d'un duel : récompenses (EconomyRules, anti-farm) et événement DUEL_ENDED. Appelé une seule fois. */
     private void finishDuel(DuelSession s) {
         UUID[] seats = seatsOf.remove(s.id());
-        if (seats == null || tutorials.containsKey(s.id())) return;
+        if (seats == null) return;
+        var lesson = tutorials.get(s.id());
+        if (lesson != null) {                                        // duel guidé : seule récompense, une fois par leçon
+            if (s.engine().state().winner() == 0 && !"deck_out".equals(s.engine().state().endReason())) rewardTutorial(seats[0], lesson);
+            return;
+        }
         var st = s.engine().state();
         int winner = st.winner();
         boolean vsBot = botOf.containsKey(s.id()), draw = winner == 2;
@@ -740,6 +745,17 @@ public final class DuelManager {
         UUID winnerId = winner == 0 || winner == 1 ? seats[winner] : null;
         com.ygocraft.mod.api.YgoEvents.DUEL_ENDED.invoker().onEnd(s.id(), winnerId, st.endReason());
     }
+    private void rewardTutorial(UUID player, com.ygocraft.core.tutorial.Tutorial.Lesson lesson) {
+        var profile = com.ygocraft.mod.profile.ProfileManager.get().online(player).orElse(null);
+        ServerPlayer p = server == null ? null : server.getPlayerList().getPlayer(player);
+        if (profile == null || p == null) return;
+        long added = com.ygocraft.core.tutorial.Tutorial.reward(profile, lesson,
+                com.ygocraft.mod.config.ServerConfigLoader.get().economy().maxBalance());
+        if (added > 0) p.sendSystemMessage(Component.translatable("ygocraft.economy.reward", added,
+                com.ygocraft.mod.profile.EconomyService.currencyName(p), Component.translatable("ygocraft.tutorial.reward"),
+                profile.wallet()).withStyle(st -> st.withColor(0xFFD54F)));
+    }
+
     /** Points (et parfois un booster scellé) selon le niveau du duelliste battu, dans la limite quotidienne. */
     private void rewardWanderingWin(UUID player, BotDifficulty level, boolean won, int turns, boolean surrendered) {
         if (level == null) return;

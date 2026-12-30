@@ -1,5 +1,7 @@
 package com.ygocraft.core.tutorial;
 
+import com.ygocraft.core.profile.PlayerProfile;
+import com.ygocraft.core.profile.ProfileGrants;
 import com.ygocraft.engine.DuelConfig;
 import com.ygocraft.engine.DuelDeck;
 import com.ygocraft.engine.DuelEngine;
@@ -14,6 +16,7 @@ import com.ygocraft.engine.state.ZoneType;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.function.Predicate;
 
 /**
@@ -32,6 +35,21 @@ public final class Tutorial {
 
     /** Une consigne, et la condition (vue du joueur) qui la valide. */
     public record Step(String key, Predicate<DuelView> done) {}
+
+    /** Points gagnés à la première réussite de chaque leçon. */
+    public static final long REWARD = 50;
+
+    /** Verse la récompense une seule fois par joueur et par leçon. @return points réellement crédités (0 si déjà reçue) */
+    public static long reward(PlayerProfile p, Lesson lesson, long maxBalance) {
+        p.lock().lock();
+        try {
+            long before = p.wallet();
+            ProfileGrants.apply(p, "ygocraft:tutorial/" + lesson.id(), REWARD, Map.of(), Map.of(), maxBalance, c -> false, b -> false);
+            return p.wallet() - before;
+        } finally {
+            p.lock().unlock();
+        }
+    }
 
     public enum Lesson {
         SUMMON(1900, deck(CELTIC, SKULL, SOLDIER, IMP, ELF), deck(HINOTAMA, ELF, ELF, ELF, ELF),
