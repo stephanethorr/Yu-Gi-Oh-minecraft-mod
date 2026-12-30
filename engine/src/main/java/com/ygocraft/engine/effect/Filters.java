@@ -80,6 +80,7 @@ public final class Filters {
         return c.data.name().contains(x)
                 || x.equals("Gishki") && c.data.name().contains("Evigishki")       // noms composés du même archétype
                 || x.equals("Gusto") && c.data.name().contains("Daigusto")
+                || x.equals("Yosenju") && c.data.name().contains("Mayosenju")        // 魔妖仙獣
                 || x.equals("Noble Knight") && c.data.name().contains("Ignoble Knight")
                 || x.equals("Qli") && (c.data.name().contains("Apoqliphort") || c.data.name().equals("Saqlifice"))   // クリフォート
                 || t.contains("always treated as a \"" + x + "\" card") || t.contains("always treated as an \"" + x + "\" card");
