@@ -75,6 +75,9 @@ public final class ShadowRealm {
         });
     }
 
+    /** Un duel perdu contre un duelliste errant envoie 1 fois sur {@code duelLossOdds} (le test client met 1). */
+    public static int duelLossOdds = 4;
+
     public static boolean inRealm(ServerPlayer p) { return p.level().dimension().equals(DIMENSION); }
 
     private static ShadowRules.Settings settings() { return ServerConfigLoader.get().shadow(); }
@@ -128,6 +131,7 @@ public final class ShadowRealm {
         Vec3 arrival = safeArrival(realm);
         s = new ShadowStore.Prisoner(true, s.dim(), s.x(), s.y(), s.z(), s.yaw(), s.pitch(), arrival.x, arrival.y, arrival.z, 0);
         ShadowStore.put(server, p.getUUID(), s);
+        FragmentExit.takeAll(p);
         teleport(p, realm, arrival, p.getYRot(), 0);
         p.sendSystemMessage(Component.translatable("ygocraft.shadow.arrived").withStyle(st -> st.withColor(0xB39DDB)));
         explain(p);
@@ -172,6 +176,7 @@ public final class ShadowRealm {
         MinecraftServer server = p.level().getServer();
         ShadowStore.put(server, p.getUUID(), null);
         GuardianExit.removeCompass(p);
+        FragmentExit.takeAll(p);
         Identifier dim = Identifier.tryParse(s.dim());
         ServerLevel level = s.dim().isEmpty() || dim == null ? null
                 : server.getLevel(ResourceKey.create(Registries.DIMENSION, dim));

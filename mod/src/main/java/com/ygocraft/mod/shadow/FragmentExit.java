@@ -45,6 +45,16 @@ public final class FragmentExit implements ShadowExit {
     }
 
     /**
+     * Aucune réserve : les fragments sont repris à l'arrivée (on ne sort pas avec ceux d'une visite d'avant) et au
+     * départ (le surplus), dans l'inventaire et le coffre de l'End.
+     */
+    static void takeAll(ServerPlayer player) {
+        for (net.minecraft.world.Container c : new net.minecraft.world.Container[]{player.getInventory(), player.getEnderChestInventory()})
+            for (int i = 0; i < c.getContainerSize(); i++)
+                if (c.getItem(i).is(SOUL_FRAGMENT)) c.setItem(i, ItemStack.EMPTY);
+    }
+
+    /**
      * Le joueur tend un fragment au Gardien. @return vrai si ce geste le concernait (libéré, ou pas encore assez de
      * fragments) ; faux s'il faut plutôt lancer le duel
      */

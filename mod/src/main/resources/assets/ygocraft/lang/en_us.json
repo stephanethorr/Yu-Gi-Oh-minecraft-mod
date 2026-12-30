@@ -2458,7 +2458,7 @@
   "ygocraft.shadow.dir.sw": "to the south-west",
   "ygocraft.config.tab.shadow_realm": "Shadows",
   "ygocraft.config.s.shadow_realm.enabled": "Shadow Realm",
-  "ygocraft.config.s.shadow_realm.enabled.desc": "Losing a duel to a wandering duelist sends you there.",
+  "ygocraft.config.s.shadow_realm.enabled.desc": "Losing a duel to a wandering duelist sends you there (1 time out of 4).",
   "ygocraft.config.s.shadow_realm.guardian_exit": "Guardian exit",
   "ygocraft.config.s.shadow_realm.guardian_exit.desc": "Beating a sanctuary Guardian brings the player back.",
   "ygocraft.config.s.shadow_realm.timed_exit": "Timed exit",

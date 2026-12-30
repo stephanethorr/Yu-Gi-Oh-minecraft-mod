@@ -1941,6 +1941,7 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
         boolean inDuel = world.getServer().computeOnServer(server -> ((com.ygocraft.mod.entity.DuelistEntity)
                 server.getPlayerList().getPlayers().getFirst().level().getEntity(duelistId)).isInDuel());
         if (!inDuel) throw new AssertionError("Le duelliste doit être marqué en duel");
+        com.ygocraft.mod.shadow.ShadowRealm.duelLossOdds = 1;                       // le hasard fausserait la vérification
         world.getServer().runOnServer(server -> DuelManager.get().forfeit(server.getPlayerList().getPlayers().getFirst()));
         ctx.waitTicks(40);
         boolean free = world.getServer().computeOnServer(server -> !((com.ygocraft.mod.entity.DuelistEntity)
@@ -1951,6 +1952,7 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
                 com.ygocraft.mod.shadow.ShadowRealm.adminReturn(server.getPlayerList().getPlayers().getFirst()));
         if (!"ygocraft.shadow.admin.returned".equals(cancelled))
             throw new AssertionError("Défaite contre un errant : envoi au royaume attendu, " + cancelled);
+        com.ygocraft.mod.shadow.ShadowRealm.duelLossOdds = 4;
         ctx.setScreen(() -> null);
         world.getServer().runOnServer(server -> server.getPlayerList().getPlayers().getFirst().level().getEntity(duelistId).discard());
         villageSection(ctx, world);

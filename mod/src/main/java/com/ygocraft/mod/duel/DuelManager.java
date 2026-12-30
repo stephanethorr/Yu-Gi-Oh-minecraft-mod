@@ -804,7 +804,8 @@ public final class DuelManager {
         if (wanderingDuels.contains(s.id())) {                       // victoire contre un duelliste errant
             int human = seats[0].equals(botOf.get(s.id())) ? 1 : 0;
             rewardWanderingWin(seats[human], botLevel(s.id()), winner == human, st.turnNumber(), surrendered, biomeDuels.get(s.id()));
-            if (server != null && !draw && winner != human)         // perdu (abandon compris) : au Royaume des ombres
+            if (server != null && !draw && winner != human           // perdu (abandon compris) : 1 chance sur 4 d'aller au Royaume
+                    && java.util.concurrent.ThreadLocalRandom.current().nextInt(com.ygocraft.mod.shadow.ShadowRealm.duelLossOdds) == 0)
                 com.ygocraft.mod.shadow.ShadowRealm.sendToShadowRealm(server, seats[human], "duel_lost");
         }
         if (server != null && winner == 0 && guardianDuels.contains(s.id()))

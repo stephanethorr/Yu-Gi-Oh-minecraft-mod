@@ -216,21 +216,22 @@ public final class ShadowArt {
             ItemArt.png(assets.resolve("textures/block/" + file + ".png"), img);
             ItemArt.write(assets.resolve("textures/block/" + file + ".png.mcmeta"), "{\n  \"animation\": {\"frametime\": 3}\n}\n");
         }
+        // le seau est celui du jeu (modèle) : on ne dessine que le liquide, aux mêmes pixels que dans le seau d'eau
+        String[] liquid = {".....ccffff.....", "...cabeddbbac...", "...aeggedgdea...", ".....adeeda....."};
         Sheet s = new Sheet(16);
-        int edge = argb(0x3C3C42, 0), steel = argb(0x8C8C94, 0), shine = argb(0xC4C4CC, 0);
-        for (int y = 5; y < 15; y++) {
-            int inset = (y - 5) / 3;
-            s.fill(3 + inset, y, 10 - 2 * inset, 1, steel);
-            s.px(3 + inset, y, edge);
-            s.px(12 - inset, y, edge);
-            s.px(5 + inset / 2, y, shine);
-        }
-        s.fill(6, 14, 4, 1, edge);
-        s.fill(3, 4, 10, 2, edge);
-        s.fill(4, 4, 8, 2, 0xFF000000 | light);
-        s.fill(5, 5, 6, 1, 0xFF000000 | dark);
-        for (int x = 4; x < 12; x++) s.px(x, x == 4 || x == 11 ? 2 : 1, edge);
+        for (int y = 0; y < liquid.length; y++)
+            for (int x = 0; x < 16; x++) {
+                int tone = liquid[y].charAt(x) - 'a';                                   // a = le plus sombre, g = le reflet
+                if (tone >= 0) s.px(x, y + 2, 0xFF000000 | blend(dark, light, tone / 4.0));
+            }
         ItemArt.png(assets.resolve("textures/item/" + name + "_bucket.png"), s.img);
+    }
+
+    private static int blend(int a, int b, double t) {
+        int rgb = 0;
+        for (int shift = 16; shift >= 0; shift -= 8)
+            rgb |= Math.clamp(Math.round((a >> shift & 255) * (1 - t) + (b >> shift & 255) * t), 0, 255) << shift;
+        return rgb;
     }
 
     private static int mix(int a, int b) { return ((a >> 1) & 0x7F7F7F) + ((b >> 1) & 0x7F7F7F); }

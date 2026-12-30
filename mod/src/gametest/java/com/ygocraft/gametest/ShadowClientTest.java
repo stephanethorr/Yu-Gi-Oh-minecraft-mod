@@ -82,6 +82,7 @@ public final class ShadowClientTest implements FabricClientGameTest {
         ctx.waitTicks(140);
         check(!world.getServer().computeOnServer(s -> ShadowRealm.inRealm(player(s))), "bot d'entraînement : pas d'envoi");
 
+        ShadowRealm.duelLossOdds = 1;                                                // le hasard fausserait le test
         double[] origin = world.getServer().computeOnServer(s -> {
             ServerPlayer p = player(s);
             var duelist = YgoEntities.spawnDuelist(p.level(), p.blockPosition().offset(2, 0, 0), 0f,
@@ -163,9 +164,13 @@ public final class ShadowClientTest implements FabricClientGameTest {
         world.getServer().runOnServer(s -> ServerConfigLoader.set(original));
 
         // les fragments d'âme : la boussole est prêtée à l'arrivée, cinq fragments remis au Gardien libèrent
+        world.getServer().runOnServer(s -> player(s).getEnderChestInventory().setItem(0,
+                new net.minecraft.world.item.ItemStack(com.ygocraft.mod.shadow.FragmentExit.SOUL_FRAGMENT, 9)));
         world.getServer().runCommand("ygo admin shadow send @p");
         waitRealm(world, true);
         check(world.getServer().computeOnServer(s -> compasses(s) == 1), "boussole des âmes à l'arrivée");
+        check(world.getServer().computeOnServer(s -> player(s).getEnderChestInventory().getItem(0).isEmpty()),
+                "réserve de fragments reprise à l'arrivée");
         world.getServer().runOnServer(s -> {
             ServerPlayer p = player(s);
             var guardian = ShadowGuardianEntity.spawn(p.level(), p.blockPosition().offset(2, 0, 0), 0f);
@@ -179,8 +184,8 @@ public final class ShadowClientTest implements FabricClientGameTest {
             guardian.discard();
         });
         waitRealm(world, false);
-        check(world.getServer().computeOnServer(s -> compasses(s) == 0 && player(s).getMainHandItem().getCount() == 1),
-                "fragments remis : retour, boussole reprise");
+        check(world.getServer().computeOnServer(s -> compasses(s) == 0 && player(s).getMainHandItem().isEmpty()),
+                "fragments remis : retour, boussole et surplus repris");
         world.getServer().runOnServer(s -> player(s).getInventory().setItem(player(s).getInventory().getSelectedSlot(),
                 net.minecraft.world.item.ItemStack.EMPTY));
 
@@ -203,6 +208,40 @@ public final class ShadowClientTest implements FabricClientGameTest {
         world.getServer().waitFor(s -> !guardians(s).isEmpty(), 20 * 30);
         ctx.waitTicks(40);
         ctx.takeScreenshot("sh_01_gardien");
+        // sous le sang, la brume est rouge et non bleue
+        BlockPos dive = world.getServer().computeOnServer(s -> {
+            var p = player(s);
+            var at = p.blockPosition().above(20);
+            BlockPos.betweenClosed(at.offset(-3, -1, -3), at.offset(3, -1, 3)).forEach(b ->
+                    p.level().setBlockAndUpdate(b, com.ygocraft.mod.block.ShadowBlocks.PALE_BRICKS.defaultBlockState()));
+            BlockPos.betweenClosed(at.offset(-3, 0, -3), at.offset(3, 3, 3)).forEach(b ->
+                    p.level().setBlockAndUpdate(b, com.ygocraft.mod.shadow.ShadowFluids.BLOOD.block.defaultBlockState()));
+            BlockPos back = p.blockPosition();
+            p.teleportTo(p.level(), at.getX() + 0.5, at.getY(), at.getZ() + 0.5, java.util.Set.of(), 180f, 20f, true);
+            return back;
+        });
+        ctx.waitTicks(40);
+        ctx.takeScreenshot("sh_01c_sous_le_sang");
+        world.getServer().runOnServer(s -> {
+            var p = player(s);
+            p.teleportTo(p.level(), dive.getX() + 0.5, dive.getY(), dive.getZ() + 0.5, java.util.Set.of(), 180f, 0f, true);
+        });
+        ctx.waitTicks(20);
+        // un spectre tient un coup de poing, même avec Force
+        var hit = world.getServer().computeOnServer(s -> {
+            var p = player(s);
+            var w = YgoEntities.WRAITH.spawn(p.level(), p.blockPosition().offset(3, 1, 0), net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+            float hp = w.getHealth();
+            p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.STRENGTH, 200, 0));
+            p.attack(w);
+            String r = hp + " -> " + w.getHealth() + " alive=" + w.isAlive();
+            boolean ok = hp == 24f && w.isAlive();
+            w.discard();
+            p.removeEffect(net.minecraft.world.effect.MobEffects.STRENGTH);
+            return (ok ? "OK " : "KO ") + r;
+        });
+        System.out.println("[YGOCraft test] spectre : " + hit);
+        check(hit.startsWith("OK"), "spectre tué en un coup : " + hit);
         check(world.getServer().computeOnServer(s -> guardians(s).getFirst().getY() >= player(s).getY() - 2),
                 "le Gardien est sur le sol, pas dessous");
         world.getServer().runOnServer(s -> {
