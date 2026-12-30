@@ -13,7 +13,7 @@ import org.junit.jupiter.api.Test;
 /** Gate Blocker ne bloque que les vrais Compteurs : toute nouvelle clé « shown_ » doit être rangée (COUNTER_KEYS ou affichage seul). */
 class CounterKeysTest {
     /** Valeurs affichées qui ne sont PAS des Compteurs posés sur la carte. */
-    private static final Set<String> DISPLAY_ONLY = Set.of("shown_attribute", "shown_castle", "shown_ekibyo_left",
+    private static final Set<String> DISPLAY_ONLY = Set.of("shown_attribute", "shown_castle", "shown_declared", "shown_ekibyo_left",
             "shown_end_phases", "shown_fog", "shown_messages", "shown_name", "shown_new_attribute", "shown_rising_sun",
             "shown_second_attack", "shown_shield", "shown_type");
 
