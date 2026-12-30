@@ -174,15 +174,10 @@ final class NechScriptsA {
                             String name = ctx.select("ygocraft.select.same_name_model", models, 1, 1).getFirst().data.name();
                             List<CardInstance> two = named(ctx, name).subList(0, 2);
                             List<BattlePosition> pos = two.stream().map(ctx::choosePosition).toList();
-                            List<CardInstance> done = new ArrayList<>();
-                            for (int i = 0; i < 2; i++) {
-                                CardInstance c = two.get(i);
-                                int uid = c.uid;
-                                if (ctx.specialSummon(c, ctx.controller(), pos.get(i))) done.add(ctx.state().card(uid));
-                            }
-                            for (CardInstance c : done) {
-                                ctx.negateEffects(c);
-                                ctx.destroyAtEndPhaseOfTurn(c, ctx.state().turnNumber());
+                            if (ctx.specialSummonTogether(two, ctx.controller(), pos)) for (CardInstance c : two) {
+                                CardInstance summoned = ctx.state().card(c.uid);
+                                ctx.negateEffects(summoned);
+                                ctx.destroyAtEndPhaseOfTurn(summoned, ctx.state().turnNumber());
                             }
                             ctx.shuffleDeck(ctx.controller());
                         }));

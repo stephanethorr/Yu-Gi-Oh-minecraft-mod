@@ -729,4 +729,56 @@ class NechATest {
         assertEquals(lp0, d.lp(0), "protégé par Kuriboh");
         assertEquals(lp1 - 500, d.lp(1), "l'autre subit quand même");
     }
+
+    // ------------------------------------------------------------------ Invocation simultanée
+
+    /** Summon Breaker finit le tour à la 3e OCCASION d'Invocation : Invocation Normale (1) puis les 2 ensemble (2). */
+    @Test
+    void hamsterSummonsBothAtTheSameTime() {
+        RealDuel d = main();
+        field(d, "Summon Breaker", 1);
+        faceUpExtra(d, "Performapal Cheermole", 0);
+        CardInstance a = onDeck(d, "Performapal Cheermole", 0), b = onDeck(d, "Performapal Cheermole", 0);
+        CardInstance ham = d.hand("Rescue Hamster", 0), torrential = d.setCard("Torrential Tribute", 1);
+        normal(d, 0, ham);
+        d.untilOffered(1, torrential);
+        d.ok(1, new Action.Pass());
+        d.passAll();
+        d.activate(0, ham);
+        d.untilOffered(1, torrential);
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, a), "les deux sont là à la même fenêtre");
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, b));
+        d.activate(1, torrential);
+        finish(d);
+        assertNotEquals(ZoneType.MONSTER_ZONE, zone(d, a));
+        assertNotEquals(ZoneType.MONSTER_ZONE, zone(d, b));
+        d.settle();
+        assertEquals(Phase.MAIN1, d.e.state().phase(), "2 occasions seulement : le tour continue");
+        assertEquals(1, d.e.state().turnNumber());
+    }
+
+    @Test
+    void rescueCatSummonsBothAtTheSameTime() {
+        RealDuel d = main();
+        field(d, "Summon Breaker", 1);
+        CardInstance a = onDeck(d, "Des Koala", 0), b = onDeck(d, "Des Koala", 0), cat = d.hand("Rescue Cat", 0);
+        CardInstance torrential = d.setCard("Torrential Tribute", 1);
+        normal(d, 0, cat);
+        d.untilOffered(1, torrential);
+        d.ok(1, new Action.Pass());
+        d.passAll();
+        d.activate(0, cat);
+        d.passAll();
+        finish(d, a, b);
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, a));
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, b));
+        d.settle();
+        assertEquals(Phase.MAIN1, d.e.state().phase(), "2 occasions seulement : le tour continue");
+        assertEquals(1, d.e.state().turnNumber());
+        CardInstance elf = d.grave("Gemini Elf", 0);                // témoin : la 3e occasion finit bien le tour
+        d.activate(0, d.hand("Monster Reborn", 0), elf);
+        finish(d);
+        d.settle();
+        assertTrue(d.e.state().turnNumber() > 1 || d.e.state().phase() == Phase.END, "Summon Breaker : " + d.e.state().phase() + " " + d.decision());
+    }
 }

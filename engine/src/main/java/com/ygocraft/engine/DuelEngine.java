@@ -11605,6 +11605,15 @@ public final class DuelEngine {
             if (dragons.size() > 1) preparedTribute = select(ctrl, "ygocraft.select.tyrant_tribute", dragons, 1, 1).getFirst();
         }
 
+        @Override public boolean specialSummonTogether(List<CardInstance> cards, int ctrl, List<BattlePosition> positions) {
+            long free = java.util.stream.IntStream.range(0, 5).filter(state.player(ctrl)::monsterZoneUsable).count();
+            for (int i = 0; i < cards.size(); i++)          // tout est vérifié AVANT de poser le premier
+                if (!canBeSpecialSummoned(cards.get(i), positions.get(i)) || necroLocked(cards.get(i))) return false;
+            if (free < cards.size()) return false;
+            for (int i = 0; i < cards.size(); i++) specialSummon(cards.get(i), ctrl, positions.get(i));   // même lot d'événements
+            return true;
+        }
+
         @Override public boolean specialSummon(CardInstance c, int ctrl, BattlePosition pos) {
             if (!canBeSpecialSummoned(c, pos) || necroLocked(c)) return false;
             if (c.zone() == ZoneType.GRAVEYARD && hasOwnRule(c, EffectParts.RestrictionKind.SPECIAL_SUMMON_FROM_GRAVEYARD_TRIBUTES_DRAGON)) {

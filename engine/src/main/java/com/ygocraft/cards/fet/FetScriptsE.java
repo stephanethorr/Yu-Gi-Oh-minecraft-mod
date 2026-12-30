@@ -177,9 +177,7 @@ final class FetScriptsE {
                     List<CardInstance> chosen = ctx.select("ygocraft.select.special_summon", options, 2, 2);
                     List<BattlePosition> pos = chosen.stream().map(ctx::choosePosition).toList();
                     List<int[]> summoned = new ArrayList<>();
-                    for (int i = 0; i < 2; i++) {
-                        CardInstance c = chosen.get(i);
-                        if (!ctx.specialSummon(c, ctx.controller(), pos.get(i))) continue;
+                    if (ctx.specialSummonTogether(chosen, ctx.controller(), pos)) for (CardInstance c : chosen) {
                         CardInstance now = ctx.state().card(c.uid);
                         summoned.add(new int[]{now.uid, now.incarnation()});
                         ctx.destroyAtEndPhaseOfTurn(now, ctx.state().turnNumber());

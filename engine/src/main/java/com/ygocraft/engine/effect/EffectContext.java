@@ -772,6 +772,12 @@ public interface EffectContext {
     /** A activé ce tour un effet de monstre qui n'est pas de cet Attribut (activation annulée exclue). */
     boolean activatedMonsterEffectOfOtherAttributeThisTurn(int player, com.ygocraft.engine.card.Attribute attribute);
 
+    /**
+     * Invocation Spéciale SIMULTANÉE (« Special Summon 2 monsters ») : tous ou aucun, une seule occasion d'Invocation, les
+     * déclencheurs les voient ensemble. Les Positions sont choisies avant. @return false si un seul ne peut pas l'être
+     */
+    boolean specialSummonTogether(List<CardInstance> cards, int controller, List<com.ygocraft.engine.state.BattlePosition> positions);
+
     boolean specialSummonedOtherRaceThisTurn(int player, com.ygocraft.engine.card.MonsterRace race);
     /** {@code player} a-t-il Invoqué Spécialement ce tour un monstre hors de l'archétype (même parti depuis) ? */
     boolean specialSummonedOutsideArchetypeThisTurn(int player, String archetype);
