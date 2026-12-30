@@ -265,11 +265,11 @@ public final class PotdScriptsB {
         // your Deck 1 "Alien" monster whose Level is equal to the total Levels of the sent monsters, and Special Summon it. If you
         // fail to find a monster to Special Summon, you take 2000 damage.
         add(r, SimpleScript.of(24082387L, act().specialSummons().inflictsDamage(DamageThreat.CONTROLLER)
-                .cost(Cost.chooseUpTo("ygocraft.select.send_to_graveyard", ctx -> me(ctx).monsters().stream().filter(c -> !c.isToken()).toList(), 5,
+                .cost(Cost.sending(Cost.chooseUpTo("ygocraft.select.send_to_graveyard", ctx -> me(ctx).monsters().stream().filter(c -> !c.isToken()).toList(), 5,
                         (ctx, sent) -> {
                             ctx.setCostValue(sent.stream().filter(c -> c.data.monster().hasLevel()).mapToInt(ctx::level).sum());
                             sent.forEach(ctx::sendToGraveyard);
-                        }))
+                        })))
                 .resolve(ctx -> { if (summonOne(ctx, aliensOfLevel(ctx, ctx.costValue())) == null) ctx.inflictDamage(ctx.controller(), 2000); }).build()));
 
         // The Paths of Destiny — Both players toss a coin once. If a player's result is Heads, they gain 2000 Life Points, and if their
@@ -286,8 +286,8 @@ public final class PotdScriptsB {
         // Spell or Trap Card on the field.
         CardFilter otherSpellTrap = Filters.spellTrapOnField().and(Filters.notSelf());
         add(r, SimpleScript.of(96875080L, act().destroysSpellTraps(ctx -> true)
-                .cost(Cost.choose("ygocraft.select.send_to_graveyard", ctx -> me(ctx).monsters().stream().filter(c -> alien(c) && !c.isToken()).toList(), 1,
-                        (ctx, one) -> one.forEach(ctx::sendToGraveyard)))
+                .cost(Cost.sending(Cost.choose("ygocraft.select.send_to_graveyard", ctx -> me(ctx).monsters().stream().filter(c -> alien(c) && !c.isToken()).toList(), 1,
+                        (ctx, one) -> one.forEach(ctx::sendToGraveyard))))
                 .condition(ctx -> ctx.state().allCards().stream().anyMatch(c -> otherSpellTrap.test(ctx, c)))
                 .resolve(ctx -> {
                     List<CardInstance> options = ctx.state().allCards().stream().filter(c -> otherSpellTrap.test(ctx, c)).toList();

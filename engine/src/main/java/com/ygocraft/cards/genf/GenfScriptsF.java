@@ -170,14 +170,14 @@ final class GenfScriptsF {
                 LobScripts.equipOnlyTo((ctx, c) -> ctx.race(c) == MonsterRace.SPELLCASTER),
                 on("draw", EffectType.IGNITION).drawsCards()
                         .condition(ctx -> ctx.state().player(ctx.controller()).deck().size() >= 2)
-                        .cost(Cost.of(ctx -> {
+                        .cost(Cost.sending(Cost.of(ctx -> {
                             CardInstance m = ctx.equippedMonster(ctx.source());
                             return m != null && m.controller() == ctx.controller();
                         }, ctx -> {
                             CardInstance m = ctx.equippedMonster(ctx.source());
                             ctx.sendToGraveyard(ctx.source());
                             ctx.sendToGraveyard(m);
-                        }))
+                        }), ctx -> java.util.Arrays.asList(ctx.source(), ctx.equippedMonster(ctx.source()))))
                         .resolve(ctx -> ctx.draw(ctx.controller(), 2)).build()));
 
         // Cracking

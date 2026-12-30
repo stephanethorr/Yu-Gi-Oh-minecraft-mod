@@ -62,8 +62,8 @@ final class Dt06cScriptsD {
         // Gem-Knight Amber (Gemini) — 1 « Gem-Knight » de la main au Cimetière ; 1 de vos monstres bannis revient en main.
         r.register(SimpleScript.of(72056560L, on("recall", EffectType.IGNITION).oncePerTurn()
                 .condition(ctx -> up(ctx.source()))
-                .cost(Cost.choose("ygocraft.select.send_to_grave", ctx -> ctx.state().player(ctx.controller()).hand().stream()
-                        .filter(Dt06cScriptsD::gemKnight).toList(), 1, (ctx, l) -> ctx.sendToGraveyard(l.getFirst())))
+                .cost(Cost.sending(Cost.choose("ygocraft.select.send_to_grave", ctx -> ctx.state().player(ctx.controller()).hand().stream()
+                        .filter(Dt06cScriptsD::gemKnight).toList(), 1, (ctx, l) -> ctx.sendToGraveyard(l.getFirst()))))
                 .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.BANISHED && c.isFaceUp() && c.owner == ctx.controller()
                         && c.data.isMonster() && !c.data.isExtraDeck()))
                 .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.returnToHand(ctx.target(0)); }).build()));
@@ -90,13 +90,13 @@ final class Dt06cScriptsD {
                 .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid
                         && (s.type() == com.ygocraft.engine.summon.SummonType.NORMAL || s.type() == com.ygocraft.engine.summon.SummonType.TRIBUTE))
                 .condition(ctx -> !deck(ctx).isEmpty() && grave(ctx).stream().anyMatch(c -> laval(c) && !Filters.hasName(c, "Laval Blaster")))
-                .cost(Cost.declaring(Cost.of(ctx -> !deck(ctx).isEmpty(), ctx -> {
+                .cost(Cost.milling(1, Cost.declaring(Cost.of(ctx -> !deck(ctx).isEmpty(), ctx -> {
                     // payé APRÈS la déclaration : costValue = nombre - 1
                     var top = List.copyOf(deck(ctx).subList(0, Math.min(ctx.costValue() + 1, deck(ctx).size())));
                     ctx.sendTopOfDeckToGraveyard(ctx.controller(), top.size());
                     ctx.setCardCounter(ctx.source(), "blaster", (int) top.stream().filter(c -> laval(c) && c.zone() == ZoneType.GRAVEYARD).count());
                 }), "ygocraft.select.mill_amount",
-                        ctx -> java.util.stream.IntStream.rangeClosed(1, Math.min(5, deck(ctx).size())).mapToObj(i -> "ygocraft.option.count_" + i).toList()))
+                        ctx -> java.util.stream.IntStream.rangeClosed(1, Math.min(5, deck(ctx).size())).mapToObj(i -> "ygocraft.option.count_" + i).toList())))
                 .resolve(ctx -> {
                     int sent = ctx.cardCounter(ctx.source(), "blaster");
                     if (sent > 0 && up(ctx.source())) ctx.modifyStats(ctx.source(), 200 * sent, 0);

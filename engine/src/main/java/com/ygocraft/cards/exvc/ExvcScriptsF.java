@@ -499,7 +499,7 @@ final class ExvcScriptsF {
                 && !equipsOn(ctx, c).isEmpty();
         add(r, 75326861L,
                 rule("seal", RestrictionKind.NO_SYNCHRO_SUMMONS, (ctx, c) -> true),
-                on("strip", IGNITION).oncePerTurn().destroysTargets().inflictsDamage(com.ygocraft.engine.effect.EffectParts.DamageThreat.OPPONENT)
+                on("strip", IGNITION).oncePerTurn().destroysTargets().destroysSpellTraps(ctx -> true).inflictsDamage(com.ygocraft.engine.effect.EffectParts.DamageThreat.OPPONENT)
                         .condition(ctx -> monsterUp(ctx.source()))
                         .target(Targeting.exactly(1, equipped))
                         .resolve(ctx -> {

@@ -90,8 +90,8 @@ final class CblzScriptsD {
 
     /** Coût « envoyez N « Fire Formation » face recto que vous contrôlez au Cimetière ». */
     private static Cost sendFormations(int n) {
-        return Cost.choose("ygocraft.select.send_to_graveyard", CblzScriptsD::myFormations, n,
-                (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard));
+        return Cost.sending(Cost.choose("ygocraft.select.send_to_graveyard", CblzScriptsD::myFormations, n,
+                (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard)));
     }
 
     private static EffectDefinition.Builder on(String key, EffectType type) { return EffectDefinition.builder(key, type); }
@@ -143,9 +143,9 @@ final class CblzScriptsD {
                                 && c.zone() == ZoneType.GRAVEYARD && ctx.controllerWhenItLeftTheField(c) == ctx.opponent())),
                 on("smash", EffectType.IGNITION).oncePerTurn().destroysTargets()
                         .destroysSpellTraps(ctx -> true)
-                        .cost(Cost.choose("ygocraft.select.send_to_graveyard", ctx -> myFormations(ctx).stream()
+                        .cost(Cost.sending(Cost.choose("ygocraft.select.send_to_graveyard", ctx -> myFormations(ctx).stream()
                                 .filter(f -> spellTraps(ctx).stream().anyMatch(o -> o != f)).toList(), 1,
-                                (ctx, chosen) -> ctx.sendToGraveyard(chosen.getFirst())))
+                                (ctx, chosen) -> ctx.sendToGraveyard(chosen.getFirst()))))
                         .target(Targeting.exactly(1, Filters.spellTrapOnField()))
                         .resolve(ctx -> { if (valid(ctx)) ctx.destroy(ctx.target(0)); }));
 
@@ -155,8 +155,8 @@ final class CblzScriptsD {
                         .when((ctx, e) -> e instanceof DuelEvent.BattleDamage d && d.sourceUid() == ctx.source().uid
                                 && d.player() == ctx.opponent()),
                 on("crush", EffectType.IGNITION).oncePerTurn().destroysTargets().threatensMonsters(MonsterThreat.TARGETED_MONSTER)
-                        .cost(Cost.choose("ygocraft.select.send_to_graveyard", ctx -> ctx.state().monstersOnField().isEmpty()
-                                ? List.of() : myFormations(ctx), 1, (ctx, chosen) -> ctx.sendToGraveyard(chosen.getFirst())))
+                        .cost(Cost.sending(Cost.choose("ygocraft.select.send_to_graveyard", ctx -> ctx.state().monstersOnField().isEmpty()
+                                ? List.of() : myFormations(ctx), 1, (ctx, chosen) -> ctx.sendToGraveyard(chosen.getFirst()))))
                         .target(Targeting.exactly(1, Filters.monsterOnField()))
                         .resolve(ctx -> { if (valid(ctx)) ctx.destroy(ctx.target(0)); }));
 
@@ -456,11 +456,11 @@ final class CblzScriptsD {
                 on("molt", EffectType.IGNITION).hardOncePerTurn().specialSummons()
                         .condition(ctx -> monsterUp(ctx.source()) && ctx.tributesAllowed() && ctx.canBeTributed(ctx.source())
                                 && ctx.state().player(ctx.controller()).monsters().size() - 1 + 2 <= 5 && hazyDeck(ctx).size() >= 2)
-                        .cost(Cost.choose("ygocraft.select.send_to_graveyard", ctx -> ctx.state().player(ctx.controller()).hand().stream()
+                        .cost(Cost.sending(Cost.choose("ygocraft.select.send_to_graveyard", ctx -> ctx.state().player(ctx.controller()).hand().stream()
                                 .filter(c -> fireMonster(ctx, c)).toList(), 1, (ctx, chosen) -> {
                             ctx.sendToGraveyard(chosen.getFirst());
                             ctx.tribute(ctx.source());
-                        }))
+                        })))
                         .resolve(ctx -> {
                             List<CardInstance> found = hazyDeck(ctx);
                             if (!freeZones(ctx, 2) || found.size() < 2) return;
@@ -488,11 +488,11 @@ final class CblzScriptsD {
         card(r, 96051150L, untargetable(),
                 on("armor", EffectType.QUICK).oncePerTurn()
                         .condition(ctx -> monsterUp(ctx.source()))
-                        .cost(Cost.choose("ygocraft.select.send_to_graveyard", ctx -> Stream.concat(
+                        .cost(Cost.sending(Cost.choose("ygocraft.select.send_to_graveyard", ctx -> Stream.concat(
                                         ctx.state().player(ctx.controller()).hand().stream(),
                                         ctx.state().player(ctx.controller()).monsters().stream().filter(CardInstance::isFaceUp))
                                 .filter(c -> c != ctx.source() && fireMonster(ctx, c)).toList(), 1,
-                                (ctx, chosen) -> ctx.sendToGraveyard(chosen.getFirst())))
+                                (ctx, chosen) -> ctx.sendToGraveyard(chosen.getFirst()))))
                         .resolve(ctx -> {
                             CardInstance me = ctx.source();
                             if (!monsterUp(me)) return;
@@ -521,7 +521,7 @@ final class CblzScriptsD {
                 lessTribute(),
                 on("salvage", EffectType.QUICK)
                         .condition(ctx -> up(ctx.source()))
-                        .cost(Cost.of(ctx -> up(ctx.source()), ctx -> ctx.sendToGraveyard(ctx.source())))
+                        .cost(Cost.sending(Cost.of(ctx -> up(ctx.source()), ctx -> ctx.sendToGraveyard(ctx.source()))))
                         .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller()
                                 && Filters.isArchetype(c, "Hazy") && !Filters.hasName(c, "Hazy Glory")))
                         .resolve(ctx -> { if (valid(ctx)) ctx.returnToHand(ctx.target(0)); }));

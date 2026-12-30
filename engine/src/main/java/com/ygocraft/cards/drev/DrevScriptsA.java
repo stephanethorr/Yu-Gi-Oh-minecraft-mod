@@ -147,8 +147,8 @@ final class DrevScriptsA {
                 on("rock_rise", QUICK).fromHand().specialSummons()
                         .condition(ctx -> canSummonSelf(ctx) && !ctx.state().player(ctx.controller()).deck().isEmpty()
                                 && trapCardActivation(ctx.respondingTo()))
-                        .cost(Cost.of(ctx -> !ctx.state().player(ctx.controller()).deck().isEmpty(),
-                                ctx -> ctx.sendTopOfDeckToGraveyard(ctx.controller(), 1)))
+                        .cost(Cost.milling(1, Cost.of(ctx -> !ctx.state().player(ctx.controller()).deck().isEmpty(),
+                                ctx -> ctx.sendTopOfDeckToGraveyard(ctx.controller(), 1))))
                         .resolve(DrevScriptsA::summonSelf));
 
         // Naturia Guardian
@@ -318,8 +318,8 @@ final class DrevScriptsA {
         // Naturia Beast
         add(r, 33198837L,
                 negate("beast_block", ctx -> spellCardActivation(ctx.respondingTo()))
-                        .cost(Cost.of(ctx -> ctx.state().player(ctx.controller()).deck().size() >= 2,
-                                ctx -> ctx.sendTopOfDeckToGraveyard(ctx.controller(), 2)))
+                        .cost(Cost.milling(2, Cost.of(ctx -> ctx.state().player(ctx.controller()).deck().size() >= 2,
+                                ctx -> ctx.sendTopOfDeckToGraveyard(ctx.controller(), 2))))
                         .resolve(ctx -> { if (monsterUp(ctx.source())) ctx.negateActivation(ctx.respondingTo()); }));
 
         // Naturia Barkion

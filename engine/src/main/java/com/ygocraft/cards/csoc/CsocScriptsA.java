@@ -158,18 +158,18 @@ final class CsocScriptsA {
         add(r, 28002611L,
                 on("haul", IGNITION).oncePerTurn()
                         .condition(ctx -> monsterUp(ctx.source()))
-                        .cost(Cost.chooseUpTo("ygocraft.select.hand_to_send", ctx -> me(ctx).hand().stream().filter(CsocScriptsA::morph).toList(),
+                        .cost(Cost.sending(Cost.chooseUpTo("ygocraft.select.hand_to_send", ctx -> me(ctx).hand().stream().filter(CsocScriptsA::morph).toList(),
                                 60, (ctx, chosen) -> {
                                     ctx.setCostValue(chosen.size());
                                     chosen.forEach(ctx::sendToGraveyard);
-                                }))
+                                })))
                         .resolve(ctx -> { if (monsterUp(ctx.source())) ctx.modifyStats(ctx.source(), 800 * ctx.costValue(), 0); }));
 
         // Gadget Driver
         add(r, 54497620L,
                 on("drive", QUICK).fromHand()
                         .condition(ctx -> ctx.source().zone() == ZoneType.HAND)
-                        .cost(Cost.of(ctx -> ctx.source().zone() == ZoneType.HAND, ctx -> ctx.sendToGraveyard(ctx.source())))
+                        .cost(Cost.sending(Cost.of(ctx -> ctx.source().zone() == ZoneType.HAND, ctx -> ctx.sendToGraveyard(ctx.source()))))
                         .target(Targeting.upTo(5, (ctx, c) -> ownMonster(ctx, c) && morph(c)))
                         .resolve(ctx -> ctx.targets().stream().filter(t -> ctx.isStillValidTarget(t) && t.isFaceUp()).toList()
                                 .forEach(t -> ctx.changePosition(t, flipped(t)))));

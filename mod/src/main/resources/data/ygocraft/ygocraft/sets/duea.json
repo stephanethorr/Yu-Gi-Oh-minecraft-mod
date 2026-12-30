@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "DUEA",
+  "name": {
+    "en": "Duelist Alliance"
+  },
+  "release_date": "2014-08-14",
+  "region": "TCG",
+  "category": "classic",
+  "card_count": 100,
+  "cards": "ygocraft:cards/duea.json",
+  "boosters": [
+    "ygocraft:duea_classic"
+  ],
+  "cover_card": 16178681
+}

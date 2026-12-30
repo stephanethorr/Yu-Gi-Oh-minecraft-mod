@@ -442,8 +442,8 @@ final class DrevScriptsD {
         add(r, 73061465L,
                 on("seal", IGNITION).oncePerTurn()
                         .condition(DrevScriptsD::sourceUp)
-                        .cost(Cost.choose("ygocraft.select.send_to_graveyard", ctx -> mine(ctx, ZoneType.HAND, DrevScriptsD::ice), 1,
-                                (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard)))
+                        .cost(Cost.sending(Cost.choose("ygocraft.select.send_to_graveyard", ctx -> mine(ctx, ZoneType.HAND, DrevScriptsD::ice), 1,
+                                (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard))))
                         .resolve(ctx -> {
                             if (!sourceUp(ctx)) return;
                             int turn = ctx.state().turnNumber();

@@ -177,7 +177,8 @@ class FocusFuzzTest {
         int p = d.player();
         switch (d) {
             case PendingDecision.SelectCards x -> {
-                List<Integer> set = pick(x.candidates(), x.min(), x.max(), rng);
+                List<Integer> set = e.pendingSuggestedSelection();
+                if (set == null) set = pick(x.candidates(), x.min(), x.max(), rng);
                 for (int i = 0; i < 200 && !e.pendingTargetsAllowed(set); i++) set = pick(x.candidates(), x.min(), x.max(), rng);   // règle d'ensemble
                 return accept(e, p, new Action.Select(set));
             }
@@ -201,6 +202,14 @@ class FocusFuzzTest {
                 List<Action.ProcedureSummon> synchros = new ArrayList<>(e.synchroOptions(p));
                 synchros.addAll(e.xyzOptions(p));
                 if (!synchros.isEmpty() && rng.nextBoolean() && accept(e, p, synchros.get(rng.nextInt(synchros.size())))) return true;
+                List<Integer> pendulums = e.pendulumCandidates(p);
+                if (!pendulums.isEmpty() && rng.nextBoolean()
+                        && accept(e, p, new Action.PendulumSummon(pick(pendulums, 1, 3, rng)))) return true;
+                for (CardInstance h : e.state().player(p).hand())
+                    if (h.data.isMonster() && h.data.monster().isPendulum() && rng.nextInt(3) == 0
+                            && accept(e, p, new Action.ActivatePendulumScale(h.uid, rng.nextBoolean()
+                            ? com.ygocraft.engine.state.PlayerState.PENDULUM_LEFT : com.ygocraft.engine.state.PlayerState.PENDULUM_RIGHT)))
+                        return true;
                 List<CardInstance> mine = e.state().player(p).monsters();
                 for (CardInstance h : e.state().player(p).hand()) {
                     if (h.data.isMonster()) {
@@ -348,6 +357,7 @@ class FocusFuzzTest {
                 case com.ygocraft.engine.event.DuelEvent.EffectDamage x -> DAMAGE_SOURCES.add(x.sourceUid());
                 case com.ygocraft.engine.event.DuelEvent.ChainLinkResolved x -> {
                     Object[] link = LINKS.get(x.number());
+                    if (link != null && "turn#replace".equals(link[1])) LINKS.remove(x.number() - 1);   // Durendal remplace le maillon d'en dessous : son effet n'est plus celui de la carte
                     if (summonedDuringResolution && link != null && !x.fizzled() && !declares(e, link, x, d -> d.specialSummons(), false))
                         UNDECLARED_SPECIAL.add(name(e, x.uid()) + " [" + link[1] + "]");
                     if (link != null && !x.fizzled() && DAMAGE_SOURCES.contains(x.uid())) {

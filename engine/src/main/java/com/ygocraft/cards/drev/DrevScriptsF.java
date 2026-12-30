@@ -463,10 +463,10 @@ final class DrevScriptsF {
                 }),
                 on("open", IGNITION).hardOncePerTurn().specialSummons()
                         .condition(ctx -> onFieldUp(ctx.source()) && serket(ctx) != null && !treasures(ctx).isEmpty())
-                        .cost(Cost.of(ctx -> serket(ctx) != null, ctx -> {
+                        .cost(Cost.sending(Cost.of(ctx -> serket(ctx) != null, ctx -> {
                             ctx.sendToGraveyard(serket(ctx));
                             ctx.sendToGraveyard(ctx.source());
-                        }))
+                        }), ctx -> java.util.Arrays.asList(serket(ctx), ctx.source())))
                         .resolve(ctx -> {
                             List<CardInstance> options = treasures(ctx);
                             if (options.isEmpty() || !freeZone(ctx)) return;

@@ -52,11 +52,11 @@ final class TdgsScriptsE {
                 on("herald", QUICK).fromHand().allowedInDamageStep().threatensMonsters(MonsterThreat.NEGATED_MONSTER)
                         .condition(ctx -> ctx.respondingTo() != null && ctx.respondingTo().controller() == ctx.opponent()
                                 && ctx.respondingTo().source().data.isMonster())
-                        .cost(Cost.choose("ygocraft.select.hand_to_send", ctx -> me(ctx).hand().stream()
+                        .cost(Cost.sending(Cost.choose("ygocraft.select.hand_to_send", ctx -> me(ctx).hand().stream()
                                 .filter(c -> c != ctx.source() && c.data.isMonster() && ctx.race(c) == MonsterRace.FAIRY).toList(), 1, (ctx, one) -> {
                                     ctx.sendToGraveyard(ctx.source());
                                     one.forEach(ctx::sendToGraveyard);
-                                }))
+                                })))
                         .resolve(ctx -> { if (ctx.respondingTo() != null) ctx.negateActivation(ctx.respondingTo()); }));
 
         // Izanami — Spirit : défaussez 1 carte pour récupérer un Spirit.
@@ -125,7 +125,7 @@ final class TdgsScriptsE {
         add(r, 94886282L,
                 on("activate", CARD_ACTIVATION)
                         .condition(ctx -> me(ctx).deck().size() >= 3 && me(ctx).deck().stream().anyMatch(c -> is(c, "Lightsworn") && c.data.monster().levelAtMost(4)))
-                        .cost(Cost.of(ctx -> me(ctx).deck().size() >= 3, ctx -> ctx.sendTopOfDeckToGraveyard(ctx.controller(), 3)))
+                        .cost(Cost.milling(3, Cost.of(ctx -> me(ctx).deck().size() >= 3, ctx -> ctx.sendTopOfDeckToGraveyard(ctx.controller(), 3))))
                         .resolve(ctx -> TdgsScriptsB.search(ctx, me(ctx).deck().stream()
                                 .filter(c -> is(c, "Lightsworn") && c.data.monster().levelAtMost(4)).toList())));
 
@@ -138,8 +138,8 @@ final class TdgsScriptsE {
         add(r, 75622824L,
                 on("activate", CARD_ACTIVATION).specialSummons()
                         .condition(ctx -> !foe(ctx).monsters().isEmpty() && !mine(ctx, c -> c.data.name().equals("The Tricky")).isEmpty())
-                        .cost(Cost.choose("ygocraft.select.send_to_graveyard", ctx -> mine(ctx, c -> c.data.name().equals("The Tricky")), 1,
-                                (ctx, one) -> one.forEach(ctx::sendToGraveyard)))
+                        .cost(Cost.sending(Cost.choose("ygocraft.select.send_to_graveyard", ctx -> mine(ctx, c -> c.data.name().equals("The Tricky")), 1,
+                                (ctx, one) -> one.forEach(ctx::sendToGraveyard))))
                         .resolve(ctx -> {
                             ctx.restrictUntilEndOfTurn(RestrictionKind.CANNOT_ATTACK, (c2, c) -> c.data.name().equals("Tricky Token"), Integer.MAX_VALUE);
                             int n = foe(ctx).monsters().size();

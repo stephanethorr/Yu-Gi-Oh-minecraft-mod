@@ -108,7 +108,7 @@ final class ExvcScriptsC {
         // Force Resonator
         add(r, 40583194L, on("force", IGNITION)
                 .condition(ctx -> monsterUp(ctx.source()))
-                .cost(Cost.of(ctx -> monsterUp(ctx.source()), ctx -> ctx.sendToGraveyard(ctx.source())))
+                .cost(Cost.sending(Cost.of(ctx -> monsterUp(ctx.source()), ctx -> ctx.sendToGraveyard(ctx.source()))))
                 .target(Targeting.exactly(1, Filters.faceUpMonster().and(Filters.controlledByYou()).and(Filters.notSelf())))
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);
@@ -216,7 +216,7 @@ final class ExvcScriptsC {
         // Blackwing - Jetstream the Blue Sky
         add(r, 87390067L, on("jetstream", QUICK).fromHand().allowedInDamageStep()
                 .condition(ctx -> duringDamageCalculation(ctx) && guarded(ctx) != null)
-                .cost(Cost.of(ctx -> ctx.source().zone() == ZoneType.HAND, ctx -> ctx.sendToGraveyard(ctx.source())))
+                .cost(Cost.sending(Cost.of(ctx -> ctx.source().zone() == ZoneType.HAND, ctx -> ctx.sendToGraveyard(ctx.source()))))
                 .resolve(ctx -> {
                     CardInstance m = guarded(ctx);
                     if (m != null) ctx.surviveThisBattle(m);
@@ -309,10 +309,10 @@ final class ExvcScriptsC {
                 on("dojo", IGNITION).specialSummons()
                         .condition(ctx -> ctx.source().zone().isOnField() && ctx.source().isFaceUp() && me(ctx).freeMonsterZone() >= 0
                                 && !dojo(ctx, ctx.cardCounter(ctx.source(), BUSHIDO)).isEmpty())
-                        .cost(Cost.of(ctx -> ctx.source().zone().isOnField(), ctx -> {
+                        .cost(Cost.sending(Cost.of(ctx -> ctx.source().zone().isOnField(), ctx -> {
                             ctx.setCostValue(ctx.cardCounter(ctx.source(), BUSHIDO));
                             ctx.sendToGraveyard(ctx.source());
-                        }))
+                        })))
                         .resolve(ctx -> {
                             summonOne(ctx, dojo(ctx, ctx.costValue()));
                             ctx.shuffleDeck(ctx.controller());

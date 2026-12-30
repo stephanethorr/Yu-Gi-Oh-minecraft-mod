@@ -42,6 +42,56 @@ public final class EffectParts {
             };
         }
 
+        /**
+         * Coût « envoyez … au Cimetière » : une carte qui serait bannie à la place (Macro Cosmos, Dimensional Fissure) ou un Jeton
+         * ne peut pas le payer (EDOPro {@code IsAbleToGraveAsCost}). Avec un choix, les candidats sont filtrés (les Matériels Xyz
+         * se détachent toujours) ; sans choix, c'est la source qui est envoyée.
+         */
+        static Cost sending(Cost inner) {
+            return sending(inner, ctx -> inner.choice(ctx) == null ? java.util.List.of(ctx.source()) : java.util.List.of());
+        }
+
+        /** {@link #sending(Cost)} : {@code sent} donne les cartes que le paiement envoie sans les faire choisir. */
+        static Cost sending(Cost inner, java.util.function.Function<EffectContext, java.util.List<com.ygocraft.engine.state.CardInstance>> sent) {
+            java.util.function.BiPredicate<EffectContext, com.ygocraft.engine.state.CardInstance> ok = (ctx, c) ->
+                    c.zone() == com.ygocraft.engine.state.ZoneType.OVERLAY || !c.isToken() && ctx.canReachGraveyard(c);
+            return guarded(inner, new Guard() {
+                public boolean canPay(EffectContext ctx) {
+                    CostChoice choice = inner.choice(ctx);
+                    if (!sent.apply(ctx).stream().allMatch(c -> c != null && ok.test(ctx, c))) return false;
+                    return choice == null || choice.candidates().stream().filter(c -> ok.test(ctx, c)).count() >= choice.min();
+                }
+                public CostChoice choice(EffectContext ctx) {
+                    CostChoice choice = inner.choice(ctx);
+                    if (choice == null) return null;
+                    var cards = choice.candidates().stream().filter(c -> ok.test(ctx, c)).toList();
+                    return new CostChoice(choice.promptKey(), cards, choice.min(), Math.min(choice.max(), cards.size()));
+                }
+            });
+        }
+
+        /** Coût « envoyez les {@code count} cartes du dessus du Deck au Cimetière » : voir {@link EffectContext#canSendDeckToGraveyard}. */
+        static Cost milling(int count, Cost inner) {
+            return guarded(inner, new Guard() {
+                public boolean canPay(EffectContext ctx) { return ctx.canSendDeckToGraveyard(count); }
+                public CostChoice choice(EffectContext ctx) { return inner.choice(ctx); }
+            });
+        }
+
+        private static Cost guarded(Cost inner, Guard guard) {
+            return new Cost() {
+                public boolean canPay(EffectContext ctx) { return inner.canPay(ctx) && guard.canPay(ctx); }
+                public void pay(EffectContext ctx) { inner.pay(ctx); }
+                public boolean tributes() { return inner.tributes(); }
+                public CostChoice choice(EffectContext ctx) { return guard.choice(ctx); }
+                public boolean chosenAllowed(EffectContext ctx, java.util.List<com.ygocraft.engine.state.CardInstance> chosen) { return inner.chosenAllowed(ctx, chosen); }
+                public void pay(EffectContext ctx, java.util.List<com.ygocraft.engine.state.CardInstance> chosen) { inner.pay(ctx, chosen); }
+                public Declaration declaration(EffectContext ctx) { return inner.declaration(ctx); }
+                public java.util.List<Declaration> declarations(EffectContext ctx) { return inner.declarations(ctx); }
+                public boolean keepsCostValue() { return inner.keepsCostValue(); }
+            };
+        }
+
         /** Coût sans choix qui Sacrifie une carte (« Tribute this card ») : impayable si la carte ne peut pas être Sacrifiée. */
         static Cost tributing(Cost inner) {
             return new Cost() {
@@ -127,7 +177,9 @@ public final class EffectParts {
             boolean discarding = promptKey.equals("ygocraft.select.discard_cost");
             boolean banishing = promptKey.startsWith("ygocraft.select.banish");     // par convention, les coûts qui bannissent
             boolean tributing = promptKey.startsWith("ygocraft.select.tribute");   // par convention, tous les choix de Sacrifice
-            java.util.function.Function<EffectContext, java.util.List<com.ygocraft.engine.state.CardInstance>> cards = !tributing
+            boolean sending = promptKey.equals("ygocraft.select.send_cost");     // « envoyer au Cimetière » : pas si la carte serait bannie
+            java.util.function.Function<EffectContext, java.util.List<com.ygocraft.engine.state.CardInstance>> cards = sending
+                    ? ctx -> candidates.apply(ctx).stream().filter(ctx::canReachGraveyard).toList() : !tributing
                     ? !banishing ? candidates : ctx -> ctx.canBanish() ? candidates.apply(ctx)
                             : candidates.apply(ctx).stream().filter(com.ygocraft.engine.state.CardInstance::isToken).toList()
                     : ctx -> tributable(ctx, candidates, count);
@@ -206,7 +258,7 @@ public final class EffectParts {
                 public void pay(EffectContext ctx) { one.pay(ctx); }
                 public boolean tributes() { return one.tributes(); }
                 public CostChoice choice(EffectContext ctx) {
-                    var cards = candidates.apply(ctx);
+                    var cards = one.choice(ctx).candidates();
                     return new CostChoice(promptKey, cards, 1, Math.min(max.applyAsInt(ctx), cards.size()));
                 }
                 public void pay(EffectContext ctx, java.util.List<com.ygocraft.engine.state.CardInstance> chosen) { payWith.accept(ctx, chosen); }
@@ -304,7 +356,7 @@ public final class EffectParts {
             if (xyz.zone() != com.ygocraft.engine.state.ZoneType.MONSTER_ZONE) return java.util.List.of();
             var all = new java.util.ArrayList<>(xyz.overlayUnits());
             ctx.state().allCards().stream().filter(c -> Integer.valueOf(xyz.uid).equals(c.equippedToUid()) && c.isFaceUp() && c.controller() == xyz.controller()
-                    && c.data.text().contains("detach this card as 1 of the Xyz Materials") && !ctx.effectsNegated(c)).forEach(all::add);
+                    && c.data.text().contains("as 1 of the Xyz Materials") && !ctx.effectsNegated(c)).forEach(all::add);
             if (xyz.data.monster().isXyz())                                                 // Number 19: Freezadon
                 ctx.state().allCards().stream().filter(f -> f != xyz && lends(ctx, f)).forEach(f -> all.addAll(f.overlayUnits()));
             if (xyz.data.monster().isXyz() && overrides(ctx).findAny().isPresent()
@@ -322,6 +374,11 @@ public final class EffectParts {
         static Cost payLp(int amount) {
             return of(ctx -> ctx.state().player(ctx.controller()).lifePoints() > amount, ctx -> ctx.payLifePoints(amount));
         }
+    }
+
+    private interface Guard {
+        boolean canPay(EffectContext ctx);
+        CostChoice choice(EffectContext ctx);
     }
 
     public record CostChoice(String promptKey, java.util.List<com.ygocraft.engine.state.CardInstance> candidates, int min, int max) {}
@@ -455,6 +512,10 @@ public final class EffectParts {
 
     /** Restriction continue (tant que la carte source est face recto sur le Terrain). */
     public enum RestrictionKind {
+        /** « draw 2 cards instead of 1 for your normal draw » (Guarded Treasure) ; filtre non utilisé */
+        NORMAL_DRAW_TWO,
+        /** « A Synchro or Xyz Summon … using this card as a Material cannot be negated, also your opponent cannot activate … » (Eachtar) ; filtre : le monstre Invoqué */
+        MATERIAL_PROTECTS_SUMMON,
         /** Carte face recto : annule à la résolution le 1er effet dont la source passe son filtre, puis part au Cimetière (Abyss-scale). */
         NEGATES_RESOLVING_THEN_SENT,
         /** les monstres concernés ne peuvent pas être Invoqués par Flip (Photon Sanctuary) */
@@ -509,6 +570,8 @@ public final class EffectParts {
          * (ex. monstre équipé de Metallizing Parasite - Lunatite) ; ses propres Magies l'affectent normalement
          */
         UNAFFECTED_BY_OPPONENT_SPELLS,
+        /** insensibles à tous les effets (Magie, Piège, monstre) des cartes de l'adversaire de leur contrôleur (Stellarknight Alpha) */
+        UNAFFECTED_BY_OPPONENT_CARDS,
         /** le monstre concerné n'est pas affecté par les effets des monstres de l'adversaire de son contrôleur (Lone Wolf) */
         UNAFFECTED_BY_OPPONENT_MONSTER_EFFECTS, /** « unaffected by other monster effects » (Evilswarm Thanatos). */ UNAFFECTED_BY_OTHER_MONSTER_EFFECTS,
         /** « No Summon of a [filtre] monster can be negated » (Spell Wall), flottante */
@@ -557,6 +620,8 @@ public final class EffectParts {
         CANNOT_BE_DESTROYED_BY_OPPONENT_EFFECT,
         /** Archfiends : le contrôleur lance un dé quand un effet adverse cible la carte ; sur le résultat 3 l'effet est annulé et sa carte détruite */
         DICE_NEGATES_3,
+        /** That Six : à chaque dé lancé, le contrôleur peut changer le résultat ; filtre non utilisé */
+        DIE_RESULT_MAY_BE_CHANGED,
         /** … sur 2 ou 5 (Infernalqueen, Terrorking) */
         DICE_NEGATES_2_5,
         /** … sur 1, 3 ou 6 (Darkbishop, Skull Archfiend of Lightning) */
@@ -591,6 +656,10 @@ public final class EffectParts {
         FACE_DOWN_NEGATES_TARGETING_SPELL,
         /** le contrôleur de la carte ne peut Invoquer aucun monstre, sauf les Jetons qu'elle crée (Jam Breeding Machine) */
         CONTROLLER_CANNOT_SUMMON,
+        /** le contrôleur ne peut pas Invoquer Normalement ; Pose, Flip et Spéciale restent (Guardian Dreadscythe) ; filtre non utilisé */
+        CONTROLLER_CANNOT_NORMAL_SUMMON,
+        /** une carte concernée qui devrait revenir du Terrain en main par l'effet d'une carte acceptée est bannie (Nopenguin) */
+        BANISHED_INSTEAD_OF_HAND_BY,
         /** aucune Invocation Spéciale (Jowgen the Spiritualist) ; filtre non utilisé */
         NO_SPECIAL_SUMMONS,
         /** aucune Invocation du tout, la Pose reste possible (The Last Warrior) ; filtre non utilisé */
@@ -711,6 +780,12 @@ public final class EffectParts {
         ATTACKS_ALL_MONSTERS,
         /** … chaque monstre LUMIÈRE face recto adverse une fois (Ally of Justice Thousand Arms) */
         ATTACKS_ALL_LIGHT_MONSTERS,
+        /** peut attaquer tous les monstres Invoqués Spécialement adverses, une fois chacun (Performapal Kaleidoscorp) */
+        ATTACKS_ALL_SPECIAL_SUMMONED,
+        /** la 1re destruction, chaque tour, d'une carte de votre zone Pendule par un effet adverse est empêchée (Timegazer Magician) */
+        PENDULUM_ZONE_SHIELD,
+        /** une fois par tour, réduire à 0 les dommages de combat d'une attaque avec un Pendule à vous : question sans chaîne (Odd-Eyes Pendulum Dragon) */
+        MAY_ZERO_PENDULUM_BATTLE_DAMAGE,
         /** les dommages de combat infligés par un monstre concerné sont divisés par 2 (Susa Soldier) */
         HALVE_BATTLE_DAMAGE_DEALT,
         /** règle de la carte elle-même : son activation et son effet ne sont pas affectés par Necrovalley (Rite of Spirit) */
@@ -736,6 +811,10 @@ public final class EffectParts {
         SPECIAL_SUMMONED_ONLY_BY,
         /** le monstre concerné ne peut attaquer que des monstres en Défense face verso (Reverse Buster) */
         ONLY_ATTACKS_FACE_DOWN,
+        /** règle de la carte : elle ne peut attaquer que les monstres que le filtre accepte (Galaxy Dragon : les Dragons) */
+        ONLY_ATTACKS_MATCHING,
+        /** règle de l'Équipement : « cannot be equipped by other ways » que sa propre activation (Train Connection) ; filtre non utilisé */
+        EQUIPPED_ONLY_BY_ITSELF,
         /** la DEF des monstres concernés est divisée par 2, arrondie au supérieur (The Wicked Dreadroot) */
         HALVE_DEF,
         /** les monstres concernés ne sont pas détruits par les cartes Magie, les Pièges restant sans limite (Evil HERO Infernal Sniper) */
@@ -894,6 +973,12 @@ public final class EffectParts {
         NEGATE_OPPONENT_ACTIVATIONS,
         /** le monstre concerné peut attaquer en Défense face recto, avec son ATK (Rampart Blaster, Total Defense Shogun) */
         CAN_ATTACK_IN_DEFENSE,
+        /** Attaque en Défense face recto avec sa DEF pour le calcul des dommages (Superheavy Samurai Big Benkei). */
+        ATTACKS_WITH_DEF,
+        /** « Its Level becomes 5 » tant que la carte source l'affecte (Superheavy Samurai Soulfire Suit). */
+        LEVEL_BECOMES_FIVE,
+        /** Les monstres détruits au combat par la carte visée retournent en main (Battleguard Rage). */
+        BATTLE_VICTIMS_TO_HAND,
         /** règle propre : Invocation / Pose Normale seulement en défaussant le reste de la main (1+) et en Sacrifiant 1 monstre de 2000+ ATK (Infernal Incinerator) */
         NORMAL_SUMMON_DISCARDS_HAND,
         /** règle propre : la procédure ENVOIE ses matériels (pas un Sacrifice) et marche depuis la main ou le Deck (Familiar-Possessed) */
@@ -1023,6 +1108,8 @@ public final class EffectParts {
         MAY_DETACH_INSTEAD,
         /** « If this card would be destroyed, you can detach ALL of its Xyz Materials instead ; dommages de combat du tour divisés par deux » (Star Seraph Sentry). */
         MAY_DETACH_ALL_INSTEAD,
+        /** « If this card would be destroyed, you can detach 2 Xyz Materials from this card instead » (Number C102: Archfiend Seraph). */
+        MAY_DETACH_TWO_INSTEAD,
         /** « you can send one of its targets to the GY instead » (Master Key Beetle) : le filtre désigne les cartes visées. */
         MAY_SEND_TARGET_INSTEAD,
         /** « If this card would be destroyed BY BATTLE, you can detach 1 Xyz Material instead » (Comics Hero King Arthur). */
@@ -1041,11 +1128,19 @@ public final class EffectParts {
         NO_LP_COSTS,
         /** « Treated as a Tuner while face-up » (Lightwave Tuning). */
         TREATED_AS_TUNER,
+        /** « you can treat it as a non-Tuner monster » pour une Invocation Synchro (Phantom King Hydride). Règle propre. */
+        MAY_BE_NON_TUNER,
+        /** « You can only Special Summon "X"(s) once per turn » : une Invocation Spéciale d'une carte de ce nom par joueur et par tour. */
+        SPECIAL_SUMMON_ONCE_PER_TURN_BY_NAME,
+        /** Plus d'Invocation Spéciale ce tour, sauf Synchro avec la carte acceptée par le filtre comme Matériel (Phonon Pulse Dragon). */
+        NO_SPECIAL_SUMMON_EXCEPT_SYNCHRO_USING,
         /** Les monstres concernés ne peuvent pas servir de Matériel Synchro (Kagetokage). */
         /** Ne peut pas être Sacrifié (Grapple Blocker). */
         CANNOT_BE_TRIBUTED,
         /** « You can Set this card from your hand to your Spell &amp; Trap Zone as a Spell » (Toy Magician). */
         MAY_BE_SET_AS_SPELL,
+        /** la Magie Jeu-Rapide concernée s'active depuis la main pendant le tour adverse, 1 fois par Duel (Condemned Maiden) */
+        QUICK_PLAY_FROM_HAND,
         /** Procédure « … by banishing N cards from your hand » (Izanagi). */
         PROCEDURE_BANISHES_FROM_HAND,
         /** Procédure « … by discarding N cards » : les cartes sont défaussées (The Tricky). */
@@ -1104,6 +1199,10 @@ public final class EffectParts {
         DECK_LOCKED,
         /** règle de la carte elle-même : détruite par un effet, elle perd 2 Compteurs « shine » à la place (Realm of Light) */
         SHINE_COUNTERS_INSTEAD,
+        /** les cartes « Lightsworn » du contrôleur détruites par un effet : retirez 2 Compteurs Éclat à la place (Sanctuary) */
+        SHINE_COUNTERS_SAVE_LIGHTSWORN,
+        /** l'adversaire du contrôleur de la source ne place pas de Compteurs sur les cartes du Terrain (Gate Blocker) */
+        OPPONENT_CANNOT_PLACE_COUNTERS,
         /** les monstres concernés ne sont pas affectés par les Pièges, protection donnée par une autre carte (The Lady in Wight) */
         UNAFFECTED_BY_TRAPS_AURA,
         /** cartes concernées : les monstres {@link #LURED} qui attaquent doivent viser l'un d'eux (Terra Firma Gravity) */
@@ -1142,6 +1241,8 @@ public final class EffectParts {
         NO_SEARCH,
         /** l'adversaire du contrôleur ne reçoit aucun dommage de combat des combats du monstre concerné (Machine Lord Ur) */
         OPPONENT_TAKES_NO_DAMAGE_FROM,
+        /** « Your opponent takes no damage » (Ghostrick Parade) : ni combat ni effet, tant que la carte est face recto. */
+        OPPONENT_TAKES_NO_DAMAGE,
         /** règle de la carte elle-même : face recto, elle est aussi d'Attribut LUMIÈRE (Sphere of Chaos) */
         ALSO_LIGHT,
         /** Sa destruction est remplacée par le retrait d'1 de ses Compteurs Magie (Citadelle d'Endymion). */
@@ -1219,6 +1320,10 @@ public final class EffectParts {
         AWAKENS_EQUIPPED_GEMINI,
         /** règle de la carte : bannissable depuis le Cimetière comme Sacrifice d'un Rituel ; l'adversaire ne peut alors pas Invoquer Spécialement (Djinn) */
         RITUAL_TRIBUTE_FROM_GRAVEYARD,
+        /** règle de la carte, avec {@code RITUAL_TRIBUTE_FROM_GRAVEYARD} : le monstre Invoqué Rituellement avec elle ne peut pas être ciblé par les effets de l'autre joueur (Djinn Demolisher) */
+        RITUAL_SHIELD_FROM_OTHER_PLAYER,
+        /** tant que le filtre (évalué avec la carte) est vrai, l'adversaire ne peut rien activer quand son contrôleur Invoque Normalement ou Spécialement (Stellarknight Delteros) */
+        OPPONENT_CANNOT_ACTIVATE_ON_OWN_SUMMON,
         /** « If a [filtre] monster you control would be destroyed, banish 1 [filtre] monster from your GY instead » (Ghoulungulate) */
         GRAVE_BANISH_SUBSTITUTE,
         /** « If this card would be destroyed by a card effect, you can banish 1 … from your GY instead » : jamais au combat (Laval the Greater) */
@@ -1270,6 +1375,18 @@ public final class EffectParts {
         SYNCHRO_HAND_PARTNER,
         /** règle du Matériel : à l'Invocation du Synchro, l'adversaire n'active ni carte ni effet (Kogarashi) */
         SYNCHRO_SILENCES,
+        /** Matériel de Synchro : le monstre Synchro gagne 500 ATK/DEF (Suanni) */
+        SYNCHRO_BONUS_500,
+        /** Matériel de Synchro : le monstre Synchro ne peut pas être détruit au combat (Bi'an) */
+        SYNCHRO_BATTLE_GUARD,
+        /** Matériel de Synchro : le monstre Synchro n'est pas affecté par les Pièges (Bixi) */
+        SYNCHRO_TRAP_IMMUNE,
+        /** Matériel de Synchro : le monstre Synchro n'est pas affecté par les Magies (Pulao) */
+        SYNCHRO_SPELL_IMMUNE,
+        /** « If [filtre] would be destroyed, you can send this card to the GY instead » : un envoi sauve toute la destruction simultanée (Yang Zing Prana) */
+        SENT_INSTEAD_OF_DESTRUCTION_GROUP,
+        /** l'adversaire du contrôleur de la source ne peut pas Poser de monstre ; filtre non utilisé (Yang Zing Prana) */
+        OPPONENT_CANNOT_SET_MONSTERS,
         // ---- TSHD / 2010, lot F ----
         /** règle de la carte elle-même : deux fois par tour non détruite au combat (Shield Wing) */
         TWICE_PER_TURN_BATTLE_INDESTRUCTIBLE,
@@ -1285,6 +1402,8 @@ public final class EffectParts {
         SYNCHRO_NON_TUNERS_FROM_HAND,
         /** au lieu d'être détruite, on peut bannir 1 Magie d'Équipement de son Cimetière (Life Stream Dragon) ; filtre non utilisé */
         EQUIP_GRAVE_BANISH_SUBSTITUTE,
+        /** règle de la carte : au lieu de détruire un Monstre Rituel de son joueur, la bannir depuis le Cimetière (Hymn of Light) */
+        GRAVE_SAVES_RITUALS,
         /** règle de la carte : aucune de ses Invocations ne peut être annulée (Sophia) ; filtre non utilisé */
         SUMMON_CANNOT_BE_NEGATED,
         /** les monstres concernés ne peuvent pas être détruits par les effets des monstres de l'adversaire (Soltite) */
@@ -1341,6 +1460,8 @@ public final class EffectParts {
         /** Une fois par tour, annule l'effet d'un Piège activé sur le Terrain adverse quand il se résout (ZW - Eagle Claw). */
         NEGATE_ONE_OPPONENT_TRAP_PER_TURN,
         NO_SPELL_TRAP_RESPONSE_TO_THIS_EFFECT,
+        /** posé sur UN effet : l'adversaire ne peut activer aucune CARTE Magie/Piège en réponse ; les effets déjà face recto, si */
+        OPPONENT_NO_SPELL_TRAP_CARD_RESPONSE,
         /** Flying "C". */
         CONTROLLER_CANNOT_XYZ_SUMMON,
         /** « When Synchro Summoned, cards and effects cannot be activated » (Star Eater). */
@@ -1597,6 +1718,11 @@ public final class EffectParts {
         }
 
         /** « …by banishing any number of X from your GY » : {@code min} ou plus (nombre lu par {@code banishedForSummon}, Megarock Dragon). */
+        public static SummonProcedure sendingAtLeast(int min, CardFilter filter) {
+            return new SummonProcedure((ctx, mats) -> mats.isEmpty(), false, min, filter, false, false, List.of(), true, true, false);
+        }
+
+        /** « … by banishing N or more … » : au moins {@code min}. */
         public static SummonProcedure banishingAtLeast(int min, CardFilter filter) {
             return new SummonProcedure((ctx, mats) -> mats.isEmpty(), false, min, filter, false, false, List.of(), true);
         }

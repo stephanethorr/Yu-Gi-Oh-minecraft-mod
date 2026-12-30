@@ -402,10 +402,10 @@ final class AbyrScriptsE {
                                 && ctx.state().phase() == Phase.BATTLE && ctx.state().chain().isEmpty()
                                 && ctx.equippedMonster(ctx.source()) != null
                                 && ctx.cardCounter(ctx.source(), "attacked") == ctx.state().turnNumber())
-                        .cost(Cost.of(ctx -> ctx.equippedMonster(ctx.source()) != null, ctx -> {
+                        .cost(Cost.sending(Cost.of(ctx -> ctx.equippedMonster(ctx.source()) != null, ctx -> {
                             ctx.setCostValue(ctx.equippedMonster(ctx.source()).uid);
                             ctx.sendToGraveyard(ctx.source());
-                        }))
+                        })))
                         .resolve(ctx -> {
                             CardInstance m = ctx.state().card(ctx.costValue());
                             if (m == null || !up(m)) return;

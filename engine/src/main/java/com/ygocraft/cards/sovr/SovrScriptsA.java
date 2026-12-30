@@ -94,7 +94,7 @@ final class SovrScriptsA {
 
         // Earthbound Immortal Ccarayhua — … If this card is destroyed by a card effect, except by its own effect: Destroy all cards
         // on the field.
-        immortal(r, 79798060L, on("wrath", EffectType.TRIGGER).allowedInDamageStep().threatensMonsters(MonsterThreat.ANY_MONSTER)
+        immortal(r, 79798060L, on("wrath", EffectType.TRIGGER).destroysSpellTraps(ctx -> true).allowedInDamageStep().threatensMonsters(MonsterThreat.ANY_MONSTER)
                 .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && !d.byBattle() && d.uid() == ctx.source().uid
                         && !ctx.leftByOwnRule(ctx.source()))
                 .resolve(ctx -> {
@@ -301,7 +301,7 @@ final class SovrScriptsA {
                             CardInstance c = ctx.select("ygocraft.select.special_summon", found, 1, 1).getFirst();
                             ctx.specialSummon(c, ctx.controller(), ctx.choosePosition(c));
                         }),
-                on("cleanse", EffectType.IGNITION).hardOncePerTurn().recoversLp(DamageThreat.CONTROLLER)
+                on("cleanse", EffectType.IGNITION).destroysSpellTraps(ctx -> true).hardOncePerTurn().recoversLp(DamageThreat.CONTROLLER)
                         .condition(ctx -> !fieldZones(ctx).isEmpty())
                         .resolve(ctx -> {
                             List<CardInstance> fields = fieldZones(ctx);

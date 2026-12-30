@@ -97,9 +97,9 @@ final class CsocScriptsE {
         // controls. (Face-down Defense Position monsters are flipped to face-up Attack Position.)
         add(r, 72767833L, on("activate", CARD_ACTIVATION)
                 .condition(ctx -> !foe(ctx).monsters().isEmpty())
-                .cost(Cost.choose("ygocraft.select.send_to_grave",
+                .cost(Cost.sending(Cost.choose("ygocraft.select.send_to_grave",
                         ctx -> me(ctx).hand().stream().filter(c -> c != ctx.source()).toList(), 1,
-                        (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard)))
+                        (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard))))
                 .resolve(ctx -> List.copyOf(foe(ctx).monsters()).forEach(m -> ctx.changePosition(m,
                         m.position() == BattlePosition.FACE_UP_ATTACK ? BattlePosition.FACE_UP_DEFENSE : BattlePosition.FACE_UP_ATTACK))));
 

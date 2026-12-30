@@ -1130,10 +1130,8 @@ control ».
 
 - **Super Junior Confrontation** : combat calculé sans réponse possible, mais à la fin de la chaîne (EDOPro : pendant la résolution du Piège).
 - **D.D. Guide** : l'effet de l'End Phase est ciblé ET activé par l'adversaire de son contrôleur (EDOPro : ciblé par lui, activé par le contrôleur).
-- **Disciple of the Forbidden Spell** : les Attributs déclarés ne sont pas affichés en permanence sur la carte.
 - **Silent Insect** l'emporte toujours sur Skill Drain, comme Jinzo ici ; EDOPro dépend de l'ordre d'arrivée.
 - **Monstres insensibles aux Magies** : une annulation d'effets « ce tour » venue d'une Magie (Level Modulation) les touche encore.
-- **Hero Kid** : une seule position pour toutes les copies Invoquées.
 - **Cyclone Boomerang** : « Elemental HERO Wildheart » n'est pas dans les cartes du mod ; testée avec une carte de même nom.
 
 - **Dark Sage** (DOD) : déclencheur juste après un Time Wizard réussi, porté par Time Wizard (qui doit être encore sur le Terrain) ; la Magie est ajoutée dans le même maillon (EDOPro : déclencheur séparé).
@@ -1502,3 +1500,28 @@ est utilisé d'office.
 | Deux survies au combat par tour | `TWICE_PER_TURN_BATTLE_INDESTRUCTIBLE` | Shield Wing |
 | Jusqu'au prochain combat de ce monstre | `Until.END_OF_NEXT_BATTLE` | Gauntlet Warrior |
 | Effets / nom donnés tant qu'il reste sur le Terrain | `gainEffectsWhileOnField`, `rename` | The Tyrant Neptune, Djinn |
+
+## Pendules (mécanique → cartes)
+
+| Mécanique | Cartes |
+|---|---|
+| Effet Pendule (clé « pend_ »), activation depuis la main (« pendulum_scale », condition au besoin) | Timegazer Magician |
+| Échelle modifiée (« pend_scale4 ») | Stargazer / Timegazer Magician |
+| Interdiction d'activer pendant le combat d'un Pendule (`CARD_CANNOT_BE_ACTIVATED` + attaquant / cible) | Stargazer / Timegazer Magician |
+| Bouclier des zones Pendule (`PENDULUM_ZONE_SHIELD`) | Timegazer Magician |
+| Attaque tous les monstres Invoqués Spécialement (`ATTACKS_ALL_SPECIAL_SUMMONED`) | Performapal Kaleidoscorp |
+| Invoqué par Pendule (`ctx.wasPendulumSummoned`), détruit par cette carte (`ctx.destroyedByEffectOf`) | Hypnosister, Aether |
+| Échelle actuelle (`ctx.pendulumScale`, marqueur `pendulum_scale`) | Pendulum Back |
+| Question au calcul des dommages, sans chaîne (`MAY_ZERO_PENDULUM_BATTLE_DAMAGE`) | Odd-Eyes Pendulum Dragon |
+| En zone Pendule, la carte EST une carte Magie (`SpellType.PENDULUM`, pas un monstre) ; imprimée : `printedCard()` / `isPendulumCard()` | tous les Pendules |
+| Activation ou Invocation annulée : Cimetière, pas l'Extra Deck (`annulled`) | tous les Pendules |
+
+# Duelist Alliance, lot D
+
+| Mécanique | Cartes |
+|---|---|
+| Insensible à tous les effets des cartes adverses (`UNAFFECTED_BY_OPPONENT_CARDS`, lu par `shielded`, restrictions comprises) | Stellarknight Alpha |
+| L’adversaire ne peut rien activer quand vous Invoquez (`OPPONENT_CANNOT_ACTIVATE_ON_OWN_SUMMON`) | Stellarknight Delteros |
+| Monstre Rituel non ciblable par l’autre joueur, sans verrou d’Invocation (`RITUAL_SHIELD_FROM_OTHER_PLAYER`) | Djinn Demolisher of Rituals |
+| « Tant que ce monstre est face recto, vous ne pouvez pas Invoquer… » (`restrictUntilEndOfTurn` + `Integer.MAX_VALUE`, filtre sur le monstre) | Satellarknight Skybridge |
+| Bonus « par Matériel » sur chaque monstre : une `StatAura` par bit du nombre | Hexatellarknight |

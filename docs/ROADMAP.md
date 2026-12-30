@@ -32,10 +32,6 @@ script (Extra Deck compris). Les tests `<Set>ScriptCoverageTest` comptent mainte
         débloquées, docs/CARD_FIDELITY.md mis à jour (objectif : aucun écart connu).
         Quand TOUTE l'extension est finie (bilan, pas après un lot) : refaire la liste conseillée (voir AGENT_START §6 bis).
 
-## Jamais essayé à la main en jeu (compilé et couvert par la CI seulement)
-
-La liste est dans `mod/src/main/resources/ygocraft/test_decks.json` (commande `/decktest give <joueur>`, CLAUDE.md règle 18).
-
 ## Tests (comment tout vérifier)
 
 - `./gradlew :engine:test :core:test` : tout (rapide, sans Minecraft).
@@ -50,6 +46,8 @@ La liste est dans `mod/src/main/resources/ygocraft/test_decks.json` (commande `/
   compilé que par la CI GitHub.
 
 ## Journal
+- 2026-12-30 : 8 agents cloud (131 cartes) + vérification : YS14 → Duelist Alliance Deluxe (AP05, BP03) ; mécanique Pendule (moteur + écran) ; decks de test supprimés ; non créés (règle 16) : MP14, CT11 ; Winda, El Shaddoll Construct et Shaddoll Fusion limités. REPRISE : première ligne de `ordre_chronologique.md` (JUMP 11/2014).
+- 2026-12-29 : 8 agents cloud (156 cartes) + vérification (7 bugs) : FFSE → YZ05 (DRLG, PRIO, ZDC1, SDLI) ; non créés (règle 16) : FFSE, DL18 ; Soul Charge, Majesty's Fiend, And the Band Played On limitées ; 6 écarts annoncés tous corrigés ; CI rééquilibrée. REPRISE : première ligne de `ordre_chronologique.md` (YS14).
 - 2026-12-27 : 7 agents cloud (135 cartes) + 1 vérificateur : LVAL → PGLD (LVAL, SDCR, AP04, LVAL DE, PGLD) ; non créés (règle 16) : SP14, JUMP 03/2014 ; Hidden Temples of Necrovalley et Gravekeeper's Shaman limitées ; CI rééquilibrée. REPRISE : première ligne de `ordre_chronologique.md` (FFSE).
 - 2026-12-27 : 6 agents cloud (102 cartes) + vérification + écarts + refonte graphique « Tombeau du Pharaon » + types interdits (`/ygo config`) : SHSP → LVAL Sneak Peek ; non créés (règle 16) : CT10 vague 2, YSKR, YSYR, DL17, WGRT, BPW2 ; cap étendu à toutes les cartes. REPRISE : première ligne de `ordre_chronologique.md` (LVAL).
 - 2026-12-26 : 6 agents cloud (116 cartes) + 1 vérificateur : JOTL → promo JUMP 09/2013 (SDBE, AP03, LC04, LCJW) ; non créé (règle 16) : CT10 vague 1 ; Flying "C" limitée ; 1 écart de moteur nouveau (déclencheurs de combat). REPRISE : première ligne de `ordre_chronologique.md` (SHSP), après l'écart de la Damage Step.
@@ -58,5 +56,3 @@ La liste est dans `mod/src/main/resources/ygocraft/test_decks.json` (commande `/
 - 2026-12-26 : 8 agents cloud (172 cartes) + 4 agents tests joueur / écran / fidélité : BP01 → CT09 vague 2 (REDU, HA06, DT07) ; non créés (règle 16) : BATT, DL14, TU08, GLD5, RYMP, REDU SE, DT07 (1 carte), CT09 vague 2 ; Shock Master et Orichalcos interdits, Lavalval Chain et Soul Drain limités ; liste spéciale Duelist Genesis ; CI sur 4 machines. REPRISE : première ligne de `ordre_chronologique.md` (ABYR).
 - 2026-12-25 : 8 agents cloud (265 cartes) : HA05 → GAOV (DL13 → ORCS, SDDC, DT06, YS12, PRC1) ; non créés (règle 16) : DL13, SAAS, TU07, RYMP, ORCS SE, HA05 SE ; 59 cartes de blocage interdites ou limitées ; clic sur le Cimetière ; audit des cartes depuis LODT (8 agents). REPRISE : première ligne de `ordre_chronologique.md` (BP01).
 - 2026-12-25 : Xyz (moteur, écran, bots) et 6 agents (244 cartes) : YS11 → PHSW ; spéciaux sans carte nouvelle retirés de la boutique même si l'extension est postérieure ; non créés (règle 16) : HASE, MOV2, WP11, TU06, CT08-1, GENF SE ; Rescue Rabbit limité ; CI 8 min 09 → 6 min 54 ; `--code` accepté sur un produit classique. REPRISE : première ligne de `ordre_chronologique.md` (DL13).
-- 2026-12-25 : 8 agents cloud (146 cartes) : TU05 → YF01 (HA04, EXVC, DT05, DP11, SDLS, GLD4 et promos) ; non créés (règle 16) : JUMP 9-4, TU05, DT05 (2), DL12, JUMP 6/11 et 9-6 ; T.G. Hyper Librarian limité ; CI en 3 paquets ; fuzz plus rapide. REPRISE : YS11 (Xyz d'abord).
-- 2026-12-25 : 8 agents cloud (282 cartes) : STBL → DPC5 (STBL, DP10, DT04, STOR, SDDL et promos) ; non créés (règle 16) : TU04, XSPU, DL11, HA03, DEM1, MOV2, STOR SE ; Trishula, Maxx "C", Vanity's Emptiness limités ; objets du Millénium libres ; historique de duel ; `/ygo admin cards` limité au débloqué. REPRISE : première ligne de `ordre_chronologique.md` (JUMP Vol. 9 Issue 4).

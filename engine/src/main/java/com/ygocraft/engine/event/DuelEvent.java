@@ -67,8 +67,10 @@ public sealed interface DuelEvent {
      * sur le Terrain ({@code from} = sa zone) et envoyée au Cimetière par un tel effet.
      */
     /** Renvoyée du Terrain ou du Cimetière à la main ou au Deck par un effet ({@code controller} : avant le retour). */
-    record ReturnedByEffect(int uid, ZoneType from, int controller, boolean faceUp) implements DuelEvent {}
+    record ReturnedByEffect(int uid, ZoneType from, int controller, boolean faceUp, int byPlayer) implements DuelEvent {}
     record SentByEffect(int uid, ZoneType from, int byPlayer) implements DuelEvent {}
+    /** « sent to the GY by a card effect » : détruite, défaussée, envoyée ou utilisée comme Matériel Fusion/Rituel par un effet (jamais un coût). */
+    record GraveByCardEffect(int uid, ZoneType from) implements DuelEvent {}
     /** Le contrôle du monstre {@code uid} passe de {@code from} à {@code to}. */
     record ControlChanged(int uid, int from, int to) implements DuelEvent {}
     /** La Carte d'Équipement {@code equipUid} passe du monstre {@code fromUid} au monstre {@code toUid} (Tailor of the Fickle). */

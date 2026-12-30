@@ -123,7 +123,7 @@ final class CblzScriptsG {
                                 && ctx.source().zone() == ZoneType.GRAVEYARD && ctx.source().owner == ctx.controller()
                                 && ctx.destroyedBy(ctx.source()) == ctx.opponent()
                                 && (!ctx.destroyedOnFieldThisTurn(ctx.source()) || ctx.controllerWhenItLeftTheField(ctx.source()) == ctx.controller()))
-                        .cost(Cost.choose("ygocraft.select.send_to_grave", ctx -> me(ctx).hand(), 1, (ctx, l) -> ctx.sendToGraveyard(l.getFirst())))
+                        .cost(Cost.sending(Cost.choose("ygocraft.select.send_to_grave", ctx -> me(ctx).hand(), 1, (ctx, l) -> ctx.sendToGraveyard(l.getFirst()))))
                         .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller()
                                 && warrior(ctx, c) && ctx.levelAtMost(c, 4)).chosenAfterCost())
                         .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.returnToHand(ctx.target(0)); }).build());

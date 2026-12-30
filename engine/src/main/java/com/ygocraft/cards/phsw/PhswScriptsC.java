@@ -350,7 +350,7 @@ final class PhswScriptsC {
                 on("cash", IGNITION).drawsCards()
                         .condition(ctx -> ctx.source().zone() == ZoneType.SPELL_TRAP_ZONE && ctx.source().isFaceUp()
                                 && ctx.cardCounter(ctx.source(), "shown_greed") >= 2 && me(ctx).deck().size() >= 2)
-                        .cost(Cost.of(ctx -> ctx.cardCounter(ctx.source(), "shown_greed") >= 2, ctx -> ctx.sendToGraveyard(ctx.source())))
+                        .cost(Cost.sending(Cost.of(ctx -> ctx.cardCounter(ctx.source(), "shown_greed") >= 2, ctx -> ctx.sendToGraveyard(ctx.source()))))
                         .resolve(ctx -> ctx.draw(ctx.controller(), 2)));
 
         // Eisbahn

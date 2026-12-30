@@ -92,7 +92,7 @@ public final class PgdScripts {
                     return link != null && link.controller() == ctx.opponent() && link.effect().makesDiscard()
                             && (link.source().data.isMonster() || link.effect().type() == CARD_ACTIVATION);
                 })
-                .cost(EffectParts.Cost.of(ctx -> ctx.source().zone() == ZoneType.HAND, ctx -> ctx.sendToGraveyard(ctx.source())))
+                .cost(EffectParts.Cost.sending(EffectParts.Cost.of(ctx -> ctx.source().zone() == ZoneType.HAND, ctx -> ctx.sendToGraveyard(ctx.source()))))
                 .resolve(ctx -> ctx.negateActivation(ctx.respondingTo())).threatensMonsters(MonsterThreat.NEGATED_MONSTER).build()));
 
         // Gravekeeper's Chief — You can only control 1 face-up "Gravekeeper's Chief". Your GY is unaffected by
@@ -383,7 +383,7 @@ public final class PgdScripts {
         // Trap Cards on your opponent's side of the field. (3 Sacrifices permis à la place de 2 ; effet déclenché obligatoire.)
         add(r, new SimpleScript(75285069L, List.of(
                 EffectDefinition.builder("three", EffectType.CONTINUOUS).restriction(RestrictionKind.MAY_TRIBUTE_THREE, (ctx, c) -> false).build(),
-                EffectDefinition.builder("moisture", EffectType.TRIGGER)
+                EffectDefinition.builder("moisture", EffectType.TRIGGER).destroysSpellTraps(ctx -> true)
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid
                                 && s.type() == com.ygocraft.engine.summon.SummonType.TRIBUTE && ctx.tributesForSummon(ctx.source()) == 3)
                         .threatensTraps((ctx, p) -> p == ctx.opponent() && ctx.state().player(p).spellTraps().stream().anyMatch(c -> c.data.isTrap()))
@@ -1518,7 +1518,7 @@ public final class PgdScripts {
     private static List<CardInstance> fusionsOfLevel(EffectContext ctx, int level) {
         return ctx.state().player(ctx.controller()).extraDeck().stream()
                 .filter(f -> f.data.isMonster() && f.data.monster().frame() == com.ygocraft.engine.card.MonsterFrame.FUSION
-                        && f.data.monster().level() == level).toList();
+                        && f.data.monster().level() == level && !com.ygocraft.engine.summon.MaterialRules.fusionFirst(f.data)).toList();
     }
 
     static boolean controlsNecrovalley(EffectContext ctx) {

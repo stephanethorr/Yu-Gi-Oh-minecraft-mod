@@ -309,7 +309,7 @@ final class SpecialScriptsLot10 {
 
     private static void fairies(CardScriptRegistry r) {
         // Carrierroid — une Magie/un Piège à vous va être ciblé et détruit : défaussez 1 carte, annulez et détruisez.
-        r.register(SimpleScript.of(46848859L, EffectDefinition.builder("block", QUICK).destroysSpellTraps(ctx -> true)
+        r.register(SimpleScript.of(46848859L, EffectDefinition.builder("block", QUICK).destroysSpellTraps(ctx -> true).threatensMonsters(EffectParts.MonsterThreat.NEGATED_MONSTER)
                 .condition(ctx -> ctx.source().zone() == ZoneType.MONSTER_ZONE && ctx.source().isFaceUp() && ctx.respondingTo() != null
                         && ctx.respondingTo().controller() == ctx.opponent() && ctx.destroysSpellTrapsOf(ctx.respondingTo())
                         && ctx.respondingTo().targetUids().stream().map(ctx.state()::card)
@@ -357,9 +357,9 @@ final class SpecialScriptsLot10 {
                         .resolve(ctx -> ctx.inflictDamage(ctx.opponent(), 600)).build(),
                 EffectDefinition.builder("exchange", IGNITION).oncePerTurn().specialSummons()
                         .condition(ctx -> onFieldFaceUp(ctx.source()))
-                        .cost(Cost.choose("ygocraft.select.send_to_graveyard", ctx -> me(ctx).monsters().stream()
+                        .cost(Cost.sending(Cost.choose("ygocraft.select.send_to_graveyard", ctx -> me(ctx).monsters().stream()
                                 .filter(c -> c.isFaceUp() && ctx.race(c) == MonsterRace.FAIRY && !Filters.hasName(c, "Athena")).toList(),
-                                1, (ctx, one) -> one.forEach(ctx::sendToGraveyard)))
+                                1, (ctx, one) -> one.forEach(ctx::sendToGraveyard))))
                         .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.controller() == ctx.controller()
                                 && c.data.isMonster() && ctx.race(c) == MonsterRace.FAIRY && !Filters.hasName(c, "Athena")
                                 && ctx.canBeSpecialSummoned(c)).chosenAfterCost())

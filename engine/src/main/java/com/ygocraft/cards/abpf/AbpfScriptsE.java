@@ -321,8 +321,8 @@ final class AbpfScriptsE {
                         .when((ctx, e) -> e instanceof DuelEvent.AttackDeclared a && monsterUp(ctx.source())
                                 && ctx.state().card(a.attackerUid()) != null && ctx.state().card(a.attackerUid()).controller() == ctx.opponent())
                         .condition(ctx -> !offerings(ctx).isEmpty())
-                        .cost(Cost.choose("ygocraft.select.send_to_graveyard", AbpfScriptsE::offerings, 1,
-                                (ctx, l) -> ctx.sendToGraveyard(l.getFirst())))
+                        .cost(Cost.sending(Cost.choose("ygocraft.select.send_to_graveyard", AbpfScriptsE::offerings, 1,
+                                (ctx, l) -> ctx.sendToGraveyard(l.getFirst()))))
                         .target(Targeting.exactly(1, (ctx, c) -> c == ctx.attacker()))
                         .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.negateAttack(); }));
     }

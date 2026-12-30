@@ -18,6 +18,9 @@ import java.util.Map;
 public final class MaterialRules {
     private MaterialRules() {}
 
+    /** « Must first be Fusion Summoned » : depuis l'Extra Deck, seule une Invocation Fusion l'amène (EDOPro : aux.fuslimit). */
+    public static boolean fusionFirst(CardData m) { return m.text().contains("Must first be Fusion Summoned"); }
+
     public static boolean neverFusionMaterial(CardData m) {
         return noExtraMaterial(m) || m.text().contains("Cannot be used as Fusion Material") || m.text().contains("cannot be used as a Fusion Material");
     }
@@ -49,6 +52,9 @@ public final class MaterialRules {
         if (trio.find()) return materials.size() == Integer.parseInt(trio.group(1))
                 && materials.stream().allMatch(x -> x.name().contains(trio.group(3))
                 && (trio.group(2) == null || x.monster().race() == race(trio.group(2))));
+        MonsterRace twin = sameNameRace(fusion);                          // Pair Cycroid
+        if (twin != null) return materials.size() == 2 && materials.stream().allMatch(x -> x.monster().race() == twin)
+                && materials.get(0).name().equals(materials.get(1).name());
         String pair = pairOf(fusion);
         if (pair != null) return materials.size() == 2 && materials.stream().allMatch(x -> x.name().contains(pair));
         if (fusion.text().startsWith("1 Gemini Monster + 1 Gemini Monster"))                 // Superalloy Beast Raptinus
@@ -149,7 +155,10 @@ public final class MaterialRules {
 
     private static boolean archetypeOf(CardData m, java.util.regex.MatchResult r) { return m.name().contains(r.group(1)); }
 
-    private static boolean attributeOf(CardData m, java.util.regex.MatchResult r) { return m.monster().attribute().name().equals(r.group(2)) || m.monster().race() == race(r.group(2)); }
+    /** Marque posée par le moteur sur le Noyau des Marionnettes de l'Ombre Invoqué en monstre : vaut l'Attribut demandé. */
+    public static final String ANY_ATTRIBUTE = "Stands for any Attribute on a Shaddoll Fusion.";
+
+    private static boolean attributeOf(CardData m, java.util.regex.MatchResult r) { return r.group(1).equals("Shaddoll") && m.text().contains(ANY_ATTRIBUTE) || m.monster().attribute().name().equals(r.group(2)) || m.monster().race() == race(r.group(2)); }
 
     private static final java.util.regex.Pattern N_OR_MORE_ARCHETYPE =
             java.util.regex.Pattern.compile("^(\\d) or more ([A-Z][a-z-]+?)-Type \"([^\"]+)\" monsters");
@@ -174,6 +183,13 @@ public final class MaterialRules {
     /** Nom anglais du Type (« winged-beast », casse ignorée) → Type ; lu à chaque essai de matériels. */
     private static final java.util.Map<String, MonsterRace> RACES = new java.util.TreeMap<>(String.CASE_INSENSITIVE_ORDER);
     static { for (MonsterRace r : MonsterRace.values()) RACES.put(r.name().replace('_', '-'), r); }
+
+    private static final java.util.regex.Pattern SAME_NAME = java.util.regex.Pattern.compile("^2 (\\S+?)-Type monsters with the same name");
+
+    private static MonsterRace sameNameRace(CardData fusion) {
+        var m = SAME_NAME.matcher(fusion.text());
+        return m.find() ? race(m.group(1)) : null;
+    }
 
     private static MonsterRace race(String word) { return word == null ? null : RACES.get(word.replace(' ', '-')); }
 
@@ -226,7 +242,7 @@ public final class MaterialRules {
         var group = N_OR_MORE_ARCHETYPE.matcher(fusion.text());
         if (group.find()) return Integer.parseInt(group.group(1));
         if (divine(fusion)) return 5;
-        if (pairOf(fusion) != null || archetypeAndAttribute(fusion) != null || fusion.text().startsWith(DRAGON_SYNCHRO_AND_WARRIOR)
+        if (sameNameRace(fusion) != null || pairOf(fusion) != null || archetypeAndAttribute(fusion) != null || fusion.text().startsWith(DRAGON_SYNCHRO_AND_WARRIOR)
                 || synchroPairRace(fusion) != null || vanillaSynchroPair(fusion)) return 2;
         if (onlyCount(fusion) > 0) return onlyCount(fusion);
         var trio = NAMED_GROUP.matcher(fusion.text());
@@ -242,6 +258,7 @@ public final class MaterialRules {
         var group = N_OR_MORE_ARCHETYPE.matcher(fusion.text());
         if (group.find()) return m.isMonster() && inGroup(group, m);
         if (fusion.text().startsWith(DRAGON_SYNCHRO_AND_WARRIOR)) return m.isMonster() && (dragonSynchro(m) || m.monster().race() == MonsterRace.WARRIOR);
+        if (sameNameRace(fusion) != null) return m.isMonster() && m.monster().race() == sameNameRace(fusion);
         if (pairOf(fusion) != null) return m.isMonster() && m.name().contains(pairOf(fusion));
         var trio = NAMED_GROUP.matcher(fusion.text());
         if (trio.find()) return m.isMonster() && m.name().contains(trio.group(3))
@@ -288,7 +305,7 @@ public final class MaterialRules {
     }
 
     private static final java.util.regex.Pattern TWO_TYPES =
-            java.util.regex.Pattern.compile("^1 ([A-Za-z-]+)-Type monster \\+ 1 ([A-Za-z-]+)-Type monster[ \\t]*(?=\\r|\\n|$)");
+            java.util.regex.Pattern.compile("^1 ([A-Za-z-]+?)(?:-Type)? monster \\+ 1 ([A-Za-z-]+?)(?:-Type)? monster[ \\t]*(?=\\r|\\n|$)");
 
     private static boolean typeOfPair(CardData fusion, CardData m) {
         var two = TWO_TYPES.matcher(fusion.text());
@@ -304,6 +321,12 @@ public final class MaterialRules {
         if (divine(fusion)) {
             List<CardData> pool = available.stream().filter(MaterialRules::divineMaterial).toList();
             return pool.size() >= 5 && divineRoles(pool);
+        }
+        if (sameNameRace(fusion) != null) {                              // 2 exemplaires : mêmes données, comparés par position
+            for (int i = 0; i < available.size(); i++)
+                for (int j = i + 1; j < available.size(); j++)
+                    if (fusion(fusion, List.of(available.get(i), available.get(j)))) return true;
+            return false;
         }
         if (archetypeAndAttribute(fusion) != null || vanillaSynchroPair(fusion) || fusion.text().startsWith(DRAGON_SYNCHRO_AND_WARRIOR)) {
             for (CardData a : available) for (CardData b : available) if (a != b && fusion(fusion, List.of(a, b))) return true;
@@ -660,7 +683,7 @@ public final class MaterialRules {
         var a = attribute(q);
         if (q.startsWith("\"")) return materials.stream().allMatch(m -> m.name().contains(q.substring(1, q.length() - 1))
                 || q.equals("\"Noble Knight\"") && m.name().contains("Ignoble Knight"));   // « "Six Samurai" monsters »
-        if (q.equals("Normal")) return materials.stream().allMatch(m -> m.monster().frame() == MonsterFrame.NORMAL);
+        if (q.equals("Normal")) return materials.stream().allMatch(m -> m.isNormalMonster());
         return materials.stream().allMatch(m -> a != null ? m.monster().attribute() == a : m.monster().race() == race(q));
     }
 

@@ -83,8 +83,8 @@ final class AbyrScriptsG {
                 .condition(ctx -> (ctx.source().zone() == ZoneType.HAND || ctx.source().zone() == ZoneType.GRAVEYARD)
                         && !whiteNormals(ctx).isEmpty()
                         && whiteNormals(ctx).stream().anyMatch(c -> ctx.canBeSpecialSummonedWithout(ctx.source(), c)))
-                .cost(Cost.choose("ygocraft.select.send_to_grave", ctx -> whiteNormals(ctx).stream()
-                        .filter(c -> ctx.canBeSpecialSummonedWithout(ctx.source(), c)).toList(), 1, (ctx, l) -> ctx.sendToGraveyard(l.getFirst())))
+                .cost(Cost.sending(Cost.choose("ygocraft.select.send_to_grave", ctx -> whiteNormals(ctx).stream()
+                        .filter(c -> ctx.canBeSpecialSummonedWithout(ctx.source(), c)).toList(), 1, (ctx, l) -> ctx.sendToGraveyard(l.getFirst()))))
                 .resolve(ctx -> {
                     CardInstance self = ctx.source();
                     if ((self.zone() == ZoneType.HAND || self.zone() == ZoneType.GRAVEYARD) && ctx.canBeSpecialSummoned(self))
@@ -239,7 +239,7 @@ final class AbyrScriptsG {
                 on("bubble_revive", QUICK).specialSummons()
                         .condition(ctx -> ctx.source().isFaceUp() && ctx.state().turnPlayer() == ctx.controller()
                                 && me(ctx).freeMonsterZone() >= 0 && me(ctx).monsters().size() <= 3)
-                        .cost(Cost.of(ctx -> true, ctx -> ctx.sendToGraveyard(ctx.source())))
+                        .cost(Cost.sending(Cost.of(ctx -> true, ctx -> ctx.sendToGraveyard(ctx.source()))))
                         .target(Targeting.exactly(2, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller()
                                 && c.data.isMonster() && water(ctx, c) && ctx.levelAtMost(c, 3) && ctx.canBeSpecialSummoned(c))
                                 .withSetRule((ctx, s) -> s.size() == 2 && Filters.nameOf(s.get(0)).equals(Filters.nameOf(s.get(1)))))

@@ -115,8 +115,8 @@ final class Dt05ScriptsE {
                 on("ward", CONTINUOUS).restriction(RestrictionKind.CANNOT_BE_TARGETED,
                         (ctx, c) -> Integer.valueOf(ctx.source().uid).equals(c.equippedToUid())),
                 on("epsilon", IGNITION).oncePerTurn().destroysTargets().threatensMonsters(MonsterThreat.ANY_MONSTER)
-                        .cost(EffectParts.Cost.choose("ygocraft.select.send_equip", ctx -> equips(ctx, ctx.source()), 1,
-                                (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard)))
+                        .cost(EffectParts.Cost.sending(EffectParts.Cost.choose("ygocraft.select.send_equip", ctx -> equips(ctx, ctx.source()), 1,
+                                (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard))))
                         .target(Targeting.exactly(1, Filters.monsterOnField().and(Filters.controlledByOpponent())))
                         .resolve(ctx -> {
                             if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0));

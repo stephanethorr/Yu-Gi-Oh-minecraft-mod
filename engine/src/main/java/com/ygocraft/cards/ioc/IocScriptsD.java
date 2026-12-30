@@ -78,7 +78,7 @@ public final class IocScriptsD {
 
         // Levia-Dragon - Daedalus — You can send 1 face-up "Umi" you control to the GY; destroy all other cards on the field.
         add(r, SimpleScript.of(37721209L, EffectDefinition.builder("daedalus", EffectType.IGNITION)
-                .cost(EffectParts.Cost.of(ctx -> umi(ctx) != null, ctx -> ctx.sendToGraveyard(umi(ctx))))
+                .cost(EffectParts.Cost.sending(EffectParts.Cost.of(ctx -> umi(ctx) != null, ctx -> ctx.sendToGraveyard(umi(ctx))), ctx -> java.util.Arrays.asList(umi(ctx))))
                 .resolve(ctx -> {
                     List<CardInstance> all = new ArrayList<>();
                     for (int p = 0; p < 2; p++) {

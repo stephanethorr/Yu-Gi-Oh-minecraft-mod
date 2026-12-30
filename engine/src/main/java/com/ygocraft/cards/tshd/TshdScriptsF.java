@@ -107,9 +107,9 @@ final class TshdScriptsF {
         r.register(SimpleScript.of(29228350L, EffectDefinition.builder("laser", CARD_ACTIVATION)
                 .threatensMonsters(MonsterThreat.ANY_MONSTER)
                 .condition(ctx -> !ctx.state().player(ctx.opponent()).monsters().isEmpty())
-                .cost(Cost.choose("ygocraft.select.send_to_graveyard",
+                .cost(Cost.sending(Cost.choose("ygocraft.select.send_to_graveyard",
                         ctx -> ctx.state().allCards().stream().filter(c -> loaded.test(ctx, c)).toList(), 1,
-                        (ctx, chosen) -> ctx.sendToGraveyard(chosen.getFirst())))
+                        (ctx, chosen) -> ctx.sendToGraveyard(chosen.getFirst()))))
                 .resolve(ctx -> ctx.destroyAll(List.copyOf(ctx.state().player(ctx.opponent()).monsters()))).build()));
     }
 

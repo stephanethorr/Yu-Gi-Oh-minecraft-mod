@@ -122,10 +122,10 @@ final class CrmsScriptsE {
                 })).build(),
                 on("cannon", IGNITION).inflictsDamage(EffectParts.DamageThreat.OPPONENT)
                         .condition(ctx -> up(ctx.source()) && ctx.cardCounter(ctx.source(), COUNTER) > 0)
-                        .cost(Cost.of(ctx -> ctx.cardCounter(ctx.source(), COUNTER) > 0, ctx -> {
+                        .cost(Cost.sending(Cost.of(ctx -> ctx.cardCounter(ctx.source(), COUNTER) > 0, ctx -> {
                             ctx.setCostValue(ctx.cardCounter(ctx.source(), COUNTER));
                             ctx.sendToGraveyard(ctx.source());
-                        }))
+                        })))
                         .resolve(ctx -> ctx.inflictDamage(ctx.opponent(), 500 * ctx.costValue())).build());
 
         // Super Solar Nutrient

@@ -66,6 +66,11 @@ public final class DuelLayout {
             put(false, ZoneType.SPELL_TRAP_ZONE, i, ox, oppSt);
         }
         int col0 = left, leftCol = left + (cardW + gap), rightCol = left + 7 * (cardW + gap), col8 = left + 8 * (cardW + gap);
+        // zones Pendule à part (Master Rule 3), aux deux bouts de la rangée Magie / Piège ; séquences 5 (gauche) et 6 (droite)
+        put(true, ZoneType.SPELL_TRAP_ZONE, 5, col0, mySt);
+        put(true, ZoneType.SPELL_TRAP_ZONE, 6, col8, mySt);
+        put(false, ZoneType.SPELL_TRAP_ZONE, 5, col8, oppSt);
+        put(false, ZoneType.SPELL_TRAP_ZONE, 6, col0, oppSt);
         put(true, ZoneType.FIELD_ZONE, 0, leftCol, myMon);
         put(true, ZoneType.EXTRA_DECK, 0, leftCol, mySt);
         put(true, ZoneType.GRAVEYARD, 0, rightCol, myMon);

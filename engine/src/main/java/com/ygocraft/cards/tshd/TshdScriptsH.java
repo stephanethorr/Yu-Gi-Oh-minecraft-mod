@@ -123,12 +123,12 @@ final class TshdScriptsH {
                 EffectDefinition.builder("spirit", EffectType.QUICK).oncePerTurn().allowedInDamageStep()
                         .condition(ctx -> faceUp(ctx.source()) && ctx.state().phase() == Phase.BATTLE && ctx.state().damageTiming() != null
                                 && ctx.damageNotYetCalculated() && ctx.attacker() != null && ctx.attacker() == ctx.equippedMonster(ctx.source()))
-                        .cost(Cost.choose("ygocraft.select.hand_to_send", ctx -> me(ctx).hand().stream()
+                        .cost(Cost.sending(Cost.choose("ygocraft.select.hand_to_send", ctx -> me(ctx).hand().stream()
                                 .filter(c -> c.data.isMonster() && c.data.monster().atk() >= 0 && c.data.monster().atk() <= 1000).toList(), 1,
                                 (ctx, l) -> {
                                     ctx.setCostValue(l.getFirst().data.monster().atk());
                                     ctx.sendToGraveyard(l.getFirst());
-                                }))
+                                })))
                         .resolve(ctx -> {
                             CardInstance m = ctx.equippedMonster(ctx.source());
                             if (m != null && m.isFaceUp()) ctx.modifyStatsUntil(m, ctx.costValue(), 0, EffectContext.Until.END_OF_TURN);

@@ -42,7 +42,7 @@ final class TdgsScriptsC {
                         .when((ctx, e) -> up(ctx.source()) && e instanceof DuelEvent.CardDestroyed d && d.byBattle()
                                 && ctx.state().card(d.uid()) != null && ctx.state().card(d.uid()).zone() == ZoneType.GRAVEYARD
                                 && ctx.state().card(d.uid()).owner == ctx.opponent())
-                        .cost(Cost.choose("ygocraft.select.hand_to_send", ctx -> me(ctx).monsters(), 1, (ctx, one) -> one.forEach(ctx::sendToGraveyard)))
+                        .cost(Cost.sending(Cost.choose("ygocraft.select.hand_to_send", ctx -> me(ctx).monsters(), 1, (ctx, one) -> one.forEach(ctx::sendToGraveyard))))
                         .target(Targeting.exactly(1, TdgsScripts::oppMonster))
                         .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0)); }));
 

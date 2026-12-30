@@ -177,7 +177,7 @@ final class TdgsScriptsA {
                                     && (ctx.threatensMonsters(link) || ctx.destroysSpellTrapsOf(link)) && !targetedOwn(ctx).isEmpty()
                                     && ctx.canBeSpecialSummoned(ctx.source());
                         })
-                        .cost(Cost.of(ctx -> !targetedOwn(ctx).isEmpty(), ctx -> targetedOwn(ctx).forEach(ctx::sendToGraveyard)))
+                        .cost(Cost.sending(Cost.of(ctx -> !targetedOwn(ctx).isEmpty(), ctx -> targetedOwn(ctx).forEach(ctx::sendToGraveyard)), ctx -> targetedOwn(ctx)))
                         .resolve(ctx -> {
                             if (ctx.source().zone() == ZoneType.HAND)
                                 ctx.specialSummon(ctx.source(), ctx.controller(), ctx.choosePosition(ctx.source()));

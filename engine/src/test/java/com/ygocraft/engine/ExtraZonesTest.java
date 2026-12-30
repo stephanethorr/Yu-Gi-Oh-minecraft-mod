@@ -67,8 +67,8 @@ class ExtraZonesTest {
         place(t, LINK_UP, 1, PlayerState.EMZ_LEFT);                     // = notre zone Extra droite (colonne 3)
         assertEquals(Set.of(3), ExtraDeckZones.linkedMainZones(t, 0));
         assertEquals(List.of(3, 5), ExtraDeckZones.allowed(t, 0, LINK_DOWN, false), "la case Extra droite est prise par l'adversaire");
-        // Pendule face recto venant de l'Extra Deck : mêmes restrictions que les Liens ; face verso (Fusion Pendule) : non
-        assertEquals(List.of(3, 5), ExtraDeckZones.allowed(t, 0, FUSION_PEND, true));
+        // Pendule face recto venant de l'Extra Deck : n'importe quelle zone libre (Master Rule 3)
+        assertEquals(List.of(0, 1, 2, 3, 4, 5), ExtraDeckZones.allowed(t, 0, FUSION_PEND, true));
         assertEquals(List.of(0, 1, 2, 3, 4, 5), ExtraDeckZones.allowed(t, 0, FUSION_PEND, false));
     }
 
@@ -83,12 +83,12 @@ class ExtraZonesTest {
         e.start(new DuelDeck(deck, List.of()), deckOf(BEAVER_WARRIOR, 40), 0);
         CardInstance p1 = toHand(e, 0, PENDULUM), p2 = toHand(e, 0, PENDULUM);
 
-        assertEquals(DuelEngine.E_NO_ZONE, e.submit(0, new Action.ActivatePendulumScale(p1.uid, 2)).errorKey(), "zones Pendule : 0 et 4");
-        assertTrue(e.submit(0, new Action.ActivatePendulumScale(p1.uid, PlayerState.PENDULUM_LEFT)).accepted());
+        assertEquals(DuelEngine.E_NO_ZONE, e.submit(0, new Action.ActivatePendulumScale(p1.uid, 2)).errorKey(), "zones Pendule : à part, 5 et 6");
+        assertTrue(e.submit(0, new Action.ActivatePendulumScale(p1.uid, PlayerState.PENDULUM_LEFT)).accepted()); resolveChain(e);
         assertEquals(ZoneType.SPELL_TRAP_ZONE, p1.zone());
         assertTrue(p1.isFaceUp());
         assertEquals(DuelEngine.E_NO_ZONE, e.submit(0, new Action.ActivatePendulumScale(p2.uid, PlayerState.PENDULUM_LEFT)).errorKey());
-        assertTrue(e.submit(0, new Action.ActivatePendulumScale(p2.uid, PlayerState.PENDULUM_RIGHT)).accepted());
+        assertTrue(e.submit(0, new Action.ActivatePendulumScale(p2.uid, PlayerState.PENDULUM_RIGHT)).accepted()); resolveChain(e);
         assertEquals(2, e.state().player(0).pendulumScales().size());
         assertEquals(DuelEngine.E_INVALID_CARD, e.submit(0, new Action.ActivatePendulumScale(
                 e.state().player(0).hand().stream().filter(c -> c.data.id() == BEAVER_WARRIOR.id()).findFirst().orElseThrow().uid,
@@ -105,6 +105,13 @@ class ExtraZonesTest {
         assertTrue(e.submit(0, new Action.Pass()).accepted());
         assertEquals(ZoneType.EXTRA_DECK, onField.zone(), "monstre Pendule détruit → Extra Deck face recto");
         assertTrue(onField.isFaceUp());
+        assertEquals(List.of(onField.uid), e.viewFor(1).cards().stream()
+                .filter(c -> c.zone() == ZoneType.EXTRA_DECK && c.controller() == 0).map(c -> c.uid()).toList(),
+                "l'adversaire ne voit que les Pendules face recto de l'Extra Deck");
         assertEquals(ZoneType.SPELL_TRAP_ZONE, p1.zone(), "les Échelles ne sont pas des monstres : Dark Hole ne les touche pas");
+    }
+
+    private static void resolveChain(DuelEngine e) {
+        while (!e.state().chain().isEmpty()) e.submit(e.state().priorityPlayer(), new Action.Pass());
     }
 }

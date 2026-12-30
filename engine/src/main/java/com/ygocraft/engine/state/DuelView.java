@@ -49,6 +49,10 @@ public record DuelView(int viewer, int turnNumber, int turnPlayer, String phase,
         public static final String DESTROYED_ON = "destroyed_on";
         /** Battle Phase : ce monstre peut attaquer directement MAINTENANT alors que l'adversaire contrôle des monstres. */
         public static final String DIRECT_ATTACK = "direct_attack";
+        /** Échelle Pendule actuelle d'une carte en zone Pendule. */
+        public static final String PENDULUM_SCALE = "pendulum_scale";
+        /** Ce monstre (main ou Extra Deck face recto) peut être Invoqué par Pendule maintenant. */
+        public static final String PENDULUM_SUMMONABLE = "pendulum_summonable";
         /** Battle Phase : ce monstre en Défense peut attaquer MAINTENANT un monstre adverse (Total Defense Shogun). */
         public static final String ATTACKS_IN_DEFENSE = "attacks_in_defense";
         /** Main du joueur : ce monstre peut être Invoqué Normalement sans Sacrifice ce tour (Ancient Gear Factory). */
@@ -77,6 +81,8 @@ public record DuelView(int viewer, int turnNumber, int turnPlayer, String phase,
         public static final String WIN_AT_END_OF = "win_at_end_of";
         /** Soul Exchange : l'adversaire de son contrôleur doit Sacrifier ce monstre s'il Sacrifie ce tour. */
         public static final String BORROWED_TRIBUTE = "borrowed_tribute";
+        /** The Monarchs Stormforth : monstre adverse que l'adversaire de son contrôleur peut Sacrifier (au plus un). */
+        public static final String STORM_TRIBUTE = "storm_tribute";
         /** Synchro Material : ce monstre adverse peut servir de Matériel Synchro ce tour. */
         public static final String BORROWED_MATERIAL = "borrowed_material";
     }

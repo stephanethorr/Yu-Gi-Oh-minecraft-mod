@@ -51,10 +51,10 @@ final class TlmScriptsE {
         // field. The selected monster gains ATK equal to the ATK of the sent monster until the end of this turn.
         // ATK du monstre envoyé = ATK imprimée (EDOPro : GetTextAttack).
         add(r, SimpleScript.of(98792570L, EffectDefinition.builder("activate", CARD_ACTIVATION)
-                .cost(EffectParts.Cost.choose("ygocraft.select.send_to_graveyard",
+                .cost(EffectParts.Cost.sending(EffectParts.Cost.choose("ygocraft.select.send_to_graveyard",
                         ctx -> ctx.state().player(ctx.controller()).monsters().stream()
                                 .filter(m -> m.data.monster().atk() > 0 && myFaceUp(ctx).stream().anyMatch(o -> o != m)).toList(), 1,
-                        (ctx, chosen) -> { ctx.setCostValue(chosen.getFirst().data.monster().atk()); ctx.sendToGraveyard(chosen.getFirst()); }))
+                        (ctx, chosen) -> { ctx.setCostValue(chosen.getFirst().data.monster().atk()); ctx.sendToGraveyard(chosen.getFirst()); })))
                 .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.MONSTER_ZONE && c.controller() == ctx.controller()
                         && c.isFaceUp()).chosenAfterCost())
                 .resolve(ctx -> {

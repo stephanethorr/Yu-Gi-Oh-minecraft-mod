@@ -199,8 +199,8 @@ final class SpecialScriptsR {
         r.register(new SimpleScript(59464593L, List.of(tributing("Armed Dragon LV7"),
                 EffectDefinition.builder("storm", IGNITION).threatensMonsters(EffectParts.MonsterThreat.ANY_MONSTER)
                         .condition(ctx -> faceUp(ctx.source()))
-                        .cost(Cost.choose("ygocraft.select.send_to_graveyard", ctx -> me(ctx).hand(), 1,
-                                (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard)))
+                        .cost(Cost.sending(Cost.choose("ygocraft.select.send_to_graveyard", ctx -> me(ctx).hand(), 1,
+                                (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard))))
                         .resolve(ctx -> ctx.destroyAll(ctx.state().player(ctx.opponent()).monsters().stream()
                                 .filter(CardInstance::isFaceUp).toList())).build())));
 

@@ -256,11 +256,11 @@ public final class ExvcScriptsB {
                 on("devour", TRIGGER).optional().oncePerTurn().inflictsDamage(DamageThreat.OPPONENT)
                         .when((ctx, e) -> up(ctx.source()) && myStandby(ctx, e))
                         .condition(ctx -> !equipped(ctx).isEmpty())
-                        .cost(Cost.choose("ygocraft.select.send_to_graveyard", ExvcScriptsB::equipped, 1, (ctx, chosen) -> {
+                        .cost(Cost.sending(Cost.choose("ygocraft.select.send_to_graveyard", ExvcScriptsB::equipped, 1, (ctx, chosen) -> {
                             ctx.setCostValue(Math.max(0, chosen.getFirst().data.monster().atk()));
                             ctx.sendToGraveyard(chosen.getFirst());
                             ctx.noBattlePhaseThisTurn();
-                        }))
+                        })))
                         .resolve(ctx -> ctx.inflictDamage(ctx.opponent(), ctx.costValue())));
 
         // Meklord Emperor Granel
@@ -290,8 +290,8 @@ public final class ExvcScriptsB {
                 equippedAtk(),
                 on("dive", IGNITION)
                         .condition(ctx -> up(ctx.source()) && ctx.state().phase() == Phase.MAIN1)
-                        .cost(Cost.choose("ygocraft.select.send_to_graveyard", ExvcScriptsB::equipped, 1,
-                                (ctx, chosen) -> ctx.sendToGraveyard(chosen.getFirst())))
+                        .cost(Cost.sending(Cost.choose("ygocraft.select.send_to_graveyard", ExvcScriptsB::equipped, 1,
+                                (ctx, chosen) -> ctx.sendToGraveyard(chosen.getFirst()))))
                         .resolve(ctx -> {
                             CardInstance me = ctx.source();
                             int life = me.incarnation();

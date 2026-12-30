@@ -52,13 +52,13 @@ final class AbpfScriptsF {
         r.register(SimpleScript.of(3603242L, EffectDefinition.builder("shred", IGNITION).oncePerTurn().threatensMonsters(MonsterThreat.TARGETED_MONSTER)
                 .condition(ctx -> handMachines(ctx).stream().anyMatch(m -> ctx.state().player(ctx.opponent()).monsters().stream()
                         .anyMatch(t -> t.isFaceUp() && ctx.level(t) >= 1 && ctx.levelAtMost(t, ctx.level(m)))))
-                .cost(Cost.chooseSet("ygocraft.select.send_to_graveyard", AbpfScriptsF::handMachines, 1, ctx -> true,
+                .cost(Cost.sending(Cost.chooseSet("ygocraft.select.send_to_graveyard", AbpfScriptsF::handMachines, 1, ctx -> true,
                         (ctx, chosen) -> ctx.state().player(ctx.opponent()).monsters().stream()
                                 .anyMatch(t -> t.isFaceUp() && ctx.level(t) >= 1 && ctx.levelAtMost(t, ctx.level(chosen.getFirst()))),
                         (ctx, chosen) -> {
                             ctx.setCostValue(ctx.level(chosen.getFirst()));
                             ctx.sendToGraveyard(chosen.getFirst());
-                        }))
+                        })))
                 .target(new Targeting(1, 1, (ctx, c) -> c.zone() == ZoneType.MONSTER_ZONE && c.controller() == ctx.opponent() && c.isFaceUp()
                         && ctx.level(c) >= 1 && ctx.levelAtMost(c, (ctx.costValue() > 0 ? ctx.costValue() : 99)), null, true, null))   // 99 : avant le coût
                 .resolve(ctx -> {
@@ -153,10 +153,10 @@ final class AbpfScriptsF {
                 })).build(),
                 EffectDefinition.builder("assemble", IGNITION).specialSummons()
                         .condition(ctx -> ctx.state().player(ctx.controller()).freeMonsterZone() >= 0)
-                        .cost(Cost.of(ctx -> ctx.cardCounter(ctx.source(), CrvScriptsE.COUNTER) > 0, ctx -> {
+                        .cost(Cost.sending(Cost.of(ctx -> ctx.cardCounter(ctx.source(), CrvScriptsE.COUNTER) > 0, ctx -> {
                             ctx.setCostValue(ctx.cardCounter(ctx.source(), CrvScriptsE.COUNTER));
                             ctx.sendToGraveyard(ctx.source());
-                        }))
+                        })))
                         .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller()
                                 && c.data.isMonster() && ctx.race(c) == MonsterRace.MACHINE && ctx.level(c) >= 1
                                 && ctx.levelAtMost(c, junk(ctx)) && ctx.canBeSpecialSummoned(c)))

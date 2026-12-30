@@ -180,9 +180,9 @@ final class LvalScriptsF {
         // Onomatopaira
         add(r, 6595475L, on("activate", EffectType.CARD_ACTIVATION).hardOncePerTurn()
                 .condition(ctx -> !onomato(ctx, null).isEmpty())
-                .cost(Cost.choose("ygocraft.select.hand_to_send",
+                .cost(Cost.sending(Cost.choose("ygocraft.select.hand_to_send",
                         ctx -> ctx.state().player(ctx.controller()).hand().stream().filter(c -> c != ctx.source()).toList(), 1,
-                        (ctx, l) -> ctx.sendToGraveyard(l.getFirst())))
+                        (ctx, l) -> ctx.sendToGraveyard(l.getFirst()))))
                 .resolve(ctx -> {
                     List<CardInstance> found = onomato(ctx, null);
                     if (found.isEmpty()) return;
@@ -285,7 +285,7 @@ final class LvalScriptsF {
         add(r, 31437713L,
                 rule("veil", RestrictionKind.CANNOT_BE_ATTACK_TARGET, (ctx, c) -> c == ctx.source()
                         && ctx.state().player(ctx.controller()).spellTraps().stream()
-                                .anyMatch(s -> s.isFaceUp() && s.data.isSpell())),
+                                .anyMatch(s -> s.isFaceUp() && ctx.isSpellCard(s))),
                 on("go_direct", EffectType.IGNITION).oncePerTurn()
                         .condition(ctx -> up(ctx.source()) && ctx.state().turnPlayer() == ctx.controller()
                                 && ctx.state().phase() == Phase.MAIN1 && ctx.canStillEnterBattlePhase()
@@ -356,9 +356,9 @@ final class LvalScriptsF {
                 on("atlandis_doom", EffectType.IGNITION)
                         .condition(ctx -> up(ctx.source()) && holds(ctx, "Number 6: Chronomaly Atlandis")
                                 && ctx.state().player(ctx.opponent()).lifePoints() != 100)
-                        .cost(Cost.detachAnd(3, ctx -> !sealed(ctx).isEmpty(), ctx -> {
+                        .cost(Cost.sending(Cost.detachAnd(3, ctx -> !sealed(ctx).isEmpty(), ctx -> {
                             sealed(ctx).forEach(ctx::sendToGraveyard);
-                        }))
+                        }), ctx -> sealed(ctx)))
                         .resolve(ctx -> {
                             ctx.setLifePoints(ctx.opponent(), 100);
                             ctx.preventAllDamageTo(ctx.opponent(), ctx.state().turnNumber());

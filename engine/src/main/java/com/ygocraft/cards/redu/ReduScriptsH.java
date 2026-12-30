@@ -275,8 +275,8 @@ final class ReduScriptsH {
                                 && java.util.stream.Stream.of(ctx.attacker(), ctx.attackTarget())
                                 .anyMatch(c -> c != null && c.controller() == ctx.controller() && crystal(c))
                                 && me(ctx).deck().stream().anyMatch(ReduScriptsH::crystal))
-                        .cost(Cost.choose("ygocraft.select.send_to_graveyard", ctx -> me(ctx).deck().stream().filter(ReduScriptsH::crystal).toList(), 1,
-                                (ctx, l) -> { ctx.sendToGraveyard(l.getFirst()); ctx.shuffleDeck(ctx.controller()); }))
+                        .cost(Cost.sending(Cost.choose("ygocraft.select.send_to_graveyard", ctx -> me(ctx).deck().stream().filter(ReduScriptsH::crystal).toList(), 1,
+                                (ctx, l) -> { ctx.sendToGraveyard(l.getFirst()); ctx.shuffleDeck(ctx.controller()); })))
                         .resolve(ctx -> ctx.preventBattleDamage(ctx.controller())).build());
 
         // Advance Zone

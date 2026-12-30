@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "DUEASP",
+  "name": {
+    "en": "Duelist Alliance Sneak Peek Participation Card"
+  },
+  "release_date": "2014-08-09",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/dueasp.json",
+  "boosters": [
+    "ygocraft:dueasp_special"
+  ],
+  "cover_card": 21970285
+}

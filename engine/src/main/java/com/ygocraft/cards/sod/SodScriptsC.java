@@ -65,10 +65,10 @@ public final class SodScriptsC {
                                 .filter(m -> m != ctx.source() && m.isFaceUp() && ctx.hasAttribute(m, Attribute.FIRE)).count(), ctx -> 0).build(),
                 EffectDefinition.builder("burn", EffectType.IGNITION).inflictsDamage(EffectParts.DamageThreat.OPPONENT)
                         .condition(ctx -> faceUp(ctx.source()))
-                        .cost(EffectParts.Cost.choose("ygocraft.select.send_to_graveyard",
+                        .cost(EffectParts.Cost.sending(EffectParts.Cost.choose("ygocraft.select.send_to_graveyard",
                                 ctx -> ctx.state().player(ctx.controller()).monsters().stream()
                                         .filter(m -> m != ctx.source() && m.isFaceUp() && ctx.hasAttribute(m, Attribute.FIRE)).toList(), 1,
-                                (ctx, chosen) -> ctx.sendToGraveyard(chosen.getFirst())))
+                                (ctx, chosen) -> ctx.sendToGraveyard(chosen.getFirst()))))
                         .resolve(ctx -> ctx.inflictDamage(ctx.opponent(), 500)).build())));
 
         // Penumbral Soldier Lady — If this card battles a LIGHT monster, this card gains 1000 ATK during the Damage Step only.

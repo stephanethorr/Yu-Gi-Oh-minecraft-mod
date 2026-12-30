@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "set": "DUEASP",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-29",
+  "cards": [
+    {
+      "id": 21970285,
+      "set_number": "DUEA-ENSP1",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Dragon Horn Hunter",
+        "fr": "Chasseuse de Cornes de Dragon"
+      },
+      "kind": "monster",
+      "frame": "pendulum",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 6,
+      "scale": 3,
+      "atk": 2300,
+      "def": 1000,
+      "text": {
+        "en": "[ Pendulum Effect ] \nAll Normal Monsters gain 200 ATK. You take no battle damage from battles involving Normal Monsters you control.\n\n[ Monster Effect ] \n''The horns were needed to prepare a medicine for her village, suffering from a plague. Unknown to her, the dragons burned and trampled her village, once displaced from their den.''",
+        "fr": "[ Pendulum Effect ] \nAll Normal Monsters gain 200 ATK. You take no battle damage from battles involving Normal Monsters you control.\n\n[ Monster Effect ] \nLes cornes étaient nécessaires pour un médicament permettant d'enrayer une épidémie dans son village. Elle ne saura jamais que les dragons rasèrent son village, une fois chassés de leur tanière."
+      },
+      "image": {
+        "id": 21970285
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Battle Pack 3: Monster League"
+  },
+  "category": "special",
+  "price": 100,
+  "sets": [
+    "BP03"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 8,
+      "weights": {
+        "common": 1
+      }
+    },
+    {
+      "count": 1,
+      "weights": {
+        "rare": 26
+      }
+    }
+  ],
+  "cover_card": 42364374,
+  "image_url": "https://images.ygoprodeck.com/images/sets/BP03.jpg"
+}

@@ -189,13 +189,13 @@ final class CrmsScriptsC {
                         .resolve(EffectContext::negateAttack),
                 on("sk_fortress", IGNITION).specialSummons()
                         .condition(ctx -> monsterUp(ctx.source()) && !fortresses(ctx).isEmpty())
-                        .cost(Cost.of(ctx -> monsterUp(ctx.source()) && reactor(ctx, TRAP_REACTOR) != null && reactor(ctx, SPELL_REACTOR) != null,
+                        .cost(Cost.sending(Cost.of(ctx -> monsterUp(ctx.source()) && reactor(ctx, TRAP_REACTOR) != null && reactor(ctx, SPELL_REACTOR) != null,
                                 ctx -> {
                                     CardInstance trap = reactor(ctx, TRAP_REACTOR), spell = reactor(ctx, SPELL_REACTOR);
                                     ctx.sendToGraveyard(trap);
                                     ctx.sendToGraveyard(spell);
                                     ctx.sendToGraveyard(ctx.source());
-                                }))
+                                }), ctx -> java.util.Arrays.asList(reactor(ctx, TRAP_REACTOR), reactor(ctx, SPELL_REACTOR), ctx.source())))
                         .resolve(ctx -> {
                             List<CardInstance> found = fortresses(ctx);
                             if (found.isEmpty() || me(ctx).freeMonsterZone() < 0) return;
@@ -214,8 +214,8 @@ final class CrmsScriptsC {
                 on("procedure", CONTINUOUS).cannotNormalSummon(),
                 rule("only", RestrictionKind.SPECIAL_SUMMONED_ONLY_PROPERLY, (ctx, c) -> false),
                 on("sky_cannon", IGNITION).oncePerTurn().destroysTargets().threatensMonsters(MonsterThreat.TARGETED_MONSTER)
-                        .cost(Cost.choose("ygocraft.select.hand_to_send", ctx -> me(ctx).hand(), 1,
-                                (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard)))
+                        .cost(Cost.sending(Cost.choose("ygocraft.select.hand_to_send", ctx -> me(ctx).hand(), 1,
+                                (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard))))
                         .target(Targeting.exactly(1, (ctx, c) -> onField(c) && c.controller() == ctx.opponent()))
                         .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0)); }),
                 intercept("sky_summon", (ctx, e) -> e instanceof DuelEvent.Summoned s && s.player() == ctx.opponent()

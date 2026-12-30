@@ -34,8 +34,8 @@ final class PtdnScriptsA {
     static final CardData METABO_TOKEN = token(49808197L, "Metabo Token", Attribute.DARK, MonsterRace.FIEND, 1, 0, 0);
 
     private static Cost sendFromHand(java.util.function.BiPredicate<EffectContext, CardInstance> f) {
-        return Cost.choose("ygocraft.select.send_to_graveyard", ctx -> me(ctx).hand().stream()
-                .filter(c -> c != ctx.source() && f.test(ctx, c)).toList(), 1, (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard));
+        return Cost.sending(Cost.choose("ygocraft.select.send_to_graveyard", ctx -> me(ctx).hand().stream()
+                .filter(c -> c != ctx.source() && f.test(ctx, c)).toList(), 1, (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard)));
     }
 
     private static boolean monsterRoom(EffectContext ctx) { return me(ctx).freeMonsterZone() >= 0; }

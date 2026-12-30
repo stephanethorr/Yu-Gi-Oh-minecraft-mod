@@ -139,7 +139,7 @@ final class JotlScriptsB {
                             added.forEach(ctx::reveal);
                             if (!added.isEmpty() && up(ctx.source())) ctx.setCardCounter(ctx.source(), WOP, 1);
                         }).build(),
-                on("judgement", EffectType.TRIGGER).optional().canMissTiming()
+                on("judgement", EffectType.TRIGGER).destroysSpellTraps(ctx -> true).optional().canMissTiming()
                         .when((ctx, e) -> e instanceof DuelEvent.ChainLinkResolved l && l.uid() == ctx.source().uid && up(ctx.source())
                                 && ctx.cardCounter(ctx.source(), WOP) == 1)
                         .condition(ctx -> up(ctx.source()) && spellbookNames(ctx.state().player(ctx.controller()).hand()) >= 4
