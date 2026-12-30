@@ -2093,5 +2093,21 @@
   "ygocraft.ui.action.activate.procession": "Envoyer 2",
   "ygocraft.ui.action.activate.grave_crown": "Invoquer le Roi",
   "ygocraft.ui.action.activate.volt_search": "Chercher",
-  "ygocraft.ui.action.activate.inflate": "Gonfler"
+  "ygocraft.ui.action.activate.inflate": "Gonfler",
+  "ygocraft.ui.action.activate.mole_shift": "±1000 ATK",
+  "ygocraft.ui.action.activate.pend_lynx": "Renvoyer Échelle",
+  "ygocraft.ui.action.activate.lynx_bounce": "Renvoyer Échelle",
+  "ygocraft.ui.action.activate.canon_turn": "Changer position",
+  "ygocraft.ui.action.activate.pend_recover": "Ajouter 2 cartes",
+  "ygocraft.ui.action.activate.litter": "Invoquer 2",
+  "ygocraft.ui.action.activate.shop": "Récupérer Fée",
+  "ygocraft.ui.action.activate.illusion_call": "Invoquer Mage",
+  "ygocraft.ui.action.activate.illusion_vanish": "Bannir",
+  "ygocraft.ui.action.activate.fenrir_charge": "En Attaque",
+  "ygocraft.ui.action.activate.mega#field": "Invoquer Machina",
+  "ygocraft.ui.action.activate.grave_mega#grave": "Revenir",
+  "ygocraft.ui.action.activate.whistle": "500 dommages",
+  "ygocraft.ui.action.activate.grave_freight": "Chercher Machine",
+  "ygocraft.ui.action.activate.fetch": "Poser Magie",
+  "ygocraft.ui.action.activate.guiding_revive": "Ressusciter"
 }

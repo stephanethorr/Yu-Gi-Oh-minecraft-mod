@@ -251,6 +251,42 @@ class NechATest {
     }
 
     @Test
+    void canonWayStillCountsUnderSkillDrain() {
+        RealDuel d = main();
+        field(d, "Skill Drain", 0);
+        CardInstance canon = d.hand("Canon the Melodious Diva", 0), second = d.hand("Canon the Melodious Diva", 0);
+        d.monster("Sonata the Melodious Diva", 0);
+        procedure(d, 0, canon);
+        d.passAll();
+        assertFalse(tryProcedure(d, 0, second));
+    }
+
+    @Test
+    void cheermoleNegatedHamsterSummonsHaveNoEffectAndRevivalIgnoresSpellDestruction() {
+        RealDuel d = main();
+        CardInstance revival = d.setCard("Performapal Revival", 0), back = d.setCard("Mirror Force", 0);
+        d.hand("Performapal Turn Toad", 0);
+        CardInstance mst = d.hand("Mystical Space Typhoon", 0);
+        d.activate(0, mst, back);
+        d.assertNeverOffered(0, revival);
+    }
+
+    @Test
+    void msJudgeFaceDownOrNegatedDoesNothing() {
+        RealDuel d = main();
+        d.monster("Ms. Judge", 1, BattlePosition.FACE_DOWN_DEFENSE);
+        d.activate(0, d.hand("Dark Hole", 0));
+        d.passAll();
+        assertTrue(d.events(DuelEvent.CoinTossed.class).isEmpty());
+        RealDuel e = main();
+        field(e, "Skill Drain", 0);
+        e.monster("Ms. Judge", 1);
+        e.activate(0, e.hand("Dark Hole", 0));
+        e.passAll();
+        assertTrue(e.events(DuelEvent.CoinTossed.class).isEmpty());
+    }
+
+    @Test
     void serenadeCountsAsTwoTributesForFairiesAndGivesAnExtraSummon() {
         RealDuel d = main();
         CardInstance serenade = d.monster("Serenade the Melodious Diva", 0), mozarta = d.hand("Mozarta the Melodious Maestra", 0);

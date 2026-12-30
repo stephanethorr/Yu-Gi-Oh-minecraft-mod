@@ -83,9 +83,9 @@ final class NechScriptsA {
 
     /** Retient le tour de l'Invocation Normale (« if this card was Normal Summoned this turn »). */
     private static EffectDefinition.Builder rememberNormalSummon() {
-        return on("summon_turn", EffectType.CONTINUOUS).onEvent((ctx, e) -> {
+        return on("summon_turn", EffectType.CONTINUOUS).onEvent(EffectParts.EventListener.evenIfNegated((ctx, e) -> {
             if (normalSummoned(ctx, e)) ctx.setCardCounter(ctx.source(), NORMAL_SUMMONED, ctx.state().turnNumber());
-        });
+        }));
     }
 
     private static boolean wasNormalSummonedThisTurn(EffectContext ctx) {
@@ -105,9 +105,9 @@ final class NechScriptsA {
     private static void performapals(CardScriptRegistry r) {
         // Performapal Cheermole
         card(r, 17857780L,
-                on("pend_cheer", EffectType.CONTINUOUS).scalingAura((ctx, c) -> up(c) && c.controller() == ctx.controller()
+                on("pend_mole", EffectType.CONTINUOUS).scalingAura((ctx, c) -> up(c) && c.controller() == ctx.controller()
                         && pendulum(c), ctx -> 300, ctx -> 0),
-                on("cheer", EffectType.IGNITION).hardOncePerTurn()
+                on("mole_shift", EffectType.IGNITION).hardOncePerTurn()
                         .condition(ctx -> up(ctx.source()))
                         .target(Targeting.exactly(1, (ctx, c) -> up(c) && ctx.effectiveAtk(c) != ctx.originalAtk(c)))
                         .resolve(ctx -> {
@@ -119,7 +119,7 @@ final class NechScriptsA {
 
         // Performapal Trampolynx
         card(r, 43241495L,
-                on("pend_bounce", EffectType.TRIGGER).optional().hardOncePerTurn()
+                on("pend_lynx", EffectType.TRIGGER).optional().hardOncePerTurn()
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.type() == SummonType.PENDULUM
                                 && s.player() == ctx.controller() && ctx.source().zone() == ZoneType.SPELL_TRAP_ZONE && ctx.source().isFaceUp())
                         .target(Targeting.exactly(1, (ctx, c) -> scales(ctx).contains(c)))
@@ -127,7 +127,7 @@ final class NechScriptsA {
                             CardInstance t = ctx.target(0);
                             if (ctx.source().zone() == ZoneType.SPELL_TRAP_ZONE && ctx.isStillValidTarget(t)) ctx.returnToHand(t);
                         }),
-                on("bounce", EffectType.TRIGGER).optional()
+                on("lynx_bounce", EffectType.TRIGGER).optional()
                         .when(NechScriptsA::normalSummoned)
                         .target(Targeting.exactly(1, (ctx, c) -> scales(ctx).contains(c)))
                         .resolve(ctx -> {
@@ -229,11 +229,11 @@ final class NechScriptsA {
         card(r, 16021142L,
                 on("procedure", EffectType.CONTINUOUS).handSpecialSummon(ctx -> !ctx.usedOncePerDuel(canonWay(ctx))
                         && monsters(ctx, ctx.controller()).stream().anyMatch(c -> c.isFaceUp() && melodiousMonster(c))),
-                on("way", EffectType.CONTINUOUS).onEvent((ctx, e) -> {
+                on("way", EffectType.CONTINUOUS).onEvent(EffectParts.EventListener.evenIfNegated((ctx, e) -> {
                     if (e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && ctx.summonedByOwnProcedure(ctx.source()))
                         ctx.markUsedOncePerDuel(canonWay(ctx));
-                }),
-                on("turn", EffectType.IGNITION).oncePerTurn()
+                })),
+                on("canon_turn", EffectType.IGNITION).oncePerTurn()
                         .condition(ctx -> up(ctx.source()))
                         .target(Targeting.exactly(1, (ctx, c) -> up(c) && c.controller() == ctx.controller() && melodiousMonster(c)))
                         .resolve(ctx -> {
@@ -340,11 +340,11 @@ final class NechScriptsA {
     private static void others(CardScriptRegistry r) {
         // Ebon Illusion Magician
         card(r, 96471335L,
-                on("summon", EffectType.IGNITION).oncePerTurn().specialSummons()
+                on("illusion_call", EffectType.IGNITION).oncePerTurn().specialSummons()
                         .condition(ctx -> up(ctx.source()) && freeZone(ctx) && !sorcerers(ctx).isEmpty())
                         .cost(Cost.detach(1))
                         .resolve(ctx -> specialSummonOne(ctx, sorcerers(ctx))),
-                on("vanish", EffectType.TRIGGER).optional().hardOncePerTurn()
+                on("illusion_vanish", EffectType.TRIGGER).optional().hardOncePerTurn()
                         .when((ctx, e) -> {
                             if (!(e instanceof DuelEvent.AttackDeclared a) || !up(ctx.source())) return false;
                             CardInstance attacker = ctx.state().card(a.attackerUid());
@@ -363,7 +363,7 @@ final class NechScriptsA {
                 rule("defense", RestrictionKind.PROCEDURE_IN_DEFENSE, (ctx, c) -> c == ctx.source()),
                 rule("leash", RestrictionKind.DESTROYED_UNLESS, (ctx, c) -> aesir(ctx)),
                 rule("blood", RestrictionKind.BOTH_TAKE_BATTLE_DAMAGE, (ctx, c) -> c == ctx.source()),
-                on("charge", EffectType.TRIGGER)
+                on("fenrir_charge", EffectType.TRIGGER)
                         .when((ctx, e) -> e instanceof DuelEvent.PhaseChanged p && p.phase() == Phase.BATTLE && p.step() == BattleStep.START
                                 && ctx.state().turnPlayer() == ctx.controller() && up(ctx.source()))
                         .resolve(ctx -> List.copyOf(monsters(ctx, ctx.controller())).stream().filter(c -> c.position().isDefense())
@@ -457,7 +457,7 @@ final class NechScriptsA {
         // Mono Synchron : la règle de Matériel est lue dans son texte (MaterialRules.synchro).
 
         // Guiding Light
-        card(r, 69865139L, on("guide", EffectType.TRIGGER).optional().specialSummons()
+        card(r, 69865139L, on("guiding_revive", EffectType.TRIGGER).optional().specialSummons()
                 .when(NechScriptsA::normalSummoned)
                 .condition(NechScriptsA::freeZone)
                 .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller() && c.data.isMonster()
