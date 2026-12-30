@@ -2496,5 +2496,13 @@
   "ygocraft.select.lose_atk_def": "Choose the monster that loses ATK and DEF",
   "ygocraft.select.equip_tuner_from_deck": "Choose the Tuner in your Deck to equip",
   "ygocraft.ui.action.activate.shift#effect": "Redirect",
-  "block.ygocraft.shadow_beacon": "Shadow Beacon"
+  "block.ygocraft.shadow_beacon": "Shadow Beacon",
+  "ygocraft.select.remove_counter_instead": "Remove 1 counter instead of being destroyed?",
+  "ygocraft.select.set_card": "Choose a card to Set",
+  "ygocraft.ui.action.activate.feather": "Attach",
+  "ygocraft.ui.action.activate.prank": "Search",
+  "ygocraft.ui.action.activate.ogre#field": "Destroy it",
+  "ygocraft.ui.action.activate.ogre#hand": "Destroy it",
+  "ygocraft.ui.action.activate.wing_field": "Negate (field)",
+  "ygocraft.ui.action.activate.wing_target": "Negate (target)"
 }
