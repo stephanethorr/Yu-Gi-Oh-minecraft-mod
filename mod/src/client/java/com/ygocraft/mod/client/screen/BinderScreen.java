@@ -423,18 +423,27 @@ public final class BinderScreen extends Screen {
         int wg = font.width(gear) + 12;
         buttons.add(new UiButton("tab:settings", new Rect(x - wd - 3 - wc - 3 - wg, TAB_Y, wg, TAB_H), gear, false,
                 () -> net.minecraft.client.Minecraft.getInstance().gui.setScreen(new SettingsScreen(this))));
-        Component replay = Component.translatable("ygocraft.replay.button");      // revoir ses duels
+        Component replay = replayLabel();                                          // revoir ses duels
         int wr = font.width(replay) + 12;
         buttons.add(new UiButton("tab:replay", new Rect(x - wd - 3 - wc - 3 - wg - 3 - wr, TAB_Y, wr, TAB_H), replay, false,
-                
                 () -> net.minecraft.client.Minecraft.getInstance().gui.setScreen(new com.ygocraft.mod.client.replay.ReplayListScreen(this))));
     }
 
-    private int tabsLeft() {
+    private int tabsLeft() { return tabsLeftWithoutReplay() - 3 - (font.width(replayLabel()) + 12); }
+
+    /** « Revoir », réduit à une icône quand la ligne de titre n'a plus la place (très petites fenêtres). */
+    private Component replayLabel() {
+        Component full = Component.translatable("ygocraft.replay.button");
+        String player = net.minecraft.client.Minecraft.getInstance().getUser() == null ? ""
+                : net.minecraft.client.Minecraft.getInstance().getUser().getName();
+        int heading = 12 + font.width(Component.translatable("ygocraft.binder.heading", player)) + 20;
+        return heading <= tabsLeftWithoutReplay() - 3 - (font.width(full) + 12) - 4 ? full : Component.literal("▶");
+    }
+
+    private int tabsLeftWithoutReplay() {
         return width - 12 - (font.width(Component.translatable("ygocraft.binder.tab.decks")) + 12) - 3
                 - (font.width(Component.translatable("ygocraft.binder.tab.collection")) + 12)
-                - 3 - (font.width(Component.translatable("ygocraft.binder.settings")) + 12)
-                - 3 - (font.width(Component.translatable("ygocraft.replay.button")) + 12);
+                - 3 - (font.width(Component.translatable("ygocraft.binder.settings")) + 12);
     }
 
     /** Barre du haut, de droite à gauche : sens du tri, clé de tri, Filtres, puis types de carte. */
