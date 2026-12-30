@@ -413,6 +413,67 @@ class DueaCTest {
     }
 
     @Test
+    void chiwenHasOnlyOneEffectPerTurn() {
+        RealDuel d = turn(3);
+        var chiwen = d.monster(CHIWEN, 0);
+        onDeck(d, BIAN, 0);
+        darkHole(d);
+        fire(d, chiwen);
+        d.settle();
+        darkHole(d);
+        assertFalse(offered(d, chiwen), "déjà utilisé ce tour");
+        assertEquals(ZoneType.GRAVEYARD, zone(d, chiwen));
+    }
+
+    @Test
+    void creationLockAllowsOnlySynchrosFromTheExtraDeck() {
+        RealDuel d = turn(3);
+        TdgsKit.field(d, "Yang Zing Creation", 0);
+        var a = d.monster("Beaver Warrior", 0);
+        var b = d.monster("Beaver Warrior", 0);
+        var xyz = extra(d, "Number 39: Utopia", 0);
+        assertFalse(tryProcedure(d, 0, xyz, a, b));
+        var baxia = extra(d, BAXIA, 0);
+        d.synchro(0, baxia, d.monster(CHIWEN, 0), d.monster(SUANNI, 0), d.monster(BIAN, 0));
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, baxia));
+    }
+
+    @Test
+    void pranaMayBeKeptAndTheMonstersAreDestroyed() {
+        RealDuel d = turn(3);
+        var p = prana(d, BIAN, BIXI, PULAO);
+        var a = d.monster(SUANNI, 0);
+        d.activate(0, d.hand("Dark Hole", 0));
+        d.passAll();
+        d.ok(0, new Action.Select(List.of()));
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, a));
+        assertEquals(ZoneType.SPELL_TRAP_ZONE, zone(d, p));
+    }
+
+    @Test
+    void unleashedForcesTheOpponentToAttack() {
+        RealDuel d = turn(4);
+        TdgsKit.field(d, "Yang Zing Unleashed", 0);
+        d.monster("Blue-Eyes White Dragon", 0);
+        var weak = d.monster("Beaver Warrior", 1);
+        d.toBattle(4);
+        d.submit(1, new Action.NextPhase());
+        assertTrue(d.decision() instanceof PendingDecision.SelectCards s && s.promptKey().equals("ygocraft.select.must_attack")
+                || zone(d, weak) == ZoneType.GRAVEYARD, "attaque obligatoire : " + d.decision());
+    }
+
+    @Test
+    void reaperOncePerTurn() {
+        RealDuel d = turn(3);
+        var r = d.monster("Pilgrim Reaper", 0);
+        for (int i = 0; i < 2; i++) d.e.state().moveCard(d.hand("Beaver Warrior", 0), ZoneType.OVERLAY, 0, r.uid);
+        d.activate(0, r, "reaper_mill");
+        d.settle();
+        assertTrue(d.offer(0, r, "reaper_mill").isEmpty());
+    }
+
+    @Test
     void cloudcastleRevivesLevel9AndStopsFreshMonsters() {
         RealDuel d = turn(3);
         var old = d.grave("Cloudcastle", 0);

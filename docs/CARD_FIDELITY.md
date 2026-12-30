@@ -7,8 +7,11 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
 
 ## Écarts restants (connus)
 
+- Yang Zing Prana (4+ Attributs) : seule la Pose Normale de monstre de l'adversaire est interdite ; un effet peut encore mettre ou Invoquer un de ses monstres face verso (EDOPro : SET_POSITION le bloque, comme pour Final Attack Orders ici).
+- Pop-Up : la Magie de Terrain activée applique son effet « quand cette carte est activée » pendant la résolution de Pop-Up, sans coût ni ciblage propres (aucune Magie de Terrain du mod n'en a).
 
-Aucun (étape 22f). Corrigés depuis l'audit :
+
+Aucun autre (étape 22f). Corrigés depuis l'audit :
 
 - **Choix d'option** dans le duel (boutons) : position Attaque / Défense proposée pour toutes les Invocations
   Spéciales — par effet (Monster Reborn, Polymerization, Elegant Egotist) et par procédure (Gate Guardian, Moths,
