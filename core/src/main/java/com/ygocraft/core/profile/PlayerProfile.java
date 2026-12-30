@@ -27,6 +27,8 @@ public final class PlayerProfile {
     private long botRewardDay = Long.MIN_VALUE;         // jour (epoch day) des victoires récompensées contre des duellistes
     private int botRewardsToday;
     private long revision;
+    private long dailyDay = Long.MIN_VALUE;             // défis quotidiens : jour et progression par défi
+    private final Map<String, Integer> dailyProgress = new HashMap<>();
     private boolean starterGranted;
     private String activeDeckId;
     // objets du Millénium : compteurs de duel (Millennium.Stat), objets réclamés / équipés / masqués (un bit par objet)
@@ -54,6 +56,15 @@ public final class PlayerProfile {
     public int botRewardsToday() { return botRewardsToday; }
     /** À appeler sous {@link #lock()}. */
     public void setBotRewards(long epochDay, int count) { botRewardDay = epochDay; botRewardsToday = count; touch(); }
+    public long dailyDay() { return dailyDay; }
+    public Map<String, Integer> dailyProgress() { return Collections.unmodifiableMap(dailyProgress); }
+    /** À appeler sous {@link #lock()}. Un nouveau jour efface la progression de l'ancien. */
+    public void setDailyProgress(long epochDay, String questId, int n) {
+        if (dailyDay != epochDay) dailyProgress.clear();
+        dailyDay = epochDay;
+        dailyProgress.put(questId, n);
+        touch();
+    }
     public long revision() { return revision; }
     public int careerCleared() { return careerCleared; }
     /** À appeler sous {@link #lock()}. */

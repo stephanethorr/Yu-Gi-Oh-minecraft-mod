@@ -20,7 +20,7 @@ public record ServerConfig(Unlock unlock, Banlist banlist, boolean enforceBanlis
                            java.util.List<com.ygocraft.core.rules.BanRule> banRules, DeckRules deckRules,
                            Economy economy, Boosters boosters, Duel duel, Images images, String downloadUrl,
                            boolean requireClientMod, com.ygocraft.core.duelist.DuelistSpawnRules.Settings duelists,
-                           Set<MonsterFrame> bannedTypes) {
+                           Set<MonsterFrame> bannedTypes, com.ygocraft.core.daily.DailyQuests.Settings daily) {
 
     /** Types de monstres interdisables d'un bloc ({@code banlist.banned_types}, {@code /ygo config ban}). */
     public static final List<MonsterFrame> BANNABLE_TYPES = List.of(MonsterFrame.RITUAL, MonsterFrame.FUSION,
@@ -56,7 +56,7 @@ public record ServerConfig(Unlock unlock, Banlist banlist, boolean enforceBanlis
     /** Même config avec une autre liste de cartes interdites / limitées. */
     public ServerConfig withBanlist(Banlist newBanlist, boolean enforce) {
         return new ServerConfig(unlock, newBanlist, enforce, banRules, deckRules, economy, boosters, duel, images, downloadUrl,
-                requireClientMod, duelists, bannedTypes);
+                requireClientMod, duelists, bannedTypes, daily);
     }
 
     /** Règle de déblocage. {@code mode} = "fixed" ou "progressive". */

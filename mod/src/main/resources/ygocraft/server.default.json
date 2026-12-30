@@ -126,6 +126,14 @@
     "reward_daily_cap": 10
   },
 
+  "daily": {
+    "_comment": "Défis quotidiens (/ygo daily) : count défis par jour (un facile, un moyen, un difficile), reward Points pour un défi moyen (facile : la moitié, difficile : le double), une seule fois par jour. min_turns : un duel plus court ne compte pas (abandon immédiat, duel arrangé). enabled false = désactivés.",
+    "enabled": true,
+    "count": 3,
+    "reward": 100,
+    "min_turns": 5
+  },
+
   "client_requirement": {
     "_comment": "required = un joueur sans le mod (ou avec un protocole différent) est refusé à la connexion, avec ce lien.",
     "required": true,

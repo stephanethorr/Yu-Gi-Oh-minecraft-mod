@@ -276,6 +276,20 @@ public final class DuelManager {
         return true;
     }
 
+    /** Duel qui compte pour les défis. */
+    public record Counted(DuelSession session, boolean vsDuelist) {}
+
+    /** Ce duel tant qu'il n'est pas libéré (dans {@code DUEL_ENDED}) ; vide s'il est annulé, d'entraînement ou sans récompense. */
+    public Optional<Counted> countedDuel(String id) {
+        DuelSession s = duels.get(id);
+        boolean duelist = wanderingDuels.contains(id);
+        if (s == null || noRewards.contains(id) || botOf.containsKey(id) && !duelist) return Optional.empty();
+        return Optional.of(new Counted(s, duelist));
+    }
+
+    /** Le duel tant qu'il n'est pas libéré. */
+    public Optional<DuelSession> session(String id) { return Optional.ofNullable(duels.get(id)); }
+
     /** Identifiant du duel que ce joueur JOUE (ni spectateur, ni duel terminé). */
     public Optional<String> playing(UUID player) {
         String id = duelOf.get(player);
