@@ -2554,6 +2554,7 @@ public final class DuelEngine {
         else fieldMonsterLinks.remove(link.number());
         activatingFromMonsterZone = false;
         if (damageAfterUse > 0) linkDamage.put(link.number(), damageAfterUse);
+        noteActivation(link);
         if (isTrigger) state.chain().pushSimultaneous(link); else state.chain().push(link);
         if (e.type() == EffectType.CARD_ACTIVATION && (spellCard(c, e) || c.data.isTrap()))
             spellTrapActivationTurn[player] = state.turnNumber();
@@ -2928,6 +2929,55 @@ public final class DuelEngine {
         return false;
     }
 
+    /** Ms. Judge : cartes face recto adverses présentes à l'activation de ce maillon. */
+    private final Map<ChainLink, Map<Integer, Integer>> coinWitnesses = new java.util.IdentityHashMap<>();
+    private final Object[] coinUsed = new Object[2];                             // par joueur : {tour, maillon}
+    /** Effets de monstre activés ce tour (joueur, bit d'Attribut, maillon) ; une activation annulée ne compte pas (Shopina). */
+    private final List<int[]> monsterActivations = new ArrayList<>();
+
+    private void noteActivation(ChainLink link) {
+        CardInstance src = link.source();
+        if (src.data.isMonster() && !link.effect().key().startsWith(PEND) && !link.effect().key().equals(SCALE_KEY)) {
+            int bits = 0;
+            Ctx ctx = new Ctx(src, link.controller(), List.of());
+            for (var a : com.ygocraft.engine.card.Attribute.values()) if (ctx.hasAttribute(src, a)) bits |= 1 << a.ordinal();
+            monsterActivations.add(new int[]{state.turnNumber(), link.controller(), bits, link.number()});
+        }
+        if (!anyDeclares(EffectParts.RestrictionKind.COIN_NEGATES_OPPONENT_EFFECT)) return;
+        Map<Integer, Integer> seen = new java.util.LinkedHashMap<>();                 // uid → incarnation
+        for (CardInstance j : state.player(1 - link.controller()).monsters())
+            if (j.isFaceUp() && mayDeclare(j, EffectParts.RestrictionKind.COIN_NEGATES_OPPONENT_EFFECT)) seen.put(j.uid, j.incarnation());
+        coinWitnesses.put(link, seen);
+    }
+
+    /** Ms. Judge : 1re candidate (face recto depuis l'activation, non annulée, pas déjà utilisée ce tour) ; 2 Face = annule. */
+    private boolean coinNegates(ChainLink link, Ctx rctx) {
+        Map<Integer, Integer> seen = coinWitnesses.get(link);
+        if (seen == null) return false;
+        for (var w : seen.entrySet()) {
+            CardInstance j = state.card(w.getKey());
+            if (j == null || j.incarnation() != w.getValue() || j.zone() != ZoneType.MONSTER_ZONE || !j.isFaceUp() || j.controller() == link.controller() || effectsNegated(j)) continue;
+            int p = j.controller();
+            if (coinUsed[p] instanceof Object[] u && (int) u[0] == state.turnNumber()) {
+                if (u[1] != link) continue;
+                rctx.answerIndex = (int) u[3];        // maillon relancé après un choix de l'effet : mêmes pièces, déjà annoncées
+                return (boolean) u[2];
+            }
+            List<Boolean> coins = rctx.tossCoinsFor(p, 2);
+            boolean negate = coins.get(0) && coins.get(1);
+            coinUsed[p] = new Object[]{state.turnNumber(), link, negate, rctx.answerIndex};
+            return negate;
+        }
+        return false;
+    }
+
+    /** Un maillon dont l'effet est remplacé reste vu par les mêmes témoins. */
+    private void replaceLink(ChainLink old, ChainLink now) {
+        state.chain().replace(old, now);
+        var seen = coinWitnesses.remove(old);
+        if (seen != null) coinWitnesses.put(now, seen);
+    }
+
     private boolean resolveLink(ChainLink link) {
         CardInstance src = link.source();
         EffectDefinition e = link.effect();
@@ -2939,6 +2989,8 @@ public final class DuelEngine {
                 || (isCardActivation && staysFaceUpType(src) && !(src.zone().isOnField() && src.isFaceUp()))
                 // cible choisie après le coût, mais le coût a fait partir la seule cible (Charmer envoyé : son monstre volé est rendu)
                 || (e.targeting().afterCost() && e.targeting().min() > 0 && link.targetUids().isEmpty());
+        if (negatedLinks.contains(link.number()))
+            monsterActivations.removeIf(a -> a[0] == state.turnNumber() && a[3] == link.number() && a[1] == link.controller());
         // effet d'une Magie/d'un Piège annulé sur le Terrain (Imperial Order, Jinzo…) : il ne se résout pas
         boolean proof = cannotBeNegated(src) || unnegatable(link);
         boolean monsterSource = src.data.isMonster() && !e.key().startsWith(PEND) && !e.key().equals(SCALE_KEY);
@@ -2995,6 +3047,7 @@ public final class DuelEngine {
                 Ctx rctx = new Ctx(src, link.controller(), targets, answers).expect(link.targetUids(), link.targetIncarnations());
                 rctx.costValue = costValues.getOrDefault(link.number(), 0);
                 if (diceProtects(link, rctx)) effectNegated = true;                          // Archfiends : dé de protection
+                else if (!proof && coinNegates(link, rctx)) effectNegated = true;            // Ms. Judge
                 else {
                     rctx.eventsAtStart = events.size();            // le dé de protection n'empêche pas une question de l'effet (Bark of Dark Ruler)
                     e.resolution().resolve(rctx);
@@ -4889,7 +4942,15 @@ public final class DuelEngine {
                 && restricted(atk, EffectParts.RestrictionKind.DOUBLE_DIRECT_ATTACK_DAMAGE) ? 2 : 1;
     }
 
+    /** « Both players take any battle damage involving this card » (Fenrir) : chaque joueur, avec ses propres protections. */
     private void battleDamage(int player, int amount, int sourceUid) {
+        boolean both = battlerRule(0, EffectParts.RestrictionKind.BOTH_TAKE_BATTLE_DAMAGE)
+                || battlerRule(1, EffectParts.RestrictionKind.BOTH_TAKE_BATTLE_DAMAGE);
+        battleDamageTo(player, amount, sourceUid);
+        if (both) battleDamageTo(DuelState.opponentOf(player), amount, sourceUid);
+    }
+
+    private void battleDamageTo(int player, int amount, int sourceUid) {
         if (battlerRule(player, EffectParts.RestrictionKind.REFLECT_BATTLE_DAMAGE)) player = DuelState.opponentOf(player);   // Amazoness Swords Woman
         else if (reflecting(player)) player = DuelState.opponentOf(player);                                                  // Dimension Wall
         if (battlerRule(player, EffectParts.RestrictionKind.NO_BATTLE_DAMAGE_IN_ITS_BATTLES)) return;                        // Amazoness Fighter
@@ -4922,8 +4983,8 @@ public final class DuelEngine {
         countBattleDamage(player);
         changeLp(player, -amount);
         if (battlerRule(player, EffectParts.RestrictionKind.SHARED_BATTLE_DAMAGE)) {
-            countBattleDamage(DuelState.opponentOf(player));                  // Heroic Retribution Sword
             int foe = DuelState.opponentOf(player);
+            countBattleDamage(foe);                                           // Heroic Retribution Sword
             events.add(new DuelEvent.BattleDamage(foe, amount, sourceUid, victim));
             changeLp(foe, -amount);
         }
@@ -10095,21 +10156,23 @@ public final class DuelEngine {
 
         @Override public boolean tossCoin() { return tossCoins(1).getFirst(); }
 
-        @Override public List<Boolean> tossCoins(int n) {
+        @Override public List<Boolean> tossCoins(int n) { return tossCoinsFor(controller, n); }
+
+        List<Boolean> tossCoinsFor(int who, int n) {
             List<Boolean> result = recordedTosses(n);
             // Second Coin Toss : le joueur voit le résultat et peut tout relancer (avant que le lancer soit annoncé)
             boolean canAsk = mayAsk()                       // Duel déjà modifié : la question suspend le maillon
-                    && secondTossUsed[controller] != state.turnNumber() && maySecondToss(controller);
+                    && secondTossUsed[who] != state.turnNumber() && maySecondToss(who);
             if (canAsk) {
                 int heads = (int) result.stream().filter(b -> b).count();
                 String keep = n == 1 ? (heads == 1 ? "ygocraft.option.coin_keep_heads" : "ygocraft.option.coin_keep_tails")
                         : "ygocraft.option.coins_keep_" + heads + "_of_" + n;
-                if (chooseOption(controller, "ygocraft.select.second_coin_toss", List.of(keep, "ygocraft.option.coin_redo")) == 1) {
-                    secondTossUsed[controller] = state.turnNumber();
+                if (chooseOption(who, "ygocraft.select.second_coin_toss", List.of(keep, "ygocraft.option.coin_redo")) == 1) {
+                    secondTossUsed[who] = state.turnNumber();
                     result = recordedTosses(n);
                 }
             }
-            for (boolean heads : result) events.add(new DuelEvent.CoinTossed(controller, heads));
+            for (boolean heads : result) events.add(new DuelEvent.CoinTossed(who, heads));
             return result;
         }
 
@@ -10308,6 +10371,10 @@ public final class DuelEngine {
         }
         @Override public boolean specialSummonedOtherAttributeThisTurn(int player, com.ygocraft.engine.card.Attribute attribute) {
             return specialSummonOrigins.stream().anyMatch(s -> s[0] == state.turnNumber() && s[1] == player && (s[5] & 1 << attribute.ordinal()) == 0);
+        }
+
+        @Override public boolean activatedMonsterEffectOfOtherAttributeThisTurn(int player, com.ygocraft.engine.card.Attribute attribute) {
+            return monsterActivations.stream().anyMatch(a -> a[0] == state.turnNumber() && a[1] == player && (a[2] & 1 << attribute.ordinal()) == 0);
         }
 
         @Override public boolean specialSummonedOtherRaceThisTurn(int player, com.ygocraft.engine.card.MonsterRace race) {
@@ -10527,7 +10594,7 @@ public final class DuelEngine {
             if (link.targetUids().size() != 1 || !isAppropriateTarget(link, newTarget)) return false;
             ChainLink moved = new ChainLink(link.number(), link.source(), link.effect(), link.controller(), link.speed(),
                     List.of(newTarget.uid), List.of(newTarget.incarnation()));
-            state.chain().replace(link, moved);
+            replaceLink(link, moved);
             silentMutation = true;
             return true;
         }
@@ -10808,13 +10875,13 @@ public final class DuelEngine {
 
         @Override public void replaceEffect(ChainLink link, EffectParts.Resolution effect) {
             silentMutation = true;
-            state.chain().replace(link, new ChainLink(link.number(), link.source(),
+            replaceLink(link, new ChainLink(link.number(), link.source(),
                     EffectDefinition.builder(link.effect().key(), link.effect().type()).resolve(effect).build(), link.controller(), link.speed(), List.of(), List.of()));
         }
 
         @Override public void replaceEffectDestroyingSpellTraps(ChainLink link, EffectParts.Resolution effect) {
             silentMutation = true;
-            state.chain().replace(link, new ChainLink(link.number(), link.source(), EffectDefinition.builder(link.effect().key(), link.effect().type())
+            replaceLink(link, new ChainLink(link.number(), link.source(), EffectDefinition.builder(link.effect().key(), link.effect().type())
                     .destroysSpellTraps(c -> true).resolve(effect).build(), link.controller(), link.speed(), List.of(), List.of()));
         }
 
@@ -11281,9 +11348,13 @@ public final class DuelEngine {
             extraTributeGranted[controller] = state.turnNumber();
         }
 
+        @SuppressWarnings("unchecked")
         @Override public void allowExtraNormalSummon(java.util.function.Predicate<CardInstance> which) {
             silentMutation = true;
-            extraNamed[controller] = new Object[]{state.turnNumber(), which};
+            java.util.function.Predicate<CardInstance> all = which;
+            if (extraNamed[controller] instanceof Object[] x && (int) x[0] == state.turnNumber())
+                all = ((java.util.function.Predicate<CardInstance>) x[1]).or(which);
+            extraNamed[controller] = new Object[]{state.turnNumber(), all};
         }
 
         @Override public boolean destroyedByEffectThisTurn(CardInstance c) {
@@ -11532,6 +11603,15 @@ public final class DuelEngine {
             if (c.zone() != ZoneType.GRAVEYARD || !hasOwnRule(c, EffectParts.RestrictionKind.SPECIAL_SUMMON_FROM_GRAVEYARD_TRIBUTES_DRAGON)) return;
             List<CardInstance> dragons = dragonsToTribute(ctrl);
             if (dragons.size() > 1) preparedTribute = select(ctrl, "ygocraft.select.tyrant_tribute", dragons, 1, 1).getFirst();
+        }
+
+        @Override public boolean specialSummonTogether(List<CardInstance> cards, int ctrl, List<BattlePosition> positions) {
+            long free = java.util.stream.IntStream.range(0, 5).filter(state.player(ctrl)::monsterZoneUsable).count();
+            for (int i = 0; i < cards.size(); i++)          // tout est vérifié AVANT de poser le premier
+                if (!canBeSpecialSummoned(cards.get(i), positions.get(i)) || necroLocked(cards.get(i))) return false;
+            if (free < cards.size()) return false;
+            for (int i = 0; i < cards.size(); i++) specialSummon(cards.get(i), ctrl, positions.get(i));   // même lot d'événements
+            return true;
         }
 
         @Override public boolean specialSummon(CardInstance c, int ctrl, BattlePosition pos) {

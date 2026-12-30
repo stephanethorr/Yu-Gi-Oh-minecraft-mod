@@ -2093,5 +2093,22 @@
   "ygocraft.ui.action.activate.procession": "Send 2",
   "ygocraft.ui.action.activate.grave_crown": "Summon the King",
   "ygocraft.ui.action.activate.volt_search": "Search",
-  "ygocraft.ui.action.activate.inflate": "Inflate"
+  "ygocraft.ui.action.activate.inflate": "Inflate",
+  "ygocraft.ui.action.activate.mole_shift": "±1000 ATK",
+  "ygocraft.ui.action.activate.pend_lynx": "Return Scale",
+  "ygocraft.ui.action.activate.lynx_bounce": "Return Scale",
+  "ygocraft.ui.action.activate.canon_turn": "Change position",
+  "ygocraft.ui.action.activate.pend_recover": "Add 2 cards",
+  "ygocraft.ui.action.activate.litter": "Summon 2",
+  "ygocraft.ui.action.activate.shop": "Recover Fairy",
+  "ygocraft.ui.action.activate.illusion_call": "Summon caster",
+  "ygocraft.ui.action.activate.illusion_vanish": "Banish",
+  "ygocraft.ui.action.activate.fenrir_charge": "To Attack",
+  "ygocraft.ui.action.activate.mega#field": "Summon Machina",
+  "ygocraft.ui.action.activate.grave_mega#grave": "Return",
+  "ygocraft.ui.action.activate.whistle": "500 damage",
+  "ygocraft.ui.action.activate.grave_freight": "Search Machine",
+  "ygocraft.ui.action.activate.fetch": "Set Spell",
+  "ygocraft.ui.action.activate.guiding_revive": "Revive",
+  "ygocraft.select.same_name_model": "Choose the name to Summon from your Deck"
 }

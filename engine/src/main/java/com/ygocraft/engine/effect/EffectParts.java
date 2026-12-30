@@ -713,6 +713,10 @@ public final class EffectParts {
         REFLECT_BATTLE_DAMAGE,
         /** les dommages de combat que subit son contrôleur dans les combats du monstre concerné sont AUSSI infligés à l'adversaire */
         SHARED_BATTLE_DAMAGE,
+        /** « Both players take any battle damage involving this card » : tout dommage d'un combat du monstre concerné va aux DEUX joueurs. */
+        BOTH_TAKE_BATTLE_DAMAGE,
+        /** carte face recto : à la résolution d'un effet adverse, 2 pièces ; 2 Face = effet annulé, 1 fois par tour et par joueur (Ms. Judge). */
+        COIN_NEGATES_OPPONENT_EFFECT,
         /** l'effet d'un monstre qui cible seulement le monstre concerné est annulé (Chaos Command Magician) */
         NEGATE_TARGETING_MONSTER_EFFECTS,
         /** « negate » : tout effet de monstre qui a ciblé une carte concernée (à l'activation) est annulé à sa résolution (Skill Prisoner) */
