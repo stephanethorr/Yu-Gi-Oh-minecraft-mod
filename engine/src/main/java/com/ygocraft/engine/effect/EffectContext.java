@@ -737,6 +737,8 @@ public interface EffectContext {
     void oneSummonWithoutTributeThisTurn(EffectParts.CardFilter affected);
     /** Nombre de Matériels Xyz que la carte avait quand elle a quitté le Terrain. */
     int materialsWhenItLeftTheField(CardInstance c);
+    /** Nombre de Matériels nommés {@code cardId} dont ce Xyz a gagné les effets « xyz_gain ». */
+    int gainedCopies(CardInstance c, long cardId);
     /** La carte a été Invoquée Normalement / Spécialement ou Posée pendant ce tour (Number 92: Heart-eartH Dragon). */
     boolean summonedOrSetThisTurn(CardInstance c);
     boolean synchroSummon(CardInstance synchro, List<CardInstance> materials, BattlePosition position);

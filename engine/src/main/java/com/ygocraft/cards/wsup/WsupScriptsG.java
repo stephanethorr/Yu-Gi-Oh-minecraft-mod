@@ -270,9 +270,8 @@ final class WsupScriptsG {
         add(r, 38331564L, on("scepter_call", EffectType.TRIGGER).optional().allowedInDamageStep()
                 .when((ctx, e) -> summonedSelf(ctx, e, SummonType.NORMAL, SummonType.TRIBUTE) || specialSummonedSelf(ctx, e))
                 .condition(ctx -> !deck(ctx, c -> c.data.isMonster() && seraph(c) && c.data.id() != SCEPTER).isEmpty())
-                .resolve(ctx -> search(ctx, deck(ctx, c -> c.data.isMonster() && seraph(c) && c.data.id() != SCEPTER))));
-        // Effet gagné par le Xyz (id de script = -id de la carte, voir DuelEngine.placeXyz).
-        add(r, -38331564L, on("gain_scepter", EffectType.TRIGGER).optional().destroysTargets().destroysSpellTraps(ctx -> true)
+                .resolve(ctx -> search(ctx, deck(ctx, c -> c.data.isMonster() && seraph(c) && c.data.id() != SCEPTER))),
+                on("xyz_gain3_scepter", EffectType.TRIGGER).optional().destroysTargets().destroysSpellTraps(ctx -> true)
                 .threatensMonsters(com.ygocraft.engine.effect.EffectParts.MonsterThreat.TARGETED_MONSTER)
                 .when((ctx, e) -> summonedSelf(ctx, e, SummonType.XYZ))
                 .target(Targeting.exactly(1, WsupScriptsG::otherCardOnField))
@@ -295,14 +294,14 @@ final class WsupScriptsG {
                     var lights = ctx.state().player(ctx.controller()).graveyard().stream()
                             .filter(g -> g.data.isMonster() && g.data.monster().attribute() == Attribute.LIGHT).toList();
                     if (!lights.isEmpty()) ctx.select("ygocraft.select.to_deck_top", lights, 0, 1).forEach(ctx::sendToDeckTop);
-                }));
-        add(r, -64726269L, on("gain_scale", EffectType.CONTINUOUS).onEvent((ctx, e) -> {
+                }),
+                on("xyz_gain3_scale", EffectType.CONTINUOUS).onEvent((ctx, e) -> {
             CardInstance x = ctx.source();
-            if (!(e instanceof DuelEvent.Summoned s) || !s.type().isSpecial() || !up(x) || x.overlayUnits().isEmpty()) return;
+            if (!(e instanceof DuelEvent.Summoned s) || !s.type().isSpecial() || !up(x) || !xyz(x) || x.overlayUnits().isEmpty()) return;
             CardInstance m = ctx.state().card(s.uid());
             if (m == null || ctx.arrivedFrom(m) != ZoneType.HAND || ctx.cardCounter(x, "scale_turn") == ctx.state().turnNumber()) return;
             ctx.setCardCounter(x, "scale_turn", ctx.state().turnNumber());
-            ctx.draw(ctx.controller(), 1);
+            ctx.draw(ctx.controller(), ctx.gainedCopies(x, 64726269L));
         }));
 
         // Star Seraph Sovereignty
@@ -424,8 +423,8 @@ final class WsupScriptsG {
             chosen.forEach(ctx::banish);
             ctx.setCostValue(chosen.size());
         });
-        return Cost.banishing(new Cost() {
-            public boolean canPay(EffectContext ctx) { return many.canPay(ctx) && ctx.canBanishFromGraveyard(); }
+        return new Cost() {
+            public boolean canPay(EffectContext ctx) { return ctx.canBanishFromGraveyard() && many.canPay(ctx); }
             public void pay(EffectContext ctx) { many.pay(ctx); }
             public CostChoice choice(EffectContext ctx) {
                 CostChoice c = many.choice(ctx);
@@ -436,6 +435,6 @@ final class WsupScriptsG {
                 return chosen.stream().map(x -> x.data.name()).distinct().count() == chosen.size();
             }
             public void pay(EffectContext ctx, List<CardInstance> chosen) { many.pay(ctx, chosen); }
-        });
+        };
     }
 }

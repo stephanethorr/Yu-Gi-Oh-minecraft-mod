@@ -162,6 +162,7 @@ public final class DuelEngine {
     private static final int SCRIPT_HELD = 1_000_000;
     private final Map<Integer, Integer> lingering = new HashMap<>();   // uid → tours adverses restants (Swords…)
     private final List<Object[]> controlReturns = new ArrayList<>();    // {carte, incarnation, ancien contrôleur} : fin du tour
+    private final List<Object[]> battleControlReturns = new ArrayList<>();   // idem, fin de la Battle Phase
     private final int[][] keptKind = {{-1, -1}, {-1, -1}};              // [OnePerPlayer][joueur] : Type / Attribut gardé (-1 = aucun)
     private PendingDecision.SelectCards warlordQuestion;                 // question « quel Type / Attribut gardez-vous ? » en attente
     private OnePerPlayer warlordQuestionRule;
@@ -1151,9 +1152,6 @@ public final class DuelEngine {
     /** {@code rankUp} : les Matériels du monstre remplacé suivent, quel que soit le texte du nouveau (Rank-Up-Magic). */
     private void placeXyz(int player, CardInstance m, List<CardInstance> mats, int zone, boolean rankUp) {
         // les matériels quittent le terrain AVANT l'arrivée du Xyz, puis lui sont attachés
-        // « An Xyz Monster Summoned using 3 or more monsters, including this card, gains this effect » (Star Seraphs) : relevé avant le départ
-        List<CardInstance> givers = mats.size() < 3 ? List.of() : mats.stream()
-                .filter(c -> !scripts.effectsOf(-c.data.id()).isEmpty() && !effectsNegated(c)).toList();
         List<CardInstance> held = new ArrayList<>();
         boolean guarded = materialProtects(mats, m);
         boolean onTop = mats.size() == 1 && com.ygocraft.engine.summon.MaterialRules.xyzOnTop(m.data, mats.getFirst().data);   // Utopia Ray : les matériels du monstre remplacé suivent
@@ -1169,7 +1167,6 @@ public final class DuelEngine {
         }
         for (CardInstance c : mats) { state.moveCard(c, ZoneType.GRAVEYARD, c.owner, -1); held.add(c); }
         placeProcedureMonster(m, zone, player, SummonType.XYZ);
-        for (CardInstance g : givers) gained.computeIfAbsent(m.uid, k -> new ArrayList<>()).add(new long[]{m.incarnation(), -g.data.id(), g.uid});
         if (guarded) guardedSummons.put(m.uid, m.incarnation());
         if (mats.size() == 1 && com.ygocraft.engine.summon.MaterialRules.xyzOverNamed(m.data, mats.getFirst().data))
             cardCounters.put(m.uid + ":" + EffectContext.XYZ_ON_TOP, new int[]{m.incarnation(), state.turnNumber()});   // Ptolemy M7
@@ -5221,7 +5218,19 @@ public final class DuelEngine {
     }
 
     /** Annule les modifications temporaires arrivées à échéance (si la carte est toujours la même sur le Terrain). */
+    private void returnControl(List<Object[]> returns) {
+        for (Object[] r : List.copyOf(returns)) {
+            CardInstance c = (CardInstance) r[0];
+            returns.remove(r);
+            controlEnded(c);
+            int was = c.controller();
+            if (c.incarnation() == (int) r[1] && c.zone() == ZoneType.MONSTER_ZONE && state.switchControl(c, (int) r[2]) && was != (int) r[2])
+                events.add(new DuelEvent.ControlChanged(c.uid, was, (int) r[2]));
+        }
+    }
+
     private void revertTempMods(EffectContext.Until until) {
+        if (until == EffectContext.Until.END_OF_BATTLE_PHASE) returnControl(battleControlReturns);
         for (Object[] m : List.copyOf(tempMods)) {
             if (m[4] != until || (until == EffectContext.Until.END_OF_NEXT_TURN && (int) m[5] >= state.turnNumber())) continue;
             if (until == EffectContext.Until.NEXT_OWN_STANDBY && ((int) m[6] != state.turnPlayer() || (int) m[5] >= state.turnNumber())) continue;
@@ -5289,7 +5298,8 @@ public final class DuelEngine {
         int n = 0;
         for (CardInstance unit : xyz.overlayUnits())
             // « using this card on the field » : pas un Matériel repris sous l'ancien Xyz (montée de Rang)
-            if (scripts.effectsOf(unit.data.id()).stream().anyMatch(e -> e.key().startsWith(XYZ_GAIN))
+            if (scripts.effectsOf(unit.data.id()).stream().anyMatch(e -> e.key().startsWith(XYZ_GAIN)
+                    && (!e.key().startsWith(XYZ_GAIN_THREE) || xyz.overlayUnits().size() >= 3))
                     && happened.stream().noneMatch(e -> e instanceof DuelEvent.CardMoved m && m.uid() == unit.uid && m.from() == ZoneType.OVERLAY))
                 gainedEffects.computeIfAbsent(xyz.uid, k -> new ArrayList<>())
                         .add(new long[]{xyz.incarnation(), -1, unit.data.id(), 0, n++});   // 5e case : un effet par Matériel
@@ -5297,6 +5307,8 @@ public final class DuelEngine {
 
     /** Préfixe des effets qu'un Matériel donne au monstre Xyz Invoqué avec lui. */
     private static final String XYZ_GAIN = "xyz_gain";
+    /** … seulement si le Xyz a été Invoqué avec 3 monstres ou plus (Star Seraphs). */
+    private static final String XYZ_GAIN_THREE = "xyz_gain3";
 
     private void collectTriggers() {
         flushAdditions();
@@ -5915,14 +5927,7 @@ public final class DuelEngine {
         }
         endOfTurnReturns.clear();
         // « jusqu'à la End Phase » : le contrôle revient ; destructions différées prévues pour ce tour
-        for (Object[] r : List.copyOf(controlReturns)) {
-            CardInstance c = (CardInstance) r[0];
-            controlReturns.remove(r);
-            controlEnded(c);
-            int was = c.controller();
-            if (c.incarnation() == (int) r[1] && c.zone() == ZoneType.MONSTER_ZONE && state.switchControl(c, (int) r[2]) && was != (int) r[2])
-                events.add(new DuelEvent.ControlChanged(c.uid, was, (int) r[2]));
-        }
+        returnControl(controlReturns);
         for (Object[] d : List.copyOf(delayedDestroy)) {
             if ((int) d[2] > state.turnNumber()) continue;
             delayedDestroy.remove(d);
@@ -7428,25 +7433,11 @@ public final class DuelEngine {
         return c.printedCard().monster().pendulumScale();
     }
 
-    /** Effets gagnés par un Xyz (uid → {incarnation, id du script, uid du donneur}). */
-    private final Map<Integer, List<long[]>> gained = new HashMap<>();
-
-    /** Les effets gagnés ; un 2e exemplaire du même donneur a sa propre clé (« key#uid »). */
-    private java.util.stream.Stream<EffectDefinition> gainedEffects(CardInstance c) {
-        Set<Long> seen = new HashSet<>();
-        return gained.get(c.uid).stream().filter(g -> g[0] == c.incarnation()).flatMap(g -> {
-            boolean again = !seen.add(g[1]);
-            return scripts.effectsOf(g[1]).stream().map(e -> again ? e.withKey(e.key() + "#" + g[2]) : e);
-        });
-    }
-
     private List<EffectDefinition> allEffectsOf(CardInstance c) {
         if (graveSpellUsable(c)) return scripts.effectsOf(c.data.id()).stream().filter(e -> e.type() == EffectType.CARD_ACTIVATION)
                 .map(EffectDefinition::fromGraveyard).toList();
         if (c.isDisguised() && !c.isTrapMonster()) return List.of();           // un Piège-Monstre garde ses effets
         List<EffectDefinition> all = List.copyOf(c.scriptEffects(scripts));
-        if (gained.containsKey(c.uid) && c.zone() == ZoneType.MONSTER_ZONE) all = java.util.stream.Stream.concat(all.stream(),
-                gainedEffects(c)).toList();
         if (c.isCopying()) {                                                   // « keep_… » : les effets que la copie ne remplace pas
             List<EffectDefinition> kept = scripts.effectsOf(c.printedCard().id()).stream().filter(e -> e.key().startsWith("keep_")).toList();
             if (!kept.isEmpty()) all = java.util.stream.Stream.concat(all.stream(), kept.stream()).toList();
@@ -9059,6 +9050,11 @@ public final class DuelEngine {
         @Override public List<com.ygocraft.engine.card.CardData> specialSummonsThisTurn(int player) {
             return specialSummons.stream().filter(s -> (int) s[0] == state.turnNumber() && (int) s[1] == player)
                     .map(s -> (com.ygocraft.engine.card.CardData) s[2]).toList();
+        }
+
+        @Override public int gainedCopies(CardInstance c, long cardId) {
+            return (int) gainedEffects.getOrDefault(c.uid, List.of()).stream()
+                    .filter(g -> g[0] == c.incarnation() && g.length > 4 && g[2] == cardId).count();
         }
 
         @Override public boolean wasSpecialSummoned(CardInstance c) {
@@ -11008,6 +11004,7 @@ public final class DuelEngine {
             if (!state.switchControl(c, controller)) return false;
             if (from != controller) events.add(new DuelEvent.ControlChanged(c.uid, from, controller));
             if (until == Until.END_OF_TURN) controlReturns.add(new Object[]{c, c.incarnation(), from});
+            if (until == Until.END_OF_BATTLE_PHASE) battleControlReturns.add(new Object[]{c, c.incarnation(), from});   // Utopic Future
             return true;
         }
 
