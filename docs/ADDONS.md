@@ -19,7 +19,8 @@ Fichiers dans `data/<votre_namespace>/…`, formats détaillés dans [FORMATS.md
 - **ID de carte** : unique dans tout le jeu. Pour une carte inventée, prenez au-delà de 900 000 000.
 - **Monstres Normaux** : jouables sans code. **Toute carte à effet a besoin d'un script Java** (niveau 2), sinon son
   extension reste verrouillée.
-- Une extension datée dans le passé entre dans tout ce qui tire des cartes débloquées : boutique, coffres, bots, kit de départ.
+- Une extension datée dans le passé entre dans tout ce qui tire des cartes débloquées : boutique, coffres, bots (pas le cadeau de bienvenue, réservé
+  aux boosters de YGOCraft).
 - `banlists/*.json` : `{ "forbidden": [id], "limited": [id], "semi_limited": [id] }`. S'ajoute à server.json (le statut le
   plus strict l'emporte), suit `banlist.enforce_in_duels`, prend effet à `/reload`.
 - Image d'une carte inventée : champ `image: { "url": "https://…" }` ; sans image, un cadre de secours est dessiné.
