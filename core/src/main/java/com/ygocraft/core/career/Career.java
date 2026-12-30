@@ -29,8 +29,11 @@ public final class Career {
         }
     }
 
-    /** @param index rang du palier dans toute la carrière (0 = premier) */
-    public record Step(int index, String persona, BotDifficulty level, boolean boss, long money, int boosters) {
+    /**
+     * @param index rang du palier dans toute la carrière (0 = premier)
+     * @param card  carte vedette du duelliste (Monstre Normal de son époque), toujours mise dans son deck
+     */
+    public record Step(int index, String persona, BotDifficulty level, boolean boss, long money, int boosters, long card) {
         public DuelistPersona duelist() { return DuelistRoster.byId(persona); }
         /** Numéro unique du don : une seule récompense par palier. */
         public String grantId() { return "career:" + index; }
@@ -48,22 +51,26 @@ public final class Career {
         int[] next = {0};
         return List.of(
                 era(next, "dm", "2000-01-01", "2004-09-30", "ygocraft:lob_classic", 100, 500,
-                        List.of("feuillage", "ferraille", "forgefer", "ravel"), List.of(b, b, c, e)),
+                        List.of("feuillage", "ferraille", "forgefer", "ravel"), List.of(b, b, c, e),
+                        List.of(4179849L, 62651957L, 6368038L, 89631139L)),
                 era(next, "gx", "2004-10-01", "2008-08-31", "ygocraft:sod_classic", 150, 750,
-                        List.of("maree", "brasier", "feuillage", "selune"), List.of(c, c, e, e)),
+                        List.of("maree", "brasier", "feuillage", "selune"), List.of(c, c, e, e),
+                        List.of(97240270L, 33112041L, 23635815L, 49563947L)),
                 era(next, "5ds", "2008-09-01", "2011-01-31", "ygocraft:tdgs_classic", 200, 1000,
-                        List.of("ferraille", "forgefer", "maree", "ombrelame"), List.of(c, e, e, m)),
+                        List.of("ferraille", "forgefer", "maree", "ombrelame"), List.of(c, e, e, m),
+                        List.of(68505803L, 74093656L, 39674352L, 70781052L)),
                 era(next, "zexal", "2011-02-01", "2014-12-31", "ygocraft:stor_classic", 250, 1500,
-                        List.of("brasier", "selune", "ombrelame", "ravel"), List.of(e, e, m, m)));
+                        List.of("brasier", "selune", "ombrelame", "ravel"), List.of(e, e, m, m),
+                        List.of(91731841L, 38999506L, 24311372L, 95788410L)));
     }
 
     private static Era era(int[] next, String id, String from, String to, String booster, long money, long bossMoney,
-                           List<String> personas, List<BotDifficulty> levels) {
+                           List<String> personas, List<BotDifficulty> levels, List<Long> cards) {
         var steps = new ArrayList<Step>();
         for (int i = 0; i < personas.size(); i++) {
             boolean boss = i == personas.size() - 1;
             steps.add(new Step(next[0]++, personas.get(i), levels.get(i), boss, boss ? bossMoney : money,
-                    boss ? BOSS_BOOSTERS : 1));
+                    boss ? BOSS_BOOSTERS : 1, cards.get(i)));
         }
         return new Era(id, LocalDate.parse(from), LocalDate.parse(to), booster, List.copyOf(steps));
     }

@@ -64,7 +64,7 @@ public final class CareerService {
             Career.Era era = Career.eraOf(step.index());
             Predicate<CardSetInfo> sets = s -> era.covers(s) && unlock.isSetUnlocked(s);
             server = player.level().getServer();
-            var start = DuelManager.get().startCareerDuel(player, step.duelist().name(), step.level(), sets);
+            var start = DuelManager.get().startCareerDuel(player, step.duelist().name(), step.level(), sets, step.card());
             error = start.errorKey();
             if (start.duelId() != null) DUELS.put(start.duelId(), new Running(player.getUUID(), step.index()));
         }

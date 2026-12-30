@@ -43,6 +43,29 @@ class CareerTest {
     }
 
     @Test
+    void cartesVedettesDesMonstresNormauxDeLEpoque() throws Exception {
+        Path data = Path.of("../mod/src/main/resources/data/ygocraft/ygocraft");
+        var sets = new java.util.ArrayList<com.google.gson.JsonObject>();
+        try (var files = Files.list(data.resolve("sets"))) {
+            for (Path f : files.toList()) sets.add(com.google.gson.JsonParser.parseString(Files.readString(f)).getAsJsonObject());
+        }
+        for (Career.Era era : Career.ERAS) {
+            var normals = new java.util.HashSet<Long>();
+            for (var set : sets) {
+                var date = LocalDate.parse(set.get("release_date").getAsString());
+                if (date.isBefore(era.from()) || date.isAfter(era.to())) continue;
+                var file = data.resolve("cards").resolve(set.get("cards").getAsString().replaceAll(".*/", ""));
+                for (var c : com.google.gson.JsonParser.parseString(Files.readString(file)).getAsJsonObject().getAsJsonArray("cards")) {
+                    var o = c.getAsJsonObject();
+                    if (o.has("frame") && o.get("frame").getAsString().equals("normal") && o.get("kind").getAsString().equals("monster"))
+                        normals.add(o.get("id").getAsLong());
+                }
+            }
+            for (Career.Step s : era.steps()) assertTrue(normals.contains(s.card()), era.id() + " " + s.persona() + " " + s.card());
+        }
+    }
+
+    @Test
     void seulesLesEpoquesArriveesSontJouables() {
         var lob = new CardSetInfo("LOB", "LOB", LocalDate.parse("2002-03-08"), CardSetInfo.CLASSIC, 126);
         var tdgs = new CardSetInfo("TDGS", "TDGS", LocalDate.parse("2008-09-02"), CardSetInfo.CLASSIC, 100);
