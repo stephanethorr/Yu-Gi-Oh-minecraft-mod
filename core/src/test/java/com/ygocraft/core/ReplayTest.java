@@ -11,6 +11,7 @@ import com.ygocraft.core.replay.Replay;
 import com.ygocraft.core.replay.ReplayOp;
 import com.ygocraft.core.replay.ReplayPlayer;
 import com.ygocraft.core.replay.ReplayStore;
+import com.ygocraft.core.replay.ReplayViews;
 import com.ygocraft.engine.DuelConfig;
 import com.ygocraft.engine.DuelEngine;
 import com.ygocraft.engine.action.Action;
@@ -54,6 +55,14 @@ class ReplayTest {
         return new Recorded(session.replay(viewer, "1.0", 1000 + seed, seed, DuelConfig.STANDARD), live);
     }
 
+    /** Ce que le direct montrait : sans la main ni l'Extra Deck face verso de l'adversaire. */
+    private static DuelView asLive(DuelView v, int me) {
+        DuelView h = ReplayViews.hide(v, me, true, false);
+        return new DuelView(h.viewer(), h.turnNumber(), h.turnPlayer(), h.phase(), h.lifePoints(), h.handSizes(), h.deckSizes(),
+                h.extraSizes(), h.cards().stream().filter(c -> !(c.controller() != me && c.zone() == ZoneType.EXTRA_DECK && !c.faceUp()))
+                .toList(), h.chain(), h.markers(), h.activeSeats(), h.partnerHandSizes());
+    }
+
     private static <T> List<T> distinctRuns(List<T> in) {
         List<T> out = new ArrayList<>();
         for (T t : in) if (out.isEmpty() || !out.getLast().equals(t)) out.add(t);
@@ -67,8 +76,8 @@ class ReplayTest {
             Recorded r = record(seed, viewer);
             var result = ReplayPlayer.play(r.replay(), RealDuel.catalog(), RealDuel.scripts());
             assertFalse(result.diverged(), "graine " + seed);
-            List<DuelView> replayed = distinctRuns(result.frames().stream().map(ReplayPlayer.Frame::view).toList());
-            List<DuelView> live = distinctRuns(r.live());
+            List<DuelView> replayed = distinctRuns(result.frames().stream().map(x -> asLive(x.view(), viewer)).toList());
+            List<DuelView> live = distinctRuns(r.live().stream().map(x -> asLive(x, viewer)).toList());
             assertEquals(live.getLast(), replayed.getLast(), "graine " + seed);
             if (seed % 2 == 1) assertEquals(live, replayed, "graine " + seed);
             else {                                                  // passes automatiques : la relecture en montre les étapes
@@ -76,9 +85,13 @@ class ReplayTest {
                 for (DuelView v : replayed) if (at < live.size() && live.get(at).equals(v)) at++;
                 assertEquals(live.size(), at, "graine " + seed);
             }
-            // information cachée : au départ, la main adverse est inconnue
-            assertTrue(result.frames().getFirst().view().cards().stream()
-                    .filter(c -> c.zone() == ZoneType.HAND && c.controller() != viewer).allMatch(c -> c.hidden()));
+            // en relecture les deux mains sont connues ; les cartes adverses posées face verso ne le sont pas
+            DuelView first = result.frames().getFirst().view();
+            assertTrue(first.cards().stream().filter(c -> c.zone() == ZoneType.HAND).noneMatch(c -> c.hidden()));
+            assertTrue(ReplayViews.hide(first, viewer, true, false).cards().stream()
+                    .filter(c -> c.zone() == ZoneType.HAND).allMatch(c -> c.hidden() == (c.controller() != viewer)));
+            assertTrue(result.frames().stream().flatMap(x -> x.view().cards().stream()).filter(c -> c.controller() != viewer
+                    && c.zone().isOnField() && !c.faceUp()).allMatch(c -> c.hidden()));
             assertTrue(result.frames().stream().allMatch(f -> f.view().viewer() == viewer));
         }
     }
@@ -127,6 +140,32 @@ class ReplayTest {
     }
 
     @Test
+    void tagDuelsReplayToo() {
+        for (long seed = 20; seed < 24; seed++) {
+            SplittableRandom rng = new SplittableRandom(seed);
+            List<UUID> a = List.of(UUID.randomUUID(), UUID.randomUUID()), b = List.of(UUID.randomUUID(), UUID.randomUUID());
+            var engine = new DuelEngine(RealDuel.catalog(), RealDuel.scripts(), DuelConfig.STANDARD, seed);
+            var session = new DuelSession("t", a, b, List.of("A", "B", "C", "D"), engine, DuelSession.Timeouts.STANDARD);
+            java.util.function.Supplier<com.ygocraft.engine.DuelDeck> deck =
+                    () -> TestDecks.random(RealDuel.catalog(), RealDuel.scripts(), rng);
+            session.startTag(List.of(deck.get(), deck.get()), List.of(deck.get(), deck.get()), 0, 0);
+            var bot = new DuelBot(BotDifficulty.CONFIRMED, seed);
+            long now = 0;
+            for (int i = 0; i < 500 && !session.isClosed(); i++) {
+                int p = engine.pendingDecision().player();
+                var out = session.handle(session.activeMember(p), new Message.DuelActionMsg("t", session.seq(), bot.choose(engine, p)), now);
+                if (out.size() == 1 && out.getFirst().message() instanceof Message.ActionRejected) session.tick(now += 100_000);
+            }
+            for (int viewer = 0; viewer < 2; viewer++) {
+                var replay = session.replay(viewer, "1.0", seed, seed, DuelConfig.STANDARD);
+                var result = ReplayPlayer.play(replay, RealDuel.catalog(), RealDuel.scripts());
+                assertFalse(result.diverged(), "graine " + seed);
+                assertEquals(asLive(engine.viewFor(viewer), viewer), asLive(result.frames().getLast().view(), viewer), "graine " + seed);
+            }
+        }
+    }
+
+    @Test
     void controlsStayInBounds() {
         List<Integer> turns = List.of(1, 1, 2, 2, 3);
         assertEquals(0, ReplayOp.target(ReplayOp.PREVIOUS, 0, turns));
@@ -134,5 +173,7 @@ class ReplayTest {
         assertEquals(2, ReplayOp.target(ReplayOp.NEXT_TURN, 0, turns));
         assertEquals(4, ReplayOp.target(ReplayOp.NEXT_TURN, 3, turns));
         assertEquals(0, ReplayOp.target(ReplayOp.START, 3, turns));
+        assertEquals(0, ReplayOp.target(ReplayOp.BACK_MANY, 3, turns));
+        assertEquals(4, ReplayOp.target(ReplayOp.FORWARD_MANY, 1, turns));
     }
 }
