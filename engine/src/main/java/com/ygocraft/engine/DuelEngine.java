@@ -2073,6 +2073,9 @@ public final class DuelEngine {
         return false;
     }
 
+    /** Compteur de Designer Frightfur : ce monstre compte comme « Frightfur » pour une Invocation Fusion. */
+    public static final String TREATED_AS_FRIGHTFUR = "treated_frightfur";
+
     private boolean monsterEffectsBlocked(CardInstance c) {
         Integer silenced = silencedMonsters.get(c.uid);                 // Cyber Network
         if (silenced != null && silenced == c.incarnation() && c.zone() == ZoneType.MONSTER_ZONE) return true;
@@ -2294,7 +2297,21 @@ public final class DuelEngine {
 
     private static final int MUTE_ALL = 2;
 
-    private boolean muted(int player) { return mutedPlayer == MUTE_ALL || mutedPlayer == player || damageStepMuted == player; }
+    private boolean muted(int player) {
+        return mutedPlayer == MUTE_ALL || mutedPlayer == player || damageStepMuted == player || mutedByBattler(player);
+    }
+
+    /** « If this card battles, your opponent cannot activate cards or effects until the end of the Damage Step » (Frightfur Sheep). */
+    private boolean mutedByBattler(int player) {
+        EffectParts.RestrictionKind kind = EffectParts.RestrictionKind.MUTES_OPPONENT_WHILE_BATTLING;
+        if (pendingAttack == null || !anyDeclares(kind)) return false;
+        for (int uid : new int[]{pendingAttack[0], pendingAttack[1]}) {
+            CardInstance c = uid == Action.DeclareAttack.DIRECT ? null : state.card(uid);
+            if (c != null && c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp() && c.controller() != player
+                    && hasOwnRule(c, kind) && !effectsNegated(c)) return true;
+        }
+        return false;
+    }
 
     /** « … until the end of the Damage Step » (Geargiagear Gigant XG) : joueur muet et cartes annulées (uid → incarnation). */
     private int damageStepMuted = -1;
@@ -8056,6 +8073,8 @@ public final class DuelEngine {
     }
 
     private boolean cardRestrictionActive(EffectParts.RestrictionKind kind) {
+        if (kind == EffectParts.RestrictionKind.NO_DECK_TO_GRAVEYARD           // Earthshattering Event : « ce tour »
+                && floatingRestrictions.stream().anyMatch(f -> f[1] == kind && (int) f[0] >= state.turnNumber())) return true;
         if (!anyDeclares(kind)) return false;
         for (CardInstance src : state.allCards()) {
             if (!src.zone().isOnField() || !src.isFaceUp() || src.data.isTrap() || !mayDeclare(src, kind)) continue;
@@ -11863,6 +11882,9 @@ public final class DuelEngine {
             if (c.isTrapMonster() && c.zone() == ZoneType.MONSTER_ZONE && d.text().contains("substitute this monster for 1 Fusion Material that lists an Attribute"))
                 d = new CardData(d.id(), d.name(), d.kind(), d.monster(), d.spellType(), d.trapType(),
                         d.text() + "\n" + com.ygocraft.engine.summon.MaterialRules.ANY_ATTRIBUTE, d.art());
+            if (c.zone() == ZoneType.MONSTER_ZONE && d.monster() != null && cardCounter(c, TREATED_AS_FRIGHTFUR) > 0)   // Designer Frightfur
+                d = new CardData(d.id(), d.name(), d.kind(), d.monster(), d.spellType(), d.trapType(),
+                        d.text() + "\nThis card is always treated as a \"Frightfur\" card.", d.art());
             return !c.zone().isOnField() || !restricted(c, EffectParts.RestrictionKind.CANNOT_BE_FUSION_MATERIAL) ? d
                     : new CardData(d.id(), d.name(), d.kind(), d.monster(), d.spellType(), d.trapType(),
                     d.text() + "\nCannot be used as Fusion Material.", d.art());

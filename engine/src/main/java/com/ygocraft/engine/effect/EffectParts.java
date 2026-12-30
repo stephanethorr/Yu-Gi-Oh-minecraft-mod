@@ -1282,6 +1282,8 @@ public final class EffectParts {
         ACTIVATES_THE_TURN_SET,
         /** Invocation Normale ou Pose sans Sacrifice si le filtre accepte la carte (Sirocco). */
         MAY_SUMMON_OR_SET_WITHOUT_TRIBUTES_IF,
+        /** quand ce monstre combat, l'adversaire n'active ni carte ni effet jusqu'à la fin de la Damage Step (Frightfur Sheep) */
+        MUTES_OPPONENT_WHILE_BATTLING,
         /** aucune carte ne peut être envoyée du Deck au Cimetière (Dimension Fortress Weapon) ; filtre non utilisé */
         NO_DECK_TO_GRAVEYARD,
         /** Stellarknight Constellar Diamond : toute carte revenant du Cimetière à la main est bannie (tant que {@code affected} accepte sa source). */
