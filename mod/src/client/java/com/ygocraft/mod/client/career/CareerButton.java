@@ -11,11 +11,11 @@ import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.network.chat.Component;
 
-/** Bouton « coupe » de l'inventaire de survie, à côté du livre de recettes : ouvre la carrière solo. */
+/** Bouton « coupe » de l'inventaire de survie, au-dessus du panneau (la place de gauche, x + 0, est au tutoriel) : ouvre la carrière solo. */
 public final class CareerButton {
     private CareerButton() {}
 
-    private static final int W = 20, H = 18;
+    private static final int W = 20, H = 20;
 
     public static void init() {
         ScreenEvents.AFTER_INIT.register((mc, screen, w, h) -> {
@@ -26,7 +26,7 @@ public final class CareerButton {
                 @Override
                 protected void extractContents(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
                     Theme.buttonBack(g, new Rect(getX(), getY(), getWidth(), getHeight()), Theme.Style.STD, true, isHoveredOrFocused());
-                    Theme.sprite(g, "career", getX() + 2, getY() + 1, 16, 16);
+                    Theme.sprite(g, "career", getX() + 2, getY() + 2, 16, 16);
                 }
             };
             button.setTooltip(Tooltip.create(name));           // l'image seule : le nom au survol
@@ -39,6 +39,6 @@ public final class CareerButton {
 
     private static void place(Button button, net.minecraft.client.gui.screens.Screen screen) {
         int[] p = WalletHud.panel(screen);
-        button.setPosition(p[0] + 128, p[1] + 61);
+        button.setPosition(p[0] + 24, p[1] - 22);
     }
 }
