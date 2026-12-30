@@ -359,8 +359,9 @@ final class WsupScriptsF {
                             CardInstance foe = up(ctx.source()) ? mirrored(ctx) : null;
                             if (foe == null) return;
                             CardInstance me = ctx.equippedMonster(ctx.source());
-                            int value = Math.max(ctx.effectiveAtk(foe), ctx.effectiveDef(foe)) + 100;
-                            ctx.modifyStatsUntil(me, value - ctx.effectiveAtk(me), value - ctx.effectiveDef(me),
+                            int[] theirs = ctx.statsDuringCalculation(foe), mine = ctx.statsDuringCalculation(me);
+                            int value = Math.max(theirs[0], theirs[1]) + 100;
+                            ctx.modifyStatsUntil(me, value - mine[0], value - mine[1],
                                     EffectContext.Until.END_OF_DAMAGE_CALCULATION);
                         }),
                 on("mirror#back", EffectType.TRIGGER).allowedInDamageStep()

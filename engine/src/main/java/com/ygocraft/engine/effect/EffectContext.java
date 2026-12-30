@@ -47,6 +47,8 @@ public interface EffectContext {
 
     /** Effet de stat statique/continu : ATK actuelle en tenant compte des effets continus. */
     int effectiveAtk(CardInstance c);
+    /** {ATK, DEF} telles qu'elles seront au calcul des dommages (modifications « pendant le calcul » comprises). */
+    int[] statsDuringCalculation(CardInstance c);
     int effectiveDef(CardInstance c);
 
 

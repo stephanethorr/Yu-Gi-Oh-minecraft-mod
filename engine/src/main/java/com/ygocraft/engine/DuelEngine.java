@@ -8399,6 +8399,12 @@ public final class DuelEngine {
         @Override public List<DuelEvent> recentEvents() { return recentEvents; }
         @Override public int effectiveAtk(CardInstance c) { return DuelEngine.this.effectiveAtk(c); }
         @Override public int effectiveDef(CardInstance c) { return DuelEngine.this.effectiveDef(c); }
+        @Override public int[] statsDuringCalculation(CardInstance c) {
+            DamageStepTiming now = state.damageTiming();
+            state.setDamageTiming(DamageStepTiming.CALCULATION);
+            try { return new int[]{DuelEngine.this.effectiveAtk(c), DuelEngine.this.effectiveDef(c)}; }
+            finally { state.setDamageTiming(now); }
+        }
 
         /** Incarnation de chaque cible au moment de l'activation (uid → incarnation). */
         private final Map<Integer, Integer> expectedIncarnation = new HashMap<>();
@@ -8800,7 +8806,7 @@ public final class DuelEngine {
                     && !(source.data.isMonster() && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_TARGETED_BY_MONSTERS))
                     && !(source.data.isMonster() && c.controller() != controller && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_TARGETED_BY_OPPONENT_MONSTERS))
                     && !(source.data.isTrap() && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_TARGETED_BY_TRAPS))
-                    && !(!source.data.isMonster() && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_TARGETED_BY_SPELLS_TRAPS))
+                    && !((!source.data.isMonster() || inPendulumZone(source)) && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_TARGETED_BY_SPELLS_TRAPS))
                     && !(source.data.isTrap() && c.controller() != controller && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_TARGETED_BY_OPPONENT_TRAPS))
                     && !(source.data.isMonster() && source.data.monster().frame() == com.ygocraft.engine.card.MonsterFrame.SYNCHRO
                     && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_TARGETED_BY_SYNCHRO))
