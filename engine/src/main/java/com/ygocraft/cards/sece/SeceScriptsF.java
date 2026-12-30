@@ -422,15 +422,14 @@ final class SeceScriptsF {
 
         // Santa Claws
         card(r, 46565218L,
-                on("procedure", EffectType.CONTINUOUS).opponentFieldProcedure((ctx, mats) -> mats.size() == 1),
+                on("procedure", EffectType.CONTINUOUS).opponentFieldProcedure((ctx, mats) -> mats.size() == 1).alsoNormalSummonable(),
                 on("gift", EffectType.TRIGGER).optional().oncePerTurn().drawsCards()
                         .when((ctx, e) -> endPhase(e))
                         .condition(ctx -> up(ctx.source()) && ctx.cardCounter(ctx.source(), "claws") == ctx.state().turnNumber()
                                 && !deck(ctx).isEmpty())
                         .resolve(ctx -> ctx.draw(ctx.controller(), 1)),
                 on("mark", EffectType.CONTINUOUS).onEvent((ctx, e) -> {
-                    if (summonedSelf(ctx, e) && ((DuelEvent.Summoned) e).type() == SummonType.SPECIAL
-                            && ctx.source().owner != ctx.source().controller())
+                    if (summonedSelf(ctx, e) && ctx.summonedByOwnProcedure(ctx.source()))
                         ctx.setCardCounter(ctx.source(), "claws", ctx.state().turnNumber());
                 }));
 

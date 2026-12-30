@@ -69,6 +69,14 @@ class SeceFOthersTest {
         assertEquals(ZoneType.HAND, zone(d, spell));
     }
 
+    @Test
+    void wendigoNeverFusionSummonedCannotBeRevived() {
+        RealDuel d = turn(3);
+        CardInstance wendigo = d.grave("El Shaddoll Wendigo", 0);
+        CardInstance reborn = d.hand("Monster Reborn", 0);
+        assertTrue(d.offer(0, reborn).map(o -> !o.targetCandidates().contains(wendigo.uid)).orElse(true));
+    }
+
     // ---- Nephe Shaddoll Fusion
 
     @Test
@@ -147,6 +155,10 @@ class SeceFOthersTest {
         d.ok(1, new Action.Select(java.util.List.of(foe.uid)));
         d.settle();
         assertEquals(0, now(d, foe).controller());
+        d.toBattle(3);
+        assertFalse(d.submit(0, new Action.DeclareAttack(foe.uid, Action.DeclareAttack.DIRECT)).accepted(), "ne peut pas attaquer ce tour");
+        d.ok(0, new Action.NextPhase());
+        d.settle();
         CardInstance hole = d.hand("Dark Hole", 0);
         d.activate(0, hole);
         d.passAll();
@@ -161,6 +173,17 @@ class SeceFOthersTest {
         fire(d, h, knight);
         d.passAll();
         assertEquals(1200, d.atk(knight), "le bonus de Command Knight est annulé");
+    }
+
+    @Test
+    void horusNegatesAFaceUpSpell() {
+        RealDuel d = turn(3);
+        CardInstance axe = d.monster("Celtic Guardian", 0);
+        CardInstance equip = d.equip("Axe of Despair", 0, axe);
+        CardInstance h = horus(d, "Effect Veiler", "Cyber Dragon");
+        fire(d, h, equip);
+        d.passAll();
+        assertEquals(1400, d.atk(axe), "bonus de la Magie annulé");
     }
 
     // ---- Jinzo - Jector
@@ -284,6 +307,28 @@ class SeceFOthersTest {
         d.passAll();
         int drawnAtTurnStart = d.e.state().turnNumber() > 3 ? 1 : 0;
         assertEquals(hand + 1 + drawnAtTurnStart, d.handSize(1));
+    }
+
+    @Test
+    void santaClawsRevivedByAnotherEffectGivesNothing() {
+        RealDuel d = turn(3);
+        CardInstance santa = d.grave("Santa Claws", 1);
+        d.activate(0, d.hand("Monster Reborn", 0), santa);
+        run(d);
+        d.settle();
+        d.ok(0, new Action.NextPhase());
+        d.assertNeverOffered(0, now(d, santa));
+    }
+
+    @Test
+    void santaClawsCanBeTributeSummonedNormally() {
+        RealDuel d = turn(3);
+        CardInstance santa = d.hand("Santa Claws", 0);
+        normal(d, 0, santa, d.monster("Celtic Guardian", 0));
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, santa));
+        d.ok(0, new Action.NextPhase());
+        d.assertNeverOffered(0, santa);
     }
 
     // ---- Extra Net
