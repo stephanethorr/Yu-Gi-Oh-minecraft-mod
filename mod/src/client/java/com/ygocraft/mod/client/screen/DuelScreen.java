@@ -1561,6 +1561,10 @@ public final class DuelScreen extends Screen {
     private void handleAutoPass() {
         DuelPrompt p = duel.prompt();
         if (choosingOnBoard() || panelOpen()) return;               // jamais pendant un choix ou une consultation
+        if (p != null && draggedAttacker >= 0 && p.seq() != draggedSeq) {
+            if (p.kind() == PromptKind.RESPOND && ("attack:" + draggedAttacker).equals(p.trigger())) send(new Action.Pass());
+            if (p.kind() != PromptKind.WAIT) draggedAttacker = -1;
+        }
         if (p != null && autoPassSeq == p.seq() && autoPassAt > 0 && System.currentTimeMillis() >= autoPassAt) {
             autoPassAt = 0;
             send(new Action.Pass());
@@ -2115,6 +2119,8 @@ public final class DuelScreen extends Screen {
     private int pressUid = -1;
     private double pressX, pressY, dragX, dragY;
     private boolean dragging;
+    /** Monstre dont l'attaque vient d'être lâchée à la souris : la fenêtre de réponse à sa propre déclaration est passée seule. */
+    private int draggedAttacker = -1, draggedSeq;
 
     /** Une cible de dépôt valide : où elle est, et ce qui se passe si on lâche la carte dessus. */
     private record DropTarget(Rect rect, java.util.function.Consumer<Boolean> onDrop) {}
@@ -2176,17 +2182,23 @@ public final class DuelScreen extends Screen {
             List<CardView> theirs = v.cards().stream().filter(x -> x.zone() == ZoneType.MONSTER_ZONE && x.controller() != me).toList();
             for (CardView t : theirs) {
                 Rect r = cardRects.get(t.uid());
-                if (r != null) out.add(new DropTarget(r, shift -> send(new Action.DeclareAttack(uid, t.uid()))));
+                if (r != null) out.add(new DropTarget(r, shift -> dragAttack(uid, t.uid())));
             }
             if (theirs.isEmpty()) {
                 for (int i = 0; i < 5; i++)
                     out.add(new DropTarget(layout.slot(false, ZoneType.MONSTER_ZONE, i),
-                            shift -> send(new Action.DeclareAttack(uid, Action.DeclareAttack.DIRECT))));
+                            shift -> dragAttack(uid, Action.DeclareAttack.DIRECT)));
             }
             if (theirs.isEmpty() || canAttackDirectly(v, uid))       // lâcher sur les LP adverses = attaque directe
-                out.add(new DropTarget(layout.oppLp, shift -> send(new Action.DeclareAttack(uid, Action.DeclareAttack.DIRECT))));
+                out.add(new DropTarget(layout.oppLp, shift -> dragAttack(uid, Action.DeclareAttack.DIRECT)));
         }
         return out;
+    }
+
+    private void dragAttack(int attacker, int target) {
+        draggedAttacker = attacker;
+        draggedSeq = duel.prompt().seq();
+        send(new Action.DeclareAttack(attacker, target));
     }
 
     private boolean occupied(ZoneType zone, int player, int seq) {

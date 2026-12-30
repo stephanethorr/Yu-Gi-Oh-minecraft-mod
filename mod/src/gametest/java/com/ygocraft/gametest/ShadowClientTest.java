@@ -203,6 +203,21 @@ public final class ShadowClientTest implements FabricClientGameTest {
         world.getServer().waitFor(s -> !guardians(s).isEmpty(), 20 * 30);
         ctx.waitTicks(40);
         ctx.takeScreenshot("sh_01_gardien");
+        // un spectre tient un coup de poing, même avec Force
+        var hit = world.getServer().computeOnServer(s -> {
+            var p = player(s);
+            var w = YgoEntities.WRAITH.spawn(p.level(), p.blockPosition().offset(3, 1, 0), net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+            float hp = w.getHealth();
+            p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.STRENGTH, 200, 0));
+            p.attack(w);
+            String r = hp + " -> " + w.getHealth() + " alive=" + w.isAlive();
+            boolean ok = hp == 24f && w.isAlive();
+            w.discard();
+            p.removeEffect(net.minecraft.world.effect.MobEffects.STRENGTH);
+            return (ok ? "OK " : "KO ") + r;
+        });
+        System.out.println("[YGOCraft test] spectre : " + hit);
+        check(hit.startsWith("OK"), "spectre tué en un coup : " + hit);
         check(world.getServer().computeOnServer(s -> guardians(s).getFirst().getY() >= player(s).getY() - 2),
                 "le Gardien est sur le sol, pas dessous");
         world.getServer().runOnServer(s -> {
