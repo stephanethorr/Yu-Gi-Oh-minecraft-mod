@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "B": "ygocraft:gloom_bricks",
+    "C": "ygocraft:soul_crystal"
+  },
+  "pattern": [
+    " B ",
+    "BCB",
+    " B "
+  ],
+  "result": {
+    "id": "ygocraft:rune_stone",
+    "count": 4
+  }
+}

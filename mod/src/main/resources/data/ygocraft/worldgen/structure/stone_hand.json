@@ -1,0 +1,8 @@
+{
+  "type": "ygocraft:shadow_ruin",
+  "kind": "stone_hand",
+  "biomes": "ygocraft:ash_dunes",
+  "step": "top_layer_modification",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_thin"
+}

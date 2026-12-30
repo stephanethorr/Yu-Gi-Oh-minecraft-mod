@@ -12,6 +12,7 @@
     "client": ["com.ygocraft.mod.client.YgoCraftClient"],
     "ygocraft:card_scripts": ["com.ygocraft.mod.builtin.BuiltinCardScripts"]
   },
+  "mixins": ["ygocraft.mixins.json", { "config": "ygocraft.client.mixins.json", "environment": "client" }],
   "depends": {
     "fabricloader": ">=${loader_version}",
     "minecraft": "~${minecraft_version}",

@@ -1,0 +1,74 @@
+{
+  "structures": [
+    {
+      "structure": "ygocraft:broken_tower",
+      "weight": 1
+    },
+    {
+      "structure": "ygocraft:fallen_temple",
+      "weight": 1
+    },
+    {
+      "structure": "ygocraft:necropolis",
+      "weight": 1
+    },
+    {
+      "structure": "ygocraft:broken_arches",
+      "weight": 1
+    },
+    {
+      "structure": "ygocraft:dry_well",
+      "weight": 1
+    },
+    {
+      "structure": "ygocraft:giant_sword",
+      "weight": 1
+    },
+    {
+      "structure": "ygocraft:dead_camp",
+      "weight": 1
+    },
+    {
+      "structure": "ygocraft:sand_wreck",
+      "weight": 3
+    },
+    {
+      "structure": "ygocraft:stone_hand",
+      "weight": 3
+    },
+    {
+      "structure": "ygocraft:ritual_circle",
+      "weight": 3
+    },
+    {
+      "structure": "ygocraft:hanging_cage",
+      "weight": 3
+    },
+    {
+      "structure": "ygocraft:giant_skull",
+      "weight": 3
+    },
+    {
+      "structure": "ygocraft:bone_altar",
+      "weight": 3
+    },
+    {
+      "structure": "ygocraft:colossus_head",
+      "weight": 3
+    },
+    {
+      "structure": "ygocraft:pale_spiral",
+      "weight": 3
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 7,
+    "separation": 3,
+    "salt": 51270883,
+    "exclusion_zone": {
+      "other_set": "ygocraft:shadow_sanctuaries",
+      "chunk_count": 2
+    }
+  }
+}

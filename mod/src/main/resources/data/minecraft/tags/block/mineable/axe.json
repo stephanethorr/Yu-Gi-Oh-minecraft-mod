@@ -1,1 +1,10 @@
-{ "replace": false, "values": [ "ygocraft:duel_table" ] }
+{
+  "replace": false,
+  "values": [
+    "ygocraft:duel_table",
+    "ygocraft:dead_log",
+    "ygocraft:dead_planks",
+    "ygocraft:dead_branch",
+    "ygocraft:pale_log"
+  ]
+}

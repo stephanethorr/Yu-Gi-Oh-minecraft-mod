@@ -1,0 +1,128 @@
+{
+  "default_block": "minecraft:stone",
+  "default_fluid": "ygocraft:black_water",
+  "disable_mob_generation": true,
+  "legacy_random_source": false,
+  "material_rule": "ygocraft:shadow_realm",
+  "noise": {
+    "height": 128,
+    "min_y": 0
+  },
+  "sea_level": 63,
+  "spawn_target": [],
+  "noise_router": {
+    "chunk_surface_level": 0.0,
+    "continents": 0.0,
+    "depth": 0.0,
+    "erosion": 0.0,
+    "ridges": 0.0,
+    "temperature": {
+      "type": "minecraft:noise",
+      "noise": "ygocraft:shadow_region_a",
+      "xz_scale": 1.0,
+      "y_scale": 0.0
+    },
+    "vegetation": {
+      "type": "minecraft:noise",
+      "noise": "ygocraft:shadow_region_b",
+      "xz_scale": 1.0,
+      "y_scale": 0.0
+    },
+    "final_density": {
+      "type": "minecraft:add",
+      "left": {
+        "type": "minecraft:interpolated",
+        "cell_size_xz": 4,
+        "cell_size_y": 4,
+        "input": {
+          "type": "minecraft:add",
+          "left": {
+            "type": "minecraft:gradient",
+            "axis": "y",
+            "from_coordinate": 38,
+            "from_value": 1.0,
+            "to_coordinate": 102,
+            "to_value": -1.0
+          },
+          "right": {
+            "type": "minecraft:add",
+            "left": {
+              "type": "minecraft:add",
+              "left": {
+                "type": "minecraft:mul",
+                "left": {
+                  "type": "minecraft:noise",
+                  "noise": "ygocraft:shadow_hills",
+                  "xz_scale": 1.0,
+                  "y_scale": 0.0
+                },
+                "right": 0.13
+              },
+              "right": {
+                "type": "minecraft:mul",
+                "left": {
+                  "type": "minecraft:noise",
+                  "noise": "ygocraft:shadow_dunes",
+                  "xz_scale": 1.0,
+                  "y_scale": 0.0
+                },
+                "right": 0.04
+              }
+            },
+            "right": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:max",
+                "left": {
+                  "type": "minecraft:clamp",
+                  "input": {
+                    "type": "minecraft:add",
+                    "left": 1.0,
+                    "right": {
+                      "type": "minecraft:mul",
+                      "left": {
+                        "type": "minecraft:abs",
+                        "input": {
+                          "type": "minecraft:noise",
+                          "noise": "ygocraft:shadow_river",
+                          "xz_scale": 1.0,
+                          "y_scale": 0.0
+                        }
+                      },
+                      "right": -10.0
+                    }
+                  },
+                  "min": 0.0,
+                  "max": 1.0
+                },
+                "right": {
+                  "type": "minecraft:clamp",
+                  "input": {
+                    "type": "minecraft:mul",
+                    "left": {
+                      "type": "minecraft:add",
+                      "left": {
+                        "type": "minecraft:noise",
+                        "noise": "ygocraft:shadow_lake",
+                        "xz_scale": 1.0,
+                        "y_scale": 0.0
+                      },
+                      "right": -0.45
+                    },
+                    "right": 3.0
+                  },
+                  "min": 0.0,
+                  "max": 1.0
+                }
+              },
+              "right": -0.36
+            }
+          }
+        }
+      },
+      "right": {
+        "type": "minecraft:beardifier"
+      }
+    }
+  }
+}

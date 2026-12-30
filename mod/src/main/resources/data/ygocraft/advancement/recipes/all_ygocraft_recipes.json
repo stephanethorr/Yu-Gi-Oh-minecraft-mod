@@ -32,7 +32,18 @@
       "ygocraft:duel_table",
       "ygocraft:orichalcum",
       "ygocraft:portable_shop",
-      "ygocraft:trade_table"
+      "ygocraft:trade_table",
+      "ygocraft:black_dye_from_shadow_sand",
+      "ygocraft:bone_meal_from_ancient_bone",
+      "ygocraft:bone_meal_from_ancient_skull",
+      "ygocraft:cracked_gloom_bricks",
+      "ygocraft:dead_planks",
+      "ygocraft:dead_planks_from_pale_log",
+      "ygocraft:glass_from_shadow_sand",
+      "ygocraft:gloom_bricks",
+      "ygocraft:gray_dye_from_ash",
+      "ygocraft:rune_stone",
+      "ygocraft:sticks_from_dead_branch"
     ]
   }
 }

@@ -1,0 +1,8 @@
+{
+  "type": "ygocraft:shadow_ruin",
+  "kind": "colosseum",
+  "biomes": "ygocraft:stele_waste",
+  "step": "top_layer_modification",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_thin"
+}

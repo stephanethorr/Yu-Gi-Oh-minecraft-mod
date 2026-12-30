@@ -1,0 +1,31 @@
+{
+  "has_precipitation": false,
+  "temperature": 1.0,
+  "downfall": 0.0,
+  "effects": {
+    "water_color": "#3f3f46"
+  },
+  "attributes": {},
+  "carvers": [],
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "ygocraft:blood_water",
+      "ygocraft:ossuary_rock",
+      "ygocraft:ossuary_ribcage",
+      "ygocraft:ossuary_dead_tree",
+      "ygocraft:ossuary_soul_crystals",
+      "ygocraft:ossuary_bone_spikes",
+      "ygocraft:ossuary_skull_pile",
+      "ygocraft:ossuary_tufts"
+    ]
+  ]
+}

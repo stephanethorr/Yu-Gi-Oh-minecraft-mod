@@ -1,0 +1,30 @@
+{
+  "has_precipitation": false,
+  "temperature": 1.0,
+  "downfall": 0.0,
+  "effects": {
+    "water_color": "#3f3f46"
+  },
+  "attributes": {},
+  "carvers": [],
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "ygocraft:blood_water",
+      "ygocraft:dead_woods_rock",
+      "ygocraft:dead_woods_dead_tree",
+      "ygocraft:dead_woods_great_tree",
+      "ygocraft:dead_woods_soul_crystals",
+      "ygocraft:dead_woods_skull_pile",
+      "ygocraft:dead_woods_tufts"
+    ]
+  ]
+}

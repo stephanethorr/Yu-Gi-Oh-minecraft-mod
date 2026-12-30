@@ -36,6 +36,8 @@ public class DuelistRenderer extends HumanoidMobRenderer<DuelistEntity, DuelistR
     public void extractRenderState(DuelistEntity entity, State state, float partialTick) {
         super.extractRenderState(entity, state, partialTick);
         state.texture = texture(entity.persona());
+        if (entity.level().dimension().equals(com.ygocraft.mod.shadow.ShadowRealm.DIMENSION))   // là-bas : veste noire
+            state.texture = state.texture.withPath(path -> path.replace(".png", "_shadow.png"));
     }
 
     @Override public Identifier getTextureLocation(State state) { return state.texture; }

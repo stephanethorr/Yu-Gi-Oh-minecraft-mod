@@ -1,0 +1,54 @@
+{
+  "ambient_light": 0.1,
+  "has_skylight": false,
+  "has_ceiling": false,
+  "has_fixed_time": true,
+  "has_ender_dragon_fight": false,
+  "coordinate_scale": 1.0,
+  "height": 128,
+  "logical_height": 128,
+  "min_y": 0,
+  "infiniburn": "#minecraft:infiniburn_overworld",
+  "monster_spawn_block_light_limit": 15,
+  "monster_spawn_light_level": 15,
+  "skybox": "overworld",
+  "attributes": {
+    "minecraft:visual/ambient_light_color": "#6c6c74",
+    "minecraft:visual/sky_color": "#0a0a0e",
+    "minecraft:visual/sun_angle": 180.0,
+    "minecraft:visual/moon_angle": 180.0,
+    "minecraft:visual/star_brightness": 0.35,
+    "minecraft:visual/sunrise_sunset_color": "#00000000",
+    "minecraft:visual/fog_color": "#121217",
+    "minecraft:visual/fog_start_distance": 16.0,
+    "minecraft:visual/fog_end_distance": 128.0,
+    "minecraft:visual/sky_light_factor": 0.0,
+    "minecraft:visual/ambient_particles": [
+      {
+        "particle": {
+          "type": "minecraft:white_ash"
+        },
+        "probability": 0.02
+      }
+    ],
+    "minecraft:audio/ambient_sounds": {
+      "mood": {
+        "sound": "minecraft:ambient.soul_sand_valley.mood",
+        "tick_delay": 6000,
+        "block_search_extent": 8,
+        "offset": 2.0
+      },
+      "loop": "minecraft:ambient.soul_sand_valley.loop"
+    },
+    "minecraft:gameplay/bed_rule": {
+      "can_set_spawn": "never",
+      "can_sleep": "never"
+    },
+    "minecraft:gameplay/straw_bed_rule": {
+      "can_set_spawn": "never",
+      "can_sleep": "never"
+    },
+    "minecraft:gameplay/respawn_anchor_works": false,
+    "minecraft:gameplay/can_start_raid": false
+  }
+}

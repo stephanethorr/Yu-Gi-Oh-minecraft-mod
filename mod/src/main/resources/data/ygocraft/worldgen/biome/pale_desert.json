@@ -1,0 +1,30 @@
+{
+  "has_precipitation": false,
+  "temperature": 1.0,
+  "downfall": 0.0,
+  "effects": {
+    "water_color": "#3f3f46"
+  },
+  "attributes": {},
+  "carvers": [],
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "ygocraft:blood_water",
+      "ygocraft:pale_desert_rock",
+      "ygocraft:pale_desert_spire",
+      "ygocraft:pale_desert_ribcage",
+      "ygocraft:pale_desert_pale_tree",
+      "ygocraft:pale_desert_soul_crystals",
+      "ygocraft:pale_desert_bone_spikes"
+    ]
+  ]
+}

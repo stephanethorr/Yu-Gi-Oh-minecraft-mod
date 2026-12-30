@@ -44,7 +44,7 @@ public final class DuelistSpawner {
         DuelistSpawnRules.Settings s = cfg.duelists();
         long now = server.getTickCount();
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
-            if (p.isSpectator()) continue;
+            if (p.isSpectator() || com.ygocraft.mod.shadow.ShadowRealm.inRealm(p) && !cfg.shadow().duelists()) continue;
             long phase = now + (p.getUUID().hashCode() & 0xFFFF);          // joueurs répartis sur des ticks différents
             if (phase % VILLAGE_CHECK_TICKS == 0) checkVillage(p, s);
             if (phase % (s.wildIntervalSeconds() * 20L) == 0) spawnWildNear(p, RNG.nextDouble(), s);

@@ -1,0 +1,8 @@
+{
+  "type": "ygocraft:shadow_ruin",
+  "kind": "dead_camp",
+  "biomes": "#ygocraft:shadow_realm",
+  "step": "top_layer_modification",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_thin"
+}

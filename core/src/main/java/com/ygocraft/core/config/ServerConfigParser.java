@@ -116,7 +116,8 @@ public final class ServerConfigParser {
                 "https://github.com/stephanethorr/Yu-Gi-Oh-minecraft-mod/releases");
 
         return new Result(new ServerConfig(unlock, banlist, bool(b, "enforce_in_duels", true), List.copyOf(banRules), rules, economy,
-                boosters, duel, images, download, bool(obj(root, "client_requirement"), "required", true), duelists(obj(root, "duelists"), w), bannedTypes),
+                boosters, duel, images, download, bool(obj(root, "client_requirement"), "required", true), duelists(obj(root, "duelists"), w), bannedTypes,
+                shadow(obj(root, "shadow_realm"), w)),
                 List.copyOf(w));
     }
 
@@ -131,6 +132,15 @@ public final class ServerConfigParser {
                 positive(o, "wild_interval_seconds", d.wildIntervalSeconds(), w), chance(o, "wild_chance", d.wildChance(), w),
                 positive(o, "despawn_distance", d.despawnDistance(), w), nonNegative(o, "reward_daily_cap", d.rewardDailyCap(), w));
         return s;
+    }
+
+    /** {@code shadow_realm} : royaume des ombres (envoi après un duel perdu et moyens d'en sortir). */
+    private static com.ygocraft.core.shadow.ShadowRules.Settings shadow(JsonObject o, List<String> w) {
+        var d = com.ygocraft.core.shadow.ShadowRules.Settings.DEFAULTS;
+        return new com.ygocraft.core.shadow.ShadowRules.Settings(bool(o, "enabled", d.enabled()),
+                bool(o, "guardian_exit", d.guardianExit()), bool(o, "timed_exit", d.timedExit()),
+                positive(o, "timed_exit_minutes", d.timedExitMinutes(), w),
+                bool(o, "duelists", d.duelists()), bool(o, "monsters", d.monsters()));
     }
 
     // ------------------------------------------------------------------ lecture tolérante
