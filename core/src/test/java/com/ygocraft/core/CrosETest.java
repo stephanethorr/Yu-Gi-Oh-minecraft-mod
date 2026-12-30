@@ -424,6 +424,22 @@ class CrosETest {
     }
 
     @Test
+    void diceversity_donne_le_resultat_du_de_malgre_un_bonus_de_niveau() {
+        for (int seed = 0; seed < 6; seed++) {
+            RealDuel d = fresh();
+            CardInstance rebirth = d.setCard(REBIRTH, 0), dice = d.setCard("Diceversity", 0), dead = d.grave("Beaver Warrior", 0);
+            d.activate(0, rebirth, dead);
+            d.settle();
+            d.activate(0, dice);
+            d.settle();
+            d.activate(0, dice, "dice", dead);
+            d.settle();
+            int roll = d.events(com.ygocraft.engine.event.DuelEvent.DiceRolled.class).getLast().value();
+            assertEquals(roll, d.e.effectiveLevel(now(d, dead)), "dé " + roll);
+        }
+    }
+
+    @Test
     void powerful_rebirth_ramene_plus_fort_et_part_avec_le_monstre() {
         RealDuel d = fresh();
         CardInstance rebirth = d.setCard(REBIRTH, 0), dead = d.grave(FILLER, 0), big = d.grave("Gaia The Fierce Knight", 0);
