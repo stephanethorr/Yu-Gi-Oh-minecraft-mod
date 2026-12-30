@@ -2025,5 +2025,13 @@
   "ygocraft.ui.action.activate.redirect": "Rediriger",
   "ygocraft.select.shine_save": "Retirer 2 Compteurs Éclat pour sauver la carte ?",
   "ygocraft.select.shine_counter_from": "Retirez 1 Compteur Éclat de quelle carte ?",
-  "ygocraft.ui.action.activate.grave_stone": "ATK (Cim.)"
+  "ygocraft.ui.action.activate.grave_stone": "ATK (Cim.)",
+  "ygocraft.select.card_count": "Regarder combien de cartes ?",
+  "ygocraft.option.draw_discard": "Piocher 2, 1 déf.",
+  "ygocraft.option.foe_discard": "Défausse adverse",
+  "ygocraft.option.light_back": "Reprendre LUM.",
+  "ygocraft.ui.action.activate.exchange#activate": "Carte + échange",
+  "ygocraft.ui.action.activate.exchange#field": "Échanger",
+  "ygocraft.ui.action.activate.mid_search": "Chercher",
+  "ygocraft.ui.action.activate.mid_weaken": "-500 ATK"
 }

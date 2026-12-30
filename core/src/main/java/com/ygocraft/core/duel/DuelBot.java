@@ -380,6 +380,8 @@ public final class DuelBot {
     private List<Integer> select(DuelEngine engine, DuelState s, int seat, PendingDecision.SelectCards x) {
         if (x.isOption()) return x.candidates().size() > 6 ? List.of(rng.nextInt(x.candidates().size()))  // Type, nom, zone déclarés
                 : x.candidates().subList(0, x.min());
+        List<Integer> suggested = engine.pendingSuggestedSelection();
+        if (suggested != null) return suggested;
         String prompt = x.promptKey().toLowerCase(Locale.ROOT);
         Comparator<Integer> byValue = Comparator.comparingInt(uid -> value(engine, seat, s.card(uid)));
         Comparator<Integer> mine = Comparator.comparingInt(uid -> s.card(uid) != null && s.card(uid).controller() == seat ? 1 : 0);

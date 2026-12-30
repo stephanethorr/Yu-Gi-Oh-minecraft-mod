@@ -39,8 +39,6 @@ import java.util.stream.Stream;
 final class DueaScriptsH {
     private DueaScriptsH() {}
 
-    private static final long HYMN_OF_LIGHT = 80566312L, SAFFIRA = 56350972L;
-
     static void register(CardScriptRegistry r) {
         eveningTwilight(r);
         saffira(r);
@@ -131,7 +129,7 @@ final class DueaScriptsH {
     }
 
     private static void saffira(CardScriptRegistry r) {
-        add(r, SAFFIRA,
+        add(r, 56350972L,
                 on("watch", EffectType.CONTINUOUS).onEvent(EventListener.evenIfNegated((ctx, e) -> {
                     int turn = ctx.state().turnNumber();
                     if (summonedSelf(ctx, e) && ((DuelEvent.Summoned) e).type() == SummonType.RITUAL)
@@ -168,10 +166,10 @@ final class DueaScriptsH {
                             }
                         }).build());
 
-        SimpleScript ritual = MrlScripts.ritualSpell(HYMN_OF_LIGHT, SAFFIRA);
+        SimpleScript ritual = MrlScripts.ritualSpell(80566312L, 56350972L);
         List<EffectDefinition> hymn = new ArrayList<>(ritual.effects());
         hymn.add(on("hymn_save", EffectType.CONTINUOUS).restriction(RestrictionKind.GRAVE_SAVES_RITUALS, Filters.self()).build());
-        r.register(new SimpleScript(HYMN_OF_LIGHT, hymn));
+        r.register(new SimpleScript(80566312L, hymn));
     }
 
     // ---------------------------------------------------------------- Exchange of Night and Day, Gaia, Breaker, Dogu
@@ -236,17 +234,17 @@ final class DueaScriptsH {
     private static void warriors(CardScriptRegistry r) {
         add(r, 3160805L,
                 on("activate", EffectType.CARD_ACTIVATION).build(),
-                exchangeEffect("activate_exchange", EffectType.CARD_ACTIVATION),
-                exchangeEffect("exchange", EffectType.QUICK));
+                exchangeEffect("exchange#activate", EffectType.CARD_ACTIVATION),
+                exchangeEffect("exchange#field", EffectType.QUICK));
 
         // Gaia, the Mid-Knight Sun
         add(r, 40371092L,
                 on("mid_search", EffectType.IGNITION).hardOncePerTurn()
                         .condition(ctx -> monsterUp(ctx.source()) && !midKnightSearch(ctx).isEmpty())
-                        .cost(Cost.tributing(Cost.choose("ygocraft.select.tribute",
+                        .cost(Cost.choose("ygocraft.select.tribute",
                                 ctx -> ctx.state().player(ctx.controller()).monsters().stream()
                                         .filter(c -> otherLight(ctx, c) && ctx.canBeTributed(c)).toList(),
-                                1, (ctx, chosen) -> chosen.forEach(ctx::tribute))))
+                                1, (ctx, chosen) -> chosen.forEach(ctx::tribute)))
                         .resolve(ctx -> {
                             List<CardInstance> found = midKnightSearch(ctx);
                             if (found.isEmpty()) return;
@@ -259,9 +257,9 @@ final class DueaScriptsH {
                         }).build(),
                 on("mid_weaken", EffectType.IGNITION).hardOncePerTurn()
                         .condition(ctx -> monsterUp(ctx.source()))
-                        .cost(Cost.banishing(Cost.choose("ygocraft.select.banish_graveyard",
+                        .cost(Cost.choose("ygocraft.select.banish_graveyard",
                                 ctx -> ctx.banishableGraveyardMonsters(Filters.attribute(Attribute.DARK)), 1,
-                                (ctx, chosen) -> chosen.forEach(ctx::banish))))
+                                (ctx, chosen) -> chosen.forEach(ctx::banish)))
                         .target(Targeting.exactly(1, Filters.faceUpMonster()))
                         .resolve(ctx -> {
                             CardInstance t = ctx.target(0);
@@ -492,17 +490,16 @@ final class DueaScriptsH {
                 on("bash", EffectType.CONTINUOUS).restriction(RestrictionKind.NO_BATTLE_DAMAGE_IN_ITS_BATTLES,
                         (ctx, c) -> c == ctx.equippedMonster(ctx.source()) && c.controller() == ctx.controller()).build());
 
-        // Quantum Cat : Type puis Attribut déclarés à l'activation (une valeur = type * 16 + attribut)
+        // Quantum Cat : Type puis Attribut déclarés à l'activation (valeur = type + nombre de types × attribut)
         add(r, 87772572L, on("activate", EffectType.CARD_ACTIVATION).specialSummons()
                 .condition(DueaScriptsH::room)
-                .cost(Cost.declaring(Cost.declaringEncoded("ygocraft.select.declare_type",
-                                ctx -> RACES.stream().map(x -> "ygocraft.race." + x.name().toLowerCase(Locale.ROOT)).toList(),
-                                (ctx, i) -> i * 16),
+                .cost(Cost.declaring(Cost.declaring("ygocraft.select.declare_type",
+                                ctx -> RACES.stream().map(x -> "ygocraft.race." + x.name().toLowerCase(Locale.ROOT)).toList()),
                         "ygocraft.select.declare_attribute",
                         ctx -> ATTRIBUTES.stream().map(x -> "ygocraft.attribute." + x.name().toLowerCase(Locale.ROOT)).toList()))
                 .resolve(ctx -> {
-                    MonsterData as = new MonsterData(MonsterFrame.NORMAL, Set.of(), ATTRIBUTES.get(ctx.costValue() % 16),
-                            RACES.get(ctx.costValue() / 16), 4, 0, 2200);
+                    MonsterData as = new MonsterData(MonsterFrame.NORMAL, Set.of(), ATTRIBUTES.get(ctx.costValue() / RACES.size()),
+                            RACES.get(ctx.costValue() % RACES.size()), 4, 0, 2200);
                     ctx.specialSummonAsTrapMonster(as, ctx.choosePosition(ctx.source()));
                 }).build());
 
@@ -511,8 +508,8 @@ final class DueaScriptsH {
                 .condition(ctx -> ctx.state().damageTiming() == null
                         || ctx.state().damageTiming() != com.ygocraft.engine.phase.DamageStepTiming.CALCULATION
                         && ctx.state().damageTiming() != com.ygocraft.engine.phase.DamageStepTiming.END)
-                .cost(Cost.banishing(Cost.choose("ygocraft.select.banish_graveyard", DueaScriptsH::fuel, 2,
-                        (ctx, chosen) -> chosen.forEach(ctx::banish))))
+                .cost(Cost.choose("ygocraft.select.banish_graveyard", DueaScriptsH::fuel, 2,
+                        (ctx, chosen) -> chosen.forEach(ctx::banish)))
                 .target(Targeting.exactly(1, (ctx, c) -> monsterUp(c) && c.position().isAttack() && ctx.effectiveAtk(c) > 0))
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);

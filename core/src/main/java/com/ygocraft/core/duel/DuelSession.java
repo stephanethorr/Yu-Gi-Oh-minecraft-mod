@@ -241,7 +241,8 @@ public final class DuelSession {
         if (++strikes[p] >= timeouts.maxStrikes()) {
             r = engine.submit(p, new Action.Surrender());
         } else {
-            r = engine.submit(p, defaultAction(d));
+            var suggested = engine.pendingSuggestedSelection();
+            r = engine.submit(p, suggested != null && d instanceof PendingDecision.SelectCards ? new Action.Select(suggested) : defaultAction(d));
             if (!r.accepted()) r = engine.submit(p, new Action.Pass());
             if (!r.accepted()) r = engine.submit(p, new Action.Surrender());   // garde-fou : jamais de duel bloqué
         }

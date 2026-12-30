@@ -1252,6 +1252,20 @@ public final class DuelEngine {
         return false;
     }
 
+    /**
+     * Bots : un ensemble accepté quand le hasard n'en trouverait pas (« tous les monstres d'un Attribut », Black Luster
+     * Soldier - Envoy of the Evening Twilight) : les candidats d'un même Attribut ; null s'il n'y en a pas.
+     */
+    public List<Integer> pendingSuggestedSelection() {
+        if (pendingBanishProcedureUid < 0 || !(pendingSelect instanceof PendingDecision.SelectCards s)) return null;
+        for (var a : com.ygocraft.engine.card.Attribute.values()) {
+            List<Integer> set = s.candidates().stream().filter(u -> state.card(u).data.isMonster()
+                    && state.card(u).data.monster().attribute() == a).toList();
+            if (!set.isEmpty() && set.size() >= s.min() && set.size() <= s.max() && pendingTargetsAllowed(set)) return set;
+        }
+        return null;
+    }
+
     /** Bots : ces cibles conviennent-elles au choix « après le coût » en cours (règle d'ensemble) ? Vrai hors de ce choix. */
     public boolean pendingTargetsAllowed(List<Integer> uids) {
         if (pendingBanishProcedureUid >= 0) {                 // « un de chaque » (The Atmosphere) : mêmes règles qu'à la réponse

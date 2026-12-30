@@ -2025,5 +2025,13 @@
   "ygocraft.ui.action.activate.redirect": "Redirect",
   "ygocraft.select.shine_save": "Remove 2 Shine Counters to save the card?",
   "ygocraft.select.shine_counter_from": "Remove 1 Shine Counter from which card?",
-  "ygocraft.ui.action.activate.grave_stone": "ATK (GY)"
+  "ygocraft.ui.action.activate.grave_stone": "ATK (GY)",
+  "ygocraft.select.card_count": "Look at how many cards?",
+  "ygocraft.option.draw_discard": "Draw 2, discard1",
+  "ygocraft.option.foe_discard": "Foe discards 1",
+  "ygocraft.option.light_back": "Recover LIGHT",
+  "ygocraft.ui.action.activate.exchange#activate": "Card + swap",
+  "ygocraft.ui.action.activate.exchange#field": "Swap",
+  "ygocraft.ui.action.activate.mid_search": "Search",
+  "ygocraft.ui.action.activate.mid_weaken": "-500 ATK"
 }

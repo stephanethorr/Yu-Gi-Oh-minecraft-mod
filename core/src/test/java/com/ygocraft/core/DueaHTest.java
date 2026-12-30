@@ -156,12 +156,43 @@ class DueaHTest {
         CardInstance light = d.hand("Celtic Guardian", 0);          // TERRE : pas un Guerrier LUMIÈRE
         CardInstance sent = d.hand("Gaia, the Mid-Knight Sun", 0);   // LUMIÈRE Guerrier Niveau 4
         CardInstance found = d.deck("Dark Grepher", 0);              // TÉNÈBRES Guerrier Niveau 4
-        d.activate(0, trap, "activate_exchange");
+        d.activate(0, trap, "exchange#activate");
         d.passThenPick(sent, found);
         assertEquals(ZoneType.GRAVEYARD, zone(d, sent));
         assertEquals(ZoneType.HAND, zone(d, found));
         assertTrue(d.offer(0, trap).isEmpty(), "une fois par tour");
         assertEquals(ZoneType.HAND, zone(d, light));
+    }
+
+    @Test
+    void exchangeUsedOnActivationBlocksTheFieldEffectEvenWithAnotherPair() {
+        RealDuel d = turn(3);
+        CardInstance trap = d.setCard("Exchange of Night and Day", 0);
+        CardInstance sent = d.hand("Gaia, the Mid-Knight Sun", 0), other = d.hand("Dark Grepher", 0);
+        CardInstance found = d.deck("Dark Grepher", 0);
+        d.deck("Gaia, the Mid-Knight Sun", 0);
+        d.activate(0, trap, "exchange#activate");
+        pick(d, sent);
+        pick(d, found);
+        d.settle();
+        assertTrue(d.offer(0, trap).isEmpty());
+        assertEquals(ZoneType.HAND, zone(d, other));
+    }
+
+    @Test
+    void eveningTwilightEffectIsNotOfferedInMainPhaseTwo() {
+        RealDuel d = turn(3);
+        CardInstance bls = d.hand(BLS, 0);
+        CardInstance l = d.grave("Mystical Elf", 0);
+        d.grave("Summoned Skull", 0);
+        d.monster("Celtic Guardian", 1);
+        d.toBattle(3);
+        d.ok(0, new Action.NextPhase());
+        d.passAll();
+        procedure(d, 0, bls, l);
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, bls));
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, d.onField(1, "Celtic Guardian")));
     }
 
     // ------------------------------------------------------------ Gaia, the Mid-Knight Sun

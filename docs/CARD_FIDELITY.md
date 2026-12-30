@@ -7,6 +7,11 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
 
 ## Écarts restants (connus)
 
+- Black Luster Soldier - Envoy of the Evening Twilight : sous Spirit Elimination, la procédure reste comptée et payée au
+  Cimetière (EDOPro bannirait les monstres du Terrain) ; elle devient donc impossible, pas de décompte sur le Terrain.
+- Artifact Chakram : une destruction non ciblée est reconnue seulement d'après le texte « destroy all … » (lu par
+  `SpecialScripts10D.wouldDestroy`, comme Starlight Road) ; un « destroy all face-up / Set Spell… » n'est pas filtré
+  par position et peut proposer Chakram alors qu'aucune de vos cartes ne partirait.
 
 Aucun (étape 22f). Corrigés depuis l'audit :
 
