@@ -140,7 +140,7 @@ public final class SoiScriptsB {
     private static boolean discipleHits(EffectContext ctx) {
         CardInstance t = ctx.attackTarget();
         if (!faceUp(ctx.source()) || ctx.attacker() != ctx.source() || t == null || !t.isFaceUp()) return false;
-        int mask = ctx.cardCounter(ctx.source(), "disciple");
+        int mask = ctx.cardCounter(ctx.source(), "shown_declared");
         for (Attribute a : Attribute.values()) if ((mask & 1 << a.ordinal()) != 0 && ctx.hasAttribute(t, a)) return true;
         return false;
     }
@@ -378,7 +378,7 @@ public final class SoiScriptsB {
                             for (int n = faceUp(ctx.source()) ? Math.min(named(me(ctx).graveyard(), "Disciple of the Forbidden Spell"), left.size()) : 0; n > 0; n--)
                                 mask |= 1 << left.remove(ctx.chooseOption(ctx.controller(), "ygocraft.select.declare_attribute", left.stream()
                                         .map(a -> "ygocraft.attribute." + a.name().toLowerCase(Locale.ROOT)).toList())).ordinal();
-                            ctx.setCardCounter(ctx.source(), "disciple", mask);
+                            ctx.setCardCounter(ctx.source(), "shown_declared", mask);
                         }).build(),
                 EffectDefinition.builder("disciple", TRIGGER).allowedInDamageStep().threatensMonsters(MonsterThreat.ANY_MONSTER)
                         .when((ctx, e) -> e instanceof DuelEvent.PhaseChanged p && p.timing() == DamageStepTiming.START && discipleHits(ctx))

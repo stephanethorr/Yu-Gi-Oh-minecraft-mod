@@ -1130,10 +1130,8 @@ control ».
 
 - **Super Junior Confrontation** : combat calculé sans réponse possible, mais à la fin de la chaîne (EDOPro : pendant la résolution du Piège).
 - **D.D. Guide** : l'effet de l'End Phase est ciblé ET activé par l'adversaire de son contrôleur (EDOPro : ciblé par lui, activé par le contrôleur).
-- **Disciple of the Forbidden Spell** : les Attributs déclarés ne sont pas affichés en permanence sur la carte.
 - **Silent Insect** l'emporte toujours sur Skill Drain, comme Jinzo ici ; EDOPro dépend de l'ordre d'arrivée.
 - **Monstres insensibles aux Magies** : une annulation d'effets « ce tour » venue d'une Magie (Level Modulation) les touche encore.
-- **Hero Kid** : une seule position pour toutes les copies Invoquées.
 - **Cyclone Boomerang** : « Elemental HERO Wildheart » n'est pas dans les cartes du mod ; testée avec une carte de même nom.
 
 - **Dark Sage** (DOD) : déclencheur juste après un Time Wizard réussi, porté par Time Wizard (qui doit être encore sur le Terrain) ; la Magie est ajoutée dans le même maillon (EDOPro : déclencheur séparé).

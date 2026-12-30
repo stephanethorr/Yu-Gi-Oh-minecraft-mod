@@ -468,7 +468,7 @@ public final class DuelScreen extends Screen {
             case DuelView.Marker.ONE_FEWER_TRIBUTE_SUMMON -> "-" + m.value() + "\u2605";
             case DuelView.Marker.MATERIALS -> "\u25C9" + m.value();
             case "shown_type" -> "Type";
-            case "shown_attribute", "shown_new_attribute" -> "Att.";
+            case "shown_attribute", "shown_new_attribute", "shown_declared" -> "Att.";
             case "shown_ekibyo_left" -> "\u2620" + m.value();
             case "shown_name" -> "\u2718";
             case DuelView.BLOCKED_ZONES -> "\u2716";
@@ -497,6 +497,14 @@ public final class DuelScreen extends Screen {
     private static Object markerValue(DuelView.Marker m) {
         if (m.key().equals("shown_attribute") || m.key().equals("shown_new_attribute"))
             return Component.translatable("ygocraft.attribute." + com.ygocraft.engine.card.Attribute.values()[m.value() - 1].name().toLowerCase(java.util.Locale.ROOT));
+        if (m.key().equals("shown_declared")) {                  // Disciple of the Forbidden Spell : masque d'Attributs
+            var out = Component.empty();
+            for (var a : com.ygocraft.engine.card.Attribute.values()) if ((m.value() >> a.ordinal() & 1) != 0) {
+                if (!out.getSiblings().isEmpty()) out.append(", ");
+                out.append(Component.translatable("ygocraft.attribute." + a.name().toLowerCase(java.util.Locale.ROOT)));
+            }
+            return out;
+        }
         if (m.key().equals("shown_name")) return optionLabel("card:" + m.value());
         if (m.key().equals(DuelView.BLOCKED_ZONES)) return Integer.bitCount(m.value());
         var races = com.ygocraft.engine.card.MonsterRace.values();

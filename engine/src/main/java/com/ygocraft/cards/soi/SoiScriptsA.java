@@ -198,7 +198,6 @@ final class SoiScriptsA {
                 }).build()));
 
         // Hero Kid — When this card is Special Summoned: You can Special Summon any number of "Hero Kid"(s) from your Deck.
-        // (Une position pour tous.)
         java.util.function.Function<EffectContext, List<CardInstance>> kids = ctx -> me(ctx).deck().stream()
                 .filter(c -> Filters.hasName(c, "Hero Kid") && ctx.canBeSpecialSummoned(c)).toList();
         add(r, SimpleScript.of(32679370L, EffectDefinition.builder("kids", TRIGGER).optional().canMissTiming().specialSummons()
@@ -210,8 +209,8 @@ final class SoiScriptsA {
                     int room = (int) java.util.stream.IntStream.range(0, 5).filter(me(ctx)::monsterZoneUsable).count();
                     if (options.isEmpty() || room <= 0) return;
                     List<CardInstance> chosen = ctx.select("ygocraft.select.special_summon", options, 1, Math.min(room, options.size()));
-                    BattlePosition pos = ctx.choosePosition(chosen.getFirst());
-                    chosen.forEach(c -> ctx.specialSummon(c, ctx.controller(), pos));
+                    List<BattlePosition> pos = chosen.stream().map(ctx::choosePosition).toList();   // une par copie, avant de rien modifier
+                    for (int i = 0; i < chosen.size(); i++) ctx.specialSummon(chosen.get(i), ctx.controller(), pos.get(i));
                     ctx.shuffleDeck(ctx.controller());
                 }).build()));
 
