@@ -309,7 +309,7 @@ final class SpecialScriptsLot10 {
 
     private static void fairies(CardScriptRegistry r) {
         // Carrierroid — une Magie/un Piège à vous va être ciblé et détruit : défaussez 1 carte, annulez et détruisez.
-        r.register(SimpleScript.of(46848859L, EffectDefinition.builder("block", QUICK).destroysSpellTraps(ctx -> true)
+        r.register(SimpleScript.of(46848859L, EffectDefinition.builder("block", QUICK).destroysSpellTraps(ctx -> true).threatensMonsters(EffectParts.MonsterThreat.NEGATED_MONSTER)
                 .condition(ctx -> ctx.source().zone() == ZoneType.MONSTER_ZONE && ctx.source().isFaceUp() && ctx.respondingTo() != null
                         && ctx.respondingTo().controller() == ctx.opponent() && ctx.destroysSpellTrapsOf(ctx.respondingTo())
                         && ctx.respondingTo().targetUids().stream().map(ctx.state()::card)
