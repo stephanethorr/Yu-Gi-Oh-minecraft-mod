@@ -148,7 +148,8 @@ class DueaATest {
         d.passAll();
         fire(d, star);
         finish(d, twin);
-        assertTrue(now(d, twin).zone() == ZoneType.MONSTER_ZONE || now(d, flash).zone() == ZoneType.MONSTER_ZONE);
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, twin), "le même nom depuis la main");
+        assertEquals(ZoneType.HAND, zone(d, flash));
     }
 
     @Test
@@ -278,15 +279,51 @@ class DueaATest {
         CardInstance flash = d.monster("Flash Knight", 0);
         assertEquals(2100, atk(d, flash), "LUMIÈRE +300");
         CardInstance bug = d.monster("Performapal Kaleidoscorp", 0);
-        CardInstance a = d.monster("Kuriboh", 1), b = d.monster("Kuriboh", 1);
-        CardInstance spA = d.e.state().createCard(RealDuel.card("Kuriboh"), 1, ZoneType.GRAVEYARD);
+        CardInstance normalFoe = d.monster("Kuriboh", 1);
+        CardInstance a = d.grave("Kuriboh", 1), b = d.grave("Kuriboh", 1);
+        d.ok(0, new Action.NextPhase());
+        d.advanceTo(4, com.ygocraft.engine.phase.Phase.MAIN1);
+        for (CardInstance dead : List.of(a, b)) {
+            CardInstance reborn = d.hand("Monster Reborn", 1);
+            d.activate(1, reborn, dead);
+            finish(d);
+        }
+        d.advanceTo(5, com.ygocraft.engine.phase.Phase.MAIN1);
         d.activate(0, bug, flash);
         finish(d);
-        d.toBattle(3);
-        attack(d, flash, a);
+        d.toBattle(5);
+        CardInstance sa = now(d, a), sb = now(d, b);
+        attack(d, flash, sa);
         d.settle();
-        assertNotNull(spA);
-        assertFalse(d.submit(0, new Action.DeclareAttack(flash.uid, b.uid)).accepted(), "monstres non Invoqués Spécialement");
+        assertFalse(d.submit(0, new Action.DeclareAttack(flash.uid, normalFoe.uid)).accepted(), "pas Invoqué Spécialement");
+        attack(d, flash, sb);
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, sa));
+        assertEquals(ZoneType.GRAVEYARD, zone(d, sb));
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, normalFoe));
+    }
+
+    @Test
+    void hypnosisterCrushesPendulumSummonedFoesAndLuresAttacks() {
+        RealDuel d = turn(2);
+        emptyHand(d, 0);
+        emptyHand(d, 1);
+        CardInstance sister = d.monster("Hypnosister", 0), other = d.monster("Beaver Warrior", 0);
+        scale(d, 1, "Stargazer Magician", LEFT);
+        scale(d, 1, "Timegazer Magician", RIGHT);
+        CardInstance summoned = d.hand("Gemini Elf", 1);
+        d.ok(1, new Action.PendulumSummon(List.of(summoned.uid)));
+        finish(d);
+        scale(d, 0, "Flash Knight", LEFT);
+        // 3 Échelles : les monstres adverses doivent attaquer Hypnosœur
+        d.ok(1, new Action.NextPhase());
+        d.settle();
+        assertFalse(d.submit(1, new Action.DeclareAttack(summoned.uid, other.uid)).accepted(), "attaque forcée sur Hypnosœur");
+        d.ok(1, new Action.DeclareAttack(summoned.uid, sister.uid));
+        d.settle();
+        finish(d);
+        assertEquals(ZoneType.GRAVEYARD, zone(d, summoned), "Invoqué par Pendule : détruit au début de la Damage Step");
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, sister));
     }
 
     @Test

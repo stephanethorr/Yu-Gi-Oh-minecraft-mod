@@ -3737,7 +3737,7 @@ public final class DuelEngine {
             return E_CANNOT_ATTACK;                                       // Thousand Arms : ensuite, d'autres LUMIÈRE face recto seulement
         if (restricted(atk, EffectParts.RestrictionKind.ATTACKS_ALL_SPECIAL_SUMMONED) && atk.attacksThisTurn() > 0 && atk.uid != replayAttacker
                 && (!attackedTargets.containsKey(atk.uid) || attackedTargets.get(atk.uid).contains(targetUid)
-                || attackedTargets.get(atk.uid).stream().anyMatch(u -> !specialSummoned(state.card(u)))
+                || attackedTargets.get(atk.uid).stream().anyMatch(u -> !wasSpecial(u))
                 || oppMonsters.stream().noneMatch(m -> m.uid == targetUid && specialSummoned(m))))
             return E_CANNOT_ATTACK;
         if (targetUid == Action.DeclareAttack.DIRECT && restricted(atk, EffectParts.RestrictionKind.CANNOT_ATTACK_DIRECTLY)) return E_CANNOT_ATTACK;
@@ -4218,6 +4218,12 @@ public final class DuelEngine {
         return s != null && s[0] == c.incarnation() && s[2] == 1;
     }
 
+    /** Cible déjà attaquée (partie du Terrain depuis) : était-elle Invoquée Spécialement ? */
+    private boolean wasSpecial(int uid) {
+        int[] s = turnSummons.get(uid);
+        return s != null && s[2] == 1;
+    }
+
     private int attacksAllowed(CardInstance atk) {
         if (restricted(atk, EffectParts.RestrictionKind.ATTACKS_ALL_MONSTERS)) {    // Asura Priest : chaque monstre une fois
             Set<Integer> done = attackedTargets.getOrDefault(atk.uid, Set.of());
@@ -4233,7 +4239,7 @@ public final class DuelEngine {
         }
         if (restricted(atk, EffectParts.RestrictionKind.ATTACKS_ALL_SPECIAL_SUMMONED)) {
             Set<Integer> done = attackedTargets.getOrDefault(atk.uid, Set.of());
-            if (done.stream().allMatch(u -> specialSummoned(state.card(u)))) {
+            if (done.stream().allMatch(this::wasSpecial)) {
                 long remaining = state.player(DuelState.opponentOf(atk.controller())).monsters().stream()
                         .filter(m -> !done.contains(m.uid) && specialSummoned(m)).count();
                 if (done.size() + remaining > 1) return (int) (done.size() + remaining);
