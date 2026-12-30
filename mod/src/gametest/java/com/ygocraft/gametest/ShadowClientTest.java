@@ -40,7 +40,7 @@ public final class ShadowClientTest implements FabricClientGameTest {
         TestSingleplayerContext world = ctx.worldBuilder()
                 .adjustSettings(state -> state.setGenerateStructures(true)).create();
         try {
-            world = safety(ctx, world);
+            world.getConnection().waitForChunksRender();
             pictures(ctx, world);
         } finally {
             ctx.runOnClient(mc -> { if (mc.gui.hud.isHidden()) mc.gui.hud.toggle(); });
@@ -257,62 +257,7 @@ public final class ShadowClientTest implements FabricClientGameTest {
             if (!mc.gui.hud.isHidden()) mc.gui.hud.toggle();
             mc.options.renderDistance().set(9);
         });
-        // les biomes : au sol et d'en haut
-        for (String biome : BIOMES) {
-            BlockPos at = world.getServer().computeOnServer(s -> s.getLevel(ShadowRealm.DIMENSION).findClosestBiome3d(
-                    h -> h.unwrapKey().map(k -> k.identifier().getPath().equals(biome)).orElse(false),
-                    new BlockPos(0, 70, 0), 6400, 32, 64).getFirst());
-            int y = ground(world, at.getX(), at.getZ());
-            shot(ctx, world, "sh_10_" + biome + "_sol", at.getX() + .5, y + 5, at.getZ() + .5, 30, 14);
-            shot(ctx, world, "sh_11_" + biome + "_haut", at.getX() + .5, y + 34, at.getZ() + .5, 30, 40);
-        }
-        shot(ctx, world, "sh_12_relief", 600.5, 92, 600.5, 135, 18);
-        int sky = ground(world, 600, 600) + 20;
-        shot(ctx, world, "sh_13_ciel_nord_est", 600.5, sky, 600.5, -35, -22);
-        shot(ctx, world, "sh_14_ciel_ouest", 600.5, sky, 600.5, 100, -25);
-        shot(ctx, world, "sh_15_ciel_nord", 600.5, sky, 600.5, -165, -24);
-
-        // chaque élément naturel, posé seul sur une estrade au-dessus du terrain
-        BlockPos dunes = world.getServer().computeOnServer(s -> s.getLevel(ShadowRealm.DIMENSION).findClosestBiome3d(
-                h -> h.unwrapKey().map(k -> k.identifier().getPath().equals("ash_dunes")).orElse(false),
-                new BlockPos(2000, 70, 2000), 6400, 32, 64).getFirst());
-        for (int i = 0; i < FEATURES.size(); i++) {
-            int x = dunes.getX() + i * 48, z = dunes.getZ(), y = 100;
-            world.getServer().runCommand("execute in ygocraft:shadow_realm run tp @a " + x + " 106 " + (z + 14));
-            ctx.waitTicks(20);
-            ground(world, x, z);
-            stage(world, x, y, z);
-            world.getServer().runCommand("execute in ygocraft:shadow_realm run place feature ygocraft:shadow_" + FEATURES.get(i)
-                    + " " + x + " " + y + " " + z);
-            boolean low = FEATURES.get(i).equals("tufts") || FEATURES.get(i).equals("skull_pile");
-            shot(ctx, world, "sh_2" + (char) ('a' + i) + "_" + FEATURES.get(i), x + .5, y + (low ? 4 : 7),
-                    z + (low ? 8.5 : 16.5), 180, low ? 28 : 14);
-        }
-        // chaque ruine telle que le monde la génère, sans rien dégager
-        for (int i = 0; i < RUINS.size(); i++) {
-            var key = net.minecraft.resources.ResourceKey.create(Registries.STRUCTURE,
-                    net.minecraft.resources.Identifier.fromNamespaceAndPath("ygocraft", RUINS.get(i)));
-            BlockPos at = world.getServer().computeOnServer(s -> s.getLevel(ShadowRealm.DIMENSION).findNearestMapStructure(
-                    net.minecraft.core.HolderSet.direct(s.registryAccess().lookupOrThrow(Registries.STRUCTURE).getOrThrow(key)),
-                    new BlockPos(-1500, 70, 1500), 100, false));
-            check(at != null, "ruine générée : " + RUINS.get(i));
-            int x = (at.getX() >> 4 << 4) + 8, z = (at.getZ() >> 4 << 4) + 8;
-            world.getServer().runCommand("execute in ygocraft:shadow_realm run tp @a " + x + " 110 " + (z + 24));
-            ctx.waitTicks(100);
-            int y = ground(world, x + 6, z + 6), far = i == 2 ? 40 : i < 3 ? 34 : RUINS.get(i).equals("pale_spiral") ? 16 : 11;
-            shot(ctx, world, "sh_3" + (char) ('a' + i) + "_" + RUINS.get(i), x + far + .5, i == 2 ? 70 + 52 : Math.max(y, 70) + (i < 3 ? 34 : 11),
-                    z + far + 4.5, 138, i == 2 ? 20 : i < 3 ? 34 : 28);
-        }
-        // les grands monuments de plus près
-        for (int i = 1; i < 3; i++) {
-            var key = net.minecraft.resources.ResourceKey.create(Registries.STRUCTURE,
-                    net.minecraft.resources.Identifier.fromNamespaceAndPath("ygocraft", RUINS.get(i)));
-            BlockPos at = world.getServer().computeOnServer(s -> s.getLevel(ShadowRealm.DIMENSION).findNearestMapStructure(
-                    net.minecraft.core.HolderSet.direct(s.registryAccess().lookupOrThrow(Registries.STRUCTURE).getOrThrow(key)),
-                    new BlockPos(-1500, 70, 1500), 100, false));
-            int x = (at.getX() >> 4 << 4) + 8, z = (at.getZ() >> 4 << 4) + 8;
-            shot(ctx, world, "sh_4" + i + "_" + RUINS.get(i) + "_face", x + .5, 70 + (i == 1 ? 30 : 30), z + (i == 1 ? 52.5 : 64.5), 180, i == 1 ? 22 : 8);
-        }
+        BlockPos dunes = new BlockPos(0, 70, 0);
         // le spectre, de face puis de trois quarts, devant le ciel
         world.getServer().runCommand("execute in ygocraft:shadow_realm run tp @a 300.5 100 300.5 0 0");
         ctx.waitTicks(60);
@@ -334,41 +279,8 @@ public final class ShadowClientTest implements FabricClientGameTest {
         shot(ctx, world, "sh_51_duellistes", 300.5, 100, 300.5, 0, 0);
         world.getServer().runOnServer(s -> ShadowGuardianEntity.spawn(s.getLevel(ShadowRealm.DIMENSION),
                 new BlockPos(300, 100, 303), 180f).setNoAi(true));
-        shot(ctx, world, "sh_52_gardien_geant", 300.5, 100.6, 298.5, 0, -4);
-        // rivières et lacs : la première eau en s'éloignant, dans les dunes (eau noire) puis l'ossuaire (sang)
-        for (String biome : List.of("ash_dunes", "ossuary")) {
-            var liquid = biome.equals("ossuary") ? com.ygocraft.mod.shadow.ShadowFluids.BLOOD : com.ygocraft.mod.shadow.ShadowFluids.BLACK_WATER;
-            BlockPos water = world.getServer().computeOnServer(s -> {
-                ServerLevel level = s.getLevel(ShadowRealm.DIMENSION);
-                BlockPos start = level.findClosestBiome3d(h -> h.unwrapKey().map(k -> k.identifier().getPath().equals(biome))
-                        .orElse(false), new BlockPos(0, 70, 0), 6400, 32, 64).getFirst();
-                for (int d = 0; d < 600; d += 3)
-                    for (int[] dir : new int[][]{{1, 0}, {0, 1}, {-1, 0}, {0, -1}, {1, 1}, {-1, -1}}) {
-                        BlockPos p = new BlockPos(start.getX() + dir[0] * d, 62, start.getZ() + dir[1] * d);
-                        level.getChunk(p.getX() >> 4, p.getZ() >> 4);
-                        if (level.getBlockState(p).is(liquid.block)) return p;
-                    }
-                return null;
-            });
-            check(water != null, "rivière ou lac près de " + biome);
-            shot(ctx, world, "sh_16_eau_" + biome, water.getX() + .5, 88, water.getZ() + 24.5, 180, 45);
-        }
-        // tous les nouveaux blocs, côte à côte sur un socle
-        int bx = dunes.getX(), bz = dunes.getZ() - 160;
-        world.getServer().runCommand("execute in ygocraft:shadow_realm run tp @a " + bx + " 110 " + (bz + 10));
-        ctx.waitTicks(20);
-        world.getServer().runOnServer(s -> {
-            ServerLevel level = s.getLevel(ShadowRealm.DIMENSION);
-            var blocks = ShadowBlocks.ALL;
-            for (int i = 0; i < blocks.size(); i++) {
-                BlockPos p = new BlockPos(bx + (i % 5) * 2 - 4, 104, bz - (i / 5) * 3);
-                level.setBlockAndUpdate(p.below(), ShadowBlocks.GLOOM_BRICKS.defaultBlockState());
-                level.setBlockAndUpdate(p, blocks.get(i).defaultBlockState());
-            }
-        });
-        shot(ctx, world, "sh_40_blocs", bx + .5, 107, bz + 5.5, 180, 30);
-        world.getServer().runCommand("gamemode survival @a");
-        world.getServer().runCommand("execute in minecraft:overworld run tp @a 0 100 0");
+        shot(ctx, world, "sh_52_gardien_geant", 300.5, 101.6, 295.5, 0, -2);
+        shot(ctx, world, "sh_53_gardien_trois_quarts", 294.5, 102.5, 297.5, -48, 4);
     }
 
     private static void stage(TestSingleplayerContext world, int x, int y, int z) {

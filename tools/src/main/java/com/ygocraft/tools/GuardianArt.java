@@ -4,129 +4,208 @@ import java.awt.image.BufferedImage;
 import java.util.SplittableRandom;
 
 /**
- * Texture 128×128 du Gardien des ombres (modèle : {@code client/render/GuardianRenderer}) : peau mate tatouée, tunique
- * noire à motifs violets, large collier d'or.
+ * Texture du Gardien des ombres (modèle : {@code client/render/GuardianRenderer}, plan 256×128 peint DEUX fois plus fin,
+ * soit 512×256) : colosse à la peau mate tatouée de violet, capuche et tunique noires à galons violets, grand collier d'or.
  */
 final class GuardianArt {
     private GuardianArt() {}
 
-    private static final int SKIN = 0x9A6B4A, SKIN_D = 0x7A5138, CLOTH = 0x17131D, CLOTH_L = 0x241D2E,
-            PURPLE = 0x7B3FC4, PURPLE_L = 0xB27CFF, GOLD = 0xE0B23A, GOLD_D = 0x96701C, GOLD_L = 0xFFE08A, INK = 0x2E1F4F;
+    private static final int SKIN = 0x9C6844, SKIN_L = 0xC08A60, SKIN_D = 0x6B422C, CLOTH = 0x211C29, CLOTH_L = 0x3A3246,
+            CLOTH_D = 0x121016, PURPLE = 0x6B42A0, PURPLE_L = 0x9D72D6, INK = 0x4A2A78, GOLD = 0xE2B640, GOLD_D = 0x86631C,
+            GOLD_L = 0xFFE9A6;
 
     private static final int TOP = 0, BOTTOM = 1, RIGHT = 2, FRONT = 3, LEFT = 4, BACK = 5;
+    /** Pixels de texture par unité de modèle. */
+    private static final int FINE = 2;
 
     private interface Paint { int at(int face, int x, int y, int w, int h); }
 
     private static BufferedImage img;
     private static SplittableRandom rng;
 
-    /** Les six faces d'un pavé à la place que le modèle leur donne. Couleur négative = transparent. */
+    /** Les six faces d'un pavé (dimensions en unités de modèle ; la peinture reçoit des pixels). Négatif = transparent. */
     private static void box(int u, int v, int w, int h, int d, Paint paint) {
         int[][] faces = {{u + d, v, w, d}, {u + d + w, v, w, d}, {u, v + d, d, h}, {u + d, v + d, w, h},
                 {u + d + w, v + d, d, h}, {u + d + w + d, v + d, w, h}};
-        for (int f = 0; f < 6; f++)
-            for (int y = 0; y < faces[f][3]; y++)
-                for (int x = 0; x < faces[f][2]; x++) {
-                    int c = paint.at(f, x, y, faces[f][2], faces[f][3]);
-                    if (c >= 0) img.setRGB(faces[f][0] + x, faces[f][1] + y, 0xFF000000 | EntityArt.shade(c, rng.nextInt(-4, 5)));
+        for (int f = 0; f < 6; f++) {
+            int fw = faces[f][2] * FINE, fh = faces[f][3] * FINE;
+            for (int y = 0; y < fh; y++)
+                for (int x = 0; x < fw; x++) {
+                    int c = paint.at(f, x, y, fw, fh);
+                    if (c >= 0) img.setRGB(faces[f][0] * FINE + x, faces[f][1] * FINE + y,
+                            0xFF000000 | EntityArt.shade(c, rng.nextInt(-3, 4)));
                 }
+        }
     }
 
-    /** Étoffe noire à plis, avec un liseré violet et des losanges près du bas. */
-    private static int cloth(int x, int y, int h) {
-        if (y == h - 1) return GOLD_D;
-        if (y == h - 2) return PURPLE;
-        int d = Math.abs(x % 6 - 3) + Math.abs(y - (h - 6));
-        if (d == 2) return PURPLE;
-        if (d == 0) return PURPLE_L;
-        return x % 4 == 0 ? CLOTH_L : CLOTH;
+    /** Muscle : modelé en rondeur, clair en haut au centre, ombré vers les bords et le bas. */
+    private static int muscle(int face, int x, int y, int w, int h) {
+        if (face == BOTTOM) return SKIN_D;
+        double dx = (x - (w - 1) / 2.0) / (w / 2.0), dy = (y - h * 0.35) / (h * 0.75);
+        int light = (int) (30 - 48 * (dx * dx + dy * dy * 0.6));
+        return EntityArt.shade(SKIN, Math.max(-34, Math.min(30, light)) / 4 * 4);
+    }
+
+    /** Galon à triangles entre deux liserés ({@code y} de 0 à {@code height - 1}). */
+    private static int trim(int x, int y, int height) {
+        if (y == 0 || y == height - 1) return PURPLE_L;
+        int tooth = Math.abs(Math.floorMod(x, 6) - 3);
+        return tooth <= (y - 1) * 3 / Math.max(1, height - 2) ? PURPLE_L : PURPLE;
+    }
+
+    private static int cloth(int x) {
+        return switch (Math.floorMod(x, 11)) { case 0, 1 -> CLOTH_L; case 6 -> CLOTH_D; default -> CLOTH; };
+    }
+
+    /** Arabesque anguleuse de la tunique : chevrons emboîtés autour d'une colonne. */
+    private static boolean rune(int x, int y, int w) {
+        int d = Math.abs(2 * x - (w - 1)) / 2;
+        return d <= 8 && (Math.floorMod(y - d, 9) < 2 && d > 1 || d >= 7 && d <= 8 && y % 6 < 4 || d < 1 && y % 9 > 4);
     }
 
     static BufferedImage skin() {
-        img = new BufferedImage(128, 128, BufferedImage.TYPE_INT_ARGB);
+        img = new BufferedImage(256 * FINE, 128 * FINE, BufferedImage.TYPE_INT_ARGB);
         rng = new SplittableRandom(5);
-        // tête : visage mat, tatouages sous les yeux et au front, regard violet
+        // tête : front et joues tatoués, sourcils froncés, regard blanc, mâchoire carrée
         String[] face = {
-                "kkkkkkkk",
-                "sssPPsss",
-                "sDDssDDs",
-                "swpssspw",
-                "sPssssPs",
-                "sPssDsPs",
-                "ssDmmDss",
-                "sssssssx"};
-        box(0, 0, 8, 8, 8, (f, x, y, w, h) -> {
+                "DssssIIIIIIssssD",
+                "ssIsssIIIIsssIss",
+                "sIIssssIIssssIIs",
+                "sIssssssssssssIs",
+                "ddddsssIIsssdddd",
+                "sddddsDssDsdddds",
+                "sDwwkwDssDwkwwDs",
+                "ssDDDDsssDDDDDss",
+                "IssssssLDsssssssI",
+                "IIsssssLDsssssII",
+                "sIIsssDLLDsssIIs",
+                "ssIsDDDDDDDDsIss",
+                "sssDmmmmmmmmDsss",
+                "DsssDDDDDDDDsssD",
+                "DDssssIIIIssssDD",
+                "DDDsssIIIIsssDDD"};
+        box(224, 0, 8, 8, 8, (f, x, y, w, h) -> {
             if (f == FRONT) return switch (face[y].charAt(x)) {
-                case 'k' -> 0x120D0A;
-                case 'P' -> INK;
+                case 'I' -> INK;
                 case 'D' -> SKIN_D;
-                case 'w' -> 0xE8E0FF;
-                case 'p' -> PURPLE_L;
-                case 'm' -> 0x6A3A34;
+                case 'd' -> 0x1C1014;
+                case 'L' -> SKIN_L;
+                case 'w' -> 0xFBF8FF;
+                case 'k' -> 0x8A5CFF;
+                case 'm' -> 0x45201E;
                 default -> SKIN;
             };
-            return f == TOP || f == BACK || y < 2 ? 0x120D0A : SKIN_D;
+            return f == BOTTOM ? SKIN_D : CLOTH_D;
         });
-        // capuche : ouverte devant, bordée de violet
-        box(32, 0, 10, 10, 10, (f, x, y, w, h) -> {
-            if (f == FRONT) return x == 0 || x == w - 1 || y == 0 ? PURPLE : x == 1 || x == w - 2 || y == 1 ? CLOTH : -1;
-            if (f == BOTTOM) return -1;
-            if ((f == RIGHT || f == LEFT) && y == h - 2) return PURPLE;
-            if (f == BACK && Math.abs(x - 4) + Math.abs(y - 4) == 3) return PURPLE;
-            return x % 3 == 0 ? CLOTH_L : CLOTH;
-        });
-        // épaulières : noir cerclé d'or, joyau violet
-        box(72, 0, 6, 4, 7, (f, x, y, w, h) -> y == h - 1 && f != TOP ? GOLD
-                : f == TOP && (x == 0 || y == 0 || x == w - 1 || y == h - 1) ? GOLD_D
-                : x == w / 2 && y == 1 ? PURPLE_L : CLOTH_L);
-        // buste : torse nu tatoué dans l'échancrure, ceinture d'or
-        box(0, 20, 10, 14, 5, (f, x, y, w, h) -> {
-            if (y == h - 3 || y == h - 2) return x % 3 == 1 ? GOLD_L : GOLD_D;
+        // capuche ouverte devant, bordée du galon à triangles
+        box(184, 0, 10, 10, 10, (f, x, y, w, h) -> {
             if (f == FRONT) {
-                int open = 3 - y / 3;
-                if (y < 9 && Math.abs(x * 2 - 9) <= open * 2 + 1)
-                    return (y >= 3 && (Math.abs(x * 2 - 9) == 1 && y % 2 == 0 || y == 5)) ? INK : SKIN;
-                if (y < 10 && Math.abs(x * 2 - 9) <= open * 2 + 3) return PURPLE;
-                if (x == 1 || x == w - 2) return y % 3 == 0 ? PURPLE_L : PURPLE;
+                int edge = Math.min(Math.min(x, w - 1 - x), y);
+                return edge < 4 ? trim(x + y, edge, 4) : edge < 5 ? CLOTH_D : -1;
             }
-            if (f == BACK && (Math.abs(x * 2 - 9) + Math.abs(y - 5) * 2 == 7 || x == 4 && y == 5 || x == 5 && y == 5)) return PURPLE_L;
-            return x % 4 == 0 ? CLOTH_L : CLOTH;
-        });
-        // collier d'or à pendeloques et gemmes
-        box(34, 20, 12, 3, 7, (f, x, y, w, h) -> {
-            if (f == TOP) return (x + y) % 3 == 0 ? GOLD_L : GOLD;
-            if (y == 0) return GOLD_L;
-            if (y == 1) return x % 3 == 1 ? PURPLE_L : GOLD;
-            return x % 2 == 0 ? GOLD_D : -1;
-        });
-        // pendentif : un œil de l'ombre original (losange d'or, cœur violet)
-        box(34, 31, 4, 5, 1, (f, x, y, w, h) -> Math.abs(x * 2 - 3) + Math.abs(y - 2) * 2 > 5 ? -1
-                : x >= 1 && x <= 2 && y == 2 ? PURPLE_L : GOLD);
-        // bras : manche noire, brassard d'or, avant-bras tatoué, main mate
-        box(0, 40, 4, 16, 4, (f, x, y, w, h) -> {
-            if (f == TOP) return CLOTH;
-            if (f == BOTTOM) return SKIN_D;
-            if (y < 7) return y == 6 ? PURPLE : y == 4 && x % 2 == 0 ? PURPLE : CLOTH;
-            if (y == 10 || y == 12) return y == 10 ? GOLD_L : GOLD_D;
-            if (y == 11) return GOLD;
-            return y < 14 && (x + y) % 3 == 0 ? INK : SKIN;
-        });
-        // jambes et bottes
-        box(20, 40, 4, 12, 4, (f, x, y, w, h) -> f == BOTTOM ? GOLD_D : y > 7 ? (y == 8 ? GOLD : 0x100C10) : CLOTH_L);
-        // pan de tunique
-        box(40, 40, 11, 13, 6, (f, x, y, w, h) -> {
-            if (f == TOP) return CLOTH;
             if (f == BOTTOM) return -1;
-            if (f == FRONT && x >= 4 && x <= 6) return x == 5 && y % 3 == 1 ? GOLD_L : y == h - 1 ? GOLD : PURPLE;
-            return cloth(x, y, h);
+            if (f != TOP && y >= h - 3) return trim(x, y - (h - 3), 3);
+            return cloth(x + y / 5);
         });
-        // cape
-        box(76, 20, 12, 24, 1, (f, x, y, w, h) -> {
-            if (f != BACK && f != FRONT) return CLOTH;
-            if (x == 0 || x == w - 1) return PURPLE;
-            if (f == BACK && (Math.abs(x * 2 - 11) + Math.abs(y - 9) == 7 || Math.abs(x * 2 - 11) + Math.abs(y - 9) == 3))
-                return PURPLE_L;
-            return y > h - 3 && (x + y) % 3 == 0 ? -1 : cloth(x, y, h);
+        // buste : colonne d'arabesques devant, grand motif dans le dos
+        box(0, 0, 22, 11, 11, (f, x, y, w, h) -> {
+            if (f == FRONT && rune(x, y, w)) return PURPLE_L;
+            int m = Math.abs(x - w / 2) + Math.abs(y - h / 2);
+            if (f == BACK && (m == 10 || m == 9 || m == 4)) return PURPLE;
+            return f == BOTTOM ? CLOTH_D : cloth(x);
+        });
+        // pectoraux : deux masses bombées bien lisibles, galon à l'intérieur, ombre nette dessous
+        box(176, 24, 10, 7, 2, (f, x, y, w, h) -> {
+            if (f == TOP) return CLOTH_L;
+            if (f != FRONT) return CLOTH_D;
+            if (y >= h - 2) return PURPLE;
+            if (x < 2 || x >= w - 2) return PURPLE;
+            double dx = (x - (w - 1) / 2.0) / (w / 2.0), dy = (y - h * 0.3) / (double) h;
+            double r = dx * dx + dy * dy * 2.2;
+            return r < 0.18 ? 0x564A66 : r < 0.45 ? CLOTH_L : r < 0.75 ? CLOTH : CLOTH_D;
+        });
+        // trapèzes
+        box(0, 24, 16, 3, 9, (f, x, y, w, h) -> f == TOP ? CLOTH_L : cloth(x));
+        // pèlerine sur les épaules, au galon large
+        box(66, 0, 26, 5, 13, (f, x, y, w, h) -> f == TOP ? cloth(x) : f == BOTTOM ? CLOTH_D
+                : y >= h - 5 ? trim(x, y - (h - 5), 5) : cloth(x));
+        // taille
+        box(50, 24, 13, 8, 8, (f, x, y, w, h) -> f == FRONT && rune(x, y + 4, w) ? PURPLE_L : cloth(x));
+        // ceinture d'or gravée de grecques
+        box(92, 24, 14, 2, 9, (f, x, y, w, h) -> f == TOP || f == BOTTOM ? GOLD_D : y == 0 ? GOLD_L : y == h - 1 ? GOLD_D
+                : x % 4 == 0 || x % 4 == 2 && y == 1 ? GOLD_D : GOLD);
+        // collier : rang de plaques gravées en V, médaillon à l'œil triangulaire, pendeloques
+        box(138, 24, 18, 14, 1, (f, x, y, w, h) -> {
+            if (f != FRONT) return -1;
+            double cx = x - (w - 1) / 2.0, ax = Math.abs(cx);
+            // médaillon central
+            if (y >= 11 && y <= 21 && ax <= 8 - Math.max(0, y - 16) * 1.5) {
+                boolean rim = y == 11 || ax > 7 - Math.max(0, y - 16) * 1.5;
+                if (rim) return GOLD_D;
+                if (y >= 13 && y <= 18 && ax <= 18 - y) return ax <= 16 - y && y > 13 ? PURPLE_L : GOLD_D;
+                return y == 12 ? GOLD_L : GOLD;
+            }
+            // les deux branches du V : plaques carrées à spirale
+            double line = 18 - ax * 0.95;                    // hauteur de la branche à cette distance du centre
+            if (ax >= 6 && y >= line - 4 && y <= line + 2) {
+                int plate = (int) ((ax - 6) % 5);
+                if (plate == 4) return -1;
+                int py = (int) (y - (line - 4));
+                if (plate == 0 || py == 0) return GOLD_L;
+                if (plate == 3 || py >= 6) return GOLD_D;
+                return plate == 2 && py >= 2 && py <= 4 ? GOLD_D : GOLD;
+            }
+            // pendeloques sous les plaques et le médaillon
+            if ((int) ax % 4 == 1 && ax < 14 && y > line + 2 && y < line + 8 + (ax < 6 ? 2 : 0) && y > 19 - ax)
+                return y >= line + 6 ? GOLD_L : GOLD;
+            return -1;
+        });
+        // épaules : manche large au galon
+        box(144, 0, 10, 10, 10, (f, x, y, w, h) -> {
+            if (f == TOP) return x < 2 || y < 2 || x >= w - 2 || y >= h - 2 ? PURPLE : CLOTH_L;
+            if (f == BOTTOM) return CLOTH_D;
+            return y >= h - 6 ? trim(x, y - (h - 6), 6) : y < 3 ? CLOTH_L : cloth(x);
+        });
+        // revers de manche
+        box(0, 44, 11, 4, 11, (f, x, y, w, h) -> f == TOP || f == BOTTOM ? CLOTH_D : trim(x, y, h));
+        // avant-bras nus : deux lignes d'écriture tatouée
+        String[] glyphs = {"X.XXX..X.X..XXX.", "X.X.X.XX.XX...X.", "XXX.X..X.X.X.XX."};
+        box(200, 24, 8, 10, 8, (f, x, y, w, h) -> {
+            int row = y >= 5 && y < 8 ? y - 5 : y >= 10 && y < 13 ? y - 10 : -1;
+            if (row >= 0 && x > 0 && x < w - 1 && f != BOTTOM && f != TOP && glyphs[row].charAt((x + (y > 8 ? 5 : 0)) % 16) == 'X')
+                return INK;
+            return muscle(f, x, y, w, h);
+        });
+        // poings : phalanges, doigts repliés, grande croix tatouée
+        box(44, 44, 9, 8, 9, (f, x, y, w, h) -> {
+            if (f == FRONT && y >= 8) return x % 4 == 0 ? SKIN_D : x % 4 == 2 && y < 10 ? SKIN_L : muscle(f, x, y, w, h);
+            if (f == FRONT && y == 7) return SKIN_D;
+            if ((f == LEFT || f == RIGHT) && y < 11 && (Math.abs(x - 4 - y) <= 1 || Math.abs(14 - x - y) <= 1) && y > 1) return INK;
+            return muscle(f, x, y, w, h);
+        });
+        // cuisses et mollets : musculature et tatouages en losange
+        box(80, 44, 9, 10, 9, (f, x, y, w, h) -> {
+            int m = Math.abs(x - w / 2) + Math.abs(y - h / 2);
+            return f != TOP && f != BOTTOM && (m == 7 || m == 3) ? INK : muscle(f, x, y, w, h);
+        });
+        box(116, 44, 7, 9, 7, (f, x, y, w, h) -> y >= h - 3 ? (y == h - 3 ? GOLD : SKIN_D)
+                : f != TOP && (y == 5 || y == 8) && x % 4 < 2 ? INK : muscle(f, x, y, w, h));
+        // tablier : arabesques, galons, bas déchiré
+        box(144, 44, 10, 17, 1, (f, x, y, w, h) -> {
+            if (f != FRONT && f != BACK) return -1;
+            if (y > h - 8 && (x / 2 * 7 + y / 3) % 5 < (y - (h - 8)) / 2) return -1;
+            if (x < 4) return trim(y, x, 4);
+            if (x >= w - 4) return trim(y, w - 1 - x, 4);
+            return rune(x, y, w) ? PURPLE_L : cloth(x);
+        });
+        // cape en lambeaux
+        box(166, 44, 24, 30, 1, (f, x, y, w, h) -> {
+            if (f != FRONT && f != BACK) return -1;
+            int column = x / 3, torn = (column * 13 + column / 3 * 7) % 17;
+            if (y > h - 3 - torn) return -1;
+            if (x < 5) return trim(y, x, 5);
+            if (x >= w - 5) return trim(y, w - 1 - x, 5);
+            return cloth(x + y / 17);
         });
         return img;
     }
