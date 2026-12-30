@@ -11797,7 +11797,7 @@ public final class DuelEngine {
         @Override public boolean ritualSummonAll(List<CardInstance> rituals, List<CardInstance> materials) {
             if (rituals.isEmpty() || new HashSet<>(rituals).size() != rituals.size() || new HashSet<>(materials).size() != materials.size()) return false;
             if (rituals.stream().anyMatch(r -> com.ygocraft.engine.summon.MaterialRules.ritualThreeTypes(r.data))
-                    && (rituals.size() != 1 || !threeTypes(materials))) return false;
+                    && (rituals.size() != 1 || rituals.getFirst().zone() != ZoneType.HAND || !threeTypes(materials))) return false;   // « from your hand »
             for (CardInstance r : rituals)
                 if (r.zone() != ZoneType.HAND && r.zone() != ZoneType.GRAVEYARD || r.controller() != controller || materials.contains(r)
                         || prohibited(r) || !ritualAllowed(r) || materials.stream().anyMatch(m ->

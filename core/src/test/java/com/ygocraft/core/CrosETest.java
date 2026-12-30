@@ -281,6 +281,38 @@ class CrosETest {
         assertNotNull(water);
     }
 
+    @Test
+    void chaofeng_un_jeton_detruit_compte() {
+        RealDuel d = fresh();
+        d.monster(CHAOFENG, 0);
+        CardInstance wyrm = d.deck("Bi'an, Earth of the Yang Zing", 0), fissure = d.hand("Fissure", 0);
+        d.advanceTo(2, Phase.MAIN1);
+        CardInstance goat = d.hand("Scapegoat", 1);
+        d.activate(1, goat);
+        d.settle();
+        d.advanceTo(3, Phase.MAIN1);
+        d.activate(0, fissure);
+        d.passAll();
+        d.toTrigger(d.onField(0, CHAOFENG));
+        var t = (PendingDecision.PlaceTrigger) d.decision();
+        d.ok(0, new Action.Activate(t.trigger().uid(), "cf_call", List.of()));
+        pick(d, wyrm);
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, wyrm), "Jeton TERRE détruit → Wyrm TERRE");
+    }
+
+    @Test
+    void sophia_pas_depuis_le_cimetiere_avec_nekroz_cycle() {
+        RealDuel d = fresh();
+        CardInstance sophia = d.grave(SOPHIA, 0), cycle = d.hand("Nekroz Cycle", 0);
+        d.monster(FILLER, 0);
+        d.monster("Gemini Elf", 0);
+        d.monster("Mystic Horseman", 0);
+        d.monster("Summoned Skull", 0);
+        assertTrue(d.offer(0, cycle).isEmpty(), "seulement depuis la main");
+        assertEquals(ZoneType.GRAVEYARD, zone(d, sophia));
+    }
+
     // ------------------------------------------------------------------ Magies / Pièges
 
     @Test

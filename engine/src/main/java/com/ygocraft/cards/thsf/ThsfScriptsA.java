@@ -373,7 +373,7 @@ public final class ThsfScriptsA {
         if (lent != null && pool.contains(lent) && !set.contains(lent)) return false;
         if (!room(ctx, set, 1)) return false;
         if (set.stream().anyMatch(t -> MaterialRules.ritualForbids(ritual.data, t.data, ctx.level(t)))) return false;
-        if (MaterialRules.ritualThreeTypes(ritual.data)) return set.size() == 3 && set.stream().allMatch(c -> c.zone() == ZoneType.MONSTER_ZONE
+        if (MaterialRules.ritualThreeTypes(ritual.data)) return ritual.zone() == ZoneType.HAND && set.size() == 3 && set.stream().allMatch(c -> c.zone() == ZoneType.MONSTER_ZONE
                 && c.controller() == ctx.controller()) && set.stream().map(ctx::race).distinct().count() == 3;
         return set.size() == 1 && ctx.ritualAlone(set.getFirst(), ritual)
                 || set.stream().mapToInt(ctx::level).sum() == ctx.level(ritual);
