@@ -1,0 +1,4 @@
+{
+  "placement": { "type": "minecraft:random_spread", "spacing": 48, "separation": 16, "salt": 902154314 },
+  "structures": [ { "structure": "ygocraft:places/zone", "weight": 1 } ]
+}

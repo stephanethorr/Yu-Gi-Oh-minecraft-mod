@@ -26,3 +26,4 @@ ui_inventaire_fr
 80_hologrammes
 81_hologrammes
 82_hologrammes
+places_
