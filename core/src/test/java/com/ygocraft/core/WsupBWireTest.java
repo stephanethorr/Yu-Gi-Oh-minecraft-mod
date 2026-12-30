@@ -11,6 +11,10 @@ import static org.junit.jupiter.api.Assertions.*;
 
 /** WSUP lot B vu comme un joueur (protocole réseau) : effets proposés, cibles qui brillent, boutons, rien de caché. */
 class WsupBWireTest {
+    static boolean blocked(Bp01WireKit k, CardInstance c) {
+        return k.w.view[0].markersOf(c.uid).stream().anyMatch(m -> m.key().equals(com.ygocraft.engine.state.DuelView.Marker.PROCEDURE_BLOCKED));
+    }
+
     @Test
     void handEffectsAndFieldButtonsAreOfferedOnlyWhenUsable() {
         Bp01WireKit k = Bp01WireKit.turn(3);
@@ -19,14 +23,18 @@ class WsupBWireTest {
         k.sync();
         assertFalse(k.offered(0, shadow), "aucun Xyz « Battlin' Boxer »");
         assertTrue(k.offered(0, tom, "tomahawk_burn"));
-        assertTrue(k.offered(0, tom, "tomahawk_copy"));
+        assertFalse(k.offered(0, tom, "tomahawk_copy"), "aucun autre « Edge Imp » dans le Deck");
+        assertTrue(blocked(k, sheep), "aucun autre « Fluffal »");
         assertFalse(k.offered(1, tom));
         assertTrue(k.w.seen(1, saw.uid).hidden(), "main cachée à l'adversaire");
         k.xyz("Battlin' Boxer Lead Yoke", 0, "Beaver Warrior");
         k.mon("Fluffal Dog", 0);
+        k.deck("Edge Imp Chain", 0);
         k.sync();
         assertTrue(k.offered(0, shadow), "détacher puis Invoquer");
+        assertTrue(k.offered(0, tom, "tomahawk_copy"));
         assertTrue(k.procedure(0, sheep));
+        assertFalse(blocked(k, sheep));
     }
 
     @Test
