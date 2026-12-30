@@ -273,38 +273,54 @@ public final class LobScripts {
     /** Au moins une Invocation Fusion est possible avec la main et le Terrain. */
     public static boolean canFuse(EffectContext ctx) { return !fusionOptions(ctx).isEmpty(); }
 
+    /** {@code which} limite les Monstres Fusion ; {@code fieldOnly} : « using monsters you control » (Fusion Substitute). */
+    public static boolean canFuse(EffectContext ctx, java.util.function.Predicate<CardInstance> which, boolean fieldOnly) {
+        return !fusionOptions(ctx, which, fieldOnly).isEmpty();
+    }
+
     /** Invocation Fusion (Polymerization) ; {@code banish} : les Matériels sont bannis (Fusion Gate). */
-    public static void fuse(EffectContext ctx, boolean banish) {
-        List<CardInstance> options = fusionOptions(ctx);
+    public static void fuse(EffectContext ctx, boolean banish) { fuse(ctx, banish, f -> true, false); }
+
+    public static void fuse(EffectContext ctx, boolean banish, java.util.function.Predicate<CardInstance> which, boolean fieldOnly) {
+        List<CardInstance> options = fusionOptions(ctx, which, fieldOnly);
         if (options.isEmpty()) return;
         CardInstance fusion = ctx.select("ygocraft.select.fusion_monster", options, 1, 1).getFirst();
         if (!com.ygocraft.cards.duea.DueaScriptsB.borrowable(ctx, fusion).isEmpty()) {          // Prison de l'Ombre
             boolean chain = ctx.chainMaterial();
-            if (com.ygocraft.cards.duea.DueaScriptsB.summon(ctx, fusion, materialPool(ctx),
-                    m -> banish || chain ? ctx.fusionSummonBanishing(fusion, m) : ctx.fusionSummon(fusion, m)) && chain)
+            if (com.ygocraft.cards.duea.DueaScriptsB.summon(ctx, fusion, materialPool(ctx, fieldOnly),
+                    m -> banish || chain ? ctx.fusionSummonBanishing(fusion, m)
+                            : fieldOnly ? ctx.fusionSummonFromField(fusion, m) : ctx.fusionSummon(fusion, m)) && chain)
                 chainMaterialPrice(ctx, fusion);
             return;
         }
-        List<CardInstance> pool = materialPool(ctx).stream()
+        List<CardInstance> pool = materialPool(ctx, fieldOnly).stream()
                 .filter(c -> com.ygocraft.engine.summon.MaterialRules.fusionMaterial(fusion.data, ctx.materialData(c))).toList();
         int n = com.ygocraft.engine.summon.MaterialRules.fusionCount(fusion.data);
         List<CardInstance> mats = selectMaterials(ctx, fusion, pool, n);
         BattlePosition pos = ctx.choosePosition(fusion);             // choisi avant toute modification
         // revérifie tout (matériels, zone)
         boolean chain = ctx.chainMaterial();
-        if (banish || chain ? ctx.fusionSummonBanishing(fusion, mats) : ctx.fusionSummon(fusion, mats)) {
+        if (banish || chain ? ctx.fusionSummonBanishing(fusion, mats)
+                : fieldOnly ? ctx.fusionSummonFromField(fusion, mats) : ctx.fusionSummon(fusion, mats)) {
             ctx.summonedInPosition(fusion, pos);
             if (chain) chainMaterialPrice(ctx, fusion);
         }
     }
 
     /** Monstres Fusion de l'Extra Deck dont les matériels nommés sont tous disponibles (main + Terrain). */
-    private static List<CardInstance> fusionOptions(EffectContext ctx) {
+    private static List<CardInstance> materialPool(EffectContext ctx, boolean fieldOnly) {
+        if (!fieldOnly) return materialPool(ctx);
+        return new java.util.ArrayList<>(ctx.state().player(ctx.controller()).monsters());
+    }
+
+    private static List<CardInstance> fusionOptions(EffectContext ctx) { return fusionOptions(ctx, f -> true, false); }
+
+    private static List<CardInstance> fusionOptions(EffectContext ctx, java.util.function.Predicate<CardInstance> which, boolean fieldOnly) {
         if (ctx.isRuleActive(com.ygocraft.engine.effect.EffectParts.RestrictionKind.NO_FUSION_SUMMONS)) return List.of();   // Non-Fusion Area
-        List<CardInstance> pool = materialPool(ctx);
+        List<CardInstance> pool = materialPool(ctx, fieldOnly);
         List<CardInstance> out = new java.util.ArrayList<>();
         for (CardInstance f : ctx.state().player(ctx.controller()).extraDeck()) {
-            if (f.data.monster().frame() != com.ygocraft.engine.card.MonsterFrame.FUSION) continue;
+            if (f.data.monster().frame() != com.ygocraft.engine.card.MonsterFrame.FUSION || !which.test(f) || ctx.controlsUniqueCopy(f)) continue;
             if (f.data.text().contains("You do not use \"Polymerization\"")) continue;   // Canons X-Y-Z, Armityle : jamais par une Magie
             List<CardInstance> own = new java.util.ArrayList<>(pool);
             own.addAll(com.ygocraft.cards.duea.DueaScriptsB.borrowable(ctx, f));   // Prison de l'Ombre

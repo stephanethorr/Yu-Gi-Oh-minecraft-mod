@@ -2118,5 +2118,14 @@
   "ygocraft.ui.action.activate.grave_cannon": "Negate effect",
   "ygocraft.ui.action.activate.grave_decree": "Change Attr.",
   "ygocraft.ui.action.activate.fold": "Set face-down",
-  "ygocraft.ui.action.activate.unfold": "Destroy S/T"
+  "ygocraft.ui.action.activate.unfold": "Destroy S/T",
+  "ygocraft.select.add_polymerization": "Add a \"Polymerization\" from your GY to your hand? (optional)",
+  "ygocraft.select.deck_to_graveyard": "Choose the card to send from your Deck to the GY",
+  "ygocraft.select.hand_card_to_send": "Choose the card to send from your hand to the GY",
+  "ygocraft.ui.action.activate.bear#hand": "Set Vendor",
+  "ygocraft.ui.action.activate.bear#poly": "Recover Poly",
+  "ygocraft.ui.action.activate.grave_substitute": "Return & draw",
+  "ygocraft.ui.action.activate.vend": "Vend",
+  "ygocraft.ui.action.activate.owl#fuse": "Fusion (500)",
+  "ygocraft.ui.action.activate.grave_sabres": "Revive"
 }

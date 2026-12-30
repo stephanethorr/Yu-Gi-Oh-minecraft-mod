@@ -73,10 +73,11 @@ public final class MaterialRules {
         MonsterRace typed = synchroPairRace(fusion);
         if (typed != null) return materials.size() == 2 && materials.stream().allMatch(x -> x.monster().race() == typed)
                 && materials.stream().anyMatch(x -> x.monster().frame() == MonsterFrame.SYNCHRO);
+        if (twoNormals(fusion)) return materials.size() == 2 && materials.stream().allMatch(CardData::isNormalMonster);   // First of the Dragons
         if (named.isEmpty()) return materials.size() >= Math.max(2, fusion.monster().materialCount());
         int arch = archetypeCount(fusion);
         if (arch > 0) {
-            if (materials.size() != named.size() + arch) return false;
+            if (openEnded(fusion) ? materials.size() < named.size() + arch : materials.size() != named.size() + arch) return false;
             List<CardData> rest = new ArrayList<>(materials);
             for (long id : named) {
                 CardData x = rest.stream().filter(c -> c.id() == id).findFirst().orElse(null);
@@ -201,7 +202,7 @@ public final class MaterialRules {
         return m.find() ? MonsterRace.parse(m.group(1) != null ? m.group(1) : m.group(2)) : null;
     }
 
-    private static final java.util.regex.Pattern ARCHETYPE = java.util.regex.Pattern.compile("^\"[^\"\n]+\" \\+ (\\d) \"([^\"]+)\" monsters?\\b");
+    private static final java.util.regex.Pattern ARCHETYPE = java.util.regex.Pattern.compile("^\"[^\"\n]+\" \\+ (\\d)( or more)? \"([^\"]+)\" monsters?\\b");
 
     /** « "X" + 2 "Ancient Gear" monsters » : nombre de matériels d'archétype en plus des nommés, 0 sinon. */
     private static int archetypeCount(CardData fusion) {
@@ -212,12 +213,14 @@ public final class MaterialRules {
     private static boolean ofArchetype(CardData fusion, CardData m) {
         var x = ARCHETYPE.matcher(fusion.text());
         return !fusion.monster().namedMaterials().isEmpty() && x.find() && m.isMonster()
-                && (m.name().contains(x.group(2)) || m.text().contains("always treated as an \"" + x.group(2) + "\" card"));
+                && (m.name().contains(x.group(3)) || m.text().contains("always treated as an \"" + x.group(3) + "\" card"));
     }
 
     /** « "X" + 1+ &lt;Type&gt; monsters » (Chimeratech Overdragon) : autant de matériels génériques que voulu. */
     public static boolean openEnded(CardData fusion) {
         if (N_OR_MORE_ARCHETYPE.matcher(fusion.text()).find()) return true;
+        var arch = ARCHETYPE.matcher(fusion.text());                        // « "X" + 1 or more "Y" monsters » (Frightfur Wolf)
+        if (arch.find() && arch.group(2) != null) return true;
         var m = GENERIC.matcher(fusion.text());
         return m.find() && m.group(2) != null;
     }
@@ -226,8 +229,10 @@ public final class MaterialRules {
     public static boolean extraMaterial(CardData fusion, CardData m) {
         var group = N_OR_MORE_ARCHETYPE.matcher(fusion.text());
         if (group.find()) return m.isMonster() && inGroup(group, m);
-        return openEnded(fusion) && m.isMonster() && m.monster().race() == genericRace(fusion);
+        return openEnded(fusion) && m.isMonster() && (m.monster().race() == genericRace(fusion) || ofArchetype(fusion, m));
     }
+
+    private static boolean twoNormals(CardData fusion) { return fusion.text().startsWith("2 Normal Monsters"); }
 
     /** « 1 X-Type Synchro Monster + 1 X-Type monster » (Ultimate Axon Kicker). */
     private static final java.util.regex.Pattern TYPED_PAIR = java.util.regex.Pattern.compile("^1 ([A-Za-z-]+)-Type Synchro Monster \\+ 1 \\1-Type monster");
@@ -247,7 +252,7 @@ public final class MaterialRules {
         if (onlyCount(fusion) > 0) return onlyCount(fusion);
         var trio = NAMED_GROUP.matcher(fusion.text());
         if (trio.find()) return Integer.parseInt(trio.group(1));
-        if (genericPair(fusion)) return 2;
+        if (genericPair(fusion) || twoNormals(fusion)) return 2;
         return fusion.monster().namedMaterials().size() + archetypeCount(fusion) + (genericRace(fusion) != null || LEVELED.matcher(fusion.text()).find() ? 1 : 0);
     }
 
@@ -268,6 +273,7 @@ public final class MaterialRules {
         if (heroA != null) return m.isMonster() && (archetypeOf(m, heroA) || attributeOf(m, heroA));
         if (onlyCount(fusion) > 0) return m.isMonster() && m.monster().race() == onlyRace(fusion);
         if (synchroPairRace(fusion) != null) return m.isMonster() && m.monster().race() == synchroPairRace(fusion);
+        if (twoNormals(fusion)) return m.isNormalMonster();
         if (genericPair(fusion)) return m.isMonster() && (fusion.text().startsWith("1 Gemini") ? m.isGemini()
                 : typeOfPair(fusion, m));
         var leveled = LEVELED.matcher(fusion.text());
@@ -336,6 +342,7 @@ public final class MaterialRules {
         var trio = NAMED_GROUP.matcher(fusion.text());
         if (trio.find()) return available.stream().filter(c -> fusionMaterial(fusion, c)).count() >= Integer.parseInt(trio.group(1));
         if (onlyCount(fusion) > 0) return available.stream().filter(c -> fusionMaterial(fusion, c)).count() >= onlyCount(fusion);
+        if (twoNormals(fusion)) return available.stream().filter(CardData::isNormalMonster).count() >= 2;
         List<Long> need = new ArrayList<>(fusion.monster().namedMaterials());
         if (genericPair(fusion) || synchroPairRace(fusion) != null) {
             for (CardData a : available) for (CardData b : available) if (a != b && fusion(fusion, List.of(a, b))) return true;

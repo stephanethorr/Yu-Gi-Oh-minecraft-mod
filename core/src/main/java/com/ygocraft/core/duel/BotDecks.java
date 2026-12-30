@@ -50,10 +50,11 @@ public final class BotDecks {
     public static Built build(CardCatalog catalog, CardScriptRegistry scripts, RandomGenerator rng,
                               Predicate<CardSetInfo> setFilter, BotDifficulty level, Banlist banlist) {
         List<CardData> all = pool(catalog, scripts, setFilter);
-        List<CardData> legal = all.stream().filter(c -> banlist.maxCopies(c.id(), 3) > 0).toList();
+        Map<String, Integer> limits = catalog.nameLimits(banlist);
+        List<CardData> legal = all.stream().filter(c -> limits.getOrDefault(CardCatalog.limitName(c), 3) > 0).toList();
         List<CardData> pool = legal.size() >= 14 ? legal : all;
         // shortcut: banlist qui ne laisse presque rien = ignorée, plutôt que de planter
-        Banlist applied = pool == legal ? banlist : Banlist.NONE;
+        Map<String, Integer> applied = pool == legal ? limits : Map.of();
         return switch (level) {
             case BEGINNER -> new Built(weak(pool, rng, applied), null);
             case CONFIRMED -> new Built(TestDecks.random(catalog, scripts, rng, setFilter, banlist), null);
@@ -83,7 +84,7 @@ public final class BotDecks {
     }
 
     /** Débutant : surtout des petits monstres, peu de Magies/Pièges. */
-    private static DuelDeck weak(List<CardData> pool, RandomGenerator rng, Banlist banlist) {
+    private static DuelDeck weak(List<CardData> pool, RandomGenerator rng, Map<String, Integer> banlist) {
         List<CardData> small = pool.stream().filter(c -> mainMonster(c) && c.monster().level() <= 4 && c.monster().atk() <= 1500).toList();
         List<CardData> other = pool.stream().filter(c -> !c.isMonster()).toList();
         if (small.size() < 12) small = pool.stream().filter(BotDecks::mainMonster).toList();
@@ -111,7 +112,7 @@ public final class BotDecks {
      * (petits en 3 exemplaires, gros en 1), leurs Magies / Pièges, les incontournables, puis de quoi tenir le Terrain.
      * Null s'il n'y en a aucun.
      */
-    private static Built archetype(List<CardData> pool, RandomGenerator rng, Banlist banlist) {
+    private static Built archetype(List<CardData> pool, RandomGenerator rng, Map<String, Integer> banlist) {
         List<String> ready = ARCHETYPES.stream().filter(a -> pool.stream()
                 .filter(c -> mainMonster(c) && c.name().contains(a)).count() >= MIN_MEMBERS).toList();
         if (ready.isEmpty()) return null;
@@ -129,7 +130,7 @@ public final class BotDecks {
     }
 
     /** Expert / Maître : un thème (Attribut ou Type) assez fourni, ses meilleurs monstres. */
-    private static Built themed(List<CardData> pool, RandomGenerator rng, boolean master, Banlist banlist) {
+    private static Built themed(List<CardData> pool, RandomGenerator rng, boolean master, Map<String, Integer> banlist) {
         Map<String, List<CardData>> themes = new LinkedHashMap<>();
         for (CardData c : pool) {
             if (!mainMonster(c) || c.monster().level() > 8) continue;
@@ -164,16 +165,17 @@ public final class BotDecks {
     /** Remplissage d'un deck en respectant 3 exemplaires au plus. */
     private static final class Fill {
         final List<Long> main = new ArrayList<>();
-        final Map<Long, Integer> copies = new HashMap<>();
-        final Banlist banlist;
+        final Map<String, Integer> copies = new HashMap<>();
+        final Map<String, Integer> limits;
 
-        Fill(Banlist banlist) { this.banlist = banlist; }
+        Fill(Map<String, Integer> limits) { this.limits = limits; }
 
         int size() { return main.size(); }
 
         boolean add(CardData c, int max) {
-            if (main.size() >= 40 || copies.getOrDefault(c.id(), 0) >= Math.min(banlist.maxCopies(c.id(), 3), max)) return false;
-            copies.merge(c.id(), 1, Integer::sum);
+            String name = CardCatalog.limitName(c);
+            if (main.size() >= 40 || copies.getOrDefault(name, 0) >= Math.min(limits.getOrDefault(name, 3), max)) return false;
+            copies.merge(name, 1, Integer::sum);
             main.add(c.id());
             return true;
         }

@@ -622,20 +622,26 @@ public final class MrlScripts {
      * égal à celui du Monstre Rituel (Contract with the Abyss), sinon au moins égal.
      */
     public static SimpleScript ritualSpell(long spellId, java.util.function.Predicate<com.ygocraft.engine.card.CardData> which, boolean exact) {
+        return ritualSpell(spellId, which, exact, 0);
+    }
+
+    /** {@code total} &gt; 0 : total de Niveaux fixé par le texte (« equal 12 or more »), quel que soit le Niveau actuel du Rituel. */
+    public static SimpleScript ritualSpell(long spellId, java.util.function.Predicate<com.ygocraft.engine.card.CardData> which, boolean exact, int total) {
         return SimpleScript.of(spellId, EffectDefinition.builder("activate", CARD_ACTIVATION).specialSummons()
-                .condition(ctx -> ctx.tributesAllowed() && ritualMonsters(ctx, which).stream().anyMatch(m -> canRitual(ctx, m, exact)))
+                .condition(ctx -> ctx.tributesAllowed() && ritualMonsters(ctx, which).stream().anyMatch(m -> canRitual(ctx, m, exact, total)))
                 .resolve(ctx -> {
-                    List<CardInstance> rituals = ritualMonsters(ctx, which).stream().filter(m -> canRitual(ctx, m, exact)).toList();
+                    List<CardInstance> rituals = ritualMonsters(ctx, which).stream().filter(m -> canRitual(ctx, m, exact, total)).toList();
                     if (rituals.isEmpty() || !ctx.tributesAllowed()) return;
                     CardInstance ritual = ctx.select("ygocraft.select.ritual_monster", rituals, 1, 1).getFirst();
                     List<CardInstance> pool = tributePool(ctx, ritual);
                     List<CardInstance> tributes = List.of();
                     for (int attempt = 0; attempt < 8; attempt++) {
                         tributes = ctx.select("ygocraft.select.ritual_tributes", pool, 1, pool.size());
-                        if (validRitual(ctx, ritual, tributes, exact)) break;
+                        if (validRitual(ctx, ritual, tributes, exact, total)) break;
                     }
                     BattlePosition pos = ctx.choosePosition(ritual);
-                    if (ctx.ritualSummon(ritual, tributes, exact)) ctx.summonedInPosition(ritual, pos);
+                    if ((total <= 0 || validRitual(ctx, ritual, tributes, exact, total)) && ctx.ritualSummon(ritual, tributes, exact))
+                        ctx.summonedInPosition(ritual, pos);
                 }).build());
     }
 
@@ -658,28 +664,28 @@ public final class MrlScripts {
         return pool;
     }
 
-    private static boolean validRitual(EffectContext ctx, CardInstance ritual, List<CardInstance> tributes, boolean exact) {
+    private static boolean validRitual(EffectContext ctx, CardInstance ritual, List<CardInstance> tributes, boolean exact, int total) {
         CardInstance lent = ctx.borrowedTribute();
         return (lent == null || tributes.contains(lent) || !tributePool(ctx, ritual).contains(lent))
                 && (tributes.size() == 1 && ctx.ritualAlone(tributes.getFirst(), ritual) || com.ygocraft.engine.summon.MaterialRules.ritual(ritual.data, tributes.stream().map(t -> t.data).toList(), exact,
-                        ctx.level(ritual), tributes.stream().map(ctx::level).toList()));
+                        total > 0 ? total : ctx.level(ritual), tributes.stream().map(ctx::level).toList()));
     }
 
     /**
      * Le total des Niveaux disponibles suffit (ou, {@code exact}, une partie des Sacrifices possibles fait exactement le
      * Niveau), et une zone Monstre sera libre (ou libérée par un Sacrifice du Terrain).
      */
-    private static boolean canRitual(EffectContext ctx, CardInstance ritual, boolean exact) {
+    private static boolean canRitual(EffectContext ctx, CardInstance ritual, boolean exact, int total) {
         List<CardInstance> pool = tributePool(ctx, ritual);
         if (pool.stream().anyMatch(t -> ctx.ritualAlone(t, ritual))) return true;
-        int need = ctx.level(ritual);                    // Niveaux actuels (A Legendary Ocean, Cost Down)
+        int need = total > 0 ? total : ctx.level(ritual);   // Niveaux actuels (A Legendary Ocean, Cost Down)
         boolean free = ctx.state().player(ctx.controller()).freeMonsterZone() >= 0;
         if (ctx.borrowedTribute() != null && pool.contains(ctx.borrowedTribute())) {       // ce monstre adverse est imposé : tous les ensembles
             for (int mask = 1; mask < 1 << Math.min(pool.size(), 16); mask++) {
                 List<CardInstance> set = new ArrayList<>();
                 for (int i = 0; i < Math.min(pool.size(), 16); i++) if ((mask >> i & 1) == 1) set.add(pool.get(i));
                 if ((free || set.stream().anyMatch(c -> c.zone() == ZoneType.MONSTER_ZONE && c.controller() == ctx.controller()))
-                        && validRitual(ctx, ritual, set, exact)) return true;
+                        && validRitual(ctx, ritual, set, exact, total)) return true;
             }
             return false;
         }

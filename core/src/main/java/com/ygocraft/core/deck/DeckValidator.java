@@ -68,15 +68,22 @@ public final class DeckValidator {
         }
 
         // 3 exemplaires et banlist : toutes les illustrations d'une carte ensemble ; possession : version par version
-        Map<Long, Integer> byCard = new java.util.HashMap<>();
-        deck.copiesById().forEach((id, n) -> byCard.merge(catalog.ruleId(id), n, Integer::sum));
-        for (Map.Entry<Long, Integer> e : byCard.entrySet()) {
-            long id = e.getKey();
+        // … et les cartes de même nom (« name is always treated as "X" ») ensemble
+        Map<String, Integer> byName = new java.util.LinkedHashMap<>();
+        Map<String, Long> shown = new java.util.HashMap<>();                    // carte citée dans le problème : X si présente
+        deck.copiesById().forEach((id, n) -> catalog.find(catalog.ruleId(id)).ifPresent(c -> {
+            String name = CardCatalog.limitName(c);
+            byName.merge(name, n, Integer::sum);
+            if (c.name().equals(name)) shown.put(name, c.id());
+            else shown.putIfAbsent(name, c.id());
+        }));                                                                    // carte inconnue : signalée ci-dessous
+        Map<String, Integer> nameLimits = catalog.nameLimits(banlist);
+        for (Map.Entry<String, Integer> e : byName.entrySet()) {
+            long id = shown.get(e.getKey());
             int copies = e.getValue();
-            if (catalog.find(id).isEmpty()) continue;                            // signalée ci-dessous
             if (copies > rules.maxCopies())
                 problems.add(DeckProblem.card(Code.TOO_MANY_COPIES, id, rules.maxCopies(), copies));
-            int banMax = banlist.maxCopies(id, rules.maxCopies());
+            int banMax = Math.min(nameLimits.getOrDefault(e.getKey(), rules.maxCopies()), rules.maxCopies());
             var type = com.ygocraft.core.config.ServerConfig.bannedType(catalog.find(id).get(), bannedTypes);
             if (type != null) problems.add(DeckProblem.card(Code.TYPE_BANNED, id, type.ordinal(), copies));
             else if (banMax == 0) problems.add(DeckProblem.card(Code.FORBIDDEN, id, 0, copies));
