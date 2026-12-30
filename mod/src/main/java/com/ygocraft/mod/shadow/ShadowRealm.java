@@ -81,8 +81,11 @@ public final class ShadowRealm {
 
     // ------------------------------------------------------------------ entrée
 
-    /** Duel perdu contre un duelliste errant. Le joueur peut être déconnecté : il sera envoyé à son retour. */
-    public static void lost(MinecraftServer server, UUID player) {
+    /**
+     * L'UNIQUE porte d'entrée (hors commande d'opérateur), réutilisable par d'autres causes ou un add-on. Le joueur
+     * peut être déconnecté : il sera envoyé à son retour. Sans effet si l'envoi est coupé ou déjà prévu.
+     */
+    public static void sendToShadowRealm(MinecraftServer server, UUID player, String reason) {
         if (!settings().sends() || ShadowStore.get(server, player) != null) return;
         ServerPlayer p = server.getPlayerList().getPlayer(player);
         if (p != null && inRealm(p)) return;
@@ -93,6 +96,7 @@ public final class ShadowRealm {
         }
         ShadowStore.put(server, player, prisoner);
         sendAt.put(player, server.getTickCount() + SEND_DELAY_TICKS);
+        com.ygocraft.mod.api.YgoEvents.SHADOW_SENT.invoker().onSent(player, reason);
     }
 
     /** Point de départ : sa position exacte (ramenée au sol s'il est en l'air, pour ne pas revenir en chute). */

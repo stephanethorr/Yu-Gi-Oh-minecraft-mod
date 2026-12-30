@@ -56,6 +56,10 @@ public final class GuardianExit implements ShadowExit {
     @Override
     public void tick(ServerPlayer player, ShadowStore.Prisoner prisoner, ShadowRules.Settings s) {
         if (prisoner.seconds() % 2 == 0) summon(player);
+        if (prisoner.seconds() % 30 == 0 && !hasCompass(player)) {                    // perdue : redonnée
+            BlockPos found = player.level().findNearestMapStructure(SANCTUARY, player.blockPosition(), 100, false);
+            if (found != null) giveCompass(player, found);
+        }
     }
 
     private static final String COMPASS_TAG = "ygocraft_soul_compass";
@@ -76,6 +80,12 @@ public final class GuardianExit implements ShadowExit {
         tag.putBoolean(COMPASS_TAG, true);
         compass.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
         player.getInventory().add(compass);            // inventaire plein : pas de boussole, /ygo shadow la redonnera
+    }
+
+    private static boolean hasCompass(ServerPlayer player) {
+        var inv = player.getInventory();
+        for (int i = 0; i < inv.getContainerSize(); i++) if (isCompass(inv.getItem(i))) return true;
+        return false;
     }
 
     static void removeCompass(ServerPlayer player) {

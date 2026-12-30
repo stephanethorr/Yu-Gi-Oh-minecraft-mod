@@ -42,6 +42,7 @@ public final class ShadowRuin extends Structure {
         return switch (kind) {
             case "cathedral" -> 58;
             case "black_pyramid" -> 32;
+            case "sanctuary" -> 48;
             default -> 22;
         };
     }
@@ -61,6 +62,9 @@ public final class ShadowRuin extends Structure {
 
     private static final ResourceKey<LootTable> LOOT = ResourceKey.create(Registries.LOOT_TABLE,
             Identifier.fromNamespaceAndPath(YgoCraftMod.MOD_ID, "chests/shadow_ruin"));
+
+    private static final ResourceKey<LootTable> SMALL_LOOT = ResourceKey.create(Registries.LOOT_TABLE,
+            Identifier.fromNamespaceAndPath(YgoCraftMod.MOD_ID, "chests/shadow_small"));
 
     private final String kind;
 
@@ -212,10 +216,15 @@ public final class ShadowRuin extends Structure {
             }
         }
 
-        private void chest(int x, int y, int z) {
+        private void chest(int x, int y, int z) { chest(x, y, z, LOOT); }
+
+        /** Toute construction a au moins celui-ci : des broutilles (plus les boosters et sacs de pièces de tout coffre). */
+        private void smallChest(int x, int y, int z) { chest(x, y, z, SMALL_LOOT); }
+
+        private void chest(int x, int y, int z, ResourceKey<LootTable> loot) {
             BlockPos p = at(x, y, z);
             if (clip.isInside(p) && !taken(p))
-                createChest(level, clip, RandomSource.create(p.asLong()), p.getX(), p.getY(), p.getZ(), LOOT);
+                createChest(level, clip, RandomSource.create(p.asLong()), p.getX(), p.getY(), p.getZ(), loot);
         }
 
         /** Générateur de monstres (muet si {@code shadow_realm.monsters} est coupé, voir {@code ShadowSpawnerMixin}). */
@@ -238,6 +247,8 @@ public final class ShadowRuin extends Structure {
             for (int x = -2; x <= 2; x++)
                 for (int y = 0; y <= 7; y++)
                     if (noise(x, y, -6, 3) != 0) set(x, y, -6, ShadowBlocks.SOUL_CRYSTAL);
+            smallChest(6, 0, -5);
+            for (int y = 11; y < height(kind); y++) set(0, y, -6, Blocks.END_ROD);        // colonne pâle, vue de loin
             for (int sx : new int[]{-7, 7})
                 for (int sz : new int[]{-7, 7}) {
                     pillar(sx, sz, 7, false);
@@ -621,6 +632,7 @@ public final class ShadowRuin extends Structure {
             box(-2, 0, 0, -2, 3, 0, ShadowBlocks.DEAD_LOG);
             for (int x = -1; x <= 0; x++) set(x, 3, 0, lying(ShadowBlocks.DEAD_BRANCH, Direction.Axis.X));
             set(0, 2, 0, Blocks.IRON_CHAIN);
+            smallChest(3, 0, 1);
         }
 
         /** Épée géante plantée de biais dans le sol, vestige d'un duel oublié. */
@@ -633,6 +645,7 @@ public final class ShadowRuin extends Structure {
             box(0, 10, 0, 5, 10, 0, Blocks.POLISHED_BLACKSTONE);             // la garde
             box(2, 11, 0, 3, 13, 0, ShadowBlocks.DEAD_LOG);                   // la poignée
             set(2, 14, 0, ShadowBlocks.SOUL_CRYSTAL);
+            smallChest(-2, 0, 0);
             for (int i = 0; i < 10; i++) set(noise(i, 0, 0, 7) - 3, 0, 1 + noise(i, 1, 0, 4), ShadowBlocks.BONE_LITTER);
         }
 
@@ -682,6 +695,7 @@ public final class ShadowRuin extends Structure {
             }
             for (int i = 0; i < 4; i++) box(3 + i / 2, 1 + i, 0, 3 + i / 2, 2 + i, 0, ShadowBlocks.GLOOM_STONE);   // pouce
             set(0, 4, 0, ShadowBlocks.SOUL_CRYSTAL);
+            smallChest(-5, 0, 2);
         }
 
         /** Cercle rituel : huit pierres levées autour d'un autel de cristal. */
@@ -700,6 +714,7 @@ public final class ShadowRuin extends Structure {
             }
             set(0, 0, 0, ShadowBlocks.GLOOM_BRICKS);
             set(0, 1, 0, ShadowBlocks.SOUL_CRYSTAL);
+            smallChest(0, 0, -2);
         }
 
         /** Potence de bois mort et sa cage de fer (vide, un crâne au fond). */
@@ -714,6 +729,7 @@ public final class ShadowRuin extends Structure {
                 for (int z = -1; z <= 1; z++)
                     if (x != 1 || z != 0) box(x, 3, z, x, 5, z, Blocks.IRON_BARS);
             set(1, 3, 0, ShadowBlocks.ANCIENT_SKULL);
+            smallChest(-2, 0, 1);
             for (int i = 0; i < 8; i++) set(noise(i, 0, 0, 5) - 1, 0, noise(i, 1, 0, 5) - 2, ShadowBlocks.BONE_LITTER);
         }
 
@@ -761,6 +777,7 @@ public final class ShadowRuin extends Structure {
             box(-5, 0, 4, -2, 0, 4, ShadowBlocks.CRACKED_GLOOM_BRICKS);       // bouche
             box(4, 0, -6, 7, 1, -3, ShadowBlocks.GLOOM_BRICKS);               // piédestal
             box(5, 2, -5, 5, 4, -5, ShadowBlocks.GLOOM_STONE);
+            smallChest(3, 0, 2);
         }
 
         /** Spirale d'aiguilles blanches qui montent autour d'un cœur de cristal. */
@@ -774,6 +791,7 @@ public final class ShadowRuin extends Structure {
             }
             box(-1, -1, -1, 1, -1, 1, ShadowBlocks.PALE_BRICKS);
             box(0, 0, 0, 0, 2, 0, ShadowBlocks.SOUL_CRYSTAL);
+            smallChest(1, 0, 0);
         }
     }
 }

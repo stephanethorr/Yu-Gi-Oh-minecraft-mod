@@ -300,7 +300,7 @@ Toute modification passe par `EconomyService` (journalisée).
 * Sorties : une classe `ShadowExit` chacune (`ShadowRealm.EXITS`). Jamais d'envoi sans au moins une sortie activée.
 * Réglages `shadow_realm` de server.json ; opérateurs : `/ygo admin shadow send|return [joueur]`.
 * Monde : données dans `data/ygocraft/{dimension,worldgen}` ; éléments naturels `ShadowFeature`, ruines `ShadowRuin`
-  (code), rivières et lacs d'eau noire (sang dans l'ossuaire), sans océan.
+  (code, un coffre dans chacune), envoi par `ShadowRealm.sendToShadowRealm` seul (événement `SHADOW_SENT`), rivières et lacs d'eau noire (sang dans l'ossuaire), sans océan.
   Seul monstre : le spectre (`WraithEntity`, réglage `monsters`) ; duellistes errants en veste noire. En surface uniquement des blocs du mod ; le vanilla sombre n'apparaît que dans les ruines et le sous-sol.
 * Textures : `tools/ShadowArt`. Ciel : `ShadowSkyMixin` (décor).
 

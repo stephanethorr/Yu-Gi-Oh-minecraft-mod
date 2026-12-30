@@ -54,4 +54,12 @@ public final class YgoEvents {
             ls -> (a, fa, b, fb) -> { for (TradePost l : ls) l.onTrade(a, fa, b, fb); });
     public static final Event<DeckValidate> DECK_VALIDATE = EventFactory.createArrayBacked(DeckValidate.class,
             ls -> (p, d, pr) -> { for (DeckValidate l : ls) l.validate(p, d, pr); });
+
+    /** Un joueur vient d'être promis au Royaume des ombres ({@code reason} : « duel_lost »…). Thread serveur. */
+    public static final net.fabricmc.fabric.api.event.Event<ShadowSent> SHADOW_SENT =
+            net.fabricmc.fabric.api.event.EventFactory.createArrayBacked(ShadowSent.class,
+                    listeners -> (player, reason) -> { for (ShadowSent l : listeners) l.onSent(player, reason); });
+
+    @FunctionalInterface
+    public interface ShadowSent { void onSent(java.util.UUID player, String reason); }
 }
