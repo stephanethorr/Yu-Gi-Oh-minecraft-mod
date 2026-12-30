@@ -89,4 +89,6 @@ public sealed interface DuelEvent {
     record LevelIncreased(int uid) implements DuelEvent {}
     /** Monstre de {@code player} Sacrifié comme coût d'activation de la carte {@code sourceUid} (Mecha Phantom Beast Harrliard) ; Jetons compris. */
     record TributedForCost(int uid, int player, int sourceUid) implements DuelEvent {}
+    /** « Tributed by a card effect » (Nekroz) : Sacrifice d'un effet, Rituel compris ; jamais un coût ni une Invocation Sacrifice. */
+    record TributedByEffect(int uid) implements DuelEvent {}
 }

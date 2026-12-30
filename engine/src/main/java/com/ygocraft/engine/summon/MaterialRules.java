@@ -377,12 +377,22 @@ public final class MaterialRules {
 
     /** Même règle avec les Niveaux actuels du Rituel ({@code need}) et des Sacrifices ({@code levels}) : A Legendary Ocean, Cost Down. */
     public static boolean ritual(CardData ritual, List<CardData> tributes, boolean exact, int need, List<Integer> levels) {
+        for (int i = 0; i < tributes.size(); i++) if (ritualForbids(ritual, tributes.get(i), levels.get(i))) return false;
         if (!isFrame(ritual, MonsterFrame.RITUAL) || tributes.isEmpty() || !allMonsters(tributes)) return false;
         if (tributes.stream().anyMatch(t -> !t.monster().hasLevel())) return false;
         int sum = levels.stream().mapToInt(Integer::intValue).sum();
         if (exact ? sum != need : sum < need) return false;
         for (int l : levels) if (sum - l >= need) return false;   // superflu
         return true;
+    }
+
+    private static final java.util.regex.Pattern RITUAL_WITHOUT = java.util.regex.Pattern.compile(
+            "Ritual Summoned,? without using (?:any Level (\\d+) monsters|\"([^\"]+)\")");
+
+    /** « Must be Ritual Summoned, without using any Level 7 monsters / without using "Nekroz of Brionac" » ({@code level} actuel). */
+    public static boolean ritualForbids(CardData ritual, CardData tribute, int level) {
+        var m = RITUAL_WITHOUT.matcher(ritual.text());
+        return m.find() && (m.group(1) != null ? level == Integer.parseInt(m.group(1)) : tribute.name().equals(m.group(2)));
     }
 
     private static final java.util.regex.Pattern ONE_TUNER_AND_NAMED = java.util.regex.Pattern.compile("1 Tuner \\+ \"([^\"]+)\"");
