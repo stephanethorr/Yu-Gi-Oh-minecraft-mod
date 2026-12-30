@@ -42,6 +42,8 @@ Supprimer, sans « vieilles » ; `gh workflow run` échoue ici : `gh api -X POST
 reste). Préviens-moi quand le .jar est prêt. Compare la durée de CI (référence : dernier run vert de main ; +50 % = dis-le et corrige), puis tools/ci-durations.sh.
 Au moins une amélioration de chaque : CI, tests, fuzz, tokens, avec avant/après. Ne lance rien d'autre pour la suite que le successeur (BOUCLE) ;
 termine par le prompt suivant (celui-ci mis à jour).
+AVANCEMENT (consigne du propriétaire, 2026-12-30) : à CHAQUE fin de session, AVANT d'écrire le nouveau prompt, lance
+tools/progress.py et donne au propriétaire la ligne « X cartes sur Y (Z %) ».
 
 BOUCLE (consigne du propriétaire, 2026-12-29) : quand tout est fini (CI verte, dernier-build vérifié, lien donné), lance TOI-MÊME
 le chef suivant : create_session (même dépôt, mêmes modèle et environnement) avec ce prompt mis à jour, puis donne son lien.

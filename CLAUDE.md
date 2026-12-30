@@ -30,7 +30,7 @@ Commandes : `./gradlew :engine:test :core:test` (rapide, sans Minecraft) ; `./gr
 15. **Livrable = le .jar** : le propriétaire ne compile pas. À la fin de chaque session, une fois la CI de `main` verte, donne-lui
     le lien direct https://github.com/stephanethorr/Yu-Gi-Oh-minecraft-mod/releases/download/dernier-build/ygocraft.jar
     (vérifie via `gh api repos/stephanethorr/Yu-Gi-Oh-minecraft-mod/releases/tags/dernier-build` que le commit cité = ton dernier push)
-    et le texte à coller dans la prochaine conversation.
+    et le texte à coller dans la prochaine conversation. AVANT ce texte : la ligne d'avancement « X cartes sur Y (Z %) » (`tools/progress.py`).
 16. **Produits spéciaux** (decks de démarrage et de structure, packs de tournoi, promos, tins…) : on n'en crée un QUE s'il
     apporte au moins une carte introuvable ailleurs (autre illustration = même carte). Un produit dont TOUTES les cartes
     s'obtiennent dans une extension classique débloquée (même sortie après lui) ou un produit spécial sorti avant lui est
