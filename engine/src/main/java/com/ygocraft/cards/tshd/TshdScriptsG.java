@@ -238,7 +238,7 @@ final class TshdScriptsG {
                         ctx -> 100 * (int) me(ctx).graveyard().stream().filter(c -> race(ctx, c, MonsterRace.THUNDER)).count(), ctx -> 0).build(),
                 on("discharge", IGNITION)
                         .condition(ctx -> fieldUp(ctx.source()) && me(ctx).monsters().stream().anyMatch(c -> thunder.test(ctx, c)))
-                        .cost(Cost.of(ctx -> fieldUp(ctx.source()), ctx -> ctx.sendToGraveyard(ctx.source())))
+                        .cost(Cost.sending(Cost.of(ctx -> fieldUp(ctx.source()), ctx -> ctx.sendToGraveyard(ctx.source()))))
                         .resolve(ctx -> {
                             List<CardInstance> list = me(ctx).monsters().stream().filter(c -> thunder.test(ctx, c)).toList();
                             if (!list.isEmpty()) ctx.modifyStats(ctx.select("ygocraft.select.boost_thunder", list, 1, 1).getFirst(), 1000, 0);
@@ -313,8 +313,8 @@ final class TshdScriptsG {
         add(r, 48868994L,
                 on("spit", IGNITION).oncePerTurn().inflictsDamage((ctx, p) -> p == ctx.opponent())
                         .condition(ctx -> monsterUp(ctx.source()) && ctx.source().position() == BattlePosition.FACE_UP_ATTACK)
-                        .cost(Cost.choose("ygocraft.select.send_graveyard", TshdScriptsG::attached, 1,
-                                (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard)))
+                        .cost(Cost.sending(Cost.choose("ygocraft.select.send_graveyard", TshdScriptsG::attached, 1,
+                                (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard))))
                         .resolve(ctx -> ctx.inflictDamage(ctx.opponent(), 500)),
                 on("suck", IGNITION).oncePerTurn().threatensMonsters(MonsterThreat.TARGETED_MONSTER)
                         .condition(ctx -> monsterUp(ctx.source()) && ctx.source().position() == BattlePosition.FACE_UP_DEFENSE

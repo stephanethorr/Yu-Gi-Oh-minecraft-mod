@@ -73,7 +73,7 @@ final class SovrScriptsB {
         // Koa'ki Meiru Sea Panther
         add(r, 74576482L, upkeep("ygocraft.option.koaki_reveal", c -> c.data.isMonster() && c.data.monster().attribute() == Attribute.WATER),
                 on("recall", IGNITION).oncePerTurn().condition(ctx -> monsterUp(ctx.source()))
-                        .cost(Cost.choose("ygocraft.select.send_to_graveyard", SovrScriptsB::cores, 1, (ctx, l) -> ctx.sendToGraveyard(l.getFirst())))
+                        .cost(Cost.sending(Cost.choose("ygocraft.select.send_to_graveyard", SovrScriptsB::cores, 1, (ctx, l) -> ctx.sendToGraveyard(l.getFirst()))))
                         .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller() && ctx.isSpellCard(c)))
                         .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.sendToDeckTop(ctx.target(0)); }));
 

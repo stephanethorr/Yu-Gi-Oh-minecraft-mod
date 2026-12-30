@@ -255,8 +255,8 @@ final class EenScriptsB {
         // monster from their Graveyard to their hand.
         add(r, new SimpleScript(90374791L, List.of(
                 EffectDefinition.builder("activate", CARD_ACTIVATION).target(Targeting.exactly(1, Filters.faceUpMonster()))
-                        .cost(Cost.choose("ygocraft.select.equip_to_send", ctx -> me(ctx).hand().stream()
-                                .filter(c -> c != ctx.source() && c.data.spellType() == SpellType.EQUIP).toList(), 1, (ctx, one) -> one.forEach(ctx::sendToGraveyard)))
+                        .cost(Cost.sending(Cost.choose("ygocraft.select.equip_to_send", ctx -> me(ctx).hand().stream()
+                                .filter(c -> c != ctx.source() && c.data.spellType() == SpellType.EQUIP).toList(), 1, (ctx, one) -> one.forEach(ctx::sendToGraveyard))))
                         .resolve(ctx -> {
                             CardInstance t = ctx.target(0);
                             if (ctx.isStillValidTarget(t) && t.isFaceUp()) ctx.equip(ctx.source(), t, 0, 0);

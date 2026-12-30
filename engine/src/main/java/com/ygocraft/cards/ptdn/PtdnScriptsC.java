@@ -143,8 +143,8 @@ final class PtdnScriptsC {
         // Spell Chronicle
         add(r, SimpleScript.of(74402414L,
                 act().condition(ctx -> chroniclePool(ctx).size() >= 5 && !me(ctx).hand().stream().allMatch(c -> c == ctx.source()))
-                        .cost(Cost.of(ctx -> me(ctx).hand().stream().anyMatch(c -> c != ctx.source()),
-                                ctx -> me(ctx).hand().stream().filter(c -> c != ctx.source()).toList().forEach(ctx::sendToGraveyard)))
+                        .cost(Cost.sending(Cost.of(ctx -> me(ctx).hand().stream().anyMatch(c -> c != ctx.source()),
+                                ctx -> me(ctx).hand().stream().filter(c -> c != ctx.source()).toList().forEach(ctx::sendToGraveyard)), ctx -> me(ctx).hand().stream().filter(c -> c != ctx.source()).toList()))
                         .resolve(ctx -> {
                             List<CardInstance> pool = chroniclePool(ctx);
                             if (pool.size() < 5) return;
@@ -258,10 +258,10 @@ final class PtdnScriptsC {
                 }).build(),
                 EffectDefinition.builder("united", IGNITION).drawsCards()
                         .condition(ctx -> up(ctx.source()) && ctx.cardCounter(ctx.source(), "shown_bushido") > 0)
-                        .cost(Cost.of(ctx -> up(ctx.source()), ctx -> {
+                        .cost(Cost.sending(Cost.of(ctx -> up(ctx.source()), ctx -> {
                             ctx.setCostValue(ctx.cardCounter(ctx.source(), "shown_bushido"));
                             ctx.sendToGraveyard(ctx.source());
-                        }))
+                        })))
                         .resolve(ctx -> ctx.draw(ctx.controller(), ctx.costValue())).build()));
 
         // Gladiator Beast's Battle Archfiend Shield

@@ -86,10 +86,10 @@ final class OrcsScriptsF {
         add(r, 75886890L, vylonEquip("attach"),
                 on("rearm", EffectType.IGNITION)
                         .condition(ctx -> ctx.source().zone() == ZoneType.SPELL_TRAP_ZONE && ctx.equippedMonster(ctx.source()) != null)
-                        .cost(Cost.of(ctx -> ctx.equippedMonster(ctx.source()) != null, ctx -> {
+                        .cost(Cost.sending(Cost.of(ctx -> ctx.equippedMonster(ctx.source()) != null, ctx -> {
                             ctx.setCostValue(ctx.equippedMonster(ctx.source()).uid);
                             ctx.sendToGraveyard(ctx.source());
-                        }))
+                        })))
                         .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller() && equipSpell(c)
                                 && holderFits(ctx, c)).chosenAfterCost())
                         .resolve(ctx -> {
@@ -169,8 +169,8 @@ final class OrcsScriptsF {
                         }),
                 on("negate", EffectType.QUICK).allowedInDamageStep().threatensMonsters(MonsterThreat.ANY_MONSTER)
                         .condition(ctx -> up(ctx.source()) && monsterEffectActivated(ctx.respondingTo()))
-                        .cost(Cost.choose("ygocraft.select.send_equip", ctx -> equips(ctx, ctx.source()), 1,
-                                (ctx, l) -> ctx.sendToGraveyard(l.getFirst())))
+                        .cost(Cost.sending(Cost.choose("ygocraft.select.send_equip", ctx -> equips(ctx, ctx.source()), 1,
+                                (ctx, l) -> ctx.sendToGraveyard(l.getFirst()))))
                         .resolve(ctx -> negateAndDestroy(ctx)));
 
         // Vylon Component — Équipement « Vylon » : perforation ; envoyé du Terrain au Cimetière : 1 Magie « Vylon » du Deck en main.
@@ -377,11 +377,11 @@ final class OrcsScriptsF {
         add(r, 27207573L, on("activate", EffectType.CARD_ACTIVATION).allowedInDamageStep()
                 .condition(ctx -> MrdScripts.cardActivationBelow(ctx, false, true) || ctx.state().battleStep() != BattleStep.DAMAGE
                         || ctx.damageNotYetCalculated())
-                .cost(Cost.choose("ygocraft.select.send_to_grave", ctx -> me(ctx).deck().stream().filter(OrcsScriptsF::steel).toList(), 1,
+                .cost(Cost.sending(Cost.choose("ygocraft.select.send_to_grave", ctx -> me(ctx).deck().stream().filter(OrcsScriptsF::steel).toList(), 1,
                         (ctx, l) -> {
                             ctx.sendToGraveyard(l.getFirst());
                             ctx.shuffleDeck(ctx.controller());
-                        }))
+                        })))
                 .target(Targeting.exactly(1, (ctx, c) -> up(c) && c.controller() == ctx.controller() && steel(c)))
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);
@@ -400,8 +400,8 @@ final class OrcsScriptsF {
         add(r, 93379652L, on("shine", EffectType.IGNITION).oncePerTurn().destroysTargets().threatensMonsters(MonsterThreat.ANY_MONSTER)
                 .destroysSpellTraps(ctx -> true)
                 .condition(ctx -> up(ctx.source()))
-                .cost(Cost.choose("ygocraft.select.send_to_grave", ctx -> me(ctx).hand().stream()
-                        .filter(c -> Filters.isArchetype(c, "Gem-Knight")).toList(), 1, (ctx, l) -> ctx.sendToGraveyard(l.getFirst())))
+                .cost(Cost.sending(Cost.choose("ygocraft.select.send_to_grave", ctx -> me(ctx).hand().stream()
+                        .filter(c -> Filters.isArchetype(c, "Gem-Knight")).toList(), 1, (ctx, l) -> ctx.sendToGraveyard(l.getFirst()))))
                 .target(Targeting.exactly(1, (ctx, c) -> c.zone().isOnField() && c.isFaceUp()))
                 .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0)); }));
 

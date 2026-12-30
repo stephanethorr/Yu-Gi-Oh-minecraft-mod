@@ -42,7 +42,7 @@ public final class ProtocolCodec {
 
     // identifiants de messages
     static final int DUEL_ACTION = 1, COLLECTION_REQUEST = 2, DECK_EDIT = 3, SHOP_REQUEST = 4, BUY_BOOSTER = 5, TRADE_ACTION = 6, CARD_FILES_REQUEST = 7, BOOSTER_CONTENTS_REQUEST = 8, CHALLENGE_REQUEST = 9, CHALLENGE_ANSWER = 10, SET_SLEEVE = 11, SELL_SURPLUS = 12, LOBBY_ACTION = 13, DISK_INVITE = 14, DISK_PLAYERS_REQUEST = 15, SPECTATE_REQUEST = 16, IMAGE_REQUEST = 17, MILLENNIUM_ACTION = 18;
-    static final int COLLECTION_PAGE = 105, DECK_STATE = 106, SHOP_STATE = 107, BOOSTER_OPENED = 108, TRADE_STATE = 109, CARD_FILES_OFFER = 110, CARD_FILE_CHUNK = 111, BOOSTER_CONTENTS = 112, DISK_WEARERS = 113, CHALLENGE_OFFER = 114, DUEL_SLEEVES = 115, WALLET_STATE = 116, SURPLUS_SOLD = 117, LOBBY_STATE = 118, DISK_PLAYERS = 119, BANLIST_STATE = 120, IMAGE_CHUNK = 121, MILLENNIUM_STATE = 122, MILLENNIUM_WEARERS = 123, CONFIG_SAVE = 124, CONFIG_STATE = 125, TUTORIAL_STATE = 140;
+    static final int COLLECTION_PAGE = 105, DECK_STATE = 106, SHOP_STATE = 107, BOOSTER_OPENED = 108, TRADE_STATE = 109, CARD_FILES_OFFER = 110, CARD_FILE_CHUNK = 111, BOOSTER_CONTENTS = 112, DISK_WEARERS = 113, CHALLENGE_OFFER = 114, DUEL_SLEEVES = 115, WALLET_STATE = 116, SURPLUS_SOLD = 117, LOBBY_STATE = 118, DISK_PLAYERS = 119, BANLIST_STATE = 120, IMAGE_CHUNK = 121, MILLENNIUM_STATE = 122, MILLENNIUM_WEARERS = 123, CONFIG_SAVE = 124, CONFIG_STATE = 125, TUTORIAL_STATE = 141;
     static final int DUEL_OPENED = 100, DUEL_SNAPSHOT = 101, DUEL_PROMPT = 102, ACTION_REJECTED = 103, DUEL_CLOSED = 104;
 
     // ===================================================================== messages
@@ -294,7 +294,7 @@ public final class ProtocolCodec {
             case Action.Select se -> w.varInt(11).intList(se.uids());
             case Action.ActivatePendulumScale ps -> w.varInt(12).varInt(ps.handUid()).varInt(ps.zone());
             case Action.ProcedureSummon pr -> w.varInt(13).varInt(pr.extraUid()).intList(pr.materialUids()).varInt(pr.zone());
-            case Action.PendulumSummon pe -> w.varInt(14).intList(pe.uids());
+            case Action.PendulumSummon pe -> w.varInt(14).intList(pe.uids()).intList(pe.zones());
         }
     }
 
@@ -314,7 +314,7 @@ public final class ProtocolCodec {
             case 11 -> new Action.Select(r.intList());
             case 12 -> new Action.ActivatePendulumScale(r.varInt(), r.varInt());
             case 13 -> new Action.ProcedureSummon(r.varInt(), r.intList(), r.varInt());
-            case 14 -> new Action.PendulumSummon(r.intList());
+            case 14 -> new Action.PendulumSummon(r.intList(), r.intList());
             default -> throw new ProtocolException("unknown action");
         };
     }
@@ -394,9 +394,10 @@ public final class ProtocolCodec {
             case DuelEvent.Declared q -> w.varInt(31).varInt(q.player()).string(q.optionKey());
             case DuelEvent.LevelIncreased l -> w.varInt(32).varInt(l.uid());
             case DuelEvent.TributedForCost t -> w.varInt(36).varInt(t.uid()).varInt(t.player()).varInt(t.sourceUid());
-            case DuelEvent.ReturnedByEffect x -> w.varInt(34).varInt(x.uid()).enumOrNull(x.from()).varInt(x.controller()).bool(x.faceUp());
+            case DuelEvent.ReturnedByEffect x -> w.varInt(34).varInt(x.uid()).enumOrNull(x.from()).varInt(x.controller()).bool(x.faceUp()).varInt(x.byPlayer());
             case DuelEvent.MaterialDetached m -> w.varInt(35).varInt(m.xyzUid());
             case DuelEvent.AttackRedirected x -> w.varInt(37).varInt(x.attackerUid()).varInt(x.targetUid());
+            case DuelEvent.GraveByCardEffect g -> w.varInt(38).varInt(g.uid()).enumOrNull(g.from());
         }
     }
 
@@ -437,9 +438,10 @@ public final class ProtocolCodec {
             case 31 -> new DuelEvent.Declared(r.varInt(), r.string());
             case 32 -> new DuelEvent.LevelIncreased(r.varInt());
             case 36 -> new DuelEvent.TributedForCost(r.varInt(), r.varInt(), r.varInt());
-            case 34 -> new DuelEvent.ReturnedByEffect(r.varInt(), r.enumValue(ZoneType.class), r.varInt(), r.bool());
+            case 34 -> new DuelEvent.ReturnedByEffect(r.varInt(), r.enumValue(ZoneType.class), r.varInt(), r.bool(), r.varInt());
             case 35 -> new DuelEvent.MaterialDetached(r.varInt());
             case 37 -> new DuelEvent.AttackRedirected(r.varInt(), r.varInt());
+            case 38 -> new DuelEvent.GraveByCardEffect(r.varInt(), r.enumValue(ZoneType.class));
             default -> throw new ProtocolException("unknown event");
         };
     }

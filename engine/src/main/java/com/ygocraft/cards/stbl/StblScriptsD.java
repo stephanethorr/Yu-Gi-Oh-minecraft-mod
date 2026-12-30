@@ -170,9 +170,9 @@ final class StblScriptsD {
 
     /** « Send 1 face-up [Attribute] "Genex" monster you control to the GY ». */
     private static Cost sendGenex(Attribute a) {
-        return Cost.choose("ygocraft.select.send_field", ctx -> me(ctx).monsters().stream()
+        return Cost.sending(Cost.choose("ygocraft.select.send_field", ctx -> me(ctx).monsters().stream()
                         .filter(c -> c.isFaceUp() && genex(c) && ctx.hasAttribute(c, a)).toList(), 1,
-                (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard));
+                (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard)));
     }
 
     private static void genex(CardScriptRegistry r) {

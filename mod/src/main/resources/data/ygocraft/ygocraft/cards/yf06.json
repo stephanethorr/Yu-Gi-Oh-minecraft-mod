@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "YF06",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-29",
+  "cards": [
+    {
+      "id": 39765958,
+      "set_number": "YF06-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Hot Red Dragon Archfiend",
+        "fr": "Bouillant Dragon Rouge Archdémon"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "level": 8,
+      "atk": 3000,
+      "def": 2000,
+      "text": {
+        "en": "1 Tuner + 1 or more non-Tuner monsters\nOnce per turn, during your Main Phase 1: You can destroy all other face-up Attack Position monsters on the field. Monsters other than this card cannot attack the turn you activate this effect.",
+        "fr": "1 Syntoniseur + 1+ monstre non-Syntoniseur\nUne fois par tour, durant votre Main Phase 1 : vous pouvez détruire tous les autres monstres en Position d'Attaque face recto sur le Terrain. Les autres monstres ne peuvent pas attaquer le tour où vous activez cet effet."
+      },
+      "image": {
+        "id": 39765958
+      }
+    }
+  ]
+}

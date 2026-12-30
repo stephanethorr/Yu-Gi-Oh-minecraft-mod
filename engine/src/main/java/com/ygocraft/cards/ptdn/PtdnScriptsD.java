@@ -50,7 +50,7 @@ final class PtdnScriptsD {
         // Rainbow Path
         add(r, SimpleScript.of(7617253L, act()
                 .condition(ctx -> attackDeclaredByOpponent(ctx) && !stored(ctx).isEmpty())
-                .cost(Cost.choose("ygocraft.select.send_to_graveyard", PtdnScriptsD::stored, 1, (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard)))
+                .cost(Cost.sending(Cost.choose("ygocraft.select.send_to_graveyard", PtdnScriptsD::stored, 1, (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard))))
                 .target(Targeting.exactly(1, (ctx, c) -> c == ctx.attacker()))
                 .resolve(ctx -> {
                     if (!ctx.isStillValidTarget(ctx.target(0))) return;
@@ -111,9 +111,9 @@ final class PtdnScriptsD {
         add(r, SimpleScript.of(92773018L, act().build(),
                 EffectDefinition.builder("technology", EffectType.QUICK).destroysTargets().threatensMonsters()
                         .condition(ctx -> up(ctx.source()) && attackDeclaredByOpponent(ctx))
-                        .cost(Cost.choose("ygocraft.select.send_to_graveyard", ctx -> me(ctx).monsters().stream().filter(m -> m.isFaceUp()
+                        .cost(Cost.sending(Cost.choose("ygocraft.select.send_to_graveyard", ctx -> me(ctx).monsters().stream().filter(m -> m.isFaceUp()
                                 && (Filters.hasName(m, "Cyber Dragon") || m.data.monster().frame() == MonsterFrame.FUSION
-                                && m.data.text().contains("\"Cyber Dragon\""))).toList(), 1, (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard)))
+                                && m.data.text().contains("\"Cyber Dragon\""))).toList(), 1, (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard))))
                         .target(Targeting.exactly(1, (ctx, c) -> c == ctx.attacker()))
                         .resolve(ctx -> { if (up(ctx.source()) && ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0)); }).build()));
 

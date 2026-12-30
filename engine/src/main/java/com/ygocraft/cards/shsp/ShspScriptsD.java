@@ -77,7 +77,7 @@ final class ShspScriptsD {
         // Battlin' Boxing Spirits : la carte du dessus est un coût, la cible vient après
         add(r, 36916401L, on("activate", EffectType.CARD_ACTIVATION).specialSummons().hardOncePerTurn()
                 .condition(ctx -> me(ctx).freeMonsterZone() >= 0 && !me(ctx).deck().isEmpty())
-                .cost(Cost.of(ctx -> !me(ctx).deck().isEmpty(), ctx -> ctx.sendTopOfDeckToGraveyard(ctx.controller(), 1)))
+                .cost(Cost.milling(1, Cost.of(ctx -> !me(ctx).deck().isEmpty(), ctx -> ctx.sendTopOfDeckToGraveyard(ctx.controller(), 1))))
                 .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller()
                         && c.data.isMonster() && boxer(c) && ctx.canBeSpecialSummoned(c, BattlePosition.FACE_UP_DEFENSE)).chosenAfterCost())
                 .resolve(ctx -> {

@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "J1408",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-29",
+  "cards": [
+    {
+      "id": 77498348,
+      "set_number": "JUMP-EN069",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Black Luster Soldier - Envoy of the Evening Twilight",
+        "fr": "Soldat du Lustre Noir - Émissaire du Crépuscule"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 8,
+      "atk": 3000,
+      "def": 2500,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must be Special Summoned (from your hand) by banishing all LIGHT monsters or all DARK monsters from your GY, while you have an equal number of each in your GY. While face-up on the field, this card is also LIGHT-Attribute. When this card is Special Summoned: You can activate the appropriate effect, based on the Attribute of the monsters banished for the Special Summon. You cannot conduct your Battle Phase the turn you activate this effect.\n● LIGHT: Target 1 monster on the field; banish it.\n● DARK: Banish 1 random card from your opponent's hand face-down, until your opponent's End Phase.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Uniquement Invocable Spécialement (depuis votre main) en bannissant tous les monstres LUMIÈRE ou tous les monstres TÉNÈBRES depuis votre Cimetière, tant que vous avez un nombre égal de chacun dans votre Cimetière. Tant que cette carte est face recto sur le Terrain, elle est aussi LUMIÈRE. Lorsque cette carte est Invoquée Spécialement : vous pouvez activer l'effet approprié, selon l'Attribut des monstres bannis pour l'Invocation Spéciale. Vous ne pouvez pas mener votre Battle Phase le tour où vous activez cet effet.\n●LUMIÈRE : Ciblez 1 monstre sur le Terrain ; bannissez-le.\n●TÉNÈBRES : Jusqu'à la End Phase de votre adversaire, bannissez face verso 1 carte au hasard depuis la main de votre adversaire."
+      },
+      "image": {
+        "id": 77498348
+      }
+    }
+  ]
+}

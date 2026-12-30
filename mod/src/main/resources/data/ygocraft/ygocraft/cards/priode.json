@@ -1,0 +1,101 @@
+{
+  "format": 1,
+  "set": "PRIODE",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-27",
+  "cards": [
+    {
+      "id": 47741109,
+      "set_number": "PRIO-ENDE1",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Sylvan Snapdrassinagon",
+        "fr": "Snapdrassinagon Sylvan"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "plant",
+      "level": 1,
+      "atk": 900,
+      "def": 400,
+      "text": {
+        "en": "If this card is sent from the field or the hand to the Graveyard: You can excavate the top card of your Deck, and if it is a Plant-Type monster, send it to the Graveyard. Otherwise, place it on the bottom of your Deck. If this card is excavated from the Deck and sent to the Graveyard by a card effect: You can excavate the top card of your Deck, and if it is a Plant-Type monster, send it to the Graveyard. Otherwise, place it on the bottom of your Deck.",
+        "fr": "Si cette carte est envoyée depuis le Terrain ou la main au Cimetière : vous pouvez dévoiler la carte du dessus de votre Deck, et si c'est un monstre de Type Plante, envoyez-la au Cimetière. Sinon, placez-la au-dessous de votre Deck. Si cette carte est dévoilée depuis le Deck et envoyée au Cimetière par un effet de carte : vous pouvez dévoiler la carte du dessus de votre Deck, et si c'est un monstre de Type Plante, envoyez-la au Cimetière. Sinon, placez-la au-dessous de votre Deck."
+      },
+      "image": {
+        "id": 47741109
+      }
+    },
+    {
+      "id": 47594939,
+      "set_number": "PRIO-ENDE2",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "And the Band Played On",
+        "fr": "Et le Groupe Continua de Jouer"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Neither player can Special Summon monsters with the same Level as those they control. Neither player can Special Summon monsters with the same Rank as those they control.",
+        "fr": "Aucun joueur ne peut Invoquer Spécialement de monstres du même Niveau que ceux qu'il contrôle. Aucun joueur ne peut Invoquer Spécialement de monstres du même Rang que ceux qu'il contrôle."
+      },
+      "image": {
+        "id": 47594939
+      }
+    },
+    {
+      "id": 97750534,
+      "set_number": "PRIO-ENDE3",
+      "rarity": "super_rare",
+      "name": {
+        "en": "The Agent of Entropy - Uranus",
+        "fr": "Uranus, Agent du Désordre"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "DARK",
+      "race": "fairy",
+      "level": 5,
+      "atk": 2200,
+      "def": 1200,
+      "text": {
+        "en": "If \"The Sanctuary in the Sky\" is on the field, you can Special Summon this card (from your hand). Once per turn: You can send 1 \"The Agent\" monster from your Deck to the Graveyard, and if you do, this card's Level becomes the Level of the monster sent to the Graveyard by this effect.",
+        "fr": "Si \"Le Sanctuaire Céleste\" est sur le Terrain, vous pouvez Invoquer Spécialement cette carte (depuis votre main). Une fois par tour : vous pouvez envoyer 1 monstre \"Agent\" depuis votre Deck au Cimetière, et si vous le faites, le Niveau de cette carte devient le Niveau du monstre envoyé au Cimetière par cet effet."
+      },
+      "image": {
+        "id": 97750534
+      }
+    },
+    {
+      "id": 58695102,
+      "set_number": "PRIO-ENDE4",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Re-Cover",
+        "fr": "Re-Couvrement"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "EARTH",
+      "race": "psychic",
+      "level": 1,
+      "atk": 700,
+      "def": 300,
+      "text": {
+        "en": "If this card is in the Graveyard and your opponent has 5 or more cards in their Extra Deck than you do: You can pay 2000 LP; Special Summon this card, but banish it when it leaves the field. You can only use this effect of \"Re-Cover\" once per turn.",
+        "fr": "Si cette carte est dans le Cimetière et que votre adversaire a min. 5 cartes de plus dans son Extra Deck que vous : vous pouvez payer 2000 LP ; Invoquez Spécialement cette carte, mais bannissez-la lorsqu'elle quitte le Terrain. Vous ne pouvez utiliser cet effet de \"Re-Couvrement\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 58695102
+      }
+    }
+  ]
+}

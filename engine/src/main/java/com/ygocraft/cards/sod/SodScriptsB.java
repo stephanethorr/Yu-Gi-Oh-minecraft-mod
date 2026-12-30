@@ -70,7 +70,7 @@ final class SodScriptsB {
         // Dragon" from your hand.
         add(r, SimpleScript.of(36262024L, EffectDefinition.builder("chick", EffectType.IGNITION).specialSummons()
                 .condition(ctx -> faceUp(ctx.source()) && !handNamed(ctx, "Red-Eyes Black Dragon").isEmpty())
-                .cost(EffectParts.Cost.of(ctx -> faceUp(ctx.source()), ctx -> ctx.sendToGraveyard(ctx.source())))
+                .cost(EffectParts.Cost.sending(EffectParts.Cost.of(ctx -> faceUp(ctx.source()), ctx -> ctx.sendToGraveyard(ctx.source()))))
                 .resolve(ctx -> {
                     List<CardInstance> options = handNamed(ctx, "Red-Eyes Black Dragon");
                     if (options.isEmpty() || ctx.state().player(ctx.controller()).freeMonsterZone() < 0) return;

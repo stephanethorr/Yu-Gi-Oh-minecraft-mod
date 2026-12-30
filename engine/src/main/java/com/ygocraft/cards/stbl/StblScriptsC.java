@@ -118,7 +118,7 @@ final class StblScriptsC {
                     return blackwing(mine) && (mine.zone() == ZoneType.MONSTER_ZONE ? mine.controller() : ctx.controllerWhenItLeftTheField(mine)) == ctx.controller()
                             && foe.zone() == ZoneType.MONSTER_ZONE && foe.controller() == ctx.opponent();
                 })
-                .cost(Cost.of(ctx -> ctx.source().zone() == ZoneType.HAND, ctx -> ctx.sendToGraveyard(ctx.source())))
+                .cost(Cost.sending(Cost.of(ctx -> ctx.source().zone() == ZoneType.HAND, ctx -> ctx.sendToGraveyard(ctx.source()))))
                 .resolve(ctx -> ctx.inflictDamage(ctx.opponent(), 1000)));
 
         // Blackwing - Aurora the Northern Lights
@@ -212,8 +212,8 @@ final class StblScriptsC {
                 equipFromGrave("equip", on("equip", TRIGGER).when((ctx, e) -> summonedSelf(ctx, e, SummonType.SYNCHRO)), 1, lowDragon),
                 on("double", IGNITION).oncePerTurn()
                         .condition(ctx -> monsterUp(ctx.source()))
-                        .cost(Cost.choose("ygocraft.select.send_field", ctx -> equipsOf(ctx, ctx.source()), 1,
-                                (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard)))
+                        .cost(Cost.sending(Cost.choose("ygocraft.select.send_field", ctx -> equipsOf(ctx, ctx.source()), 1,
+                                (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard))))
                         .resolve(ctx -> {
                             if (monsterUp(ctx.source())) ctx.setFinalAtkThisTurn(ctx.source(), 2 * ctx.effectiveAtk(ctx.source()));
                         }));
@@ -269,10 +269,10 @@ final class StblScriptsC {
         // Dragunity Knight - Trident
         add(r, 80159717L, on("trident", IGNITION).oncePerTurn()
                 .condition(ctx -> monsterUp(ctx.source()) && !ctx.state().player(ctx.opponent()).extraDeck().isEmpty())
-                .cost(Cost.chooseUpTo("ygocraft.select.send_field",
+                .cost(Cost.sending(Cost.chooseUpTo("ygocraft.select.send_field",
                         ctx -> ctx.state().allCards().stream().filter(c -> c.zone().isOnField() && c.controller() == ctx.controller()).toList(),
                         ctx -> Math.min(3, ctx.state().player(ctx.opponent()).extraDeck().size()),
-                        (ctx, chosen) -> { ctx.setCostValue(chosen.size()); chosen.forEach(ctx::sendToGraveyard); }))
+                        (ctx, chosen) -> { ctx.setCostValue(chosen.size()); chosen.forEach(ctx::sendToGraveyard); })))
                 .resolve(ctx -> {
                     List<CardInstance> extra = List.copyOf(ctx.state().player(ctx.opponent()).extraDeck());
                     if (extra.isEmpty()) return;

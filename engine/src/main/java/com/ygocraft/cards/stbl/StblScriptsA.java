@@ -293,10 +293,10 @@ final class StblScriptsA {
                         .condition(ctx -> ctx.source().zone() == ZoneType.SPELL_TRAP_ZONE && ctx.source().isFaceUp()
                                 && ctx.cardCounter(ctx.source(), ANATOMY) > 0
                                 && ctx.state().player(ctx.controller()).deck().size() >= ctx.cardCounter(ctx.source(), ANATOMY))
-                        .cost(Cost.of(ctx -> ctx.cardCounter(ctx.source(), ANATOMY) > 0, ctx -> {
+                        .cost(Cost.sending(Cost.of(ctx -> ctx.cardCounter(ctx.source(), ANATOMY) > 0, ctx -> {
                             ctx.setCostValue(ctx.cardCounter(ctx.source(), ANATOMY));
                             ctx.sendToGraveyard(ctx.source());
-                        }))
+                        })))
                         .resolve(ctx -> ctx.draw(ctx.controller(), ctx.costValue())));
 
         // Karakuri Trick House
@@ -476,10 +476,10 @@ final class StblScriptsA {
         add(r, 7811875L, on("activate", CARD_ACTIVATION).threatensMonsters(MonsterThreat.NEGATED_MONSTER)
                 .condition(ctx -> ctx.respondingTo() == null && !ctx.beingSummoned().isEmpty()
                         && ctx.beingSummoned().stream().allMatch(c -> c.controller() == ctx.opponent()))
-                .cost(Cost.choose("ygocraft.select.send_to_graveyard",
+                .cost(Cost.sending(Cost.choose("ygocraft.select.send_to_graveyard",
                         ctx -> ctx.state().player(ctx.controller()).monsters().stream()
                                 .filter(c -> c.isFaceUp() && c.data.isMonster() && c.data.monster().frame() == MonsterFrame.SYNCHRO).toList(),
-                        1, (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard)))
+                        1, (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard))))
                 .resolve(ctx -> {
                     List.copyOf(ctx.beingSummoned()).forEach(ctx::negateSummon);
                     int turn = ctx.state().turnNumber();
@@ -518,7 +518,7 @@ final class StblScriptsA {
         add(r, 67750322L, on("meister", QUICK).fromHand()
                 .condition(ctx -> ctx.source().zone() == ZoneType.HAND && ctx.respondingTo() != null
                         && ctx.respondingTo().controller() == ctx.opponent() && ctx.activatedFromGraveyard(ctx.respondingTo()))
-                .cost(Cost.of(ctx -> ctx.source().zone() == ZoneType.HAND, ctx -> ctx.sendToGraveyard(ctx.source())))
+                .cost(Cost.sending(Cost.of(ctx -> ctx.source().zone() == ZoneType.HAND, ctx -> ctx.sendToGraveyard(ctx.source()))))
                 .resolve(ctx -> { if (ctx.respondingTo() != null) ctx.negateEffect(ctx.respondingTo()); }));
 
         // Creation Resonator

@@ -389,6 +389,8 @@ class SoiBatchBTest {
         assertTrue(summon(d, 0, disciple).accepted());
         answer(d, "ygocraft.select.declare_attribute", Attribute.DARK.ordinal());
         d.settle();
+        assertTrue(d.e.viewFor(1).markersOf(disciple.uid).stream()
+                .anyMatch(m -> m.key().equals("shown_declared") && m.value() == 1 << Attribute.DARK.ordinal()), "Attributs déclarés affichés");
         d.toBattle(3);
         attack(d, 0, disciple, jinzo);
         d.settle();

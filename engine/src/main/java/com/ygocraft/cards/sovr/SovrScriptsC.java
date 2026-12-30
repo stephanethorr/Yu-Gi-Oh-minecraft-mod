@@ -119,8 +119,8 @@ final class SovrScriptsC {
                         }));
         // Reptilianne Medusa — envoyez 1 carte de la main ; 1 monstre adverse tombe à 0 ATK et ne change plus de position.
         add(r, 89810518L, on("petrify", IGNITION)
-                .cost(Cost.choose("ygocraft.select.send_to_graveyard", ctx -> me(ctx).hand(), 1,
-                        (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard)))
+                .cost(Cost.sending(Cost.choose("ygocraft.select.send_to_graveyard", ctx -> me(ctx).hand(), 1,
+                        (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard))))
                 .target(Targeting.exactly(1, Filters.faceUpMonster().and(Filters.controlledByOpponent())))
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);

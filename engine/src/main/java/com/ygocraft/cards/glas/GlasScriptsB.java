@@ -65,7 +65,7 @@ public final class GlasScriptsB {
     }
 
     /** Invoque {@code n} Gladiator Beast du Deck (autant qu'il y a de place) : toutes les questions d'abord. */
-    private static void callFromDeck(EffectContext ctx, String self, int n) {
+    public static void callFromDeck(EffectContext ctx, String self, int n) {
         List<CardInstance> options = summonable(ctx, fromDeck(ctx, self), c -> true);
         int count = Math.min(Math.min(n, options.size()), (int) ctx.freeMonsterZoneCodes().stream().filter(z -> z / 5 == ctx.controller()).count());
         if (count > 0) {

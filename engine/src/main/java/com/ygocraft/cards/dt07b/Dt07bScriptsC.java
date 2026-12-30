@@ -412,10 +412,10 @@ final class Dt07bScriptsC {
                 on("burn", QUICK).inflictsDamage(DamageThreat.OPPONENT)
                         .condition(ctx -> ctx.source().zone() == ZoneType.SPELL_TRAP_ZONE && ctx.source().isFaceUp()
                                 && ctx.state().phase() == Phase.STANDBY && ctx.cardCounter(ctx.source(), COUNTER) > 0)
-                        .cost(Cost.of(ctx -> true, ctx -> {
+                        .cost(Cost.sending(Cost.of(ctx -> true, ctx -> {
                             ctx.setCostValue(ctx.cardCounter(ctx.source(), COUNTER));
                             ctx.sendToGraveyard(ctx.source());
-                        }))
+                        })))
                         .resolve(ctx -> ctx.inflictDamage(ctx.opponent(), 1000 * ctx.costValue())));
 
         // One-Shot Wand — Magicien équipé +800 ; après son combat : détruisez-la et piochez 1.
@@ -461,9 +461,9 @@ final class Dt07bScriptsC {
                 rule("no_ss", RestrictionKind.CANNOT_BE_SPECIAL_SUMMONED, Filters.self()),
                 on("hypnotize", IGNITION).oncePerTurn()
                         .condition(ctx -> up(ctx.source()) && ctx.source().position().isAttack())
-                        .cost(Cost.choose("ygocraft.select.send_to_graveyard",
+                        .cost(Cost.sending(Cost.choose("ygocraft.select.send_to_graveyard",
                                 ctx -> ctx.state().player(ctx.controller()).hand().stream().filter(c -> c.data.isMonster()).toList(), 1,
-                                (ctx, chosen) -> ctx.sendToGraveyard(chosen.getFirst())))
+                                (ctx, chosen) -> ctx.sendToGraveyard(chosen.getFirst()))))
                         .target(Targeting.exactly(1, (ctx, c) -> up(c) && c.controller() == ctx.opponent()
                                 && c.position().isDefense() && ctx.controlCanChange()))
                         .resolve(ctx -> {

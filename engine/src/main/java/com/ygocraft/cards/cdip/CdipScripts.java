@@ -44,7 +44,7 @@ public final class CdipScripts {
     }
 
     /** Colonne vue par le joueur 0 (les terrains sont en miroir) ; -1 hors des 5 zones principales. */
-    static int column(com.ygocraft.engine.state.CardInstance c) {
+    public static int column(com.ygocraft.engine.state.CardInstance c) {
         var z = c.zone();
         if (z != com.ygocraft.engine.state.ZoneType.MONSTER_ZONE && z != com.ygocraft.engine.state.ZoneType.SPELL_TRAP_ZONE || c.sequence() > 4) return -1;
         return c.controller() == 0 ? c.sequence() : 4 - c.sequence();

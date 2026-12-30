@@ -81,6 +81,8 @@ public interface EffectContext {
      * détruite à sa place (EDOPro : un substitut ne fait pas partie du groupe détruit).
      */
     void destroyAll(List<CardInstance> cards);
+    /** Même destruction simultanée, les cartes détruites étant bannies (« destroy …, and if you do, banish them »). */
+    void destroyAndBanishAll(List<CardInstance> cards);
     void sendToGraveyard(CardInstance c);
     /** Détruit une carte de la main ou du Deck (ex. Chain Destruction) ; sur le Terrain, comme {@link #destroy}. */
     boolean destroyAnywhere(CardInstance c);
@@ -117,6 +119,8 @@ public interface EffectContext {
     boolean hideAmong(CardInstance monster, List<CardInstance> fromDeck);
     /** Des monstres peuvent-ils être mis face verso en ce moment (pas de Light of Intervention) ? */
     boolean faceDownAllowed();
+    /** {@link #changePosition} le retournerait-il face verso ? (à demander avant de modifier : « then you can … ») */
+    boolean canBeTurnedFaceDown(CardInstance c);
     /** Vos monstres détruits au combat ce tour-ci et toujours dans votre Cimetière. */
     List<CardInstance> myMonstersDestroyedByBattleThisTurn();
     /** Le lot d'événements qui déclenche (condition, cibles et résolution d'un TRIGGER) : {@link #recentEvents} n'est à jour qu'ensuite. */
@@ -138,6 +142,8 @@ public interface EffectContext {
     void applyOutsideChain(EffectParts.Resolution r);
     /** Cette carte a-t-elle été envoyée à votre Cimetière par un effet de l'adversaire ce tour-ci (et y est-elle encore) ? */
     boolean sentToGraveyardByOpponentThisTurn(CardInstance c);
+    /** Ce monstre n'est pas interdit d'attaque directe (Doble Passe). */
+    boolean mayAttackDirectly(CardInstance c);
     /** La carte (si elle n'a pas bougé) revient dans la main de son propriétaire à la fin de ce tour. */
     void returnToHandAtEndOfTurn(CardInstance c);
     /** La carte (si elle est toujours au Cimetière) est Invoquée Spécialement à la Standby Phase du prochain tour de {@code player}. */
@@ -152,6 +158,12 @@ public interface EffectContext {
     boolean canBeSpecialSummonedWithout(CardInstance c, CardInstance gone);
     /** Ce monstre du Terrain y est-il arrivé par Invocation Spéciale ? */
     boolean wasSpecialSummoned(CardInstance c);
+    /** Ce monstre (l'exemplaire présent) a-t-il été Invoqué par Pendule ? */
+    boolean wasPendulumSummoned(CardInstance c);
+    /** Échelle Pendule actuelle. */
+    int pendulumScale(CardInstance c);
+    /** La dernière destruction par effet de la carte {@code uid} venait-elle de {@code by} (Hypnosister) ? */
+    boolean destroyedByEffectOf(int uid, CardInstance by);
     /** Ce monstre a-t-il été Invoqué par sa propre procédure depuis la main (Gilasaurus) ? */
     boolean summonedByOwnProcedure(CardInstance c);
     /** Votre carte a-t-elle été détruite dans la zone Monstre par une carte de l'adversaire ce tour-ci (et est-elle au Cimetière) ? */
@@ -187,6 +199,10 @@ public interface EffectContext {
     boolean canReachGraveyard(CardInstance c);
     /** Annule l'attaque en cours. @return false s'il n'y en a plus */
     boolean negateAttack();
+    /** Nombre de fois que {@code player} a subi des dommages de combat ce tour-ci (Don Thousand's Throne). */
+    int battleDamageTimesThisTurn(int player);
+    /** « This card can attack again in a row » : perdu si un autre monstre attaque entre-temps. */
+    void attackAgainInARow(CardInstance c);
     /** L'attaque en cours de ce monstre s'arrête sans être « annulée » : il « ne peut pas attaquer » (Vain Betrayer). */
     void stopAttackOf(CardInstance attacker);
 
@@ -224,12 +240,17 @@ public interface EffectContext {
     boolean anotherMonsterAttackedThisBattlePhase(CardInstance c);
     /** Ce monstre a-t-il été Invoqué ce tour-ci (n'importe quelle Invocation, pas une Pose) ? */
     boolean summonedThisTurn(CardInstance c);
+    /** Invoqué Normalement (Sacrifice compris) ou Spécialement ce tour-ci ; une Invocation Flip ne compte pas (Cloudcastle). */
+    boolean normalOrSpecialSummonedThisTurn(CardInstance c);
     /** Attribut actuel du monstre (Scroll of Bewitchment compris). */
     com.ygocraft.engine.card.Attribute attribute(CardInstance c);
     /** « Also treated as … » compris (Elemental Mistress Doriado) : à utiliser pour tout test d'Attribut, jamais {@code attribute(c) ==}. */
     boolean hasAttribute(CardInstance c, com.ygocraft.engine.card.Attribute a);
     /** « becomes that Attribute » : cette carte seulement, jusqu'à la fin du tour ou tant qu'elle reste face recto. */
     void changeAttribute(CardInstance c, com.ygocraft.engine.card.Attribute a, boolean thisTurnOnly);
+    /** Attributs d'origine différents parmi les Matériels de ce Type utilisés pour son Invocation Synchro (Baxia). */
+    int synchroMaterialAttributeCount(CardInstance synchro, com.ygocraft.engine.card.MonsterRace race);
+
     /** Un Matériel non-Syntoniseur de l'Invocation Synchro de ce monstre avait cet Attribut (Genex Ally Triarm). */
     boolean synchroUsedAttribute(CardInstance synchro, com.ygocraft.engine.card.Attribute a);
     /** Cartes bannies par la procédure d'Invocation de ce monstre, encore bannies, avec leur position d'avant (D.D. Sprite). */
@@ -282,6 +303,9 @@ public interface EffectContext {
 
     /** Rend ces zones inutilisables tant que {@code card} reste là où elle est (face recto et non annulée sur le Terrain). */
     void blockMonsterZones(CardInstance card, List<Integer> codes);
+
+    /** Rend ces zones inutilisables tant que {@code while_} reste vraie ; une fois fausse, le blocage disparaît pour de bon. */
+    void blockMonsterZonesWhile(CardInstance card, List<Integer> codes, java.util.function.Predicate<com.ygocraft.engine.state.DuelState> while_);
     /**
      * Bannit un monstre jusqu'à la prochaine Standby Phase de {@code player} : il revient dans SA zone, inutilisable
      * en attendant, dans la même position (ce n'est pas une Invocation).
@@ -462,6 +486,12 @@ public interface EffectContext {
      * @return true si le monstre a été Invoqué
      */
     boolean fusionSummon(CardInstance fusion, List<CardInstance> materials);
+    /** {@code c} est-il insensible à l'effet de la carte source (un tel monstre ne peut pas être emprunté comme Matériel) ? */
+    boolean unaffectedByThisEffect(CardInstance c);
+    /** Matériels permis en plus de la main et du Terrain pour les Invocations Fusion de cet effet (Deck, monstre adverse). */
+    void lendFusionMaterials(java.util.Collection<CardInstance> lent);
+    /** {@link #canBeSpecialSummonedFromExtra} pour une Invocation Fusion (« Must first be Fusion Summoned » permis). */
+    boolean canBeFusionSummoned(CardInstance c);
     /** Invocation Fusion avec des Matériels {@code sent} déjà envoyés au Cimetière par un effet (Future Fusion). */
     /** « Special Summoned with "Dark Fusion" » : matériels (Terrain, main, ou Cimetière si bannis) envoyés vers {@code materialsTo}. */
     boolean darkFusionSummon(CardInstance fusion, List<CardInstance> materials, com.ygocraft.engine.state.ZoneType materialsTo);
@@ -689,6 +719,12 @@ public interface EffectContext {
     /** Combat entre ces deux monstres hors déclaration d'attaque, dommages compris (Equip Shot). */
     void forcedBattle(CardInstance attacker, CardInstance target);
 
+    /**
+     * Calcul des dommages entre ces deux monstres pendant la résolution, sans déclaration d'attaque (EDOPro : CalculateDamage,
+     * Last Counter). @return false si l'attaquant n'est pas en Position d'Attaque ou si les deux sont du même camp
+     */
+    boolean calculateBattle(CardInstance attacker, CardInstance target);
+
     enum Until { END_OF_DAMAGE_CALCULATION, END_OF_DAMAGE_STEP, END_OF_BATTLE_PHASE, END_OF_TURN, END_OF_NEXT_TURN,
         /** « until the end of the next Damage Step that monster attacks or is attacked » (Gauntlet Warrior) */
         END_OF_NEXT_BATTLE,
@@ -723,6 +759,11 @@ public interface EffectContext {
      * et auras déjà en place sont effacées pour ce tour, celles appliquées ensuite s'ajoutent.
      */
     void setFinalAtkThisTurn(CardInstance c, int value);
+    /**
+     * « Its ATK becomes N until the end of the Damage Step » (Lionhearted Locomotive) : comme {@link #setFinalAtkThisTurn}
+     * (auras antérieures ignorées, postérieures ajoutées), et les modifications antérieures du monstre sont perdues.
+     */
+    void setFinalAtkUntilDamageStepEnds(CardInstance c, int value);
     /** « Its ATK becomes N, until the end of turn {@code lastTurn} » (Ghostrick Ghoul). */
     void setFinalAtkUntilTurn(CardInstance c, int value, int lastTurn);
     /** « Reduce its Rank by n » : tant qu'il reste face recto sur le Terrain. */
@@ -731,6 +772,8 @@ public interface EffectContext {
     boolean specialSummonedOtherRaceThisTurn(int player, com.ygocraft.engine.card.MonsterRace race);
     /** {@code player} a-t-il Invoqué Spécialement ce tour un monstre hors de l'archétype (même parti depuis) ? */
     boolean specialSummonedOutsideArchetypeThisTurn(int player, String archetype);
+    /** Compteur : les monstres détruits au combat par ce monstre sont mélangés au Deck (Dracocension). */
+    String VICTIMS_TO_DECK_COUNTER = "victims_to_deck";
     /** Clé de compteur : ce monstre a été Invoqué / Posé Normalement (Sinister Yorishiro). */
     String NORMAL_SUMMONED_COUNTER = "normal_summoned";
     /** Clé de compteur : ce monstre a été retourné face verso depuis son arrivée (Giganticastle perd son bonus). */
@@ -792,10 +835,15 @@ public interface EffectContext {
 
     /** Met ce monstre face recto dans la Zone Magie &amp; Piège de son propriétaire, comme Magie Continue (Crystal Blessing). */
     boolean placeAsSpell(CardInstance c);
+    /** « Activez 1 Magie de Terrain depuis votre Deck » : cette carte peut-elle l'être (interdictions, coût, « 1 par tour ») ? */
+    boolean canActivateFieldSpell(CardInstance c);
     /** Active cette Magie de Terrain depuis le Deck (Last Resort) ; faux si ce n'est pas permis. */
     boolean activateFieldSpell(CardInstance c);
     /** Les dommages de combat subis par {@code player} sont divisés par deux pour ce combat (Rainbow Ruins). */
     void halveBattleDamage(int player);
+
+    /** Forbidden Scripture : jusqu'à la fin de cette Damage Step, les autres effets du Terrain sont annulés et le calcul utilise l'ATK/DEF d'origine. */
+    void negateFieldAndUseOriginalStatsThisBattle();
     /** Cette carte a été Sacrifiée ce tour ; {@code byEffect} : seulement par un effet ou son coût (Lich Lord). */
     boolean tributedThisTurn(CardInstance c, boolean byEffect);
     /** La carte vient de quitter sa zone parce qu'elle a été Sacrifiée (et n'a pas rebougé depuis). */
@@ -854,6 +902,9 @@ public interface EffectContext {
     /** L'effet de {@code link} devient {@code effect}, sans cible, résolu avec le contrôleur de ce maillon (Dark Deal). */
     void replaceEffect(com.ygocraft.engine.chain.ChainLink link, EffectParts.Resolution effect);
 
+    /** {@link #replaceEffect} par un effet qui détruit des Magies/Pièges (Artifact Durendal). */
+    void replaceEffectDestroyingSpellTraps(com.ygocraft.engine.chain.ChainLink link, EffectParts.Resolution effect);
+
     /** {@code material}, dans votre Cimetière, a servi à l'Invocation Fusion de {@code fusion}, qui vient de quitter le Terrain (Branch!). */
     boolean wasFusionMaterialOf(CardInstance material, CardInstance fusion);
 
@@ -901,6 +952,8 @@ public interface EffectContext {
 
     /** Tailor of the Fickle : la Carte d'Équipement passe à {@code monster} si c'est une cible correcte. @return true si fait */
     boolean moveEquip(CardInstance equipCard, CardInstance monster);
+    /** « Cannot be equipped by other ways » : aucun effet ne déplace ni ne pose cette Carte d'Équipement. */
+    boolean equipLocked(CardInstance equipCard);
 
     /** Cible correcte pour cette Carte d'Équipement (filtre de son activation ; pour un monstre Union, celui de son effet d'Union) ? */
     boolean canEquipTo(CardInstance equipCard, CardInstance monster);
@@ -1173,6 +1226,8 @@ public interface EffectContext {
 
     /** Nombre de Cartes Équipement attachées à ce monstre quand il a quitté le Terrain (Vylon Vanguard). */
     int equipsWhenItLeftTheField(CardInstance c);
+    /** Un monstre (face recto, traité comme Équipement) était équipé à {@code c} quand il a quitté le Terrain (Vampire Vamp). */
+    boolean hadMonsterEquipWhenItLeftTheField(CardInstance c);
 
     /** Contrôleur de cette carte quand elle a quitté le Terrain pour la dernière fois (EDOPro {@code GetPreviousControler}). */
     int controllerWhenItLeftTheField(CardInstance c);
@@ -1212,6 +1267,12 @@ public interface EffectContext {
     void atNextDrawPhase(int drawPlayer, String effectKey);
 
     /**
+     * Effet différé qui fait un maillon de chaîne et cible : pendant l'End Phase du tour {@code turnNumber}, la première des
+     * {@code effectKeys} (effets de cette carte, où qu'elle soit) dont les cibles existent se déclenche, obligatoire.
+     */
+    void atEndPhaseTrigger(int turnNumber, String... effectKeys);
+
+    /**
      * Effet différé SANS chaîne : au début de la prochaine Draw Phase de {@code drawPlayer}, avant sa pioche, {@code r} est
      * appliqué, où que soit cette carte (Hino-Kagu-Tsuchi ; EDOPro : effet enregistré sur le joueur). Pas de choix possible.
      */
@@ -1240,6 +1301,12 @@ public interface EffectContext {
 
     /** Envoie les {@code count} cartes du dessus du Deck de {@code player} au Cimetière (effet), dans l'ordre. */
     void sendTopOfDeckToGraveyard(int player, int count);
+    /**
+     * Peut-on payer « envoyez les {@code count} cartes du dessus de votre Deck au Cimetière » (EDOPro
+     * {@code IsPlayerCanDiscardDeckAsCost}) ? Non sous une interdiction, ni dès qu'une redirection vers le bannissement couvre le
+     * Deck, quelle que soit la carte du dessus ; seule exception : 1 carte, dessus du Deck face recto, qui seule compte.
+     */
+    boolean canSendDeckToGraveyard(int count);
 
     /** La carte vient de quitter le Terrain parce que sa propre règle {@code DESTROYED_UNLESS} l'a détruite (Earthbound Immortals). */
     boolean leftByOwnRule(CardInstance c);
@@ -1423,12 +1490,20 @@ public interface EffectContext {
     /** Position choisie pour un monstre qui vient d'être Invoqué par cet effet (Fusion, Rituel) : fait partie de l'Invocation. */
     void summonedInPosition(CardInstance c, com.ygocraft.engine.state.BattlePosition position);
 
+    /** Fusion avec les monstres que vous contrôlez seulement (Flash Fusion). */
+    boolean fusionSummonFromField(CardInstance fusion, List<CardInstance> materials);
+
+    /** Zone quittée en dernier en sortant du Terrain (Artifacts : Posée en Zone M/P), sinon null. */
+    com.ygocraft.engine.state.ZoneType zoneWhenItLeftTheField(CardInstance c);
+
     /** Restriction flottante jusqu'à la fin du tour {@code lastTurn} (Timidity : jusqu'à la prochaine End Phase adverse). */
     void restrictUntilEndOfTurn(EffectParts.RestrictionKind kind, EffectParts.CardFilter affected, int lastTurn);
 
     /** Le contrôleur peut activer 1 Piège de sa main ce tour-ci (Makyura the Destructor). */
     /** « {@code player} takes no damage until the end of turn {@code lastTurn} » (Crush Card Virus : l'adversaire). */
     void preventAllDamageTo(int player, int lastTurn);
+    /** « {@code player} takes no further battle damage this turn » (Number 42 : Galaxy Tomahawk) ; les effets passent encore. */
+    void preventBattleDamageThisTurn(int player);
 
     void allowTrapFromHandThisTurn();
 
@@ -1460,6 +1535,10 @@ public interface EffectContext {
 
     /** Nombre de monstres Sacrifiés pour l'Invocation (ou la Pose) Normale de ce monstre, 0 sinon (Moisture Creature). */
     int tributesForSummon(CardInstance c);
+    /** Monstres de la main qu'un effet peut faire Invoquer / Poser PAR SACRIFICE maintenant (Escalation of the Monarchs). */
+    List<CardInstance> tributeSummonableNow();
+    /** « Immediately after this effect resolves, Tribute Summon 1 monster » (Invocation ou Pose). */
+    boolean tributeSummonNow();
 
     /** Nombre de cartes bannies pour l'Invocation par procédure de ce monstre (même incarnation), 0 sinon (Megarock Dragon). */
     int banishedForSummon(CardInstance c);
@@ -1491,6 +1570,9 @@ public interface EffectContext {
             if (state().player(p).spellTraps().stream().anyMatch(c -> c.isFaceUp() && Filters.nameOf(c).equals("Umi"))) return true;
         return !activeField && isRuleActive(EffectParts.RestrictionKind.FIELD_TREATED_AS_UMI);
     }
+
+    /** Steam the Cloak : si {@code c} sert de Matériel Synchro, tous les autres doivent être de l'archétype (tant qu'elle reste). */
+    void requireOtherSynchroMaterials(CardInstance c, String archetype);
 
     /** « That monster cannot be destroyed by this battle » : jusqu'à la fin du combat en cours (Hedge Guard). */
     void surviveThisBattle(CardInstance c);
@@ -1582,6 +1664,25 @@ public interface EffectContext {
 
     /** « You can Normal Summon 1 X this turn … in addition to your Normal Summon/Set » (Swap Frog) : Invocation seulement, pas de Pose. */
     void allowExtraNormalSummon(java.util.function.Predicate<CardInstance> which);
+    /** Ce tour, 1 Invocation par Sacrifice en plus d'un monstre de Niveau 7 ou plus, face recto en Attaque (Hip Hippo). */
+    void allowExtraTributeSummon();
+    /** Ce tour, vous pouvez une fois Sacrifier 1 monstre adverse pour une Invocation par Sacrifice (The Monarchs Stormforth). */
+    void allowOpponentTributeThisTurn();
+    /** {@code c}, au Cimetière, y a été envoyée depuis le Deck par un effet de monstre (Felis). */
+    boolean sentFromDeckByMonsterEffect(CardInstance c);
+    /** {@code c} avait l'Attribut VENT quand elle a quitté le Terrain (Sacrifice de Raiza). */
+    boolean wasWindWhenItLeftTheField(CardInstance c);
+    /** {@code player} a Invoqué Spécialement ce tour un monstre sans cet Attribut (Mozarta). */
+    boolean specialSummonedOtherAttributeThisTurn(int player, com.ygocraft.engine.card.Attribute attribute);
+    /** « You can Tribute Summon 1 monster in addition to your Normal Summon/Set this turn » (Card Advance) : Pose comprise. */
+    void grantExtraTributeSummon();
+    /** Compteur posé par une procédure qui bannit : bits des Attributs communs à toutes les cartes bannies (ordinal). */
+    String MATERIAL_ATTRIBUTES_COUNTER = "material_attributes";
+    /** Valeur retenue par le coût ou la déclaration de ce maillon (Eradicator Epidemic Virus : type déclaré). */
+    int costValueOf(com.ygocraft.engine.chain.ChainLink link);
+    boolean extraTributeSummonGained();
+    /** Comme {@link #sentToGraveyardByOpponentThisTurn}, et la carte n'était pas sous le contrôle adverse (Dogu). */
+    boolean sentByOpponentFromMyPossessionThisTurn(CardInstance c);
 
     /** Détruite par un effet de carte et envoyée au Cimetière ce tour (Emergency Assistance). */
     boolean destroyedByEffectThisTurn(CardInstance c);

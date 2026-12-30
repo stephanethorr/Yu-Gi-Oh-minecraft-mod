@@ -163,9 +163,9 @@ final class RgbtScriptsG {
         // Vanguard of the Dragon : envoyez un Dragon de la main : +300 ; envoyé par l'adversaire : ranime un Dragon Normal.
         r.register(SimpleScript.of(77135531L,
                 on("feed", IGNITION).condition(ctx -> monsterUp(ctx.source()))
-                        .cost(Cost.choose("ygocraft.select.send_to_graveyard", ctx -> me(ctx).hand().stream()
+                        .cost(Cost.sending(Cost.choose("ygocraft.select.send_to_graveyard", ctx -> me(ctx).hand().stream()
                                 .filter(c -> c.data.isMonster() && ctx.race(c) == MonsterRace.DRAGON).toList(), 1,
-                                (ctx, one) -> one.forEach(ctx::sendToGraveyard)))
+                                (ctx, one) -> one.forEach(ctx::sendToGraveyard))))
                         .resolve(ctx -> { if (monsterUp(ctx.source())) ctx.modifyStats(ctx.source(), 300, 0); }).build(),
                 on("heir", TRIGGER).optional().specialSummons().allowedInDamageStep()
                         .when((ctx, e) -> sentByEffect(ctx, e, true))

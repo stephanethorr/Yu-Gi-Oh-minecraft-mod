@@ -344,7 +344,11 @@ public final class ClientCardData {
                 });
         // Après les fichiers de cartes : le texte cite la carte qui crée le Jeton (identifiant du Jeton - 1).
         token(31533705L, "Mecha Phantom Beast Token", "Jeton Bête Fantôme Méca", "WIND", "machine", 3, 0, 0);
+        token(1426715L, "Phantom Token", "Jeton Fantôme", "DARK", "fiend", 1, 500, 500);
+        token(32446631L, "Manipulator Token", "Jeton Manipulateur", "DARK", "fiend", 1, 0, 0);
         token(47658965L, "Laval Token", "Jeton Laval", "FIRE", "pyro", 1, 0, 0);
+        token(9047461L, "Steam Token", "Jeton Vapeur", "WIND", "aqua", 1, 100, 100);
+        token(9925983L, "Blackwing - Black Crest Token", "Jeton Aile Noire - Emblème Noir", "DARK", "winged_beast", 2, 0, 800);
         token(30069399L, "Ivy Token", "Jeton Lierre", "EARTH", "plant", 1, 0, 0);
         token(38041941L, "Seed Token", "Jeton Graine", "EARTH", "plant", 1, 0, 0);
         token(74440056L, "Needle Token", "Jeton Aiguille", "EARTH", "plant", 1, 500, 500);
@@ -358,6 +362,7 @@ public final class ClientCardData {
         token(28355719L, "Double Dude Token", "Jeton Double Mec", "DARK", "warrior", 4, 1000, 1000);
         token(68815402L, "Wild Fire Token", "Jeton Feu Sauvage", "FIRE", "pyro", 3, 1000, 1000);
         token(16946850L, "Synthetic Seraphim Token", "Jeton Séraphin Synthétique", "LIGHT", "fairy", 1, 300, 300);
+        token(18027139L, "Hippo Token", "Jeton Hippopotame", "EARTH", "beast", 1, 0, 0);
         token(62543394L, "Lekunga Token", "Jeton Lekunga", "WATER", "plant", 2, 700, 700);
         token(60764582L, "Lamb Token", "Jeton Agneau", "EARTH", "beast", 1, 0, 0);
         token(22493812L, "Army Ant Token", "Jeton Fourmi Soldat", "EARTH", "insect", 4, 500, 1200);
@@ -388,6 +393,7 @@ public final class ClientCardData {
         token(82324106L, "Soul Token", "Jeton Âme", "DARK", "fiend", 1, 0, 0);
         token(35268888L, "Ghost Token", "Jeton Fantôme", "DARK", "fiend", 1, 0, 0);
         token(8198621L, "Dark Soul Token", "Jeton Âme Sombre", "DARK", "zombie", 1, 0, 0);
+        token(10389143L, "Battle Eagle Token", "Jeton Aigle de Combat", "WIND", "machine", 6, 2000, 0);
         token(66661679L, "Ice Coffin Token", "Jeton Cercueil de Glace", "WATER", "aqua", 1, 1000, 0);
         token(27450401L, "Compass Token", "Jeton Compas", "EARTH", "machine", 1, 0, 0);
         token(44689689L, "Spinos Token", "Jeton Spinos", "FIRE", "dinosaur", 1, 300, 0);

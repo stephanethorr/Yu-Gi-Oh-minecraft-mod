@@ -83,7 +83,9 @@ public sealed interface Action {
     }
 
     /** Invocation Pendule (une fois par tour) : monstres de la main et/ou Pendules face recto de l'Extra Deck. */
-    record PendulumSummon(List<Integer> uids) implements Action {
-        public PendulumSummon { uids = List.copyOf(uids); }
+    record PendulumSummon(List<Integer> uids, List<Integer> zones) implements Action {
+        public PendulumSummon { uids = List.copyOf(uids); zones = List.copyOf(zones); }
+        /** Sans cases : le moteur les attribue (bots). Sinon {@code zones.get(i)} est la case de {@code uids.get(i)}. */
+        public PendulumSummon(List<Integer> uids) { this(uids, List.of()); }
     }
 }

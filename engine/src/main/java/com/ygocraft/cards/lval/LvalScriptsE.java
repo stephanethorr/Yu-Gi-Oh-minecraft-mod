@@ -329,8 +329,8 @@ final class LvalScriptsE {
         add(r, 70222318L, on("activate", EffectType.CARD_ACTIVATION),
                 on("sylvan_seek", EffectType.IGNITION).hardOncePerTurn()
                         .condition(ctx -> ctx.source().isFaceUp() && !sylvansInDeck(ctx).isEmpty())
-                        .cost(Cost.choose("ygocraft.select.send_to_grave", LvalScriptsE::plantsToSend, 1,
-                                (ctx, l) -> ctx.sendToGraveyard(l.getFirst())))
+                        .cost(Cost.sending(Cost.choose("ygocraft.select.send_to_grave", LvalScriptsE::plantsToSend, 1,
+                                (ctx, l) -> ctx.sendToGraveyard(l.getFirst()))))
                         .resolve(LvalScriptsE::sylvanOnTop),
                 on("mountain", EffectType.TRIGGER).optional().oncePerTurn()
                         .when((ctx, e) -> e instanceof DuelEvent.PhaseChanged p && p.phase() == Phase.END

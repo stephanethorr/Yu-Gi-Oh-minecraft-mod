@@ -56,7 +56,7 @@ public final class SodScriptsA {
                     case END_AFTER_KILL -> p.phase() == Phase.END && !ctx.destroyedByBattleThisTurn(ctx.source()).isEmpty();
                 })
                 .condition(ctx -> faceUp(ctx.source()) && extra.test(ctx) && !named(ctx, next).isEmpty())
-                .cost(EffectParts.Cost.of(ctx -> faceUp(ctx.source()), ctx -> ctx.sendToGraveyard(ctx.source())))
+                .cost(EffectParts.Cost.sending(EffectParts.Cost.of(ctx -> faceUp(ctx.source()), ctx -> ctx.sendToGraveyard(ctx.source()))))
                 .resolve(ctx -> {
                     CardInstance summoned = summonFromHandOrDeck(ctx, named(ctx, next));
                     if (summoned != null) afterSummon.accept(ctx, summoned);
@@ -117,13 +117,13 @@ public final class SodScriptsA {
 
     /** Armed Dragon LV5/LV7 : monstres de la main envoyables ; la valeur du coût = ATK + 1 (0 = coût pas encore payé). */
     private static EffectParts.Cost sendHandMonsterForAtk(java.util.function.ToIntFunction<EffectContext> minAtk) {
-        return EffectParts.Cost.choose("ygocraft.select.send_to_graveyard",
+        return EffectParts.Cost.sending(EffectParts.Cost.choose("ygocraft.select.send_to_graveyard",
                 ctx -> ctx.state().player(ctx.controller()).hand().stream()
                         .filter(c -> c.data.isMonster() && Math.max(0, c.data.monster().atk()) >= minAtk.applyAsInt(ctx)).toList(), 1,
                 (ctx, chosen) -> {
                     ctx.setCostValue(Math.max(0, chosen.getFirst().data.monster().atk()) + 1);
                     ctx.sendToGraveyard(chosen.getFirst());
-                });
+                }));
     }
 
     private static List<CardInstance> foesFaceUp(EffectContext ctx) {
@@ -235,13 +235,13 @@ public final class SodScriptsA {
         // Level Up! — Send 1 face-up "LV" monster you control to the GY; Special Summon 1 monster from your hand or Deck that is
         // listed in the sent monster's text, ignoring its Summoning conditions.
         add(r, SimpleScript.of(25290459L, EffectDefinition.builder("activate", CARD_ACTIVATION).specialSummons()
-                .cost(EffectParts.Cost.choose("ygocraft.select.send_to_graveyard",
+                .cost(EffectParts.Cost.sending(EffectParts.Cost.choose("ygocraft.select.send_to_graveyard",
                         ctx -> ctx.state().player(ctx.controller()).monsters().stream()
                                 .filter(c -> c.isFaceUp() && isLv(c) && !listedIn(ctx, c).isEmpty()).toList(), 1,
                         (ctx, chosen) -> {
                             ctx.setCostValue((int) chosen.getFirst().data.id());
                             ctx.sendToGraveyard(chosen.getFirst());
-                        }))
+                        })))
                 .resolve(ctx -> ctx.state().player(ctx.controller()).graveyard().stream()
                         .filter(c -> c.data.id() == ctx.costValue()).findFirst()
                         .ifPresent(sent -> summonFromHandOrDeck(ctx, listedIn(ctx, sent)))).build()));

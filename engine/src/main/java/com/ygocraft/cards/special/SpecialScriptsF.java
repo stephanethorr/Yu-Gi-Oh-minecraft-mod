@@ -45,7 +45,7 @@ final class SpecialScriptsF {
                 .resolve(ctx -> ctx.targets().stream().filter(ctx::isStillValidTarget).toList().forEach(ctx::returnToHand)).build()));
         // Anti Raigeki / Gryphon Wing : l'effet adverse se retourne contre celui qui l'a activé.
         r.register(counter(42364257L, "Raigeki", c -> List.copyOf(c.state().player(c.controller()).monsters()).forEach(c::destroy)));
-        r.register(counter(55608151L, "Harpie's Feather Duster", c -> c.state().player(c.controller()).spellTraps().forEach(c::destroy)));
+        r.register(counter(55608151L, "Harpie's Feather Duster", c -> c.state().player(c.controller()).spellTraps().forEach(c::destroy)).destroysSpellTraps("activate", ctx -> true));
         // Harpie's Feather Duster.
         r.register(SimpleScript.of(18144506L, EffectDefinition.builder("activate", CARD_ACTIVATION)
                 .threatensTraps((ctx, p) -> p == ctx.opponent() && ctx.state().player(p).spellTraps().stream().anyMatch(c -> c.data.isTrap()))

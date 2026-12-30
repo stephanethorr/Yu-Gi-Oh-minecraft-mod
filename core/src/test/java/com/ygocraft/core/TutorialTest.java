@@ -91,7 +91,22 @@ class TutorialTest {
         assertEquals(2 * Tutorial.REWARD, p.wallet());
         assertEquals(Lesson.SPELLS, Tutorial.next(p));                            // le bouton propose la suivante
         Tutorial.reward(p, Lesson.SPELLS, max);
+        assertEquals(Lesson.PENDULUM, Tutorial.next(p));
+        Tutorial.reward(p, Lesson.PENDULUM, max);
         assertNull(Tutorial.next(p));                                             // tout réussi : le bouton disparaît
+    }
+
+    @Test
+    void pendules() {
+        start(Lesson.PENDULUM);
+        play(new Action.ActivatePendulumScale(mine("Stargazer Magician").uid, com.ygocraft.engine.state.PlayerState.PENDULUM_LEFT));
+        play(new Action.ActivatePendulumScale(mine("Timegazer Magician").uid, com.ygocraft.engine.state.PlayerState.PENDULUM_RIGHT));
+        assertEquals(2, step);
+        play(new Action.PendulumSummon(List.of(mine("Celtic Guardian").uid, mine("Summoned Skull").uid)));
+        assertEquals(3, step);
+        endTurn();
+        attack("Summoned Skull", Action.DeclareAttack.DIRECT);
+        finished();
     }
 
     @Test

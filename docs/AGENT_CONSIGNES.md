@@ -20,7 +20,7 @@ Chaque aller-retour relit tout ton contexte : groupe les commandes et les lectur
   des cas limites (chaîne, ciblage, coûts, timing, activation impossible, carte annulée ou partie avant la résolution,
   Jetons, contrôle volé, Duel en Équipe). Chaque phrase du texte est vérifiée. Chaque bug trouvé = un test qui le reproduit.
 - Fuzz de bots sur tes cartes (modèle `FocusFuzzTest.run(…)`, plusieurs centaines de parties), audit du texte, libellés fr/en,
-  Jetons, boutons client. Decks de test : ne les modifie pas, cite les cartes à essayer.
+  Jetons, boutons client.
 - Fusions/Synchros : une condition de matériels non lue (`MaterialRules`, `materials`) est à ajouter avec son test
   (`FidGapsGTest` les signale).
 - Moteur : primitive générique, hunks petits, ajoutée près de ses voisines (pas en fin de fichier) ; test dans `engine/src/test` ou core.
@@ -39,13 +39,18 @@ Chaque aller-retour relit tout ton contexte : groupe les commandes et les lectur
   qui ont déjà cassé : `CardTextAuditTest`, `EffectLabelsTest`, `TokenDisplayTest`, `LobDataAndBotTest`
   (`tools/local-test.sh --select-class …`) ; `tools/mod-compile.sh` si `mod/` change.
   PATH=/usr/lib/jvm/java-25-openjdk-amd64/bin (apt-get install openjdk-25-jdk-headless junit5 si absent).
-- Ne touche PAS : ROADMAP, ordre_chronologique, banlist, test_decks.json, pending-scripts.txt. Ne pousse JAMAIS sur main,
+- Ne touche PAS : ROADMAP, ordre_chronologique, banlist, pending-scripts.txt. Ne pousse JAMAIS sur main,
   jamais de push forcé.
 - Fin : envoie au chef, par `send_message`, un rapport de 20 lignes max : fait, pas fait, raccourcis, fichiers communs
-  touchés, cartes à essayer, une idée.
+  touchés, une idée.
 
-- Scripts de référence EDOPro : `curl https://raw.githubusercontent.com/ProjectIgnis/CardScripts/master/official/c<passcode>.lua` (réseau ouvert), pour chaque carte.
+- Scripts de référence EDOPro : `tools/edopro.sh <passcode> <passcode> …` (5 cartes par appel, pas de `curl` un par un), pour chaque carte.
 - Effet activé au Cimetière : clé préfixée `grave_` (sinon pas de bouton).
+
+Aucun écart n'est accepté (8 rapports renvoyés la dernière fois) : avant le rapport, relis tes lignes « écart / limite /
+non vérifié » et fais-les. Coût « envoyer au Cimetière » = `EffectParts.Cost.sending(…)` / `Cost.milling(n, …)` (jamais
+`sendToGraveyard` à la main dans un coût) ; « envoyée au Cimetière par un effet de carte » = événement `GraveByCardEffect`.
+Java 25 manquant pour `tools/mod-compile.sh` : `apt-get install -y openjdk-25-jdk-headless`.
 
 Pièges : balayage de `state.allCards()` = `anyDeclares(kind)` puis `mayDeclare()` avant `effectsOf()`/`effectsNegated()` ;
 pas de recherche linéaire sur le catalogue ; un FLIP se résout après la Damage Step (`ctx.attacker()` vide) ; NPE du fuzz :
@@ -61,3 +66,8 @@ Pièges vus sur LTGY (les lire évite une relecture) :
 - Dans un `when`, `ctx.summonOccasionsThisTurn` compte les Invocations (simultanées = 1), `successfulSummonsThisTurn` les monstres.
 - Question de sélection : reprendre une clé `ygocraft.select.*` existante (`grep` dans fr_fr.json), `EffectLabelsTest` échoue sinon.
 - `ctx.endPhaseNow()` agit à la fin de la chaîne : dans un test, `d.passAll()` avant de vérifier (le tour peut être déjà fini).
+
+Pièges vus sur PRIO :
+- Un déclencheur optionnel est proposé AUSSI en Damage Step : « except during the Damage Step » = tester `battleStep()` dans le `when`.
+- `destroyedOnFieldByOpponentThisTurn` est faux dans le `when` d'un Piège en réponse : lire `SentByEffect`.
+- Un Xyz posé par un test n'est pas « properly summoned » (`summonedMonster`). Une question en End Phase différée passe par `applyOutsideChain`.

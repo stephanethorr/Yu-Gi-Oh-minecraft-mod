@@ -261,7 +261,7 @@ cartes concernées. Termine par un petit résumé en français : fait / pas fait
 - Avant d'écrire les scripts d'une extension : lancer `FidGapsGTest` sur les données importées (matériels de Fusion absents ou d'une autre illustration).
 - `RealDuel.advanceTo(tour, DRAW)` n'aboutit jamais (pas de fenêtre) : viser MAIN1. `ctx.sendToDeckBottom` crée une nouvelle instance : comparer le nom.
 - Test qui relit une carte déplacée : `state().card(uid)` vaut null pour un Jeton détruit.
-- Fusion de lots parallèles : les conflits (SealedBoosters, `registerAll`, langues, `test_decks.json`, CARD_FIDELITY) se résolvent en GARDANT les deux côtés (virgule entre les clés JSON, `}, {` entre deux decks) ; SealedBoosters rangé par date. Après une fusion, `git merge origin/main`, jamais `git rebase` (il rejoue et aplatit les commits de fusion).
+- Fusion de lots parallèles : les conflits (SealedBoosters, `registerAll`, langues, CARD_FIDELITY) se résolvent en GARDANT les deux côtés (virgule entre les clés JSON, `}, {` entre deux decks) ; SealedBoosters rangé par date. Après une fusion, `git merge origin/main`, jamais `git rebase` (il rejoue et aplatit les commits de fusion).
 - Texte de carte : il a souvent plusieurs lignes (`text.en` avec retours) ; une liste d'une ligne par carte doit les aplatir (`new-cards.py` le fait).
 - La défausse de limite de main attend la fin des déclencheurs d'End Phase (`discardNow`). Un coût à nombre libre + cibles « autant que » : `costValue` est transmis au ciblage après coût.
 - `git push -f` est refusé : ne jamais réutiliser une branche distante d'une session passée.

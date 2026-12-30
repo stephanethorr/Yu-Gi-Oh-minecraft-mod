@@ -1,0 +1,851 @@
+{
+  "format": 1,
+  "set": "YS14",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-29",
+  "cards": [
+    {
+      "id": 87151205,
+      "set_number": "YS14-EN001",
+      "rarity": "common",
+      "name": {
+        "en": "Wattaildragon",
+        "fr": "Électro-Dragonqueue"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 6,
+      "atk": 2500,
+      "def": 1000,
+      "text": {
+        "en": "Capable of indefinite flight. Attacks by wrapping its body with electricity and ramming into opponents.\nIMPORTANT: Capturing the \"Wattaildragon\" is forbidden by the Ancient Rules and is a Level 6 offense, the minimum sentence for which is imprisonment for no less than 2500 heliocycles.",
+        "fr": "Capable de voler indéfiniment, il attaque en enveloppant son corps d'électricité et en déversant celle-ci sur ses adversaires.\nATTENTION : capturer \"Électro-Dragonqueue\" est interdit par les Anciens Règlements et constitue une infraction de Niveau 6 encourant une sentence d'emprisonnement minimum de 2500 héliocycles."
+      },
+      "image": {
+        "id": 87151205
+      }
+    },
+    {
+      "id": 11091375,
+      "set_number": "YS14-EN002",
+      "rarity": "common",
+      "name": {
+        "en": "Luster Dragon",
+        "fr": "Dragon Étincelant"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 4,
+      "atk": 1900,
+      "def": 1600,
+      "text": {
+        "en": "A very beautiful dragon covered with sapphire. It does not like fights, but has incredibly high attack power.",
+        "fr": "Un très beau dragon couvert de saphirs. Il n'aime pas combattre, mais possède une puissance d'attaque incroyablement élevée."
+      },
+      "image": {
+        "id": 11091375
+      }
+    },
+    {
+      "id": 96005454,
+      "set_number": "YS14-EN003",
+      "rarity": "common",
+      "name": {
+        "en": "Hunter Dragon",
+        "fr": "Dragon Chasseur"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "level": 3,
+      "atk": 1700,
+      "def": 100,
+      "text": {
+        "en": "This dragon has taken down countless prey with its sharp fangs. It strikes very quickly, because if it does not strike first it is vulnerable to a counter-attack.",
+        "fr": "Ce dragon a terrassé d'innombrables proies à l'aide de ses griffes acérées. Ses attaques sont rapides comme l'éclair, mais il possède une faible défense."
+      },
+      "image": {
+        "id": 96005454
+      }
+    },
+    {
+      "id": 32012841,
+      "set_number": "YS14-EN004",
+      "rarity": "common",
+      "name": {
+        "en": "Millennium Shield",
+        "fr": "Bouclier Millénaire"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 5,
+      "atk": 0,
+      "def": 3000,
+      "text": {
+        "en": "A famous shield said to belong to an ancient Egyptian Pharaoh. Legends tell of its power to block any strong attack.",
+        "fr": "Un bouclier légendaire dont la rumeur raconte qu'il provient d'un ancien pharaon égyptien. Il est réputé bloquer les attaques puissantes."
+      },
+      "image": {
+        "id": 32012841
+      }
+    },
+    {
+      "id": 11321183,
+      "set_number": "YS14-EN005",
+      "rarity": "common",
+      "name": {
+        "en": "Dark Blade",
+        "fr": "Sombrelame"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1800,
+      "def": 1500,
+      "text": {
+        "en": "They say he is a dragon-manipulating warrior from the dark world. His attack is tremendous, using his great swords with vicious power.",
+        "fr": "On dit de lui que c'est un guerrier du monde des ténèbres qui manipule les dragons. Son attaque est terrible, utilisant ses épées gigantesques avec une puissance haineuse."
+      },
+      "image": {
+        "id": 11321183
+      }
+    },
+    {
+      "id": 75953262,
+      "set_number": "YS14-EN006",
+      "rarity": "common",
+      "name": {
+        "en": "Warrior Dai Grepher",
+        "fr": "Dai Grepher le Guerrier"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1700,
+      "def": 1600,
+      "text": {
+        "en": "The warrior who can manipulate dragons. Nobody knows his mysterious past.",
+        "fr": "Personne ne connaît le passé mystérieux de l'homme qui murmurait à l'oreille des dragons."
+      },
+      "image": {
+        "id": 75953262
+      }
+    },
+    {
+      "id": 44430454,
+      "set_number": "YS14-EN007",
+      "rarity": "common",
+      "name": {
+        "en": "Chamberlain of the Six Samurai",
+        "fr": "Chambellan des Six Samouraïs"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 3,
+      "atk": 200,
+      "def": 2000,
+      "text": {
+        "en": "The Six Samurai are supported from the shadows by this silent and mysterious warrior. His past is unknown to them, but his countless scars are proof of his experience.",
+        "fr": "Ce silencieux et mystérieux guerrier est l'éminence grise qui aide en secret les Six Samouraïs. Personne ne connaît son passé, mais ses nombreuses cicatrices sont la preuve de son immense expérience."
+      },
+      "image": {
+        "id": 44430454
+      }
+    },
+    {
+      "id": 15025844,
+      "set_number": "YS14-EN008",
+      "rarity": "common",
+      "name": {
+        "en": "Mystical Elf",
+        "fr": "Elfe Mystique"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 800,
+      "def": 2000,
+      "text": {
+        "en": "A delicate elf that lacks offense, but has a terrific defense backed by mystical power.",
+        "fr": "Une délicate elfe qui manque d'offensive, mais dont la fantastique défense est renforcée par un pouvoir mystique."
+      },
+      "image": {
+        "id": 15025844
+      }
+    },
+    {
+      "id": 94415058,
+      "set_number": "YS14-EN009",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Stargazer Magician",
+        "fr": "Magicien Observateur des Étoiles"
+      },
+      "kind": "monster",
+      "frame": "pendulum",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 5,
+      "scale": 1,
+      "atk": 1200,
+      "def": 2400,
+      "text": {
+        "en": "[ Pendulum Effect ] \nIf a Pendulum Monster you control battles, your opponent cannot activate Spell Cards until the end of the Damage Step. Unless you have a \"Magician\" card or \"Odd-Eyes\" card in your other Pendulum Zone, this card's Pendulum Scale becomes 4.\n\n[ Monster Effect ] \nOnce per turn, when exactly 1 other Pendulum Monster you control (and no other cards) is returned to your hand by an opponent's card effect (except during the Damage Step): You can Special Summon 1 monster from your hand with the same name as that returned to the hand.",
+        "fr": "[ Pendulum Effect ] \nIf a Pendulum Monster you control battles, your opponent cannot activate Spell Cards until the end of the Damage Step. Unless you have a \"Magician\" card or \"Odd-Eyes\" card in your other Pendulum Zone, this card's Pendulum Scale becomes 4.\n\n[ Monster Effect ] \nUne fois par tour, lorsqu'exactement 1 autre Monstre Pendule que vous contrôlez (et aucune autre carte) est renvoyé à votre main par un effet de carte de votre adversaire (sauf durant la Damage Step) : vous pouvez Invoquer Spécialement 1 monstre depuis votre main du même nom que celui renvoyé à la main."
+      },
+      "image": {
+        "id": 94415058
+      }
+    },
+    {
+      "id": 20409757,
+      "set_number": "YS14-EN010",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Timegazer Magician",
+        "fr": "Magicien Observateur du Temps"
+      },
+      "kind": "monster",
+      "frame": "pendulum",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 3,
+      "scale": 8,
+      "atk": 1200,
+      "def": 600,
+      "text": {
+        "en": "[ Pendulum Effect ] \nYou must control no monsters to activate this card. If a Pendulum Monster you control battles, your opponent cannot activate Trap Cards until the end of the Damage Step. Unless you have a \"Magician\" card or \"Odd-Eyes\" card in your other Pendulum Zone, this card's Pendulum Scale becomes 4.\n\n[ Monster Effect ] \nEach turn, the first card(s) in your Pendulum Zone that would be destroyed by an opponent's card effect, is not destroyed.",
+        "fr": "[ Pendulum Effect ] \nYou must control no monsters to activate this card. If a Pendulum Monster you control battles, your opponent cannot activate Trap Cards until the end of the Damage Step. Unless you have a \"Magician\" card or \"Odd-Eyes\" card in your other Pendulum Zone, this card's Pendulum Scale becomes 4.\n\n[ Monster Effect ] \nChaque tour, la ou les premières cartes dans votre Zone Pendule qui vont être détruites par un effet de carte de votre adversaire ne sont pas détruites."
+      },
+      "image": {
+        "id": 20409757
+      }
+    },
+    {
+      "id": 56804361,
+      "set_number": "YS14-EN011",
+      "rarity": "common",
+      "name": {
+        "en": "Aether, the Empowering Dragon",
+        "fr": "Éther, le Dragon Éveilleur"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 6,
+      "atk": 2300,
+      "def": 1600,
+      "text": {
+        "en": "When this card is Pendulum Summoned: You can target 1 card on the field; return it to the hand. You can only use this effect of \"Aether, the Empowering Dragon\" once per turn.",
+        "fr": "Lorsque cette carte est Invoquée par Pendulation : vous pouvez cibler 1 carte sur le Terrain ; renvoyez-la à la main. Vous ne pouvez utiliser cet effet de \"Éther, le Dragon Éveilleur\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 56804361
+      }
+    },
+    {
+      "id": 93298460,
+      "set_number": "YS14-EN012",
+      "rarity": "common",
+      "name": {
+        "en": "Ventdra, the Empowered Warrior",
+        "fr": "Ventdra, le Guerrier Éveillé"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "warrior",
+      "level": 5,
+      "atk": 2000,
+      "def": 800,
+      "text": {
+        "en": "This card can attack your opponent directly. If this card is sent from the field to the Graveyard: You can target 1 Dragon, Warrior, or Spellcaster-Type Normal Monster in your Graveyard; add it to your hand.",
+        "fr": "Cette carte peut attaquer directement votre adversaire. Si cette carte est envoyée depuis le Terrain au Cimetière : vous pouvez cibler 1 Monstre Normal de Type Dragon/Guerrier/Magicien dans votre Cimetière ; ajoutez-le à votre main."
+      },
+      "image": {
+        "id": 93298460
+      }
+    },
+    {
+      "id": 29687169,
+      "set_number": "YS14-EN013",
+      "rarity": "common",
+      "name": {
+        "en": "Arnis, the Empowered Warrior",
+        "fr": "Arnis, le Guerrier Éveillé"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1700,
+      "def": 1200,
+      "text": {
+        "en": "When this card you control is destroyed by battle with an opponent's attacking monster and sent to your Graveyard: You can Special Summon 1 Spellcaster-Type monster with 1500 or less ATK from your Deck in Attack Position.",
+        "fr": "Lorsque cette carte que vous contrôlez est détruite au combat avec un monstre attaquant de votre adversaire et envoyée à votre Cimetière : vous pouvez Invoquer Spécialement 1 monstre de Type Magicien avec max. 1500 ATK depuis votre Deck en Position d'Attaque."
+      },
+      "image": {
+        "id": 29687169
+      }
+    },
+    {
+      "id": 56681873,
+      "set_number": "YS14-EN014",
+      "rarity": "common",
+      "name": {
+        "en": "Terratiger, the Empowered Warrior",
+        "fr": "Terratiger, le Guerrier Éveillé"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1800,
+      "def": 1200,
+      "text": {
+        "en": "When this card is Normal Summoned: You can Special Summon 1 Level 4 or lower Normal Monster from your hand in Defense Position.",
+        "fr": "Lorsque cette carte est Invoquée Normalement : vous pouvez Invoquer Spécialement 1 Monstre Normal de max. Niveau 4 depuis votre main en Position de Défense."
+      },
+      "image": {
+        "id": 56681873
+      }
+    },
+    {
+      "id": 82176812,
+      "set_number": "YS14-EN015",
+      "rarity": "common",
+      "name": {
+        "en": "Hydrotortoise, the Empowered Warrior",
+        "fr": "Hydrotortoise, le Guerrier Éveillé"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "WATER",
+      "race": "warrior",
+      "level": 3,
+      "atk": 1400,
+      "def": 900,
+      "text": {
+        "en": "FLIP: Target 1 Spell/Trap Card your opponent controls; destroy it.",
+        "fr": "FLIP : Ciblez 1 Carte Magie/Piège contrôlée par votre adversaire ; détruisez-la."
+      },
+      "image": {
+        "id": 82176812
+      }
+    },
+    {
+      "id": 28565527,
+      "set_number": "YS14-EN016",
+      "rarity": "common",
+      "name": {
+        "en": "Golden Dragon Summoner",
+        "fr": "Invocateur Dragon d'Or"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1000,
+      "def": 1000,
+      "text": {
+        "en": "You can Tribute 1 monster, then target 1 monster on the field; return it to the hand. You can only use this effect of \"Golden Dragon Summoner\" once per turn.",
+        "fr": "Vous pouvez Sacrifier 1 monstre, puis ciblez 1 monstre sur le Terrain ; renvoyez-le à la main. Vous ne pouvez utiliser cet effet de \"Invocateur Dragon d'Or\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 28565527
+      }
+    },
+    {
+      "id": 55969226,
+      "set_number": "YS14-EN017",
+      "rarity": "common",
+      "name": {
+        "en": "Blue Dragon Summoner",
+        "fr": "Invocateur Dragon Bleu"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1500,
+      "def": 600,
+      "text": {
+        "en": "If this card is sent from the field to the GY: You can add 1 Dragon, Warrior, or Spellcaster Normal Monster from your Deck to your hand.",
+        "fr": "Si cette carte est envoyée depuis le Terrain au Cimetière : vous pouvez ajouter 1 Monstre Normal Dragon, Guerrier ou Magicien depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 55969226
+      }
+    },
+    {
+      "id": 81354330,
+      "set_number": "YS14-EN018",
+      "rarity": "common",
+      "name": {
+        "en": "Red Sparrow Summoner",
+        "fr": "Invocatrice Moineau Rouge"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1600,
+      "def": 1300,
+      "text": {
+        "en": "When this card you control is destroyed by battle with an opponent's attacking monster and sent to your Graveyard: You can Special Summon 1 Warrior-Type monster with 1500 or less ATK from your Deck in Attack Position.",
+        "fr": "Lorsque cette carte que vous contrôlez est détruite au combat avec un monstre attaquant de votre adversaire et envoyée à votre Cimetière : vous pouvez Invoquer Spécialement 1 monstre de Type Guerrier avec max. 1500 ATK depuis votre Deck en Position d'Attaque."
+      },
+      "image": {
+        "id": 81354330
+      }
+    },
+    {
+      "id": 28348939,
+      "set_number": "YS14-EN019",
+      "rarity": "common",
+      "name": {
+        "en": "White Tiger Summoner",
+        "fr": "Invocateur Tigre Blanc"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "spellcaster",
+      "level": 3,
+      "atk": 1000,
+      "def": 1700,
+      "text": {
+        "en": "When this card is Normal Summoned: You can Special Summon 1 Level 4 or lower Normal Monster from your hand. All monsters you control gain 100 ATK and DEF.",
+        "fr": "Lorsque cette carte est Invoquée Normalement : vous pouvez Invoquer Spécialement 1 Monstre Normal de max. Niveau 4 depuis votre main. Tous les monstres que vous contrôlez gagnent 100 ATK/DEF."
+      },
+      "image": {
+        "id": 28348939
+      }
+    },
+    {
+      "id": 54747648,
+      "set_number": "YS14-EN020",
+      "rarity": "common",
+      "name": {
+        "en": "Green Turtle Summoner",
+        "fr": "Invocateur Tortue Verte"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "spellcaster",
+      "level": 3,
+      "atk": 400,
+      "def": 1500,
+      "text": {
+        "en": "FLIP: Target 1 monster your opponent controls; destroy it.",
+        "fr": "FLIP : Ciblez 1 monstre contrôlé par votre adversaire ; détruisez-le."
+      },
+      "image": {
+        "id": 54747648
+      }
+    },
+    {
+      "id": 81231742,
+      "set_number": "YS14-EN021",
+      "rarity": "common",
+      "name": {
+        "en": "Sorcerous Spell Wall",
+        "fr": "Mur de Magie Enchanteur"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "All monsters you control gain 300 ATK during your turn only. All monsters you control gain 300 DEF during your opponent's turn only.",
+        "fr": "Durant votre tour uniquement, tous les monstres que vous contrôlez gagnent 300 ATK. Durant le tour de votre adversaire uniquement, tous les monstres que vous contrôlez gagnent 300 DEF."
+      },
+      "image": {
+        "id": 81231742
+      }
+    },
+    {
+      "id": 17626381,
+      "set_number": "YS14-EN022",
+      "rarity": "common",
+      "name": {
+        "en": "Supply Squad",
+        "fr": "Unité de Ravitaillement"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Once per turn, if a monster(s) you control is destroyed by battle or card effect: Draw 1 card.",
+        "fr": "Une fois par tour, si un ou plusieurs monstres que vous contrôlez sont détruits au combat ou par un effet de carte : piochez 1 carte."
+      },
+      "image": {
+        "id": 17626381
+      }
+    },
+    {
+      "id": 69162969,
+      "set_number": "YS14-EN023",
+      "rarity": "common",
+      "name": {
+        "en": "Lightning Vortex",
+        "fr": "Vortex Foudroyant"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Discard 1 card; destroy all face-up monsters your opponent controls.",
+        "fr": "Défaussez 1 carte ; détruisez tous les monstres face recto contrôlés par votre adversaire."
+      },
+      "image": {
+        "id": 69162969
+      }
+    },
+    {
+      "id": 5318639,
+      "set_number": "YS14-EN024",
+      "rarity": "common",
+      "name": {
+        "en": "Mystical Space Typhoon",
+        "fr": "Typhon d'Espace Mystique"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Target 1 Spell/Trap on the field; destroy that target.",
+        "fr": "Ciblez 1 Magie/Piège sur le Terrain ; détruisez la cible."
+      },
+      "image": {
+        "id": 5318639
+      }
+    },
+    {
+      "id": 73178098,
+      "set_number": "YS14-EN025",
+      "rarity": "common",
+      "name": {
+        "en": "Ego Boost",
+        "fr": "Boost d'Ego"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "When a monster declares an attack: Target 1 face-up monster on the field; it gains 1000 ATK until the end of the Battle Phase.",
+        "fr": "Lorsqu'un monstre déclare une attaque : ciblez 1 monstre face recto sur le Terrain ; jusqu'à la fin de la Battle Phase, il gagne 1000 ATK."
+      },
+      "image": {
+        "id": 73178098
+      }
+    },
+    {
+      "id": 40619825,
+      "set_number": "YS14-EN026",
+      "rarity": "common",
+      "name": {
+        "en": "Axe of Despair",
+        "fr": "Hache du Désespoir"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "(This card is always treated as an \"Archfiend\" card.)\nThe equipped monster gains 1000 ATK. When this card is sent from the field to the Graveyard: You can Tribute 1 monster; place this card on the top of your Deck.",
+        "fr": "(Cette carte est toujours traitée comme une carte \"Archdémon\".)\nLe monstre équipé gagne 1000 ATK. Lorsque cette carte est envoyée depuis le Terrain au Cimetière : vous pouvez Sacrifier 1 monstre ; placez cette carte au-dessus de votre Deck."
+      },
+      "image": {
+        "id": 40619825
+      }
+    },
+    {
+      "id": 34664411,
+      "set_number": "YS14-EN027",
+      "rarity": "common",
+      "name": {
+        "en": "Lucky Iron Axe",
+        "fr": "Hache de Fer Porte-Bonheur"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "The equipped monster gains 500 ATK. If this face-up card you control is destroyed by your opponent's card effect and sent to your Graveyard: Draw 1 card.",
+        "fr": "Le monstre équipé gagne 500 ATK. Si cette carte face recto que vous contrôlez est détruite par un effet de carte de votre adversaire et envoyée à votre Cimetière : piochez 1 carte."
+      },
+      "image": {
+        "id": 34664411
+      }
+    },
+    {
+      "id": 74848038,
+      "set_number": "YS14-EN028",
+      "rarity": "common",
+      "name": {
+        "en": "Monster Reincarnation",
+        "fr": "Réincarnation de Monstre"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Discard 1 card, then target 1 monster in your GY; add it to your hand.",
+        "fr": "Défaussez 1 carte, puis ciblez 1 monstre dans votre Cimetière ; ajoutez-le à votre main."
+      },
+      "image": {
+        "id": 74848038
+      }
+    },
+    {
+      "id": 90928333,
+      "set_number": "YS14-EN029",
+      "rarity": "common",
+      "name": {
+        "en": "Dark Factory of Mass Production",
+        "fr": "Usine de Production de Masse des Ténèbres"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 2 Normal Monsters in your GY; add them to your hand.",
+        "fr": "Ciblez 2 Monstres Normaux dans votre Cimetière ; ajoutez-les à votre main."
+      },
+      "image": {
+        "id": 90928333
+      }
+    },
+    {
+      "id": 8842266,
+      "set_number": "YS14-EN030",
+      "rarity": "common",
+      "name": {
+        "en": "Poison of the Old Man",
+        "fr": "Poison du Vieillard"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Activate 1 of these effects;\n● Gain 1200 LP.\n● Inflict 800 damage to your opponent.",
+        "fr": "Activez 1 de ces effets ;\n●Gagnez 1200 LP.\n●Infligez 800 points de dommages à votre adversaire."
+      },
+      "image": {
+        "id": 8842266
+      }
+    },
+    {
+      "id": 4206964,
+      "set_number": "YS14-EN031",
+      "rarity": "common",
+      "name": {
+        "en": "Trap Hole",
+        "fr": "Trappe"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When your opponent Normal or Flip Summons 1 monster with 1000 or more ATK: Target that monster; destroy that target.",
+        "fr": "Lorsque votre adversaire Invoque Normalement ou par Flip 1 monstre avec min. 1000 ATK : ciblez le monstre ; détruisez la cible."
+      },
+      "image": {
+        "id": 4206964
+      }
+    },
+    {
+      "id": 56120475,
+      "set_number": "YS14-EN032",
+      "rarity": "common",
+      "name": {
+        "en": "Sakuretsu Armor",
+        "fr": "Armure de Sakuretsu"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When an opponent's monster declares an attack: Target the attacking monster; destroy that target.",
+        "fr": "Lorsqu'un monstre de votre adversaire déclare une attaque : ciblez le monstre attaquant ; détruisez la cible."
+      },
+      "image": {
+        "id": 56120475
+      }
+    },
+    {
+      "id": 4178474,
+      "set_number": "YS14-EN033",
+      "rarity": "common",
+      "name": {
+        "en": "Raigeki Break",
+        "fr": "Interruption de Raigeki"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Discard 1 card, then target 1 card on the field; destroy it.",
+        "fr": "Défaussez 1 carte, puis ciblez 1 carte sur le Terrain ; détruisez-la."
+      },
+      "image": {
+        "id": 4178474
+      }
+    },
+    {
+      "id": 60082869,
+      "set_number": "YS14-EN034",
+      "rarity": "common",
+      "name": {
+        "en": "Dust Tornado",
+        "fr": "Tornade de Poussière"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 Spell/Trap your opponent controls; destroy that target, then you can Set 1 Spell/Trap from your hand.",
+        "fr": "Ciblez 1 Magie/Piège contrôlé par votre adversaire ; détruisez la cible, puis vous pouvez Poser 1 Magie/Piège depuis votre main."
+      },
+      "image": {
+        "id": 60082869
+      }
+    },
+    {
+      "id": 29267084,
+      "set_number": "YS14-EN035",
+      "rarity": "common",
+      "name": {
+        "en": "Shadow Spell",
+        "fr": "Sortilège de l'ombre"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Activate this card by targeting 1 face-up monster your opponent controls; it loses 700 ATK, also it cannot attack or change its battle position. When it leaves the field, destroy this card.",
+        "fr": "Activez cette carte en ciblant 1 monstre face recto contrôlé par votre adversaire ; il perd 700 ATK, et aussi, il ne peut ni attaquer ni changer sa position de combat. Lorsqu'il quitte le Terrain, détruisez cette carte."
+      },
+      "image": {
+        "id": 29267084
+      }
+    },
+    {
+      "id": 21597117,
+      "set_number": "YS14-EN036",
+      "rarity": "common",
+      "name": {
+        "en": "A Hero Emerges",
+        "fr": "Un Héros Surgit"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When an opponent's monster declares an attack: Your opponent chooses 1 random card from your hand, then if it is a monster that can be Special Summoned, Special Summon it. Otherwise, send it to the Graveyard.",
+        "fr": "Lorsqu'un monstre de l'adversaire déclare une attaque : votre adversaire choisit 1 carte au hasard depuis votre main, puis si c'est un monstre qui peut être Invoqué Spécialement, Invoquez-le Spécialement. Sinon, envoyez-la au Cimetière."
+      },
+      "image": {
+        "id": 21597117
+      }
+    },
+    {
+      "id": 92924317,
+      "set_number": "YS14-EN037",
+      "rarity": "common",
+      "name": {
+        "en": "Soul Resurrection",
+        "fr": "Résurrection de l'Ame"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Activate this card by targeting 1 Normal Monster in your Graveyard; Special Summon it in Defense Position. When this card leaves the field, destroy that monster. When that monster is destroyed, destroy this card.",
+        "fr": "Activez cette carte en ciblant 1 Monstre Normal dans votre Cimetière ; Invoquez-le Spécialement en Position de Défense. Lorsque cette carte quitte le Terrain, détruisez le monstre. Lorsque le monstre est détruit, détruisez cette carte."
+      },
+      "image": {
+        "id": 92924317
+      }
+    },
+    {
+      "id": 83968380,
+      "set_number": "YS14-EN038",
+      "rarity": "common",
+      "name": {
+        "en": "Jar of Greed",
+        "fr": "Jarre de Cupidité"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Draw 1 card.",
+        "fr": "Piochez 1 carte."
+      },
+      "image": {
+        "id": 83968380
+      }
+    },
+    {
+      "id": 77414722,
+      "set_number": "YS14-EN039",
+      "rarity": "common",
+      "name": {
+        "en": "Magic Jammer",
+        "fr": "Brouilleur Magique"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "When a Spell Card is activated: Discard 1 card; negate the activation, and if you do, destroy it.",
+        "fr": "Lorsqu'une Carte Magie est activée : défaussez 1 carte ; annulez l'activation, et si vous le faites, détruisez-la."
+      },
+      "image": {
+        "id": 77414722
+      }
+    },
+    {
+      "id": 3819470,
+      "set_number": "YS14-EN040",
+      "rarity": "common",
+      "name": {
+        "en": "Seven Tools of the Bandit",
+        "fr": "Sept Outils du Bandit"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "When a Trap Card is activated: Pay 1000 LP; negate the activation, and if you do, destroy it.",
+        "fr": "Lorsqu'une Carte Piège est activée : payez 1000 LP ; annulez l'activation, et si vous le faites, détruisez-la."
+      },
+      "image": {
+        "id": 3819470
+      }
+    }
+  ]
+}

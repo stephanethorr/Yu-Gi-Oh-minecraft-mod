@@ -45,7 +45,7 @@ public final class ConfigScreen extends Screen {
         m.put("race", names(com.ygocraft.engine.card.MonsterRace.values()));
         m.put("attribute", names(com.ygocraft.engine.card.Attribute.values()));
         m.put("ability", names(com.ygocraft.engine.card.MonsterAbility.values()));
-        m.put("spell_type", names(com.ygocraft.engine.card.SpellType.values()));
+        m.put("spell_type", names(java.util.Arrays.stream(com.ygocraft.engine.card.SpellType.values()).filter(t -> t != com.ygocraft.engine.card.SpellType.PENDULUM).toArray(com.ygocraft.engine.card.SpellType[]::new)));
         m.put("trap_type", names(com.ygocraft.engine.card.TrapType.values()));
         for (String k : List.of("name_contains", "ids", "atk_min", "atk_max", "def_min", "def_max", "level_min", "level_max",
                 "rank_min", "rank_max", "link_min", "link_max")) m.put(k, List.of());

@@ -325,7 +325,7 @@ Le moteur est conçu pour toutes les mécaniques, même si le premier set n'util
 | Rituel | Niveau | Main | Magie Rituelle + sacrifices dont le total des Niveaux est suffisant |
 | Synchro | Niveau, capacité Syntoniseur | Extra Deck | 1 Syntoniseur + non-Syntoniseurs, somme des Niveaux = Niveau |
 | Xyz | Rang (pas de Niveau) | Extra Deck ; matériels superposés | N monstres de même Niveau ; unités de matériel détachables (coûts) |
-| Pendule | Échelle gauche/droite | zones Pendule (zones M/P 1 et 5) ; Extra Deck face recto | Invocation Pendule 1×/tour, Niveaux strictement entre les échelles |
+| Pendule | Échelle gauche/droite (« pend_scale4 » la modifie) | 2 zones Pendule à part (Master Rule 3, indices 5/6 des zones M/P) ; Extra Deck face recto, Invocable dans toute zone libre | Échelle = activation de Magie (chaînable) ; Effets Pendule = clés « pend_ » ; Invocation Pendule 1×/tour, Niveaux strictement entre les Échelles, Attaque ou Défense au choix |
 | Lien | Note Lien, flèches | 2 zones Monstre Extra ; zones pointées | matériels dont la somme (Lien comptant pour sa note) = Note Lien |
 
 Chaque procédure = une `Action` dédiée + une `PendingDecision` de choix des matériels (surbrillance dans l'UI).

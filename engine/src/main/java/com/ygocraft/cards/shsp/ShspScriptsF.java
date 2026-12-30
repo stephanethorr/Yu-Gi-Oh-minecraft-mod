@@ -278,7 +278,7 @@ final class ShspScriptsF {
 
     private static boolean faceUpSpell(EffectContext ctx, CardInstance c) {
         return c.isFaceUp() && (c.zone() == ZoneType.FIELD_ZONE || FotbScripts.continuousSpell(ctx, c)
-                || c.zone() == ZoneType.SPELL_TRAP_ZONE && c.data.isSpell());
+                || c.zone() == ZoneType.SPELL_TRAP_ZONE && ctx.isSpellCard(c));
     }
 
     private static boolean sanctuaryHolds(EffectContext ctx) {

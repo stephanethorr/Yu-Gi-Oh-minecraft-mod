@@ -85,7 +85,11 @@ public final class CardInstance {
     public boolean isToken() { return token; }
     void markToken() { this.token = true; }
     /** Magie/Piège traité comme un Monstre Normal : ses propres effets n'existent plus. */
-    public boolean isDisguised() { return data != printed && !copying; }
+    public boolean isDisguised() { return data != printed && !copying && data.spellType() != com.ygocraft.engine.card.SpellType.PENDULUM; }
+    /** Monstre Pendule (la carte imprimée, où qu'elle soit). */
+    public boolean isPendulumCard() { return printed.isMonster() && printed.monster().isPendulum(); }
+    /** La carte telle qu'imprimée (Échelle, Attribut… d'un Pendule devenu Magie en zone Pendule). */
+    public CardData printedCard() { return printed; }
     /** Piège Invoqué comme monstre (Embodiment of Apophis) : toujours un Piège aussi. */
     public boolean isTrapMonster() { return isDisguised() && data.isTrap(); }
     /** Prend le nom et les effets d'origine de {@code of} (Neo-Spacian Dark Panther), ses propres stats restent ; moteur uniquement. */
@@ -204,6 +208,9 @@ public final class CardInstance {
 
     void place(ZoneType zone, int controller, int sequence) {
         if (this.zone == ZoneType.MONSTER_ZONE && zone != ZoneType.MONSTER_ZONE) { data = printed; copying = false; }
+        boolean toScale = zone == ZoneType.SPELL_TRAP_ZONE && sequence >= PlayerState.PENDULUM_LEFT && isPendulumCard();
+        if (toScale) data = printed.asPendulumScale();
+        else if (data.spellType() == com.ygocraft.engine.card.SpellType.PENDULUM) data = printed;
         boolean leavingField = this.zone.isOnField() && !zone.isOnField();
         if (this.zone != zone) { equipAwakened = false; incarnation++; geminiUnlocked = false; originalAtk.clear(); originalDef.clear(); nameOverride = null; }   // changer de zone = devenir une « nouvelle » carte
         // revenu dans l'Extra Deck ou la main : il faut de nouveau l'Invoquer correctement (Synchro, Fusion, Rituel)

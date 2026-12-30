@@ -90,12 +90,12 @@ final class RgbtScriptsC {
                         }),
                 on("remote_trade", IGNITION).oncePerTurn()
                         .condition(ctx -> defense(ctx.source()))
-                        .cost(Cost.choose("ygocraft.select.hand_to_send",
+                        .cost(Cost.sending(Cost.choose("ygocraft.select.hand_to_send",
                                 ctx -> me(ctx).hand().stream().filter(c -> morph(c) && !sameLevelInGrave(ctx, c, c).isEmpty()).toList(),
                                 1, (ctx, chosen) -> {
                                     ctx.setCostValue(chosen.getFirst().uid);
                                     ctx.sendToGraveyard(chosen.getFirst());
-                                }))
+                                })))
                         .resolve(ctx -> {
                             CardInstance sent = ctx.state().card(ctx.costValue());
                             List<CardInstance> found = sent == null ? List.of() : sameLevelInGrave(ctx, sent, sent);
@@ -197,8 +197,8 @@ final class RgbtScriptsC {
         add(r, 90239723L,
                 on("activate", CARD_ACTIVATION).specialSummons()
                         .condition(ctx -> me(ctx).freeMonsterZone() >= 0)
-                        .cost(Cost.choose("ygocraft.select.hand_to_send", ctx -> me(ctx).hand().stream().filter(RgbtScriptsC::morph).toList(),
-                                1, (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard)))
+                        .cost(Cost.sending(Cost.choose("ygocraft.select.hand_to_send", ctx -> me(ctx).hand().stream().filter(RgbtScriptsC::morph).toList(),
+                                1, (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard))))
                         .target(Targeting.exactly(1, Filters.monsterInGraveyard().and(Filters.ownedByYou())
                                 .and((ctx, c) -> morph(c) && ctx.canBeSpecialSummoned(c))))
                         .resolve(ctx -> {

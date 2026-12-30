@@ -418,7 +418,7 @@ public final class LonScripts {
         add(r, SimpleScript.of(14644902L, EffectDefinition.builder("flip", EffectType.FLIP).specialSummons().resolve(ctx -> {
             List<CardInstance> others = myMonsters(ctx).stream().filter(m -> m != ctx.source() && ctx.canBeTributed(m)).toList();
             List<CardInstance> extra = ctx.state().player(ctx.controller()).extraDeck().stream()
-                    .filter(c -> c.data.isMonster() && c.data.monster().frame() == MonsterFrame.FUSION).toList();
+                    .filter(c -> c.data.isMonster() && c.data.monster().frame() == MonsterFrame.FUSION && !com.ygocraft.engine.summon.MaterialRules.fusionFirst(c.data)).toList();
             if (others.isEmpty() || extra.isEmpty() || !ctx.tributesAllowed()) return;
             CardInstance tribute = ctx.select("ygocraft.select.tribute", others, 1, 1).getFirst();
             CardInstance fusion = ctx.select("ygocraft.select.fusion_extra", extra, 1, 1).getFirst();
@@ -523,7 +523,7 @@ public final class LonScripts {
             CardInstance t = ctx.target(0);
             if (!ctx.isStillValidTarget(t) || !t.isFaceUp()) return;
             for (CardInstance equip : equipCards(ctx))
-                if (ctx.equippedMonster(equip) != t && !ctx.moveEquip(equip, t)) ctx.destroy(equip);
+                if (ctx.equippedMonster(equip) != t && !ctx.equipLocked(equip) && !ctx.moveEquip(equip, t)) ctx.destroy(equip);
         }));
         // Dark Spirit of the Silent — When an opponent's monster declares an attack: negate that attack, and select another
         // face-up monster your opponent controls. That monster attacks instead (changed to Attack Position if needed).

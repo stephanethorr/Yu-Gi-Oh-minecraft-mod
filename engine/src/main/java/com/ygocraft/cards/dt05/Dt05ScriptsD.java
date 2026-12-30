@@ -123,10 +123,10 @@ final class Dt05ScriptsD {
         // send this card from your hand to the Graveyard; that monster gains 1000 ATK and DEF until the End Phase.
         r.register(SimpleScript.of(53408006L, on("gift", QUICK).fromHand().allowedInDamageStep()
                 .condition(ctx -> ctx.source().zone() == ZoneType.HAND && ctx.state().battleStep() == BattleStep.DAMAGE && merchantTarget(ctx) != null)
-                .cost(Cost.of(ctx -> ctx.source().zone() == ZoneType.HAND, ctx -> {
+                .cost(Cost.sending(Cost.of(ctx -> ctx.source().zone() == ZoneType.HAND, ctx -> {
                     ctx.setCostValue(merchantTarget(ctx).uid);
                     ctx.sendToGraveyard(ctx.source());
-                }))
+                })))
                 .resolve(ctx -> {
                     CardInstance m = ctx.state().card(ctx.costValue());
                     if (m != null && monsterUp(m)) ctx.modifyStatsUntil(m, 1000, 1000, EffectContext.Until.END_OF_TURN);

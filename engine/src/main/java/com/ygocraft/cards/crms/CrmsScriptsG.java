@@ -162,7 +162,7 @@ final class CrmsScriptsG {
         r.register(SimpleScript.of(1287123L, on("negate", QUICK).speed(com.ygocraft.engine.card.SpellSpeed.TWO)
                 .allowedInDamageStep().threatensMonsters(MonsterThreat.ANY_MONSTER)
                 .condition(ctx -> monsterUp(ctx.source()) && destroysSpellTrap(ctx))
-                .cost(Cost.choose("ygocraft.select.send_to_graveyard", ctx -> me(ctx).hand(), 1, (ctx, one) -> one.forEach(ctx::sendToGraveyard)))
+                .cost(Cost.sending(Cost.choose("ygocraft.select.send_to_graveyard", ctx -> me(ctx).hand(), 1, (ctx, one) -> one.forEach(ctx::sendToGraveyard))))
                 .resolve(ctx -> { if (ctx.respondingTo() != null) ctx.negateActivation(ctx.respondingTo()); }).build()));
 
         // Greed Quasar : ATK/DEF d'origine = Niveau x 300 ; prend le Niveau des monstres qu'il détruit au combat.

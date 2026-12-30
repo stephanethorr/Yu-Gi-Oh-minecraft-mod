@@ -328,7 +328,7 @@ final class TshdScriptsD {
                         }),
                 on("fire", IGNITION).specialSummons()
                         .condition(ctx -> onField(ctx.source()) && emptyHand(ctx) && me(ctx).freeMonsterZone() >= 0)
-                        .cost(Cost.of(ctx -> onField(ctx.source()), ctx -> ctx.sendToGraveyard(ctx.source())))
+                        .cost(Cost.sending(Cost.of(ctx -> onField(ctx.source()), ctx -> ctx.sendToGraveyard(ctx.source()))))
                         .target(Targeting.upTo(2, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller() && infMonster(c)
                                 && ctx.canBeSpecialSummoned(c)).withSetRule((ctx, s) -> s.size() <= PlayerState.MONSTER_ZONES - me(ctx).monsters().size()))
                         .resolve(ctx -> {
@@ -401,7 +401,7 @@ final class TshdScriptsD {
                         && me(ctx).hand().isEmpty(), ctx -> 400, ctx -> 400),
                 on("vent", IGNITION)
                         .condition(ctx -> onField(ctx.source()) && !me(ctx).hand().isEmpty())
-                        .cost(Cost.of(ctx -> onField(ctx.source()), ctx -> ctx.sendToGraveyard(ctx.source())))
+                        .cost(Cost.sending(Cost.of(ctx -> onField(ctx.source()), ctx -> ctx.sendToGraveyard(ctx.source()))))
                         .resolve(ctx -> List.copyOf(me(ctx).hand()).forEach(ctx::sendToGraveyard)));
 
         // Infernity Barrier

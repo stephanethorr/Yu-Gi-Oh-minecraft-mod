@@ -13,10 +13,10 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * Zones où un monstre peut arriver depuis l'Extra Deck (Master Rule 5, révision d'avril 2020) :
+ * Zones où un monstre peut arriver depuis l'Extra Deck (Master Rule 5, révision d'avril 2020 ; Pendules : Master Rule 3) :
  * <ul>
- *   <li>Fusion, Synchro et Xyz : n'importe quelle zone Monstre principale libre, ou une zone Monstre Extra ;</li>
- *   <li>Lien, et Pendule face recto venant de l'Extra Deck : une zone Monstre Extra, ou une zone principale
+ *   <li>Fusion, Synchro, Xyz et Pendule face recto : n'importe quelle zone Monstre principale libre, ou une zone Monstre Extra ;</li>
+ *   <li>Lien : une zone Monstre Extra, ou une zone principale
  *       pointée par un monstre Lien (de l'un ou l'autre joueur) ;</li>
  *   <li>un joueur ne peut occuper qu'UNE zone Monstre Extra (les deux sont partagées).</li>
  * </ul>
@@ -43,7 +43,7 @@ public final class ExtraDeckZones {
     public static List<Integer> allowed(DuelState state, int player, CardData monster, boolean faceUpPendulum, Set<Integer> leaving) {
         PlayerState ps = state.player(player), opp = state.player(DuelState.opponentOf(player));
         if (!ps.roomForMonster((int) ps.monsters().stream().filter(m -> leaving.contains(m.uid)).count())) return List.of();   // Kaiser Colosseum
-        boolean restricted = monster.monster().isLink() || (faceUpPendulum && monster.monster().isPendulum());
+        boolean restricted = monster.monster().isLink();      // Pendule face recto : n'importe quelle zone (Master Rule 3)
         Set<Integer> out = new LinkedHashSet<>();
         Set<Integer> linked = linkedMainZones(state, player, leaving);
         for (int i = 0; i < PlayerState.MONSTER_ZONES; i++) {
@@ -52,8 +52,8 @@ public final class ExtraDeckZones {
         }
         boolean usesEmz = occupied(ps.monsterZone(PlayerState.EMZ_LEFT), leaving) || occupied(ps.monsterZone(PlayerState.EMZ_RIGHT), leaving);
         if (!usesEmz) {
-            if (!occupied(opp.monsterZone(PlayerState.EMZ_RIGHT), leaving)) out.add(PlayerState.EMZ_LEFT);
-            if (!occupied(opp.monsterZone(PlayerState.EMZ_LEFT), leaving)) out.add(PlayerState.EMZ_RIGHT);
+            if (!occupied(opp.monsterZone(PlayerState.EMZ_RIGHT), leaving) && !ps.monsterZoneBlocked(PlayerState.EMZ_LEFT)) out.add(PlayerState.EMZ_LEFT);
+            if (!occupied(opp.monsterZone(PlayerState.EMZ_LEFT), leaving) && !ps.monsterZoneBlocked(PlayerState.EMZ_RIGHT)) out.add(PlayerState.EMZ_RIGHT);
         }
         return new ArrayList<>(out);
     }

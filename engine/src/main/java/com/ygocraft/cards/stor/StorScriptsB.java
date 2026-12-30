@@ -237,9 +237,9 @@ final class StorScriptsB {
                 .when((ctx, e) -> standby(ctx, e, ctx.controller()) && ctx.source().zone() == ZoneType.GRAVEYARD)
                 .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && room(ctx) && ctx.canBeSpecialSummoned(ctx.source())
                         && mine(ctx).stream().anyMatch(c -> c.isFaceUp() && nordic(c)))
-                .cost(Cost.choose("ygocraft.select.send_to_graveyard",
+                .cost(Cost.sending(Cost.choose("ygocraft.select.send_to_graveyard",
                         ctx -> ctx.state().player(ctx.controller()).hand().stream().filter(c -> c.data.isSpell()).toList(), 1,
-                        (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard)))
+                        (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard))))
                 .resolve(ctx -> {
                     CardInstance self = ctx.source();
                     if (self.zone() == ZoneType.GRAVEYARD && room(ctx)) ctx.specialSummon(self, ctx.controller(), ctx.choosePosition(self));
@@ -531,7 +531,7 @@ final class StorScriptsB {
         // Maxx "C"
         add(r, 23434538L, on("maxx", QUICK).fromHand().hardOncePerTurn().drawsCards().allowedInDamageStep()
                 .condition(ctx -> ctx.source().zone() == ZoneType.HAND)
-                .cost(Cost.of(ctx -> ctx.source().zone() == ZoneType.HAND, ctx -> ctx.sendToGraveyard(ctx.source())))
+                .cost(Cost.sending(Cost.of(ctx -> ctx.source().zone() == ZoneType.HAND, ctx -> ctx.sendToGraveyard(ctx.source()))))
                 .resolve(ctx -> {
                     int foe = ctx.opponent();
                     ctx.watchEvents(ctx.state().turnNumber(), (c2, e) -> {

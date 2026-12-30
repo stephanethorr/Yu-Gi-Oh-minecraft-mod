@@ -233,8 +233,8 @@ final class ExvcScriptsA {
                             return up(ctx.source()) && l != null && l.controller() == ctx.opponent() && l.effect().type() == CARD_ACTIVATION
                                     && l.targetUids().contains(ctx.source().uid);
                         })
-                        .cost(Cost.choose("ygocraft.select.hand_to_send", ctx -> me(ctx).hand(), 1,
-                                (ctx, one) -> one.forEach(ctx::sendToGraveyard)))
+                        .cost(Cost.sending(Cost.choose("ygocraft.select.hand_to_send", ctx -> me(ctx).hand(), 1,
+                                (ctx, one) -> one.forEach(ctx::sendToGraveyard))))
                         .resolve(ctx -> { if (up(ctx.source())) ctx.negateEffect(ctx.respondingTo()); }),
                 on("blade_dodge", QUICK).oncePerTurn().specialSummons()
                         .condition(ctx -> up(ctx.source()) && ctx.state().turnPlayer() == ctx.opponent() && ctx.canBanish()

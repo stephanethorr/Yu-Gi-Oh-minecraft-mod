@@ -129,7 +129,7 @@ public final class StblScriptsG {
         // Droll & Lock Bird
         card(r, 94145021L, on("droll", QUICK).fromHand().allowedInDamageStep()
                 .condition(ctx -> ctx.source().zone() == ZoneType.HAND && ctx.state().phase() != Phase.DRAW && addedToOpponent(ctx))
-                .cost(Cost.of(ctx -> ctx.source().zone() == ZoneType.HAND, ctx -> ctx.sendToGraveyard(ctx.source())))
+                .cost(Cost.sending(Cost.of(ctx -> ctx.source().zone() == ZoneType.HAND, ctx -> ctx.sendToGraveyard(ctx.source()))))
                 .resolve(EffectContext::lockDeckToHandThisTurn));
 
         // Attack Gainer

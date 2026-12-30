@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Duelist Alliance: Deluxe Edition"
+  },
+  "category": "special",
+  "price": 80,
+  "sets": [
+    "DUDE"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 7,
+      "weights": {
+        "super_rare": 6,
+        "ultra_rare": 3
+      }
+    }
+  ],
+  "cover_card": 41440148,
+  "image_url": "https://images.ygoprodeck.com/images/sets/DUEA.jpg"
+}

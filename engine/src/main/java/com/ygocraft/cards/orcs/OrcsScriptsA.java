@@ -200,7 +200,7 @@ public final class OrcsScriptsA {
         r.register(new SimpleScript(69207766L, effects(3, ownStats(),
                 on("inz_destroy", IGNITION).destroysTargets().threatensMonsters()
                         .condition(ctx -> holder(ctx) != null)
-                        .cost(Cost.of(ctx -> holder(ctx) != null, ctx -> ctx.sendToGraveyard(ctx.source())))
+                        .cost(Cost.sending(Cost.of(ctx -> holder(ctx) != null, ctx -> ctx.sendToGraveyard(ctx.source()))))
                         .target(Targeting.exactly(1, (ctx, c) -> c.zone().isOnField()).chosenAfterCost())
                         .resolve(ctx -> {
                             if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0));
@@ -282,7 +282,7 @@ public final class OrcsScriptsA {
                             return holder(ctx) != null && link != null && link.targetUids().stream()
                                     .map(u -> ctx.state().card(u)).filter(c -> c != null && guarded.test(ctx, c)).count() == 1;
                         })
-                        .cost(Cost.of(ctx -> holder(ctx) != null, ctx -> ctx.sendToGraveyard(ctx.source())))
+                        .cost(Cost.sending(Cost.of(ctx -> holder(ctx) != null, ctx -> ctx.sendToGraveyard(ctx.source()))))
                         .resolve(ctx -> {
                             if (ctx.respondingTo() != null) ctx.negateEffect(ctx.respondingTo());
                         }).build()));
@@ -316,12 +316,12 @@ public final class OrcsScriptsA {
                             return m != null && (!ctx.hasAttackedThisTurn(ctx.controller()) || m.attacksThisTurn() > 0)
                                     && ctx.state().player(ctx.controller()).monsters().stream().noneMatch(o -> o != m && o.attacksThisTurn() > 0);
                         })
-                        .cost(Cost.of(ctx -> holder(ctx) != null, ctx -> {
+                        .cost(Cost.sending(Cost.of(ctx -> holder(ctx) != null, ctx -> {
                             int uid = holder(ctx).uid, me = ctx.controller();
                             ctx.setCostValue(uid);
                             ctx.sendToGraveyard(ctx.source());
                             ctx.restrictThisTurn(RestrictionKind.CANNOT_ATTACK, (c2, c) -> c.controller() == me && c.uid != uid);
-                        }))
+                        })))
                         .resolve(ctx -> {
                             int uid = ctx.costValue();
                             ctx.restrictThisTurn(RestrictionKind.CAN_ATTACK_DIRECTLY, (c2, c) -> c.uid == uid);

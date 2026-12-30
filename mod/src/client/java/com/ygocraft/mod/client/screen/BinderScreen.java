@@ -513,7 +513,7 @@ public final class BinderScreen extends Screen {
         }
         sections.add(new Section("ygocraft.binder.filter.race", races, true, () -> apply(filter.withRaces(Set.of()))));
         List<UiButton> spells = new ArrayList<>();
-        for (SpellType t : SpellType.values())
+        for (SpellType t : java.util.Arrays.stream(SpellType.values()).filter(t -> t != SpellType.PENDULUM).toList())
             spells.add(chip("spell:" + t.name(), Component.translatable("ygocraft.spell_type." + t.name().toLowerCase(Locale.ROOT)),
                     filter.spellTypes().contains(t), () -> apply(filter.withSpellTypes(toggle(filter.spellTypes(), t)))));
         sections.add(new Section("ygocraft.binder.filter.spell", spells, true, () -> apply(filter.withSpellTypes(Set.of()))));

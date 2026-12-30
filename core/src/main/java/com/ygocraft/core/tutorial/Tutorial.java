@@ -28,7 +28,7 @@ public final class Tutorial {
 
     static final long CELTIC = 91152256L, SKULL = 70781052L, ELF = 15025844L, HINOTAMA = 96851799L, OX = 5053103L,
             SOLDIER = 13039848L, IMP = 41392891L, POT = 55144522L, SWORD = 61854111L, TRAP_HOLE = 4206964L,
-            WABOKU = 12607053L, MST = 5318639L;
+            WABOKU = 12607053L, MST = 5318639L, STARGAZER = 94415058L, TIMEGAZER = 20409757L;
 
     /** Préfixe de l'étiquette de la place de l'adversaire : c'est elle qui dit au client quelle leçon est jouée. */
     public static final String TAG = "ygocraft.tutorial.tag.";
@@ -82,6 +82,11 @@ public final class Tutorial {
                 v -> onField(v, CELTIC),
                 v -> in(v, WABOKU, ZoneType.GRAVEYARD),
                 v -> onField(v, SKULL),
+                null),
+        PENDULUM(2500, deck(STARGAZER, TIMEGAZER, CELTIC, SKULL, ELF), deck(ELF, ELF, ELF, ELF, ELF),
+                v -> in(v, STARGAZER, ZoneType.SPELL_TRAP_ZONE),
+                v -> in(v, TIMEGAZER, ZoneType.SPELL_TRAP_ZONE),
+                v -> onField(v, CELTIC) && onField(v, SKULL),
                 null);
 
         private final int lifePoints;

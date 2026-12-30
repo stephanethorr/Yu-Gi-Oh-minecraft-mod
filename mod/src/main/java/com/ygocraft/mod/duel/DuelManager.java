@@ -553,7 +553,7 @@ public final class DuelManager {
         return null;
     }
 
-    /** Les decks DOIVENT avoir été validés ({@code DeckValidator}) avant l'appel (sauf decks de test). */
+    /** Les decks DOIVENT avoir été validés ({@code DeckValidator}) avant l'appel. */
     private String start(MinecraftServer srv, UUID a, String nameA, UUID b, String nameB, DuelDeck deckA, DuelDeck deckB, boolean bot) {
         return start(srv, a, nameA, b, nameB, deckA, deckB, bot, null);
     }

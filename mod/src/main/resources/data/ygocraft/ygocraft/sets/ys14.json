@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "YS14",
+  "name": {
+    "en": "Super Starter: Space-Time Showdown"
+  },
+  "release_date": "2014-07-10",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 40,
+  "cards": "ygocraft:cards/ys14.json",
+  "boosters": [
+    "ygocraft:ys14_special"
+  ],
+  "cover_card": 94415058
+}

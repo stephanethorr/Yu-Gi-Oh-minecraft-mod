@@ -147,7 +147,7 @@ public final class CrmsScriptsA {
         assault(r, 14553285L, "Arcanite Magician",
                 charge((ctx, e) -> summonedSelf(ctx, e)),
                 arcaneAura(),
-                EffectDefinition.builder("sweep", IGNITION).threatensMonsters(MonsterThreat.ANY_MONSTER)
+                EffectDefinition.builder("sweep", IGNITION).destroysSpellTraps(ctx -> true).threatensMonsters(MonsterThreat.ANY_MONSTER)
                         .condition(ctx -> faceUp(ctx.source()) && !foeCards(ctx).isEmpty())
                         .cost(MfcScripts.removeOwnCounters(2))
                         .resolve(ctx -> ctx.destroyAll(foeCards(ctx))).build());
@@ -286,10 +286,10 @@ public final class CrmsScriptsA {
                 EffectDefinition.builder("twice", IGNITION)
                         .condition(ctx -> ctx.state().phase() == Phase.MAIN1 && ctx.state().turnPlayer() == ctx.controller()
                                 && ctx.source().zone() == ZoneType.SPELL_TRAP_ZONE && ctx.equippedMonster(ctx.source()) != null)
-                        .cost(Cost.of(ctx -> ctx.equippedMonster(ctx.source()) != null, ctx -> {
+                        .cost(Cost.sending(Cost.of(ctx -> ctx.equippedMonster(ctx.source()) != null, ctx -> {
                             ctx.setCostValue(ctx.equippedMonster(ctx.source()).uid);
                             ctx.sendToGraveyard(ctx.source());
-                        }))
+                        })))
                         .resolve(ctx -> {
                             CardInstance m = ctx.state().card(ctx.costValue());
                             if (m != null && faceUp(m)) ctx.allowAttacks(m, 2);

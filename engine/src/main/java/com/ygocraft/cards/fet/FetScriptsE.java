@@ -86,7 +86,7 @@ final class FetScriptsE {
 
     private static List<CardInstance> hexOptions(EffectContext ctx, Attribute attribute) {
         return ctx.state().player(ctx.controller()).extraDeck().stream()
-                .filter(f -> f.data.isMonster() && f.data.monster().frame() == MonsterFrame.FUSION && ctx.hasAttribute(f, attribute)
+                .filter(f -> f.data.isMonster() && f.data.monster().frame() == MonsterFrame.FUSION && ctx.hasAttribute(f, attribute) && !com.ygocraft.engine.summon.MaterialRules.fusionFirst(f.data)
                         && hexMaterials(ctx, f.data) != null).toList();   // Invocation hors procédure : specialSummonFromExtra vérifie le reste
     }
 
@@ -170,7 +170,7 @@ final class FetScriptsE {
         // once per turn.
         add(r, SimpleScript.of(14878871L, EffectDefinition.builder("rescue", EffectType.IGNITION).hardOncePerTurn().specialSummons()
                 .condition(ctx -> faceUp(ctx.source()) && rescuable(ctx).size() >= 2 && freeZones(ctx) + 1 >= 2)
-                .cost(EffectParts.Cost.of(ctx -> faceUp(ctx.source()), ctx -> ctx.sendToGraveyard(ctx.source())))
+                .cost(EffectParts.Cost.sending(EffectParts.Cost.of(ctx -> faceUp(ctx.source()), ctx -> ctx.sendToGraveyard(ctx.source()))))
                 .resolve(ctx -> {
                     List<CardInstance> options = rescuable(ctx);
                     if (options.size() < 2 || freeZones(ctx) < 2) return;

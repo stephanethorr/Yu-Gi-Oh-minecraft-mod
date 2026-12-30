@@ -168,7 +168,7 @@ final class AbpfScriptsH {
                         .resolve(ctx -> { if (faceUp(ctx.source())) ctx.destroy(ctx.source()); }).build(),
                 EffectDefinition.builder("conduct", EffectType.IGNITION).fromHand().specialSummons()
                         .condition(ctx -> inHand(ctx) && me(ctx).freeMonsterZone() >= 0 && !openers(ctx, ctx.source()).isEmpty())
-                        .cost(Cost.of(ctx -> true, ctx -> ctx.sendToGraveyard(ctx.source())))
+                        .cost(Cost.sending(Cost.of(ctx -> true, ctx -> ctx.sendToGraveyard(ctx.source()))))
                         .resolve(AbpfScriptsH::conduct).build()));
     }
 
@@ -230,9 +230,9 @@ final class AbpfScriptsH {
         r.register(SimpleScript.of(56856951L,
                 activation().inflictsDamage(DamageThreat.OPPONENT)
                         .condition(ctx -> ctx.state().player(ctx.opponent()).lifePoints() > 3000)
-                        .cost(Cost.choose("ygocraft.select.hand_to_send",
+                        .cost(Cost.sending(Cost.choose("ygocraft.select.hand_to_send",
                                 ctx -> me(ctx).hand().stream().filter(c -> c != ctx.source()).toList(), 2,
-                                (ctx, l) -> l.forEach(ctx::sendToGraveyard)))
+                                (ctx, l) -> l.forEach(ctx::sendToGraveyard))))
                         .resolve(ctx -> ctx.inflictDamage(ctx.opponent(), 2000)).build(),
                 trigger("grave_flare").optional()
                         .when((ctx, e) -> ctx.source().zone() == ZoneType.GRAVEYARD && e instanceof DuelEvent.PhaseChanged p

@@ -217,7 +217,7 @@ public final class StblScriptsE {
 
     /** « You can send this face-up card you control to the GY » (coût). */
     private static Cost sendSelf() {
-        return Cost.of(ctx -> monsterUp(ctx.source()), ctx -> ctx.sendToGraveyard(ctx.source()));
+        return Cost.sending(Cost.of(ctx -> monsterUp(ctx.source()), ctx -> ctx.sendToGraveyard(ctx.source())));
     }
 
     private static void naturia(CardScriptRegistry r) {
@@ -299,9 +299,9 @@ public final class StblScriptsE {
         // Naturia Landoise
         add(r, 43932460L, on("shell", QUICK).allowedInDamageStep().threatensMonsters(MonsterThreat.ANY_MONSTER)
                 .condition(ctx -> monsterUp(ctx.source()) && monsterEffect(ctx, ctx.respondingTo()))
-                .cost(Cost.choose("ygocraft.select.send_to_graveyard",
+                .cost(Cost.sending(Cost.choose("ygocraft.select.send_to_graveyard",
                         ctx -> me(ctx).hand().stream().filter(ctx::isSpellCard).toList(), 1,
-                        (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard)))
+                        (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard))))
                 .resolve(ctx -> { if (monsterUp(ctx.source())) ctx.negateActivation(ctx.respondingTo()); }));
 
         // Naturia Stinkbug
@@ -314,8 +314,8 @@ public final class StblScriptsE {
         // Naturia Mantis
         add(r, 51254980L, on("slice", TRIGGER).optional().threatensMonsters(MonsterThreat.ANY_MONSTER)
                 .when((ctx, e) -> monsterUp(ctx.source()) && opponentNormalSummoned(ctx, e))
-                .cost(Cost.choose("ygocraft.select.send_to_graveyard", ctx -> me(ctx).hand().stream().filter(StblScriptsE::naturia).toList(),
-                        1, (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard)))
+                .cost(Cost.sending(Cost.choose("ygocraft.select.send_to_graveyard", ctx -> me(ctx).hand().stream().filter(StblScriptsE::naturia).toList(),
+                        1, (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard))))
                 .resolve(ctx -> ctx.destroyAll(ctx.triggerEvents().stream().filter(e -> opponentNormalSummoned(ctx, e))
                         .map(e -> ctx.state().card(((DuelEvent.Summoned) e).uid()))
                         .filter(c -> c != null && c.zone() == ZoneType.MONSTER_ZONE).toList())));
@@ -352,12 +352,12 @@ public final class StblScriptsE {
         // Naturia Exterio
         add(r, 99916754L, on("seal", QUICK).allowedInDamageStep().destroysSpellTraps(ctx -> true)
                 .condition(ctx -> monsterUp(ctx.source()) && spellTrapActivation(ctx.respondingTo()))
-                .cost(Cost.choose("ygocraft.select.banish",
+                .cost(Cost.milling(1, Cost.choose("ygocraft.select.banish",
                         ctx -> ctx.canBanishFromGraveyard() && !me(ctx).deck().isEmpty() ? me(ctx).graveyard() : List.of(), 1,
                         (ctx, chosen) -> {
                             chosen.forEach(ctx::banish);
                             ctx.sendTopOfDeckToGraveyard(ctx.controller(), 1);
-                        }))
+                        })))
                 .resolve(ctx -> { if (monsterUp(ctx.source())) ctx.negateActivation(ctx.respondingTo()); }));
     }
 
@@ -502,9 +502,9 @@ public final class StblScriptsE {
         // White Elephant's Gift
         add(r, 18756904L, on("activate", CARD_ACTIVATION).drawsCards()
                 .condition(ctx -> me(ctx).deck().size() >= 2)
-                .cost(Cost.choose("ygocraft.select.send_to_graveyard",
+                .cost(Cost.sending(Cost.choose("ygocraft.select.send_to_graveyard",
                         ctx -> me(ctx).monsters().stream().filter(c -> c.isFaceUp() && !ctx.isEffectMonster(c)).toList(), 1,
-                        (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard)))
+                        (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard))))
                 .resolve(ctx -> ctx.draw(ctx.controller(), 2)));
     }
 }

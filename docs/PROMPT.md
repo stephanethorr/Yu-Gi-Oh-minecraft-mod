@@ -8,12 +8,17 @@ Tu es le CHEF, 6 à 8 agents en parallèle (Agent isolation "remote" sans subage
 CAP : TOUTES les cartes, dans l'ordre de sortie, Pendules et Liens compris. Le portage (autres versions de Minecraft,
 NeoForge) vient seulement une fois toutes les cartes faites.
 
-AVANT : CI de main verte. Prochaine ligne : la première de ordre_chronologique.md, puis la liste, sans trou.
+AVANT : CI de main verte.
+Prochaine ligne : la première de ordre_chronologique.md, puis la liste, sans trou.
 tools/import-lot.py, branche neuve lot/base-<set>, tools/split-lots.py, docs/AGENT_CONSIGNES.md,
 prompts de 3 lignes aux agents avec ton id de session. Prompts, messages et rapports entre agents EN FRANÇAIS (CLAUDE.md, règle 20).
 Agents de cartes et de vérification : modèle sonnet, effort low, réglés à chaque lancement.
 Attends le rapport de CHAQUE agent (compte-les par nom de lot) avant de fusionner.
 Interfaces : tout nouvel écran ou bouton passe par mod/client/api/Theme (docs/UI_NETWORK.md §6).
+
+PENDULES (depuis Duelist Alliance) : moteur et écran faits, mais aucun duel de test client joue une Pendule de bout en bout
+(captures sur vue préparée). Ajoute-le à DuelScreenClientTest (Échelles, Invocation, destruction → Extra Deck, réinvocation),
+corrige ce qu'il trouve et montre les captures au propriétaire (il ne peut pas tester ces cartes lui-même).
 
 EFFETS (priorité) : teste comme un joueur et dis comment ça rend à l'écran (effet proposé, cibles, bouton, depuis la
 main ET le Cimetière). Un effet du Cimetière s'active en cliquant la carte ET avec le bouton en bas à gauche.
@@ -27,12 +32,19 @@ croisé entre lots. Après les agents de cartes, lance UN SEUL agent de vérific
 sur la branche fusionnée. Garde 6 à 8 agents de cartes et des lots de la même taille.
 Suite complète verte et tools/mod-compile.sh avant tout push sur main (« compile OK » après fusion ne suffit pas). Jamais de push forcé.
 Relis les rapports : tout écart annoncé est renvoyé à son agent avant la fusion ; exige le rôle « écran » par le protocole.
-TOKENS : un agent = 20 cartes au plus ; grep sur docs/AGENT_API.md ; ne lis jamais un gros fichier entier.
+TOKENS : agents arrêtés par la limite (« failed » sans rapport) = les relancer par send_message, ils repartent de leur branche.
+Un agent = 20 cartes au plus ; grep sur docs/AGENT_API.md ; ne lis jamais un gros fichier entier ; scripts EDOPro par tools/edopro.sh.
 
 FIN : attends tous les retours, tools/merge-lots.sh, relis le moteur et un échantillon de chaque agent, banlist,
-test_decks, docs, liste, docs/PROMPT.md. Ménage des branches : lance le workflow « Ménage des branches » (case
-Supprimer, sans « vieilles »). CI verte, vérifie dernier-build, donne le lien du .jar et un résumé (fait / pas fait /
+docs, liste, docs/PROMPT.md. Ménage des branches : lance le workflow « Ménage des branches » (case
+Supprimer, sans « vieilles » ; `gh workflow run` échoue ici : `gh api -X POST repos/<dépôt>/actions/workflows/menage-branches.yml/dispatches
+-f ref=main -F 'inputs[vraiment]=true'`). CI verte, vérifie dernier-build, donne le lien du .jar et un résumé (fait / pas fait /
 reste). Préviens-moi quand le .jar est prêt. Compare la durée de CI (référence : dernier run vert de main ; +50 % = dis-le et corrige), puis tools/ci-durations.sh.
-Au moins une amélioration de chaque : CI, tests, fuzz, tokens, avec avant/après. Ne lance rien pour la suite ;
+Au moins une amélioration de chaque : CI, tests, fuzz, tokens, avec avant/après. Ne lance rien d'autre pour la suite que le successeur (BOUCLE) ;
 termine par le prompt suivant (celui-ci mis à jour).
+
+BOUCLE (consigne du propriétaire, 2026-12-29) : quand tout est fini (CI verte, dernier-build vérifié, lien donné), lance TOI-MÊME
+le chef suivant : create_session (même dépôt, mêmes modèle et environnement) avec ce prompt mis à jour, puis donne son lien.
+UN SEUL successeur. Ne le lance pas si tu es bloqué, si la CI n'est pas verte ou quand toutes les cartes sont faites : dis-le.
+Arrête la boucle si le propriétaire le demande.
 ```

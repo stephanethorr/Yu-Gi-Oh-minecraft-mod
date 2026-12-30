@@ -1,0 +1,159 @@
+{
+  "format": 1,
+  "set": "DUDE",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-29",
+  "cards": [
+    {
+      "id": 41440148,
+      "set_number": "DUEA-ENDE1",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Performapal Hip Hippo",
+        "fr": "Hippopotame à la Mode Potartiste"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 3,
+      "atk": 800,
+      "def": 800,
+      "text": {
+        "en": "After you Normal Summon this card, you can Tribute Summon 1 Level 7 or higher monster in face-up Attack Position during your Main Phase this turn, in addition to your Normal Summon/Set. (You can only gain this effect once per turn.)",
+        "fr": "Après que vous avez Invoqué Normalement cette carte, vous pouvez Invoquer par Sacrifice 1 monstre de min. Niveau 7 en Position d'Attaque face recto durant votre Main Phase ce tour, en plus de votre Invocation Normale ou Pose Normale. (Vous ne pouvez gagner cet effet qu'une fois par tour.)"
+      },
+      "image": {
+        "id": 41440148
+      }
+    },
+    {
+      "id": 77783947,
+      "set_number": "DUEA-ENDE2",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Yang Zing Unleashed",
+        "fr": "Déchaînement du Yang Zing"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "All monsters your opponent controls must attack, if able. During either player's Main Phase or Battle Phase: You can send this face-up card from your Spell & Trap Zone to the Graveyard; immediately after this effect resolves, Synchro Summon 1 Synchro Monster, using 1 or more \"Yang Zing\" monsters you control as Synchro Materials.",
+        "fr": "Tous les monstres contrôlés par votre adversaire doivent attaquer, si possible. Durant la Main Phase ou Battle Phase de chaque joueur : vous pouvez envoyer cette carte face recto depuis votre Zone Magie & Piège au Cimetière ; immédiatement après la résolution de cet effet, Invoquez par Synchronisation 1 Monstre Synchro, en utilisant min. 1 monstre \"Yang Zing\" que vous contrôlez comme Matériel de Synchro."
+      },
+      "image": {
+        "id": 77783947
+      }
+    },
+    {
+      "id": 4786063,
+      "set_number": "DUEA-ENDE3",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Superheavy Samurai Soulfire Suit",
+        "fr": "Armure de Feu Âme Samouraï Supralourd"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "machine",
+      "level": 2,
+      "atk": 800,
+      "def": 800,
+      "text": {
+        "en": "You can target 1 \"Superheavy Samurai\" monster you control; equip this monster from your hand or your side of the field to that target. Its Level becomes 5. During either player's turn: You can discard this card, then target 1 Defense Position \"Superheavy Samurai\" monster you control; until the end of this turn, it loses 800 DEF, but cannot be destroyed by battle or by card effects.",
+        "fr": "Vous pouvez cibler 1 monstre \"Samouraï Supralourd\" que vous contrôlez ; équipez ce monstre depuis votre main ou votre Terrain à la cible. Son Niveau devient 5. Durant le tour de chaque joueur : vous pouvez défausser cette carte, puis ciblez 1 monstre \"Samouraï Supralourd\" en Position de Défense que vous contrôlez ; jusqu'à la fin de ce tour, il perd 800 DEF, mais il ne peut être détruit ni au combat ni par des effets de carte."
+      },
+      "image": {
+        "id": 4786063
+      }
+    },
+    {
+      "id": 52551211,
+      "set_number": "DUEA-ENDE4",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Shaddoll Hound",
+        "fr": "Chien de Chasse Marionnette de l'Ombre"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1600,
+      "def": 900,
+      "text": {
+        "en": "FLIP: You can target 1 \"Shaddoll\" card in your GY; add it to your hand.\r\nIf this card is sent to the GY by a card effect: You can target 1 monster on the field; change its battle position. (Flip monsters' effects are not activated at this time, except \"Shaddoll\" monsters'.) You can only use 1 \"Shaddoll Hound\" effect per turn, and only once that turn.",
+        "fr": "FLIP : Vous pouvez cibler 1 carte \"Marionnette de l'Ombre\" dans votre Cimetière ; ajoutez-la à votre main.\nSi cette carte est envoyée au Cimetière par un effet de carte : vous pouvez cibler 1 monstre sur le Terrain ; changez sa position de combat. (Les effets de monstres Flip, monstres \"Marionnette de l'Ombre\" exclus, ne sont pas activés à ce moment.) Vous ne pouvez utiliser qu'1 effet de \"Chien de Chasse Marionnette de l'Ombre\" par tour, et uniquement une fois le tour."
+      },
+      "image": {
+        "id": 52551211
+      }
+    },
+    {
+      "id": 59368956,
+      "set_number": "DUEA-ENDE5",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Deskbot 002",
+        "fr": "Robobureau 002"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 2,
+      "atk": 500,
+      "def": 500,
+      "text": {
+        "en": "If this card is Special Summoned: You can add 1 \"Deskbot\" card from your Deck to your hand. All Machine-Type monsters you control gain 500 ATK and DEF, except this card.",
+        "fr": "Si cette carte est Invoquée Spécialement : vous pouvez ajouter 1 carte \"Robobureau\" depuis votre Deck à votre main. Tous les monstres de Type Machine (cette carte exclue) que vous contrôlez gagnent 500 ATK/DEF."
+      },
+      "image": {
+        "id": 59368956
+      }
+    },
+    {
+      "id": 78574395,
+      "set_number": "DUEA-ENDE6",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Wonder Balloons",
+        "fr": "Merveilleux Ballons"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Once per turn: You can send any number of cards from your hand to the GY; place 1 Balloon Counter on this card for each card sent to the GY. All monsters your opponent controls lose 300 ATK for each Balloon Counter on this card.",
+        "fr": "Une fois par tour : vous pouvez envoyer un nombre de votre choix de cartes depuis votre main au Cimetière ; placez 1 Compteur Ballon sur cette carte pour chaque carte envoyée au Cimetière. Tous les monstres contrôlés par votre adversaire perdent 300 ATK pour chaque Compteur Ballon sur cette carte."
+      },
+      "image": {
+        "id": 78574395
+      }
+    },
+    {
+      "id": 70422863,
+      "set_number": "DUEA-ENDE7",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Hexatellarknight",
+        "fr": "Hexatellchevalier"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "Each \"tellarknight\" Xyz Monster gains 200 ATK and DEF for each Xyz Material attached to it. When a \"tellarknight\" Xyz Monster you control is targeted for an attack: You can send 1 \"tellarknight\" card from your hand to the Graveyard; negate that attack.",
+        "fr": "Chaque Monstre Xyz \"tellchevalier\" gagne 200 ATK/DEF pour chaque Matériel Xyz qui lui est attaché. Lorsqu'un Monstre Xyz \"tellchevalier\" que vous contrôlez est ciblé par une attaque : vous pouvez envoyer 1 carte \"tellchevalier\" depuis votre main au Cimetière ; annulez l'attaque."
+      },
+      "image": {
+        "id": 70422863
+      }
+    }
+  ]
+}

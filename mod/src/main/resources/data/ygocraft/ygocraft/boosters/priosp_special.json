@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Primal Origin Sneak Peek Participation Card"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "PRIOSP"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "ultra_rare": 3
+      }
+    }
+  ],
+  "cover_card": 20292186,
+  "image_url": "https://images.ygoprodeck.com/images/sets/PRIO.jpg"
+}

@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Primal Origin: Deluxe Edition"
+  },
+  "category": "special",
+  "price": 80,
+  "sets": [
+    "PRIODE"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 4,
+      "weights": {
+        "super_rare": 6,
+        "ultra_rare": 3
+      }
+    }
+  ],
+  "cover_card": 47741109,
+  "image_url": "https://images.ygoprodeck.com/images/sets/PRIO.jpg"
+}

@@ -46,6 +46,9 @@ class CardTextAuditTest {
 
     /** « id:motclé » ou « id:nombre » → raison (relue à la main). */
     static final Map<String, String> EXCEPTIONS = Map.ofEntries(
+            Map.entry("20292186:destroy", "Artifact : « détruite » est la condition de retour, l'effet ne détruit rien"),
+            Map.entry("48086335:destroy", "Artifact : « détruite » est la condition de retour"),
+            Map.entry("11475049:destroy", "Artifact : « détruite » est la condition de retour"),
             Map.entry("76372778:destroy", "Merrowgeist : « destroys … by battle » est le combat ; le remplacement est une règle moteur"),
             Map.entry("77153811:banish", "Djinn : le bannissement depuis le Cimetière est une règle moteur (RITUAL_FROM_GRAVEYARD)"),
             Map.entry("4141820:banish", "Djinn : le bannissement depuis le Cimetière est une règle moteur (RITUAL_FROM_GRAVEYARD)"),
@@ -107,14 +110,18 @@ class CardTextAuditTest {
             Map.entry("51192573:300", "Compteurs A : perte appliquée par le moteur (aCounterLoss)"),
             Map.entry("74367458:special summon", "condition « Normal or Special Summoned », pas une Invocation"),
             Map.entry("55599882:and if you do, banish", "Bujintervention : bannit le monstre déjà détruit au combat, puis les homonymes (rien n'est détruit par l'effet)"),
+            Map.entry("61488417:and if you do, banish", "Chiwen : « banish it when it leaves the field » (banishWhenItLeaves), pas un envoi immédiat"),
             Map.entry("96930127:and if you do, banish", "Chain Dog : « banish it when it leaves the field » (banishWhenItLeaves), pas un envoi immédiat"),
+            Map.entry("10560119:and if you do, banish", "Fishborg Doctor : « banish it when it leaves the field » (banishWhenItLeaves), rien n'est détruit"),
             Map.entry("91148083:and if you do, banish", "détruit le monstre donné, puis bannit les AUTRES cartes adverses"),
             Map.entry("66499018:and if you do, banish", "Flame Tiger : « banish it when it leaves the field » (banishWhenItLeaves)"),
             Map.entry("60080151:and if you do, banish", "Memory of an Adversary : subit les dommages puis bannit l'attaquant (rien n'est détruit)"),
+            Map.entry("20785975:and if you do, banish", "Ragnafinity : inflige l'écart d'ATK puis bannit la cible (rien n'est détruit)"),
             Map.entry("91349449:and if you do, banish", "Lightray Sorcerer : mélange la cible 1 puis bannit la cible 2 (rien n'est détruit)"),
             Map.entry("99188141:and if you do, banish", "Huge Revolution : annule l'activation puis bannit la carte (rien n'est détruit)"),
             Map.entry("65703851:and if you do, banish", "Debunk : annule l'activation (negateActivationOnly) puis bannit la carte : rien n'est détruit"),
             Map.entry("3429238:and if you do, banish", "« discard, and if you do, banish this card » : rien n'est détruit"),
+            Map.entry("51865604:and if you do, banish", "ZS - Vanish Sage : Invoque la cible puis bannit un monstre adverse (rien n'est détruit)"),
             Map.entry("41930553:and if you do, banish", "Dark Smog : « discard 1 Fiend, and if you do, banish » : rien n'est détruit"),
             Map.entry("16825874:negate", "règle SYNCHRO_HAND_PARTNER : le moteur annule le Synchro (applySynchroGrants)"),
             Map.entry("87319876:400", "règle SYNCHRO_GUARD : -400 appliqués par le moteur (backToBattleStep)"));

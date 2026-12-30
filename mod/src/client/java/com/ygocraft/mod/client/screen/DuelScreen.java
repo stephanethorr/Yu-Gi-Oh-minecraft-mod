@@ -10,6 +10,7 @@ import com.ygocraft.engine.decision.PendingDecision.ActivatableEffect;
 import com.ygocraft.engine.state.BattlePosition;
 import com.ygocraft.engine.state.CardView;
 import com.ygocraft.engine.state.DuelView;
+import com.ygocraft.engine.state.PlayerState;
 import com.ygocraft.engine.state.ZoneType;
 import com.ygocraft.engine.summon.SummonRules;
 import com.ygocraft.core.settings.ClientSettings;
@@ -50,7 +51,7 @@ public final class DuelScreen extends Screen {
     // couleurs ARGB (l'alpha est obligatoire)
     private static final int TEXT = Theme.TEXT, DIM = Theme.DIM, GOLD = Theme.GOLD, RED = Theme.RED, GREEN = Theme.GREEN, BACK = 0xFF5A3A1E;
 
-    private enum Mode { IDLE, TRIBUTES, TARGETS, ATTACK, DISCARD, SELECT, EXTRA_VIEW, MATERIALS, PENDULUM, PILE_VIEW }
+    private enum Mode { IDLE, TRIBUTES, TARGETS, ATTACK, DISCARD, SELECT, EXTRA_VIEW, MATERIALS, PENDULUM, PENDULUM_ZONE, PILE_VIEW }
 
     private record UiButton(Rect rect, Component label, Runnable onClick) {
         /** Couleur selon l'action : lapis = ce qui fait avancer le duel, ocre = abandonner. */
@@ -159,6 +160,7 @@ public final class DuelScreen extends Screen {
         drawTable(g);
         drawSlots(g);
         drawBlockedZones(g, v, me);
+        for (int z : legalZones()) Theme.frame(g, layout.slot(true, ZoneType.MONSTER_ZONE, z), GREEN);
         layoutCards(v, me);
         consumeEvents();
         hoveredUid = -1;
@@ -269,8 +271,8 @@ public final class DuelScreen extends Screen {
             case FIELD_ZONE -> "field";
             case EXTRA_DECK -> "extra";
             case MONSTER_ZONE -> slot.index() >= DuelLayout.EMZ_LEFT ? "extra_zone" : null;
-            // zones Pendule : Magie-Piège tout à gauche et tout à droite (Master Rule 5)
-            case SPELL_TRAP_ZONE -> slot.index() == 0 || slot.index() == 4 ? "pendulum" : null;
+            // zones Pendule à part, après les 5 zones Magie-Piège (Master Rule 3)
+            case SPELL_TRAP_ZONE -> slot.index() >= PlayerState.PENDULUM_LEFT ? "pendulum" : null;
             default -> null;
         };
     }
@@ -292,9 +294,10 @@ public final class DuelScreen extends Screen {
     private void drawBlockedZones(GuiGraphicsExtractor g, DuelView v, int me) {
         for (DuelView.Marker m : v.markers()) {
             if (!m.key().equals(DuelView.BLOCKED_ZONES)) continue;
-            for (int bit = 0; bit < 10; bit++) {
-                if ((m.value() >> bit & 1) == 0) continue;
-                Rect r = layout.slot(bit / 5 == me, ZoneType.MONSTER_ZONE, bit % 5);
+            for (int bit = 0; bit < 22; bit++) {
+                if ((m.value() >> bit & 1) == 0 || bit >= 10 && bit < 20) continue;      // 10-19 : Magie/Piège ; 20-21 : zones Extra
+                Rect r = bit < 10 ? layout.slot(bit / 5 == me, ZoneType.MONSTER_ZONE, bit % 5)
+                        : layout.slot(true, ZoneType.MONSTER_ZONE, DuelLayout.EMZ_LEFT + (me == 0 ? bit - 20 : 21 - bit));
                 g.fill(r.x(), r.y(), r.x() + r.w(), r.y() + r.h(), 0x60A01818);
                 g.outline(r.x(), r.y(), r.w(), r.h(), RED);
                 g.centeredText(font, "\u2716", r.x() + r.w() / 2, r.y() + r.h() / 2 - 4, RED);
@@ -434,7 +437,8 @@ public final class DuelScreen extends Screen {
     /** Marqueurs à montrer : une procédure bloquée pour l'instant n'existe pas pour le joueur. */
     private static List<DuelView.Marker> shownMarkers(DuelView v, int uid) {
         List<DuelView.Marker> all = v.markersOf(uid).stream()                  // les boutons cachés ne se montrent pas
-                .filter(m -> !m.key().equals(DuelView.Marker.NO_SUMMON_BUTTON) && !m.key().equals(DuelView.Marker.NO_SET_BUTTON)).toList();
+                .filter(m -> !m.key().equals(DuelView.Marker.NO_SUMMON_BUTTON) && !m.key().equals(DuelView.Marker.NO_SET_BUTTON)
+                        && !m.key().equals(DuelView.Marker.PENDULUM_SUMMONABLE)).toList();
         return all.stream().anyMatch(m -> m.key().equals(DuelView.Marker.PROCEDURE_BLOCKED))
                 ? all.stream().filter(m -> !m.key().startsWith(DuelView.Marker.PROCEDURE)).toList() : all;
     }
@@ -453,17 +457,19 @@ public final class DuelScreen extends Screen {
             case DuelView.Marker.ATTACKS_IN_DEFENSE -> "\u2694";
             case DuelView.Marker.GEMINI_ACTIVE -> "\u2726";
             case DuelView.Marker.BORROWED_TRIBUTE -> "\u2620";
+            case DuelView.Marker.STORM_TRIBUTE -> "\u2694";
             case DuelView.Marker.BORROWED_MATERIAL -> "\u21C4";
             case DuelView.Marker.NO_TRIBUTE -> "0\u2605";
             case DuelView.Marker.NO_NORMAL_SUMMON -> "\u2718";
             case DuelView.Marker.ONE_TRIBUTE -> "1\u2605";
             case DuelView.Marker.PROCEDURE -> "\u2191";
-            case DuelView.Marker.PROCEDURE_BLOCKED, DuelView.Marker.NO_SUMMON_BUTTON, DuelView.Marker.NO_SET_BUTTON -> "";
+            case DuelView.Marker.PENDULUM_SCALE -> "\u25C8" + m.value();
+            case DuelView.Marker.PROCEDURE_BLOCKED, DuelView.Marker.NO_SUMMON_BUTTON, DuelView.Marker.NO_SET_BUTTON, DuelView.Marker.PENDULUM_SUMMONABLE -> "";
             case DuelView.Marker.ONE_FEWER_TRIBUTE -> "-1\u2605";
             case DuelView.Marker.ONE_FEWER_TRIBUTE_SUMMON -> "-" + m.value() + "\u2605";
             case DuelView.Marker.MATERIALS -> "\u25C9" + m.value();
             case "shown_type" -> "Type";
-            case "shown_attribute", "shown_new_attribute" -> "Att.";
+            case "shown_attribute", "shown_new_attribute", "shown_declared" -> "Att.";
             case "shown_ekibyo_left" -> "\u2620" + m.value();
             case "shown_name" -> "\u2718";
             case DuelView.BLOCKED_ZONES -> "\u2716";
@@ -492,6 +498,14 @@ public final class DuelScreen extends Screen {
     private static Object markerValue(DuelView.Marker m) {
         if (m.key().equals("shown_attribute") || m.key().equals("shown_new_attribute"))
             return Component.translatable("ygocraft.attribute." + com.ygocraft.engine.card.Attribute.values()[m.value() - 1].name().toLowerCase(java.util.Locale.ROOT));
+        if (m.key().equals("shown_declared")) {                  // Disciple of the Forbidden Spell : masque d'Attributs
+            var out = Component.empty();
+            for (var a : com.ygocraft.engine.card.Attribute.values()) if ((m.value() >> a.ordinal() & 1) != 0) {
+                if (!out.getSiblings().isEmpty()) out.append(", ");
+                out.append(Component.translatable("ygocraft.attribute." + a.name().toLowerCase(java.util.Locale.ROOT)));
+            }
+            return out;
+        }
         if (m.key().equals("shown_name")) return optionLabel("card:" + m.value());
         if (m.key().equals(DuelView.BLOCKED_ZONES)) return Integer.bitCount(m.value());
         var races = com.ygocraft.engine.card.MonsterRace.values();
@@ -511,6 +525,9 @@ public final class DuelScreen extends Screen {
             boolean deckTopShown = v.cards().stream().anyMatch(c -> c.zone() == ZoneType.DECK && c.controller() == seat);
             pile(g, layout.slot(mine, ZoneType.DECK, 0), v.deckSizes().get(p), !deckTopShown, p);   // Convulsion of Nature
             pile(g, layout.slot(mine, ZoneType.EXTRA_DECK, 0), v.extraSizes().get(p), true, p);
+            long faceUp = v.cards().stream().filter(c -> c.zone() == ZoneType.EXTRA_DECK && c.controller() == seat && c.faceUp()).count();
+            Rect ex = layout.slot(mine, ZoneType.EXTRA_DECK, 0);
+            if (faceUp > 0 && ex != null) Theme.tag(g, font, "\u2191" + faceUp, ex.x() + ex.w(), ex.y() + 11, ex.w(), GOLD, true, textScale());
             int player = p;
             for (ZoneType pileZone : List.of(ZoneType.GRAVEYARD, ZoneType.BANISHED)) {   // compteur en pastille
                 long n = v.cards().stream().filter(c -> c.zone() == pileZone && c.controller() == player).count();
@@ -1117,7 +1134,7 @@ public final class DuelScreen extends Screen {
         boolean myOpenTurn = prompt.kind() == PromptKind.OPEN;
         String phase = v.phase();
         // actions globales : Invocation Pendule (2 Échelles en place), Extra Deck
-        if (myOpenTurn && phase.startsWith("MAIN") && pendulumScales(v, me) == 2)
+        if (myOpenTurn && phase.startsWith("MAIN") && !pendulumCandidates(v).isEmpty())
             global.add(action("ygocraft.ui.action.pendulum", () -> beginPendulum(v, me)));
         if (myOpenTurn && phase.startsWith("MAIN") && maySynchro(v, me))
             global.add(action("ygocraft.ui.action.synchro", this::openExtraDeck));
@@ -1141,7 +1158,7 @@ public final class DuelScreen extends Screen {
         // plusieurs effets proposés pour la même carte (Dragon's Gunfire…) : un bouton par effet, avec son propre libellé
         long offeredHere = prompt.activatable().stream().filter(e -> e.uid() == c.uid()).count();
         for (ActivatableEffect e : prompt.activatable()) {
-            if (e.uid() == c.uid()) acts.add(action(offeredHere > 1 ? "ygocraft.ui.action.activate."
+            if (e.uid() == c.uid()) acts.add(action(offeredHere > 1 || e.effectKey().equals("pendulum_scale") ? "ygocraft.ui.action.activate."
                     + (e.effectKey().startsWith("borrowed_") ? "borrowed" : e.effectKey())        // effet copié (Majestic Star)
                     : "ygocraft.ui.action.activate", () -> activate(e)));
         }
@@ -1271,7 +1288,8 @@ public final class DuelScreen extends Screen {
             boolean lent = c.zone() == ZoneType.MONSTER_ZONE && c.controller() != duel.bottomPlayer()   // Soul Exchange : ce monstre adverse est imposé
                     && duel.view().markersOf(c.uid()).stream().anyMatch(m -> m.key().equals(DuelView.Marker.BORROWED_TRIBUTE));
             if (lent && tributes == 1) { mine.clear(); mine.add(c.uid()); instead = false; break; }
-            if (lent) mine.add(c.uid());
+            if (lent || c.zone() == ZoneType.MONSTER_ZONE && c.controller() != duel.bottomPlayer()       // Stormforth : au choix
+                    && duel.view().markersOf(c.uid()).stream().anyMatch(m -> m.key().equals(DuelView.Marker.STORM_TRIBUTE))) mine.add(c.uid());
             if (c.controller() != duel.bottomPlayer()) continue;
             if (c.zone() == ZoneType.MONSTER_ZONE) mine.add(c.uid());
             else if (!set && card != null && !card.hidden() && c.zone() == ZoneType.SPELL_TRAP_ZONE && c.faceUp()
@@ -1340,13 +1358,17 @@ public final class DuelScreen extends Screen {
             case SELECT -> "ygocraft.ui.pick.select";
             case MATERIALS -> "ygocraft.ui.pick.materials";
             case PENDULUM -> "ygocraft.ui.pick.pendulum";
+            case PENDULUM_ZONE -> "ygocraft.ui.pick.pendulum_zone";
             case EXTRA_VIEW -> "ygocraft.ui.zone.extra";
             default -> "ygocraft.ui.pick.targets";
         };
-        int hintY = Theme.header(g, font, box, Component.translatable(key, picks.size(), pickMax));
+        CardView placing = mode == Mode.PENDULUM_ZONE && zonesChosen.size() < zonesFor.size() ? duel.card(zonesFor.get(zonesChosen.size())) : null;
+        CardInfo placed = placing == null ? null : info(placing.cardId());
+        int hintY = Theme.header(g, font, box, placed != null ? Component.translatable(key, placed.name())
+                : Component.translatable(key, picks.size(), pickMax));
         if (pickableInPiles()) Theme.fitted(g, font, Component.translatable("ygocraft.ui.pick.in_piles"),
                 new Rect(box.x() + 7, hintY, box.w() - 13, box.y() + box.h() - (folded ? 60 : 42) - hintY), TEXT);
-        if (mode != Mode.ATTACK)
+        if (mode != Mode.ATTACK && mode != Mode.PENDULUM_ZONE)
             buttons.add(new UiButton(new Rect(box.x() + 3, box.y() + box.h() - 39, box.w() - 6, 16),
                     Component.translatable("ygocraft.prompt.confirm"), () -> {
                 if (picks.size() >= pickMin && picks.size() <= pickMax) { confirmPicks(); }
@@ -1530,15 +1552,12 @@ public final class DuelScreen extends Screen {
 
     // =========================================================================== Extra Deck, Synchro / Xyz / Lien, Pendule
 
-    /** Nombre d'Échelles Pendule posées par {@code me} (monstres Pendule face recto en zone Magie-Piège 1 / 5). */
-    private int pendulumScales(DuelView v, int me) {
-        int n = 0;
-        for (CardView c : v.cards()) {
-            if (c.zone() != ZoneType.SPELL_TRAP_ZONE || c.controller() != me || c.hidden() || (c.sequence() != 0 && c.sequence() != 4)) continue;
-            CardInfo info = info(c.cardId());
-            if (info != null && info.isPendulum()) n++;
-        }
-        return n;
+    /** Monstres que le serveur déclare Invocables par Pendule maintenant (main et Extra Deck face recto). */
+    private Map<Integer, Long> pendulumCandidates(DuelView v) {
+        Map<Integer, Long> out = new LinkedHashMap<>();
+        for (CardView c : v.cards())
+            if (v.markersOf(c.uid()).stream().anyMatch(m -> m.key().equals(DuelView.Marker.PENDULUM_SUMMONABLE))) out.put(c.uid(), c.cardId());
+        return out;
     }
 
     /** Un Syntoniseur face recto et un Synchro dans l'Extra Deck : le bouton s'affiche (le serveur reste seul juge). */
@@ -1569,16 +1588,62 @@ public final class DuelScreen extends Screen {
         return monsters >= 2 && xyz || monsters >= 1 && (onTop || over);
     }
 
-    /** Invocation Pendule : choisir les monstres de la main (le serveur vérifie les Niveaux et les zones). */
+    /** Invocation Pendule : panneau des monstres Invocables (main et Extra Deck face recto), plusieurs à la fois. */
     private void beginPendulum(DuelView v, int me) {
-        Set<Integer> hand = new HashSet<>();
-        for (CardView c : v.cards()) {
-            if (c.zone() != ZoneType.HAND || c.controller() != me || c.hidden()) continue;
-            CardInfo info = info(c.cardId());
-            if (info != null && info.isMonster() && !info.needsSpecialProcedure()) hand.add(c.uid());
-        }
-        beginPick(hand, 1, Math.min(5, hand.size()), chosen -> send(new Action.PendulumSummon(chosen)), Mode.PENDULUM);
+        Map<Integer, Long> cards = pendulumCandidates(v);
+        if (cards.isEmpty()) return;
+        selectShown.clear();
+        selectShown.putAll(cards);
+        beginPick(new HashSet<>(cards.keySet()), 1, Math.min(5, cards.size()), this::beginPendulumZones, Mode.PENDULUM);
     }
+
+    private List<Integer> zonesFor = List.of();                       // monstres à placer, dans l'ordre
+    private final List<Integer> zonesChosen = new ArrayList<>();
+
+    /** Invocation Pendule, 2e temps : le joueur choisit la case de chaque monstre, l'un après l'autre. */
+    private void beginPendulumZones(List<Integer> monsters) {
+        zonesFor = monsters;
+        zonesChosen.clear();
+        beginPick(Set.of(), 0, 0, x -> {}, Mode.PENDULUM_ZONE);
+        if (legalZones().isEmpty()) endPick();
+    }
+
+    /** Cases où peut aller le monstre en cours : main → zones principales libres ; Extra Deck → aussi une zone Extra. */
+    private List<Integer> legalZones() {
+        DuelView v = duel.view();
+        List<Integer> out = new ArrayList<>();
+        if (v == null || mode != Mode.PENDULUM_ZONE || zonesChosen.size() >= zonesFor.size()) return out;
+        int me = duel.bottomPlayer();
+        CardView c = duel.card(zonesFor.get(zonesChosen.size()));
+        long blocked = v.markers().stream().filter(m -> m.key().equals(DuelView.BLOCKED_ZONES)).mapToLong(DuelView.Marker::value)
+                .reduce(0, (a, b) -> a | b);
+        for (int i = 0; i < 5; i++)
+            if (!occupied(ZoneType.MONSTER_ZONE, me, i) && (blocked >> (me * 5 + i) & 1) == 0) out.add(i);
+        boolean emzTaken = occupied(ZoneType.MONSTER_ZONE, me, 5) || occupied(ZoneType.MONSTER_ZONE, me, 6)
+                || zonesChosen.stream().anyMatch(z -> z >= 5);
+        if (c != null && c.zone() == ZoneType.EXTRA_DECK && !emzTaken)
+            for (int z = 5; z <= 6; z++) if (!occupied(ZoneType.MONSTER_ZONE, 1 - me, 11 - z)) out.add(z);
+        out.removeAll(zonesChosen);
+        return out;
+    }
+
+    private void clickZone(double x, double y) {
+        for (int z : legalZones()) {
+            if (!layout.slot(true, ZoneType.MONSTER_ZONE, z).contains(x, y)) continue;
+            zonesChosen.add(z);
+            if (zonesChosen.size() == zonesFor.size()) {
+                send(new Action.PendulumSummon(zonesFor, zonesChosen));
+                endPick();
+            } else if (legalZones().isEmpty()) endPick();             // plus de case : on recommence
+            return;
+        }
+    }
+
+    public List<Integer> testLegalZones() { return legalZones(); }
+
+    public void testPickCards(List<Integer> uids) { picks.addAll(uids); confirmPicks(); }
+
+    public void testBeginPendulum() { if (duel.view() != null) beginPendulum(duel.view(), duel.bottomPlayer()); }
 
     /** Clic sur son Extra Deck : panneau de ses cartes ; choisir un Synchro / Xyz / Lien lance le choix des matériels. */
     private void openExtraDeck() {
@@ -1691,7 +1756,7 @@ public final class DuelScreen extends Screen {
             cols = Math.max(1, Math.min(n, panelRoom() / (cw + 6)));
             rows = (n + cols - 1) / cols;
         }
-        Component title = pile ? pileTitle : Component.translatable(selectTitle);
+        Component title = pile ? pileTitle : mode == Mode.PENDULUM ? Component.translatable("ygocraft.ui.action.pendulum") : Component.translatable(selectTitle);
         int pw = Math.max(Math.max(220, Math.min(width - 8, font.width(title) + 56)), cols * (cw + 6) + 20), ph = 44 + rows * (ch + 6) + footer;
         int px = (width - pw) / 2, py = Math.max(4, (height - ph) / 2);
         g.fill(0, 0, width, height, 0x90000000);
@@ -1713,6 +1778,9 @@ public final class DuelScreen extends Screen {
             else if (e.getValue() == 0) drawCardBack(g, r, -1);
             else g.fill(r.x(), r.y(), r.x() + r.w(), r.y() + r.h(), BACK);
             boolean picked = picks.contains(e.getKey());
+            CardView shownCard = duel.card(e.getKey());                        // Pendule face recto dans l'Extra Deck
+            if (shownCard != null && shownCard.zone() == ZoneType.EXTRA_DECK && shownCard.faceUp())
+                Theme.tag(g, font, "\u2191", r.x() + r.w(), r.y() + 11, r.w(), GOLD, true, textScale());
             if (pilePick && !viewing && !pickable.contains(e.getKey()))          // pas une cible : assombrie (mais consultable)
                 g.fill(r.x(), r.y(), r.x() + r.w(), r.y() + r.h(), 0xB01C1512);
             else if (pilePick && !viewing && !picked) Theme.frame(g, r, GREEN);
@@ -1753,12 +1821,12 @@ public final class DuelScreen extends Screen {
 
     /** Un panneau central est ouvert (choix, consultation, ou pile ouverte pendant le choix d'une cible). */
     private boolean panelOpen() {
-        return !folded && (mode == Mode.SELECT || mode == Mode.EXTRA_VIEW) || mode == Mode.PILE_VIEW || pilePick;
+        return !folded && (mode == Mode.SELECT || mode == Mode.EXTRA_VIEW || mode == Mode.PENDULUM) || mode == Mode.PILE_VIEW || pilePick;
     }
 
     /** Choix fait directement sur le plateau (cibles, Sacrifices, matériels…), pas dans un panneau. */
     private boolean choosingOnBoard() {
-        return mode != Mode.IDLE && mode != Mode.PILE_VIEW && (folded || mode != Mode.SELECT && mode != Mode.EXTRA_VIEW);
+        return mode != Mode.IDLE && mode != Mode.PILE_VIEW && (folded || mode != Mode.SELECT && mode != Mode.EXTRA_VIEW && mode != Mode.PENDULUM);
     }
 
     /** Ferme le panneau : pendant un choix de cible, on revient au plateau en gardant les cartes déjà choisies. */
@@ -1817,7 +1885,8 @@ public final class DuelScreen extends Screen {
         if (cards.isEmpty()) return;
         Map<Integer, Long> shown = new LinkedHashMap<>();
         for (CardView c : cards) shown.put(c.uid(), c.cardId());
-        String key = (zone == ZoneType.GRAVEYARD ? "ygocraft.ui.pile.graveyard_" : "ygocraft.ui.pile.banished_") + (mine ? "mine" : "opp");
+        String key = zone == ZoneType.EXTRA_DECK ? "ygocraft.ui.pile.extra_opp"
+                : (zone == ZoneType.GRAVEYARD ? "ygocraft.ui.pile.graveyard_" : "ygocraft.ui.pile.banished_") + (mine ? "mine" : "opp");
         showPile(shown, Component.translatable(key, cards.size()));
     }
 
@@ -1831,7 +1900,7 @@ public final class DuelScreen extends Screen {
         Rect none = new Rect(0, 0, 0, 0);
         long offered = p.activatable().stream().filter(e -> e.uid() == uid).count();
         for (ActivatableEffect e : p.activatable())
-            if (e.uid() == uid) acts.add(new UiButton(none, Component.translatable(offered > 1 ? "ygocraft.ui.action.activate."
+            if (e.uid() == uid) acts.add(new UiButton(none, Component.translatable(offered > 1 || e.effectKey().equals("pendulum_scale") ? "ygocraft.ui.action.activate."
                     + (e.effectKey().startsWith("borrowed_") ? "borrowed" : e.effectKey()) : "ygocraft.ui.action.activate"),
                     () -> { endPick(); activate(e); }));
         if (p.kind() == PromptKind.OPEN && v.phase().startsWith("MAIN") && !c.hidden() && c.zone() == ZoneType.GRAVEYARD
@@ -1857,6 +1926,11 @@ public final class DuelScreen extends Screen {
                 openPile(mine, z);
                 return panelOpen();
             }
+        Rect oppExtra = layout.slot(false, ZoneType.EXTRA_DECK, 0);
+        if (oppExtra != null && oppExtra.contains(x, y)) {
+            openPile(false, ZoneType.EXTRA_DECK);
+            return panelOpen();
+        }
         return false;
     }
 
@@ -1957,6 +2031,7 @@ public final class DuelScreen extends Screen {
             return true;
         }
         if (revealRect != null && revealRect.contains(x, y)) { reveals.pollFirst(); return true; }   // carte révélée : fermer
+        if (mode == Mode.PENDULUM_ZONE) { clickZone(x, y); return true; }
         if (mode == Mode.PILE_VIEW) {                                 // consultation : un clic hors du panneau le ferme
             for (Map.Entry<Integer, Rect> e : selectRects.entrySet())     // clic sur une carte = son détail reste affiché
                 if (e.getValue().contains(x, y)) {
@@ -2041,9 +2116,9 @@ public final class DuelScreen extends Screen {
                     if (!occupied(ZoneType.MONSTER_ZONE, me, i) || tributes > 0)
                         out.add(new DropTarget(layout.slot(true, ZoneType.MONSTER_ZONE, i), shift -> summon(uid, shift ? tributes : fewerForSummon(c, tributes), shift, zone)));
                 }
-                // monstre Pendule : on peut aussi le poser comme Échelle dans une zone Pendule libre (Magie-Piège 1 et 5)
+                // monstre Pendule : on peut aussi le poser comme Échelle dans une zone Pendule libre (à part)
                 if (info.isPendulum()) {
-                    for (int pz : new int[]{0, 4}) {
+                    for (int pz : new int[]{PlayerState.PENDULUM_LEFT, PlayerState.PENDULUM_RIGHT}) {
                         if (occupied(ZoneType.SPELL_TRAP_ZONE, me, pz)) continue;
                         out.add(new DropTarget(layout.slot(true, ZoneType.SPELL_TRAP_ZONE, pz),
                                 shift -> send(new Action.ActivatePendulumScale(uid, pz))));

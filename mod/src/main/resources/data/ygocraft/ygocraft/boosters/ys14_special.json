@@ -1,0 +1,28 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Super Starter: Space-Time Showdown"
+  },
+  "category": "special",
+  "price": 80,
+  "sets": [
+    "YS14"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 39,
+      "weights": {
+        "common": 1
+      }
+    },
+    {
+      "count": 1,
+      "weights": {
+        "super_rare": 6
+      }
+    }
+  ],
+  "cover_card": 94415058,
+  "image_url": "https://images.ygoprodeck.com/images/sets/YS14.jpg"
+}
