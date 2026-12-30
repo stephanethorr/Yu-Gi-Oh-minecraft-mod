@@ -7,6 +7,15 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
 
 ## Écarts restants (connus)
 
+- **Invocation Pendule** : les zones Monstre sont attribuées automatiquement (le joueur ne choisit pas la case) ; sans
+  effet de colonne ni de Lien aujourd'hui.
+- **Échelle annulée** (activation annulée) : le Pendule va face recto dans l'Extra Deck (comme une carte détruite en zone
+  Pendule), lecture non confirmée par un ruling.
+- **Odd-Eyes Pendulum Dragon** (« réduire les dommages à 0 ») : proposé comme un déclencheur en Damage Step auquel rien
+  ne peut répondre (EDOPro : choix sans chaîne) ; le journal montre un maillon.
+- **Filtres anciens** testant `data.isSpell()` sur le Terrain : une Échelle (carte Magie) n'est pas vue par ceux qui
+  visent des Magies d'un genre précis (Continue, Équipement) — sans objet pour une Échelle, qui n'a aucun de ces genres.
+
 
 Aucun (étape 22f). Corrigés depuis l'audit :
 
@@ -1503,3 +1512,15 @@ est utilisé d'office.
 | Deux survies au combat par tour | `TWICE_PER_TURN_BATTLE_INDESTRUCTIBLE` | Shield Wing |
 | Jusqu'au prochain combat de ce monstre | `Until.END_OF_NEXT_BATTLE` | Gauntlet Warrior |
 | Effets / nom donnés tant qu'il reste sur le Terrain | `gainEffectsWhileOnField`, `rename` | The Tyrant Neptune, Djinn |
+
+## Pendules (mécanique → cartes)
+
+| Mécanique | Cartes |
+|---|---|
+| Effet Pendule (clé « pend_ »), activation depuis la main (« pendulum_scale », condition au besoin) | Timegazer Magician |
+| Échelle modifiée (« pend_scale4 ») | Stargazer / Timegazer Magician |
+| Interdiction d'activer pendant le combat d'un Pendule (`CARD_CANNOT_BE_ACTIVATED` + attaquant / cible) | Stargazer / Timegazer Magician |
+| Bouclier des zones Pendule (`PENDULUM_ZONE_SHIELD`) | Timegazer Magician |
+| Attaque tous les monstres Invoqués Spécialement (`ATTACKS_ALL_SPECIAL_SUMMONED`) | Performapal Kaleidoscorp |
+| Invoqué par Pendule (`ctx.wasPendulumSummoned`), détruit par cette carte (`ctx.destroyedByEffectOf`) | Hypnosister, Aether |
+| Échelle actuelle (`ctx.pendulumScale`, marqueur `pendulum_scale`) | Pendulum Back |

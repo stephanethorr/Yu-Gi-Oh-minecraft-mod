@@ -200,7 +200,7 @@ public final class EojScriptsB {
         // Cyber Prima — If this card is Tribute Summoned: Destroy all face-up Spell Cards on the field.
         add(r, SimpleScript.of(2158562L, EffectDefinition.builder("prima", TRIGGER).destroysSpellTraps(ctx -> true)
                 .when(EojScriptsB::tributeSummoned)
-                .resolve(ctx -> ctx.destroyAll(spellTraps(ctx).stream().filter(c -> c.isFaceUp() && c.data.isSpell()).toList())).build()));
+                .resolve(ctx -> ctx.destroyAll(spellTraps(ctx).stream().filter(c -> c.isFaceUp() && ctx.isSpellCard(c)).toList())).build()));
 
         // Cyber Kirin — You can Tribute this card to make any effect damage you take this turn 0.
         add(r, SimpleScript.of(76986005L, EffectDefinition.builder("kirin", IGNITION).cost(Cost.tributeSelf())

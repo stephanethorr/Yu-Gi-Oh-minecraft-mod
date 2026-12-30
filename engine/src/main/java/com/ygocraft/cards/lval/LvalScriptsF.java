@@ -285,7 +285,7 @@ final class LvalScriptsF {
         add(r, 31437713L,
                 rule("veil", RestrictionKind.CANNOT_BE_ATTACK_TARGET, (ctx, c) -> c == ctx.source()
                         && ctx.state().player(ctx.controller()).spellTraps().stream()
-                                .anyMatch(s -> s.isFaceUp() && s.data.isSpell())),
+                                .anyMatch(s -> s.isFaceUp() && ctx.isSpellCard(s))),
                 on("go_direct", EffectType.IGNITION).oncePerTurn()
                         .condition(ctx -> up(ctx.source()) && ctx.state().turnPlayer() == ctx.controller()
                                 && ctx.state().phase() == Phase.MAIN1 && ctx.canStillEnterBattlePhase()
