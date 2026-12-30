@@ -248,7 +248,7 @@ public final class ShadowRuin extends Structure {
                 for (int y = 0; y <= 7; y++)
                     if (noise(x, y, -6, 3) != 0) set(x, y, -6, ShadowBlocks.SOUL_CRYSTAL);
             smallChest(6, 0, -5);
-            for (int y = 11; y < height(kind); y++) set(0, y, -6, Blocks.END_ROD);        // colonne pâle, vue de loin
+            set(0, 10, -6, com.ygocraft.mod.block.ShadowBeacon.BLOCK);                     // rayon violet, vu de loin
             for (int sx : new int[]{-7, 7})
                 for (int sz : new int[]{-7, 7}) {
                     pillar(sx, sz, 7, false);
