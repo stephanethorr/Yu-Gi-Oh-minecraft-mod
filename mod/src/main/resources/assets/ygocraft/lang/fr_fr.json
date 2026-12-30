@@ -2384,5 +2384,11 @@
   "ygocraft.config.s.shadow_realm.fragment_exit": "Sortie par les fragments",
   "ygocraft.config.s.shadow_realm.fragment_exit.desc": "Remettre des fragments d’âme au Gardien ramène le joueur.",
   "ygocraft.config.s.shadow_realm.fragments_needed": "Fragments nécessaires",
-  "ygocraft.config.s.shadow_realm.fragments_needed.desc": "Nombre de fragments d’âme à remettre."
+  "ygocraft.config.s.shadow_realm.fragments_needed.desc": "Nombre de fragments d’âme à remettre.",
+  "ygocraft.option.level_6": "Niveau 6",
+  "ygocraft.option.level_7": "Niveau 7",
+  "ygocraft.option.level_8": "Niveau 8",
+  "ygocraft.select.level_declare": "Déclarez un Niveau",
+  "ygocraft.select.lose_atk_def": "Choisissez le monstre qui perd ATK et DEF",
+  "ygocraft.select.equip_tuner_from_deck": "Choisissez le Syntoniseur de votre Deck à équiper"
 }

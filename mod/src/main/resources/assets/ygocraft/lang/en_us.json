@@ -2384,5 +2384,11 @@
   "ygocraft.config.s.shadow_realm.fragment_exit": "Fragment exit",
   "ygocraft.config.s.shadow_realm.fragment_exit.desc": "Handing soul fragments to the Guardian brings the player back.",
   "ygocraft.config.s.shadow_realm.fragments_needed": "Fragments needed",
-  "ygocraft.config.s.shadow_realm.fragments_needed.desc": "Number of soul fragments to hand over."
+  "ygocraft.config.s.shadow_realm.fragments_needed.desc": "Number of soul fragments to hand over.",
+  "ygocraft.option.level_6": "Level 6",
+  "ygocraft.option.level_7": "Level 7",
+  "ygocraft.option.level_8": "Level 8",
+  "ygocraft.select.level_declare": "Declare a Level",
+  "ygocraft.select.lose_atk_def": "Choose the monster that loses ATK and DEF",
+  "ygocraft.select.equip_tuner_from_deck": "Choose the Tuner in your Deck to equip"
 }

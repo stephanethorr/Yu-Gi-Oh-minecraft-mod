@@ -671,7 +671,7 @@ public final class MaterialRules {
 
     /** « … by using a "Constellar" Xyz Monster you control as the Xyz Material, other than "…" » (Ptolemy M7). */
     private static final java.util.regex.Pattern XYZ_OVER_NAMED = java.util.regex.Pattern.compile(
-            "You can also Xyz Summon this card by using a \"([^\"]+)\" Xyz Monster you control as the Xyz Material, other than \"([^\"]+)\"");
+            "You can also Xyz Summon this card by using a \"([^\"]+)\" Xyz Monster you control as the Xyz Material(?:, other than \"([^\"]+)\")?");
 
     /** « cannot be used as an Xyz Material …, except for the Xyz Summon of a "Constellar" monster » (Constellar Siat). */
     private static final java.util.regex.Pattern XYZ_ONLY_FOR =
@@ -679,7 +679,7 @@ public final class MaterialRules {
 
     public static boolean xyzOverNamed(CardData xyz, CardData material) {
         var m = XYZ_OVER_NAMED.matcher(xyz.text());
-        return m.find() && material.isMonster() && material.monster().isXyz()
+        return m.find() && material.isMonster() && material.monster().isXyz() && !noXyzMaterial(material)
                 && material.name().contains(m.group(1)) && !material.name().equals(m.group(2));
     }
 
@@ -688,9 +688,21 @@ public final class MaterialRules {
         return xyzOver(xyz, material, material.isMonster() && material.monster().isXyz() ? material.monster().rank() : 0);
     }
 
+    /** « … by detaching 1 Xyz Material from a Rank 5 Xyz Monster you control, then using that Xyz Monster » (Number 21). */
+    private static final java.util.regex.Pattern XYZ_OVER_DETACH = java.util.regex.Pattern.compile(
+            "You can also Xyz Summon this card by detaching 1 Xyz Material from a Rank (\\d+) Xyz Monster you control, then using that Xyz Monster");
+
+    public static boolean xyzOverDetaches(CardData xyz) { return XYZ_OVER_DETACH.matcher(xyz.text()).find(); }
+
+    /** « Cannot be used as an Xyz Material for an Xyz Summon » (Number 95). */
+    private static boolean noXyzMaterial(CardData m) { return m.text().contains("Cannot be used as an Xyz Material for an Xyz Summon"); }
+
     /** Avec le Rang actuel du Matériel (réduit par Yellow-Bellied Oni). */
     public static boolean xyzOver(CardData xyz, CardData material, int rank) {
+        if (noXyzMaterial(material)) return false;
         if (xyzOverNamed(xyz, material)) return true;
+        var detach = XYZ_OVER_DETACH.matcher(xyz.text());
+        if (detach.find()) return material.isMonster() && material.monster().isXyz() && rank == Integer.parseInt(detach.group(1));
         var typed = XYZ_OVER_TYPED.matcher(xyz.text());
         if (typed.find()) return material.isMonster() && material.monster().isXyz()
                 && rank == Integer.parseInt(typed.group(1)) && material.monster().race() == race(typed.group(2));
@@ -709,7 +721,7 @@ public final class MaterialRules {
     /** Même règle avec les Niveaux ACTUELS des matériels (0 = pas de Niveau : Xyz, Lien). */
     public static boolean xyz(CardData xyz, List<CardData> materials, List<Integer> levels) {
         XyzLine line = xyzLine(xyz);
-        if (materials.stream().anyMatch(MaterialRules::noExtraMaterial)) return false;
+        if (materials.stream().anyMatch(m -> noExtraMaterial(m) || noXyzMaterial(m))) return false;
         for (CardData mat : materials) {                                                            // Constellar Siat
             var only = XYZ_ONLY_FOR.matcher(mat.text());
             if (only.find() && !xyz.name().contains(only.group(1))) return false;

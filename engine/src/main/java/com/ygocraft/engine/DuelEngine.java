@@ -1109,6 +1109,17 @@ public final class DuelEngine {
         };
         if (type == SummonType.XYZ) {
             if (discarded != null) new Ctx(m, player, List.of()).discard(discarded);
+            if (com.ygocraft.engine.summon.MaterialRules.xyzOverDetaches(m.data) && mats.size() == 1
+                    && xyzOverNow(m.data, mats.getFirst().data, mats.getFirst().rank())) {   // Number 21 : 1 Matériel détaché d'abord
+                List<CardInstance> units = mats.getFirst().overlayUnits();
+                if (units.size() > 1) {
+                    pendingDetach = new Object[]{m.uid, mats.getFirst().uid, zone};
+                    pendingSelect = new PendingDecision.SelectCards(player, "ygocraft.select.detach", units.stream().map(c -> c.uid).toList(),
+                            units.stream().map(c -> c.data.id()).toList(), 1, 1);
+                    return null;
+                }
+                new Ctx(m, player, List.of()).paying().detachMaterial(units.getFirst());
+            }
             placeXyz(player, m, mats, zone);
         } else {
             List<EffectParts.RestrictionKind> granted = type == SummonType.SYNCHRO ? materialGrants(mats) : List.of();
@@ -1455,7 +1466,8 @@ public final class DuelEngine {
     private boolean xyzFits(CardInstance m, List<CardInstance> mats) {
         if (!xyzUsable(mats) || rankUpOnlyFrom(m.data) != null) return false;
         if (!xyzMaterialsAllowed(m, mats)) return false;
-        if (mats.size() == 1 && xyzOverNow(m.data, mats.getFirst().data, mats.getFirst().rank())) return true;
+        if (mats.size() == 1 && xyzOverNow(m.data, mats.getFirst().data, mats.getFirst().rank())
+                && (!com.ygocraft.engine.summon.MaterialRules.xyzOverDetaches(m.data) || !mats.getFirst().overlayUnits().isEmpty())) return true;
         return xyzLevels(m, mats, new ArrayList<>(mats.stream().map(this::effectiveLevel).toList()), 0);
     }
 
@@ -1706,6 +1718,9 @@ public final class DuelEngine {
         }
         return saved;
     }
+
+    /** {Xyz à poser, monstre qu'il remplace, zone} : le Matériel à détacher est en train d'être choisi (Number 21). */
+    private Object[] pendingDetach;
 
     private static final int CHOOSE_FAMILIAR = -2;
     private int pendingDeckProcedure = -1;       // -1 : rien ; CHOOSE_FAMILIAR : quel monstre du Deck ? ; sinon son uid : quels matériels ?
@@ -3543,6 +3558,15 @@ public final class DuelEngine {
             if (step == CHOOSE_FAMILIAR) return askProcedurePair(player, state.card(uids.getFirst()));
             String err = handProcedure(player, state.card(step), uids);
             if (err != null) { pendingDeckProcedure = step; pendingSelect = s; return E_BAD_SELECTION; }
+            return null;
+        }
+        if (pendingDetach != null) {                          // Number 21 : le Matériel choisi est détaché, puis le Xyz est posé
+            Object[] o = pendingDetach;
+            pendingDetach = null;
+            CardInstance m = state.card((int) o[0]);
+            new Ctx(m, player, List.of()).paying().detachMaterial(state.card(uids.getFirst()));
+            placeXyz(player, m, List.of(state.card((int) o[1])), (int) o[2]);
+            askProcedurePosition(player, m);
             return null;
         }
         if (pendingBanishProcedureUid >= 0) {                 // cartes bannies pour Invoquer ce monstre depuis la main
@@ -6788,7 +6812,7 @@ public final class DuelEngine {
     /** Règles lues par {@link #ignoresSpell} lui-même : jamais filtrées (récursion). */
     private static final Set<EffectParts.RestrictionKind> SPELL_IMMUNITIES = java.util.EnumSet.of(EffectParts.RestrictionKind.UNAFFECTED_BY_SPELLS,
             EffectParts.RestrictionKind.UNAFFECTED_BY_OPPONENT_SPELLS, EffectParts.RestrictionKind.UNAFFECTED_BY_SOURCE_OPPONENT_SPELLS,
-            EffectParts.RestrictionKind.UNAFFECTED_BY_TRAPS_AURA);   // Infestation Pandemic : sa propre immunité aux Magies ne l'annule pas
+            EffectParts.RestrictionKind.UNAFFECTED_BY_TRAPS_AURA, EffectParts.RestrictionKind.UNAFFECTED_BY_OPPONENT_TRAPS);   // Infestation Pandemic : sa propre immunité aux Magies ne l'annule pas
 
     /** Horus LV6, The Legendary Fisherman… : la règle d'une Magie (Swords of Revealing Light) ne concerne pas un monstre insensible aux Magies. */
     private boolean ignoresSpellRule(CardInstance spell, int spellController, CardInstance target, EffectParts.RestrictionKind kind) {
@@ -6800,6 +6824,9 @@ public final class DuelEngine {
     private boolean ignoresTrapRule(CardInstance trap, CardInstance target, EffectParts.RestrictionKind kind) {
         Object[] other = trap == null || !trap.data.isTrap() ? null : otherSpellTrapShield(target);
         if (other != null && other[2] != trap) return true;
+        if (trap != null && trap.data.isTrap() && trap.controller() != target.controller() && target.zone() == ZoneType.MONSTER_ZONE
+                && target.isFaceUp() && kind != EffectParts.RestrictionKind.UNAFFECTED_BY_OPPONENT_TRAPS
+                && restricted(target, EffectParts.RestrictionKind.UNAFFECTED_BY_OPPONENT_TRAPS)) return true;
         return trap != null && trap != target && trap.data.isTrap() && target.zone() == ZoneType.MONSTER_ZONE && target.isFaceUp()
                 && kind != EffectParts.RestrictionKind.UNAFFECTED_BY_TRAPS && (materialRule(target, EffectParts.RestrictionKind.UNAFFECTED_BY_TRAPS) || hasOwnRule(target, EffectParts.RestrictionKind.UNAFFECTED_BY_TRAPS))
                 && restricted(target, EffectParts.RestrictionKind.UNAFFECTED_BY_TRAPS);
@@ -7479,7 +7506,8 @@ public final class DuelEngine {
         if (spellController != monster.controller() && opponentImmune(monster)) return true;
         Object[] other = otherSpellTrapShield(monster);                       // Sonic Boom : tout sauf sa source
         if (other != null) return other[2] != spell && (spell.data.isSpell() || spell.data.isTrap());
-        if (spell.data.isTrap()) return ignoresTraps(monster);                 // Elemental HERO Wildheart
+        if (spell.data.isTrap()) return ignoresTraps(monster)                  // Elemental HERO Wildheart
+                || spellController != monster.controller() && restricted(monster, EffectParts.RestrictionKind.UNAFFECTED_BY_OPPONENT_TRAPS);
         if (!spell.data.isSpell() && !inPendulumZone(spell)) return false;      // en zone Pendule : effet de Magie
         if (immuneNow(monster)) return true;
         return restricted(monster, EffectParts.RestrictionKind.UNAFFECTED_BY_SPELLS)
@@ -7676,7 +7704,8 @@ public final class DuelEngine {
     private boolean negatedThisTurnByFilter(CardInstance c) {
         for (Object[] f : floatingRestrictions)
             if ((int) f[0] >= state.turnNumber() && f[1] == EffectParts.RestrictionKind.NEGATE_EFFECTS_THIS_TURN
-                    && !(((CardInstance) f[3]).data.isTrap() && (materialRule(c, EffectParts.RestrictionKind.UNAFFECTED_BY_TRAPS) || hasOwnRule(c, EffectParts.RestrictionKind.UNAFFECTED_BY_TRAPS)))
+                    && !(((CardInstance) f[3]).data.isTrap() && (materialRule(c, EffectParts.RestrictionKind.UNAFFECTED_BY_TRAPS) || hasOwnRule(c, EffectParts.RestrictionKind.UNAFFECTED_BY_TRAPS)
+                            || (int) f[4] != c.controller() && restricted(c, EffectParts.RestrictionKind.UNAFFECTED_BY_OPPONENT_TRAPS)))
                     && ((EffectParts.CardFilter) f[2]).test(new Ctx((CardInstance) f[3], (int) f[4], List.of()), c)
                     && !lowerLevelShield(c, (CardInstance) f[3])) return true;
         return false;
@@ -8380,6 +8409,14 @@ public final class DuelEngine {
                     && (resolving.source().data.isSpell() || resolving.source().data.isTrap())
                     && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_UNTARGETED_SPELL_TRAP)) return false;
             if (!targets.contains(c) && restricted(c, EffectParts.RestrictionKind.ONCE_PER_TURN_UNTARGETED_INDESTRUCTIBLE)) {
+                int[] u = effectShieldUsed.get(c.uid);
+                if (u == null || u[0] != c.incarnation() || u[1] != state.turnNumber()) {
+                    effectShieldUsed.put(c.uid, new int[]{c.incarnation(), state.turnNumber()});
+                    return false;
+                }
+            }
+            if (resolving != null && resolving.source() != null && (resolving.source().data.isSpell() || resolving.source().data.isTrap())
+                    && restricted(c, EffectParts.RestrictionKind.ONCE_PER_TURN_SPELL_TRAP_INDESTRUCTIBLE)) {   // Blackwing - Kris
                 int[] u = effectShieldUsed.get(c.uid);
                 if (u == null || u[0] != c.incarnation() || u[1] != state.turnNumber()) {
                     effectShieldUsed.put(c.uid, new int[]{c.incarnation(), state.turnNumber()});
@@ -10177,8 +10214,10 @@ public final class DuelEngine {
                     if (doubledDamageLinks.contains(resolving.number())) amount *= 2;
                 }
             }
-            if (controller != player && (reflectsEffectDamage(player) || reflectedEffectDamage[player] == state.turnNumber()))
-                player = controller;                                              // Dragon Knight Draco-Equiste, Extra Veiler
+            if (controller != player && (reflectsEffectDamage(player) || reflectedEffectDamage[player] == state.turnNumber()
+                    || state.player(player).monsters().stream().anyMatch(m -> m.isFaceUp()
+                            && restricted(m, EffectParts.RestrictionKind.REFLECTS_OPPONENT_EFFECT_DAMAGE))))
+                player = controller;                                  // Dragon Knight Draco-Equiste, Extra Veiler, Number 14
             if (damageToLp(player, true)) { changeLp(player, amount); return; }
             if (damageBecomesCounter(player)) return;
             if (halvedEffectDamage[player] == state.turnNumber()) amount = (amount + 1) / 2;
