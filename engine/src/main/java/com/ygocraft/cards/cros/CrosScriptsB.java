@@ -159,6 +159,14 @@ final class CrosScriptsB {
                 rule("shield_battle", RestrictionKind.CANNOT_BE_DESTROYED_BY_BATTLE, Filters.self()),
                 rule("shield_effect", RestrictionKind.CANNOT_BE_DESTROYED_BY_EFFECT, Filters.self()),
                 rule("no_damage", RestrictionKind.NO_BATTLE_DAMAGE_IN_ITS_BATTLES, Filters.self()),
+                on("bloom_track", EffectType.CONTINUOUS).onEvent((ctx, e) -> {
+                    int self = ctx.source().uid, foe;
+                    if (e instanceof DuelEvent.AttackDeclared a) foe = a.attackerUid() == self ? a.targetUid() : a.targetUid() == self ? a.attackerUid() : 0;
+                    else if (e instanceof DuelEvent.AttackRedirected a) foe = a.attackerUid() == self ? a.targetUid() : a.targetUid() == self ? a.attackerUid() : 0;
+                    else return;
+                    CardInstance f = foe > 0 ? ctx.state().card(foe) : null;
+                    ctx.setCardCounter(ctx.source(), "bloom_foe", f != null && ctx.wasSpecialSummoned(f) ? foe : 0);
+                }),
                 on("bloom", EffectType.TRIGGER).optional().allowedInDamageStep().destroysTargets()
                         .threatensMonsters(MonsterThreat.ANY_MONSTER).inflictsDamage(com.ygocraft.engine.effect.EffectParts.DamageThreat.OPPONENT)
                         .when((ctx, e) -> e instanceof DuelEvent.PhaseChanged p && p.timing() == DamageStepTiming.AFTER_CALCULATION
@@ -166,12 +174,12 @@ final class CrosScriptsB {
                         .cost(Cost.of(ctx -> bloomVictim(ctx) != null, ctx -> ctx.setCostValue(bloomVictim(ctx).uid)))
                         .resolve(ctx -> {
                             CardInstance foe = ctx.state().card(ctx.costValue());
-                            if (foe == null || !upMonster(foe)) return;
-                            int diff = Math.abs(ctx.originalAtk(foe) - ctx.originalAtk(ctx.source()));
+                            if (foe == null) return;
+                            int diff = Math.abs(originalAtkOf(ctx, foe) - ctx.originalAtk(ctx.source()));
                             if (diff == 0) return;
                             int lp = ctx.state().player(ctx.opponent()).lifePoints();
                             ctx.inflictDamage(ctx.opponent(), diff);
-                            if (ctx.state().player(ctx.opponent()).lifePoints() < lp) ctx.destroy(foe);
+                            if (ctx.state().player(ctx.opponent()).lifePoints() < lp && upMonster(foe)) ctx.destroy(foe);
                         }));
     }
 
@@ -179,11 +187,17 @@ final class CrosScriptsB {
         return summonedSelf(ctx, e) && e instanceof DuelEvent.Summoned s && ctx.wasSpecialSummoned(ctx.source());
     }
 
+    private static int originalAtkOf(EffectContext ctx, CardInstance c) {
+        return upMonster(c) ? ctx.originalAtk(c) : c.data.monster().atk();
+    }
+
+    /** Le monstre Invoqué Spécialement combattu, retenu à la déclaration (il peut déjà être au Cimetière après le calcul). */
     private static CardInstance bloomVictim(EffectContext ctx) {
-        CardInstance self = ctx.source(), a = ctx.attacker(), t = ctx.attackTarget();
-        CardInstance foe = a == self ? t : t == self ? a : null;
-        return upMonster(self) && foe != null && upMonster(foe) && ctx.wasSpecialSummoned(foe)
-                && ctx.originalAtk(foe) != ctx.originalAtk(self) ? foe : null;
+        CardInstance self = ctx.source();
+        int uid = ctx.cardCounter(self, "bloom_foe");
+        CardInstance foe = uid == 0 ? null : ctx.state().card(uid);
+        return upMonster(self) && foe != null && (upMonster(foe) || foe.zone() == ZoneType.GRAVEYARD)
+                && originalAtkOf(ctx, foe) != ctx.originalAtk(self) ? foe : null;
     }
 
     // =========================================================================== Peluchimaux et Lutins Tranchants
@@ -282,8 +296,8 @@ final class CrosScriptsB {
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);
                     if (!upMonster(ctx.source()) || !ctx.isStillValidTarget(t)) return;
-                    ctx.setFinalAtkThisTurn(ctx.source(), t.data.monster().atk());
-                    ctx.setFinalDefThisTurn(ctx.source(), t.data.monster().def());
+                    ctx.setFinalAtkThisTurn(ctx.source(), ctx.originalAtk(t));
+                    ctx.setFinalDefThisTurn(ctx.source(), ctx.originalDef(t));
                 }));
     }
 
@@ -308,7 +322,7 @@ final class CrosScriptsB {
                         .resolve(ctx -> {
                             CardInstance t = ctx.target(0);
                             if (!ctx.isStillValidTarget(t) || !t.isFaceUp()) return;
-                            int atk = Math.max(0, t.data.monster().atk());
+                            int atk = Math.max(0, ctx.originalAtk(t));
                             if (ctx.destroy(t)) ctx.inflictDamage(ctx.opponent(), atk);
                         }));
 

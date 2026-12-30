@@ -450,4 +450,97 @@ class WsupBTest {
         d.advanceTo(d.e.state().turnNumber(), Phase.MAIN1);
         assertTrue(d.canUse(0, again), "la restriction finit avec le tour");
     }
+
+    // ------------------------------------------------------------------ cas limites
+
+    @Test
+    void illusionIgnoresTheOpponentsSpellsButNotMine() {
+        RealDuel d = turn(2);
+        emptyHand(d, 0);
+        emptyHand(d, 1);
+        CardInstance aria = d.monster("Aria the Melodious Diva", 0), illusion = d.setCard("Melodious Illusion", 0),
+                hole = d.hand("Dark Hole", 1);
+        d.activate(1, hole);
+        d.activate(0, illusion, aria);
+        d.passAll();
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, z(d, aria));
+        d.endTurn();
+        d.endTurn();
+        CardInstance mine = d.hand("Dark Hole", d.e.state().turnPlayer());
+        d.activate(d.e.state().turnPlayer(), mine);
+        d.passAll();
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, z(d, aria), "la protection finit avec le tour");
+    }
+
+    @Test
+    void tomahawkCopyingSawServesAsMaterialOfLeo() {
+        RealDuel d = main();
+        CardInstance tom = d.monster("Edge Imp Tomahawk", 0), dog = d.monster("Fluffal Dog", 0), saw = d.deck("Edge Imp Saw", 0),
+                poly = d.hand("Polymerization", 0), leo = extra(d, "Frightfur Leo", 0);
+        d.assertNeverOffered(0, poly);
+        d.activate(0, tom, "tomahawk_copy");
+        pick(d, saw);
+        d.settle();
+        d.activate(0, poly);
+        d.passAll();
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, z(d, leo));
+        assertEquals(ZoneType.GRAVEYARD, z(d, tom));
+    }
+
+    @Test
+    void bloomDivaBurnsAWeakerMonsterEvenThoughBattleDestroysItButNotAnEqualOne() {
+        for (String name : new String[]{"Mystical Elf", "Giant Soldier of Stone", "Gemini Elf"}) {
+            RealDuel d = turn(2);
+            emptyHand(d, 0);
+            emptyHand(d, 1);
+            CardInstance bloom = d.monster("Bloom Diva the Melodious Choir", 0), foe = d.grave(name, 1), reborn = d.hand("Monster Reborn", 1);
+            d.activate(1, reborn, foe);
+            d.passAll();
+            d.settle();
+            d.endTurn();
+            foe = now(d, foe);
+            int lp = d.lp(1), diff = Math.abs(foe.data.monster().atk() - 1000);
+            attack(d, bloom, foe);
+            fire(d, bloom);
+            d.settle();
+            assertEquals(lp - diff - Math.max(0, 1000 - d.e.state().card(foe.uid).data.monster().atk()), d.lp(1), name);   // + dommages de combat
+        }
+    }
+
+    @Test
+    void craneAlsoWorksWhenTheOpponentsAttackDestroysTheFluffal() {
+        RealDuel d = turn(2);
+        emptyHand(d, 0);
+        emptyHand(d, 1);
+        CardInstance crane = d.setCard("Fluffal Crane", 0), dog = d.monster("Fluffal Dog", 0), elf = d.monster("Blue-Eyes White Dragon", 1);
+        attack(d, elf, dog);
+        d.untilOffered(0, crane);
+        d.activate(0, crane, dog);
+        d.passAll();
+        d.settle();
+        assertEquals(ZoneType.HAND, z(d, dog));
+    }
+
+    @Test
+    void factoryNeedsAFusionSpellInTheGraveyard() {
+        RealDuel d = main();
+        CardInstance factory = field(d, "Frightfur Factory", 0), saw = d.hand("Edge Imp Saw", 0), dog = d.monster("Fluffal Dog", 0);
+        extra(d, "Frightfur Leo", 0);
+        d.grave("Pot of Greed", 0);
+        d.assertNeverOffered(0, factory);
+    }
+
+    @Test
+    void sutureOnlyOncePerTurn() {
+        RealDuel d = main();
+        CardInstance a = d.hand("Suture Rebirth", 0), b = d.hand("Suture Rebirth", 0), x = d.grave("Fluffal Dog", 0),
+                y = d.grave("Fluffal Owl", 0);
+        d.activate(0, a, x);
+        d.passAll();
+        d.settle();
+        d.assertNeverOffered(0, b);
+    }
 }
