@@ -970,4 +970,108 @@ class SeceGTest {
         assertEquals(0, d.atk(sword));
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, foe));
     }
+
+    // ------------------------------------------------------------------ réponses en chaîne
+
+    @Test
+    void falconNegatedAfterDetachingGainsNothing() {
+        RealDuel d = start(4);
+        CardInstance skull = d.grave("Summoned Skull", 1);
+        d.activate(1, d.hand("Monster Reborn", 1), skull);
+        d.passAll();
+        if (d.decision() instanceof PendingDecision.SelectCards) option(d, 0);
+        finish(d);
+        CardInstance drain = d.setCard("Skill Drain", 1);
+        d.advanceTo(5, Phase.MAIN1);
+        CardInstance falcon = OrcsEKit.xyz(d, "Raidraptor - Rise Falcon", 0, 2);
+        d.activate(0, falcon, skull);
+        if (d.decision() instanceof PendingDecision.SelectCards s) d.ok(0, new Action.Select(s.candidates().subList(0, 1)));
+        d.windowFor(1);
+        d.activate(1, drain);
+        finish(d);
+        assertEquals(1, OrcsEKit.units(d, falcon), "Matériel détaché quand même");
+        assertEquals(100, d.atk(falcon));
+    }
+
+    @Test
+    void scaleAndNestDestroyedInResponseDoNothing() {
+        RealDuel d = start(3);
+        CardInstance naga = scale(d, 0, "Performapal Partnaga"), elf = d.monster("Gemini Elf", 0), mst = d.setCard("Mystical Space Typhoon", 1);
+        d.activate(0, naga, elf);
+        d.windowFor(1);
+        d.activate(1, mst, naga);
+        finish(d);
+        assertEquals(1900, d.atk(elf));
+
+        CardInstance nest = field(d, "Raidraptor - Nest", 0), found = d.deck("Raidraptor - Vanishing Lanius", 0);
+        d.monster("Raidraptor - Vanishing Lanius", 0);
+        d.monster("Raidraptor - Vanishing Lanius", 0);
+        CardInstance mst2 = d.setCard("Mystical Space Typhoon", 1);
+        d.activate(0, nest, "nest_search");
+        d.windowFor(1);
+        d.activate(1, mst2, nest);
+        finish(d);
+        assertEquals(ZoneType.DECK, zone(d, found));
+    }
+
+    @Test
+    void goldenGolemIgnoresMonsterEffectsActivatedInTheGraveAndSpells() {
+        RealDuel d = start(3);
+        CardInstance golem = golden(d);
+        d.endTurn();
+        CardInstance flute = d.grave("Superheavy Samurai Flutist", 1), benkei = d.monster("Superheavy Samurai Big Benkei", 1);
+        CardInstance book = d.setCard("Book of Moon", 0);
+        d.activate(1, d.hand("Pot of Greed", 1));
+        d.windowFor(0);
+        d.activate(0, book, benkei);
+        d.windowFor(1);
+        d.activate(1, flute);
+        finish(d);
+        assertEquals(3600, d.atk(golem), "ni Magie, ni effet du Cimetière");
+        assertTrue(now(d, benkei).isFaceUp(), "Flutist n'est pas annulé");
+    }
+
+    @Test
+    void flutistDestroysAMonsterWhoseEffectTargets() {
+        RealDuel d = start(3);
+        CardInstance flute = d.grave("Superheavy Samurai Flutist", 1), benkei = d.monster("Superheavy Samurai Big Benkei", 1);
+        CardInstance turtle = d.monster("Performapal Stamp Turtle", 0);
+        d.activate(0, turtle, benkei);
+        d.windowFor(1);
+        d.activate(1, flute);
+        finish(d);
+        assertEquals(ZoneType.GRAVEYARD, zone(d, turtle));
+        assertEquals(8, level(d, benkei));
+    }
+
+    @Test
+    void susanowoMaySetAFieldSpellEvenWithAFullSpellTrapZone() {
+        RealDuel d = start(3);
+        CardInstance boss = d.summonedMonster("Superheavy Samurai Warlord Susanowo", 0);
+        CardInstance umi = d.grave("Umi", 1), force = d.grave("Mirror Force", 1);
+        for (int i = 0; i < 5; i++) d.setCard("Mirror Force", 0);
+        assertEquals(List.of(umi.uid), d.offer(0, boss).orElseThrow().targetCandidates());
+        d.activate(0, boss, umi);
+        finish(d);
+        assertEquals(ZoneType.FIELD_ZONE, zone(d, umi));
+        assertEquals(ZoneType.GRAVEYARD, zone(d, force));
+    }
+
+    @Test
+    void callStillLocksTheExtraDeckWhenTheAttackerLeft() {
+        RealDuel d = start(4);
+        CardInstance call = d.setCard("Performapal Call", 0), skull = d.monster("Summoned Skull", 1), snake = d.deck("Performapal Whip Snake", 0);
+        CardInstance device = d.setCard("Compulsory Evacuation Device", 1);
+        attack(d, skull, null);
+        d.windowFor(0);
+        d.activate(0, call, skull);
+        d.windowFor(1);
+        d.activate(1, device, skull);
+        finish(d);
+        assertEquals(ZoneType.DECK, zone(d, snake), "attaque non annulée : aucune recherche");
+        d.advanceTo(5, Phase.MAIN1);
+        CardInstance falcon = extra(d, "Raidraptor - Rise Falcon", 0);
+        CardInstance a = d.monster("Raidraptor - Vanishing Lanius", 0), b = d.monster("Raidraptor - Vanishing Lanius", 0), c = d.monster("Raidraptor - Vanishing Lanius", 0);
+        assertFalse(tryProcedure(d, 0, falcon, a, b, c));
+    }
 }

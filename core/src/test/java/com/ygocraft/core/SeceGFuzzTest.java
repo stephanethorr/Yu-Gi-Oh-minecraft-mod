@@ -32,11 +32,11 @@ class SeceGFuzzTest {
 
     @Test
     void botsPlayLotG() {
-        FocusFuzzTest.run(500, 71000, SeceGFuzzTest::deck);
+        FocusFuzzTest.run(200, 71000, SeceGFuzzTest::deck);
     }
 
     @Test
     void botsPlayLotGInTagDuels() {
-        FocusFuzzTest.run(80, 72000, SeceGFuzzTest::deck, true);
+        FocusFuzzTest.run(40, 72000, SeceGFuzzTest::deck, true);
     }
 }

@@ -7,6 +7,9 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
 
 ## Écarts restants (connus)
 
+- **Last Minute Cancel** : un « Performapal » **Pendule** détruit revient en main (script et cœur EDOPro : la redirection passe avant
+  l'Extra Deck) ; aucune décision officielle de Konami consultée (Yugipedia hors d'accès).
+
 Aucun (étape 22f). Corrigés depuis l'audit :
 
 - **Choix d'option** dans le duel (boutons) : position Attaque / Défense proposée pour toutes les Invocations
@@ -1525,3 +1528,15 @@ est utilisé d'office.
 | Monstre Rituel non ciblable par l’autre joueur, sans verrou d’Invocation (`RITUAL_SHIELD_FROM_OTHER_PLAYER`) | Djinn Demolisher of Rituals |
 | « Tant que ce monstre est face recto, vous ne pouvez pas Invoquer… » (`restrictUntilEndOfTurn` + `Integer.MAX_VALUE`, filtre sur le monstre) | Satellarknight Skybridge |
 | Bonus « par Matériel » sur chaque monstre : une `StatAura` par bit du nombre | Hexatellarknight |
+
+# Secrets of Eternity, lot G
+
+| Mécanique | Cartes |
+|---|---|
+| Équipement : la 1re destruction par un effet, chaque tour, est empêchée ; les copies servent ensemble (`EQUIP_SAVES_ONCE_FROM_EFFECTS`) | Superheavy Samurai Soulbeads |
+| Détruit (combat ou effet) : en main au lieu du Cimetière (`DESTROYED_TO_HAND`, avec `restrictThisTurn`) | Last Minute Cancel |
+| « A monster was destroyed this turn while you controlled it » (`lostMonsterByDestructionThisTurn`, Jetons et face verso compris) | Illusion Balloons |
+| ATK gagnée ou perdue par son propre effet, perdue si ses effets sont annulés (`modifyOwnAtk`) | Raidraptor - Rise Falcon, Dododo Swordsman, Gogogo Golem - Golden Form |
+| Effet Rapide obligatoire « une fois par tour » (`MANDATORY_CHAIN_RESPONSE` + `oncePerTurn`) | Gogogo Golem - Golden Form, Number C106: Giant Red Hand |
+| Invoquer une Échelle depuis la Zone Pendule (`specialSummon`, jugée comme monstre) | Performapal Fire Mufflerlion |
+| Carte détruite retrouvée même si elle est partie au Deck (`departed(uid)`) | Performapal Fire Mufflerlion, Illusion Balloons |
