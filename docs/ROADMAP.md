@@ -8,6 +8,9 @@ dans git (`git log`). Le journal garde ses 10 dernières lignes.
 CAP (consigne du propriétaire, 2026-12-27) : TOUTES les cartes, dans l'ordre de sortie, Pendules et Liens compris. Le portage (autres versions de
 Minecraft, NeoForge) vient seulement après.
 
+VISION (consigne du propriétaire, 2026-12-30) : ce mod doit être à Yu-Gi-Oh! ce que Cobblemon est à Pokémon dans Minecraft
+(présent dans le monde, pas seulement dans des menus ; extensible par datapacks et add-ons).
+
 Lots parallèles (consigne du propriétaire, 2026-12-23) : un chef, jusqu'à 10 sessions, une branche/des fichiers/des codes par lot ; le chef fusionne, reteste tout et pousse sur `main`.
 
 PRIORITÉ (consigne du propriétaire, 2026-12-17) : AUCUNE nouvelle extension tant qu'une carte d'une extension déjà importée n'a pas de
@@ -31,6 +34,16 @@ script (Extra Deck compris). Les tests `<Set>ScriptCoverageTest` comptent mainte
         positions), un test par interaction particulière, 50 duels de bots sans erreur moteur avec les extensions
         débloquées, docs/CARD_FIDELITY.md mis à jour (objectif : aucun écart connu).
         Quand TOUTE l'extension est finie (bilan, pas après un lot) : refaire la liste conseillée (voir AGENT_START §6 bis).
+
+26. [ ] **Add-ons faciles** (consigne du propriétaire, 2026-12-30) : après la fusion de `feat/*`, un agent élargit ce qu'un autre
+        mod ou un datapack peut ajouter ou brancher, le plus possible : API `com.ygocraft.mod.api` + événements (duel, chaîne,
+        boosters, argent, échanges, carrière, défis, tutoriel, replays), données JSON (cartes, sets, boosters, banlist, duellistes,
+        carrière, défis, tutoriels, produits), scripts de cartes, commandes utilisables par les fonctions de datapack ; guide
+        `docs/ADDONS.md` et un add-on d'exemple testé en CI. Vérifier avec `ygoAcademy-` (`docs/BESOINS_YGOCRAFT.md`) que rien ne casse.
+        Les plugins Bukkit/Paper ne sont pas possibles (mod Fabric).
+
+27. [ ] **Monde « Cobblemon »** (consigne du propriétaire, 2026-12-30) : `feat/hologrammes`, `feat/lieux`, `feat/biomes`, à fusionner
+        après les 5 `feat/*` précédentes ; puis un agent place les champions de la carrière dans les arènes (ancrage de `feat/lieux`).
 
 ## Tests (comment tout vérifier)
 
