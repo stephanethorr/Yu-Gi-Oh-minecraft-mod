@@ -82,6 +82,7 @@ public final class ShadowClientTest implements FabricClientGameTest {
         ctx.waitTicks(140);
         check(!world.getServer().computeOnServer(s -> ShadowRealm.inRealm(player(s))), "bot d'entraînement : pas d'envoi");
 
+        ShadowRealm.duelLossOdds = 1;                                                // le hasard fausserait le test
         double[] origin = world.getServer().computeOnServer(s -> {
             ServerPlayer p = player(s);
             var duelist = YgoEntities.spawnDuelist(p.level(), p.blockPosition().offset(2, 0, 0), 0f,

@@ -75,6 +75,9 @@ public final class ShadowRealm {
         });
     }
 
+    /** Un duel perdu contre un duelliste errant envoie 1 fois sur {@code duelLossOdds} (le test client met 1). */
+    public static int duelLossOdds = 4;
+
     public static boolean inRealm(ServerPlayer p) { return p.level().dimension().equals(DIMENSION); }
 
     private static ShadowRules.Settings settings() { return ServerConfigLoader.get().shadow(); }
