@@ -1656,7 +1656,9 @@ public final class DuelScreen extends Screen {
             if (c.zone() == ZoneType.EXTRA_DECK && c.controller() == me) cards.put(c.uid(), c.cardId());
         if (cards.isEmpty()) return;
         DuelPrompt p = duel.prompt();
-        if (mode != Mode.IDLE || p != null && p.kind() != PromptKind.OPEN) {      // un choix attend : lecture seule
+        boolean pendulumsOnly = cards.values().stream().map(DuelScreen::info)          // rien à Invoquer d'ici : on consulte
+                .allMatch(i -> i != null && "pendulum".equals(i.subtype()));
+        if (mode != Mode.IDLE || pendulumsOnly || p != null && p.kind() != PromptKind.OPEN) {   // un choix attend : lecture seule
             showPile(cards, Component.translatable("ygocraft.ui.pile.extra", cards.size()));
             return;
         }
@@ -2345,6 +2347,12 @@ public final class DuelScreen extends Screen {
     public int testTakeDetailUid() { int uid = detailUid; detailUid = -1; return uid; }
 
     /** Clic au centre d'une case du terrain (tests client). */
+    public void testClickMonsterZone(int index) {
+        Rect r = layout.slot(true, ZoneType.MONSTER_ZONE, index);
+        mouseClicked(new MouseButtonEvent(r.x() + r.w() / 2.0, r.y() + r.h() / 2.0,
+                new net.minecraft.client.input.MouseButtonInfo(0, 0)), false);
+    }
+
     public void testClickZone(boolean mine, ZoneType zone) {
         Rect r = layout.slot(mine, zone, 0);
         mouseClicked(new MouseButtonEvent(r.x() + r.w() / 2.0, r.y() + r.h() / 2.0,

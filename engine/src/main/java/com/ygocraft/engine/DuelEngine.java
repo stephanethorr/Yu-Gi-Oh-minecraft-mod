@@ -5905,8 +5905,9 @@ public final class DuelEngine {
         if (to == ZoneType.HAND && from.isOnField() && !wall && resolving != null && banishedByReturner(c)) to = ZoneType.BANISHED;
         // un monstre Pendule qui quitte le terrain pour le Cimetière va face recto dans l'Extra Deck de son propriétaire —
         // sauf activation ou Invocation annulée (ocgcore : STATUS_ACTIVATE_DISABLED / SUMMON_DISABLED)
-        if (to == ZoneType.GRAVEYARD && from.isOnField() && c.isPendulumCard()
-                && !Integer.valueOf(c.incarnation()).equals(annulled.get(c.uid))) to = ZoneType.EXTRA_DECK;
+        boolean pendulumToExtra = to == ZoneType.GRAVEYARD && from.isOnField() && c.isPendulumCard()
+                && !Integer.valueOf(c.incarnation()).equals(annulled.get(c.uid));
+        if (pendulumToExtra) to = ZoneType.EXTRA_DECK;
         if (!wall && (to == ZoneType.GRAVEYARD && restricted(c, EffectParts.RestrictionKind.BANISH_INSTEAD) || to != ZoneType.OVERLAY && banishedIfItLeaves(c, to)))
             to = ZoneType.BANISHED;   // Banisher of the Light, Dark Magician of Chaos
         // une carte de l'Extra Deck (Fusion…) qui serait renvoyée dans la main ou le Deck retourne dans l'Extra Deck
@@ -5937,7 +5938,7 @@ public final class DuelEngine {
         if (to == ZoneType.BANISHED && from != to) banishTurns.put(c.uid, new int[]{c.incarnation(), state.turnNumber()});
         if (wasGemini) cardCounters.put(c.uid + ":was_gemini", new int[]{c.incarnation(), 1});   // Gemini Trap Hole
         if (shuffleOnLeave && c.zone() == ZoneType.DECK) state.shuffleDeck(c.owner, rng);
-        if (asSpell) c.setFaceUp(true);
+        if (asSpell || pendulumToExtra && c.zone() == ZoneType.EXTRA_DECK) c.setFaceUp(true);   // même s'il était Posé face verso
         events.add(new DuelEvent.CardMoved(c.uid, from, to));
         if (to == ZoneType.BANISHED && from != to && resolving != null && resolving.source().data.isMonster()   // Mirror of the Ice Barrier
                 && resolving.effect().type() != EffectType.CARD_ACTIVATION)

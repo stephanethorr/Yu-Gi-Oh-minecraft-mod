@@ -714,6 +714,7 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             merchantSection(ctx, world);
             // ---------------------------------------------------------------- Duellistes errants (bots)
             tagDuelScreenSection(ctx, world);
+            pendulumDuelSection(ctx, world);
             duelistSection(ctx, world);
             // touche R hors duel, sans viser de joueur = Duel Disk utilisé dans le vide : joueurs à portée (24e-ui-5)
             // (avant : le duel principal était encore en cours, et R y ramène pendant un duel)
@@ -1609,6 +1610,219 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
         ctx.waitTicks(40);
         ctx.takeScreenshot("17e_exodia_victoire");
         ctx.setScreen(() -> null);
+    }
+
+    // ============================================================== Vrai duel Pendule, de bout en bout
+
+    private static final long STARGAZER = 94415058L, TIMEGAZER = 20409757L, FLASH_KNIGHT = 17390179L,
+            DARK_HOLE = 53129443L, FLAME_SWORDSMAN = 45231177L;
+
+    /**
+     * Vraies cartes Pendule, vrais scripts, vrai moteur et vraie session. Tout passe par l'écran (glisser, boutons,
+     * piles, cases) ; les actions envoyées sont rendues à la session. L'adversaire Invoque un Flash Knight que Trou Noir
+     * détruit aussi : son Extra Deck ne doit montrer que celui-là, jamais sa Fusion face verso.
+     */
+    private static void pendulumDuelSection(ClientGameTestContext ctx, TestSingleplayerContext world) {
+        ctx.setScreen(() -> null);
+        world.getServer().runOnServer(server -> DuelManager.get().forfeit(server.getPlayerList().getPlayers().getFirst()));
+        ctx.waitTicks(10);
+        var catalog = com.ygocraft.mod.data.CardDataReloader.catalog();
+        var deckList = new java.util.ArrayList<Long>();
+        for (long id : new long[]{STARGAZER, TIMEGAZER, FLASH_KNIGHT, DARK_HOLE}) deckList.addAll(java.util.Collections.nCopies(10, id));
+        var deck = new com.ygocraft.engine.DuelDeck(deckList, List.of());
+        var rivalDeck = new com.ygocraft.engine.DuelDeck(deckList, List.of(FLAME_SWORDSMAN));
+
+        java.util.UUID me = ctx.computeOnClient(mc -> mc.player.getUUID()), rival = java.util.UUID.randomUUID();
+        // la première graine : ma main = les 2 Échelles, 2 Flash Knight et Trou Noir ; l'adversaire a un Flash Knight
+        com.ygocraft.engine.DuelEngine engine = null;
+        com.ygocraft.core.duel.DuelSession session = null;
+        java.util.List<com.ygocraft.core.duel.DuelSession.Outbound> opening = null;
+        var wanted = java.util.stream.Stream.of(STARGAZER, TIMEGAZER, FLASH_KNIGHT, FLASH_KNIGHT, DARK_HOLE).sorted().toList();
+        for (long seed = 0; seed < 50000 && opening == null; seed++) {
+            var e = new com.ygocraft.engine.DuelEngine(catalog, com.ygocraft.mod.YgoCraftMod.SCRIPTS,
+                    com.ygocraft.engine.DuelConfig.STANDARD, seed);
+            var s = new com.ygocraft.core.duel.DuelSession("pend-test", me, rival, List.of("Moi", "Rival"), e,
+                    com.ygocraft.core.duel.DuelSession.Timeouts.STANDARD);
+            var out = s.start(deck, rivalDeck, 0, 0);
+            if (e.state().player(0).hand().stream().map(c -> c.data.id()).sorted().toList().equals(wanted)
+                    && e.state().player(1).hand().stream().anyMatch(c -> c.data.id() == FLASH_KNIGHT)) {
+                engine = e; session = s; opening = out;
+            }
+        }
+        if (opening == null) throw new AssertionError("Pendule : aucune main de départ adaptée");
+        var first = opening;
+        ctx.runOnClient(mc -> {
+            for (var o : first) if (o.to().equals(me)) YgoClientNetworking.DUEL.apply(o.message());
+            mc.gui.setScreen(new DuelScreen());
+        });
+        var duel = new PendulumDuel(ctx, engine, session, me, rival,
+                ctx.computeOnClient(mc -> screen(mc).testCaptureSends()));
+        ctx.waitTicks(100);                                                  // images des cartes
+        var state = engine.state().player(0);
+
+        // 1. les 2 Échelles : la première glissée, la seconde par son bouton « Activer (Échelle) »
+        int low = duel.inHand(STARGAZER).getFirst(), high = duel.inHand(TIMEGAZER).getFirst();
+        ctx.runOnClient(mc -> {
+            var z = screen(mc).testSlot(true, ZoneType.SPELL_TRAP_ZONE, com.ygocraft.engine.state.PlayerState.PENDULUM_LEFT);
+            screen(mc).testDrag(low, z.x() + z.w() / 2.0, z.y() + z.h() / 2.0, false);
+        });
+        duel.pump();
+        duel.click(high);
+        duel.press("ygocraft.ui.action.activate.pendulum_scale");
+        duel.pump();
+        check(state.pendulumScales().size() == 2, "les 2 Échelles en place : " + state.pendulumScales());
+        ctx.waitTicks(40);
+        ctx.takeScreenshot("90_pendule_1_echelles");
+
+        // 2. Invocation Pendule des 2 monstres de la main : panneau, puis une case chacun
+        List<Integer> monsters = duel.inHand(FLASH_KNIGHT);
+        duel.pendulumSummon(monsters);
+        for (int uid : monsters) check(engine.state().card(uid).zone() == ZoneType.MONSTER_ZONE, "Invocation Pendule depuis la main : "
+                + engine.state().card(uid).zone());
+        ctx.takeScreenshot("90_pendule_2_invoques");
+
+        // 3. tour adverse : il Invoque son Flash Knight ; à mon tour Trou Noir détruit tout
+        int theirs = engine.state().player(1).hand().stream().filter(c -> c.data.id() == FLASH_KNIGHT).findFirst().orElseThrow().uid;
+        duel.nextTurn(theirs);
+        check(engine.state().card(theirs).zone() == ZoneType.MONSTER_ZONE, "le monstre adverse est sur le Terrain");
+        duel.click(duel.inHand(DARK_HOLE).getFirst());
+        duel.press("ygocraft.ui.action.activate");
+        duel.pump();
+        for (int uid : new int[]{monsters.get(0), monsters.get(1), theirs}) {
+            var c = engine.state().card(uid);
+            check(c.zone() == ZoneType.EXTRA_DECK && c.isFaceUp(), "détruit → Extra Deck face recto : " + c.zone() + " " + c.isFaceUp());
+        }
+        check(state.pendulumScales().size() == 2, "Trou Noir ne touche pas les Échelles");
+        ctx.runOnClient(mc -> screen(mc).testOpenExtraDeck());
+        ctx.waitTicks(10);
+        ctx.takeScreenshot("90_pendule_3_extra_deck");
+        check(!ctx.computeOnClient(mc -> screen(mc).testButtonKeys()).contains("ygocraft.prompt.confirm"),
+                "Extra Deck de Pendules seuls : simple consultation");
+        ctx.runOnClient(mc -> screen(mc).testClearOverlays());
+
+        // 4. l'Extra Deck adverse : son Pendule face recto, et lui seul (la Fusion n'arrive même pas au client)
+        var seen = ctx.computeOnClient(mc -> YgoClientNetworking.DUEL.view().cards().stream()
+                .filter(c -> c.zone() == ZoneType.EXTRA_DECK && c.controller() == 1).map(c -> c.uid()).toList());
+        check(seen.equals(List.of(theirs)), "Extra Deck adverse reçu : " + seen);
+        duel.clickZone(false, ZoneType.EXTRA_DECK);
+        ctx.waitTicks(10);
+        var shown = ctx.computeOnClient(mc -> screen(mc).testSelectCandidates());
+        check(shown.equals(List.of(theirs)), "Extra Deck adverse affiché : " + shown);
+        ctx.takeScreenshot("90_pendule_4_extra_adverse");
+        ctx.runOnClient(mc -> screen(mc).testClosePile());
+
+        // 5. au tour suivant : réinvocation depuis l'Extra Deck
+        duel.nextTurn(-1);
+        int back = monsters.getFirst();
+        duel.pendulumSummon(List.of(back));
+        var again = engine.state().card(back);
+        check(again.zone() == ZoneType.MONSTER_ZONE, "réinvocation depuis l'Extra Deck : " + again.zone());
+        ctx.waitTicks(30);
+        ctx.takeScreenshot("90_pendule_5_reinvoque");
+        ctx.setScreen(() -> null);
+    }
+
+    private static void check(boolean ok, String what) {
+        if (!ok) throw new AssertionError("Pendule : " + what);
+    }
+
+    /** Relie l'écran à la session : rend au serveur ce que l'écran envoie, et fait passer l'adversaire. */
+    private record PendulumDuel(ClientGameTestContext ctx, com.ygocraft.engine.DuelEngine engine,
+                                com.ygocraft.core.duel.DuelSession session, java.util.UUID me, java.util.UUID rival,
+                                List<com.ygocraft.engine.action.Action> sent) {
+        void submit(java.util.UUID who, com.ygocraft.engine.action.Action action) {
+            var out = session.handle(who, new com.ygocraft.core.protocol.Message.DuelActionMsg("pend-test", session.seq(), action), 0);
+            for (var o : out)
+                if (o.message() instanceof com.ygocraft.core.protocol.Message.ActionRejected no)
+                    throw new AssertionError("Pendule : action refusée " + action + " : " + no);
+            ctx.runOnClient(mc -> { for (var o : out) if (o.to().equals(me)) YgoClientNetworking.DUEL.apply(o.message()); });
+            ctx.waitTicks(5);
+        }
+
+        /** Envoie les actions de l'écran puis passe toutes les fenêtres jusqu'à ce que la main revienne à nous. */
+        void pump() {
+            ctx.waitTicks(3);
+            for (int i = 0; i < 60; i++) {
+                if (!sent.isEmpty()) { submit(me, sent.removeFirst()); continue; }
+                var d = engine.pendingDecision();
+                boolean open = d instanceof com.ygocraft.engine.decision.PendingDecision.OpenGameState;
+                if (d.player() == 0 && open) return;
+                if (d instanceof com.ygocraft.engine.decision.PendingDecision.SelectCards x) {
+                    check(x.min() == 0, "choix inattendu : " + x);                // « lesquels en Défense ? » : aucun
+                    submit(d.player() == 0 ? me : rival, new com.ygocraft.engine.action.Action.Select(List.of()));
+                    continue;
+                }
+                if (d instanceof com.ygocraft.engine.decision.PendingDecision.DiscardExcess x) {
+                    submit(d.player() == 0 ? me : rival, new com.ygocraft.engine.action.Action.Discard(x.handUids().subList(0, x.count())));
+                    continue;
+                }
+                submit(d.player() == 0 ? me : rival, open ? new com.ygocraft.engine.action.Action.NextPhase()
+                        : new com.ygocraft.engine.action.Action.Pass());
+            }
+            throw new AssertionError("Pendule : la main ne revient pas : " + engine.pendingDecision());
+        }
+
+        /** Jusqu'à ma Main Phase suivante ; {@code rivalSummons} ≥ 0 : l'adversaire Invoque ce monstre à son tour. */
+        void nextTurn(int rivalSummons) {
+            int turn = engine.state().turnNumber();
+            press("ygocraft.prompt.next_phase");
+            boolean done = rivalSummons < 0;
+            for (int i = 0; i < 60; i++) {
+                if (!sent.isEmpty()) { submit(me, sent.removeFirst()); continue; }
+                var now = engine.state();
+                var d = engine.pendingDecision();
+                boolean open = d instanceof com.ygocraft.engine.decision.PendingDecision.OpenGameState;
+                if (open && d.player() == 0) {
+                    if (now.turnNumber() > turn && now.phase().name().startsWith("MAIN")) { ctx.waitTicks(20); return; }
+                    submit(me, new com.ygocraft.engine.action.Action.NextPhase());
+                } else if (open && !done && now.phase().name().startsWith("MAIN")) {
+                    submit(rival, new com.ygocraft.engine.action.Action.NormalSummon(rivalSummons, List.of()));
+                    done = true;
+                } else if (d instanceof com.ygocraft.engine.decision.PendingDecision.DiscardExcess x) {
+                    submit(d.player() == 0 ? me : rival, new com.ygocraft.engine.action.Action.Discard(x.handUids().subList(0, x.count())));
+                } else submit(d.player() == 0 ? me : rival, open ? new com.ygocraft.engine.action.Action.NextPhase()
+                        : new com.ygocraft.engine.action.Action.Pass());
+            }
+            throw new AssertionError("Pendule : mon tour suivant n'arrive pas : " + engine.state().turnNumber());
+        }
+
+        /** Bouton « Invocation Pendule » : on coche dans le panneau, on confirme, puis une case par monstre. */
+        void pendulumSummon(List<Integer> uids) {
+            press("ygocraft.ui.action.pendulum");
+            for (int uid : uids) {
+                check(ctx.computeOnClient(mc -> screen(mc).testClickSelect(uid)), "monstre " + uid + " proposé");
+                ctx.waitTicks(3);
+            }
+            press("ygocraft.prompt.confirm");
+            for (int uid : uids) {
+                var zones = ctx.computeOnClient(mc -> screen(mc).testLegalZones());
+                check(!zones.isEmpty(), "aucune case proposée");
+                ctx.runOnClient(mc -> screen(mc).testClickMonsterZone(zones.getFirst()));
+                ctx.waitTicks(3);
+            }
+            pump();
+        }
+
+        List<Integer> inHand(long id) {
+            return engine.state().player(0).hand().stream().filter(c -> c.data.id() == id).map(c -> c.uid).toList();
+        }
+
+        void click(int uid) {
+            check(ctx.computeOnClient(mc -> screen(mc).testClickCard(uid)), "carte " + uid + " cliquable");
+            ctx.waitTicks(3);
+        }
+
+        void clickZone(boolean mine, ZoneType zone) {
+            ctx.runOnClient(mc -> screen(mc).testClickZone(mine, zone));
+            ctx.waitTicks(3);
+        }
+
+        void press(String key) {
+            ctx.waitTicks(3);
+            check(ctx.computeOnClient(mc -> screen(mc).testClickButton(key)), "bouton " + key + " absent : "
+                    + ctx.computeOnClient(mc -> screen(mc).testButtonKeys()));
+            ctx.waitTicks(3);
+        }
     }
 
     /** Duellistes errants : personnages variés, nom affiché, apparition plafonnée, clic droit = duel contre le bot. */

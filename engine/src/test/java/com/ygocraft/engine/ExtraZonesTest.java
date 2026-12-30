@@ -99,10 +99,15 @@ class ExtraZonesTest {
         CardInstance hole = toHand(e, 0, DARK_HOLE);
         assertTrue(e.submit(0, new Action.NormalSummon(onField.uid, List.of())).accepted());
         assertTrue(e.submit(1, new Action.Pass()).accepted());
+        onField.setFaceUp(false);                                        // comme Posé : arrive quand même face recto
         assertTrue(e.submit(0, new Action.Activate(hole.uid, "activate", List.of())).accepted(), "Dark Hole");
         assertTrue(e.submit(1, new Action.Pass()).accepted());
         assertTrue(e.submit(0, new Action.Pass()).accepted());
         assertEquals(ZoneType.EXTRA_DECK, onField.zone(), "monstre Pendule détruit → Extra Deck face recto");
+        assertTrue(onField.isFaceUp());
+        assertEquals(List.of(onField.uid), e.viewFor(1).cards().stream()
+                .filter(c -> c.zone() == ZoneType.EXTRA_DECK && c.controller() == 0).map(c -> c.uid()).toList(),
+                "l'adversaire ne voit que les Pendules face recto de l'Extra Deck");
         assertEquals(ZoneType.SPELL_TRAP_ZONE, p1.zone(), "les Échelles ne sont pas des monstres : Dark Hole ne les touche pas");
     }
 
