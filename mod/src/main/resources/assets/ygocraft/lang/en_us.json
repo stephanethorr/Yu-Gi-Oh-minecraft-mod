@@ -2395,5 +2395,6 @@
   "ygocraft.ui.action.activate.grave_reload": "Send Volcanic",
   "ygocraft.ui.action.activate.blow#hand": "Equip to foe",
   "ygocraft.ui.action.activate.blow#field": "Equip to foe",
-  "ygocraft.ui.action.activate.grave_jack": "Excavate"
+  "ygocraft.ui.action.activate.grave_jack": "Excavate",
+  "ygocraft.select.attach_material": "Choose the monster to attach as Material"
 }

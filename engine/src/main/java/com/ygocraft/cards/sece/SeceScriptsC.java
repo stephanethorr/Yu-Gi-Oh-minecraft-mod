@@ -371,7 +371,7 @@ final class SeceScriptsC {
                             if (!ctx.isStillValidTarget(t) || !up(t)) return;
                             List<CardInstance> options = windUpMaterials(ctx, t);
                             if (!options.isEmpty())
-                                ctx.attachMaterial(ctx.select("ygocraft.select.attach_to", options, 1, 1).getFirst(), t);
+                                ctx.attachMaterial(ctx.select("ygocraft.select.attach_material", options, 1, 1).getFirst(), t);
                         }).build(),
                 on("wind_rank", EffectType.QUICK).specialSummons()
                         .condition(ctx -> onFieldUp(ctx.source()) && notInChain(ctx))
@@ -534,7 +534,7 @@ final class SeceScriptsC {
 
     private static void checkEmpty(EffectContext ctx) {
         CardInstance h = holder(ctx);
-        if (h != null && h.overlayUnits().isEmpty()) ctx.destroy(h);
+        if (h != null && h.overlayUnits().isEmpty() && !ctx.effectsNegated(ctx.source())) ctx.destroy(h);
     }
 
     private static void latch(EffectContext ctx) {

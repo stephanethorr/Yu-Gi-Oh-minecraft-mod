@@ -2395,5 +2395,6 @@
   "ygocraft.ui.action.activate.grave_reload": "Envoi Volcan.",
   "ygocraft.ui.action.activate.blow#hand": "Équiper adverse",
   "ygocraft.ui.action.activate.blow#field": "Équiper adverse",
-  "ygocraft.ui.action.activate.grave_jack": "Excaver"
+  "ygocraft.ui.action.activate.grave_jack": "Excaver",
+  "ygocraft.select.attach_material": "Choisissez le monstre à attacher comme Matériel"
 }

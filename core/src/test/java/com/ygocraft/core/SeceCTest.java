@@ -1,6 +1,7 @@
 package com.ygocraft.core;
 
 import com.ygocraft.engine.action.Action;
+import com.ygocraft.engine.state.DuelView;
 import com.ygocraft.engine.decision.PendingDecision;
 import com.ygocraft.engine.phase.Phase;
 import com.ygocraft.engine.state.BattlePosition;
@@ -854,5 +855,67 @@ class SeceCTest {
         e.settle();
         assertEquals(ZoneType.GRAVEYARD, zone(e, xiao));
         assertEquals(2000, e.lp(0));
+    }
+
+    @Test
+    void aNegatedExplossumNeitherDrainsNorDestroys() {
+        RealDuel d = at(1);
+        CardInstance x = xyzWith(d, 1), bomb = d.hand("Explossum", 0);
+        CardInstance chaos = d.summonedMonster("Contrast HERO Chaos", 0);
+        d.activate(0, bomb, x);
+        d.passAll();
+        d.activate(0, chaos, bomb);
+        d.passAll();
+        assertEquals(1, now(d, x).overlayUnits().size());
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, x));
+    }
+
+    private static boolean marked(RealDuel d, CardInstance c, String key) {
+        return d.e.viewFor(0).markersOf(c.uid).stream().anyMatch(m -> m.key().equals(key));
+    }
+
+    @Test
+    void theScreenOffersTheHandProceduresOnlyWhenPossible() {
+        RealDuel d = at(1);
+        CardInstance fon = d.hand("Morphtronic Smartfon", 0), giant = d.hand("Junk Giant", 0);
+        String blocked = DuelView.Marker.PROCEDURE_BLOCKED;
+        assertTrue(marked(d, fon, blocked));
+        assertTrue(marked(d, giant, blocked));
+        d.grave("Morphtronic Celfon", 0);
+        d.monster("Blue-Eyes White Dragon", 1);
+        assertTrue(marked(d, fon, DuelView.Marker.PROCEDURE) && !marked(d, fon, blocked));
+        assertTrue(marked(d, giant, DuelView.Marker.PROCEDURE) && !marked(d, giant, blocked));
+    }
+
+    @Test
+    void theGraveyardEffectsAreOfferedWithTheGraveyardButtonKey() {
+        RealDuel d = at(1);
+        CardInstance reload = d.grave("Blaze Accelerator Reload", 0);
+        d.deck("Volcanic Shell", 0);
+        assertTrue(d.offer(0, reload).map(a -> a.effectKey().startsWith("grave_")).orElse(false));
+    }
+
+    @Test
+    void ankiKeepsFullDamageWhenAnotherCardAlreadyGrantsTheDirectAttack() {
+        RealDuel d = at(3);
+        CardInstance anki = d.summonedMonster("Masked HERO Anki", 0);
+        d.monster("Gemini Elf", 1);
+        d.equip("Shooting Star Bow - Ceal", 0, anki);
+        d.toBattle(3);
+        attack(d, anki, null);
+        d.settle();
+        assertEquals(8000 - 1800, d.lp(1), "attaque directe donnée par une autre carte : pas de moitié");
+    }
+
+    @Test
+    void chaosNegationEndsWithTheTurn() {
+        RealDuel d = at(1);
+        CardInstance chaos = d.summonedMonster("Contrast HERO Chaos", 0), vapor = d.monster("Masked HERO Vapor", 1);
+        d.activate(0, chaos, vapor);
+        d.passAll();
+        d.advanceTo(3, Phase.MAIN1);
+        d.activate(0, d.hand("Dark Hole", 0));
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, vapor), "protection revenue");
     }
 }
