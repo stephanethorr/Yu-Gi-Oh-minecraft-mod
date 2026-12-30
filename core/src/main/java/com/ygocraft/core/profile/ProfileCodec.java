@@ -42,6 +42,12 @@ public final class ProfileCodec {
                 root.addProperty("bot_reward_day", p.botRewardDay());
                 root.addProperty("bot_rewards_today", p.botRewardsToday());
             }
+            if (p.dailyDay() != Long.MIN_VALUE) {                    // défis quotidiens
+                JsonObject daily = new JsonObject();
+                p.dailyProgress().forEach(daily::addProperty);
+                root.addProperty("daily_day", p.dailyDay());
+                root.add("daily_progress", daily);
+            }
             if (p.activeDeckId() != null) root.addProperty("active_deck", p.activeDeckId());
             JsonObject mil = new JsonObject();                       // objets du Millénium (absent des anciens profils)
             for (var st : com.ygocraft.core.millennium.Millennium.Stat.values())
@@ -94,6 +100,9 @@ public final class ProfileCodec {
         if (root.has("last_daily_reward_day")) p.setLastDailyRewardDay(root.get("last_daily_reward_day").getAsLong());
         if (root.has("bot_reward_day")) p.setBotRewards(root.get("bot_reward_day").getAsLong(),
                 root.has("bot_rewards_today") ? root.get("bot_rewards_today").getAsInt() : 0);
+        if (root.has("daily_day") && root.has("daily_progress"))
+            for (Map.Entry<String, JsonElement> e : root.getAsJsonObject("daily_progress").entrySet())
+                p.setDailyProgress(root.get("daily_day").getAsLong(), e.getKey(), e.getValue().getAsInt());
         for (Map.Entry<String, JsonElement> e : root.getAsJsonObject("collection").entrySet()) {
             int n = e.getValue().getAsInt();
             if (n > 0) p.addCards(Long.parseLong(e.getKey()), n);

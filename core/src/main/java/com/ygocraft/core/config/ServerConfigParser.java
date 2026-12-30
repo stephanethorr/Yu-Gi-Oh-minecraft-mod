@@ -116,7 +116,8 @@ public final class ServerConfigParser {
                 "https://github.com/stephanethorr/Yu-Gi-Oh-minecraft-mod/releases");
 
         return new Result(new ServerConfig(unlock, banlist, bool(b, "enforce_in_duels", true), List.copyOf(banRules), rules, economy,
-                boosters, duel, images, download, bool(obj(root, "client_requirement"), "required", true), duelists(obj(root, "duelists"), w), bannedTypes),
+                boosters, duel, images, download, bool(obj(root, "client_requirement"), "required", true), duelists(obj(root, "duelists"), w), bannedTypes,
+                daily(obj(root, "daily"), w)),
                 List.copyOf(w));
     }
 
@@ -131,6 +132,13 @@ public final class ServerConfigParser {
                 positive(o, "wild_interval_seconds", d.wildIntervalSeconds(), w), chance(o, "wild_chance", d.wildChance(), w),
                 positive(o, "despawn_distance", d.despawnDistance(), w), nonNegative(o, "reward_daily_cap", d.rewardDailyCap(), w));
         return s;
+    }
+
+    /** {@code daily} : défis quotidiens. */
+    private static com.ygocraft.core.daily.DailyQuests.Settings daily(JsonObject o, List<String> w) {
+        var d = com.ygocraft.core.daily.DailyQuests.Settings.DEFAULTS;
+        return new com.ygocraft.core.daily.DailyQuests.Settings(bool(o, "enabled", d.enabled()), nonNegative(o, "count", d.count(), w),
+                nonNegative(o, "reward", (int) d.reward(), w), nonNegative(o, "min_turns", d.minTurns(), w));
     }
 
     // ------------------------------------------------------------------ lecture tolérante
