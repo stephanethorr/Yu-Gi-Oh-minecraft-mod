@@ -4015,6 +4015,12 @@ public final class DuelEngine {
     private List<Integer> lastBattle = List.of();                        // uid des monstres du dernier calcul des dommages
     private int lastAttacker;                                            // … et le joueur qui attaquait
 
+    /** ATK de l'attaquant pour le calcul des dommages, ou sa DEF s'il attaque en Défense (Big Benkei). */
+    private int attackStat(CardInstance atk) {
+        return atk.position() == BattlePosition.FACE_UP_DEFENSE && restricted(atk, EffectParts.RestrictionKind.ATTACKS_WITH_DEF)
+                ? effectiveDef(atk) : effectiveAtk(atk);
+    }
+
     private boolean piercing(CardInstance atk) {
         return restricted(atk, EffectParts.RestrictionKind.PIERCING)
                 || Integer.valueOf(atk.incarnation()).equals(synchroPiercing.get(atk.uid)) && !effectsNegated(atk);
@@ -4078,11 +4084,11 @@ public final class DuelEngine {
         turnBattlers.put(atk.uid, new int[]{atk.incarnation(), state.turnNumber()});
         if (def != null) turnBattlers.put(def.uid, new int[]{def.incarnation(), state.turnNumber()});
         if (askPendulumGuard(atk, def)) return;
-        boolean weaker = def != null && def.position().isDefense() && effectiveAtk(atk) < effectiveDef(def);   // Destruction Punch
+        boolean weaker = def != null && def.position().isDefense() && attackStat(atk) < effectiveDef(def);   // Destruction Punch
         List<CardInstance> destroyed = new ArrayList<>();
         // Ancient Lamp : l'attaquant peut être renvoyé sur un monstre de son propre camp
         int attacker = atk.controller(), defender = def == null ? DuelState.opponentOf(atk.controller()) : def.controller();
-        int a = effectiveAtk(atk);
+        int a = attackStat(atk);
         if (def == null) {
             battleDamage(defender, a, atk.uid);
         } else if (def.position().isAttack()) {
@@ -4141,6 +4147,11 @@ public final class DuelEngine {
         // lus AVANT les destructions : « détruit le monstre qui combat le monstre équipé » vaut aussi si celui-ci meurt
         Ctx slaysDef = def == null ? null : restrictionSource(atk, EffectParts.RestrictionKind.DESTROYS_BATTLE_OPPONENTS);
         Ctx slaysAtk = def == null ? null : restrictionSource(def, EffectParts.RestrictionKind.DESTROYS_BATTLE_OPPONENTS);
+        Set<Integer> handKills = new HashSet<>();
+        for (CardInstance c : destroyed) {
+            CardInstance other = c == atk ? def : atk;
+            if (other != null && restricted(other, EffectParts.RestrictionKind.BATTLE_VICTIMS_TO_HAND)) handKills.add(c.uid);
+        }
         for (CardInstance c : destroyed) {
             if (c.position() == null || c.incarnation() != onField.get(c)) continue;   // déjà parti du Terrain (effet résolu pendant le combat)
             if (spendsCounterInstead(c, EffectParts.RestrictionKind.COUNTER_INSTEAD_OF_BATTLE_DESTRUCTION)) continue;   // Des Mosquito
@@ -4184,11 +4195,14 @@ public final class DuelEngine {
                 defenseKills.add(state.turnNumber() + ":" + killer.controller());
             boolean toDeck = !banished && !stuckOnField(c) && restricted(c, EffectParts.RestrictionKind.BATTLE_VICTIMS_SHUFFLED_INTO_DECK);   // Grave Protector
             toDeck |= !banished && !stuckOnField(c) && doomedToDeck.contains(c.uid);   // Merrowgeist
-            boolean onTop = !banished && !toDeck && !stuckOnField(c) && (deckTopChoice.getOrDefault(c.uid, false)
+            toDeck |= !banished && !stuckOnField(c) && killer != null && counter(killer, EffectContext.VICTIMS_TO_DECK_COUNTER) > 0;   // Dracocension
+            boolean toHand = !banished && !toDeck && !stuckOnField(c) && handKills.contains(c.uid);   // Battleguard Rage
+            boolean onTop = !banished && !toDeck && !toHand && !stuckOnField(c) && (deckTopChoice.getOrDefault(c.uid, false)
                     || killer != null && restricted(killer, EffectParts.RestrictionKind.BATTLE_VICTIMS_TO_DECK_TOP));   // Ritual of Destruction
-            boolean onBottom = !banished && !toDeck && !onTop && !stuckOnField(c) && killer != null
+            boolean onBottom = !banished && !toDeck && !toHand && !onTop && !stuckOnField(c) && killer != null
                     && restricted(killer, EffectParts.RestrictionKind.BATTLE_VICTIMS_TO_DECK_BOTTOM);              // Amazoness Trainee
-            if (onTop) moveBackByEffect(c, ZoneType.DECK, 0);
+            if (toHand) moveBackByEffect(c, ZoneType.HAND, -1);
+            else if (onTop) moveBackByEffect(c, ZoneType.DECK, 0);
             else if (onBottom) moveBackByEffect(c, ZoneType.DECK, -1);
             else if (toDeck && !banished) moveBackByEffect(c, ZoneType.DECK, -1);
             else moveCard(c, banished ? ZoneType.BANISHED : ZoneType.GRAVEYARD, -1);
@@ -4225,7 +4239,7 @@ public final class DuelEngine {
      */
     private void continuousPunch(CardInstance atk, CardInstance def) {
         if (atk.zone() != ZoneType.MONSTER_ZONE || def.zone() != ZoneType.MONSTER_ZONE || !def.position().isDefense()
-                || def.controller() == atk.controller() || effectiveAtk(atk) >= effectiveDef(def)) return;
+                || def.controller() == atk.controller() || attackStat(atk) >= effectiveDef(def)) return;
         for (CardInstance src : state.allCards()) {
             if (!src.zone().isOnField() || !src.isFaceUp() || src.controller() != def.controller() || effectsNegated(src)) continue;
             for (EffectDefinition e : effectsOf(src)) {
@@ -4751,7 +4765,7 @@ public final class DuelEngine {
         DamageStepTiming now = state.damageTiming();
         state.setDamageTiming(DamageStepTiming.CALCULATION);   // « during damage calculation only » (Iron Core Armor)
         try {
-            int a = effectiveAtk(atk);
+            int a = attackStat(atk);
             if (def.position().isAttack()) {
                 int d = effectiveAtk(def);
                 return a > d ? List.of(def) : a < d ? List.of(atk) : a > 0 ? List.of(atk, def) : List.of();
@@ -6753,7 +6767,7 @@ public final class DuelEngine {
         CardInstance def = pendingAttack[1] == Action.DeclareAttack.DIRECT ? null : state.card(pendingAttack[1]);
         if (atk == null || atk.zone() != ZoneType.MONSTER_ZONE || (def != null && def.zone() != ZoneType.MONSTER_ZONE)) return out;
         int attacker = atk.controller(), defender = DuelState.opponentOf(attacker);
-        int a = effectiveAtk(atk);
+        int a = attackStat(atk);
         if (def == null) out[defender] = a;
         else if (def.position().isAttack()) {
             int d = effectiveAtk(def);
@@ -7494,6 +7508,7 @@ public final class DuelEngine {
         int[] set = levelThisTurn.get(c.uid);
         if (set != null && set[0] == state.turnNumber()) base = set[1];
         if (c.zone() == ZoneType.MONSTER_ZONE && restricted(c, EffectParts.RestrictionKind.LEVEL_BECOMES_SEVEN)) base = 7;
+        if (c.zone() == ZoneType.MONSTER_ZONE && restricted(c, EffectParts.RestrictionKind.LEVEL_BECOMES_FIVE)) base = 5;
         if (c.zone() == ZoneType.MONSTER_ZONE) base += counter(c, EffectContext.LEVEL_COUNTER);      // Greed Quasar, Level Retuner
         int[] loss = levelLoss.get(c.uid);
         if (loss != null && loss[0] == c.incarnation() && c.zone() == ZoneType.MONSTER_ZONE) base -= loss[1];

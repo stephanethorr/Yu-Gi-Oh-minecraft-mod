@@ -2055,5 +2055,7 @@
   "ygocraft.ui.action.activate.grave_stone": "ATK (GY)",
   "ygocraft.ui.action.activate.castel#flip": "Flip face-down",
   "ygocraft.ui.action.activate.castel#tuck": "Return to Deck",
-  "ygocraft.ui.action.activate.wave": "Summon"
+  "ygocraft.ui.action.activate.wave": "Summon",
+  "ygocraft.ui.action.activate.samurai_guard": "Protect",
+  "ygocraft.ui.action.activate.wyrm_call": "Summon Wyrm"
 }

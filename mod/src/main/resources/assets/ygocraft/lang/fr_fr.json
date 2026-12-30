@@ -2055,5 +2055,7 @@
   "ygocraft.ui.action.activate.grave_stone": "ATK (Cim.)",
   "ygocraft.ui.action.activate.castel#flip": "Retourner",
   "ygocraft.ui.action.activate.castel#tuck": "Mélanger",
-  "ygocraft.ui.action.activate.wave": "Invoquer"
+  "ygocraft.ui.action.activate.wave": "Invoquer",
+  "ygocraft.ui.action.activate.samurai_guard": "Protéger",
+  "ygocraft.ui.action.activate.wyrm_call": "Invoquer Wyrm"
 }
