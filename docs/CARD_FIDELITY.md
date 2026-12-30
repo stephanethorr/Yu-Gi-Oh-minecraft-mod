@@ -7,9 +7,6 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
 
 ## Écarts restants (connus)
 
-- **Last Minute Cancel** : un « Performapal » **Pendule** détruit revient en main (script et cœur EDOPro : la redirection passe avant
-  l'Extra Deck) ; aucune décision officielle de Konami consultée (Yugipedia hors d'accès).
-
 Aucun (étape 22f). Corrigés depuis l'audit :
 
 - **Choix d'option** dans le duel (boutons) : position Attaque / Défense proposée pour toutes les Invocations
