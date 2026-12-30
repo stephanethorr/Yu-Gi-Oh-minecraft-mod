@@ -2,6 +2,7 @@ package com.ygocraft.core;
 
 import com.ygocraft.engine.card.CardData;
 import com.ygocraft.engine.effect.EffectDefinition;
+import com.ygocraft.engine.effect.EffectParts;
 import com.ygocraft.engine.effect.EffectType;
 import org.junit.jupiter.api.Test;
 
@@ -31,7 +32,9 @@ class GraveActivationTest {
             checked++;
             boolean reachable = effects.stream().map(EffectDefinition::type).anyMatch(t -> t == EffectType.TRIGGER)
                     || effects.stream().anyMatch(e -> (e.type() == EffectType.IGNITION || e.type() == EffectType.QUICK)
-                            && e.key().startsWith("grave_"));
+                            && e.key().startsWith("grave_"))
+                    // Void Seer : remplacement « à la place », demandé par le moteur au moment de la destruction
+                    || effects.stream().anyMatch(e -> e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.BANISH_SELF_INSTEAD_OF_EFFECT);
             if (!reachable) missing.add(c.name() + " : " + effects.stream().map(EffectDefinition::key).toList());
         }
         assertTrue(checked > 20, "le motif ne trouve plus les cartes : " + checked);
