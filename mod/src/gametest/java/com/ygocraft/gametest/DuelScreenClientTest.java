@@ -399,6 +399,21 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testClearOverlays());
             ctx.waitTicks(10);
             ctx.takeScreenshot("13_zones_pendule");
+            // effets du duel (client.fx) : grosse Invocation, activation et dégâts simulés, puis retour à la vue d'avant
+            var fxCards = new java.util.ArrayList<>(cards.stream().filter(c -> c.zone() != ZoneType.MONSTER_ZONE).toList());
+            fxCards.add(new CardView(920, 89631139L, pMe, ZoneType.MONSTER_ZONE, 2, atk, true, 3000, 2500));
+            var fxView = new com.ygocraft.engine.state.DuelView(base.viewer(), base.turnNumber(), base.turnPlayer(), base.phase(),
+                    base.lifePoints(), base.handSizes(), base.deckSizes(), base.extraSizes(), fxCards, base.chain(), markers);
+            ctx.runOnClient(mc -> YgoClientNetworking.DUEL.apply(new com.ygocraft.core.protocol.Message.DuelSnapshot(
+                    YgoClientNetworking.DUEL.duelId(), YgoClientNetworking.DUEL.seq(), fxView, java.util.List.of(
+                    new com.ygocraft.engine.event.DuelEvent.Summoned(920, pMe, com.ygocraft.engine.summon.SummonType.values()[0]),
+                    new com.ygocraft.engine.event.DuelEvent.ChainLinkAdded(1, 900, "", pMe),
+                    new com.ygocraft.engine.event.DuelEvent.LifePointsChanged(1 - pMe, 8000, 5000)))));
+            ctx.waitTicks(4);
+            ctx.takeScreenshot("13f_effets_duel");
+            ctx.runOnClient(mc -> YgoClientNetworking.DUEL.apply(new com.ygocraft.core.protocol.Message.DuelSnapshot(
+                    YgoClientNetworking.DUEL.duelId(), YgoClientNetworking.DUEL.seq(), pend, java.util.List.of())));
+            ctx.waitTicks(5);
             ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testBeginPendulum());
             ctx.waitTicks(5);
             var offered = ctx.computeOnClient(mc -> ((DuelScreen) mc.gui.screen()).testSelectCandidates());
