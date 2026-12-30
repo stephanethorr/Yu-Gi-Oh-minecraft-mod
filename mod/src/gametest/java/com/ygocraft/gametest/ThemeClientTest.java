@@ -68,6 +68,14 @@ public final class ThemeClientTest implements FabricClientGameTest {
                     config(ctx, size);
                 }
             }
+            // carrière et inventaire aussi en grande fenêtre (la CI ne fait que la petite)
+            language(ctx, "fr_fr");
+            window(ctx, new int[]{1280, 720, 2});
+            show(ctx, "carriere", "fr_grand", () -> new com.ygocraft.mod.client.career.CareerScreen(new Message.CareerState(true, 7, 12)), mc -> {});
+            ctx.waitTicks(40);                                                       // carte vedette
+            ctx.takeScreenshot("ui_carriere_fr_grand_image");
+            show(ctx, "inventaire", "fr_grand", () -> new net.minecraft.client.gui.screens.inventory.InventoryScreen(net.minecraft.client.Minecraft.getInstance().player), mc -> {});
+            ctx.setScreen(() -> null);
             ctx.runOnClient(mc -> ClientConfig.save(ClientConfig.current().withEffects(true)));
             language(ctx, "en_us");
             window(ctx, new int[]{1280, 720, 0});
@@ -366,6 +374,7 @@ public final class ThemeClientTest implements FabricClientGameTest {
                 new Message.LobbyMember("Yugi_Mutou_2000", 1, false), new Message.LobbyMember("Seto_Kaiba_Corp", -1, false)), 0, "")), mc -> {});
         show(ctx, "defi", size, () -> new ChallengeOfferScreen(new Message.ChallengeOffer("Kaito_Tenjo_Galax", Message.ChallengeKind.TAG_DUEL, 30), null), mc -> {});
         show(ctx, "defi_choix", size, () -> new ChallengeChoiceScreen("Kaito_Tenjo_Galax", "00000000-0000-0000-0000-000000000001"), mc -> {});
+        show(ctx, "carriere", size, () -> new com.ygocraft.mod.client.career.CareerScreen(new Message.CareerState(true, 5, 12)), mc -> {});
         show(ctx, "reglages", size, () -> new SettingsScreen(null), mc -> {});
         act(ctx, "reglages_bas", size, mc -> ((SettingsScreen) mc.gui.screen()).testScrollToBottom());
 

@@ -81,6 +81,10 @@ public final class YgoCommands {
                                     p.getYRot() + 180f, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
                             return reply(ctx.getSource(), m == null ? "ygocraft.merchant.failed" : "ygocraft.merchant.spawned");
                         }))
+                .then(Commands.literal("career").executes(ctx -> {          // carrière solo (facultative)
+                    com.ygocraft.mod.career.CareerService.open(ctx.getSource().getPlayerOrException());
+                    return 1;
+                }))
                 .then(Commands.literal("duelist")                          // duelliste errant (opérateurs)
                         .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                         .executes(ctx -> {

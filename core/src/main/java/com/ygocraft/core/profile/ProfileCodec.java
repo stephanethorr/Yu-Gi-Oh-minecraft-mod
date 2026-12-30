@@ -43,6 +43,7 @@ public final class ProfileCodec {
                 root.addProperty("bot_rewards_today", p.botRewardsToday());
             }
             if (p.activeDeckId() != null) root.addProperty("active_deck", p.activeDeckId());
+            if (p.careerCleared() > 0) root.addProperty("career", p.careerCleared());
             JsonObject mil = new JsonObject();                       // objets du Millénium (absent des anciens profils)
             for (var st : com.ygocraft.core.millennium.Millennium.Stat.values())
                 if (p.millenniumStat(st) > 0) mil.addProperty(st.name().toLowerCase(java.util.Locale.ROOT), p.millenniumStat(st));
@@ -123,6 +124,7 @@ public final class ProfileCodec {
         if (root.has("boosters_owed"))
             for (Map.Entry<String, JsonElement> e : root.getAsJsonObject("boosters_owed").entrySet())
                 if (e.getValue().getAsInt() > 0) p.addBoostersOwed(e.getKey(), e.getValue().getAsInt());
+        if (root.has("career")) p.setCareerCleared(root.get("career").getAsInt());
         p.clearDirty();
         return p;
     }
