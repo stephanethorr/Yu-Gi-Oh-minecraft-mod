@@ -223,7 +223,7 @@ final class DueaScriptsA {
         // Doomstar Magician
         card(r, 58369990L,
                 on("eclipse", EffectType.IGNITION).oncePerTurn().destroysTargets().drawsCards()
-                        .condition(ctx -> monsterUp(ctx.source()))
+                        .condition(ctx -> monsterUp(ctx.source()) && !ctx.state().player(ctx.controller()).deck().isEmpty())
                         .cost(Cost.choose("ygocraft.select.discard",
                                 ctx -> new ArrayList<>(ctx.state().player(ctx.controller()).hand()), 1,
                                 (ctx, one) -> one.forEach(ctx::discard)))

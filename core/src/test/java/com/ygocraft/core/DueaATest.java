@@ -403,6 +403,18 @@ class DueaATest {
         assertEquals(hand, d.e.state().player(0).hand().size(), "défausse 1, pioche 1");
     }
 
+    @Test
+    void doomstarNeedsACardToDraw() {
+        RealDuel d = main();
+        CardInstance doom = d.monster("Doomstar Magician", 0);
+        d.hand("Beaver Warrior", 0);
+        scale(d, 1, "Flash Knight", LEFT);
+        assertTrue(d.canUse(0, doom));
+        while (!d.e.state().player(0).deck().isEmpty())
+            d.e.state().moveCard(d.e.state().player(0).deck().getFirst(), ZoneType.GRAVEYARD, 0, -1);
+        assertFalse(d.canUse(0, doom), "« détruisez-la, puis piochez » : il faut pouvoir piocher");
+    }
+
     // ------------------------------------------------------------------ correctif : cases, annulations, Magie en zone Pendule
 
     @Test
