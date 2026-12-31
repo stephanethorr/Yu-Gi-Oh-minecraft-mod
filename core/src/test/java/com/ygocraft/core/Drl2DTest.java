@@ -30,9 +30,6 @@ class Drl2DTest {
     private static RealDuel claw() {
         CardScriptRegistry r = new CardScriptRegistry();
         com.ygocraft.cards.drl2.Drl2Scripts.registerAll(r);
-        r.register(SimpleScript.of(RealDuel.card("The Claw of Hermos").id(), EffectDefinition.builder("activate", EffectType.CARD_ACTIVATION)
-                .specialSummons().resolve(ctx -> ctx.state().player(ctx.controller()).extraDeck().stream().findFirst()
-                        .ifPresent(c -> ctx.specialSummonProperly(c, ctx.controller(), com.ygocraft.engine.state.BattlePosition.FACE_UP_ATTACK))).build()));
         DuelEngine e = new DuelEngine(RealDuel.catalog(), r, DuelConfig.STANDARD, 7L);
         e.start(RealDuel.fillerDeck(), RealDuel.fillerDeck(), 0);
         RealDuel d = new RealDuel(e);

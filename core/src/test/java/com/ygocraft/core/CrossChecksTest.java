@@ -53,8 +53,9 @@ class CrossChecksTest {
         constants.add(DuelView.class.getField("BLOCKED_ZONES"));
         for (var field : constants) {
             if (field.getType() != String.class) continue;
-            keys.add((String) field.get(null));
-            if (!Pattern.compile("case [^\n]*\\b" + field.getName() + "\\b").matcher(glyphs).find()) missing.add("glyphe : " + field.getName());
+            String key = (String) field.get(null);
+            keys.add(key.endsWith(":") ? key.substring(0, key.length() - 1) : key);   // préfixe (renamed:<nom>)
+            if (!Pattern.compile("(case |startsWith\\()[^\n]*\\b" + field.getName() + "\\b").matcher(glyphs).find()) missing.add("glyphe : " + field.getName());
         }
         assertTrue(keys.size() > 8, "constantes non trouvées");
         Pattern shown = Pattern.compile("SHOWN_COUNTER \\+ \"([a-z_]+)\"|\"(shown_[a-z_]+)\"");
