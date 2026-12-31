@@ -2774,7 +2774,6 @@
   "ygocraft.select.shuffle_three": "Choose 3 “D/D” cards to shuffle into the Deck",
   "ygocraft.select.resources_search": "Add 2 “D/D” monsters from your Deck to your hand?",
   "ygocraft.select.equip_monster": "Choose the monster to equip to this card",
-  "ygocraft.option.level_1": "Level 1",
   "ygocraft.ui.action.activate.gate_fetch": "Search D/D",
   "ygocraft.ui.action.activate.swamp_fusion": "Fusion Summon",
   "ygocraft.ui.action.activate.witch_curse": "Destroy a card",
