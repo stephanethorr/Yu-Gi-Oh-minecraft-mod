@@ -560,8 +560,9 @@ final class BoshScriptsH {
 
     private static String retroKey(EffectContext ctx) { return "retro:" + ctx.state().turnNumber() + ":" + ctx.controller(); }
 
+    /** Monstres de Niveau 1 à bannir du Cimetière (du Terrain sous Spirit Elimination). */
     private static List<CardInstance> levelOneGrave(EffectContext ctx) {
-        return me(ctx).graveyard().stream().filter(c -> c.data.isMonster() && ctx.level(c) == 1 && ctx.canBanishFromGraveyard()).toList();
+        return ctx.banishableGraveyardMonsters((x, c) -> c.data.isMonster() && x.level(c) == 1);
     }
 
     private static String harmattanWay(EffectContext ctx) { return "harmattan:" + ctx.controller() + ":" + ctx.state().turnNumber(); }
