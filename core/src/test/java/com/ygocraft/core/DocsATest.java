@@ -128,7 +128,7 @@ class DocsATest {
         d.advanceTo(2, Phase.MAIN1);
         attack(d, foe, null);
         d.windowFor(0);
-        d.activate(0, trap, "activate");
+        d.activate(0, trap, "contract_weaken");
         done(d, king);
         assertEquals(ZoneType.BANISHED, zone(d, king));
         assertEquals(3200 - 2800, d.atk(foe));
@@ -539,7 +539,7 @@ class DocsATest {
         CardInstance mine = d.monster(BEAVER, 0);
         d.advanceTo(3, Phase.MAIN1);
         attack(d, mine, null);
-        assertFalse(d.offer(0, change, "activate").isPresent(), "mon attaque");
+        assertFalse(d.offer(0, change, "contract_weaken").isPresent(), "mon attaque");
     }
 
     @Test
@@ -657,5 +657,23 @@ class DocsATest {
         attack(d, mine, foe);
         done(d);
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, foe), "attribut EARTH déclaré, cible DARK");
+    }
+
+    @Test
+    void materialsAreChecked() {
+        RealDuel d = main();
+        CardInstance k = extra(d, KALI, 0);
+        CardInstance a = d.monster("Blue-Eyes Ultimate Dragon", 0), x = d.monster(ABYSS, 0), y = d.monster("Gate Guardian", 0);
+        assertFalse(tryProcedure(d, 0, k, x, y), "les deux doivent être D/D de Niveau 8");
+        CardInstance c = extra(d, CAESAR, 0);
+        CardInstance fiend = d.monster(BERF, 0), beast = d.monster(BEAVER, 0);
+        assertFalse(tryProcedure(d, 0, c, fiend, beast), "2 Démons de Niveau 4");
+        CardInstance rag = extra(d, RAGNAROK, 0);
+        d.hand(BERF, 0);
+        CardInstance poly = d.hand("Polymerization", 0);
+        assertFalse(offered(d, poly, "activate"), "2 D/D/D requis");
+        d.hand(ABYSS, 0);
+        d.hand(LEONIDAS, 0);
+        assertTrue(offered(d, poly, "activate"));
     }
 }

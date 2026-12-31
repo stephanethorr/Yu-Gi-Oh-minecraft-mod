@@ -172,7 +172,7 @@ final class DocsScriptsA {
                 && c.data.monster().atk() > 0;
         CardFilter pendulum = (ctx, c) -> dd(c) && c.data.isMonster() && c.data.monster().isPendulum() && c.data.monster().level() <= 4;
         add(r, 811734L,
-                on("activate", EffectType.CARD_ACTIVATION)
+                on("contract_weaken", EffectType.CARD_ACTIVATION)
                         .condition(ctx -> LonScripts.opponentDeclaredAttack(ctx) && ctx.canBanishFromGraveyard()
                                 && !graveOf(ctx, banishable).isEmpty())
                         .resolve(ctx -> {
@@ -394,7 +394,7 @@ final class DocsScriptsA {
 
         // D/D/D Rebel King Leonidas
         add(r, 92536468L,
-                on("pend_leonidas", EffectType.TRIGGER).optional().canMissTiming().destroysSpellTraps(ctx -> false)
+                on("pend_leonidas", EffectType.TRIGGER).optional().canMissTiming()
                         .when(DocsScriptsA::effectDamageToMe)
                         .resolve(ctx -> {
                             CardInstance self = ctx.source();
