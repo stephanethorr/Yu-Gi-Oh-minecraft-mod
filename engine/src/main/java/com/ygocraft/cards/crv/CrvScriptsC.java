@@ -48,7 +48,7 @@ public final class CrvScriptsC {
     private static List<CardInstance> fusionOptions(EffectContext ctx, CardFilter kind, boolean fieldOrGrave) {
         if (ctx.isRuleActive(RestrictionKind.NO_FUSION_SUMMONS)) return List.of();                 // Non-Fusion Area
         return ctx.state().player(ctx.controller()).extraDeck().stream()
-                .filter(f -> f.data.monster().frame() == MonsterFrame.FUSION && kind.test(ctx, f) && MaterialRules.fusionPossible(f.data,
+                .filter(f -> f.data.monster().frame() == MonsterFrame.FUSION && kind.test(ctx, f) && !ctx.specialSummonBlocked(f) && MaterialRules.fusionPossible(f.data,
                         com.ygocraft.cards.lob.LobScripts.supportPool(ctx, f, materialPool(ctx, fieldOrGrave)).stream().map(ctx::materialData).toList())).toList();
     }
 

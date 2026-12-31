@@ -1230,6 +1230,8 @@ public interface EffectContext {
     boolean leftFromPendulumZone(CardInstance c);
     /** « Fusion Summon … using monsters from your Deck as Fusion Material » (Brilliant Fusion) : envoyés au Cimetière. */
     boolean fusionSummonFromDeck(CardInstance fusion, List<CardInstance> materials);
+    /** Une interdiction d'Invocation Spéciale vise {@code c} (à ne pas proposer par une Fusion ; les zones ne comptent pas). */
+    boolean specialSummonBlocked(CardInstance c);
 
     /** Attribut qu'avait le monstre au moment du Sacrifice (DNA Transplant, Skelesaurus…). */
     com.ygocraft.engine.card.Attribute tributedAttribute(CardInstance tributed);

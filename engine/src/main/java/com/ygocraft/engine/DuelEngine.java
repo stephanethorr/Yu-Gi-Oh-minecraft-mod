@@ -10207,6 +10207,8 @@ public final class DuelEngine {
 
         @Override public boolean leftFromPendulumZone(CardInstance c) { return leftFieldScale.contains(c); }
 
+        @Override public boolean specialSummonBlocked(CardInstance c) { return summonBlocked(c, controller); }
+
         @Override public boolean fusionSummonFromDeck(CardInstance fusion, List<CardInstance> materials) {
             if (fusion.zone() != ZoneType.EXTRA_DECK || fusion.owner != controller || prohibited(fusion) || summonProcedureOf(fusion.data) != null
                     || materials.isEmpty() || new HashSet<>(materials).size() != materials.size()

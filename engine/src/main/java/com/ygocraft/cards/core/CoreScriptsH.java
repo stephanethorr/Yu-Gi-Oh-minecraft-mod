@@ -146,9 +146,9 @@ final class CoreScriptsH {
                 on("grave_rose", EffectType.IGNITION).hardOncePerTurn().specialSummons()
                         .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && me(ctx).freeMonsterZone() >= 0
                                 && ctx.canBeSpecialSummoned(ctx.source(), BattlePosition.FACE_UP_DEFENSE))
-                        .cost(Cost.banishing(Cost.choose("ygocraft.select.banish_cost",
+                        .cost(Cost.choose("ygocraft.select.banish_cost",
                                 ctx -> ctx.banishableGraveyardMonsters((x, c) -> c.data.isMonster() && c.data.monster().frame() == com.ygocraft.engine.card.MonsterFrame.FUSION), 1,
-                                (ctx, l) -> l.forEach(ctx::banish))))
+                                (ctx, l) -> l.forEach(ctx::banish)))
                         .resolve(ctx -> {
                             if (ctx.source().zone() == ZoneType.GRAVEYARD && me(ctx).freeMonsterZone() >= 0)
                                 ctx.specialSummon(ctx.source(), ctx.controller(), BattlePosition.FACE_UP_DEFENSE);
@@ -243,16 +243,16 @@ final class CoreScriptsH {
                 rule("pierce", RestrictionKind.PIERCING, Filters.self()),
                 on("kendama_string", EffectType.IGNITION).hardOncePerTurn().inflictsDamage(DamageThreat.OPPONENT)
                         .condition(ctx -> monsterUp(ctx.source()))
-                        .cost(Cost.banishing(Cost.choose("ygocraft.select.banish_cost",
+                        .cost(Cost.choose("ygocraft.select.banish_cost",
                                 ctx -> ctx.banishableGraveyardMonsters((x, c) -> c.data.isMonster()
                                         && x.race(c) == com.ygocraft.engine.card.MonsterRace.MACHINE), 1,
-                                (ctx, l) -> l.forEach(ctx::banish))))
+                                (ctx, l) -> l.forEach(ctx::banish)))
                         .resolve(ctx -> ctx.inflictDamage(ctx.opponent(), 500)),
                 on("grave_kendama", EffectType.IGNITION).hardOncePerTurn().specialSummons()
                         .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && noCards(ctx) && me(ctx).freeMonsterZone() >= 0
                                 && ctx.canBeSpecialSummoned(ctx.source()))
                         .cost(Cost.of(ctx -> ctx.normalSummonCount(ctx.controller()) == 0,
-                                ctx -> ctx.restrictThisTurn(RestrictionKind.CONTROLLER_CANNOT_NORMAL_SUMMON_OR_SET, (c2, c) -> false)))
+                                ctx -> ctx.restrictThisTurn(RestrictionKind.CONTROLLER_CANNOT_NORMAL_SUMMON_OR_SET_MATCHING, (c2, c) -> true)))
                         .resolve(ctx -> {
                             if (ctx.source().zone() == ZoneType.GRAVEYARD && me(ctx).freeMonsterZone() >= 0)
                                 ctx.specialSummon(ctx.source(), ctx.controller(), ctx.choosePosition(ctx.source()));
@@ -286,9 +286,9 @@ final class CoreScriptsH {
         // Brilliant Spark
         add(r, 3105404L,
                 on("activate", EffectType.CARD_ACTIVATION).hardOncePerTurn().allowedInDamageStep().inflictsDamage(DamageThreat.OPPONENT)
-                        .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && sparkVictim(ctx, ctx.state().card(d.uid()), d.byBattle()))
+                        .condition(ctx -> ctx.recentEvents().stream().anyMatch(e -> e instanceof DuelEvent.CardDestroyed d && sparkVictim(ctx, ctx.state().card(d.uid()), d.byBattle())))
                         .target(Targeting.exactly(1, (ctx, c) -> (c.zone() == ZoneType.GRAVEYARD || c.zone() == ZoneType.BANISHED)
-                                && ctx.triggerEvents().stream().anyMatch(e -> e instanceof DuelEvent.CardDestroyed d && d.uid() == c.uid)))
+                                && ctx.recentEvents().stream().anyMatch(e -> e instanceof DuelEvent.CardDestroyed d && d.uid() == c.uid && sparkVictim(ctx, c, d.byBattle()))))
                         .resolve(ctx -> {
                             if (ctx.isStillValidTarget(ctx.target(0))) ctx.inflictDamage(ctx.opponent(), Math.max(0, ctx.originalAtk(ctx.target(0))));
                         }),
@@ -333,7 +333,7 @@ final class CoreScriptsH {
         if (ctx.isRuleActive(RestrictionKind.NO_FUSION_SUMMONS)) return List.of();
         List<CardInstance> pool = me(ctx).deck().stream().filter(c -> c.data.isMonster()).toList();
         return me(ctx).extraDeck().stream().filter(f -> f.data.monster().frame() == com.ygocraft.engine.card.MonsterFrame.FUSION && Filters.isArchetype(f, GEM) && !ctx.controlsUniqueCopy(f)
-                && MaterialRules.fusionPossible(f.data, pool.stream().map(ctx::materialData).toList())).toList();
+                && !ctx.specialSummonBlocked(f) && MaterialRules.fusionPossible(f.data, pool.stream().map(ctx::materialData).toList())).toList();
     }
 
     private static void brilliantFusion(EffectContext ctx) {
@@ -369,7 +369,7 @@ final class CoreScriptsH {
     private static boolean sparkVictim(EffectContext ctx, CardInstance c, boolean byBattle) {
         if (c == null || !c.data.isMonster() || !Filters.isArchetype(c, GEM) || !ctx.wasFaceUpWhenItLeftTheField(c)
                 || ctx.zoneWhenItLeftTheField(c) != ZoneType.MONSTER_ZONE || ctx.controllerWhenItLeftTheField(c) != ctx.controller()) return false;
-        if (byBattle) return ctx.attacker() != null && ctx.attacker().controller() == ctx.opponent();
+        if (byBattle) return ctx.state().turnPlayer() == ctx.opponent();   // détruit par l'attaque de l'adversaire
         return ctx.destroyedBy(c) == ctx.opponent();
     }
 
