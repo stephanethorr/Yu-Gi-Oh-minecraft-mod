@@ -110,6 +110,9 @@ public final class DuelEngine {
     private final Map<PendingTrigger, Integer> summonTriggers = new HashMap<>();  // déclenché par l'Invocation de ce monstre (uid)
     private final Set<Integer> negatedSummons = new HashSet<>();
     private final Map<Integer, Integer> banishOnLeave = new HashMap<>();            // uid → incarnation
+    private final List<Object[]> pendulumEffects = new ArrayList<>();                // {tour, joueur, carte en zone Pendule}
+    private final Map<Integer, Object[]> firstShieldUsed = new HashMap<>();          // source → {tour, groupe sauvé}
+    private final Map<Integer, Integer> bottomOnLeave = new HashMap<>();            // … au-dessous du Deck en partant
     private final Map<Integer, Integer> banishOnDestroy = new HashMap<>();
     private final Map<Integer, Integer> deckBottomOnLeave = new HashMap<>();      // uid → incarnation (Zefraxi)
     private final Map<Integer, Object[]> synchroOnlyFor = new HashMap<>();   // uid → {incarnation, archétype}
@@ -1215,6 +1218,7 @@ public final class DuelEngine {
         negatedMaterials.clear();
         mats.stream().filter(this::effectsNegated).forEach(c -> negatedMaterials.add(c.uid));
         boolean onTop = mats.size() == 1 && com.ygocraft.engine.summon.MaterialRules.xyzOnTop(m.data, mats.getFirst().data);   // Utopia Ray : les matériels du monstre remplacé suivent
+        if (onTop) xyzOnTopUsed.add(xyzOnTopKey(m));
         // Xyz par-dessus un Xyz (Gaia Dragon) : ses Matériels passent au nouveau
         boolean transfer = rankUp || mats.size() == 1 && xyzOverNow(m.data, mats.getFirst().data, mats.getFirst().rank());
         for (CardInstance c : mats) {
@@ -1322,6 +1326,10 @@ public final class DuelEngine {
 
     /** Effets que les Matériels donnent au Synchro (relevés avant qu'ils quittent le Terrain). */
     private List<EffectParts.RestrictionKind> materialGrants(List<CardInstance> mats) {
+        for (CardInstance c : mats)                                             // Nobledragon Magician : au-dessous du Deck
+            if (hasOwnRule(c, EffectParts.RestrictionKind.SYNCHRO_MATERIAL_TO_BOTTOM_UNLESS) && !mats.stream()
+                    .allMatch(o -> o == c || ownRuleAllows(c, EffectParts.RestrictionKind.SYNCHRO_MATERIAL_TO_BOTTOM_UNLESS, o)))
+                bottomOnLeave.put(c.uid, c.incarnation());
         for (CardInstance c : mats)                                             // Lady of the Lake : relevé avant qu'ils partent
             if (c.zone().isOnField() && !effectsNegated(c) && hasOwnRule(c, EffectParts.RestrictionKind.BANISHED_AS_SYNCHRO_MATERIAL))
                 banishOnLeave.put(c.uid, c.incarnation());
@@ -1502,8 +1510,17 @@ public final class DuelEngine {
     /** « You can also Xyz Summon this card by using a "X" you control as the Xyz Material » (Number C39: Utopia Ray). */
     private boolean xyzOnTop(CardInstance m, List<CardInstance> mats) {
         if (mats.size() != 1 || !com.ygocraft.engine.summon.MaterialRules.xyzOnTop(m.data, mats.getFirst().data)) return false;
+        if (xyzOnTopSpent(m)) return false;
         return (!com.ygocraft.engine.summon.MaterialRules.xyzOnTopDiscards(m.data) || !rankUpSpells(m.owner).isEmpty())
                 && xyzUsable(mats) && xyzMaterialsAllowed(m, mats);
+    }
+
+    private final Set<String> xyzOnTopUsed = new HashSet<>();      // « Once per turn, you can also Xyz Summon … » : joueur:nom:tour
+
+    private String xyzOnTopKey(CardInstance m) { return m.owner + ":" + m.data.name() + ":" + state.turnNumber(); }
+
+    private boolean xyzOnTopSpent(CardInstance m) {
+        return m.data.text().contains("Once per turn, you can also Xyz Summon") && xyzOnTopUsed.contains(xyzOnTopKey(m));
     }
 
     /** « by discarding 1 "Rank-Up-Magic" Spell Card » (Number 99: Utopic Dragon). */
@@ -2439,6 +2456,7 @@ public final class DuelEngine {
         ps.setPendulumSummonUsed(true);
         for (Map.Entry<CardInstance, Integer> en : placement.entrySet())
             placeProcedureMonster(en.getKey(), en.getValue(), player, SummonType.PENDULUM);
+        fromHand.forEach(c -> pendulumFromHand.put(c.uid, c.incarnation()));
         // Attaque ou Défense face recto, au choix pour chacun : une question (cocher ceux mis en Défense), puis la fenêtre
         pendulumArrivals = placement.keySet().stream().map(c -> c.uid).toList();
         procedureSummonEvents = events.stream().filter(ev -> ev instanceof DuelEvent.Summoned).toList();
@@ -2448,6 +2466,7 @@ public final class DuelEngine {
     }
 
     private List<Integer> pendulumArrivals = List.of();
+    private final Map<Integer, Integer> pendulumFromHand = new HashMap<>();
 
     private int scaleZone = -1;
 
@@ -2615,6 +2634,7 @@ public final class DuelEngine {
         if (c.zone() == ZoneType.HAND && !canPayHandTax(player, c, false)) return false;  // Chain Energy
         if (e.type() == EffectType.CARD_ACTIVATION && spellTax(c) > 0
                 && state.player(player).lifePoints() < spellTax(c) + (c.zone() == ZoneType.HAND ? handTax(c, false) : 0)) return false;
+        if (effectTax(player) > 0 && state.player(player).lifePoints() < effectTax(player)) return false;
         int tax = deckSpellTax(player, c, e);
         if (tax > 0 && deckSpells(player).size() < tax) return false;                       // Tyrant's Tantrum
         Ctx ctx = new Ctx(c, player, List.of());
@@ -2780,6 +2800,8 @@ public final class DuelEngine {
             }
         }
 
+        if (e.type() != EffectType.CARD_ACTIVATION && c.data.isMonster() && state.player(player).pendulumScales().contains(c))
+            pendulumEffects.add(new Object[]{state.turnNumber(), player, c});
         activatingFromMonsterZone = c.data.isMonster() && c.zone() == ZoneType.MONSTER_ZONE && e.type() != EffectType.CARD_ACTIVATION;
         int[] how = turnSummons.get(c.uid);                     // lu avant le coût : la carte peut quitter le Terrain
         activatingSpecialMonster = activatingFromMonsterZone && how != null && how[0] == c.incarnation() && how[2] == 1;
@@ -2791,6 +2813,11 @@ public final class DuelEngine {
         if (e.type() == EffectType.CARD_ACTIVATION && spellTax(c) > 0) {                 // Clear World
             lpPaidThisTurn[player] += spellTax(c);
             changeLp(player, -spellTax(c));
+        }
+        int effectTax = effectTax(player);
+        if (effectTax > 0) {
+            lpPaidThisTurn[player] += effectTax;
+            changeLp(player, -effectTax);
         }
         if (!taxSpells.isEmpty()) {
             taxSpells.forEach(x -> moveCard(x, ZoneType.GRAVEYARD, -1));
@@ -5023,6 +5050,14 @@ public final class DuelEngine {
                     && state.card(en.getKey()).zone().isOnField() && state.card(en.getKey()).isFaceUp()).count();
         if (restricted(atk, EffectParts.RestrictionKind.EXTRA_ATTACK_PER_COPY_IN_GRAVEYARD))   // Chain Thrasher
             base += (int) state.player(atk.controller()).graveyard().stream().filter(g -> g.data.name().equals(atk.data.name())).count();
+        if (anyDeclares(EffectParts.RestrictionKind.EQUIPPED_ATTACKS_PER_GRAVE_MATCH))          // Beacon of White
+            for (var en : equipBonus.entrySet()) {
+                CardInstance eq = en.getValue()[0] == atk.uid ? state.card(en.getKey()) : null;
+                if (eq == null || !eq.zone().isOnField() || !eq.isFaceUp() || effectsNegated(eq)
+                        || !hasOwnRule(eq, EffectParts.RestrictionKind.EQUIPPED_ATTACKS_PER_GRAVE_MATCH)) continue;
+                base = Math.max(base, (int) state.player(eq.controller()).graveyard().stream()
+                        .filter(g -> ownRuleAllows(eq, EffectParts.RestrictionKind.EQUIPPED_ATTACKS_PER_GRAVE_MATCH, g)).count());
+            }
         int[] x = extraAttacks.get(atk.uid);                                    // Combination Attack (pas cumulé, comme EDOPro)
         return x != null && x[0] == atk.incarnation() && x[1] == state.turnNumber() ? Math.max(base, 1 + x[2]) : base;
     }
@@ -6458,6 +6493,11 @@ public final class DuelEngine {
         if (wall && to == ZoneType.BANISHED) return;                                  // Imperial Iron Wall
         if (from == ZoneType.DECK && to == ZoneType.GRAVEYARD && cardRestrictionActive(EffectParts.RestrictionKind.NO_DECK_TO_GRAVEYARD))
             return;                                                                     // Dimension Fortress Weapon
+        if (from.isOnField() && to == ZoneType.GRAVEYARD && marked(bottomOnLeave, c)) {
+            bottomOnLeave.remove(c.uid);
+            to = ZoneType.DECK;
+            sequence = -1;
+        }
         if (to == ZoneType.DECK && graveToDeckBanished(c)) to = ZoneType.BANISHED;
         if (from == ZoneType.GRAVEYARD && to == ZoneType.HAND && !wall && !noBanishing()
                 && cardRestrictionActive(EffectParts.RestrictionKind.GRAVEYARD_TO_HAND_BANISHED)) to = ZoneType.BANISHED;
@@ -7147,6 +7187,12 @@ public final class DuelEngine {
     }
 
     private List<CardInstance> deckSpells(int player) { return state.player(player).deck().stream().filter(x -> x.data.isSpell()).toList(); }
+
+    /** Odd-Eyes Gravity Dragon : 500 LP par activation (carte ou effet) de l'adversaire. */
+    private int effectTax(int player) {
+        return anyDeclares(EffectParts.RestrictionKind.OPPONENT_ACTIVATIONS_COST_500)
+                ? 500 * opposingRules(player, EffectParts.RestrictionKind.OPPONENT_ACTIVATIONS_COST_500) : 0;
+    }
 
     private int spellTax(CardInstance c) {
         return c.data.isSpell() ? 500 * restrictions(c, EffectParts.RestrictionKind.SPELL_ACTIVATION_COSTS_500) : 0;
@@ -8669,6 +8715,7 @@ public final class DuelEngine {
                     part += atk ? e.aura().atk() : e.aura().def();
                 if (e.scalingAura() != null && !e.scalingAura().original() && e.scalingAura().affected().test(actx, target))
                     part += atk ? e.scalingAura().atk().applyAsInt(actx) : e.scalingAura().def().applyAsInt(actx);
+                if (e.scalingAura() != null && e.scalingAura().each() != null) part += e.scalingAura().each().applyAsInt(actx, target);
             }
             // protection lue seulement si l'aura touche la cible : elle est coûteuse (Pole Position compare toutes les ATK)
             if (part != 0 && !shieldedFrom(target, src) && !ignoresSpell(src, src.controller(), target) && !ignoresMonster(src, src.controller(), target)) sum += part;
@@ -9113,6 +9160,21 @@ public final class DuelEngine {
 
         private final Set<Integer> askedInGroup = new HashSet<>();
 
+        private boolean savedByFirstShield(CardInstance c) {
+            if (c.controller() == controller || c.zone() != ZoneType.MONSTER_ZONE
+                    || !anyDeclares(EffectParts.RestrictionKind.FIRST_OPPONENT_EFFECT_DESTRUCTION_SAVED)) return false;
+            Object group = destroyGroup.contains(c) ? destroyGroup : new Object();
+            for (CardInstance src : state.player(c.controller()).pendulumScales()) {
+                if (effectsNegated(src) || !hasOwnRule(src, EffectParts.RestrictionKind.FIRST_OPPONENT_EFFECT_DESTRUCTION_SAVED)
+                        || !ownRuleAllows(src, EffectParts.RestrictionKind.FIRST_OPPONENT_EFFECT_DESTRUCTION_SAVED, c)) continue;
+                Object[] used = firstShieldUsed.get(src.uid);
+                if (used != null && (int) used[0] == state.turnNumber() && used[1] != group) continue;
+                firstShieldUsed.put(src.uid, new Object[]{state.turnNumber(), group});
+                return true;
+            }
+            return false;
+        }
+
         /** Toon Kingdom : tous les Toons détruits d'un joueur sont sauvés en bannissant autant de cartes du dessus de son Deck. */
         private void savedByDeckBanish(List<CardInstance> doomed) {
             for (int p = 0; p < 2; p++) {
@@ -9265,6 +9327,7 @@ public final class DuelEngine {
                     return false;
                 }
             }
+            if (savedByFirstShield(c)) return false;                               // Timebreaker Magician
             if (spendsOncePerTurnShield(c) || spendsTwiceShield(c)) return false;   // Clock Resonator, Gagagashield
             if (spendsGuardCounter(c)) return false;                     // Card Guard
             if (equipShield(c, true)) return false;                      // Noble Arms of Destiny
@@ -11922,6 +11985,25 @@ public final class DuelEngine {
         }
 
         /** L'activation de ce Piège, si elle peut être copiée maintenant (sans coût : Fake Feather ne paie rien). */
+        @Override public boolean wasPendulumSummonedAloneFromHand(CardInstance c) {
+            return marked(pendulumFromHand, c) && pendulumArrivals.equals(List.of(c.uid)) && wasPendulumSummoned(c);
+        }
+
+        private EffectDefinition holeActivation(CardInstance trap) {
+            if (trap == null) return null;
+            for (EffectDefinition e : effectsOf(trap))
+                if (e.type() == EffectType.CARD_ACTIVATION && !e.targeting().afterCost() && e.condition().test(this)
+                        && e.targeting().isSatisfiable(this)) return e;
+            return null;
+        }
+
+        @Override public boolean canCopyHoleTrap(CardInstance trap) { return holeActivation(trap) != null; }
+
+        @Override public void payCopiedMarking(CardInstance trap) {
+            EffectDefinition e = holeActivation(trap);
+            if (e != null && e.cost() != EffectParts.Cost.NONE) e.cost().pay(this);
+        }
+
         private EffectDefinition copiableActivation(CardInstance trap) {
             if (trap == null) return null;
             for (EffectDefinition e : effectsOf(trap))
@@ -11929,6 +12011,11 @@ public final class DuelEngine {
                         && (trap.data.isSpell() || e.cost() == EffectParts.Cost.NONE && e.condition().test(this))
                         && e.targeting().isSatisfiable(this)) return e;
             return null;
+        }
+
+        @Override public boolean activatedPendulumEffectThisTurn(String archetype) {
+            return pendulumEffects.stream().anyMatch(o -> (int) o[0] == state.turnNumber() && (int) o[1] == controller
+                    && com.ygocraft.engine.effect.Filters.isArchetype((CardInstance) o[2], archetype));
         }
 
         @Override public boolean canCopyTrap(CardInstance trap) { return copiableActivation(trap) != null; }

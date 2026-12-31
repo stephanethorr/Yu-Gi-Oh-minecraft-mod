@@ -1131,6 +1131,16 @@ public interface EffectContext {
      */
     boolean copyResolution(com.ygocraft.engine.chain.ChainLink link);
 
+    /** Ce joueur a-t-il activé ce tour l'Effet Pendule d'un monstre « {@code archetype} » (Pendulum Call) ? */
+    boolean activatedPendulumEffectThisTurn(String archetype);
+
+    /** Ce monstre a-t-il été Invoqué par Pendule DEPUIS LA MAIN, seul (Timebreaker Magician) ? */
+    boolean wasPendulumSummonedAloneFromHand(CardInstance c);
+    /** Traptrix Rafflesia : un Piège « Hole » copiable, son « coût » (un marquage des victimes) compris. */
+    boolean canCopyHoleTrap(CardInstance trap);
+    /** Effectue le marquage de ce Piège copié (à l'activation). */
+    void payCopiedMarking(CardInstance trap);
+
     /** Fake Feather : ce Piège peut-il être activé maintenant sans coût, depuis ce contexte ? */
     boolean canCopyTrap(CardInstance trap);
     /** Cibles que demande l'activation de ce Piège. */

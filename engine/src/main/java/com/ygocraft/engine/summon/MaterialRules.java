@@ -715,7 +715,7 @@ public final class MaterialRules {
     }
 
     private static final java.util.regex.Pattern XYZ_ON_TOP =
-            java.util.regex.Pattern.compile("You can also Xyz Summon this card by using a \"([^\"]+)\" you control as the Xyz Material");
+            java.util.regex.Pattern.compile("[Yy]ou can also Xyz Summon (?:this card|\"[^\"]+\") by using (?:a )?\"([^\"]+)\" you control as (?:the Xyz )?[Mm]aterial");
 
     /** « … with "Number C101" through "Number C107" in its name » (CXyz Barian Hope). */
     private static final java.util.regex.Pattern XYZ_ON_NUMBERS = java.util.regex.Pattern.compile(
@@ -766,7 +766,8 @@ public final class MaterialRules {
         var m = XYZ_LINE.matcher(TYPE_BEFORE_LEVEL.matcher(text).replaceFirst("$1 Level $3 $2 "));
         if (!m.find()) return null;
         String q = m.group(5) == null ? "" : m.group(5).replace("-Type", "");
-        if (!q.isEmpty() && !q.startsWith("\"") && !q.equals("Normal") && !q.equals("Pendulum") && attribute(q) == null && race(q) == null) return null;
+        if (!q.isEmpty() && !q.startsWith("\"") && !q.equals("Normal") && !q.equals("Pendulum") && attribute(q) == null && race(q) == null
+                && attributeAndRace(q) == null) return null;
         int max = m.group(3) == null ? Integer.MAX_VALUE : Integer.parseInt(m.group(3));
         return new XyzLine(Integer.parseInt(m.group(1)), m.group(2) != null, max, Integer.parseInt(m.group(4)), q);
     }
@@ -780,6 +781,14 @@ public final class MaterialRules {
     private static final java.util.regex.Pattern TYPE_BEFORE_LEVEL = java.util.regex.Pattern.compile("^(\\d+) ([A-Za-z-]+-Type) Level (\\d+) ");
     private static final java.util.regex.Pattern ONLY_FOR_XYZ_OF = java.util.regex.Pattern.compile(
             "except (?:for )?the Xyz Summon of an? (?:([A-Z]+) )?([A-Za-z-]+?)(?:-Type)? monster");
+
+    private static Object[] attributeAndRace(String q) {
+        int space = q.indexOf(' ');
+        if (space < 0) return null;
+        var a = attribute(q.substring(0, space));
+        var r = race(q.substring(space + 1));
+        return a == null || r == null ? null : new Object[]{a, r};
+    }
 
     private static com.ygocraft.engine.card.Attribute attribute(String word) {
         for (var a : com.ygocraft.engine.card.Attribute.values()) if (a.name().equals(word)) return a;
@@ -897,6 +906,8 @@ public final class MaterialRules {
                 || q.equals("\"Noble Knight\"") && m.name().contains("Ignoble Knight"));   // « "Six Samurai" monsters »
         if (q.equals("Normal")) return materials.stream().allMatch(m -> m.isNormalMonster());
         if (q.equals("Pendulum")) return materials.stream().allMatch(m -> m.monster().isPendulum());
+        Object[] both = attributeAndRace(q);                               // « LIGHT Machine monsters » (Cyber Dragon Infinity)
+        if (both != null) return materials.stream().allMatch(m -> m.monster().attribute() == both[0] && m.monster().race() == both[1]);
         return materials.stream().allMatch(m -> a != null ? m.monster().attribute() == a : m.monster().race() == race(q));
     }
 

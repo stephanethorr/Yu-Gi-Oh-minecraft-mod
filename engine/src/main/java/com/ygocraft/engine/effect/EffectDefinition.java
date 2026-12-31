@@ -356,6 +356,12 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
         public Builder when(EffectParts.TriggerWhen w) { this.triggerWhen = w; return this; }
         /** Effet de monstre activé depuis la main (« Vous pouvez défausser cette carte ; … »). */
         public Builder fromHand() { this.fromHand = true; return this; }
+        /** ATK et DEF modifiées selon CHAQUE monstre affecté (« lose ATK and DEF equal to their own Level x 300 »). */
+        public Builder perCardAura(java.util.function.ToIntBiFunction<EffectContext, com.ygocraft.engine.state.CardInstance> delta) {
+            this.scalingAura = new EffectParts.ScalingAura((ctx, c) -> true, ctx -> 0, ctx -> 0, false, delta);
+            return this;
+        }
+
         public Builder scalingAura(EffectParts.CardFilter affected, java.util.function.ToIntFunction<EffectContext> atk,
                                    java.util.function.ToIntFunction<EffectContext> def) {
             this.scalingAura = new EffectParts.ScalingAura(affected, atk, def, false);

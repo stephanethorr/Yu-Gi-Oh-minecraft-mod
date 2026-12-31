@@ -515,7 +515,13 @@ public final class EffectParts {
 
     /** Aura dont le montant dépend de l'état du duel (ex. +500 par « Lava Battleguard » contrôlé). */
     public record ScalingAura(CardFilter affected, java.util.function.ToIntFunction<EffectContext> atk,
-                              java.util.function.ToIntFunction<EffectContext> def, boolean original) {}
+                              java.util.function.ToIntFunction<EffectContext> def, boolean original,
+                              java.util.function.ToIntBiFunction<EffectContext, com.ygocraft.engine.state.CardInstance> each) {
+        public ScalingAura(CardFilter affected, java.util.function.ToIntFunction<EffectContext> atk,
+                           java.util.function.ToIntFunction<EffectContext> def, boolean original) {
+            this(affected, atk, def, original, null);
+        }
+    }
 
     /** Restriction continue (tant que la carte source est face recto sur le Terrain). */
     public enum RestrictionKind {
@@ -998,6 +1004,14 @@ public final class EffectParts {
         CANNOT_BE_TARGETED_BY_OPPONENT_MONSTERS,
         /** face recto : l'adversaire défausse 1 carte ou l'effet de son monstre du Terrain est annulé (General Raiho) ; filtre non utilisé */
         OPPONENT_MONSTER_EFFECTS_TAXED,
+        /** « Your opponent must pay 500 LP to activate card effects » (Odd-Eyes Gravity Dragon) ; filtre non utilisé. */
+        OPPONENT_ACTIVATIONS_COST_500,
+        /** Sa propre carte : Matériel Synchro, elle va au-dessous du Deck sauf si TOUS les autres passent le filtre (Nobledragon Magician). */
+        SYNCHRO_MATERIAL_TO_BOTTOM_UNLESS,
+        /** 1 fois par tour, la 1re destruction par effet adverse de ses monstres filtrés (simultanés compris) est évitée (Timebreaker). */
+        FIRST_OPPONENT_EFFECT_DESTRUCTION_SAVED,
+        /** Sur un Équipement : le monstre équipé peut attaquer autant de fois qu'il y a de cartes du Cimetière passant le filtre. */
+        EQUIPPED_ATTACKS_PER_GRAVE_MATCH,
         /** l'ATK des monstres concernés devient 0 (Water Dragon) */
         ATK_BECOMES_ZERO,
         /** l'ATK et la DEF des monstres concernés deviennent 100 (Darkworld Shackles) */
