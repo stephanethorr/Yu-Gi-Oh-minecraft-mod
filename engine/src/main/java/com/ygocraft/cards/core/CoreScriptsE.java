@@ -192,6 +192,7 @@ public final class CoreScriptsE {
     }
 
     /** « You can destroy both cards in your Pendulum Zones, and if you do, add 1 FIRE Warrior… » */
+    /** Aussi Igknight Cavalier (DOCS). */
     public static void igknightScale(CardScriptRegistry r, long id) {
         card(r, id, on("pend_igknight", IGNITION).destroysSpellTraps(ctx -> true)
                 .condition(ctx -> {

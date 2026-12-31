@@ -2836,5 +2836,12 @@
   "ygocraft.ui.action.activate.transport": "Offrir",
   "ygocraft.ui.action.activate.ss_drum": "Ranimer",
   "ygocraft.ui.action.activate.soul_release": "Invoquer",
-  "ygocraft.ui.action.activate.urgent": "Activer la carte"
+  "ygocraft.ui.action.activate.urgent": "Activer la carte",
+  "ygocraft.option.send_to_grave": "Envoyer au Cimetière",
+  "ygocraft.select.derp_look": "Dr Frankenpierre : regardez la carte du dessus de votre Deck",
+  "ygocraft.select.derp_where": "Dr Frankenpierre : sous le Deck, ou l'ajouter à votre main (sautez la prochaine Draw Phase) ?",
+  "ygocraft.select.hand_or_grave": "L'ajouter à votre main, ou l'envoyer au Cimetière ?",
+  "ygocraft.select.march_summon": "Envoyer 1 « Frightfur » ciblé au Cimetière pour Invoquer une Fusion ?",
+  "ygocraft.select.minerva_destroy": "Détruire des cartes sur le Terrain ?",
+  "ygocraft.select.send_vendor": "Envoyer 1 « Vendeur de Jouets » au Cimetière et piocher 1 carte de plus ?"
 }

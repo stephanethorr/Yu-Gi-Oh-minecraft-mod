@@ -63,6 +63,10 @@ public final class MaterialRules {
             return materials.size() == 2 && java.util.stream.IntStream.range(0, 2).anyMatch(i -> named.contains(materials.get(i).id())
                     && vanillaSynchro(materials.get(1 - i)));
         if (fusion.text().startsWith("Must be Special Summoned with")) return false;        // Masked HERO : jamais par Fusion
+        Roles roles = roles(fusion);
+        if (roles != null) return (roles.open ? materials.size() >= 2 : materials.size() == 2)
+                && java.util.stream.IntStream.range(0, materials.size()).anyMatch(i -> roles.first.test(materials.get(i))
+                && java.util.stream.IntStream.range(0, materials.size()).filter(j -> j != i).allMatch(j -> roles.rest.test(materials.get(j))));
         var trio = NAMED_GROUP.matcher(fusion.text());                        // Vision HERO Trinity : « 3 "HERO" monsters »
         if (trio.find()) return materials.size() == Integer.parseInt(trio.group(1))
                 && (!differentNames(fusion) || materials.stream().map(CardData::name).distinct().count() == materials.size())
@@ -245,6 +249,23 @@ public final class MaterialRules {
 
     /** « "X" + 2 "Ancient Gear" monsters » : nombre de matériels d'archétype en plus des nommés, 0 sinon. */
     /** Nom qui contient {@code x}, ou « always treated as a(n) "x" card » (Edge Imp Frightfuloid). */
+    /** 2 rôles de Matériels décrits en toutes lettres : {@code first} + 1 (ou « 1+ » : {@code open}) {@code rest}. */
+    private record Roles(java.util.function.Predicate<CardData> first, java.util.function.Predicate<CardData> rest, boolean open) {}
+
+    private static Roles roles(CardData fusion) {
+        String text = fusion.text();
+        if (text.startsWith("1 Synchro or Xyz Monster + 1 Synchro or Xyz Monster")) {          // Elder Entity Norden
+            java.util.function.Predicate<CardData> p = m -> isFrame(m, MonsterFrame.SYNCHRO) || m.monster().isXyz();
+            return new Roles(p, p, false);
+        }
+        if (text.startsWith("1 \"Odd-Eyes\" monster + 1 Pendulum Monster"))                    // Odd-Eyes Vortex Dragon
+            return new Roles(m -> inArchetype(m, "Odd-Eyes"), m -> m.monster().isPendulum(), false);
+        if (text.startsWith("1 \"Frightfur\" Fusion Monster + 1+ \"Fluffal\" and/or \"Edge Imp\" monsters"))   // Frightfur Sabre-Tooth
+            return new Roles(m -> isFrame(m, MonsterFrame.FUSION) && inArchetype(m, "Frightfur"),
+                    m -> inArchetype(m, "Fluffal") || inArchetype(m, "Edge Imp"), true);
+        return null;
+    }
+
     private static boolean inArchetype(CardData m, String x) {
         return m.name().contains(x) || m.text().contains("always treated as a \"" + x + "\" card")
                 || m.text().contains("always treated as an \"" + x + "\" card");
@@ -263,6 +284,8 @@ public final class MaterialRules {
 
     /** « "X" + 1+ &lt;Type&gt; monsters » (Chimeratech Overdragon) : autant de matériels génériques que voulu. */
     public static boolean openEnded(CardData fusion) {
+        Roles roles = roles(fusion);
+        if (roles != null) return roles.open;
         if (N_OR_MORE_ARCHETYPE.matcher(fusion.text()).find()) return true;
         var arch = ARCHETYPE.matcher(fusion.text());                        // « "X" + 1 or more "Y" monsters » (Frightfur Wolf)
         if (arch.find() && arch.group(2) != null) return true;
@@ -272,6 +295,8 @@ public final class MaterialRules {
 
     /** {@code m} peut s'ajouter aux matériels d'une Fusion {@link #openEnded}. */
     public static boolean extraMaterial(CardData fusion, CardData m) {
+        Roles roles = roles(fusion);
+        if (roles != null) return roles.open && m.isMonster() && roles.rest.test(m);
         var group = N_OR_MORE_ARCHETYPE.matcher(fusion.text());
         if (group.find()) return m.isMonster() && inGroup(group, m);
         return openEnded(fusion) && m.isMonster() && (m.monster().race() == genericRace(fusion) || ofArchetype(fusion, m));
@@ -304,6 +329,7 @@ public final class MaterialRules {
 
     /** Nombre exact de matériels d'une Fusion à matériels nommés (le générique compris) ; le minimum si {@link #openEnded}. */
     public static int fusionCount(CardData fusion) {
+        if (roles(fusion) != null) return 2;
         var group = N_OR_MORE_ARCHETYPE.matcher(fusion.text());
         if (group.find()) return Integer.parseInt(group.group(1));
         if (divine(fusion)) return 5;
@@ -319,6 +345,8 @@ public final class MaterialRules {
     /** {@code m} peut servir de matériel (nommé, substitut ou générique) pour cette Fusion. */
     public static boolean fusionMaterial(CardData fusion, CardData m) {
         if (neverFusionMaterial(m) || !allowedAsMaterialFor(fusion, m)) return false;
+        Roles roles = roles(fusion);
+        if (roles != null) return m.isMonster() && (roles.first.test(m) || roles.rest.test(m));
         if (divine(fusion)) return divineMaterial(m);
         var group = N_OR_MORE_ARCHETYPE.matcher(fusion.text());
         if (group.find()) return m.isMonster() && inGroup(group, m);
@@ -387,6 +415,12 @@ public final class MaterialRules {
     public static boolean fusionPossible(CardData fusion, List<CardData> available) {
         if (!isFrame(fusion, MonsterFrame.FUSION) || darkOnly(fusion) || fusion.text().startsWith("Must be Special Summoned with")) return false;
         available = available.stream().filter(c -> !neverFusionMaterial(c)).toList();
+        if (roles(fusion) != null) {
+            for (int i = 0; i < available.size(); i++)
+                for (int j = 0; j < available.size(); j++)
+                    if (i != j && fusion(fusion, List.of(available.get(i), available.get(j)))) return true;
+            return false;
+        }
         var group = N_OR_MORE_ARCHETYPE.matcher(fusion.text());
         if (group.find()) return available.stream().filter(c -> fusionMaterial(fusion, c)).count() >= Integer.parseInt(group.group(1));
         if (divine(fusion)) {
@@ -732,7 +766,7 @@ public final class MaterialRules {
         var m = XYZ_LINE.matcher(TYPE_BEFORE_LEVEL.matcher(text).replaceFirst("$1 Level $3 $2 "));
         if (!m.find()) return null;
         String q = m.group(5) == null ? "" : m.group(5).replace("-Type", "");
-        if (!q.isEmpty() && !q.startsWith("\"") && !q.equals("Normal") && attribute(q) == null && race(q) == null) return null;
+        if (!q.isEmpty() && !q.startsWith("\"") && !q.equals("Normal") && !q.equals("Pendulum") && attribute(q) == null && race(q) == null) return null;
         int max = m.group(3) == null ? Integer.MAX_VALUE : Integer.parseInt(m.group(3));
         return new XyzLine(Integer.parseInt(m.group(1)), m.group(2) != null, max, Integer.parseInt(m.group(4)), q);
     }
@@ -862,6 +896,7 @@ public final class MaterialRules {
         if (q.startsWith("\"")) return materials.stream().allMatch(m -> m.name().contains(q.substring(1, q.length() - 1))
                 || q.equals("\"Noble Knight\"") && m.name().contains("Ignoble Knight"));   // « "Six Samurai" monsters »
         if (q.equals("Normal")) return materials.stream().allMatch(m -> m.isNormalMonster());
+        if (q.equals("Pendulum")) return materials.stream().allMatch(m -> m.monster().isPendulum());
         return materials.stream().allMatch(m -> a != null ? m.monster().attribute() == a : m.monster().race() == race(q));
     }
 
