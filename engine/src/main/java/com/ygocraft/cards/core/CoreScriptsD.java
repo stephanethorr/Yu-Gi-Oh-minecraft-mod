@@ -314,7 +314,7 @@ final class CoreScriptsD {
                 .resolve(ctx -> {
                     ctx.draw(ctx.controller(), 2);
                     List<CardInstance> found = me(ctx).deck().stream().filter(c -> level7(ctx, c)).toList();
-                    if (found.isEmpty()) return;
+                    if (found.isEmpty() || ctx.isRuleActive(RestrictionKind.NO_DECK_TO_GRAVEYARD)) return;
                     ctx.then();
                     List<CardInstance> chosen = ctx.select("ygocraft.select.send_to_graveyard", found, 0, 1);
                     if (chosen.isEmpty()) return;

@@ -1127,6 +1127,7 @@
   "ygocraft.ui.action.activate.shift": "Réarranger",
   "ygocraft.ui.action.activate.blast": "Changer position",
   "ygocraft.ui.marker.shown_counter": "Compteurs : %s",
+  "ygocraft.ui.marker.shown_kaiju": "Compteurs Kaiju : %s",
   "ygocraft.shop.tab.sets": "Extensions",
   "ygocraft.shop.tab.special": "Spéciales",
   "ygocraft.select.union_holder": "Choisissez le monstre à équiper",

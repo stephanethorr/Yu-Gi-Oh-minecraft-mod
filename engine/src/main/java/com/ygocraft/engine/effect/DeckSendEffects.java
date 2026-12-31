@@ -153,6 +153,7 @@ public final class DeckSendEffects {
             e(73136204L, "lotus"),   // Sylvan Lotuswain
             e(99429730L, "oak"),   // Sylvan Guardioak
             e(99641328L, "flipped_spores"),   // Sylvan Komushroomo
-            e(99916754L, "seal")    // Naturia Exterio
+            e(99916754L, "seal"),    // Naturia Exterio
+            e(82734805L, "tierra")    // Infernoid Tierra
     );
 }
