@@ -52,7 +52,7 @@ final class CoreScriptsG {
     private static void raidraptors(CardScriptRegistry r) {
         // Raidraptor - Fuzzy Lanius
         add(r, 5929801L,
-                on("fuzzy_hand", IGNITION).hardOncePerTurn().specialSummons()
+                on("fuzzy_hand", IGNITION).fromHand().hardOncePerTurn().specialSummons()
                         .condition(ctx -> ctx.source().zone() == ZoneType.HAND && room(ctx) && ctx.canBeSpecialSummoned(ctx.source())
                                 && me(ctx).monsters().stream().anyMatch(c -> c.isFaceUp() && raptor(c)
                                 && !Filters.hasName(c, "Raidraptor - Fuzzy Lanius")))
@@ -70,8 +70,8 @@ final class CoreScriptsG {
 
         // Raidraptor - Singing Lanius
         add(r, 31314549L,
-                on("procedure", CONTINUOUS).handSpecialSummon(ctx -> me(ctx).monsters().stream()
-                        .anyMatch(c -> c.isFaceUp() && c.data.isMonster() && c.data.monster().isXyz())),
+                on("procedure", CONTINUOUS).handSpecialSummon(ctx -> !ctx.usedOncePerDuel("procedure:31314549:" + ctx.state().turnNumber())
+                        && me(ctx).monsters().stream().anyMatch(c -> c.isFaceUp() && c.data.isMonster() && c.data.monster().isXyz())),
                 rule("once", RestrictionKind.PROCEDURE_ONCE_PER_TURN, Filters.self()));
 
         // Rank-Up-Magic Raptor's Force
