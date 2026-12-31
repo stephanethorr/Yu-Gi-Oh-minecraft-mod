@@ -1536,3 +1536,14 @@ est utilisé d'office.
 | Effet Rapide obligatoire « une fois par tour » (`MANDATORY_CHAIN_RESPONSE` + `oncePerTurn`) | Gogogo Golem - Golden Form, Number C106: Giant Red Hand |
 | Invoquer une Échelle depuis la Zone Pendule (`specialSummon`, jugée comme monstre) | Performapal Fire Mufflerlion |
 | Carte détruite retrouvée même si elle est partie au Deck (`departed(uid)`) | Performapal Fire Mufflerlion, Illusion Balloons |
+
+# Clash of Rebellions / Dragons of Legend 2, lot E
+
+| Mécanique | Cartes |
+|---|---|
+| Ce tour, un Xyz sert de Matériel Xyz avec son Rang comme Niveau (`useRankAsXyzLevelThisTurn`) | Xiangke Magician |
+| Rang fixé jusqu'à la fin du tour (`setRankThisTurn`) | Xiangsheng Magician |
+| Aucun dommage inférieur ou égal à l'ATK de cette carte (`CONTROLLER_TAKES_NO_DAMAGE_UP_TO_ATK`) | Performage Trapeze Magician |
+| Matériel seulement pour les monstres « X » (Fusion, Synchro, Xyz), lu dans le texte (`MaterialRules.allowedAsMaterialFor`) | Luster Pendulum |
+| Non-Syntoniseurs « Pendulum Monsters » d'un Synchro | Ignister Prominence |
+| « Jusqu'à VOTRE End Phase » avec `atEndPhaseOfTurn` reprogrammé | Double Magical Arm Bind |
