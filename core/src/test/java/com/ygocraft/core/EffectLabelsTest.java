@@ -70,4 +70,34 @@ class EffectLabelsTest {
         }
         assertTrue(missing.isEmpty(), "clés non traduites :\n" + String.join("\n", missing));
     }
+
+    /** Deux lots fusionnés peuvent déclarer la même clé avec deux libellés : JSON garde le dernier, sans rien dire. */
+    @Test
+    void noTranslationKeyIsDeclaredTwice() throws IOException {
+        Set<String> twice = new TreeSet<>();
+        for (String lang : List.of("en_us", "fr_fr")) {
+            var seen = new java.util.HashSet<String>();
+            try (var json = new com.google.gson.stream.JsonReader(Files.newBufferedReader(
+                    Path.of("../mod/src/main/resources/assets/ygocraft/lang/" + lang + ".json")))) {
+                json.beginObject();
+                while (json.hasNext()) {
+                    String key = json.nextName();
+                    if (!seen.add(key)) twice.add(lang + " : " + key);
+                    json.skipValue();
+                }
+            }
+        }
+        assertTrue(twice.isEmpty(), "clés déclarées deux fois :\n" + String.join("\n", twice));
+    }
+
+    @Test
+    void noCardHasTwoPlayerEffectsBehindOneButtonKey() {
+        Set<String> shared = new TreeSet<>();
+        for (CardData c : RealDuel.catalog().all()) {
+            var seen = new java.util.HashSet<String>();
+            for (EffectDefinition e : RealDuel.scripts().effectsOf(c.id()))
+                if (PLAYER_ACTIVATED.contains(e.type()) && !seen.add(e.key())) shared.add(c.name() + " : " + e.key());
+        }
+        assertTrue(shared.isEmpty(), "clé d'effet partagée :\n" + String.join("\n", shared));
+    }
 }
