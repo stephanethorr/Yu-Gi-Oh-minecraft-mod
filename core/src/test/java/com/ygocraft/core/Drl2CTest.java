@@ -333,4 +333,33 @@ class Drl2CTest {
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, g));
         assertEquals(8000 - 400, d.lp(1), "800 contre 1200");
     }
+
+    @Test void urashimaShieldIgnoresTheOpponentsFieldAurasButNotMine() {
+        RealDuel d = board();
+        CardInstance trap = d.setCard(URASHIMA, 0);
+        CardInstance mine = d.monster(BLUE, 0);
+        d.grave(TETRA, 0);
+        d.activate(0, trap, "activate", mine);
+        d.passAll();
+        field(d, "Mountain", 1);
+        assertEquals(100, d.atk(mine), "la Montagne adverse est ignorée");
+        field(d, "Mountain", 0);
+        assertEquals(300, d.atk(mine), "la mienne s'applique");
+    }
+
+    @Test void urashimaCanBeActivatedInTheDamageStepBeforeCalculation() {
+        RealDuel d = board();
+        CardInstance trap = d.setCard(URASHIMA, 0);
+        d.grave(TETRA, 0);
+        CardInstance mine = d.monster(ELF, 0), foe = d.monster(BLUE, 1);
+        d.endTurn();
+        d.toBattle(4);
+        attack(d, foe, mine);
+        d.windowFor(0);
+        d.activate(0, trap, "activate", foe);
+        d.passAll();
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, mine), "l'attaquant tombé à 100 ATK est détruit, pas mon Elfe");
+        assertEquals(ZoneType.GRAVEYARD, zone(d, foe));
+    }
 }
