@@ -238,7 +238,7 @@ public final class MaterialRules {
 
     private static MonsterRace race(String word) { return word == null ? null : RACES.get(word.replace(' ', '-')); }
 
-    private static final java.util.regex.Pattern GENERIC = java.util.regex.Pattern.compile("^\"[^\n]*\" \\+ 1(?: ([A-Za-z -]+?)(?:-Type)? monster(?!s)|\\+ ([A-Za-z -]+?) monsters)");
+    private static final java.util.regex.Pattern GENERIC = java.util.regex.Pattern.compile("^(?:1 )?\"[^\n]*\" \\+ 1(?: ([A-Za-z -]+?)(?:-Type)? monster(?!s)|\\+ ([A-Za-z -]+?) monsters)");
 
     /** « "X" + 1 &lt;Type&gt;-Type monster » (UFOroid Fighter) : Type du matériel générique en plus des nommés, sinon {@code null}. */
     private static MonsterRace genericRace(CardData fusion) {

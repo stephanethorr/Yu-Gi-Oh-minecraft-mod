@@ -134,7 +134,7 @@ final class BoshScriptsG {
                         .resolve(ctx -> {
                             for (CardInstance c : op(ctx).monsters()) ctx.banish(c);
                         }).build(),
-                on("grave_flash", QUICK)
+                on("grave_flash", QUICK).threatensMonsters()
                         .condition(ctx -> {
                             var link = ctx.respondingTo();
                             return ctx.source().zone() == ZoneType.GRAVEYARD && link != null && link.targetUids().stream()
@@ -161,7 +161,7 @@ final class BoshScriptsG {
                             ctx.returnToHand(ctx.select("ygocraft.select.search_deck", found, 1, 1).getFirst());
                             ctx.shuffleDeck(ctx.controller());
                         }).build(),
-                on("grave_whelp#field", IGNITION).hardOncePerTurn().specialSummons()
+                on("whelp#field", IGNITION).hardOncePerTurn().specialSummons()
                         .condition(ctx -> monsterUp(ctx) && !whelpBusters(ctx).isEmpty())
                         .cost(Cost.tributeSelf())
                         .resolve(ctx -> {
@@ -299,7 +299,7 @@ final class BoshScriptsG {
         List<CardInstance> pool = new ArrayList<>();
         for (CardInstance c : me(ctx).hand()) if (c.data.isMonster() && c != ctx.source()) pool.add(c);
         for (CardInstance c : me(ctx).monsters()) if (c.data.isMonster()) pool.add(c);
-        for (CardInstance c : op(ctx).monsters()) if (c.data.isMonster() && c.isFaceUp() && ctx.canBeTargeted(c)) pool.add(c);
+        for (CardInstance c : op(ctx).monsters()) if (c.data.isMonster() && c.position().isFaceUp()) pool.add(c);
         return pool;
     }
 
@@ -483,10 +483,10 @@ final class BoshScriptsG {
                         .when((ctx, e) -> monsterUp(ctx) && e instanceof DuelEvent.Summoned s && s.player() == ctx.opponent()
                                 && s.type().isSpecial())
                         .condition(ctx -> monsterUp(ctx) && !emperorTributes(ctx).isEmpty() && !opponentSpecials(ctx).isEmpty())
-                        .cost(Cost.tributing(Cost.choose("ygocraft.select.tribute", BoshScriptsG::emperorTributes, 1, (ctx, chosen) -> {
+                        .cost(Cost.choose("ygocraft.select.tribute", BoshScriptsG::emperorTributes, 1, (ctx, chosen) -> {
                             for (CardInstance c : opponentSpecials(ctx)) ctx.setCardCounter(c, "emperor_seize", 1);
                             chosen.forEach(ctx::tribute);
-                        })))
+                        }))
                         .resolve(ctx -> {
                             List<CardInstance> marked = op(ctx).monsters().stream()
                                     .filter(c -> ctx.cardCounter(c, "emperor_seize") == 1).toList();

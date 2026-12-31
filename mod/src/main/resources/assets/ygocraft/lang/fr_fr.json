@@ -2862,5 +2862,6 @@
   "ygocraft.ui.action.activate.wyvern_strike": "Détruire",
   "ygocraft.option.goyo_revive": "Invoquer le monstre détruit",
   "ygocraft.option.goyo_control": "Prendre le contrôle",
-  "ygocraft.ui.action.activate.power": "+1000 ATK"
+  "ygocraft.ui.action.activate.power": "+1000 ATK",
+  "ygocraft.ui.action.activate.whelp#field": "Invoquer Buster"
 }
