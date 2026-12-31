@@ -2604,5 +2604,12 @@
   "ygocraft.ui.action.activate.ogre#field": "Destroy it",
   "ygocraft.ui.action.activate.ogre#hand": "Destroy it",
   "ygocraft.ui.action.activate.wing_field": "Negate (field)",
-  "ygocraft.ui.action.activate.wing_target": "Negate (target)"
+  "ygocraft.ui.action.activate.wing_target": "Negate (target)",
+  "ygocraft.ui.action.activate.oe_scale": "Place a scale",
+  "ygocraft.ui.action.activate.ma_pendulum": "Search Pendulum",
+  "ygocraft.ui.action.activate.ma_apprentice": "Search Lv1",
+  "ygocraft.ui.action.activate.ec_scale": "Destroy S/T",
+  "ygocraft.ui.action.activate.ec_tribute": "Tribute: destroy",
+  "ygocraft.select.banish_deck_instead": "Banish from your Deck instead of destroying?",
+  "ygocraft.select.pendulum_zone": "Choose the Pendulum Monster to place"
 }
