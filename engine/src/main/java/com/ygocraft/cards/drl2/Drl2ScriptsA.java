@@ -111,7 +111,7 @@ final class Drl2ScriptsA {
                 rule("untouched", RestrictionKind.UNAFFECTED_BY_ALL_OTHER_CARDS_IF, (ctx, c) -> true),
                 on("match", EffectType.QUICK).allowedInDamageStep()
                         .condition(ctx -> calculating(ctx) && battling(ctx) && ctx.cardCounter(ctx.source(), "match") != battle(ctx)
-                                && highest(ctx) >= 0 && (ctx.effectiveAtk(ctx.source()) != highest(ctx) || ctx.effectiveDef(ctx.source()) != highest(ctx)))
+                                && highest(ctx) >= 0 && ctx.effectiveAtk(ctx.source()) != highest(ctx))
                         .cost(new EffectParts.Cost() {
                             public boolean canPay(EffectContext ctx) { return true; }
                             public void pay(EffectContext ctx) { ctx.setCardCounter(ctx.source(), "match", battle(ctx)); }
@@ -161,7 +161,7 @@ final class Drl2ScriptsA {
     }
 
     private static int highest(EffectContext ctx) {
-        return ctx.state().monstersOnField().stream().filter(CardInstance::isFaceUp).mapToInt(ctx::effectiveAtk).max().orElse(-1);
+        return ctx.state().monstersOnField().stream().filter(c -> c.isFaceUp() && c != ctx.source()).mapToInt(ctx::effectiveAtk).max().orElse(-1);   // EDOPro : « les autres »
     }
 
     private static int freeZones(EffectContext ctx) {

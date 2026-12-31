@@ -200,7 +200,7 @@ class Bp01WireFuzzTest {
                 // l'écran laisse choisir chez soi, chez l'adversaire (Lava Golem) ou des deux côtés (Snowdust Dragon)
                 int side = v.markersOf(c.uid()).stream().filter(m -> m.key().equals(DuelView.Marker.PROCEDURE)).mapToInt(DuelView.Marker::value).findFirst().orElse(0);
                 List<Integer> pick = v.cards().stream().filter(x -> x.zone() == ZoneType.MONSTER_ZONE && (side == DuelView.Marker.PICK_BOTH
-                        || (x.controller() == seat) != (side == DuelView.Marker.PICK_THEIRS))).map(CardView::uid).toList();
+                        || (x.controller() == seat) != (side == DuelView.Marker.PICK_THEIRS || side == DuelView.Marker.PICK_THEIRS_OR_NONE))).map(CardView::uid).toList();
                 if (main && procedure && (c.zone() == ZoneType.HAND || c.zone() == ZoneType.GRAVEYARD)) {
                     for (int mask = 0; mask < 1 << pick.size(); mask++) {   // tous les choix : au hasard on rate « 4 parmi 10 »
                         List<Integer> mats = new ArrayList<>();
