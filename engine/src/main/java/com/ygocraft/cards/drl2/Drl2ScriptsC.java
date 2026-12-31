@@ -218,7 +218,7 @@ final class Drl2ScriptsC {
         add(r, 91831066L, on("activate", EffectType.CARD_ACTIVATION).build(),
                 on("unique", EffectType.CONTINUOUS).restriction(RestrictionKind.UNIQUE_FACE_UP, (ctx, c) -> false).build(),
                 on("lighting", EffectType.TRIGGER).allowedInDamageStep()
-                        .when((ctx, e) -> e instanceof DuelEvent.PhaseChanged p && p.timing() == DamageStepTiming.CALCULATION
+                        .when((ctx, e) -> e instanceof DuelEvent.PhaseChanged p && p.timing() == DamageStepTiming.BEFORE_CALCULATION
                                 && ctx.source().zone().isOnField() && ctx.source().isFaceUp() && battler(ctx) != null)
                         .resolve(ctx -> {
                             CardInstance m = battler(ctx);
