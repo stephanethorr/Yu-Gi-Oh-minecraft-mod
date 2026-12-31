@@ -440,4 +440,222 @@ class DocsATest {
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, v));
         assertEquals(1900, d.atk(v));
     }
+
+    // ------------------------------------------------------------------ cas limites
+
+    @Test
+    void savantsOnlyLockPendulumSummonsOfOtherMonsters() {
+        for (String savant : List.of(GALILEI, KEPLER)) {
+            RealDuel d = main();
+            scale(d, 0, savant, LEFT);
+            scale(d, 0, savant.equals(GALILEI) ? KEPLER : GALILEI, com.ygocraft.engine.state.PlayerState.PENDULUM_RIGHT);
+            CardInstance beaver = d.hand(BEAVER, 0), pandora = d.hand(PANDORA, 0);
+            assertFalse(d.e.pendulumCandidates(0).contains(beaver.uid), "hors D/D interdit");
+            assertTrue(d.e.pendulumCandidates(0).contains(pandora.uid), "échelles 1 et 10, Niveau 5");
+        }
+    }
+
+    @Test
+    void swampKingBanishesNothingForNonDdFusionsAndIsOncePerTurn() {
+        RealDuel d = main();
+        CardInstance swamp = in(d, SWAMP, 0);
+        d.grave(PANDORA, 0);
+        d.hand(PANDORA, 0);
+        extra(d, "Vermillion Sparrow", 0);
+        assertFalse(offered(d, swamp, "swamp_fusion"), "Vermillion Sparrow est Pyro");
+        CardInstance arc = extra(d, ARC, 0), second = extra(d, ARC, 0);
+        d.hand(BERF, 0);
+        d.activate(0, swamp, "swamp_fusion");
+        done(d, arc);
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, arc));
+        assertFalse(offered(d, swamp, "swamp_fusion"), "une fois par tour");
+        assertEquals(ZoneType.EXTRA_DECK, zone(d, second));
+    }
+
+    @Test
+    void slimesNeedThemselvesAndOneUsePerTurnEach() {
+        RealDuel d = main();
+        CardInstance swirl = d.hand(SWIRL, 0);
+        extra(d, ARC, 0);
+        extra(d, ARC, 0);
+        assertFalse(offered(d, swirl, "swirl_fusion"), "un autre Matériel en main");
+        d.monster(PANDORA, 0);
+        assertFalse(offered(d, swirl, "swirl_fusion"), "le Terrain ne compte pas");
+        CardInstance necro = d.grave(NECRO, 0);
+        d.grave(PANDORA, 0);
+        d.grave(PANDORA, 0);
+        d.activate(0, necro, "grave_necro");
+        done(d);
+        CardInstance again = d.grave(NECRO, 0);
+        assertFalse(offered(d, again, "grave_necro"), "une fois par tour, toutes copies");
+    }
+
+    @Test
+    void witchHasNothingToSendWithoutDdOrContract() {
+        RealDuel d = main();
+        CardInstance witch = in(d, WITCH, 0);
+        d.hand(BEAVER, 0);
+        assertFalse(offered(d, witch, "witch_curse"));
+    }
+
+    @Test
+    void errorsNegatesATrapActivatedLaterAndLastsEvenIfItLeaves() {
+        RealDuel d = main();
+        CardInstance errors = in(d, ERRORS, 0);
+        d.monster(BERF, 0);
+        CardInstance foe = d.monster(BEAVER, 1);
+        CardInstance mirror = d.setCard("Mirror Force", 1);
+        d.advanceTo(3, Phase.MAIN1);
+        CardInstance attacker = d.monster(PANDORA, 0);
+        d.activate(0, errors, "errors_void");
+        done(d);
+        d.e.state().moveCard(d.e.state().card(errors.uid), ZoneType.GRAVEYARD, 0, -1);
+        d.toBattle(3);
+        d.ok(0, new Action.DeclareAttack(attacker.uid, foe.uid));
+        d.windowFor(1);
+        d.activate(1, mirror);
+        done(d);
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, attacker), "Mirror Force annulée");
+    }
+
+    @Test
+    void errorsAndTheWitchAlsoCostAThousand() {
+        for (String c : List.of(ERRORS, WITCH, SWAMP)) {
+            RealDuel d = main();
+            in(d, c, 0);
+            int lp = d.lp(0);
+            d.advanceTo(3, Phase.MAIN1);
+            assertEquals(lp - 1000, d.lp(0), c);
+        }
+    }
+
+    @Test
+    void launderingNeedsAContractAndContractChangeNeedsAnOpponentAttack() {
+        RealDuel d = main();
+        CardInstance l = d.setCard(LAUNDER, 0);
+        assertFalse(offered(d, l, "activate"), "aucun Contrat");
+        d.grave(ARC, 0);
+        CardInstance change = d.setCard(CHANGE, 0);
+        CardInstance mine = d.monster(BEAVER, 0);
+        d.advanceTo(3, Phase.MAIN1);
+        attack(d, mine, null);
+        assertFalse(d.offer(0, change, "activate").isPresent(), "mon attaque");
+    }
+
+    @Test
+    void berfometLevelNeedsALevelAndOtherName() {
+        RealDuel d = main();
+        CardInstance berf = d.monster(BERF, 0);
+        d.monster(BERF, 0);
+        d.summonedMonster(CAESAR, 0);
+        assertFalse(offered(d, berf, "berfomet_level"), "autre Berfomet et Xyz exclus");
+    }
+
+    @Test
+    void galileiRecallIsOncePerTurnAndNeedsATarget() {
+        RealDuel d = main();
+        CardInstance a = d.hand(GALILEI, 0), b = d.hand(GALILEI, 0);
+        assertFalse(offered(d, a, "galilei_recall"), "aucune carte à reprendre");
+        CardInstance gate = in(d, GATE, 0), witch = in(d, WITCH, 0);
+        d.activate(0, a, "galilei_recall", gate);
+        done(d);
+        assertFalse(offered(d, b, "galilei_recall"), "une fois par tour");
+        assertEquals(ZoneType.SPELL_TRAP_ZONE, zone(d, witch));
+    }
+
+    @Test
+    void keplerBounceEffectAndSharedOncePerTurn() {
+        RealDuel d = main();
+        CardInstance witch = d.monster(PANDORA, 0);
+        d.deck(GATE, 0);
+        CardInstance k = d.hand(KEPLER, 0);
+        normal(d, 0, k);
+        d.toTrigger(k);
+        if (d.decision() instanceof PendingDecision.PlaceTrigger t && t.trigger().effectKey().equals("kepler#contract"))
+            d.ok(t.player(), new Action.Pass());
+        d.toTrigger(k);
+        d.ok(0, new Action.Activate(k.uid, "kepler#recall", List.of(witch.uid)));
+        d.settle();
+        assertEquals(ZoneType.HAND, zone(d, witch));
+        assertFalse(d.decision() instanceof PendingDecision.PlaceTrigger, "le second effet du même nom est utilisé");
+    }
+
+    @Test
+    void leonidasIgnoresBattleDamage() {
+        RealDuel d = main();
+        CardInstance leo = d.hand(LEONIDAS, 0), foe = d.monster("Summoned Skull", 1);
+        d.advanceTo(2, Phase.MAIN1);
+        attack(d, foe, null);
+        d.settle();
+        assertEquals(ZoneType.HAND, zone(d, leo));
+    }
+
+    @Test
+    void abyssHalvesTheOpponentsBattleDamageAndIsOncePerTurnPerEffect() {
+        RealDuel d = main();
+        scale(d, 0, ABYSS, LEFT);
+        CardInstance dead = d.grave(PANDORA, 0), swirl = d.grave(SWIRL, 0);
+        d.advanceTo(3, Phase.MAIN1);
+        d.hand(KEPLER, 0);
+        d.activate(0, swirl, "grave_swirl");
+        d.toTrigger(d.e.state().player(0).pendulumScales().getFirst());
+        d.ok(0, new Action.Activate(d.e.state().player(0).pendulumScales().getFirst().uid, "pend_abyss", List.of(dead.uid)));
+        d.settle();
+        int foe = d.lp(1);
+        attack(d, d.e.state().card(dead.uid), null);
+        d.settle();
+        assertEquals(foe - 850, d.lp(1));
+    }
+
+    @Test
+    void ragnarokNeedsACardToReturnAndAPrey() {
+        RealDuel d = main();
+        CardInstance rag = d.summonedMonster(RAGNAROK, 0);
+        d.monster(BEAVER, 1);
+        in(d, GATE, 0);
+        d.advanceTo(3, Phase.MAIN1);
+        attack(d, rag, d.e.state().player(1).monsters().getFirst());
+        d.settle();
+        assertTrue(d.e.state().player(0).spellTraps().stream().anyMatch(c -> c.data.name().equals(GATE)), "aucune autre proie : pas proposé");
+    }
+
+    @Test
+    void caesarDoesNothingWithoutDestroyedMonstersAndNoSearchFromElsewhere() {
+        RealDuel d = main();
+        CardInstance cae = d.summonedMonster(CAESAR, 0), a = d.monster(BERF, 0);
+        d.deck(GATE, 0);
+        d.e.state().moveCard(d.e.state().card(a.uid), ZoneType.GRAVEYARD, 0, -1);
+        d.advanceTo(3, Phase.MAIN1);
+        assertFalse(offered(d, cae, "caesar_recall"), "aucun Matériel");
+    }
+
+    @Test
+    void humanResourcesCanDeclineTheSearch() {
+        RealDuel d = main();
+        CardInstance a = d.hand(BERF, 0), b = d.grave(PANDORA, 0), c = d.grave(SWIRL, 0);
+        d.deck(NECRO, 0);
+        d.deck(NECRO, 0);
+        CardInstance r = d.setCard(HUMAN, 0);
+        d.activate(0, r);
+        for (int i = 0; i < 6; i++) {
+            d.passAll();
+            if (!(d.decision() instanceof PendingDecision.SelectCards q)) break;
+            d.ok(q.player(), new Action.Select(q.optionKeys().isEmpty() ? List.of(a.uid, b.uid, c.uid) : List.of(1)));
+        }
+        assertEquals(0, p(d, 0).hand().size());
+    }
+
+    @Test
+    void superRushOnlyHitsTheDeclaredAttributeForThisTurn() {
+        RealDuel d = main();
+        CardInstance mine = d.monster(BEAVER, 0), foe = d.monster("Summoned Skull", 1);
+        CardInstance rush = d.hand(RUSH, 0);
+        d.advanceTo(3, Phase.MAIN1);
+        d.activate(0, rush, mine);
+        for (int i = 0; i < 4 && d.decision() instanceof PendingDecision.SelectCards q; i++) d.ok(q.player(), new Action.Select(List.of(0)));
+        done(d);
+        attack(d, mine, foe);
+        done(d);
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, foe), "attribut EARTH déclaré, cible DARK");
+    }
 }
