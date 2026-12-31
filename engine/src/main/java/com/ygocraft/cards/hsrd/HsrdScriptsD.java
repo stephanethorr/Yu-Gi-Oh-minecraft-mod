@@ -7,6 +7,7 @@ import com.ygocraft.engine.effect.EffectParts.Cost;
 import com.ygocraft.engine.effect.EffectParts.RestrictionKind;
 import com.ygocraft.engine.effect.EffectParts.Targeting;
 import com.ygocraft.engine.effect.EffectType;
+import com.ygocraft.engine.effect.EffectParts.MonsterThreat;
 import com.ygocraft.engine.effect.Filters;
 import com.ygocraft.engine.effect.SimpleScript;
 import com.ygocraft.engine.event.DuelEvent;
@@ -48,7 +49,8 @@ final class HsrdScriptsD {
                 }));
 
         // PSY-Framegear Beta
-        card(r, 2810642L, procedure(), byCardEffect(), on("beta", EffectType.TRIGGER).optional().specialSummons().destroysTargets()
+        card(r, 2810642L, procedure(), byCardEffect(), on("beta", EffectType.TRIGGER).optional().specialSummons()
+                .threatensMonsters(MonsterThreat.ANY_MONSTER)
                 .when((ctx, e) -> e instanceof DuelEvent.AttackDeclared a && ctx.state().card(a.attackerUid()) != null
                         && ctx.state().card(a.attackerUid()).controller() == ctx.opponent())
                 .condition(ctx -> canGear(ctx) && !drivers(ctx).isEmpty() && ctx.attacker() != null)
@@ -59,15 +61,16 @@ final class HsrdScriptsD {
                 }));
 
         // PSY-Framegear Gamma / Delta / Epsilon
-        card(r, 38814750L, procedure(), byCardEffect(), negator("gamma", (ctx, l) -> monsterEffect(l)));
-        card(r, 74203495L, procedure(), byCardEffect(), negator("delta", (ctx, l) -> l.effect().type() == EffectType.CARD_ACTIVATION
+        card(r, 38814750L, procedure(), byCardEffect(), negator("gamma", (ctx, l) -> monsterEffect(l))
+                .threatensMonsters(MonsterThreat.NEGATED_MONSTER));
+        card(r, 74203495L, procedure(), byCardEffect(), spellTrapNegator("delta", (ctx, l) -> l.effect().type() == EffectType.CARD_ACTIVATION
                 && l.source().data.isSpell()));
-        card(r, 1697104L, procedure(), byCardEffect(), negator("epsilon", (ctx, l) -> l.effect().type() == EffectType.CARD_ACTIVATION
+        card(r, 1697104L, procedure(), byCardEffect(), spellTrapNegator("epsilon", (ctx, l) -> l.effect().type() == EffectType.CARD_ACTIVATION
                 && l.source().data.isTrap()));
 
         // PSY-Framelord Zeta
         card(r, 37192109L,
-                on("zeta_banish", EffectType.QUICK).oncePerTurn().threatensMonsters(com.ygocraft.engine.effect.EffectParts.MonsterThreat.TARGETED_MONSTER)
+                on("zeta_banish", EffectType.QUICK).oncePerTurn().threatensMonsters(MonsterThreat.TARGETED_MONSTER)
                         .condition(ctx -> up(ctx.source()) && ctx.canBanish())
                         .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.MONSTER_ZONE && c.controller() == ctx.opponent()
                                 && c.position() == BattlePosition.FACE_UP_ATTACK && ctx.wasSpecialSummoned(c)))
@@ -237,6 +240,10 @@ final class HsrdScriptsD {
             }
         });
         return true;
+    }
+
+    private static EffectDefinition.Builder spellTrapNegator(String key, java.util.function.BiPredicate<EffectContext, ChainLink> kind) {
+        return negator(key, kind).destroysSpellTraps(ctx -> true);
     }
 
     private static EffectDefinition.Builder negator(String key, java.util.function.BiPredicate<EffectContext, ChainLink> kind) {

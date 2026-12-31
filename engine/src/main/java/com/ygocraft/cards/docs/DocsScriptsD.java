@@ -176,7 +176,7 @@ final class DocsScriptsD {
         card(r, 75539614L, on("activate", EffectType.CARD_ACTIVATION).hardOncePerTurn()
                 .cost(Cost.declaring(Cost.of(ctx -> ctx.state().player(ctx.controller()).lifePoints() >= 100,
                                 ctx -> ctx.payLifePoints(100 * (ctx.costValue() + 1))),
-                        "ygocraft.select.lp_amount", ctx -> IntStream.rangeClosed(1, 20)
+                        "ygocraft.select.lp_amount", ctx -> IntStream.rangeClosed(1, 2000 / 100)
                                 .filter(i -> ctx.state().player(ctx.controller()).lifePoints() >= i * 100)
                                 .mapToObj(i -> "ygocraft.option.lp" + i).toList()))
                 .target(Targeting.exactly(1, (ctx, c) -> up(c)))
