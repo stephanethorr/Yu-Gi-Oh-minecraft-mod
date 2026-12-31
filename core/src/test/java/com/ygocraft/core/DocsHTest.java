@@ -288,6 +288,28 @@ class DocsHTest {
         assertEquals(ZoneType.GRAVEYARD, zone(d, bot));
     }
 
+    @Test
+    void oddEyesFusionWithChainMaterialBanishesDeckAndExtraDeckMaterials() {
+        RealDuel d = duel();
+        CardInstance fusion = extra(d, "Odd-Eyes Vortex Dragon", 0);
+        CardInstance odd = extra(d, "Odd-Eyes Pendulum Dragon", 0);
+        CardInstance bot = d.deck("Deskbot 005", 0);
+        d.monster("Summoned Skull", 1);
+        d.monster("Dark Magician", 1);
+        CardInstance chain = d.setCard("Chain Material", 0), spell = d.hand("Odd-Eyes Fusion", 0);
+        d.activate(0, chain);
+        d.settle();
+        d.activate(0, spell);
+        d.passAll();
+        d.choose(fusion);
+        d.choose(odd);
+        d.choose(bot);
+        resolve(d);
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, fusion));
+        assertEquals(ZoneType.BANISHED, zone(d, odd));
+        assertEquals(ZoneType.BANISHED, zone(d, bot));
+    }
+
     // ------------------------------------------------------------------ autres
 
     @Test

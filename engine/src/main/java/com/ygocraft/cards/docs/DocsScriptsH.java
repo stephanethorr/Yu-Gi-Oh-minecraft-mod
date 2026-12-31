@@ -264,6 +264,7 @@ final class DocsScriptsH {
     private static List<CardInstance> handAndField(EffectContext ctx, CardInstance fusion) {
         List<CardInstance> pool = new ArrayList<>(me(ctx).hand().stream().filter(c -> c.data.isMonster()).toList());
         pool.addAll(me(ctx).monsters());
+        if (ctx.chainMaterial()) LobScripts.addChainMaterials(ctx, pool);
         return LobScripts.supportPool(ctx, fusion, pool).stream()
                 .filter(c -> MaterialRules.fusionMaterial(fusion.data, ctx.materialData(c))).toList();
     }
@@ -313,9 +314,9 @@ final class DocsScriptsH {
         }
         BattlePosition pos = ctx.choosePosition(fusion);
         java.util.Set<ZoneType> normal = java.util.Set.of(ZoneType.HAND, ZoneType.MONSTER_ZONE, ZoneType.EXTRA_DECK);
+        ctx.lendFusionMaterials(mats.stream().filter(extra::contains).toList());   // aussi pour la voie Chain Material
         if (LobScripts.chainOr(ctx, fusion, mats, normal, chosen -> {
             if (chosen.stream().noneMatch(extra::contains)) return ctx.fusionSummon(fusion, chosen);
-            ctx.lendFusionMaterials(chosen.stream().filter(extra::contains).toList());
             return ctx.fusionSummonExact(fusion, chosen);
         })) ctx.summonedInPosition(fusion, pos);
     }
