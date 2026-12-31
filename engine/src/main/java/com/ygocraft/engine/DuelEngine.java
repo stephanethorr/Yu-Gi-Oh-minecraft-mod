@@ -2626,13 +2626,26 @@ public final class DuelEngine {
         Set<String> keys = com.ygocraft.engine.effect.SearchEffects.KEYS.get(c.data.id());
         boolean voluntary = !e.type().isTriggerLike() || e.optional();
         return keys != null && keys.contains(e.key()) && voluntary
-                && (ruleActive(EffectParts.RestrictionKind.NO_SEARCH) || ruleActive(EffectParts.RestrictionKind.DECK_LOCKED))
+                && (ruleActive(EffectParts.RestrictionKind.NO_SEARCH) || ruleActive(EffectParts.RestrictionKind.DECK_LOCKED)
+                || deckAddsBlocked(c.controller()))
                 || voluntary && sendsDeckToGraveyard(c, e) && cardRestrictionActive(EffectParts.RestrictionKind.NO_DECK_TO_GRAVEYARD);
+    }
+
+    /** Great Magnus : l'adversaire d'un porteur de la règle n'ajoute rien de son Deck à sa main par un effet. */
+    private boolean deckAddsBlocked(int player) {
+        if (!anyDeclares(EffectParts.RestrictionKind.OPPONENT_CANNOT_ADD_FROM_DECK)) return false;
+        for (CardInstance src : state.allCards()) {
+            if (!src.zone().isOnField() || !src.isFaceUp() || src.controller() == player || effectsNegated(src)) continue;
+            for (EffectDefinition e : effectsOf(src))
+                if (e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.OPPONENT_CANNOT_ADD_FROM_DECK
+                        && e.condition().test(new Ctx(src, src.controller(), List.of()))) return true;
+        }
+        return false;
     }
 
     /** Igknight Reload, Droll & Lock Bird, Protector of the Sanctuary : ce joueur ne peut pas piocher par un effet. */
     private boolean effectDrawsBlocked(int p) {
-        return effectDrawLockTurn[p] == state.turnNumber() || deckToHandLockTurn == state.turnNumber()
+        return effectDrawLockTurn[p] == state.turnNumber() || deckToHandLockTurn == state.turnNumber() || deckAddsBlocked(p)
                 || state.phase() != com.ygocraft.engine.phase.Phase.DRAW && ruleOfOpponentOf(p, EffectParts.RestrictionKind.OPPONENT_DRAWS_ONLY_IN_DRAW_PHASE);
     }
 
@@ -6804,7 +6817,8 @@ public final class DuelEngine {
 
     /** Cartes qui ne restent sur le Terrain que sous une condition ; répété tant que quelque chose change. */
     private void removeUnsupportedCards() {
-        if (anyDeclares(EffectParts.RestrictionKind.UNAFFECTED_BY_ALL_OTHER_CARDS_IF))
+        if (anyDeclares(EffectParts.RestrictionKind.UNAFFECTED_BY_ALL_OTHER_CARDS_IF)
+                || anyDeclares(EffectParts.RestrictionKind.UNAFFECTED_BY_OTHER_CARDS_EXCEPT))
             state.monstersOnField().forEach(this::immuneToAll);      // immunité acquise ou perdue au fil du jeu
         for (boolean changed = true; changed; ) {
             changed = false;
@@ -7368,7 +7382,7 @@ public final class DuelEngine {
     }
 
     private boolean shieldedFrom(CardInstance target, CardInstance by) {
-        return phaseShielded(target, by) || by != target && ownShielded(target, by) || by != target && (by.controller() != target.controller() && opponentImmune(target) || immuneNow(target) || foreverShielded(target)
+        return phaseShielded(target, by) || by != target && ownShielded(target, by) || by != target && (by.controller() != target.controller() && opponentImmune(target) || immuneFrom(target, by) || foreverShielded(target)
                 || standOffs.containsKey(target.uid) && by.uid != standOffs.get(target.uid)[3] && standOffHolds(target));
     }
 
@@ -8215,7 +8229,7 @@ public final class DuelEngine {
         if (spell.data.isTrap()) return ignoresTraps(monster)                  // Elemental HERO Wildheart
                 || spellController != monster.controller() && restricted(monster, EffectParts.RestrictionKind.UNAFFECTED_BY_OPPONENT_TRAPS);
         if (!spell.data.isSpell() && !inPendulumZone(spell)) return false;      // en zone Pendule : effet de Magie
-        if (immuneNow(monster)) return true;
+        if (immuneFrom(monster, spell)) return true;
         return restricted(monster, EffectParts.RestrictionKind.UNAFFECTED_BY_SPELLS)
                 || spellController != monster.controller() && restricted(monster, EffectParts.RestrictionKind.UNAFFECTED_BY_OPPONENT_SPELLS)
                 || restrictedBySourceOpponent(monster, spellController, EffectParts.RestrictionKind.UNAFFECTED_BY_SOURCE_OPPONENT_SPELLS);
@@ -8236,7 +8250,7 @@ public final class DuelEngine {
     /** Lone Wolf : le monstre ignore les effets des monstres de l'adversaire de son contrôleur. */
     private boolean ignoresMonster(CardInstance source, int sourceController, CardInstance target) {
         if (inPendulumZone(source)) return false;
-        if (source.data.isMonster() && source != target && immuneNow(target)) return true;
+        if (source.data.isMonster() && source != target && immuneFrom(target, source)) return true;
         if (source != target && sourceController != target.controller() && opponentImmune(target)) return true;
         if (source.data.isMonster() && source.data.monster().isXyz() && source != target
                 && restricted(target, EffectParts.RestrictionKind.UNAFFECTED_BY_XYZ_MONSTERS)) return true;   // Xyz Avenger
@@ -8263,12 +8277,35 @@ public final class DuelEngine {
      * Gravekeeper's Heretic : insensible à toutes les autres cartes tant que sa condition est vraie. L'immunité ne naît que
      * si ses effets ne sont pas annulés à ce moment-là ; acquise, elle bloque les annulations suivantes (EDOPro).
      */
-    private boolean immuneToAll(CardInstance c) {
-        if (checkingImmunity || c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp()
-                || !anyDeclares(EffectParts.RestrictionKind.UNAFFECTED_BY_ALL_OTHER_CARDS_IF)) return false;
+    /** La définition « insensible sauf … » dont la condition est vraie, sinon null. */
+    private EffectDefinition exemption(CardInstance c) {
+        for (EffectDefinition e : effectsOf(c))
+            if (e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.UNAFFECTED_BY_OTHER_CARDS_EXCEPT
+                    && e.condition().test(new Ctx(c, c.controller(), List.of()))) return e;
+        return null;
+    }
+
+    /** Insensible à {@code by} : {@link #immuneNow} sans les cartes exemptées. */
+    private boolean immuneFrom(CardInstance c, CardInstance by) {
+        if (!immuneNow(c)) return false;
+        if (!anyDeclares(EffectParts.RestrictionKind.UNAFFECTED_BY_OTHER_CARDS_EXCEPT)) return true;
+        boolean was = checkingImmunity;
         checkingImmunity = true;
         try {
-            if (!ownRuleAllows(c, EffectParts.RestrictionKind.UNAFFECTED_BY_ALL_OTHER_CARDS_IF, c)) {
+            EffectDefinition e = exemption(c);
+            return e == null || !e.restriction().affected().test(new Ctx(c, c.controller(), List.of()), by);
+        } finally {
+            checkingImmunity = was;
+        }
+    }
+
+    private boolean immuneToAll(CardInstance c) {
+        if (checkingImmunity || c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp()
+                || !anyDeclares(EffectParts.RestrictionKind.UNAFFECTED_BY_ALL_OTHER_CARDS_IF)
+                && !anyDeclares(EffectParts.RestrictionKind.UNAFFECTED_BY_OTHER_CARDS_EXCEPT)) return false;
+        checkingImmunity = true;
+        try {
+            if (!ownRuleAllows(c, EffectParts.RestrictionKind.UNAFFECTED_BY_ALL_OTHER_CARDS_IF, c) && exemption(c) == null) {
                 immuneSince.remove(c.uid);
                 return false;
             }
@@ -9831,6 +9868,17 @@ public final class DuelEngine {
             return true;
         }
 
+        @Override public boolean xyzSummonOnMonster(CardInstance xyz, CardInstance base, BattlePosition position) {
+            if (!xyzAllowed(xyz) || base.zone() != ZoneType.MONSTER_ZONE || !base.isFaceUp() || base.controller() != controller
+                    || base.isToken() || !xyzUsable(List.of(base)) || !xyzMaterialsAllowed(xyz, List.of(base))) return false;
+            List<Integer> zones = com.ygocraft.engine.summon.ExtraDeckZones.allowed(state, controller, xyz.data, false, Set.of(base.uid));
+            if (zones.isEmpty()) return false;
+            silentMutation = true;
+            placeXyz(controller, xyz, List.of(base), zones.getFirst(), true);
+            xyz.setPosition(position);
+            return true;
+        }
+
         @Override public boolean rankUpSummonable(CardInstance xyz, CardInstance base) {
             String only = rankUpOnlyFrom(xyz.data);
             if (only != null && !(source.data.isSpell() && source.data.name().contains("Rank-Up-Magic")
@@ -11157,7 +11205,7 @@ public final class DuelEngine {
             if (shielded(c) || necroLocked(c)) return;
             if (c.zone() == ZoneType.DECK && (ruleActive(EffectParts.RestrictionKind.DECK_LOCKED)          // Deck Lockdown
                     || ruleActive(EffectParts.RestrictionKind.NO_SEARCH))) return;                     // Thunder King Rai-Oh
-            if (c.zone() == ZoneType.DECK && deckToHandLockTurn == state.turnNumber()) return;
+            if (c.zone() == ZoneType.DECK && (deckToHandLockTurn == state.turnNumber() || deckAddsBlocked(c.owner))) return;
             if (!paying && shuffledInsteadOfHand(c)) { shuffleIntoDeckOf(c, c.owner); return; }
             ZoneType from = c.zone();
             int holder = c.controller();
@@ -13140,7 +13188,8 @@ public final class DuelEngine {
         }
 
         @Override public boolean addable(CardInstance c) {
-            return c.zone() != ZoneType.DECK || !ruleActive(EffectParts.RestrictionKind.NO_SEARCH) && !ruleActive(EffectParts.RestrictionKind.DECK_LOCKED);
+            return c.zone() != ZoneType.DECK || !ruleActive(EffectParts.RestrictionKind.NO_SEARCH) && !ruleActive(EffectParts.RestrictionKind.DECK_LOCKED)
+                    && !deckAddsBlocked(c.owner);
         }
 
         @Override public int[] battleStats(int uid) { return battleStats.get(uid); }
