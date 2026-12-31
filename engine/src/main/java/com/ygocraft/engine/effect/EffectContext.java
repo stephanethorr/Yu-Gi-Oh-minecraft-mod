@@ -178,6 +178,12 @@ public interface EffectContext {
     int directAttackSources(CardInstance c);
     /** La dernière destruction par effet de la carte {@code uid} venait-elle de {@code by} (Hypnosister) ? */
     boolean destroyedByEffectOf(int uid, CardInstance by);
+    int DESTROYER_MONSTER = 0, DESTROYER_SPELL = 1, DESTROYER_TRAP = 2;
+    /** Nature de l'effet qui a détruit la carte {@code uid} en dernier (Graydle) ; -1 = aucun effet connu. */
+    int destroyerKind(int uid);
+    /** « You cannot draw cards by card effects for the rest of this turn » (Igknight Reload). */
+    void lockEffectDrawsThisTurn();
+    boolean effectDrawsLocked(int player);
     /** Ce monstre a-t-il été Invoqué par sa propre procédure depuis la main (Gilasaurus) ? */
     boolean summonedByOwnProcedure(CardInstance c);
     /** Votre carte a-t-elle été détruite dans la zone Monstre par une carte de l'adversaire ce tour-ci (et est-elle au Cimetière) ? */
@@ -266,6 +272,8 @@ public interface EffectContext {
     boolean hasAttribute(CardInstance c, com.ygocraft.engine.card.Attribute a);
     /** « becomes that Attribute » : cette carte seulement, jusqu'à la fin du tour ou tant qu'elle reste face recto. */
     void changeAttribute(CardInstance c, com.ygocraft.engine.card.Attribute a, boolean thisTurnOnly);
+    /** Nombre de Matériels de cet Attribut utilisés pour son Invocation Synchro (Graydle Dragon). */
+    int synchroMaterialAttributes(CardInstance synchro, com.ygocraft.engine.card.Attribute a);
     /** Attributs d'origine différents parmi les Matériels de ce Type utilisés pour son Invocation Synchro (Baxia). */
     int synchroMaterialAttributeCount(CardInstance synchro, com.ygocraft.engine.card.MonsterRace race);
 
