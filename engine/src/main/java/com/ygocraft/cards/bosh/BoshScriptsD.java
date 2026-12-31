@@ -474,10 +474,10 @@ final class BoshScriptsD {
     // ------------------------------------------------------------------ divers
 
     private static void others(CardScriptRegistry r) {
-        // Dragonpit Magician (SDMP). « Magician » = 魔術師 : Tuning Magician (マジシャン) n'en est pas.
+        // Dragonpit Magician (SDMP).
         add(r, 51531505L, on("pend_pit", IGNITION).oncePerTurn().destroysTargets().destroysSpellTraps(ctx -> true)
                 .condition(ctx -> me(ctx).pendulumScales().contains(ctx.source()) && me(ctx).pendulumScales().stream()
-                        .anyMatch(c -> c != ctx.source() && Filters.isArchetype(c, "Magician") && !Filters.hasName(c, "Tuning Magician")))
+                        .anyMatch(c -> c != ctx.source() && Filters.isArchetype(c, "Magician")))
                 .cost(Cost.choose("ygocraft.select.discard_cost", ctx -> me(ctx).hand().stream().filter(CardInstance::isPendulumCard).toList(),
                         1, (ctx, l) -> ctx.discard(l.getFirst())))
                 .target(Targeting.exactly(1, (ctx, c) -> c.zone().isOnField() && c.zone() != ZoneType.MONSTER_ZONE))

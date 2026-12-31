@@ -78,6 +78,8 @@ public final class Filters {
         String t = c.data.text();
         if (c.nameOverride() != null) return c.nameOverride().contains(x);   // « this card's name becomes … » : l'archétype suit le nom
         if (t.contains("not treated as a \"" + x + "\"") || t.contains("not treated as an \"" + x + "\"")) return false;
+        // « Magician » (魔術師, setcode EDOPro 0x98) : seuls les Monstres Pendule ; les マジシャン (Tuning, Dark, Toy Magician…) n'en sont pas.
+        if (x.equals("Magician") && !c.isPendulumCard()) return false;
         return c.data.name().contains(x)
                 || x.equals("Gishki") && c.data.name().contains("Evigishki")       // noms composés du même archétype
                 || x.equals("Gusto") && c.data.name().contains("Daigusto")
