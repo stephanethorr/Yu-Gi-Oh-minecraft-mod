@@ -259,7 +259,7 @@ final class HsrdScriptsB {
 
         // Mirror Resonator
         add(r, 40159926L,
-                on("grave_mirror", IGNITION).hardOncePerTurn().specialSummons()
+                on("grave_mres", IGNITION).hardOncePerTurn().specialSummons()
                         .condition(ctx -> (ctx.source().zone() == ZoneType.HAND || ctx.source().zone() == ZoneType.GRAVEYARD) && freeZone(ctx)
                                 && ctx.canBeSpecialSummoned(ctx.source())
                                 && ctx.state().player(ctx.opponent()).monsters().stream().anyMatch(c -> c.isFaceUp() && ctx.wasSummonedFromExtra(c))
