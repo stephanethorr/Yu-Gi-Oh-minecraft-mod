@@ -1,0 +1,20 @@
+- 1580833 [bosh] Dinomist Stegosaur
+- 38988538 [bosh] Dinomist Plesios
+- 64973287 [bosh] Dinomist Pteran
+- 368382 [bosh] Dinomist Brachion
+- 37752990 [bosh] Dinomist Ceratops
+- 63251695 [bosh] Dinomist Rex
+- 645794 [bosh] Majespecter Toad - Ogama
+- 22638495 [bosh] Dinoster Power, the Mighty Dracoslayer
+- 14733538 [bosh] Draco Face-Off
+- 41128647 [bosh] Dinomic Powerload
+- 77116346 [bosh] Dinomist Charge
+- 13611090 [bosh] Majespecter Sonics
+- 41554273 [bosh] Dinomist Rush
+- 78949372 [bosh] Majespecter Supercell
+- 87765315 [boshse] Forge of the True Dracos
+- 88757791 [bosh] Dharma-Eye Magician
+- 84058253 [bosh] Chimeratech Rampage Dragon
+- 97466438 [bosh] Zany Zebra
+- 59123194 [bosh] Enlightenment Paladin
+- 81035362 [bosh] Fiendish Rhino Warrior

@@ -1,0 +1,19 @@
+- 72714461 [sdmp] Wisdom-Eye Magician
+- 40318957 [sdmp] Performapal Skullcrobat Joker
+- 17330916 [bosh] Performapal Monkeyboard
+- 53724621 [bosh] Performapal Guitartle
+- 89113320 [bosh] Performapal Bit Bite Turtle
+- 16617334 [bosh] Performapal Rain Goat
+- 42002073 [bosh] Performapal Trump Girl
+- 14763299 [bosh] Solo the Melodious Songstress
+- 41767843 [bosh] Score the Melodious Diva
+- 46066477 [bosh] Performance Hurricane
+- 56832966 [yz08] Number S39: Utopia the Lightning
+- 10678778 [bosh] Aegaion the Sea Castrum
+- 53485634 [bosh] Red-Eyes Retro Dragon
+- 52085072 [j1601] Dystopia the Despondent
+- 21516908 [bosh] Hi-Speedroid Hagoita
+- 50078320 [docsse] Engraver of the Mark
+- 77152542 [bosh] Blackwing - Harmattan the Dust
+- 89883517 [bosh] Mistaken Accusation
+- 2396042 [boshsp] Steel Cavalry of Dinon

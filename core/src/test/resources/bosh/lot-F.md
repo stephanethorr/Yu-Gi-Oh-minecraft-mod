@@ -1,0 +1,20 @@
+- 89091772 [bosh] Superheavy Samurai Magnet
+- 15495787 [bosh] Superheavy Samurai Prepped Defense
+- 42880485 [bosh] Superheavy Samurai General Jade
+- 78274190 [bosh] Superheavy Samurai General Coral
+- 14541657 [bosh] Twilight Ninja Shingetsu
+- 40945356 [bosh] Twilight Ninja Nichirin, the Chunin
+- 76930964 [bosh] Twilight Ninja Getsuga, the Shogun
+- 85528209 [bosh] Superheavy Samurai Beast Kyubi
+- 59975920 [wira] Super Quantum Red Layer
+- 85374678 [wira] Super Quantum Green Layer
+- 12369277 [wira] Super Quantum Blue Layer
+- 58753372 [wira] Super Quantal Fairy Alphan
+- 85252081 [wira] Super Quantal Mech Beast Grampulse
+- 11646785 [wira] Super Quantal Mech Beast Aeroboros
+- 57031794 [wira] Super Quantal Mech Beast Magnaliger
+- 84025439 [wira] Super Quantal Mech King Great Magnus
+- 10424147 [wira] Super Quantal Mech Ship Magnacarrier
+- 47819246 [wira] Super Quantal Mech Sword - Magnaslayer
+- 40605147 [bosh] Solemn Strike
+- 43898403 [bosh] Twin Twisters

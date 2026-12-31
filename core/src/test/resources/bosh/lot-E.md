@@ -1,0 +1,20 @@
+- 90432163 [wira] The Phantom Knights of Ancient Cloak
+- 36426778 [wira] The Phantom Knights of Silent Boots
+- 63821877 [wira] The Phantom Knights of Ragged Gloves
+- 99315585 [wira] The Phantom Knights of Cloven Helm
+- 36704180 [wira] The Phantom Knights of Fragile Armor
+- 62709239 [wira] The Phantom Knights of Break Sword
+- 98153934 [wira] Phantom Knights' Spear
+- 25542642 [wira] Phantom Knights' Fog Blade
+- 61936647 [wira] Phantom Knights' Sword
+- 98431356 [wira] Phantom Knights' Wing
+- 51814159 [wira] Raidraptor - Necro Vulture
+- 97219708 [wira] Raidraptor - Last Strix
+- 83236601 [wira] Raidraptor - Tribute Lanius
+- 73347079 [wira] Raidraptor - Force Strix
+- 23603403 [wira] Raidraptor - Satellite Cannon Falcon
+- 50692511 [wira] Raidraptor - Call
+- 86196216 [wira] Rank-Up-Magic Doom Double Force
+- 23581825 [wira] Rank-Up-Magic Soul Shave Force
+- 76004142 [bosh] Bad Luck Blast
+- 3211439 [bosh] Forbidden Apocrypha

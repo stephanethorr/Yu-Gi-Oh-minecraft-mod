@@ -440,6 +440,7 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             ltgySection(ctx);
             jotlSection(ctx);
             docsSection(ctx);
+        boshSection(ctx);
 
             // ---------------------------------------------------------------- boutique de boosters
             ctx.setScreen(() -> null);
@@ -3142,6 +3143,46 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
         ctx.waitTicks(10);
         ctx.takeScreenshot("84_docs_choix_pot");
         ask(ctx, 3503, PromptKind.OPEN, null, List.of());
+    }
+
+    /** Breakers of Shadow : effets du Cimetière (bouton en bas à gauche ET clic sur la carte), main, choix aux longs libellés. Captures 85_. */
+    private static void boshSection(ClientGameTestContext ctx) {
+        int me = YgoClientNetworking.DUEL.bottomPlayer(), opp = 1 - me;
+        var mz = ZoneType.MONSTER_ZONE;
+        var cards = List.of(fakeCard(9901, 64280356L, me, ZoneType.HAND, -1), fakeCard(9902, 36630403L, me, ZoneType.GRAVEYARD, 0),
+                fakeCard(9903, 34710660L, me, ZoneType.GRAVEYARD, 1), fakeCard(9904, 58901502L, me, mz, 0),
+                fakeCard(9905, 80335817L, me, mz, 1), fakeCard(9906, 10443957L, opp, mz, 2));
+        var base = YgoClientNetworking.DUEL.view();
+        ctx.runOnClient(mc -> {
+            screen(mc).testClearOverlays();
+            screen(mc).testClosePile();
+            YgoClientNetworking.DUEL.apply(new com.ygocraft.core.protocol.Message.DuelSnapshot(YgoClientNetworking.DUEL.duelId(),
+                    YgoClientNetworking.DUEL.seq(), new com.ygocraft.engine.state.DuelView(base.viewer(), 3, me, "MAIN1",
+                    List.of(8000, 8000), List.of(1, 0), List.of(30, 30), List.of(0, 0), cards, List.of(), List.of()), List.of()));
+        });
+        ask(ctx, 3601, PromptKind.OPEN, null, List.of(choice(9901, "tin_reveal", 0), choice(9902, "grave_spectral", 0),
+                choice(9903, "grave_turtle", 0), choice(9905, "timeslip", 0)));
+        ctx.waitTicks(40);
+        ctx.takeScreenshot("85_bosh_terrain");
+        var keys = ctx.computeOnClient(mc -> screen(mc).testButtonKeys());
+        if (!keys.contains("ygocraft.ui.action.activate_from_gy")) throw new AssertionError("Pas de bouton du Cimetière : " + keys);
+        ctx.runOnClient(mc -> screen(mc).testClickZone(true, ZoneType.GRAVEYARD));
+        ctx.waitTicks(5);
+        ctx.runOnClient(mc -> screen(mc).testClickSelect(9902));
+        ctx.waitTicks(10);
+        ctx.takeScreenshot("85_bosh_cimetiere_clic");
+        keys = ctx.computeOnClient(mc -> screen(mc).testButtonKeys());
+        if (!keys.contains("ygocraft.ui.action.activate")) throw new AssertionError("Spectralsword au Cimetière : " + keys);
+        ctx.runOnClient(mc -> screen(mc).testClosePile());
+        ctx.runOnClient(mc -> YgoClientNetworking.DUEL.apply(optionPrompt(3602, "ygocraft.select.effect", List.of(
+                "ygocraft.option.rex_again", "ygocraft.option.rex_shuffle", "ygocraft.option.rex_hand"))));
+        ctx.waitTicks(10);
+        ctx.takeScreenshot("85_bosh_choix_longs");
+        ctx.runOnClient(mc -> YgoClientNetworking.DUEL.apply(optionPrompt(3603, "ygocraft.select.face_off",
+                List.of("ygocraft.option.pendulum_zone", "ygocraft.option.special_summon"))));
+        ctx.waitTicks(10);
+        ctx.takeScreenshot("85_bosh_face_off");
+        ask(ctx, 3604, PromptKind.OPEN, null, List.of());
     }
 
     /**

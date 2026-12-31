@@ -1,0 +1,20 @@
+- 36630403 [bosh] Shiranui Spectralsword
+- 62038047 [bosh] Shiranui Smith
+- 99423156 [bosh] Shiranui Spiritmaster
+- 35818851 [bosh] Shiranui Samurai
+- 57288064 [bosh] Shiranui Samuraisaga
+- 83283063 [bosh] Shiranui Shogunsaga
+- 40005099 [bosh] Shiranui Style Synthesis
+- 4333086 [bosh] Shiranui Style Swallow's Slash
+- 64280356 [bosh] Kozmo Tincan
+- 1274455 [bosh] Kozmo Soartroopers
+- 37679169 [bosh] Kozmo Delta Shuttle
+- 64063868 [bosh] Kozmo Dark Eclipser
+- 90452877 [bosh] Kozmojo
+- 36956512 [bosh] Gadarla, the Mystery Dust Kaiju
+- 63941210 [bosh] Jizukiru, the Star Destroying Kaiju
+- 99330325 [bosh] Interrupted Kaiju Slumber
+- 51531505 [sdmp] Dragonpit Magician
+- 98301564 [bosh] Guiding Ariadne
+- 16278116 [bosh] Dragon's Bind
+- 34710660 [ygld] Electromagnetic Turtle

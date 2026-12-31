@@ -1,0 +1,20 @@
+- 88935103 [sdmp] Nobledragon Magician
+- 14920218 [sdmp] Oafdragon Magician
+- 27813661 [sdmp] Sky Iris
+- 53208660 [sdmp] Pendulum Call
+- 80696379 [sdmp] Odd-Eyes Meteorburst Dragon
+- 16691074 [sdmp] Odd-Eyes Absolute Dragon
+- 75195825 [bosh] Master Pendulum, the Dracoslayer
+- 23851033 [bosh] Odd-Eyes Gravity Dragon
+- 83461421 [bosh] Pendulum Storm
+- 16494704 [bosh] Odd-Eyes Advent
+- 77826734 [bosh] Pendulum Reborn
+- 47075569 [bosh] Performapal Pendulum Sorcerer
+- 6511113 [bosh] Traptrix Rafflesia
+- 10443957 [bosh] Cyber Dragon Infinity
+- 80335817 [bosh] Timebreaker Magician
+- 50371210 [boshse] Beacon of White
+- 97588916 [bosh] Deskbot 007
+- 54941203 [bosh] Tuning Magician
+- 32754886 [ygld] Black Illusion
+- 25795273 [bosh] Al-Lumi'raj

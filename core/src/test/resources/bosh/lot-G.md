@@ -1,0 +1,19 @@
+- 15155568 [docsse] Destruction Sword Flash
+- 3428069 [bosh] Buster Blader, the Destruction Swordmaster
+- 49823708 [bosh] Buster Whelp of the Destruction Swordsman
+- 76218313 [bosh] Dragon Buster Destruction Sword
+- 2602411 [bosh] Wizard Buster Destruction Sword
+- 38601126 [bosh] Robot Buster Destruction Sword
+- 61190918 [bosh] Toon Buster Blader
+- 59255742 [bosh] Goyo Emperor
+- 86240887 [bosh] Buster Blader, the Dragon Destroyer Swordsman
+- 58901502 [bosh] Goyo Defender
+- 84305651 [bosh] Goyo King
+- 11790356 [bosh] Buster Dragon
+- 41940225 [bosh] Destruction Swordsman Fusion
+- 78348934 [bosh] Karma of the Destruction Swordsman
+- 92510265 [bosh] Black Luster Soldier - Sacred Soldier
+- 29904964 [bosh] Arisen Gaia the Fierce Knight
+- 24573625 [bosh] Deskbot 008
+- 40838625 [bosh] Quaking Mirror Force
+- 78161960 [bosh] Reject Reborn

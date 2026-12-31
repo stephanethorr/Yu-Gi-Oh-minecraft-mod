@@ -1,0 +1,20 @@
+- 96570609 [sr01] Ehther the Heavenly Monarch
+- 23064604 [sr01] Erebus the Underworld Monarch
+- 59463312 [sr01] Eidos the Underworld Squire
+- 95457011 [sr01] Edea the Heavenly Squire
+- 58786132 [sr01] Lucius the Shadow Vassal
+- 22404675 [sr01] Mithra the Thunder Vassal
+- 95993388 [sr01] Landrobe the Rock Vassal
+- 59808784 [sr01] Berlineth the Firestorm Vassal
+- 22382087 [sr01] Garum the Storm Vassal
+- 22842126 [sr01] Pantheism of the Monarchs
+- 84171830 [sr01] Domain of the True Monarchs
+- 54241725 [sr01] The Prime Monarch
+- 21565445 [bosh] Neptabyss, the Atlantean Prince
+- 15146890 [sdmp] Dragonpulse Magician
+- 42776855 [bosh] Follow Wing
+- 62312469 [bosh] Dark Doriado
+- 9287078 [ygld] Dark Renewal
+- 38891741 [bosh] Ultimate Providence
+- 24425055 [wira] Booby Trap E
+- 15555120 [bosh] Hi-Speed Re-Level
