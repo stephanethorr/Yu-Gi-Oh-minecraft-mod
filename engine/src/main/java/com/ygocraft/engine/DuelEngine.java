@@ -7316,6 +7316,9 @@ public final class DuelEngine {
         cardCounters.remove(c.uid + ":" + LEVEL_FINAL_KEY);
         levelErased.remove(c.uid);
         silencedMonsters.remove(c.uid);        // Cyber Network : perdu face verso (RESET_TURN_SET)
+        c.setNameOverride(null);                            // nom et effets copiés (Infernoid Decatron) : perdus face verso
+        permanentNames.remove(c.uid);
+        if (gainedEffects.containsKey(c.uid)) gainedEffects.get(c.uid).removeIf(g -> g.length == 3);   // les gains de Matériels Xyz restent
         cardCounters.keySet().removeIf(k -> k.startsWith(c.uid + ":eot:"));
         cardCounters.keySet().removeIf(k -> k.startsWith(c.uid + ":ban:"));      // Number 18 : noms choisis
         for (int[] eq : equipBonus.values()) if (eq[0] == c.uid) { eq[1] = 0; eq[2] = 0; }

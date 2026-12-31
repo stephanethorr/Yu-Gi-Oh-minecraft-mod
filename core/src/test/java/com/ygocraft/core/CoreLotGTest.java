@@ -626,6 +626,26 @@ class CoreLotGTest {
     }
 
     @Test
+    void decatronLosesLevelNameAndEffectsWhenSetFaceDown() {
+        RealDuel d = clean(1);
+        CardInstance deca = d.hand("Infernoid Decatron", 0);
+        CardInstance dev = d.deck("Infernoid Devyaty", 0);
+        normal(d, 0, deca);
+        fire(d, deca);
+        pick(d, dev);
+        d.settle();
+        CardInstance moon = d.hand("Book of Moon", 0);
+        d.activate(0, moon, now(d, deca));
+        d.settle();
+        assertNull(now(d, deca).nameOverride());
+        assertEquals(1, d.e.effectiveLevel(now(d, deca)));
+        CardInstance witch = d.monster("Kozmo Goodwitch", 1);
+        assertNotNull(witch);
+        d.advanceTo(2, Phase.MAIN1);
+        assertTrue(d.offer(0, now(d, deca), "inf_negate").isEmpty());
+    }
+
+    @Test
     void voidImaginationTakesAtMostSixFromTheDeck() {
         RealDuel d = clean(3);
         CardInstance voidIm = faceUp(d, "Void Imagination", 0);
