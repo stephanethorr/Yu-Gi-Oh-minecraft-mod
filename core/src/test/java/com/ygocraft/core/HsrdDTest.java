@@ -267,8 +267,8 @@ class HsrdDTest {
     void overloadBanishesFaceDownAndRecoversFromTheGrave() {
         RealDuel d = main();
         CardInstance overload = field(d, "PSY-Frame Overload", 0), cost = d.hand(DRIVER, 0), target = d.setCard("Jar of Greed", 1);
-        d.activate(0, overload, target);
-        finish(d);
+        d.activate(0, overload);
+        finish(d, cost, target);
         assertEquals(ZoneType.BANISHED, zone(d, cost));
         assertEquals(ZoneType.BANISHED, zone(d, target));
         assertFalse(now(d, target).isFaceUp(), "face verso");
@@ -292,5 +292,51 @@ class HsrdDTest {
         finish(d);
         assertEquals(ZoneType.GRAVEYARD, zone(d, o));
         assertFalse(d.canUse(0, o));
+    }
+
+    @Test
+    void zetaIgnoresDefensePosition() {
+        RealDuel d = turn(2);
+        emptyHand(d, 0);
+        emptyHand(d, 1);
+        CardInstance zeta = d.summonedMonster("PSY-Framelord Zeta", 0), t = d.grave(ELF, 1), reborn = d.hand("Monster Reborn", 1);
+        d.activate(1, reborn, t);
+        d.passAll();
+        finish(d);
+        d.advanceTo(3, Phase.MAIN1);
+        assertTrue(d.canUse(0, zeta));
+        now(d, t).setPosition(DEF);
+        assertFalse(d.canUse(0, zeta));
+    }
+
+    @Test
+    void framegearCanBeRevivedByACardEffect() {
+        RealDuel d = main();
+        CardInstance g = d.grave("PSY-Framegear Beta", 0), reborn = d.hand("Monster Reborn", 0);
+        d.activate(0, reborn, g);
+        finish(d);
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, g));
+    }
+
+    @Test
+    void gammaNeedsTwoZonesAndADriver() {
+        RealDuel d = theirTurn();
+        CardInstance delta = d.hand("PSY-Framegear Delta", 0);
+        d.activate(1, d.hand("Pot of Greed", 1));
+        d.windowFor(0);
+        assertFalse(d.canUse(0, delta), "aucun PSY-Frame Driver");
+    }
+
+    @Test
+    void overloadTargetCanBeItselfButNeverTheCostCard() {
+        RealDuel d = main();
+        CardInstance overload = field(d, "PSY-Frame Overload", 0), cost = d.monster(DRIVER, 0);
+        d.activate(0, overload);
+        for (int i = 0; i < 10 && d.decision() instanceof PendingDecision.SelectCards q; i++) {
+            assertFalse(q.candidates().contains(cost.uid) && q.min() == 1 && zone(d, cost) == ZoneType.BANISHED);
+            d.ok(q.player(), new Action.Select(java.util.List.of(q.candidates().contains(cost.uid) && zone(d, cost) != ZoneType.BANISHED ? cost.uid : overload.uid)));
+        }
+        finish(d);
+        assertEquals(ZoneType.BANISHED, zone(d, cost));
     }
 }

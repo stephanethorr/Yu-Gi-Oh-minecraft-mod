@@ -135,7 +135,8 @@ final class HsrdScriptsD {
                         .resolve(ctx -> { if (spellUp(ctx.source())) synchroNow(ctx, mine); }),
                 on("circuit_boost", EffectType.TRIGGER).optional().allowedInDamageStep()
                         .when((ctx, e) -> spellUp(ctx.source()) && e instanceof DuelEvent.PhaseChanged p
-                                && p.timing() == DamageStepTiming.START && fighter(ctx) != null)
+                                && p.timing() == DamageStepTiming.START && fighter(ctx) != null
+                                && !ctx.isRuleActive(RestrictionKind.NO_DISCARD_COSTS))
                         .cost(Cost.choose("ygocraft.select.discard_cost", ctx -> ctx.state().player(ctx.controller()).hand().stream()
                                 .filter(c -> c.data.isMonster() && psy(c) && c.data.monster().atk() > 0).toList(), 1, (ctx, l) -> {
                             ctx.setCostValue(ctx.effectiveAtk(l.getFirst()));
@@ -155,7 +156,7 @@ final class HsrdScriptsD {
                                         ctx.state().player(ctx.controller()).hand().stream(),
                                         ctx.state().player(ctx.controller()).monsters().stream().filter(CardInstance::isFaceUp))
                                 .filter(c -> c.data.isMonster() && psy(c)).toList(), 1, (ctx, l) -> ctx.banish(l.getFirst()))))
-                        .target(Targeting.exactly(1, (ctx, c) -> c.zone().isOnField() && c.zone() != ZoneType.OVERLAY))
+                        .target(Targeting.exactly(1, (ctx, c) -> c.zone().isOnField() && c.zone() != ZoneType.OVERLAY).chosenAfterCost())
                         .resolve(ctx -> {
                             CardInstance t = ctx.target(0);
                             if (spellUp(ctx.source()) && ctx.isStillValidTarget(t) && t.zone().isOnField()) ctx.banishFaceDown(t);

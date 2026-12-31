@@ -85,7 +85,8 @@ final class DocsScriptsD {
                 })),
                 on("raikiri", EffectType.IGNITION).oncePerTurn().destroysTargets().destroysSpellTraps(ctx -> true)
                         .threatensMonsters(com.ygocraft.engine.effect.EffectParts.MonsterThreat.TARGETED_MONSTER)
-                        .condition(ctx -> up(ctx.source()) && wings(ctx) > 0)
+                        .condition(ctx -> up(ctx.source()) && wings(ctx) > 0 && ctx.state().allCards().stream().anyMatch(c -> c.zone().isOnField()
+                                && c.zone() != ZoneType.OVERLAY && c.controller() == ctx.opponent()))
                         .target(Targeting.copying(ctx -> Targeting.upTo(Math.max(1, wings(ctx)),
                                 (c2, c) -> c.zone().isOnField() && c.zone() != ZoneType.OVERLAY && c.controller() == c2.opponent())))
                         .resolve(ctx -> ctx.destroyAll(ctx.targets().stream().filter(ctx::isStillValidTarget).toList())));

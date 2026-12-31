@@ -216,4 +216,30 @@ class DocsDTest {
         for (int i = 0; i < 20 && d.decision() instanceof PendingDecision.RespondWindow w; i++) d.ok(w.player(), new Action.Pass());
         assertEquals(2, ((PendingDecision.SelectCards) d.decision()).optionKeys().size());
     }
+
+    @Test
+    void raikiriSynchroSummonedWithABlackwingIsATuner() {
+        RealDuel d = main();
+        CardInstance gale = d.monster("Blackwing - Gale the Whirlwind", 0), bora = d.monster("Blackwing - Bora the Spear", 0);
+        CardInstance raikiri = extra(d, "Assault Blackwing - Raikiri the Rain Shower", 0);
+        procedure(d, 0, raikiri, gale, bora);
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, raikiri));
+        CardInstance next = extra(d, "Stardust Dragon", 0);
+        CardInstance kuri = d.monster("Kuriboh", 0);
+        procedure(d, 0, next, now(d, raikiri), kuri);
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, next), "Raikiri (7) Syntoniseur + Kuriboh (1)");
+    }
+
+    @Test
+    void eagleDoesNothingWhenSentByACardEffect() {
+        RealDuel d = main();
+        CardInstance eagle = d.deck(EAGLE, 0);
+        d.grave(VANISH, 0);
+        CardInstance decision = d.hand("Foolish Burial", 0);
+        d.activate(0, decision);
+        finish(d, eagle);
+        assertEquals(ZoneType.GRAVEYARD, zone(d, eagle));
+    }
 }
