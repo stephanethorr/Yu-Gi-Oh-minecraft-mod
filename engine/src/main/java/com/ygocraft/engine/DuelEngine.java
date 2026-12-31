@@ -5889,7 +5889,8 @@ public final class DuelEngine {
             }});
         }
         for (Object[] r : standbyReturns) {
-            if (r.length < 5 || r[4] == null) continue;
+            // un monstre qui bannit « jusqu'à votre Standby » (PSY-Framelord Omega) ne compte pas de tours
+            if (r.length < 5 || r[4] == null || ((CardInstance) r[4]).data.isMonster()) continue;
             out.add(new Object[]{r[4], (Runnable) () -> {
                 r[3] = (int) r[3] - 1;
                 if ((int) r[3] > 0) return;

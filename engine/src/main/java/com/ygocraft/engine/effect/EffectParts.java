@@ -36,10 +36,10 @@ public final class EffectParts {
 
         /** Coût sans choix qui bannit une carte : impayable si le joueur ne peut pas bannir (Chaos Hunter, Imperial Iron Wall). */
         static Cost banishing(Cost inner) {
-            return new Cost() {
-                public boolean canPay(EffectContext ctx) { return ctx.canBanish() && inner.canPay(ctx); }
-                public void pay(EffectContext ctx) { inner.pay(ctx); }
-            };
+            return guarded(inner, new Guard() {
+                public boolean canPay(EffectContext ctx) { return ctx.canBanish(); }
+                public CostChoice choice(EffectContext ctx) { return inner.choice(ctx); }
+            });
         }
 
         /**
