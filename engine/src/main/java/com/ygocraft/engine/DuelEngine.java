@@ -2638,7 +2638,11 @@ public final class DuelEngine {
         int tax = deckSpellTax(player, c, e);
         if (tax > 0 && deckSpells(player).size() < tax) return false;                       // Tyrant's Tantrum
         Ctx ctx = new Ctx(c, player, List.of());
-        return !searchForbidden(c, e) && !drawForbidden(player, c, e) && e.condition().test(ctx) && payable(e, ctx) && e.targeting().isSatisfiable(ctx);
+        if (searchForbidden(c, e) || drawForbidden(player, c, e) || !e.condition().test(ctx)) return false;
+        int lp = state.player(player).lifePoints(), due = effectTax(player);
+        if (due == 0) return payable(e, ctx) && e.targeting().isSatisfiable(ctx);
+        state.setLifePoints(player, lp - due);          // le coût se juge avec ce qui restera après la taxe (Gravity Dragon)
+        try { return payable(e, ctx) && e.targeting().isSatisfiable(ctx); } finally { state.setLifePoints(player, lp); }
     }
 
     /** Thunder King Rai-Oh, Mistake, Deck Lockdown : un effet qui cherche (hors déclenchement obligatoire) ne s'active pas. */
@@ -2800,7 +2804,7 @@ public final class DuelEngine {
             }
         }
 
-        if (e.type() != EffectType.CARD_ACTIVATION && c.data.isMonster() && state.player(player).pendulumScales().contains(c))
+        if (e.type() != EffectType.CARD_ACTIVATION && state.player(player).pendulumScales().contains(c))   // en zone Pendule, data = Magie
             pendulumEffects.add(new Object[]{state.turnNumber(), player, c});
         activatingFromMonsterZone = c.data.isMonster() && c.zone() == ZoneType.MONSTER_ZONE && e.type() != EffectType.CARD_ACTIVATION;
         int[] how = turnSummons.get(c.uid);                     // lu avant le coût : la carte peut quitter le Terrain
@@ -3472,7 +3476,7 @@ public final class DuelEngine {
         if (!fizzled && !effectNegated) destroyFragileTargets(link);
         events.add(new DuelEvent.ChainLinkResolved(link.number(), src.uid, fizzled));
         flushAdditions();
-        if (isCardActivation && src.zone().isOnField() && src.isFaceUp()
+        if (isCardActivation && src.zone().isOnField() && src.isFaceUp() && !(src.data.isMonster() && src.zone() == ZoneType.MONSTER_ZONE)   // Piège copié par un monstre (Rafflesia)
                 && (!staysOnField(src) || Integer.valueOf(src.incarnation()).equals(annulled.get(src.uid)))) {   // face verso : Malfunction
             moveCard(src, ZoneType.GRAVEYARD, -1);
         }

@@ -107,8 +107,9 @@ class BoshATest {
         assertTrue(d.offer(0, iris, "iris").isEmpty(), "1 fois par tour");
         CardInstance mst = d.setCard("Mystical Space Typhoon", 1);
         d.endTurn();
-        var offered = d.offer(1, mst);
-        if (offered.isPresent()) assertFalse(offered.get().targetCandidates().contains(time.uid), "Échelle non ciblable");
+        var offered = d.offer(1, mst).orElseThrow();
+        assertTrue(offered.targetCandidates().contains(iris.uid));
+        assertFalse(offered.targetCandidates().contains(time.uid), "Échelle non ciblable");
     }
 
     @Test
@@ -226,6 +227,9 @@ class BoshATest {
         d.e.state().setLifePoints(1, 400);
         CardInstance pot2 = d.hand("Pot of Greed", 1);
         assertFalse(d.canUse(1, pot2), "ne peut pas payer");
+        CardInstance solemn = d.setCard("Seven Tools of the Bandit", 1), trap = d.setCard("Mirror Force", 0);
+        d.e.state().setLifePoints(1, 1200);                        // 500 de taxe + 1000 de coût : trop
+        assertFalse(d.canUse(1, solemn));
     }
 
     @Test
@@ -312,8 +316,12 @@ class BoshATest {
         d.settle();
         assertEquals(ZoneType.GRAVEYARD, zone(d, hole));
         assertEquals(ZoneType.BANISHED, zone(d, skull));
-        CardInstance mirror = d.setCard("Mirror Force", 1);
-        assertFalse(d.e.state().card(sister.uid).zone() != ZoneType.MONSTER_ZONE);
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, raff), "Rafflesia reste");
+        d.settle();
+        CardInstance hole2 = d.hand("Dark Hole", 1);
+        d.activate(1, hole2);
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, sister), "protégée par Rafflesia");
     }
 
     @Test
@@ -467,6 +475,97 @@ class BoshATest {
         d.settle();
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, dm), "non affecté");
         assertNotEquals(ZoneType.MONSTER_ZONE, zone(d, weak), "pas Magicien");
+    }
+
+    @Test
+    void limitsAndRefusals() {
+        RealDuel d = main();                                        // Cyber Infinity : 1 fois par tour par Nova, Matériels transférés
+        CardInstance nova = d.monster("Cyber Dragon Nova", 0), nova2 = d.monster("Cyber Dragon Nova", 0);
+        CardInstance mat = d.hand("Beaver Warrior", 0);
+        d.e.state().moveCard(mat, ZoneType.OVERLAY, 0, nova.uid);
+        CardInstance inf = extra(d, "Cyber Dragon Infinity", 0), inf2 = extra(d, "Cyber Dragon Infinity", 0);
+        procedure(d, 0, inf, nova);
+        d.settle();
+        assertEquals(2100 + 400, d.atk(inf), "Nova + son Matériel");
+        assertFalse(tryProcedure(d, 0, inf2, nova2), "1 fois par tour");
+
+        d = main();                                                 // Pendulum Call après un Effet Pendule « Magician »
+        CardInstance oaf = scale(d, 0, "Oafdragon Magician", LEFT);
+        scale(d, 0, "Timegazer Magician", RIGHT);
+        CardInstance up = extra(d, "Stargazer Magician", 0);
+        up.setFaceUp(true);
+        CardInstance call = d.hand("Pendulum Call", 0);
+        d.hand("Beaver Warrior", 0);
+        onDeck(d, "Stargazer Magician", 0);
+        onDeck(d, "Timegazer Magician", 0);
+        assertTrue(d.canUse(0, call));
+        d.activate(0, oaf, "pend_recall");
+        choose(d, up);
+        assertFalse(d.canUse(0, call));
+
+        d = main();                                                 // Advent : pas de Sacrifice inutile, 1 par tour
+        CardInstance advent = d.hand("Odd-Eyes Advent", 0), gravity = d.hand("Odd-Eyes Gravity Dragon", 0);
+        d.hand("Performapal Kaleidoscorp", 0);
+        assertFalse(d.canUse(0, advent), "Niveau 6 < 7");
+        d.hand("Odd-Eyes Pendulum Dragon", 0);
+        d.hand("Odd-Eyes Advent", 0);
+        d.activate(0, advent);
+        choose(d, gravity);
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, gravity));
+
+        d = main();                                                 // Absolute posé sans Invocation Xyz : pas de successeur
+        CardInstance abs = d.monster("Odd-Eyes Absolute Dragon", 0);
+        extra(d, "Odd-Eyes Rebellion Dragon", 0);
+        CardInstance hole = d.hand("Dark Hole", 0);
+        d.activate(0, hole);
+        d.settle();
+        assertFalse(d.decision() instanceof PendingDecision.PlaceTrigger);
+        assertEquals(ZoneType.GRAVEYARD, zone(d, abs));
+
+        d = turn(3);                                                // Meteorburst ne peut plus attaquer après son effet
+        emptyHand(d, 0);
+        emptyHand(d, 1);
+        CardInstance time = scale(d, 0, "Timegazer Magician", RIGHT);
+        CardInstance tuner = d.monster("Nobledragon Magician", 0), other = d.monster("Gemini Elf", 0);
+        CardInstance odd = d.monster("Odd-Eyes Pendulum Dragon", 0);
+        CardInstance meteor = extra(d, "Odd-Eyes Meteorburst Dragon", 0);
+        d.synchro(0, meteor, tuner, other);
+        fire(d, meteor, time);
+        d.settle();
+        d.toBattle(3);
+        assertFalse(d.submit(0, new Action.DeclareAttack(meteor.uid, Action.DeclareAttack.DIRECT)).accepted());
+
+        d = turn(3);                                                // Beacon sans « Blue-Eyes » au Cimetière : 1 attaque
+        emptyHand(d, 0);
+        emptyHand(d, 1);
+        CardInstance a = d.grave("Blue-Eyes White Dragon", 0);
+        CardInstance b = d.grave("Blue-Eyes White Dragon", 0), c = d.grave("Blue-Eyes White Dragon", 0);
+        CardInstance beacon = d.hand("Beacon of White", 0);
+        d.activate(0, beacon, a);
+        d.settle();
+        d.e.state().moveCard(b, ZoneType.DECK, 0, -1);
+        d.e.state().moveCard(c, ZoneType.DECK, 0, -1);
+        d.toBattle(3);
+        d.ok(0, new Action.DeclareAttack(a.uid, Action.DeclareAttack.DIRECT));
+        d.settle();
+        assertFalse(d.submit(0, new Action.DeclareAttack(a.uid, Action.DeclareAttack.DIRECT)).accepted());
+    }
+
+    @Test
+    void blackIllusionNegatesEffectsAndProtectsInBattle() {
+        RealDuel d = turn(2);
+        emptyHand(d, 0);
+        emptyHand(d, 1);
+        CardInstance breaker = d.monster("Dark Magician", 0);
+        CardInstance trap = d.setCard("Black Illusion", 0);
+        CardInstance big = d.monster("Blue-Eyes White Dragon", 1);
+        d.toBattle(2);
+        d.ok(1, new Action.DeclareAttack(big.uid, breaker.uid));
+        d.windowFor(0);
+        d.activate(0, trap);
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, breaker));
+        assertEquals(7500, d.lp(0));
     }
 
     @Test
