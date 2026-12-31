@@ -2948,5 +2948,21 @@
   "ygocraft.ui.action.activate.blast_revenge": "1000 dommages",
   "ygocraft.option.type_fusion": "Fusion",
   "ygocraft.option.type_synchro": "Synchro",
-  "ygocraft.option.type_xyz": "Xyz"
+  "ygocraft.option.type_xyz": "Xyz",
+  "ygocraft.ui.action.activate.nin_guard": "Protéger Ninjas",
+  "ygocraft.ui.action.activate.nin_boost": "+1000 ATK",
+  "ygocraft.ui.action.activate.alphan_level": "Égaler Niveaux",
+  "ygocraft.ui.action.activate.alphan_reveal": "Révéler 3",
+  "ygocraft.ui.action.activate.carrier_dock": "Invoquer Xyz",
+  "ygocraft.ui.action.activate.carrier_combine": "Combiner",
+  "ygocraft.ui.action.activate.slayer_triple": "3 attaques",
+  "ygocraft.ui.action.activate.gram": "Détruire M/P",
+  "ygocraft.ui.action.activate.gram_quick": "Détruire M/P",
+  "ygocraft.ui.action.activate.gram_attach": "Attacher",
+  "ygocraft.ui.action.activate.aero": "Retourner",
+  "ygocraft.ui.action.activate.aero_quick": "Retourner",
+  "ygocraft.ui.action.activate.aero_attach": "Attacher",
+  "ygocraft.ui.action.activate.liger": "Détruire Monstre",
+  "ygocraft.ui.action.activate.liger_quick": "Détruire Monstre",
+  "ygocraft.ui.action.activate.liger_attach": "Attacher"
 }

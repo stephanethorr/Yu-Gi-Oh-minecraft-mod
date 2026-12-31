@@ -19,6 +19,8 @@ public final class SearchEffects {
             e(92746535L, "pend_luster_fetch"),   // Luster Pendulum
             e(24131534L, "pend_igknight"), e(61639289L, "pend_igknight"), e(97024987L, "pend_igknight"),   // Igknights
             e(24019092L, "pend_igknight"), e(50407691L, "pend_igknight"), e(96802306L, "pend_igknight"),
+            e(14541657L, "moon_search"),   // Twilight Ninja Shingetsu
+            e(12369277L, "blue_search"),   // Super Quantum Blue Layer
             e(79555535L, "phoenix_search"),   // Ignition Phoenix
             e(5929801L, "grave_fuzzy"),   // Raidraptor - Fuzzy Lanius
             e(30500113L, "grave_return"),   // Raidraptor - Return

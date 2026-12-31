@@ -770,6 +770,8 @@ public interface EffectContext {
     /** « Immediately after this card resolves, Xyz Summon … using those monsters » (Advanced Heraldry Art). */
     boolean xyzSummon(CardInstance xyz, List<CardInstance> materials, BattlePosition position);
     /** Invocation Xyz depuis l'Extra Deck avec une carte du Cimetière comme Matériel (Number 53: Heart-eartH). */
+    /** « Special Summon it by using that monster as material. (This is treated as an Xyz Summon.) » : monstre face recto, Xyz ou non. */
+    boolean xyzSummonOnMonster(CardInstance xyz, CardInstance base, BattlePosition position);
     boolean xyzSummonOver(CardInstance xyz, CardInstance material, BattlePosition position);
     /** « Special Summon from your Extra Deck … by using it as the Xyz Material » (Rank-Up-Magic) possible sur {@code base}. */
     boolean rankUpSummonable(CardInstance xyz, CardInstance base);

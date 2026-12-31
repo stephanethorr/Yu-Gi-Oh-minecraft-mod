@@ -1113,6 +1113,10 @@ public final class EffectParts {
         OPPONENT_CANNOT_SPECIAL_SUMMON,
         /** règle de la carte elle-même : insensible aux effets de toutes les autres cartes tant que le filtre (évalué avec elle) est vrai (Gravekeeper's Heretic) */
         UNAFFECTED_BY_ALL_OTHER_CARDS_IF,
+        /** « unaffected by card effects, except "X" cards » (Great Magnus) : la condition active l'immunité, le filtre désigne les cartes exemptées. */
+        UNAFFECTED_BY_OTHER_CARDS_EXCEPT,
+        /** « Your opponent cannot add cards from the Deck to the hand by card effects » (Great Magnus) : recherche et pioche. */
+        OPPONENT_CANNOT_ADD_FROM_DECK,
         /** les effets des monstres concernés activés depuis le Cimetière sont annulés (Gravekeeper's Shaman) */
         NEGATE_GRAVEYARD_MONSTER_EFFECTS,
         /** les cartes concernées ne sont pas détruites par les effets de l'adversaire du contrôleur de la carte source */
