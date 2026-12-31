@@ -250,7 +250,7 @@ final class DocsScriptsH {
 
         // Odd-Eyes Fusion
         add(r, 48144509L, on("activate", EffectType.CARD_ACTIVATION).hardOncePerTurn().specialSummons()
-                .condition(ctx -> !dragonFusions(ctx).isEmpty())
+                .condition(ctx -> !dragonFusions(ctx).isEmpty() || LobScripts.canFuse(ctx, DocsScriptsH::isDragon, false))
                 .resolve(DocsScriptsH::oddEyesFusion));
     }
 
@@ -290,7 +290,11 @@ final class DocsScriptsH {
 
     private static void oddEyesFusion(EffectContext ctx) {
         List<CardInstance> options = dragonFusions(ctx);
-        if (options.isEmpty()) return;
+        // sans « Odd-Eyes » utilisable dans l'Extra Deck : Fusion ordinaire (Chain Material et supports compris)
+        if (options.stream().allMatch(f -> extraOdd(ctx, f).isEmpty())) {
+            LobScripts.fuse(ctx, false, DocsScriptsH::isDragon, false);
+            return;
+        }
         CardInstance fusion = ctx.select("ygocraft.select.fusion_monster", options, 1, 1).getFirst();
         List<CardInstance> extra = extraOdd(ctx, fusion);
         List<CardInstance> pool = new ArrayList<>(handAndField(ctx, fusion));
@@ -308,13 +312,12 @@ final class DocsScriptsH {
             mats.add(ctx.select("ygocraft.select.fusion_materials", next, 1, 1).getFirst());
         }
         BattlePosition pos = ctx.choosePosition(fusion);
-        boolean fromExtra = mats.stream().anyMatch(extra::contains);
-        boolean ok;
-        if (fromExtra) {
-            ctx.lendFusionMaterials(mats.stream().filter(extra::contains).toList());
-            ok = ctx.fusionSummonExact(fusion, mats);
-        } else ok = ctx.fusionSummon(fusion, mats);
-        if (ok) ctx.summonedInPosition(fusion, pos);
+        java.util.Set<ZoneType> normal = java.util.Set.of(ZoneType.HAND, ZoneType.MONSTER_ZONE, ZoneType.EXTRA_DECK);
+        if (LobScripts.chainOr(ctx, fusion, mats, normal, chosen -> {
+            if (chosen.stream().noneMatch(extra::contains)) return ctx.fusionSummon(fusion, chosen);
+            ctx.lendFusionMaterials(chosen.stream().filter(extra::contains).toList());
+            return ctx.fusionSummonExact(fusion, chosen);
+        })) ctx.summonedInPosition(fusion, pos);
     }
 
     private static boolean completes(EffectContext ctx, CardInstance fusion, List<CardInstance> pool, List<CardInstance> extra,
