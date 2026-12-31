@@ -1440,7 +1440,8 @@ public final class DuelEngine {
 
     /** Road Synchron : « reduce this card's Level by 2 » pour certaines Invocations Synchro. */
     private int synchroLevel(CardInstance material, CardInstance synchro) {
-        int level = effectiveLevel(material);
+        int treated = counter(material, EffectContext.SYNCHRO_LEVEL_COUNTER + state.turnNumber());   // Mirror Resonator
+        int level = treated > 0 ? treated : effectiveLevel(material);
         return ownRuleAllows(material, EffectParts.RestrictionKind.SYNCHRO_LEVEL_MINUS_TWO, synchro) ? Math.max(1, level - 2) : level;
     }
 
@@ -8681,6 +8682,8 @@ public final class DuelEngine {
             if (!c.zone().isOnField() || !c.isFaceUp()) continue;
             if (canAttackMonstersInDefense(c)) out.add(new DuelView.Marker(c.uid, DuelView.Marker.ATTACKS_IN_DEFENSE, 1));
             if (!c.overlayUnits().isEmpty()) out.add(new DuelView.Marker(c.uid, DuelView.Marker.MATERIALS, c.overlayUnits().size()));
+            int treated = c.isFaceUp() ? counter(c, EffectContext.SYNCHRO_LEVEL_COUNTER + state.turnNumber()) : 0;
+            if (treated > 0) out.add(new DuelView.Marker(c.uid, DuelView.Marker.SYNCHRO_LEVEL, treated));
             if (c.geminiUnlocked()) out.add(new DuelView.Marker(c.uid, DuelView.Marker.GEMINI_ACTIVE, 1));
             if (canDeclareDirectAttack(c)) out.add(new DuelView.Marker(c.uid, DuelView.Marker.DIRECT_ATTACK, 1));
             Integer left = lingering.get(c.uid);
@@ -9759,6 +9762,10 @@ public final class DuelEngine {
 
         @Override public List<List<CardInstance>> synchroMaterialSets(CardInstance synchro) {
             return synchro.zone() == ZoneType.EXTRA_DECK && synchro.owner == controller ? synchroSets(controller, synchro) : List.of();
+        }
+
+        @Override public boolean synchroPossibleWith(CardInstance synchro, List<CardInstance> materials) {
+            return synchro.zone() == ZoneType.EXTRA_DECK && synchro.owner == controller && synchroFits(synchro, materials);
         }
 
         @Override public boolean specialSummonTreatedAsSynchro(CardInstance synchro, BattlePosition position) {

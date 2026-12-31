@@ -468,6 +468,7 @@ public final class DuelScreen extends Screen {
             case DuelView.Marker.DIRECT_ATTACK -> "\u2694LP";
             case DuelView.Marker.ATTACKS_IN_DEFENSE -> "\u2694";
             case DuelView.Marker.GEMINI_ACTIVE -> "\u2726";
+            case DuelView.Marker.SYNCHRO_LEVEL -> "\u2605" + m.value();
             case DuelView.Marker.BORROWED_TRIBUTE -> "\u2620";
             case DuelView.Marker.STORM_TRIBUTE -> "\u2694";
             case DuelView.Marker.BORROWED_MATERIAL -> "\u21C4";

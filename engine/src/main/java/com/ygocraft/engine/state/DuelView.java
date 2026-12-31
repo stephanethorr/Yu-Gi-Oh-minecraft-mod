@@ -59,6 +59,8 @@ public record DuelView(int viewer, int turnNumber, int turnPlayer, String phase,
         /** Gemini Invoqué Normalement une 2e fois : ses effets sont actifs. */
         public static final String MATERIALS = "materials";
         /** Monstre Xyz : nombre de Matériels attachés (ci-dessus) ; Gemini : voir ci-dessous. */
+        /** Niveau utilisé pour une Invocation Synchro ce tour (Mirror Resonator). */
+        public static final String SYNCHRO_LEVEL = "synchro_level";
         public static final String GEMINI_ACTIVE = "gemini_active";
         public static final String NO_TRIBUTE = "no_tribute";
         /** Carte de la main : son nom ne peut pas être Invoqué Normalement ce tour (Lion Emperor) ; la Pose reste permise. */
