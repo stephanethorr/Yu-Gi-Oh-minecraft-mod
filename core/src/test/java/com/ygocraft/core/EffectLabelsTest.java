@@ -33,7 +33,9 @@ class EffectLabelsTest {
             for (CardData c : RealDuel.catalog().all()) {
                 List<EffectDefinition> mine = RealDuel.scripts().effectsOf(c.id()).stream()
                         .filter(e -> PLAYER_ACTIVATED.contains(e.type())).toList();
-                if (mine.size() < 2) continue;
+                // une carte Pendule avec un effet de la main a toujours 2 boutons en main : « Activer (Échelle) » + le sien
+                boolean pendulumFromHand = c.isMonster() && c.monster().isPendulum() && mine.stream().anyMatch(EffectDefinition::activateFromHand);
+                if (mine.size() < 2 && !pendulumFromHand) continue;
                 for (EffectDefinition e : mine) {
                     String key = "ygocraft.ui.action.activate." + e.key();
                     if (!strings.has(key)) missing.add(lang + " : " + key + " (" + c.name() + ")");
