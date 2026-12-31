@@ -12,13 +12,6 @@ import static org.junit.jupiter.api.Assertions.*;
 class BoshELotTest {
     private static final String BLAST = "Bad Luck Blast", APO = "Forbidden Apocrypha";
 
-    private static RealDuel clean(int t) {
-        RealDuel d = turn(t);
-        emptyHand(d, 0);
-        emptyHand(d, 1);
-        return d;
-    }
-
     @Test
     void blastTakesHalfAtkThenInflictsTheSameOncePerTurn() {
         RealDuel d = clean(1);

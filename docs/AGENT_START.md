@@ -71,7 +71,7 @@ Lis `CLAUDE.md` en entier (court).
   joueur = copier `Bp01WireFuzzTest`, listes de cartes dans `core/src/test/resources/<lot>/` (jamais dans `docs/worklists`, supprimées).
 - Fin de lot : après les agents de cartes, lancer 2 agents « joueur », 1 « écran » (test client + captures) et 1 « fidélité »
   (raccourcis signalés) sur la branche fusionnée : ils ont trouvé une quinzaine de bugs que les suites vertes des lots ne voyaient pas.
-- Tests de cartes : `TdgsKit` (`turn`, `attack`, `fire`, `pick`, `option`, `emptyHand`, `procedure`, `normal`) évite de réécrire la mise en place ; une erreur de bots sans pile = `JAVA_TOOL_OPTIONS=-XX:-OmitStackTraceInFastThrow`.
+- Tests de cartes : `TdgsKit` (`clean(t)` = tour + mains vides, `revivable` = Xyz/Synchro au Cimetière qui peut revenir, `turn`, `attack`, `fire`, `pick`, `option`, `emptyHand`, `procedure`, `normal`) évite de réécrire la mise en place ; une erreur de bots sans pile = `JAVA_TOOL_OPTIONS=-XX:-OmitStackTraceInFastThrow`.
 - Lot complet en une commande : `tools/import-lot.py lot.txt > cartes.txt` (une ligne = arguments de SetImporter ; règle 16, câblage et pending-scripts compris). Découpe entre agents : regrouper par ARCHÉTYPE (les Duel Terminal en sont pleins), un `docs/worklists/lot-X.md` par agent + un fichier de consignes commité, prompts de 3 lignes, rapports de 20 lignes par message.
 - Suite locale : 10 classes par JVM environ (une JVM par classe coûtait ~1,5 s chacune) ; durées par classe dans `build/local-test/durations.txt`.
 - Flip : la résolution a lieu après la Damage Step, `ctx.attacker()` est vide (retenir l'attaquant sur `PositionChanged`). Choisir une position en différé = un `TRIGGER`, pas `atNextEndPhase`.

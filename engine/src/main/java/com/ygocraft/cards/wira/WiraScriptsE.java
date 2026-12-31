@@ -14,6 +14,7 @@ import com.ygocraft.engine.effect.EffectDefinition;
 import com.ygocraft.engine.effect.EffectParts.CardFilter;
 import com.ygocraft.engine.effect.EffectParts.Cost;
 import com.ygocraft.engine.effect.EffectParts.DamageThreat;
+import com.ygocraft.engine.effect.EffectParts.EventListener;
 import com.ygocraft.engine.effect.EffectParts.MonsterThreat;
 import com.ygocraft.engine.effect.EffectParts.RestrictionKind;
 import com.ygocraft.engine.effect.EffectParts.Targeting;
@@ -130,7 +131,7 @@ final class WiraScriptsE {
 
         // The Phantom Knights of Break Sword
         add(r, 62709239L,
-                on("pk_break", IGNITION).oncePerTurn().destroysTargets()
+                on("pk_break", IGNITION).oncePerTurn().destroysTargets().threatensMonsters(MonsterThreat.TARGETED_MONSTER)
                         .condition(ctx -> up(ctx.source()))
                         .cost(Cost.detach(1))
                         .target(Targeting.oneEach((ctx, c) -> c.zone().isOnField() && c.controller() == ctx.controller(),
@@ -204,8 +205,7 @@ final class WiraScriptsE {
         // Phantom Knights' Fog Blade
         add(r, 25542642L,
                 on("activate", CARD_ACTIVATION).allowedInDamageStep()
-                        .condition(ctx -> ctx.state().damageTiming() == null)
-                        .target(Targeting.exactly(1, (ctx, c) -> up(c) && ctx.isEffectMonster(c)))
+                                                .target(Targeting.exactly(1, (ctx, c) -> up(c) && ctx.isEffectMonster(c)))
                         .resolve(ctx -> link(ctx)),
                 rule("fog_negate", RestrictionKind.NEGATES_EFFECTS, WiraScriptsE::linked),
                 rule("fog_bind", RestrictionKind.CANNOT_ATTACK, WiraScriptsE::linked),
@@ -335,9 +335,17 @@ final class WiraScriptsE {
                             ctx.sendToGraveyard(ctx.select("ygocraft.select.send_to_grave", found, 1, 1).getFirst());
                             ctx.shuffleDeck(ctx.controller());
                         }),
+                // « this card destroyed an opponent's monster by battle this turn » : noté au moment du combat (un Jeton disparaît)
+                on("rr_trib_kill", CONTINUOUS).onEvent(EventListener.evenIfNegated((ctx, e) -> {
+                    if (!(e instanceof DuelEvent.CardDestroyed d) || !d.byBattle()) return;
+                    CardInstance v = ctx.departed(d.uid()), self = ctx.source();
+                    if (v != null && ctx.controllerWhenItLeftTheField(v) != ctx.controller() && ctx.battleDestroyerOf(v) != null
+                            && ctx.battleDestroyerOf(v).uid == self.uid && up(self))
+                        ctx.setCardCounter(self, "rr_kill", ctx.state().turnNumber());
+                })),
                 on("rr_trib_search", IGNITION).hardOncePerTurn()
                         .condition(ctx -> up(ctx.source()) && ctx.state().phase() == Phase.MAIN2
-                                && ctx.destroyedByBattleThisTurn(ctx.source()).stream().anyMatch(v -> v.owner != ctx.controller()) && !deck(ctx, WiraScriptsE::quickRum).isEmpty())
+                                && ctx.cardCounter(ctx.source(), "rr_kill") == ctx.state().turnNumber() && !deck(ctx, WiraScriptsE::quickRum).isEmpty())
                         .resolve(ctx -> {
                             search(ctx, deck(ctx, WiraScriptsE::quickRum));
                             ctx.restrictThisTurn(RestrictionKind.CONTROLLER_CANNOT_SPECIAL_SUMMON_MATCHING, (c2, c) -> !raptor(c));

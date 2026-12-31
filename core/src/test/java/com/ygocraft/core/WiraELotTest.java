@@ -24,22 +24,9 @@ class WiraELotTest {
     private static final String MIMIC = "Raidraptor - Mimicry Lanius", RISE = "Raidraptor - Rise Falcon",
             BLAZE = "Raidraptor - Blaze Falcon", REVOLUTION = "Raidraptor - Revolution Falcon", DM = "Dark Magician";
 
-    private static RealDuel clean(int t) {
-        RealDuel d = turn(t);
-        emptyHand(d, 0);
-        emptyHand(d, 1);
-        return d;
-    }
-
     private static void press(RealDuel d, int p, CardInstance c, String key, CardInstance... targets) {
         d.activate(p, c, key, targets);
         d.settle();
-    }
-
-    private static CardInstance properly(RealDuel d, String name, int p) {
-        CardInstance c = d.grave(name, p);
-        c.markProperlySummoned();
-        return c;
     }
 
     private static CardInstance cur(RealDuel d, CardInstance c) { return d.e.state().card(c.uid); }
@@ -311,7 +298,7 @@ class WiraELotTest {
         d.monster(BOOTS, 0);
         CardInstance xyz = extra(d, BREAK, 0);
         assertFalse(tryProcedure(d, 0, xyz, d.onField(0, CLOAK), d.onField(0, BOOTS)), "pas d'Xyz ordinaire");
-        CardInstance dead = properly(d, RISE, 0), up = extra(d, REVOLUTION, 0);
+        CardInstance dead = revivable(d, RISE, 0), up = extra(d, REVOLUTION, 0);
         press(d, 0, rum, "activate", dead);
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, up), "l'effet d'une Rank-Up-Magic reste permis");
     }
@@ -436,11 +423,141 @@ class WiraELotTest {
     @Test
     void soulShaveForceHalvesLpAndRanksUpByTwo() {
         RealDuel d = clean(1);
-        CardInstance soul = d.hand(SOUL, 0), rise = properly(d, RISE, 0), up = extra(d, REVOLUTION, 0);
+        CardInstance soul = d.hand(SOUL, 0), rise = revivable(d, RISE, 0), up = extra(d, REVOLUTION, 0);
         int lp = d.lp(0);
         press(d, 0, soul, "activate", rise);
         assertEquals(lp - lp / 2, d.lp(0));
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, up));
         assertEquals(ZoneType.OVERLAY, zone(d, rise));
+    }
+
+    // ------------------------------------------------------------------ cas limites
+
+    @Test
+    void revivedKnightsOfBreakSwordAreLevel4AndOnlyDarkMayFollow() {
+        RealDuel d = clean(1);
+        CardInstance a = d.monster(CLOAK, 0), b = d.monster(BOOTS, 0), sword = extra(d, BREAK, 0);
+        procedure(d, 0, sword, a, b);
+        d.settle();
+        CardInstance hole = d.setCard("Dark Hole", 0);
+        d.activate(0, hole, "activate");
+        d.toTrigger(sword);
+        var t = (com.ygocraft.engine.decision.PendingDecision.PlaceTrigger) d.decision();
+        d.ok(0, new Action.Activate(sword.uid, t.trigger().effectKey(), java.util.List.of(a.uid, b.uid)));
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, a));
+        CardInstance reborn = d.hand("Monster Reborn", 0);
+        d.grave("Gemini Elf", 1);
+        assertFalse(d.canUse(0, reborn) && d.offer(0, reborn, "activate").orElseThrow().targetCandidates()
+                .contains(d.e.state().player(1).graveyard().getFirst().uid), "seulement TÉNÈBRES ce tour");
+        CardInstance force = extra(d, FORCE, 0);
+        procedure(d, 0, force, cur(d, a), cur(d, b));
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, force), "Niveau 3 + 1 = 4 : Matériels d'un Rang 4");
+    }
+
+    @Test
+    void secondGlovesXyzInTheSameTurnGetsNothing() {
+        RealDuel d = clean(1);
+        CardInstance g = d.monster(GLOVES, 0), m = d.monster(CLOAK, 0), xyz = extra(d, BREAK, 0);
+        procedure(d, 0, xyz, g, m);
+        d.settle();
+        CardInstance g2 = d.monster(GLOVES, 0), m2 = d.monster(BOOTS, 0), xyz2 = extra(d, BREAK, 0);
+        procedure(d, 0, xyz2, g2, m2);
+        d.settle();
+        assertEquals(2000, d.atk(cur(d, xyz2)));
+    }
+
+    @Test
+    void spearIsSilentWhenNoKnightIsTargeted() {
+        RealDuel d = clean(1);
+        CardInstance spear = d.setCard(SPEAR, 0), dm = d.monster(DM, 0), book = d.hand("Book of Moon", 1);
+        press(d, 0, spear, "activate");
+        d.endTurn();
+        int lp = d.lp(1);
+        press(d, 1, book, "activate", dm);
+        assertEquals(lp, d.lp(1));
+    }
+
+    @Test
+    void lastStrixStopsTheOpponentsBattleDamage() {
+        RealDuel d = clean(3);
+        CardInstance strix = d.monster(STRIX, 0), dm = d.monster(DM, 0), elf = d.monster("Beaver Warrior", 1);
+        extra(d, RISE, 0);
+        press(d, 0, strix, "rr_strix_call");
+        int lp = d.lp(1);
+        attack(d, dm, elf);
+        d.passAll();
+        d.settle();
+        assertEquals(lp, d.lp(1));
+    }
+
+    @Test
+    void callIsOncePerTurnAndNeedsASameNameCopy() {
+        RealDuel d = clean(1);
+        CardInstance m = d.monster(MIMIC, 0), c1 = d.hand(CALL, 0), c2 = d.hand(CALL, 0);
+        assertFalse(d.canUse(0, c1), "aucune copie");
+        d.deck(MIMIC, 0);
+        d.deck(MIMIC, 0);
+        press(d, 0, c1, "activate", m);
+        assertFalse(d.canUse(0, c2), "1 « Raidraptor - Call » par tour");
+    }
+
+    @Test
+    void soulShaveNeedsARankUpTarget() {
+        RealDuel d = clean(1);
+        CardInstance soul = d.hand(SOUL, 0);
+        revivable(d, RISE, 0);
+        extra(d, CANNON, 0);
+        assertFalse(d.canUse(0, soul), "Rang 4 + 2 = 6, pas 8");
+    }
+
+    @Test
+    void cannonWipeCannotBeAnswered() {
+        RealDuel d = clean(3);
+        CardInstance rise = d.summonedMonster(RISE, 0), big = d.monster("Blue-Eyes White Dragon", 1);
+        CardInstance doom = d.setCard(DOOM, 0), cannon = extra(d, CANNON, 0);
+        CardInstance mirror = d.setCard("Mystical Space Typhoon", 1);
+        attack(d, rise, big);
+        d.passAll();
+        d.settle();
+        d.activate(0, doom, "activate", rise);
+        d.passAll();
+        fire(d, cannon);
+        d.assertNeverOffered(1, mirror);
+        assertEquals(ZoneType.GRAVEYARD, zone(d, mirror));
+    }
+
+    @Test
+    void tributeLaniusSearchLocksNonRaidraptorSpecialSummons() {
+        RealDuel d = clean(3);
+        CardInstance t = d.monster(TRIBUTE, 0), victim = d.monster("Beaver Warrior", 1), doom = d.deck(DOOM, 0);
+        d.monster("Gemini Elf", 1);
+        attack(d, t, victim);
+        d.passAll();
+        d.settle();
+        d.ok(0, new Action.NextPhase());
+        d.settle();
+        press(d, 0, t, "rr_trib_search");
+        CardInstance reborn = d.hand("Monster Reborn", 0);
+        d.grave(DM, 0);
+        assertFalse(d.canUse(0, reborn));
+    }
+
+    @Test
+    void tributeLaniusCountsADestroyedToken() {
+        RealDuel d = clean(2);
+        CardInstance goat = d.setCard("Scapegoat", 1), t = d.monster(TRIBUTE, 0);
+        d.deck(DOOM, 0);
+        d.activate(1, goat, "activate");
+        d.settle();
+        CardInstance token = d.e.state().player(1).monsters().getFirst();
+        d.endTurn();
+        attack(d, t, token);
+        d.passAll();
+        d.settle();
+        d.ok(0, new Action.NextPhase());
+        d.settle();
+        assertTrue(d.canUse(0, t), "le Jeton détruit compte");
     }
 }
