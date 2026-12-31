@@ -47,7 +47,8 @@ final class DocsScriptsE {
         // Nekomata : la recherche a lieu en End Phase (effet différé, sans chaîne).
         card(r, 5506791L, protect("target", RestrictionKind.CANNOT_BE_TARGETED_BY_OPPONENT),
                 protect("destroy", RestrictionKind.CANNOT_BE_DESTROYED_BY_OPPONENT_EFFECT),
-                summonedSelf("nekomata").resolve(ctx -> ctx.atEndPhase(end -> search(end, c -> majespecter(c)))));
+                summonedSelf("nekomata").resolve(ctx -> ctx.atEndPhase(hook ->
+                        hook.applyOutsideChain(end -> search(end, c -> majespecter(c))))));
         summonSearch(r, 31991800L, c -> c.data.isMonster());    // Bunbuku
         summonSearch(r, 68395509L, c -> c.data.isSpell());      // Yata
         summonSearch(r, 94784213L, c -> c.data.isTrap());       // Kyubi
