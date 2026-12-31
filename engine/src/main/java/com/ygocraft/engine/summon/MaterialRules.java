@@ -852,7 +852,7 @@ public final class MaterialRules {
 
     /** « Cannot be used as an Xyz Material for an Xyz Summon » (Number 95). */
     private static boolean noXyzMaterial(CardData m) { return m.text().contains("Cannot be used as an Xyz Material for an Xyz Summon")
-            || m.text().contains("Cannot be used as material for an Xyz Summon"); }
+            || m.text().contains("Cannot be used as material for an Xyz Summon."); }   // « …, except … » : ONLY_FOR_XYZ_OF et le script
 
     /** Avec le Rang actuel du Matériel (réduit par Yellow-Bellied Oni). */
     public static boolean xyzOver(CardData xyz, CardData material, int rank) {
