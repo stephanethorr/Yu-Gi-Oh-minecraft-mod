@@ -253,8 +253,8 @@ final class BoshScriptsB {
 
     // ------------------------------------------------------------------ Vassaux
 
-    private static List<CardInstance> bigGrave(EffectContext ctx) {
-        return in(me(ctx).graveyard(), c -> c.data.isMonster() && !c.data.monster().isXyz() && c.data.monster().level() >= 5);
+    private static List<CardInstance> bigGrave(EffectContext ctx) {   // Spirit Elimination : lu par l'aide
+        return ctx.banishableGraveyardMonsters((x, c) -> !c.data.monster().isXyz() && !c.data.monster().isLink() && c.data.monster().level() >= 5);
     }
 
     private static List<CardInstance> setCards(EffectContext ctx) {
@@ -516,11 +516,13 @@ final class BoshScriptsB {
         var link = ctx.respondingTo();
         if (link == null) return false;
         var card = link.source().data;
-        // activation d'une carte Magie/Piège, ou effet d'un monstre (un effet de Magie/Piège déjà sur le Terrain ne compte pas)
-        return link.effect().type() == EffectType.CARD_ACTIVATION || card.isMonster();
+        // activation d'une carte Magie/Piège, ou effet d'un monstre (ni effet de Magie/Piège déjà sur le Terrain, ni effet Pendule)
+        return link.effect().type() == EffectType.CARD_ACTIVATION || card.isMonster() && !inPendulumZone(link.source());
     }
 
-    private static boolean sameKind(CardInstance c, CardData card) {
+    private static boolean sameKind(CardInstance c, com.ygocraft.engine.chain.ChainLink link) {
+        CardData card = link.source().data;
+        if (card.isMonster() && link.effect().type() == EffectType.CARD_ACTIVATION) return c.data.isSpell();   // échelle Pendule = Magie
         return card.isMonster() ? c.data.isMonster() : card.isSpell() ? c.data.isSpell() : c.data.isTrap();
     }
 
@@ -576,6 +578,10 @@ final class BoshScriptsB {
                             int atk = Math.max(0, other.data.monster().atk());
                             if (ctx.destroy(other)) ctx.modifyStatsUntil(mine, atk, 0, EffectContext.Until.END_OF_TURN);
                         }).build(),
+                on("follow_turned", EffectType.CONTINUOUS).onEvent((ctx, e) -> {
+                    if (e instanceof DuelEvent.PositionChanged p && p.uid() + 1 == ctx.cardCounter(ctx.source(), LINK)
+                            && !ctx.state().card(p.uid()).isFaceUp()) ctx.setCardCounter(ctx.source(), LINK, 0);   // lien perdu (EDOPro : RESET_TURN_SET)
+                }).build(),
                 on("follow_broken", EffectType.TRIGGER).allowedInDamageStep()
                         .when((ctx, e) -> ctx.source().zone().isOnField() && ctx.source().isFaceUp()
                                 && e instanceof DuelEvent.CardMoved m && m.from() == ZoneType.MONSTER_ZONE && m.to() != ZoneType.MONSTER_ZONE
@@ -629,16 +635,21 @@ final class BoshScriptsB {
                 }).build());
 
         // Ultimate Providence
-        add(r, 38891741L, on("activate", EffectType.CARD_ACTIVATION)
+        add(r, 38891741L, on("activate", EffectType.CARD_ACTIVATION).threatensMonsters(EffectParts.MonsterThreat.NEGATED_MONSTER)
                 .condition(BoshScriptsB::providenceTarget)
                 .cost(Cost.choose("ygocraft.select.discard_cost", ctx -> ctx.respondingTo() == null ? List.of()
-                                : in(me(ctx).hand(), c -> c != ctx.source() && sameKind(c, ctx.respondingTo().source().data)), 1,
+                                : in(me(ctx).hand(), c -> c != ctx.source() && sameKind(c, ctx.respondingTo())), 1,
                         (ctx, chosen) -> chosen.forEach(ctx::discard)))
-                .resolve(ctx -> ctx.negateActivation(ctx.respondingTo())).build());
+                .resolve(ctx -> {
+                    var link = ctx.respondingTo();
+                    ctx.negateActivation(link);
+                    // un effet activé depuis la main : la carte est aussi détruite (le moteur ne détruit que sur le Terrain)
+                    if (link.source().zone() == ZoneType.HAND) ctx.sendToGraveyard(link.source());
+                }).build());
 
         // Hi-Speed Re-Level
         add(r, 15555120L, on("activate", EffectType.CARD_ACTIVATION)
-                .cost(Cost.choose("ygocraft.select.banish_cost", ctx -> in(me(ctx).graveyard(), c -> speedroid(ctx, c)
+                .cost(Cost.choose("ygocraft.select.banish_cost", ctx -> in(ctx.banishableGraveyardMonsters((x, m) -> true), c -> speedroid(ctx, c)
                                 && me(ctx).monsters().stream().anyMatch(m -> synchroOfOtherLevel(ctx, m, c.data.monster().level()))), 1,
                         (ctx, chosen) -> chosen.forEach(c -> {
                             ctx.setCostValue(c.data.monster().level());
