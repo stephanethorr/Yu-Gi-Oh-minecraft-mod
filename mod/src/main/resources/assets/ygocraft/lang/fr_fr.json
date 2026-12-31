@@ -2902,5 +2902,16 @@
   "ygocraft.select.opponent_picks": "Choisissez la carte que votre adversaire ajoute à sa main",
   "ygocraft.select.stack_attribute": "Choisissez 1 monstre (TERRE, EAU, FEU puis VENT)",
   "ygocraft.select.special_summon_optional": "Vous pouvez Invoquer Spécialement 1 Magicien TÉNÈBRES",
-  "ygocraft.option.opponent_grave": "Cimetière adverse"
+  "ygocraft.option.opponent_grave": "Cimetière adverse",
+  "ygocraft.select.scale_negate": "Annuler cet effet et détruire cette carte Pendule ?",
+  "ygocraft.select.rex_option": "Choisissez un effet",
+  "ygocraft.select.rex_where": "Mélanger dans le Deck une carte d'où ?",
+  "ygocraft.option.rex_again": "Attaquer de nouveau (perçant)",
+  "ygocraft.option.rex_shuffle": "Mélanger 1 carte adverse dans le Deck (+100 ATK)",
+  "ygocraft.option.rex_hand": "De sa main (au hasard)",
+  "ygocraft.option.rex_field": "De son Terrain",
+  "ygocraft.select.face_off": "Placer ou Invoquer la carte choisie ?",
+  "ygocraft.option.pendulum_zone": "Placer dans la Zone Pendule",
+  "ygocraft.select.forge_summon": "Invoquer Spécialement 1 \"Dracossassin\" ou \"Dracoroi\" du Deck ?",
+  "ygocraft.ui.action.activate.supercell_draw": "Recycler 5"
 }

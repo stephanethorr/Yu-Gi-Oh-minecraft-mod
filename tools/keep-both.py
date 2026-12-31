@@ -15,6 +15,12 @@ def solve(path, m):
     ours, base, theirs = m[1], m[2], m[3]
     if not base:
         return comma(path, ours) + theirs
+    # dernier élément d'une liste Java (« e(…)   // note ») : les deux côtés lui ajoutent une virgule puis leurs lignes
+    code = lambda l: l.split('//')[0].strip().rstrip(',')
+    o, b, t = (x.rstrip('\n').split('\n') for x in (ours, base, theirs))
+    if path.endswith('.java') and len(b) == 1 and code(b[0]).endswith(')') and code(o[0]) == code(b[0]) == code(t[0]):
+        o[-1] = re.sub(r'^(.*?[^\s,]),?(\s*//.*)?$', lambda x: x[1] + ',' + (x[2] or ''), o[-1])
+        return '\n'.join(o + t[1:]) + '\n'
     head = base.rstrip('\n').rstrip(',')
     if ours.startswith(head) and theirs.startswith(head):
         return comma(path, ours) + theirs[len(head):].lstrip(',').lstrip('\n')

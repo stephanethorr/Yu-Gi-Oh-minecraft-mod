@@ -2503,7 +2503,7 @@ public final class DuelEngine {
         for (int uid : new int[]{pendingAttack[0], pendingAttack[1]}) {
             CardInstance c = uid == Action.DeclareAttack.DIRECT ? null : state.card(uid);
             if (c != null && c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp() && c.controller() != player
-                    && (hasOwnRule(c, kind) && !effectsNegated(c) || flyingRule(c, kind))) return true;   // Scrap Fist
+                    && (restricted(c, kind) || flyingRule(c, kind))) return true;   // Scrap Fist, Dinomic Powerload
         }
         return false;
     }
@@ -2841,6 +2841,7 @@ public final class DuelEngine {
                     int zone = scaleZone >= 0 && ps.spellTrapZone(scaleZone) == null ? scaleZone : freePendulumZone(player);
                     moveCard(c, ZoneType.SPELL_TRAP_ZONE, zone, player);
                     c.setTurnPlaced(state.turnNumber());
+                    events.add(new DuelEvent.PendulumScaleActivated(c.uid, player, zone));
                     scaleZone = -1;
                 } else {
                     moveCard(c, ZoneType.SPELL_TRAP_ZONE, ps.freeSpellTrapZone(), player);
@@ -3458,6 +3459,7 @@ public final class DuelEngine {
                 Ctx rctx = new Ctx(src, link.controller(), targets, answers).expect(link.targetUids(), link.targetIncarnations());
                 rctx.costValue = costValues.getOrDefault(link.number(), 0);
                 if (diceProtects(link, rctx)) effectNegated = true;                          // Archfiends : dé de protection
+                else if (!proof && negatedByTargetedScale(link, rctx)) effectNegated = true;   // Échelles Dinomist
                 else if (!proof && coinNegates(link, rctx)) effectNegated = true;            // Ms. Judge
                 else {
                     rctx.eventsAtStart = events.size();            // le dé de protection n'empêche pas une question de l'effet (Bark of Dark Ruler)
@@ -3768,6 +3770,8 @@ public final class DuelEngine {
     /** Propriété de la carte elle-même (où qu'elle soit) : « cannot be negated ». */
     private boolean cannotBeNegated(CardInstance c) {
         return hasOwnRule(c, EffectParts.RestrictionKind.CANNOT_BE_NEGATED) || negationProof(c)
+                || c.zone().isOnField() && anyDeclares(EffectParts.RestrictionKind.ACTIVATIONS_AND_EFFECTS_CANNOT_BE_NEGATED)
+                && restricted(c, EffectParts.RestrictionKind.ACTIVATIONS_AND_EFFECTS_CANNOT_BE_NEGATED)
                 || c.data.isTrap() && c.data.trapType() == com.ygocraft.engine.card.TrapType.NORMAL
                 && restricted(c, EffectParts.RestrictionKind.NORMAL_TRAPS_CANNOT_BE_NEGATED);
     }
@@ -5020,6 +5024,8 @@ public final class DuelEngine {
         return s != null && s[2] == 1;
     }
 
+    private final Map<Integer, int[]> addedAttacks = new HashMap<>();   // uid → {incarnation, tour, attaques en plus}
+
     private int attacksAllowed(CardInstance atk) {
         if (restricted(atk, EffectParts.RestrictionKind.ATTACKS_ALL_MONSTERS)) {    // Asura Priest : chaque monstre une fois
             Set<Integer> done = attackedTargets.getOrDefault(atk.uid, Set.of());
@@ -5062,6 +5068,8 @@ public final class DuelEngine {
                 base = Math.max(base, (int) state.player(eq.controller()).graveyard().stream()
                         .filter(g -> ownRuleAllows(eq, EffectParts.RestrictionKind.EQUIPPED_ATTACKS_PER_GRAVE_MATCH, g)).count());
             }
+        int[] more = addedAttacks.get(atk.uid);                                 // Chimeratech Rampage Dragon
+        if (more != null && more[0] == atk.incarnation() && more[1] == state.turnNumber()) base += more[2];
         int[] x = extraAttacks.get(atk.uid);                                    // Combination Attack (pas cumulé, comme EDOPro)
         return x != null && x[0] == atk.incarnation() && x[1] == state.turnNumber() ? Math.max(base, 1 + x[2]) : base;
     }
@@ -5225,6 +5233,9 @@ public final class DuelEngine {
                 && s.controller() != victim.controller()) ? subs.getFirst().controller() : victim.controller();
     }
 
+    /** Joueur dont l'effet détruit en ce moment ({@code -1} : au combat ou hors destruction) — « by your opponent's card effect ». */
+    private int guardDestroyer = -1;
+
     private boolean optionalGuard(CardInstance guard, CardInstance m) {
         if (canHostInstead(guard, m)) return true;
         if (guard.equippedToUid() != null && guard.equippedToUid() == m.uid                     // Underground Arachnid
@@ -5233,6 +5244,8 @@ public final class DuelEngine {
         for (EffectDefinition e : effectsOf(guard))
             if (e.restriction() != null && (e.restriction().kind() == EffectParts.RestrictionKind.OPTIONAL_DESTROYED_INSTEAD
                     || e.restriction().kind() == EffectParts.RestrictionKind.OPTIONAL_DESTROYED_INSTEAD_BY_EFFECT
+                    || e.restriction().kind() == EffectParts.RestrictionKind.SCALE_SAVES_FIELD_FROM_OPPONENT && guardDestroyer != guard.controller()
+                            && !restricted(guard, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_EFFECT)
                     || e.restriction().kind() == EffectParts.RestrictionKind.SENT_INSTEAD_OF_LONE_MONSTER && destroyGroup.size() <= 1
                     || e.restriction().kind() == EffectParts.RestrictionKind.SENT_INSTEAD_OF_ONE_DESTRUCTION && destroyGroup.size() <= 1
                             && !bothBattlersDie()
@@ -5343,6 +5356,10 @@ public final class DuelEngine {
             state.player(m.controller()).monsters().forEach(x -> out.addAll(x.overlayUnits()));   // Xyz Territory
         if (m.zone().isOnField() && m.isFaceUp() && !effectsNegated(m) && hasOwnRule(m, EffectParts.RestrictionKind.MAY_REMOVE_COUNTER_INSTEAD)
                 && counter(m, spentCounter(m)) > 0) out.add(m);                  // BOXer, Kyoutou Waterfront
+        if (m.zone().isOnField() && m.isFaceUp() && anyDeclares(EffectParts.RestrictionKind.SCALE_SAVES_FIELD_FROM_OPPONENT))
+            for (CardInstance guard : state.player(m.controller()).pendulumScales())        // Dinomist : toute carte du Terrain
+                if (guard != m && !destroyGroup.contains(guard) && !declinedScales.contains(guard.uid)
+                        && hasOwnRule(guard, EffectParts.RestrictionKind.SCALE_SAVES_FIELD_FROM_OPPONENT) && optionalGuard(guard, m)) out.add(guard);
         if (m.zone() != ZoneType.MONSTER_ZONE) return out;
         if (battle && deckBanishGuard(m) instanceof CardInstance kingdom) out.add(kingdom);   // Toon Kingdom (effets : destroyTogether)
         if (m.isFaceUp() && restricted(m, EffectParts.RestrictionKind.GRANTS_DETACH_INSTEAD)) out.addAll(m.overlayUnits());   // Maestroke
@@ -5367,7 +5384,7 @@ public final class DuelEngine {
             if (guard.isFaceUp() && hasOwnRule(guard, EffectParts.RestrictionKind.SENT_INSTEAD_OF_DESTRUCTION_GROUP) && optionalGuard(guard, m)
                     && !out.contains(guard)) out.add(guard);
         for (CardInstance guard : state.player(m.controller()).pendulumScales())    // Yosenju Shinchu L : « destroy this card instead »
-            if (!destroyGroup.contains(guard) && !declinedScales.contains(guard.uid) && optionalGuard(guard, m) && !out.contains(guard))
+            if (guard != m && !destroyGroup.contains(guard) && !declinedScales.contains(guard.uid) && optionalGuard(guard, m) && !out.contains(guard))
                 out.add(guard);
         for (int p = 0; p < 2; p++)                                                 // Sinister Yorishiro : des deux côtés
             for (CardInstance guard : state.player(p).spellTraps())
@@ -6583,6 +6600,34 @@ public final class DuelEngine {
                 return true;
             }
         }
+        return false;
+    }
+
+    /** Échelle Dinomist : « you can » annuler un effet qui cible une autre carte protégée, puis détruire l'Échelle. */
+    private boolean negatedByTargetedScale(ChainLink link, Ctx rctx) {
+        var kind = EffectParts.RestrictionKind.OPTIONAL_NEGATES_TARGETING_THEN_DESTROYED;
+        if (link.targetUids().isEmpty() || !anyDeclares(kind)) return false;
+        for (int p = 0; p < 2; p++)
+            for (CardInstance scale : List.copyOf(state.player(p).pendulumScales())) {
+                String used = "scale_negate:" + scale.uid + ":" + scale.incarnation();
+                if (!mayDeclare(scale, kind) || effectsNegated(scale) || rctx.usedWhileFaceUp(used)) continue;
+                Ctx own = new Ctx(scale, scale.controller(), List.of());
+                boolean covered = false;
+                for (int i = 0; i < link.targetUids().size() && !covered; i++) {
+                    CardInstance t = state.card(link.targetUids().get(i));
+                    boolean same = link.targetIncarnations().size() <= i || t != null && t.incarnation() == link.targetIncarnations().get(i);
+                    if (t == null || t == scale || !same || !t.zone().isOnField() || !t.isFaceUp() || t.controller() != scale.controller()) continue;
+                    covered = effectsOf(scale).stream().anyMatch(e -> e.restriction() != null && e.restriction().kind() == kind
+                            && e.restriction().affected().test(own, t));
+                }
+                if (!covered || rctx.chooseOption(scale.controller(), "ygocraft.select.scale_negate",
+                        List.of("ygocraft.option.yes", "ygocraft.option.no")) != 0) continue;
+                new Ctx(scale, scale.controller(), List.of()).markUsedWhileFaceUp(used);
+                annulScale(link);
+                events.add(new DuelEvent.ActivationNegated(link.number(), link.source().uid, scale.controller(), -1));
+                new Ctx(scale, scale.controller(), List.of()).destroy(scale);
+                return true;
+            }
         return false;
     }
 
@@ -9048,6 +9093,13 @@ public final class DuelEngine {
             shieldFromOtherCards(c);
         }
 
+        @Override public boolean destroyIgnoringShield(CardInstance c) {
+            Integer had = foreverShields.remove(c.uid);
+            boolean done = destroy(c);
+            if (!done && had != null) foreverShields.put(c.uid, had);
+            return done;
+        }
+
         @Override public void shieldFromOtherCards(CardInstance c) {
             silentMutation = true;
             if (c.zone() == ZoneType.MONSTER_ZONE) foreverShields.put(c.uid, c.incarnation());
@@ -9233,8 +9285,11 @@ public final class DuelEngine {
             for (int p = 0; p < 2; p++)
                 for (CardInstance guard : List.copyOf(state.player(p).pendulumScales())) {
                     if (exposed.contains(guard) || destroyGroup.contains(guard)) continue;
-                    List<CardInstance> saved = exposed.stream().filter(m -> m.zone() == ZoneType.MONSTER_ZONE
-                            && m.controller() == guard.controller() && optionalGuard(guard, m)).toList();
+                    guardDestroyer = controller;
+                    boolean fieldWide = hasOwnRule(guard, EffectParts.RestrictionKind.SCALE_SAVES_FIELD_FROM_OPPONENT);
+                    List<CardInstance> saved = exposed.stream().filter(m -> (m.zone() == ZoneType.MONSTER_ZONE || fieldWide && m.zone().isOnField())
+                            && m != guard && m.controller() == guard.controller() && optionalGuard(guard, m)).toList();
+                    guardDestroyer = -1;
                     if (saved.isEmpty()) continue;
                     if (mayAsk() && select(p, "ygocraft.select.destroy_instead", List.of(guard), 0, 1).isEmpty()) {
                         declinedScales.add(guard.uid);
@@ -9358,7 +9413,9 @@ public final class DuelEngine {
                 savedByDeckBanish(one);
                 if (one.isEmpty()) return false;
             }
+            guardDestroyer = controller;
             List<CardInstance> subs = equipSubstitutes(c, false);       // Y-Dragon Head : l'Union est détruite à sa place
+            guardDestroyer = -1;
             boolean may = mayDecline(c);                                        // « you can … instead »
             boolean optional = may || allOptional(c, subs);
             boolean askUnion = !subs.isEmpty() && (subs.size() > 1 || optional) && mayAsk();   // sinon (règle, coût) : d'office
@@ -13348,6 +13405,17 @@ public final class DuelEngine {
         @Override public void noBattlePhaseThisTurn() { silentMutation = true; noBattlePhaseTurn = state.turnNumber(); }
 
         @Override public void skipNextTurn(int player) { silentMutation = true; skippedTurns.add(player); }
+
+        @Override public void addAttacksThisTurn(CardInstance c, int n) {
+            int[] old = addedAttacks.get(c.uid);
+            int had = old != null && old[0] == c.incarnation() && old[1] == state.turnNumber() ? old[2] : 0;
+            addedAttacks.put(c.uid, new int[]{c.incarnation(), state.turnNumber(), had + n});
+        }
+
+        @Override public void addToExtraDeckFaceUp(CardInstance c) {
+            DuelEngine.this.moveCard(c, ZoneType.EXTRA_DECK, -1);
+            c.setFaceUp(true);
+        }
 
         @Override public boolean setFromHand(CardInstance c) { return setFromHandOnto(c, c.controller()); }
 

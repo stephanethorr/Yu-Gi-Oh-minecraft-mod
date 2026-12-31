@@ -2902,5 +2902,16 @@
   "ygocraft.select.opponent_picks": "Choose the card your opponent adds to their hand",
   "ygocraft.select.stack_attribute": "Choose 1 monster (EARTH, WATER, FIRE then WIND)",
   "ygocraft.select.special_summon_optional": "You may Special Summon 1 DARK Spellcaster",
-  "ygocraft.option.opponent_grave": "Opponent's GY"
+  "ygocraft.option.opponent_grave": "Opponent's GY",
+  "ygocraft.select.scale_negate": "Negate this card effect and destroy this Pendulum card?",
+  "ygocraft.select.rex_option": "Choose an effect",
+  "ygocraft.select.rex_where": "Shuffle a card from where?",
+  "ygocraft.option.rex_again": "Attack again in a row (piercing)",
+  "ygocraft.option.rex_shuffle": "Shuffle 1 opponent card into the Deck (+100 ATK)",
+  "ygocraft.option.rex_hand": "From their hand (at random)",
+  "ygocraft.option.rex_field": "From their field",
+  "ygocraft.select.face_off": "Place or Special Summon the picked card?",
+  "ygocraft.option.pendulum_zone": "Place in the Pendulum Zone",
+  "ygocraft.select.forge_summon": "Special Summon 1 \"Dracoslayer\" or \"Dracoverlord\" from the Deck?",
+  "ygocraft.ui.action.activate.supercell_draw": "Recycle + draw"
 }

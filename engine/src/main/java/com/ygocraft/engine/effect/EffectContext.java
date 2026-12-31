@@ -983,6 +983,10 @@ public interface EffectContext {
      * EDOPro ; ne se cumule pas avec « attaquer deux fois »).
      */
     void allowAttackAgain(CardInstance c);
+    /** « gains N additional attack(s) during each Battle Phase this turn » (Chimeratech Rampage Dragon). */
+    void addAttacksThisTurn(CardInstance c, int n);
+    /** « add it to your Extra Deck face-up » : un Monstre Pendule, d'où qu'il vienne. */
+    void addToExtraDeckFaceUp(CardInstance c);
 
     /** « can attack the same monster again » : une attaque de plus ce tour, sur cette cible seulement. */
     void attackAgainOnly(CardInstance attacker, CardInstance target);
@@ -1013,6 +1017,8 @@ public interface EffectContext {
 
     /** « It is unaffected by other cards' effects » : tant qu'elle reste cette carte sur le Terrain (Trifortressops). */
     void shieldFromOtherCards(CardInstance c);
+    /** La destruction retardée de l'effet qui a posé cette immunité l'ignore (Dinomist Rush, EDOPro IGNORE_IMMUNE). */
+    boolean destroyIgnoringShield(CardInstance c);
 
     /**
      * « A, then B » quand B demande un choix qui dépend de A (Helping Robo for Combat : piocher, puis remettre une carte de

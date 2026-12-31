@@ -134,4 +134,24 @@ final class TdgsKit {
     }
 
     static void setLifePoints(RealDuel d, int p, int value) { d.e.state().setLifePoints(p, value); }
+
+    /** Ouvre une fenêtre de réponse à l'adversaire du joueur 0 (Main Phase ouverte : on passe à la phase suivante). */
+    static void opponentWindow(RealDuel d) {
+        if (d.decision() instanceof PendingDecision.OpenGameState) d.ok(d.e.state().turnPlayer(), new Action.NextPhase());
+        d.windowFor(1 - d.e.state().turnPlayer());
+    }
+
+    /** Passe les fenêtres et répond à toutes les questions : les cartes prévues si proposées, sinon (ou boutons) le 1er choix. */
+    static void answer(RealDuel d, CardInstance... picks) {
+        java.util.List<Integer> wanted = new java.util.ArrayList<>(Arrays.stream(picks).map(x -> x.uid).toList());
+        for (int i = 0; i < 20; i++) {
+            d.passAll();
+            if (!(d.decision() instanceof PendingDecision.SelectCards q)) return;
+            var chosen = q.optionKeys().isEmpty() ? wanted.stream().filter(q.candidates()::contains).limit(q.max()).toList()
+                    : java.util.List.of(0);
+            if (chosen.size() < q.min()) chosen = q.candidates().subList(0, q.min());
+            wanted.removeAll(chosen);
+            d.ok(q.player(), new Action.Select(chosen));
+        }
+    }
 }
