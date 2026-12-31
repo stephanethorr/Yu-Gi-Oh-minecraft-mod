@@ -8,11 +8,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 /** Dimension of Chaos : fuzz joueur (protocole réseau), lots croisés deux à deux — tout ce qui est proposé doit être accepté. */
-class DocsWireFuzzTest {
+class DocsWireFuzzTest { // autres paires : DocsWireFuzz2Test (une JVM par classe)
     private static final String[] COMMON = {"Dark Hole", "Mystical Space Typhoon", "Raigeki Break", "Monster Reborn", "Book of Moon",
             "Mirror Force", "Pot of Greed", "Mystic Tomato", "Ring of Destruction", "Snatch Steal", "Polymerization", "Foolish Burial"};
 
-    private static void play(long seed, String a, String b) {
+    static void play(long seed, String a, String b) {
         List<CardData> main = new ArrayList<>(), extra = new ArrayList<>();
         for (String lot : new String[]{a, b})
             for (CardData c : Bp01WireFuzzTest.lot("docs/lot-" + lot)) (c.isExtraDeck() ? extra : main).add(c);
@@ -30,6 +30,4 @@ class DocsWireFuzzTest {
 
     @Test void lotsAE() { play(3_100_000, "A", "E"); }
     @Test void lotsBF() { play(3_200_000, "B", "F"); }
-    @Test void lotsCG() { play(3_300_000, "C", "G"); }
-    @Test void lotsDH() { play(3_400_000, "D", "H"); }
 }

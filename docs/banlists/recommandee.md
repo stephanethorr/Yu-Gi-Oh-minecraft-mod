@@ -1,6 +1,6 @@
-# Liste conseillée — jusqu'à Dimension of Chaos (novembre 2015)
+# Liste conseillée — jusqu'à Breakers of Shadow (mars 2016)
 
-Liste refaite à la fin de chaque extension terminée (dernière relecture : SDSE → DOCS ; seules les cartes nouvelles ont été relues). Elle part des listes officielles de l’époque
+Liste refaite à la fin de chaque extension terminée (dernière relecture : YGLD → YZ08 ; seules les cartes nouvelles ont été relues). Elle part des listes officielles de l’époque
 (2004-2006) et les adapte avec ce qu'on sait aujourd'hui de la force des cartes. Il y a moins de cartes qu'à l'époque,
 donc chaque carte qui pioche, retire ou vole pèse plus lourd. Elle s'applique toute seule (voir la fin du fichier).
 
@@ -204,6 +204,9 @@ sont refusés en duel. Les joueurs qui en ont sont prévenus à leur connexion.
 | Majespecter Unicorn - Kirin (DOCS) | Effet Rapide répétable qui renvoie un monstre adverse en main : empêche de garder un Terrain ; interdite en vrai plus tard. |
 | Brilliant Fusion (CORE) | Fusion dont les Matériels viennent du Deck : remplit le Cimetière et le terrain d'une seule carte ; limitée en vrai. |
 | Chicken Game (CORE) | Magie de Terrain qui pioche à répétition pour des LP et annule les dommages du plus faible en LP ; limitée en vrai. |
+| Performapal Monkeyboard (BOSH) | Échelle qui cherche une carte Performapal : moteur Pendule répété ; limitée puis interdite en vrai. |
+| Performapal Pendulum Sorcerer (BOSH) | Détruit deux de vos cartes pour en chercher deux Performapal : avantage sans fin ; interdite en vrai plus tard. |
+| Domain of the True Monarchs (SR01) | Blocage : avec un monstre Invoqué par Sacrifice et aucun Extra Deck, l'adversaire ne peut plus rien Invoquer de l'Extra Deck. |
 
 ## Semi-limitées (2 exemplaires)
 
@@ -231,6 +234,8 @@ sont refusés en duel. Les joueurs qui en ont sont prévenus à leur connexion.
 
 ## Extensions relues sans changement
 
+- **Yugi's Legendary Decks à ZEXAL Volume 8 (2015-2016)** : sauf Monkeyboard, Pendulum Sorcerer et Domain of the True
+  Monarchs, rien qui bloque le jeu.
 - **SDSE à Dimension of Chaos (2015)** : sauf PSY-Framelord Omega et Majespecter Unicorn - Kirin, rien qui bloque le jeu.
 - **WSUP à Clash of Rebellions, Dragons of Legend 2 (2015)** : sauf Brilliant Fusion et Chicken Game, rien qui bloque le
   jeu ni ne boucle avec ce pool.

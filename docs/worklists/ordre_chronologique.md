@@ -5,23 +5,25 @@ Produit spécial sans aucune carte nouvelle à sa date : ne pas le créer, retir
 Consigne du propriétaire (2026-12-23) : UNE SEULE liste (lots parallèles : tranches contiguës). Prendre toujours la PREMIÈRE ligne, spéciale ou classique, dans
 l'ordre de sortie TCG ; ne jamais avancer les classiques d'un côté et les spéciaux de l'autre. Une ligne validée (CI verte) est SUPPRIMÉE.
 
-Déjà dans le mod : tout ce qui est sorti jusqu'au 2015-11-05 (Dimension of Chaos).
+Déjà dans le mod : tout ce qui est sorti jusqu'au 2016-03-01 (Breakers of Shadow, ZEXAL Volume 8).
 
 Source : API YGOPRODeck (`cardsets.php`, relevé du 2026-12-31), nombre de cartes entre parenthèses. Prix et règles : `CLAUDE.md`, règle 16.
 Avant une ligne, vérifier qu'elle n'est pas déjà importée sous un autre nom ou un autre code. Plusieurs petites lignes voisines = un seul lot.
 
 ## Liste
 
-- [ ] 2015-11-12 · YGLD · Yugi's Legendary Decks (126)
-- [ ] 2015-12-03 · SDMP · Master of Pendulum Structure Deck (43)
-- [ ] 2015-12-10 · DOCS · Dimension of Chaos: Special Edition (4)
-- [ ] 2016-01-09 · BOSH · Breakers of Shadow Sneak Peek Participation Card (1)
-- [ ] 2016-01-14 · BOSH · Breakers of Shadow (100)
-- [ ] 2016-01-18 · JUMP · Weekly Shonen Jump January 2016 membership promotional card (1)
-- [ ] 2016-01-28 · SR01 · Emperor of Darkness Structure Deck (41)
-- [ ] 2016-02-11 · WIRA · Wing Raiders (60)
-- [ ] 2016-02-25 · BOSH · Breakers of Shadow: Special Edition (4)
-- [ ] 2016-03-01 · YZ08 · Yu-Gi-Oh! ZEXAL Volume 8 promotional card (1)
+- [ ] 2016-03-17 · PGL3 · Premium Gold: Infinite Gold (100)
+- [ ] 2016-03-18 · OP01 · OTS Tournament Pack 1 (27)
+- [ ] 2016-04-05 · YF09 · Yu-Gi-Oh! 5D's Volume 9 promotional card (1)
+- [ ] 2016-04-14 · MIL1 · Millennium Pack (48)
+- [ ] 2016-04-20 · JUMP · Weekly Shonen Jump April 2016 membership promotional card (1)
+- [ ] 2016-04-30 · SHVI · Shining Victories Sneak Peek Participation Card (1)
+- [ ] 2016-05-05 · SHVI · Shining Victories (100)
+- [ ] 2016-05-26 · YS16 · Starter Deck: Yuya (43)
+- [ ] 2016-06-16 · SHVI · Shining Victories: Special Edition (4)
+- [ ] 2016-07-01 · JMPS · WSJ Jump Pack Fall 2016 promotional card (1)
+- [ ] 2016-07-04 · JUMP · Weekly Shonen Jump July 2016 membership promotional card (1)
+- [ ] 2016-07-07 · SR02 · Rise of the True Dragons Structure Deck (41)
 
 Ensuite, ajouter les lignes suivantes (API `cardsets.php`), Liens compris. Le portage ne vient qu'une fois toutes les cartes faites.
 

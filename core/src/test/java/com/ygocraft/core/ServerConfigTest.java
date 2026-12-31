@@ -157,6 +157,9 @@ class ServerConfigTest {
             assertEquals(1, c.banlist().maxCopies(47594939L, 3), "And the Band Played On limitée (blocage)");
             assertEquals(1, c.banlist().maxCopies(7394770L, 3), "Brilliant Fusion limitée");
             assertEquals(1, c.banlist().maxCopies(67616300L, 3), "Chicken Game limitée");
+            assertEquals(1, c.banlist().maxCopies(17330916L, 3), "Performapal Monkeyboard limitée");
+            assertEquals(1, c.banlist().maxCopies(47075569L, 3), "Performapal Pendulum Sorcerer limitée");
+            assertEquals(1, c.banlist().maxCopies(84171830L, 3), "Domain of the True Monarchs limitée (blocage)");
         }
     }
 

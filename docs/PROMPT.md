@@ -23,7 +23,7 @@ CONSIGNES DU PROPRIÉTAIRE (2026-12-30) :
   propriétaire parle parfois directement aux agents : avant de fusionner, relis les nouveaux commits de leur branche.
 - Montre-lui des CAPTURES de tout ce qui se voit (lignes dans .github/ci-show-screenshots.txt, décodées du journal CI).
 
-CI : le job « mod » est découpé (serveur + 3 lots client) ; dernier run 23 min (durées rééquilibrées depuis). Durée suivante à comparer à 23 min.
+CI : le job « mod » est découpé (serveur + 3 lots client) ; dernier run de main 23 min (durées rééquilibrées depuis). Durée suivante à comparer à 23 min.
 Suite locale complète : `tools/local-test.sh --parallel`, ~74 min sur 4 cœurs (10942 tests) ; lance-la en arrière-plan sur l'arbre FINAL (fusion dans un worktree si une suite tourne déjà).
 À FAIRE : corriger ce que le propriétaire signale après avoir essayé les nouveautés (ROADMAP case 29). Il a aussi montré de
 l'intérêt pour d'autres moyens d'aller au Royaume des Ombres (plus tard, seulement s'il le demande).
@@ -34,8 +34,7 @@ PARALLÈLE : d'autres sessions du propriétaire peuvent pousser sur main pendant
 LIMITE DE SESSIONS : un agent peut être créé mais refusé au démarrage ; lui envoyer un message quand un autre finit.
 LIMITE DE 5 H : 4 agents sur 8 coupés au dernier lot ; lancer les cartes en deux vagues de 4, et relancer les coupés par send_message.
 AMÉLIORATIONS (propriétaire, 2026-12-31) : CHAQUE agent en livre une petite (vitesse, tokens, aide partagée), voir AGENT_CONSIGNES.
-Idées en attente : aide commune `synchroNow` (copiée 3 fois), aides Kaiju/Kozmo hors des lots, aide « poser une Échelle » dans TdgsKit,
-test « resolve » dans RealDuel, DocsWireFuzzTest trop lent (~110 s, viser < 90 s).
+Idées en attente : aide commune `synchroNow` (copiée 3 fois), aides Kaiju/Kozmo hors des lots, aide « poser une Échelle » dans TdgsKit.
 
 EFFETS (priorité) : teste comme un joueur et dis comment ça rend à l'écran (effet proposé, cibles, bouton, depuis la
 main ET le Cimetière). Un effet du Cimetière s'active en cliquant la carte ET avec le bouton en bas à gauche.
