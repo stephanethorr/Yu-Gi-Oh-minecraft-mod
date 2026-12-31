@@ -2704,5 +2704,19 @@
   "ygocraft.ui.action.activate.tierra": "Appliquer",
   "ygocraft.option.number_0": "0",
   "ygocraft.select.kaiju_counters": "Compteurs Kaiju à retirer de VOTRE carte (le reste de l'adverse) ?",
-  "ygocraft.ui.pick.kaiju": "Sacrifice adverse (%s / %s), ou Confirmer : sur votre Terrain"
+  "ygocraft.ui.pick.kaiju": "Sacrifice adverse (%s / %s), ou Confirmer : sur votre Terrain",
+  "ygocraft.select.declare_level_one_to_eight": "Déclarez un Niveau (1 à 8)",
+  "ygocraft.select.shuffle_three": "Choisissez 3 cartes « D/D » à mélanger dans le Deck",
+  "ygocraft.select.resources_search": "Ajouter 2 monstres « D/D » du Deck à votre main ?",
+  "ygocraft.select.equip_monster": "Choisissez le monstre à équiper à cette carte",
+  "ygocraft.option.level_1": "Niveau 1",
+  "ygocraft.ui.action.activate.gate_fetch": "Chercher D/D",
+  "ygocraft.ui.action.activate.swamp_fusion": "Invoc. Fusion",
+  "ygocraft.ui.action.activate.witch_curse": "Détruire",
+  "ygocraft.ui.action.activate.errors_void": "Annuler Pièges",
+  "ygocraft.ui.action.activate.contract_recruit": "Chercher Pendule",
+  "ygocraft.ui.action.activate.kali_wipe": "Détruire M/P",
+  "ygocraft.ui.action.activate.kali_reset": "Poser Contrat",
+  "ygocraft.ui.action.activate.swirl_fusion": "Invoc. Fusion",
+  "ygocraft.ui.action.activate.grave_swirl": "Invoquer D/D"
 }

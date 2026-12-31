@@ -4531,6 +4531,9 @@ public final class DuelEngine {
         }
         state.setBattleStep(BattleStep.DAMAGE);
         setTiming(DamageStepTiming.START);
+        for (Object[] h : List.copyOf(phaseHooks))                        // à chaque Damage Step du tour (Super Rush Headlong)
+            if ("damage_start".equals(h[1]) && (int) h[0] == state.turnNumber())
+                asEffectOf((int) h[3], () -> ((EffectParts.Resolution) h[4]).resolve(new Ctx((CardInstance) h[2], (int) h[3], List.of())));
         if (!forcedBattle && sealedAttack != attackSerial && straightAttack != attackSerial && openWindow("damage_start", state.turnPlayer(), Flow.DAMAGE_START)) return;
         beforeDamageCalculation();
     }
@@ -6573,6 +6576,11 @@ public final class DuelEngine {
 
     /** Dimensionhole : le monstre revient dans sa zone, dans la même position. */
     private void returnMonstersAtStandby() {
+        for (Object[] h : List.copyOf(phaseHooks)) {                     // « during the next Standby Phase » (D/D/D Wave King Caesar)
+            if (!"standby".equals(h[1]) || (int) h[0] >= state.turnNumber()) continue;
+            phaseHooks.remove(h);
+            asEffectOf((int) h[3], () -> ((EffectParts.Resolution) h[4]).resolve(new Ctx((CardInstance) h[2], (int) h[3], List.of())));
+        }
         for (Object[] r : List.copyOf(standbySummons)) {                 // Revival Jam
             if ((int) r[2] != state.turnPlayer() || (int) r[4] >= state.turnNumber()) continue;
             standbySummons.remove(r);
@@ -6931,7 +6939,7 @@ public final class DuelEngine {
     }
 
     private boolean ruleActive(EffectParts.RestrictionKind kind) {
-        if (kind == EffectParts.RestrictionKind.NO_SEARCH                        // Mistaken Arrest : temporaire
+        if ((kind == EffectParts.RestrictionKind.NO_SEARCH || kind == EffectParts.RestrictionKind.EFFECT_DAMAGE_TO_RECOVERY)   // temporaires (Mistaken Arrest, D/D/D Rebel King Leonidas)
                 && floatingRestrictions.stream().anyMatch(f -> f[1] == kind && (int) f[0] >= state.turnNumber())) return true;
         if (!anyDeclares(kind)) return false;
         for (CardInstance src : state.allCards()) {
@@ -7813,6 +7821,9 @@ public final class DuelEngine {
     private final Map<Integer, int[]> scaleOverrides = new HashMap<>();
 
     /** Échelle Pendule actuelle (« pend_scale4 » : l'Échelle devient 4 tant que sa condition est vraie). */
+    /** « Increase / Reduce this card's Pendulum Scale by N » (D/D Savant) : uid → {incarnation, décalage}, tant qu'il reste là. */
+    private final Map<Integer, int[]> scaleShifts = new HashMap<>();
+
     private int scaleOf(CardInstance c) {
         int[] set = scaleOverrides.get(c.uid);
         if (set != null && set[0] == c.incarnation() && set[1] == state.turnNumber() && inPendulumZone(c)
@@ -7820,7 +7831,9 @@ public final class DuelEngine {
         if (inPendulumZone(c) && !effectsNegated(c))
             for (EffectDefinition e : effectsOf(c))
                 if (e.key().equals(PEND + "scale4") && e.condition().test(new Ctx(c, c.controller(), List.of()))) return 4;
-        return c.printedCard().monster().pendulumScale();
+        int[] shift = scaleShifts.get(c.uid);
+        return c.printedCard().monster().pendulumScale()
+                + (shift != null && shift[0] == c.incarnation() && inPendulumZone(c) && !effectsNegated(c) ? shift[1] : 0);
     }
 
     private List<EffectDefinition> allEffectsOf(CardInstance c) {
@@ -9246,6 +9259,14 @@ public final class DuelEngine {
             return n;
         }
 
+        @Override public void atNextStandbyPhase(EffectParts.Resolution r) {
+            phaseHooks.add(new Object[]{state.turnNumber(), "standby", source, controller, deferred(r)});
+        }
+
+        @Override public void atDamageStepStartsThisTurn(EffectParts.Resolution r) {
+            phaseHooks.add(new Object[]{state.turnNumber(), "damage_start", source, controller, deferred(r)});
+        }
+
         @Override public void atStartOfBattlePhase(EffectParts.Resolution r) {
             phaseHooks.add(new Object[]{state.turnNumber(), "battle_start", source, controller, deferred(r)});
         }
@@ -9564,6 +9585,12 @@ public final class DuelEngine {
         }
 
         @Override public int pendulumScale(CardInstance c) { return scaleOf(c); }
+
+        @Override public void shiftPendulumScale(CardInstance c, int delta) {
+            silentMutation = true;
+            int[] old = scaleShifts.get(c.uid);
+            scaleShifts.put(c.uid, new int[]{c.incarnation(), delta + (old != null && old[0] == c.incarnation() ? old[1] : 0)});
+        }
 
         @Override public void setPendulumScaleThisTurn(CardInstance c, int scale, boolean lostIfNegated) {
             silentMutation = true;
@@ -10173,6 +10200,20 @@ public final class DuelEngine {
         @Override public List<CardInstance> synchroMaterialCards(CardInstance synchro) {
             return synchroMaterials.getOrDefault(synchro.uid, List.of()).stream().map(m -> state.card(m[0])).filter(java.util.Objects::nonNull).toList();
         }
+
+        @Override public boolean fusionSummonSendingOrBanishing(CardInstance fusion, List<CardInstance> materials) {
+            if (fusion.zone() != ZoneType.EXTRA_DECK || fusion.owner != controller || prohibited(fusion) || materials.isEmpty()
+                    || new HashSet<>(materials).size() != materials.size() || summonProcedureOf(fusion.data) != null) return false;
+            for (CardInstance m : materials) {
+                boolean own = (m.zone() == ZoneType.MONSTER_ZONE || m.zone() == ZoneType.HAND) && m.controller() == controller;
+                boolean inGrave = m.zone() == ZoneType.GRAVEYARD && m.owner == controller && canBanishFromGraveyard(controller) && !noBanishing();
+                if (!m.data.isMonster() || !own && !inGrave) return false;
+            }
+            if (!com.ygocraft.engine.summon.MaterialRules.fusion(fusion.data, materials.stream().map(this::materialData).toList())) return false;
+            banishGraveMaterials = true;
+            try { return procedureSummon(fusion, materials, SummonType.FUSION); } finally { banishGraveMaterials = false; }
+        }
+        private boolean banishGraveMaterials;
 
         @Override public boolean fusionSummonBanishingFromFieldOrGraveyard(CardInstance fusion, List<CardInstance> materials) {
             if (fusion.zone() != ZoneType.EXTRA_DECK || fusion.owner != controller || prohibited(fusion)
@@ -12596,7 +12637,7 @@ public final class DuelEngine {
                 shuffleDeck(1);
             } else for (CardInstance m : materials) {
                 ruleMaterials = type != SummonType.FUSION && type != SummonType.RITUAL;
-                moveCard(m, type == SummonType.RITUAL && m.zone() == ZoneType.GRAVEYARD ? ZoneType.BANISHED : materialsTo, -1);
+                moveCard(m, (type == SummonType.RITUAL || banishGraveMaterials) && m.zone() == ZoneType.GRAVEYARD ? ZoneType.BANISHED : materialsTo, -1);
                 ruleMaterials = false;
                 if (type == SummonType.RITUAL && m.zone() == ZoneType.GRAVEYARD)       // Ascending Soul, Dawn of the Herald
                     tributedFor.put(m.uid, new int[]{m.incarnation(), monster.uid});

@@ -172,6 +172,8 @@ public interface EffectContext {
     int pendulumScale(CardInstance c);
     /** « … Pendulum Scale becomes N until the end of this turn » ({@code lostIfNegated} : perdu si ses effets sont annulés). */
     void setPendulumScaleThisTurn(CardInstance c, int scale, boolean lostIfNegated);
+    /** « Increase / Reduce this card's Pendulum Scale by N » : permanent tant que la carte reste en Zone Pendule (perdu si annulée). */
+    void shiftPendulumScale(CardInstance c, int delta);
     /** Genre d'Invocation de ce monstre (l'exemplaire présent) si elle a eu lieu ce tour-ci, sinon null. */
     com.ygocraft.engine.summon.SummonType summonTypeThisTurn(CardInstance c);
     /** Nombre de règles / effets qui permettent à ce monstre d'attaquer directement (Yosenju Kama 2). */
@@ -1195,6 +1197,10 @@ public interface EffectContext {
 
     /** Effet différé, appliqué une fois à la fin de la Battle Phase de CE tour (ou au début de la Main Phase 2 / End Phase s'il n'y en a pas). */
     void atEndOfBattlePhase(EffectParts.Resolution r);
+    /** « … during the next Standby Phase » (de n'importe quel joueur), sans chaîne. */
+    void atNextStandbyPhase(EffectParts.Resolution r);
+    /** Exécuté au début de CHAQUE Damage Step du reste de ce tour, sans chaîne : la résolution vérifie le combat en cours. */
+    void atDamageStepStartsThisTurn(EffectParts.Resolution r);
 
     /** Effet différé, appliqué une fois au début de l'End Phase de CE tour (prévu pendant l'End Phase : à sa fin). */
     void atEndPhase(EffectParts.Resolution r);
@@ -1607,6 +1613,8 @@ public interface EffectContext {
 
     /** Fusion avec les monstres que vous contrôlez seulement (Flash Fusion). */
     boolean fusionSummonFromField(CardInstance fusion, List<CardInstance> materials);
+    /** Matériels de la main / du Terrain envoyés au Cimetière, ceux du Cimetière bannis (Dark Contract with the Swamp King). */
+    boolean fusionSummonSendingOrBanishing(CardInstance fusion, List<CardInstance> materials);
 
     /** Zone quittée en dernier en sortant du Terrain (Artifacts : Posée en Zone M/P), sinon null. */
     com.ygocraft.engine.state.ZoneType zoneWhenItLeftTheField(CardInstance c);
