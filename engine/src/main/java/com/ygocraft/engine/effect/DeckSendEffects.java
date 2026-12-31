@@ -14,6 +14,7 @@ public final class DeckSendEffects {
     private static Map.Entry<Long, Set<String>> e(long id, String... keys) { return Map.entry(id, Set.of(keys)); }
 
     public static final Map<Long, Set<String>> KEYS = Map.ofEntries(
+            e(37675907L, "accel#up", "accel#down"),   // Accel Synchron
             e(79531196L, "rose_bloom"),   // Crystal Rose
             e(7394770L, "activate"),   // Brilliant Fusion
             e(71612253L, "tell_contract"),   // D/D/D Marksman King Tell
