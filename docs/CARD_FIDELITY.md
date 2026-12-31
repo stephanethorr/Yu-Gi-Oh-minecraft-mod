@@ -7,12 +7,7 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
 
 ## Écarts restants (connus)
 
-- **Red-Eyes Black Dragon Sword** : injouable tant que **The Claw of Hermos** n'accepte que les Guerriers et Magiciens
-  (`Drl2ScriptsA.clawFusions`, lot A) : ajouter les Dragons à la fusion.
-- **Red-Eyes Black Flare Dragon / Archfiend Black Skull Dragon** : « a combattu » est lu pour le tour entier ; avec une 2e
-  Battle Phase dans le tour, l'effet serait proposé même sans combat dans cette 2e Battle Phase.
-
-Étape 22f, corrigés depuis l’audit :
+Aucun (étape 22f). Corrigés depuis l’audit :
 
 - **Choix d'option** dans le duel (boutons) : position Attaque / Défense proposée pour toutes les Invocations
   Spéciales — par effet (Monster Reborn, Polymerization, Elegant Egotist) et par procédure (Gate Guardian, Moths,

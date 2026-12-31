@@ -4536,7 +4536,9 @@ public final class DuelEngine {
         battleStats.clear();
         for (int uid : lastBattle) battleStats.put(uid, new int[]{effectiveAtk(state.card(uid)), effectiveDef(state.card(uid))});
         turnBattlers.put(atk.uid, new int[]{atk.incarnation(), state.turnNumber()});
+        phaseBattlers.put(atk.uid, atk.incarnation());
         if (def != null) turnBattlers.put(def.uid, new int[]{def.incarnation(), state.turnNumber()});
+        if (def != null) phaseBattlers.put(def.uid, def.incarnation());
         if (askPendulumGuard(atk, def)) return;
         boolean weaker = def != null && def.position().isDefense() && attackStat(atk) < effectiveDef(def);   // Destruction Punch
         List<CardInstance> destroyed = new ArrayList<>();
@@ -5811,7 +5813,7 @@ public final class DuelEngine {
 
     private void setPhase(Phase p, BattleStep step) {
         if (p == Phase.MAIN1) mainPhase1Untouched = true;
-        if (p != Phase.BATTLE || step == BattleStep.START) { battleAttackers.clear(); directDeclarations.clear(); }
+        if (p != Phase.BATTLE || step == BattleStep.START) { battleAttackers.clear(); directDeclarations.clear(); phaseBattlers.clear(); }
         if (p != Phase.BATTLE) revertTempMods(EffectContext.Until.END_OF_BATTLE_PHASE);
         state.setDamageTiming(null);                            // fin de la Battle Phase pendant la Damage Step
         if (p == Phase.BATTLE && state.phase() != Phase.BATTLE) battlePhaseLosses = battleLosses.size();
@@ -6661,6 +6663,7 @@ public final class DuelEngine {
 
     private final Set<Integer> battleAttackers = new HashSet<>();      // monstres qui ont attaqué pendant cette Battle Phase
     private final Map<Integer, Integer> attackedOnTurn = new HashMap<>();  // uid → dernier tour où il a déclaré une attaque
+    private final Map<Integer, Integer> phaseBattlers = new HashMap<>();   // calcul des dommages de cette Battle Phase : uid → incarnation
     private final List<int[]> directDeclarations = new ArrayList<>();  // attaques directes de cette Battle Phase : {uid, incarnation}
 
     /** Compteur de carte : nombre de monstres Sacrifiés pour son Invocation (ou sa Pose) Normale. */
@@ -6943,6 +6946,7 @@ public final class DuelEngine {
             secondBattleTurn = -1;
             battleAttackers.clear();
             directDeclarations.clear();
+            phaseBattlers.clear();
             revertTempMods(EffectContext.Until.END_OF_BATTLE_PHASE);
             for (CardInstance m : state.player(state.turnPlayer()).monsters()) m.resetAttacks();
             setPhase(Phase.BATTLE, BattleStep.BATTLE);
@@ -9669,6 +9673,10 @@ public final class DuelEngine {
             return c != null && c.incarnation() == negatedAttacker[4] && c.zone() == ZoneType.MONSTER_ZONE ? c : null;
         }
 
+        @Override public boolean battledThisBattlePhase(CardInstance c) {
+            return Integer.valueOf(c.incarnation()).equals(phaseBattlers.get(c.uid));
+        }
+
         @Override public List<CardInstance> directAttackersThisBattlePhase() {
             return directDeclarations.stream().map(a -> {
                 CardInstance c = state.card(a[0]);
@@ -10353,6 +10361,8 @@ public final class DuelEngine {
         private void fight(CardInstance atk, CardInstance def) {
             turnBattlers.put(atk.uid, new int[]{atk.incarnation(), state.turnNumber()});
             turnBattlers.put(def.uid, new int[]{def.incarnation(), state.turnNumber()});
+            phaseBattlers.put(atk.uid, atk.incarnation());
+            phaseBattlers.put(def.uid, def.incarnation());
             if (def.position() == BattlePosition.FACE_DOWN_DEFENSE) changePosition(def, BattlePosition.FACE_UP_DEFENSE);   // FLIP
             List<CardInstance> destroyed = new ArrayList<>();
             int a = effectiveAtk(atk);

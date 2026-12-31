@@ -90,7 +90,7 @@ final class CoreScriptsD {
         // Phase: You can inflict damage to your opponent equal to this card's original ATK. Once per turn.
         r.register(SimpleScript.of(BLACK_FLARE, on("flare_burn", EffectType.TRIGGER).optional().hardOncePerTurn()
                 .inflictsDamage(DamageThreat.OPPONENT)
-                .when((ctx, e) -> endOfBattlePhase(e) && up(ctx.source()) && ctx.involvedInDamageCalculationThisTurn().contains(ctx.source()))
+                .when((ctx, e) -> endOfBattlePhase(e) && up(ctx.source()) && ctx.battledThisBattlePhase(ctx.source()))
                 .resolve(ctx -> { if (up(ctx.source())) ctx.inflictDamage(ctx.opponent(), ctx.originalAtk(ctx.source())); }).build()));
 
         // Red-Eyes Archfiend of Lightning (Gemini) — Once per turn: You can destroy all face-up monsters your opponent controls
@@ -161,7 +161,7 @@ final class CoreScriptsD {
                 on("mute", EffectType.CONTINUOUS).restriction(RestrictionKind.MUTES_OPPONENT_WHILE_BATTLING, Filters.self()).build(),
                 on("skull_burn", EffectType.TRIGGER).optional().oncePerTurn().inflictsDamage(DamageThreat.OPPONENT)
                         .when((ctx, e) -> endOfBattlePhase(e) && up(ctx.source()) && ctx.wasRitualOrFusionSummoned(ctx.source())
-                                && ctx.involvedInDamageCalculationThisTurn().contains(ctx.source()))
+                                && ctx.battledThisBattlePhase(ctx.source()))
                         .target(Targeting.exactly(1, skullTarget))
                         .resolve(ctx -> {
                             CardInstance t = ctx.target(0);

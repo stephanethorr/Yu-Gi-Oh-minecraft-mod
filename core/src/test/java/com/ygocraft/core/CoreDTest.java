@@ -104,6 +104,31 @@ class CoreDTest {
         assertTrue(d.offer(0, fiend).isEmpty(), "une fois par tour");
     }
 
+    @Test
+    void flareNeedsABattleInTheCurrentBattlePhase() {
+        RealDuel d = turn(3);
+        emptyHand(d, 0);
+        CardInstance flare = d.monster("Red-Eyes Black Flare Dragon", 0);
+        normal(d, 0, flare);
+        d.passAll();
+        CardInstance report = d.setCard("An Unfortunate Report", 1);                     // 2e Battle Phase accordée au joueur 0
+        d.activate(0, d.hand("Pot of Greed", 0));
+        d.windowFor(1);
+        d.activate(1, report);
+        d.settle();
+        attack(d, flare, null);
+        d.passAll();
+        d.ok(0, new Action.NextPhase());
+        d.toTrigger(flare);
+        d.ok(0, new Action.Pass());                                        // refusé dans la 1re Battle Phase
+        for (int i = 0; i < 20 && d.e.state().phase() != Phase.MAIN2; i++) {
+            assertFalse(d.decision() instanceof PendingDecision.PlaceTrigger, "pas de combat dans la 2e Battle Phase");
+            if (d.decision() instanceof PendingDecision.OpenGameState) d.ok(0, new Action.NextPhase());
+            else d.settleOneForTest();
+        }
+        assertEquals(8000 - 2400, lp(d, 1));
+    }
+
     // ------------------------------------------------------------------ The Black Stone of Legend
 
     @Test
