@@ -35,30 +35,6 @@ class BoshCTest {
 
     private static void yes(RealDuel d) { option(d, 0); }
 
-    /** Fait répondre l'adversaire (fin de la Main Phase 1 : une fenêtre s'ouvre). */
-    private static void opp(RealDuel d) {
-        if (d.decision() instanceof PendingDecision.OpenGameState) d.ok(0, new Action.NextPhase());
-        d.windowFor(1);
-    }
-
-    private static void answerNone(RealDuel d) {
-        var q = (PendingDecision.SelectCards) d.decision();
-        d.ok(q.player(), new Action.Select(List.of()));
-    }
-
-    /** Passe les fenêtres ; répond aux questions avec les cartes prévues (sinon le 1er choix). */
-    private static void answer(RealDuel d, CardInstance... picks) {
-        List<Integer> wanted = new java.util.ArrayList<>(java.util.Arrays.stream(picks).map(x -> x.uid).toList());
-        for (int i = 0; i < 20; i++) {
-            d.passAll();
-            if (!(d.decision() instanceof PendingDecision.SelectCards q)) break;
-            List<Integer> chosen = q.optionKeys().isEmpty() ? wanted.stream().filter(q.candidates()::contains).limit(q.max()).toList() : List.of(0);
-            if (chosen.size() < q.min()) chosen = q.candidates().subList(0, q.min());
-            wanted.removeAll(chosen);
-            d.ok(q.player(), new Action.Select(chosen));
-        }
-    }
-
     // ------------------------------------------------------------------ Échelles « détruire à la place »
 
     @Test
@@ -102,13 +78,24 @@ class BoshCTest {
 
         RealDuel e = turn(1);
         CardInstance s2 = scale(e, 0, CERATOPS, L), load = field(e, CHARGE, 0), mst = e.setCard("Mystical Space Typhoon", 1);
-        opp(e);
+        opponentWindow(e);
         e.activate(1, mst, load);
         e.passAll();
-        answerNone(e);
+        pick(e);
         e.settle();
         assertEquals(ZoneType.GRAVEYARD, zone(e, load));
         assertEquals(ZoneType.SPELL_TRAP_ZONE, zone(e, s2));
+    }
+
+    @Test
+    void oneScaleSavesAllDinomistsOfASimultaneousDestruction() {
+        RealDuel d = turn(2);
+        CardInstance s = scale(d, 0, STEGO, L), a = d.monster(REX, 0), b = d.monster(PTERAN, 0);
+        d.activate(1, d.hand("Raigeki", 1));
+        answer(d, s);
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, a));
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, b));
+        assertEquals(ZoneType.EXTRA_DECK, zone(d, s));
     }
 
     // ------------------------------------------------------------------ Échelles « annuler »
@@ -118,7 +105,7 @@ class BoshCTest {
         for (String name : List.of(PLESIOS, BRACHION, REX)) {
             RealDuel d = turn(1);
             CardInstance s = scale(d, 0, name, L), dino = d.monster(STEGO, 0), book = d.setCard("Book of Moon", 1);
-            opp(d);
+            opponentWindow(d);
             d.activate(1, book, dino);
             yes(d);
             d.settle();
@@ -131,7 +118,7 @@ class BoshCTest {
     void negateScaleCanRefuseAndIgnoresOtherTargets() {
         RealDuel d = turn(1);
         CardInstance s = scale(d, 0, REX, L), dino = d.monster(STEGO, 0), book = d.setCard("Book of Moon", 1);
-        opp(d);
+        opponentWindow(d);
         d.activate(1, book, dino);
         option(d, 1);
         d.settle();
@@ -140,7 +127,7 @@ class BoshCTest {
 
         RealDuel e = turn(1);
         CardInstance s2 = scale(e, 0, REX, L), other = e.monster("Beaver Warrior", 0), book2 = e.setCard("Book of Moon", 1);
-        opp(e);
+        opponentWindow(e);
         e.activate(1, book2, other);
         e.passAll();
         assertFalse(now(e, other).isFaceUp(), "pas une carte Dinomist : aucune question");
@@ -276,7 +263,7 @@ class BoshCTest {
         assertEquals(ZoneType.HAND, zone(d, rex));
         assertFalse(d.canUse(0, d.hand(CHARGE, 0)), "1 par tour");
         CardInstance s = scale(d, 0, PTERAN, L), mst = d.setCard("Mystical Space Typhoon", 1);
-        opp(d);
+        opponentWindow(d);
         d.activate(1, mst, s);
         d.settle();
         for (int i = 0; i < 5 && d.decision() instanceof PendingDecision.SelectCards q; i++)
@@ -369,7 +356,7 @@ class BoshCTest {
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, boss));
         assertEquals(ZoneType.EXTRA_DECK, zone(d, a), "Sacrifié (Pendule : Extra Deck face recto)");
         CardInstance s = scale(d, 0, REX, L), mst = d.setCard("Mystical Space Typhoon", 1), call = d.grave(LUSTER, 0);
-        opp(d);
+        opponentWindow(d);
         d.activate(1, mst, s);
         d.settle();
         assertEquals(ZoneType.SPELL_TRAP_ZONE, zone(d, s), "indestructible");
