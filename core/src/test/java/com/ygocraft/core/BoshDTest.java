@@ -60,9 +60,7 @@ class BoshDTest {
         CardInstance saga = extra(d, SAGA6, 0);
         CardInstance found = d.deck(SAMURAI, 0);
         d.synchro(0, saga, smith, tuner);
-        d.toTrigger(smith);
-        var t = (PendingDecision.PlaceTrigger) d.decision();
-        d.ok(0, new Action.Activate(smith.uid, t.trigger().effectKey(), List.of()));
+        d.trigger(smith);
         finish(d, found);
         assertEquals(ZoneType.HAND, z(d, found));
     }
@@ -79,9 +77,7 @@ class BoshDTest {
         CardInstance big = d.monster("Gemini Elf", 1);
         d.activate(0, disappear, smith);
         d.passAll();
-        d.toTrigger(smith);
-        var t = (PendingDecision.PlaceTrigger) d.decision();
-        d.ok(0, new Action.Activate(smith.uid, t.trigger().effectKey(), List.of()));
+        d.trigger(smith);
         finish(d);
         d.toBattle(3);
         attack(d, turtle, big);
@@ -96,9 +92,7 @@ class BoshDTest {
         CardInstance foe = d.monster("Gemini Elf", 1);
         normal(d, 0, master);
         d.passAll();
-        d.toTrigger(master);
-        var t = (PendingDecision.PlaceTrigger) d.decision();
-        d.ok(0, new Action.Activate(master.uid, t.trigger().effectKey(), List.of()));
+        d.trigger(master);
         finish(d, smith);
         assertEquals(ZoneType.MONSTER_ZONE, z(d, smith));
         CardInstance hole = d.hand("Dark Hole", 0);
@@ -115,9 +109,7 @@ class BoshDTest {
         CardInstance disappear = d.hand("Soul Release", 0);
         d.activate(0, disappear, master);
         d.passAll();
-        d.toTrigger(master);
-        var t = (PendingDecision.PlaceTrigger) d.decision();
-        d.ok(0, new Action.Activate(master.uid, t.trigger().effectKey(), List.of(foe.uid)));
+        d.trigger(master, foe);
         finish(d);
         assertEquals(ZoneType.GRAVEYARD, z(d, foe));
     }
@@ -208,9 +200,7 @@ class BoshDTest {
         CardInstance dis = d.hand("Soul Release", 0);
         d.activate(0, dis, saga);
         d.passAll();
-        d.toTrigger(saga);
-        var t = (PendingDecision.PlaceTrigger) d.decision();
-        d.ok(0, new Action.Activate(saga.uid, t.trigger().effectKey(), List.of(elf.uid)));
+        d.trigger(saga, elf);
         finish(d);
         assertEquals(1400, d.atk(elf));
     }
@@ -222,17 +212,13 @@ class BoshDTest {
         CardInstance fuel = d.grave("Pyramid Turtle", 0), lost = d.banished(SMITH, 0);
         d.activate(0, sword, kokki);
         finish(d, saga);
-        d.toTrigger(saga);
-        var t = (PendingDecision.PlaceTrigger) d.decision();
-        d.ok(0, new Action.Activate(saga.uid, t.trigger().effectKey(), List.of()));
+        d.trigger(saga);
         finish(d, fuel);
         assertEquals(3000 + 1200, d.atk(saga));
         CardInstance hole = d.hand("Dark Hole", 0);
         d.activate(0, hole);
         d.passAll();
-        d.toTrigger(saga);
-        var back = (PendingDecision.PlaceTrigger) d.decision();
-        d.ok(0, new Action.Activate(saga.uid, back.trigger().effectKey(), List.of(lost.uid)));
+        d.trigger(saga, lost);
         finish(d);
         assertEquals(ZoneType.GRAVEYARD, z(d, lost));
     }
@@ -308,9 +294,7 @@ class BoshDTest {
         d.deck("Kozmo Farmgirl", 0);
         d.deck("Kozmo Goodwitch", 0);
         d.deck("Kozmo Sliprider", 0);
-        d.toTrigger(tin);
-        var t = (PendingDecision.PlaceTrigger) d.decision();
-        d.ok(0, new Action.Activate(tin.uid, t.trigger().effectKey(), List.of()));
+        d.trigger(tin);
         finish(d);
         assertEquals(7500, d.lp(0));
         assertEquals(1, d.handSize(0));
@@ -339,9 +323,7 @@ class BoshDTest {
         CardInstance recruit = d.deck("Kozmo Farmgirl", 0), hole = d.hand("Dark Hole", 0);
         d.activate(0, hole);
         d.passAll();
-        d.toTrigger(delta);
-        var t = (PendingDecision.PlaceTrigger) d.decision();
-        d.ok(0, new Action.Activate(delta.uid, t.trigger().effectKey(), List.of()));
+        d.trigger(delta);
         finish(d, recruit);
         assertEquals(ZoneType.BANISHED, z(d, delta));
         assertEquals(ZoneType.MONSTER_ZONE, z(d, recruit));
@@ -371,9 +353,7 @@ class BoshDTest {
         CardInstance hole = d.hand("Dark Hole", 0);
         d.activate(0, hole);
         d.passAll();
-        d.toTrigger(eclipser);
-        var t = (PendingDecision.PlaceTrigger) d.decision();
-        d.ok(0, new Action.Activate(eclipser.uid, t.trigger().effectKey(), List.of()));
+        d.trigger(eclipser);
         finish(d, found);
         assertEquals(ZoneType.HAND, z(d, found));
         assertEquals(ZoneType.BANISHED, z(d, eclipser));
@@ -497,9 +477,7 @@ class BoshDTest {
         CardInstance hole = d.hand("Dark Hole", 0);
         d.activate(0, hole);
         d.passAll();
-        d.toTrigger(ariadne);
-        var t = (PendingDecision.PlaceTrigger) d.decision();
-        d.ok(0, new Action.Activate(ariadne.uid, t.trigger().effectKey(), List.of()));
+        d.trigger(ariadne);
         finish(d, a, b, c);
         assertEquals(1, d.handSize(0));
     }
@@ -541,5 +519,98 @@ class BoshDTest {
         d.toBattle(4);
         d.ok(1, new Action.DeclareAttack(foe.uid, Action.DeclareAttack.DIRECT));
         assertFalse(d.canUse(0, other), "1 fois par Duel");
+    }
+
+    @Test
+    void zombieSynchrosRefuseOtherRaces() {
+        RealDuel d = main();
+        CardInstance saga = extra(d, SAGA6, 0);
+        CardInstance tuner = d.monster("Plaguespreader Zombie", 0), turtle = d.monster("Pyramid Turtle", 0), elf = d.monster("Gemini Elf", 0);
+        assertNotNull(d.whySynchro(saga, tuner, elf), "non-Syntoniseur non Zombie");
+        CardInstance junk = d.monster("Junk Synchron", 0);
+        assertNotNull(d.whySynchro(saga, junk, turtle), "Syntoniseur non Zombie");
+    }
+
+    @Test
+    void samuraiUsedDuringTheDamageStepStillBanishes() {
+        RealDuel d = turn(3);
+        emptyHand(d, 0);
+        emptyHand(d, 1);
+        CardInstance samurai = d.monster(SAMURAI, 0), elf = d.monster("Gemini Elf", 1);
+        d.grave("Pyramid Turtle", 0);
+        d.toBattle(3);
+        d.ok(0, new Action.DeclareAttack(samurai.uid, elf.uid));
+        for (int i = 0; i < 8 && d.e.state().damageTiming() == null; i++) d.ok(d.decision().player(), new Action.Pass());
+        d.activate(0, samurai);
+        finish(d);
+        assertEquals(ZoneType.BANISHED, z(d, elf));
+    }
+
+    @Test
+    void onlyOneShiranuiSagaSpecialSummonPerTurn() {
+        RealDuel d = main();
+        CardInstance first = extra(d, SAGA8, 0), second = extra(d, SAGA8, 0);
+        d.grave(SWORD, 0);
+        CardInstance s1 = d.e.state().player(0).graveyard().getFirst();
+        CardInstance k1 = d.grave("Ryu Kokki", 0), s2 = d.grave(SWORD, 0);
+        d.grave("Ryu Kokki", 0);
+        d.activate(0, s1, k1);
+        finish(d, first);
+        assertEquals(ZoneType.MONSTER_ZONE, z(d, first));
+        assertFalse(d.canUse(0, s2), "Spectralsword 1 fois par tour et Shogunsaga 1 fois par tour");
+    }
+
+    @Test
+    void ariadneLetsAPoorPlayerActivateAndDoesNotHelpTheOpponent() {
+        RealDuel d = main();
+        CardInstance ariadne = d.hand("Guiding Ariadne", 0);
+        d.activate(0, ariadne);
+        finish(d);
+        setLifePoints(d, 0, 100);
+        CardInstance warning = d.setCard("Solemn Warning", 0);
+        CardInstance theirs = d.setCard("Seven Tools of the Bandit", 1);
+        setLifePoints(d, 1, 500);
+        d.endTurn();
+        CardInstance elf = d.hand("Gemini Elf", 1);
+        normal(d, 1, elf);
+        d.windowFor(0);
+        assertTrue(d.canUse(0, warning), "pas besoin de 2000 LP");
+        d.activate(0, warning);
+        d.windowFor(1);
+        assertFalse(d.canUse(1, theirs), "l'adversaire paie toujours");
+        finish(d);
+        assertEquals(100, d.lp(0));
+    }
+
+    @Test
+    void jizukiruIgnoresEffectsWithTwoTargets() {
+        RealDuel d = main();
+        CardInstance water = d.hand("Kyoutou Waterfront", 0);
+        d.activate(0, water);
+        d.settle();
+        for (int i = 0; i < 3; i++) d.monster("Beaver Warrior", 1);
+        d.activate(0, d.hand("Dark Hole", 0));
+        finish(d);
+        CardInstance a = d.monster("Gemini Elf", 0), b = d.monster("Sangan", 0);
+        CardInstance jizu = d.summonedMonster("Jizukiru, the Star Destroying Kaiju", 0);
+        CardInstance slash = d.setCard("Shiranui Style Swallow's Slash", 1);
+        d.monster("Pyramid Turtle", 1);
+        d.deck(SMITH, 1);
+        d.endTurn();
+        d.activate(1, slash, "activate");
+        finish(d, d.onField(1, "Pyramid Turtle"), a, b);
+        assertEquals(ZoneType.GRAVEYARD, z(d, a));
+    }
+
+    @Test
+    void dragonsBindIsDestroyedWhenTheDragonReturnsToTheHand() {
+        RealDuel d = main();
+        CardInstance bind = d.setCard("Dragon's Bind", 0), dragon = d.monster("Blackland Fire Dragon", 0);
+        d.activate(0, bind, dragon);
+        finish(d);
+        d.activate(0, d.setCard("Compulsory Evacuation Device", 0), dragon);
+        finish(d);
+        assertEquals(ZoneType.HAND, z(d, dragon));
+        assertEquals(ZoneType.GRAVEYARD, z(d, bind));
     }
 }

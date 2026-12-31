@@ -2859,5 +2859,12 @@
   "ygocraft.ui.action.activate.parasite_guard": "From Deck",
   "ygocraft.ui.action.activate.parasite_gift": "Give monster",
   "ygocraft.ui.action.activate.graydle_split": "Split",
-  "ygocraft.ui.action.activate.wyvern_strike": "Destroy"
+  "ygocraft.ui.action.activate.wyvern_strike": "Destroy",
+  "ygocraft.ui.action.activate.synth_revive": "Summon (0 DEF)",
+  "ygocraft.ui.action.activate.synth_return": "Return banished",
+  "ygocraft.ui.action.activate.grave_slumber": "Banish: search",
+  "ygocraft.ui.action.activate.soar_jump": "Call Kozmo Lv4+",
+  "ygocraft.ui.action.activate.soar_revive": "Revive Psychic",
+  "ygocraft.ui.action.activate.tin_jump": "Call Kozmo Lv2+",
+  "ygocraft.ui.action.activate.tin_reveal": "Reveal 3 Kozmo"
 }

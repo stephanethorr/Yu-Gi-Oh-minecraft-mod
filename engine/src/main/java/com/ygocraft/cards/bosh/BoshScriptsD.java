@@ -516,7 +516,7 @@ final class BoshScriptsD {
                         }),
                 rule("bind_lock", RestrictionKind.SPECIAL_SUMMON_BLOCKED, (ctx, c) -> {
                     CardInstance m = boundMonster(ctx);
-                    return m != null && c.data.isMonster() && c.data.monster().atk() <= ctx.originalAtk(m);
+                    return m != null && c.data.isMonster() && c.data.monster().atk() >= 0 && c.data.monster().atk() <= ctx.originalAtk(m);
                 }),
                 on("bind_break", CONTINUOUS).onEvent((ctx, e) -> {
                     if (e instanceof DuelEvent.CardMoved mv && mv.from().isOnField() && !mv.to().isOnField()

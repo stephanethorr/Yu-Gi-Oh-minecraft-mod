@@ -161,7 +161,7 @@ Lis `CLAUDE.md` en entier (court).
 
 - Synchro : `d.e.synchroOptions(joueur)` (bots, fuzz) ; test = `SynchroTest.synchro(d, extra(d, nom), matériels…)` ; Niveau modifié = `LEVEL_PLUS_ONE` / `LEVEL_MINUS_ONE` ; « Set this card again » = `ctx.setAgain`.
 
-- Aides RealDuel : `endTurn()`, `activateAndPick(joueur, carte, choix…)`, `assertNeverOffered(joueur, carte)`, `banished(nom, joueur)`, `passThenPick(choix…)` (après `activate` avec cibles ou clé), `synchro(joueur, synchro, matériels…)` (dit POURQUOI c'est refusé) ; `onField` (nom), `untilOffered`, `toTrigger`.
+- Aides RealDuel : `endTurn()`, `activateAndPick(joueur, carte, choix…)`, `assertNeverOffered(joueur, carte)`, `banished(nom, joueur)`, `passThenPick(choix…)` (après `activate` avec cibles ou clé), `synchro(joueur, synchro, matériels…)` (dit POURQUOI c'est refusé) ; `onField` (nom), `untilOffered`, `toTrigger`, `trigger(carte, cibles…)` (attend le déclencheur et l'active).
 - Un nouveau balayage de `state.allCards()` pour une règle commence par `if (!anyDeclares(kind)) return false;` (genres portés par les cartes du duel ; un `disguise` remet `inDuelStamp = -1`). Il a divisé la suite par deux.
 - Règle continue demandée à chaque carte : passer par `CardScriptRegistry.declares(id, kind)` (mémorisé) AVANT `effectsOf` ; ne jamais balayer les effets de tout le Terrain dans une méthode appelée par `effectsOf` (les fuzz perdaient 75 % de leur temps).
 - Moteur, chemin chaud : genres de règles et effets d'une carte = `c.declared(scripts)` / `c.scriptEffects(scripts)` (gardés sur la carte) ; avant un balayage, `anyDeclares(kind)` ; tester le gratuit (tampon, zone) avant `effectsNegated`.

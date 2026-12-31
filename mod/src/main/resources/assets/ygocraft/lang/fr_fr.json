@@ -2859,5 +2859,12 @@
   "ygocraft.ui.action.activate.parasite_guard": "Depuis le Deck",
   "ygocraft.ui.action.activate.parasite_gift": "Offrir",
   "ygocraft.ui.action.activate.graydle_split": "Scinder",
-  "ygocraft.ui.action.activate.wyvern_strike": "Détruire"
+  "ygocraft.ui.action.activate.wyvern_strike": "Détruire",
+  "ygocraft.ui.action.activate.synth_revive": "Invoquer (0 DÉF)",
+  "ygocraft.ui.action.activate.synth_return": "Renvoyer banni",
+  "ygocraft.ui.action.activate.grave_slumber": "Bannir: cherch.",
+  "ygocraft.ui.action.activate.soar_jump": "Appel Kozmo 4+",
+  "ygocraft.ui.action.activate.soar_revive": "Ranimer Psy",
+  "ygocraft.ui.action.activate.tin_jump": "Appel Kozmo 2+",
+  "ygocraft.ui.action.activate.tin_reveal": "Révéler 3 Kozmo"
 }
