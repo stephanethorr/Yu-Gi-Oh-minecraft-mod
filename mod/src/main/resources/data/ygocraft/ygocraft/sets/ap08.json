@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "AP08",
+  "name": {
+    "en": "Astral Pack Eight"
+  },
+  "release_date": "2015-10-23",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 27,
+  "cards": "ygocraft:cards/ap08.json",
+  "boosters": [
+    "ygocraft:ap08_special"
+  ],
+  "cover_card": 52687916
+}

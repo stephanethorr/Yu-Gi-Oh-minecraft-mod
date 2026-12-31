@@ -1,1 +1,151 @@
 # Cartes importées pas encore scriptées (travail à plusieurs) : tolérées par les tests. Vider à la fin.
+9742784 Jet Synchron
+36736723 Rush Warrior
+62125438 Synchron Carrier
+8529136 Scrap Fist
+35014241 Limit Overdrive
+1003840 Starlight Junktion
+48497555 Scrap-Iron Statue
+74892653 Stardust Warrior
+286392 Jet Warrior
+37675907 Accel Synchron
+30100551 Minerva, the Exalted Lightsworn
+66547759 Number 23: Lancelot, Dark Knight of the Underworld
+17412721 Elder Entity Norden
+70913714 Old Entity Hastorr
+81275020 Speedroid Terrortop
+27660735 Speedroid Tri-Eyed Dice
+53054833 Speedroid Double Yoyo
+80559548 Speedroid Razorang
+16947147 Speedroid Menko
+53932291 Speedroid Taketomborg
+89326990 Speedroid Ohajikid
+16725505 Speedroid Red-Eyed Dice
+42110604 Hi-Speedroid Chanbara
+88204302 Speed Recovery
+15609017 Shock Surprise
+41097056 Synchro Cracker
+88482761 Dice Roll Battle
+14886469 Red Sprinter
+40975574 Red Resonator
+77360173 Synkron Resonator
+13764881 Chain Resonator
+40159926 Mirror Resonator
+76547525 Red Wyvern
+2542230 Red Cocoon
+75425043 PSY-Framegear Alpha
+2810642 PSY-Framegear Beta
+38814750 PSY-Framegear Gamma
+74203495 PSY-Framegear Delta
+1697104 PSY-Framegear Epsilon
+37192109 PSY-Framelord Zeta
+74586817 PSY-Framelord Omega
+575512 PSY-Frame Circuit
+36970611 PSY-Frame Overload
+63364266 Goyo Chaser
+98637386 Goyo Predator
+9753964 Hot Red Dragon Archfiend Abyss
+36857073 Hot Red Dragon Archfiend Bane
+8763963 Beelzeus of the Diabolic Dragons
+72378329 Beast-Eyes Pendulum Dragon
+35752363 Vermillion Sparrow
+93124273 Samurai Cavalry of Reptier
+15978426 Performapal Secondonkey
+52963531 Performapal Splashmammoth
+88358139 Performapal Helpprincess
+14756848 Superheavy Samurai Thief
+41141943 Superheavy Samurai Transporter
+87535691 Superheavy Samurai Drum
+14624296 Superheavy Samurai Soulhorns
+40028305 Superheavy Samurai Soulclaw
+72413000 Fluffal Wings
+19808608 D/D Berfomet
+45206713 D/D Swirl Slime
+72291412 D/D Necro Slime
+8785161 Raidraptor - Wild Vulture
+45184165 Raidraptor - Skull Eagle
+71578874 Performage Mirror Conductor
+7563579 Performage Plushfire
+44968687 The Legendary Fisherman III
+70456282 Assault Blackwing - Kunai the Drizzle
+7841921 Charging Gaia the Fierce Knight
+33245030 Sphere Kuriboh
+79234734 Super Soldier Soul
+6628343 Beginning Knight
+32013448 Evening Twilight Knight
+69512157 Vector Pendulum, the Dracoverlord
+5506791 Majespecter Cat - Nekomata
+31991800 Majespecter Raccoon - Bunbuku
+68395509 Majespecter Crow - Yata
+94784213 Majespecter Fox - Kyubi
+31178212 Majespecter Unicorn - Kirin
+67273917 Igknight Cavalier
+93662626 Igknight Veteran
+20056760 Graydle Slime
+66451379 Graydle Alligator
+93445074 Graydle Cobra
+29834183 Graydle Eagle
+65338781 Skilled Red Magician
+92723496 Giant Pairfish
+28112535 Toon Barrel Dragon
+55106249 Deskbot 006
+91501248 Pot of The Forbidden
+27995943 Dr. Frankenderp
+54484652 Black Luster Soldier - Super Soldier
+80889750 Frightfur Sabre-Tooth
+27873305 D/D/D Wave Oblivion King Caesar Ragnarok
+53262004 Odd-Eyes Vortex Dragon
+80666118 Scarlight Red Dragon Archfiend
+16051717 Assault Blackwing - Raikiri the Rain Shower
+52145422 Graydle Dragon
+89544521 Deskbot Jet
+15939229 D/D/D Duo-Dawn King Kali Yuga
+52323874 Raidraptor - Fiend Eagle
+88722973 Majester Paladin, the Ascending Dracoslayer
+14816688 Shuffle Reborn
+41201386 Rank-Up-Magic Raid Force
+87609391 Raptor's Ultimate Mace
+14094090 Super Soldier Ritual
+40089744 Gateway to Chaos
+76473843 Majesty's Pegasus
+13972452 Majespecter Storm
+49366157 Majespecter Cyclone
+76751255 Igknight Reload
+2759860 Graydle Impact
+48144509 Odd-Eyes Fusion
+75539614 Psychic Blade
+1033312 Painful Decision
+48422921 Super Rush Headlong
+74416026 Frightfur March
+811734 D/D/D Contract Change
+37209439 Dark Contract with Errors
+73694478 Super Soldier Rebirth
+799183 Super Soldier Shield
+36183881 Majespecter Tornado
+2572890 Majespecter Tempest
+49966595 Graydle Parasite
+75361204 Graydle Split
+75249652 Blazing Mirror Force
+2359348 Pendulum Area
+38844957 Urgent Ritual Art
+1637760 Grand Horn of Heaven
+33622465 First-Aid Squad
+20513882 Painful Escape
+56907986 Kozmo Strawman
+93302695 Kozmoll Wickedwitch
+29491334 Kozmo DOG Fighter
+55885348 Kozmo Dark Destroyer
+82270047 Kozmo Lightsword
+28674152 Radian, the Multidimensional Kaiju
+55063751 Gameciel, the Sea Turtle Kaiju
+81057455 Kaiju Capture Mission
+3758046 D/D/D Wave King Caesar
+74605254 D/D Savant Galilei
+11609969 D/D Savant Kepler
+46372010 Dark Contract with the Gate
+73360025 Dark Contract with the Swamp King
+9765723 Dark Contract with the Witch
+46259438 Contract Laundering
+72648577 D/D/D Human Resources
+92536468 D/D/D Rebel King Leonidas
+74069667 D/D/D Oblivion King Abyss Ragnarok

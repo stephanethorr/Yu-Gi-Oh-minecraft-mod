@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "name": {
+    "en": "2015 Mega-Tins"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "CT12"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "super_rare": 6,
+        "secret_rare": 1
+      }
+    }
+  ],
+  "cover_card": 16178681,
+  "image_url": "https://images.ygoprodeck.com/images/sets/CT12.jpg"
+}

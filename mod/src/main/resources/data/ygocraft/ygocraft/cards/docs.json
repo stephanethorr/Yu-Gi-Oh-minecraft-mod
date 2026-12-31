@@ -1,0 +1,2216 @@
+{
+  "format": 1,
+  "set": "DOCS",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-31",
+  "cards": [
+    {
+      "id": 93124273,
+      "set_number": "DOCS-EN000",
+      "rarity": "rare",
+      "name": {
+        "en": "Samurai Cavalry of Reptier",
+        "fr": "Cavalerie Samouraï de Reptier"
+      },
+      "kind": "monster",
+      "frame": "pendulum",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "dinosaur",
+      "level": 4,
+      "scale": 3,
+      "atk": 1800,
+      "def": 1200,
+      "text": {
+        "en": "At the start of the Damage Step, if this card attacks an opponent's face-up monster that is not a Pendulum Monster: You can destroy that monster.",
+        "fr": "Au début de la Damage Step, si cette carte attaque un monstre face recto de votre adversaire (Monstres Pendule exclus) : vous pouvez détruire le monstre."
+      },
+      "image": {
+        "id": 93124273
+      }
+    },
+    {
+      "id": 15978426,
+      "set_number": "DOCS-EN001",
+      "rarity": "rare",
+      "name": {
+        "en": "Performapal Secondonkey",
+        "fr": "Secondâne Potartiste"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 4,
+      "atk": 1000,
+      "def": 2000,
+      "text": {
+        "en": "When this card is Normal or Special Summoned: You can send 1 \"Performapal\" monster from your Deck to the Graveyard, except \"Performapal Secondonkey\". If you have 2 cards in your Pendulum Zones, you can add it to your hand instead.",
+        "fr": "Lorsque cette carte est Invoquée Normalement ou Spécialement : vous pouvez envoyer 1 monstre \"Potartiste\" (\"Secondâne Potartiste\" exclu) depuis votre Deck au Cimetière. Si vous avez 2 cartes dans vos Zones Pendule, vous pouvez l'ajouter à votre main à la place."
+      },
+      "image": {
+        "id": 15978426
+      }
+    },
+    {
+      "id": 52963531,
+      "set_number": "DOCS-EN002",
+      "rarity": "rare",
+      "name": {
+        "en": "Performapal Splashmammoth",
+        "fr": "Splashmammouth Potartiste"
+      },
+      "kind": "monster",
+      "frame": "pendulum",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "beast",
+      "level": 6,
+      "scale": 4,
+      "atk": 1900,
+      "def": 2300,
+      "text": {
+        "en": "[ Pendulum Effect ] \nOnce per turn, when a Fusion Monster(s) is Special Summoned to your side of the field (except during the Damage Step): You can Special Summon 1 face-up \"Odd-Eyes\" Pendulum Monster from your Extra Deck.\n\n[ Monster Effect ] \nDuring your Main Phase: You can Fusion Summon 1 Dragon-Type Fusion Monster from your Extra Deck, using monsters you control as Fusion Materials. You can only use this effect of \"Performapal Splashmammoth\" once per Duel.",
+        "fr": "[ Pendulum Effect ] \nOnce per turn, when a Fusion Monster(s) is Special Summoned to your side of the field (except during the Damage Step): You can Special Summon 1 face-up \"Odd-Eyes\" Pendulum Monster from your Extra Deck.\n\n[ Monster Effect ] \nDurant votre Main Phase : vous pouvez Invoquer par Fusion 1 Monstre de Fusion de Type Dragon depuis votre Extra Deck, en utilisant des monstres que vous contrôlez comme Matériels de Fusion. Vous ne pouvez utiliser cet effet de \"Splashmammouth Potartiste\" qu'une fois par Duel."
+      },
+      "image": {
+        "id": 52963531
+      }
+    },
+    {
+      "id": 88358139,
+      "set_number": "DOCS-EN003",
+      "rarity": "rare",
+      "name": {
+        "en": "Performapal Helpprincess",
+        "fr": "Aideprincesse Potartiste"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1200,
+      "def": 1200,
+      "text": {
+        "en": "When you Normal or Special Summon a \"Performapal\" monster(s), except \"Performapal Helpprincess\" (except during the Damage Step): You can Special Summon this card from your hand.",
+        "fr": "Lorsque vous Invoquez Normalement ou Spécialement un ou plusieurs monstres \"Potartiste\" (\"Aideprincesse Potartiste\" exclu), sauf durant la Damage Step : vous pouvez Invoquer Spécialement cette carte depuis votre main."
+      },
+      "image": {
+        "id": 88358139
+      }
+    },
+    {
+      "id": 14756848,
+      "set_number": "DOCS-EN004",
+      "rarity": "common",
+      "name": {
+        "en": "Superheavy Samurai Thief",
+        "fr": "Voleur Samouraï Supralourd"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 10,
+      "atk": 1000,
+      "def": 1000,
+      "text": {
+        "en": "If you have no Spell/Trap Cards in your Graveyard, you can Special Summon this card (from your hand). After this card was Special Summoned this way, you cannot Special Summon monsters for the rest of this turn, except \"Superheavy Samurai\" monsters. You can Tribute this card, then activate 1 of these effects;\r\n● Destroy 1 card in your opponent's Spell & Trap Zone, then you can Set the destroyed Spell/Trap Card on your side of the field.\r\n● Destroy 1 card in your opponent's Pendulum Zone, then you can place the destroyed card in your Pendulum Zone.",
+        "fr": "Si vous n'avez aucune Carte Magie/Piège dans votre Cimetière, vous pouvez Invoquer Spécialement cette carte (depuis votre main). Après que cette carte a été Invoquée Spécialement de cette façon, le reste de ce tour, vous ne pouvez pas Invoquer Spécialement de monstres (monstres \"Samouraï Supralourd\" exclus). Vous pouvez Sacrifier cette carte, puis activez 1 de ces effets ;\n●Détruisez 1 carte dans la Zone Magie & Piège de votre adversaire, puis vous pouvez Poser la Carte Magie/Piège détruite sur votre Terrain.\n●Détruisez 1 carte dans la Zone Pendule de votre adversaire, puis vous pouvez placer la carte détruite dans votre Zone Pendule."
+      },
+      "image": {
+        "id": 14756848
+      }
+    },
+    {
+      "id": 41141943,
+      "set_number": "DOCS-EN005",
+      "rarity": "common",
+      "name": {
+        "en": "Superheavy Samurai Transporter",
+        "fr": "Transporteur Samouraï Supralourd"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 5,
+      "atk": 1200,
+      "def": 1800,
+      "text": {
+        "en": "If you have no Spell/Trap Cards in your Graveyard, you can Special Summon this card (from your hand). After this card was Special Summoned this way, you cannot Special Summon monsters for the rest of this turn, except \"Superheavy Samurai\" monsters. If you have no Spell/Trap Cards in your Graveyard: You can Tribute this card; Special Summon up to 2 monsters from your hand to your opponent's side of the field in Defense Position, then draw cards equal to the number of monsters Special Summoned by this effect. You can only use this effect of \"Superheavy Samurai Transporter\" once per turn.",
+        "fr": "Si vous n'avez aucune Carte Magie/Piège dans votre Cimetière, vous pouvez Invoquer Spécialement cette carte (depuis votre main). Après que cette carte a été Invoquée Spécialement de cette façon, le reste de ce tour, vous ne pouvez pas Invoquer Spécialement de monstres (monstres \"Samouraï Supralourd\" exclus). Si vous n'avez aucune Carte Magie/Piège dans votre Cimetière : vous pouvez Sacrifier cette carte ; Invoquez Spécialement max. 2 monstres depuis votre main sur le Terrain de votre adversaire en Position de Défense, puis piochez un nombre de cartes égal au nombre de monstres Invoqués Spécialement par cet effet. Vous ne pouvez utiliser cet effet de \"Transporteur Samouraï Supralourd\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 41141943
+      }
+    },
+    {
+      "id": 87535691,
+      "set_number": "DOCS-EN006",
+      "rarity": "common",
+      "name": {
+        "en": "Superheavy Samurai Drum",
+        "fr": "Tambour Samouraï Supralourd"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 1,
+      "atk": 300,
+      "def": 300,
+      "text": {
+        "en": "If this card on the field is destroyed and sent to the Graveyard: You can target 1 \"Superheavy Samurai\" monster in your Graveyard, except \"Superheavy Samurai Drum\"; Special Summon it. You can only use this effect of \"Superheavy Samurai Drum\" once per turn.",
+        "fr": "Si cette carte sur le Terrain est détruite et envoyée au Cimetière : vous pouvez cibler 1 monstre \"Samouraï Supralourd\" (\"Tambour Samouraï Supralourd\" exclu) dans votre Cimetière ; Invoquez-le Spécialement. Vous ne pouvez utiliser cet effet de \"Tambour Samouraï Supralourd\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 87535691
+      }
+    },
+    {
+      "id": 14624296,
+      "set_number": "DOCS-EN007",
+      "rarity": "common",
+      "name": {
+        "en": "Superheavy Samurai Soulhorns",
+        "fr": "Cornâme Samouraï Supralourd"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 1,
+      "atk": 0,
+      "def": 300,
+      "text": {
+        "en": "You can target 1 \"Superheavy Samurai\" monster you control; equip this monster from your hand or your side of the field to that target. It can make a second attack during each Battle Phase. While this card is equipped to a monster by this card's effect: You can Special Summon this card. You can only use this effect of \"Superheavy Samurai Soulhorns\" once per turn.",
+        "fr": "Vous pouvez cibler 1 monstre \"Samouraï Supralourd\" que vous contrôlez ; équipez ce monstre depuis votre main ou votre Terrain à la cible. Il peut faire une seconde attaque durant chaque Battle Phase. Tant que cette carte est équipée à un monstre par l'effet de cette carte : vous pouvez Invoquer Spécialement cette carte. Vous ne pouvez utiliser cet effet de \"Cornâme Samouraï Supralourd\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 14624296
+      }
+    },
+    {
+      "id": 40028305,
+      "set_number": "DOCS-EN008",
+      "rarity": "common",
+      "name": {
+        "en": "Superheavy Samurai Soulclaw",
+        "fr": "Serrâme Samouraï Supralourd"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 2,
+      "atk": 500,
+      "def": 500,
+      "text": {
+        "en": "You can target 1 \"Superheavy Samurai\" monster you control; equip this monster from your hand or your side of the field to that target. It gains 500 ATK and DEF, also it cannot be destroyed by battle. While this card is equipped to a monster by this card's effect: You can Special Summon this card. You can only use this effect of \"Superheavy Samurai Soulclaw\" once per turn.",
+        "fr": "Vous pouvez cibler 1 monstre \"Samouraï Supralourd\" que vous contrôlez ; équipez ce monstre depuis votre main ou votre Terrain à la cible. Il gagne 500 ATK/DEF, et aussi, il ne peut pas être détruit au combat. Tant que cette carte est équipée à un monstre par l'effet de cette carte : vous pouvez Invoquer Spécialement cette carte. Vous ne pouvez utiliser cet effet de \"Serrâme Samouraï Supralourd\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 40028305
+      }
+    },
+    {
+      "id": 72413000,
+      "set_number": "DOCS-EN009",
+      "rarity": "common",
+      "name": {
+        "en": "Fluffal Wings",
+        "fr": "Ailes Peluchimal"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 1,
+      "atk": 100,
+      "def": 100,
+      "text": {
+        "en": "If this card is in your Graveyard and you control \"Toy Vendor\": You can banish this card from your Graveyard, then target 1 \"Fluffal\" monster in your Graveyard; banish it, and if you do, draw 1 card, then you can send 1 \"Toy Vendor\" you control to the Graveyard, and if you do, draw 1 card. You can only use this effect of \"Fluffal Wings\" once per turn.",
+        "fr": "Si cette carte est dans votre Cimetière et que vous contrôlez \"Vendeur de Jouets\" : vous pouvez bannir cette carte depuis votre Cimetière, puis ciblez 1 monstre \"Peluchimal\" dans votre Cimetière ; bannissez-le, et si vous le faites, piochez 1 carte, puis vous pouvez envoyer 1 \"Vendeur de Jouets\" que vous contrôlez au Cimetière, et si vous le faites, piochez 1 carte. Vous ne pouvez utiliser cet effet de \"Ailes Peluchimal\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 72413000
+      }
+    },
+    {
+      "id": 19808608,
+      "set_number": "DOCS-EN010",
+      "rarity": "rare",
+      "name": {
+        "en": "D/D Berfomet",
+        "fr": "D/D Berfomet"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1400,
+      "def": 1800,
+      "text": {
+        "en": "Once per turn: You can target 1 \"D/D\" monster you control that has a Level, except \"D/D Berfomet\", and declare a Level from 1 to 8; it becomes that Level until the end of this turn, also you cannot Special Summon monsters for the rest of this turn, except \"D/D\" monsters.",
+        "fr": "Une fois par tour : vous pouvez cibler 1 monstre \"D/D\" que vous contrôlez qui a un Niveau (\"D/D Berfomet\" exclu) et déclarer un Niveau de 1 à 8 ; il devient de ce Niveau jusqu'à la fin de ce tour, et aussi, vous ne pouvez pas Invoquer Spécialement de monstres (monstres \"D/D\" exclus) le reste de ce tour."
+      },
+      "image": {
+        "id": 19808608
+      }
+    },
+    {
+      "id": 45206713,
+      "set_number": "DOCS-EN011",
+      "rarity": "common",
+      "name": {
+        "en": "D/D Swirl Slime",
+        "fr": "D/D Tourbillon Slime"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 2,
+      "atk": 200,
+      "def": 200,
+      "text": {
+        "en": "If this card is in your hand: You can Fusion Summon 1 \"D/D/D\" Fusion Monster from your Extra Deck, using monsters from your hand as Fusion Materials, including this card. You can banish this card from your Graveyard; Special Summon 1 \"D/D\" monster from your hand. You can only use each effect of \"D/D Swirl Slime\" once per turn.",
+        "fr": "Si cette carte est dans votre main : vous pouvez Invoquer par Fusion 1 Monstre Fusion \"D/D/D\" depuis votre Extra Deck, en utilisant des monstres (cette carte incluse) depuis votre main comme Matériels Fusion. Vous pouvez bannir cette carte depuis votre Cimetière ; Invoquez Spécialement 1 monstre \"D/D\" depuis votre main. Vous ne pouvez utiliser chaque effet de \"D/D Tourbillon Slime\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 45206713
+      }
+    },
+    {
+      "id": 72291412,
+      "set_number": "DOCS-EN012",
+      "rarity": "common",
+      "name": {
+        "en": "D/D Necro Slime",
+        "fr": "D/D Nécro Slime"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 1,
+      "atk": 300,
+      "def": 300,
+      "text": {
+        "en": "If this card is in your Graveyard: You can Fusion Summon 1 \"D/D/D\" Fusion Monster from your Extra Deck, by banishing Fusion Materials listed on it from your Graveyard, including this card. You can only use this effect of \"D/D Necro Slime\" once per turn.",
+        "fr": "Si cette carte est dans votre Cimetière : vous pouvez Invoquer par Fusion 1 Monstre Fusion \"D/D/D\" depuis votre Extra Deck, en bannissant les Matériels Fusion (cette carte incluse) mentionnés sur celui-ci depuis votre Cimetière. Vous ne pouvez utiliser cet effet de \"D/D Nécro Slime\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 72291412
+      }
+    },
+    {
+      "id": 8785161,
+      "set_number": "DOCS-EN013",
+      "rarity": "common",
+      "name": {
+        "en": "Raidraptor - Wild Vulture",
+        "fr": "Raidraptor - Vautour Sauvage"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "winged_beast",
+      "level": 6,
+      "atk": 1600,
+      "def": 2000,
+      "text": {
+        "en": "During your Main Phase, if this card was Normal or Special Summoned this turn: You can Tribute this card; Special Summon 2 \"Raidraptor\" monsters from your hand and/or Graveyard whose total Levels equal 6.",
+        "fr": "Durant votre Main Phase, si cette carte a été Invoquée Normalement ou Spécialement ce tour : vous pouvez Sacrifier cette carte ; Invoquez Spécialement 2 monstres \"Raidraptor\" depuis votre main et/ou Cimetière dont le Niveau total est égal à 6."
+      },
+      "image": {
+        "id": 8785161
+      }
+    },
+    {
+      "id": 45184165,
+      "set_number": "DOCS-EN014",
+      "rarity": "common",
+      "name": {
+        "en": "Raidraptor - Skull Eagle",
+        "fr": "Raidraptor - Crâne d'Aigle"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "winged_beast",
+      "level": 3,
+      "atk": 1000,
+      "def": 500,
+      "text": {
+        "en": "If this card is detached from an Xyz Monster and sent to the Graveyard to activate that monster's effect: You can banish this card from your Graveyard, then target 1 \"Raidraptor\" card in your Graveyard; add it to your hand. You can only use this effect of \"Raidraptor - Skull Eagle\" once per turn. An Xyz Monster that was Summoned using this card on the field as Xyz Material gains this effect.\n● If it is Xyz Summoned: It gains 300 ATK.",
+        "fr": "Si cette carte est détachée d'un Monstre Xyz et envoyée au Cimetière pour activer l'effet du monstre : vous pouvez bannir cette carte depuis votre Cimetière, puis ciblez 1 carte \"Raidraptor\" dans votre Cimetière ; ajoutez-la à votre main. Vous ne pouvez utiliser cet effet de \"Raidraptor - Crâne d'Aigle\" qu'une fois par tour. Un Monstre Xyz qui a été Invoqué en utilisant cette carte sur le Terrain comme Matériel Xyz gagne cet effet.\n●S'il est Invoqué par Xyz : il gagne 300 ATK."
+      },
+      "image": {
+        "id": 45184165
+      }
+    },
+    {
+      "id": 71578874,
+      "set_number": "DOCS-EN015",
+      "rarity": "common",
+      "name": {
+        "en": "Performage Mirror Conductor",
+        "fr": "Miroir Conducteur Mageartiste"
+      },
+      "kind": "monster",
+      "frame": "pendulum",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "level": 4,
+      "scale": 3,
+      "atk": 600,
+      "def": 1400,
+      "text": {
+        "en": "[ Pendulum Effect ] \nOnce per turn: You can target 1 face-up Special Summoned monster on the field; its ATK and DEF become equal to its current ATK or DEF (whichever is lower) until the end of this turn (even if this card leaves the field).\n\n[ Monster Effect ] \nOnce per turn, during either player's turn: You can target 1 face-up monster on the field; switch its current ATK and DEF, then take 500 damage. This ATK and DEF change lasts until the end of this turn.",
+        "fr": "[ Pendulum Effect ] \nOnce per turn: You can target 1 face-up Special Summoned monster on the field; its ATK and DEF become equal to its current ATK or DEF (whichever is lower) until the end of this turn (even if this card leaves the field).\n\n[ Monster Effect ] \nUne fois par tour, durant le tour de chaque joueur : vous pouvez cibler 1 monstre face recto sur le Terrain ; échangez son ATK et sa DEF actuelles, puis recevez 500 points de dommages. Ce changement d'ATK/DEF dure jusqu'à la fin de ce tour."
+      },
+      "image": {
+        "id": 71578874
+      }
+    },
+    {
+      "id": 7563579,
+      "set_number": "DOCS-EN016",
+      "rarity": "common",
+      "name": {
+        "en": "Performage Plushfire",
+        "fr": "Peluchefeu Mageartiste"
+      },
+      "kind": "monster",
+      "frame": "pendulum",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "spellcaster",
+      "level": 4,
+      "scale": 5,
+      "atk": 1000,
+      "def": 1000,
+      "text": {
+        "en": "[ Pendulum Effect ] \nIf a \"Performage\" monster(s) you control is destroyed by battle or card effect: You can Special Summon this card from your Pendulum Zone, then take 500 damage. You can only use this effect of \"Performage Plushfire\" once per turn.\n\n[ Monster Effect ] \nIf this card on the field is destroyed by battle or card effect: You can Special Summon 1 \"Performage\" monster from your hand or Deck, except \"Performage Plushfire\".",
+        "fr": "[ Pendulum Effect ] \nIf a \"Performage\" monster(s) you control is destroyed by battle or card effect: You can Special Summon this card from your Pendulum Zone, then take 500 damage. You can only use this effect of \"Performage Plushfire\" once per turn.\n\n[ Monster Effect ] \nSi cette carte sur le Terrain est détruite au combat ou par un effet de carte : vous pouvez Invoquer Spécialement 1 monstre \"Mageartiste\" (\"Peluchefeu Mageartiste\" exclu) depuis votre main ou Deck."
+      },
+      "image": {
+        "id": 7563579
+      }
+    },
+    {
+      "id": 44968687,
+      "set_number": "DOCS-EN017",
+      "rarity": "super_rare",
+      "name": {
+        "en": "The Legendary Fisherman III",
+        "fr": "Le Pêcheur Légendaire III"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "warrior",
+      "level": 7,
+      "atk": 2500,
+      "def": 2000,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must be Special Summoned (from your hand) by Tributing 1 \"The Legendary Fisherman\". When this card is Special Summoned: You can banish all monsters your opponent controls, also this card cannot attack this turn. Cannot be destroyed by battle or card effects, also unaffected by Spell/Trap effects. Once per turn: You can return as many of your opponent's banished cards as possible to their GY, and if you do, the first battle or effect damage your opponent takes this turn becomes doubled.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Uniquement Invocable Spécialement (depuis votre main) en Sacrifiant 1 \"Le Pêcheur Légendaire\". Lorsque cette carte est Invoquée Spécialement : vous pouvez bannir tous les monstres contrôlés par votre adversaire, et aussi, cette carte ne peut pas attaquer ce tour. Non destructible ni au combat ni par des effets de carte, et aussi, non affectée par des effets de Magie/Piège. Une fois par tour : vous pouvez renvoyer autant de cartes bannies de votre adversaire que possible à son Cimetière, et si vous le faites, les premiers dommages de combat ou d'effet que votre adversaire reçoit ce tour seront doublés."
+      },
+      "image": {
+        "id": 44968687
+      }
+    },
+    {
+      "id": 70456282,
+      "set_number": "DOCS-EN018",
+      "rarity": "rare",
+      "name": {
+        "en": "Assault Blackwing - Kunai the Drizzle",
+        "fr": "Assaut Aile Noire - Kunai la Bruine"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "winged_beast",
+      "level": 5,
+      "atk": 2100,
+      "def": 1600,
+      "text": {
+        "en": "You can Special Summon this card (from your hand) by Tributing 1 \"Blackwing\" monster. If Summoned this way, this card is treated as a Tuner monster. Once per turn: You can target 1 Synchro Monster you control, and declare a Level from 1 to 8; it becomes that Level until the end of this turn.",
+        "fr": "Vous pouvez Invoquer Spécialement cette carte (depuis votre main) en Sacrifiant 1 monstre \"Aile Noire\". Si elle est Invoquée de cette façon, cette carte est traitée comme un monstre Syntoniseur. Une fois par tour : vous pouvez cibler 1 Monstre Synchro que vous contrôlez et déclarer un Niveau de 1 à 8 ; jusqu'à la fin de ce tour, il devient de ce Niveau."
+      },
+      "image": {
+        "id": 70456282
+      }
+    },
+    {
+      "id": 7841921,
+      "set_number": "DOCS-EN019",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Charging Gaia the Fierce Knight",
+        "fr": "Gaïa le Chevalier Implacable Attaquant"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 7,
+      "atk": 2300,
+      "def": 2100,
+      "text": {
+        "en": "You can Normal Summon this card without Tributing. If this card is Normal Summoned without Tributing, its original ATK becomes 1900. If this card is Tributed: You can add 1 \"Black Luster Soldier\" monster from your Deck to your hand. You can only use this effect of \"Charging Gaia the Fierce Knight\" once per turn.",
+        "fr": "Vous pouvez Invoquer Normalement cette carte sans Sacrifices. Si cette carte est Invoquée Normalement sans Sacrifices, son ATK d'origine devient 1900. Si cette carte est Sacrifiée : vous pouvez ajouter 1 monstre \"Soldat du Lustre Noir\" depuis votre Deck à votre main. Vous ne pouvez utiliser cet effet de \"Gaïa le Chevalier Implacable Attaquant\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 7841921
+      }
+    },
+    {
+      "id": 33245030,
+      "set_number": "DOCS-EN020",
+      "rarity": "rare",
+      "name": {
+        "en": "Sphere Kuriboh",
+        "fr": "Sphère Kuriboh"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 1,
+      "atk": 300,
+      "def": 200,
+      "text": {
+        "en": "When an opponent's monster declares an attack: You can send this card from your hand to the GY; change the attacking monster to Defense Position. When you Ritual Summon, you can banish this card from your GY as 1 of the monsters required for the Ritual Summon.",
+        "fr": "Lorsqu'un monstre de l'adversaire déclare une attaque : vous pouvez envoyer cette carte depuis votre main au Cimetière ; changez le monstre attaquant en Position de Défense. Lorsque vous Invoquez Rituellement, vous pouvez bannir cette carte depuis votre Cimetière comme 1 des monstres requis pour l'Invocation Rituelle."
+      },
+      "image": {
+        "id": 33245030
+      }
+    },
+    {
+      "id": 79234734,
+      "set_number": "DOCS-EN021",
+      "rarity": "common",
+      "name": {
+        "en": "Super Soldier Soul",
+        "fr": "Âme du Super Soldat"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 1,
+      "atk": 0,
+      "def": 0,
+      "text": {
+        "en": "You can send 1 \"Black Luster Soldier\" monster from your hand to the Graveyard; until your opponent's next End Phase, this card's ATK becomes 3000, and this card's name becomes \"Black Luster Soldier\". You can banish this card from your Graveyard; add 1 \"Beginning Knight\" or \"Evening Twilight Knight\" from your Deck to your hand. You can only use each effect of \"Super Soldier Soul\" once per turn.",
+        "fr": "Vous pouvez envoyer 1 monstre \"Soldat du Lustre Noir\" depuis votre main au Cimetière ; jusqu'à la prochaine End Phase de votre adversaire, l'ATK de cette carte devient 3000 et le nom de cette carte devient \"Soldat du Lustre Noir\". Vous pouvez bannir cette carte depuis votre Cimetière ; ajoutez 1 \"Chevalier du Commencement\" ou \"Chevalier du Crépuscule\" depuis votre Deck à votre main. Vous ne pouvez utiliser chaque effet de \"Âme du Super Soldat\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 79234734
+      }
+    },
+    {
+      "id": 6628343,
+      "set_number": "DOCS-EN022",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Beginning Knight",
+        "fr": "Chevalier du Commencement"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 4,
+      "atk": 500,
+      "def": 2000,
+      "text": {
+        "en": "A \"Black Luster Soldier\" monster Ritual Summoned using this card gains these effects. You can only use this effect of \"Beginning Knight\" once per turn.\r\n● Once per turn: You can target 1 monster your opponent controls; banish it.\r\n● When this card destroys an opponent's monster by battle and sends it to the Graveyard: You can activate this effect; this card can make a second attack in a row.\r\nIf this card is banished from the Graveyard: You can add 1 Ritual Spell Card from your Deck to your hand. You can only use this effect of \"Beginning Knight\" once per turn.",
+        "fr": "Un monstre \"Soldat du Lustre Noir\" Invoqué Rituellement en utilisant cette carte gagne ces effets. Vous ne pouvez utiliser cet effet de \"Chevalier du Commencement\" qu'une fois par tour.\n●Une fois par tour : vous pouvez cibler 1 monstre contrôlé par votre adversaire ; bannissez-le.\n●Lorsque cette carte détruit un monstre de votre adversaire au combat et l'envoie au Cimetière : vous pouvez activer cet effet ; cette carte peut attaquer une seconde fois à la suite.\nSi cette carte est bannie depuis le Cimetière : vous pouvez ajouter 1 Carte Magie Rituelle depuis votre Deck à votre main. Vous ne pouvez utiliser cet effet de \"Chevalier du Commencement\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 6628343
+      }
+    },
+    {
+      "id": 32013448,
+      "set_number": "DOCS-EN023",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Evening Twilight Knight",
+        "fr": "Chevalier du Crépuscule"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 4,
+      "atk": 500,
+      "def": 2000,
+      "text": {
+        "en": "A \"Black Luster Soldier\" monster Ritual Summoned using this card gains these effects. You can only use this effect of \"Evening Twilight Knight\" once per turn.\r\n● Once per turn: You can target 1 monster your opponent controls; banish it.\r\n● Once per turn: You can banish 1 random card from your opponent's hand face-down, until your opponent's next End Phase.\r\nIf this card is banished from your Graveyard: You can add 1 Ritual Monster from your Deck to your hand. You can only use this effect of \"Evening Twilight Knight\" once per turn.",
+        "fr": "Un monstre \"Soldat du Lustre Noir\" Invoqué Rituellement en utilisant cette carte gagne ces effets. Vous ne pouvez utiliser cet effet de \"Chevalier du Crépuscule\" qu'une fois par tour.\n●Une fois par tour : vous pouvez cibler 1 monstre contrôlé par votre adversaire ; bannissez-le.\n●Une fois par tour : jusqu'à la prochaine End Phase de votre adversaire, vous pouvez bannir face verso 1 carte au hasard depuis la main de votre adversaire.\nSi cette carte est bannie depuis votre Cimetière : vous pouvez ajouter 1 Monstre Rituel depuis votre Deck à votre main. Vous ne pouvez utiliser cet effet de \"Chevalier du Crépuscule\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 32013448
+      }
+    },
+    {
+      "id": 69512157,
+      "set_number": "DOCS-EN024",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Vector Pendulum, the Dracoverlord",
+        "fr": "Vector Pendule, le Dracosseigneur"
+      },
+      "kind": "monster",
+      "frame": "pendulum",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "level": 4,
+      "scale": 3,
+      "atk": 1850,
+      "def": 0,
+      "text": {
+        "en": "[ Pendulum Effect ] \nNegate all card effects in your opponent's Pendulum Zones.\n\n[ Monster Effect ] \n''This Overlord overran an entire world with his army of Dracofiends, using his Dragon Alchemy to convert all life into his terrible minions. The source of this power is unidentified, and probably extra-dimensional.''",
+        "fr": "[ Pendulum Effect ] \nNegate all card effects in your opponent's Pendulum Zones.\n\n[ Monster Effect ] \nCe Seigneur envahit tout un monde avec son armée de Dracodémons, convertissant toute forme de vie en de terribles sbires grâce à son Alchémie Dragon. La source de son pouvoir est non identifiée et probablement extra-dimensionnelle."
+      },
+      "image": {
+        "id": 69512157
+      }
+    },
+    {
+      "id": 5506791,
+      "set_number": "DOCS-EN025",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Majespecter Cat - Nekomata",
+        "fr": "Chat Majesspectre - Nekomata"
+      },
+      "kind": "monster",
+      "frame": "pendulum",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "spellcaster",
+      "level": 3,
+      "scale": 2,
+      "atk": 100,
+      "def": 1800,
+      "text": {
+        "en": "When this card is Normal or Special Summoned: You can add 1 \"Majespecter\" card from your Deck to your hand during the End Phase of this turn. You can only use this effect of \"Majespecter Cat - Nekomata\" once per turn. Cannot be targeted or destroyed by your opponent's card effects.",
+        "fr": "Lorsque cette carte est Invoquée Normalement ou Spécialement : vous pouvez ajouter 1 carte \"Majesspectre\" depuis votre Deck à votre main durant la End Phase de ce tour. Vous ne pouvez utiliser cet effet de \"Chat Majesspectre - Nekomata\" qu'une fois par tour. Ni ciblable ni destructible par des effets de carte de votre adversaire."
+      },
+      "image": {
+        "id": 5506791
+      }
+    },
+    {
+      "id": 31991800,
+      "set_number": "DOCS-EN026",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Majespecter Raccoon - Bunbuku",
+        "fr": "Raton Laveur Majesspectre - Bunbuku"
+      },
+      "kind": "monster",
+      "frame": "pendulum",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "spellcaster",
+      "level": 3,
+      "scale": 5,
+      "atk": 1200,
+      "def": 900,
+      "text": {
+        "en": "When this card is Normal or Special Summoned: You can add 1 \"Majespecter\" monster from your Deck to your hand. You can only use this effect of \"Majespecter Raccoon - Bunbuku\" once per turn. Cannot be targeted or destroyed by your opponent's card effects.",
+        "fr": "Lorsque cette carte est Invoquée Normalement ou Spécialement : vous pouvez ajouter 1 monstre \"Majesspectre\" depuis votre Deck à votre main. Vous ne pouvez utiliser cet effet de \"Raton Laveur Majesspectre - Bunbuku\" qu'une fois par tour. Ni ciblable ni destructible par des effets de carte de votre adversaire."
+      },
+      "image": {
+        "id": 31991800
+      }
+    },
+    {
+      "id": 68395509,
+      "set_number": "DOCS-EN027",
+      "rarity": "common",
+      "name": {
+        "en": "Majespecter Crow - Yata",
+        "fr": "Corbeau Majesspectre - Yata"
+      },
+      "kind": "monster",
+      "frame": "pendulum",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "spellcaster",
+      "level": 4,
+      "scale": 5,
+      "atk": 1000,
+      "def": 1500,
+      "text": {
+        "en": "When this card is Normal or Special Summoned: You can add 1 \"Majespecter\" Spell Card from your Deck to your hand. You can only use this effect of \"Majespecter Crow - Yata\" once per turn. Cannot be targeted or destroyed by your opponent's card effects.",
+        "fr": "Lorsque cette carte est Invoquée Normalement ou Spécialement : vous pouvez ajouter 1 Carte Magie \"Majesspectre\" depuis votre Deck à votre main. Vous ne pouvez utiliser cet effet de \"Corbeau Majesspectre - Yata\" qu'une fois par tour. Ni ciblable ni destructible par des effets de carte de votre adversaire."
+      },
+      "image": {
+        "id": 68395509
+      }
+    },
+    {
+      "id": 94784213,
+      "set_number": "DOCS-EN028",
+      "rarity": "common",
+      "name": {
+        "en": "Majespecter Fox - Kyubi",
+        "fr": "Renard Majesspectre - Kyubi"
+      },
+      "kind": "monster",
+      "frame": "pendulum",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "spellcaster",
+      "level": 4,
+      "scale": 2,
+      "atk": 1500,
+      "def": 1000,
+      "text": {
+        "en": "When this card is Normal or Special Summoned: You can add 1 \"Majespecter\" Trap Card from your Deck to your hand. You can only use this effect of \"Majespecter Fox - Kyubi\" once per turn. Cannot be targeted or destroyed by your opponent's card effects.",
+        "fr": "Lorsque cette carte est Invoquée Normalement ou Spécialement : vous pouvez ajouter 1 Carte Piège \"Majesspectre\" depuis votre Deck à votre main. Vous ne pouvez utiliser cet effet de \"Renard Majesspectre - Kyubi\" qu'une fois par tour. Ni ciblable ni destructible par des effets de carte de votre adversaire."
+      },
+      "image": {
+        "id": 94784213
+      }
+    },
+    {
+      "id": 31178212,
+      "set_number": "DOCS-EN029",
+      "rarity": "rare",
+      "name": {
+        "en": "Majespecter Unicorn - Kirin",
+        "fr": "Licorne Majesspectre - Kirin"
+      },
+      "kind": "monster",
+      "frame": "pendulum",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "spellcaster",
+      "level": 6,
+      "scale": 2,
+      "atk": 2000,
+      "def": 2000,
+      "text": {
+        "en": "During either player's turn: You can target 1 Pendulum Monster in your Monster Zone and 1 monster your opponent controls; return them to the hand(s). You can only use this effect of \"Majespecter Unicorn - Kirin\" once per turn. Cannot be targeted or destroyed by your opponent's card effects.",
+        "fr": "Durant le tour de chaque joueur : vous pouvez cibler 1 Monstre Pendule dans votre Zone Monstre et 1 monstre contrôlé par votre adversaire ; renvoyez-les à la ou les mains. Vous ne pouvez utiliser cet effet de \"Licorne Majesspectre - Kirin\" qu'une fois par tour. Ni ciblable ni destructible par des effets de carte de votre adversaire."
+      },
+      "image": {
+        "id": 31178212
+      }
+    },
+    {
+      "id": 67273917,
+      "set_number": "DOCS-EN030",
+      "rarity": "common",
+      "name": {
+        "en": "Igknight Cavalier",
+        "fr": "Cavalière Chevaliardent"
+      },
+      "kind": "monster",
+      "frame": "pendulum",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "warrior",
+      "level": 5,
+      "scale": 2,
+      "atk": 2400,
+      "def": 1200,
+      "text": {
+        "en": "[ Pendulum Effect ] \nIf you have an \"Igknight\" card in your other Pendulum Zone: You can destroy both cards in your Pendulum Zones, and if you do, add 1 FIRE Warrior-Type monster from your Deck or Graveyard to your hand.\n\n[ Monster Effect ] \n''The vaunted weapons of this pink Igknight have inflicted as much damage to her enemies as to her own troops, but she gets results so very few complain.''",
+        "fr": "[ Pendulum Effect ] \nIf you have an \"Igknight\" card in your other Pendulum Zone: You can destroy both cards in your Pendulum Zones, and if you do, add 1 FIRE Warrior-Type monster from your Deck or Graveyard to your hand.\n\n[ Monster Effect ] \nLes fameuses armes de cette femme Chevaliardent rose ont infligé autant de dégâts à ses ennemis qu'à ses propres troupes, mais comme elle obtient des résultats peu de personnes s'en plaignent."
+      },
+      "image": {
+        "id": 67273917
+      }
+    },
+    {
+      "id": 93662626,
+      "set_number": "DOCS-EN031",
+      "rarity": "common",
+      "name": {
+        "en": "Igknight Veteran",
+        "fr": "Vétéran Chevaliardent"
+      },
+      "kind": "monster",
+      "frame": "pendulum",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "warrior",
+      "level": 6,
+      "scale": 7,
+      "atk": 1300,
+      "def": 2700,
+      "text": {
+        "en": "[ Pendulum Effect ] \nIf you have an \"Igknight\" card in your other Pendulum Zone: You can destroy both cards in your Pendulum Zones, and if you do, add 1 FIRE Warrior-Type monster from your Deck or Graveyard to your hand.\n\n[ Monster Effect ] \n''This grizzled leader of the bodyguards division acts as chaperone to the Cavalier, and is one of the few complainers about her recklessness (mostly to the Gallant, the only one who understands him).''",
+        "fr": "[ Pendulum Effect ] \nIf you have an \"Igknight\" card in your other Pendulum Zone: You can destroy both cards in your Pendulum Zones, and if you do, add 1 FIRE Warrior-Type monster from your Deck or Graveyard to your hand.\n\n[ Monster Effect ] \nCe leader grisonnant de la division des gardes du corps veille sur la Cavalière et est l'un des rares à se plaindre de son insouciance (en grande partie auprès du Galant qui est le seul à le comprendre)."
+      },
+      "image": {
+        "id": 93662626
+      }
+    },
+    {
+      "id": 20056760,
+      "set_number": "DOCS-EN032",
+      "rarity": "rare",
+      "name": {
+        "en": "Graydle Slime",
+        "fr": "Slime Berceau-Gris"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 5,
+      "atk": 0,
+      "def": 2000,
+      "text": {
+        "en": "If this card is in your hand or Graveyard: You can target 2 \"Graydle\" cards you control; destroy them, and if you do, Special Summon this card. You can only use this effect of \"Graydle Slime\" once per turn. When Summoned this way: You can target 1 \"Graydle\" monster in your Graveyard; Special Summon that target in Defense Position.",
+        "fr": "Si cette carte est dans votre main ou Cimetière : vous pouvez cibler 2 cartes \"Berceau-Gris\" que vous contrôlez ; détruisez-les, et si vous le faites, Invoquez Spécialement cette carte. Vous ne pouvez utiliser cet effet de \"Slime Berceau-Gris\" qu'une fois par tour. Lorsqu'elle est Invoquée de cette façon : vous pouvez cibler 1 monstre \"Berceau-Gris\" dans votre Cimetière ; Invoquez Spécialement la cible en Position de Défense."
+      },
+      "image": {
+        "id": 20056760
+      }
+    },
+    {
+      "id": 66451379,
+      "set_number": "DOCS-EN033",
+      "rarity": "common",
+      "name": {
+        "en": "Graydle Alligator",
+        "fr": "Alligator Berceau-Gris"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 3,
+      "atk": 500,
+      "def": 1500,
+      "text": {
+        "en": "If this card in your Monster Zone is destroyed by battle or Spell effect and sent to your Graveyard: You can target 1 face-up monster your opponent controls; equip this card to that target. While this card is equipped to a monster by this effect, take control of that monster. When this card leaves the field, destroy the equipped monster.",
+        "fr": "Si cette carte dans votre Zone Monstre est détruite au combat ou par un effet de Magie, et envoyée à votre Cimetière : vous pouvez cibler 1 monstre face recto contrôlé par votre adversaire ; équipez cette carte à la cible. Tant que cette carte est équipée à un monstre par cet effet, prenez le contrôle du monstre. Lorsque cette carte quitte le Terrain, détruisez le monstre équipé."
+      },
+      "image": {
+        "id": 66451379
+      }
+    },
+    {
+      "id": 93445074,
+      "set_number": "DOCS-EN034",
+      "rarity": "common",
+      "name": {
+        "en": "Graydle Cobra",
+        "fr": "Cobra Berceau-Gris"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 3,
+      "atk": 1000,
+      "def": 1000,
+      "text": {
+        "en": "If this card in your Monster Zone is destroyed by battle or Trap effect and sent to your Graveyard: You can target 1 face-up monster your opponent controls; equip this card to that target. While this card is equipped to a monster by this effect, take control of that monster. When this card leaves the field, destroy the equipped monster.",
+        "fr": "Si cette carte dans votre Zone Monstre est détruite au combat ou par un effet de Piège, et envoyée à votre Cimetière : vous pouvez cibler 1 monstre face recto contrôlé par votre adversaire ; équipez cette carte à la cible. Tant que cette carte est équipée à un monstre par cet effet, prenez le contrôle du monstre. Lorsque cette carte quitte le Terrain, détruisez le monstre équipé."
+      },
+      "image": {
+        "id": 93445074
+      }
+    },
+    {
+      "id": 29834183,
+      "set_number": "DOCS-EN035",
+      "rarity": "common",
+      "name": {
+        "en": "Graydle Eagle",
+        "fr": "Aigle Berceau-Gris"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 3,
+      "atk": 1500,
+      "def": 500,
+      "text": {
+        "en": "If this card in your Monster Zone is destroyed by battle or monster effect and sent to your Graveyard: You can target 1 face-up monster your opponent controls; equip this card to that target. While this card is equipped to a monster by this effect, take control of that monster. When this card leaves the field, destroy the equipped monster.",
+        "fr": "Si cette carte dans votre Zone Monstre est détruite au combat ou par un effet de monstre, et envoyée à votre Cimetière : vous pouvez cibler 1 monstre face recto contrôlé par votre adversaire ; équipez cette carte à la cible. Tant que cette carte est équipée à un monstre par cet effet, prenez le contrôle du monstre. Lorsque cette carte quitte le Terrain, détruisez le monstre équipé."
+      },
+      "image": {
+        "id": 29834183
+      }
+    },
+    {
+      "id": 65338781,
+      "set_number": "DOCS-EN036",
+      "rarity": "rare",
+      "name": {
+        "en": "Skilled Red Magician",
+        "fr": "Magicien Rouge Expérimenté"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1600,
+      "def": 1600,
+      "text": {
+        "en": "Each time a Spell Card is activated, place 1 Spell Counter on this card when that Spell Card resolves (max. 3). You can Tribute this card with 3 Spell Counters on it; Special Summon 1 \"Archfiend\" monster from your hand, Deck, or Graveyard. You can banish this card from your Graveyard, then target 1 card you control that you can place a Spell Counter on; place 1 Spell Counter on it.",
+        "fr": "Chaque fois qu'une Carte Magie est activée, placez 1 Compteur Magie sur cette carte (max. 3) lorsque la Carte Magie est résolue. Vous pouvez Sacrifier cette carte avec 3 Compteurs Magie sur elle ; Invoquez Spécialement 1 monstre \"Archdémon\" depuis votre main, Deck ou Cimetière. Vous pouvez bannir cette carte depuis votre Cimetière, puis ciblez 1 carte que vous contrôlez sur laquelle vous pouvez placer un Compteur Magie ; placez 1 Compteur Magie sur elle."
+      },
+      "image": {
+        "id": 65338781
+      }
+    },
+    {
+      "id": 92723496,
+      "set_number": "DOCS-EN037",
+      "rarity": "rare",
+      "name": {
+        "en": "Giant Pairfish",
+        "fr": "Couplepoisson Géant"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "wyrm",
+      "level": 6,
+      "atk": 2000,
+      "def": 1200,
+      "text": {
+        "en": "You can discard 1 monster; Special Summon 1 Level 4 or lower Wyrm-Type monster from your Deck. You can only use this effect of \"Giant Pairfish\" once per turn.",
+        "fr": "Vous pouvez défausser 1 monstre ; Invoquez Spécialement 1 monstre de Type Wyrm de max. Niveau 4 depuis votre Deck. Vous ne pouvez utiliser cet effet de \"Couplepoisson Géant\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 92723496
+      }
+    },
+    {
+      "id": 28112535,
+      "set_number": "DOCS-EN038",
+      "rarity": "rare",
+      "name": {
+        "en": "Toon Barrel Dragon",
+        "fr": "Revolver Dragon Toon"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "toon"
+      ],
+      "attribute": "DARK",
+      "race": "machine",
+      "level": 7,
+      "atk": 2600,
+      "def": 2200,
+      "text": {
+        "en": "Cannot attack the turn it is Summoned. While you control \"Toon World\" and your opponent controls no Toon monsters, this card can attack your opponent directly. Once per turn: You can target 1 card on the field; toss a coin 3 times and destroy it if at least 2 of the results are Heads.",
+        "fr": "Ne peut pas attaquer le tour où elle est Invoquée. Tant que vous contrôlez \"Monde des Toons\" et que votre adversaire ne contrôle aucun monstre Toon, cette carte peut attaquer directement votre adversaire. Une fois par tour : vous pouvez cibler 1 carte sur le Terrain ; lancez une pièce 3 fois et détruisez-la si min. 2 des résultats sont face."
+      },
+      "image": {
+        "id": 28112535
+      }
+    },
+    {
+      "id": 55106249,
+      "set_number": "DOCS-EN039",
+      "rarity": "common",
+      "name": {
+        "en": "Deskbot 006",
+        "fr": "Robobureau 006"
+      },
+      "kind": "monster",
+      "frame": "pendulum",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 6,
+      "scale": 1,
+      "atk": 500,
+      "def": 500,
+      "text": {
+        "en": "[ Pendulum Effect ] \nYou cannot Pendulum Summon monsters, except \"Deskbot\" monsters. This effect cannot be negated.\n\n[ Monster Effect ] \nIf this card is Normal or Special Summoned: You can target 1 monster on the field; change its battle position. This card gain 500 ATK for each face-up \"Deskbot\" monster in your Extra Deck. If this card in the Pendulum Zone is destroyed: You can target 1 \"Deskbot\" card in your Graveyard; add that target to your hand. You can only use this effect of \"Deskbot 006\" once per turn.",
+        "fr": "[ Pendulum Effect ] \nYou cannot Pendulum Summon monsters, except \"Deskbot\" monsters. This effect cannot be negated.\n\n[ Monster Effect ] \nSi cette carte est Invoquée Normalement ou Spécialement : vous pouvez cibler 1 monstre sur le Terrain ; changez sa position de combat. Cette carte gagne 500 ATK pour chaque monstre \"Robobureau\" face recto dans votre Extra Deck. Si cette carte dans la Zone Pendule est détruite : vous pouvez cibler 1 carte \"Robobureau\" dans votre Cimetière ; ajoutez la cible à votre main. Vous ne pouvez utiliser cet effet de \"Robobureau 006\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 55106249
+      }
+    },
+    {
+      "id": 91501248,
+      "set_number": "DOCS-EN040",
+      "rarity": "short_print",
+      "name": {
+        "en": "Pot of The Forbidden",
+        "fr": "Pot de La Restriction"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 9,
+      "atk": 2000,
+      "def": 3000,
+      "text": {
+        "en": "FLIP: You can activate 1 of these effects;\n● Draw 2 cards.\n● Return all Spell and Trap Cards on the field to the hand.\n● Destroy all monsters your opponent controls.\n● Look at your opponent's hand, also shuffle 1 card from their hand into the Deck.\nYou can only use this effect of \"Pot of The Forbidden\" once per turn.",
+        "fr": "FLIP : Vous pouvez activer 1 de ces effets ;\n●Piochez 2 cartes.\n●Renvoyez toutes les Cartes Magie/Piège sur le Terrain à la main.\n●Détruisez tous les monstres contrôlés par votre adversaire.\n●Regardez la main de votre adversaire, et aussi, mélangez 1 carte de sa main dans le Deck.\nVous ne pouvez utiliser cet effet de \"Pot de La Restriction\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 91501248
+      }
+    },
+    {
+      "id": 27995943,
+      "set_number": "DOCS-EN041",
+      "rarity": "short_print",
+      "name": {
+        "en": "Dr. Frankenderp",
+        "fr": "Dr Frankenpierre"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "psychic",
+      "level": 3,
+      "atk": 300,
+      "def": 300,
+      "text": {
+        "en": "If this card is Normal or Special Summoned: You can pay 500 LP; look at the top card of your Deck, then place it on the bottom of your Deck, OR reveal it and add it to your hand, but skip your next Draw Phase if added to the hand. You can only use this effect of \"Dr. Frankenderp\" once per turn.",
+        "fr": "Si cette carte est Invoquée Normalement ou Spécialement : vous pouvez payer 500 LP ; regardez la carte du dessus de votre Deck, puis placez-la au-dessous de votre Deck, OU révélez-la et ajoutez-la à votre main, mais sautez votre prochaine Draw Phase si elle est ajoutée à la main. Vous ne pouvez utiliser cet effet de \"Dr Frankenpierre\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 27995943
+      }
+    },
+    {
+      "id": 54484652,
+      "set_number": "DOCS-EN042",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Black Luster Soldier - Super Soldier",
+        "fr": "Soldat du Lustre Noir - Super Soldat"
+      },
+      "kind": "monster",
+      "frame": "ritual",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 8,
+      "atk": 3000,
+      "def": 2500,
+      "text": {
+        "en": "You can Ritual Summon this card with \"Super Soldier Ritual\". If this card destroys an opponent's monster by battle and sends it to the Graveyard: Inflict damage to your opponent equal to its ATK in the Graveyard. If this card is destroyed by battle and sent to the Graveyard, or if this card in your possession is destroyed by an opponent's card effect and sent to your Graveyard: You can Special Summon 1 \"Gaia The Fierce Knight\" monster from your hand, Deck, or Graveyard. You can only Special Summon \"Black Luster Soldier - Super Soldier(s)\" once per turn.",
+        "fr": "Vous pouvez Invoquer Rituellement cette carte avec \"Rituel du Super Soldat\". Si cette carte détruit un monstre de votre adversaire au combat et l'envoie au Cimetière : infligez des dommages à votre adversaire égaux à son ATK dans le Cimetière. Si cette carte est détruite au combat et envoyée au Cimetière, ou si cette carte en votre possession est détruite par un effet de carte de votre adversaire et envoyée à votre Cimetière : vous pouvez Invoquer Spécialement 1 monstre \"Gaïa le Chevalier Implacable\" (\"Aile Sombre Chevalier de Gaia\" inclus) depuis votre main, Deck ou Cimetière. Vous ne pouvez Invoquez Spécialement un ou plusieurs \"Soldat du Lustre Noir - Super Soldat\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 54484652
+      }
+    },
+    {
+      "id": 80889750,
+      "set_number": "DOCS-EN043",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Frightfur Sabre-Tooth",
+        "fr": "Dent-Lame Frourreur"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 8,
+      "atk": 2400,
+      "def": 2000,
+      "text": {
+        "en": "1 \"Frightfur\" Fusion Monster + 1+ \"Fluffal\" and/or \"Edge Imp\" monsters\nWhen this card is Fusion Summoned: You can target 1 \"Frightfur\" monster in your GY; Special Summon it. All \"Frightfur\" monsters you control gain 400 ATK. If this card was Fusion Summoned using 3 or more Fusion Materials, it cannot be destroyed by battle or card effects.",
+        "fr": "1 Monstre Fusion \"Frourreur\" + 1+ monstre \"Peluchimal\" et/ou \"Lutin Tranchant\"\nLorsque cette carte est Invoquée par Fusion : vous pouvez cibler 1 monstre \"Frourreur\" dans votre Cimetière ; Invoquez-le Spécialement. Tous les monstres \"Frourreur\" que vous contrôlez gagnent 400 ATK. Si cette carte a été Invoquée par Fusion en utilisant min. 3 Matériels Fusion, elle ne peut être détruite ni au combat ni par des effets de carte."
+      },
+      "image": {
+        "id": 80889750
+      }
+    },
+    {
+      "id": 27873305,
+      "set_number": "DOCS-EN044",
+      "rarity": "super_rare",
+      "name": {
+        "en": "D/D/D Wave Oblivion King Caesar Ragnarok",
+        "fr": "D/D/D César Ragnaork, Roi des Vagues de l'Oubli"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 10,
+      "atk": 3200,
+      "def": 3000,
+      "text": {
+        "en": "2 \"D/D/D\" monsters\nOnce per turn, when an attack is declared involving this card: You can target 1 other \"D/D\" or \"Dark Contract\" card you control; return it to the hand, and if you do, equip 1 face-up monster your opponent controls to this card, except the battling monster. This card gains ATK equal to the combined original ATK of the monsters equipped to it by this effect.",
+        "fr": "2 monstres \"D/D/D\"\nUne fois par tour, lorsqu'une attaque est déclarée impliquant cette carte : vous pouvez cibler 1 autre carte \"D/D\" ou \"Contrat des Ténèbres\" que vous contrôlez ; renvoyez-la à la main, et si vous le faites, équipez 1 monstre face recto contrôlé par votre adversaire (monstre combattant exclu) à cette carte. Cette carte gagne une ATK égale à la somme des ATK d'origine des monstres qui lui sont équipés par cet effet."
+      },
+      "image": {
+        "id": 27873305
+      }
+    },
+    {
+      "id": 53262004,
+      "set_number": "DOCS-EN045",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Odd-Eyes Vortex Dragon",
+        "fr": "Dragon du Vortex aux Yeux Impairs"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 7,
+      "atk": 2500,
+      "def": 3000,
+      "text": {
+        "en": "1 \"Odd-Eyes\" monster + 1 Pendulum Monster\r\nWhen this card is Special Summoned: You can target 1 opponent's face-up Attack Position monster; return it to the hand. When a Spell/Trap Card or another monster's effect is activated (Quick Effect): You can shuffle 1 face-up Pendulum Monster from your Extra Deck into the Deck, negate the activation, and if you do, destroy that card. You can only use each effect of \"Odd-Eyes Vortex Dragon\" once per turn.",
+        "fr": "1 monstre \"Yeux Impairs\" + 1 Monstre Pendule\nLorsque cette carte est Invoquée Spécialement : vous pouvez cibler 1 monstre en Position d'Attaque face recto de votre adversaire ; renvoyez-le à la main. Lorsqu'une Carte Magie/Piège ou l'effet d'un autre monstre est activé (Effet Rapide) : vous pouvez mélanger 1 Monstre Pendule face recto depuis votre Extra Deck dans le Deck, annulez l'activation, et si vous le faites, détruisez la carte. Vous ne pouvez utiliser chaque effet de \"Dragon du Vortex aux Yeux Impairs\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 53262004
+      }
+    },
+    {
+      "id": 80666118,
+      "set_number": "DOCS-EN046",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Scarlight Red Dragon Archfiend",
+        "fr": "Lumicatrice Dragon Rouge Archdémon"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "level": 8,
+      "atk": 3000,
+      "def": 2500,
+      "text": {
+        "en": "1 Tuner + 1+ non-Tuner monsters\nThis card's name becomes \"Red Dragon Archfiend\" while it is on the field or in the GY. Once per turn: You can destroy as many Special Summoned Effect Monsters on the field as possible with ATK less than or equal to this card's (other than this card), then inflict 500 damage to your opponent for each monster destroyed.",
+        "fr": "1 Syntoniseur + 1+ monstre non-Syntoniseur\nLe nom de cette carte devient \"Dragon Rouge Archdémon\" tant qu'elle est sur le Terrain ou dans le Cimetière. Une fois par tour : vous pouvez détruire autant de Monstres à Effet Invoqués Spécialement sur le Terrain (cette carte exclue) que possible avec une ATK inférieure ou égale à celle de cette carte, puis infligez 500 points de dommages à votre adversaire pour chaque monstre détruit."
+      },
+      "image": {
+        "id": 80666118
+      }
+    },
+    {
+      "id": 16051717,
+      "set_number": "DOCS-EN047",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Assault Blackwing - Raikiri the Rain Shower",
+        "fr": "Assaut Aile Noire - Raikiri du Déluge"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "winged_beast",
+      "level": 7,
+      "atk": 2600,
+      "def": 2000,
+      "text": {
+        "en": "1 Tuner + 1 or more non-Tuner monsters\nIf this card is Synchro Summoned using a \"Blackwing\" monster as Material, it is treated as a Tuner monster while face-up on the field. Once per turn: You can target cards your opponent controls, up to the number of other \"Blackwing\" monsters you control; destroy them.",
+        "fr": "1 Syntoniseur + 1 monstre non-Syntoniseur ou plus\nSi cette carte est Invoquée par Synchronisation en utilisant un monstre \"Aile Noire\" comme Matériel, elle est traitée comme un monstre Syntoniseur tant qu'elle est face recto sur le Terrain. Une fois par tour : vous pouvez cibler un nombre de cartes contrôlées par votre adversaire, inférieur ou égal au nombre d'autres monstres \"Aile Noire\" que vous contrôlez ; détruisez-les."
+      },
+      "image": {
+        "id": 16051717
+      }
+    },
+    {
+      "id": 52145422,
+      "set_number": "DOCS-EN048",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Graydle Dragon",
+        "fr": "Dragon Berceau-Gris"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 8,
+      "atk": 3000,
+      "def": 2000,
+      "text": {
+        "en": "1 Aqua-Type Tuner + 1 or more non-Tuner monsters\nWhen this card is Synchro Summoned: You can target cards your opponent controls, up to the number of WATER monsters used for the Synchro Summon of this card; destroy them. If this card is destroyed by battle or card effect and sent to the Graveyard: You can target 1 other WATER monster in your Graveyard; Special Summon it, but its effects are negated. You can only use each effect of \"Graydle Dragon\" once per turn.",
+        "fr": "1 Syntoniseur de Type Aqua + 1 monstre non-Syntoniseur ou plus\nLorsque cette carte est Invoquée par Synchronisation : vous pouvez cibler un nombre de cartes contrôlées par votre adversaire, inférieur ou égal au nombre de monstres EAU utilisés pour l'Invocation Synchro de cette carte ; détruisez-les. Si cette carte est détruite au combat ou par un effet de carte, et envoyée au Cimetière : vous pouvez cibler 1 autre monstre EAU dans votre Cimetière ; Invoquez-le Spécialement, mais ses effets sont annulés. Vous ne pouvez utiliser chaque effet de \"Dragon Berceau-Gris\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 52145422
+      }
+    },
+    {
+      "id": 89544521,
+      "set_number": "DOCS-EN049",
+      "rarity": "common",
+      "name": {
+        "en": "Deskbot Jet",
+        "fr": "Jet Robobureau"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 10,
+      "atk": 500,
+      "def": 500,
+      "text": {
+        "en": "1 Tuner + 1 or more non-Tuner monsters\nThis card gains 500 ATK and DEF for each \"Deskbot\" card on the field. You can only use 1 of the following effects of \"Deskbot Jet\" per turn, and only once that turn.\n● You can target 1 \"Deskbot\" card you control; destroy it, and if you do, Special Summon 1 \"Deskbot\" monster from your Deck.\n● You can target 1 \"Deskbot\" card you control and 1 face-up card on the field; destroy them.",
+        "fr": "1 Syntoniseur + 1 monstre non-Syntoniseur ou plus\nCette carte gagne 500 ATK/DEF pour chaque carte \"Robobureau\" sur le Terrain. Vous ne pouvez utiliser qu'1 des effets suivants de \"Jet Robobureau\" par tour, et uniquement une fois le tour.\n●Vous pouvez cibler 1 carte \"Robobureau\" que vous contrôlez ; détruisez-la, et si vous le faites, Invoquez Spécialement 1 monstre \"Robobureau\" depuis votre Deck.\n●Vous pouvez cibler 1 carte \"Robobureau\" que vous contrôlez et 1 carte face recto sur le Terrain ; détruisez-les."
+      },
+      "image": {
+        "id": 89544521
+      }
+    },
+    {
+      "id": 15939229,
+      "set_number": "DOCS-EN050",
+      "rarity": "super_rare",
+      "name": {
+        "en": "D/D/D Duo-Dawn King Kali Yuga",
+        "fr": "D/D/D Kali Yuga, Roi de la Double Aurore"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "rank": 8,
+      "atk": 3500,
+      "def": 3000,
+      "text": {
+        "en": "2 Level 8 \"D/D\" monsters\nAfter this card is Xyz Summoned, for the rest of this turn, other cards and their effects cannot be activated on the field, and other cards' effects on the field are negated. Once per turn, during either player's turn: You can detach 1 Xyz Material from this card; destroy all Spell and Trap Cards on the field. You can detach 1 Xyz Material from this card, then target 1 \"Dark Contract\" Spell/Trap Card in your Graveyard; Set that target.",
+        "fr": "2 monstres \"D/D\" de Niveau 8\nAprès que cette carte est Invoquée par Xyz, le reste de ce tour, les autres cartes et leurs effets ne peuvent pas être activés sur le Terrain, et les effets d'autres cartes sur le Terrain sont annulés. Une fois par tour (Effet Rapide) : vous pouvez détacher 1 Matériel de cette carte ; détruisez toutes les Magies et tous les Pièges sur le Terrain. Vous pouvez détacher 1 Matériel de cette carte, puis ciblez 1 Magie/Piège \"Contrat des Ténèbres\" dans votre Cimetière ; Posez la cible."
+      },
+      "image": {
+        "id": 15939229
+      }
+    },
+    {
+      "id": 52323874,
+      "set_number": "DOCS-EN051",
+      "rarity": "rare",
+      "name": {
+        "en": "Raidraptor - Fiend Eagle",
+        "fr": "Raidraptor - Aigle Démon"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "winged_beast",
+      "rank": 3,
+      "atk": 1000,
+      "def": 0,
+      "text": {
+        "en": "2 Level 3 \"Raidraptor\" monsters\nYou can detach 1 Xyz Material from this card, then target 1 face-up Special Summoned monster your opponent controls; inflict damage to your opponent equal to its original ATK on the field. You can only use this effect of \"Raidraptor - Fiend Eagle\" once per turn.",
+        "fr": "2 monstres \"Raidraptor\" de Niveau 3\nVous pouvez détacher 1 Matériel Xyz de cette carte, puis ciblez 1 monstre face recto Invoqué Spécialement contrôlé par votre adversaire ; infligez des dommages à votre adversaire égaux à son ATK d'origine sur le Terrain. Vous ne pouvez utiliser cet effet de \"Raidraptor - Aigle Démon\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 52323874
+      }
+    },
+    {
+      "id": 88722973,
+      "set_number": "DOCS-EN052",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Majester Paladin, the Ascending Dracoslayer",
+        "fr": "Majester Paladin, le Dracossassin Ascendant"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dragon",
+      "rank": 4,
+      "atk": 1850,
+      "def": 2000,
+      "text": {
+        "en": "2 Level 4 Pendulum Monsters\nWhen this card is Xyz Summoned: You can add 1 Pendulum Monster from your Deck to your hand during the End Phase of this turn. Once per turn: You can detach 1 Xyz Material from this card; Special Summon 1 face-up \"Dracoslayer\" Pendulum Monster from your Extra Deck, but it cannot be used as an Xyz Material for a Summon.",
+        "fr": "2 Monstres Pendule de Niveau 4\nLorsque cette carte est Invoquée par Xyz : vous pouvez ajouter 1 Monstre Pendule depuis votre Deck à votre main durant la End Phase de ce tour. Une fois par tour : vous pouvez détacher 1 Matériel de cette carte ; Invoquez Spécialement 1 Monstre Pendule \"Dracossassin\" face recto depuis votre Extra Deck, mais il ne peut pas être utilisé comme Matériel pour une Invocation Xyz."
+      },
+      "image": {
+        "id": 88722973
+      }
+    },
+    {
+      "id": 14816688,
+      "set_number": "DOCS-EN053",
+      "rarity": "common",
+      "name": {
+        "en": "Shuffle Reborn",
+        "fr": "Renaissance du Mélange"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "If you control no monsters: Target 1 monster in your GY; Special Summon it, but it has its effects negated, also banish it during the End Phase. You can banish this card from your GY, then target 1 card you control; shuffle it into the Deck, then draw 1 card, also during the End Phase of this turn, banish 1 card from your hand. You can only use this effect of \"Shuffle Reborn\" once per turn.",
+        "fr": "Si vous ne contrôlez aucun monstre : ciblez 1 monstre dans votre Cimetière ; Invoquez-le Spécialement, mais il a ses effets annulés, et aussi, bannissez-le durant la End Phase. Vous pouvez bannir cette carte depuis votre Cimetière, puis ciblez 1 carte que vous contrôlez ; mélangez-la dans le Deck, puis piochez 1 carte, et aussi durant la End Phase de ce tour, bannissez 1 carte depuis votre main. Vous ne pouvez utiliser cet effet de \"Renaissance du Mélange\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 14816688
+      }
+    },
+    {
+      "id": 41201386,
+      "set_number": "DOCS-EN054",
+      "rarity": "rare",
+      "name": {
+        "en": "Rank-Up-Magic Raid Force",
+        "fr": "Force du Raid Magie-Rang-Plus"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 face-up Xyz Monster you control; Special Summon from your Extra Deck, 1 \"Raidraptor\" monster that is 1 Rank higher than that target, by using that target as the Xyz Material. (This Special Summon is treated as an Xyz Summon. Xyz Materials attached to that target also become Xyz Materials on the Summoned monster.) You can banish this card from your Graveyard and 1 \"Raidraptor\" card from your hand, then target 1 \"Rank-Up-Magic\" Spell Card in your Graveyard, except \"Rank-Up-Magic Raid Force\"; add it to your hand.",
+        "fr": "Ciblez 1 Monstre Xyz face recto que vous contrôlez ; Invoquez Spécialement 1 monstre \"Raidraptor\" qui a 1 Rang de plus que la cible depuis votre Extra Deck, en utilisant la cible comme le Matériel Xyz. (Cette Invocation Spéciale est traitée comme une Invocation Xyz. Les Matériels Xyz attachés à la cible deviennent aussi des Matériels Xyz du monstre Invoqué.) Vous pouvez bannir cette carte depuis votre Cimetière et 1 carte \"Raidraptor\" depuis votre main, puis ciblez 1 Carte Magie \"Magie-Rang-Plus\" (\"Force du Raid Magie-Rang-Plus\" exclu) dans votre Cimetière ; ajoutez-la à votre main."
+      },
+      "image": {
+        "id": 41201386
+      }
+    },
+    {
+      "id": 87609391,
+      "set_number": "DOCS-EN055",
+      "rarity": "common",
+      "name": {
+        "en": "Raptor's Ultimate Mace",
+        "fr": "Massue Raptor Plus"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Equip only to a \"Raidraptor\" monster. It gains 1000 ATK. When the equipped monster is targeted for an attack by a monster whose ATK is higher than the equipped monster: You can add 1 \"Rank-Up-Magic\" Spell Card from your Deck to your hand, and if you do, you take no battle damage from that battle.",
+        "fr": "Équipable uniquement à un monstre \"Raidraptor\". Il gagne 1000 ATK. Lorsque le monstre équipé est ciblé avec une attaque par un monstre dont l'ATK est supérieure à l'ATK du monstre équipé : vous pouvez ajouter 1 Carte Magie \"Magie-Rang-Plus\" depuis votre Deck à votre main, et si vous le faites, vous ne recevez aucun dommage de combat de ce combat."
+      },
+      "image": {
+        "id": 87609391
+      }
+    },
+    {
+      "id": 14094090,
+      "set_number": "DOCS-EN056",
+      "rarity": "rare",
+      "name": {
+        "en": "Super Soldier Ritual",
+        "fr": "Rituel du Super Soldat"
+      },
+      "kind": "spell",
+      "spell_type": "ritual",
+      "text": {
+        "en": "This card can be used to Ritual Summon any \"Black Luster Soldier\" Ritual Monster. You must also Tribute monsters from your hand or field whose total Levels exactly equal 8. During your Main Phase, except the turn this card was sent to the Graveyard: You can banish this card, 1 LIGHT monster, and 1 DARK monster from your Graveyard; Special Summon 1 \"Black Luster Soldier\" Ritual Monster from your hand, ignoring its Summoning conditions. You can only use this effect of \"Super Soldier Ritual\" once per turn.",
+        "fr": "Cette carte peut être utilisée pour Invoquer Rituellement un Monstre Rituel \"Soldat du Lustre Noir\". Vous devez aussi Sacrifier des monstres depuis votre main ou Terrain dont le Niveau total est exactement égal à 8. Durant votre Main Phase, sauf le tour où cette carte a été envoyée au Cimetière : vous pouvez bannir cette carte, 1 monstre LUMIÈRE et 1 monstre TÉNÈBRES depuis votre Cimetière ; Invoquez Spécialement 1 Monstre Rituel \"Soldat du Lustre Noir\" depuis votre main, en ignorant ses conditions d'Invocation. Vous ne pouvez utiliser cet effet de \"Rituel du Super Soldat\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 14094090
+      }
+    },
+    {
+      "id": 40089744,
+      "set_number": "DOCS-EN057",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Gateway to Chaos",
+        "fr": "Porte du Chaos"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "When this card is activated: Add 1 \"Black Luster Soldier\" Ritual Monster or 1 \"Gaia The Fierce Knight\" monster from your Deck to your hand. Each time a Monster Card(s) is sent from the hand or field to the GY, place 1 Spell Counter on this card for each of those cards (max. 6). Once per turn: You can remove 3 Spell Counters from this card; add 1 Ritual Spell from your Deck to your hand. You can only activate 1 \"Gateway to Chaos\" per turn.",
+        "fr": "Lorsque cette carte est activée : ajoutez 1 Monstre Rituel \"Soldat du Lustre Noir\" ou 1 monstre \"Gaïa le Chevalier Implacable\" depuis votre Deck à votre main. Chaque fois qu'une ou plusieurs Cartes Monstre sont envoyées depuis la main ou Terrain au Cimetière, placez 1 Compteur Magie sur cette carte pour chacune de ces cartes (max. 6). Une fois par tour : vous pouvez retirer 3 Compteurs Magie de cette carte ; ajoutez 1 Magie Rituelle depuis votre Deck à votre main. Vous ne pouvez activer qu'1 \"Porte du Chaos\" par tour."
+      },
+      "image": {
+        "id": 40089744
+      }
+    },
+    {
+      "id": 76473843,
+      "set_number": "DOCS-EN058",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Majesty's Pegasus",
+        "fr": "Pégase de Majesté"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "All \"Majespecter\" monsters on the field gain 300 ATK and DEF. You can Tribute 1 WIND Spellcaster-Type monster; Special Summon 1 Level 4 or lower \"Majespecter\" monster from your Deck. You can only use this effect of \"Majesty's Pegasus\" once per turn.",
+        "fr": "Tous les monstres \"Majesspectre\" sur le Terrain gagnent 300 ATK/DEF. Vous pouvez Sacrifier 1 monstre VENT de Type Magicien ; Invoquez Spécialement 1 monstre \"Majesspectre\" de max. Niveau 4 depuis votre Deck. Vous ne pouvez utiliser cet effet de \"Pégase de Majesté\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 76473843
+      }
+    },
+    {
+      "id": 13972452,
+      "set_number": "DOCS-EN059",
+      "rarity": "common",
+      "name": {
+        "en": "Majespecter Storm",
+        "fr": "Tempête Majesspectre"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Tribute 1 WIND Spellcaster-Type monster, then target 1 monster your opponent controls; shuffle it into the Deck.",
+        "fr": "Sacrifiez 1 monstre VENT de Type Magicien, puis ciblez 1 monstre contrôlé par votre adversaire ; mélangez-le dans le Deck."
+      },
+      "image": {
+        "id": 13972452
+      }
+    },
+    {
+      "id": 49366157,
+      "set_number": "DOCS-EN060",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Majespecter Cyclone",
+        "fr": "Cyclone Majesspectre"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Tribute 1 WIND Spellcaster-Type monster, then target 1 monster your opponent controls; destroy it.",
+        "fr": "Sacrifiez 1 monstre VENT de Type Magicien, puis ciblez 1 monstre contrôlé par votre adversaire ; détruisez-le."
+      },
+      "image": {
+        "id": 49366157
+      }
+    },
+    {
+      "id": 76751255,
+      "set_number": "DOCS-EN061",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Igknight Reload",
+        "fr": "Recharge Chevaliardent"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Reveal any number of Pendulum Monsters from your hand and shuffle them into the Deck, then draw cards equal to the number of cards you shuffled into the Deck +1. For the rest of this turn after this card resolves, you cannot draw cards by card effects. You can only activate 1 \"Igknight Reload\" per turn.",
+        "fr": "Révélez un nombre de votre choix de Monstres Pendule depuis votre main et mélangez-les dans le Deck, puis piochez un nombre de cartes égal au nombre de cartes que vous avez mélangées dans le Deck +1. Le reste de ce tour après la résolution de cette carte, vous ne pouvez pas piocher de cartes par des effets de carte. Vous ne pouvez activer qu'1 \"Recharge Chevaliardent\" par tour."
+      },
+      "image": {
+        "id": 76751255
+      }
+    },
+    {
+      "id": 2759860,
+      "set_number": "DOCS-EN062",
+      "rarity": "common",
+      "name": {
+        "en": "Graydle Impact",
+        "fr": "Impact Berceau-Gris"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "You can target 1 other \"Graydle\" card you control and 1 card your opponent controls; destroy them. During your End Phase: You can add 1 \"Graydle\" card from your Deck to your hand. You can only use 1 \"Graydle Impact\" effect per turn, and only once that turn.",
+        "fr": "Vous pouvez cibler 1 autre carte \"Berceau-Gris\" que vous contrôlez et 1 carte contrôlée par votre adversaire ; détruisez-les. Durant votre End Phase : vous pouvez ajouter 1 carte \"Berceau-Gris\" depuis votre Deck à votre main. Vous ne pouvez utiliser qu'1 effet de \"Impact Berceau-Gris\" par tour, et uniquement une fois le tour."
+      },
+      "image": {
+        "id": 2759860
+      }
+    },
+    {
+      "id": 48144509,
+      "set_number": "DOCS-EN063",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Odd-Eyes Fusion",
+        "fr": "Fusion aux Yeux Impairs"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Fusion Summon 1 Dragon Fusion Monster from your Extra Deck, using monsters from your hand or field as Fusion Materials. If your opponent controls 2 or more monsters and you control no monsters, you can also use up to 2 \"Odd-Eyes\" monsters in your Extra Deck as Fusion Materials. You can only activate 1 \"Odd-Eyes Fusion\" per turn.",
+        "fr": "Invoquez par Fusion 1 Monstre Fusion Dragon depuis votre Extra Deck, en utilisant des monstres depuis votre main ou Terrain comme Matériels Fusion. Si votre adversaire contrôle min. 2 monstres et que vous n'en contrôlez aucun, vous pouvez aussi utiliser max. 2 monstres \"Yeux Impairs\" dans votre Extra Deck comme Matériels Fusion. Vous ne pouvez activer qu'1 \"Fusion aux Yeux Impairs\" par tour."
+      },
+      "image": {
+        "id": 48144509
+      }
+    },
+    {
+      "id": 75539614,
+      "set_number": "DOCS-EN064",
+      "rarity": "common",
+      "name": {
+        "en": "Psychic Blade",
+        "fr": "Lame Psychique"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Pay LP in multiples of 100 (max. 2000); equip this card to a monster. It gains that much ATK and DEF. You can only activate 1 \"Psychic Blade\" per turn.",
+        "fr": "Payez des LP en multiples de 100 (max. 2000) ; équipez cette carte à un monstre. Il gagne autant d'ATK/DEF. Vous ne pouvez activer qu'1 \"Lame Psychique\" par tour."
+      },
+      "image": {
+        "id": 75539614
+      }
+    },
+    {
+      "id": 1033312,
+      "set_number": "DOCS-EN065",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Painful Decision",
+        "fr": "Décision Douloureuse"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Send 1 Level 4 or lower Normal Monster from your Deck to the Graveyard, and if you do, add 1 card with the same name as that card from your Deck to your hand. You can only activate 1 \"Painful Decision\" per turn.",
+        "fr": "Envoyez 1 Monstre Normal de max. Niveau 4 depuis votre Deck au Cimetière, et si vous le faites, ajoutez 1 monstre de même nom depuis votre Deck à votre main. Vous ne pouvez activer qu'1 \"Décision Douloureuse\" par tour."
+      },
+      "image": {
+        "id": 1033312
+      }
+    },
+    {
+      "id": 48422921,
+      "set_number": "DOCS-EN066",
+      "rarity": "short_print",
+      "name": {
+        "en": "Super Rush Headlong",
+        "fr": "Charge Intrépide Tête Baissée"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Target 1 face-up monster you control and declare 1 Attribute; if that target battles an opponent's monster with that Attribute this turn, destroy that opponent's monster at the start of the Damage Step.",
+        "fr": "Ciblez 1 monstre face recto que vous contrôlez et déclarez 1 Attribut ; ce tour, si la cible combat un monstre de votre adversaire qui a un Attribut, détruisez le monstre de votre adversaire au début de la Damage Step."
+      },
+      "image": {
+        "id": 48422921
+      }
+    },
+    {
+      "id": 74416026,
+      "set_number": "DOCS-EN067",
+      "rarity": "common",
+      "name": {
+        "en": "Frightfur March",
+        "fr": "Marche Frourreur"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "When an opponent's Spell/Trap Card, or monster effect, is activated that targets a \"Frightfur\" monster(s) you control: Negate the activation, and if you do, destroy that card, then you can send 1 of the targeted \"Frightfur\" monsters to the Graveyard, and if you do, Special Summon 1 Level 8 or higher \"Frightfur\" Fusion Monster from your Extra Deck. (This Special Summon is treated as a Fusion Summon.) During your next End Phase, banish the monster Special Summoned by this effect.",
+        "fr": "Lorsqu'une Carte Magie/Piège ou effet de monstre de votre adversaire qui cible un ou plusieurs monstres \"Frourreur\" que vous contrôlez est activé : annulez l'activation, et si vous le faites, détruisez la carte, puis vous pouvez envoyer 1 de vos monstres \"Frourreur\" ciblés au Cimetière, et si vous le faites, Invoquez Spécialement 1 Monstre de Fusion \"Frourreur\" de min. Niveau 8 depuis votre Extra Deck. (Cette Invocation Spéciale est traitée comme une Invocation Fusion.) Durant votre prochaine End Phase, bannissez le monstre Invoqué Spécialement par cet effet."
+      },
+      "image": {
+        "id": 74416026
+      }
+    },
+    {
+      "id": 811734,
+      "set_number": "DOCS-EN068",
+      "rarity": "common",
+      "name": {
+        "en": "D/D/D Contract Change",
+        "fr": "D/D/D Changement de Contrat"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When an opponent's monster declares an attack: Activate 1 of these effects;\n● Banish 1 \"D/D/D\" monster from your Graveyard, and if you do, the attacking monster loses ATK equal to the banished monster's ATK.\n● Add 1 Level 4 or lower \"D/D\" Pendulum Monster from your Deck to your hand.",
+        "fr": "Lorsqu'un monstre de votre adversaire déclare une attaque : activez 1 de ces effets ;\n●Bannissez 1 monstre \"D/D/D\" depuis votre Cimetière, et si vous le faites, le monstre attaquant perd une ATK égale à l'ATK du monstre banni.\n●Ajoutez 1 Monstre Pendule \"D/D\" de max. Niveau 4 depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 811734
+      }
+    },
+    {
+      "id": 37209439,
+      "set_number": "DOCS-EN069",
+      "rarity": "common",
+      "name": {
+        "en": "Dark Contract with Errors",
+        "fr": "Contrat des Ténèbres avec des Erreurs"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Once per turn, if you control a \"D/D\" monster: You can negate all Trap Card effects on the field (other than this card's) for the rest of this turn (even if this card leaves the field). Once per turn, during your Standby Phase: Take 1000 damage.",
+        "fr": "Une fois par tour, si vous contrôlez un monstre \"D/D\" : le reste de ce tour (même si cette carte quitte le Terrain), vous pouvez annuler tous les effets de Carte Piège (effets de cette carte exclus) sur le Terrain. Une fois par tour, durant votre Standby Phase : recevez 1000 points de dommages."
+      },
+      "image": {
+        "id": 37209439
+      }
+    },
+    {
+      "id": 73694478,
+      "set_number": "DOCS-EN070",
+      "rarity": "common",
+      "name": {
+        "en": "Super Soldier Rebirth",
+        "fr": "Renaissance du Super Soldat"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 \"Black Luster Soldier\" monster you control; send it to the Graveyard, and if you do, Special Summon 1 \"Black Luster Soldier\" monster from your hand with a different name from that monster, ignoring its Summoning conditions. During your Main Phase, except the turn this card was sent to the Graveyard: You can banish this card from your Graveyard, then target 1 \"Black Luster Soldier\" monster in your Graveyard; add it to your hand. You can only activate 1 \"Super Soldier Rebirth\" per turn.",
+        "fr": "Ciblez 1 monstre \"Soldat du Lustre Noir\" que vous contrôlez ; envoyez-le au Cimetière, et si vous le faites, Invoquez Spécialement 1 monstre \"Soldat du Lustre Noir\" depuis votre main de nom différent du monstre, en ignorant ses conditions d'Invocation. Durant votre Main Phase, sauf le tour où cette carte a été envoyée au Cimetière : vous pouvez bannir cette carte depuis votre Cimetière, puis ciblez 1 monstre \"Soldat du Lustre Noir\" dans votre Cimetière ; ajoutez-le à votre main. Vous ne pouvez activer qu'1 \"Renaissance du Super Soldat\" par tour."
+      },
+      "image": {
+        "id": 73694478
+      }
+    },
+    {
+      "id": 799183,
+      "set_number": "DOCS-EN071",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Super Soldier Shield",
+        "fr": "Bouclier du Super Soldat"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "When a Spell/Trap Card, or monster effect, is activated that targets a monster(s) on the field, while you control a \"Black Luster Soldier\" monster: Negate the activation, and if you do, destroy that card. If this card is in your Graveyard: You can remove 1 Spell Counter from your side of the field; Set this card, but banish it when it leaves the field.",
+        "fr": "Lorsqu'une Carte Magie/Piège ou effet de monstre qui cible un ou plusieurs monstres sur le Terrain est activé, tant que vous contrôlez un monstre \"Soldat du Lustre Noir\" : annulez l'activation, et si vous le faites, détruisez la carte. Si cette carte est dans votre Cimetière : vous pouvez retirer 1 Compteur Magie depuis votre Terrain ; Posez cette carte, mais bannissez-la lorsqu'elle quitte le Terrain."
+      },
+      "image": {
+        "id": 799183
+      }
+    },
+    {
+      "id": 36183881,
+      "set_number": "DOCS-EN072",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Majespecter Tornado",
+        "fr": "Tornade Majesspectre"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Tribute 1 WIND Spellcaster-Type monster, then target 1 monster your opponent controls; banish it.",
+        "fr": "Sacrifiez 1 monstre VENT de Type Magicien, puis ciblez 1 monstre contrôlé par votre adversaire ; bannissez-le."
+      },
+      "image": {
+        "id": 36183881
+      }
+    },
+    {
+      "id": 2572890,
+      "set_number": "DOCS-EN073",
+      "rarity": "common",
+      "name": {
+        "en": "Majespecter Tempest",
+        "fr": "Ouragan Majesspectre"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "When a monster(s) would be Special Summoned, or a monster effect is activated: Tribute 1 WIND Spellcaster-Type monster; negate the Summon or activation, and if you do, destroy that card.",
+        "fr": "Lorsqu'un ou plusieurs monstres vont être Invoqués Spécialement, ou qu'un effet de monstre est activé : Sacrifiez 1 monstre VENT de Type Magicien ; annulez l'Invocation ou l'activation, et si vous le faites, détruisez la carte."
+      },
+      "image": {
+        "id": 2572890
+      }
+    },
+    {
+      "id": 49966595,
+      "set_number": "DOCS-EN074",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Graydle Parasite",
+        "fr": "Parasite Berceau-Gris"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "When an opponent's monster declares a direct attack: You can Special Summon 1 \"Graydle\" monster from your Deck in Attack Position, if you control no monsters. When a \"Graydle\" monster you control declares a direct attack: You can target 1 monster in your opponent's Graveyard; Special Summon that target to their side of the field, if they control no monsters. You can only use each effect of \"Graydle Parasite\" once per turn.",
+        "fr": "Lorsqu'un monstre de votre adversaire déclare une attaque directe : vous pouvez Invoquer Spécialement 1 monstre \"Berceau-Gris\" depuis votre Deck en Position d'Attaque, si vous ne contrôlez aucun monstre. Lorsqu'un monstre \"Berceau-Gris\" que vous contrôlez déclare une attaque directe : vous pouvez cibler 1 monstre dans le Cimetière de votre adversaire ; s'il ne contrôle aucun monstre, Invoquez Spécialement la cible sur son Terrain. Vous ne pouvez utiliser chaque effet de \"Parasite Berceau-Gris\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 49966595
+      }
+    },
+    {
+      "id": 75361204,
+      "set_number": "DOCS-EN075",
+      "rarity": "common",
+      "name": {
+        "en": "Graydle Split",
+        "fr": "Division Berceau-Gris"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 face-up monster you control; equip this card to it. It gains 500 ATK. During your Main Phase: You can send this card equipped to a monster by this effect to the Graveyard; destroy the monster this card was equipped to, and if you do, Special Summon 2 \"Graydle\" monsters with different names from your Deck, but destroy them during the End Phase. You can only use this effect of \"Graydle Split\" once per turn.",
+        "fr": "Ciblez 1 monstre face recto que vous contrôlez ; équipez-lui cette carte. Il gagne 500 ATK. Durant votre Main Phase : vous pouvez envoyer cette carte équipée à un monstre par cet effet au Cimetière ; détruisez le monstre qui était équipé avec cette carte, et si vous le faites, Invoquez Spécialement 2 monstres \"Berceau-Gris\" de noms différents depuis votre Deck, mais détruisez-les durant la End Phase. Vous ne pouvez utiliser cet effet de \"Division Berceau-Gris\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 75361204
+      }
+    },
+    {
+      "id": 75249652,
+      "set_number": "DOCS-EN076",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Blazing Mirror Force",
+        "fr": "Force de Miroir Éclatante"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When an opponent's monster declares an attack: Destroy as many Attack Position monsters your opponent controls as possible, and if you do, take damage equal to half the combined original ATK of those destroyed monsters, then inflict damage to your opponent equal to the damage you took.",
+        "fr": "Lorsqu'un monstre de l'adversaire déclare une attaque : détruisez autant de monstres en Position d'Attaque contrôlés par votre adversaire que possible, et si vous le faites, recevez des dommages égaux à la moitié de la somme des ATK d'origine de ces monstres détruits, puis infligez des dommages à votre adversaire égaux aux dommages que vous avez reçus."
+      },
+      "image": {
+        "id": 75249652
+      }
+    },
+    {
+      "id": 2359348,
+      "set_number": "DOCS-EN077",
+      "rarity": "rare",
+      "name": {
+        "en": "Pendulum Area",
+        "fr": "Espace Pendule"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "If all monsters you control are Pendulum Monsters (min. 1): Target 2 cards in your Pendulum Zones; destroy both cards, and if you do, neither player can Special Summon for the rest of this turn, except by Pendulum Summon.",
+        "fr": "Si tous les monstres que vous contrôlez sont des Monstres Pendule (min. 1) : ciblez 2 cartes dans vos Zones Pendule ; détruisez les deux cartes, et si vous le faites, aucun joueur ne peut Invoquer Spécialement le reste de ce tour, sauf par Invocation Pendule."
+      },
+      "image": {
+        "id": 2359348
+      }
+    },
+    {
+      "id": 38844957,
+      "set_number": "DOCS-EN078",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Urgent Ritual Art",
+        "fr": "Art du Rituel Urgent"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "If you control no Ritual Monsters: Banish 1 Ritual Spell from your hand or GY; this card's effect becomes that card's effect that Ritual Summons a monster when the card is activated.",
+        "fr": "Si vous ne contrôlez aucun Monstre Rituel : bannissez 1 Magie Rituelle depuis votre main ou Cimetière ; l'effet de cette carte devient l'effet de la carte qui Invoque Rituellement un monstre lorsque la carte est activée."
+      },
+      "image": {
+        "id": 38844957
+      }
+    },
+    {
+      "id": 1637760,
+      "set_number": "DOCS-EN079",
+      "rarity": "common",
+      "name": {
+        "en": "Grand Horn of Heaven",
+        "fr": "Grande Corne du Paradis"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "During your opponent's Main Phase, when they would Special Summon a monster(s): Negate the Summon, and if you do, destroy that monster, then your opponent draws 1 card, then end the Main Phase.",
+        "fr": "Durant la Main Phase de votre adversaire, lorsqu'il va Invoquer Spécialement un ou plusieurs monstres : annulez l'Invocation, et si vous le faites, détruisez le monstre, puis votre adversaire pioche 1 carte, puis terminez la Main Phase."
+      },
+      "image": {
+        "id": 1637760
+      }
+    },
+    {
+      "id": 33622465,
+      "set_number": "DOCS-EN080",
+      "rarity": "short_print",
+      "name": {
+        "en": "First-Aid Squad",
+        "fr": "Unité de Premiers Secours"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 Normal Monster in your Graveyard; add it to your hand. When a Normal Monster is destroyed by battle: You can Special Summon this card from your Graveyard in Defense Position as a Normal Monster (Warrior-Type/EARTH/Level 3/ATK 1200/DEF 400). (This card is NOT treated as a Trap Card.) You can only use this effect of \"First-Aid Squad\" once per turn. If Summoned this way, banish this card when it leaves the field.",
+        "fr": "Ciblez 1 Monstre Normal dans votre Cimetière ; ajoutez-le à votre main. Lorsqu'un Monstre Normal est détruit au combat : vous pouvez Invoquer Spécialement cette carte depuis votre Cimetière en Position de Défense comme un Monstre Normal (Type Guerrier/TERRE/Niveau 3/ATK 1200/DEF 400). (Cette carte N'EST PAS traitée comme une Carte Piège.) Vous ne pouvez utiliser cet effet de \"Unité de Premiers Secours\" qu'une fois par tour. Si elle est Invoquée de cette façon, bannissez cette carte lorsqu'elle quitte le Terrain."
+      },
+      "image": {
+        "id": 33622465
+      }
+    },
+    {
+      "id": 20513882,
+      "set_number": "DOCS-EN081",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Painful Escape",
+        "fr": "Évasion Douloureuse"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Tribute 1 monster; add 1 monster with the same original Type, Attribute, and Level, but with a different original name, from your Deck or Graveyard to your hand.",
+        "fr": "Sacrifiez 1 monstre ; ajoutez 1 monstre du même Type, Attribut et Niveau d'origine, mais de nom d'origine différent du monstre Sacrifié, depuis votre Deck ou Cimetière à votre main."
+      },
+      "image": {
+        "id": 20513882
+      }
+    },
+    {
+      "id": 56907986,
+      "set_number": "DOCS-EN082",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Kozmo Strawman",
+        "fr": "Épouvantail Kozmo"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "psychic",
+      "level": 2,
+      "atk": 500,
+      "def": 1800,
+      "text": {
+        "en": "During either player's turn: You can banish this card; Special Summon 1 Level 3 or higher \"Kozmo\" monster from your hand. You can only use this effect of \"Kozmo Strawman\" once per turn. Once per turn: You can pay 500 LP, then target 1 of your banished \"Kozmo\" monsters; Special Summon it, but its effects are negated, also destroy it during the End Phase.",
+        "fr": "Durant le tour de chaque joueur : vous pouvez bannir cette carte ; Invoquez Spécialement 1 monstre \"Kozmo\" de min. Niveau 3 depuis votre main. Vous ne pouvez utiliser cet effet de \"Épouvantail Kozmo\" qu'une fois par tour. Une fois par tour : vous pouvez payer 500 LP, puis ciblez 1 de vos monstres \"Kozmo\" bannis ; Invoquez-le Spécialement, mais ses effets sont annulés, et aussi, détruisez-le durant la End Phase."
+      },
+      "image": {
+        "id": 56907986
+      }
+    },
+    {
+      "id": 93302695,
+      "set_number": "DOCS-EN083",
+      "rarity": "common",
+      "name": {
+        "en": "Kozmoll Wickedwitch",
+        "fr": "Méchante Sorcière Kozmoll"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "psychic",
+      "level": 4,
+      "atk": 1900,
+      "def": 300,
+      "text": {
+        "en": "During either player's turn: You can banish this card; Special Summon 1 Level 5 or higher \"Kozmo\" monster from your hand. You can only use this effect of \"Kozmoll Wickedwitch\" once per turn. Once per turn, during either player's turn: You can pay 1000 LP; this turn, this card cannot be destroyed by battle or card effects.",
+        "fr": "Durant le tour de chaque joueur : vous pouvez bannir cette carte ; Invoquez Spécialement 1 monstre \"Kozmo\" de min. Niveau 5 depuis votre main. Vous ne pouvez utiliser cet effet de \"Méchante Sorcière Kozmoll\" qu'une fois par tour. Une fois par tour, durant le tour de chaque joueur : vous pouvez payer 1000 LP ; ce tour, cette carte ne peut être détruite ni au combat ni par des effets de carte."
+      },
+      "image": {
+        "id": 93302695
+      }
+    },
+    {
+      "id": 29491334,
+      "set_number": "DOCS-EN084",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Kozmo DOG Fighter",
+        "fr": "DOG Fighter Kozmo"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "machine",
+      "level": 6,
+      "atk": 2000,
+      "def": 2400,
+      "text": {
+        "en": "Once per turn, during the Standby Phase: You can Special Summon 1 \"DOG Fighter Token\" (Machine-Type/DARK/Level 6/ATK 2000/DEF 2400). If this card is destroyed by battle or card effect and sent to the Graveyard: You can banish this card from your Graveyard; Special Summon 1 Level 5 or lower \"Kozmo\" monster from your Deck.",
+        "fr": "Une fois par tour, durant la Standby Phase : vous pouvez Invoquer Spécialement 1 \"Jeton DOG Fighter\" (Type Machine/TÉNÈBRES/Niveau 6/ATK 2000/DEF 2400). Si cette carte est détruite au combat ou par un effet de carte, et envoyée au Cimetière : vous pouvez bannir cette carte depuis votre Cimetière ; Invoquez Spécialement 1 monstre \"Kozmo\" de max. Niveau 5 depuis votre Deck."
+      },
+      "image": {
+        "id": 29491334
+      }
+    },
+    {
+      "id": 55885348,
+      "set_number": "DOCS-EN085",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Kozmo Dark Destroyer",
+        "fr": "Destructeur des Ténèbres Kozmo"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "machine",
+      "level": 8,
+      "atk": 3000,
+      "def": 1800,
+      "text": {
+        "en": "If this card is Normal or Special Summoned: You can target 1 monster on the field; destroy it. Cannot be targeted by an opponent's card effects. If this card is destroyed by battle or card effect and sent to the Graveyard: You can banish this card from your Graveyard; Special Summon 1 Level 7 or lower \"Kozmo\" monster from your Deck.",
+        "fr": "Si cette carte est Invoquée Normalement ou Spécialement : vous pouvez cibler 1 monstre sur le Terrain ; détruisez-le. Votre adversaire ne peut pas cibler cette carte avec des effets de carte. Si cette carte est détruite au combat ou par un effet de carte, et envoyée au Cimetière : vous pouvez bannir cette carte depuis votre Cimetière ; Invoquez Spécialement 1 monstre \"Kozmo\" de max. Niveau 7 depuis votre Deck."
+      },
+      "image": {
+        "id": 55885348
+      }
+    },
+    {
+      "id": 82270047,
+      "set_number": "DOCS-EN086",
+      "rarity": "common",
+      "name": {
+        "en": "Kozmo Lightsword",
+        "fr": "Épée Laser Kozmo"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Equip only to a Psychic-Type \"Kozmo\" monster. It gains 500 ATK and DEF, it can make up to 2 attacks on monsters during each Battle Phase, also if it attacks a Defense Position monster, inflict piercing battle damage to your opponent. If this card is sent from the field to the Graveyard: You can pay 800 LP; add this card to your hand. You can only use this effect of \"Kozmo Lightsword\" once per turn.",
+        "fr": "Équipable uniquement à un monstre \"Kozmo\" de Type Psychique. Il gagne 500 ATK/DEF, durant chaque Battle Phase il peut faire max. 2 attaques sur des monstres, et aussi, s'il attaque un monstre en Position de Défense, infligez des dommages de combat perçants à votre adversaire. Si cette carte est envoyée depuis le Terrain au Cimetière : vous pouvez payer 800 LP ; ajoutez cette carte à votre main. Vous ne pouvez utiliser cet effet de \"Épée Laser Kozmo\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 82270047
+      }
+    },
+    {
+      "id": 28674152,
+      "set_number": "DOCS-EN087",
+      "rarity": "rare",
+      "name": {
+        "en": "Radian, the Multidimensional Kaiju",
+        "fr": "Radian, Kaiju Multidimensionnel"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 7,
+      "atk": 2800,
+      "def": 2500,
+      "text": {
+        "en": "You can Special Summon this card (from your hand) to your opponent's side of the field in Attack Position, by Tributing 1 monster they control. If your opponent controls a \"Kaiju\" monster, you can Special Summon this card (from your hand) in Attack Position. You can only control 1 \"Kaiju\" monster. Once per turn: You can remove 2 Kaiju Counters from anywhere on the field; Special Summon 1 \"Radian Token\" (Fiend-Type/DARK/Level 7/ATK 2800/DEF 0), but it cannot be used as a Synchro Material.",
+        "fr": "Vous pouvez Invoquer Spécialement cette carte (depuis votre main) sur le Terrain de votre adversaire en Position d'Attaque, en Sacrifiant 1 monstre qu'il contrôle. Si votre adversaire contrôle un monstre \"Kaiju\", vous pouvez Invoquer Spécialement cette carte (depuis votre main) en Position d'Attaque. Vous ne pouvez contrôler qu'1 monstre \"Kaiju\". Une fois par tour : vous pouvez retirer 2 Compteurs Kaiju depuis le Terrain ; Invoquez Spécialement 1 \"Jeton Radian\" (Démon/TÉNÈBRES/Niveau 7/ATK 2800/DEF 0), mais il ne peut pas être utilisé comme Matériel Synchro."
+      },
+      "image": {
+        "id": 28674152
+      }
+    },
+    {
+      "id": 55063751,
+      "set_number": "DOCS-EN088",
+      "rarity": "rare",
+      "name": {
+        "en": "Gameciel, the Sea Turtle Kaiju",
+        "fr": "Gameciel, Tortue Marine Kaiju"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 8,
+      "atk": 2200,
+      "def": 3000,
+      "text": {
+        "en": "You can Special Summon this card (from your hand) to your opponent's field in Attack Position, by Tributing 1 monster they control. If your opponent controls a \"Kaiju\" monster, you can Special Summon this card (from your hand) in Attack Position. You can only control 1 \"Kaiju\" monster. When your opponent activates a card or effect, except \"Gameciel, the Sea Turtle Kaiju\" (Quick Effect): You can remove 2 Kaiju Counters from anywhere on the field; negate the activation, and if you do, banish that card.",
+        "fr": "Vous pouvez Invoquer Spécialement cette carte (depuis votre main) sur le Terrain de votre adversaire en Position d'Attaque, en Sacrifiant 1 monstre qu'il contrôle. Si votre adversaire contrôle un monstre \"Kaiju\", vous pouvez Invoquer Spécialement cette carte (depuis votre main) en Position d'Attaque. Vous ne pouvez contrôler qu'1 monstre \"Kaiju\". Lorsque votre adversaire active une carte ou un effet (\"Gameciel, Tortue Marine Kaiju\" exclu) (Effet Rapide) : vous pouvez retirer 2 Compteurs Kaiju depuis le Terrain ; annulez l'activation, et si vous le faites, bannissez la carte."
+      },
+      "image": {
+        "id": 55063751
+      }
+    },
+    {
+      "id": 81057455,
+      "set_number": "DOCS-EN089",
+      "rarity": "common",
+      "name": {
+        "en": "Kaiju Capture Mission",
+        "fr": "Mission de Capture Kaiju"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Once per turn, if there are less than 3 Kaiju Counters on this card: You can target 1 \"Kaiju\" monster on the field; change it to face-down Defense Position, then place 1 Kaiju Counter on this card (max. 3). If this card in your possession is destroyed by an opponent's card and sent to your Graveyard: You can draw 2 cards. You can only use this effect of \"Kaiju Capture Mission\" once per turn.",
+        "fr": "Une fois par tour, s'il y a moins de 3 Compteurs Kaiju sur cette carte : vous pouvez cibler 1 monstre \"Kaiju\" sur le Terrain ; changez-le en Position de Défense face verso, puis placez 1 Compteur Kaiju sur cette carte (max. 3). Si cette carte en votre possession est détruite par une carte de l'adversaire et envoyée à votre Cimetière : vous pouvez piocher 2 cartes. Vous ne pouvez utiliser cet effet de \"Mission de Capture Kaiju\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 81057455
+      }
+    },
+    {
+      "id": 3758046,
+      "set_number": "DOCS-EN090",
+      "rarity": "rare",
+      "name": {
+        "en": "D/D/D Wave King Caesar",
+        "fr": "D/D/D César, Roi des Vagues"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "fiend",
+      "rank": 4,
+      "atk": 2400,
+      "def": 1200,
+      "text": {
+        "en": "2 Level 4 Fiend-Type monsters\nDuring either player's turn: You can detach 1 Xyz Material from this card; at the end of the Battle Phase, Special Summon from your Graveyard as many monsters destroyed this turn as possible, but during the next Standby Phase, take 1000 damage for each monster Special Summoned by this effect. If this card is sent from the field to the Graveyard: You can add 1 \"Dark Contract\" card from your Deck to your hand. You can only use each effect of \"D/D/D Wave King Caesar\" once per turn.",
+        "fr": "2 monstres de Type Démon de Niveau 4\nDurant le tour de chaque joueur : vous pouvez détacher 1 Matériel Xyz de cette carte ; à la fin de la Battle Phase, Invoquez Spécialement autant de monstres détruits ce tour que possible depuis votre Cimetière, mais durant la prochaine Standby Phase, recevez 1000 points de dommages pour chaque monstre Invoqué Spécialement par cet effet. Si cette carte est envoyée depuis le Terrain au Cimetière : vous pouvez ajouter 1 carte \"Contrat des Ténèbres\" depuis votre Deck à votre main. Vous ne pouvez utiliser chaque effet de \"D/D/D César, Roi des Vagues\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 3758046
+      }
+    },
+    {
+      "id": 74605254,
+      "set_number": "DOCS-EN091",
+      "rarity": "common",
+      "name": {
+        "en": "D/D Savant Galilei",
+        "fr": "D/D Savant Galilée"
+      },
+      "kind": "monster",
+      "frame": "pendulum",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 10,
+      "scale": 1,
+      "atk": 0,
+      "def": 0,
+      "text": {
+        "en": "[ Pendulum Effect ] \nYou cannot Pendulum Summon monsters, except \"D/D\" monsters. This effect cannot be negated. Once per turn, during your Standby Phase: Increase this card's Pendulum Scale by 2 (max. 10), then destroy all monsters you control with a Level less than or equal to this card's Pendulum Scale, except \"D/D\" monsters.\n\n[ Monster Effect ] \nDuring either player's turn: You can discard this card, then target 1 \"D/D\" or \"Dark Contract\" card you control; return it to the hand. You can only use this effect of \"D/D Savant Galilei\" once per turn.",
+        "fr": "[ Pendulum Effect ] \nYou cannot Pendulum Summon monsters, except \"D/D\" monsters. This effect cannot be negated. Once per turn, during your Standby Phase: Increase this card's Pendulum Scale by 2 (max. 10), then destroy all monsters you control with a Level less than or equal to this card's Pendulum Scale, except \"D/D\" monsters.\n\n[ Monster Effect ] \nDurant le tour de chaque joueur : vous pouvez défausser cette carte, puis ciblez 1 carte \"D/D\" ou \"Contrat des Ténèbres\" que vous contrôlez ; renvoyez-la à la main. Vous ne pouvez utiliser cet effet de \"D/D Savant Galilée\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 74605254
+      }
+    },
+    {
+      "id": 11609969,
+      "set_number": "DOCS-EN092",
+      "rarity": "common",
+      "name": {
+        "en": "D/D Savant Kepler",
+        "fr": "D/D Savant Keplerée"
+      },
+      "kind": "monster",
+      "frame": "pendulum",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 1,
+      "scale": 10,
+      "atk": 0,
+      "def": 0,
+      "text": {
+        "en": "[ Pendulum Effect ] \nYou cannot Pendulum Summon monsters, except \"D/D\" monsters. This effect cannot be negated. Once per turn, during your Standby Phase: Reduce this card's Pendulum Scale by 2 (min. 1), then destroy all monsters you control with a Level greater than or equal to this card's Pendulum Scale, except \"D/D\" monsters.\n\n[ Monster Effect ] \nIf this card is Normal or Special Summoned: You can activate 1 of these effects. You can only use this effect of \"D/D Savant Kepler\" once per turn.\r\n● Target 1 other \"D/D\" card you control; return it to the hand.\r\n● Add 1 \"Dark Contract\" card from your Deck to your hand.",
+        "fr": "[ Pendulum Effect ] \nYou cannot Pendulum Summon monsters, except \"D/D\" monsters. This effect cannot be negated. Once per turn, during your Standby Phase: Reduce this card's Pendulum Scale by 2 (min. 1), then destroy all monsters you control with a Level greater than or equal to this card's Pendulum Scale, except \"D/D\" monsters.\n\n[ Monster Effect ] \nSi cette carte est Invoquée Normalement ou Spécialement : vous pouvez activer 1 de ces effets. Vous ne pouvez utiliser cet effet de \"D/D Savant Keplerée\" qu'une fois par tour.\n●Ciblez 1 autre carte \"D/D\" que vous contrôlez ; renvoyez-la à la main.\n●Ajoutez 1 carte \"Contrat des Ténèbres\" depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 11609969
+      }
+    },
+    {
+      "id": 46372010,
+      "set_number": "DOCS-EN093",
+      "rarity": "common",
+      "name": {
+        "en": "Dark Contract with the Gate",
+        "fr": "Contrat des Ténèbres avec la Porte"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "During your Main Phase: You can add 1 \"D/D\" monster from your Deck to your hand. You can only use this effect of \"Dark Contract with the Gate\" once per turn. Once per turn, during your Standby Phase: Take 1000 damage.",
+        "fr": "Durant votre Main Phase : vous pouvez ajouter 1 monstre \"D/D\" depuis votre Deck à votre main. Vous ne pouvez utiliser cet effet de \"Contrat des Ténèbres avec la Porte\" qu'une fois par tour. Une fois par tour, durant votre Standby Phase : recevez 1000 points de dommages."
+      },
+      "image": {
+        "id": 46372010
+      }
+    },
+    {
+      "id": 73360025,
+      "set_number": "DOCS-EN094",
+      "rarity": "common",
+      "name": {
+        "en": "Dark Contract with the Swamp King",
+        "fr": "Contrat des Ténèbres avec le Roi Marais"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "During your Main Phase: You can Fusion Summon 1 Fiend-Type Fusion Monster from your Extra Deck, using monsters from your hand or field as Fusion Materials. You can only use this effect of \"Dark Contract with the Swamp King\" once per turn. If Summoning a \"D/D\" Fusion Monster this way, you can also banish monsters from your Graveyard as Fusion Material. Once per turn, during your Standby Phase: Take 1000 damage.",
+        "fr": "Durant votre Main Phase : vous pouvez Invoquer par Fusion 1 Monstre Fusion Démon depuis votre Extra Deck, en utilisant des monstres depuis votre main ou Terrain comme Matériel. Vous ne pouvez utiliser cet effet de \"Contrat des Ténèbres avec le Roi Marais\" qu'une fois par tour. Si vous Invoquez un Monstre Fusion \"D/D\" de cette façon, vous pouvez aussi bannir des monstres depuis votre Cimetière comme Matériel. Une fois par tour, durant votre Standby Phase : recevez 1000 points de dommages."
+      },
+      "image": {
+        "id": 73360025
+      }
+    },
+    {
+      "id": 9765723,
+      "set_number": "DOCS-EN095",
+      "rarity": "common",
+      "name": {
+        "en": "Dark Contract with the Witch",
+        "fr": "Contrat des Ténèbres avec la Sorcière"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "You can send 1 \"D/D\" or \"Dark Contract\" card from your hand to the Graveyard, then target 1 card on the field; destroy it. You can only use this effect of \"Dark Contract with the Witch\" once per turn. All Fiend-Type monsters you control gain 1000 ATK during your opponent's turn only. Once per turn, during your Standby Phase: Take 1000 damage.",
+        "fr": "Vous pouvez envoyer 1 carte \"D/D\" ou \"Contrat des Ténèbres\" depuis votre main au Cimetière, puis ciblez 1 carte sur le Terrain ; détruisez-la. Vous ne pouvez utiliser cet effet de \"Contrat des Ténèbres avec la Sorcière\" qu'une fois par tour. Tous les monstres de Type Démon que vous contrôlez gagnent 1000 ATK durant le tour de votre adversaire uniquement. Une fois par tour, durant votre Standby Phase : recevez 1000 points de dommages."
+      },
+      "image": {
+        "id": 9765723
+      }
+    },
+    {
+      "id": 46259438,
+      "set_number": "DOCS-EN096",
+      "rarity": "common",
+      "name": {
+        "en": "Contract Laundering",
+        "fr": "Blanchissement de Contrat"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Destroy as many \"Dark Contract\" cards in your Spell & Trap Zone as possible, and if you do, draw the same number of cards you destroyed, then gain 1000 LP for each card you drew with this effect.",
+        "fr": "Détruisez autant de cartes \"Contrat des Ténèbres\" dans votre Zone Magie & Piège que possible, et si vous le faites, piochez le même nombre de cartes que vous avez détruites, puis gagnez 1000 LP pour chaque carte que vous avez piochée avec cet effet."
+      },
+      "image": {
+        "id": 46259438
+      }
+    },
+    {
+      "id": 72648577,
+      "set_number": "DOCS-EN097",
+      "rarity": "common",
+      "name": {
+        "en": "D/D/D Human Resources",
+        "fr": "D/D/D Ressources Humaines"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Shuffle 3 cards into the Deck (any combination of \"D/D\" monsters in your hand, field, or Graveyard, and/or \"D/D\" cards in your Pendulum Zone), then you can add 2 \"D/D\" monsters from your Deck to your hand.",
+        "fr": "Mélangez 3 cartes dans le Deck (toute combinaison de monstres \"D/D\" dans votre main, sur votre Terrain ou dans votre Cimetière, et/ou cartes \"D/D\" dans votre Zone Pendule), puis vous pouvez ajouter 2 monstres \"D/D\" depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 72648577
+      }
+    },
+    {
+      "id": 92536468,
+      "set_number": "DOCS-EN098",
+      "rarity": "super_rare",
+      "name": {
+        "en": "D/D/D Rebel King Leonidas",
+        "fr": "D/D/D Léonidas, Roi Rebelle"
+      },
+      "kind": "monster",
+      "frame": "pendulum",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 7,
+      "scale": 3,
+      "atk": 2600,
+      "def": 1200,
+      "text": {
+        "en": "[ Pendulum Effect ] \nWhen you take effect damage (except during the Damage Step): You can destroy this card, and if you do, any effect that would inflict damage to a player this turn increases their LP by the same amount, instead.\n\n[ Monster Effect ] \nWhen you take effect damage (except during the Damage Step): You can Special Summon this card from your hand, and if you do, gain LP equal to the damage you took. You take no effect damage.",
+        "fr": "[ Pendulum Effect ] \nWhen you take effect damage (except during the Damage Step): You can destroy this card, and if you do, any effect that would inflict damage to a player this turn increases their LP by the same amount, instead.\n\n[ Monster Effect ] \nLorsque vous recevez des dommages d'effet (sauf durant la Damage Step) : vous pouvez Invoquer Spécialement cette carte depuis votre main, et si vous le faites, gagnez des LP égaux aux dommages que vous avez reçus. Vous ne recevez aucun dommage d'effet."
+      },
+      "image": {
+        "id": 92536468
+      }
+    },
+    {
+      "id": 74069667,
+      "set_number": "DOCS-EN099",
+      "rarity": "rare",
+      "name": {
+        "en": "D/D/D Oblivion King Abyss Ragnarok",
+        "fr": "D/D/D Abysses Ragnarok, Roi de l'Oubli"
+      },
+      "kind": "monster",
+      "frame": "pendulum",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 8,
+      "scale": 5,
+      "atk": 2200,
+      "def": 3000,
+      "text": {
+        "en": "[ Pendulum Effect ] \nIf you Special Summon a \"D/D\" monster(s), except during the Damage Step: You can target 1 \"D/D\" monster in your Graveyard; any battle damage your opponent takes becomes halved for the rest of this turn, also Special Summon that monster, and if you do, take 1000 damage. You can only use this effect of \"D/D/D Oblivion King Abyss Ragnarok\" once per turn.\n\n[ Monster Effect ] \nIf this card is Normal or Special Summoned: You can target 1 \"D/D/D\" monster in your Graveyard; Special Summon it. You can only use this effect of \"D/D/D Oblivion King Abyss Ragnarok\" once per turn. Once per turn: You can Tribute 1 other \"D/D\" monster, then target 1 monster your opponent controls; banish it.",
+        "fr": "[ Pendulum Effect ] \nIf you Special Summon a \"D/D\" monster(s), except during the Damage Step: You can target 1 \"D/D\" monster in your Graveyard; any battle damage your opponent takes becomes halved for the rest of this turn, also Special Summon that monster, and if you do, take 1000 damage. You can only use this effect of \"D/D/D Oblivion King Abyss Ragnarok\" once per turn.\n\n[ Monster Effect ] \nSi cette carte est Invoquée Normalement ou Spécialement : vous pouvez cibler 1 monstre \"D/D/D\" dans votre Cimetière ; Invoquez-le Spécialement. Vous ne pouvez utiliser cet effet de \"D/D/D Abysses Ragnarok, Roi de l'Oubli\" qu'une fois par tour. Une fois par tour : vous pouvez Sacrifier 1 autre monstre \"D/D\", puis ciblez 1 monstre contrôlé par votre adversaire ; bannissez-le."
+      },
+      "image": {
+        "id": 74069667
+      }
+    }
+  ]
+}

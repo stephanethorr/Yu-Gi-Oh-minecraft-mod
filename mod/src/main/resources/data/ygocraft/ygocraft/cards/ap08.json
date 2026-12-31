@@ -1,0 +1,599 @@
+{
+  "format": 1,
+  "set": "AP08",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-31",
+  "cards": [
+    {
+      "id": 52687916,
+      "set_number": "AP08-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Trishula, Dragon of the Ice Barrier",
+        "fr": "Trishula, Dragon de la Barrière de Glace"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "dragon",
+      "level": 9,
+      "atk": 2700,
+      "def": 2000,
+      "text": {
+        "en": "1 Tuner + 2+ non-Tuner monsters\nWhen this card is Synchro Summoned: You can banish up to 1 card each from your opponent's hand, field, and GY. (The card in the hand is chosen at random.)",
+        "fr": "1 Syntoniseur + 2+ monstres non-Syntoniseur\nLorsque cette carte est Invoquée par Synchronisation : vous pouvez bannir max. 1 carte depuis la main, max. 1 carte depuis le Terrain et max. 1 carte depuis le Cimetière de votre adversaire. (La carte dans la main est choisie au hasard.)"
+      },
+      "image": {
+        "id": 52687916
+      }
+    },
+    {
+      "id": 5318639,
+      "set_number": "AP08-EN002",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Mystical Space Typhoon",
+        "fr": "Typhon d'Espace Mystique"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Target 1 Spell/Trap on the field; destroy that target.",
+        "fr": "Ciblez 1 Magie/Piège sur le Terrain ; détruisez la cible."
+      },
+      "image": {
+        "id": 5318639
+      }
+    },
+    {
+      "id": 50078509,
+      "set_number": "AP08-EN003",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Fiendish Chain",
+        "fr": "Chaîne Démoniaque"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Activate this card by targeting 1 Effect Monster on the field; negate the effects of that face-up monster while it is on the field, also that face-up monster cannot attack. When it is destroyed, destroy this card.",
+        "fr": "Activez cette carte en ciblant 1 Monstre à Effet sur le Terrain ; annulez les effets du monstre face recto tant qu'il est sur le Terrain, et aussi, le monstre face recto ne peut pas attaquer. Lorsqu'il est détruit, détruisez cette carte."
+      },
+      "image": {
+        "id": 50078509
+      }
+    },
+    {
+      "id": 50407691,
+      "set_number": "AP08-EN004",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Igknight Margrave",
+        "fr": "Margrave Chevaliardent"
+      },
+      "kind": "monster",
+      "frame": "pendulum",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "warrior",
+      "level": 5,
+      "scale": 7,
+      "atk": 1500,
+      "def": 2500,
+      "text": {
+        "en": "[ Pendulum Effect ] \nIf you have an \"Igknight\" card in your other Pendulum Zone: You can destroy both cards in your Pendulum Zones, and if you do, add 1 FIRE Warrior-Type monster from your Deck or Graveyard to your hand.\n\n[ Monster Effect ] \n''A high-ranking Igknight warrior. When he does enter the fray, his sweeping attacks are feared not just by the enemy but also his own troops.''",
+        "fr": "[ Pendulum Effect ] \nIf you have an \"Igknight\" card in your other Pendulum Zone: You can destroy both cards in your Pendulum Zones, and if you do, add 1 FIRE Warrior-Type monster from your Deck or Graveyard to your hand.\n\n[ Monster Effect ] \nUn guerrier Chevaliardent de haut rang. Quand il entre au cœur du combat, ses attaques balayantes ne sont non seulement craintes par ses ennemis, mais également par ses alliés."
+      },
+      "image": {
+        "id": 50407691
+      }
+    },
+    {
+      "id": 96802306,
+      "set_number": "AP08-EN005",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Igknight Gallant",
+        "fr": "Galant Chevaliardent"
+      },
+      "kind": "monster",
+      "frame": "pendulum",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "warrior",
+      "level": 6,
+      "scale": 2,
+      "atk": 2100,
+      "def": 2200,
+      "text": {
+        "en": "[ Pendulum Effect ] \nIf you have an \"Igknight\" card in your other Pendulum Zone: You can destroy both cards in your Pendulum Zones, and if you do, add 1 FIRE Warrior-Type monster from your Deck or Graveyard to your hand.\n\n[ Monster Effect ] \n''A leader of the most dashing Igknight commando unit. His greatest challenge is keeping the hot tempers of his men under control.''",
+        "fr": "[ Pendulum Effect ] \nIf you have an \"Igknight\" card in your other Pendulum Zone: You can destroy both cards in your Pendulum Zones, and if you do, add 1 FIRE Warrior-Type monster from your Deck or Graveyard to your hand.\n\n[ Monster Effect ] \nChef d'une des plus fougueuses unités commando Chevaliardent. Son plus grand défi est de garder le tempérament bouillonant ses hommes sous contrôle."
+      },
+      "image": {
+        "id": 96802306
+      }
+    },
+    {
+      "id": 16392422,
+      "set_number": "AP08-EN006",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Toon Masked Sorcerer",
+        "fr": "Sorcier Masqué Toon"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "toon"
+      ],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 900,
+      "def": 1400,
+      "text": {
+        "en": "Cannot attack the turn it is Summoned. If \"Toon World\" on the field is destroyed, destroy this card. While you control \"Toon World\" and your opponent controls no Toon monsters, this card can attack your opponent directly. If this card inflicts battle damage to your opponent: Draw 1 card.",
+        "fr": "Ne peut pas attaquer le tour où elle est Invoquée. Si \"Monde des Toons\" sur le Terrain est détruit, détruisez cette carte. Tant que vous contrôlez \"Monde des Toons\" et que votre adversaire ne contrôle aucun monstre Toon, cette carte peut attaquer directement votre adversaire. Si cette carte inflige des dommages de combat à votre adversaire : piochez 1 carte."
+      },
+      "image": {
+        "id": 16392422
+      }
+    },
+    {
+      "id": 20758643,
+      "set_number": "AP08-EN007",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Graff, Malebranche of the Burning Abyss",
+        "fr": "Graff, Malebranche des Abysses Ardents"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 3,
+      "atk": 1000,
+      "def": 1500,
+      "text": {
+        "en": "If you control a monster that is not a \"Burning Abyss\" monster, destroy this card. You can only use 1 of these effects of \"Graff, Malebranche of the Burning Abyss\" per turn, and only once that turn.\n● If you control no Spell/Trap Cards: You can Special Summon this card from your hand.\n● If this card is sent to the Graveyard: You can Special Summon 1 \"Burning Abyss\" monster from your Deck, except \"Graff, Malebranche of the Burning Abyss\".",
+        "fr": "Si vous contrôlez un monstre (monstres \"Abysses Ardents\" exclus), détruisez cette carte. Vous ne pouvez utiliser qu'1 de ces effets de \"Graff, Malebranche des Abysses Ardents\" par tour, et uniquement une fois le tour.\n●Si vous ne contrôlez aucune Carte Magie/Piège : vous pouvez Invoquer Spécialement cette carte depuis votre main.\n●Si cette carte est envoyée au Cimetière : vous pouvez Invoquer Spécialement 1 monstre \"Abysses Ardents\" (\"Graff, Malebranche des Abysses Ardents\" exclu) depuis votre Deck."
+      },
+      "image": {
+        "id": 20758643
+      }
+    },
+    {
+      "id": 77498348,
+      "set_number": "AP08-EN008",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Black Luster Soldier - Envoy of the Evening Twilight",
+        "fr": "Soldat du Lustre Noir - Émissaire du Crépuscule"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 8,
+      "atk": 3000,
+      "def": 2500,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must be Special Summoned (from your hand) by banishing all LIGHT monsters or all DARK monsters from your GY, while you have an equal number of each in your GY. While face-up on the field, this card is also LIGHT-Attribute. When this card is Special Summoned: You can activate the appropriate effect, based on the Attribute of the monsters banished for the Special Summon. You cannot conduct your Battle Phase the turn you activate this effect.\n● LIGHT: Target 1 monster on the field; banish it.\n● DARK: Banish 1 random card from your opponent's hand face-down, until your opponent's End Phase.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Uniquement Invocable Spécialement (depuis votre main) en bannissant tous les monstres LUMIÈRE ou tous les monstres TÉNÈBRES depuis votre Cimetière, tant que vous avez un nombre égal de chacun dans votre Cimetière. Tant que cette carte est face recto sur le Terrain, elle est aussi LUMIÈRE. Lorsque cette carte est Invoquée Spécialement : vous pouvez activer l'effet approprié, selon l'Attribut des monstres bannis pour l'Invocation Spéciale. Vous ne pouvez pas mener votre Battle Phase le tour où vous activez cet effet.\n●LUMIÈRE : Ciblez 1 monstre sur le Terrain ; bannissez-le.\n●TÉNÈBRES : Jusqu'à la End Phase de votre adversaire, bannissez face verso 1 carte au hasard depuis la main de votre adversaire."
+      },
+      "image": {
+        "id": 77498348
+      }
+    },
+    {
+      "id": 88123329,
+      "set_number": "AP08-EN009",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Spiritual Beast Rampengu",
+        "fr": "Rampengu, Avatar Bête Spirituelle"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "beast",
+      "level": 4,
+      "atk": 1600,
+      "def": 400,
+      "text": {
+        "en": "Once per turn: You can banish 1 \"Ritual Beast\" monster from your Extra Deck and send 1 \"Ritual Beast\" monster with the same Type as that monster from your Deck to the Graveyard. You can only Special Summon \"Spiritual Beast Rampengu(s)\" once per turn.",
+        "fr": "Une fois par tour : vous pouvez bannir 1 monstre \"Bête Spirituelle\" depuis votre Extra Deck, et envoyez 1 monstre \"Bête Spirituelle\" du même Type que le monstre depuis votre Deck au Cimetière. Vous ne pouvez Invoquez Spécialement un ou plusieurs \"Rampengu, Avatar Bête Spirituelle\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 88123329
+      }
+    },
+    {
+      "id": 1845204,
+      "set_number": "AP08-EN010",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Instant Fusion",
+        "fr": "Fusion Instantanée"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Pay 1000 LP; Special Summon 1 Level 5 or lower Fusion Monster from your Extra Deck, but it cannot attack, also it is destroyed during the End Phase. (This is treated as a Fusion Summon.) You can only activate 1 \"Instant Fusion\" per turn.",
+        "fr": "Payez 1000 LP ; Invoquez Spécialement 1 Monstre Fusion de max. Niveau 5 depuis votre Extra Deck, mais il ne peut pas attaquer, et aussi, il est détruit durant la End Phase. (Ceci est traité comme une Invocation Fusion.) Vous ne pouvez activer qu'1 \"Fusion Instantanée\" par tour."
+      },
+      "image": {
+        "id": 1845204
+      }
+    },
+    {
+      "id": 67237709,
+      "set_number": "AP08-EN011",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Kozmotown",
+        "fr": "Kozmoville"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "Once per turn: You can target 1 of your banished \"Kozmo\" monsters; return it to the hand, and if you do, lose LP equal to its original Level x 100. Once per turn: You can reveal any number of \"Kozmo\" monsters in your hand and shuffle them into the Deck, then draw cards equal to the number of cards you shuffled into the Deck. If this card in the Field Zone is destroyed by a card effect: You can add 1 \"Kozmo\" card from your Deck to your hand.",
+        "fr": "Une fois par tour : vous pouvez cibler 1 de vos monstres \"Kozmo\" bannis ; renvoyez-le à la main, et si vous le faites, perdez des LP égaux à son Niveau d'origine x 100. Une fois par tour : vous pouvez révéler un nombre de votre choix de monstres \"Kozmo\" dans votre main, et mélangez-les dans le Deck, puis piochez un nombre de cartes égal au nombre de cartes que vous avez mélangées dans le Deck. Si cette carte dans la Zone Terrain est détruite par un effet de carte : vous pouvez ajouter 1 carte \"Kozmo\" depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 67237709
+      }
+    },
+    {
+      "id": 35480699,
+      "set_number": "AP08-EN012",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Book of Eclipse",
+        "fr": "Livre de l'Éclipse"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Change all face-up monsters on the field to face-down Defense Position. During the End Phase of this turn, change as many face-down Defense Position monsters your opponent controls as possible to face-up Defense Position, then your opponent draws cards equal to the number of monsters changed face-up by this effect.",
+        "fr": "Changez tous les monstres face recto sur le Terrain en Position de Défense face verso. Durant la End Phase de ce tour, changez autant de monstres en Position de Défense face verso contrôlés par votre adversaire que possible en Position de Défense face recto, puis votre adversaire pioche un nombre de cartes égal au nombre de monstres changés face recto par cet effet."
+      },
+      "image": {
+        "id": 35480699
+      }
+    },
+    {
+      "id": 24348804,
+      "set_number": "AP08-EN013",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Lose 1 Turn",
+        "fr": "Perdez 1 Tour"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Activate this card only if you currently control no Special Summoned monsters. While a monster is face-up on the field, negate its effects during the turn that monster was Special Summoned. If an Effect Monster(s) is Special Summoned in Attack Position: Change it to Defense Position.",
+        "fr": "Activez uniquement si vous ne contrôlez actuellement aucun monstre Invoqué Spécialement. Tant qu'un monstre est face recto sur le Terrain, annulez ses effets durant le tour où ce monstre a été Invoqué Spécialement. Si un ou plusieurs Monstres à Effet sont Invoqués Spécialement en Position d'Attaque : changez-les en Position de Défense."
+      },
+      "image": {
+        "id": 24348804
+      }
+    },
+    {
+      "id": 62403074,
+      "set_number": "AP08-EN014",
+      "rarity": "short_print",
+      "name": {
+        "en": "Rhaimundos of the Red Sword",
+        "fr": "Rhaimundos de l'Épée rouge"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1200,
+      "def": 1300,
+      "text": {
+        "en": "Armed with the Sword of Crimson Flames, this warrior can bind a monster with fiery restraints.",
+        "fr": "Armé de l'Épée des Flammes, ce guerrier peut emprisonner un monstre dans des liens de feu."
+      },
+      "image": {
+        "id": 62403074
+      }
+    },
+    {
+      "id": 71407486,
+      "set_number": "AP08-EN015",
+      "rarity": "short_print",
+      "name": {
+        "en": "Fireyarou",
+        "fr": "Fireyarou"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "pyro",
+      "level": 4,
+      "atk": 1300,
+      "def": 1000,
+      "text": {
+        "en": "A malevolent creature wrapped in flames that attacks enemies with intense fire.",
+        "fr": "Créature malveillante entourée de flammes qui attaque ses ennemis avec des flammes intenses."
+      },
+      "image": {
+        "id": 71407486
+      }
+    },
+    {
+      "id": 43586926,
+      "set_number": "AP08-EN016",
+      "rarity": "common",
+      "name": {
+        "en": "Twin-Headed Behemoth",
+        "fr": "Béhémoth à Deux Têtes"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 3,
+      "atk": 1500,
+      "def": 1200,
+      "text": {
+        "en": "During the End Phase, if this card is in the GY because it was destroyed on the field and sent there this turn: You can Special Summon this card, but its ATK/DEF become 1000. You can only use this effect of \"Twin-Headed Behemoth\" once per Duel.",
+        "fr": "Durant la End Phase, si cette carte est dans le Cimetière parce qu'elle a été détruite sur le Terrain et y a été envoyée ce tour : vous pouvez Invoquer Spécialement cette carte, mais son ATK/DEF deviennent 1000. Vous ne pouvez utiliser cet effet de \"Béhémoth à Deux Têtes\" qu'une fois par Duel."
+      },
+      "image": {
+        "id": 43586926
+      }
+    },
+    {
+      "id": 16589042,
+      "set_number": "AP08-EN017",
+      "rarity": "common",
+      "name": {
+        "en": "Swift Gaia the Fierce Knight",
+        "fr": "Gaïa le Chevalier Implacable Rapide"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 7,
+      "atk": 2300,
+      "def": 2100,
+      "text": {
+        "en": "If this is the only card in your hand, you can Normal Summon it without Tributing.",
+        "fr": "Si c'est la seule carte dans votre main, vous pouvez Invoquer Normalement cette carte sans Sacrifices."
+      },
+      "image": {
+        "id": 16589042
+      }
+    },
+    {
+      "id": 45452224,
+      "set_number": "AP08-EN018",
+      "rarity": "common",
+      "name": {
+        "en": "Kinka-byo",
+        "fr": "Chat Lunaire Kinka"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "spirit"
+      ],
+      "attribute": "DARK",
+      "race": "beast",
+      "level": 1,
+      "atk": 400,
+      "def": 200,
+      "text": {
+        "en": "Cannot be Special Summoned. When this card is Normal Summoned or flipped face-up: You can target 1 Level 1 monster in your GY; Special Summon that target, but banish it when this card leaves the field. Once per turn, during the End Phase, if this card was Normal Summoned or flipped face-up this turn: Return it to the hand.",
+        "fr": "Non Invocable Spécialement. Lorsque cette carte est Invoquée Normalement ou retournée face recto : vous pouvez cibler 1 monstre de Niveau 1 dans votre Cimetière ; Invoquez Spécialement la cible, mais bannissez-la lorsque cette carte quitte le Terrain. Une fois par tour, durant la End Phase, si cette carte a été Invoquée Normalement ou retournée face recto ce tour : renvoyez-la à la main."
+      },
+      "image": {
+        "id": 45452224
+      }
+    },
+    {
+      "id": 67300516,
+      "set_number": "AP08-EN019",
+      "rarity": "common",
+      "name": {
+        "en": "Red-Eyes Wyvern",
+        "fr": "Vouivre aux Yeux Rouges"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 4,
+      "atk": 1800,
+      "def": 1600,
+      "text": {
+        "en": "During your End Phase, if you did not Normal Summon/Set a monster this turn: You can banish this card from your Graveyard; Special Summon 1 \"Red-Eyes\" monster from your Graveyard, except \"Red-Eyes B. Chick\".",
+        "fr": "Une fois par tour, durant votre End Phase : vous pouvez bannir cette carte depuis votre Cimetière, puis ciblez 1 monstre \"Yeux Rouges\" dans votre Cimetière ; Invoquez Spécialement la cible. Vous ne pouvez pas Invoquer/Poser Normalement durant le tour où vous activez cet effet."
+      },
+      "image": {
+        "id": 67300516
+      }
+    },
+    {
+      "id": 19163116,
+      "set_number": "AP08-EN020",
+      "rarity": "common",
+      "name": {
+        "en": "Gem-Knight Obsidian",
+        "fr": "Obsidienne, Chevalier-Gemmes"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 3,
+      "atk": 1500,
+      "def": 1200,
+      "text": {
+        "en": "If this card is sent from the hand to your Graveyard: You can target 1 Level 4 or lower Normal Monster in your Graveyard; Special Summon that target.",
+        "fr": "Si cette carte est envoyée depuis la main à votre Cimetière : vous pouvez cibler 1 Monstre Normal de max. Niveau 4 dans votre Cimetière ; Invoquez Spécialement la cible."
+      },
+      "image": {
+        "id": 19163116
+      }
+    },
+    {
+      "id": 35752363,
+      "set_number": "AP08-EN021",
+      "rarity": "short_print",
+      "name": {
+        "en": "Vermillion Sparrow",
+        "fr": "Moineau vermillon"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        62403074,
+        71407486
+      ],
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "pyro",
+      "level": 5,
+      "atk": 1900,
+      "def": 1500,
+      "text": {
+        "en": "\"Rhaimundos of the Red Sword\" + \"Fireyarou\"",
+        "fr": "\"Rhaimundos de l'Épée rouge\" + \"Fireyarou\""
+      },
+      "image": {
+        "id": 35752363
+      }
+    },
+    {
+      "id": 50608164,
+      "set_number": "AP08-EN022",
+      "rarity": "common",
+      "name": {
+        "en": "Masked HERO Koga",
+        "fr": "Koga, HÉROS Masqué"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 8,
+      "atk": 2500,
+      "def": 1800,
+      "text": {
+        "en": "Must be Special Summoned with \"Mask Change\" and cannot be Special Summoned by other ways. This card gains 500 ATK for each monster your opponent controls. Once per turn, during either player's turn: You can banish 1 \"HERO\" monster from your Graveyard, then target 1 face-up monster on the field; that target loses ATK equal to the ATK of the monster banished to activate this effect, until the end of this turn.",
+        "fr": "Uniquement Invocable Spécialement avec \"Changement de Masque\" et non Invocable Spécialement autrement. Cette carte gagne 500 ATK pour chaque monstre contrôlé par votre adversaire. Une fois par tour, durant le tour de chaque joueur : vous pouvez bannir 1 monstre \"HÉROS\" depuis votre Cimetière, puis ciblez 1 monstre face recto sur le Terrain ; jusqu'à la fin de ce tour, la cible perd une ATK égale à l'ATK du monstre banni pour activer cet effet."
+      },
+      "image": {
+        "id": 50608164
+      }
+    },
+    {
+      "id": 63995093,
+      "set_number": "AP08-EN023",
+      "rarity": "common",
+      "name": {
+        "en": "Machine Duplication",
+        "fr": "Machine de Duplication"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 Machine monster you control with 500 or less ATK; Special Summon up to 2 monsters from your Deck with the same name as that face-up monster.",
+        "fr": "Ciblez 1 monstre Machine que vous contrôlez avec max. 500 ATK ; Invoquez Spécialement max. 2 monstres du même nom que le monstre face recto depuis votre Deck."
+      },
+      "image": {
+        "id": 63995093
+      }
+    },
+    {
+      "id": 19814508,
+      "set_number": "AP08-EN024",
+      "rarity": "common",
+      "name": {
+        "en": "U.A. Stadium",
+        "fr": "Stade U.A."
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "If a \"U.A.\" monster is Normal Summoned to your side of the field: You can add 1 \"U.A.\" monster from your Deck to your hand. Once per turn, if a \"U.A.\" monster(s) is Special Summoned to your side of the field: All monsters you currently control gain 500 ATK (even if this card leaves the field).",
+        "fr": "Si un monstre \"U.A.\" est Invoqué Normalement sur votre Terrain : vous pouvez ajouter 1 monstre \"U.A.\" depuis votre Deck à votre main. Une fois par tour, si un ou plusieurs monstres \"U.A.\" sont Invoqués Spécialement sur votre Terrain : tous les monstres que vous contrôlez actuellement gagnent 500 ATK (même si cette carte quitte le terrain)."
+      },
+      "image": {
+        "id": 19814508
+      }
+    },
+    {
+      "id": 50323155,
+      "set_number": "AP08-EN025",
+      "rarity": "common",
+      "name": {
+        "en": "Black Horn of Heaven",
+        "fr": "Corne Céleste Ténébreuse"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "When your opponent would Special Summon exactly 1 monster: Negate the Special Summon, and if you do, destroy it.",
+        "fr": "Lorsque votre adversaire va Invoquer Spécialement exactement 1 monstre : annulez l'Invocation Spéciale, et si vous le faites, détruisez-le."
+      },
+      "image": {
+        "id": 50323155
+      }
+    },
+    {
+      "id": 38296564,
+      "set_number": "AP08-EN026",
+      "rarity": "common",
+      "name": {
+        "en": "Safe Zone",
+        "fr": "Zone Sûre"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Activate this card by targeting 1 face-up Attack Position monster on the field; that face-up monster cannot be destroyed by battle or your opponent's card effects, your opponent cannot target it with card effects, also it cannot attack your opponent directly. When this card leaves the field, destroy that monster. When that monster leaves the field, destroy this card.",
+        "fr": "Activez cette carte en ciblant 1 monstre en Position d'Attaque face recto sur le Terrain ; le monstre face recto ne peut être détruit ni au combat ni par les effets de carte de votre adversaire, votre adversaire ne peut pas le cibler avec des effets de carte, et aussi, il ne peut pas attaquer directement votre adversaire. Lorsque cette carte quitte le Terrain, détruisez le monstre. Lorsque le monstre quitte le Terrain, détruisez cette carte."
+      },
+      "image": {
+        "id": 38296564
+      }
+    },
+    {
+      "id": 25704359,
+      "set_number": "AP08-EN027",
+      "rarity": "common",
+      "name": {
+        "en": "Unpossessed",
+        "fr": "Non Possédé"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "\"Charmer\" monsters you control cannot be destroyed by battle. If a \"Familiar-Possessed\" monster you control attacks an opponent's monster, it gains 800 ATK during damage calculation only. If a monster(s) you control is destroyed by battle or card effect: You can Special Summon 1 Spellcaster-Type monster with 1500 DEF from your Deck, whose Attribute is different from at least 1 of those destroyed monsters' original Attributes on the field, in Attack Position or face-down Defense Position. You can only use this effect of \"Unpossessed\" once per turn.",
+        "fr": "Les monstres \"la Charmeuse\" que vous contrôlez ne peuvent pas être détruits au combat. Si un monstre \"Familier Possédé\" que vous contrôlez attaque un monstre de l'adversaire, il gagne 800 ATK durant le calcul des dommages uniquement. Si un ou plusieurs monstres que vous contrôlez sont détruits au combat ou par un effet de carte, tant que cette carte est déjà face recto dans votre Zone Magie & Piège : vous pouvez Invoquer Spécialement 1 monstre Magicien avec 1500 DEF depuis votre Deck en Position d'Attaque ou en Position de Défense face verso, dont l'Attribut est différent de min. 1 des Attributs d'origine de ces monstres détruits sur le Terrain. Vous ne pouvez utiliser cet effet de \"Non Possédé\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 25704359
+      }
+    }
+  ]
+}

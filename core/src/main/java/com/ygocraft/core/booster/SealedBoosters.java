@@ -513,7 +513,17 @@ public final class SealedBoosters {
             new Bundled("ygocraft:crode_special", "Crossed Souls: Advance Edition"),
             new Bundled("ygocraft:drl2_classic", "Dragons of Legend 2"),
             new Bundled("ygocraft:coresp_special", "Clash of Rebellions Sneak Peek Participation Card"),
-            new Bundled("ygocraft:core_classic", "Clash of Rebellions"));
+            new Bundled("ygocraft:core_classic", "Clash of Rebellions"),
+            new Bundled("ygocraft:sdse_special", "Synchron Extreme Structure Deck"),
+            new Bundled("ygocraft:ycsw15_special", "Yu-Gi-Oh! Championship Series 2015 Prize Card"),
+            new Bundled("ygocraft:yz07_special", "Yu-Gi-Oh! ZEXAL Volume 7 promotional card"),
+            new Bundled("ygocraft:ct12_special", "2015 Mega-Tins"),
+            new Bundled("ygocraft:hsrd_classic", "High-Speed Riders"),
+            new Bundled("ygocraft:yf08_special", "Yu-Gi-Oh! 5D's volume 8 promotional card"),
+            new Bundled("ygocraft:j1510_special", "Weekly Shonen Jump October 2015 membership promotional card"),
+            new Bundled("ygocraft:ap08_special", "Astral Pack Eight"),
+            new Bundled("ygocraft:docssp_special", "Dimension of Chaos Sneak Peek Participation Card"),
+            new Bundled("ygocraft:docs_classic", "Dimension of Chaos"));
 
     /**
      * Ce qui peut se trouver tout seul (coffres, Booster aléatoire) : les extensions principales seulement, ni produit

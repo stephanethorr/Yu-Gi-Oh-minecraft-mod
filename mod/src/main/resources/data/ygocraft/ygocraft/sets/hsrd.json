@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "HSRD",
+  "name": {
+    "en": "High-Speed Riders"
+  },
+  "release_date": "2015-10-01",
+  "region": "TCG",
+  "category": "classic",
+  "card_count": 60,
+  "cards": "ygocraft:cards/hsrd.json",
+  "boosters": [
+    "ygocraft:hsrd_classic"
+  ],
+  "cover_card": 42110604
+}

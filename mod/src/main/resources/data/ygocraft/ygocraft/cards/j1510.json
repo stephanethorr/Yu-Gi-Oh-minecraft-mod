@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "J1510",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-31",
+  "cards": [
+    {
+      "id": 72378329,
+      "set_number": "JUMP-EN074",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Beast-Eyes Pendulum Dragon",
+        "fr": "Dragon Pendule aux Yeux de la Bête"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "dragon",
+      "level": 8,
+      "atk": 3000,
+      "def": 2000,
+      "text": {
+        "en": "1 DARK Dragon-Type monster + 1 Beast-Type monster\nMust be either Fusion Summoned, or Special Summoned by Tributing the above cards you control (in which case you do not use \"Polymerization\"), and cannot be Special Summoned by other ways. If this card destroys a monster by battle: Inflict damage to your opponent equal to the original ATK of the Beast-Type Fusion Material used for this card's Summon.",
+        "fr": "1 monstre TÉNÈBRES de Type Dragon + 1 monstre de Type Bête\nUniquement Invocable par Fusion ou Spécialement en Sacrifiant les cartes ci-dessus que vous contrôlez (n'utilisez pas \"Polymérisation\"), et non Invocable Spécialement autrement. Si cette carte détruit un monstre au combat : infligez des dommages à votre adversaire égaux à l'ATK d'origine du Matériel de Fusion de Type Bête utilisé pour l'Invocation de cette carte."
+      },
+      "image": {
+        "id": 72378329
+      }
+    }
+  ]
+}

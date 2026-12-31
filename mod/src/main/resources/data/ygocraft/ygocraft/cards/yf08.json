@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "YF08",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-31",
+  "cards": [
+    {
+      "id": 8763963,
+      "set_number": "YF08-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Beelzeus of the Diabolic Dragons",
+        "fr": "Beelzeus des Dragons Diaboliques"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "level": 10,
+      "atk": 4000,
+      "def": 4000,
+      "text": {
+        "en": "1 DARK Tuner + 2+ non-Tuner monsters\r\nCannot be destroyed by battle or card effects. Other monsters you control cannot attack. Once per turn: You can target 1 monster your opponent controls; any battle damage your opponent takes from attacks involving this card this turn is halved, also, change that monster's ATK to 0, and if you do, gain LP equal to its original ATK.",
+        "fr": "1 Syntoniseur TÉNÈBRES + 2+ monstres non-Syntoniseur\nNon destructible ni au combat ni par des effets de carte. Les autres monstres que vous contrôlez ne peuvent pas attaquer. Une fois par tour : vous pouvez cibler 1 monstre contrôlé par votre adversaire ; les dommages de combat reçus par votre adversaire d'attaques impliquant cette carte ce tour sont divisés par deux, et aussi, changez l'ATK du monstre à 0, et si vous le faites, gagnez des LP égaux à son ATK d'origine."
+      },
+      "image": {
+        "id": 8763963
+      }
+    }
+  ]
+}

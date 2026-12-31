@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "CT12",
+  "name": {
+    "en": "2015 Mega-Tins"
+  },
+  "release_date": "2015-09-17",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 6,
+  "cards": "ygocraft:cards/ct12.json",
+  "boosters": [
+    "ygocraft:ct12_special"
+  ],
+  "cover_card": 16178681
+}

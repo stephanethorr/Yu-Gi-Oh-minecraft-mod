@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "J1510",
+  "name": {
+    "en": "Weekly Shonen Jump October 2015 membership promotional card"
+  },
+  "release_date": "2015-10-07",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/j1510.json",
+  "boosters": [
+    "ygocraft:j1510_special"
+  ],
+  "cover_card": 72378329
+}

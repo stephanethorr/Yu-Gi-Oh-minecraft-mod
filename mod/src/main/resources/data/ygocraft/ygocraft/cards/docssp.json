@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "set": "DOCSSP",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-31",
+  "cards": [
+    {
+      "id": 93124273,
+      "set_number": "DOCS-ENSP1",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Samurai Cavalry of Reptier",
+        "fr": "Cavalerie Samouraï de Reptier"
+      },
+      "kind": "monster",
+      "frame": "pendulum",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "dinosaur",
+      "level": 4,
+      "scale": 3,
+      "atk": 1800,
+      "def": 1200,
+      "text": {
+        "en": "At the start of the Damage Step, if this card attacks an opponent's face-up monster that is not a Pendulum Monster: You can destroy that monster.",
+        "fr": "Au début de la Damage Step, si cette carte attaque un monstre face recto de votre adversaire (Monstres Pendule exclus) : vous pouvez détruire le monstre."
+      },
+      "image": {
+        "id": 93124273
+      }
+    }
+  ]
+}
