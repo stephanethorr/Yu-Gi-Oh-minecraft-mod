@@ -36,14 +36,6 @@ class CoreLotGTest {
         return d.e.viewFor(p).markers().stream().anyMatch(m -> m.uid() == c.uid && m.key().equals(DuelView.Marker.PROCEDURE_BLOCKED));
     }
 
-    private static void yesTrigger(RealDuel d, CardInstance c, CardInstance... targets) {
-        fire(d, c, targets);
-    }
-
-    private static void sendByEffect(RealDuel d, CardInstance c) {
-        d.e.state().moveCard(c, ZoneType.GRAVEYARD, c.owner, -1);
-    }
-
     // ------------------------------------------------------------------ Raidraptor
 
     @Test
@@ -82,7 +74,7 @@ class CoreLotGTest {
         CardInstance mirror = d.setCard("Dark Hole", 0);
         d.activate(0, mirror);
         d.toTrigger(m);
-        yesTrigger(d, m);
+        fire(d, m);
         d.settle();
         assertEquals(ZoneType.HAND, zone(d, copy));
     }
@@ -144,7 +136,7 @@ class CoreLotGTest {
         CardInstance hole = d.hand("Dark Hole", 0);
         d.activate(0, hole);
         d.toTrigger(ret);
-        yesTrigger(d, ret);
+        fire(d, ret);
         d.settle();
         assertEquals(ZoneType.BANISHED, zone(d, ret));
         assertEquals(ZoneType.HAND, zone(d, found));
@@ -195,7 +187,7 @@ class CoreLotGTest {
         int gy0 = d.graveSize(0), gy1 = d.graveSize(1);
         d.activate(0, poly);
         d.toTrigger(tierra);
-        yesTrigger(d, tierra);
+        fire(d, tierra);
         d.settle();
         // 3 noms : 3 cartes d'Extra Deck de chaque joueur
         assertEquals(gy1 + 3, d.graveSize(1));
@@ -207,20 +199,29 @@ class CoreLotGTest {
     }
 
     @Test
-    void voidImaginationLowersLevelsHalvesDamageAndFusesWithDeckWhenOpponentHasExtraMonster() {
-        RealDuel d = clean(2);
-        CardInstance voidIm = d.setCard("Void Imagination", 0);
+    void voidImaginationUsesDeckOnlyWhenOpponentAloneHasAnExtraDeckMonster() {
+        RealDuel d = clean(3);
+        CardInstance voidIm = faceUp(d, "Void Imagination", 0);
         CardInstance tierra = extra(d, "Infernoid Tierra", 0);
         CardInstance inf = d.monster("Infernoid Harmadik", 0);
-        d.advanceTo(3, Phase.MAIN1);
-        d.activate(0, voidIm);
-        d.settle();
         assertEquals(1, d.e.effectiveLevel(now(d, inf)));
-        assertFalse(d.canUse(0, voidIm), "matériels insuffisants, pas de Deck sans monstre adverse de l'Extra Deck");
         CardInstance onu = d.deck("Infernoid Onuncu", 0), dev = d.deck("Infernoid Devyaty", 0);
-        CardInstance foe = d.monster("Blue-Eyes Ultimate Dragon", 1);
-        d.e.state().card(foe.uid);
-        assertFalse(d.canUse(0, voidIm), "le monstre adverse n'a pas été Invoqué Spécialement");
+        d.monster("Blue-Eyes Ultimate Dragon", 1);
+        assertFalse(d.canUse(0, voidIm), "monstre adverse de l'Extra Deck posé sans avoir été Invoqué Spécialement");
+        d.advanceTo(4, Phase.MAIN1);
+        CardInstance foe = extra(d, "Blue-Eyes Ultimate Dragon", 1);
+        CardInstance poly = d.hand("Polymerization", 1);
+        for (int i = 0; i < 3; i++) d.hand("Blue-Eyes White Dragon", 1);
+        d.activate(1, poly);
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, foe));
+        d.advanceTo(5, Phase.MAIN1);
+        assertTrue(d.canUse(0, voidIm));
+        d.activate(0, voidIm, "void_fusion");
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, voidIm));
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, tierra));
+        for (CardInstance m : List.of(onu, dev, inf)) assertEquals(ZoneType.GRAVEYARD, zone(d, m));
     }
 
     @Test
@@ -412,19 +413,101 @@ class CoreLotGTest {
         d.activate(0, water);
         d.settle();
         CardInstance dogo = d.monster("Dogoran, the Mad Flame Kaiju", 0);
-        CardInstance foe = d.monster("Dark Magician", 1);
-        assertFalse(d.canUse(0, dogo));
-        for (int i = 0; i < 3; i++) d.monster("Beaver Warrior", 0);
-        CardInstance hole = d.hand("Raigeki", 1);
-        d.e.state().moveCard(hole, ZoneType.DECK, 1, -1);
-        for (var m : List.copyOf(d.e.state().player(0).monsters()))
-            if (m.uid != dogo.uid) sendThroughDuel(d, m);
+        CardInstance a = d.monster("Dark Magician", 0), b = d.monster("Dark Magician", 0);
+        assertFalse(d.offer(0, dogo, "dogoran_fire").isPresent(), "aucun Compteur");
+        CardInstance m = d.hand("Mystical Space Typhoon", 0);
+        CardInstance st = d.setCard("Mirror Force", 1);
+        d.activate(0, m, st);
         d.settle();
+        CardInstance hole = d.hand("Tribute to the Doomed", 0), cost = d.hand("Beaver Warrior", 0);
+        d.activate(0, hole, a);
+        d.toQuestion();
+        pick(d, cost);
+        d.settle();
+        assertTrue(counters(d, water) >= 3, "compteurs : " + counters(d, water));
+        int before = counters(d, water);
+        CardInstance foe = d.monster("Dark Magician", 1);
+        d.activate(0, dogo, "dogoran_fire");
+        d.settle();
+        assertEquals(before - 3 + 1, counters(d, water), "3 retirés, +1 pour le monstre détruit");
+        assertEquals(ZoneType.GRAVEYARD, zone(d, foe));
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, b));
+        d.toBattle(3);
+        assertFalse(d.submit(0, new Action.DeclareAttack(dogo.uid, Action.DeclareAttack.DIRECT)).accepted());
     }
 
-    private static void sendThroughDuel(RealDuel d, CardInstance c) {
-        CardInstance tribute = d.hand("Ookazi", 0);
-        d.e.state().moveCard(tribute, ZoneType.DECK, 0, -1);
+    @Test
+    void waterfrontStopsAtFiveCounters() {
+        RealDuel d = clean(1);
+        CardInstance water = d.hand("Kyoutou Waterfront", 0);
+        d.activate(0, water);
+        d.settle();
+        for (int i = 0; i < 4; i++) d.monster("Beaver Warrior", 0);
+        for (int i = 0; i < 4; i++) d.monster("Beaver Warrior", 1);
+        CardInstance hole = d.hand("Dark Hole", 0);
+        d.activate(0, hole);
+        d.settle();
+        assertEquals(5, counters(d, water));
+    }
+
+    @Test
+    void kumongousNegatesAndStopsAttackUntilEndOfNextTurn() {
+        RealDuel d = clean(2);
+        CardInstance water = d.hand("Kyoutou Waterfront", 1);
+        d.e.state().moveCard(water, ZoneType.FIELD_ZONE, 0, 0);
+        water.setFaceUp(true);
+        CardInstance kumo = d.monster("Kumongous, the Sticky String Kaiju", 0);
+        d.monster("Beaver Warrior", 0);
+        d.monster("Beaver Warrior", 1);
+        CardInstance hole = d.hand("Dark Hole", 1);
+        d.activate(1, hole);
+        d.settle();
+        assertTrue(counters(d, water) >= 2);
+        CardInstance kumo2 = d.monster("Kumongous, the Sticky String Kaiju", 0);
+        CardInstance foe = d.hand("Command Knight", 1);
+        normal(d, 1, foe);
+        fire(d, kumo2);
+        d.settle();
+        assertEquals(1200, d.atk(foe), "effets annulés : pas de +400");
+        d.advanceTo(3, Phase.MAIN1);
+        assertEquals(1200, d.atk(foe), "encore au tour suivant");
+        d.advanceTo(4, Phase.MAIN1);
+        assertEquals(1600, d.atk(foe));
+    }
+
+    @Test
+    void tierraTenNamesAppliesAllFourInOrder() {
+        RealDuel d = clean(1);
+        CardInstance poly = d.hand("Polymerization", 0);
+        CardInstance tierra = extra(d, "Infernoid Tierra", 0);
+        String[] names = {"Infernoid Onuncu", "Infernoid Devyaty", "Infernoid Harmadik", "Infernoid Patrulea", "Infernoid Piaty",
+                "Infernoid Antra", "Infernoid Seitsemas", "Infernoid Attondel", "Infernoid Sjette", "Infernoid Pirmais"};
+        for (String n : names) d.hand(n, 0);
+        for (int p = 0; p < 2; p++) for (int i = 0; i < 3; i++) extra(d, "Blue-Eyes Ultimate Dragon", p);
+        CardInstance b0 = d.banished("Dark Magician", 0), b1 = d.banished("Dark Magician", 1);
+        d.hand("Beaver Warrior", 0);
+        d.hand("Beaver Warrior", 1);
+        int deck1 = d.e.state().player(1).deck().size();
+        d.activate(0, poly);
+        // tout Infernoid proposé est pris, dans toutes les questions de Matériels
+        for (int i = 0; i < 30 && !(d.decision() instanceof PendingDecision.PlaceTrigger); i++) {
+            if (d.decision() instanceof PendingDecision.RespondWindow w) d.ok(w.player(), new Action.Pass());
+            else {
+                var q = (PendingDecision.SelectCards) d.decision();
+                var inf = q.candidates().stream().filter(u -> {
+                    CardInstance c = d.e.state().card(u);
+                    return c != null && c.data.name().startsWith("Infernoid") && c.uid != tierra.uid;
+                }).limit(q.max()).toList();
+                d.ok(q.player(), new Action.Select(inf.isEmpty() ? q.candidates().subList(0, q.min()) : inf));
+            }
+        }
+        fire(d, tierra);
+        d.settle();
+        assertEquals(deck1 - 3, d.e.state().player(1).deck().size());
+        assertEquals(ZoneType.GRAVEYARD, zone(d, b1));
+        assertEquals(ZoneType.GRAVEYARD, zone(d, b0));
+        assertEquals(0, d.handSize(0));
+        assertEquals(0, d.handSize(1));
     }
 
     // ------------------------------------------------------------------ Mistaken Arrest
