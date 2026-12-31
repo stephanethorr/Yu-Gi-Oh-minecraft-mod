@@ -223,8 +223,9 @@ final class DocsScriptsG {
                 .resolve(ctx -> {
                     int total = 0;
                     List<CardInstance> victims = attackers(ctx);
+                    var atks = victims.stream().map(m -> Math.max(0, ctx.originalAtk(m))).toList();
                     ctx.destroyAll(victims);
-                    for (CardInstance m : victims) if (m.zone() != ZoneType.MONSTER_ZONE) total += Math.max(0, m.data.monster().atk());
+                    for (int i = 0; i < victims.size(); i++) if (victims.get(i).zone() != ZoneType.MONSTER_ZONE) total += atks.get(i);
                     if (total / 2 <= 0) return;
                     var me = ctx.state().player(ctx.controller());
                     int before = me.lifePoints();
@@ -242,10 +243,10 @@ final class DocsScriptsG {
     private static void urgentRitualArt(CardScriptRegistry r) {
         card(r, 38844957L, on("urgent", CARD_ACTIVATION).specialSummons()
                 .condition(ctx -> noRitualMonster(ctx) && ctx.canBanish() && !ritualSpells(r, ctx).isEmpty())
-                .cost(Cost.banishing(Cost.choose("ygocraft.select.banish_cost", ctx -> ritualSpells(r, ctx), 1, (ctx, chosen) -> {
+                .cost(Cost.choose("ygocraft.select.banish_cost", ctx -> ritualSpells(r, ctx), 1, (ctx, chosen) -> {
                     ctx.setCostValue(chosen.getFirst().uid);
                     ctx.banish(chosen.getFirst());
-                })))
+                }))
                 .resolve(ctx -> {
                     CardInstance spell = ctx.state().card(ctx.costValue());
                     EffectDefinition e = spell == null ? null : activation(r, spell);

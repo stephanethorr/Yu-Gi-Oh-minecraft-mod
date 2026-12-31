@@ -462,4 +462,105 @@ class HsrdGTest {
         CardInstance cracker = d.hand("Synchro Cracker", 0);
         assertFalse(d.canUse(0, cracker));
     }
+
+    // ------------------------------------------------------------------ cas limites
+
+    @Test
+    void goyoPredatorTakesAMonsterTheOpponentStoleFromMe() {
+        RealDuel d = main();
+        d.endTurn();
+        d.endTurn();
+        CardInstance goyo = d.monster("Goyo Predator", 0), mine = d.monster("Gemini Elf", 1);
+        d.e.state().card(mine.uid);
+        attack(d, goyo, mine);
+        run(d);
+        assertEquals(0, now(d, mine).controller());
+    }
+
+    @Test
+    void goyoPredatorOncePerTurn() {
+        RealDuel d = main();
+        d.endTurn();
+        d.endTurn();
+        CardInstance a = d.monster("Goyo Predator", 0), b = d.monster("Goyo Predator", 0);
+        CardInstance x = d.monster("Gemini Elf", 1), y = d.monster("Celtic Guardian", 1);
+        attack(d, a, x);
+        run(d);
+        d.settle();
+        d.ok(0, new Action.DeclareAttack(b.uid, y.uid));
+        run(d);
+        assertEquals(ZoneType.MONSTER_ZONE, at(d, x));
+        assertEquals(ZoneType.GRAVEYARD, at(d, y));
+    }
+
+    @Test
+    void stardustWarriorGoneByYourOwnDestructionDoesNotSummon() {
+        RealDuel d = main();
+        d.summonedMonster("Stardust Warrior", 0);
+        CardInstance junk = extra(d, "Junk Warrior", 0), mst = d.hand("Dark Hole", 0);
+        d.activate(0, mst);
+        run(d, junk);
+        assertEquals(ZoneType.EXTRA_DECK, at(d, junk));
+    }
+
+    @Test
+    void junktionDoesNotShuffleOnYourOwnTurn() {
+        RealDuel d = main();
+        field(d, "Starlight Junktion", 0);
+        CardInstance jet = d.monster("Jet Synchron", 0), elf = d.monster("Gemini Elf", 0), c = extra(d, "Ally of Justice Catastor", 0);
+        CardInstance foe = d.monster("Kuriboh", 1);
+        d.synchro(0, c, jet, elf);
+        run(d, foe);
+        assertEquals(ZoneType.MONSTER_ZONE, at(d, foe));
+    }
+
+    @Test
+    void jetSynchronNotSearchingWhenDestroyedOrDiscarded() {
+        RealDuel d = main();
+        CardInstance jet = d.monster("Jet Synchron", 0), junk = onDeck(d, "Junk Synchron", 0), hole = d.hand("Dark Hole", 0);
+        d.activate(0, hole);
+        run(d, junk);
+        assertEquals(ZoneType.GRAVEYARD, at(d, jet));
+        assertEquals(ZoneType.DECK, at(d, junk));
+    }
+
+    @Test
+    void rushWarriorWorksWhenTheWarriorAttacks() {
+        RealDuel d = main();
+        d.endTurn();
+        d.endTurn();
+        CardInstance jw = d.monster("Junk Warrior", 0), rush = d.hand("Rush Warrior", 0), foe = d.monster("Blue-Eyes White Dragon", 1);
+        int life = d.lp(1);
+        attack(d, jw, foe);
+        d.untilOffered(0, rush);
+        d.activate(0, rush);
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, at(d, foe));
+        assertEquals(life - 1600, d.lp(1));
+    }
+
+    @Test
+    void statueNotOfferedAgainstASpellCardActivation() {
+        RealDuel d = main();
+        CardInstance statue = d.setCard("Scrap-Iron Statue", 1), hole = d.hand("Dark Hole", 0);
+        d.monster("Kuriboh", 1);
+        d.activate(0, hole);
+        d.windowFor(1);
+        assertFalse(d.canUse(1, statue));
+    }
+
+    @Test
+    void scrapFistProtectionEndsIfControlOfJunkWarriorChanges() {
+        RealDuel d = main();
+        d.endTurn();
+        d.endTurn();
+        CardInstance jw = d.monster("Junk Warrior", 0), fist = d.hand("Scrap Fist", 0), big = d.monster("Blue-Eyes White Dragon", 1);
+        d.activate(0, fist, jw);
+        d.passAll();
+        d.endTurn();
+        d.toBattle(d.e.state().turnNumber());
+        d.ok(1, new Action.DeclareAttack(big.uid, jw.uid));
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, at(d, jw), "« cette tour » seulement");
+    }
 }

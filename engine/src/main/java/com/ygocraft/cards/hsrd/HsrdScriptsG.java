@@ -279,7 +279,8 @@ final class HsrdScriptsG {
         var link = ctx.respondingTo();
         if (link == null || link.controller() != ctx.opponent() || link.effect().type() == CARD_ACTIVATION) return false;
         CardInstance c = link.source();
-        return (c.data.isSpell() || c.data.isTrap()) && c.zone().isOnField() && c.isFaceUp() && c.controller() == ctx.opponent();
+        // toute carte des Zones Magie/Piège (Pendule et Équipement compris) ou Terrain
+        return (c.zone() == ZoneType.SPELL_TRAP_ZONE || c.zone() == ZoneType.FIELD_ZONE) && c.isFaceUp() && c.controller() == ctx.opponent();
     }
 
     // ------------------------------------------------------------------ Stardust Warrior
@@ -395,7 +396,7 @@ final class HsrdScriptsG {
     private static CardInstance victim(EffectContext ctx) {
         List<CardInstance> all = ctx.destroyedByBattleThisTurn(ctx.source());
         CardInstance v = all.isEmpty() ? null : all.getLast();
-        return v != null && v.zone() == ZoneType.GRAVEYARD && v.owner == ctx.opponent() ? v : null;
+        return v != null && v.zone() == ZoneType.GRAVEYARD && ctx.controllerWhenItLeftTheField(v) == ctx.opponent() ? v : null;
     }
 
     private static void goyoPredator(CardScriptRegistry r) {
@@ -417,8 +418,8 @@ final class HsrdScriptsG {
 
     // ------------------------------------------------------------------ Synchro Cracker
 
-    private static List<CardInstance> weakerThan(EffectContext ctx, CardInstance synchro) {
-        int atk = Math.max(0, synchro.data.monster().atk());
+    private static List<CardInstance> weakerThan(EffectContext ctx, int originalAtk) {
+        int atk = Math.max(0, originalAtk);
         return ctx.state().player(ctx.opponent()).monsters().stream().filter(c -> c.isFaceUp() && ctx.effectiveAtk(c) <= atk).toList();
     }
 
@@ -426,15 +427,15 @@ final class HsrdScriptsG {
         card(r, 41097056L, on("cracker", CARD_ACTIVATION)
                 .threatensMonsters(EffectParts.MonsterThreat.ANY_MONSTER)
                 .target(Targeting.exactly(1, (ctx, c) -> up(c) && c.controller() == ctx.controller()
-                        && c.data.monster().frame() == MonsterFrame.SYNCHRO && !weakerThan(ctx, c).isEmpty()))
+                        && c.data.monster().frame() == MonsterFrame.SYNCHRO && !weakerThan(ctx, ctx.originalAtk(c)).isEmpty()))
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);
                     if (!ctx.isStillValidTarget(t)) return;
-                    int uid = t.uid;
+                    int uid = t.uid, atk = ctx.originalAtk(t);
                     ctx.shuffleIntoDeckOf(t, t.owner);
                     CardInstance gone = ctx.state().card(uid);
                     if (gone == null || gone.zone() != ZoneType.EXTRA_DECK) return;
-                    ctx.destroyAll(weakerThan(ctx, gone));
+                    ctx.destroyAll(weakerThan(ctx, atk));
                 }));
     }
 }
