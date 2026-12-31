@@ -524,9 +524,10 @@ final class DocsScriptsA {
                             if (dead.isEmpty() || free == 0) return;
                             List<CardInstance> picked = dead.size() <= free ? dead
                                     : end.select("ygocraft.select.special_summon", dead, free, free);
+                            var positions = picked.stream().map(end::choosePosition).toList();    // toutes les questions d'abord
                             int count = 0;
-                            for (CardInstance c : picked)
-                                if (end.specialSummon(c, end.controller(), end.choosePosition(c))) count++;
+                            for (int i = 0; i < picked.size(); i++)
+                                if (end.specialSummon(picked.get(i), end.controller(), positions.get(i))) count++;
                             int total = count * 1000;
                             if (count > 0) end.atNextStandbyPhase(standby -> standby.inflictDamage(standby.controller(), total));
                         }))),
