@@ -987,6 +987,9 @@ public interface EffectContext {
     /** Bonus gagné par {@code c} tant que la source de l'effet reste face recto sur le Terrain (Iron Chain Coil). */
     void boostWhileSourceFaceUp(CardInstance c, int atk, int def);
 
+    /** Compteur de {@code c} mis à 1 jusqu'à la fin de la Damage Step : une aura le lit pour un bonus recalculé en continu. */
+    void markUntilDamageStepEnds(CardInstance c, String key);
+
     /** Donne définitivement le contrôle d'un monstre à {@code player}. false si aucune zone libre. */
     boolean giveControl(CardInstance c, int player);
 
@@ -1958,6 +1961,12 @@ public interface EffectContext {
 
     /** Monstres de votre Cimetière utilisables comme 1 des monstres d'une Invocation Rituelle (Djinn). */
     List<CardInstance> ritualGraveyardMaterials();
+
+    /** Comme {@link #ritualGraveyardMaterials()}, sans les cartes réservées à d'autres Rituels (clé « ritual_for »). */
+    List<CardInstance> ritualGraveyardMaterials(CardInstance ritual);
+
+    /** Fusion avec des Matériels de votre main ou de l'un ou l'autre Terrain (monstres adverses face recto). */
+    boolean fusionSummonHandOrEitherField(CardInstance fusion, List<CardInstance> materials);
 
     /** Nombre de monstres utilisés pour l'Invocation Rituelle de {@code ritual} (0 sinon). */
     int ritualTributeCount(CardInstance ritual);

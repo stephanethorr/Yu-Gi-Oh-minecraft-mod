@@ -2983,5 +2983,11 @@
   "ygocraft.ui.action.activate.engrave": "Changer le nom",
   "ygocraft.ui.action.activate.mark": "Marquer",
   "ygocraft.ui.action.activate.hago_level": "Niveaux +1",
-  "ygocraft.ui.action.activate.grave_hago": "Revenir"
+  "ygocraft.ui.action.activate.grave_hago": "Revenir",
+  "ygocraft.option.goyo_revive": "Invoquer le monstre détruit",
+  "ygocraft.option.goyo_control": "Prendre le contrôle",
+  "ygocraft.ui.action.activate.power": "+1000 ATK",
+  "ygocraft.ui.action.activate.whelp#field": "Invoquer Buster",
+  "ygocraft.ui.action.activate.grave_flash": "Annuler",
+  "ygocraft.ui.action.activate.grave_whelp#grave": "Revenir"
 }

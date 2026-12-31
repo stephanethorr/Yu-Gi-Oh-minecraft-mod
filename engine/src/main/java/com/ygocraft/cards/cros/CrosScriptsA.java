@@ -123,7 +123,7 @@ final class CrosScriptsA {
         for (CardInstance c : me(ctx).hand()) if (c != ritual && c != ctx.source()) pool.add(c);
         pool.removeIf(c -> !c.data.isMonster() || !c.data.monster().hasLevel() || !ctx.canBeTributed(c));
         pool.addAll(ctx.graveRitualTributes());
-        pool.addAll(ctx.ritualGraveyardMaterials());
+        pool.addAll(ctx.ritualGraveyardMaterials(ritual));
         return pool;
     }
 

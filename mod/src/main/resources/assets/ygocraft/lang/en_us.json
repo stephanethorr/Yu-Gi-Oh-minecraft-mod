@@ -2983,5 +2983,11 @@
   "ygocraft.ui.action.activate.engrave": "Change Name",
   "ygocraft.ui.action.activate.mark": "Mark",
   "ygocraft.ui.action.activate.hago_level": "Levels +1",
-  "ygocraft.ui.action.activate.grave_hago": "Revive"
+  "ygocraft.ui.action.activate.grave_hago": "Revive",
+  "ygocraft.option.goyo_revive": "Special Summon the destroyed monster",
+  "ygocraft.option.goyo_control": "Take control",
+  "ygocraft.ui.action.activate.power": "+1000 ATK",
+  "ygocraft.ui.action.activate.whelp#field": "Summon Buster",
+  "ygocraft.ui.action.activate.grave_flash": "Negate",
+  "ygocraft.ui.action.activate.grave_whelp#grave": "Revive"
 }
