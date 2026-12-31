@@ -1,6 +1,6 @@
-# Liste conseillée — jusqu'à Clash of Rebellions (août 2015)
+# Liste conseillée — jusqu'à Dimension of Chaos (novembre 2015)
 
-Liste refaite à la fin de chaque extension terminée (dernière relecture : WSUP → CORE ; seules les cartes nouvelles ont été relues). Elle part des listes officielles de l’époque
+Liste refaite à la fin de chaque extension terminée (dernière relecture : SDSE → DOCS ; seules les cartes nouvelles ont été relues). Elle part des listes officielles de l’époque
 (2004-2006) et les adapte avec ce qu'on sait aujourd'hui de la force des cartes. Il y a moins de cartes qu'à l'époque,
 donc chaque carte qui pioche, retire ou vole pèse plus lourd. Elle s'applique toute seule (voir la fin du fichier).
 
@@ -200,6 +200,8 @@ sont refusés en duel. Les joueurs qui en ont sont prévenus à leur connexion.
 | Soul Charge | Ranime plusieurs monstres d'un coup pour des LP : un seul exemplaire (limitée en vrai). |
 | Majesty's Fiend | Blocage : plus aucun effet de monstre ne s'active. |
 | And the Band Played On | Blocage : interdit les Invocations Spéciales de même Niveau ou Rang. |
+| PSY-Framelord Omega (HSRD) | Bannit une carte au hasard de la main adverse à chacun de ses tours : use la main de l'adversaire sans fin. |
+| Majespecter Unicorn - Kirin (DOCS) | Effet Rapide répétable qui renvoie un monstre adverse en main : empêche de garder un Terrain ; interdite en vrai plus tard. |
 | Brilliant Fusion (CORE) | Fusion dont les Matériels viennent du Deck : remplit le Cimetière et le terrain d'une seule carte ; limitée en vrai. |
 | Chicken Game (CORE) | Magie de Terrain qui pioche à répétition pour des LP et annule les dommages du plus faible en LP ; limitée en vrai. |
 
@@ -229,6 +231,7 @@ sont refusés en duel. Les joueurs qui en ont sont prévenus à leur connexion.
 
 ## Extensions relues sans changement
 
+- **SDSE à Dimension of Chaos (2015)** : sauf PSY-Framelord Omega et Majespecter Unicorn - Kirin, rien qui bloque le jeu.
 - **WSUP à Clash of Rebellions, Dragons of Legend 2 (2015)** : sauf Brilliant Fusion et Chicken Game, rien qui bloque le
   jeu ni ne boucle avec ce pool.
 - **Shadow Specters et promos (jusqu'à janvier 2014)** : Ghostrick, Bujin, Vampires et Xyz demandent leurs matériels et leur

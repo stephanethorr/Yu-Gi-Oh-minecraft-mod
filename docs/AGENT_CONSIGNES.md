@@ -79,5 +79,7 @@ Pièges vus sur PRIO :
 - `destroyedOnFieldByOpponentThisTurn` est faux dans le `when` d'un Piège en réponse : lire `SentByEffect`.
 - Un Xyz posé par un test n'est pas « properly summoned » (`summonedMonster`). Une question en End Phase différée passe par `applyOutsideChain`.
 
+Carte qui ne fait que piocher (le joueur doit pouvoir piocher) : sa clé d'effet va dans `engine/effect/DrawEffects.java`.
+
 Pièges vus sur CORE : `restrictThisTurn` d'un genre que le moteur ne lit que sur les cartes du Terrain ne bloque RIEN : vérifier
 que le genre est lu dans `floatingRestrictions`, et `d.settle()` avant un « refusé » (une fenêtre ouverte refuse pour une autre raison).

@@ -4,6 +4,7 @@
 #   (mvn dependency:get -Dartifact=org.junit.platform:junit-platform-console-standalone:1.13.4 les met dans ~/.m2).
 # Usage : tools/local-test.sh --select-class com.ygocraft.core.AstBatchJTest [--details=tree]   (ou --scan-classpath : tout, ~15-25 min ;
 #   --parallel : tout aussi, une JVM par classe sur tous les cœurs, bien plus rapide)
+[ $# = 0 ] && set -- --parallel   # sans argument : toute la suite (avant : l'aide de JUnit, et rien de testé)
 R="$(cd "$(dirname "$0")/.." && { pwd -W 2>/dev/null || pwd; })"; O="${YGO_OUT:-$R/build/local-test}"
 M=~/.m2/repository; G="$("$R/tools/gson.sh")"
 J="${YGO_JUNIT:-$(ls /usr/share/java/junit-platform-console-standalone.jar $M/org/junit/platform/junit-platform-console-standalone/*/*.jar 2>/dev/null | head -1)}"
