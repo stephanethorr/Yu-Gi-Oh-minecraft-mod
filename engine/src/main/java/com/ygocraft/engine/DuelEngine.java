@@ -2810,6 +2810,7 @@ public final class DuelEngine {
                     int zone = scaleZone >= 0 && ps.spellTrapZone(scaleZone) == null ? scaleZone : freePendulumZone(player);
                     moveCard(c, ZoneType.SPELL_TRAP_ZONE, zone, player);
                     c.setTurnPlaced(state.turnNumber());
+                    events.add(new DuelEvent.PendulumScaleActivated(c.uid, player, zone));
                     scaleZone = -1;
                 } else {
                     moveCard(c, ZoneType.SPELL_TRAP_ZONE, ps.freeSpellTrapZone(), player);
@@ -9038,6 +9039,13 @@ public final class DuelEngine {
             negateEffects(c);
             lockedNegations.put(c.uid, c.incarnation());
             shieldFromOtherCards(c);
+        }
+
+        @Override public boolean destroyIgnoringShield(CardInstance c) {
+            Integer had = foreverShields.remove(c.uid);
+            boolean done = destroy(c);
+            if (!done && had != null) foreverShields.put(c.uid, had);
+            return done;
         }
 
         @Override public void shieldFromOtherCards(CardInstance c) {

@@ -149,7 +149,7 @@ final class BoshScriptsC {
                     ctx.shieldFromOtherCards(c);
                     int life = c.incarnation();
                     ctx.atEndPhase(hook -> hook.applyOutsideChain(end -> {
-                        if (c.zone() == ZoneType.MONSTER_ZONE && c.incarnation() == life) end.destroy(c);
+                        if (c.zone() == ZoneType.MONSTER_ZONE && c.incarnation() == life) end.destroyIgnoringShield(c);
                     }));
                 }));
     }
@@ -171,8 +171,10 @@ final class BoshScriptsC {
         CardInstance a = ctx.attacker(), t = ctx.attackTarget();
         if (a == null || t == null) return List.of();
         if (t.controller() == ctx.controller()) { CardInstance x = a; a = t; t = x; }
-        return a.controller() == ctx.controller() && t.controller() != ctx.controller() && a != ctx.source() && a.isPendulumCard()
-                && a.zone() == ZoneType.MONSTER_ZONE && t.zone() == ZoneType.MONSTER_ZONE ? List.of(a, t) : List.of();
+        // les détruits au combat sont déjà partis quand l'effet se résout (EDOPro : leur destruction est déjà marquée) : on ne
+        // détruit que ce qui reste ; le Monstre Pendule qui combattait est reconnu à sa carte même parti
+        if (a.controller() != ctx.controller() || t.controller() == ctx.controller() || a == ctx.source() || !a.isPendulumCard()) return List.of();
+        return java.util.stream.Stream.of(a, t).filter(c -> c.zone() == ZoneType.MONSTER_ZONE).toList();
     }
 
     private static int dinomistsOnField(EffectContext ctx) {
@@ -219,8 +221,9 @@ final class BoshScriptsC {
                 List.of("ygocraft.option.rex_hand", "ygocraft.option.rex_field")) == 0);
         CardInstance gone = fromHand ? hand.get(ctx.randomIndex(hand.size()))
                 : ctx.select("ygocraft.select.field_to_deck", field, 1, 1).getFirst();
-        ctx.shuffleIntoDeckOf(gone, gone.owner);
-        if ((gone.zone() == ZoneType.DECK || gone.zone() == ZoneType.EXTRA_DECK || gone.zone() == null) && up(me)) {
+        // « 1 card … into the Deck, then » : le +100 seulement si elle y est arrivée (Jeton, carte bannie à la place : non)
+        CardInstance moved = ctx.shuffleIntoDeckOf(gone, gone.owner);
+        if (moved != null && (moved.zone() == ZoneType.DECK || moved.zone() == ZoneType.EXTRA_DECK) && up(me)) {
             ctx.then();
             ctx.modifyStats(me, 100, 0);
         }
@@ -279,8 +282,9 @@ final class BoshScriptsC {
                             List<CardInstance> back = ctx.targets().stream().filter(c -> c != null && ctx.isStillValidTarget(c)
                                     && c.zone() == ZoneType.GRAVEYARD).toList();
                             if (back.size() != 5) return;
-                            back.forEach(c -> ctx.shuffleIntoDeckOf(c, c.owner));
-                            if (back.stream().anyMatch(c -> c.zone() != ZoneType.DECK && c.zone() != ZoneType.EXTRA_DECK)) return;
+                            long in = back.stream().map(c -> ctx.shuffleIntoDeckOf(c, c.owner))
+                                    .filter(m -> m != null && (m.zone() == ZoneType.DECK || m.zone() == ZoneType.EXTRA_DECK)).count();
+                            if (in != 5) return;
                             ctx.then();
                             ctx.draw(ctx.controller(), 1);
                         }));
@@ -344,10 +348,7 @@ final class BoshScriptsC {
                 .resolve(ctx -> {
                     List<CardInstance> field = ctx.state().allCards().stream().filter(c -> c.zone().isOnField()).toList();
                     int moved = 0;
-                    for (CardInstance c : field) {
-                        ctx.shuffleIntoDeckOf(c, c.owner);
-                        if (!c.zone().isOnField()) moved++;
-                    }
+                    for (CardInstance c : field) if (ctx.shuffleIntoDeckOf(c, c.owner) != null) moved++;
                     if (moved == 0 || me(ctx).freeMonsterZone() < 0) return;
                     List<CardInstance> found = deck(ctx, c -> c.data.isMonster() && (Filters.isArchetype(c, "Dracoslayer")
                             || Filters.isArchetype(c, "Dracoverlord")) && ctx.canBeSpecialSummonedIgnoringConditions(c));
@@ -423,7 +424,7 @@ final class BoshScriptsC {
                         }));
         // Zany Zebra
         card(r, 97466438L,
-                on("zebra_flag", EffectType.CONTINUOUS).onEvent((ctx, e) -> {
+                on("pend_zebra_flag", EffectType.CONTINUOUS).onEvent((ctx, e) -> {
                     if (e instanceof DuelEvent.PendulumScaleActivated p && p.uid() == ctx.source().uid)
                         ctx.setCardCounter(ctx.source(), ZEBRA, ctx.state().turnNumber());
                 }),

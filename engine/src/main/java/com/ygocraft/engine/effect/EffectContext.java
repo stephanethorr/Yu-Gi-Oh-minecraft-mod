@@ -1017,6 +1017,8 @@ public interface EffectContext {
 
     /** « It is unaffected by other cards' effects » : tant qu'elle reste cette carte sur le Terrain (Trifortressops). */
     void shieldFromOtherCards(CardInstance c);
+    /** La destruction retardée de l'effet qui a posé cette immunité l'ignore (Dinomist Rush, EDOPro IGNORE_IMMUNE). */
+    boolean destroyIgnoringShield(CardInstance c);
 
     /**
      * « A, then B » quand B demande un choix qui dépend de A (Helping Robo for Combat : piocher, puis remettre une carte de

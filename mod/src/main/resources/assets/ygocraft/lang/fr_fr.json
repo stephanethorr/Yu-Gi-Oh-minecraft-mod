@@ -2859,5 +2859,15 @@
   "ygocraft.ui.action.activate.parasite_guard": "Depuis le Deck",
   "ygocraft.ui.action.activate.parasite_gift": "Offrir",
   "ygocraft.ui.action.activate.graydle_split": "Scinder",
-  "ygocraft.ui.action.activate.wyvern_strike": "Détruire"
+  "ygocraft.ui.action.activate.wyvern_strike": "Détruire",
+  "ygocraft.select.scale_negate": "Annuler cet effet et détruire cette carte Pendule ?",
+  "ygocraft.select.rex_option": "Choisissez un effet",
+  "ygocraft.select.rex_where": "Mélanger dans le Deck une carte d'où ?",
+  "ygocraft.option.rex_again": "Attaquer de nouveau (perçant)",
+  "ygocraft.option.rex_shuffle": "Mélanger 1 carte adverse dans le Deck (+100 ATK)",
+  "ygocraft.option.rex_hand": "De sa main (au hasard)",
+  "ygocraft.option.rex_field": "De son Terrain",
+  "ygocraft.select.face_off": "Placer ou Invoquer la carte choisie ?",
+  "ygocraft.option.pendulum_zone": "Placer dans la Zone Pendule",
+  "ygocraft.select.forge_summon": "Invoquer Spécialement 1 \"Dracossassin\" ou \"Dracoroi\" du Deck ?"
 }
