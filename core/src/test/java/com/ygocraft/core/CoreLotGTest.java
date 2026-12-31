@@ -510,6 +510,37 @@ class CoreLotGTest {
         assertEquals(0, d.handSize(1));
     }
 
+    @Test
+    void kaijuCountersSplitBetweenTwoWaterfrontsIsDeclared() {
+        RealDuel d = clean(3);
+        CardInstance mine = faceUpField(d, 0), theirs = faceUpField(d, 1);
+        CardInstance dogo = d.monster("Dogoran, the Mad Flame Kaiju", 0);
+        for (int i = 0; i < 2; i++) d.monster("Beaver Warrior", 0);
+        CardInstance hole = d.hand("Dark Hole", 0);
+        d.activate(0, hole);                                    // 3 monstres + Dark Hole = 4 sur chacune
+        d.settle();
+        CardInstance dogo2 = d.monster("Dogoran, the Mad Flame Kaiju", 0);
+        d.monster("Dark Magician", 1);
+        assertEquals(4, counters(d, mine));
+        assertEquals(4, counters(d, theirs));
+        var offered = d.offer(0, dogo2, "dogoran_fire").orElseThrow();
+        d.ok(0, new Action.Activate(dogo2.uid, offered.effectKey(), List.of()));
+        if (d.decision() instanceof PendingDecision.SelectCards q) {
+            assertEquals("ygocraft.select.kaiju_counters", q.promptKey());
+            d.ok(q.player(), new Action.Select(List.of(2)));       // 2 de chez moi (0, 1, 2, 3 → indices)
+        }
+        d.settle();
+        assertEquals(2 + 1, counters(d, mine), "2 retirés, +1 pour le monstre détruit");
+        assertEquals(3 + 1, counters(d, theirs));
+    }
+
+    private static CardInstance faceUpField(RealDuel d, int p) {
+        CardInstance c = d.hand("Kyoutou Waterfront", p);
+        d.e.state().moveCard(c, ZoneType.FIELD_ZONE, p, 0);
+        c.setFaceUp(true);
+        return c;
+    }
+
     // ------------------------------------------------------------------ Mistaken Arrest
 
     @Test

@@ -2624,5 +2624,6 @@
   "ygocraft.ui.action.activate.void_fusion": "Fusion Summon",
   "ygocraft.ui.action.activate.decatron": "Copy",
   "ygocraft.ui.action.activate.tierra": "Apply",
-  "ygocraft.select.remove_counter": "Remove 1 counter from which card?"
+  "ygocraft.option.number_0": "0",
+  "ygocraft.select.kaiju_counters": "Kaiju Counters to remove from YOUR card (the rest from your opponent's)?"
 }

@@ -2624,5 +2624,6 @@
   "ygocraft.ui.action.activate.void_fusion": "Fusionner",
   "ygocraft.ui.action.activate.decatron": "Copier",
   "ygocraft.ui.action.activate.tierra": "Appliquer",
-  "ygocraft.select.remove_counter": "Retirez 1 Compteur de quelle carte ?"
+  "ygocraft.option.number_0": "0",
+  "ygocraft.select.kaiju_counters": "Compteurs Kaiju à retirer de VOTRE carte (le reste de l'adverse) ?"
 }

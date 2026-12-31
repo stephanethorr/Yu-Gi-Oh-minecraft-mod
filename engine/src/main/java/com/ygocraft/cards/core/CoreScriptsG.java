@@ -446,10 +446,7 @@ final class CoreScriptsG {
                 on("dogoran_fire", IGNITION).oncePerTurn().threatensMonsters(com.ygocraft.engine.effect.EffectParts.MonsterThreat.ANY_MONSTER)
                         .condition(ctx -> up(ctx.source()) && ctx.source().attacksThisTurn() == 0 && kaijuCounters(ctx) >= 3
                                 && !ctx.state().player(ctx.opponent()).monsters().isEmpty())
-                        .cost(Cost.of(ctx -> kaijuCounters(ctx) >= 3, ctx -> {
-                            removeKaijuCounters(ctx, 3);
-                            ctx.forbidAttackUntilTurn(ctx.source(), ctx.state().turnNumber());
-                        }))
+                        .cost(kaijuCost(3, ctx -> ctx.forbidAttackUntilTurn(ctx.source(), ctx.state().turnNumber())))
                         .resolve(ctx -> ctx.destroyAll(List.copyOf(ctx.state().player(ctx.opponent()).monsters()))));
 
         // Kumongous, the Sticky String Kaiju
@@ -459,10 +456,8 @@ final class CoreScriptsG {
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.player() == ctx.opponent()
                                 && s.type() != SummonType.FLIP && up(ctx.source()))
                         .condition(ctx -> kaijuCounters(ctx) >= 2 && !webbed(ctx).isEmpty())
-                        .cost(Cost.of(ctx -> kaijuCounters(ctx) >= 2, ctx -> {
-                            webbed(ctx).forEach(m -> ctx.setCardCounter(m, "web_" + ctx.source().uid, ctx.state().turnNumber()));
-                            removeKaijuCounters(ctx, 2);
-                        }))
+                        .cost(kaijuCost(2, ctx -> webbed(ctx).forEach(m ->
+                                ctx.setCardCounter(m, "web_" + ctx.source().uid, ctx.state().turnNumber()))))
                         .resolve(ctx -> {
                             int until = ctx.state().turnNumber() + 1;
                             for (CardInstance m : ctx.state().player(ctx.opponent()).monsters()) {
@@ -506,22 +501,43 @@ final class CoreScriptsG {
 
     private static List<CardInstance> counterHolders(EffectContext ctx) {
         return ctx.state().allCards().stream()
-                .filter(c -> c.zone().isOnField() && ctx.cardCounter(c, EffectContext.KAIJU_COUNTER) > 0).toList();
+                .filter(c -> c.zone().isOnField() && ctx.cardCounter(c, EffectContext.KAIJU_COUNTER) > 0)
+                .sorted(java.util.Comparator.comparing(c -> c.controller() != ctx.controller())).toList();
     }
 
     private static int kaijuCounters(EffectContext ctx) {
         return counterHolders(ctx).stream().mapToInt(c -> ctx.cardCounter(c, EffectContext.KAIJU_COUNTER)).sum();
     }
 
-    /** « remove N Kaiju Counters from anywhere on the field » : le joueur choisit dès qu'il y a plusieurs porteurs. */
-    private static void removeKaijuCounters(EffectContext ctx, int n) {
-        for (int i = 0; i < n; i++) {
+    /**
+     * Coût « remove {@code n} Kaiju Counters from anywhere on the field » : avec deux porteurs, le joueur déclare combien
+     * viennent du sien (le reste de l'autre) ; {@code also} est payé avec.
+     */
+    private static Cost kaijuCost(int n, java.util.function.Consumer<EffectContext> also) {
+        return Cost.declaring(Cost.of(ctx -> kaijuCounters(ctx) >= n, ctx -> {
             List<CardInstance> holders = counterHolders(ctx);
-            if (holders.isEmpty()) return;
-            CardInstance c = holders.size() == 1 ? holders.getFirst()
-                    : ctx.select("ygocraft.select.remove_counter", holders, 1, 1).getFirst();
-            ctx.setCardCounter(c, EffectContext.KAIJU_COUNTER, ctx.cardCounter(c, EffectContext.KAIJU_COUNTER) - 1);
-        }
+            int[] split = split(ctx, holders, n);
+            int left = n, first = split[0] + (split[1] > split[0] ? ctx.costValue() : 0);
+            for (int i = 0; i < holders.size() && left > 0; i++) {
+                CardInstance c = holders.get(i);
+                int take = Math.min(left, i == 0 ? first : ctx.cardCounter(c, EffectContext.KAIJU_COUNTER));
+                ctx.setCardCounter(c, EffectContext.KAIJU_COUNTER, ctx.cardCounter(c, EffectContext.KAIJU_COUNTER) - take);
+                left -= take;
+            }
+            also.accept(ctx);
+        }), "ygocraft.select.kaiju_counters", ctx -> {
+            int[] split = split(ctx, counterHolders(ctx), n);
+            if (split[1] <= split[0]) return List.of();                 // une seule répartition possible : pas de question
+            return java.util.stream.IntStream.rangeClosed(split[0], split[1]).mapToObj(k -> "ygocraft.option.number_" + k).toList();
+        });
+    }
+
+    /** {min, max} de Compteurs pris sur le premier porteur (le vôtre d'abord). */
+    private static int[] split(EffectContext ctx, List<CardInstance> holders, int n) {
+        if (holders.isEmpty()) return new int[]{0, 0};
+        int first = ctx.cardCounter(holders.getFirst(), EffectContext.KAIJU_COUNTER);
+        int others = holders.stream().skip(1).mapToInt(c -> ctx.cardCounter(c, EffectContext.KAIJU_COUNTER)).sum();
+        return new int[]{Math.max(0, n - others), Math.min(n, first)};
     }
 
     /** Les monstres adverses face recto de l'Invocation (Normale ou Spéciale) à laquelle on répond. */
