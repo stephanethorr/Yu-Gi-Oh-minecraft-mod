@@ -1615,6 +1615,12 @@ public interface EffectContext {
     boolean canBeSpecialSummonedProperly(CardInstance c);
     /** « It is unaffected by the effects of your cards, except for its own effects and this card's » : tant qu'il reste face recto. */
     void unaffectedByYourOtherCards(CardInstance c);
+
+    /** « it is unaffected by your opponent's card effects » jusqu'à la fin du tour : ignore les cartes de {@code player} (Urashima). */
+    void unaffectedByPlayerThisTurn(CardInstance c, int player);
+
+    /** Le joueur mélange le monstre dans son Deck par les règles : aucune immunité ne s'applique (Ferret Flames). */
+    void shuffleIntoDeckByRule(CardInstance c);
     /** Ce tour, {@code player} a-t-il Invoqué Spécialement autrement que par Pendule ? (Pot of Riches) */
     boolean nonPendulumSpecialSummonedThisTurn(int player);
     /** Pourrait-il être Invoqué par {@link #specialSummonIgnoringConditions} ? */
