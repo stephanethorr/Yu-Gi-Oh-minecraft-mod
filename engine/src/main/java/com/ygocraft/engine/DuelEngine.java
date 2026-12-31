@@ -3313,7 +3313,7 @@ public final class DuelEngine {
         // effet d'une Magie/d'un Piège annulé sur le Terrain (Imperial Order, Jinzo…) : il ne se résout pas
         boolean proof = cannotBeNegated(src) || unnegatable(link);
         boolean monsterSource = src.data.isMonster() && !e.key().startsWith(PEND) && !e.key().equals(SCALE_KEY);
-        boolean effectNegated = !fizzled && !proof && (flipEffectsNegated(src) || (!monsterSource && effectsNegated(src))
+        boolean effectNegated = !fizzled && !proof && (flipEffectsNegated(src) || (!monsterSource && effectsNegated(src)) || pendulumZoneNegated(src)
                 || skillDrained(src)                                                  // monstre encore face recto sur le Terrain
                 || src.zone() == ZoneType.MONSTER_ZONE && negatedVictims.getOrDefault(src.uid, -1) == src.incarnation()   // negateEffects (Defenders Intersect)
                 || negatedEffectLinks.contains(link.number()));                       // Jar Robber

@@ -360,7 +360,7 @@ final class DocsScriptsH {
         CoreScriptsE.igknightScale(r, 67273917L);
 
         // Vector Pendulum, the Dracoverlord
-        add(r, 69512157L, rule("vector_mute", RestrictionKind.NEGATE_OPPONENT_PENDULUM_ZONES, (ctx, c) -> false));
+        add(r, 69512157L, rule("pend_vector_mute", RestrictionKind.NEGATE_OPPONENT_PENDULUM_ZONES, (ctx, c) -> false));
 
         // Dr. Frankenderp
         add(r, 27995943L, on("derp_look", EffectType.TRIGGER).optional().hardOncePerTurn().allowedInDamageStep()
