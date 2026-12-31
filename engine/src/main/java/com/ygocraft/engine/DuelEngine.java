@@ -13083,6 +13083,8 @@ public final class DuelEngine {
 
         @Override public boolean tributeSummonNow() { return normalSummonNow(c -> true, true, true); }
 
+        @Override public boolean tributeSummonNow(java.util.function.Predicate<CardInstance> which) { return normalSummonNow(which, true, true); }
+
         @Override public boolean normalSummonNow(java.util.function.Predicate<CardInstance> which, boolean maySet) {
             return normalSummonNow(which, maySet, false);
         }
