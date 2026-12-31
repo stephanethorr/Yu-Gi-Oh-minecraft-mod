@@ -439,6 +439,7 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             abyrSection(ctx);
             ltgySection(ctx);
             jotlSection(ctx);
+            docsSection(ctx);
 
             // ---------------------------------------------------------------- boutique de boosters
             ctx.setScreen(() -> null);
@@ -3097,6 +3098,52 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
                 .mapToObj(i -> new com.ygocraft.engine.decision.PendingDecision.ActivatableEffect(i, "opt:" + keys.get(i), 1, 1, java.util.List.of()))
                 .toList(), 60);
     }
+    /**
+     * Dimension of Chaos : boutons de D/D Savant Galilei dans la main, effets du Cimetière (bouton en bas à gauche ET clic sur
+     * la carte), Niveau de Mirror Resonator, nouveaux Jetons, choix de Pot of The Forbidden. Captures 84_.
+     */
+    private static void docsSection(ClientGameTestContext ctx) {
+        int me = YgoClientNetworking.DUEL.bottomPlayer(), opp = 1 - me;
+        var mz = ZoneType.MONSTER_ZONE;
+        long galilei = 74605254L, reborn = 14816688L, wings = 72413000L;
+        var cards = List.of(fakeCard(9801, galilei, me, ZoneType.HAND, -1), fakeCard(9802, reborn, me, ZoneType.GRAVEYARD, 0),
+                fakeCard(9803, wings, me, ZoneType.GRAVEYARD, 1), fakeCard(9804, 29491335L, me, mz, 0),
+                fakeCard(9805, 28674153L, me, mz, 1), fakeCard(9806, 62125439L, me, mz, 2), fakeCard(9807, galilei, opp, mz, 2));
+        var markers = List.of(new com.ygocraft.engine.state.DuelView.Marker(9806, com.ygocraft.engine.state.DuelView.Marker.SYNCHRO_LEVEL, 6));
+        var base = YgoClientNetworking.DUEL.view();
+        ctx.runOnClient(mc -> {
+            screen(mc).testClearOverlays();
+            screen(mc).testClosePile();
+            YgoClientNetworking.DUEL.apply(new com.ygocraft.core.protocol.Message.DuelSnapshot(YgoClientNetworking.DUEL.duelId(),
+                    YgoClientNetworking.DUEL.seq(), new com.ygocraft.engine.state.DuelView(base.viewer(), 3, me, "MAIN1",
+                    List.of(8000, 8000), List.of(1, 0), List.of(30, 30), List.of(0, 0), cards, List.of(), markers), List.of()));
+        });
+        ask(ctx, 3501, PromptKind.OPEN, null, List.of(choice(9801, "pendulum_scale", 0), choice(9801, "galilei_recall", 0),
+                choice(9802, "grave_reborn", 0), choice(9803, "grave_wings", 0)));
+        ctx.waitTicks(40);                                                   // images des cartes
+        ctx.takeScreenshot("84_docs_terrain_jetons_niveau");
+        ctx.runOnClient(mc -> screen(mc).testClickCard(9801));
+        ctx.waitTicks(10);
+        ctx.takeScreenshot("84_docs_galilei_en_main");
+        var keys = ctx.computeOnClient(mc -> screen(mc).testButtonKeys());
+        for (String k : new String[]{"pendulum_scale", "galilei_recall"})
+            if (!keys.contains("ygocraft.ui.action.activate." + k)) throw new AssertionError("Galilei : bouton " + k + " absent : " + keys);
+        if (!keys.contains("ygocraft.ui.action.activate_from_gy")) throw new AssertionError("Pas de bouton du Cimetière : " + keys);
+        ctx.runOnClient(mc -> screen(mc).testClickZone(true, ZoneType.GRAVEYARD));
+        ctx.waitTicks(5);
+        ctx.runOnClient(mc -> screen(mc).testClickSelect(9802));
+        ctx.waitTicks(10);
+        ctx.takeScreenshot("84_docs_cimetiere_clic");
+        keys = ctx.computeOnClient(mc -> screen(mc).testButtonKeys());
+        if (!keys.contains("ygocraft.ui.action.activate")) throw new AssertionError("Shuffle Reborn au Cimetière : " + keys);
+        ctx.runOnClient(mc -> screen(mc).testClosePile());
+        ctx.runOnClient(mc -> YgoClientNetworking.DUEL.apply(optionPrompt(3502, "ygocraft.select.effect", List.of(
+                "ygocraft.option.pot_draw", "ygocraft.option.pot_return", "ygocraft.option.pot_destroy", "ygocraft.option.pot_shuffle"))));
+        ctx.waitTicks(10);
+        ctx.takeScreenshot("84_docs_choix_pot");
+        ask(ctx, 3503, PromptKind.OPEN, null, List.of());
+    }
+
     /**
      * Abyss Rising : huit effets du Cimetière à la fois, Invocations grisées (nom rappelé, coût absent), Compteurs Glace,
      * Matériels Xyz et choix propres à l'extension. Captures 81_.
