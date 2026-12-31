@@ -1419,6 +1419,8 @@ public final class EffectParts {
         RITUAL_FROM_GRAVEYARD,
         /** son contrôleur n'est pas affecté par les effets de « Clear World » (lu par la carte Clear World) ; filtre : cette carte */
         IGNORES_CLEAR_WORLD,
+        /** « You can only Synchro Summon "X" once per turn » : une Invocation Synchro d'une carte de ce nom par joueur et par tour. */
+        SYNCHRO_SUMMON_ONCE_PER_TURN_BY_NAME,
         /** Aucun joueur ne peut Invoquer par Synchro (Discord). */
         NO_SYNCHRO_SUMMONS,
         /** les dommages d'effet que son contrôleur subirait deviennent 1 Compteur sur ce monstre (Black-Winged Dragon) */

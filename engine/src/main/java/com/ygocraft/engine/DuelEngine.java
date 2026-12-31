@@ -1143,7 +1143,7 @@ public final class DuelEngine {
             mats.add(c);
         }
         if (frame == com.ygocraft.engine.card.MonsterFrame.XYZ && mats.stream().anyMatch(CardInstance::isToken)) return E_MATERIALS;
-        if (frame == com.ygocraft.engine.card.MonsterFrame.SYNCHRO && (noSynchroTurn[player] == state.turnNumber()
+        if (frame == com.ygocraft.engine.card.MonsterFrame.SYNCHRO && (noSynchroTurn[player] == state.turnNumber() || synchroNameUsed(m, player)
                 || !synchroPlacesOk(m, mats))) return E_MATERIALS;
         List<CardData> data = mats.stream().map(c -> c.data).toList();
         boolean ok = switch (frame) {
@@ -1590,7 +1590,7 @@ public final class DuelEngine {
         List<List<CardInstance>> out = new ArrayList<>();
         if (!m.data.isMonster() || m.data.monster().frame() != com.ygocraft.engine.card.MonsterFrame.SYNCHRO
                 || prohibited(m) || summonBlocked(m, player) || summonForbidden(true, player) || warlordsForbid(m, player)
-                || ruleActive(EffectParts.RestrictionKind.NO_SYNCHRO_SUMMONS) || noSynchroTurn[player] == state.turnNumber() || state.turnNumber() <= noSynchroXyzUntil) return out;
+                || ruleActive(EffectParts.RestrictionKind.NO_SYNCHRO_SUMMONS) || noSynchroTurn[player] == state.turnNumber() || state.turnNumber() <= noSynchroXyzUntil || synchroNameUsed(m, player)) return out;
         List<CardInstance> field = new ArrayList<>(state.player(player).monsters().stream().filter(CardInstance::isFaceUp).toList());
         state.player(1 - player).monsters().stream().filter(c -> c.isFaceUp() && lentTo(c, player)).forEach(field::add);
         // Eccentric Boy : jamais avec le Terrain, seulement avec 1 monstre de la main
@@ -2015,6 +2015,13 @@ public final class DuelEngine {
         return hasOwnRule(monster, EffectParts.RestrictionKind.SPECIAL_SUMMON_ONCE_PER_TURN_BY_NAME)
                 && specialSummons.stream().anyMatch(a -> (int) a[0] == state.turnNumber() && (int) a[1] == player
                 && ((CardData) a[2]).name().equals(monster.data.name()));
+    }
+
+    /** « You can only Synchro Summon "X" once per turn » (Accel Synchron) : déjà fait ce tour. */
+    private boolean synchroNameUsed(CardInstance monster, int player) {
+        return hasOwnRule(monster, EffectParts.RestrictionKind.SYNCHRO_SUMMON_ONCE_PER_TURN_BY_NAME)
+                && specialSummons.stream().anyMatch(a -> (int) a[0] == state.turnNumber() && (int) a[1] == player
+                && a[3] == com.ygocraft.engine.summon.SummonType.SYNCHRO && ((CardData) a[2]).name().equals(monster.data.name()));
     }
 
     private boolean summonBlocked(CardInstance monster, int player) {
@@ -2459,12 +2466,20 @@ public final class DuelEngine {
     /** « If this card battles, your opponent cannot activate cards or effects until the end of the Damage Step » (Frightfur Sheep). */
     private boolean mutedByBattler(int player) {
         EffectParts.RestrictionKind kind = EffectParts.RestrictionKind.MUTES_OPPONENT_WHILE_BATTLING;
-        if (pendingAttack == null || !anyDeclares(kind)) return false;
+        if (pendingAttack == null || !anyDeclares(kind) && floatingRestrictions.stream().noneMatch(f -> f[1] == kind)) return false;
         for (int uid : new int[]{pendingAttack[0], pendingAttack[1]}) {
             CardInstance c = uid == Action.DeclareAttack.DIRECT ? null : state.card(uid);
             if (c != null && c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp() && c.controller() != player
-                    && hasOwnRule(c, kind) && !effectsNegated(c)) return true;
+                    && (hasOwnRule(c, kind) && !effectsNegated(c) || flyingRule(c, kind))) return true;   // Scrap Fist
         }
+        return false;
+    }
+
+    /** Restriction « ce tour » (posée par une carte, pas sur la carte elle-même) qui concerne {@code target}. */
+    private boolean flyingRule(CardInstance target, EffectParts.RestrictionKind kind) {
+        for (Object[] f : floatingRestrictions)
+            if ((int) f[0] >= state.turnNumber() && f[1] == kind
+                    && ((EffectParts.CardFilter) f[2]).test(new Ctx((CardInstance) f[3], (int) f[4], List.of()), target)) return true;
         return false;
     }
 
@@ -5639,7 +5654,7 @@ public final class DuelEngine {
                 if (s.type().isSpecial()) specialIncarnations.put(s.uid(), state.card(s.uid()).incarnation());
                 lastSummonTurn[s.player()] = state.turnNumber();
                 countSummon(s.player());
-                if (s.type().isSpecial()) specialSummons.add(new Object[]{state.turnNumber(), s.player(), state.card(s.uid()).data});
+                if (s.type().isSpecial()) specialSummons.add(new Object[]{state.turnNumber(), s.player(), state.card(s.uid()).data, s.type()});
                 if (successTurn[s.player()] != state.turnNumber()) { successTurn[s.player()] = state.turnNumber(); successCount[s.player()] = 0; occasionCount[s.player()] = 0; }
                 successCount[s.player()]++;
                 if (occasionSeen.add(s.player())) occasionCount[s.player()]++;
