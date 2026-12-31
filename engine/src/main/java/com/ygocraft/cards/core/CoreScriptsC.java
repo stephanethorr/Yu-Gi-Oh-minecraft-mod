@@ -94,7 +94,7 @@ final class CoreScriptsC {
                 }).build());
 
         // Balance of Judgment
-        add(r, 67443336L, on("activate", EffectType.CARD_ACTIVATION).hardOncePerTurn()
+        add(r, 67443336L, on("activate", EffectType.CARD_ACTIVATION).hardOncePerTurn().drawsCards()
                 .condition(ctx -> surplus(ctx) > 0 && ctx.state().player(ctx.controller()).deck().size() >= surplus(ctx))
                 .resolve(ctx -> { if (surplus(ctx) > 0) ctx.draw(ctx.controller(), surplus(ctx)); }).build());
 

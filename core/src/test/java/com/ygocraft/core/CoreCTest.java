@@ -171,4 +171,25 @@ class CoreCTest {
         assertEquals(ZoneType.GRAVEYARD, zone(d, theirs));
         assertEquals(ZoneType.GRAVEYARD, zone(d, set));
     }
+
+    @Test void extinctionActivatedInMainPhaseTwoCountsThreeLaterBattlePhasesAndSparesNothingEvenShielded() {
+        RealDuel d = board();
+        CardInstance trap = d.setCard(EXTINCTION, 0);
+        CardInstance mine = d.monster(ELF, 0);
+        d.toBattle(3);
+        d.ok(0, new Action.NextPhase());
+        d.passAll();
+        d.activate(0, trap, "activate");
+        d.passAll();
+        for (int turn = 4; turn <= 5; turn++) {
+            d.toBattle(turn);
+            d.ok(d.e.state().turnPlayer(), new Action.NextPhase());
+            d.passAll();
+        }
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, mine));
+        d.toBattle(6);
+        d.ok(d.e.state().turnPlayer(), new Action.NextPhase());
+        d.passAll();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, mine));
+    }
 }

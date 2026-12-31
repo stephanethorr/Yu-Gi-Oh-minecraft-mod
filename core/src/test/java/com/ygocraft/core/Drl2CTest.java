@@ -306,4 +306,31 @@ class Drl2CTest {
         d.endTurn();
         assertEquals(3000, d.atk(now(d, mine)));
     }
+
+    @Test void petalelfLockIsLiftedOnceTheMonsterIsTurnedFaceDown() {
+        RealDuel d = board();
+        CardInstance p = facedown(d, PETALELF, 0);
+        CardInstance t = d.monster(TAROT, 0);
+        CardInstance a = d.monster(ELF, 1);
+        flip(d, p);
+        fire(d, p);
+        d.settle();
+        d.activate(0, t, "tarot#down", a);
+        d.passAll();
+        d.endTurn();
+        assertTrue(d.submit(1, new Action.FlipSummon(a.uid)).accepted());
+    }
+
+    @Test void lightingDoublesAFaceDownDefendingActressAfterItIsFlipped() {
+        RealDuel d = board();
+        field(d, LIGHTING, 0);
+        CardInstance g = facedown(d, GUPPY, 0);      // DEF 600 → 1200
+        CardInstance foe = d.monster("Kuriboh", 1), big = d.monster("Mystical Elf", 1);   // 800 ATK
+        d.endTurn();
+        d.toBattle(4);
+        attack(d, big, g);
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, g));
+        assertEquals(8000 - 400, d.lp(1), "800 contre 1200");
+    }
 }
