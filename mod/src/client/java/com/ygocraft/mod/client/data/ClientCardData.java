@@ -375,6 +375,8 @@ public final class ClientCardData {
         token(30069399L, "Ivy Token", "Jeton Lierre", "EARTH", "plant", 1, 0, 0);
         token(38041941L, "Seed Token", "Jeton Graine", "EARTH", "plant", 1, 0, 0);
         token(74440056L, "Needle Token", "Jeton Aiguille", "EARTH", "plant", 1, 500, 500);
+        token(29491335L, "DOG Fighter Token", "Jeton DOG Fighter", "DARK", "machine", 6, 2000, 2400);
+        token(28674153L, "Radian Token", "Jeton Radian", "DARK", "fiend", 7, 2800, 0);
         token(29843092L, "Ojama Token", "Jeton Ojama", "LIGHT", "beast", 2, 0, 1000);
         token(51987572L, "Rockstone Token", "Jeton Guerrier de Pierre", "EARTH", "rock", 1, 0, 0);
         token(73915052L, "Sheep Token", "Jeton Mouton", "EARTH", "beast", 1, 0, 0);

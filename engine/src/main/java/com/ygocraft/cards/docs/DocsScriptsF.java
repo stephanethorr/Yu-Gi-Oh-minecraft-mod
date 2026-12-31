@@ -110,6 +110,7 @@ final class DocsScriptsF {
         add(r, 55885348L,
                 rule("veil", RestrictionKind.CANNOT_BE_TARGETED_BY_OPPONENT, Filters.self()),
                 on("dark_break", TRIGGER).optional().allowedInDamageStep().destroysTargets()
+                        .threatensMonsters(MonsterThreat.TARGETED_MONSTER)
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && s.type() != SummonType.FLIP)
                         .target(Targeting.exactly(1, Filters.monsterOnField()))
                         .resolve(ctx -> {
@@ -125,6 +126,7 @@ final class DocsScriptsF {
                 MrdScripts.equipActivation(psychicKozmo, 500, 500), LobScripts.equipOnlyTo(psychicKozmo),
                 rule("sword_twice", RestrictionKind.SECOND_ATTACK, holder).build(),
                 rule("sword_no_direct", RestrictionKind.CANNOT_ATTACK_DIRECTLY, holder.and((ctx, c) -> c.attacksThisTurn() > 0)).build(),
+                rule("sword_after_direct", RestrictionKind.CANNOT_ATTACK, holder.and((ctx, c) -> ctx.directAttackersThisBattlePhase().contains(c))).build(),
                 rule("sword_pierce", RestrictionKind.PIERCING, holder).build(),
                 on("sword_back", TRIGGER).optional().allowedInDamageStep().hardOncePerTurn()
                         .when((ctx, e) -> e instanceof DuelEvent.CardMoved m && m.uid() == ctx.source().uid && m.from().isOnField()
@@ -247,6 +249,7 @@ final class DocsScriptsF {
         add(r, 89544521L,
                 on("jet_boost", CONTINUOUS).scalingAura(Filters.self(), ctx -> 500 * deskbotsOnField(ctx), ctx -> 500 * deskbotsOnField(ctx)),
                 on("jet#swap", IGNITION).hardOncePerTurn().specialSummons().destroysTargets()
+                        .threatensMonsters(MonsterThreat.TARGETED_MONSTER)
                         .condition(ctx -> up(ctx.source()) && deck(ctx).stream().anyMatch(c -> deskbotMonster(c) && ctx.canBeSpecialSummoned(c)))
                         .target(Targeting.exactly(1, (ctx, c) -> myDeskbot(ctx, c) && (room(ctx) || c.zone() == ZoneType.MONSTER_ZONE)))
                         .resolve(ctx -> {
@@ -310,7 +313,8 @@ final class DocsScriptsF {
 
         // Toon Barrel Dragon
         add(r, 28112535L,
-                rule("toon_sick", RestrictionKind.CANNOT_ATTACK, (ctx, c) -> c == ctx.source() && ctx.summonedThisTurn(c)),
+                rule("toon_sick", RestrictionKind.CANNOT_ATTACK, (ctx, c) -> c == ctx.source()
+                        && (ctx.summonedThisTurn(c) || ctx.normalOrFlipSummonedThisTurn(c))),
                 rule("toon_direct", RestrictionKind.CAN_ATTACK_DIRECTLY, (ctx, c) -> c == ctx.source()
                         && Filters.controlsToonWorld(ctx, c.controller()) && ctx.state().player(1 - c.controller()).monsters().stream()
                         .noneMatch(m -> m.isFaceUp() && toon(ctx, m))),
@@ -441,7 +445,7 @@ final class DocsScriptsF {
 
     private static CardInstance victim(EffectContext ctx, int uid) {
         return ctx.destroyedByBattleThisTurn(ctx.source()).stream()
-                .filter(c -> c.uid == uid && c.owner == ctx.opponent() && c.zone() == ZoneType.GRAVEYARD).findFirst().orElse(null);
+                .filter(c -> c.uid == uid && ctx.controllerWhenItLeftTheField(c) == ctx.opponent() && c.zone() == ZoneType.GRAVEYARD).findFirst().orElse(null);
     }
 
     private static int deskbotsOnField(EffectContext ctx) {

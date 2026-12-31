@@ -5955,14 +5955,12 @@ public final class DuelEngine {
         }
         if (p != Phase.BATTLE || step == BattleStep.END)                       // Magical Hats : fin de la Battle Phase
             for (CardInstance hat : state.monstersOnField())
-                if (hats.contains(hat.uid) && hat.isDisguised() && !hat.isTrapMonster()) {
+                if (hat.isDisguised() && !hat.isTrapMonster() && hat.data.monster().race() == null) {   // seuls les « chapeaux » n'ont pas de Type
                     events.add(new DuelEvent.CardDestroyed(hat.uid, false));
                     moveCard(hat, ZoneType.GRAVEYARD, -1);
                 }
     }
 
-    /** Cartes posées comme Monstres par Magical Hats : détruites à la fin de la Battle Phase (pas les « Invoquées comme Monstre Normal »). */
-    private final Set<Integer> hats = new HashSet<>();
     /** Phases à sauter (« joueur:PHASE », ex. Time Seal) et tours à sauter (joueur, ex. Gamble), consommés une fois. */
     private final List<String> skippedPhases = new ArrayList<>();      // une entrée par phase à sauter (Reckless Greed : 2 fois)
     private final Set<Integer> skippedTurns = new HashSet<>();
@@ -9484,7 +9482,6 @@ public final class DuelEngine {
                 hat.setPosition(BattlePosition.FACE_DOWN_DEFENSE);
                 hat.setTurnPlaced(state.turnNumber());
                 hidden.add(hat);
-                hats.add(hat.uid);
             }
             // EDOPro : Invoquées Spécialement (on peut répondre à l'Invocation) et montrées à l'adversaire, AVANT le mélange
             for (int i = 1; i < hidden.size(); i++) {

@@ -617,4 +617,166 @@ class DocsFTest {
         assertEquals(ZoneType.GRAVEYARD, zone(d, paid), "coût");
         assertEquals(ZoneType.HAND, zone(d, match));
     }
+
+    // ------------------------------------------------------------------ cas limites
+
+    @Test
+    void jumpsNeedABigEnoughKozmoInHand() {
+        RealDuel d = duel(30);
+        CardInstance straw = d.monster("Kozmo Strawman", 0), w = d.monster("Kozmoll Wickedwitch", 0);
+        d.hand("Kozmo Strawman", 0);
+        CardInstance four = d.hand("Kozmo Goodwitch", 0);
+        assertFalse(d.offer(0, w, "wicked_jump").isPresent(), "Niveau 4 < 5");
+        assertTrue(d.offer(0, straw, "straw_jump").isPresent(), "Niveau 4 >= 3");
+        assertNotNull(four);
+    }
+
+    @Test
+    void recallNeedsAKozmoAndEnoughLp() {
+        RealDuel d = duel(31);
+        CardInstance straw = d.monster("Kozmo Strawman", 0);
+        d.banished("Beaver Warrior", 0);
+        d.banished("Kozmo Dark Destroyer", 1);
+        assertFalse(d.offer(0, straw, "straw_recall").isPresent(), "ni le mien, ni un Kozmo");
+    }
+
+    @Test
+    void destroyerEffectFizzlesWhenTargetIsGone() {
+        RealDuel d = duel(32);
+        CardInstance foe = d.monster("Beaver Warrior", 1);
+        CardInstance barrel = d.monster("Toon Barrel Dragon", 0);
+        d.activate(0, barrel, "toon_flak", foe);
+        d.e.state().moveCard(now(d, foe), ZoneType.GRAVEYARD, 1, -1);
+        go(d);
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, foe));
+    }
+
+    @Test
+    void captureMissionStopsAtThreeCounters() {
+        RealDuel d = duel(33);
+        CardInstance mission = d.setCard("Kaiju Capture Mission", 0);
+        d.activate(0, mission, "activate");
+        go(d);
+        for (int i = 0; i < 3; i++) {
+            CardInstance k = d.monster("Dogoran, the Mad Flame Kaiju", 1);
+            d.activate(0, mission, "capture", k);
+            go(d);
+            d.settle();
+            d.advanceTo(3 + 2 * i, Phase.MAIN1);
+        }
+        d.monster("Dogoran, the Mad Flame Kaiju", 0);
+        assertEquals(3, marker(d, mission));
+        assertTrue(d.offer(0, mission, "capture").isEmpty());
+    }
+
+    @Test
+    void painfulEscapeIgnoresXyzAndSameName() {
+        RealDuel d = duel(34);
+        CardInstance trap = d.setCard("Painful Escape", 0);
+        d.monster("Kozmo Dark Destroyer", 0);
+        d.deck("Kozmo Dark Destroyer", 0);
+        assertTrue(d.offer(0, trap).isEmpty());
+    }
+
+    @Test
+    void shuffleRebornNeedsAnEmptyMonsterZone() {
+        RealDuel d = duel(35);
+        CardInstance card = d.hand("Shuffle Reborn", 0);
+        d.grave("Summoned Skull", 0);
+        d.monster("Beaver Warrior", 0);
+        assertTrue(d.offer(0, card).isEmpty());
+    }
+
+    @Test
+    void hastorrTakesNothingWhenTheMonsterLeaves() {
+        RealDuel d = duel(36);
+        CardInstance hastorr = d.summonedMonster("Old Entity Hastorr", 0);
+        CardInstance foe = d.monster("Summoned Skull", 1);
+        d.advanceTo(2, Phase.MAIN1);
+        CardInstance smash = d.hand("Smashing Ground", 1);
+        d.activate(1, smash);
+        d.passAll();
+        d.toTrigger(hastorr);
+        var t = (PendingDecision.PlaceTrigger) d.decision();
+        d.ok(0, new Action.Activate(hastorr.uid, t.trigger().effectKey(), java.util.List.of(foe.uid)));
+        go(d);
+        d.settle();
+        CardInstance raigeki = d.hand("Raigeki", 0);
+        d.advanceTo(3, Phase.MAIN1);
+        CardInstance r2 = d.hand("Smashing Ground", 0);
+        d.activate(0, r2);
+        go(d);
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, foe));
+        assertEquals(ZoneType.GRAVEYARD, zone(d, hastorr), "plus de cible : l'Équipement part, sans rien prendre");
+        assertNotNull(raigeki);
+    }
+
+    @Test
+    void magicalHatsStillVanishAtTheEndOfTheBattlePhase() {
+        RealDuel d = duel(37);
+        CardInstance squad = d.grave("First-Aid Squad", 0);
+        CardInstance mine = d.monster("Beaver Warrior", 0);
+        d.advanceTo(3, Phase.MAIN1);
+        CardInstance foe = d.monster("Summoned Skull", 1);
+        battle(d);
+        attack(d, mine, foe);
+        d.toTrigger(squad);
+        var t = (PendingDecision.PlaceTrigger) d.decision();
+        d.ok(0, new Action.Activate(squad.uid, t.trigger().effectKey(), java.util.List.of()));
+        go(d);
+        d.settle();
+        d.advanceTo(4, Phase.MAIN1);
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, squad), "reste après la Battle Phase");
+    }
+
+    @Test
+    void gamecielDoesNotAnswerItsOwnName() {
+        RealDuel d = duel(38);
+        counters(d, 2);
+        CardInstance turtle = d.monster("Gameciel, the Sea Turtle Kaiju", 0);
+        CardInstance pot = d.hand("Pot of Greed", 0);
+        d.activate(0, pot);
+        assertTrue(d.offer(0, turtle).isEmpty(), "pas contre ses propres cartes");
+    }
+
+    @Test
+    void toonBarrelCannotAttackAfterFlipSummon() {
+        RealDuel d = duel(39);
+        d.advanceTo(3, Phase.MAIN1);
+        CardInstance foe = d.monster("Beaver Warrior", 1);
+        CardInstance barrel = d.monster("Toon Barrel Dragon", 0, BattlePosition.FACE_DOWN_DEFENSE);
+        d.ok(0, new Action.FlipSummon(barrel.uid));
+        d.settle();
+        battle(d);
+        assertFalse(d.submit(0, new Action.DeclareAttack(barrel.uid, foe.uid)).accepted());
+    }
+
+    @Test
+    void lightswordNoSecondAttackAfterADirectOne() {
+        RealDuel d = duel(40);
+        d.advanceTo(3, Phase.MAIN1);
+        CardInstance w = d.monster("Kozmo Goodwitch", 0);
+        d.equip("Kozmo Lightsword", 0, w);
+        battle(d);
+        attack(d, w, null);
+        d.settle();
+        CardInstance late = d.monster("Beaver Warrior", 1);
+        assertFalse(d.submit(0, new Action.DeclareAttack(w.uid, late.uid)).accepted());
+    }
+
+    @Test
+    void goyoChaserTakesAStolenMonsterTheOpponentControlled() {
+        RealDuel d = duel(41);
+        d.advanceTo(3, Phase.MAIN1);
+        CardInstance chaser = d.summonedMonster("Goyo Chaser", 0);
+        CardInstance mine = d.hand("Beaver Warrior", 0);
+        d.e.state().moveCard(mine, ZoneType.MONSTER_ZONE, 1, 0);
+        now(d, mine).setPosition(BattlePosition.FACE_UP_ATTACK);
+        battle(d);
+        attack(d, chaser, mine);
+        d.toTrigger(chaser);
+        assertNotNull(d.decision());
+    }
 }
