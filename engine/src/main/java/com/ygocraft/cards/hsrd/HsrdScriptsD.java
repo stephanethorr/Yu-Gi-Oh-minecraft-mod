@@ -77,8 +77,8 @@ final class HsrdScriptsD {
                         .resolve(ctx -> {
                             CardInstance t = ctx.target(0), me = ctx.source();
                             if (!up(me) || !ctx.isStillValidTarget(t) || t.zone() != ZoneType.MONSTER_ZONE || !ctx.canBanish()) return;
-                            ctx.banishUntilNextStandby(t, ctx.controller());
-                            ctx.banishUntilNextStandby(me, ctx.controller());
+                            ctx.banishUntilNextStandbyFreeingZone(t, ctx.controller());
+                            ctx.banishUntilNextStandbyFreeingZone(me, ctx.controller());
                         }),
                 on("grave_zeta", EffectType.IGNITION)
                         .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD)
@@ -102,7 +102,7 @@ final class HsrdScriptsD {
                             if (!up(me) || hand.isEmpty() || !ctx.canBanish()) return;
                             CardInstance taken = hand.get(ctx.randomIndex(hand.size()));
                             ctx.banish(taken);
-                            ctx.banishUntilNextStandby(me, ctx.controller());
+                            ctx.banishUntilNextStandbyFreeingZone(me, ctx.controller());
                             if (taken.zone() == ZoneType.BANISHED) ctx.returnToHandAtStandby(taken, ctx.controller(), 1);
                         }),
                 on("omega_return", EffectType.TRIGGER).optional().oncePerTurn()
