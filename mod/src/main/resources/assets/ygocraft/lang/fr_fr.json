@@ -2704,5 +2704,12 @@
   "ygocraft.ui.action.activate.tierra": "Appliquer",
   "ygocraft.option.number_0": "0",
   "ygocraft.select.kaiju_counters": "Compteurs Kaiju à retirer de VOTRE carte (le reste de l'adverse) ?",
-  "ygocraft.ui.pick.kaiju": "Sacrifice adverse (%s / %s), ou Confirmer : sur votre Terrain"
+  "ygocraft.ui.pick.kaiju": "Sacrifice adverse (%s / %s), ou Confirmer : sur votre Terrain",
+  "ygocraft.option.send_to_grave": "Envoyer au Cimetière",
+  "ygocraft.select.derp_look": "Dr Frankenpierre : regardez la carte du dessus de votre Deck",
+  "ygocraft.select.derp_where": "Dr Frankenpierre : sous le Deck, ou l'ajouter à votre main (sautez la prochaine Draw Phase) ?",
+  "ygocraft.select.hand_or_grave": "L'ajouter à votre main, ou l'envoyer au Cimetière ?",
+  "ygocraft.select.march_summon": "Envoyer 1 « Frightfur » ciblé au Cimetière pour Invoquer une Fusion ?",
+  "ygocraft.select.minerva_destroy": "Détruire des cartes sur le Terrain ?",
+  "ygocraft.select.send_vendor": "Envoyer 1 « Vendeur de Jouets » au Cimetière et piocher 1 carte de plus ?"
 }

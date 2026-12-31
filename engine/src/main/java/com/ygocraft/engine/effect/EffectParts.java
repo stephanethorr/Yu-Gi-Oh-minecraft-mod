@@ -811,6 +811,8 @@ public final class EffectParts {
         ATTACKS_ALL_SPECIAL_SUMMONED,
         /** la 1re destruction, chaque tour, d'une carte de votre zone Pendule par un effet adverse est empêchée (Timegazer Magician) */
         PENDULUM_ZONE_SHIELD,
+        /** « Negate all card effects in your opponent's Pendulum Zones » (Vector Pendulum) ; filtre non utilisé, lu en Zone Pendule */
+        NEGATE_OPPONENT_PENDULUM_ZONES,
         /** une fois par tour, réduire à 0 les dommages de combat d'une attaque avec un Pendule à vous : question sans chaîne (Odd-Eyes Pendulum Dragon) */
         MAY_ZERO_PENDULUM_BATTLE_DAMAGE,
         /** les dommages de combat infligés par un monstre concerné sont divisés par 2 (Susa Soldier) */

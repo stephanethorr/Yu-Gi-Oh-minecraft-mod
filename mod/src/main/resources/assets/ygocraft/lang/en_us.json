@@ -2704,5 +2704,12 @@
   "ygocraft.ui.action.activate.tierra": "Apply",
   "ygocraft.option.number_0": "0",
   "ygocraft.select.kaiju_counters": "Kaiju Counters to remove from YOUR card (the rest from your opponent's)?",
-  "ygocraft.ui.pick.kaiju": "Opponent Tribute (%s / %s), or Confirm: your field"
+  "ygocraft.ui.pick.kaiju": "Opponent Tribute (%s / %s), or Confirm: your field",
+  "ygocraft.option.send_to_grave": "Send to the Graveyard",
+  "ygocraft.select.derp_look": "Dr. Frankenderp: look at the top card of your Deck",
+  "ygocraft.select.derp_where": "Dr. Frankenderp: bottom of the Deck, or add it to your hand (skip your next Draw Phase)?",
+  "ygocraft.select.hand_or_grave": "Add it to your hand, or send it to the Graveyard?",
+  "ygocraft.select.march_summon": "Send 1 targeted \"Frightfur\" to the Graveyard to Summon a Fusion?",
+  "ygocraft.select.minerva_destroy": "Destroy cards on the field?",
+  "ygocraft.select.send_vendor": "Send 1 \"Toy Vendor\" to the Graveyard and draw 1 more card?"
 }

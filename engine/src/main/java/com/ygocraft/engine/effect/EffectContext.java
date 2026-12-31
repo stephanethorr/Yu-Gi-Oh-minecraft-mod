@@ -1014,6 +1014,8 @@ public interface EffectContext {
 
     /** Neko Mane King : dès la fin de la chaîne, le tour passe à l'End Phase. */
     void endPhaseNow();
+    /** « End the Main Phase » (Grand Horn of Heaven) : dès la chaîne finie, Battle Phase (depuis la Main Phase 1) ou End Phase. */
+    void endMainPhaseNow();
 
     /** Ce maillon ajouté est-il l'activation d'une carte Magie (pas l'effet d'une Magie déjà face recto) ? */
     boolean isSpellCardActivation(com.ygocraft.engine.event.DuelEvent.ChainLinkAdded added);

@@ -144,6 +144,7 @@ public final class DuelEngine {
     private final Map<Integer, FinalStat> damageStepFinals = new HashMap<>();   // « ATK devient N jusqu'à la fin de la Damage Step »
     private final Map<Integer, Integer> unionState = new HashMap<>();  // Union équipée par son effet : uid → incarnation
     private boolean endPhaseNow;                                       // Neko Mane King : fin de la chaîne → End Phase
+    private boolean endMainNow;                                        // Grand Horn of Heaven : la Main Phase finit
     private final Map<Integer, int[]> extraAttacks = new HashMap<>();  // Combination Attack : uid → {incarnation, tour, attaques en plus}
     private final Set<String> softOptUsed = new HashSet<>();
     private final Set<String> hardOptUsed = new HashSet<>();
@@ -2997,7 +2998,7 @@ public final class DuelEngine {
     private void afterTriggersPlaced(int lastPlayer) {
         if (!pendingTriggers.isEmpty()) return;
         if (state.chain().isEmpty()) {
-            if (endPhaseNow) { finishChain(); return; }          // Neko Mane King : plus rien à placer, l'End Phase commence
+            if (endPhaseNow || endMainNow) { finishChain(); return; }   // Neko Mane King, Grand Horn : la phase finit
             if (responseWindow == null) closeResponseWindow();
         } else {
             state.setPriority(DuelState.opponentOf(state.chain().top().controller()));
@@ -4032,6 +4033,16 @@ public final class DuelEngine {
         checkStateBased();
         if (state.isOver()) { responseWindow = null; flow = Flow.NONE; return; }
         // Neko Mane King : « It becomes the End Phase of this turn » — après les déclencheurs nés de cette chaîne (EDOPro)
+        if (endMainNow) collectTriggers();
+        if (endMainNow && pendingTriggers.stream().noneMatch(this::triggerPlaceable)) {
+            endMainNow = false;
+            if (state.phase() == Phase.MAIN1 || state.phase() == Phase.MAIN2) {
+                closeResponseWindow();
+                flow = Flow.NONE;
+                nextPhase(state.turnPlayer());
+                return;
+            }
+        }
         if (endPhaseNow) collectTriggers();
         if (endPhaseNow && pendingTriggers.stream().noneMatch(this::triggerPlaceable)) {
             endPhaseNow = false;
@@ -8224,6 +8235,7 @@ public final class DuelEngine {
             int[] bp = cardCounters.get(c.uid + ":" + NEGATED_BATTLE_PHASE);
             if (bp != null && bp[0] == c.incarnation() && bp[1] == state.turnNumber()) return true;
         }
+        if (pendulumZoneNegated(c)) return true;                                          // Vector Pendulum
         if (c.data.isTrap()) return trapsNegated(c) || negatedThisTurnByFilter(c);
         if (c.data.isSpell()) return spellNegatedThisTurn(c) || negatedThisTurnByFilter(c) || trapRuleActive(EffectParts.RestrictionKind.NEGATE_SPELLS)
                 || cardRestrictionActive(EffectParts.RestrictionKind.NEGATE_SPELLS)               // Silent Swordsman LV7
@@ -8265,6 +8277,19 @@ public final class DuelEngine {
                 if (src.zone() == ZoneType.MONSTER_ZONE && src.isFaceUp() && src.controller() != c.controller()
                         && hasOwnRule(src, EffectParts.RestrictionKind.NEGATES_OPPONENT_MONSTERS) && !effectsNegated(src)) return true;
             return false;
+        } finally {
+            checkingNegators = false;
+        }
+    }
+
+    /** Vector Pendulum : sa source n'est pas revérifiée pendant la vérification (deux Vector se font face). */
+    private boolean pendulumZoneNegated(CardInstance c) {
+        if (checkingNegators || !anyDeclares(EffectParts.RestrictionKind.NEGATE_OPPONENT_PENDULUM_ZONES)
+                || !state.player(c.controller()).pendulumScales().contains(c)) return false;
+        checkingNegators = true;
+        try {
+            return state.player(DuelState.opponentOf(c.controller())).pendulumScales().stream().anyMatch(src ->
+                    hasOwnRule(src, EffectParts.RestrictionKind.NEGATE_OPPONENT_PENDULUM_ZONES) && !effectsNegated(src));
         } finally {
             checkingNegators = false;
         }
@@ -11905,6 +11930,7 @@ public final class DuelEngine {
         @Override public void then() { stepBreaks.add(events.size()); }
 
         @Override public void endPhaseNow() { silentMutation = true; endPhaseNow = true; }
+        @Override public void endMainPhaseNow() { silentMutation = true; endMainNow = true; }
 
         @Override public List<EffectContext.Activation> activationsThisTurn() {
             return activations.stream().filter(a -> a.turn() == state.turnNumber()).toList();
