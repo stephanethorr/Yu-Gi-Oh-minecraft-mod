@@ -251,13 +251,13 @@ final class DocsScriptsC {
         effects.add(on("grave_ritual", IGNITION).hardOncePerTurn().specialSummons()
                 .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && !ctx.sentToGraveyardThisTurn(ctx.source())
                         && me(ctx).freeMonsterZone() >= 0 && !handRituals(ctx).isEmpty())
-                .cost(Cost.banishing(Cost.chooseSet("ygocraft.select.banish_cost",
+                .cost(Cost.chooseSet("ygocraft.select.banish_cost",
                         ctx -> grave(ctx, c -> c.data.isMonster() && (ctx.hasAttribute(c, Attribute.LIGHT) || ctx.hasAttribute(c, Attribute.DARK))),
                         2,
                         ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && ctx.canBanishFromGraveyard() && lightAndDark(ctx,
                                 grave(ctx, c -> c.data.isMonster())),
                         DocsScriptsC::lightAndDark,
-                        (ctx, two) -> { ctx.banish(ctx.source()); two.forEach(ctx::banish); })))
+                        (ctx, two) -> { ctx.banish(ctx.source()); two.forEach(ctx::banish); }))
                 .resolve(ctx -> {
                     List<CardInstance> found = handRituals(ctx);
                     if (found.isEmpty() || me(ctx).freeMonsterZone() < 0) return;
@@ -339,7 +339,8 @@ final class DocsScriptsC {
 
     private static void superSoldierShield(CardScriptRegistry r) {
         add(r, 799183L,
-                on("activate", CARD_ACTIVATION).allowedInDamageStep()
+                on("activate", CARD_ACTIVATION).allowedInDamageStep().threatensMonsters(com.ygocraft.engine.effect.EffectParts.MonsterThreat.NEGATED_MONSTER)
+                        .destroysSpellTraps(ctx -> true)
                         .condition(ctx -> {
                             var l = ctx.respondingTo();
                             return l != null && (l.effect().type() == CARD_ACTIVATION || l.source().data.isMonster())
@@ -357,9 +358,7 @@ final class DocsScriptsC {
                         .resolve(ctx -> {
                             CardInstance self = ctx.source();
                             if (self.zone() != ZoneType.GRAVEYARD || !ctx.setFromHand(self)) return;
-                            int uid = self.uid, life = self.incarnation();
-                            ctx.restrictUntilEndOfTurn(RestrictionKind.BANISHED_WHEN_IT_LEAVES,
-                                    (c2, x) -> x.uid == uid && x.incarnation() == life, Integer.MAX_VALUE);
+                            ctx.banishWhenItLeaves(self);
                         }).build());
     }
 
@@ -457,7 +456,7 @@ final class DocsScriptsC {
             "ygocraft.option.pot_destroy", "ygocraft.option.pot_shuffle"};
 
     private static void potOfTheForbidden(CardScriptRegistry r) {
-        add(r, 91501248L, on("pot_flip", EffectType.FLIP).optional().hardOncePerTurn()
+        add(r, 91501248L, on("pot_flip", EffectType.FLIP).optional().hardOncePerTurn().drawsCards().threatensMonsters()
                 .condition(ctx -> !potChoices(ctx).isEmpty())
                 .cost(Cost.declaringEncoded("ygocraft.select.effect", ctx -> potChoices(ctx).stream().map(i -> POT[i - 1]).toList(),
                         (ctx, index) -> potChoices(ctx).get(index)))
@@ -496,8 +495,7 @@ final class DocsScriptsC {
     private static boolean overdrivePair(EffectContext ctx, List<CardInstance> two) {
         if (two.size() != 2 || ctx.isTuner(two.get(0)) == ctx.isTuner(two.get(1))) return false;
         int level = ctx.level(two.get(0)) + ctx.level(two.get(1));
-        // les 2 renvoyés comptent : ils peuvent eux-mêmes être Invoqués
-        return !overdriveTargets(ctx, level).isEmpty() || two.stream().anyMatch(c -> c.data.monster().level() == level);
+        return !overdriveTargets(ctx, level).isEmpty();
     }
 
     private static void limitOverdrive(CardScriptRegistry r) {
