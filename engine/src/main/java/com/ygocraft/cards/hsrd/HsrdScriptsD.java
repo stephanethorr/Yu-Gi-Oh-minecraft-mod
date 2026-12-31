@@ -32,7 +32,7 @@ final class HsrdScriptsD {
 
     static void register(CardScriptRegistry r) {
         // PSY-Framegear Alpha
-        card(r, 75425043L, procedure(), on("alpha", EffectType.TRIGGER).optional().canMissTiming().specialSummons()
+        card(r, 75425043L, procedure(), byCardEffect(), on("alpha", EffectType.TRIGGER).optional().canMissTiming().specialSummons()
                 .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.player() == ctx.opponent()
                         && s.type() != com.ygocraft.engine.summon.SummonType.FLIP && s.type() != com.ygocraft.engine.summon.SummonType.SET
                         && ctx.state().battleStep() != BattleStep.DAMAGE)
@@ -48,7 +48,7 @@ final class HsrdScriptsD {
                 }));
 
         // PSY-Framegear Beta
-        card(r, 2810642L, procedure(), on("beta", EffectType.TRIGGER).optional().specialSummons().destroysTargets()
+        card(r, 2810642L, procedure(), byCardEffect(), on("beta", EffectType.TRIGGER).optional().specialSummons().destroysTargets()
                 .when((ctx, e) -> e instanceof DuelEvent.AttackDeclared a && ctx.state().card(a.attackerUid()) != null
                         && ctx.state().card(a.attackerUid()).controller() == ctx.opponent())
                 .condition(ctx -> canGear(ctx) && !drivers(ctx).isEmpty() && ctx.attacker() != null)
@@ -59,10 +59,10 @@ final class HsrdScriptsD {
                 }));
 
         // PSY-Framegear Gamma / Delta / Epsilon
-        card(r, 38814750L, procedure(), negator("gamma", (ctx, l) -> monsterEffect(l)));
-        card(r, 74203495L, procedure(), negator("delta", (ctx, l) -> l.effect().type() == EffectType.CARD_ACTIVATION
+        card(r, 38814750L, procedure(), byCardEffect(), negator("gamma", (ctx, l) -> monsterEffect(l)));
+        card(r, 74203495L, procedure(), byCardEffect(), negator("delta", (ctx, l) -> l.effect().type() == EffectType.CARD_ACTIVATION
                 && l.source().data.isSpell()));
-        card(r, 1697104L, procedure(), negator("epsilon", (ctx, l) -> l.effect().type() == EffectType.CARD_ACTIVATION
+        card(r, 1697104L, procedure(), byCardEffect(), negator("epsilon", (ctx, l) -> l.effect().type() == EffectType.CARD_ACTIVATION
                 && l.source().data.isTrap()));
 
         // PSY-Framelord Zeta
@@ -255,6 +255,9 @@ final class HsrdScriptsD {
 
     /** « Cannot be Normal Summoned/Set. Must be Special Summoned by a card effect » : aucune procédure propre. */
     private static EffectDefinition.Builder procedure() { return on("procedure", EffectType.CONTINUOUS).cannotNormalSummon(); }
+    private static EffectDefinition.Builder byCardEffect() {
+        return on("by_effect", EffectType.CONTINUOUS).restriction(RestrictionKind.FREELY_SPECIAL_SUMMONABLE, Filters.self());
+    }
 
     private static List<CardInstance> synchros(EffectContext ctx, Predicate<CardInstance> material) {
         return ctx.state().player(ctx.controller()).extraDeck().stream()
