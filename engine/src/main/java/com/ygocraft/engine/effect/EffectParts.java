@@ -1287,6 +1287,10 @@ public final class EffectParts {
         CANNOT_BE_TARGETED_BY_LEVEL_6_OR_LOWER_MONSTERS,
         /** Fusion contact : matériels de l'un ou l'autre Terrain, envoyés au Cimetière (Chimeratech Fortress Dragon) ; filtre non utilisé */
         CONTACT_SENDS_FROM_EITHER_FIELD,
+        /** règle de la carte : la procédure de contact Sacrifie ses Matériels (au lieu de les bannir) ; filtre non utilisé */
+        CONTACT_MATERIALS_TRIBUTED,
+        /** règle de la carte : « Must be either Fusion Summoned, or … » ; aucune autre Invocation Spéciale, même depuis le Cimetière */
+        FUSION_OR_PROCEDURE_ONLY,
         /** règle de la carte : un seul exemplaire face recto sur tout le Terrain (Rai-Jin) ; filtre non utilisé */
         UNIQUE_ON_FIELD,
         /** « if this card would be destroyed, the … equipped to it is destroyed instead » (obligatoire) ; filtre : la carte équipée */

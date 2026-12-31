@@ -75,6 +75,9 @@ public final class MaterialRules {
         if (pair != null) return materials.size() == 2 && materials.stream().allMatch(x -> x.name().contains(pair));
         if (fusion.text().startsWith("1 Gemini Monster + 1 Gemini Monster"))                 // Superalloy Beast Raptinus
             return materials.size() == 2 && materials.stream().allMatch(CardData::isGemini);
+        if (fusion.text().startsWith(DARK_DRAGON_AND_BEAST))                  // Beast-Eyes Pendulum Dragon
+            return materials.size() == 2 && java.util.stream.IntStream.range(0, 2).anyMatch(i ->
+                    darkDragon(materials.get(i)) && materials.get(1 - i).monster().race() == MonsterRace.BEAST);
         var two = TWO_TYPES.matcher(fusion.text());                           // Dark Gaia, Blaze Fenix
         if (two.find()) return materials.size() == 2 && java.util.stream.IntStream.range(0, 2).anyMatch(i ->
                 materials.get(i).monster().race() == race(two.group(1)) && materials.get(1 - i).monster().race() == race(two.group(2)));
@@ -305,7 +308,7 @@ public final class MaterialRules {
         if (group.find()) return Integer.parseInt(group.group(1));
         if (divine(fusion)) return 5;
         if (archetypePair(fusion) != null || sameNameRace(fusion) != null || pairOf(fusion) != null || archetypeAndAttribute(fusion) != null || fusion.text().startsWith(DRAGON_SYNCHRO_AND_WARRIOR)
-                || synchroPairRace(fusion) != null || vanillaSynchroPair(fusion) || TWO_SYNCHROS_OF_ATTRIBUTE.matcher(fusion.text()).find()) return 2;
+                || synchroPairRace(fusion) != null || vanillaSynchroPair(fusion) || fusion.text().startsWith(DARK_DRAGON_AND_BEAST) || TWO_SYNCHROS_OF_ATTRIBUTE.matcher(fusion.text()).find()) return 2;
         if (onlyCount(fusion) > 0) return onlyCount(fusion);
         var trio = NAMED_GROUP.matcher(fusion.text());
         if (trio.find()) return Integer.parseInt(trio.group(1));
@@ -320,6 +323,7 @@ public final class MaterialRules {
         var group = N_OR_MORE_ARCHETYPE.matcher(fusion.text());
         if (group.find()) return m.isMonster() && inGroup(group, m);
         if (fusion.text().startsWith(DRAGON_SYNCHRO_AND_WARRIOR)) return m.isMonster() && (dragonSynchro(m) || m.monster().race() == MonsterRace.WARRIOR);
+        if (fusion.text().startsWith(DARK_DRAGON_AND_BEAST)) return m.isMonster() && (darkDragon(m) || m.monster().race() == MonsterRace.BEAST);
         if (sameNameRace(fusion) != null) return m.isMonster() && m.monster().race() == sameNameRace(fusion);
         if (pairOf(fusion) != null) return m.isMonster() && m.name().contains(pairOf(fusion));
         var trio = NAMED_GROUP.matcher(fusion.text());
@@ -395,7 +399,8 @@ public final class MaterialRules {
                     if (fusion(fusion, List.of(available.get(i), available.get(j)))) return true;
             return false;
         }
-        if (archetypeAndAttribute(fusion) != null || vanillaSynchroPair(fusion) || fusion.text().startsWith(DRAGON_SYNCHRO_AND_WARRIOR)) {
+        if (archetypeAndAttribute(fusion) != null || vanillaSynchroPair(fusion) || fusion.text().startsWith(DRAGON_SYNCHRO_AND_WARRIOR)
+                || fusion.text().startsWith(DARK_DRAGON_AND_BEAST)) {
             for (CardData a : available) for (CardData b : available) if (a != b && fusion(fusion, List.of(a, b))) return true;
             return false;
         }
@@ -469,6 +474,10 @@ public final class MaterialRules {
 
     private static final String NAMED_AND_VANILLA_SYNCHRO = "+ 1 non-Effect Synchro Monster";
 
+    private static final String DARK_DRAGON_AND_BEAST = "1 DARK Dragon-Type monster + 1 Beast-Type monster";
+    private static boolean darkDragon(CardData m) {
+        return m.monster().race() == MonsterRace.DRAGON && m.monster().attribute() == com.ygocraft.engine.card.Attribute.DARK;
+    }
     private static boolean vanillaSynchroPair(CardData fusion) { return fusion.text().lines().findFirst().orElse("").endsWith(NAMED_AND_VANILLA_SYNCHRO); }
 
     private static boolean vanillaSynchro(CardData m) { return isFrame(m, MonsterFrame.SYNCHRO) && !m.needsScript(); }

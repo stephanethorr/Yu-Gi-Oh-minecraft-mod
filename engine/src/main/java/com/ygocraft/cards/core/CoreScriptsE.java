@@ -30,7 +30,7 @@ import static com.ygocraft.engine.effect.EffectType.QUICK;
 import static com.ygocraft.engine.effect.EffectType.TRIGGER;
 
 /** Clash of Rebellions, lot E. */
-final class CoreScriptsE {
+public final class CoreScriptsE {
     private CoreScriptsE() {}
 
     private static final String IGKNIGHT = "Igknight";
@@ -192,7 +192,7 @@ final class CoreScriptsE {
     }
 
     /** « You can destroy both cards in your Pendulum Zones, and if you do, add 1 FIRE Warrior… » */
-    private static void igknightScale(CardScriptRegistry r, long id) {
+    public static void igknightScale(CardScriptRegistry r, long id) {
         card(r, id, on("pend_igknight", IGNITION).destroysSpellTraps(ctx -> true)
                 .condition(ctx -> {
                     CardInstance other = otherScale(ctx);
