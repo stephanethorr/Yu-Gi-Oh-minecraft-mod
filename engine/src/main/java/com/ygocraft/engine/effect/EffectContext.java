@@ -983,6 +983,10 @@ public interface EffectContext {
      * EDOPro ; ne se cumule pas avec « attaquer deux fois »).
      */
     void allowAttackAgain(CardInstance c);
+    /** « gains N additional attack(s) during each Battle Phase this turn » (Chimeratech Rampage Dragon). */
+    void addAttacksThisTurn(CardInstance c, int n);
+    /** « add it to your Extra Deck face-up » : un Monstre Pendule, d'où qu'il vienne. */
+    void addToExtraDeckFaceUp(CardInstance c);
 
     /** « can attack the same monster again » : une attaque de plus ce tour, sur cette cible seulement. */
     void attackAgainOnly(CardInstance attacker, CardInstance target);

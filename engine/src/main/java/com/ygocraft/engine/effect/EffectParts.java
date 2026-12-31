@@ -525,6 +525,15 @@ public final class EffectParts {
         MATERIAL_PROTECTS_SUMMON,
         /** Carte face recto : annule à la résolution le 1er effet dont la source passe son filtre, puis part au Cimetière (Abyss-scale). */
         NEGATES_RESOLVING_THEN_SENT,
+        /**
+         * Échelle Dinomist : « Once, while this card is in your Pendulum Zone, you can negate an activated card effect that
+         * targets another card you control, then destroy this card » (filtre : la cible protégée).
+         */
+        OPTIONAL_NEGATES_TARGETING_THEN_DESTROYED,
+        /** Échelle : « If another card you control would be destroyed by battle or an opponent's card effect, you can destroy this card instead ». */
+        SCALE_SAVES_FIELD_FROM_OPPONENT,
+        /** L'activation et les effets (sur le Terrain) des cartes concernées ne peuvent pas être annulés (Majespecter Supercell). */
+        ACTIVATIONS_AND_EFFECTS_CANNOT_BE_NEGATED,
         /** les monstres concernés ne peuvent pas être Invoqués par Flip (Photon Sanctuary) */
         NO_FLIP_SUMMON,
         /** la source ne peut pas être choisie comme cible d'attaque par les attaquants concernés (Geomancer of the Ice Barrier) */

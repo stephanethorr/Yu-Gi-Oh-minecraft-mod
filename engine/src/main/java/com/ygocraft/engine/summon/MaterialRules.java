@@ -258,6 +258,8 @@ public final class MaterialRules {
             java.util.function.Predicate<CardData> p = m -> isFrame(m, MonsterFrame.SYNCHRO) || m.monster().isXyz();
             return new Roles(p, p, false);
         }
+        if (text.startsWith("1 \"Dracoslayer\" Pendulum Monster + 1 Pendulum Monster"))       // Dinoster Power
+            return new Roles(m -> inArchetype(m, "Dracoslayer") && m.monster().isPendulum(), m -> m.monster().isPendulum(), false);
         if (text.startsWith("1 \"Odd-Eyes\" monster + 1 Pendulum Monster"))                    // Odd-Eyes Vortex Dragon
             return new Roles(m -> inArchetype(m, "Odd-Eyes"), m -> m.monster().isPendulum(), false);
         if (text.startsWith("1 \"Frightfur\" Fusion Monster + 1+ \"Fluffal\" and/or \"Edge Imp\" monsters"))   // Frightfur Sabre-Tooth
