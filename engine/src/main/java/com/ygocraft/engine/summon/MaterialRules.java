@@ -774,6 +774,10 @@ public final class MaterialRules {
     private static final java.util.regex.Pattern XYZ_OVER_NAMED_LOW = java.util.regex.Pattern.compile(
             "You can also Xyz Summon this card by using a Rank (\\d+) or lower \"([^\"]+)\" Xyz Monster you control as the material");
 
+    /** « … by using a Rank 4 "D/D/D" Xyz Monster you control as the Xyz Material » (D/D/D Marksman King Tell). */
+    private static final java.util.regex.Pattern XYZ_OVER_NAMED_RANK = java.util.regex.Pattern.compile(
+            "You can also Xyz Summon this card by using a Rank (\\d+) \"([^\"]+)\" Xyz Monster you control as the Xyz Material");
+
     public static boolean xyzOverNamed(CardData xyz, CardData material) {
         var m = XYZ_OVER_NAMED.matcher(xyz.text());
         return m.find() && material.isMonster() && material.monster().isXyz() && !noXyzMaterial(material)
@@ -798,6 +802,9 @@ public final class MaterialRules {
     public static boolean xyzOver(CardData xyz, CardData material, int rank) {
         if (noXyzMaterial(material)) return false;
         if (xyzOverNamed(xyz, material)) return true;
+        var namedRank = XYZ_OVER_NAMED_RANK.matcher(xyz.text());
+        if (namedRank.find()) return material.isMonster() && material.monster().isXyz() && rank == Integer.parseInt(namedRank.group(1))
+                && material.name().contains(namedRank.group(2));
         var namedLow = XYZ_OVER_NAMED_LOW.matcher(xyz.text());
         if (namedLow.find()) return material.isMonster() && material.monster().isXyz() && rank <= Integer.parseInt(namedLow.group(1))
                 && material.name().contains(namedLow.group(2));

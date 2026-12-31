@@ -419,7 +419,7 @@ public final class LobScripts {
         List<CardInstance> pool = materialPool(ctx, fieldOnly);
         List<CardInstance> out = new java.util.ArrayList<>();
         for (CardInstance f : ctx.state().player(ctx.controller()).extraDeck()) {
-            if (f.data.monster().frame() != com.ygocraft.engine.card.MonsterFrame.FUSION || !which.test(f) || ctx.controlsUniqueCopy(f)) continue;
+            if (f.data.monster().frame() != com.ygocraft.engine.card.MonsterFrame.FUSION || !which.test(f) || ctx.controlsUniqueCopy(f) || ctx.specialSummonBlocked(f)) continue;
             if (f.data.text().contains("You do not use \"Polymerization\"")) continue;   // Canons X-Y-Z, Armityle : jamais par une Magie
             List<CardInstance> own = new java.util.ArrayList<>(supportPool(ctx, f, pool));
             own.addAll(com.ygocraft.cards.duea.DueaScriptsB.borrowable(ctx, f));   // Prison de l'Ombre

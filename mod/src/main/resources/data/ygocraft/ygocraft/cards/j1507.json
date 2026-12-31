@@ -13,7 +13,7 @@
       },
       "kind": "monster",
       "frame": "fusion",
-      "abilities": [],
+      "materials": [30068120], "abilities": [],
       "attribute": "DARK",
       "race": "fiend",
       "level": 6,

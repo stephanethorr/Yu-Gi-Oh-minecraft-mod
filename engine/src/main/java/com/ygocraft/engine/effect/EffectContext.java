@@ -1240,6 +1240,14 @@ public interface EffectContext {
 
     /** Ce joueur a-t-il Invoqué Spécialement un monstre depuis son Extra Deck ce tour-ci ? */
     boolean specialSummonedFromExtraDeckThisTurn(int player);
+    /** {@link #specialSummonedFromExtraDeckThisTurn} sans les monstres qui vérifient {@code except} (« except "Frightfur" »). */
+    boolean specialSummonedFromExtraThisTurn(int player, java.util.function.Predicate<CardInstance> except);
+    /** {@code c} a quitté le Terrain depuis une Zone Pendule (Deskbot 005). */
+    boolean leftFromPendulumZone(CardInstance c);
+    /** « Fusion Summon … using monsters from your Deck as Fusion Material » (Brilliant Fusion) : envoyés au Cimetière. */
+    boolean fusionSummonFromDeck(CardInstance fusion, List<CardInstance> materials);
+    /** Une interdiction d'Invocation Spéciale vise {@code c} (à ne pas proposer par une Fusion ; les zones ne comptent pas). */
+    boolean specialSummonBlocked(CardInstance c);
 
     /** Attribut qu'avait le monstre au moment du Sacrifice (DNA Transplant, Skelesaurus…). */
     com.ygocraft.engine.card.Attribute tributedAttribute(CardInstance tributed);

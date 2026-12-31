@@ -1118,6 +1118,8 @@ public final class EffectParts {
         /** règle de la carte : détruite au combat, ou envoyée par un effet de la main/du Deck au Cimetière, elle est bannie à la place */
         DEPARTED_BANISH,
         /** les dommages d'EFFET rendent des LP du même montant à la place (Prime Material Dragon) ; filtre non utilisé */
+        /** « Any effect that would inflict damage to you makes you gain that much LP, instead » (D/D/D Oracle King d'Arc). */
+        EFFECT_DAMAGE_TO_RECOVERY_FOR_CONTROLLER,
         EFFECT_DAMAGE_TO_RECOVERY,
         /** règle propre : détruite à la place d'un monstre au combat, cette carte retourne en main au lieu d'être détruite (Vicious Claw) */
         RETURNS_TO_HAND_AS_SUBSTITUTE,
