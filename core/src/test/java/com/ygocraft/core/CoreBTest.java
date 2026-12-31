@@ -159,6 +159,7 @@ class CoreBTest {
         for (int i = 0; i < 40 && !(d.decision() instanceof PendingDecision.SelectCards); i++)
             d.ok(((PendingDecision.RespondWindow) d.decision()).player(), new Action.Pass());
         var q = (PendingDecision.SelectCards) d.decision();
+        assertEquals("ygocraft.select.banish_deck_instead", q.promptKey());
         d.ok(0, new Action.Select(q.candidates()));
         d.settle();
         assertEquals(ZoneType.MONSTER_ZONE, z(d, toon));

@@ -4943,6 +4943,7 @@ public final class DuelEngine {
     }
 
     private String substitutePrompt(CardInstance victim, List<CardInstance> subs) {
+        if (subs.size() == 1 && subs.getFirst() == deckBanishGuard(victim)) return "ygocraft.select.banish_deck_instead";   // Toon Kingdom
         if (subs.size() == 1 && subs.getFirst() == victim)
             return hasOwnRule(victim, EffectParts.RestrictionKind.MAY_REMOVE_COUNTER_INSTEAD) ? "ygocraft.select.remove_counter_instead" : "ygocraft.select.pay_500_instead";
         if (subs.stream().allMatch(s -> hasOwnRule(s, EffectParts.RestrictionKind.SENT_INSTEAD_OF_DESTRUCTION_GROUP))) return "ygocraft.select.send_instead_group";
