@@ -11451,7 +11451,15 @@ public final class DuelEngine {
         @Override public void setCostValue(int value) { costValue = value; }
         @Override public int costValue() { return costValue; }
 
+        @Override public boolean activationCostsWaived() { return restricted(source, EffectParts.RestrictionKind.ACTIVATION_COSTS_WAIVED); }
+
+        @Override public CardInstance randomOf(List<CardInstance> cards) {
+            silentMutation = true;
+            return cards.isEmpty() ? null : cards.get(rng.nextInt(cards.size()));
+        }
+
         @Override public void payLifePoints(int amount) {
+            if (paying && activationCostsWaived()) return;
             // Spell Economics : pas de LP à payer pour ACTIVER une Magie (coût d'activation ; l'entretien d'une Magie face recto reste dû)
             if (paying && source.data.isMonster() && restricted(source, EffectParts.RestrictionKind.NO_LP_COSTS)) return;
             if (paying && lpToCounter != null && amount > 0) {                   // Brain Research Lab
@@ -13147,7 +13155,8 @@ public final class DuelEngine {
         }
 
         @Override public boolean specialSummon(CardInstance c, int ctrl, BattlePosition pos) {
-            if (!canBeSpecialSummoned(c, pos) || necroLocked(c)) return false;
+            // chez l'adversaire : les interdictions se lisent sur LUI (« 1 Kaiju par joueur » : le mien ne bloque pas le sien)
+            if (!(ctrl == controller ? canBeSpecialSummoned(c, pos) : canBeSpecialSummonedBy(c, ctrl, pos)) || necroLocked(c)) return false;
             if (c.zone() == ZoneType.GRAVEYARD && hasOwnRule(c, EffectParts.RestrictionKind.SPECIAL_SUMMON_FROM_GRAVEYARD_TRIBUTES_DRAGON)) {
                 List<CardInstance> dragons = dragonsToTribute(ctrl);              // Tyrant Dragon : 1 Dragon Sacrifié d'abord
                 if (dragons.isEmpty()) return false;

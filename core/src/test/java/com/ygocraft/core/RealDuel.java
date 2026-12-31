@@ -334,6 +334,13 @@ final class RealDuel {
     }
 
     /** Avance (SANS refuser les déclencheurs optionnels, contrairement à {@link #advanceTo}) jusqu'à ce que {@code c} ait un déclencheur à placer. */
+    /** Attend le déclencheur de {@code c} et l'active avec ces cibles (au lieu de toTrigger + PlaceTrigger + ok). */
+    void trigger(CardInstance c, CardInstance... targets) {
+        toTrigger(c);
+        var t = (PendingDecision.PlaceTrigger) decision();
+        ok(t.player(), new Action.Activate(c.uid, t.trigger().effectKey(), java.util.Arrays.stream(targets).map(x -> x.uid).toList()));
+    }
+
     void toTrigger(CardInstance c) {
         for (int i = 0; i < 400; i++) {
             var x = decision();

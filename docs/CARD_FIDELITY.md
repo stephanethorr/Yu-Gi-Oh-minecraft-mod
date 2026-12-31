@@ -1548,3 +1548,10 @@ est utilisé d'office.
 | Matériel seulement pour les monstres « X » (Fusion, Synchro, Xyz), lu dans le texte (`MaterialRules.allowedAsMaterialFor`) | Luster Pendulum |
 | Non-Syntoniseurs « Pendulum Monsters » d'un Synchro | Ignister Prominence |
 | « Jusqu'à VOTRE End Phase » avec `atEndPhaseOfTurn` reprogrammé | Double Magical Arm Bind |
+
+# Breakers of Shadow, lot D
+
+| Mécanique | Cartes |
+|---|---|
+| Coûts en LP / défausse dispensés pour l'activation (`ACTIVATION_COSTS_WAIVED`, filtre = cartes dispensées) | Guiding Ariadne |
+| Carte au hasard (`ctx.randomOf`) | Kozmo Tincan |

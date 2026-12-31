@@ -2913,5 +2913,12 @@
   "ygocraft.select.face_off": "Placer ou Invoquer la carte choisie ?",
   "ygocraft.option.pendulum_zone": "Placer dans la Zone Pendule",
   "ygocraft.select.forge_summon": "Invoquer Spécialement 1 \"Dracossassin\" ou \"Dracoroi\" du Deck ?",
-  "ygocraft.ui.action.activate.supercell_draw": "Recycler 5"
+  "ygocraft.ui.action.activate.supercell_draw": "Recycler 5",
+  "ygocraft.ui.action.activate.synth_revive": "Invoquer (0 DÉF)",
+  "ygocraft.ui.action.activate.synth_return": "Renvoyer banni",
+  "ygocraft.ui.action.activate.grave_slumber": "Bannir: cherch.",
+  "ygocraft.ui.action.activate.soar_jump": "Appel Kozmo 4+",
+  "ygocraft.ui.action.activate.soar_revive": "Ranimer Psy",
+  "ygocraft.ui.action.activate.tin_jump": "Appel Kozmo 2+",
+  "ygocraft.ui.action.activate.tin_reveal": "Révéler 3 Kozmo"
 }

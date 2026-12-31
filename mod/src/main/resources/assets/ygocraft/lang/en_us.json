@@ -2913,5 +2913,12 @@
   "ygocraft.select.face_off": "Place or Special Summon the picked card?",
   "ygocraft.option.pendulum_zone": "Place in the Pendulum Zone",
   "ygocraft.select.forge_summon": "Special Summon 1 \"Dracoslayer\" or \"Dracoverlord\" from the Deck?",
-  "ygocraft.ui.action.activate.supercell_draw": "Recycle + draw"
+  "ygocraft.ui.action.activate.supercell_draw": "Recycle + draw",
+  "ygocraft.ui.action.activate.synth_revive": "Summon (0 DEF)",
+  "ygocraft.ui.action.activate.synth_return": "Return banished",
+  "ygocraft.ui.action.activate.grave_slumber": "Banish: search",
+  "ygocraft.ui.action.activate.soar_jump": "Call Kozmo Lv4+",
+  "ygocraft.ui.action.activate.soar_revive": "Revive Psychic",
+  "ygocraft.ui.action.activate.tin_jump": "Call Kozmo Lv2+",
+  "ygocraft.ui.action.activate.tin_reveal": "Reveal 3 Kozmo"
 }

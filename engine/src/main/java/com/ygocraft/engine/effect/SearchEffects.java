@@ -14,6 +14,8 @@ public final class SearchEffects {
     private static Map.Entry<Long, Set<String>> e(long id, String... keys) { return Map.entry(id, Set.of(keys)); }
 
     public static final Map<Long, Set<String>> KEYS = Map.ofEntries(
+            e(62038047L, "smith_search"), e(64063868L, "grave_eclipse"), e(99330325L, "grave_slumber"),   // BOSH lot D
+            e(64280356L, "tin_reveal"), e(98301564L, "ariadne_search"),
             e(92746535L, "pend_luster_fetch"),   // Luster Pendulum
             e(24131534L, "pend_igknight"), e(61639289L, "pend_igknight"), e(97024987L, "pend_igknight"),   // Igknights
             e(24019092L, "pend_igknight"), e(50407691L, "pend_igknight"), e(96802306L, "pend_igknight"),

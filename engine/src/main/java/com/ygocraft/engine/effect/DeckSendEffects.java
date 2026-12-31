@@ -17,6 +17,7 @@ public final class DeckSendEffects {
             e(96570609L, "ehther_descend"),   // Ehther the Heavenly Monarch
             e(23064604L, "erebus_descend"),   // Erebus the Underworld Monarch
             e(21565445L, "nepta_call"),   // Neptabyss, the Atlantean Prince
+            e(37679169L, "delta_shrink"), e(64280356L, "tin_reveal"),   // BOSH lot D
             e(37675907L, "accel#up", "accel#down"),   // Accel Synchron
             e(79531196L, "rose_bloom"),   // Crystal Rose
             e(30100551L, "minerva_mill", "minerva_fall"),   // Minerva, the Exalted Lightsworn

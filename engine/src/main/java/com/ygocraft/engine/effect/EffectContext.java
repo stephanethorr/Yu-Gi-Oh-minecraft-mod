@@ -638,6 +638,12 @@ public interface EffectContext {
     /** Fait payer {@code amount} LP à ce joueur (Battle-Scarred : l'adversaire paie aussi). */
     void payLifePointsOf(int player, int amount);
 
+    /** La carte de cet effet est dispensée de ses coûts en LP / défausse pour s'activer ({@code ACTIVATION_COSTS_WAIVED}). */
+    boolean activationCostsWaived();
+
+    /** Une carte prise au hasard dans {@code cards} (« your opponent randomly picks 1 ») ; null si la liste est vide. */
+    CardInstance randomOf(List<CardInstance> cards);
+
     /** Lancer une pièce : true = Face. (Second Coin Toss peut faire relancer.) */
     boolean tossCoin();
 
