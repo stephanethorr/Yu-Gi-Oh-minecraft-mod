@@ -44,7 +44,8 @@ final class BoshScriptsE {
                         }).build(),
                 EffectDefinition.builder("blast_revenge", TRIGGER).allowedInDamageStep().inflictsDamage(DamageThreat.OPPONENT)
                         .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.uid() == ctx.source().uid
-                                && ctx.source().zone() == ZoneType.GRAVEYARD && ctx.destroyedOnFieldByOpponentThisTurn(ctx.source()))
+                                && ctx.source().zone() == ZoneType.GRAVEYARD && ctx.zoneWhenItLeftTheField(ctx.source()) == ZoneType.SPELL_TRAP_ZONE
+                                && ctx.sentToGraveyardByOpponentThisTurn(ctx.source()))
                         .resolve(ctx -> ctx.inflictDamage(ctx.opponent(), 1000)).build()));
 
         // Forbidden Apocrypha

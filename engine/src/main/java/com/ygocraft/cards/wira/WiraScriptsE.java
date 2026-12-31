@@ -48,7 +48,7 @@ final class WiraScriptsE {
     private static void phantomKnights(CardScriptRegistry r) {
         // The Phantom Knights of Ancient Cloak
         add(r, 90432163L,
-                on("pk_cloak", IGNITION).hardOncePerTurn()
+                on("cloak_shift", IGNITION).hardOncePerTurn()
                         .condition(ctx -> up(ctx.source()) && ctx.source().position().isAttack())
                         .target(Targeting.exactly(1, (ctx, c) -> up(c) && ctx.hasAttribute(c, Attribute.DARK)))
                         .resolve(ctx -> {
@@ -91,7 +91,7 @@ final class WiraScriptsE {
 
         // The Phantom Knights of Cloven Helm
         add(r, 99315585L,
-                on("pk_helm", TRIGGER).hardOncePerTurn().allowedInDamageStep()
+                on("helm_boost", TRIGGER).hardOncePerTurn().allowedInDamageStep()
                         .when((ctx, e) -> e instanceof DuelEvent.CardMoved m && m.to() == ZoneType.GRAVEYARD && up(ctx.source())
                                 && ctx.state().card(m.uid()) != null && ctx.state().card(m.uid()).zone() == ZoneType.GRAVEYARD
                                 && ctx.state().card(m.uid()).owner == ctx.controller()
@@ -100,17 +100,17 @@ final class WiraScriptsE {
                 on("grave_pk_helm", IGNITION).hardOncePerTurn()
                         .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD)
                         .cost(banishSelf())
-                        .resolve(ctx -> ctx.atNextEndPhase(c2 -> {
-                            List<CardInstance> found = me(c2).graveyard().stream().filter(c -> Filters.isArchetype(c, PK) && c2.addable(c)).toList();
+                        .resolve(ctx -> ctx.atNextEndPhase(c2 -> c2.applyOutsideChain(c3 -> {
+                            List<CardInstance> found = me(c3).graveyard().stream().filter(c -> Filters.isArchetype(c, PK) && c3.addable(c)).toList();
                             if (found.isEmpty()) return;
-                            CardInstance picked = c2.select("ygocraft.select.return_to_hand", found, 1, 1).getFirst();
-                            c2.returnToHand(picked);
-                            c2.reveal(picked);
-                        })));
+                            CardInstance picked = c3.select("ygocraft.select.return_to_hand", found, 1, 1).getFirst();
+                            c3.returnToHand(picked);
+                            c3.reveal(picked);
+                        }))));
 
         // The Phantom Knights of Fragile Armor
         add(r, 36704180L,
-                on("pk_armor", TRIGGER).optional().hardOncePerTurn().allowedInDamageStep().fromHand().specialSummons()
+                on("armor_drop", TRIGGER).optional().hardOncePerTurn().allowedInDamageStep().fromHand().specialSummons()
                         .when((ctx, e) -> ctx.source().zone() == ZoneType.HAND && e instanceof DuelEvent.CardDestroyed d && lostKnight(ctx, d.uid()))
                         .condition(ctx -> ctx.source().zone() == ZoneType.HAND && room(ctx) && ctx.canBeSpecialSummoned(ctx.source()))
                         .resolve(ctx -> {
@@ -314,7 +314,7 @@ final class WiraScriptsE {
                                     .filter(c -> raptorXyz(c) && ctx.canBeSpecialSummonedFromExtra(c)).toList();
                             if (found.isEmpty()) return;
                             CardInstance x = ctx.select("ygocraft.select.special_summon", found, 1, 1).getFirst();
-                            if (!ctx.specialSummon(x, ctx.controller(), BattlePosition.FACE_UP_DEFENSE)) return;
+                            if (!ctx.specialSummonFromExtra(x, BattlePosition.FACE_UP_DEFENSE)) return;
                             CardInstance on = ctx.state().card(x.uid);
                             ctx.negateEffects(on);
                             int life = on.incarnation();
@@ -335,7 +335,7 @@ final class WiraScriptsE {
                             ctx.sendToGraveyard(ctx.select("ygocraft.select.send_to_grave", found, 1, 1).getFirst());
                             ctx.shuffleDeck(ctx.controller());
                         }),
-                on("rr_trib_search", IGNITION).hardOncePerTurn().ignitionDuring(Phase.MAIN2)
+                on("rr_trib_search", IGNITION).hardOncePerTurn()
                         .condition(ctx -> up(ctx.source()) && ctx.state().phase() == Phase.MAIN2
                                 && ctx.destroyedByBattleThisTurn(ctx.source()).stream().anyMatch(v -> v.owner != ctx.controller()) && !deck(ctx, WiraScriptsE::quickRum).isEmpty())
                         .resolve(ctx -> {
