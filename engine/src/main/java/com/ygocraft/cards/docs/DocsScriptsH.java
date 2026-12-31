@@ -450,13 +450,13 @@ final class DocsScriptsH {
         add(r, 88722973L,
                 on("majester_fetch", EffectType.TRIGGER).optional().canMissTiming()
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && s.type() == SummonType.XYZ)
-                        .resolve(ctx -> ctx.atEndPhase(c2 -> {
+                        .resolve(ctx -> ctx.atEndPhase(hook -> hook.applyOutsideChain(c2 -> {
                             List<CardInstance> found = c2.state().player(c2.controller()).deck().stream()
                                     .filter(c -> isPendulum(c) && c2.addable(c)).toList();
                             if (found.isEmpty()) return;
                             c2.returnToHand(c2.select("ygocraft.select.search_deck", found, 1, 1).getFirst());
                             c2.shuffleDeck(c2.controller());
-                        })),
+                        }))),
                 on("majester_call", EffectType.IGNITION).oncePerTurn().specialSummons()
                         .condition(ctx -> monsterUp(ctx.source()) && !slayers(ctx).isEmpty())
                         .cost(Cost.detach(1))
@@ -480,17 +480,8 @@ final class DocsScriptsH {
                             if (!ctx.isStillValidTarget(t) || me(ctx).freeMonsterZone() < 0 || !ctx.canBeSpecialSummoned(t)) return;
                             if (!ctx.specialSummon(t, ctx.controller(), ctx.choosePosition(t))) return;
                             ctx.negateEffects(t);
-                            if (!monsterUp(ctx.source())) return;
-                            ctx.setCardCounter(ctx.source(), "norden", t.uid + 1);
-                            ctx.setCardCounter(ctx.source(), "norden_life", t.incarnation() + 1);
-                        }),
-                on("norden_left", EffectType.TRIGGER).threatensMonsters(MonsterThreat.ANY_MONSTER)
-                        .when((ctx, e) -> e instanceof DuelEvent.CardMoved m && m.uid() == ctx.source().uid && m.from().isOnField() && !m.to().isOnField()
-                                && ctx.previousCardCounter(ctx.source(), "norden") > 0)
-                        .resolve(ctx -> {
-                            CardInstance t = ctx.state().card(ctx.previousCardCounter(ctx.source(), "norden") - 1);
-                            if (t != null && t.zone() == ZoneType.MONSTER_ZONE
-                                    && t.incarnation() == ctx.previousCardCounter(ctx.source(), "norden_life") - 1) ctx.banish(t);
+                            // Norden parti avant la résolution : le monstre reste, sans lien (comme EDOPro)
+                            if (monsterUp(ctx.source())) ctx.banishWhenSourceLeaves(t);
                         }));
     }
 

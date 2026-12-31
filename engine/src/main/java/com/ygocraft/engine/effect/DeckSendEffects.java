@@ -15,6 +15,7 @@ public final class DeckSendEffects {
 
     public static final Map<Long, Set<String>> KEYS = Map.ofEntries(
             e(79531196L, "rose_bloom"),   // Crystal Rose
+            e(30100551L, "minerva_mill", "minerva_fall"),   // Minerva, the Exalted Lightsworn
             e(7394770L, "activate"),   // Brilliant Fusion
             e(71612253L, "tell_contract"),   // D/D/D Marksman King Tell
             e(58446973L, "decatron"),   // Infernoid Decatron

@@ -1726,6 +1726,8 @@ public interface EffectContext {
 
     /** « it is removed from play when removed from the field » : bannie au lieu de quitter le Terrain ailleurs. */
     void banishWhenItLeaves(CardInstance monster);
+    /** « also banish it when this card leaves the field » (Elder Entity Norden) : sans chaîne, {@code monster} est banni avec la source. */
+    void banishWhenSourceLeaves(CardInstance monster);
 
     /** « place this card on the bottom of the Deck when it leaves the field » : sous le Deck au lieu d'aller ailleurs. */
     void deckBottomWhenItLeaves(CardInstance monster);

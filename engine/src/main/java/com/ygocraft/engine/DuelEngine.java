@@ -144,6 +144,7 @@ public final class DuelEngine {
     private final Map<Integer, FinalStat> damageStepFinals = new HashMap<>();   // « ATK devient N jusqu'à la fin de la Damage Step »
     private final Map<Integer, Integer> unionState = new HashMap<>();  // Union équipée par son effet : uid → incarnation
     private boolean endPhaseNow;                                       // Neko Mane King : fin de la chaîne → End Phase
+    private final List<int[]> banishWithSource = new ArrayList<>();   // Norden : {source, incarnation, monstre, incarnation}
     private boolean endMainNow;                                        // Grand Horn of Heaven : la Main Phase finit
     private final Map<Integer, int[]> extraAttacks = new HashMap<>();  // Combination Attack : uid → {incarnation, tour, attaques en plus}
     private final Set<String> softOptUsed = new HashSet<>();
@@ -7658,9 +7659,21 @@ public final class DuelEngine {
     /** Clé de l'effet de victoire d'Exodia the Forbidden One (raison de fin « exodia »). */
     public static final String EXODIA_WIN = "exodia";
 
+    private void banishLinked() {
+        for (int[] l : List.copyOf(banishWithSource)) {
+            CardInstance source = state.card(l[0]), m = state.card(l[2]);
+            if (m == null || m.incarnation() != l[3] || m.zone() != ZoneType.MONSTER_ZONE) banishWithSource.remove(l);
+            else if (source == null || source.incarnation() != l[1] || !source.zone().isOnField()) {
+                banishWithSource.remove(l);
+                new Ctx(m, m.controller(), List.of()).banish(m);
+            }
+        }
+    }
+
     private void checkStateBased() {
         if (state.isOver()) return;
         if (!ownAtkGains.isEmpty()) loseOwnGains();
+        if (!banishWithSource.isEmpty()) banishLinked();
         if (!zoneBlocks.isEmpty() || !conditionalBlocks.isEmpty()) refreshBlockedZones();           // ex. Ground Collapse annulée
         checkWinConditions();
         if (state.isOver()) return;
@@ -11930,6 +11943,10 @@ public final class DuelEngine {
         @Override public void then() { stepBreaks.add(events.size()); }
 
         @Override public void endPhaseNow() { silentMutation = true; endPhaseNow = true; }
+        @Override public void banishWhenSourceLeaves(CardInstance m) {
+            silentMutation = true;
+            banishWithSource.add(new int[]{source.uid, source.incarnation(), m.uid, m.incarnation()});
+        }
         @Override public void endMainPhaseNow() { silentMutation = true; endMainNow = true; }
 
         @Override public List<EffectContext.Activation> activationsThisTurn() {
