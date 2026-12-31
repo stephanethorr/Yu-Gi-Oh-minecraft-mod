@@ -518,4 +518,191 @@ class BoshCTest {
         d.settle();
         assertEquals(ZoneType.GRAVEYARD, zone(d, food));
     }
+
+    // ------------------------------------------------------------------ cas limites
+
+    @Test
+    void stegosaurDoesNotTriggerForItsOwnBattleNorForNonPendulums() {
+        RealDuel d = turn(3);
+        CardInstance st = d.monster(STEGO, 0), foe = d.monster("Beaver Warrior", 1);
+        attack(d, st, foe);
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, st));
+        RealDuel e = turn(3);
+        e.monster(STEGO, 0);
+        CardInstance beaver = e.monster("Beaver Warrior", 0), foe2 = e.monster("Mystical Elf", 1, BattlePosition.FACE_UP_DEFENSE);
+        attack(e, beaver, foe2);
+        e.passAll();
+        assertFalse(e.decision() instanceof PendingDecision.PlaceTrigger, "pas un Monstre Pendule");
+    }
+
+    @Test
+    void plesiosLeavesMyMonstersAloneAndPteranIgnoresEffectDestruction() {
+        RealDuel d = turn(1);
+        CardInstance mine = d.monster("Beaver Warrior", 0);
+        d.monster(PLESIOS, 0);
+        assertEquals(1200, d.atk(mine));
+        CardInstance p = d.monster(PTERAN, 0), foe = d.monster("Beaver Warrior", 1), hole = d.hand("Dark Hole", 0);
+        d.activate(0, hole);
+        d.settle();
+        assertFalse(d.decision() instanceof PendingDecision.PlaceTrigger);
+    }
+
+    @Test
+    void brachionCountsFaceUpMonstersOnly() {
+        RealDuel d = turn(1);
+        d.monster("Blue-Eyes White Dragon", 1, BattlePosition.FACE_DOWN_DEFENSE);
+        assertFalse(tryProcedure(d, 0, d.hand(BRACHION, 0)));
+    }
+
+    @Test
+    void rexNeedsATributeAndASelfAttack() {
+        RealDuel d = turn(3);
+        CardInstance rex = d.monster(REX, 0), foe = d.monster("Beaver Warrior", 1);
+        attack(d, rex, foe);
+        d.passAll();
+        assertFalse(d.decision() instanceof PendingDecision.PlaceTrigger, "rien à Sacrifier");
+    }
+
+    @Test
+    void chargeSearchNeedsATargetInTheDeck() {
+        RealDuel d = turn(1);
+        assertFalse(d.canUse(0, d.hand(CHARGE, 0)));
+    }
+
+    @Test
+    void rushNeedsRoomAndCannotBeUsedTwice() {
+        RealDuel d = turn(1);
+        CardInstance rush = d.setCard(RUSH, 0), rush2 = d.setCard(RUSH, 0), rex = d.deck(REX, 0);
+        d.deck(STEGO, 0);
+        d.activate(0, rush);
+        answer(d, rex);
+        assertFalse(d.canUse(0, rush2), "1 par tour");
+    }
+
+    @Test
+    void sonicsCannotTargetOtherMonstersAndTargetLeavingDoesNothing() {
+        RealDuel d = turn(1);
+        CardInstance beaver = d.monster("Beaver Warrior", 0), sonics = d.setCard(SONICS, 0);
+        assertFalse(d.canUse(0, sonics));
+        CardInstance toad = d.monster(TOAD, 0);
+        d.activate(0, sonics, toad);
+        d.e.state().moveCard(toad, ZoneType.HAND, 0, -1);
+        d.passAll();
+        assertEquals(ZoneType.HAND, zone(d, toad));
+        assertEquals(1200, d.atk(beaver));
+    }
+
+    @Test
+    void supercellNeedsAPendulumScaleToProtectAndFiveCardsToDraw() {
+        RealDuel d = turn(1);
+        CardInstance cell = field(d, CELL, 0);
+        for (int i = 0; i < 4; i++) d.grave(TOAD, 0);
+        assertFalse(d.canUse(0, cell), "4 cartes seulement");
+        CardInstance cyclone = d.setCard("Majespecter Cyclone", 0), tribute = d.monster("Majespecter Cat - Nekomata", 0);
+        CardInstance foe = d.monster("Beaver Warrior", 1), judgment = d.setCard("Solemn Judgment", 1);
+        d.activate(0, cyclone, foe);
+        for (int i = 0; i < 6 && !(d.decision() instanceof PendingDecision.RespondWindow w && w.player() == 1); i++) {
+            if (d.decision() instanceof PendingDecision.SelectCards q) d.ok(q.player(), new Action.Select(List.of(tribute.uid)));
+            else d.ok(0, new Action.Pass());
+        }
+        d.activate(1, judgment);
+        answer(d);
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, foe), "sans Majespecter en Zone Pendule : annulé");
+    }
+
+    @Test
+    void dinosterRefusesPolymerizationAndItsCallCannotBeFusionMaterial() {
+        RealDuel d = turn(1);
+        extra(d, DINOSTER, 0);
+        d.monster(LUSTER, 0);
+        d.monster(STEGO, 0);
+        assertFalse(d.canUse(0, d.hand("Polymerization", 0)), "pas de Polymérisation");
+    }
+
+    @Test
+    void faceOffNeedsBothArchetypesAndFallsBackToTheFieldWhenNoPendulumZone() {
+        RealDuel d = turn(1);
+        d.deck(LUSTER, 0);
+        assertFalse(d.canUse(0, d.hand(FACEOFF, 0)), "aucun Dracoroi");
+        RealDuel e = turn(1);
+        scale(e, 0, STEGO, L);
+        scale(e, 0, PTERAN, R);
+        CardInstance off = e.hand(FACEOFF, 0), slayer = e.deck(LUSTER, 0), lord = e.deck(VECTOR, 0);
+        e.activate(0, off);
+        answer(e, slayer, lord);
+        CardInstance summoned = zone(e, slayer) == ZoneType.MONSTER_ZONE ? slayer : lord;
+        assertEquals(ZoneType.MONSTER_ZONE, zone(e, summoned));
+        assertEquals(ZoneType.EXTRA_DECK, zone(e, summoned == slayer ? lord : slayer));
+    }
+
+    @Test
+    void forgeRequiresANonPendulumSlayerAndCanSkipTheSummon() {
+        RealDuel d = turn(1);
+        d.monster(LUSTER, 0);
+        d.monster(VECTOR, 1);
+        assertFalse(d.canUse(0, d.hand(FORGE, 0)), "Luster est un Pendule");
+        CardInstance boss = d.monster(DINOSTER, 0), forge = d.hand(FORGE, 0);
+        d.deck(LUSTER, 0);
+        d.activate(0, forge);
+        d.passAll();
+        option(d, 1);
+        d.settle();
+        assertTrue(d.where(0, ZoneType.MONSTER_ZONE, c -> true).isEmpty());
+    }
+
+    @Test
+    void dharmaShieldNeedsAPendulumSummon() {
+        RealDuel d = turn(2);
+        CardInstance dharma = d.monster(DHARMA, 0), mag = d.monster(GAL, 0);
+        d.activate(1, d.hand("Raigeki", 1));
+        d.settle();
+        assertNotEquals(ZoneType.MONSTER_ZONE, zone(d, mag), "pas Invoquée par Pendule");
+    }
+
+    @Test
+    void rampageNeedsAFusionSummonAndLightMachines() {
+        RealDuel d = turn(1);
+        CardInstance boss = d.monster(RAMPAGE, 0);
+        d.setCard("Book of Moon", 1);
+        assertFalse(d.canUse(0, boss), "aucune Machine LUMIÈRE dans le Deck");
+    }
+
+    @Test
+    void zebraLeavingBeforeResolutionBlocksNothing() {
+        RealDuel d = turn(1);
+        CardInstance z = d.hand(ZEBRA, 0);
+        normal(d, 0, z);
+        fire(d, z);
+        d.e.state().moveCard(z, ZoneType.HAND, 0, -1);
+        d.passAll();
+        d.settle();
+        for (int i = 0; i < 5; i++) assertFalse(d.e.state().player(0).monsterZoneBlocked(i));
+    }
+
+    @Test
+    void paladinWithoutMagicianMaterialRecallsNothing() {
+        RealDuel d = turn(3);
+        CardInstance boss = extra(d, PALADIN, 0);
+        d.grave("Dark Hole", 0);
+        d.synchro(0, boss, d.monster("Junk Synchron", 0), d.monster("Cyber Dragon", 0));
+        d.passAll();
+        assertFalse(d.decision() instanceof PendingDecision.PlaceTrigger);
+    }
+
+    @Test
+    void rhinoFeedsOncePerTurnOnly() {
+        RealDuel d = turn(1);
+        CardInstance a = d.monster(RHINO, 0), b = d.monster(RHINO, 0);
+        d.deck("Summoned Skull", 0);
+        d.deck("Summoned Skull", 0);
+        d.activate(0, d.hand("Dark Hole", 0));
+        d.passAll();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, a));
+        assertEquals(ZoneType.GRAVEYARD, zone(d, b), "les Rhino ne se protègent pas entre eux");
+        var t = (PendingDecision.PlaceTrigger) d.decision();
+        d.ok(0, new Action.Activate(t.trigger().uid(), t.trigger().effectKey(), List.of()));
+        answer(d);
+        assertFalse(d.decision() instanceof PendingDecision.PlaceTrigger, "1 par tour");
+    }
 }

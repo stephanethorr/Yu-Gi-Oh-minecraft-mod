@@ -2869,5 +2869,6 @@
   "ygocraft.option.rex_field": "From their field",
   "ygocraft.select.face_off": "Place or Special Summon the picked card?",
   "ygocraft.option.pendulum_zone": "Place in the Pendulum Zone",
-  "ygocraft.select.forge_summon": "Special Summon 1 \"Dracoslayer\" or \"Dracoverlord\" from the Deck?"
+  "ygocraft.select.forge_summon": "Special Summon 1 \"Dracoslayer\" or \"Dracoverlord\" from the Deck?",
+  "ygocraft.ui.action.activate.supercell_draw": "Recycle + draw"
 }

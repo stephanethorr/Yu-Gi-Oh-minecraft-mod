@@ -2869,5 +2869,6 @@
   "ygocraft.option.rex_field": "De son Terrain",
   "ygocraft.select.face_off": "Placer ou Invoquer la carte choisie ?",
   "ygocraft.option.pendulum_zone": "Placer dans la Zone Pendule",
-  "ygocraft.select.forge_summon": "Invoquer Spécialement 1 \"Dracossassin\" ou \"Dracoroi\" du Deck ?"
+  "ygocraft.select.forge_summon": "Invoquer Spécialement 1 \"Dracossassin\" ou \"Dracoroi\" du Deck ?",
+  "ygocraft.ui.action.activate.supercell_draw": "Recycler 5"
 }
