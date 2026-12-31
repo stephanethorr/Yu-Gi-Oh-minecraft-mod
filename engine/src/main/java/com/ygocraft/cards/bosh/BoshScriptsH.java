@@ -8,7 +8,7 @@ import com.ygocraft.engine.effect.CardScriptRegistry;
 import com.ygocraft.engine.effect.EffectContext;
 import com.ygocraft.engine.effect.EffectDefinition;
 import com.ygocraft.engine.effect.EffectParts.Cost;
-import com.ygocraft.engine.effect.EffectParts.DamageThreat;
+import com.ygocraft.engine.effect.EffectParts.EventListener;
 import com.ygocraft.engine.effect.EffectParts.MonsterThreat;
 import com.ygocraft.engine.effect.EffectParts.RestrictionKind;
 import com.ygocraft.engine.effect.EffectParts.Targeting;
@@ -33,7 +33,8 @@ import java.util.Objects;
 final class BoshScriptsH {
     private BoshScriptsH() {}
 
-    private static final String ACTIVATED = "bosh_scale_turn", DYSTOPIA = "bosh_dystopia";
+    private static final String ACTIVATED = "bosh_scale_turn", DYSTOPIA = "bosh_dystopia",
+            AEGAION_ATK = "bosh_aegaion_atk", HARMATTAN_LEVELS = "bosh_harmattan";
     
 
     static void register(CardScriptRegistry r) {
@@ -330,6 +331,9 @@ final class BoshScriptsH {
 
         // Aegaion the Sea Castrum
         card(r, 10678778L,
+                on("aegaion_reset", EffectType.CONTINUOUS).onEvent(EventListener.evenIfNegated((ctx, e) -> {
+                    if (ctx.effectsNegated(ctx.source())) ctx.dropOwnFinalStats(ctx.cardCounter(ctx.source(), AEGAION_ATK));
+                })),
                 on("aegaion_banish", EffectType.QUICK).hardOncePerTurn()
                         .condition(ctx -> monsterUp(ctx.source()) && ctx.canBanish() && !hiddenExtra(ctx).isEmpty())
                         .resolve(ctx -> {
@@ -337,8 +341,10 @@ final class BoshScriptsH {
                             if (pool.isEmpty()) return;
                             CardInstance c = pool.get(ctx.randomIndex(pool.size()));
                             ctx.banish(c);
-                            if (c.zone() == ZoneType.BANISHED && monsterUp(ctx.source()))
-                                ctx.setFinalAtk(ctx.source(), Math.max(0, c.data.monster().atk()));
+                            if (c.zone() != ZoneType.BANISHED || !monsterUp(ctx.source())) return;
+                            int atk = Math.max(0, c.data.monster().atk());
+                            ctx.setCardCounter(ctx.source(), AEGAION_ATK, atk);
+                            ctx.setFinalAtk(ctx.source(), atk);
                         }),
                 on("aegaion_return", EffectType.QUICK).hardOncePerTurn().destroysTargets()
                         .threatensMonsters(MonsterThreat.ANY_MONSTER)
@@ -463,6 +469,13 @@ final class BoshScriptsH {
                     if (e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && ctx.summonedByOwnProcedure(ctx.source()))
                         ctx.markUsedOncePerDuel(harmattanWay(ctx));
                 }),
+                on("harmattan_reset", EffectType.CONTINUOUS).onEvent(EventListener.evenIfNegated((ctx, e) -> {
+                    int added = ctx.cardCounter(ctx.source(), HARMATTAN_LEVELS);
+                    if (added == 0 || !ctx.effectsNegated(ctx.source())) return;
+                    ctx.setCardCounter(ctx.source(), HARMATTAN_LEVELS, 0);
+                    ctx.setCardCounter(ctx.source(), EffectContext.LEVEL_COUNTER,
+                            ctx.cardCounter(ctx.source(), EffectContext.LEVEL_COUNTER) - added);
+                })),
                 on("harmattan", EffectType.TRIGGER).optional().canMissTiming().allowedInDamageStep()
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid
                                 && s.type() != SummonType.FLIP)
@@ -470,9 +483,10 @@ final class BoshScriptsH {
                                 && Filters.isArchetype(c, "Blackwing") && ctx.level(c) > 0))
                         .resolve(ctx -> {
                             CardInstance self = ctx.source(), t = ctx.target(0);
-                            if (monsterUp(self) && ctx.isStillValidTarget(t) && monsterUp(t))
-                                ctx.setCardCounter(self, EffectContext.LEVEL_COUNTER,
-                                        ctx.cardCounter(self, EffectContext.LEVEL_COUNTER) + ctx.level(t));
+                            if (!monsterUp(self) || !ctx.isStillValidTarget(t) || !monsterUp(t)) return;
+                            int gain = ctx.level(t);
+                            ctx.setCardCounter(self, HARMATTAN_LEVELS, ctx.cardCounter(self, HARMATTAN_LEVELS) + gain);
+                            ctx.setCardCounter(self, EffectContext.LEVEL_COUNTER, ctx.cardCounter(self, EffectContext.LEVEL_COUNTER) + gain);
                         }));
 
         // Mistaken Accusation

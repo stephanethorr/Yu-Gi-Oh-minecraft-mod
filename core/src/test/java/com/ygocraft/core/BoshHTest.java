@@ -504,4 +504,102 @@ class BoshHTest {
         d.settle();
         assertNotEquals(ZoneType.MONSTER_ZONE, zone(d, steel), "1000 ATK contre 800 ATK");
     }
+
+    // ------------------------------------------------------------------ cas limites
+
+    @Test
+    void utopiaTheLightningIsXyzSummonedWithThreeLevelFiveLightsAndSilencesTheOpponent() {
+        RealDuel d = duel();
+        CardInstance a = d.monster("Cyber Dragon", 0), b = d.monster("Cyber Dragon", 0), c = d.monster("Cyber Dragon", 0);
+        CardInstance lightning = extra(d, "Number S39: Utopia the Lightning", 0);
+        d.ok(0, new Action.ProcedureSummon(lightning.uid, List.of(a.uid, b.uid, c.uid), Action.ANY_ZONE));
+        resolve(d);
+        CardInstance foe = d.monster("Beaver Warrior", 1);
+        CardInstance force = d.setCard("Mirror Force", 1);
+        d.advanceTo(4, Phase.MAIN1);
+        d.advanceTo(5, Phase.MAIN1);
+        attack(d, lightning, foe);
+        d.windowFor(1);
+        assertTrue(d.offer(1, force).isEmpty(), "l'adversaire ne peut rien activer pendant ce combat");
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, foe));
+    }
+
+    @Test
+    void dystopiaIsUnaffectedForTheRestOfTheBattle() {
+        RealDuel d = duel();
+        CardInstance dys = d.hand("Dystopia the Despondent", 0);
+        CardInstance a = d.monster("Kuriboh", 0), b = d.monster("Kuriboh", 0), c = d.monster("Kuriboh", 0), e = d.monster("Kuriboh", 0);
+        procedure(d, 0, dys, a, b, c, e);
+        CardInstance foe = d.monster("Beaver Warrior", 1);
+        CardInstance force = d.setCard("Mirror Force", 1);
+        d.advanceTo(4, Phase.MAIN1);
+        d.advanceTo(5, Phase.MAIN1);
+        attack(d, dys, foe);
+        d.windowFor(1);
+        d.activate(1, force);                    // Miroir de force d'abord : Dystopia répond par-dessus
+        d.windowFor(0);
+        d.activate(0, dys, "despair");
+        d.choose(d.e.state().player(0).graveyard().getFirst());
+        resolve(d);
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, dys));
+    }
+
+    @Test
+    void rainGoatProtectsAPendulumScale() {
+        RealDuel d = duel();
+        CardInstance girl = scale(d, "Performapal Trump Girl", 0);
+        CardInstance goat = d.hand("Performapal Rain Goat", 0);
+        d.activate(0, goat, "rain_guard", girl);
+        resolve(d);
+        CardInstance typhoon = d.hand("Mystical Space Typhoon", 0);
+        d.activate(0, typhoon, girl);
+        resolve(d);
+        assertTrue(inPendulum(d, girl));
+    }
+
+    @Test
+    void harmattanAndAegaionLoseTheirGainsWhenNegated() {
+        RealDuel d = duel();
+        CardInstance gale = d.monster("Blackwing - Gale the Whirlwind", 0);
+        CardInstance harmattan = d.hand("Blackwing - Harmattan the Dust", 0);
+        CardInstance aegaion = d.monster("Aegaion the Sea Castrum", 0);
+        extra(d, "Gaia the Dragon Champion", 1);
+        normal(d, 0, harmattan);
+        fire(d, harmattan, gale);
+        resolve(d);
+        d.activate(0, aegaion, "aegaion_banish");
+        resolve(d);
+        assertEquals(5, level(d, harmattan));
+        assertEquals(2600, d.atk(aegaion));
+        CardInstance drain = d.setCard("Skill Drain", 1);
+        d.advanceTo(4, Phase.MAIN1);
+        d.activate(1, drain);
+        resolve(d);
+        assertEquals(2, level(d, harmattan));
+        assertEquals(0, d.atk(aegaion));
+    }
+
+    @Test
+    void redEyesRetroAnswersAnOpposingAttackButNotMyOwnAttack() {
+        RealDuel d = duel();
+        CardInstance retro = d.hand("Red-Eyes Retro Dragon", 0);
+        CardInstance wyvern = d.monster("Red-Eyes Wyvern", 0);
+        CardInstance foe = d.monster("Blue-Eyes White Dragon", 1);
+        attack(d, wyvern, foe);
+        resolve(d);
+        assertEquals(ZoneType.HAND, zone(d, retro), "destruit en attaquant");
+
+        d = duel();
+        retro = d.hand("Red-Eyes Retro Dragon", 0);
+        wyvern = d.monster("Red-Eyes Wyvern", 0);
+        foe = d.monster("Blue-Eyes White Dragon", 1);
+        d.advanceTo(4, Phase.MAIN1);
+        attack(d, foe, wyvern);
+        d.passAll();
+        fire(d, retro);
+        resolve(d);
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, retro));
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, wyvern));
+    }
 }
