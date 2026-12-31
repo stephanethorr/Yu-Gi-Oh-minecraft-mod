@@ -40,6 +40,7 @@ class CoreETest {
         d.passAll();
         assertFalse(d.offer(0, x, "pend_xiang_rank").isPresent(), "une fois par tour");
         d.e.state().moveCard(x, ZoneType.GRAVEYARD, 0, -1);             // « even if this card leaves the field »
+        assertTrue(d.e.xyzOptions(0).stream().anyMatch(o -> o.extraUid() == utopia.uid), "le client surligne le Xyz");
         procedure(d, 0, utopia, cow, celt);
         d.passAll();
         assertEquals(ZoneType.MONSTER_ZONE, at(d, utopia));
@@ -81,6 +82,24 @@ class CoreETest {
         assertFalse(d.offer(0, x, "xiang_negate").isPresent());
         d.advanceTo(3, Phase.MAIN1);
         assertFalse(d.e.isNegated(vailo.uid));
+    }
+
+    @Test
+    void xiangkeNegatesAnEffectAlreadyOnTheChain() {
+        RealDuel d = turn(2);
+        emptyHand(d, 0);
+        emptyHand(d, 1);
+        CardInstance x = d.monster("Xiangke Magician", 0), faith = d.monster("Magician of Faith", 1, DOWN),
+                hole = d.grave("Dark Hole", 1);
+        d.ok(1, new Action.FlipSummon(faith.uid));
+        for (int i = 0; i < 5 && d.decision() instanceof com.ygocraft.engine.decision.PendingDecision.RespondWindow w; i++)
+            d.ok(w.player(), new Action.Pass());
+        var t = (com.ygocraft.engine.decision.PendingDecision.PlaceTrigger) d.decision();
+        d.ok(1, new Action.Activate(faith.uid, t.trigger().effectKey(), List.of(hole.uid)));
+        d.windowFor(0);
+        d.activate(0, x, "xiang_negate", faith);
+        run(d);
+        assertEquals(ZoneType.GRAVEYARD, at(d, hole), "effet Flip annulé");
     }
 
     @Test
@@ -156,6 +175,8 @@ class CoreETest {
     void lusterIsOnlyMaterialForDracoslayers() {
         RealDuel d = main();
         CardInstance luster = d.monster("Luster Pendulum, the Dracoslayer", 0), celt = d.monster("Celtic Guardian", 0);
+        assertFalse(com.ygocraft.engine.summon.MaterialRules.fusionMaterial(RealDuel.card("Five-Headed Dragon"), luster.data), "pas de Fusion");
+        assertTrue(com.ygocraft.engine.summon.MaterialRules.fusionMaterial(RealDuel.card("Five-Headed Dragon"), RealDuel.card("Blue-Eyes White Dragon")));
         assertFalse(tryProcedure(d, 0, extra(d, "Stardust Dragon", 0), luster, celt), "pas de Synchro");
         assertFalse(tryProcedure(d, 0, extra(d, "Number 39: Utopia", 0), luster, celt), "pas de Xyz");
         CardInstance templar = d.monster("Igknight Templar", 0), ignister = extra(d, "Ignister Prominence, the Blasting Dracoslayer", 0);

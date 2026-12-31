@@ -5339,7 +5339,7 @@ public final class DuelEngine {
         CardInstance ur = state.card(sourceUid);                                                // Machine Lord Ur
         if (ur != null && player != ur.controller() && restricted(ur, EffectParts.RestrictionKind.OPPONENT_TAKES_NO_DAMAGE_FROM)) return;
         if (damageBlocked(player, state.card(sourceUid), true)) return;                                          // Spirit Barrier
-        if (damageToLp(player, false)) { if (amount > 0 && !noBattleDamage[player]) changeLp(player, amount); return; }   // Rainbow Life
+        if (damageToLp(player, false)) { if (amount > 0 && !noBattleDamage[player] && !shruggedOff(player, amount)) changeLp(player, amount); return; }   // Rainbow Life
         if (halvedBattleDamage[player] || halvedBattleTurn[player] == state.turnNumber() || halvedAllDamage[player] == state.turnNumber()) amount /= 2;
         if (pendingAttack != null) amount = halvedForOwn(player, amount, state.card(pendingAttack[0]),
                 pendingAttack[1] == Action.DeclareAttack.DIRECT ? null : state.card(pendingAttack[1]));
@@ -10861,6 +10861,7 @@ public final class DuelEngine {
                     || state.player(player).monsters().stream().anyMatch(m -> m.isFaceUp()
                             && restricted(m, EffectParts.RestrictionKind.REFLECTS_OPPONENT_EFFECT_DAMAGE))))
                 player = controller;                                  // Dragon Knight Draco-Equiste, Extra Veiler, Number 14
+            if (shruggedOff(player, amount)) return;                              // Trapeze Magician : ni dommage, ni LP à la place
             if (damageToLp(player, true)) { changeLp(player, amount); return; }
             if (damageBecomesCounter(player)) return;
             if (halvedEffectDamage[player] == state.turnNumber()) amount = (amount + 1) / 2;

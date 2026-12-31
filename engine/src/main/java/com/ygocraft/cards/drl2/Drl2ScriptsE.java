@@ -58,9 +58,15 @@ final class Drl2ScriptsE {
             return;
         }
         if (!ctx.takeControl(c, null)) return;
-        int life = c.incarnation();
+        giveBackAtEndPhase(ctx, c, c.incarnation(), from, ctx.controller());
+    }
+
+    /** Si ce n'est pas encore « votre » End Phase (tour sauté), on attend le tour suivant. */
+    private static void giveBackAtEndPhase(EffectContext ctx, CardInstance c, int life, int from, int me) {
         ctx.atEndPhaseOfTurn(ctx.state().turnNumber() + 1, next -> {
-            if (c.incarnation() == life && c.zone() == ZoneType.MONSTER_ZONE && c.controller() != from) next.giveControl(c, from);
+            if (c.incarnation() != life || c.zone() != ZoneType.MONSTER_ZONE || c.controller() == from) return;
+            if (next.state().turnPlayer() == me) next.giveControl(c, from);
+            else giveBackAtEndPhase(next, c, life, from, me);
         });
     }
 
