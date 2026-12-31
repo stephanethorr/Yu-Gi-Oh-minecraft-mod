@@ -20,4 +20,18 @@ class BoshVTest {
             assertFalse(Filters.isArchetype(c, "Magician"), name);
         }
     }
+
+    /** « negate the activation, and if you do, destroy that card » : aussi pour un effet activé depuis la main. */
+    @Test
+    void solemnStrikeDestroysTheCardOfAHandEffect() {
+        RealDuel d = main();
+        CardInstance strike = d.setCard("Solemn Strike", 1);
+        CardInstance vassal = d.hand("Landrobe the Rock Vassal", 0);
+        CardInstance foe = d.monster("Gemini Elf", 1);
+        d.activate(0, vassal, foe);
+        d.windowFor(1);
+        d.activate(1, strike);
+        d.settle();
+        assertEquals(com.ygocraft.engine.state.ZoneType.GRAVEYARD, TdgsKit.zone(d, vassal));
+    }
 }
