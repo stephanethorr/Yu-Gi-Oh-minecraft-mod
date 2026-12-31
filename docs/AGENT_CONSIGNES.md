@@ -36,7 +36,8 @@ Chaque aller-retour relit tout ton contexte : groupe les commandes et les lectur
   `ClientCardData` ; procédures = marqueurs `PROCEDURE` / `PROCEDURE_BLOCKED` (nouveau marqueur = glyphe + en_us + fr_fr).
 - Fuzz du lot dans SA classe (`<Set><lettre>FuzzTest`, moins de 60 s). Un test ne lit jamais `docs/worklists`.
 - Avant de pousser : PAS la suite complète (le chef et l'agent de vérification la lancent). Lance tes classes + les gardes
-  qui ont déjà cassé : `CardTextAuditTest`, `EffectLabelsTest`, `TokenDisplayTest`, `LobDataAndBotTest`
+  qui ont déjà cassé : `CardTextAuditTest`, `EffectLabelsTest`, `TokenDisplayTest`, `LobDataAndBotTest`, `FidGapsGTest`, `CrossChecksTest`,
+  `DeckSendCoverageTest`
   (`tools/local-test.sh --select-class …`) ; `tools/mod-compile.sh` si `mod/` change.
   PATH=/usr/lib/jvm/java-25-openjdk-amd64/bin (apt-get install openjdk-25-jdk-headless junit5 si absent).
 - Ne touche PAS : ROADMAP, ordre_chronologique, banlist, pending-scripts.txt. Ne pousse JAMAIS sur main,
@@ -75,3 +76,6 @@ Pièges vus sur PRIO :
 - Un déclencheur optionnel est proposé AUSSI en Damage Step : « except during the Damage Step » = tester `battleStep()` dans le `when`.
 - `destroyedOnFieldByOpponentThisTurn` est faux dans le `when` d'un Piège en réponse : lire `SentByEffect`.
 - Un Xyz posé par un test n'est pas « properly summoned » (`summonedMonster`). Une question en End Phase différée passe par `applyOutsideChain`.
+
+Pièges vus sur CORE : `restrictThisTurn` d'un genre que le moteur ne lit que sur les cartes du Terrain ne bloque RIEN : vérifier
+que le genre est lu dans `floatingRestrictions`, et `d.settle()` avant un « refusé » (une fenêtre ouverte refuse pour une autre raison).

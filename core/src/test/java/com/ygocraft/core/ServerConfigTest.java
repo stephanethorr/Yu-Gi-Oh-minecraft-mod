@@ -155,6 +155,8 @@ class ServerConfigTest {
             assertEquals(1, c.banlist().maxCopies(54447022L, 3), "Soul Charge limitée");
             assertEquals(1, c.banlist().maxCopies(33746252L, 3), "Majesty's Fiend limitée (blocage)");
             assertEquals(1, c.banlist().maxCopies(47594939L, 3), "And the Band Played On limitée (blocage)");
+            assertEquals(1, c.banlist().maxCopies(7394770L, 3), "Brilliant Fusion limitée");
+            assertEquals(1, c.banlist().maxCopies(67616300L, 3), "Chicken Game limitée");
         }
     }
 

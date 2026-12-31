@@ -44,6 +44,9 @@ script (Extra Deck compris). Les tests `<Set>ScriptCoverageTest` comptent mainte
         animations d'attaque / destruction des hologrammes et fluidité, duel Pendule, champions d'arène, sons (volume, choix),
         Royaume des Ombres (spectres, duel « Légende », coffre ouvert, test à deux graines manquant).
 
+30. [ ] **Texte français des effets Pendule resté en anglais** (données de l’API, `cards/*.json`, une quinzaine d’extensions) :
+        trouver une source française (Yugipedia…) ; le reste du texte est traduit.
+
 ## Tests (comment tout vérifier)
 
 - `./gradlew :engine:test :core:test` : tout (rapide, sans Minecraft).
@@ -58,6 +61,7 @@ script (Extra Deck compris). Les tests `<Set>ScriptCoverageTest` comptent mainte
   compilé que par la CI GitHub.
 
 ## Journal
+- 2026-12-31 : 8 agents de cartes (145 cartes) + 1 vérificateur : JUMP 07/2015 → CORE (CROS AE, DRL2) ; Brilliant Fusion et Chicken Game limitées ; interdictions « ce tour » jamais lues corrigées (3 cartes), nom d’une carte renommée affiché. REPRISE : première ligne de `ordre_chronologique.md` (SDSE).
 - 2026-12-30 : 8 agents cloud (158 cartes) + vérification (9 bugs) : WSUP → DPBC ; non créés (règle 16) : CROS Sneak Peek, Dark Legion, Saber Force, SP15 ; Rhongomyniad et Lose 1 Turn limitées. REPRISE : première ligne de `ordre_chronologique.md` (JUMP 07/2015).
 - 2026-12-30 : CI « mod » découpée (32 → ~20 min) ; add-ons (socle, case 26) ; 8 agents cloud (163 cartes) + vérification : SECE → PGL2 ; non créés (règle 16) : SECE SE, DEM2 ; Nekroz of Trishula / Brionac et Masked HERO Dark Law limités. REPRISE : première ligne de `ordre_chronologique.md` (WSUP).
 - 2026-12-30 : 6 agents cartes (109) + Pendule en duel réel + vérification : JUMP 11/2014 → Astral Pack Six ; puis, à la demande du propriétaire, un agent par fonction : carrière solo, champions d'arène, tutoriel, sons, replay, défis, hologrammes, lieux, biomes, Royaume des Ombres, niveau « Légende ». REPRISE : case 26 (add-ons) et première ligne de `ordre_chronologique.md` (SECE).
@@ -67,4 +71,3 @@ script (Extra Deck compris). Les tests `<Set>ScriptCoverageTest` comptent mainte
 - 2026-12-27 : 6 agents cloud (102 cartes) + vérification + écarts + refonte graphique « Tombeau du Pharaon » + types interdits (`/ygo config`) : SHSP → LVAL Sneak Peek ; non créés (règle 16) : CT10 vague 2, YSKR, YSYR, DL17, WGRT, BPW2 ; cap étendu à toutes les cartes. REPRISE : première ligne de `ordre_chronologique.md` (LVAL).
 - 2026-12-26 : 6 agents cloud (116 cartes) + 1 vérificateur : JOTL → promo JUMP 09/2013 (SDBE, AP03, LC04, LCJW) ; non créé (règle 16) : CT10 vague 1 ; Flying "C" limitée ; 1 écart de moteur nouveau (déclencheurs de combat). REPRISE : première ligne de `ordre_chronologique.md` (SHSP), après l'écart de la Damage Step.
 - 2026-12-26 : 8 agents cloud (165 cartes) + joueur / écran / fidélité : YF04 → Number Hunters (LTGY, HA07, AP02, YS13) ; non créés (règle 16) : BP02, DL16 ; Dragons Dirigeants (4 grands) et Spellbook of Judgment interdits, petits Dirigeants et Mind Drain limités ; attaque par glisser depuis la Main Phase 1 ; Duel Terminal / Duelist Pack / Hidden Arsenal hors des coffres. REPRISE : première ligne de `ordre_chronologique.md` (JOTL).
-- 2026-12-26 : 8 agents cloud (270 cartes) + joueur ×2 / écran / fidélité + écarts : ABYR → Cosmo Blazer (AP01, DT07b, SDOK, ZTIN, promos) ; non créés (règle 16) : ABYR SE, DL15, CT09 vague 2.5, SP13, CBLZ SE ; Ophion interdit, Abyss Dweller / Spellbook of Fate / Tiger King / Unification limités ; CI sur 5 machines. REPRISE : première ligne de `ordre_chronologique.md` (YF04).
