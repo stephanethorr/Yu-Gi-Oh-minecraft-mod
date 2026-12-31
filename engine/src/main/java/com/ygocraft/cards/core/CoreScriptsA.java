@@ -39,6 +39,7 @@ final class CoreScriptsA {
 
         // Wavering Eyes
         r.register(SimpleScript.of(WAVERING_EYES, on("activate", EffectType.CARD_ACTIVATION).destroysSpellTraps(ctx -> !scales(ctx).isEmpty())
+                .inflictsDamage((ctx, p) -> p == ctx.opponent())
                 .condition(ctx -> !scales(ctx).isEmpty())
                 .resolve(CoreScriptsA::wavering).build()));
 

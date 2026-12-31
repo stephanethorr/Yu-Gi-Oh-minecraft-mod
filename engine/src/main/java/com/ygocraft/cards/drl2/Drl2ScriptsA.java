@@ -237,7 +237,8 @@ final class Drl2ScriptsA {
 
         // Mirror Force Dragon
         script(r, 84687358L, onlyWith(FANG),
-                on("reflect", EffectType.TRIGGER).optional().destroysTargets()
+                on("reflect", EffectType.TRIGGER).optional().destroysTargets().threatensMonsters(EffectParts.MonsterThreat.ANY_MONSTER)
+                        .destroysSpellTraps(ctx -> !opposing(ctx).isEmpty())
                         .when((ctx, e) -> up(ctx.source()) && (attackOnMine(ctx, e) || targetingMine(ctx, e)))
                         .condition(ctx -> !opposing(ctx).isEmpty())
                         .resolve(ctx -> ctx.destroyAll(opposing(ctx))).build());
@@ -319,7 +320,7 @@ final class Drl2ScriptsA {
     }
 
     private static void summonFusion(EffectContext ctx, List<CardInstance> fusions) {
-        var ok = fusions.stream().filter(c -> c.zone() == ZoneType.EXTRA_DECK && ctx.canBeSpecialSummoned(c)).toList();
+        var ok = fusions.stream().filter(c -> c.zone() == ZoneType.EXTRA_DECK && ctx.canBeSpecialSummonedProperly(c)).toList();
         if (ok.isEmpty()) return;
         CardInstance f = ctx.select("ygocraft.select.special_summon", ok, 1, 1).getFirst();
         ctx.then();

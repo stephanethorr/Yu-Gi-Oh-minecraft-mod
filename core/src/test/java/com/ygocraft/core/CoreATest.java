@@ -44,8 +44,8 @@ class CoreATest {
         RealDuel d = turn(3);
         CardInstance eyes = d.hand("Wavering Eyes", 0);
         assertFalse(d.canUse(0, eyes), "aucune carte en Zone Pendule");
-        CardInstance s1 = scaled(d, 0, "Dragoons of Draconia", 0), s2 = scaled(d, 0, "Flash Knight", 4);
-        CardInstance s3 = scaled(d, 1, "Dragoons of Draconia", 0), s4 = scaled(d, 1, "Flash Knight", 4);
+        CardInstance s1 = scaled(d, 0, "Dragoons of Draconia", 5), s2 = scaled(d, 0, "Flash Knight", 6);
+        CardInstance s3 = scaled(d, 1, "Dragoons of Draconia", 5), s4 = scaled(d, 1, "Flash Knight", 6);
         CardInstance search = d.deck("Flash Knight", 0), more = d.deck("Wavering Eyes", 0);
         CardInstance victim = d.monster("Luster Dragon", 1);
         d.activate(0, eyes);
@@ -65,7 +65,7 @@ class CoreATest {
     void waveringEyesWithOneScaleOnlyBurns() {
         RealDuel d = turn(3);
         CardInstance eyes = d.hand("Wavering Eyes", 0);
-        scaled(d, 1, "Flash Knight", 0);
+        scaled(d, 1, "Flash Knight", 5);
         CardInstance search = d.deck("Flash Knight", 0);
         d.activate(0, eyes);
         d.passAll();
@@ -76,23 +76,30 @@ class CoreATest {
     @Test
     void chickenGameProtectsTheLowestAndEitherPlayerMayPayOnce() {
         RealDuel d = turn(3);
+        CardInstance hitter = d.monster("Luster Dragon", 0);
+        attack(d, hitter, null);
+        d.passAll();
+        d.settle();
+        assertEquals(6100, lp(d, 1));
+        d.ok(0, new Action.NextPhase());
+        d.settle();
         CardInstance game = d.hand("Chicken Game", 0);
         d.activate(0, game);
         d.passAll();
         CardInstance bolt = d.hand("Ookazi", 0);
-        d.e.state().player(1).setLifePoints(4000);
         d.activate(0, bolt);
         d.passAll();
-        assertEquals(4000, lp(d, 1), "le plus faible ne subit aucun dommage");
-        d.e.state().player(1).setLifePoints(8000);
+        assertEquals(6100, lp(d, 1), "le plus faible ne subit aucun dommage");
         var offer = d.offer(0, game).orElseThrow();
         assertNotNull(offer);
+        CardInstance jar = d.setCard("Jar of Greed", 1);
+        jar.setTurnPlaced(0);
         d.activate(0, game);
-        assertTrue(d.decision() instanceof PendingDecision.SelectCards, "le choix, sans réponse possible");
+        assertTrue(!(d.decision() instanceof PendingDecision.RespondWindow w) || w.activatable().isEmpty(), "aucune réponse possible : " + d.decision());
         option(d, 2);
         d.passAll();
         assertEquals(7000, lp(d, 0));
-        assertEquals(9000, lp(d, 1));
+        assertEquals(7100, lp(d, 1));
         assertFalse(d.canUse(0, game), "1 par tour");
         d.advanceTo(4, Phase.MAIN1);
         assertTrue(d.canUse(1, game), "le joueur du tour, même s'il n'est pas le propriétaire");
@@ -106,23 +113,38 @@ class CoreATest {
     void tatsunokoUsesOneHandMonsterOnlyWhenSynchroSummoned() {
         RealDuel d = turn(3);
         CardInstance tatsunoko = extra(d, "Tatsunoko", 0);
-        CardInstance tuner = d.monster("Junk Synchron", 0), other = d.monster("Kuriboh", 0);
+        CardInstance tuner = d.monster("Flamvell Guard", 0), other = d.monster("Larvae Moth", 0);
         d.synchro(0, tatsunoko, tuner, other);
         d.settle();
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, tatsunoko));
-        CardInstance big = extra(d, "Stardust Dragon", 0);
-        CardInstance tuner2 = d.monster("Junk Synchron", 0);
-        CardInstance hand = d.hand("Kuriboh", 0);
-        assertNull(d.whySynchro(big, tuner2, tatsunoko, hand), "3 + 3 + 1 ≠ 8 : niveau lu");
+        CardInstance big = extra(d, "Black Rose Dragon", 0);
+        CardInstance hand = d.hand("Celtic Guardian", 0);
+        d.synchro(0, big, tatsunoko, hand);                   // Tatsunoko (Syntoniseur 3) + 1 monstre de la main (4) = 7
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, big));
+        assertEquals(ZoneType.GRAVEYARD, zone(d, hand));
+    }
+
+    @Test
+    void tatsunokoNotSynchroSummonedGivesNoHandMaterial() {
+        RealDuel d = turn(3);
+        CardInstance t = d.summonedMonster("Tatsunoko", 0);
+        CardInstance hand = d.hand("Celtic Guardian", 0);
+        CardInstance big = extra(d, "Black Rose Dragon", 0);
+        assertFalse(d.submit(0, new Action.ProcedureSummon(big.uid, java.util.List.of(t.uid, hand.uid), Action.ANY_ZONE)).accepted());
     }
 
     @Test
     void tatsunokoIgnoresOtherMonsterEffects() {
         RealDuel d = turn(3);
         CardInstance t = d.summonedMonster("Tatsunoko", 0);
-        CardInstance bre = d.summonedMonster("Breaker the Magical Warrior", 1);
-        assertFalse(d.e.effectiveAtk(t) == 0);
-        assertNotNull(bre);
+        d.advanceTo(4, Phase.MAIN1);
+        CardInstance force = d.monster("Exiled Force", 1);
+        d.activate(1, force, t);
+        d.passAll();
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, force), "coût payé");
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, t), "insensible aux effets des autres monstres");
     }
 
     @Test

@@ -24,7 +24,7 @@ class Drl2ATest {
     // ------------------------------------------------------------------ Legendary Knights
 
     @Test
-    void criteasBanishesASpellWhenSummonedAndSetsATrapThatWorksAtOnce() {
+    void critiasBanishesASpellWhenSummonedAndSetsATrapThatWorksAtOnce() {
         RealDuel d = turn(3);
         CardInstance critias = d.hand(CRITIAS, 0);
         assertFalse(tryNormal(d, 0, critias), "jamais Invoqué Normalement");
@@ -36,22 +36,30 @@ class Drl2ATest {
         d.activate(0, heart);
         pick(d, warrior);
         d.passAll();
-        d.settle();
+        pick(d, d.e.state().player(0).graveyard().stream().filter(c -> c.data.name().equals("The Eye of Timaeus")).findFirst().orElseThrow());
+        pick(d, critias);
+        option(d, 0);
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, critias));
+        fire(d, critias, field);
+        d.passAll();
+        assertEquals(ZoneType.BANISHED, zone(d, field), "bannit la Magie face recto");
     }
 
     @Test
     void critiasSetsATrapFromTheGraveyardWhenTargetedAndCanUseItThisTurn() {
         RealDuel d = turn(2);
         CardInstance critias = d.summonedMonster(CRITIAS, 0);
-        CardInstance trap = d.grave("Mirror Force", 0);
-        CardInstance foe = d.summonedMonster("Blue-Eyes White Dragon", 1);
+        CardInstance trap = d.grave("Jar of Greed", 0);
+        CardInstance foe = d.summonedMonster("Luster Dragon", 1);
         d.advanceTo(4, Phase.MAIN1);
         attack(d, foe, critias);
         fire(d, critias, trap);
         d.passAll();
         assertEquals(ZoneType.SPELL_TRAP_ZONE, zone(d, trap));
         assertFalse(now(d, trap).isFaceUp());
+        d.settle();
+        d.ok(1, new Action.NextPhase());
+        d.windowFor(0);
         assertTrue(d.canUse(0, trap), "activable le tour où il est posé");
     }
 
@@ -78,6 +86,28 @@ class Drl2ATest {
     }
 
     @Test
+    void hermosCanUseTheCopiedEffectAndLosesItsOwn() {
+        RealDuel d = turn(2);
+        CardInstance hermos = d.summonedMonster(HERMOS, 0);
+        CardInstance dead = d.grave("Exiled Force", 0);
+        CardInstance other = d.grave("Exiled Force", 0);
+        CardInstance foe = d.summonedMonster("Luster Dragon", 1);
+        d.advanceTo(4, Phase.MAIN1);
+        attack(d, foe, hermos);
+        fire(d, hermos, dead);
+        d.passAll();
+        d.settle();
+        CardInstance second = d.summonedMonster("Celtic Guardian", 1);
+        d.advanceTo(5, Phase.MAIN1);
+        assertTrue(d.canUse(0, hermos), "l'effet d'Exiled Force est proposé sur Hermos");
+        d.activate(0, hermos, second);
+        d.passAll();
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, second));
+        assertNotNull(other);
+    }
+
+    @Test
     void theKnightOfDestinyComesByContactFusionOnlyAndIsUnaffected() {
         RealDuel d = turn(3);
         CardInstance knight = extra(d, KNIGHT, 0);
@@ -96,7 +126,7 @@ class Drl2ATest {
     void theKnightOfDestinyMatchesTheHighestAtkAndReturnsTheKnights() {
         RealDuel d = turn(3);
         CardInstance knight = d.summonedMonster(KNIGHT, 0);
-        CardInstance foe = d.summonedMonster("Blue-Eyes White Dragon", 1);
+        CardInstance foe = d.monster("Blue-Eyes White Dragon", 1, DEF);
         attack(d, knight, foe);
         for (int i = 0; i < 20 && !d.canUse(0, knight); i++) d.ok(((PendingDecision.RespondWindow) d.decision()).player(), new Action.Pass());
         d.activate(0, knight);
@@ -184,6 +214,7 @@ class Drl2ATest {
         CardInstance big = d.summonedMonster("Blue-Eyes White Dragon", 1), small = d.monster("Celtic Guardian", 1);
         CardInstance handBig = d.hand("Luster Dragon", 1), handSmall = d.hand("Kuriboh", 1);
         CardInstance top = d.deck("Dark Magician", 1);
+        java.util.List.copyOf(d.e.state().player(1).deck()).stream().filter(c -> c != top).forEach(c -> d.e.state().moveCard(c, ZoneType.GRAVEYARD, 1, -1));
         d.activate(0, fang);
         d.passAll();
         d.settle();
@@ -217,7 +248,7 @@ class Drl2ATest {
         attack(d, mate, null);
         d.passAll();
         d.settle();
-        assertEquals(8000 - 1800 - (1800 - 300) - (1800 - 800) > 0, lp(d, 1) < 8000);
+        assertEquals(8000 - 1500 - 1000 - 1800, lp(d, 1), "3 attaques : Kuriboh, Mystical Elf (800), directe");
     }
 
     @Test
@@ -315,7 +346,7 @@ class Drl2ATest {
         CardInstance warrior = d.hand("Celtic Guardian", 0);
         CardInstance cannon = extra(d, "Rocket Hermos Cannon", 0);
         CardInstance holder = d.monster("Luster Dragon", 0);
-        CardInstance wall = d.monster("Mystical Elf", 1, DEF);
+        CardInstance wall = d.monster("Kuriboh", 1, DEF);
         d.activate(0, claw);
         d.passAll();
         d.settle();
@@ -324,11 +355,11 @@ class Drl2ATest {
         attack(d, holder, wall);
         d.passAll();
         d.settle();
-        assertTrue(lp(d, 1) > 7999 - 0 && lp(d, 1) == 8000, "1900 contre DEF 2000 : pas de dommages");
+        assertEquals(8000 - 1700, lp(d, 1), "dommages perçants : 1900 - 200");
         attack(d, holder, null);
         d.passAll();
         d.settle();
-        assertEquals(8000 - 1900, lp(d, 1), "seconde attaque");
+        assertEquals(8000 - 1700 - 1900, lp(d, 1), "seconde attaque");
     }
 
     @Test
