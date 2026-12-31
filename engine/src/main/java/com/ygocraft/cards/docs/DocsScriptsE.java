@@ -400,8 +400,7 @@ final class DocsScriptsE {
     private static void reload(CardScriptRegistry r) {
         CardFilter inHand = (ctx, c) -> c.zone() == ZoneType.HAND && c.owner == ctx.controller() && pendulum(c);
         card(r, 76751255L, on("activate", EffectType.CARD_ACTIVATION).hardOncePerTurn().drawsCards()
-                .condition(ctx -> !ctx.effectDrawsLocked(ctx.controller())
-                        && ctx.state().player(ctx.controller()).hand().stream().anyMatch(c -> inHand.test(ctx, c)))
+                .condition(ctx -> ctx.state().player(ctx.controller()).hand().stream().anyMatch(c -> inHand.test(ctx, c)))
                 .resolve(ctx -> {
                     List<CardInstance> mine = ctx.state().player(ctx.controller()).hand().stream()
                             .filter(c -> inHand.test(ctx, c)).toList();

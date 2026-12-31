@@ -180,12 +180,9 @@ class StblGSynchroTest {
         for (int i = 0; i < 10 && !d.canUse(1, droll); i++) d.settleOneForTest();
         d.activate(1, droll);
         d.settle();
-        int hand = d.handSize(0);
         d.activateAndPick(0, d.hand("Tuning", 0), t2);
         assertEquals(ZoneType.DECK, zone(d, t2));
-        d.activate(0, d.hand("Pot of Greed", 0));
-        d.settle();
-        assertEquals(hand, d.handSize(0));
+        assertFalse(d.canUse(0, d.hand("Pot of Greed", 0)), "plus de pioche : pas activable");
     }
 
     @Test

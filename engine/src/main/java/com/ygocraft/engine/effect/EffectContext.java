@@ -183,6 +183,7 @@ public interface EffectContext {
     int destroyerKind(int uid);
     /** « You cannot draw cards by card effects for the rest of this turn » (Igknight Reload). */
     void lockEffectDrawsThisTurn();
+    /** Ce joueur ne peut pas piocher par un effet en ce moment (EDOPro : {@code not IsPlayerCanDraw}). */
     boolean effectDrawsLocked(int player);
     /** Ce monstre a-t-il été Invoqué par sa propre procédure depuis la main (Gilasaurus) ? */
     boolean summonedByOwnProcedure(CardInstance c);

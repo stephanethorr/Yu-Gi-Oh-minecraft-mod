@@ -2591,7 +2591,7 @@ public final class DuelEngine {
         int tax = deckSpellTax(player, c, e);
         if (tax > 0 && deckSpells(player).size() < tax) return false;                       // Tyrant's Tantrum
         Ctx ctx = new Ctx(c, player, List.of());
-        return !searchForbidden(c, e) && e.condition().test(ctx) && payable(e, ctx) && e.targeting().isSatisfiable(ctx);
+        return !searchForbidden(c, e) && !drawForbidden(player, c, e) && e.condition().test(ctx) && payable(e, ctx) && e.targeting().isSatisfiable(ctx);
     }
 
     /** Thunder King Rai-Oh, Mistake, Deck Lockdown : un effet qui cherche (hors déclenchement obligatoire) ne s'active pas. */
@@ -2601,6 +2601,25 @@ public final class DuelEngine {
         return keys != null && keys.contains(e.key()) && voluntary
                 && (ruleActive(EffectParts.RestrictionKind.NO_SEARCH) || ruleActive(EffectParts.RestrictionKind.DECK_LOCKED))
                 || voluntary && sendsDeckToGraveyard(c, e) && cardRestrictionActive(EffectParts.RestrictionKind.NO_DECK_TO_GRAVEYARD);
+    }
+
+    /** Igknight Reload, Droll & Lock Bird, Protector of the Sanctuary : ce joueur ne peut pas piocher par un effet. */
+    private boolean effectDrawsBlocked(int p) {
+        return effectDrawLockTurn[p] == state.turnNumber() || deckToHandLockTurn == state.turnNumber()
+                || state.phase() != com.ygocraft.engine.phase.Phase.DRAW && ruleOfOpponentOf(p, EffectParts.RestrictionKind.OPPONENT_DRAWS_ONLY_IN_DRAW_PHASE);
+    }
+
+    /** Un effet de pioche (hors déclenchement obligatoire) ne s'active pas si celui qui doit piocher ne le peut pas. */
+    private boolean drawForbidden(int player, CardInstance c, EffectDefinition e) {
+        var d = com.ygocraft.engine.effect.DrawEffects.KEYS.get(c.data.id());
+        if (d == null || !d.keys().contains(e.key()) || e.type().isTriggerLike() && !e.optional()) return false;
+        return switch (d.who()) {
+            case SELF -> effectDrawsBlocked(player);
+            case OPP -> effectDrawsBlocked(1 - player);
+            case BOTH -> effectDrawsBlocked(player) || effectDrawsBlocked(1 - player);
+            case BOTH_WITH_HAND -> java.util.stream.IntStream.of(player, 1 - player)
+                    .anyMatch(p -> effectDrawsBlocked(p) && state.player(p).hand().stream().anyMatch(h -> h != c));
+        };
     }
 
     private static boolean sendsDeckToGraveyard(CardInstance c, EffectDefinition e) {
@@ -10946,7 +10965,7 @@ public final class DuelEngine {
 
         @Override public void lockEffectDrawsThisTurn() { silentMutation = true; effectDrawLockTurn[controller] = state.turnNumber(); }
 
-        @Override public boolean effectDrawsLocked(int p) { return effectDrawLockTurn[p] == state.turnNumber(); }
+        @Override public boolean effectDrawsLocked(int p) { return DuelEngine.this.effectDrawsBlocked(p); }
 
         @Override public void lockDeckToHandThisTurn() { silentMutation = true; deckToHandLockTurn = state.turnNumber(); }
         @Override public void guardFromBattle(CardInstance c, int penalty) {
@@ -11045,8 +11064,7 @@ public final class DuelEngine {
 
         @Override public void draw(int player, int count) {
             player = swapped(player);
-            if (state.phase() != com.ygocraft.engine.phase.Phase.DRAW && ruleOfOpponentOf(player, EffectParts.RestrictionKind.OPPONENT_DRAWS_ONLY_IN_DRAW_PHASE)) return;
-            if (deckToHandLockTurn == state.turnNumber() || effectDrawLockTurn[player] == state.turnNumber()) return;
+            if (DuelEngine.this.effectDrawsBlocked(player)) return;
             for (int i = 0; i < count; i++) {
                 int from = events.size();
                 boolean drawn = DuelEngine.this.draw(player);

@@ -10,7 +10,6 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
 
 Aucun (étape 22f). Corrigés depuis l’audit :
 
-- Igknight Reload : après sa résolution, une carte qui fait piocher reste activable (elle ne fait alors rien) ; EDOPro l'interdit (`IsPlayerCanDraw`) — il faudrait déclarer chaque carte de pioche.
 - **Choix d'option** dans le duel (boutons) : position Attaque / Défense proposée pour toutes les Invocations
   Spéciales — par effet (Monster Reborn, Polymerization, Elegant Egotist) et par procédure (Gate Guardian, Moths,
   Synchro, Xyz ; Lien toujours en Attaque).

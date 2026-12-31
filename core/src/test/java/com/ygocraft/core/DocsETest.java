@@ -486,10 +486,11 @@ class DocsETest {
         d.hand("Beaver Warrior", 0);
         cast(d, r, a, b);
         assertEquals(1 + 3, d.handSize(0), "2 remises, 3 piochées");
-        CardInstance pot = d.hand("Pot of Greed", 0);
-        d.activate(0, pot);
-        d.passAll();
-        assertEquals(1 + 3, d.handSize(0), "plus de pioche par effet ce tour");
+        assertFalse(d.canUse(0, d.hand("Pot of Greed", 0)), "plus de pioche par effet ce tour");
+        assertFalse(d.canUse(0, d.hand("Card Destruction", 0)), "je devrais piocher");
+        assertFalse(d.canUse(0, d.hand("Hand Destruction", 0)), "les deux piochent");
+        assertFalse(d.canUse(0, d.setCard("Jar of Greed", 0)), "Piège aussi");
+        assertFalse(d.canUse(0, d.hand("Upstart Goblin", 0)));
     }
 
     @Test

@@ -122,10 +122,7 @@ class AstBatchITest {
         d.monster("Protector of the Sanctuary", 0);
         CardInstance pot = d.hand("Pot of Greed", 1);
         d.advanceTo(2, Phase.MAIN1);
-        int hand = d.where(1, ZoneType.HAND, c -> true).size();
-        d.activate(1, pot);
-        d.settle();
-        assertEquals(hand - 1, d.where(1, ZoneType.HAND, c -> true).size(), "Pot of Greed ne pioche pas");
+        assertFalse(d.canUse(1, pot), "Pot of Greed ne peut pas être activé");
         assertEquals(1, d.where(1, ZoneType.HAND, c -> c.data.name().equals("Beaver Warrior")).stream().count() > 0 ? 1 : 0, "le tirage normal a bien eu lieu");
     }
 }
