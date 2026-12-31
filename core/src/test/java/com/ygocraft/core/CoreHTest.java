@@ -562,4 +562,99 @@ class CoreHTest {
         d.advanceTo(4, Phase.MAIN1);
         assertEquals(2500, d.atk(skull));
     }
+
+    // ------------------------------------------------------------------ cas limites
+
+    @Test
+    void mouseLockStillAllowsFrightfurFusions() {
+        RealDuel d = duel();
+        CardInstance mouse = d.monster("Fluffal Mouse", 0);
+        d.deck("Fluffal Mouse", 0);
+        d.activate(0, mouse);
+        d.choose(d.e.state().player(0).deck().stream().filter(c -> c.data.name().equals("Fluffal Mouse")).findFirst().orElseThrow());
+        d.passAll();
+        d.settle();
+        CardInstance poly = d.hand("Polymerization", 0);
+        d.hand("Edge Imp Sabres", 0);
+        d.hand("Fluffal Bear", 0);
+        extra(d, "Frightfur Wolf", 0);
+        assertTrue(d.canUse(0, poly));
+    }
+
+    @Test
+    void absorbFusionIsRefusedAfterAnotherSpecialSummon() {
+        RealDuel d = duel();
+        d.activate(0, d.hand("Monster Reborn", 0), d.grave("Summoned Skull", 0));
+        d.passAll();
+        d.settle();
+        CardInstance absorb = d.hand("Absorb Fusion", 0);
+        d.deck("Gem-Knight Tourmaline", 0);
+        assertFalse(d.canUse(0, absorb));
+    }
+
+    @Test
+    void brilliantFusionDoesNothingIfTheCardLeftBeforeResolving() {
+        RealDuel d = duel();
+        CardInstance spell = d.hand("Brilliant Fusion", 0);
+        CardInstance a = d.deck("Gem-Knight Garnet", 0);
+        d.deck("Gem-Knight Tourmaline", 0);
+        CardInstance ruby = extra(d, "Gem-Knight Ruby", 0);
+        CardInstance mst = d.setCard("Mystical Space Typhoon", 1);
+        d.activate(0, spell);
+        d.windowFor(1);
+        d.activate(1, mst, spell);
+        d.passAll();
+        d.settle();
+        assertEquals(ZoneType.EXTRA_DECK, zone(d, ruby));
+        assertEquals(ZoneType.DECK, zone(d, a));
+    }
+
+    @Test
+    void oracleNegatedTakesNormalDamage() {
+        RealDuel d = duel();
+        d.monster("D/D/D Oracle King d'Arc", 0);
+        d.activate(0, d.setCard("Skill Drain", 0));
+        d.passAll();
+        d.settle();
+        d.advanceTo(4, Phase.MAIN1);
+        d.activate(1, d.hand("Ookazi", 1));
+        d.passAll();
+        d.settle();
+        assertEquals(8000 - 1000 - 800, d.lp(0), "coût de Skill Drain puis Ookazi");
+    }
+
+    @Test
+    void kendamaStringOncePerTurnAndNotWithoutMachine() {
+        RealDuel d = duel();
+        CardInstance ken = d.summonedMonster("Hi-Speedroid Kendama", 0);
+        assertFalse(d.canUse(0, ken));
+        d.grave("Superheavy Samurai Swordsman", 0);
+        d.grave("Superheavy Samurai Swordsman", 0);
+        d.activate(0, ken, "kendama_string");
+        d.passAll();
+        d.settle();
+        assertFalse(d.canUse(0, ken));
+    }
+
+    @Test
+    void brilliantSparkAfterOpponentsEffectOnly() {
+        RealDuel d = duel();
+        CardInstance spark = d.setCard("Brilliant Spark", 0);
+        CardInstance garnet = d.monster("Gem-Knight Garnet", 0);
+        d.advanceTo(4, Phase.MAIN1);
+        d.activate(1, d.hand("Dark Hole", 1));
+        d.untilOffered(0, spark);
+        d.activate(0, spark, garnet);
+        d.passAll();
+        d.settle();
+        assertEquals(8000 - 1900, d.lp(1));
+
+        RealDuel d2 = duel();
+        CardInstance spark2 = d2.setCard("Brilliant Spark", 0);
+        d2.monster("Gem-Knight Garnet", 0);
+        d2.activate(0, d2.hand("Dark Hole", 0));
+        d2.passAll();
+        d2.settle();
+        assertFalse(d2.canUse(0, spark2), "son propre effet");
+    }
 }

@@ -293,7 +293,9 @@ final class CoreScriptsH {
                             if (ctx.isStillValidTarget(ctx.target(0))) ctx.inflictDamage(ctx.opponent(), Math.max(0, ctx.originalAtk(ctx.target(0))));
                         }),
                 on("grave_spark", EffectType.QUICK)
-                        .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && !gemsInHand(ctx).isEmpty())
+                        .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && !gemsInHand(ctx).isEmpty()
+                                // une seule fois par chaîne (EDOPro : RESET_CHAIN)
+                                && ctx.state().chain().links().stream().noneMatch(l -> l.source() == ctx.source()))
                         .cost(Cost.sending(Cost.choose("ygocraft.select.discard_cost", CoreScriptsH::gemsInHand, 1,
                                 (ctx, l) -> l.forEach(ctx::sendToGraveyard))))
                         .resolve(ctx -> { if (ctx.source().zone() == ZoneType.GRAVEYARD) ctx.returnToHand(ctx.source()); }));
