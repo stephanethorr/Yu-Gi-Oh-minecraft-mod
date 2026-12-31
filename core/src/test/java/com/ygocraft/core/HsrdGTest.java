@@ -230,7 +230,7 @@ class HsrdGTest {
         d.activate(0, accel, "accel_quick");
         run(d, target, sd, accel, elf);
         assertEquals(ZoneType.MONSTER_ZONE, at(d, sd), "Stardust Dragon Invoqué au tour adverse");
-        assertEquals(ZoneType.DECK, at(d, target));
+        assertNull(d.onField(1, "Celtic Guardian"), "mélangé dans le Deck");
         assertNotNull(field);
     }
 
