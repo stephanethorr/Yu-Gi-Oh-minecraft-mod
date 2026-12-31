@@ -30,6 +30,7 @@ final class Drl2ScriptsA {
 
     private static final String FANG = "The Fang of Critias";
     private static final String CLAW = "The Claw of Hermos";
+    private static final java.util.regex.Pattern USING_A = java.util.regex.Pattern.compile("using an? ([A-Za-z -]+?) monster");
     private static final List<String> KNIGHTS = List.of("Legendary Knight Timaeus", "Legendary Knight Critias", "Legendary Knight Hermos");
 
     static void register(CardScriptRegistry r) {
@@ -77,7 +78,7 @@ final class Drl2ScriptsA {
 
         // Legendary Knight Critias
         script(r, 85800949L, onlyWith("Legend of Heart"), banish,
-                on("recall", EffectType.TRIGGER).optional()
+                on("set_trap", EffectType.TRIGGER).optional()
                         .when((ctx, e) -> targetedForAttack(ctx, e) && up(ctx.source()))
                         .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.controller() == ctx.controller()
                                 && c.data.isTrap() && ctx.state().player(ctx.controller()).freeSpellTrapZone() >= 0))
@@ -121,7 +122,7 @@ final class Drl2ScriptsA {
                             ctx.setFinalAtk(ctx.source(), atk);
                             ctx.setFinalDef(ctx.source(), atk);
                         }).build(),
-                on("return", EffectType.TRIGGER).optional().specialSummons().allowedInDamageStep()
+                on("knights", EffectType.TRIGGER).optional().specialSummons().allowedInDamageStep()
                         .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.byBattle() && d.uid() == ctx.source().uid)
                         .condition(ctx -> freeZones(ctx) >= 3 && allKnights(ctx).size() >= 3)
                         .resolve(ctx -> {
@@ -395,7 +396,10 @@ final class Drl2ScriptsA {
 
     private static List<CardInstance> clawFusions(EffectContext ctx, CardInstance material) {
         MonsterRace race = material.zone() == ZoneType.MONSTER_ZONE && material.isFaceUp() ? ctx.race(material) : material.data.monster().race();
-        String word = race == MonsterRace.WARRIOR ? "using a Warrior monster" : race == MonsterRace.SPELLCASTER ? "using a Spellcaster monster" : null;
-        return word == null ? List.of() : extra(ctx, c -> c.data.text().contains("\"" + CLAW + "\"") && c.data.text().contains(word));
+        return extra(ctx, c -> {
+            var m = USING_A.matcher(c.data.text());
+            return c.data.text().contains("\"" + CLAW + "\"") && m.find()
+                    && m.group(1).toUpperCase(java.util.Locale.ROOT).replace(' ', '_').replace('-', '_').equals(race.name());
+        });
     }
 }

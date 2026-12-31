@@ -131,7 +131,8 @@ public final class Filters {
         if (c.data.name().equals(name) && c.nameOverride() == null) return true;
         String t = c.data.text();
         if (t.contains("treated as \"") && (t.contains("name is always treated as \"" + name + "\"")
-                || t.contains("name is also treated as \"" + name + "\""))) return true;
+                || t.contains("name is also treated as \"" + name + "\"")
+                || t.contains("This card is also always treated as \"" + name + "\""))) return true;
         return nameOf(c).equalsIgnoreCase(name);
     }
 
