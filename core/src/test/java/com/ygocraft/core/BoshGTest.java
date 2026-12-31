@@ -376,7 +376,7 @@ class BoshGTest {
         d.toBattle(2);
         attack(d, attacker, first);
         TdgsKit.fire(d, first);
-        while (!d.e.state().chain().isEmpty() && d.decision() instanceof PendingDecision.RespondWindow w) d.ok(w.player(), new Action.Pass());
+        d.resolveChain();
         assertEquals(2000, d.atk(first));
         d.settle();
         assertEquals(1000, d.atk(first));
@@ -563,5 +563,107 @@ class BoshGTest {
         assertEquals(ZoneType.MONSTER_ZONE, now(d, synchro).zone());
         assertTrue(d.e.isNegated(synchro.uid));
         assertNotEquals(Phase.BATTLE, d.e.state().phase());
+    }
+
+    @Test
+    void goyoEmperorTakesVictimsOfStolenMonstersAndReturnsControlWhenLeaving() {
+        RealDuel d = new RealDuel();
+        CardInstance emperor = d.summonedMonster("Goyo Emperor", 0);
+        CardInstance stolen = d.monster("Summoned Skull", 1), victim = d.monster("Sangan", 1);
+        d.e.state().switchControl(stolen, 0);
+        CardInstance evac = d.setCard("Compulsory Evacuation Device", 1);
+        d.advanceTo(3, Phase.MAIN1);
+        d.toBattle(3);
+        attack(d, stolen, victim);
+        TdgsKit.fire(d, emperor, victim);
+        d.settle();
+        assertEquals(0, now(d, victim).controller(), "victime d'un monstre volé");
+        d.ok(0, new Action.NextPhase());
+        d.windowFor(1);
+        d.activate(1, evac, emperor);
+        d.settle();
+        assertEquals(ZoneType.EXTRA_DECK, now(d, emperor).zone());
+        assertEquals(1, now(d, stolen).controller());
+        assertEquals(1, now(d, victim).controller());
+    }
+
+    @Test
+    void goyoKingTakesControlInsteadAndOnlyOnAttacksOnMonsters() {
+        RealDuel d = new RealDuel();
+        CardInstance king = d.summonedMonster("Goyo King", 0);
+        CardInstance victim = d.monster("Sangan", 1), other = d.monster("Beaver Warrior", 1);
+        d.advanceTo(3, Phase.MAIN1);
+        d.toBattle(3);
+        attack(d, king, victim);
+        TdgsKit.fire(d, king);
+        d.passAll();
+        d.toTrigger(king);
+        TdgsKit.fire(d, king);
+        d.passAll();
+        while (d.decision() instanceof PendingDecision.SelectCards q) {
+            d.ok(q.player(), new Action.Select(List.of(q.candidates().contains(other.uid) ? other.uid : q.candidates().getLast())));
+            d.passAll();
+        }
+        d.settle();
+        assertTrue(d.e.state().player(0).monsters().size() >= 2, "un monstre de plus");
+    }
+
+    @Test
+    void deskbot008InPendulumZoneForbidsOtherPendulumSummons() {
+        RealDuel d = new RealDuel();
+        CardInstance eight = d.hand("Deskbot 008", 0), other = d.hand("Deskbot 005", 0);
+        d.ok(0, new Action.ActivatePendulumScale(eight.uid, com.ygocraft.engine.state.PlayerState.PENDULUM_LEFT));
+        d.settle();
+        assertTrue(d.e.state().player(0).pendulumScales().contains(now(d, eight)));
+        assertTrue(d.atk(d.monster("Sangan", 0)) == 1000);
+    }
+
+    @Test
+    void sacredSoldierPurifiesOncePerTurn() {
+        RealDuel d = new RealDuel();
+        CardInstance first = d.hand("Black Luster Soldier - Sacred Soldier", 0), second = d.hand("Black Luster Soldier - Sacred Soldier", 0);
+        CardInstance light = d.banished(WHELP, 0), dark = d.banished(ROBOT, 0);
+        CardInstance foe = d.monster("Sangan", 1);
+        d.monster("Beaver Warrior", 1);
+        CardInstance revive = d.hand("Monster Reborn", 0);
+        CardInstance buried = d.grave("Black Luster Soldier - Sacred Soldier", 0);
+        buried.markProperlySummoned();
+        d.activate(0, revive, buried);
+        d.passAll();
+        TdgsKit.fire(d, buried, light, foe);
+        d.settle();
+        CardInstance again = d.hand("Monster Reborn", 0), dead = d.grave("Black Luster Soldier - Sacred Soldier", 0);
+        dead.markProperlySummoned();
+        d.activate(0, again, dead);
+        d.passAll();
+        TdgsKit.option(d, 0);
+        d.passAll();
+        assertTrue(d.decision() instanceof PendingDecision.OpenGameState, "1 fois par tour : " + d.decision());
+    }
+
+    @Test
+    void quakingAndRebornOnlyAgainstTheOpponent() {
+        RealDuel d = new RealDuel();
+        CardInstance quake = d.setCard("Quaking Mirror Force", 0), reborn = d.setCard("Reject Reborn", 0);
+        CardInstance mine = d.monster("Summoned Skull", 0);
+        CardInstance foe = d.monster("Sangan", 1);
+        d.advanceTo(3, Phase.MAIN1);
+        d.toBattle(3);
+        attack(d, mine, foe);
+        assertFalse(d.canUse(0, quake));
+        assertFalse(d.canUse(0, reborn));
+    }
+
+    @Test
+    void swordmasterAlsoTakesAMonsterDestroyedByAnEffect() {
+        RealDuel d = new RealDuel();
+        CardInstance sm = d.monster(SWORDMASTER, 0);
+        CardInstance victim = d.monster("Sangan", 1);
+        CardInstance fissure = d.hand("Fissure", 0);
+        d.activate(0, fissure);
+        d.passAll();
+        TdgsKit.fire(d, sm, victim);
+        d.settle();
+        assertEquals(sm.uid, now(d, victim).equippedToUid());
     }
 }

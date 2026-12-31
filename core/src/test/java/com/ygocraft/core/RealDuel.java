@@ -277,6 +277,11 @@ final class RealDuel {
         fail("fenêtres de réponse sans fin");
     }
 
+    /** Passe jusqu'à ce que la chaîne soit résolue, sans aller plus loin (l'attaque ou la phase en cours reste en suspens). */
+    void resolveChain() {
+        while (!e.state().chain().isEmpty() && e.pendingDecision() instanceof PendingDecision.RespondWindow w) ok(w.player(), new Action.Pass());
+    }
+
     /** Fait tout ce qui est automatique : passe, place les déclencheurs obligatoires (1res cibles), refuse les optionnels. */
     void settle() {
         for (int i = 0; i < 200; i++) {
