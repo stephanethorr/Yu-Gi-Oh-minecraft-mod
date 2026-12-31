@@ -77,6 +77,8 @@ public record DuelView(int viewer, int turnNumber, int turnPlayer, String phase,
         public static final String PROCEDURE_BLOCKED = "procedure_blocked";
         /** Monstres à désigner : aucun, les vôtres, ceux de l'adversaire (Lava Golem), ou les deux. */
         public static final int PICK_NOTHING = 0, PICK_OWN = 1, PICK_THEIRS = 2, PICK_BOTH = 3;
+        /** Chez l'adversaire, ou rien : la carte va alors sur son propre Terrain (Kaiju). */
+        public static final int PICK_THEIRS_OR_NONE = 4;
         /** Final Countdown (carte face recto, au Cimetière en général) : son joueur gagne à la fin du tour {@code value}. */
         public static final String WIN_AT_END_OF = "win_at_end_of";
         /** Soul Exchange : l'adversaire de son contrôleur doit Sacrifier ce monstre s'il Sacrifie ce tour. */

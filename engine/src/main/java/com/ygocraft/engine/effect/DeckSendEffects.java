@@ -17,6 +17,7 @@ public final class DeckSendEffects {
             e(79531196L, "rose_bloom"),   // Crystal Rose
             e(7394770L, "activate"),   // Brilliant Fusion
             e(71612253L, "tell_contract"),   // D/D/D Marksman King Tell
+            e(58446973L, "decatron"),   // Infernoid Decatron
             e(97567736L, "tomahawk_copy"),   // Edge Imp Tomahawk
             e(691925L, "activate"),   // Solar Recharge
             e(22227683L, "circuit"),   // Deskbot 004

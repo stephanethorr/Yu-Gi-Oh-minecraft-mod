@@ -238,7 +238,7 @@ public final class MaterialRules {
         return m.find() ? MonsterRace.parse(m.group(1) != null ? m.group(1) : m.group(2)) : null;
     }
 
-    private static final java.util.regex.Pattern ARCHETYPE = java.util.regex.Pattern.compile("^\"[^\"\n]+\" \\+ (\\d)( or more)? \"([^\"]+)\" monsters?\\b");
+    private static final java.util.regex.Pattern ARCHETYPE = java.util.regex.Pattern.compile("^(?:\"[^\"\n]+\" \\+ )+(\\d)( or more)? \"([^\"]+)\" monsters?\\b");
 
     /** « "X" + 2 "Ancient Gear" monsters » : nombre de matériels d'archétype en plus des nommés, 0 sinon. */
     /** Nom qui contient {@code x}, ou « always treated as a(n) "x" card » (Edge Imp Frightfuloid). */

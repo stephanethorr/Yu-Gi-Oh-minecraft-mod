@@ -18,6 +18,11 @@ public final class SearchEffects {
             e(24131534L, "pend_igknight"), e(61639289L, "pend_igknight"), e(97024987L, "pend_igknight"),   // Igknights
             e(24019092L, "pend_igknight"), e(50407691L, "pend_igknight"), e(96802306L, "pend_igknight"),
             e(79555535L, "phoenix_search"),   // Ignition Phoenix
+            e(5929801L, "grave_fuzzy"),   // Raidraptor - Fuzzy Lanius
+            e(30500113L, "grave_return"),   // Raidraptor - Return
+            e(31061682L, "farm_search"),   // Kozmo Farmgirl
+            e(67237709L, "town_wreck"),   // Kozmotown
+            e(56111151L, "harbor"),   // Kyoutou Waterfront
             e(32354768L, "activate"),   // Oracle of Zefra
             e(58990362L, "zefraniu"),   // Zefraniu
             e(50155385L, "whisper"),   // Spiritual Whisper
