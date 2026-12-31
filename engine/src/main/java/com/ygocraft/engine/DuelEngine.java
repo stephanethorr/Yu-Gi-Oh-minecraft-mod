@@ -7136,7 +7136,7 @@ public final class DuelEngine {
     private boolean ownShielded(CardInstance target, CardInstance by) {
         int[] s = ownShields.get(target.uid);
         return s != null && s[0] == target.incarnation() && target.zone() == ZoneType.MONSTER_ZONE && target.isFaceUp()
-                && by.controller() == s[1] && by.uid != s[2];
+                && by.controller() == s[1] && by.uid != s[2] && (s.length < 4 || s[3] == state.turnNumber());
     }
 
     private boolean shieldedFrom(CardInstance target, CardInstance by) {
@@ -7271,6 +7271,7 @@ public final class DuelEngine {
      * un bonus déjà effacé.
      */
     private void turnFaceDown(CardInstance c) {
+        positionLocks.remove(c.uid);                        // « cannot change its battle position » : perdu face verso (EDOPro : RESET_TURN_SET)
         materialRules.remove(c.uid);                        // Matériels de Synchro : perdu face verso
         negatedVictims.remove(c.uid);                       // une annulation ne survit pas au retournement face verso
         levelThisTurn.remove(c.uid);
@@ -8705,6 +8706,12 @@ public final class DuelEngine {
             ownShields.put(c.uid, new int[]{c.incarnation(), controller, source.uid});
         }
 
+        @Override public void unaffectedByPlayerThisTurn(CardInstance c, int player) {
+            if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp() || shielded(c)) return;
+            silentMutation = true;
+            ownShields.put(c.uid, new int[]{c.incarnation(), player, -1, state.turnNumber()});
+        }
+
         @Override public void unaffectedByOtherSpellTrapsThisTurn(CardInstance c) {
             if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp() || shielded(c)) return;
             silentMutation = true;
@@ -9211,6 +9218,14 @@ public final class DuelEngine {
         @Override public CardInstance shuffleIntoDeckOf(CardInstance c, int player) {
             if (state.card(c.uid) != c) return null;                                    // déjà partie (Bait Doll copiée par Serial Spell) : ne pas la dupliquer
             if (shielded(c) || necroLocked(c) || stuckOnField(c)) return null;
+            return toDeck(c, player);
+        }
+
+        @Override public void shuffleIntoDeckByRule(CardInstance c) {
+            if (state.card(c.uid) == c && !stuckOnField(c)) toDeck(c, c.owner);
+        }
+
+        private CardInstance toDeck(CardInstance c, int player) {
             if (banishedIfItLeaves(c, ZoneType.DECK) || graveToDeckBanished(c)) { moveCard(c, ZoneType.BANISHED, -1); return null; }
             if (c.zone().isOnField() && marked(deckBottomOnLeave, c)) { sendToDeckBottom(c); return null; }
             ZoneType from = c.zone();
@@ -10277,7 +10292,7 @@ public final class DuelEngine {
         }
 
         @Override public void sendToGraveyardByRule(CardInstance c) {
-            if (c.zone() == ZoneType.HAND || c.zone() == ZoneType.MONSTER_ZONE) moveCard(c, ZoneType.GRAVEYARD, -1);
+            if (c.zone() == ZoneType.HAND || c.zone().isOnField() && c.zone() != ZoneType.OVERLAY) moveCard(c, ZoneType.GRAVEYARD, -1);
         }
 
         @Override public boolean wasTributeSummoned(CardInstance c) {
