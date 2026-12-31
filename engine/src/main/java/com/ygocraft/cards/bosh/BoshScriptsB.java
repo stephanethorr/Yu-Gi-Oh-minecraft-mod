@@ -646,7 +646,7 @@ final class BoshScriptsB {
                     var link = ctx.respondingTo();
                     ctx.negateActivation(link);
                     // un effet activé depuis la main : la carte est aussi détruite (le moteur ne détruit que sur le Terrain)
-                    if (link.source().zone() == ZoneType.HAND) ctx.sendToGraveyard(link.source());
+                    if (link.source().zone() == ZoneType.HAND) ctx.destroyAnywhere(link.source());
                 }).build());
 
         // Hi-Speed Re-Level
