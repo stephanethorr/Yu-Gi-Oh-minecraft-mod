@@ -111,7 +111,7 @@ public final class DuelEngine {
     private final Set<Integer> negatedSummons = new HashSet<>();
     private final Map<Integer, Integer> banishOnLeave = new HashMap<>();            // uid → incarnation
     private final List<Object[]> pendulumEffects = new ArrayList<>();                // {tour, joueur, carte en zone Pendule}
-    private final Map<Integer, Object[]> firstShieldUsed = new HashMap<>();          // source → {tour, groupe sauvé}
+    private final Map<String, Integer> firstShieldUsed = new HashMap<>();           // source:monstre:incarnation → tour
     private final Map<Integer, Integer> bottomOnLeave = new HashMap<>();            // … au-dessous du Deck en partant
     private final Map<Integer, Integer> banishOnDestroy = new HashMap<>();
     private final Map<Integer, Integer> deckBottomOnLeave = new HashMap<>();      // uid → incarnation (Zefraxi)
@@ -9165,16 +9165,13 @@ public final class DuelEngine {
         private final Set<Integer> askedInGroup = new HashSet<>();
 
         private boolean savedByFirstShield(CardInstance c) {
-            if (c.controller() == controller || c.zone() != ZoneType.MONSTER_ZONE
+            if (c.controller() == controller || c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp()
                     || !anyDeclares(EffectParts.RestrictionKind.FIRST_OPPONENT_EFFECT_DESTRUCTION_SAVED)) return false;
-            Object group = destroyGroup.contains(c) ? destroyGroup : new Object();
             for (CardInstance src : state.player(c.controller()).pendulumScales()) {
                 if (effectsNegated(src) || !hasOwnRule(src, EffectParts.RestrictionKind.FIRST_OPPONENT_EFFECT_DESTRUCTION_SAVED)
                         || !ownRuleAllows(src, EffectParts.RestrictionKind.FIRST_OPPONENT_EFFECT_DESTRUCTION_SAVED, c)) continue;
-                Object[] used = firstShieldUsed.get(src.uid);
-                if (used != null && (int) used[0] == state.turnNumber() && used[1] != group) continue;
-                firstShieldUsed.put(src.uid, new Object[]{state.turnNumber(), group});
-                return true;
+                String key = src.uid + ":" + c.uid + ":" + c.incarnation();          // EDOPro : compteur porté par le monstre
+                if (!Integer.valueOf(state.turnNumber()).equals(firstShieldUsed.put(key, state.turnNumber()))) return true;
             }
             return false;
         }

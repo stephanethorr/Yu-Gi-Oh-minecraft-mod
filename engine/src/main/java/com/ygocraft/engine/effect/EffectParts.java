@@ -1008,7 +1008,7 @@ public final class EffectParts {
         OPPONENT_ACTIVATIONS_COST_500,
         /** Sa propre carte : Matériel Synchro, elle va au-dessous du Deck sauf si TOUS les autres passent le filtre (Nobledragon Magician). */
         SYNCHRO_MATERIAL_TO_BOTTOM_UNLESS,
-        /** 1 fois par tour, la 1re destruction par effet adverse de ses monstres filtrés (simultanés compris) est évitée (Timebreaker). */
+        /** Chacun de ses monstres filtrés face recto évite, 1 fois par tour, sa destruction par un effet adverse (Timebreaker). */
         FIRST_OPPONENT_EFFECT_DESTRUCTION_SAVED,
         /** Sur un Équipement : le monstre équipé peut attaquer autant de fois qu'il y a de cartes du Cimetière passant le filtre. */
         EQUIPPED_ATTACKS_PER_GRAVE_MATCH,

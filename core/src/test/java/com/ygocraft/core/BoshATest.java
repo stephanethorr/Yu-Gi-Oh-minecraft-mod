@@ -356,15 +356,21 @@ class BoshATest {
     void timebreakerGuardsOncePerTurnAndSlipsAway() {
         RealDuel d = main();
         scale(d, 1, "Timebreaker Magician", LEFT);
-        CardInstance a = d.monster("Stargazer Magician", 1);
+        CardInstance a = d.monster("Stargazer Magician", 1), b = d.monster("Timegazer Magician", 1);
+        CardInstance down = d.monster("Flash Knight", 1, BattlePosition.FACE_DOWN_DEFENSE);
         CardInstance hole = d.hand("Dark Hole", 0);
         d.activate(0, hole);
         d.settle();
-        assertEquals(ZoneType.MONSTER_ZONE, zone(d, a));
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, a), "détruits ensemble : tous protégés");
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, b));
+        assertNotEquals(ZoneType.MONSTER_ZONE, zone(d, down), "face verso : pas protégé");
+        CardInstance late = d.monster("Flash Knight", 1);
         CardInstance again = d.hand("Dark Hole", 0);
         d.activate(0, again);
         d.settle();
-        assertNotEquals(ZoneType.MONSTER_ZONE, zone(d, a));
+        assertNotEquals(ZoneType.MONSTER_ZONE, zone(d, a), "une seule fois par monstre");
+        assertNotEquals(ZoneType.MONSTER_ZONE, zone(d, b));
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, late), "chaque Pendule a sa protection");
 
         d = main();
         CardInstance tb = d.monster("Timebreaker Magician", 0), foe = d.monster("Summoned Skull", 1);

@@ -7,7 +7,6 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
 
 ## Écarts restants (connus)
 
-- Timebreaker Magician (effet Pendule) : la 1re destruction par effet adverse de chaque tour protège tous les Pendules détruits en même temps (lecture du texte « the first Pendulum Monster(s) ») ; EDOPro compte peut-être 1 protection par monstre, aucun ruling trouvé.
 
 Aucun (étape 22f). Corrigés depuis l’audit :
 
