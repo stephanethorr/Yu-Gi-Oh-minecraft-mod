@@ -7593,12 +7593,12 @@ public final class DuelEngine {
                 moveCard(m, ZoneType.GRAVEYARD, -1);
             }
         List<CardInstance> owned = new ArrayList<>();                 // « You can only control 1 "Kaiju" monster »
-        for (CardInstance m : everyone) {
+        // celui qui vient de l'autre côté (contrôle pris) est l'excédent : les monstres restés chez leur propriétaire d'abord
+        for (CardInstance m : everyone.stream().sorted(java.util.Comparator.comparing((CardInstance c) -> c.controller() != c.owner)).toList()) {
             if (!m.zone().isOnField() || !m.isFaceUp() || !hasOwnRule(m, EffectParts.RestrictionKind.UNIQUE_ARCHETYPE_ON_FIELD_PER_PLAYER)) continue;
             if (owned.stream().anyMatch(k -> k.controller() == m.controller()
                     && ownRuleAllows(m, EffectParts.RestrictionKind.UNIQUE_ARCHETYPE_ON_FIELD_PER_PLAYER, k))) {
-                events.add(new DuelEvent.CardDestroyed(m.uid, false));
-                moveCard(m, ZoneType.GRAVEYARD, -1);
+                moveCard(m, ZoneType.GRAVEYARD, -1);                     // envoyé par la règle, pas détruit
             } else owned.add(m);
         }
         List<CardInstance> kept = new ArrayList<>();                  // « There can only be 1 "X" monster on the field »

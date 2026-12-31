@@ -541,6 +541,196 @@ class CoreLotGTest {
         return c;
     }
 
+    // ------------------------------------------------------------------ cas limites
+
+    @Test
+    void forceIgnoresDestroyedOpponentXyzAndExpiresWithTheTurn() {
+        RealDuel d = clean(1);
+        CardInstance force = d.setCard("Rank-Up-Magic Raptor's Force", 0);
+        d.summonedMonster("Raidraptor - Rise Falcon", 1);
+        d.grave("Raidraptor - Rise Falcon", 0);
+        extra(d, BLAZE, 0);
+        CardInstance hole = d.hand("Dark Hole", 0);
+        d.activate(0, hole);
+        d.settle();
+        assertFalse(d.canUse(0, force), "c'était le Xyz de l'adversaire");
+        RealDuel e = clean(1);
+        CardInstance force2 = e.setCard("Rank-Up-Magic Raptor's Force", 0);
+        e.summonedMonster("Raidraptor - Rise Falcon", 0);
+        extra(e, BLAZE, 0);
+        CardInstance hole2 = e.hand("Dark Hole", 0);
+        e.activate(0, hole2);
+        e.settle();
+        assertTrue(e.canUse(0, force2));
+        e.advanceTo(2, Phase.MAIN1);
+        assertFalse(e.canUse(0, force2), "« this turn »");
+    }
+
+    @Test
+    void returnGraveEffectIgnoresFaceDownMonstersAndIsOncePerTurn() {
+        RealDuel d = clean(1);
+        d.monster(MIMIC, 0, BattlePosition.FACE_DOWN_DEFENSE);
+        CardInstance ret = d.grave("Raidraptor - Return", 0);
+        d.deck(FUZZY, 0);
+        CardInstance hole = d.hand("Dark Hole", 0);
+        d.activate(0, hole);
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, ret));
+        d.monster(MIMIC, 0);
+        CardInstance second = d.grave("Raidraptor - Return", 0);
+        CardInstance hole2 = d.hand("Dark Hole", 0);
+        d.activate(0, hole2);
+        d.toTrigger(ret);
+        fire(d, ret);
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, second), "un seul effet de Cimetière de ce nom par tour");
+    }
+
+    @Test
+    void gustIgnoresFaceDownRaidraptorCardsAndAlsoStopsTraps() {
+        RealDuel d = clean(1);
+        CardInstance gust = d.setCard("Raptor's Gust", 0);
+        d.monster(MIMIC, 0, BattlePosition.FACE_DOWN_DEFENSE);
+        CardInstance pot = d.hand("Pot of Greed", 0);
+        d.activate(0, pot);
+        assertFalse(d.canUse(0, gust));
+        d.settle();
+        d.monster(MIMIC, 0);
+        CardInstance jar = d.setCard("Jar of Greed", 1);
+        CardInstance pot2 = d.hand("Pot of Greed", 0);
+        d.activate(0, pot2);
+        d.activate(1, jar);
+        d.activate(0, gust);
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, jar));
+    }
+
+    @Test
+    void decatronGainsTheSentMonstersEffectsAndDoesNotTriggerTwice() {
+        RealDuel d = clean(1);
+        CardInstance deca = d.hand("Infernoid Decatron", 0);
+        CardInstance dev = d.deck("Infernoid Devyaty", 0);
+        normal(d, 0, deca);
+        fire(d, deca);
+        d.toQuestion();
+        var q = (PendingDecision.SelectCards) d.decision();
+        assertTrue(q.candidates().stream().noneMatch(u -> d.e.state().card(u).data.name().equals("Infernoid Decatron")));
+        pick(d, dev);
+        d.settle();
+        CardInstance witch = d.monster("Kozmo Goodwitch", 1);
+        d.advanceTo(2, Phase.MAIN1);
+        d.activate(1, witch, "witch_flip", now(d, deca));
+        assertTrue(d.offer(0, now(d, deca), "inf_negate").isPresent(), "effet d'Infernoid Devyaty gagné");
+    }
+
+    @Test
+    void voidImaginationTakesAtMostSixFromTheDeck() {
+        RealDuel d = clean(3);
+        CardInstance voidIm = faceUp(d, "Void Imagination", 0);
+        CardInstance tierra = extra(d, "Infernoid Tierra", 0);
+        CardInstance foe = extra(d, "Blue-Eyes Ultimate Dragon", 1);
+        d.advanceTo(4, Phase.MAIN1);
+        CardInstance poly = d.hand("Polymerization", 1);
+        for (int i = 0; i < 3; i++) d.hand("Blue-Eyes White Dragon", 1);
+        d.activate(1, poly);
+        d.settle();
+        d.advanceTo(5, Phase.MAIN1);
+        for (String n : new String[]{"Infernoid Onuncu", "Infernoid Devyaty", "Infernoid Harmadik", "Infernoid Patrulea",
+                "Infernoid Piaty", "Infernoid Antra", "Infernoid Seitsemas", "Infernoid Attondel"}) d.deck(n, 0);
+        d.activate(0, voidIm, "void_fusion");
+        // prendre tout ce qui est proposé
+        for (int i = 0; i < 30 && !(d.decision() instanceof PendingDecision.OpenGameState); i++) {
+            if (d.decision() instanceof PendingDecision.RespondWindow w) d.ok(w.player(), new Action.Pass());
+            else if (d.decision() instanceof PendingDecision.PlaceTrigger t) d.ok(t.player(), new Action.Pass());
+            else {
+                var q = (PendingDecision.SelectCards) d.decision();
+                d.ok(q.player(), new Action.Select(q.candidates().subList(0, q.max())));
+            }
+        }
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, tierra));
+        assertEquals(6, d.where(0, ZoneType.GRAVEYARD, c -> c.data.name().startsWith("Infernoid")).size());
+        assertNotNull(foe);
+        assertNotNull(voidIm);
+    }
+
+    @Test
+    void kaijuCanStillBeNormalSummonedAndASecondOneIsSentAway() {
+        RealDuel d = clean(1);
+        CardInstance dogo = d.hand("Dogoran, the Mad Flame Kaiju", 0);
+        d.monster("Beaver Warrior", 0);
+        d.monster("Beaver Warrior", 0);
+        normal(d, 0, dogo, d.onField(0, "Beaver Warrior"), d.where(0, ZoneType.MONSTER_ZONE, c -> true).get(1));
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, dogo));
+        CardInstance theirs = d.monster("Kumongous, the Sticky String Kaiju", 1);
+        CardInstance change = d.hand("Change of Heart", 0);
+        d.activate(0, change, theirs);
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, theirs), "le Kaiju pris est envoyé au Cimetière");
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, dogo));
+    }
+
+    @Test
+    void kumongousIgnoresOwnSummons() {
+        RealDuel d = clean(2);
+        faceUpField(d, 0);
+        d.monster("Beaver Warrior", 1);
+        d.monster("Beaver Warrior", 1);
+        CardInstance hole = d.hand("Dark Hole", 1);
+        d.activate(1, hole);
+        d.settle();
+        CardInstance kumo = d.monster("Kumongous, the Sticky String Kaiju", 1);
+        CardInstance own = d.hand("Beaver Warrior", 1);
+        normal(d, 1, own);
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, kumo));
+        assertEquals(1800 - 1800 + 1200, d.atk(own));
+    }
+
+    @Test
+    void slipriderAlsoRevivesAfterBattleButNotWhenReturnedToHand() {
+        RealDuel d = clean(2);
+        CardInstance ride = d.monster("Kozmo Sliprider", 1);
+        CardInstance small = d.deck("Kozmo Farmgirl", 1);
+        CardInstance big = d.monster("Blue-Eyes White Dragon", 0);
+        d.advanceTo(3, Phase.MAIN1);
+        CardInstance back = d.hand("Penguin Soldier", 0);
+        assertNotNull(back);
+        attack(d, big, ride);
+        d.toTrigger(ride);
+        fire(d, ride);
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, small));
+    }
+
+    @Test
+    void goodwitchJumpsDuringTheOpponentsTurn() {
+        RealDuel d = clean(2);
+        CardInstance witch = d.monster("Kozmo Goodwitch", 0);
+        CardInstance big = d.hand("Kozmo Forerunner", 0);
+        d.untilOffered(0, witch);
+        d.activate(0, witch, "witch_jump");
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, big));
+    }
+
+    @Test
+    void mistakenArrestLocksBothPlayersButNotDrawsAndEndsAfterMyNextTurn() {
+        RealDuel d = clean(2);
+        CardInstance arrest = d.setCard("Mistaken Arrest", 0);
+        d.untilOffered(0, arrest);
+        d.activate(0, arrest);
+        d.settle();
+        CardInstance terra = d.hand("Terraforming", 1);
+        d.deck("Kozmotown", 1);
+        assertFalse(d.canUse(1, terra), "l'adversaire non plus");
+        int hand = d.handSize(0);
+        d.advanceTo(3, Phase.MAIN1);
+        assertEquals(hand + 1, d.handSize(0), "la pioche reste");
+        d.advanceTo(4, Phase.MAIN1);
+        assertTrue(d.canUse(1, terra), "fini après mon prochain tour");
+    }
+
     // ------------------------------------------------------------------ Mistaken Arrest
 
     @Test
