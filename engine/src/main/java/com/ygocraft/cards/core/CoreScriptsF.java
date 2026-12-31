@@ -174,10 +174,8 @@ final class CoreScriptsF {
 
     /** Le monstre qui a détruit la source au combat, encore face recto sur le Terrain. */
     private static CardInstance destroyer(EffectContext ctx) {
-        for (int p = 0; p < 2; p++)
-            for (CardInstance m : monsters(ctx, p))
-                if (m.isFaceUp() && ctx.destroyedByBattleThisTurn(m).stream().anyMatch(c -> c.uid == ctx.source().uid)) return m;
-        return null;
+        CardInstance m = ctx.battleDestroyerOf(ctx.source());
+        return m != null && up(m) ? m : null;
     }
 
     private static EffectDefinition.Builder drum(String key, java.util.function.Predicate<CardInstance> where) {
@@ -206,7 +204,7 @@ final class CoreScriptsF {
     private static void performages(CardScriptRegistry r) {
         // Damage Juggler
         card(r, 68819554L,
-                on("juggle_negate", QUICK).fromHand().allowedInDamageStep()
+                on("juggle_negate", QUICK).fromHand().allowedInDamageStep().threatensMonsters(EffectParts.MonsterThreat.NEGATED_MONSTER)
                         .condition(ctx -> ctx.source().zone() == ZoneType.HAND && damaging(ctx, ctx.controller()))
                         .cost(discardSelf())
                         .resolve(ctx -> {
@@ -351,7 +349,7 @@ final class CoreScriptsF {
         card(r, 96789758L,
                 rule("extra", RestrictionKind.EXTRA_NORMAL_SUMMON,
                         (ctx, c) -> lpHigher(ctx) && plant(ctx, c) && !Filters.hasName(c, "Aromage Jasmine")),
-                on("jasmine_draw", TRIGGER).oncePerTurn()
+                on("jasmine_draw", TRIGGER).oncePerTurn().drawsCards()
                         .when((ctx, e) -> up(ctx.source()) && gainedLp(ctx, e))
                         .resolve(ctx -> ctx.draw(ctx.controller(), 1)));
 
@@ -447,14 +445,14 @@ final class CoreScriptsF {
         // Dried Winds
         card(r, 28265983L,
                 on("activate", CARD_ACTIVATION),
-                on("dried_one", TRIGGER).hardOncePerTurn()
+                on("dried_one", TRIGGER).hardOncePerTurn().threatensMonsters(EffectParts.MonsterThreat.TARGETED_MONSTER)
                         .when((ctx, e) -> onSpellSide(ctx.source()) && gainedLp(ctx, e))
                         .target(Targeting.exactly(1, (ctx, c) -> up(c) && c.controller() == ctx.opponent()))
                         .resolve(ctx -> {
                             CardInstance t = ctx.target(0);
                             if (onSpellSide(ctx.source()) && ctx.isStillValidTarget(t) && up(t)) ctx.destroy(t);
                         }),
-                on("dried_all", QUICK).hardOncePerTurn()
+                on("dried_all", QUICK).hardOncePerTurn().threatensMonsters()
                         .condition(ctx -> onSpellSide(ctx.source())
                                 && monsters(ctx, ctx.controller()).stream().anyMatch(c -> c.isFaceUp() && aromaMonster(c))
                                 && lpGap(ctx) >= 3000 && !weakEnough(ctx, lpGap(ctx)).isEmpty())

@@ -2604,5 +2604,17 @@
   "ygocraft.ui.action.activate.ogre#field": "Le détruire",
   "ygocraft.ui.action.activate.ogre#hand": "Le détruire",
   "ygocraft.ui.action.activate.wing_field": "Annuler effet",
-  "ygocraft.ui.action.activate.wing_target": "Annuler cible"
+  "ygocraft.ui.action.activate.wing_target": "Annuler cible",
+  "ygocraft.ui.action.activate.juggle_negate": "Annuler",
+  "ygocraft.ui.action.activate.juggle_battle": "Parer le coup",
+  "ygocraft.ui.action.activate.grave_juggle": "Chercher",
+  "ygocraft.ui.action.activate.flame_eat": "Absorber",
+  "ygocraft.ui.action.activate.hat": "Compteur",
+  "ygocraft.ui.action.activate.grave_stilts": "2000 dégâts",
+  "ygocraft.ui.action.activate.humid_search": "Chercher",
+  "ygocraft.ui.action.activate.humid_heal": "Gagner 500 LP",
+  "ygocraft.ui.action.activate.dried_all": "Payer l'écart",
+  "ygocraft.ui.action.activate.pend_camelump": "-800 DEF",
+  "ygocraft.ui.action.activate.garden": "Gagner 500 LP",
+  "ygocraft.ui.marker.shown_performage": "Compteurs Mageartiste : %s"
 }

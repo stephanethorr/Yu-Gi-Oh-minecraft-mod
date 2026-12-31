@@ -12559,6 +12559,12 @@ public final class DuelEngine {
             return true;
         }
 
+        @Override public CardInstance battleDestroyerOf(CardInstance victim) {
+            for (Map.Entry<Integer, List<Integer>> e : battleKills.entrySet())
+                if (e.getValue().contains(victim.uid)) return state.card(e.getKey());
+            return null;
+        }
+
         @Override public List<CardInstance> destroyedByBattleThisTurn(CardInstance killer) {
             List<CardInstance> out = new ArrayList<>();
             for (int uid : battleKills.getOrDefault(killer.uid, List.of())) {
