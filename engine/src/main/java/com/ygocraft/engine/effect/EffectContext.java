@@ -424,6 +424,8 @@ public interface EffectContext {
 
     /** Monstres que {@code killer} a détruits au combat ce tour-ci et qui sont (encore) au Cimetière (Vampire Baby, Sword Hunter). */
     List<CardInstance> destroyedByBattleThisTurn(CardInstance killer);
+    /** Le monstre qui a détruit {@code victim} au combat ce tour (même si la victime est partie ailleurs qu'au Cimetière : Pendule), sinon null. */
+    CardInstance battleDestroyerOf(CardInstance victim);
     /** Après le calcul des dommages : le monstre adverse que {@code killer} détruit, encore sur le Terrain (sinon null). */
     CardInstance doomedVictimOf(CardInstance killer);
     /** Ce monstre détruit au combat sera mélangé dans le Deck au lieu d'aller au Cimetière (Evigishki Merrowgeist). */
@@ -855,6 +857,8 @@ public interface EffectContext {
 
     /** « Its ATK becomes N » sans durée : tant que le monstre reste face recto sur le Terrain ; les bonus suivants s'ajoutent. */
     void setFinalAtk(CardInstance c, int value);
+    /** Effet annulé : la source perd l'ATK et la DEF fixées à {@code value} par son propre effet (EDOPro : RESETS_STANDARD_DISABLE). */
+    void dropOwnFinalStats(int value);
     /** « … until your next Standby Phase » : ATK fixée, levée à la prochaine Standby Phase de {@link #controller()} (Photon Chargeman). */
     void setFinalAtkUntilMyNextStandby(CardInstance c, int value);
     /** Noms (anglais) des Cartes Magie d'Équipement que portait le monstre quand il a quitté le Terrain (Noble Knight Peredur). */

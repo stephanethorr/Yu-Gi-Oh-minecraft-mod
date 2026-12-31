@@ -2661,5 +2661,17 @@
   "ygocraft.ui.action.activate.trapeze_again": "2nd attack",
   "ygocraft.ui.action.activate.trapeze_revive": "Performage",
   "ygocraft.select.field_to_deck": "Choose the card on the field to shuffle into the Deck",
-  "ygocraft.select.opponent_to_deck_bottom": "Choose the opponent's card to place on the bottom of the Deck"
+  "ygocraft.select.opponent_to_deck_bottom": "Choose the opponent's card to place on the bottom of the Deck",
+  "ygocraft.ui.action.activate.juggle_negate": "Negate",
+  "ygocraft.ui.action.activate.juggle_battle": "Block damage",
+  "ygocraft.ui.action.activate.grave_juggle": "Search",
+  "ygocraft.ui.action.activate.flame_eat": "Absorb",
+  "ygocraft.ui.action.activate.hat": "Counter",
+  "ygocraft.ui.action.activate.grave_stilts": "2000 damage",
+  "ygocraft.ui.action.activate.humid_search": "Search",
+  "ygocraft.ui.action.activate.humid_heal": "Gain 500 LP",
+  "ygocraft.ui.action.activate.dried_all": "Pay difference",
+  "ygocraft.ui.action.activate.pend_camelump": "-800 DEF",
+  "ygocraft.ui.action.activate.garden": "Gain 500 LP",
+  "ygocraft.ui.marker.shown_performage": "Performage Counters: %s"
 }

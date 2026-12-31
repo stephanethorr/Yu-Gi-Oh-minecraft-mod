@@ -2172,7 +2172,7 @@ public final class DuelEngine {
     private boolean monsterEffectsBlocked(CardInstance c) {
         Integer silenced = silencedMonsters.get(c.uid);                 // Cyber Network
         if (silenced != null && silenced == c.incarnation() && c.zone() == ZoneType.MONSTER_ZONE) return true;
-        return c.data.isMonster() && restricted(c, EffectParts.RestrictionKind.MONSTER_EFFECTS_CANNOT_BE_ACTIVATED);
+        return (c.data.isMonster() || c.isTrapMonster()) && restricted(c, EffectParts.RestrictionKind.MONSTER_EFFECTS_CANNOT_BE_ACTIVATED);
     }
 
     /** Une carte face recto (non annulée) contrôlée par {@code player} porte cette règle. */
@@ -2466,7 +2466,8 @@ public final class DuelEngine {
         if ((spellCard(c, e) || c.data.isTrap() || c.isTrapMonster() || c.zone() == ZoneType.SPELL_TRAP_ZONE)
                 && restricted(c, EffectParts.RestrictionKind.NO_SPELL_TRAP_ACTIVATIONS)) return false;
         if (e.type() == EffectType.CARD_ACTIVATION && c.data.isSpell() && uniqueCopyControlled(c, c.controller())) return false;   // Xyz Change Tactics
-        if (monsterEffectsBlocked(c)) return false;   // Level Modulation
+        // activer un Monstre Pendule comme Magie n'est pas un effet de monstre (Aromage Rosemary)
+        if (!(e.type() == EffectType.CARD_ACTIVATION && c.data.isMonster()) && monsterEffectsBlocked(c)) return false;   // Level Modulation
         if (!state.chain().isEmpty() && state.chain().top().effect().type() == EffectType.CARD_ACTIVATION
                 && hasOwnRule(state.chain().top().source(), EffectParts.RestrictionKind.NO_RESPONSE_TO_ITS_ACTIVATION)) return false;   // Xing Zhen Hu
         if (e.type() == EffectType.CARD_ACTIVATION && (spellCard(c, e) || c.data.isTrap())              // Medium of the Ice Barrier
@@ -6773,7 +6774,7 @@ public final class DuelEngine {
             "shown_shine", EffectContext.A_COUNTER, EffectContext.FOG_COUNTER, EffectContext.ICE_COUNTER, "shown_greed",
             "shown_venom", "shown_hyper_venom", "shown_wedge", "shown_genex",
             "shown_chronicle", "shown_guard", "shown_karakuri", "shown_destiny",
-            "shown_string", "shown_pumpking", "shown_pumpkin", "shown_spellstone", "shown_balloon");
+            "shown_string", "shown_pumpking", "shown_pumpkin", "shown_spellstone", "shown_balloon", "shown_performage");
 
     /** Gate Blocker : le joueur {@code placer} (son adversaire) ne place pas de Compteur sur une carte du Terrain. */
     private boolean counterBlocked(CardInstance c, String key, int placer) {
@@ -7365,6 +7366,7 @@ public final class DuelEngine {
         cardCounters.remove(c.uid + ":" + EffectContext.LEVEL_COUNTER);
         cardCounters.remove(c.uid + ":" + LEVEL_FIXED_KEY);
         cardCounters.remove(c.uid + ":" + LEVEL_FINAL_KEY);
+        if (hasOwnRule(c, EffectParts.RestrictionKind.LEVEL_BECOMES_FOUR_IF_FREE)) cardCounters.remove(c.uid + ":" + NO_TRIBUTE_KEY);
         levelErased.remove(c.uid);
         silencedMonsters.remove(c.uid);        // Cyber Network : perdu face verso (RESET_TURN_SET)
         cardCounters.keySet().removeIf(k -> k.startsWith(c.uid + ":eot:"));
@@ -8317,7 +8319,8 @@ public final class DuelEngine {
         if (set != null && set[0] == state.turnNumber()) base = set[1];
         if (c.zone() == ZoneType.MONSTER_ZONE && restricted(c, EffectParts.RestrictionKind.LEVEL_BECOMES_SEVEN)) base = 7;
         if (c.zone() == ZoneType.MONSTER_ZONE && restricted(c, EffectParts.RestrictionKind.LEVEL_BECOMES_FIVE)) base = 5;
-        if (c.zone() == ZoneType.MONSTER_ZONE && restricted(c, EffectParts.RestrictionKind.LEVEL_BECOMES_FOUR)) base = 4;
+        if (c.zone() == ZoneType.MONSTER_ZONE && (restricted(c, EffectParts.RestrictionKind.LEVEL_BECOMES_FOUR)
+                || restricted(c, EffectParts.RestrictionKind.LEVEL_BECOMES_FOUR_IF_FREE))) base = 4;
         if (c.zone() == ZoneType.MONSTER_ZONE) base += counter(c, EffectContext.LEVEL_COUNTER);      // Greed Quasar, Level Retuner
         int[] loss = levelLoss.get(c.uid);
         if (loss != null && loss[0] == c.incarnation() && c.zone() == ZoneType.MONSTER_ZONE) base -= loss[1];
@@ -11411,6 +11414,13 @@ public final class DuelEngine {
             setFinal(c, value, true, -1);
         }
 
+        @Override public void dropOwnFinalStats(int value) {
+            for (Map<Integer, FinalStat> m : List.of(finalAtk, finalDef)) {
+                FinalStat f = m.get(source.uid);
+                if (f != null && f.incarnation() == source.incarnation() && f.value() == value) { silentMutation = true; m.remove(source.uid); }
+            }
+        }
+
         @Override public void setFinalDef(CardInstance c, int value) {
             if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp() || shielded(c)) return;
             silentMutation = true;
@@ -12712,6 +12722,12 @@ public final class DuelEngine {
             c.markSummonedThisTurn();
             events.add(new DuelEvent.Summoned(c.uid, ctrl, SummonType.SPECIAL));
             return true;
+        }
+
+        @Override public CardInstance battleDestroyerOf(CardInstance victim) {
+            for (Map.Entry<Integer, List<Integer>> e : battleKills.entrySet())
+                if (e.getValue().contains(victim.uid)) return state.card(e.getKey());
+            return null;
         }
 
         @Override public List<CardInstance> destroyedByBattleThisTurn(CardInstance killer) {
