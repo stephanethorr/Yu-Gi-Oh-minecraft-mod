@@ -677,4 +677,42 @@ class CoreFTest {
         d.endTurn();
         assertEquals(8500, d.lp(0));
     }
+
+    @Test
+    void hatTrickerLosesIts3300WhenNegated() {
+        RealDuel d = start(4);
+        CardInstance hat = d.monster("Performage Hat Tricker", 0);
+        for (int i = 1; i <= 3; i++) {
+            d.activate(1, d.hand("Ookazi", 1));
+            d.activate(0, hat);
+            d.settle();
+        }
+        assertEquals(3300, d.atk(hat));
+        d.activate(1, d.setCard("Skill Drain", 1));
+        d.settle();
+        assertEquals(1100, d.atk(hat));
+        assertEquals(1100, def(d, hat));
+    }
+
+    @Test
+    void rosemaryAlsoStopsFlipEffectsOfTheAttackedMonster() {
+        RealDuel d = start(3);
+        CardInstance rose = d.monster("Aromage Rosemary", 0), eater = d.monster("Man-Eater Bug", 1, BattlePosition.FACE_DOWN_DEFENSE);
+        setLifePoints(d, 0, 9000);
+        attack(d, rose, eater);
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, rose));
+        assertEquals(ZoneType.GRAVEYARD, zone(d, eater));
+    }
+
+    @Test
+    void theScreenOffersTheHandProceduresAndNothingToTheOpponent() {
+        RealDuel d = start(3);
+        CardInstance stilts = d.hand("Performage Stilts Launcher", 0);
+        assertTrue(d.e.viewFor(0).markers().stream().anyMatch(m -> m.uid() == stilts.uid && m.key().equals(DuelView.Marker.PROCEDURE)));
+        assertTrue(d.e.viewFor(1).markers().stream().noneMatch(m -> m.uid() == stilts.uid));
+        CardInstance juggler = d.grave("Performage Damage Juggler", 0);
+        d.deck("Performage Trick Clown", 0);
+        assertTrue(d.offer(0, juggler, "grave_juggle").isPresent());
+    }
 }

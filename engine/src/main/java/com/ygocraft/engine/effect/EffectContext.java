@@ -847,6 +847,8 @@ public interface EffectContext {
 
     /** « Its ATK becomes N » sans durée : tant que le monstre reste face recto sur le Terrain ; les bonus suivants s'ajoutent. */
     void setFinalAtk(CardInstance c, int value);
+    /** Effet annulé : la source perd l'ATK et la DEF fixées à {@code value} par son propre effet (EDOPro : RESETS_STANDARD_DISABLE). */
+    void dropOwnFinalStats(int value);
     /** « … until your next Standby Phase » : ATK fixée, levée à la prochaine Standby Phase de {@link #controller()} (Photon Chargeman). */
     void setFinalAtkUntilMyNextStandby(CardInstance c, int value);
     /** Noms (anglais) des Cartes Magie d'Équipement que portait le monstre quand il a quitté le Terrain (Noble Knight Peredur). */

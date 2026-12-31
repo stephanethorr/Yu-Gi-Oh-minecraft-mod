@@ -248,6 +248,9 @@ final class CoreScriptsF {
 
         // Hat Tricker
         card(r, 31292357L,
+                on("hat_reset", CONTINUOUS).onEvent(EffectParts.EventListener.evenIfNegated(EffectParts.EventListener.batch((ctx, events) -> {
+                    if (ctx.effectsNegated(ctx.source())) ctx.dropOwnFinalStats(3300);
+                }))),
                 on("procedure", CONTINUOUS).handSpecialSummon(ctx -> monsterCount(ctx) >= 2),
                 on("hat", QUICK)
                         .condition(ctx -> up(ctx.source()) && damaging(ctx, ctx.controller())

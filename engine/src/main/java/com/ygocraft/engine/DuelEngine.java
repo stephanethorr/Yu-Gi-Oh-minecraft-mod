@@ -2159,7 +2159,7 @@ public final class DuelEngine {
     private boolean monsterEffectsBlocked(CardInstance c) {
         Integer silenced = silencedMonsters.get(c.uid);                 // Cyber Network
         if (silenced != null && silenced == c.incarnation() && c.zone() == ZoneType.MONSTER_ZONE) return true;
-        return c.data.isMonster() && restricted(c, EffectParts.RestrictionKind.MONSTER_EFFECTS_CANNOT_BE_ACTIVATED);
+        return (c.data.isMonster() || c.isTrapMonster()) && restricted(c, EffectParts.RestrictionKind.MONSTER_EFFECTS_CANNOT_BE_ACTIVATED);
     }
 
     /** Une carte face recto (non annulée) contrôlée par {@code player} porte cette règle. */
@@ -2452,7 +2452,8 @@ public final class DuelEngine {
         if ((spellCard(c, e) || c.data.isTrap() || c.isTrapMonster() || c.zone() == ZoneType.SPELL_TRAP_ZONE)
                 && restricted(c, EffectParts.RestrictionKind.NO_SPELL_TRAP_ACTIVATIONS)) return false;
         if (e.type() == EffectType.CARD_ACTIVATION && c.data.isSpell() && uniqueCopyControlled(c, c.controller())) return false;   // Xyz Change Tactics
-        if (monsterEffectsBlocked(c)) return false;   // Level Modulation
+        // activer un Monstre Pendule comme Magie n'est pas un effet de monstre (Aromage Rosemary)
+        if (!(e.type() == EffectType.CARD_ACTIVATION && c.data.isMonster()) && monsterEffectsBlocked(c)) return false;   // Level Modulation
         if (!state.chain().isEmpty() && state.chain().top().effect().type() == EffectType.CARD_ACTIVATION
                 && hasOwnRule(state.chain().top().source(), EffectParts.RestrictionKind.NO_RESPONSE_TO_ITS_ACTIVATION)) return false;   // Xing Zhen Hu
         if (e.type() == EffectType.CARD_ACTIVATION && (spellCard(c, e) || c.data.isTrap())              // Medium of the Ice Barrier
@@ -11256,6 +11257,13 @@ public final class DuelEngine {
             if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp() || shielded(c)) return;
             silentMutation = true;
             setFinal(c, value, true, -1);
+        }
+
+        @Override public void dropOwnFinalStats(int value) {
+            for (Map<Integer, FinalStat> m : List.of(finalAtk, finalDef)) {
+                FinalStat f = m.get(source.uid);
+                if (f != null && f.incarnation() == source.incarnation() && f.value() == value) { silentMutation = true; m.remove(source.uid); }
+            }
         }
 
         @Override public void setFinalDef(CardInstance c, int value) {
