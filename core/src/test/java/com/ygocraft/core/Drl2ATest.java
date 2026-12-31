@@ -453,4 +453,19 @@ class Drl2ATest {
         assertEquals(before + 1, d.handSize(1), "Jar of Greed (activée après) se résout");
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, holder), "Mirror Force, activée la première, est annulée");
     }
+
+    @Test
+    void theClawReadsTheTypeFromTheFusionSoADragonGivesTheRedEyesSword() {
+        RealDuel d = turn(3);
+        CardInstance claw = d.hand(CLAW, 0);
+        CardInstance sword = extra(d, "Red-Eyes Black Dragon Sword", 0);
+        d.hand("Celtic Guardian", 0);
+        assertFalse(d.canUse(0, claw), "un Guerrier ne suffit pas pour l'Épée");
+        CardInstance dragon = d.hand("Luster Dragon", 0);
+        d.activate(0, claw);
+        d.passAll();
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, dragon));
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, sword));
+    }
 }
