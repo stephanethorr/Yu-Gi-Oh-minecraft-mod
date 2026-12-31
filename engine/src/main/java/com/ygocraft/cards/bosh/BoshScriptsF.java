@@ -276,8 +276,6 @@ final class BoshScriptsF {
                             if (ctx.respondingTo() != null) {
                                 var link = ctx.respondingTo();
                                 ctx.negateActivation(link);
-                                // effet activé depuis la main : « détruisez cette carte » aussi (le moteur ne détruit que sur le Terrain)
-                                if (link.source().zone() == ZoneType.HAND) ctx.destroyAnywhere(link.source());
                             }
                             else specials(ctx).forEach(ctx::negateSummon);
                         }));

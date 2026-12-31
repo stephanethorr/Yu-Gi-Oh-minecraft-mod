@@ -11672,7 +11672,7 @@ public final class DuelEngine {
             annulScale(link);
             events.add(new DuelEvent.ActivationNegated(link.number(), link.source().uid, resolving == null ? -1 : resolving.controller(),
                     link.effect().type() == EffectType.CARD_ACTIVATION ? link.controller() : -1));
-            if (link.source().zone().isOnField()) destroy(link.source());
+            destroyAnywhere(link.source());   // Terrain, ou effet activé depuis la main ; ailleurs (Cimetière…) sans effet
         }
 
         @Override public boolean negateActivationOnly(ChainLink link) {
