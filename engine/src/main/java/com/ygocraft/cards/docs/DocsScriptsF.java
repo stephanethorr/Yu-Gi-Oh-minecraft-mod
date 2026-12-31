@@ -188,7 +188,7 @@ final class DocsScriptsF {
                             CardInstance self = ctx.source();
                             return e instanceof DuelEvent.CardDestroyed d && d.uid() == self.uid && self.zone() == ZoneType.GRAVEYARD
                                     && self.owner == ctx.controller() && ctx.controllerWhenItLeftTheField(self) == self.owner
-                                    && ctx.destroyedOnFieldByOpponentThisTurn(self);
+                                    && ctx.sentToGraveyardByOpponentThisTurn(self);
                         })
                         .condition(ctx -> !me(ctx).deck().isEmpty())
                         .resolve(ctx -> ctx.draw(ctx.controller(), 2)));
@@ -392,7 +392,8 @@ final class DocsScriptsF {
                             ctx.atEndPhase(x -> {
                                 List<CardInstance> hand = x.state().player(x.controller()).hand();
                                 if (hand.isEmpty() || !x.canBanish()) return;
-                                x.banish(x.select("ygocraft.select.banish_from_hand", List.copyOf(hand), 1, 1).getFirst());
+                                x.applyOutsideChain(y -> y.banish(y.select("ygocraft.select.banish_from_hand",
+                                        List.copyOf(y.state().player(y.controller()).hand()), 1, 1).getFirst()));
                             });
                         }));
 
