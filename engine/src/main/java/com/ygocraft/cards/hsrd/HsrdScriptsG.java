@@ -209,10 +209,10 @@ final class HsrdScriptsG {
                 on("activate", CARD_ACTIVATION),
                 on("junktion#tribute", IGNITION).hardOncePerTurn().specialSummons()
                         .condition(ctx -> ctx.source().isFaceUp() && !tunersToTribute(ctx).isEmpty())
-                        .cost(Cost.tributing(Cost.choose("ygocraft.select.tribute", HsrdScriptsG::tunersToTribute, 1, (ctx, chosen) -> {
+                        .cost(Cost.choose("ygocraft.select.tribute", HsrdScriptsG::tunersToTribute, 1, (ctx, chosen) -> {
                             ctx.setCostValue(ctx.level(chosen.getFirst()));
                             ctx.tribute(chosen.getFirst());
-                        })))
+                        }))
                         .resolve(ctx -> {
                             if (!ctx.source().isFaceUp() || ctx.source().zone() != ZoneType.FIELD_ZONE || !room(ctx)) return;
                             List<CardInstance> found = synchronsOtherThan(ctx, ctx.costValue());
@@ -346,8 +346,8 @@ final class HsrdScriptsG {
                 on("grave_jetw#revive", IGNITION).hardOncePerTurn().specialSummons()
                         .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && !smallTributes(ctx).isEmpty()
                                 && ctx.canBeSpecialSummoned(ctx.source(), BattlePosition.FACE_UP_DEFENSE))
-                        .cost(Cost.tributing(Cost.choose("ygocraft.select.tribute", HsrdScriptsG::smallTributes, 1,
-                                (ctx, chosen) -> ctx.tribute(chosen.getFirst()))))
+                        .cost(Cost.choose("ygocraft.select.tribute", HsrdScriptsG::smallTributes, 1,
+                                (ctx, chosen) -> ctx.tribute(chosen.getFirst())))
                         .resolve(ctx -> summonSelfBanished(ctx, BattlePosition.FACE_UP_DEFENSE)));
     }
 
