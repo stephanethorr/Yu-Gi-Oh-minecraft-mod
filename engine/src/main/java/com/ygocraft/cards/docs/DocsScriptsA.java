@@ -446,9 +446,9 @@ final class DocsScriptsA {
                         }),
                 on("abyss_banish", EffectType.IGNITION).oncePerTurn()
                         .condition(ctx -> monsterUp(ctx.source()))
-                        .cost(Cost.tributing(Cost.choose("ygocraft.select.tribute",
+                        .cost(Cost.choose("ygocraft.select.tribute",
                                 ctx -> me(ctx).monsters().stream().filter(c -> c != ctx.source() && dd(c) && ctx.canBeTributed(c)).toList(), 1,
-                                (ctx, l) -> l.forEach(ctx::tribute))))
+                                (ctx, l) -> l.forEach(ctx::tribute)))
                         .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.MONSTER_ZONE && !mine(ctx, c)))
                         .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.banish(ctx.target(0)); }));
     }
@@ -517,7 +517,7 @@ final class DocsScriptsA {
                         .condition(ctx -> monsterUp(ctx.source()) && (ctx.state().phase() == Phase.BATTLE
                                 || ctx.state().phase() == Phase.MAIN1 && ctx.state().turnNumber() > 1))
                         .cost(Cost.detach(1))
-                        .resolve(ctx -> ctx.atEndOfBattlePhase(end -> {
+                        .resolve(ctx -> ctx.atEndOfBattlePhase(hook -> hook.applyOutsideChain(end -> {
                             List<CardInstance> dead = me(end).graveyard().stream()
                                     .filter(c -> end.destroyedOnFieldThisTurn(c) && summonable(end, c)).toList();
                             int free = (int) end.freeMonsterZoneCodes().stream().filter(z -> z / 5 == end.controller()).count();
@@ -529,7 +529,7 @@ final class DocsScriptsA {
                                 if (end.specialSummon(c, end.controller(), end.choosePosition(c))) count++;
                             int total = count * 1000;
                             if (count > 0) end.atNextStandbyPhase(standby -> standby.inflictDamage(standby.controller(), total));
-                        })),
+                        }))),
                 on("caesar_pact", EffectType.TRIGGER).optional().hardOncePerTurn().allowedInDamageStep()
                         .when((ctx, e) -> e instanceof DuelEvent.CardMoved m && m.uid() == ctx.source().uid && m.from().isOnField()
                                 && m.to() == ZoneType.GRAVEYARD && sourceInGrave(ctx))
