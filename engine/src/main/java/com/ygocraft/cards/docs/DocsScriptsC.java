@@ -445,7 +445,7 @@ final class DocsScriptsC {
     /** Effets possibles, dans l'ordre du texte (1 à 4). */
     private static List<Integer> potChoices(EffectContext ctx) {
         List<Integer> out = new ArrayList<>();
-        if (me(ctx).deck().size() >= 2) out.add(1);
+        if (me(ctx).deck().size() >= 2 && !ctx.effectDrawsLocked(ctx.controller())) out.add(1);
         if (!spellTraps(ctx).isEmpty()) out.add(2);
         if (!ctx.state().player(ctx.opponent()).monsters().isEmpty()) out.add(3);
         if (!ctx.state().player(ctx.opponent()).hand().isEmpty()) out.add(4);

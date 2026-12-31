@@ -566,6 +566,21 @@ class DocsCTest {
     }
 
     @Test
+    void potDoesNotOfferToDrawWhileDrawsAreLocked() {
+        CardInstance[] pot = new CardInstance[1];
+        RealDuel d = flipPot(pot);
+        CardInstance reload = d.hand("Igknight Reload", 0), m = d.hand("Majespecter Cat - Nekomata", 0);
+        for (int i = 0; i < 4; i++) d.deck("Beaver Warrior", 0);
+        d.activate(0, reload);
+        ThsfATest.run(d, m);
+        d.monster("Beaver Warrior", 1);
+        d.ok(0, new Action.FlipSummon(pot[0].uid));
+        fire(d, pot[0]);
+        var q = untilQuestion(d);
+        assertFalse(q.optionKeys().contains("ygocraft.option.pot_draw"), () -> "pioche proposée : " + q);
+    }
+
+    @Test
     void potDrawsTwo() {
         CardInstance[] pot = new CardInstance[1];
         RealDuel d = flipPot(pot);

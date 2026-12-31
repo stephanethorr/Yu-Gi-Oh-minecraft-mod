@@ -75,4 +75,28 @@ class DrawEffectsTest {
         fire(d, raccoon);
         assertFalse(d.offer(0, order, "decree").isPresent());
     }
+
+    @Test
+    void docsDrawCardsAreRefusedWhileMyDrawsAreLocked() {
+        RealDuel d = main();
+        CardInstance contract = d.setCard("Dark Contract with the Gate", 0), laundering = d.setCard("Contract Laundering", 0);
+        CardInstance wings = d.grave("Fluffal Wings", 0);
+        d.setCard("Toy Vendor", 0).setFaceUp(true);
+        contract.setFaceUp(true);
+        d.grave("Fluffal Bear", 0);
+        CardInstance reborn = d.grave("Shuffle Reborn", 0);
+        assertTrue(d.canUse(0, laundering), "Contract Laundering avant le verrou");
+        assertTrue(d.canUse(0, wings), "Fluffal Wings avant le verrou");
+        assertTrue(d.canUse(0, reborn), "Shuffle Reborn avant le verrou");
+        reload(d, 0);
+        assertFalse(d.canUse(0, laundering));
+        assertFalse(d.canUse(0, wings));
+        assertFalse(d.canUse(0, reborn));
+    }
+
+    @Test
+    void theStrictDrawCardsOfDimensionOfChaosAreListed() {
+        for (long id : new long[]{1637760L, 14816688L, 41141943L, 46259438L, 72413000L, 76751255L, 81057455L})
+            assertTrue(DrawEffects.KEYS.containsKey(id), "carte de pioche stricte absente : " + id);
+    }
 }
