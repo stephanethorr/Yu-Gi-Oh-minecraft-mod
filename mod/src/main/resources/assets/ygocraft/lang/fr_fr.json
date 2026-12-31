@@ -1255,6 +1255,7 @@
   "ygocraft.duel.end.exodius": "Exodius : les 5 cartes « l'Interdit » sont au Cimetière, son contrôleur gagne !",
   "ygocraft.ui.action.activate.decree": "Annuler l'effet",
   "ygocraft.ui.action.gemini": "Invoquer à nouveau",
+  "ygocraft.ui.marker.synchro_level": "Niveau %s pour une Invocation Synchro ce tour",
   "ygocraft.ui.marker.gemini_active": "Effet Gemini actif",
   "ygocraft.option.greed_reveal": "Révéler une Magie pour annuler la pioche ?",
   "ygocraft.option.moss_direct": "Rendre cette attaque directe ?",

@@ -742,6 +742,9 @@ public interface EffectContext {
     /** Ensembles de matériels qui permettent d'Invoquer par Synchronisation {@code synchro} (Extra Deck) maintenant. */
     List<List<CardInstance>> synchroMaterialSets(CardInstance synchro);
 
+    /** Ces cartes (où qu'elles soient, pas encore forcément sur le Terrain) formeraient-elles les Matériels de cette Synchro ? (Speedroid Ohajikid) */
+    boolean synchroPossibleWith(CardInstance synchro, List<CardInstance> materials);
+
     /** Invocation Synchro pendant une résolution (Urgent Tuning) ; {@code materials} : un des {@link #synchroMaterialSets}. */
     /** Invocation Xyz de {@code xyz} (Extra Deck) possible avec exactement ces monstres. */
     boolean xyzSummonable(CardInstance xyz, List<CardInstance> materials);
@@ -1716,6 +1719,8 @@ public interface EffectContext {
     String TUNER_COUNTER = "tuner_mod";
     /** Suivi du numéro de tour : {@code MonsterRace.ordinal()+1} ; tous les Matériels de ce Synchro sont de ce Type (Genomix Fighter). */
     String SYNCHRO_RACE_COUNTER = "syn_race:";
+    /** + numéro du tour : Niveau utilisé pour une Invocation Synchro ce tour (Mirror Resonator) ; marqueur « synchro_level ». */
+    String SYNCHRO_LEVEL_COUNTER = "syn_level:";
     /** Compteur : ne peut pas être détruit par des effets de carte tant qu'il reste face recto (Hardened Armed Dragon). */
     String EFFECT_PROOF_COUNTER = "effect_proof";
 

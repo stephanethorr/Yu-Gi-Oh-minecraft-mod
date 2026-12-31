@@ -164,6 +164,7 @@ public final class SearchEffects {
             e(55154048L, "draupnir_search"),   // Nordic Relic Draupnir
             e(80204957L, "activate"),   // Karakuri Cash Cache
             e(15576074L, "engine"),   // Resonator Engine
+            e(81275020L, "terrortop_search"),   // Speedroid Terrortop
             e(14464864L, "gleipnir"),   // Gleipnir, the Fetters of Fenrir
             e(45215453L, "fetch"),   // Vylon Delta
             e(47325505L, "activate"),   // Fossil Dig
