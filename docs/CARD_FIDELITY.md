@@ -7,10 +7,10 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
 
 ## Écarts restants (connus)
 
+- Goyo Defender : le gain de 1000 ATK par Synchro est figé à la résolution (le script EDOPro le recalcule si le nombre change pendant la Damage Step) ; aucun ruling officiel trouvé.
 
 Aucun (étape 22f). Corrigés depuis l’audit :
 
-- Goyo Defender : le gain de 1000 ATK par Synchro est figé à la résolution (le script EDOPro le recalcule si le nombre change pendant la Damage Step) ; aucun ruling officiel trouvé.
 - **Choix d'option** dans le duel (boutons) : position Attaque / Défense proposée pour toutes les Invocations
   Spéciales — par effet (Monster Reborn, Polymerization, Elegant Egotist) et par procédure (Gate Guardian, Moths,
   Synchro, Xyz ; Lien toujours en Attaque).
