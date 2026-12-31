@@ -202,7 +202,8 @@ final class SpecialScriptsLot08 {
 
     private static boolean onNormalSummonEffect(EffectContext ctx) {
         var link = ctx.respondingTo();
-        return link != null && link.source().data.isMonster() && ctx.activatedOnNormalSummon(link);
+        return link != null && link.source().data.isMonster() && ctx.activatedOnNormalSummon(link)
+                && !ctx.effectDrawsLocked(link.controller());                          // il devra piocher
     }
 
     private static void decree(EffectContext ctx) {

@@ -2842,5 +2842,21 @@
   "ygocraft.select.hand_or_grave": "L'ajouter à votre main, ou l'envoyer au Cimetière ?",
   "ygocraft.select.march_summon": "Envoyer 1 « Frightfur » ciblé au Cimetière pour Invoquer une Fusion ?",
   "ygocraft.select.minerva_destroy": "Détruire des cartes sur le Terrain ?",
-  "ygocraft.select.send_vendor": "Envoyer 1 « Vendeur de Jouets » au Cimetière et piocher 1 carte de plus ?"
+  "ygocraft.select.send_vendor": "Envoyer 1 « Vendeur de Jouets » au Cimetière et piocher 1 carte de plus ?",
+  "ygocraft.ui.action.activate.neko_search": "Chercher en fin",
+  "ygocraft.ui.action.activate.majespecter_seek": "Chercher",
+  "ygocraft.ui.action.activate.kirin_return": "Renvoyer 2",
+  "ygocraft.ui.action.activate.pegasus_call": "Invoquer",
+  "ygocraft.ui.action.activate.slime_rise": "Relancer",
+  "ygocraft.ui.action.activate.grave_slime#hand": "Invoquer",
+  "ygocraft.ui.action.activate.grave_slime#grave": "Invoquer",
+  "ygocraft.ui.action.activate.cling": "S'équiper",
+  "ygocraft.ui.action.activate.graydle_blast": "Détruire",
+  "ygocraft.ui.action.activate.graydle_revive": "Relancer",
+  "ygocraft.ui.action.activate.impact#destroy": "Détruire 2",
+  "ygocraft.ui.action.activate.impact#search": "Chercher",
+  "ygocraft.ui.action.activate.parasite_guard": "Depuis le Deck",
+  "ygocraft.ui.action.activate.parasite_gift": "Offrir",
+  "ygocraft.ui.action.activate.graydle_split": "Scinder",
+  "ygocraft.ui.action.activate.wyvern_strike": "Détruire"
 }

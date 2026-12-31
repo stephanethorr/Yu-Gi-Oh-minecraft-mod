@@ -128,6 +128,8 @@ public final class DuelEngine {
     private final Map<Integer, int[]> synchroGuards = new HashMap<>();              // uid → {incarnation, tour d'utilisation, perte d'ATK/DEF}
     private final Map<Integer, int[]> lentMaterials = new HashMap<>();             // uid → {incarnation, tour, joueur} (Synchro Material)
     private int deckToHandLockTurn = -1;                                          // Droll & Lock Bird
+    private final int[] effectDrawLockTurn = {-1, -1};                              // Igknight Reload
+    private final Map<Integer, Integer> destroyerKinds = new HashMap<>();         // uid détruit → nature de l'effet (DESTROYER_*)
     private final List<Object[]> guardPenalties = new ArrayList<>();                 // {monstre, perte} à la fin du Damage Step
     private final int[] noSynchroTurn = {-1, -1}, synchroDoneTurn = {-1, -1};
     private final Map<Integer, List<int[]>> synchroMaterials = new HashMap<>();   // uid du Synchro → {uid, incarnation au Cimetière}
@@ -2616,7 +2618,7 @@ public final class DuelEngine {
         int tax = deckSpellTax(player, c, e);
         if (tax > 0 && deckSpells(player).size() < tax) return false;                       // Tyrant's Tantrum
         Ctx ctx = new Ctx(c, player, List.of());
-        return !searchForbidden(c, e) && e.condition().test(ctx) && payable(e, ctx) && e.targeting().isSatisfiable(ctx);
+        return !searchForbidden(c, e) && !drawForbidden(player, c, e) && e.condition().test(ctx) && payable(e, ctx) && e.targeting().isSatisfiable(ctx);
     }
 
     /** Thunder King Rai-Oh, Mistake, Deck Lockdown : un effet qui cherche (hors déclenchement obligatoire) ne s'active pas. */
@@ -2626,6 +2628,25 @@ public final class DuelEngine {
         return keys != null && keys.contains(e.key()) && voluntary
                 && (ruleActive(EffectParts.RestrictionKind.NO_SEARCH) || ruleActive(EffectParts.RestrictionKind.DECK_LOCKED))
                 || voluntary && sendsDeckToGraveyard(c, e) && cardRestrictionActive(EffectParts.RestrictionKind.NO_DECK_TO_GRAVEYARD);
+    }
+
+    /** Igknight Reload, Droll & Lock Bird, Protector of the Sanctuary : ce joueur ne peut pas piocher par un effet. */
+    private boolean effectDrawsBlocked(int p) {
+        return effectDrawLockTurn[p] == state.turnNumber() || deckToHandLockTurn == state.turnNumber()
+                || state.phase() != com.ygocraft.engine.phase.Phase.DRAW && ruleOfOpponentOf(p, EffectParts.RestrictionKind.OPPONENT_DRAWS_ONLY_IN_DRAW_PHASE);
+    }
+
+    /** Un effet de pioche (hors déclenchement obligatoire) ne s'active pas si celui qui doit piocher ne le peut pas. */
+    private boolean drawForbidden(int player, CardInstance c, EffectDefinition e) {
+        var d = com.ygocraft.engine.effect.DrawEffects.KEYS.get(c.data.id());
+        if (d == null || !d.keys().contains(e.key()) || e.type().isTriggerLike() && !e.optional()) return false;
+        return switch (d.who()) {
+            case SELF -> effectDrawsBlocked(player);
+            case OPP -> effectDrawsBlocked(1 - player);
+            case BOTH -> effectDrawsBlocked(player) || effectDrawsBlocked(1 - player);
+            case BOTH_WITH_HAND -> java.util.stream.IntStream.of(player, 1 - player)
+                    .anyMatch(p -> effectDrawsBlocked(p) && state.player(p).hand().stream().anyMatch(h -> h != c));
+        };
     }
 
     private static boolean sendsDeckToGraveyard(CardInstance c, EffectDefinition e) {
@@ -5944,6 +5965,7 @@ public final class DuelEngine {
                 delayedDestroy.remove(d);
                 CardInstance c = (CardInstance) d[0];
                 if (c.incarnation() == (int) d[1] && c.zone().isOnField()) {
+                    noteDestroyer(c, (CardInstance) d[3]);
                     events.add(new DuelEvent.CardDestroyed(c.uid, false));
                     graveByEffect(c);
                 }
@@ -6273,6 +6295,7 @@ public final class DuelEngine {
             delayedDestroy.remove(d);
             CardInstance c = (CardInstance) d[0];
             if (c.incarnation() == (int) d[1] && c.zone().isOnField()) {
+                noteDestroyer(c, (CardInstance) d[3]);
                 events.add(new DuelEvent.CardDestroyed(c.uid, false));
                 graveByEffect(c);
             }
@@ -6750,7 +6773,21 @@ public final class DuelEngine {
     private final Map<Integer, Integer> synchroAttributes = new HashMap<>(); // uid du Synchro → Attributs des non-Syntoniseurs (bits)
     private final Map<Integer, List<int[]>> procedureBanished = new HashMap<>(); // uid → {uid banni, incarnation, position}
 
+    private void noteDestroyer(CardInstance c, CardInstance source) {
+        if (source == null) return;
+        effectDestroyer.put(c.uid, source.uid);
+        // une carte Monstre dans la zone Magie/Piège (Équipement, Échelle Pendule) a un effet de Magie
+        destroyerKinds.put(c.uid, source.data.isTrap() && source.zone() != ZoneType.MONSTER_ZONE ? EffectContext.DESTROYER_TRAP
+                : source.data.isSpell() || source.zone() == ZoneType.SPELL_TRAP_ZONE ? EffectContext.DESTROYER_SPELL
+                : EffectContext.DESTROYER_MONSTER);
+    }
+
+    private final Map<Integer, int[]> synchroAttributeCounts = new HashMap<>(); // uid → nombre de Matériels par Attribut
+
     private void noteSynchroAttributes(CardInstance synchro, List<CardInstance> mats) {
+        int[] counts = new int[com.ygocraft.engine.card.Attribute.values().length];
+        for (CardInstance c : mats) counts[attributeOf(c).ordinal()]++;
+        synchroAttributeCounts.put(synchro.uid, counts);
         int mask = 0;
         for (CardInstance c : mats)
             if (!c.data.monster().isTuner() && counter(c, EffectContext.TUNER_COUNTER) == 0) mask |= 1 << attributeOf(c).ordinal();
@@ -9272,7 +9309,7 @@ public final class DuelEngine {
             if (c.controller() != controller && setInsteadOfDestruction(c)) return false;   // Tiki Soul
             if (destination == ZoneType.GRAVEYARD) askPlaceAsSpell(c, false);
             if (pendulumShield(c)) return false;
-            effectDestroyer.put(c.uid, source.uid);
+            noteDestroyer(c, source);
             events.add(new DuelEvent.CardDestroyed(c.uid, false));
             ZoneType from = c.zone();
             if (from == ZoneType.MONSTER_ZONE && !c.position().isAttack() && c.controller() != controller)
@@ -9406,6 +9443,7 @@ public final class DuelEngine {
             if (c.zone().isOnField()) return destroy(c);
             if (c.zone() != ZoneType.HAND && c.zone() != ZoneType.DECK) return false;
             ZoneType from = c.zone();
+            noteDestroyer(c, source);
             events.add(new DuelEvent.CardDestroyed(c.uid, false));
             moveCard(c, ZoneType.GRAVEYARD, -1);
             destroyers.put(c.uid, new int[]{c.incarnation(), controller});
@@ -10033,6 +10071,11 @@ public final class DuelEngine {
         @Override public int synchroMaterialAttributeCount(CardInstance synchro, com.ygocraft.engine.card.MonsterRace race) {
             if (!Integer.valueOf(synchro.incarnation()).equals(synchroSummoned.get(synchro.uid))) return 0;
             return Integer.bitCount(synchroRaceAttributes.getOrDefault(synchro.uid, Map.of()).getOrDefault(race, 0));
+        }
+
+        @Override public int synchroMaterialAttributes(CardInstance synchro, com.ygocraft.engine.card.Attribute a) {
+            int[] n = synchroAttributeCounts.get(synchro.uid);
+            return n == null || !Integer.valueOf(synchro.incarnation()).equals(synchroSummoned.get(synchro.uid)) ? 0 : n[a.ordinal()];
         }
 
         @Override public boolean synchroUsedAttribute(CardInstance synchro, com.ygocraft.engine.card.Attribute a) {
@@ -11040,6 +11083,12 @@ public final class DuelEngine {
             silentMutation = true;
             lentMaterials.put(m.uid, new int[]{m.incarnation(), state.turnNumber(), controller});
         }
+        @Override public int destroyerKind(int uid) { return destroyerKinds.getOrDefault(uid, -1); }
+
+        @Override public void lockEffectDrawsThisTurn() { silentMutation = true; effectDrawLockTurn[controller] = state.turnNumber(); }
+
+        @Override public boolean effectDrawsLocked(int p) { return DuelEngine.this.effectDrawsBlocked(p); }
+
         @Override public void lockDeckToHandThisTurn() { silentMutation = true; deckToHandLockTurn = state.turnNumber(); }
         @Override public void guardFromBattle(CardInstance c, int penalty) {
             silentMutation = true;
@@ -11137,8 +11186,7 @@ public final class DuelEngine {
 
         @Override public void draw(int player, int count) {
             player = swapped(player);
-            if (state.phase() != com.ygocraft.engine.phase.Phase.DRAW && ruleOfOpponentOf(player, EffectParts.RestrictionKind.OPPONENT_DRAWS_ONLY_IN_DRAW_PHASE)) return;
-            if (deckToHandLockTurn == state.turnNumber()) return;
+            if (DuelEngine.this.effectDrawsBlocked(player)) return;
             for (int i = 0; i < count; i++) {
                 int from = events.size();
                 boolean drawn = DuelEngine.this.draw(player);
