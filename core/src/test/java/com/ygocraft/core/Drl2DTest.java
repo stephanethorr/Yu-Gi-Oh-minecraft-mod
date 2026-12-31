@@ -26,11 +26,11 @@ class Drl2DTest {
 
     // ------------------------------------------------------------------ Red-Eyes Black Dragon Sword
 
-    /** Moteur à part : « Pot of Greed » y joue le rôle de The Claw of Hermos (lot A), qui Invoque l'Épée « correctement ». */
+    /** Moteur à part : un effet de test y tient la place de The Claw of Hermos (lot A), qui Invoque l'Épée « correctement ». */
     private static RealDuel claw() {
         CardScriptRegistry r = new CardScriptRegistry();
         com.ygocraft.cards.drl2.Drl2Scripts.registerAll(r);
-        r.register(SimpleScript.of(RealDuel.card("Pot of Greed").id(), EffectDefinition.builder("activate", EffectType.CARD_ACTIVATION)
+        r.register(SimpleScript.of(RealDuel.card("The Claw of Hermos").id(), EffectDefinition.builder("activate", EffectType.CARD_ACTIVATION)
                 .specialSummons().resolve(ctx -> ctx.state().player(ctx.controller()).extraDeck().stream().findFirst()
                         .ifPresent(c -> ctx.specialSummonProperly(c, ctx.controller(), com.ygocraft.engine.state.BattlePosition.FACE_UP_ATTACK))).build()));
         DuelEngine e = new DuelEngine(RealDuel.catalog(), r, DuelConfig.STANDARD, 7L);
@@ -48,8 +48,8 @@ class Drl2DTest {
         d.grave("Red-Eyes Black Dragon", 0);
         d.grave("Red-Eyes Black Dragon", 1);
         d.monster("Red-Eyes Black Dragon", 0);                             // 3 Dragons comptés
-        CardInstance pot = d.hand("Pot of Greed", 0);
-        d.activate(0, pot);
+        CardInstance claw = d.hand("The Claw of Hermos", 0);
+        d.activate(0, claw);
         d.passAll();
         d.toTrigger(sword);
         var t = (PendingDecision.PlaceTrigger) d.e.pendingDecision();

@@ -297,6 +297,23 @@ class CoreDTest {
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, dead));
     }
 
+    @Test
+    void flareMetalDoesNotTaxANegatedActivation() {
+        RealDuel d = turn(3);
+        CardInstance xyz = extra(d, "Red-Eyes Flare Metal Dragon", 0);
+        procedure(d, 0, xyz, d.monster("Red-Eyes Black Dragon", 0), d.monster("Red-Eyes Black Flare Dragon", 0));
+        d.settle();
+        d.advanceTo(4, Phase.MAIN1);
+        CardInstance jammer = d.setCard("Magic Jammer", 0);
+        d.hand("Beaver Warrior", 0);
+        CardInstance pot = d.hand("Pot of Greed", 1);
+        d.activate(1, pot);
+        d.windowFor(0);
+        d.activate(0, jammer);
+        d.settle();
+        assertEquals(8000, lp(d, 1), "activation annulée : pas de 500");
+    }
+
     private static void answerDetach(RealDuel d) {
         if (d.decision() instanceof PendingDecision.SelectCards s) d.ok(s.player(), new Action.Select(s.candidates().subList(0, 1)));
     }

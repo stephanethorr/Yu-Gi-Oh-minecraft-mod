@@ -184,6 +184,8 @@ final class CoreScriptsD {
                     if (e instanceof DuelEvent.ChainLinkAdded a) {
                         ctx.setCardCounter(ctx.source(), "tax_" + a.number(),
                                 a.player() == ctx.opponent() && ctx.overlayCount(ctx.source()) > 0 ? 1 : 0);
+                    } else if (e instanceof DuelEvent.ActivationNegated n) {          // activation annulée : rien ne se résout
+                        ctx.setCardCounter(ctx.source(), "tax_" + n.chainLink(), 0);
                     } else if (e instanceof DuelEvent.ChainLinkResolved res) {
                         boolean seen = ctx.cardCounter(ctx.source(), "tax_" + res.number()) == 1;
                         if (seen) ctx.setCardCounter(ctx.source(), "tax_" + res.number(), 0);

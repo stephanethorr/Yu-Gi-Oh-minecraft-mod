@@ -367,7 +367,8 @@ class FocusFuzzTest {
                         // monstre, activation d'une Magie / d'un Piège, ou Magie copiée par Double Spell (autre carte)
                         boolean counts = card != null && (card.data.isMonster() || x.uid() != (int) link[0]
                                 || (def != null && def.type() == com.ygocraft.engine.effect.EffectType.CARD_ACTIVATION));
-                        if (counts && !declares(e, link, x, d -> d.damageThreat() != null || d.recoveryThreat() != null, false))
+                        // « flare_call » : les 500 de Red-Eyes Flare Metal Dragon (continu) tombent entre deux maillons de la même chaîne
+                        if (counts && !"flare_call".equals(link[1]) && !declares(e, link, x, d -> d.damageThreat() != null || d.recoveryThreat() != null, false))
                             UNDECLARED_DAMAGE.add(card.data.name() + " [" + link[1] + "]");
                     }
                     DAMAGE_SOURCES.clear();

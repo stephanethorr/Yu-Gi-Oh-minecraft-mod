@@ -2611,7 +2611,7 @@
   "ygocraft.ui.action.activate.armor_normal": "Ranimer Normal",
   "ygocraft.ui.action.activate.paladin_ss": "Invoquer",
   "ygocraft.ui.action.activate.metal_hand": "Équiper (main)",
-  "ygocraft.ui.action.activate.metal_field": "Équiper (terrain)",
+  "ygocraft.ui.action.activate.metal_field": "Équiper terrain",
   "ygocraft.ui.action.activate.stone#tribute": "Invoquer",
   "ygocraft.ui.action.activate.grave_stone#grave": "Reprendre",
   "ygocraft.ui.action.activate.buck_draw": "Piocher 2",

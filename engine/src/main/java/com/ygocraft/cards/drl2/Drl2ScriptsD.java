@@ -42,7 +42,7 @@ final class Drl2ScriptsD {
         // ATK/DEF for each Dragon monster on the field and in the GYs.
         r.register(new SimpleScript(19747827L, List.of(
                 on("never_normal", EffectType.CONTINUOUS).cannotNormalSummon().build(),
-                on("only_claw", EffectType.CONTINUOUS).restriction(RestrictionKind.SPECIAL_SUMMONED_ONLY_PROPERLY, (ctx, c) -> false).build(),
+                on("only_claw", EffectType.CONTINUOUS).restriction(RestrictionKind.SPECIAL_SUMMONED_ONLY_BY, (ctx, by) -> Filters.hasName(by, "The Claw of Hermos")).build(),
                 on("equip", EffectType.TRIGGER)
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && s.type().isSpecial())
                         .target(Targeting.exactly(1, Filters.faceUpMonster().and((ctx, c) -> c != ctx.source())))
