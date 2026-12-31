@@ -17,12 +17,12 @@ final class HsrdScriptsE {
     private HsrdScriptsE() {}
 
     static void register(CardScriptRegistry r) {
-        r.register(SimpleScript.of(76547525L, EffectDefinition.builder("wyvern", EffectType.QUICK)
+        r.register(SimpleScript.of(76547525L, EffectDefinition.builder("wyvern_strike", EffectType.QUICK)
                 .destroysTargets().threatensMonsters(MonsterThreat.ANY_MONSTER)
                 .condition(ctx -> up(ctx.source()) && ctx.synchroMaterialCount(ctx.source()) > 0
-                        && !ctx.usedWhileFaceUp("wyvern")
+                        && !ctx.usedWhileFaceUp("wyvern_strike")
                         && faceUp(ctx).stream().anyMatch(c -> ctx.effectiveAtk(c) > ctx.effectiveAtk(ctx.source())))
-                .cost(Cost.of(ctx -> true, ctx -> ctx.markUsedWhileFaceUp("wyvern")))
+                .cost(Cost.of(ctx -> true, ctx -> ctx.markUsedWhileFaceUp("wyvern_strike")))
                 .resolve(ctx -> {
                     List<CardInstance> all = faceUp(ctx);
                     int max = all.stream().mapToInt(ctx::effectiveAtk).max().orElse(-1);

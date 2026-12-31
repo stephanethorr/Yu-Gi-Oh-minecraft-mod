@@ -2704,5 +2704,21 @@
   "ygocraft.ui.action.activate.tierra": "Apply",
   "ygocraft.option.number_0": "0",
   "ygocraft.select.kaiju_counters": "Kaiju Counters to remove from YOUR card (the rest from your opponent's)?",
-  "ygocraft.ui.pick.kaiju": "Opponent Tribute (%s / %s), or Confirm: your field"
+  "ygocraft.ui.pick.kaiju": "Opponent Tribute (%s / %s), or Confirm: your field",
+  "ygocraft.ui.action.activate.neko_search": "End Phase search",
+  "ygocraft.ui.action.activate.majespecter_seek": "Search",
+  "ygocraft.ui.action.activate.kirin_return": "Return 2",
+  "ygocraft.ui.action.activate.pegasus_call": "Summon",
+  "ygocraft.ui.action.activate.slime_rise": "Revive",
+  "ygocraft.ui.action.activate.grave_slime#hand": "Summon",
+  "ygocraft.ui.action.activate.grave_slime#grave": "Summon",
+  "ygocraft.ui.action.activate.cling": "Equip",
+  "ygocraft.ui.action.activate.graydle_blast": "Destroy",
+  "ygocraft.ui.action.activate.graydle_revive": "Revive",
+  "ygocraft.ui.action.activate.impact#destroy": "Destroy 2",
+  "ygocraft.ui.action.activate.impact#search": "Search",
+  "ygocraft.ui.action.activate.parasite_guard": "From Deck",
+  "ygocraft.ui.action.activate.parasite_gift": "Give monster",
+  "ygocraft.ui.action.activate.graydle_split": "Split",
+  "ygocraft.ui.action.activate.wyvern_strike": "Destroy"
 }

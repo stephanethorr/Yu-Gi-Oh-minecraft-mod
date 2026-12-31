@@ -36,9 +36,9 @@ public final class SearchEffects {
             e(14472500L, "gokipon"),   // Gokipon
             e(34460239L, "activate"),   // Generation Shift
             e(73628505L, "activate"),   // Terraforming
-            e(31991800L, "seek"),   // Majespecter Raccoon - Bunbuku
-            e(68395509L, "seek"),   // Majespecter Crow - Yata
-            e(94784213L, "seek"),   // Majespecter Fox - Kyubi
+            e(31991800L, "majespecter_seek"),   // Majespecter Raccoon - Bunbuku
+            e(68395509L, "majespecter_seek"),   // Majespecter Crow - Yata
+            e(94784213L, "majespecter_seek"),   // Majespecter Fox - Kyubi
             e(2759860L, "impact#search"),   // Graydle Impact
             e(26732909L, "justice"),   // Justice of Prophecy
             e(9354555L, "activate"),   // Photon Veil

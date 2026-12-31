@@ -24,14 +24,14 @@ class HsrdETest {
         RealDuel d = main();
         CardInstance w = wyvern(d);
         CardInstance weak = d.monster("Celtic Guardian", 1);
-        assertFalse(d.offer(0, w, "wyvern").isPresent(), "personne n'a plus d'ATK");
+        assertFalse(d.offer(0, w, "wyvern_strike").isPresent(), "personne n'a plus d'ATK");
         CardInstance big = d.monster("Blue-Eyes White Dragon", 1);
-        d.activate(0, w, "wyvern");
+        d.activate(0, w, "wyvern_strike");
         run(d);
         assertEquals(ZoneType.GRAVEYARD, at(d, big));
         assertEquals(ZoneType.MONSTER_ZONE, at(d, weak));
         d.monster("Blue-Eyes White Dragon", 1);
-        assertFalse(d.offer(0, w, "wyvern").isPresent(), "une seule fois face recto");
+        assertFalse(d.offer(0, w, "wyvern_strike").isPresent(), "une seule fois face recto");
     }
 
     @Test
@@ -39,7 +39,7 @@ class HsrdETest {
         RealDuel d = main();
         CardInstance w = wyvern(d);
         CardInstance a = d.monster("Blue-Eyes White Dragon", 1), b = d.monster("Blue-Eyes White Dragon", 1);
-        d.activate(0, w, "wyvern");
+        d.activate(0, w, "wyvern_strike");
         run(d, b);
         assertEquals(ZoneType.MONSTER_ZONE, at(d, a));
         assertEquals(ZoneType.GRAVEYARD, at(d, b));
@@ -50,6 +50,6 @@ class HsrdETest {
         RealDuel d = main();
         CardInstance w = d.monster("Red Wyvern", 0);
         d.monster("Blue-Eyes White Dragon", 1);
-        assertFalse(d.offer(0, w, "wyvern").isPresent());
+        assertFalse(d.offer(0, w, "wyvern_strike").isPresent());
     }
 }

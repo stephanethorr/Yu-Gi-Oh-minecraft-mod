@@ -47,16 +47,31 @@ final class DocsScriptsE {
         // Nekomata : la recherche a lieu en End Phase (effet différé, sans chaîne).
         card(r, 5506791L, protect("target", RestrictionKind.CANNOT_BE_TARGETED_BY_OPPONENT),
                 protect("destroy", RestrictionKind.CANNOT_BE_DESTROYED_BY_OPPONENT_EFFECT),
-                summonedSelf("nekomata").resolve(ctx -> ctx.atEndPhase(hook ->
+                summonedSelf("neko_search").resolve(ctx -> ctx.atEndPhase(hook ->
                         hook.applyOutsideChain(end -> search(end, c -> majespecter(c))))));
-        summonSearch(r, 31991800L, c -> c.data.isMonster());    // Bunbuku
-        summonSearch(r, 68395509L, c -> c.data.isSpell());      // Yata
-        summonSearch(r, 94784213L, c -> c.data.isTrap());       // Kyubi
+        // Bunbuku
+        card(r, 31991800L, protect("target", RestrictionKind.CANNOT_BE_TARGETED_BY_OPPONENT),
+                protect("destroy", RestrictionKind.CANNOT_BE_DESTROYED_BY_OPPONENT_EFFECT),
+                summonedSelf("majespecter_seek").allowedInDamageStep()
+                        .condition(ctx -> !deck(ctx, DocsScriptsE::monsterCard).isEmpty())
+                        .resolve(ctx -> search(ctx, DocsScriptsE::monsterCard)));
+        // Yata
+        card(r, 68395509L, protect("target", RestrictionKind.CANNOT_BE_TARGETED_BY_OPPONENT),
+                protect("destroy", RestrictionKind.CANNOT_BE_DESTROYED_BY_OPPONENT_EFFECT),
+                summonedSelf("majespecter_seek").allowedInDamageStep()
+                        .condition(ctx -> !deck(ctx, DocsScriptsE::spellCard).isEmpty())
+                        .resolve(ctx -> search(ctx, DocsScriptsE::spellCard)));
+        // Kyubi
+        card(r, 94784213L, protect("target", RestrictionKind.CANNOT_BE_TARGETED_BY_OPPONENT),
+                protect("destroy", RestrictionKind.CANNOT_BE_DESTROYED_BY_OPPONENT_EFFECT),
+                summonedSelf("majespecter_seek").allowedInDamageStep()
+                        .condition(ctx -> !deck(ctx, DocsScriptsE::trapCard).isEmpty())
+                        .resolve(ctx -> search(ctx, DocsScriptsE::trapCard)));
 
         // Kirin
         card(r, 31178212L, protect("target", RestrictionKind.CANNOT_BE_TARGETED_BY_OPPONENT),
                 protect("destroy", RestrictionKind.CANNOT_BE_DESTROYED_BY_OPPONENT_EFFECT),
-                on("unicorn", EffectType.QUICK).hardOncePerTurn()
+                on("kirin_return", EffectType.QUICK).hardOncePerTurn()
                         .condition(ctx -> up(ctx.source()))
                         .target(new Targeting(2, 2, (ctx, c) -> c.zone() == ZoneType.MONSTER_ZONE
                                 && (c.controller() != ctx.controller() || pendulum(c) && c.isFaceUp()))
@@ -66,14 +81,11 @@ final class DocsScriptsE {
                                 && ctx.isStillValidTarget(c)).toList().forEach(ctx::returnToHand)));
     }
 
-    private static void summonSearch(CardScriptRegistry r, long id, Predicate<CardInstance> kind) {
-        Predicate<CardInstance> wanted = c -> majespecter(c) && kind.test(c);
-        card(r, id, protect("target", RestrictionKind.CANNOT_BE_TARGETED_BY_OPPONENT),
-                protect("destroy", RestrictionKind.CANNOT_BE_DESTROYED_BY_OPPONENT_EFFECT),
-                summonedSelf("seek").allowedInDamageStep()
-                        .condition(ctx -> !deck(ctx, wanted).isEmpty())
-                        .resolve(ctx -> search(ctx, wanted)));
-    }
+    private static boolean monsterCard(CardInstance c) { return majespecter(c) && c.data.isMonster(); }
+
+    private static boolean spellCard(CardInstance c) { return majespecter(c) && c.data.isSpell(); }
+
+    private static boolean trapCard(CardInstance c) { return majespecter(c) && c.data.isTrap(); }
 
     /** « When this card is Normal or Special Summoned: You can … » (peut manquer le timing), une fois par tour. */
     private static EffectDefinition.Builder summonedSelf(String key) {
@@ -94,7 +106,7 @@ final class DocsScriptsE {
         card(r, 76473843L,
                 on("activate", EffectType.CARD_ACTIVATION),
                 on("aura", EffectType.CONTINUOUS).scalingAura(boosted, ctx -> 300, ctx -> 300),
-                on("pegasus", EffectType.IGNITION).hardOncePerTurn().specialSummons()
+                on("pegasus_call", EffectType.IGNITION).hardOncePerTurn().specialSummons()
                         .condition(ctx -> ctx.source().zone() == ZoneType.FIELD_ZONE && ctx.source().isFaceUp()
                                 && !summonable(ctx).isEmpty()
                                 && (ctx.state().player(ctx.controller()).freeMonsterZone() >= 0 || !tributes(ctx).isEmpty()))
@@ -173,7 +185,7 @@ final class DocsScriptsE {
         card(r, 20056760L,
                 slime("grave_slime#hand", ZoneType.HAND).fromHand(),
                 slime("grave_slime#grave", ZoneType.GRAVEYARD),
-                on("rise", EffectType.TRIGGER).optional().specialSummons()
+                on("slime_rise", EffectType.TRIGGER).optional().specialSummons()
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid
                                 && ctx.cardCounter(ctx.source(), WAY) == 1)
                         .condition(ctx -> ctx.state().player(ctx.controller()).freeMonsterZone() >= 0)
@@ -243,6 +255,7 @@ final class DocsScriptsE {
 
     private static EffectDefinition.Builder slime(String key, ZoneType zone) {
         return on(key, EffectType.IGNITION).hardOncePerTurn().specialSummons().destroysTargets()
+                .threatensMonsters(MonsterThreat.ANY_MONSTER)
                 .condition(ctx -> ctx.source().zone() == zone && ctx.canBeSpecialSummoned(ctx.source())
                         && slimeFuel(ctx).size() >= 2
                         && (ctx.state().player(ctx.controller()).freeMonsterZone() >= 0
@@ -343,7 +356,8 @@ final class DocsScriptsE {
                             if (ctx.source().zone() == ZoneType.SPELL_TRAP_ZONE && ctx.isStillValidTarget(t) && t.isFaceUp()
                                     && t.controller() == ctx.controller()) ctx.equip(ctx.source(), t, 500, 0);
                         }),
-                on("split", EffectType.QUICK).hardOncePerTurn().specialSummons().destroysTargets()
+                on("graydle_split", EffectType.QUICK).hardOncePerTurn().specialSummons().destroysTargets()
+                        .threatensMonsters(MonsterThreat.ANY_MONSTER)
                         .condition(ctx -> ctx.state().turnPlayer() == ctx.controller()
                                 && (ctx.state().phase() == Phase.MAIN1 || ctx.state().phase() == Phase.MAIN2)
                                 && ctx.equippedMonster(ctx.source()) != null
@@ -385,7 +399,7 @@ final class DocsScriptsE {
 
     private static void reload(CardScriptRegistry r) {
         CardFilter inHand = (ctx, c) -> c.zone() == ZoneType.HAND && c.owner == ctx.controller() && pendulum(c);
-        card(r, 76751255L, on("activate", EffectType.CARD_ACTIVATION).hardOncePerTurn()
+        card(r, 76751255L, on("activate", EffectType.CARD_ACTIVATION).hardOncePerTurn().drawsCards()
                 .condition(ctx -> !ctx.effectDrawsLocked(ctx.controller())
                         && ctx.state().player(ctx.controller()).hand().stream().anyMatch(c -> inHand.test(ctx, c)))
                 .resolve(ctx -> {

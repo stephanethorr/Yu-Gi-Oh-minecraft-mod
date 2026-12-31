@@ -2704,5 +2704,21 @@
   "ygocraft.ui.action.activate.tierra": "Appliquer",
   "ygocraft.option.number_0": "0",
   "ygocraft.select.kaiju_counters": "Compteurs Kaiju à retirer de VOTRE carte (le reste de l'adverse) ?",
-  "ygocraft.ui.pick.kaiju": "Sacrifice adverse (%s / %s), ou Confirmer : sur votre Terrain"
+  "ygocraft.ui.pick.kaiju": "Sacrifice adverse (%s / %s), ou Confirmer : sur votre Terrain",
+  "ygocraft.ui.action.activate.neko_search": "Chercher en fin",
+  "ygocraft.ui.action.activate.majespecter_seek": "Chercher",
+  "ygocraft.ui.action.activate.kirin_return": "Renvoyer 2",
+  "ygocraft.ui.action.activate.pegasus_call": "Invoquer",
+  "ygocraft.ui.action.activate.slime_rise": "Relancer",
+  "ygocraft.ui.action.activate.grave_slime#hand": "Invoquer",
+  "ygocraft.ui.action.activate.grave_slime#grave": "Invoquer",
+  "ygocraft.ui.action.activate.cling": "S'équiper",
+  "ygocraft.ui.action.activate.graydle_blast": "Détruire",
+  "ygocraft.ui.action.activate.graydle_revive": "Relancer",
+  "ygocraft.ui.action.activate.impact#destroy": "Détruire 2",
+  "ygocraft.ui.action.activate.impact#search": "Chercher",
+  "ygocraft.ui.action.activate.parasite_guard": "Depuis le Deck",
+  "ygocraft.ui.action.activate.parasite_gift": "Offrir",
+  "ygocraft.ui.action.activate.graydle_split": "Scinder",
+  "ygocraft.ui.action.activate.wyvern_strike": "Détruire"
 }

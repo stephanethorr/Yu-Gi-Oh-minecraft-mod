@@ -103,15 +103,15 @@ class DocsETest {
         CardInstance foe = d.monster("Summoned Skull", 1, BattlePosition.FACE_DOWN_DEFENSE);
         CardInstance celt = d.monster("Celtic Guardian", 0);
         d.untilOffered(0, kirin);
-        var offer = d.offer(0, kirin, "unicorn").orElseThrow();
+        var offer = d.offer(0, kirin, "kirin_return").orElseThrow();
         assertFalse(offer.targetCandidates().contains(celt.uid), "seulement mes monstres Pendule");
         assertTrue(offer.targetCandidates().contains(foe.uid));
         assertFalse(d.e.activatable(1).stream().anyMatch(a -> a.uid() == kirin.uid));
-        d.activate(0, kirin, "unicorn", cat, foe);
+        d.activate(0, kirin, "kirin_return", cat, foe);
         d.passAll();
         assertEquals(ZoneType.HAND, at(d, cat));
         assertEquals(ZoneType.HAND, at(d, foe));
-        assertFalse(d.offer(0, kirin, "unicorn").isPresent());
+        assertFalse(d.offer(0, kirin, "kirin_return").isPresent());
     }
 
     @Test
@@ -120,7 +120,7 @@ class DocsETest {
         CardInstance kirin = d.monster(KIRIN, 0);
         CardInstance cat = d.monster(CAT, 0);
         d.monster("Summoned Skull", 1);
-        var offer = d.offer(0, kirin, "unicorn").orElseThrow();
+        var offer = d.offer(0, kirin, "kirin_return").orElseThrow();
         assertFalse(d.submit(0, new Action.Activate(kirin.uid, offer.effectKey(), java.util.List.of(cat.uid, kirin.uid))).accepted());
     }
 
@@ -136,11 +136,11 @@ class DocsETest {
         d.passAll();
         assertEquals(1500 + 300, d.atk(theirs));
         assertEquals(100 + 300, d.atk(tribute));
-        d.activate(0, peg, "pegasus");
+        d.activate(0, peg, "pegasus_call");
         run(d, tribute, raccoon);
         assertEquals(ZoneType.MONSTER_ZONE, at(d, raccoon));
         assertNotEquals(ZoneType.MONSTER_ZONE, at(d, tribute));
-        assertFalse(d.offer(0, peg, "pegasus").isPresent(), "une fois par tour (Niveau 6 exclu de toute façon)");
+        assertFalse(d.offer(0, peg, "pegasus_call").isPresent(), "une fois par tour (Niveau 6 exclu de toute façon)");
     }
 
     @Test
@@ -434,7 +434,7 @@ class DocsETest {
         assertEquals(1200 + 500, d.atk(base));
         CardInstance g = d.deck(GATOR, 0), c = d.deck(COBRA, 0);
         d.deck(GATOR, 0);
-        d.activate(0, split, "split");
+        d.activate(0, split, "graydle_split");
         run(d, g, c);
         assertEquals(ZoneType.GRAVEYARD, at(d, base));
         assertEquals(ZoneType.GRAVEYARD, at(d, split));
@@ -454,7 +454,25 @@ class DocsETest {
         d.passAll();
         d.deck(GATOR, 0);
         d.deck(GATOR, 0);
-        assertFalse(d.offer(0, split, "split").isPresent());
+        assertFalse(d.offer(0, split, "graydle_split").isPresent());
+    }
+
+    @Test
+    void theEndPhaseDestructionOfSplitCountsAsATrapEffectForCobra() {
+        RealDuel d = main();
+        CardInstance base = d.monster("Beaver Warrior", 0);
+        CardInstance split = d.setCard("Graydle Split", 0);
+        d.activate(0, split, base);
+        d.passAll();
+        CardInstance g = d.deck(GATOR, 0), c = d.deck(COBRA, 0);
+        d.activate(0, split, "graydle_split");
+        run(d, g, c);
+        CardInstance foe = d.monster("Summoned Skull", 1);
+        d.ok(0, new Action.NextPhase());
+        run(d, foe);
+        assertEquals(ZoneType.SPELL_TRAP_ZONE, at(d, c), "détruite par un Piège : s'équipe");
+        assertEquals(0, owned(d, foe));
+        assertEquals(ZoneType.GRAVEYARD, at(d, g), "l'Alligator veut une Magie");
     }
 
     // ------------------------------------------------------------------ Igknight Reload
