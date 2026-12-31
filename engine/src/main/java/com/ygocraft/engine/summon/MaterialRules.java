@@ -686,7 +686,9 @@ public final class MaterialRules {
         if (xyz.text().isBlank())
             return new XyzLine(xyz.monster().materialCount() > 0 ? xyz.monster().materialCount() : 2, false, Integer.MAX_VALUE, xyz.monster().rank(), "");
         if (SAME_RANK.matcher(xyz.text()).find()) return new XyzLine(2, false, 2, 0, SAME_RANK_QUALIFIER);
-        var m = XYZ_LINE.matcher(TYPE_BEFORE_LEVEL.matcher(xyz.text()).replaceFirst("$1 Level $3 $2 "));
+        int effect = xyz.text().indexOf("[ Monster Effect ]");   // Xyz Pendule : les matériels sont en tête de la partie monstre
+        String text = effect < 0 ? xyz.text() : xyz.text().substring(effect + "[ Monster Effect ]".length()).strip();
+        var m = XYZ_LINE.matcher(TYPE_BEFORE_LEVEL.matcher(text).replaceFirst("$1 Level $3 $2 "));
         if (!m.find()) return null;
         String q = m.group(5) == null ? "" : m.group(5).replace("-Type", "");
         if (!q.isEmpty() && !q.startsWith("\"") && !q.equals("Normal") && attribute(q) == null && race(q) == null) return null;

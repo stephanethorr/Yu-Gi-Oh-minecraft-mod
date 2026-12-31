@@ -12469,7 +12469,9 @@ public final class DuelEngine {
             summonQuery = source;
             boolean forbidden = summonForbidden(true, controller) || summonBlocked(c, controller);
             summonQuery = null;
-            return c.data.isMonster() && !prohibited(c) && !onlySynchroBan(controller) && !forbidden && (!needsProcedure || c.properlySummoned());
+            return c.data.isMonster() && !prohibited(c) && !onlySynchroBan(controller) && !forbidden && (!needsProcedure || c.properlySummoned()
+                    // Odd-Eyes Rebellion : par Pendule depuis l'Extra Deck même sans avoir été Invoqué par Xyz
+                    || pendulumSummoning && c.zone() == ZoneType.EXTRA_DECK && hasOwnRule(c, EffectParts.RestrictionKind.PENDULUM_SUMMONS_AS_LEVEL_7));
         }
 
         /** Tyrant Dragon : Dragons que ce joueur peut Sacrifier (aucun sous Mask of Restrict). */

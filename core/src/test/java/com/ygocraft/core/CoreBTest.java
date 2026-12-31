@@ -487,4 +487,91 @@ class CoreBTest {
         d.settle();
         assertEquals(ZoneType.GRAVEYARD, z(d, back));
     }
+
+    // ------------------------------------------------------------------ Odd-Eyes Rebellion Dragon
+
+    @Test
+    void oddEyesPendulumEffectPlacesAPendulumFromTheDeckOnlyIfTheOtherZoneIsEmpty() {
+        RealDuel d = main(1);
+        CardInstance odd = d.hand("Odd-Eyes Rebellion Dragon", 0), other = d.deck("Dragong", 0);
+        d.ok(0, new Action.ActivatePendulumScale(odd.uid, com.ygocraft.engine.state.PlayerState.PENDULUM_LEFT));
+        d.settle();
+        d.activate(0, odd, "pend_oe_scale");
+        d.passThenPick(other);
+        assertEquals(ZoneType.SPELL_TRAP_ZONE, z(d, other));
+        assertEquals(2, d.e.state().player(0).pendulumScales().size());
+        assertFalse(d.canUse(0, odd), "l'autre zone est prise");
+    }
+
+    @Test
+    void oddEyesIsXyzSummonedWithTwoLevel7DragonsAndOnlyTheXyzMaterialTriggersTheBlast() {
+        RealDuel d = main(3);
+        CardInstance a = d.monster("Armed Dragon LV7", 0), b = d.monster("Armed Dragon LV7", 0), odd = extra(d, "Odd-Eyes Rebellion Dragon", 0);
+        CardInstance foe = d.monster("Beaver Warrior", 1);
+        procedure(d, 0, odd, a, b);
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, z(d, odd));
+        assertEquals(ZoneType.MONSTER_ZONE, z(d, foe), "aucun Matériel Xyz");
+
+        RealDuel e = main(3);
+        CardInstance x = e.monster("Armed Dragon LV7", 0), y = e.monster("Armed Dragon LV7", 0), o = extra(e, "Odd-Eyes Rebellion Dragon", 0);
+        CardInstance low = e.monster("Beaver Warrior", 1), big = e.monster("Mystical Elf", 1, DOWN);
+        // aucune carte du jeu ne permet (encore) d'utiliser un Xyz comme Matériel : on en glisse un sous Odd-Eyes avant son Invocation
+        e.e.state().moveCard(o, ZoneType.MONSTER_ZONE, 0, 4);
+        e.e.state().moveCard(e.hand("Dark Rebellion Xyz Dragon", 0), ZoneType.OVERLAY, 0, o.uid);
+        e.e.state().moveCard(o, ZoneType.EXTRA_DECK, 0, -1);
+        e.ok(0, new Action.ProcedureSummon(o.uid, List.of(x.uid, y.uid), Action.ANY_ZONE));
+        e.settle();
+        assertEquals(ZoneType.GRAVEYARD, z(e, low));
+        assertEquals(ZoneType.MONSTER_ZONE, z(e, big), "face verso : pas « de Niveau 7 ou moins »");
+        assertEquals(7000, e.lp(1));
+        attack(e, now(e, o), big);
+        e.settle();
+        attack(e, now(e, o), null);
+        e.settle();
+        attack(e, now(e, o), null);
+        e.settle();
+        assertEquals(1000, e.lp(1), "3 attaques");
+        assertEquals(ZoneType.GRAVEYARD, z(e, big));
+    }
+
+    @Test
+    void destroyedOddEyesMovesToThePendulumZoneByDestroyingTheScales() {
+        RealDuel d = main(3);
+        CardInstance odd = d.monster("Odd-Eyes Rebellion Dragon", 0), s = d.hand("Dragong", 0), hole = d.hand("Dark Hole", 0);
+        d.ok(0, new Action.ActivatePendulumScale(s.uid, com.ygocraft.engine.state.PlayerState.PENDULUM_LEFT));
+        d.settle();
+        d.activate(0, hole);
+        d.passAll();
+        fire(d, now(d, odd));
+        d.settle();
+        assertEquals(ZoneType.SPELL_TRAP_ZONE, z(d, odd));
+        assertEquals(ZoneType.EXTRA_DECK, z(d, s));
+    }
+
+    @Test
+    void oddEyesPendulumSummonsFromTheExtraDeckAsALevel7() {
+        RealDuel d = main(3);
+        CardInstance low = d.hand("Sky Dragoons of Draconia", 0), high = d.hand("Archfiend Eccentrick", 0);   // échelles 7 et 7
+        CardInstance odd = extra(d, "Odd-Eyes Rebellion Dragon", 0);
+        odd.setFaceUp(true);
+        CardInstance four = d.hand("Magical Abductor", 0);   // échelle 3
+        d.ok(0, new Action.ActivatePendulumScale(four.uid, com.ygocraft.engine.state.PlayerState.PENDULUM_LEFT));
+        d.settle();
+        d.ok(0, new Action.ActivatePendulumScale(low.uid, com.ygocraft.engine.state.PlayerState.PENDULUM_RIGHT));
+        d.settle();
+        assertFalse(d.e.pendulumCandidates(0).contains(odd.uid), "3 à 7 : le Niveau 7 n'est pas strictement entre");
+        RealDuel e = main(3);
+        CardInstance o = extra(e, "Odd-Eyes Rebellion Dragon", 0);
+        o.setFaceUp(true);
+        CardInstance three = e.hand("Magical Abductor", 0), eight = e.hand("Xiangsheng Magician", 0);
+        e.ok(0, new Action.ActivatePendulumScale(three.uid, com.ygocraft.engine.state.PlayerState.PENDULUM_LEFT));
+        e.settle();
+        e.ok(0, new Action.ActivatePendulumScale(eight.uid, com.ygocraft.engine.state.PlayerState.PENDULUM_RIGHT));
+        e.settle();
+        assertTrue(e.e.pendulumCandidates(0).contains(o.uid));
+        e.ok(0, new Action.PendulumSummon(List.of(o.uid), List.of()));
+        e.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, z(e, o));
+    }
 }
