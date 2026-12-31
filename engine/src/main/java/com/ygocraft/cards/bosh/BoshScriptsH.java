@@ -34,7 +34,7 @@ final class BoshScriptsH {
     private BoshScriptsH() {}
 
     private static final String ACTIVATED = "bosh_scale_turn", DYSTOPIA = "bosh_dystopia";
-    private static final long WISDOM = 72714461L;
+    
 
     static void register(CardScriptRegistry r) {
         performapals(r);
@@ -127,7 +127,7 @@ final class BoshScriptsH {
 
     private static void performapals(CardScriptRegistry r) {
         // Wisdom-Eye Magician
-        card(r, WISDOM,
+        card(r, 72714461L,
                 on("pend_wisdom", EffectType.IGNITION).destroysTargets()
                         .condition(ctx -> inPendulum(ctx) && me(ctx).pendulumScales().stream()
                                 .anyMatch(c -> c != ctx.source() && (magician(c) || pal(c))) && !magicians(ctx).isEmpty())
@@ -168,7 +168,7 @@ final class BoshScriptsH {
                     if (e instanceof DuelEvent.ChainLinkAdded l && l.uid() == ctx.source().uid && l.effectKey().equals("pendulum_scale"))
                         ctx.setCardCounter(ctx.source(), ACTIVATED, ctx.state().turnNumber());
                 }),
-                on("pend_search", EffectType.IGNITION).hardOncePerTurn()
+                on("pend_monkey_search", EffectType.IGNITION).hardOncePerTurn()
                         .condition(ctx -> inPendulum(ctx) && ctx.cardCounter(ctx.source(), ACTIVATED) == ctx.state().turnNumber()
                                 && !lowPals(ctx).isEmpty())
                         .resolve(ctx -> { if (inPendulum(ctx)) addFromDeck(ctx, lowPals(ctx)); }),
@@ -201,7 +201,7 @@ final class BoshScriptsH {
                 on("pend_bite", EffectType.IGNITION).oncePerTurn()
                         .condition(ctx -> inPendulum(ctx) && !revealable(ctx).isEmpty())
                         .resolve(BoshScriptsH::revealAndLower),
-                on("bite", EffectType.TRIGGER).optional().allowedInDamageStep().threatensMonsters(MonsterThreat.ANY_MONSTER)
+                on("turtle_bite", EffectType.TRIGGER).optional().allowedInDamageStep().threatensMonsters(MonsterThreat.ANY_MONSTER)
                         .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.uid() == ctx.source().uid && d.byBattle()
                                 && killer(ctx) != null)
                         .cost(Cost.of(ctx -> killer(ctx) != null, ctx -> ctx.setCostValue(killer(ctx).uid)))
@@ -261,7 +261,7 @@ final class BoshScriptsH {
     }
 
     private static List<CardInstance> magicians(EffectContext ctx) {
-        return me(ctx).deck().stream().filter(c -> magician(c) && pendulumMonster(c) && c.data.id() != WISDOM).toList();
+        return me(ctx).deck().stream().filter(c -> magician(c) && pendulumMonster(c) && c.data.id() != ctx.source().data.id()).toList();
     }
 
     private static List<CardInstance> jokerTargets(EffectContext ctx) {

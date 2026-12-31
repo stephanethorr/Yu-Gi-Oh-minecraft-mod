@@ -103,18 +103,18 @@ class BoshHTest {
         CardInstance found = d.deck("Performapal Guitartle", 0);
         CardInstance board = scale(d, "Performapal Monkeyboard", 0);
         assertEquals(4, sc(d, board), "aucun Performapal dans l'autre zone");
-        d.activate(0, board, "pend_search");
+        d.activate(0, board, "pend_monkey_search");
         d.passAll();
         d.choose(found);
         d.settle();
         assertEquals(ZoneType.HAND, zone(d, found));
-        assertTrue(d.offer(0, board, "pend_search").isEmpty());
+        assertTrue(d.offer(0, board, "pend_monkey_search").isEmpty());
         d.ok(0, new Action.ActivatePendulumScale(found.uid, PlayerState.PENDULUM_RIGHT));
         resolve(d);
         assertEquals(1, sc(d, board) == 4 ? 0 : 1, "un Performapal dans l'autre zone : Échelle imprimée");
         d.advanceTo(5, Phase.MAIN1);
         d.deck("Performapal Skullcrobat Joker", 0);
-        assertTrue(d.offer(0, board, "pend_search").isEmpty(), "activée un tour précédent");
+        assertTrue(d.offer(0, board, "pend_monkey_search").isEmpty(), "activée un tour précédent");
     }
 
     @Test
