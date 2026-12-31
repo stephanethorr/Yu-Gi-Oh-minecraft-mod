@@ -2614,5 +2614,12 @@
   "ygocraft.ui.action.activate.ogre#field": "Le détruire",
   "ygocraft.ui.action.activate.ogre#hand": "Le détruire",
   "ygocraft.ui.action.activate.wing_field": "Annuler effet",
-  "ygocraft.ui.action.activate.wing_target": "Annuler cible"
+  "ygocraft.ui.action.activate.wing_target": "Annuler cible",
+  "ygocraft.ui.action.activate.pend_oe_scale": "Placer Échelle",
+  "ygocraft.ui.action.activate.pend_ma_search": "Chercher Pendule",
+  "ygocraft.ui.action.activate.ma_apprentice": "Chercher Niv. 1",
+  "ygocraft.ui.action.activate.pend_ec_break": "Détruire M/P",
+  "ygocraft.ui.action.activate.ec_tribute": "Sacrifice: det.",
+  "ygocraft.select.banish_deck_instead": "Bannir du Deck à la place de la destruction ?",
+  "ygocraft.select.pendulum_zone": "Choisissez le monstre Pendule à placer"
 }

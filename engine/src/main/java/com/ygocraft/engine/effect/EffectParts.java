@@ -562,6 +562,10 @@ public final class EffectParts {
          * alors attaquer un monstre Toon
          */
         TOON,
+        /** « It is treated as a Toon monster » (Comic Hand) : le monstre concerné compte comme un monstre Toon, sans les règles d'attaque des anciens Toons */
+        TREATED_AS_TOON,
+        /** « If you can Pendulum Summon Level 7, you can Pendulum Summon this face-up card in your Extra Deck » ; filtre non utilisé */
+        PENDULUM_SUMMONS_AS_LEVEL_7,
         /** les monstres concernés ne peuvent pas changer de position (par le joueur ; les effets le peuvent) */
         CANNOT_CHANGE_POSITION,
         /** toute carte concernée qui irait au Cimetière est bannie à la place (ex. Banisher of the Light) */
@@ -940,6 +944,8 @@ public final class EffectParts {
         BATTLE_VICTIMS_SHUFFLED_INTO_DECK,
         /** une fois par tour, son contrôleur peut envoyer 1 carte de son Deck (qui passe le filtre) à la place d'un monstre détruit au combat (Catapult Zone) */
         SEND_FROM_DECK_INSTEAD_IN_BATTLE,
+        /** « If [filtre] would be destroyed by battle or card effect, you can banish 1 card from the top of your Deck, face-down, for each … instead » (Toon Kingdom) */
+        MAY_BANISH_DECK_TOP_INSTEAD,
         /** les monstres adverses détruits au combat par les monstres concernés peuvent aller au-dessus du Deck de leur propriétaire (Storm Caller) */
         BATTLE_VICTIMS_MAY_GO_TO_DECK_TOP,
         /** les effets activés depuis le Cimetière, ou qui ciblent une carte du Cimetière, sont annulés à leur résolution (The End of Anubis) ; filtre non utilisé */

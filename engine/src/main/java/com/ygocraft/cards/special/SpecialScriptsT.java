@@ -90,7 +90,7 @@ final class SpecialScriptsT {
                                         || Filters.hasName(c, "Magician of Black Chaos"))).count(), ctx -> 0).build(),
                 EffectDefinition.builder("world_gone", TRIGGER).allowedInDamageStep().threatensMonsters(MonsterThreat.ANY_MONSTER)
                         .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && SpecialScriptsK.faceUpMonster(ctx.source())
-                                && ctx.state().card(d.uid()) != null && Filters.hasName(ctx.state().card(d.uid()), "Toon World"))
+                                && ctx.state().card(d.uid()) != null && Filters.wasToonWorld(ctx, ctx.state().card(d.uid())))
                         .resolve(ctx -> { if (SpecialScriptsK.faceUpMonster(ctx.source())) ctx.destroy(ctx.source()); }).build())));
     }
 

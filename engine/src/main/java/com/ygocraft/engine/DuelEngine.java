@@ -2263,8 +2263,9 @@ public final class DuelEngine {
      */
     /** Niveau actuel strictement entre les deux Échelles (un Xyz ou un Lien n'a pas de Niveau). */
     private boolean pendulumLevel(CardInstance c, int s1, int s2) {
-        if (c.data.monster().isLink() || c.data.monster().frame() == com.ygocraft.engine.card.MonsterFrame.XYZ) return false;
-        int level = effectiveLevel(c);
+        boolean asSeven = c.zone() == ZoneType.EXTRA_DECK && hasOwnRule(c, EffectParts.RestrictionKind.PENDULUM_SUMMONS_AS_LEVEL_7);   // Odd-Eyes Rebellion
+        if (!asSeven && (c.data.monster().isLink() || c.data.monster().frame() == com.ygocraft.engine.card.MonsterFrame.XYZ)) return false;
+        int level = asSeven ? 7 : effectiveLevel(c);
         return level > Math.min(s1, s2) && level < Math.max(s1, s2);
     }
 
@@ -4274,12 +4275,35 @@ public final class DuelEngine {
         return null;
     }
 
+    private boolean isToon(CardInstance c) {
+        return c.data.isMonster() && (c.data.monster().has(com.ygocraft.engine.card.MonsterAbility.TOON)
+                || restricted(c, EffectParts.RestrictionKind.TOON) || restricted(c, EffectParts.RestrictionKind.TREATED_AS_TOON));
+    }
+
+    /** Toon Kingdom du joueur {@code p} qui peut protéger {@code m}, ou null. */
+    private CardInstance deckBanishGuard(CardInstance m) {
+        var kind = EffectParts.RestrictionKind.MAY_BANISH_DECK_TOP_INSTEAD;
+        int p = m.controller();
+        if (m.zone() != ZoneType.MONSTER_ZONE || !m.isFaceUp() || state.player(p).deck().isEmpty() || banishForbidden(p)) return null;
+        for (CardInstance guard : state.player(p).spellTraps()) {
+            if (!guard.isFaceUp() || effectsNegated(guard)) continue;
+            for (EffectDefinition e : effectsOf(guard))
+                if (e.restriction() != null && e.restriction().kind() == kind
+                        && e.restriction().affected().test(new Ctx(guard, p, List.of()), m)) return guard;
+        }
+        return null;
+    }
+
+    private void banishDeckTop(CardInstance guard, int p) {
+        new Ctx(guard, p, List.of()).banishFaceDown(state.player(p).deck().getFirst());
+    }
+
     /** Cet attaquant (en état d'attaquer) peut-il viser cette cible ? Ne modifie rien. @return l'erreur, ou null si légal */
     private String attackError(int player, CardInstance atk, int targetUid) {
         List<CardInstance> oppMonsters = state.player(DuelState.opponentOf(player)).monsters();
         if (restricted(atk, EffectParts.RestrictionKind.TOON)) {              // règles d'attaque des Toons
             List<CardInstance> oppToons = oppMonsters.stream()
-                    .filter(m -> m.isFaceUp() && (restricted(m, EffectParts.RestrictionKind.TOON) || m.data.monster().has(com.ygocraft.engine.card.MonsterAbility.TOON))).toList();
+                    .filter(m -> m.isFaceUp() && isToon(m)).toList();
             if (!oppToons.isEmpty() && oppToons.stream().noneMatch(m -> m.uid == targetUid)) return E_CANNOT_ATTACK;
         }
         // monstres qui ne peuvent pas être choisis comme cible d'une attaque (ex. The Legendary Fisherman avec Umi) : si
@@ -4950,6 +4974,7 @@ public final class DuelEngine {
     }
 
     private String substitutePrompt(CardInstance victim, List<CardInstance> subs) {
+        if (subs.size() == 1 && subs.getFirst() == deckBanishGuard(victim)) return "ygocraft.select.banish_deck_instead";   // Toon Kingdom
         if (subs.size() == 1 && subs.getFirst() == victim)
             return hasOwnRule(victim, EffectParts.RestrictionKind.MAY_REMOVE_COUNTER_INSTEAD) ? "ygocraft.select.remove_counter_instead" : "ygocraft.select.pay_500_instead";
         if (subs.stream().allMatch(s -> hasOwnRule(s, EffectParts.RestrictionKind.SENT_INSTEAD_OF_DESTRUCTION_GROUP))) return "ygocraft.select.send_instead_group";
@@ -4957,6 +4982,7 @@ public final class DuelEngine {
     }
 
     private void useSubstitute(CardInstance sub, CardInstance victim, boolean may) {
+        if (sub == deckBanishGuard(victim)) { banishDeckTop(sub, victim.controller()); return; }
         if (sub == victim && hasOwnRule(victim, EffectParts.RestrictionKind.MAY_REMOVE_COUNTER_INSTEAD)) {   // BOXer
             Ctx payer = new Ctx(victim, victim.controller(), List.of());
             payer.setCardCounter(victim, "shown_counter", payer.cardCounter(victim, "shown_counter") - 1);
@@ -5057,7 +5083,7 @@ public final class DuelEngine {
     /** Tous les substituts sont « you can » : le joueur peut aussi n'en choisir aucun. */
     private boolean allOptional(CardInstance m, List<CardInstance> subs) {
         return !subs.isEmpty() && subs.stream().allMatch(s -> s.zone() == ZoneType.GRAVEYARD || s.zone() == ZoneType.OVERLAY
-                || s.zone() == ZoneType.DECK || optionalGuard(s, m));
+                || s.zone() == ZoneType.DECK || s == deckBanishGuard(m) || optionalGuard(s, m));
     }
 
     private CardInstance equipSubstitute(CardInstance m, boolean battle) {
@@ -5155,6 +5181,7 @@ public final class DuelEngine {
         if (m.zone().isOnField() && m.isFaceUp() && !effectsNegated(m) && hasOwnRule(m, EffectParts.RestrictionKind.MAY_DETACH_ANY_INSTEAD))
             state.player(m.controller()).monsters().forEach(x -> out.addAll(x.overlayUnits()));   // Xyz Territory
         if (m.zone() != ZoneType.MONSTER_ZONE) return out;
+        if (battle && deckBanishGuard(m) instanceof CardInstance kingdom) out.add(kingdom);   // Toon Kingdom (effets : destroyTogether)
         if (m.isFaceUp() && restricted(m, EffectParts.RestrictionKind.GRANTS_DETACH_INSTEAD)) out.addAll(m.overlayUnits());   // Maestroke
         if (!battle && m.isFaceUp() && !effectsNegated(m) && ownRuleAllows(m, EffectParts.RestrictionKind.MAY_PAY_500_INSTEAD_OF_EFFECT, m))
             out.add(m);                                                       // Archfiend Giant : lui-même (payer au lieu d'être détruit)
@@ -8839,6 +8866,7 @@ public final class DuelEngine {
             exposed.removeIf(c -> restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_EFFECT));   // Energy Bravery part aussi
             exposed.removeAll(savedByShine(exposed));                                                          // Lightsworn Sanctuary
             savedByGraveGuard(exposed);
+            savedByDeckBanish(exposed);
             if (cards.size() > 1) savedByGraveRitual(exposed);                                                 // Hymn of Light
             try {
                 if (exposed.size() > 1) sendToSave(exposed);
@@ -8850,6 +8878,19 @@ public final class DuelEngine {
         }
 
         private final Set<Integer> askedInGroup = new HashSet<>();
+
+        /** Toon Kingdom : tous les Toons détruits d'un joueur sont sauvés en bannissant autant de cartes du dessus de son Deck. */
+        private void savedByDeckBanish(List<CardInstance> doomed) {
+            for (int p = 0; p < 2; p++) {
+                int player = p;
+                List<CardInstance> saved = doomed.stream().filter(c -> c.controller() == player && deckBanishGuard(c) != null).toList();
+                if (saved.isEmpty() || state.player(p).deck().size() < saved.size()) continue;
+                CardInstance guard = deckBanishGuard(saved.getFirst());
+                if (mayAsk() && select(p, "ygocraft.select.banish_deck_instead", List.of(guard), 0, 1).isEmpty()) continue;
+                for (int i = 0; i < saved.size(); i++) banishDeckTop(guard, p);
+                doomed.removeAll(saved);
+            }
+        }
 
         /** « banish this card from your GY instead » : retire de {@code doomed} les cartes sauvées (Performapal Thunderhino). */
         private void savedByGraveGuard(List<CardInstance> doomed) {
@@ -9015,6 +9056,7 @@ public final class DuelEngine {
             if (!destroyGroup.contains(c)) {
                 List<CardInstance> one = new ArrayList<>(List.of(c));
                 savedByGraveGuard(one);
+                savedByDeckBanish(one);
                 if (one.isEmpty()) return false;
             }
             List<CardInstance> subs = equipSubstitutes(c, false);       // Y-Dragon Head : l'Union est détruite à sa place
@@ -9836,6 +9878,16 @@ public final class DuelEngine {
         @Override public boolean placeFaceUp(CardInstance c) {
             int zone = state.player(controller).freeSpellTrapZone();
             if ((c.zone() != ZoneType.HAND && c.zone() != ZoneType.DECK) || c.data.isMonster() || zone < 0) return false;
+            moveCard(c, ZoneType.SPELL_TRAP_ZONE, zone, controller);
+            c.setFaceUp(true);
+            c.setTurnPlaced(state.turnNumber());
+            return true;
+        }
+
+        @Override public boolean placeInPendulumZone(CardInstance c) {
+            int zone = freePendulumZone(controller);
+            if (zone < 0 || !isPendulumCard(c) || necroLocked(c) && c.zone() == ZoneType.GRAVEYARD
+                    || c.zone() != ZoneType.DECK && c.zone() != ZoneType.EXTRA_DECK && c.zone() != ZoneType.GRAVEYARD) return false;
             moveCard(c, ZoneType.SPELL_TRAP_ZONE, zone, controller);
             c.setFaceUp(true);
             c.setTurnPlaced(state.turnNumber());
@@ -12465,7 +12517,9 @@ public final class DuelEngine {
             summonQuery = source;
             boolean forbidden = summonForbidden(true, controller) || summonBlocked(c, controller);
             summonQuery = null;
-            return c.data.isMonster() && !prohibited(c) && !onlySynchroBan(controller) && !forbidden && (!needsProcedure || c.properlySummoned());
+            return c.data.isMonster() && !prohibited(c) && !onlySynchroBan(controller) && !forbidden && (!needsProcedure || c.properlySummoned()
+                    // Odd-Eyes Rebellion : par Pendule depuis l'Extra Deck même sans avoir été Invoqué par Xyz
+                    || pendulumSummoning && c.zone() == ZoneType.EXTRA_DECK && hasOwnRule(c, EffectParts.RestrictionKind.PENDULUM_SUMMONS_AS_LEVEL_7));
         }
 
         /** Tyrant Dragon : Dragons que ce joueur peut Sacrifier (aucun sous Mask of Restrict). */
@@ -12837,6 +12891,8 @@ public final class DuelEngine {
             events.add(new DuelEvent.SpellTrapSet(c.uid, player));
             return true;
         }
+
+        @Override public boolean isToon(CardInstance c) { return DuelEngine.this.isToon(c); }
 
         @Override public void flipWithoutEffect(CardInstance c, BattlePosition pos) {
             if (c.zone() != ZoneType.MONSTER_ZONE || c.position() == pos || (!pos.isFaceUp() && (c.isToken() || c.isTrapMonster() || noFaceDown()))) return;

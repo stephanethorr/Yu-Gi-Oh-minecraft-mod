@@ -288,6 +288,7 @@ public final class MfcScripts {
             java.util.Map.entry(46363422L, 3), java.util.Map.entry(73752131L, 3), java.util.Map.entry(70791313L, 3),   // Skilled White / Dark Magician, Royal Magical Library
             java.util.Map.entry(88901771L, 3),   // Skilled Blue Magician (SECE)
             java.util.Map.entry(8034697L, Integer.MAX_VALUE),   // Magical Marionette (sans maximum)
+            java.util.Map.entry(10239627L, Integer.MAX_VALUE),  // Magical Abductor
             java.util.Map.entry(62154416L, 1),   // Frequency Magician (5DS1)
             java.util.Map.entry(71413901L, 1),   // Breaker the Magical Warrior
             java.util.Map.entry(22923081L, Integer.MAX_VALUE),   // Breaker the Dark Magical Warrior (DUEA, sans maximum)
@@ -394,8 +395,11 @@ public final class MfcScripts {
      * chaîne ; la carte doit être face recto sur le Terrain quand la Magie est activée et quand elle se résout (pas si
      * l'activation est annulée). Le maximum vient de {@link #SPELL_COUNTER_CAP}.
      */
-    public static EffectDefinition spellCounterCharger() {
-        return EffectDefinition.builder("spell_charge", EffectType.CONTINUOUS).onEvent((ctx, e) -> {
+    public static EffectDefinition spellCounterCharger() { return spellCounterCharger("spell_charge"); }
+
+    /** La même sous une autre clé (« pend_… » : l'Effet Pendule, dans la Zone Pendule). */
+    public static EffectDefinition spellCounterCharger(String key) {
+        return EffectDefinition.builder(key, EffectType.CONTINUOUS).onEvent((ctx, e) -> {
             if (e instanceof DuelEvent.ChainLinkAdded a) {
                 ctx.setCardCounter(ctx.source(), "spell_link_" + a.number(), ctx.isSpellCardActivation(a) && a.uid() != ctx.source().uid ? 1 : 0);   // pas sa propre activation
             } else if (e instanceof DuelEvent.ChainLinkResolved res) {
