@@ -110,6 +110,7 @@ class BoshBTest {
         RealDuel d = main();
         CardInstance eidos = d.hand(EIDOS, 0);
         normal(d, 0, eidos);
+        resolveAll(d);
         CardInstance skull = d.hand(SKULL, 0);
         assertTrue(d.submit(0, new Action.NormalSummon(skull.uid, List.of(eidos.uid))).accepted(), "Sacrifice en plus");
         resolveAll(d);
