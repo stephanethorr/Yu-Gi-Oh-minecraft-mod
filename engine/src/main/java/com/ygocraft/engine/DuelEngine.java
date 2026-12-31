@@ -476,7 +476,7 @@ public final class DuelEngine {
         if (prohibited(c)) return E_PROHIBITED;
         if (summonForbidden(false, player) || summonLocked(player) || levelLocked(c, player) || restricted(c, EffectParts.RestrictionKind.NO_NORMAL_SUMMON)
                 || opponentForbids(player, EffectParts.RestrictionKind.OPPONENT_CANNOT_SUMMON_OR_SET_MONSTERS)
-                || controllerRule(player, EffectParts.RestrictionKind.CONTROLLER_CANNOT_NORMAL_SUMMON_OR_SET)
+                || cannotNormalSummonOrSet(player)
                 || opponentSourceRule(player, EffectParts.RestrictionKind.OPPONENT_CANNOT_NORMAL_SUMMON))
             return E_SUMMON_FORBIDDEN;
         return !byEffect && state.player(player).normalSummonUsed() ? E_ALREADY_SUMMONED : null;
@@ -588,7 +588,7 @@ public final class DuelEngine {
         if (!byEffect && onlyByExtraTribute(player, c, set)
                 && !(extraTribute(player) && SummonRules.tributesRequired(effectiveLevel(c)) > 0)
                 && (set || extraTributeTurn[player] != state.turnNumber())) return E_ALREADY_SUMMONED;   // Hip Hippo, Card Advance
-        if (controllerRule(player, EffectParts.RestrictionKind.CONTROLLER_CANNOT_NORMAL_SUMMON_OR_SET)) return E_SUMMON_FORBIDDEN;   // Boss Rush
+        if (cannotNormalSummonOrSet(player)) return E_SUMMON_FORBIDDEN;   // Boss Rush
         if (normalSummonBanned(player, set, false)) return E_SUMMON_FORBIDDEN;                                  // Spell Gear, Tour of Doom
         if (!set && summonBanned(c, player, EffectParts.RestrictionKind.CONTROLLER_CANNOT_NORMAL_SUMMON_MATCHING)) return E_SUMMON_FORBIDDEN;
         if (summonBanned(c, player, EffectParts.RestrictionKind.CONTROLLER_CANNOT_NORMAL_SUMMON_OR_SET_MATCHING)) return E_SUMMON_FORBIDDEN;
@@ -2182,6 +2182,13 @@ public final class DuelEngine {
             if (src.zone().isOnField() && src.isFaceUp() && mayDeclare(src, EffectParts.RestrictionKind.BANISHED_INSTEAD_OF_HAND_BY)
                     && !effectsNegated(src) && ownRuleAllows(src, EffectParts.RestrictionKind.BANISHED_INSTEAD_OF_HAND_BY, resolving.source())) return true;
         return false;
+    }
+
+    /** Interdiction portée par une carte sur le Terrain, ou posée « ce tour » (Stilts Launcher, Nekroz of Sophia). */
+    private boolean cannotNormalSummonOrSet(int player) {
+        EffectParts.RestrictionKind kind = EffectParts.RestrictionKind.CONTROLLER_CANNOT_NORMAL_SUMMON_OR_SET;
+        return controllerRule(player, kind)
+                || floatingRestrictions.stream().anyMatch(f -> f[1] == kind && (int) f[4] == player && (int) f[0] >= state.turnNumber());
     }
 
     private boolean controllerRule(int player, EffectParts.RestrictionKind kind) {

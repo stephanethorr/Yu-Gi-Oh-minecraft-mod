@@ -332,6 +332,7 @@ class CoreFTest {
         RealDuel d = start(3);
         CardInstance stilts = d.hand("Performage Stilts Launcher", 0), beaver = d.hand("Beaver Warrior", 0);
         procedure(d, 0, stilts);
+        d.settle();   // sinon une fenêtre encore ouverte refuse l'Invocation pour une autre raison
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, stilts));
         assertFalse(tryNormal(d, 0, beaver));
         assertFalse(d.submit(0, new Action.SetMonster(beaver.uid, java.util.List.of())).accepted());
