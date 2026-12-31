@@ -381,7 +381,7 @@ final class CoreScriptsG {
                         .resolve(ctx -> {
                             List<CardInstance> hand = handKozmo(ctx);
                             if (!fieldSpell(ctx.source()) || hand.isEmpty()) return;
-                            List<CardInstance> chosen = ctx.select("ygocraft.select.return_to_deck", hand, 1, hand.size());
+                            List<CardInstance> chosen = ctx.select("ygocraft.select.shuffle_into_deck", hand, 1, hand.size());
                             chosen.forEach(ctx::reveal);
                             chosen.forEach(ctx::sendToDeckBottom);
                             ctx.shuffleDeck(ctx.controller());
