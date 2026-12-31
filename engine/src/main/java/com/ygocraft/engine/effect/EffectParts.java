@@ -619,6 +619,8 @@ public final class EffectParts {
         LEVEL_PLUS_ONE,
         /** « This card's Level becomes 7 » tant que la condition tient (Harpie Channeler). */
         LEVEL_BECOMES_SEVEN,
+        /** « become Level 1 » (Void Imagination) */
+        LEVEL_BECOMES_ONE,
         /** les cartes concernées (monstres en main ou sur le Terrain) perdent 1 Niveau, minimum 1 (A Legendary Ocean) */
         LEVEL_MINUS_ONE,
         /** les deux Decks sont retournés : la carte du dessus est visible et on pioche par l'autre bout (Convulsion of Nature) ; filtre non utilisé */
@@ -1289,6 +1291,8 @@ public final class EffectParts {
         CONTROLLER_CANNOT_SPECIAL_SUMMON_EXCEPT_SAME_NAME,
         /** « There can only be 1 "X" monster on the field » : le filtre reconnaît les autres monstres X (Earthbound Immortal) */
         UNIQUE_ARCHETYPE_ON_FIELD,
+        /** « You can only control 1 "X" monster » : par joueur (Kaiju) ; l'excédent est envoyé au Cimetière. Filtre : les « X ». */
+        UNIQUE_ARCHETYPE_ON_FIELD_PER_PLAYER,
         /** les ATK et DEF d'origine des monstres concernés sont échangées (Ojama Country) */
         SWAP_ORIGINAL_STATS,
         /** « Switch the ATK and DEF » des monstres visés (valeurs actuelles ; Super Crashbug). */
@@ -1740,6 +1744,13 @@ public final class EffectParts {
         @Override public boolean test(EffectContext ctx, List<CardInstance> mats) { return mats.isEmpty() && when.test(ctx); }
     }
 
+    /** Matériels d'un Kaiju : aucun (condition {@code own}) ou 1 monstre adverse. */
+    public record OwnFieldOrTribute(Condition own) implements java.util.function.BiPredicate<EffectContext, List<CardInstance>> {
+        @Override public boolean test(EffectContext ctx, List<CardInstance> mats) {
+            return mats.isEmpty() ? own.test(ctx) : mats.size() == 1;
+        }
+    }
+
     public record SummonProcedure(java.util.function.BiPredicate<EffectContext, List<CardInstance>> materials, boolean alsoNormalSummonable,
                                   int banishCount, CardFilter banishFilter, boolean selectsMaterials, boolean toOpponentField,
                                   List<CardFilter> banishEach, boolean banishMore, boolean sends, boolean attackOnly, int lpCost) {
@@ -1817,6 +1828,15 @@ public final class EffectParts {
         /** « Must be Special Summoned (from your hand) to your opponent's field by Tributing … they control » (Lava Golem). */
         public static SummonProcedure toOpponentField(java.util.function.BiPredicate<EffectContext, List<CardInstance>> materials) {
             return new SummonProcedure(materials, false, 0, null, false, true);
+        }
+
+        /**
+         * « You can Special Summon this card (from your hand) to your opponent's field in Attack Position, by Tributing 1
+         * monster they control. If your opponent controls a … monster, you can Special Summon this card (from your hand) in
+         * Attack Position » (Kaiju) : aucun Matériel = sur son propre Terrain ({@code own}), 1 = Sacrifice chez l'adversaire.
+         */
+        public static SummonProcedure kaiju(Condition own) {
+            return new SummonProcedure(new OwnFieldOrTribute(own), true, 0, null, false, true, List.of(), false, false, true);
         }
 
         /** « Special Summoned by selecting 1 face-up … » : le monstre choisi reste sur le Terrain (Gradius' Option). */

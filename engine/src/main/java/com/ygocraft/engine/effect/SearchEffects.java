@@ -14,6 +14,11 @@ public final class SearchEffects {
     private static Map.Entry<Long, Set<String>> e(long id, String... keys) { return Map.entry(id, Set.of(keys)); }
 
     public static final Map<Long, Set<String>> KEYS = Map.ofEntries(
+            e(5929801L, "grave_fuzzy"),   // Raidraptor - Fuzzy Lanius
+            e(30500113L, "grave_return"),   // Raidraptor - Return
+            e(31061682L, "farm_search"),   // Kozmo Farmgirl
+            e(67237709L, "town_wreck"),   // Kozmotown
+            e(56111151L, "harbor"),   // Kyoutou Waterfront
             e(32354768L, "activate"),   // Oracle of Zefra
             e(58990362L, "zefraniu"),   // Zefraniu
             e(50155385L, "whisper"),   // Spiritual Whisper

@@ -1225,6 +1225,10 @@
       "level": 11,
       "atk": 3400,
       "def": 3600,
+      "materials": [
+        14799437,
+        23440231
+      ],
       "text": {
         "en": "\"Infernoid Onuncu\" + \"Infernoid Devyaty\" + 1 or more \"Infernoid\" monsters\nWhen this card is Fusion Summoned, you can: Apply these effects, in sequence, depending on the number of Fusion Materials with different names used for this card's Summon;\n● 3 or more: Each player sends 3 cards from their Extra Deck to the Graveyard.\n● 5 or more: Each player sends the top 3 cards from their Deck to the Graveyard.\n● 8 or more: Each player returns up to 3 of their banished cards to the Graveyard.\n● 10 or more: Each player sends their entire hand to the Graveyard.",
         "fr": "\"Infernoid Onuncu\" + \"Infernoid Devyaty\" + 1+ monstre \"Infernoid\"\nLorsque cette carte est Invoquée par Fusion, vous pouvez : appliquez ces effets, dans l'ordre, selon le nombre de Matériels de noms différents utilisés pour l'Invocation de cette carte ;\n●3+ : Chaque joueur envoie 3 cartes depuis son Extra Deck au Cimetière.\n●5+ : Chaque joueur envoie les 3 cartes du dessus de son Deck au Cimetière.\n●8+ : Chaque joueur renvoie max. 3 de ses cartes bannies au Cimetière.\n●10+ : Chaque joueur envoie toute sa main au Cimetière."

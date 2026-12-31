@@ -523,6 +523,8 @@ public interface EffectContext {
     /** {@code c} est-il insensible à l'effet de la carte source (un tel monstre ne peut pas être emprunté comme Matériel) ? */
     boolean unaffectedByThisEffect(CardInstance c);
     /** Matériels permis en plus de la main et du Terrain pour les Invocations Fusion de cet effet (Deck, monstre adverse). */
+    /** {@link #fusionSummon} sans demander de Matériels en plus aux Fusions « 1+ » : le script les a déjà tous choisis. */
+    boolean fusionSummonExact(CardInstance fusion, List<CardInstance> materials);
     void lendFusionMaterials(java.util.Collection<CardInstance> lent);
     /** {@link #canBeSpecialSummonedFromExtra} pour une Invocation Fusion (« Must first be Fusion Summoned » permis). */
     boolean canBeFusionSummoned(CardInstance c);
@@ -1292,6 +1294,8 @@ public interface EffectContext {
 
     /** Monstres face recto de cet effet-ci (contrôleur) détruits sur le Terrain ce tour, Jetons et bannis compris (Brisote). */
     List<CardInstance> faceUpDestroyedThisTurn();
+    /** Vos monstres détruits ET envoyés au Cimetière ce tour (partis ensuite ou non). */
+    List<CardInstance> destroyedAndSentThisTurn();
     /** La carte de cet uid, même partie au Deck (nouvel uid) : telle qu'elle a quitté le Terrain ; null si inconnue. */
     CardInstance departed(int uid);
     /** Un monstre que je contrôlais a été détruit sur le Terrain ce tour, face verso et Jetons compris, où qu'il soit allé (Illusion Balloons). */
@@ -1669,6 +1673,8 @@ public interface EffectContext {
     void surviveThisBattle(CardInstance c);
 
     /** Compteur : modification permanente du Niveau tant que le monstre reste face recto sur le Terrain (Greed Quasar, Level Retuner). */
+    /** Compteur Kaiju (Kyoutou Waterfront ; dépensé par les Kaiju). */
+    String KAIJU_COUNTER = "shown_kaiju";
     String LEVEL_COUNTER = "level_mod";
     /** « Son Niveau devient {@code level} » : efface les modifications de Niveau antérieures (Diceversity). */
     void setLevelErasingPrior(CardInstance c, int level);

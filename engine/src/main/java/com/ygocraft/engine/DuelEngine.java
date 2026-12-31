@@ -1047,7 +1047,8 @@ public final class DuelEngine {
         if (proc == null || proc.materials() == null || hasOwnRule(c, EffectParts.RestrictionKind.PROCEDURE_ONLY_FROM_DECK)) return;
         int pick = proc.banishCount() > 0 || proc.materials() instanceof EffectParts.NoMaterials          // le moteur demande, ou rien
                 || hasOwnRule(c, EffectParts.RestrictionKind.PROCEDURE_ALSO_FROM_DECK)
-                || proc.materials().test(new Ctx(c, player, List.of()), List.of()) ? DuelView.Marker.PICK_NOTHING
+                || !(proc.materials() instanceof EffectParts.OwnFieldOrTribute)
+                && proc.materials().test(new Ctx(c, player, List.of()), List.of()) ? DuelView.Marker.PICK_NOTHING
                 : proc.toOpponentField() ? DuelView.Marker.PICK_THEIRS
                 : hasOwnRule(c, EffectParts.RestrictionKind.PROCEDURE_REMOVES_2_A_COUNTERS)
                 || hasOwnRule(c, EffectParts.RestrictionKind.PROCEDURE_REMOVES_4_ICE_COUNTERS)
@@ -1064,6 +1065,15 @@ public final class DuelEngine {
 
     /** Ce que {@link #handProcedure} refuserait quels que soient les matériels : l'écran ne doit alors rien proposer. */
     private boolean procedureImpossible(CardInstance m, int player, EffectParts.SummonProcedure proc) {
+        if (proc.materials() instanceof EffectParts.OwnFieldOrTribute) {
+            Ctx own = new Ctx(m, player, List.of());
+            if (prohibited(m) || summonBlocked(m, player) || summonForbidden(true, player) || !summonConditionMet(m, player)) return true;
+            if (proc.materials().test(own, List.of()) && !uniqueCopyControlled(m, player) && !warlordsForbid(m, player)
+                    && state.player(player).freeMonsterZone() >= 0) return false;
+            int them = DuelState.opponentOf(player);
+            return ruleActive(EffectParts.RestrictionKind.NO_TRIBUTES) || warlordsForbid(m, them)
+                    || state.player(them).monsters().stream().noneMatch(x -> !uniqueCopyControlled(m, them, x));
+        }
         if (hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_ALSO_FROM_DECK)) return false;   // paire demandée par le moteur
         int side = proc.toOpponentField() ? DuelState.opponentOf(player) : player;
         if (prohibited(m) || summonBlocked(m, player) || summonForbidden(true, player) || !summonConditionMet(m, player)
@@ -1653,14 +1663,16 @@ public final class DuelEngine {
         if (summonBlocked(m, player)) return E_SUMMON_FORBIDDEN;
         if (summonForbidden(true, player)) return E_SUMMON_FORBIDDEN;
         if (!summonConditionMet(m, player)) return E_SUMMON_FORBIDDEN;           // Guardian Grarl
-        if (uniqueCopyControlled(m, player)) return E_INVALID_CARD;              // Alien Overlord
+        boolean theirs0 = proc.toOpponentField() && !(proc.materials() instanceof EffectParts.OwnFieldOrTribute && materialUids.isEmpty());
+        if (uniqueCopyControlled(m, theirs0 ? DuelState.opponentOf(player) : player,
+                theirs0 && materialUids.size() == 1 ? state.card(materialUids.getFirst()) : null)) return E_INVALID_CARD;   // Alien Overlord, Kaiju
         if (proc.banishCount() > 0) return banishingProcedure(player, m, proc, false);
         boolean sends = hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_ALSO_FROM_DECK), fromDeck = m.zone() == ZoneType.DECK;
         boolean deckOnly = hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_ONLY_FROM_DECK);
         if (deckOnly && !fromDeck) return E_INVALID_CARD;
         if ((sends || deckOnly) && materialUids.isEmpty()) return askProcedurePair(player, m);
         if (new HashSet<>(materialUids).size() != materialUids.size()) return E_MATERIALS;
-        int side = proc.toOpponentField() ? DuelState.opponentOf(player) : player;   // Lava Golem : Terrain adverse
+        int side = theirs0 ? DuelState.opponentOf(player) : player;   // Lava Golem : Terrain adverse
         if (warlordsForbid(m, side)) return E_SUMMON_FORBIDDEN;                  // Rivalry of Warlords
         boolean nsLock = hasOwnRule(m, EffectParts.RestrictionKind.NO_NORMAL_SUMMON_THE_TURN_SUMMONED);
         if (nsLock && state.player(player).normalSummonUsed()) return E_ALREADY_SUMMONED;
@@ -3445,7 +3457,13 @@ public final class DuelEngine {
         return false;
     }
 
-    private boolean uniqueCopyControlled(CardInstance c, int player) {
+    private boolean uniqueCopyControlled(CardInstance c, int player) { return uniqueCopyControlled(c, player, null); }
+
+    /** {@code leaving} : monstre Sacrifié par la procédure, qui ne compte plus. « 1 Kaiju » : par joueur. */
+    private boolean uniqueCopyControlled(CardInstance c, int player, CardInstance leaving) {
+        if (hasOwnRule(c, EffectParts.RestrictionKind.UNIQUE_ARCHETYPE_ON_FIELD_PER_PLAYER))
+            return state.player(player).monsters().stream().anyMatch(m -> m != c && m != leaving && m.isFaceUp()
+                    && ownRuleAllows(c, EffectParts.RestrictionKind.UNIQUE_ARCHETYPE_ON_FIELD_PER_PLAYER, m));
         if (hasOwnRule(c, EffectParts.RestrictionKind.UNIQUE_ON_FIELD))
             return state.monstersOnField().stream().anyMatch(m -> m != c && m.isFaceUp() && m.data.id() == c.data.id());
         if (hasOwnRule(c, EffectParts.RestrictionKind.UNIQUE_ARCHETYPE_ON_FIELD))
@@ -4925,10 +4943,14 @@ public final class DuelEngine {
         return subs.stream().allMatch(s -> canHostInstead(s, victim)) ? "ygocraft.select.equip_instead" : "ygocraft.select.destroy_instead";
     }
 
+    private String spentCounter(CardInstance c) {
+        return counter(c, EffectContext.KAIJU_COUNTER) > 0 ? EffectContext.KAIJU_COUNTER : "shown_counter";
+    }
+
     private void useSubstitute(CardInstance sub, CardInstance victim, boolean may) {
         if (sub == victim && hasOwnRule(victim, EffectParts.RestrictionKind.MAY_REMOVE_COUNTER_INSTEAD)) {   // BOXer
             Ctx payer = new Ctx(victim, victim.controller(), List.of());
-            payer.setCardCounter(victim, "shown_counter", payer.cardCounter(victim, "shown_counter") - 1);
+            payer.setCardCounter(victim, spentCounter(victim), payer.cardCounter(victim, spentCounter(victim)) - 1);
             return;
         }
         if (sub == victim) {                                                  // Archfiend Giant
@@ -5123,12 +5145,12 @@ public final class DuelEngine {
         List<CardInstance> out = new ArrayList<>();
         if (m.zone().isOnField() && m.isFaceUp() && !effectsNegated(m) && hasOwnRule(m, EffectParts.RestrictionKind.MAY_DETACH_ANY_INSTEAD))
             state.player(m.controller()).monsters().forEach(x -> out.addAll(x.overlayUnits()));   // Xyz Territory
+        if (m.zone().isOnField() && m.isFaceUp() && !effectsNegated(m) && hasOwnRule(m, EffectParts.RestrictionKind.MAY_REMOVE_COUNTER_INSTEAD)
+                && counter(m, spentCounter(m)) > 0) out.add(m);                  // BOXer, Kyoutou Waterfront
         if (m.zone() != ZoneType.MONSTER_ZONE) return out;
         if (m.isFaceUp() && restricted(m, EffectParts.RestrictionKind.GRANTS_DETACH_INSTEAD)) out.addAll(m.overlayUnits());   // Maestroke
         if (!battle && m.isFaceUp() && !effectsNegated(m) && ownRuleAllows(m, EffectParts.RestrictionKind.MAY_PAY_500_INSTEAD_OF_EFFECT, m))
             out.add(m);                                                       // Archfiend Giant : lui-même (payer au lieu d'être détruit)
-        if (m.isFaceUp() && !effectsNegated(m) && hasOwnRule(m, EffectParts.RestrictionKind.MAY_REMOVE_COUNTER_INSTEAD)
-                && new Ctx(m, m.controller(), List.of()).cardCounter(m, "shown_counter") > 0) out.add(m);   // BOXer
         if (m.isFaceUp() && !effectsNegated(m))                              // Zanji : un autre Six Samurai à sa place
             for (EffectDefinition e : effectsOf(m)) {
                 if (e.restriction() == null || e.restriction().kind() != EffectParts.RestrictionKind.DESTROYS_INSTEAD_OF_SELF) continue;
@@ -5492,7 +5514,7 @@ public final class DuelEngine {
             if (ev instanceof DuelEvent.CardDestroyed cd && state.card(cd.uid()) != null) {
                 CardInstance c = state.card(cd.uid());
                 if (!c.zone().isOnField() && c.data.isMonster() && new Ctx(c, c.owner, List.of()).wasFaceUpWhenItLeftTheField(c))
-                    turnFaceUpDestroyed.add(new Object[]{c, leftFieldController.getOrDefault(c, c.owner)});
+                    turnFaceUpDestroyed.add(new Object[]{c, leftFieldController.getOrDefault(c, c.owner), c.zone()});
             }
         for (DuelEvent ev : happened)
             if (ev instanceof DuelEvent.CardDestroyed cd) {                 // Illusion Balloons : l'ancienne instance si la carte est au Deck
@@ -6802,6 +6824,8 @@ public final class DuelEngine {
     }
 
     private boolean ruleActive(EffectParts.RestrictionKind kind) {
+        if (kind == EffectParts.RestrictionKind.NO_SEARCH                        // Mistaken Arrest : temporaire
+                && floatingRestrictions.stream().anyMatch(f -> f[1] == kind && (int) f[0] >= state.turnNumber())) return true;
         if (!anyDeclares(kind)) return false;
         for (CardInstance src : state.allCards()) {
             if (src == consideredGone || !src.zone().isOnField() || !src.isFaceUp() || !mayDeclare(src, kind) || effectsNegated(src)) continue;
@@ -7568,6 +7592,15 @@ public final class DuelEngine {
                 events.add(new DuelEvent.CardDestroyed(m.uid, false));
                 moveCard(m, ZoneType.GRAVEYARD, -1);
             }
+        List<CardInstance> owned = new ArrayList<>();                 // « You can only control 1 "Kaiju" monster »
+        for (CardInstance m : everyone) {
+            if (!m.zone().isOnField() || !m.isFaceUp() || !hasOwnRule(m, EffectParts.RestrictionKind.UNIQUE_ARCHETYPE_ON_FIELD_PER_PLAYER)) continue;
+            if (owned.stream().anyMatch(k -> k.controller() == m.controller()
+                    && ownRuleAllows(m, EffectParts.RestrictionKind.UNIQUE_ARCHETYPE_ON_FIELD_PER_PLAYER, k))) {
+                events.add(new DuelEvent.CardDestroyed(m.uid, false));
+                moveCard(m, ZoneType.GRAVEYARD, -1);
+            } else owned.add(m);
+        }
         List<CardInstance> kept = new ArrayList<>();                  // « There can only be 1 "X" monster on the field »
         for (CardInstance m : everyone) {
             if (!m.zone().isOnField() || !m.isFaceUp() || !hasOwnRule(m, EffectParts.RestrictionKind.UNIQUE_ARCHETYPE_ON_FIELD)) continue;
@@ -8228,6 +8261,7 @@ public final class DuelEngine {
         if (c.zone() == ZoneType.MONSTER_ZONE && restricted(c, EffectParts.RestrictionKind.LEVEL_BECOMES_SEVEN)) base = 7;
         if (c.zone() == ZoneType.MONSTER_ZONE && restricted(c, EffectParts.RestrictionKind.LEVEL_BECOMES_FIVE)) base = 5;
         if (c.zone() == ZoneType.MONSTER_ZONE && restricted(c, EffectParts.RestrictionKind.LEVEL_BECOMES_FOUR)) base = 4;
+        if (c.zone() == ZoneType.MONSTER_ZONE && restricted(c, EffectParts.RestrictionKind.LEVEL_BECOMES_ONE)) base = 1;   // Void Imagination
         if (c.zone() == ZoneType.MONSTER_ZONE) base += counter(c, EffectContext.LEVEL_COUNTER);      // Greed Quasar, Level Retuner
         int[] loss = levelLoss.get(c.uid);
         if (loss != null && loss[0] == c.incarnation() && c.zone() == ZoneType.MONSTER_ZONE) base -= loss[1];
@@ -10093,6 +10127,10 @@ public final class DuelEngine {
         @Override public boolean indestructibleByBattle(CardInstance c) { return restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_BATTLE); }
         @Override public List<CardInstance> faceUpDestroyedThisTurn() {
             return turnFaceUpDestroyed.stream().filter(d -> (int) d[1] == controller).map(d -> (CardInstance) d[0]).toList();
+        }
+        @Override public List<CardInstance> destroyedAndSentThisTurn() {
+            return turnFaceUpDestroyed.stream().filter(d -> (int) d[1] == controller && d[2] == ZoneType.GRAVEYARD)
+                    .map(d -> (CardInstance) d[0]).toList();
         }
         @Override public CardInstance departed(int uid) { return DuelEngine.this.departed(uid); }
         @Override public void modifyOwnAtk(int atk) {
@@ -12078,6 +12116,11 @@ public final class DuelEngine {
             try { return fusionSummon(fusion, materials); } finally { fieldOnlyFusion = false; }
         }
 
+        private boolean exactFusion;
+        @Override public boolean fusionSummonExact(CardInstance fusion, List<CardInstance> materials) {
+            exactFusion = true;
+            try { return fusionSummon(fusion, materials); } finally { exactFusion = false; }
+        }
         @Override public void lendFusionMaterials(Collection<CardInstance> lent) { fusionExtra = lent; }
 
         @Override public boolean fusionSummon(CardInstance fusion, List<CardInstance> materials) {
@@ -12091,7 +12134,7 @@ public final class DuelEngine {
 
         /** « 1+ monstres Machine » (Chimeratech Overdragon) : après les 2 premiers Matériels, le joueur en ajoute autant qu'il veut. */
         private List<CardInstance> moreMaterials(CardInstance fusion, List<CardInstance> chosen, boolean graveyard) {
-            if (!com.ygocraft.engine.summon.MaterialRules.openEnded(fusion.data)) return chosen;
+            if (exactFusion || !com.ygocraft.engine.summon.MaterialRules.openEnded(fusion.data)) return chosen;
             List<CardInstance> pool = new ArrayList<>(state.player(controller).monsters());
             if (fieldOnlyFusion) { /* Flash Fusion : rien d'autre */ }
             else if (!graveyard) pool.addAll(state.player(controller).hand());

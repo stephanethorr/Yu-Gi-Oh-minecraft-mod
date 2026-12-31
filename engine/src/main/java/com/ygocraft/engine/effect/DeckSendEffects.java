@@ -14,6 +14,7 @@ public final class DeckSendEffects {
     private static Map.Entry<Long, Set<String>> e(long id, String... keys) { return Map.entry(id, Set.of(keys)); }
 
     public static final Map<Long, Set<String>> KEYS = Map.ofEntries(
+            e(58446973L, "decatron"),   // Infernoid Decatron
             e(97567736L, "tomahawk_copy"),   // Edge Imp Tomahawk
             e(691925L, "activate"),   // Solar Recharge
             e(22227683L, "circuit"),   // Deskbot 004
