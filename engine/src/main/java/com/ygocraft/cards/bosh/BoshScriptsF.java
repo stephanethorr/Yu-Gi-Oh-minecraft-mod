@@ -230,7 +230,7 @@ final class BoshScriptsF {
                 rule("one", RestrictionKind.MAY_TRIBUTE_ONE_IF, (ctx, c) -> ninja(c)),
                 on("getsuga_call", IGNITION).hardOncePerTurn().specialSummons()
                         .condition(ctx -> up(ctx.source()) && ctx.source().position() == BattlePosition.FACE_UP_ATTACK
-                                && ctx.state().player(ctx.controller()).monsters().size() <= 3)
+                                && ctx.freeMonsterZoneCodes().size() >= 2)
                         .target(Targeting.exactly(2, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller()
                                 && ninjaMonster(c) && !Filters.hasName(c, "Twilight Ninja Getsuga, the Shogun")
                                 && ctx.canBeSpecialSummoned(c)))
@@ -242,7 +242,7 @@ final class BoshScriptsF {
                             List<CardInstance> back = new java.util.ArrayList<>();
                             for (CardInstance c : List.of(ctx.target(0), ctx.target(1)))
                                 if (ctx.isStillValidTarget(c) && c.zone() == ZoneType.GRAVEYARD) back.add(c);
-                            int free = 5 - ctx.state().player(ctx.controller()).monsters().size();
+                            int free = ctx.freeMonsterZoneCodes().size();
                             if (back.isEmpty() || free <= 0) return;
                             if (back.size() > free) back = new java.util.ArrayList<>(ctx.select("ygocraft.select.special_summon", back, free, free));
                             List<BattlePosition> positions = back.stream().map(ctx::choosePosition).toList();
@@ -279,7 +279,7 @@ final class BoshScriptsF {
 
         // Twin Twisters
         card(r, 43898403L,
-                on("activate", CARD_ACTIVATION).fromHand().destroysTargets()
+                on("activate", CARD_ACTIVATION).fromHand().destroysTargets().destroysSpellTraps(ctx -> true)
                         .cost(Cost.choose("ygocraft.select.discard_cost",
                                 ctx -> ctx.state().player(ctx.controller()).hand().stream().filter(c -> c != ctx.source()).toList(), 1,
                                 (ctx, l) -> l.forEach(ctx::discard)))

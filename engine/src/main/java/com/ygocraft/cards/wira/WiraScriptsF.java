@@ -235,7 +235,7 @@ final class WiraScriptsF {
 
     private static void beasts(CardScriptRegistry r) {
         // Super Quantal Mech Beast Grampulse
-        beast(r, 85252081L, "gram", "Super Quantum Blue Layer", (key, type) -> on(key, type).destroysTargets()
+        beast(r, 85252081L, "gram", "Super Quantum Blue Layer", (key, type) -> on(key, type).destroysTargets().destroysSpellTraps(ctx -> true)
                 .cost(detachForBeast())
                 .target(Targeting.exactly(1, (ctx, c) -> c.zone().isOnField() && c.zone() != ZoneType.MONSTER_ZONE))
                 .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0)); }));
@@ -250,7 +250,7 @@ final class WiraScriptsF {
                 }));
 
         // Super Quantal Mech Beast Magnaliger
-        beast(r, 57031794L, "liger", "Super Quantum Red Layer", (key, type) -> on(key, type).destroysTargets()
+        beast(r, 57031794L, "liger", "Super Quantum Red Layer", (key, type) -> on(key, type).destroysTargets().destroysSpellTraps(ctx -> true)
                 .threatensMonsters(com.ygocraft.engine.effect.EffectParts.MonsterThreat.TARGETED_MONSTER)
                 .cost(detachForBeast())
                 .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.MONSTER_ZONE))
@@ -325,7 +325,7 @@ final class WiraScriptsF {
                             List<CardInstance> king = extraKing(ctx);
                             if (king.isEmpty()) return;
                             CardInstance magnus = king.getFirst();
-                            if (!ctx.specialSummon(magnus, ctx.controller(), ctx.choosePosition(magnus))) return;
+                            if (!ctx.specialSummonFromExtra(magnus, ctx.choosePosition(magnus))) return;
                             for (CardInstance beast : ctx.targets().stream().filter(ctx::isStillValidTarget).toList()) {
                                 List<CardInstance> units = List.copyOf(beast.overlayUnits());
                                 for (CardInstance u : units) ctx.attachMaterial(u, magnus);
@@ -375,6 +375,7 @@ final class WiraScriptsF {
     }
 
     private static List<CardInstance> extraKing(EffectContext ctx) {
-        return ctx.state().player(ctx.controller()).extraDeck().stream().filter(c -> Filters.hasName(c, KING)).toList();
+        return ctx.state().player(ctx.controller()).extraDeck().stream()
+                .filter(c -> Filters.hasName(c, KING) && ctx.canBeSpecialSummonedFromExtra(c)).toList();
     }
 }

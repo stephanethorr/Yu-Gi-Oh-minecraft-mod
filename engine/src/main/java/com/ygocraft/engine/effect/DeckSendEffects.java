@@ -15,6 +15,7 @@ public final class DeckSendEffects {
 
     public static final Map<Long, Set<String>> KEYS = Map.ofEntries(
             e(37675907L, "accel#up", "accel#down"),   // Accel Synchron
+            e(58753372L, "alphan_reveal"),   // Super Quantal Fairy Alphan
             e(79531196L, "rose_bloom"),   // Crystal Rose
             e(30100551L, "minerva_mill", "minerva_fall"),   // Minerva, the Exalted Lightsworn
             e(7394770L, "activate"),   // Brilliant Fusion

@@ -203,6 +203,11 @@ final class RealDuel {
     }
 
     /** Équipe {@code holder} avec cette Magie activée depuis la main du joueur {@code p}. */
+    /** Place des cartes (créées pour l'occasion) sous un Xyz, comme Matériels. */
+    void materials(CardInstance xyz, String... names) {
+        for (String n : names) e.state().moveCard(hand(n, xyz.controller()), ZoneType.OVERLAY, xyz.controller(), xyz.uid);
+    }
+
     CardInstance equip(String name, int p, CardInstance holder) {
         CardInstance c = hand(name, p);
         activate(p, c, holder);

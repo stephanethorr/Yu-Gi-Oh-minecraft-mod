@@ -19,6 +19,8 @@ public final class DrawEffects {
 
     public static final Map<Long, Draw> KEYS = Map.ofEntries(
             e(1637760L, Who.OPP, "activate"),   // Grand Horn of Heaven
+            e(78274190L, Who.SELF, "coral_draw"),   // Superheavy Samurai General Coral
+            e(85374678L, Who.SELF, "green_draw"),   // Super Quantum Green Layer
             e(14816688L, Who.SELF, "grave_reborn"),   // Shuffle Reborn
             e(41141943L, Who.SELF, "transport"),   // Superheavy Samurai Transporter
             e(46259438L, Who.SELF, "activate"),   // Contract Laundering
