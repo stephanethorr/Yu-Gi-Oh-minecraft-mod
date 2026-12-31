@@ -46,6 +46,7 @@ class CardTextAuditTest {
 
     /** « id:motclé » ou « id:nombre » → raison (relue à la main). */
     static final Map<String, String> EXCEPTIONS = Map.ofEntries(
+            Map.entry("10117149:005", "Deskbot 005 : le numéro fait partie du nom de la carte"),
             Map.entry("51194046:000", "Qliphort Monolith : texte d'ambiance (message d'erreur), aucun effet"),
             Map.entry("51194046:666", "Qliphort Monolith : texte d'ambiance (message d'erreur), aucun effet"),
             Map.entry("20292186:destroy", "Artifact : « détruite » est la condition de retour, l'effet ne détruit rien"),
