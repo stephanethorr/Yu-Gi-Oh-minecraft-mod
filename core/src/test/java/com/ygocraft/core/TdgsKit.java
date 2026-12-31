@@ -22,6 +22,21 @@ final class TdgsKit {
         return d;
     }
 
+    /** Tour {@code t}, Main Phase 1, les deux mains vides : le départ de presque tous les tests de lot. */
+    static RealDuel clean(int t) {
+        RealDuel d = turn(t);
+        emptyHand(d, 0);
+        emptyHand(d, 1);
+        return d;
+    }
+
+    /** Monstre au Cimetière « Invoqué correctement » : un Xyz / Synchro / Fusion posé ainsi peut revenir (Rank-Up-Magic, Monster Reborn). */
+    static CardInstance revivable(RealDuel d, String name, int p) {
+        CardInstance c = d.grave(name, p);
+        c.markProperlySummoned();
+        return c;
+    }
+
     static ZoneType zone(RealDuel d, CardInstance c) { return d.e.state().card(c.uid).zone(); }
 
     static CardInstance now(RealDuel d, CardInstance c) { return d.e.state().card(c.uid); }

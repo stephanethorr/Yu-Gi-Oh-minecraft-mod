@@ -75,6 +75,8 @@ public interface EffectContext {
     // ---- actions ----
     /** Compteur posé sur un Xyz Invoqué par-dessus un autre ce tour-ci (valeur : le tour ; Constellar Ptolemy M7). */
     String XYZ_ON_TOP = "xyz_on_top";
+    /** posé par le moteur sur un monstre Xyz Invoqué par Xyz (lu après son départ avec {@code previousCardCounter}). */
+    String XYZ_SUMMONED = "xyz_summoned";
     /** Ce monstre a quitté sa Zone Monstre par un effet de l'adversaire du joueur de cet effet (Evilswarm Coppelia). */
     boolean removedByOpponentEffect(CardInstance c);
     boolean destroy(CardInstance c);

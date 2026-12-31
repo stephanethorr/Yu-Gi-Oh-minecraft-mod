@@ -25,6 +25,7 @@ public final class DrawEffects {
             e(41141943L, Who.SELF, "transport"),   // Superheavy Samurai Transporter
             e(46259438L, Who.SELF, "activate"),   // Contract Laundering
             e(72413000L, Who.SELF, "grave_wings"),   // Fluffal Wings
+            e(36704180L, Who.SELF, "grave_pk_armor"),   // The Phantom Knights of Fragile Armor
             e(81057455L, Who.SELF, "capture_draw"),   // Kaiju Capture Mission
             e(581014L, Who.SELF, "gust#draw"),   // Daigusto Emeral
             e(601193L, Who.SELF, "virgil_draw"),   // Virgil, Rock Star of the Burning Abyss

@@ -1169,6 +1169,8 @@ public final class EffectParts {
         DESTROYS_INSTEAD_OF_SELF,
         /** « If a [filtre] monster you control would be destroyed, you can destroy this card instead » (Desert Protector) : demandé. */
         OPTIONAL_DESTROYED_INSTEAD,
+        /** « if that target would be destroyed …, you can destroy this card instead » : Magie/Piège liée à un monstre de l'un ou l'autre côté, son contrôleur choisit (Phantom Knights' Sword) */
+        OPTIONAL_LINKED_DESTROYED_INSTEAD,
         /**
          * « you can detach 1 Xyz Material from this card instead of destroying 1 of those monsters » (Lead Yoke) : les monstres
          * concernés (la source comprise) sont sauvés par un Matériel de la source, un seul par destruction simultanée.
@@ -1442,6 +1444,8 @@ public final class EffectParts {
         GRAVE_BANISH_SUBSTITUTE,
         /** « If [filtre] card(s) you control would be destroyed by battle or card effect while this card is in your GY, you can banish this card instead » : un seul bannissement sauve tout le groupe (Performapal Thunderhino) */
         BANISH_FROM_GRAVE_TO_GUARD,
+        /** même chose, mais seulement contre un combat ou un effet de carte de l'ADVERSAIRE (Phantom Knights' Spear) */
+        BANISH_FROM_GRAVE_TO_GUARD_VS_OPPONENT,
         /** « If this card would be destroyed by a card effect, you can banish 1 … from your GY instead » : jamais au combat (Laval the Greater) */
         GRAVE_BANISH_SUBSTITUTE_VS_EFFECT,
         /** « if [filtre] monster(s) you control would be destroyed by a card effect, you can banish THIS card from your GY instead » (Void Seer) */
@@ -1621,6 +1625,8 @@ public final class EffectParts {
         OPPONENT_NO_SPELL_TRAP_CARD_RESPONSE,
         /** Flying "C". */
         CONTROLLER_CANNOT_XYZ_SUMMON,
+        /** ce tour (« restrictThisTurn »), ce joueur ne peut Xyz Invoquer que par l'effet d'une Magie « Rank-Up-Magic » (Raidraptor - Necro Vulture) */
+        CANNOT_XYZ_SUMMON_EXCEPT_RANK_UP,
         /** « When Synchro Summoned, cards and effects cannot be activated » (Star Eater). */
         NO_ACTIVATIONS_ON_ITS_SYNCHRO_SUMMON
     }

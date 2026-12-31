@@ -24,6 +24,8 @@ public final class DeckSendEffects {
             e(7394770L, "activate"),   // Brilliant Fusion
             e(71612253L, "tell_contract"),   // D/D/D Marksman King Tell
             e(58446973L, "decatron"),   // Infernoid Decatron
+            e(63821877L, "grave_pk_gloves"),   // The Phantom Knights of Ragged Gloves
+            e(83236601L, "rr_trib_mill"),   // Raidraptor - Tribute Lanius
             e(97567736L, "tomahawk_copy"),   // Edge Imp Tomahawk
             e(691925L, "activate"),   // Solar Recharge
             e(1033312L, "activate"),   // Painful Decision
