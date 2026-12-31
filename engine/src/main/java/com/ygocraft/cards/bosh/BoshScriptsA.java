@@ -92,7 +92,7 @@ final class BoshScriptsA {
                 on("dragon_only", EffectType.CONTINUOUS).restriction(RestrictionKind.SYNCHRO_MATERIAL_ONLY_FOR,
                         (ctx, c) -> c.data.isMonster() && c.data.monster().race() == MonsterRace.DRAGON),
                 on("to_bottom", EffectType.CONTINUOUS).restriction(RestrictionKind.SYNCHRO_MATERIAL_TO_BOTTOM_UNLESS, (ctx, c) -> arch(c, ODD)),
-                nobledragonSummon("grave_shrink"), nobledragonSummon("hand_shrink"));
+                nobledragonSummon("grave_noble"), nobledragonSummon("hand_noble"));
     }
 
     private static EffectDefinition.Builder nobledragonSummon(String key) {
@@ -499,7 +499,7 @@ final class BoshScriptsA {
 
         // Tuning Magician
         card(r, 54941203L,
-                tuningSummon("grave_tune"), tuningSummon("hand_tune"),
+                tuningSummon("grave_chord#grave"), tuningSummon("grave_chord#hand"),
                 on("gift", EffectType.TRIGGER).recoversLp((ctx, p) -> p == ctx.opponent()).inflictsDamage(DamageThreat.CONTROLLER)
                         .when((ctx, e) -> summoned(e, ctx.source(), SummonType.NORMAL, SummonType.TRIBUTE, SummonType.SPECIAL,
                                 SummonType.PENDULUM))
@@ -550,8 +550,8 @@ final class BoshScriptsA {
     }
 
     private static EffectDefinition.Builder tuningSummon(String key) {
-        ZoneType from = key.startsWith("grave_") ? ZoneType.GRAVEYARD : ZoneType.HAND;
-        var effect = on("grave_tune".equals(key) ? "grave_tune#grave" : "grave_tune#hand", EffectType.IGNITION).hardOncePerTurn().specialSummons()
+        ZoneType from = key.endsWith("#grave") ? ZoneType.GRAVEYARD : ZoneType.HAND;
+        var effect = on(key, EffectType.IGNITION).hardOncePerTurn().specialSummons()
                 .condition(ctx -> ctx.source().zone() == from && me(ctx).freeMonsterZone() >= 0 && ctx.canBeSpecialSummoned(ctx.source())
                         && scales(ctx, ctx.controller()).stream().filter(c -> arch(c, MAGICIAN)).count() == 2)
                 .resolve(ctx -> {

@@ -2859,5 +2859,16 @@
   "ygocraft.ui.action.activate.parasite_guard": "From Deck",
   "ygocraft.ui.action.activate.parasite_gift": "Give monster",
   "ygocraft.ui.action.activate.graydle_split": "Split",
-  "ygocraft.ui.action.activate.wyvern_strike": "Destroy"
+  "ygocraft.ui.action.activate.wyvern_strike": "Destroy",
+  "ygocraft.ui.action.activate.iris": "Sky Iris",
+  "ygocraft.select.rafflesia": "Choose 1 Xyz Material and 1 \"Hole\" Normal Trap from your Deck",
+  "ygocraft.ui.action.activate.hand_noble": "Summon",
+  "ygocraft.ui.action.activate.grave_noble": "Summon (GY)",
+  "ygocraft.ui.action.activate.grave_chord#grave": "Summon (GY)",
+  "ygocraft.ui.action.activate.grave_chord#hand": "Summon",
+  "ygocraft.ui.action.activate.absorb": "Attach",
+  "ygocraft.ui.action.activate.pend_recall": "Recover",
+  "ygocraft.ui.action.activate.pend_slay": "Destroy Scale",
+  "ygocraft.ui.action.activate.timeslip": "Banish both",
+  "ygocraft.ui.action.activate.rafflesia": "Copy Hole"
 }

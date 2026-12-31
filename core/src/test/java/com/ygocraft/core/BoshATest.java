@@ -40,8 +40,8 @@ class BoshATest {
         d = main();
         odd = d.monster("Odd-Eyes Pendulum Dragon", 0);
         grave = d.grave("Nobledragon Magician", 0);
-        assertTrue(d.offer(0, grave, "grave_shrink").isPresent());
-        d.activate(0, grave, "grave_shrink", odd);
+        assertTrue(d.offer(0, grave, "grave_noble").isPresent());
+        d.activate(0, grave, "grave_noble", odd);
         d.settle();
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, grave));
     }
@@ -450,7 +450,7 @@ class BoshATest {
         assertFalse(d.canUse(0, grave), "1 fois par tour");
         d.endTurn();
         d.endTurn();
-        assertTrue(d.offer(0, grave, "grave_tune#grave").isPresent());
+        assertTrue(d.offer(0, grave, "grave_chord#grave").isPresent());
     }
 
     @Test

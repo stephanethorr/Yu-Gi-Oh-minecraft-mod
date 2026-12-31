@@ -2859,5 +2859,16 @@
   "ygocraft.ui.action.activate.parasite_guard": "Depuis le Deck",
   "ygocraft.ui.action.activate.parasite_gift": "Offrir",
   "ygocraft.ui.action.activate.graydle_split": "Scinder",
-  "ygocraft.ui.action.activate.wyvern_strike": "Détruire"
+  "ygocraft.ui.action.activate.wyvern_strike": "Détruire",
+  "ygocraft.ui.action.activate.iris": "Détruire",
+  "ygocraft.select.rafflesia": "Choisissez 1 Matériel Xyz et 1 Piège Normal « Trou » du Deck",
+  "ygocraft.ui.action.activate.hand_noble": "Invoquer",
+  "ygocraft.ui.action.activate.grave_noble": "Invoquer (Cim.)",
+  "ygocraft.ui.action.activate.grave_chord#grave": "Invoquer (Cim.)",
+  "ygocraft.ui.action.activate.grave_chord#hand": "Invoquer",
+  "ygocraft.ui.action.activate.absorb": "Absorber",
+  "ygocraft.ui.action.activate.pend_recall": "Récupérer",
+  "ygocraft.ui.action.activate.pend_slay": "Détruire Éch.",
+  "ygocraft.ui.action.activate.timeslip": "Bannir les 2",
+  "ygocraft.ui.action.activate.rafflesia": "Copier Trou"
 }
