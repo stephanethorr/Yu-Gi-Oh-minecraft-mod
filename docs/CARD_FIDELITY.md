@@ -7,6 +7,7 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
 
 ## Écarts restants (connus)
 
+- Domain of the True Monarchs : « Super Polymerization » adverse qui prendrait votre seul monstre Invoqué par Sacrifice comme Matériel reste bloquée (le verrou est lu avant le départ des Matériels, qui ne sont pas connus à ce moment).
 
 Aucun (étape 22f). Corrigés depuis l’audit :
 

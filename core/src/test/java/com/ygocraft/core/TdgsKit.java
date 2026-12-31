@@ -116,5 +116,22 @@ final class TdgsKit {
         d.ok(q.player(), new Action.Select(Arrays.stream(sacrifices).map(x -> x.uid).toList()));
     }
 
+    /**
+     * Résout tout : fenêtres passées, déclencheurs obligatoires placés (facultatifs refusés), choix = les cartes voulues parmi
+     * les candidats, sinon les premières (boutons : le 1er).
+     */
+    static void resolveAll(RealDuel d, CardInstance... wanted) {
+        for (int i = 0; i < 60; i++) {
+            d.passAll();
+            if (d.decision() instanceof PendingDecision.PlaceTrigger) d.settleOneForTest();
+            else if (d.decision() instanceof PendingDecision.SelectCards q) {
+                java.util.List<Integer> chosen = q.optionKeys().isEmpty() ? Arrays.stream(wanted).map(w -> w.uid)
+                        .filter(q.candidates()::contains).limit(q.max()).toList() : java.util.List.of(0);
+                if (chosen.size() < q.min()) chosen = q.candidates().subList(0, q.min());
+                d.ok(q.player(), new Action.Select(chosen));
+            } else return;
+        }
+    }
+
     static void setLifePoints(RealDuel d, int p, int value) { d.e.state().setLifePoints(p, value); }
 }
