@@ -30,4 +30,9 @@ class HsrdBFuzzTest {
     void botsPlayTheLot() {
         FocusFuzzTest.run(Integer.getInteger("ygocraft.fuzz", 400), 977L, HsrdBFuzzTest::deck);
     }
+
+    @Test
+    void botsPlayTheLotInTagDuels() {
+        FocusFuzzTest.run(Integer.getInteger("ygocraft.fuzz", 100), 4177L, HsrdBFuzzTest::deck, true);
+    }
 }

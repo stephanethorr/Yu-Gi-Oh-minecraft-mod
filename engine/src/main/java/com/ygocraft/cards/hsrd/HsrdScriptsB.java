@@ -259,16 +259,8 @@ final class HsrdScriptsB {
 
         // Mirror Resonator
         add(r, 40159926L,
-                on("grave_mres", IGNITION).hardOncePerTurn().specialSummons()
-                        .condition(ctx -> (ctx.source().zone() == ZoneType.HAND || ctx.source().zone() == ZoneType.GRAVEYARD) && freeZone(ctx)
-                                && ctx.canBeSpecialSummoned(ctx.source())
-                                && ctx.state().player(ctx.opponent()).monsters().stream().anyMatch(c -> c.isFaceUp() && ctx.wasSummonedFromExtra(c))
-                                && me(ctx).monsters().stream().noneMatch(ctx::wasSummonedFromExtra))
-                        .resolve(ctx -> {
-                            CardInstance self = ctx.source();
-                            if (self.zone() != ZoneType.HAND && self.zone() != ZoneType.GRAVEYARD || !freeZone(ctx) || !ctx.canBeSpecialSummoned(self)) return;
-                            if (ctx.specialSummon(self, ctx.controller(), ctx.choosePosition(self))) ctx.banishWhenItLeaves(self);
-                        }),
+                mirror("grave_mres#hand", ZoneType.HAND).fromHand(),
+                mirror("grave_mres#grave", ZoneType.GRAVEYARD),
                 on("mirror_level", IGNITION).oncePerTurn()
                         .condition(ctx -> up(ctx.source()))
                         .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp() && c.controller() == ctx.opponent()
@@ -278,6 +270,19 @@ final class HsrdScriptsB {
                             if (up(ctx.source()) && ctx.isStillValidTarget(t) && t.isFaceUp())
                                 ctx.setCardCounter(ctx.source(), EffectContext.SYNCHRO_LEVEL_COUNTER + ctx.state().turnNumber(), t.data.monster().level());
                         }));
+    }
+
+    /** Mirror Resonator : depuis la main ou le Cimetière (une fois par tour pour les deux). */
+    private static EffectDefinition.Builder mirror(String key, ZoneType from) {
+        return on(key, IGNITION).hardOncePerTurn().specialSummons()
+                .condition(ctx -> ctx.source().zone() == from && freeZone(ctx) && ctx.canBeSpecialSummoned(ctx.source())
+                        && ctx.state().player(ctx.opponent()).monsters().stream().anyMatch(c -> c.isFaceUp() && ctx.wasSummonedFromExtra(c))
+                        && me(ctx).monsters().stream().noneMatch(ctx::wasSummonedFromExtra))
+                .resolve(ctx -> {
+                    CardInstance self = ctx.source();
+                    if (self.zone() != from || !freeZone(ctx) || !ctx.canBeSpecialSummoned(self)) return;
+                    if (ctx.specialSummon(self, ctx.controller(), ctx.choosePosition(self))) ctx.banishWhenItLeaves(self);
+                });
     }
 
     private static String way(EffectContext ctx) { return "hsrd_way:" + ctx.source().data.id() + ":" + ctx.state().turnNumber(); }
@@ -368,15 +373,16 @@ final class HsrdScriptsB {
 
         // Shock Surprise : bannir 1 ou 2 « Speedroid » (coût), cibler autant de cartes
         CardFilter onField = (ctx, c) -> c.zone().isOnField() && c != ctx.source();
+        Targeting surprise = new Targeting(1, 2, onField, (ctx, s) -> ctx.costValue() == 0 || s.size() == ctx.costValue()).chosenAfterCost();
         add(r, 15609017L, on("activate", CARD_ACTIVATION).destroysSpellTraps(ctx -> true).threatensMonsters(MonsterThreat.ANY_MONSTER)
                 .cost(Cost.chooseUpTo("ygocraft.select.banish_cost",
                         ctx -> ctx.banishableGraveyardMonsters((x, c) -> speedroid(c)),
-                        ctx -> Math.min(2, (int) ctx.state().allCards().stream().filter(c -> onField.test(ctx, c)).count()),
+                        ctx -> Math.min(2, surprise.candidates(ctx).size()),
                         (ctx, chosen) -> {
                             chosen.forEach(ctx::banish);
                             ctx.setCostValue(chosen.size());
                         }))
-                .target(new Targeting(1, 2, onField, (ctx, s) -> ctx.costValue() == 0 || s.size() == ctx.costValue()).chosenAfterCost())
+                .target(surprise)
                 .resolve(ctx -> ctx.destroyAll(ctx.targets().stream().filter(ctx::isStillValidTarget).toList())));
 
         // Dice Roll Battle

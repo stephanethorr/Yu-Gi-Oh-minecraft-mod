@@ -194,7 +194,7 @@ class HsrdBCardsTest {
         d.synchro(1, syn, red, kuri);
         d.settle();
         d.advanceTo(3, Phase.MAIN1);
-        d.activate(0, m, "grave_mres");
+        d.activate(0, m, "grave_mres#grave");
         answer(d);
         d.settle();
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, m));
@@ -329,5 +329,47 @@ class HsrdBCardsTest {
         assertEquals(ZoneType.GRAVEYARD, zone(d, r1));
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, normal));
         assertEquals(7500, d.lp(1));
+    }
+
+    @Test
+    void mirrorResonatorFromHandNotWhileYouControlAnExtraDeckMonster() {
+        RealDuel d = turn(2);
+        CardInstance m = d.hand("Mirror Resonator", 0);
+        CardInstance red = d.monster("Red Resonator", 1), skull = d.monster("Summoned Skull", 1);
+        CardInstance theirs = extra(d, "Stardust Dragon", 1);
+        d.synchro(1, theirs, red, skull);
+        d.settle();
+        d.advanceTo(3, Phase.MAIN1);
+        assertTrue(d.offer(0, m, "grave_mres#hand").isPresent(), "depuis la main");
+        CardInstance mine = extra(d, "Stardust Dragon", 0), tuner = d.monster("Red Resonator", 0), big = d.monster("Summoned Skull", 0);
+        d.synchro(0, mine, tuner, big);
+        d.settle();
+        assertTrue(d.offer(0, m, "grave_mres#hand").isEmpty());
+    }
+
+    @Test
+    void chanbaraAlsoGainsWhenAttacked() {
+        RealDuel d = turn(2);
+        CardInstance c = d.summonedMonster("Hi-Speedroid Chanbara", 0), foe = d.monster("Gemini Elf", 1);
+        attack(d, foe, c);
+        d.settle();
+        assertEquals(2200, d.atk(c));
+        assertEquals(ZoneType.GRAVEYARD, zone(d, foe), "2200 contre 1900");
+    }
+
+    @Test
+    void terrortopSearchOnlyOncePerTurn() {
+        RealDuel d = turn(1);
+        CardInstance top = d.hand("Speedroid Terrortop", 0), second = d.hand("Speedroid Terrortop", 0);
+        d.deck("Speedroid Double Yoyo", 0);
+        d.deck("Speedroid Menko", 0);
+        procedure(d, 0, top);
+        d.passAll();
+        fire(d, top);
+        answer(d);
+        d.settle();
+        normal(d, 0, second);
+        d.passAll();
+        assertTrue(d.decision() instanceof PendingDecision.OpenGameState, d.decision().toString());
     }
 }
