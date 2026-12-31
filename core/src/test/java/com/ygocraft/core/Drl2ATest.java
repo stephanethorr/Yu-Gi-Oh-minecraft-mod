@@ -112,6 +112,8 @@ class Drl2ATest {
         RealDuel d = turn(3);
         CardInstance knight = extra(d, KNIGHT, 0);
         CardInstance t = d.summonedMonster(TIMAEUS, 0), c = d.summonedMonster(CRITIAS, 0), h = d.summonedMonster(HERMOS, 0);
+        assertTrue(d.e.viewFor(0).markersOf(knight.uid).stream().anyMatch(m -> m.key().equals("procedure")), "l'écran propose la procédure");
+        assertTrue(d.e.viewFor(0).markersOf(knight.uid).stream().noneMatch(m -> m.key().equals("procedure_blocked")));
         assertTrue(tryProcedure(d, 0, knight, t, c, h));
         d.settle();
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, knight));
@@ -408,5 +410,47 @@ class Drl2ATest {
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, holder), "le combat n'a pas lieu");
         d.advanceTo(10, Phase.MAIN1);
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, foe), "revenu après N tours (6 au plus)");
+    }
+
+    @Test
+    void theFangAndTheClawNeedAMonsterZone() {
+        RealDuel d = turn(3);
+        for (int i = 0; i < 5; i++) d.monster("Celtic Guardian", 0);
+        CardInstance sixth = d.hand("Celtic Guardian", 0);          // et la Zone Monstre Supplémentaire
+        d.e.state().moveCard(sixth, ZoneType.MONSTER_ZONE, 0, com.ygocraft.engine.state.PlayerState.EMZ_LEFT);
+        sixth.setFaceUp(true);
+        CardInstance fang = d.hand(FANG, 0), claw = d.hand(CLAW, 0);
+        d.setCard("Mirror Force", 0);
+        d.hand("Dark Magician", 0);
+        extra(d, "Mirror Force Dragon", 0);
+        extra(d, "Time Magic Hammer", 0);
+        assertFalse(d.canUse(0, fang), "aucune Zone Monstre libre");
+        assertFalse(d.canUse(0, claw), "le Matériel de la main ne libère rien");
+        d.e.state().moveCard(d.e.state().player(0).monsters().getFirst(), ZoneType.GRAVEYARD, 0, -1);
+        assertTrue(d.canUse(0, fang));
+    }
+
+    @Test
+    void goddessBowNegatesTheFirstActivatedNotTheLast() {
+        RealDuel d = turn(3);
+        CardInstance claw = d.hand(CLAW, 0);
+        d.hand("Celtic Guardian", 0);
+        extra(d, "Goddess Bow", 0);
+        CardInstance holder = d.monster("Luster Dragon", 0);
+        CardInstance force = d.setCard("Mirror Force", 1), jar = d.setCard("Jar of Greed", 1);
+        force.setTurnPlaced(1);
+        jar.setTurnPlaced(1);
+        d.activate(0, claw);
+        d.passAll();
+        d.settle();
+        attack(d, holder, null);
+        d.activate(1, force);
+        d.windowFor(1);
+        int before = d.handSize(1);
+        d.activate(1, jar);
+        d.passAll();
+        d.settle();
+        assertEquals(before + 1, d.handSize(1), "Jar of Greed (activée après) se résout");
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, holder), "Mirror Force, activée la première, est annulée");
     }
 }

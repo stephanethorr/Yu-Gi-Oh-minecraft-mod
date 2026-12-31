@@ -463,6 +463,7 @@ public final class DuelScreen extends Screen {
             case DuelView.Marker.BORROWED_TRIBUTE -> "\u2620";
             case DuelView.Marker.STORM_TRIBUTE -> "\u2694";
             case DuelView.Marker.BORROWED_MATERIAL -> "\u21C4";
+            case DuelView.Marker.HAND_MATERIAL -> "\u270B";
             case DuelView.Marker.NO_TRIBUTE -> "0\u2605";
             case DuelView.Marker.NO_NORMAL_SUMMON -> "\u2718";
             case DuelView.Marker.ONE_TRIBUTE -> "1\u2605";
@@ -1697,7 +1698,7 @@ public final class DuelScreen extends Screen {
         DuelView v = duel.view();
         CardView card = duel.card(extraUid);
         CardInfo info = card == null || card.hidden() ? null : info(card.cardId());
-        boolean contact = info != null && ("fusion".equals(info.subtype()) || "synchro".equals(info.subtype())) && ClientCardData.contactFusion(card.cardId());   // XYZ-Dragon Cannon
+        boolean contact = info != null && ("fusion".equals(info.subtype()) || "synchro".equals(info.subtype())) && (ClientCardData.contactFusion(card.cardId()) || procedurePick(v, extraUid) >= 0);   // XYZ-Dragon Cannon
         boolean procedure = contact || info != null && java.util.Set.of("synchro", "xyz", "link").contains(info.subtype());
         if (!procedure || p == null || p.kind() != PromptKind.OPEN || !v.phase().startsWith("MAIN")) return;   // simple consultation
         Set<Integer> mine = new HashSet<>();
@@ -1711,7 +1712,8 @@ public final class DuelScreen extends Screen {
             for (CardView c : v.cards())
                 if (v.markersOf(c.uid()).stream().anyMatch(m -> m.key().equals(DuelView.Marker.BORROWED_MATERIAL))) mine.add(c.uid());
         if ("synchro".equals(info.subtype()) && v.cards().stream().anyMatch(c -> mine.contains(c.uid())
-                && ClientCardData.handSynchroPartner(c.cardId())))           // Eccentric Boy : l'autre Matériel vient de la main
+                && (ClientCardData.handSynchroPartner(c.cardId())
+                || v.markersOf(c.uid()).stream().anyMatch(m -> m.key().equals(DuelView.Marker.HAND_MATERIAL)))))           // Eccentric Boy : l'autre Matériel vient de la main
             for (CardView c : v.cards()) {
                 CardInfo held = c.hidden() || c.zone() != ZoneType.HAND || c.controller() != duel.bottomPlayer() ? null : info(c.cardId());
                 if (held != null && held.isMonster()) mine.add(c.uid());

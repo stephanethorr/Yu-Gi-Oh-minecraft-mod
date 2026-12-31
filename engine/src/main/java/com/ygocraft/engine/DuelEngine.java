@@ -3304,7 +3304,7 @@ public final class DuelEngine {
                 && restricted(src, EffectParts.RestrictionKind.NEGATE_ACTIVATIONS_ANYWHERE)) effectNegated = true;
         if (!fizzled && !effectNegated && !proof && graveyardEffectNegated(link)) effectNegated = true;          // The End of Anubis
         if (!fizzled && !effectNegated && !proof && opponentNegates(link, EffectParts.RestrictionKind.NEGATE_OPPONENT_ACTIVATIONS)) effectNegated = true;   // Cyber Blader
-        if (!fizzled && !effectNegated && !proof && state.phase() == Phase.BATTLE && negatedByEquipInBattle(link)) {
+        if (!fizzled && state.phase() == Phase.BATTLE && negatedByEquipInBattle(link, !proof && !effectNegated)) {
             effectNegated = true;
             annulScale(link);
             events.add(new DuelEvent.ActivationNegated(link.number(), src.uid, -1, isCardActivation ? link.controller() : -1));
@@ -3411,16 +3411,19 @@ public final class DuelEngine {
     }
 
     /** Goddess Bow : premier effet adverse de la Battle Phase annulé ; l'équipé peut alors attaquer une seconde fois. */
-    private boolean negatedByEquipInBattle(ChainLink link) {
+    private boolean negatedByEquipInBattle(ChainLink link, boolean negatable) {
         var kind = EffectParts.RestrictionKind.NEGATES_FIRST_OPPONENT_ACTIVATION_IN_BATTLE;
         if (!anyDeclares(kind)) return false;
         for (CardInstance c : List.copyOf(state.allCards())) {
             if (c.controller() == link.controller() || !c.zone().isOnField() || !c.isFaceUp() || !hasOwnRule(c, kind) || effectsNegated(c)
                     || softOptUsed.contains(c.uid + ":battle_negation")) continue;
+            // « the first effect activated » : un maillon adverse plus ancien de la même Chaîne passe avant (résolution à rebours)
+            if (state.chain().links().stream().anyMatch(l -> l.controller() == link.controller() && l.number() < link.number())) continue;
             Ctx own = new Ctx(c, c.controller(), List.of());
             CardInstance holder = own.equippedMonster(c);
             if (holder == null) continue;
             softOptUsed.add(c.uid + ":battle_negation");
+            if (!negatable) continue;          // c'était pourtant « le premier effet » de cette Battle Phase
             int uid = holder.uid, life = holder.incarnation();
             own.restrictThisTurn(EffectParts.RestrictionKind.SECOND_ATTACK, (x, m) -> m.uid == uid && m.incarnation() == life);
             return true;
@@ -8525,6 +8528,12 @@ public final class DuelEngine {
                     out.add(new DuelView.Marker(m.uid, DuelView.Marker.NO_SUMMON_BUTTON, 1));
             for (CardInstance g : state.player(viewer).graveyard())                                        // Endymion, Machina Fortress
                 if (hasOwnRule(g, EffectParts.RestrictionKind.PROCEDURE_ALSO_FROM_GRAVEYARD)) procedureMarker(out, g, viewer);
+            for (CardInstance x : state.player(viewer).extraDeck()) {      // Fusion « by sending … you control » (Timaeus the Knight of Destiny)
+                EffectParts.SummonProcedure proc = summonProcedureOf(x.data);
+                if (proc != null && proc.sends()) procedureMarker(out, x, viewer);
+            }
+            for (CardInstance m : state.player(viewer).monsters())
+                if (allowsHandMaterial(m)) out.add(new DuelView.Marker(m.uid, DuelView.Marker.HAND_MATERIAL, 1));
         }
         int turn = state.turnNumber();
         for (CardInstance c : state.allCards()) {

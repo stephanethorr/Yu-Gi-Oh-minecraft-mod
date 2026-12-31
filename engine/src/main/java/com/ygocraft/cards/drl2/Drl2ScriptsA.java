@@ -312,12 +312,18 @@ final class Drl2ScriptsA {
     private static List<CardInstance> fangFusions(EffectContext ctx, CardInstance trap) {
         String name = trap.zone().isOnField() && trap.isFaceUp() ? Filters.nameOf(trap) : trap.data.name();
         String using = "using \"" + name + "\"";
-        return extra(ctx, c -> c.data.text().contains("\"" + FANG + "\"") && c.data.text().contains(using));
+        return extra(ctx, c -> c.data.text().contains("\"" + FANG + "\"") && c.data.text().contains(using) && room(ctx, c, null));
     }
 
     private static List<CardInstance> extra(EffectContext ctx, Predicate<CardInstance> p) {
         return ctx.state().player(ctx.controller()).extraDeck().stream()
                 .filter(c -> c.data.monster().frame() == MonsterFrame.FUSION && p.test(c)).toList();
+    }
+
+    /** Une Zone pour la Fusion, une fois le Matériel parti du Terrain. */
+    private static boolean room(EffectContext ctx, CardInstance fusion, CardInstance leaving) {
+        return !com.ygocraft.engine.summon.ExtraDeckZones.allowed(ctx.state(), ctx.controller(), fusion.data, fusion.isFaceUp(),
+                leaving == null ? java.util.Set.of() : java.util.Set.of(leaving.uid)).isEmpty();
     }
 
     private static void summonFusion(EffectContext ctx, List<CardInstance> fusions) {
@@ -398,7 +404,7 @@ final class Drl2ScriptsA {
         MonsterRace race = material.zone() == ZoneType.MONSTER_ZONE && material.isFaceUp() ? ctx.race(material) : material.data.monster().race();
         return extra(ctx, c -> {
             var m = USING_A.matcher(c.data.text());
-            return c.data.text().contains("\"" + CLAW + "\"") && m.find()
+            return c.data.text().contains("\"" + CLAW + "\"") && m.find() && room(ctx, c, material)
                     && m.group(1).toUpperCase(java.util.Locale.ROOT).replace(' ', '_').replace('-', '_').equals(race.name());
         });
     }

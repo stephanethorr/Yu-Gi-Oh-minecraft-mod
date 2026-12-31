@@ -119,6 +119,9 @@ class CoreATest {
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, tatsunoko));
         CardInstance big = extra(d, "Black Rose Dragon", 0);
         CardInstance hand = d.hand("Celtic Guardian", 0);
+        assertTrue(d.e.viewFor(0).markersOf(tatsunoko.uid).stream().anyMatch(m -> m.key().equals("hand_material")), "main cliquable");
+        assertTrue(d.e.viewFor(1).markersOf(tatsunoko.uid).stream().noneMatch(m -> m.key().equals("hand_material")));
+        assertTrue(d.e.synchroOptions(0).stream().anyMatch(o -> o.materialUids().contains(hand.uid)), "proposé avec la main");
         d.synchro(0, big, tatsunoko, hand);                   // Tatsunoko (Syntoniseur 3) + 1 monstre de la main (4) = 7
         d.settle();
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, big));

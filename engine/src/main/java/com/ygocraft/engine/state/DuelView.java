@@ -85,6 +85,8 @@ public record DuelView(int viewer, int turnNumber, int turnPlayer, String phase,
         public static final String STORM_TRIBUTE = "storm_tribute";
         /** Synchro Material : ce monstre adverse peut servir de Matériel Synchro ce tour. */
         public static final String BORROWED_MATERIAL = "borrowed_material";
+        /** Tatsunoko : avec ce Matériel, 1 monstre de votre main peut être un autre Matériel Synchro. */
+        public static final String HAND_MATERIAL = "hand_material";
     }
 
     /** Marqueurs d'une carte (vide si aucun). */

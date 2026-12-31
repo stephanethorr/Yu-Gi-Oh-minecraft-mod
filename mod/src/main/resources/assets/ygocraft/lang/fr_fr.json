@@ -1714,6 +1714,7 @@
   "ygocraft.select.player": "Choisissez un joueur",
   "ygocraft.select.reveal_to_negate": "Vous pouvez montrer 1 monstre pour annuler l'effet",
   "ygocraft.ui.action.activate.rise": "ATK Bête",
+  "ygocraft.ui.marker.hand_material": "1 monstre de votre main peut aussi être un Matériel Synchro",
   "ygocraft.ui.marker.borrowed_material": "Utilisable comme Matériel Synchro par votre adversaire ce tour",
   "ygocraft.select.bushido": "Choisissez la carte d'où retirer 1 Compteur de Bushido",
   "ygocraft.ui.action.activate.monsters": "Détr. monstres",

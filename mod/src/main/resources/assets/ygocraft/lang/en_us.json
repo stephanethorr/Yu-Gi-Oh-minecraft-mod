@@ -1714,6 +1714,7 @@
   "ygocraft.select.player": "Choose a player",
   "ygocraft.select.reveal_to_negate": "You may reveal 1 monster to negate the effect",
   "ygocraft.ui.action.activate.rise": "Beast ATK",
+  "ygocraft.ui.marker.hand_material": "1 monster in your hand can also be a Synchro Material",
   "ygocraft.ui.marker.borrowed_material": "Can be used as your opponent's Synchro Material this turn",
   "ygocraft.select.bushido": "Choose a card to remove 1 Bushido Counter from",
   "ygocraft.ui.action.activate.monsters": "Destroy monsters",
