@@ -1124,6 +1124,9 @@
         "en": "Buster Blader, the Dragon Destroyer Swordsman",
         "fr": "Buster Blader, le Spadassin Dragon Destructeur"
       },
+      "materials": [
+        78193831
+      ],
       "kind": "monster",
       "frame": "fusion",
       "abilities": [],

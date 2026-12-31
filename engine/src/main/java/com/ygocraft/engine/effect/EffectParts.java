@@ -1466,6 +1466,8 @@ public final class EffectParts {
         FIELD_TREATED_AS_NECROVALLEY,
         /** Les monstres visés deviennent de Type Reptile (Reptilianne Rage). */
         TREATED_AS_REPTILE,
+        /** Les monstres visés deviennent de Type Dragon (Buster Dragon). */
+        TREATED_AS_DRAGON,
         /** « If this face-up card would be destroyed, you can discard 1 … instead » : filtre des cartes de la main (Gravekeeper's Visionary). */
         MAY_DISCARD_INSTEAD,
         /** La procédure de la main Sacrifie des monstres des deux Terrains (Reptilianne Vaskii). */

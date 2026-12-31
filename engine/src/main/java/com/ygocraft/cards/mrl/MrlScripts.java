@@ -668,7 +668,7 @@ public final class MrlScripts {
         for (CardInstance c : ctx.state().player(ctx.controller()).monsters())
             if (c.data.monster().hasLevel()) pool.add(c);
         pool.addAll(ctx.graveRitualTributes());                                       // Djinn Releaser of Rituals
-        pool.addAll(ctx.ritualGraveyardMaterials());                                  // Djinn
+        pool.addAll(ctx.ritualGraveyardMaterials(ritual));                                  // Djinn
         if (ctx.canBanishFromGraveyard()) for (CardInstance c : banishable.apply(ctx)) if (!pool.contains(c)) pool.add(c);
         CardInstance lent = ctx.borrowedTribute();                                    // Soul Exchange
         if (lent != null && ctx.canBeTributed(lent) && lent.data.monster().hasLevel()) pool.addFirst(lent);

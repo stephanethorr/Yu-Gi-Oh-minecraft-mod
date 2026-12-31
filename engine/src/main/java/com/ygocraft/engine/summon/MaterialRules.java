@@ -45,7 +45,7 @@ public final class MaterialRules {
     private static final java.util.regex.Pattern LEVELED = java.util.regex.Pattern.compile("^\"[^\n]*\" \\+ 1 Level (\\d) or higher ([A-Z][a-z-]+) monster");
 
     /** Fusion : matériels nommés = exactement ces cartes (un exemplaire par ID listé). Génériques : au moins 2. */
-    private static final java.util.regex.Pattern TWO_SYNCHROS_OF_ATTRIBUTE = java.util.regex.Pattern.compile("^2 ([A-Z]+) Synchro Monsters");
+    private static final java.util.regex.Pattern TWO_SYNCHROS_OF_ATTRIBUTE = java.util.regex.Pattern.compile("^2 ([A-Z]+) (?:([A-Z][a-z-]+)-Type )?Synchro Monsters");
 
     public static boolean fusion(CardData fusion, List<CardData> materials) {
         if (!isFrame(fusion, MonsterFrame.FUSION) || materials.isEmpty() || !allMonsters(materials)) return false;
@@ -58,7 +58,8 @@ public final class MaterialRules {
         List<Long> named = fusion.monster().namedMaterials();
         var synchros = TWO_SYNCHROS_OF_ATTRIBUTE.matcher(fusion.text());      // Naturia Gaiastrio
         if (synchros.find()) return materials.size() == 2 && materials.stream().allMatch(x -> isFrame(x, MonsterFrame.SYNCHRO)
-                && x.monster().attribute().name().equals(synchros.group(1)));
+                && x.monster().attribute().name().equals(synchros.group(1))
+                && (synchros.group(2) == null || x.monster().race() == MonsterRace.parse(synchros.group(2))));
         if (vanillaSynchroPair(fusion))     // Gaia Drake
             return materials.size() == 2 && java.util.stream.IntStream.range(0, 2).anyMatch(i -> named.contains(materials.get(i).id())
                     && vanillaSynchro(materials.get(1 - i)));

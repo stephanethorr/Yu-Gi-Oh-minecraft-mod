@@ -6722,6 +6722,7 @@ public final class DuelEngine {
         if (c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp() && restricted(c, EffectParts.RestrictionKind.TREATED_AS_PLANT))
             return MonsterRace.PLANT;                             // Ivy Shackles
         if (restricted(c, EffectParts.RestrictionKind.TREATED_AS_REPTILE)) return MonsterRace.REPTILE;   // Reptilianne Rage
+        if (restricted(c, EffectParts.RestrictionKind.TREATED_AS_DRAGON)) return MonsterRace.DRAGON;     // Buster Dragon
         if (!typeStamps.isEmpty()) for (CardInstance src : state.allCards()) {
             if (!src.zone().isOnField() || !src.isFaceUp()) continue;
             int[] stamp = typeStamps.get(src.uid);
@@ -12514,6 +12515,15 @@ public final class DuelEngine {
             return procedureSummon(fusion, materials, SummonType.FUSION);
         }
 
+        @Override public boolean fusionSummonHandOrEitherField(CardInstance fusion, List<CardInstance> materials) {
+            if (fusion.zone() != ZoneType.EXTRA_DECK || fusion.owner != controller || prohibited(fusion)
+                    || noPolymerization(fusion) || materials.isEmpty() || new HashSet<>(materials).size() != materials.size()
+                    || materials.stream().anyMatch(m -> !m.data.isMonster() || !(m.zone() == ZoneType.MONSTER_ZONE
+                    && (m.controller() == controller || m.isFaceUp()) || m.zone() == ZoneType.HAND && m.controller() == controller))
+                    || !com.ygocraft.engine.summon.MaterialRules.fusion(fusion.data, materials.stream().map(this::materialData).toList())) return false;
+            return procedureSummon(fusion, materials, SummonType.FUSION);
+        }
+
         private boolean fieldOnlyFusion;
         @Override public boolean fusionSummonFromField(CardInstance fusion, List<CardInstance> materials) {
             if (materials.stream().anyMatch(m -> m.zone() != ZoneType.MONSTER_ZONE)) return false;
@@ -12588,6 +12598,7 @@ public final class DuelEngine {
             if (ritual.zone() != ZoneType.HAND || ritual.controller() != controller || tributes.contains(ritual) || prohibited(ritual) || !ritualAllowed(ritual)) return false;
             List<CardInstance> grave = tributes.stream().filter(t -> t.zone() == ZoneType.GRAVEYARD).toList();
             if (!graveRitualTributes().containsAll(grave.stream().filter(t -> !ritualFromGraveyard(t, controller)).toList())) return false;
+            if (grave.stream().anyMatch(t -> !ritualFromGraveyardFor(t, ritual))) return false;
             List<CardInstance> own = tributes.stream().filter(t -> t != borrowedTribute() && !grave.contains(t)).toList();
             if (ritualAnywhere) own = own.stream().filter(t -> !(t.zone() == ZoneType.MONSTER_ZONE && t.isFaceUp())).toList();
             if (!own.isEmpty() && !materialsUsable(own, true) || tributes.stream().anyMatch(t -> !grave.contains(t) && cannotBeTributed(t, false))
@@ -12822,6 +12833,17 @@ public final class DuelEngine {
 
         @Override public List<CardInstance> ritualGraveyardMaterials() {
             return state.player(controller).graveyard().stream().filter(m -> ritualFromGraveyard(m, controller)).toList();
+        }
+
+        @Override public List<CardInstance> ritualGraveyardMaterials(CardInstance ritual) {
+            return ritualGraveyardMaterials().stream().filter(m -> ritualFromGraveyardFor(m, ritual)).toList();
+        }
+
+        /** Effet « ritual_for » d'une carte du Cimetière : les seuls Rituels qu'elle peut aider (Arisen Gaia). */
+        private boolean ritualFromGraveyardFor(CardInstance m, CardInstance ritual) {
+            for (EffectDefinition e : effectsOf(m))
+                if (e.key().equals("ritual_for") && !e.restriction().affected().test(new Ctx(m, m.owner, List.of()), ritual)) return false;
+            return true;
         }
 
         private boolean ritualFromGraveyard(CardInstance m, int player) {

@@ -113,6 +113,7 @@ class CardTextAuditTest {
             Map.entry("98719226:300", "Compteurs A : perte appliquée par le moteur (aCounterLoss)"),
             Map.entry("51192573:300", "Compteurs A : perte appliquée par le moteur (aCounterLoss)"),
             Map.entry("74367458:special summon", "condition « Normal or Special Summoned », pas une Invocation"),
+            Map.entry("92510265:and if you do, banish", "Black Luster Soldier Sacred Soldier : RENVOIE la carte bannie au Cimetière, puis bannit ; rien n'est détruit"),
             Map.entry("14799437:and if you do, banish", "Infernoid Onuncu : annule l'activation puis bannit la carte, rien n'est détruit"),
             Map.entry("55063751:and if you do, banish", "Gameciel : annule l'activation puis bannit la carte, rien n'est détruit"),
             Map.entry("23440231:and if you do, banish", "Infernoid Devyaty : annule l'activation puis bannit la carte, rien n'est détruit"),

@@ -1906,6 +1906,12 @@ public interface EffectContext {
     /** Monstres de votre Cimetière utilisables comme 1 des monstres d'une Invocation Rituelle (Djinn). */
     List<CardInstance> ritualGraveyardMaterials();
 
+    /** Comme {@link #ritualGraveyardMaterials()}, sans les cartes réservées à d'autres Rituels (clé « ritual_for »). */
+    List<CardInstance> ritualGraveyardMaterials(CardInstance ritual);
+
+    /** Fusion avec des Matériels de votre main ou de l'un ou l'autre Terrain (monstres adverses face recto). */
+    boolean fusionSummonHandOrEitherField(CardInstance fusion, List<CardInstance> materials);
+
     /** Nombre de monstres utilisés pour l'Invocation Rituelle de {@code ritual} (0 sinon). */
     int ritualTributeCount(CardInstance ritual);
 

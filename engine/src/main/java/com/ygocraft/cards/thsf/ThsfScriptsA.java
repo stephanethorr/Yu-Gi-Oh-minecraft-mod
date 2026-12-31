@@ -360,7 +360,7 @@ public final class ThsfScriptsA {
         for (CardInstance c : Stream.concat(me(ctx).monsters().stream(), me(ctx).hand().stream()).toList())
             if (c != ritual && c.data.isMonster() && c.data.monster().hasLevel() && ctx.canBeTributed(c)) pool.add(c);
         pool.addAll(ctx.graveRitualTributes());
-        pool.addAll(ctx.ritualGraveyardMaterials());
+        pool.addAll(ctx.ritualGraveyardMaterials(ritual));
         if (banishing && ctx.canBanishFromGraveyard() && ctx.canBanish()) for (CardInstance c : me(ctx).graveyard())
             if (c != ritual && nekrozMonster(c) && c.data.monster().hasLevel() && !pool.contains(c)) pool.add(c);
         CardInstance lent = ctx.borrowedTribute();                                    // Soul Exchange

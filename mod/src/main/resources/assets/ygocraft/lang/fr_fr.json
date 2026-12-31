@@ -2859,5 +2859,8 @@
   "ygocraft.ui.action.activate.parasite_guard": "Depuis le Deck",
   "ygocraft.ui.action.activate.parasite_gift": "Offrir",
   "ygocraft.ui.action.activate.graydle_split": "Scinder",
-  "ygocraft.ui.action.activate.wyvern_strike": "Détruire"
+  "ygocraft.ui.action.activate.wyvern_strike": "Détruire",
+  "ygocraft.option.goyo_revive": "Invoquer le monstre détruit",
+  "ygocraft.option.goyo_control": "Prendre le contrôle",
+  "ygocraft.ui.action.activate.power": "+1000 ATK"
 }

@@ -2859,5 +2859,8 @@
   "ygocraft.ui.action.activate.parasite_guard": "From Deck",
   "ygocraft.ui.action.activate.parasite_gift": "Give monster",
   "ygocraft.ui.action.activate.graydle_split": "Split",
-  "ygocraft.ui.action.activate.wyvern_strike": "Destroy"
+  "ygocraft.ui.action.activate.wyvern_strike": "Destroy",
+  "ygocraft.option.goyo_revive": "Special Summon the destroyed monster",
+  "ygocraft.option.goyo_control": "Take control",
+  "ygocraft.ui.action.activate.power": "+1000 ATK"
 }
