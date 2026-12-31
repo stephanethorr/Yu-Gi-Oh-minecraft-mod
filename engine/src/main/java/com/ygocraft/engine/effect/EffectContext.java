@@ -624,6 +624,12 @@ public interface EffectContext {
     void lockCardName(int player, String cardName);
     /** Comme {@link #lockCardName}, « for the rest of this Duel ». */
     void lockCardNameForDuel(int player, String cardName);
+    /** « Neither player can activate cards with that name, or their effects, for the rest of this Duel, except that target ». */
+    void lockCardNameForDuelExcept(String cardName, CardInstance except);
+    /** Noms proposés (« card:id ») par le maillon s'il a été activé en déclarant exactement 1 nom de carte ; vide sinon. */
+    List<String> declaredCardNameOptions(com.ygocraft.engine.chain.ChainLink link);
+    /** Remplace le nom déclaré par ce maillon (index dans {@link #declaredCardNameOptions}). */
+    void redeclareCardName(com.ygocraft.engine.chain.ChainLink link, int option);
     /** Ce joueur a-t-il Invoqué Spécialement depuis son Deck ou son Extra Deck ce tour ? */
     boolean specialSummonedFromDeckThisTurn(int player);
     /** Une interdiction d'Invocation Spéciale posée sur ce joueur vise-t-elle cette carte (sans juger ses conditions propres) ? */
@@ -875,6 +881,14 @@ public interface EffectContext {
 
     /** « Its ATK becomes N » sans durée : tant que le monstre reste face recto sur le Terrain ; les bonus suivants s'ajoutent. */
     void setFinalAtk(CardInstance c, int value);
+    /** « This card's ATK becomes N during that damage calculation only ». */
+    void setFinalAtkForDamageCalculation(CardInstance c, int value);
+    /** « This card's DEF becomes N until the end of the Damage Step ». */
+    void setFinalDefUntilDamageStepEnds(CardInstance c, int value);
+    /** « Until the end of the Damage Step, this card is unaffected by other cards' effects, also it cannot be destroyed by battle » (Dystopia). */
+    void shieldForThisBattle(CardInstance c);
+    /** « Increase this card's Pendulum Scale by N until the end of this turn ». */
+    void shiftPendulumScaleThisTurn(CardInstance c, int delta);
     /** Effet annulé : la source perd l'ATK et la DEF fixées à {@code value} par son propre effet (EDOPro : RESETS_STANDARD_DISABLE). */
     void dropOwnFinalStats(int value);
     /** « … until your next Standby Phase » : ATK fixée, levée à la prochaine Standby Phase de {@link #controller()} (Photon Chargeman). */
@@ -1268,6 +1282,10 @@ public interface EffectContext {
     boolean specialSummonedFromExtraThisTurn(int player, java.util.function.Predicate<CardInstance> except);
     /** {@code c} a quitté le Terrain depuis une Zone Pendule (Deskbot 005). */
     boolean leftFromPendulumZone(CardInstance c);
+    /** Position de {@code c} au moment où elle a quitté le Terrain (null si inconnue). */
+    BattlePosition positionWhenItLeft(CardInstance c);
+    /** Niveau de {@code c} au moment où elle a quitté le Terrain (0 si inconnu). */
+    int levelWhenItLeft(CardInstance c);
     /** « Fusion Summon … using monsters from your Deck as Fusion Material » (Brilliant Fusion) : envoyés au Cimetière. */
     boolean fusionSummonFromDeck(CardInstance fusion, List<CardInstance> materials);
     /** Une interdiction d'Invocation Spéciale vise {@code c} (à ne pas proposer par une Fusion ; les zones ne comptent pas). */

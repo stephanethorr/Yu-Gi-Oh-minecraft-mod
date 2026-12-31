@@ -143,6 +143,8 @@ public final class DuelEngine {
     /** « ATK/DEF devient N ce tour » : ce qui s'appliquait déjà (modifications {@code mods}, auras {@code sources}) ne compte plus. */
     private record FinalStat(int incarnation, int turn, int value, int permanent, Set<Object> mods, Set<List<Integer>> sources) {}
     private final Map<Integer, FinalStat> finalAtk = new HashMap<>(), finalDef = new HashMap<>();
+    private final Map<Integer, FinalStat> damageStepDefFinals = new HashMap<>();
+    private int[] battleShield;       // Dystopia : {uid, incarnation, attackSerial}
     private final Map<Integer, FinalStat> damageStepFinals = new HashMap<>();   // « ATK devient N jusqu'à la fin de la Damage Step »
     private final Map<Integer, Integer> unionState = new HashMap<>();  // Union équipée par son effet : uid → incarnation
     private boolean endPhaseNow;                                       // Neko Mane King : fin de la chaîne → End Phase
@@ -2007,8 +2009,13 @@ public final class DuelEngine {
         return false;
     }
 
+    private final List<Object[]> lockedExcept = new ArrayList<>();                          // {nom, carte épargnée, incarnation}
+    private final Map<Integer, List<String>> declaredNameLinks = new HashMap<>();          // n° de maillon → noms proposés
     /** « You cannot activate cards, or the effects of cards, with that name » (ce tour ou pour le reste du Duel). */
     private boolean nameLocked(int player, CardInstance c) {
+        for (Object[] l : lockedExcept)                                   // Mistaken Accusation
+            if (l[0].equals(com.ygocraft.engine.effect.Filters.nameOf(c))
+                    && !(c == l[1] && c.incarnation() == (int) l[2])) return true;
         if (lockedNames.isEmpty() && duelLockedNames.isEmpty()) return false;
         String key = player + ":" + com.ygocraft.engine.effect.Filters.nameOf(c);
         return lockedNames.contains(key) || duelLockedNames.contains(key);
@@ -2894,6 +2901,11 @@ public final class DuelEngine {
         }
         ChainLink link = new ChainLink(state.chain().nextNumber(), c, e, player, e.speedFor(c.data), targetUids, incarnations);
         costValues.put(link.number(), costValue);
+        if (e.cost() != EffectParts.Cost.NONE) {                          // Engraver of the Mark
+            var declared = e.cost().declarations(new Ctx(c, player, List.of()));
+            if (declared.size() == 1 && declared.getFirst().promptKey().equals("ygocraft.select.declare_name"))
+                declaredNameLinks.put(link.number(), declared.getFirst().optionKeys());
+        }
         if (activationPaidLp) lpCostLinks.add(link.number()); else lpCostLinks.remove(link.number());
         activationPaidLp = false;
         if (detachingCost) detachCostLinks.add(link.number()); else detachCostLinks.remove(link.number());
@@ -3085,6 +3097,8 @@ public final class DuelEngine {
     private int pendingPositionUid = -1;
     private boolean normalDrawPending;
     private final Map<CardInstance, Boolean> leftFieldFaceUp = new java.util.IdentityHashMap<>();   // Serpentine Princess
+    private final Map<CardInstance, BattlePosition> leftFieldPosition = new java.util.IdentityHashMap<>();
+    private final Map<CardInstance, Integer> leftFieldLevel = new java.util.IdentityHashMap<>();
     private final Set<CardInstance> leftFieldScale = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());   // Deskbot 005
     private final Map<CardInstance, ZoneType> leftFieldZone = new HashMap<>();   // Artifacts : « Posée en Zone M/P »
     private final Map<CardInstance, Integer> leftFieldMaterials = new java.util.IdentityHashMap<>();   // Heart-eartH Dragon
@@ -4085,6 +4099,7 @@ public final class DuelEngine {
         drawDiscards.clear();
         graveLockVictims.clear();
         costValues.clear();
+        declaredNameLinks.clear();
         recentEvents = List.copyOf(events);
         checkStateBased();
         if (state.isOver()) { responseWindow = null; flow = Flow.NONE; return; }
@@ -4536,6 +4551,8 @@ public final class DuelEngine {
         revertTempMods(EffectContext.Until.END_OF_DAMAGE_STEP);
         damageStepFinals.forEach((uid, f) -> finalAtk.remove(uid, f));
         damageStepFinals.clear();
+        damageStepDefFinals.forEach((uid, f) -> finalDef.remove(uid, f));
+        damageStepDefFinals.clear();
         if (pendingAttack != null) for (Object[] m : List.copyOf(tempMods)) {          // Gauntlet Warrior : ce monstre a combattu
             CardInstance c = (CardInstance) m[0];
             if (m[4] != EffectContext.Until.END_OF_NEXT_BATTLE || c.uid != pendingAttack[0] && c.uid != pendingAttack[1]) continue;
@@ -5577,7 +5594,16 @@ public final class DuelEngine {
         }
     }
 
+    private final List<Object[]> calculationFinals = new ArrayList<>();   // {uid, ATK fixée d'avant, celle du calcul}
+
     private void revertTempMods(EffectContext.Until until) {
+        if (until == EffectContext.Until.END_OF_DAMAGE_CALCULATION) {
+            for (Object[] f : calculationFinals.reversed())
+                if (finalAtk.get((Integer) f[0]) == f[2]) {
+                    if (f[1] == null) finalAtk.remove((Integer) f[0]); else finalAtk.put((Integer) f[0], (FinalStat) f[1]);
+                }
+            calculationFinals.clear();
+        }
         if (until == EffectContext.Until.END_OF_BATTLE_PHASE) returnControl(battleControlReturns);
         for (Object[] m : List.copyOf(tempMods)) {
             if (m[4] != until || (until == EffectContext.Until.END_OF_NEXT_TURN && (int) m[5] >= state.turnNumber())) continue;
@@ -7047,6 +7073,8 @@ public final class DuelEngine {
         if (leftFieldFaceUp.containsKey(c)) leftFieldFaceUp.put(moved, leftFieldFaceUp.get(c));
         if (leftFieldZone.containsKey(c)) leftFieldZone.put(moved, leftFieldZone.get(c));
         if (leftFieldScale.contains(c)) leftFieldScale.add(moved);
+        if (leftFieldPosition.containsKey(c)) leftFieldPosition.put(moved, leftFieldPosition.get(c));
+        if (leftFieldLevel.containsKey(c)) leftFieldLevel.put(moved, leftFieldLevel.get(c));
         if (leftFieldMaterials.containsKey(c)) leftFieldMaterials.put(moved, leftFieldMaterials.get(c));
         if (leftFieldEquipped.containsKey(c)) leftFieldEquipped.put(moved, leftFieldEquipped.get(c));
         if (leftFieldLostTarget.contains(c)) leftFieldLostTarget.add(moved);
@@ -7067,6 +7095,10 @@ public final class DuelEngine {
         leftFieldFaceUp.put(c, c.isFaceUp());
         leftFieldZone.put(c, c.zone());
         if (inPendulumZone(c)) leftFieldScale.add(c); else leftFieldScale.remove(c);
+        if (c.zone() == ZoneType.MONSTER_ZONE) {
+            leftFieldPosition.put(c, c.position());
+            leftFieldLevel.put(c, effectiveLevel(c));
+        }
         leftFieldMaterials.put(c, c.overlayUnits().size());
         if (c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp() && c.data.isMonster()           // Seigneurs Élémentaires : sans chaîne
                 && hasOwnRule(c, EffectParts.RestrictionKind.SKIPS_NEXT_BATTLE_PHASE_WHEN_IT_LEAVES))
@@ -7191,6 +7223,8 @@ public final class DuelEngine {
     private final Set<Integer> battleSurvivors = new HashSet<>();       // « cannot be destroyed by this battle » (Hedge Guard)
 
     private boolean survivesBattle(CardInstance c) {
+        if (battleShield != null && pendingAttack != null && battleShield[0] == c.uid && battleShield[1] == c.incarnation()
+                && battleShield[2] == attackSerial) return true;
         if (battleSurvivors.contains(c.uid)) return true;
         if (protectedBattle == attackSerial) return true;
         if (restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_BATTLE)) return true;
@@ -7922,7 +7956,15 @@ public final class DuelEngine {
     /** « Increase / Reduce this card's Pendulum Scale by N » (D/D Savant) : uid → {incarnation, décalage}, tant qu'il reste là. */
     private final Map<Integer, int[]> scaleShifts = new HashMap<>();
 
+    private final Map<Integer, int[]> scaleTurnShifts = new HashMap<>();   // uid → {incarnation, tour, décalage}
+
     private int scaleOf(CardInstance c) {
+        int[] turn = scaleTurnShifts.get(c.uid);
+        int plus = turn != null && turn[0] == c.incarnation() && turn[1] == state.turnNumber() && inPendulumZone(c) ? turn[2] : 0;
+        return plus + scaleBeforeTurnShift(c);
+    }
+
+    private int scaleBeforeTurnShift(CardInstance c) {
         int[] set = scaleOverrides.get(c.uid);
         if (set != null && set[0] == c.incarnation() && set[1] == state.turnNumber() && inPendulumZone(c)
                 && !(set[3] == 1 && effectsNegated(c))) return set[2];
@@ -8252,7 +8294,8 @@ public final class DuelEngine {
 
     /** Insensible aux autres cartes pendant son attaque, jusqu'à la fin de la Damage Step. */
     private boolean immuneNow(CardInstance c) {
-        return immuneToAll(c) || immuneAttack != null && pendingAttack != null && immuneAttack[0] == c.uid && pendingAttack[0] == c.uid
+        return immuneToAll(c) || immuneAttack != null && pendingAttack != null && immuneAttack[0] == c.uid
+                && (pendingAttack[0] == c.uid || pendingAttack[1] == c.uid)
                 && immuneAttack[1] == attackSerial;
     }
 
@@ -9708,6 +9751,7 @@ public final class DuelEngine {
         }
 
         @Override public void setPendulumScaleThisTurn(CardInstance c, int scale, boolean lostIfNegated) {
+            scaleTurnShifts.remove(c.uid);          // « becomes N » écrase les gains d'avant
             silentMutation = true;
             scaleOverrides.put(c.uid, new int[]{c.incarnation(), state.turnNumber(), scale, lostIfNegated ? 1 : 0});
         }
@@ -10586,6 +10630,8 @@ public final class DuelEngine {
         }
 
         @Override public boolean leftFromPendulumZone(CardInstance c) { return leftFieldScale.contains(c); }
+        @Override public BattlePosition positionWhenItLeft(CardInstance c) { return leftFieldPosition.get(c); }
+        @Override public int levelWhenItLeft(CardInstance c) { return leftFieldLevel.getOrDefault(c, 0); }
 
         @Override public boolean specialSummonBlocked(CardInstance c) { return summonBlocked(c, controller); }
 
@@ -11676,6 +11722,38 @@ public final class DuelEngine {
             damageStepFinals.put(c.uid, finalAtk.get(c.uid));
         }
 
+        @Override public void setFinalAtkForDamageCalculation(CardInstance c, int value) {
+            if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp() || shielded(c)) return;
+            silentMutation = true;
+            FinalStat before = finalAtk.get(c.uid);
+            setFinal(c, value, true);
+            calculationFinals.add(new Object[]{c.uid, before, finalAtk.get(c.uid)});
+        }
+
+        @Override public void setFinalDefUntilDamageStepEnds(CardInstance c, int value) {
+            if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp() || shielded(c)) return;
+            silentMutation = true;
+            for (Object[] m : tempMods) if (m[0] == c && !(m[3] instanceof int[])) m[3] = 0;
+            int equips = 0;
+            for (int[] eq : equipBonus.values()) if (eq[0] == c.uid) equips += eq[2];
+            c.addStatModifier(0, equips - c.defModifier());
+            setFinal(c, value, false, -1);
+            damageStepDefFinals.put(c.uid, finalDef.get(c.uid));
+        }
+
+        @Override public void shieldForThisBattle(CardInstance c) {
+            unaffectedDuringThisAttack(c);
+            battleShield = new int[]{c.uid, c.incarnation(), attackSerial};
+        }
+
+        @Override public void shiftPendulumScaleThisTurn(CardInstance c, int delta) {
+            if (!inPendulumZone(c) || shielded(c)) return;
+            silentMutation = true;
+            int[] old = scaleTurnShifts.get(c.uid);
+            int before = old != null && old[0] == c.incarnation() && old[1] == state.turnNumber() ? old[2] : 0;
+            scaleTurnShifts.put(c.uid, new int[]{c.incarnation(), state.turnNumber(), before + delta});
+        }
+
         @Override public void setFinalAtk(CardInstance c, int value) {
             if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp() || shielded(c)) return;
             silentMutation = true;
@@ -12451,6 +12529,18 @@ public final class DuelEngine {
 
         @Override public void lockCardName(int player, String cardName) { silentMutation = true; lockedNames.add(player + ":" + cardName); }
         @Override public void lockCardNameForDuel(int player, String cardName) { silentMutation = true; duelLockedNames.add(player + ":" + cardName); }
+        @Override public void lockCardNameForDuelExcept(String cardName, CardInstance except) {
+            silentMutation = true;
+            lockedExcept.add(new Object[]{cardName, except, except.incarnation()});
+        }
+        @Override public List<String> declaredCardNameOptions(ChainLink link) {
+            return link == null ? List.of() : declaredNameLinks.getOrDefault(link.number(), List.of());
+        }
+        @Override public void redeclareCardName(ChainLink link, int option) {
+            silentMutation = true;
+            costValues.put(link.number(), option);
+            events.add(new DuelEvent.Declared(link.controller(), declaredNameLinks.get(link.number()).get(option)));
+        }
         @Override public boolean specialSummonedFromDeckThisTurn(int player) { return deckSummonTurn[player] == state.turnNumber(); }
         @Override public boolean summonRestricted(CardInstance c) { return summonBlocked(c, controller); }
 
