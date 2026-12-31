@@ -1049,6 +1049,8 @@ public final class DuelEngine {
                 || hasOwnRule(c, EffectParts.RestrictionKind.PROCEDURE_ALSO_FROM_DECK)
                 || !(proc.materials() instanceof EffectParts.OwnFieldOrTribute)
                 && proc.materials().test(new Ctx(c, player, List.of()), List.of()) ? DuelView.Marker.PICK_NOTHING
+                : proc.materials() instanceof EffectParts.OwnFieldOrTribute own && own.own().test(new Ctx(c, player, List.of()))
+                ? DuelView.Marker.PICK_THEIRS_OR_NONE
                 : proc.toOpponentField() ? DuelView.Marker.PICK_THEIRS
                 : hasOwnRule(c, EffectParts.RestrictionKind.PROCEDURE_REMOVES_2_A_COUNTERS)
                 || hasOwnRule(c, EffectParts.RestrictionKind.PROCEDURE_REMOVES_4_ICE_COUNTERS)
@@ -5513,8 +5515,10 @@ public final class DuelEngine {
         for (DuelEvent ev : happened)          // Brisote : relevé même si la carte n'est pas (ou plus) au Cimetière
             if (ev instanceof DuelEvent.CardDestroyed cd && state.card(cd.uid()) != null) {
                 CardInstance c = state.card(cd.uid());
+                if (c.zone() == ZoneType.GRAVEYARD && c.data.isMonster())          // Raptor's Force : face verso comprise
+                    turnDestroyedToGrave.add(new Object[]{c, leftFieldController.getOrDefault(c, c.owner)});
                 if (!c.zone().isOnField() && c.data.isMonster() && new Ctx(c, c.owner, List.of()).wasFaceUpWhenItLeftTheField(c))
-                    turnFaceUpDestroyed.add(new Object[]{c, leftFieldController.getOrDefault(c, c.owner), c.zone()});
+                    turnFaceUpDestroyed.add(new Object[]{c, leftFieldController.getOrDefault(c, c.owner)});
             }
         for (DuelEvent ev : happened)
             if (ev instanceof DuelEvent.CardDestroyed cd) {                 // Illusion Balloons : l'ancienne instance si la carte est au Deck
@@ -5892,6 +5896,7 @@ public final class DuelEngine {
     private final List<List<CardData>> tributedForSummon = List.of(new ArrayList<>(), new ArrayList<>());
     private final int[] tributeSummonMaterials = new int[2];           // monstres Sacrifiés ce tour pour Invoquer / Poser (Advance Zone)
     private final List<Object[]> turnFaceUpDestroyed = new ArrayList<>();   // {CardData, contrôleur}
+    private final List<Object[]> turnDestroyedToGrave = new ArrayList<>();  // {CardInstance, contrôleur} : ce tour
 
     private CardInstance departed(int uid) {
         CardInstance c = state.card(uid);
@@ -5918,6 +5923,7 @@ public final class DuelEngine {
         battleLosses.clear();
         battlePhaseLosses = 0;
         turnFaceUpDestroyed.clear();
+        turnDestroyedToGrave.clear();
         java.util.Arrays.fill(tributeSummonMaterials, 0);
         tributedForSummon.forEach(List::clear);
         attackedTargets.clear();
@@ -6721,7 +6727,7 @@ public final class DuelEngine {
     }
 
     /** Vrais Compteurs (les autres clés « shown_ » sont des affichages). */
-    private static final Set<String> COUNTER_KEYS = Set.of("shown_counter", "shown_spell", "shown_bushido",
+    private static final Set<String> COUNTER_KEYS = Set.of(EffectContext.KAIJU_COUNTER, "shown_counter", "shown_spell", "shown_bushido",
             "shown_shine", EffectContext.A_COUNTER, EffectContext.FOG_COUNTER, EffectContext.ICE_COUNTER, "shown_greed",
             "shown_venom", "shown_hyper_venom", "shown_wedge", "shown_genex",
             "shown_chronicle", "shown_guard", "shown_karakuri", "shown_destiny",
@@ -10129,7 +10135,7 @@ public final class DuelEngine {
             return turnFaceUpDestroyed.stream().filter(d -> (int) d[1] == controller).map(d -> (CardInstance) d[0]).toList();
         }
         @Override public List<CardInstance> destroyedAndSentThisTurn() {
-            return turnFaceUpDestroyed.stream().filter(d -> (int) d[1] == controller && d[2] == ZoneType.GRAVEYARD)
+            return turnDestroyedToGrave.stream().filter(d -> (int) d[1] == controller)
                     .map(d -> (CardInstance) d[0]).toList();
         }
         @Override public CardInstance departed(int uid) { return DuelEngine.this.departed(uid); }
@@ -12120,6 +12126,10 @@ public final class DuelEngine {
         @Override public boolean fusionSummonExact(CardInstance fusion, List<CardInstance> materials) {
             exactFusion = true;
             try { return fusionSummon(fusion, materials); } finally { exactFusion = false; }
+        }
+        @Override public boolean fusionSummonBanishingExact(CardInstance fusion, List<CardInstance> materials) {
+            exactFusion = true;
+            try { return fusionSummonBanishing(fusion, materials); } finally { exactFusion = false; }
         }
         @Override public void lendFusionMaterials(Collection<CardInstance> lent) { fusionExtra = lent; }
 

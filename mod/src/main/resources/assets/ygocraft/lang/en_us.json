@@ -2625,5 +2625,6 @@
   "ygocraft.ui.action.activate.decatron": "Copy",
   "ygocraft.ui.action.activate.tierra": "Apply",
   "ygocraft.option.number_0": "0",
-  "ygocraft.select.kaiju_counters": "Kaiju Counters to remove from YOUR card (the rest from your opponent's)?"
+  "ygocraft.select.kaiju_counters": "Kaiju Counters to remove from YOUR card (the rest from your opponent's)?",
+  "ygocraft.ui.pick.kaiju": "Opponent Tribute (%s / %s), or Confirm: your field"
 }

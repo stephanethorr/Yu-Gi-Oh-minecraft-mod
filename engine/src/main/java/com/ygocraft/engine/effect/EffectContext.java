@@ -525,6 +525,8 @@ public interface EffectContext {
     /** Matériels permis en plus de la main et du Terrain pour les Invocations Fusion de cet effet (Deck, monstre adverse). */
     /** {@link #fusionSummon} sans demander de Matériels en plus aux Fusions « 1+ » : le script les a déjà tous choisis. */
     boolean fusionSummonExact(CardInstance fusion, List<CardInstance> materials);
+    /** {@link #fusionSummonBanishing} avec exactement ces Matériels (Chain Material choisi). */
+    boolean fusionSummonBanishingExact(CardInstance fusion, List<CardInstance> materials);
     void lendFusionMaterials(java.util.Collection<CardInstance> lent);
     /** {@link #canBeSpecialSummonedFromExtra} pour une Invocation Fusion (« Must first be Fusion Summoned » permis). */
     boolean canBeFusionSummoned(CardInstance c);

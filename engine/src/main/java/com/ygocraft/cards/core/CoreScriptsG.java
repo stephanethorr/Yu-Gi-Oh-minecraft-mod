@@ -244,6 +244,7 @@ final class CoreScriptsG {
         pool.addAll(me(ctx).monsters());
         if (fromExtra(ctx, ctx.opponent()) && !fromExtra(ctx, ctx.controller()))
             me(ctx).deck().stream().filter(c -> c.data.isMonster()).forEach(pool::add);
+        if (ctx.chainMaterial()) com.ygocraft.cards.lob.LobScripts.addChainMaterials(ctx, pool);
         return pool;
     }
 
@@ -298,12 +299,18 @@ final class CoreScriptsG {
         if (MaterialRules.openEnded(f.data)) {                 // « 1 or more » : le reste au choix, main / Terrain puis Deck
             addMore(ctx, f, mats, pool.stream().filter(c -> c.zone() != ZoneType.DECK).toList(), Integer.MAX_VALUE);
             addMore(ctx, f, mats, pool.stream().filter(c -> c.zone() == ZoneType.DECK).toList(),
-                    FROM_DECK_MAX - (int) mats.stream().filter(c -> c.zone() == ZoneType.DECK).count());
+                    (ctx.chainMaterial() ? Integer.MAX_VALUE : FROM_DECK_MAX) - (int) mats.stream().filter(c -> c.zone() == ZoneType.DECK).count());
         }
         boolean deck = mats.stream().anyMatch(c -> c.zone() == ZoneType.DECK);
         BattlePosition pos = ctx.choosePosition(f);
         ctx.lendFusionMaterials(all);
-        if (ctx.fusionSummonExact(f, mats)) ctx.summonedInPosition(f, pos);
+        java.util.Set<ZoneType> normal = fromExtra(ctx, ctx.opponent()) && !fromExtra(ctx, ctx.controller())
+                ? java.util.Set.of(ZoneType.HAND, ZoneType.MONSTER_ZONE, ZoneType.DECK) : com.ygocraft.cards.lob.LobScripts.HAND_AND_FIELD;
+        boolean chain = com.ygocraft.cards.lob.LobScripts.useChain(ctx, f, mats, normal);
+        if (chain ? ctx.fusionSummonBanishingExact(f, mats) : ctx.fusionSummonExact(f, mats)) {
+            ctx.summonedInPosition(f, pos);
+            if (chain) com.ygocraft.cards.lob.LobScripts.chainMaterialPrice(ctx, f);
+        }
         if (deck) ctx.shuffleDeck(ctx.controller());
     }
 

@@ -369,6 +369,8 @@ class CoreLotGTest {
         assertEquals(BattlePosition.FACE_UP_ATTACK, now(d, dogo).position());
         assertEquals(ZoneType.GRAVEYARD, zone(d, foe));
         CardInstance kumo = d.hand("Kumongous, the Sticky String Kaiju", 0);
+        assertEquals(DuelView.Marker.PICK_THEIRS_OR_NONE, markerPick(d, kumo, 0));
+        assertFalse(blocked(d, kumo, 0));
         procedure(d, 0, kumo);
         d.settle();
         assertEquals(0, now(d, kumo).controller(), "l'adversaire contrôle un Kaiju : sur son Terrain");
@@ -729,6 +731,37 @@ class CoreLotGTest {
         assertEquals(hand + 1, d.handSize(0), "la pioche reste");
         d.advanceTo(4, Phase.MAIN1);
         assertTrue(d.canUse(1, terra), "fini après mon prochain tour");
+    }
+
+    @Test
+    void forceCountsAnXyzDestroyedWhileFaceDown() {
+        RealDuel d = clean(1);
+        CardInstance force = d.setCard("Rank-Up-Magic Raptor's Force", 0);
+        d.summonedMonster("Raidraptor - Rise Falcon", 0).setPosition(BattlePosition.FACE_DOWN_DEFENSE);
+        extra(d, BLAZE, 0);
+        CardInstance hole = d.hand("Dark Hole", 0);
+        d.activate(0, hole);
+        d.settle();
+        assertTrue(d.canUse(0, force));
+    }
+
+    @Test
+    void waterfrontSurvivesAGroupDestructionByRemovingACounter() {
+        RealDuel d = clean(1);
+        CardInstance water = faceUpField(d, 0);
+        d.monster("Beaver Warrior", 0);
+        d.monster("Beaver Warrior", 1);
+        CardInstance hole = d.hand("Dark Hole", 0);
+        d.activate(0, hole);
+        d.settle();
+        assertEquals(3, counters(d, water));
+        CardInstance storm = d.hand("Heavy Storm", 0);
+        d.activate(0, storm);
+        d.toQuestion();
+        pick(d, water);
+        d.settle();
+        assertEquals(ZoneType.FIELD_ZONE, zone(d, water));
+        assertTrue(counters(d, water) >= 2);
     }
 
     // ------------------------------------------------------------------ Mistaken Arrest

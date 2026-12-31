@@ -82,6 +82,7 @@ public final class DuelScreen extends Screen {
     private final List<Integer> picks = new ArrayList<>();
     private Set<Integer> pickable = Set.of();
     private int pickMin, pickMax;
+    private boolean ownFieldWithoutPick;                 // Kaiju : confirmer sans rien = sur son Terrain
     /** Reçoit une COPIE des choix : la sélection est effacée avant l'envoi (bug corrigé : on envoyait une liste vide). */
     private java.util.function.Consumer<List<Integer>> onPicksConfirmed = chosen -> {};
     private boolean confirmSurrender;
@@ -1360,6 +1361,7 @@ public final class DuelScreen extends Screen {
     private void beginPick(Set<Integer> candidates, int min, int max, java.util.function.Consumer<List<Integer>> onConfirm, Mode m) {
         mode = m;
         panelFocusUid = -1;
+        ownFieldWithoutPick = false;
         pilePick = false;
         folded = false;
         pickSeq = duel.prompt() == null ? -1 : duel.prompt().seq();
@@ -1377,7 +1379,7 @@ public final class DuelScreen extends Screen {
             case ATTACK -> "ygocraft.ui.pick.attack";
             case DISCARD -> "ygocraft.ui.pick.discard";
             case SELECT -> "ygocraft.ui.pick.select";
-            case MATERIALS -> "ygocraft.ui.pick.materials";
+            case MATERIALS -> ownFieldWithoutPick ? "ygocraft.ui.pick.kaiju" : "ygocraft.ui.pick.materials";
             case PENDULUM -> "ygocraft.ui.pick.pendulum";
             case PENDULUM_ZONE -> "ygocraft.ui.pick.pendulum_zone";
             case EXTRA_VIEW -> "ygocraft.ui.zone.extra";
@@ -1743,11 +1745,13 @@ public final class DuelScreen extends Screen {
         for (CardView c : v.cards())
             if (c.zone() == ZoneType.MONSTER_ZONE && (pick == DuelView.Marker.PICK_BOTH
                     || pick == DuelView.Marker.PICK_OWN && c.controller() == me
-                    || pick == DuelView.Marker.PICK_THEIRS && c.controller() != me)) mine.add(c.uid());
+                    || (pick == DuelView.Marker.PICK_THEIRS || pick == DuelView.Marker.PICK_THEIRS_OR_NONE) && c.controller() != me)) mine.add(c.uid());
         // rien à désigner : demande directe, le serveur vérifie la procédure et demande lui-même les cartes à bannir
         if (mine.isEmpty()) { send(new Action.ProcedureSummon(handUid, List.of(), Action.ANY_ZONE)); return; }
-        beginPick(mine, 0, Math.min(5, mine.size()), chosen -> send(new Action.ProcedureSummon(handUid, chosen, Action.ANY_ZONE)),
+        boolean orNone = pick == DuelView.Marker.PICK_THEIRS_OR_NONE;
+        beginPick(mine, 0, orNone ? 1 : Math.min(5, mine.size()), chosen -> send(new Action.ProcedureSummon(handUid, chosen, Action.ANY_ZONE)),
                 Mode.MATERIALS);
+        ownFieldWithoutPick = orNone;                        // après beginPick, qui le remet à faux
     }
     /** Pour les tests : monstres proposés comme matériels de la procédure de cette carte de la main. */
     public Set<Integer> testProcedureMaterials(int handUid) {

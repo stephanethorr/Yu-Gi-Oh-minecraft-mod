@@ -2625,5 +2625,6 @@
   "ygocraft.ui.action.activate.decatron": "Copier",
   "ygocraft.ui.action.activate.tierra": "Appliquer",
   "ygocraft.option.number_0": "0",
-  "ygocraft.select.kaiju_counters": "Compteurs Kaiju à retirer de VOTRE carte (le reste de l'adverse) ?"
+  "ygocraft.select.kaiju_counters": "Compteurs Kaiju à retirer de VOTRE carte (le reste de l'adverse) ?",
+  "ygocraft.ui.pick.kaiju": "Sacrifice adverse (%s / %s), ou Confirmer : sur votre Terrain"
 }
