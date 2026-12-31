@@ -31,7 +31,7 @@ import static org.junit.jupiter.api.Assertions.*;
  * chaque action est vérifiée et tous les événements sont gardés.
  */
 final class RealDuel {
-    static final String[] SETS = {"lob", "mrd", "mrl", "psv", "lon", "lod", "pgd", "mfc", "dcr", "ioc", "ast", "sod", "rds", "fet", "tlm", "crv", "een", "soi", "eoj", "potd", "cdip", "ston", "fotb", "taev", "glas", "ptdn", "lodt", "tdgs", "csoc", "crms", "rgbt", "anpr", "sovr", "abpf", "tshd", "drev", "stbl", "dp10", "stor", "ha04", "exvc", "dp11", "dt05", "genf", "dt05b", "phsw", "ha05", "orcs", "dt06", "gaov", "dt06c", "ha06", "redu", "dt07", "abyr", "cblz", "dt07b", "ha07", "ltgy", "numh", "jotl", "shsp", "lval", "drlg", "prio", "duea", "nech", "sece", "thsf", "wsup", "cros", "dpbc", "drl2", "core", "hsrd", "docs"};
+    static final String[] SETS = {"lob", "mrd", "mrl", "psv", "lon", "lod", "pgd", "mfc", "dcr", "ioc", "ast", "sod", "rds", "fet", "tlm", "crv", "een", "soi", "eoj", "potd", "cdip", "ston", "fotb", "taev", "glas", "ptdn", "lodt", "tdgs", "csoc", "crms", "rgbt", "anpr", "sovr", "abpf", "tshd", "drev", "stbl", "dp10", "stor", "ha04", "exvc", "dp11", "dt05", "genf", "dt05b", "phsw", "ha05", "orcs", "dt06", "gaov", "dt06c", "ha06", "redu", "dt07", "abyr", "cblz", "dt07b", "ha07", "ltgy", "numh", "jotl", "shsp", "lval", "drlg", "prio", "duea", "nech", "sece", "thsf", "wsup", "cros", "dpbc", "drl2", "core", "hsrd", "docs", "bosh", "wira"};
     private static InMemoryCardCatalog catalog;
     private static CardScriptRegistry scripts;
 
@@ -127,6 +127,8 @@ final class RealDuel {
             com.ygocraft.cards.core.CoreScripts.registerAll(scripts);
             com.ygocraft.cards.hsrd.HsrdScripts.registerAll(scripts);
             com.ygocraft.cards.docs.DocsScripts.registerAll(scripts);
+            com.ygocraft.cards.bosh.BoshScripts.registerAll(scripts);
+            com.ygocraft.cards.wira.WiraScripts.registerAll(scripts);
         }
         return scripts;
     }

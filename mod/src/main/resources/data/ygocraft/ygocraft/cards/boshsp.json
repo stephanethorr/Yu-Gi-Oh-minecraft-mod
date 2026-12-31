@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "set": "BOSHSP",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-31",
+  "cards": [
+    {
+      "id": 2396042,
+      "set_number": "BOSH-ENSP1",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Steel Cavalry of Dinon",
+        "fr": "Cavalerie d'Acier de Dinon"
+      },
+      "kind": "monster",
+      "frame": "pendulum",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "dinosaur",
+      "level": 4,
+      "scale": 5,
+      "atk": 1600,
+      "def": 2600,
+      "text": {
+        "en": "At the start of the Damage Step, if this card battles a Pendulum Monster: This card's ATK and DEF become half its current ATK and DEF until the end of the Damage Step.",
+        "fr": "Au début de la Damage Step, si cette carte combat un Monstre Pendule : jusqu'à la fin de la Damage Step, l'ATK/DEF de cette carte deviennent la moitié de son ATK/DEF actuelles."
+      },
+      "image": {
+        "id": 2396042
+      }
+    }
+  ]
+}

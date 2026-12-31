@@ -1,0 +1,100 @@
+{
+  "format": 1,
+  "set": "DOCSSE",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-31",
+  "cards": [
+    {
+      "id": 1686814,
+      "set_number": "DOCS-ENSE1",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Ultimaya Tzolkin",
+        "fr": "Tzolkin Ultimaya"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "level": 12,
+      "atk": 0,
+      "def": 0,
+      "text": {
+        "en": "(This card's original Level is always treated as 12.)\nCannot be Synchro Summoned. Must be Special Summoned (from your Extra Deck) by sending 2 Level 5 or higher monsters you control with the same Level to the Graveyard (1 Tuner and 1 non-Tuner), and cannot be Special Summoned by other ways. Once per turn, when a Spell/Trap Card(s) is Set on your side of the field (except during the Damage Step): You can Special Summon 1 \"Power Tool\" Synchro Monster or 1 Level 7 or 8 Dragon-Type Synchro Monster from your Extra Deck. Cannot be targeted for attacks or by card effects, while you control another Synchro Monster.",
+        "fr": "(Le Niveau d'origine de cette carte est toujours traité comme 12.)\nNon Invocable par Synchronisation. Uniquement Invocable Spécialement (depuis votre Extra Deck) en envoyant 2 monstres de min. Niveau 5 que vous contrôlez de même Niveau au Cimetière (1 Syntoniseur et 1 non-Syntoniseur). Une fois par tour, lorsqu'un ou plusieurs Magies/Pièges sont Posés sur votre Terrain (sauf durant la Damage Step) : vous pouvez Invoquer Spécialement 1 Monstre Synchro \"Électromécanique\" ou 1 Monstre Synchro Dragon de Niveau 7 ou 8 depuis votre Extra Deck. Tant que vous contrôlez un autre Monstre Synchro, les monstres ne peuvent pas cibler cette carte avec une attaque, et aussi, aucun joueur ne peut la cibler avec des effets de carte."
+      },
+      "image": {
+        "id": 1686814
+      }
+    },
+    {
+      "id": 464362,
+      "set_number": "DOCS-ENSE2",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Frightfur Tiger",
+        "fr": "Tigre Frourreur"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        30068120
+      ],
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 6,
+      "atk": 1900,
+      "def": 1200,
+      "text": {
+        "en": "\"Edge Imp Sabres\" + 1 or more \"Fluffal\" monsters\nWhen this card is Fusion Summoned: You can target cards on the field, up to the number of Fusion Materials used for its Fusion Summon; destroy them. All \"Frightfur\" monsters you control gain 300 ATK for each \"Fluffal\" monster and \"Frightfur\" monster you control. You can only control 1 \"Frightfur Tiger\".",
+        "fr": "\"Lames du Lutin Tranchant\" + 1 monstre \"Peluchimal\" ou plus\nLorsque cette carte est Invoquée par Fusion : vous pouvez cibler un nombre de cartes sur le Terrain, inférieur ou égal au nombre de Matériels de Fusion utilisés pour son Invocation Fusion ; détruisez-les. Tous les monstres \"Frourreur\" que vous contrôlez gagnent 300 ATK pour chaque monstre \"Peluchimal\" et monstre \"Frourreur\" que vous contrôlez. Vous ne pouvez contrôler qu'1 \"Tigre Frourreur\"."
+      },
+      "image": {
+        "id": 464362
+      }
+    },
+    {
+      "id": 50078320,
+      "set_number": "DOCS-ENSE3",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Engraver of the Mark",
+        "fr": "Graveur de la Marque"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1800,
+      "def": 1200,
+      "text": {
+        "en": "During either player's turn, when your opponent activates a card or effect by declaring exactly 1 card name: You can send this card from your hand to the Graveyard; declare 1 other card name. The card name your opponent declared becomes the card name declared by this effect. Once per turn, during either player's turn: You can target 1 face-up card on the field; destroy it during the End Phase of the next turn.",
+        "fr": "Lorsque votre adversaire active une carte ou un effet en déclarant exactement 1 nom de carte (Effet Rapide) : vous pouvez envoyer cette carte depuis votre main au Cimetière ; déclarez 1 autre nom de carte. Le nom de carte déclaré par votre adversaire devient le nom de carte déclaré par cet effet. Une fois par tour (Effet Rapide) : vous pouvez cibler 1 carte face recto sur le Terrain ; détruisez-la durant la End Phase du prochain tour."
+      },
+      "image": {
+        "id": 50078320
+      }
+    },
+    {
+      "id": 15155568,
+      "set_number": "DOCS-ENSE4",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Destruction Sword Flash",
+        "fr": "Éclair de l'Épée Destructrice"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "If you control a Fusion Monster that lists \"Buster Blader\" as Material: Banish all monsters your opponent controls. When a card or effect is activated that targets a \"Buster Blader\" monster(s) you control (except during the Damage Step): You can banish this card from your Graveyard; negate that effect, and if you do, destroy that card.",
+        "fr": "Si vous contrôlez un Monstre de Fusion qui liste \"Buster Blader\" comme Matériel : bannissez tous les monstres contrôlés par votre adversaire. Lorsqu'une carte ou un effet qui cible un ou plusieurs monstres \"Buster Blader\" que vous contrôlez est activé (sauf durant la Damage Step) : vous pouvez bannir cette carte depuis votre Cimetière ; annulez l'effet, et si vous le faites, détruisez la carte."
+      },
+      "image": {
+        "id": 15155568
+      }
+    }
+  ]
+}

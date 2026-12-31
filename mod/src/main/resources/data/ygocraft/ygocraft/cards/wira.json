@@ -1,0 +1,1309 @@
+{
+  "format": 1,
+  "set": "WIRA",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-31",
+  "cards": [
+    {
+      "id": 90432163,
+      "set_number": "WIRA-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "The Phantom Knights of Ancient Cloak",
+        "fr": "Les Chevaliers Fantômes de l'Ancienne Cape"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 3,
+      "atk": 800,
+      "def": 1000,
+      "text": {
+        "en": "If this card is in Attack Position: You can target 1 DARK monster on the field; change this card to Defense Position, and if you do, that monster gains 800 ATK/DEF until the end of your opponent's turn. You can banish this card from your GY; add 1 \"The Phantom Knights\" card from your Deck to your hand, except \"The Phantom Knights of Ancient Cloak\". You can only use each effect of \"The Phantom Knights of Ancient Cloak\" once per turn.",
+        "fr": "Si cette carte est en Position d'Attaque : vous pouvez cibler 1 monstre TÉNÈBRES sur le Terrain ; changez cette carte en Position de Défense, et si vous le faites, le monstre gagne 800 ATK/DEF jusqu'à la fin du tour de votre adversaire. Vous pouvez bannir cette carte depuis votre Cimetière ; ajoutez 1 carte \"Les Chevaliers Fantômes\" (\"Les Chevaliers Fantômes de l'Ancienne Cape\" exclu) depuis votre Deck à votre main. Vous ne pouvez utiliser chaque effet de \"Les Chevaliers Fantômes de l'Ancienne Cape\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 90432163
+      }
+    },
+    {
+      "id": 36426778,
+      "set_number": "WIRA-EN002",
+      "rarity": "super_rare",
+      "name": {
+        "en": "The Phantom Knights of Silent Boots",
+        "fr": "Les Chevaliers Fantômes des Bottes Silencieuses"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 3,
+      "atk": 200,
+      "def": 1200,
+      "text": {
+        "en": "If you control a \"The Phantom Knights\" monster, you can Special Summon this card (from your hand). You can only Special Summon \"The Phantom Knights of Silent Boots\" once per turn this way. You can banish this card from your GY; add 1 \"Phantom Knights\" Spell/Trap from your Deck to your hand. You can only use this effect of \"The Phantom Knights of Silent Boots\" once per turn.",
+        "fr": "Si vous contrôlez un monstre \"Les Chevaliers Fantômes\", vous pouvez Invoquer Spécialement cette carte (depuis votre main). Vous ne pouvez Invoquer Spécialement \"Les Chevaliers Fantômes des Bottes Silencieuses\" qu'une fois par tour de cette façon. Vous pouvez bannir cette carte depuis votre Cimetière ; ajoutez 1 Magie/Piège \"Chevaliers Fantômes\" depuis votre Deck à votre main. Vous ne pouvez utiliser cet effet de \"Les Chevaliers Fantômes des Bottes Silencieuses\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 36426778
+      }
+    },
+    {
+      "id": 63821877,
+      "set_number": "WIRA-EN003",
+      "rarity": "common",
+      "name": {
+        "en": "The Phantom Knights of Ragged Gloves",
+        "fr": "Les Chevaliers Fantômes des Gants en Loques"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 3,
+      "atk": 1000,
+      "def": 500,
+      "text": {
+        "en": "A DARK Xyz Monster that was Summoned using this card on the field as Xyz Material gains this effect.\n● If it is Xyz Summoned: It gains 1000 ATK.\nYou can banish this card from your GY; send 1 \"Phantom Knights\" card from your Deck to the GY. You can only use each effect of \"The Phantom Knights of Ragged Gloves\" once per turn.",
+        "fr": "Un Monstre Xyz TÉNÈBRES qui a été Invoqué en utilisant cette carte sur le Terrain comme Matériel gagne cet effet.\n●S'il est Invoqué par Xyz : il gagne 1000 ATK.\nVous pouvez bannir cette carte depuis votre Cimetière ; envoyez 1 carte \"Chevaliers Fantômes\" depuis votre Deck au Cimetière. Vous ne pouvez utiliser chaque effet de \"Les Chevaliers Fantômes des Gants en Loques\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 63821877
+      }
+    },
+    {
+      "id": 99315585,
+      "set_number": "WIRA-EN004",
+      "rarity": "rare",
+      "name": {
+        "en": "The Phantom Knights of Cloven Helm",
+        "fr": "Les Chevaliers Fantômes du Casque Fendu"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1500,
+      "def": 500,
+      "text": {
+        "en": "If a \"Phantom Knights\" card(s) is sent to your GY: This card gains 500 ATK. You can banish this card from your GY; during the End Phase of this turn, add 1 \"Phantom Knights\" card from your GY to your hand. You can only use each effect of \"The Phantom Knights of Cloven Helm\" once per turn.",
+        "fr": "Si une ou plusieurs cartes \"Chevaliers Fantômes\" sont envoyées à votre Cimetière : cette carte gagne 500 ATK. Vous pouvez bannir cette carte depuis votre Cimetière ; durant la End Phase de ce tour, ajoutez 1 carte \"Chevaliers Fantômes\" depuis votre Cimetière à votre main. Vous ne pouvez utiliser chaque effet de \"Les Chevaliers Fantômes du Casque Fendu\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 99315585
+      }
+    },
+    {
+      "id": 36704180,
+      "set_number": "WIRA-EN005",
+      "rarity": "super_rare",
+      "name": {
+        "en": "The Phantom Knights of Fragile Armor",
+        "fr": "Les Chevaliers Fantômes de l'Armure Fragile"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1000,
+      "def": 2000,
+      "text": {
+        "en": "If a face-up \"The Phantom Knights\" monster(s) you control is destroyed by battle or card effect: You can Special Summon this card from your hand. You can banish this card from your GY and send 1 \"Phantom Knights\" card from your hand to the GY; draw 1 card. You can only use each effect of \"The Phantom Knights of Fragile Armor\" once per turn.",
+        "fr": "Si un ou plusieurs monstres \"Les Chevaliers Fantômes\" face recto que vous contrôlez sont détruits au combat ou par un effet de carte : vous pouvez Invoquer Spécialement cette carte depuis votre main. Vous pouvez bannir cette carte depuis votre Cimetière, et envoyez 1 carte \"Chevaliers Fantômes\" depuis votre main au Cimetière ; piochez 1 carte. Vous ne pouvez utiliser chaque effet de \"Les Chevaliers Fantômes de l'Armure Fragile\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 36704180
+      }
+    },
+    {
+      "id": 62709239,
+      "set_number": "WIRA-EN006",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "The Phantom Knights of Break Sword",
+        "fr": "Les Chevaliers Fantômes de l'Épée Brisée"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "rank": 3,
+      "atk": 2000,
+      "def": 1000,
+      "text": {
+        "en": "2 Level 3 monsters\r\nOnce per turn: You can detach 1 material from this card, then target 1 card you control and 1 card your opponent controls; destroy them. If this Xyz Summoned card is destroyed: You can target 2 \"The Phantom Knights\" monsters with the same Level in your GY; Special Summon them and increase their Levels by 1, also you cannot Special Summon monsters for the rest of this turn, except DARK monsters.",
+        "fr": "2 monstres de Niveau 3\nUne fois par tour : vous pouvez détacher 1 Matériel de cette carte, puis ciblez 1 carte que vous contrôlez et 1 carte contrôlée par votre adversaire ; détruisez-les. Si cette carte Invoquée par Xyz est détruite : vous pouvez cibler 2 monstres \"Les Chevaliers Fantômes\" de même Niveau dans votre Cimetière ; Invoquez-les Spécialement et augmentez leur Niveau de 1, et aussi, vous ne pouvez pas Invoquer Spécialement de monstres (monstres TÉNÈBRES exclus) le reste de ce tour."
+      },
+      "image": {
+        "id": 62709239
+      }
+    },
+    {
+      "id": 16195942,
+      "set_number": "WIRA-EN007",
+      "rarity": "rare",
+      "name": {
+        "en": "Dark Rebellion Xyz Dragon",
+        "fr": "Dragon Xyz de la Rébellion des Ténèbres"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "rank": 4,
+      "atk": 2500,
+      "def": 2000,
+      "text": {
+        "en": "2 Level 4 monsters\r\nYou can detach 2 materials from this card, then target 1 face-up monster your opponent controls; its ATK becomes half its current ATK, and if it does, this card gains that lost ATK.",
+        "fr": "2 monstres de Niveau 4\nVous pouvez détacher 2 Matériels de cette carte, puis ciblez 1 monstre face recto contrôlé par votre adversaire ; son ATK devient la moitié de son ATK actuelle, et si elle le devient, cette carte gagne l'ATK perdue."
+      },
+      "image": {
+        "id": 16195942
+      }
+    },
+    {
+      "id": 98153934,
+      "set_number": "WIRA-EN008",
+      "rarity": "rare",
+      "name": {
+        "en": "Phantom Knights' Spear",
+        "fr": "Lance des Chevaliers Fantômes"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Each time your opponent activates a card or effect that targets a \"The Phantom Knights\" monster(s) you control, inflict 500 damage to your opponent immediately after it resolves. If a DARK monster you control would be destroyed by battle or an opponent's card effect, you can banish this card from your GY instead.",
+        "fr": "Chaque fois que votre adversaire active une carte ou un effet qui cible un ou plusieurs monstres \"Les Chevaliers Fantômes\" que vous contrôlez, infligez 500 points de dommages à votre adversaire immédiatement après sa résolution. Si un monstre TÉNÈBRES que vous contrôlez va être détruit au combat ou par un effet de carte de l'adversaire, vous pouvez bannir cette carte depuis votre Cimetière à la place."
+      },
+      "image": {
+        "id": 98153934
+      }
+    },
+    {
+      "id": 25542642,
+      "set_number": "WIRA-EN009",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Phantom Knights' Fog Blade",
+        "fr": "Épée du Brouillard des Chevaliers Fantômes"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Activate this card by targeting 1 Effect Monster on the field; negate that face-up monster's effects, that face-up monster cannot attack, also monsters cannot target that face-up monster for attacks. When it leaves the field, destroy this card. You can banish this card from your GY, then target 1 \"The Phantom Knights\" monster in your GY; Special Summon it, but banish it when it leaves the field. You can only use this effect of \"Phantom Knights' Fog Blade\" once per turn.",
+        "fr": "Activez cette carte en ciblant 1 Monstre à Effet sur le Terrain ; annulez les effets du monstre face recto, le monstre face recto ne peut pas attaquer, et aussi, les monstres ne peuvent pas cibler le monstre face recto avec une attaque. Lorsqu'il quitte le Terrain, détruisez cette carte. Vous pouvez bannir cette carte depuis votre Cimetière, puis ciblez 1 monstre \"Les Chevaliers Fantômes\" dans votre Cimetière ; Invoquez-le Spécialement, mais bannissez-le lorsqu'il quitte le Terrain. Vous ne pouvez utiliser cet effet de \"Épée du Brouillard des Chevaliers Fantômes\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 25542642
+      }
+    },
+    {
+      "id": 61936647,
+      "set_number": "WIRA-EN010",
+      "rarity": "rare",
+      "name": {
+        "en": "Phantom Knights' Sword",
+        "fr": "Épée des Chevaliers Fantômes"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Activate this card by targeting 1 face-up monster on the field; it gains 800 ATK, also if that target would be destroyed by battle or card effect, you can destroy this card instead. When it leaves the field, destroy this card. You can banish this card from your GY, then target 1 \"The Phantom Knights\" monster in your GY; Special Summon it, but banish it when it leaves the field. You can only use this effect of \"Phantom Knights' Sword\" once per turn.",
+        "fr": "Activez cette carte en ciblant 1 monstre face recto sur le Terrain ; il gagne 800 ATK, et aussi, si la cible va être détruite au combat ou par un effet de carte, vous pouvez détruire cette carte à la place. Lorsqu'il quitte le Terrain, détruisez cette carte. Vous pouvez bannir cette carte depuis votre Cimetière, puis ciblez 1 monstre \"Les Chevaliers Fantômes\" dans votre Cimetière ; Invoquez-le Spécialement, mais bannissez-le lorsqu'il quitte le Terrain. Vous ne pouvez utiliser cet effet de \"Épée des Chevaliers Fantômes\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 61936647
+      }
+    },
+    {
+      "id": 98431356,
+      "set_number": "WIRA-EN011",
+      "rarity": "common",
+      "name": {
+        "en": "Phantom Knights' Wing",
+        "fr": "Aile des Chevaliers Fantômes"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 face-up monster on the field; it gains 500 ATK, also the first time that target would be destroyed by battle or card effect this turn, it is not destroyed. You can banish this card from your GY, then target 1 \"The Phantom Knights\" monster in your GY; Special Summon it, but banish it when it leaves the field. You can only use this effect of \"Phantom Knights' Wing\" once per turn.",
+        "fr": "Ciblez 1 monstre face recto sur le Terrain ; il gagne 500 ATK, et aussi, la première fois que la cible va être détruite au combat ou par un effet de carte ce tour, elle n'est pas détruite. Vous pouvez bannir cette carte depuis votre Cimetière, puis ciblez 1 monstre \"Les Chevaliers Fantômes\" dans votre Cimetière ; Invoquez-le Spécialement, mais bannissez-le lorsqu'il quitte le Terrain. Vous ne pouvez utiliser cet effet de \"Aile des Chevaliers Fantômes\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 98431356
+      }
+    },
+    {
+      "id": 77462146,
+      "set_number": "WIRA-EN012",
+      "rarity": "common",
+      "name": {
+        "en": "The Phantom Knights of Shadow Veil",
+        "fr": "Les Chevaliers Fantômes du Voile de l'Ombre"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 face-up monster you control; it gains 300 ATK/DEF. When an opponent's monster declares a direct attack while this card is in your GY: Special Summon this card in Defense Position as a Normal Monster (Warrior/DARK/Level 4/ATK 0/DEF 300). (This card is NOT treated as a Trap.) If Summoned this way, banish this card when it leaves the field.",
+        "fr": "Ciblez 1 monstre face recto que vous contrôlez ; il gagne 300 ATK/DEF. Lorsqu'un monstre de l'adversaire déclare une attaque directe tant que cette carte est dans votre Cimetière : Invoquez Spécialement cette carte en Position de Défense comme un Monstre Normal (Guerrier/TÉNÈBRES/Niveau 4/ATK 0/DEF 300). (Cette carte N'EST PAS traitée comme un Piège.) Si elle est Invoquée de cette façon, bannissez cette carte lorsqu'elle quitte le Terrain."
+      },
+      "image": {
+        "id": 77462146
+      }
+    },
+    {
+      "id": 24425055,
+      "set_number": "WIRA-EN013",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Booby Trap E",
+        "fr": "Piège É"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Discard 1 card; Set 1 Continuous Trap Card from your hand or Graveyard to your field. That Set card can be activated during this turn.",
+        "fr": "Défaussez 1 carte ; Posez 1 Carte Piège Continu depuis votre main ou Cimetière sur votre Terrain. La carte Posée peut être activée durant ce tour."
+      },
+      "image": {
+        "id": 24425055
+      }
+    },
+    {
+      "id": 51814159,
+      "set_number": "WIRA-EN014",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Raidraptor - Necro Vulture",
+        "fr": "Raidraptor - Vautour Nécro"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "winged_beast",
+      "level": 4,
+      "atk": 1000,
+      "def": 1600,
+      "text": {
+        "en": "Once per turn: You can Tribute 1 \"Raidraptor\" monster, then target 1 \"Rank-Up-Magic\" Spell Card in your Graveyard; add it to your hand, also you cannot Xyz Summon for the rest of this turn, except with the effect of a \"Rank-Up-Magic\" Spell Card.",
+        "fr": "Une fois par tour : vous pouvez Sacrifier 1 monstre \"Raidraptor\", puis ciblez 1 Carte Magie \"Magie-Rang-Plus\" dans votre Cimetière ; ajoutez-la à votre main, et aussi, vous ne pouvez pas Invoquer par Xyz le reste de ce tour, sauf avec un effet de Carte Magie \"Magie-Rang-Plus\"."
+      },
+      "image": {
+        "id": 51814159
+      }
+    },
+    {
+      "id": 97219708,
+      "set_number": "WIRA-EN015",
+      "rarity": "common",
+      "name": {
+        "en": "Raidraptor - Last Strix",
+        "fr": "Raidraptor - Dernière Strix"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "winged_beast",
+      "level": 1,
+      "atk": 100,
+      "def": 100,
+      "text": {
+        "en": "If a \"Raidraptor\" monster you control battles, while you have any Spell/Trap Cards on your field or in your Graveyard, during damage calculation (in either player's turn): You can Special Summon this card from your hand, then gain 100 LP for each Spell/Trap Card you control and in your Graveyard. You can Tribute this card; your opponent takes no battle damage this turn, also you Special Summon 1 \"Raidraptor\" Xyz Monster from your Extra Deck in Defense Position, but its effects are negated, also return it to the Extra Deck during the End Phase. You can only use this effect of \"Raidraptor - Last Strix\" once per turn.",
+        "fr": "Si un monstre \"Raidraptor\" que vous contrôlez combat, tant que vous avez une Carte Magie/Piège sur votre Terrain ou dans votre Cimetière, durant le calcul des dommages (du tour de chaque joueur) : vous pouvez Invoquer Spécialement cette carte depuis votre main, puis gagnez 100 LP pour chaque Carte Magie/Piège que vous contrôlez et dans votre Cimetière. Vous pouvez Sacrifier cette carte ; votre adversaire ne reçoit aucun dommage de combat ce tour, et aussi, vous pouvez Invoquer Spécialement 1 Monstre Xyz \"Raidraptor\" depuis votre Extra Deck en Position de Défense, mais ses effets sont annulés, et aussi, renvoyez-le à l'Extra Deck durant la End Phase. Vous ne pouvez utiliser cet effet de \"Raidraptor - Dernière Strix\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 97219708
+      }
+    },
+    {
+      "id": 53251824,
+      "set_number": "WIRA-EN016",
+      "rarity": "common",
+      "name": {
+        "en": "Raidraptor - Vanishing Lanius",
+        "fr": "Raidraptor - Pie-Grièche Volatilisée"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "winged_beast",
+      "level": 4,
+      "atk": 1300,
+      "def": 1600,
+      "text": {
+        "en": "Once per turn, during your Main Phase, if this card was Normal or Special Summoned this turn: You can Special Summon 1 Level 4 or lower \"Raidraptor\" monster from your hand.",
+        "fr": "Une fois par tour, durant votre Main Phase, si cette carte a été Invoquée Normalement ou Spécialement ce tour : vous pouvez Invoquer Spécialement 1 monstre \"Raidraptor\" de max. Niveau 4 depuis votre main."
+      },
+      "image": {
+        "id": 53251824
+      }
+    },
+    {
+      "id": 5929801,
+      "set_number": "WIRA-EN017",
+      "rarity": "common",
+      "name": {
+        "en": "Raidraptor - Fuzzy Lanius",
+        "fr": "Raidraptor - Pie-Grièche Frisottante"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "winged_beast",
+      "level": 4,
+      "atk": 500,
+      "def": 1500,
+      "text": {
+        "en": "If you control a \"Raidraptor\" monster other than \"Raidraptor - Fuzzy Lanius\": You can Special Summon this card from your hand. If this card is sent to the Graveyard: You can add 1 \"Raidraptor - Fuzzy Lanius\" from your Deck to your hand. You can only use each effect of \"Raidraptor - Fuzzy Lanius\" once per turn. You cannot Special Summon monsters the turn you activate either of this card's effects, except \"Raidraptor\" monsters.",
+        "fr": "Si vous contrôlez un monstre \"Raidraptor\" (\"Raidraptor - Pie-Grièche Frisottante\" exclu) : vous pouvez Invoquer Spécialement cette carte depuis votre main. Si cette carte est envoyée au Cimetière : vous pouvez ajouter 1 \"Raidraptor - Pie-Grièche Frisottante\" depuis votre Deck à votre main. Vous ne pouvez utiliser chaque effet de \"Raidraptor - Pie-Grièche Frisottante\" qu'une fois par tour. Vous ne pouvez pas Invoquer Spécialement de monstres (monstres \"Raidraptor\" exclus) le tour où vous activez un des effets de cette carte."
+      },
+      "image": {
+        "id": 5929801
+      }
+    },
+    {
+      "id": 31314549,
+      "set_number": "WIRA-EN018",
+      "rarity": "common",
+      "name": {
+        "en": "Raidraptor - Singing Lanius",
+        "fr": "Raidraptor - Pie-Grièche Chantante"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "winged_beast",
+      "level": 4,
+      "atk": 100,
+      "def": 100,
+      "text": {
+        "en": "If you control a face-up Xyz Monster, you can Special Summon this card (from your hand). You can only Special Summon \"Raidraptor - Singing Lanius\" once per turn this way.",
+        "fr": "Si vous contrôlez un Monstre Xyz face recto, vous pouvez Invoquer Spécialement cette carte (depuis votre main). Vous ne pouvez Invoquer Spécialement \"Raidraptor - Pie-Grièche Chantante\" qu'une fois par tour de cette façon."
+      },
+      "image": {
+        "id": 31314549
+      }
+    },
+    {
+      "id": 60950180,
+      "set_number": "WIRA-EN019",
+      "rarity": "common",
+      "name": {
+        "en": "Raidraptor - Sharp Lanius",
+        "fr": "Raidraptor - Pie-Grièche Aiguisée"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "winged_beast",
+      "level": 4,
+      "atk": 1700,
+      "def": 1000,
+      "text": {
+        "en": "Once per turn, during your Main Phase, if this card was Normal or Special Summoned this turn: You can target 1 face-up Attack Position monster on the field; change it to face-up Defense Position. During your Main Phase 2, if this card attacked this turn: You can target 1 \"Raidraptor\" monster in your Graveyard; Special Summon it. You can only use this effect of \"Raidraptor - Sharp Lanius\" once per turn.",
+        "fr": "Une fois par tour, durant votre Main Phase, si cette carte a été Invoquée Normalement ou Spécialement ce tour : vous pouvez cibler 1 monstre en Position d'Attaque face recto sur le Terrain ; changez-le en Position de Défense face recto. Durant votre Main Phase 2, si cette carte a attaqué ce tour : vous pouvez cibler 1 monstre \"Raidraptor\" dans votre Cimetière ; Invoquez-le Spécialement. Vous ne pouvez utiliser cet effet de \"Raidraptor - Pie-Grièche Aiguisée\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 60950180
+      }
+    },
+    {
+      "id": 96345188,
+      "set_number": "WIRA-EN020",
+      "rarity": "common",
+      "name": {
+        "en": "Raidraptor - Mimicry Lanius",
+        "fr": "Raidraptor - Pie-Grièche Imitatrice"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "winged_beast",
+      "level": 4,
+      "atk": 1100,
+      "def": 1900,
+      "text": {
+        "en": "Once per turn, during your Main Phase, if this card was Normal or Special Summoned this turn: You can increase the Levels of all \"Raidraptor\" monsters you currently control by 1. During your Main Phase, if this card is in the Graveyard because it was sent there this turn: You can banish this card; add 1 \"Raidraptor\" card from your Deck to your hand, except \"Raidraptor - Mimicry Lanius\". You can only use this effect of \"Raidraptor - Mimicry Lanius\" once per turn.",
+        "fr": "Une fois par tour, durant votre Main Phase, si cette carte a été Invoquée Normalement ou Spécialement ce tour : vous pouvez augmenter le Niveau de tous les monstres \"Raidraptor\" que vous contrôlez actuellement de 1. Durant votre Main Phase, si cette carte est dans le Cimetière parce qu'elle y a été envoyée ce tour : vous pouvez bannir cette carte ; ajoutez 1 carte \"Raidraptor\" (\"Raidraptor - Pie-Grièche Imitatrice\" exclu) depuis votre Deck à votre main. Vous ne pouvez utiliser cet effet de \"Raidraptor - Pie-Grièche Imitatrice\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 96345188
+      }
+    },
+    {
+      "id": 83236601,
+      "set_number": "WIRA-EN021",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Raidraptor - Tribute Lanius",
+        "fr": "Raidraptor - Sosie Pie-Grièche"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "winged_beast",
+      "level": 4,
+      "atk": 1800,
+      "def": 400,
+      "text": {
+        "en": "During your Main Phase, if this card was Normal or Special Summoned this turn: You can send 1 \"Raidraptor\" card from your Deck to the Graveyard. During your Main Phase 2, if this card destroyed an opponent's monster by battle this turn: You can add 1 \"Rank-Up-Magic\" Quick-Play Spell Card from your Deck to your hand, also you cannot Special Summon monsters for the rest of this turn, except \"Raidraptor\" monsters. You can only use each effect of \"Raidraptor - Tribute Lanius\" once per turn.",
+        "fr": "Durant votre Main Phase, si cette carte a été Invoquée Normalement ou Spécialement ce tour : vous pouvez envoyer 1 carte \"Raidraptor\" depuis votre Deck au Cimetière. Durant votre Main Phase 2, si cette carte a détruit un monstre de l'adversaire au combat ce tour : vous pouvez ajouter 1 Magie Jeu-Rapide \"Magie-Rang-Plus\" depuis votre Deck à votre main, et aussi, vous ne pouvez pas Invoquer Spécialement de monstres (monstres \"Raidraptor\" exclus) le reste de ce tour. Vous ne pouvez utiliser chaque effet de \"Raidraptor - Sosie Pie-Grièche\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 83236601
+      }
+    },
+    {
+      "id": 73347079,
+      "set_number": "WIRA-EN022",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Raidraptor - Force Strix",
+        "fr": "Raidraptor - Force Strix"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "winged_beast",
+      "rank": 4,
+      "atk": 100,
+      "def": 2000,
+      "text": {
+        "en": "2 Level 4 monsters\r\nThis card gains 500 ATK and DEF for each Winged Beast monster you control (other than this card). Once per turn: You can detach 1 material from this card; add 1 Level 4 DARK Winged Beast monster from your Deck to your hand.",
+        "fr": "2 monstres de Niveau 4\nGagne 500 ATK/DEF pour chaque monstre Bête Ailée que vous contrôlez (cette carte exclue). Une fois par tour : vous pouvez détacher 1 Matériel de cette carte ; ajoutez 1 monstre TÉNÈBRES Bête Ailée de Niveau 4 depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 73347079
+      }
+    },
+    {
+      "id": 81927732,
+      "set_number": "WIRA-EN023",
+      "rarity": "common",
+      "name": {
+        "en": "Raidraptor - Revolution Falcon",
+        "fr": "Raidraptor - Faucon Révolutionnaire"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "winged_beast",
+      "rank": 6,
+      "atk": 2000,
+      "def": 3000,
+      "text": {
+        "en": "3 Level 6 Winged Beast-Type monsters\nYou can detach 1 Xyz Material from this card; this turn, this card can attack all monsters your opponent controls, once each. At the start of the Damage Step, if this card battles an opponent's face-up Special Summoned monster: That monster's ATK and DEF become 0. If this card has a \"Raidraptor\" Xyz Monster as Xyz Material, it gains this effect.\n● Once per turn: You can target 1 monster your opponent controls; destroy it, and if you do, inflict damage to your opponent equal to half the ATK that monster had on the field.",
+        "fr": "3 monstres de Type Bête Ailée de Niveau 6\nVous pouvez détacher 1 Matériel Xyz de cette carte ; ce tour, cette carte peut attaquer une fois tous les monstres contrôlés par votre adversaire. Au début de la Damage Step, si cette carte combat un monstre face recto Invoqué Spécialement de votre adversaire : l'ATK/DEF du monstre deviennent 0. Si cette carte a un Monstre Xyz \"Raidraptor\" comme Matériel Xyz, elle gagne cet effet.\n●Une fois par tour : vous pouvez cibler 1 monstre contrôlé par votre adversaire ; détruisez-le, et si vous le faites, infligez des dommages à votre adversaire égaux à la moitié de l'ATK que le monstre avait sur le Terrain."
+      },
+      "image": {
+        "id": 81927732
+      }
+    },
+    {
+      "id": 23603403,
+      "set_number": "WIRA-EN024",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Raidraptor - Satellite Cannon Falcon",
+        "fr": "Raidraptor - Faucon Canon Satellite"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "winged_beast",
+      "rank": 8,
+      "atk": 3000,
+      "def": 2000,
+      "text": {
+        "en": "2 Level 8 Winged Beast monsters\r\nIf this card is Xyz Summoned by using a \"Raidraptor\" monster as material: You can destroy all Spells and Traps your opponent controls. Your opponent cannot activate cards or effects in response to this effect's activation. Quick Effect: You can detach 1 material from this card, then target 1 face-up monster your opponent controls; it loses 800 ATK for each \"Raidraptor\" monster in your GY.",
+        "fr": "2 monstres Bête Ailée de Niveau 8\nSi cette carte est Invoquée par Xyz en utilisant un monstre \"Raidraptor\" comme Matériel : vous pouvez détruire toutes les Magies/Pièges contrôlés par votre adversaire. Votre adversaire ne peut ni activer de cartes ni d'effets en réponse à l'activation de cet effet. Effet Rapide : vous pouvez détacher 1 Matériel de cette carte, puis ciblez 1 monstre face recto contrôlé par votre adversaire ; il perd 800 ATK pour chaque monstre \"Raidraptor\" dans votre Cimetière."
+      },
+      "image": {
+        "id": 23603403
+      }
+    },
+    {
+      "id": 50692511,
+      "set_number": "WIRA-EN025",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Raidraptor - Call",
+        "fr": "Raidraptor - Appel"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 \"Raidraptor\" monster you control; Special Summon 1 monster with the same name as that monster on the field from your hand or Deck in Defense Position. You can only activate 1 \"Raidraptor - Call\" per turn. You cannot Special Summon monsters during the turn you activate this card, except \"Raidraptor\" monsters.",
+        "fr": "Ciblez 1 monstre \"Raidraptor\" que vous contrôlez ; Invoquez Spécialement 1 monstre du même nom que le monstre sur le Terrain depuis votre main ou Deck en Position de Défense. Vous ne pouvez activer qu'1 \"Raidraptor - Appel\" par tour. Vous ne pouvez pas Invoquer Spécialement de monstres (monstres \"Raidraptor\" exclus) durant le tour où vous activez cette carte."
+      },
+      "image": {
+        "id": 50692511
+      }
+    },
+    {
+      "id": 8559793,
+      "set_number": "WIRA-EN026",
+      "rarity": "common",
+      "name": {
+        "en": "Raidraptor - Nest",
+        "fr": "Raidraptor - Nid"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "If you control 2 or more \"Raidraptor\" monsters: You can add 1 \"Raidraptor\" monster from your Deck or Graveyard to your hand. You can only use this effect of \"Raidraptor - Nest\" once per turn.",
+        "fr": "Si vous contrôlez min. 2 monstres \"Raidraptor\" : vous pouvez ajouter 1 monstre \"Raidraptor\" depuis votre Deck ou Cimetière à votre main. Vous ne pouvez utiliser cet effet de \"Raidraptor - Nid\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 8559793
+      }
+    },
+    {
+      "id": 86196216,
+      "set_number": "WIRA-EN027",
+      "rarity": "rare",
+      "name": {
+        "en": "Rank-Up-Magic Doom Double Force",
+        "fr": "Double Force de la Perte Magie-Rang-Plus"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Target 1 \"Raidraptor\" Xyz Monster in your Graveyard that was destroyed by battle and sent there this turn; Special Summon it, then Special Summon from your Extra Deck, 1 Xyz Monster that has twice the Rank of that monster, by using it as the Xyz Material. (This Special Summon is treated as an Xyz Summon.)",
+        "fr": "Ciblez 1 Monstre Xyz \"Raidraptor\" dans votre Cimetière qui a été détruit au combat et y a été envoyé ce tour ; Invoquez-le Spécialement, puis Invoquez Spécialement 1 Monstre Xyz qui a un Rang double à celui du monstre depuis votre Extra Deck, en l'utilisant comme le Matériel Xyz. (Cette Invocation Spéciale est traitée comme une Invocation Xyz.)"
+      },
+      "image": {
+        "id": 86196216
+      }
+    },
+    {
+      "id": 23581825,
+      "set_number": "WIRA-EN028",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Rank-Up-Magic Soul Shave Force",
+        "fr": "Force d'Âme Absorbante Magie-Rang-Plus"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Pay half your LP, then target 1 \"Raidraptor\" Xyz Monster in your Graveyard; Special Summon it, then Special Summon from your Extra Deck, 1 Xyz Monster that is 2 Ranks higher than that monster, by using it as the Xyz Material. (This Special Summon is treated as an Xyz Summon.)",
+        "fr": "Payez la moitié de vos LP, puis ciblez 1 Monstre Xyz \"Raidraptor\" dans votre Cimetière ; Invoquez-le Spécialement, puis Invoquez Spécialement 1 Monstre Xyz qui a 2 Rangs de plus que le monstre depuis votre Extra Deck, en l'utilisant comme le Matériel Xyz. (Cette Invocation Spéciale est traitée comme une Invocation Xyz.)"
+      },
+      "image": {
+        "id": 23581825
+      }
+    },
+    {
+      "id": 21648584,
+      "set_number": "WIRA-EN029",
+      "rarity": "common",
+      "name": {
+        "en": "Raidraptor - Readiness",
+        "fr": "Raidraptor - Réactivité"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "This turn, \"Raidraptor\" monsters you control cannot be destroyed by battle. If you have a \"Raidraptor\" monster in your Graveyard: You can banish this card from your Graveyard; you take no damage this turn.",
+        "fr": "Ce tour, les monstres \"Raidraptor\" que vous contrôlez ne peuvent pas être détruits au combat. Si vous avez un monstre \"Raidraptor\" dans votre Cimetière : vous pouvez bannir cette carte depuis votre Cimetière ; ce tour, vous ne recevez aucun dommage."
+      },
+      "image": {
+        "id": 21648584
+      }
+    },
+    {
+      "id": 59975920,
+      "set_number": "WIRA-EN030",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Super Quantum Red Layer",
+        "fr": "Force Red Super Quantum"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "warrior",
+      "level": 5,
+      "atk": 2000,
+      "def": 800,
+      "text": {
+        "en": "If you control no monsters, you can Special Summon this card (from your hand). You can only use each of the following effects of \"Super Quantum Red Layer\" once per turn.\n● When this card is Normal or Special Summoned: You can target 1 \"Super Quant\" card in your GY; add it to your hand.\n● If this card is sent to the GY: You can target 1 \"Super Quant\" monster in your GY, except \"Super Quantum Red Layer\"; Special Summon it, but it cannot activate its effects.",
+        "fr": "Si vous ne contrôlez aucun monstre, vous pouvez Invoquer Spécialement cette carte (depuis votre main). Vous ne pouvez utiliser chacun des effets suivants de \"Force Red Super Quantum\" qu'une fois par tour.\n●Lorsque cette carte est Invoquée Normalement ou Spécialement : vous pouvez cibler 1 carte \"Super Quant\" dans votre Cimetière ; ajoutez-la à votre main.\n●Si cette carte est envoyée au Cimetière : vous pouvez cibler 1 monstre \"Super Quant\" (\"Force Red Super Quantum\" exclu) dans votre Cimetière ; Invoquez-le Spécialement, mais il ne peut pas activer ses effets."
+      },
+      "image": {
+        "id": 59975920
+      }
+    },
+    {
+      "id": 85374678,
+      "set_number": "WIRA-EN031",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Super Quantum Green Layer",
+        "fr": "Force Green Super Quantum"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1600,
+      "def": 1400,
+      "text": {
+        "en": "When this card is Normal or Special Summoned: You can Special Summon 1 \"Super Quant\" monster from your hand. If this card is sent to the Graveyard: You can discard 1 \"Super Quant\" card; draw 1 card. You can only use each effect of \"Super Quantum Green Layer\" once per turn.",
+        "fr": "Lorsque cette carte est Invoquée Normalement ou Spécialement : vous pouvez Invoquer Spécialement 1 monstre \"Super Quant\" depuis votre main. Si cette carte est envoyée au Cimetière : vous pouvez défausser 1 carte \"Super Quant\" ; piochez 1 carte. Vous ne pouvez utiliser chaque effet de \"Force Green Super Quantum\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 85374678
+      }
+    },
+    {
+      "id": 12369277,
+      "set_number": "WIRA-EN032",
+      "rarity": "rare",
+      "name": {
+        "en": "Super Quantum Blue Layer",
+        "fr": "Force Blue Super Quantum"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "psychic",
+      "level": 3,
+      "atk": 1200,
+      "def": 2000,
+      "text": {
+        "en": "When this card is Normal or Special Summoned: You can add 1 \"Super Quant\" card from your Deck to your hand, except \"Super Quantum Blue Layer\". If this card is sent to the Graveyard: You can target up to 3 \"Super Quant\" cards in your Graveyard; shuffle them into the Deck. You can only use each effect of \"Super Quantum Blue Layer\" once per turn.",
+        "fr": "Lorsque cette carte est Invoquée Normalement ou Spécialement : vous pouvez ajouter 1 carte \"Super Quant\" (\"Force Blue Super Quantum\" exclu) depuis votre Deck à votre main. Si cette carte est envoyée au Cimetière : vous pouvez cibler max. 3 cartes \"Super Quant\" dans votre Cimetière ; mélangez-les dans le Deck. Vous ne pouvez utiliser chaque effet de \"Force Blue Super Quantum\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 12369277
+      }
+    },
+    {
+      "id": 58753372,
+      "set_number": "WIRA-EN033",
+      "rarity": "common",
+      "name": {
+        "en": "Super Quantal Fairy Alphan",
+        "fr": "Fée Alphan Super Quantique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 1,
+      "atk": 0,
+      "def": 0,
+      "text": {
+        "en": "Once per turn: You can target 1 \"Super Quant\" monster you control; all face-up monsters you currently control become that monster's Level. You can Tribute this card; reveal 3 \"Super Quant\" monsters with different names from your Deck, your opponent randomly picks 1 for you to Special Summon to your field, and you send the rest to the Graveyard. You can only use this effect of \"Super Quantal Fairy Alphan\" once per turn.",
+        "fr": "Une fois par tour : vous pouvez cibler 1 monstre \"Super Quant\" que vous contrôlez ; tous les monstres face recto que vous contrôlez actuellement deviennent du Niveau du monstre. Vous pouvez Sacrifier cette carte ; révélez 3 monstres \"Super Quant\" de noms différents depuis votre Deck, votre adversaire en prend 1 au hasard pour vous à Invoquer Spécialement sur votre Terrain, et vous envoyez les cartes restantes au Cimetière. Vous ne pouvez utiliser cet effet de \"Fée Alphan Super Quantique\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 58753372
+      }
+    },
+    {
+      "id": 85252081,
+      "set_number": "WIRA-EN034",
+      "rarity": "rare",
+      "name": {
+        "en": "Super Quantal Mech Beast Grampulse",
+        "fr": "Dauphopouls Bête Méca Super Quantique"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "machine",
+      "rank": 3,
+      "atk": 1800,
+      "def": 2800,
+      "text": {
+        "en": "2 Level 3 monsters\nCannot attack unless it has Xyz Material. Once per turn: You can detach 1 Xyz Material from this card, then target 1 Spell/Trap Card on the field; destroy it. This effect can be activated during either player's turn, if this card has \"Super Quantum Blue Layer\" as Xyz Material. Once per turn: You can attach 1 \"Super Quantum\" monster from your hand or field to this card as an Xyz Material.",
+        "fr": "2 monstres de Niveau 3\nNe peut pas attaquer sauf si elle a du Matériel Xyz. Une fois par tour : vous pouvez détacher 1 Matériel Xyz de cette carte, puis ciblez 1 Carte Magie/Piège sur le Terrain ; détruisez-la. Cet effet peut être activé durant le tour de chaque joueur, si cette carte a \"Force Blue Super Quantum\" comme Matériel Xyz. Une fois par tour : vous pouvez attacher 1 monstre \"Super Quantum\" depuis votre main ou Terrain à cette carte comme Matériel Xyz."
+      },
+      "image": {
+        "id": 85252081
+      }
+    },
+    {
+      "id": 11646785,
+      "set_number": "WIRA-EN035",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Super Quantal Mech Beast Aeroboros",
+        "fr": "Aéroboros Bête Méca Super Quantique"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "machine",
+      "rank": 4,
+      "atk": 2200,
+      "def": 2400,
+      "text": {
+        "en": "2 Level 4 monsters\nCannot attack unless it has Xyz Material. Once per turn: You can detach 1 Xyz Material from this card, then target 1 other face-up monster on the field; change it to face-down Defense Position. This effect can be activated during either player's turn, if this card has \"Super Quantum Green Layer\" as Xyz Material. Once per turn: You can attach 1 \"Super Quantum\" monster from your hand or field to this card as an Xyz Material.",
+        "fr": "2 monstres de Niveau 4\nNe peut pas attaquer sauf si elle a du Matériel Xyz. Une fois par tour : vous pouvez détacher 1 Matériel Xyz de cette carte, puis ciblez 1 autre monstre face recto sur le Terrain ; changez-le en Position de Défense face verso. Cet effet peut être activé durant le tour de chaque joueur, si cette carte a \"Force Green Super Quantum\" comme Matériel Xyz. Une fois par tour : vous pouvez attacher 1 monstre \"Super Quantum\" depuis votre main ou Terrain à cette carte comme Matériel Xyz."
+      },
+      "image": {
+        "id": 11646785
+      }
+    },
+    {
+      "id": 57031794,
+      "set_number": "WIRA-EN036",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Super Quantal Mech Beast Magnaliger",
+        "fr": "Magnaligre Bête Méca Super Quantique"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "machine",
+      "rank": 5,
+      "atk": 2600,
+      "def": 2000,
+      "text": {
+        "en": "2 Level 5 monsters\r\nCannot attack unless it has material. Once per turn: You can detach 1 material from this card, then target 1 monster on the field; destroy it. This is a Quick Effect if this card has \"Super Quantum Red Layer\" as material. Once per turn: You can attach 1 \"Super Quantum\" monster from your hand or field to this card as material.",
+        "fr": "2 monstres de Niveau 5\nNe peut pas attaquer sauf si elle a du Matériel. Une fois par tour : vous pouvez détacher 1 Matériel de cette carte, puis ciblez 1 monstre sur le Terrain ; détruisez-le. Ceci est un Effet Rapide si cette carte a \"Force Red Super Quantum\" comme Matériel. Une fois par tour : vous pouvez attacher 1 monstre \"Super Quantum\" depuis votre main ou Terrain à cette carte comme Matériel."
+      },
+      "image": {
+        "id": 57031794
+      }
+    },
+    {
+      "id": 84025439,
+      "set_number": "WIRA-EN037",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Super Quantal Mech King Great Magnus",
+        "fr": "Grand Magnus Roi Méca Super Quantique"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "rank": 12,
+      "atk": 3600,
+      "def": 3200,
+      "text": {
+        "en": "3 Level 12 monsters\r\nIf this card is sent to the GY: You can Special Summon 3 \"Super Quantal Mech Beast\" Xyz Monsters with different names from your GY. This card gains these effects, based on the number of materials with different names attached to it. ● 2+: Once per turn, during the Main Phase (Quick Effect): You can detach 1 material from this card; shuffle 1 card on the field into the Deck. ● 4+: It is unaffected by card effects, except \"Super Quant\" cards. ● 6+: Your opponent cannot add cards from the Deck to the hand by card effects.",
+        "fr": "3 monstres de Niveau 12\nSi cette carte est envoyée au Cimetière : vous pouvez Invoquer Spécialement 3 Monstres Xyz \"Bête Méca Super Quantique\" de noms différents depuis votre Cimetière. Cette carte gagne ces effets, selon le nombre de Matériels de noms différents qui lui sont attachés.\n●2+ : Une fois par tour, durant la Main Phase (Effet Rapide) : vous pouvez détacher 1 Matériel de cette carte ; mélangez 1 carte sur le Terrain dans le Deck.\n●4+ : Elle n'est pas affectée par des effets de carte (cartes \"Super Quant\" exclues).\n●6+ : Votre adversaire ne peut pas ajouter de cartes depuis le Deck à la main avec des effets de carte."
+      },
+      "image": {
+        "id": 84025439
+      }
+    },
+    {
+      "id": 10424147,
+      "set_number": "WIRA-EN038",
+      "rarity": "rare",
+      "name": {
+        "en": "Super Quantal Mech Ship Magnacarrier",
+        "fr": "Magnaporteur Vaisseau Méca Super Quantique"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "Discard 1 card, then target 1 \"Super Quantum\" monster you control; Special Summon from your Extra Deck, 1 \"Super Quantal Mech Beast\" Xyz Monster with the same Attribute as that monster you control by using it as material. (This is treated as an Xyz Summon.) You can send this card from the Field Zone to the GY, then target 3 \"Super Quantal Mech Beast\" Xyz Monsters with different names you control and/or in your GY; Special Summon 1 \"Super Quantal Mech King Great Magnus\" from your Extra Deck, and if you do, attach the targeted monsters and their materials to it as material.",
+        "fr": "Défaussez 1 carte, puis ciblez 1 monstre \"Super Quantum\" que vous contrôlez ; Invoquez Spécialement 1 Monstre Xyz \"Bête Méca Super Quantique\" avec le même Attribut que le monstre que vous contrôlez depuis votre Extra Deck, en l'utilisant comme Matériel. (Ceci est traité comme une Invocation Xyz.) Vous pouvez envoyer cette carte depuis la Zone Terrain au Cimetière, puis ciblez 3 Monstres Xyz \"Bête Méca Super Quantique\" de noms différents que vous contrôlez et/ou dans votre Cimetière ; Invoquez Spécialement 1 \"Grand Magnus Roi Méca Super Quantique\" depuis votre Extra Deck, et si vous le faites, attachez-lui les monstres ciblés et leurs Matériels comme Matériel."
+      },
+      "image": {
+        "id": 10424147
+      }
+    },
+    {
+      "id": 47819246,
+      "set_number": "WIRA-EN039",
+      "rarity": "common",
+      "name": {
+        "en": "Super Quantal Mech Sword - Magnaslayer",
+        "fr": "Épée Méca Super Quantique - Magnassassin"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 \"Super Quant\" Xyz Monster you control; equip this card to it. It gains ATK equal to its Rank x 100, also if it attacks a Defense Position monster, inflict piercing battle damage to your opponent. During your Battle Phase: You can send this Equip Card to the Graveyard; the monster that was equipped with this card can make 3 attacks during each Battle Phase this turn.",
+        "fr": "Ciblez 1 Monstre Xyz \"Super Quant\" que vous contrôlez ; équipez-lui cette carte. Il gagne une ATK égale à son Rang x 100, et aussi, s'il attaque un monstre en Position de Défense, infligez des dommages de combat perçants à votre adversaire. Durant votre Battle Phase : vous pouvez envoyer cette Carte d'Équipement au Cimetière ; le monstre qui était équipé avec cette carte peut faire 3 attaques durant chaque Battle Phase ce tour."
+      },
+      "image": {
+        "id": 47819246
+      }
+    },
+    {
+      "id": 28637168,
+      "set_number": "WIRA-EN040",
+      "rarity": "common",
+      "name": {
+        "en": "Crane Crane",
+        "fr": "Grue Grue"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "winged_beast",
+      "level": 3,
+      "atk": 300,
+      "def": 900,
+      "text": {
+        "en": "When this card is Normal Summoned: You can target 1 Level 3 monster in your GY; Special Summon that target, but it has its effects negated. You can only use this effect of \"Crane Crane\" once per turn.",
+        "fr": "Lorsque cette carte est Invoquée Normalement : vous pouvez cibler 1 monstre de Niveau 3 dans votre Cimetière ; Invoquez Spécialement la cible, mais elle a ses effets annulés. Vous ne pouvez utiliser cet effet de \"Grue Grue\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 28637168
+      }
+    },
+    {
+      "id": 56585883,
+      "set_number": "WIRA-EN041",
+      "rarity": "rare",
+      "name": {
+        "en": "Harpie Harpist",
+        "fr": "Harpiste Harpie"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 4,
+      "atk": 1700,
+      "def": 600,
+      "text": {
+        "en": "This card's name becomes \"Harpie Lady\" while it is on the field or in the Graveyard. You can only use each of these effects of \"Harpie Harpist\" once per turn.\n● When this card is Normal Summoned: You can target 1 Winged Beast-Type monster you control (other than this card) and 1 face-up monster your opponent controls; return them to the hand.\n● During the End Phase, if this card is in the Graveyard because it was sent there this turn: You can add 1 Level 4 Winged Beast-Type monster with 1500 or less ATK from your Deck to your hand.",
+        "fr": "Le nom de cette carte devient \"Dame Harpie\" tant qu'elle est sur le Terrain ou dans le Cimetière. Vous ne pouvez utiliser chacun de ces effets de \"Harpiste Harpie\" qu'une fois par tour.\n●Lorsque cette carte est Invoquée Normalement : vous pouvez cibler 1 autre monstre Bête Ailée que vous contrôlez et 1 monstre face recto contrôlé par votre adversaire ; renvoyez-les à la main.\n●Durant la End Phase, si cette carte est dans le Cimetière parce qu'elle y a été envoyée ce tour : vous pouvez ajouter 1 monstre Bête Ailée de Niveau 4 avec max. 1500 ATK depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 56585883
+      }
+    },
+    {
+      "id": 71594310,
+      "set_number": "WIRA-EN042",
+      "rarity": "common",
+      "name": {
+        "en": "Gem-Knight Pearl",
+        "fr": "Perle, Chevalier-Gemmes"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "rank": 4,
+      "atk": 2600,
+      "def": 1900,
+      "text": {
+        "en": "2 Level 4 monsters",
+        "fr": "2 monstres de Niveau 4"
+      },
+      "image": {
+        "id": 71594310
+      }
+    },
+    {
+      "id": 12014404,
+      "set_number": "WIRA-EN043",
+      "rarity": "rare",
+      "name": {
+        "en": "Gagaga Cowboy",
+        "fr": "Cowboy Gagaga"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "rank": 4,
+      "atk": 1500,
+      "def": 2400,
+      "text": {
+        "en": "2 Level 4 monsters\nOnce per turn: You can detach 1 Xyz Material from this card; apply this effect, depending on this card's current battle position.\n● Attack Position: If this card attacks an opponent's monster this turn, it gains 1000 ATK, also the opponent's monster loses 500 ATK, during the Damage Step only.\n● Defense Position: Inflict 800 damage to your opponent.",
+        "fr": "2 monstres de Niveau 4\nUne fois par tour : vous pouvez détacher 1 Matériel Xyz de cette carte ; appliquez cet effet, selon la position de combat actuelle de cette carte.\n●Position d'Attaque : Si cette carte attaque un monstre de votre adversaire ce tour, durant la Damage Step uniquement, elle gagne 1000 ATK, et aussi, le monstre de votre adversaire perd 500 ATK.\n●Position de Défense : Infligez 800 points de dommages à votre adversaire."
+      },
+      "image": {
+        "id": 12014404
+      }
+    },
+    {
+      "id": 31563350,
+      "set_number": "WIRA-EN044",
+      "rarity": "common",
+      "name": {
+        "en": "Zubaba General",
+        "fr": "Général Zubaba"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "rank": 4,
+      "atk": 2000,
+      "def": 1000,
+      "text": {
+        "en": "2 Level 4 monsters\nOnce per turn: You can detach 1 Xyz Material from this card; equip 1 Warrior-Type monster from your hand to this card. This card gains ATK equal to the combined ATK of the monsters equipped to it by this effect.",
+        "fr": "2 monstres de Niveau 4\nUne fois par tour : vous pouvez détacher 1 Matériel Xyz de cette carte ; équipez 1 monstre de Type Guerrier depuis votre main à cette carte. Cette carte gagne une ATK égale à la somme des ATK des monstres qui lui sont équipés par cet effet."
+      },
+      "image": {
+        "id": 31563350
+      }
+    },
+    {
+      "id": 76067258,
+      "set_number": "WIRA-EN045",
+      "rarity": "common",
+      "name": {
+        "en": "Number 66: Master Key Beetle",
+        "fr": "Numéro 66 : Maître Scarabée Clé"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "insect",
+      "rank": 4,
+      "atk": 2500,
+      "def": 800,
+      "text": {
+        "en": "2 Level 4 DARK monsters\nOnce per turn: You can detach 1 Xyz Material from this card, then target 1 card you control, except this card; while this card is face-up on the field, that card(s) cannot be destroyed by card effects. If this face-up card on the field would be destroyed, you can send one of its targets to the Graveyard instead.",
+        "fr": "2 monstres TÉNÈBRES de Niveau 4\nUne fois par tour : vous pouvez détacher 1 Matériel Xyz de cette carte, puis ciblez 1 carte que vous contrôlez (cette carte exclue) ; tant que cette carte est face recto sur le Terrain, ces cartes ne peuvent pas être détruites par des effets de carte. Si cette carte face recto sur le Terrain va être détruite, vous pouvez envoyer une de ses cibles au Cimetière à la place."
+      },
+      "image": {
+        "id": 76067258
+      }
+    },
+    {
+      "id": 75367227,
+      "set_number": "WIRA-EN046",
+      "rarity": "rare",
+      "name": {
+        "en": "Ghostrick Alucard",
+        "fr": "Alucard Fantôruse"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "zombie",
+      "rank": 3,
+      "atk": 1800,
+      "def": 1600,
+      "text": {
+        "en": "2 Level 3 monsters\nMonsters your opponent controls cannot target face-up \"Ghostrick\" monsters, or any face-down Defense Position monsters, for attacks, except this one. You can detach 1 Xyz Material from this card, then target 1 Set card your opponent controls; destroy that target. You can only use this effect of \"Ghostrick Alucard\" once per turn. If this card is sent to the Graveyard: You can target 1 other \"Ghostrick\" card in your Graveyard; add that target to your hand.",
+        "fr": "2 monstres de Niveau 3\nLes monstres contrôlés par votre adversaire ne peuvent pas cibler de monstres \"Fantôruse\" face recto ou monstres en Position de Défense face verso (celui-ci exclu) avec une attaque. Vous pouvez détacher 1 Matériel Xyz de cette carte, puis ciblez 1 carte Posée contrôlée par votre adversaire ; détruisez la cible. Vous ne pouvez utiliser cet effet de \"Alucard Fantôruse\" qu'une fois par tour. Si cette carte est envoyée au Cimetière : vous pouvez cibler 1 autre carte \"Fantôruse\" dans votre Cimetière ; ajoutez la cible à votre main."
+      },
+      "image": {
+        "id": 75367227
+      }
+    },
+    {
+      "id": 48739166,
+      "set_number": "WIRA-EN047",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Number 101: Silent Honor ARK",
+        "fr": "Numéro 101 : Honneur Silencieux ARCHE"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "rank": 4,
+      "atk": 2100,
+      "def": 1000,
+      "text": {
+        "en": "2 Level 4 monsters\nYou can detach 2 materials from this card, then target 1 Special Summoned monster your opponent controls in face-up Attack Position; attach it to this card as material. You can only use this effect of \"Number 101: Silent Honor ARK\" once per turn. If this face-up card on the field would be destroyed by battle or card effect, you can detach 1 material from this card instead.",
+        "fr": "2 monstres de Niveau 4\nVous pouvez détacher 2 Matériels de cette carte, puis ciblez 1 monstre Invoqué Spécialement contrôlé par votre adversaire en Position d'Attaque face recto ; attachez-le à cette carte comme Matériel. Vous ne pouvez utiliser cet effet de \"Numéro 101 : Honneur Silencieux ARCHE\" qu'une fois par tour. Si cette carte face recto sur le Terrain va être détruite au combat ou par un effet de carte, vous pouvez détacher 1 Matériel de cette carte à la place."
+      },
+      "image": {
+        "id": 48739166
+      }
+    },
+    {
+      "id": 68618157,
+      "set_number": "WIRA-EN048",
+      "rarity": "common",
+      "name": {
+        "en": "Bujinki Amaterasu",
+        "fr": "Bujinki Amaterasu"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "beast_warrior",
+      "rank": 4,
+      "atk": 2600,
+      "def": 2500,
+      "text": {
+        "en": "3 Level 4 monsters\nYou can only control 1 \"Bujinki Amaterasu\". Once per turn, during either player's turn: You can detach 1 Xyz Material from this card; apply this effect, depending on whose turn it is.\n● Your turn: Target 1 of your banished Level 4 or lower monsters; Special Summon that target.\n● Your opponent's turn: Target 1 of your banished Level 4 or lower monsters; add that target to your hand.",
+        "fr": "3 monstres de Niveau 4\nVous ne pouvez contrôler qu'1 \"Bujinki Amaterasu\". Une fois par tour, durant le tour de chaque joueur : vous pouvez détacher 1 Matériel Xyz de cette carte ; appliquez cet effet, selon le tour.\n●Votre tour : Ciblez 1 de vos monstres de max. Niveau 4 bannis ; Invoquez Spécialement la cible.\n●Le tour de votre adversaire : Ciblez 1 de vos monstres de max. Niveau 4 bannis ; ajoutez la cible à votre main."
+      },
+      "image": {
+        "id": 68618157
+      }
+    },
+    {
+      "id": 21501505,
+      "set_number": "WIRA-EN049",
+      "rarity": "common",
+      "name": {
+        "en": "Cairngorgon, Antiluminescent Knight",
+        "fr": "Cairngorgon, Chevalier Antilumière"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "rock",
+      "rank": 4,
+      "atk": 2450,
+      "def": 1950,
+      "text": {
+        "en": "2 Level 4 monsters\nDuring either player's turn, when another card or effect is activated that targets exactly 1 card on the field (and no other cards): You can detach 1 Xyz Material from this card, then target another card on the field that would be an appropriate target for that card/effect; that card/effect now targets the new target.",
+        "fr": "2 monstres de Niveau 4\nDurant le tour de chaque joueur, lorsqu'une autre carte ou effet qui cible exactement 1 carte sur le Terrain (et aucune autre carte) est activé : vous pouvez détacher 1 Matériel Xyz de cette carte, puis ciblez une autre carte sur le Terrain qui serait une cible appropriée pour la carte/effet ; la carte/effet cible maintenant la nouvelle cible."
+      },
+      "image": {
+        "id": 21501505
+      }
+    },
+    {
+      "id": 7194917,
+      "set_number": "WIRA-EN050",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Number 52: Diamond Crab King",
+        "fr": "Numéro 52 : Roi Crabe des Diamants"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "rank": 4,
+      "atk": 0,
+      "def": 3000,
+      "text": {
+        "en": "2 Level 4 monsters\nOnce per turn: You can detach 1 Xyz Material from this card; change this card's DEF to 0, and if you do, change its ATK to 3000. These changes last until the end of this turn. If this card attacks, it is changed to Defense Position at the end of the Battle Phase. If this card is attacked, change it to Attack Position at the end of the Damage Step if it has no Xyz Materials. You can only control 1 \"Number 52: Diamond Crab King\".",
+        "fr": "2 monstres de Niveau 4\nUne fois par tour : vous pouvez détacher 1 Matériel Xyz de cette carte ; changez la DEF de cette carte à 0, et si vous le faites, changez son ATK à 3000. Ces changements durent jusqu'à la fin de ce tour. Si cette carte attaque, elle est changée en Position de Défense à la fin de la Battle Phase. Si cette carte est attaquée, changez-la en Position d'Attaque à la fin de la Damage Step si elle n'a pas de Matériel Xyz. Vous ne pouvez contrôler qu'1 \"Numéro 52 : Roi Crabe des Diamants\"."
+      },
+      "image": {
+        "id": 7194917
+      }
+    },
+    {
+      "id": 5318639,
+      "set_number": "WIRA-EN051",
+      "rarity": "common",
+      "name": {
+        "en": "Mystical Space Typhoon",
+        "fr": "Typhon d'Espace Mystique"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Target 1 Spell/Trap on the field; destroy that target.",
+        "fr": "Ciblez 1 Magie/Piège sur le Terrain ; détruisez la cible."
+      },
+      "image": {
+        "id": 5318639
+      }
+    },
+    {
+      "id": 32807846,
+      "set_number": "WIRA-EN052",
+      "rarity": "common",
+      "name": {
+        "en": "Reinforcement of the Army",
+        "fr": "Renfort de l'Armée"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Add 1 Level 4 or lower Warrior monster from your Deck to your hand.",
+        "fr": "Ajoutez 1 monstre Guerrier de max. Niveau 4 depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 32807846
+      }
+    },
+    {
+      "id": 25789292,
+      "set_number": "WIRA-EN053",
+      "rarity": "common",
+      "name": {
+        "en": "Forbidden Chalice",
+        "fr": "Graal Interdit"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Target 1 face-up monster on the field; until the end of this turn, that target gains 400 ATK, but its effects are negated.",
+        "fr": "Ciblez 1 monstre face recto sur le Terrain ; jusqu'à la fin de ce tour, la cible gagne 400 ATK, mais ses effets sont annulés."
+      },
+      "image": {
+        "id": 25789292
+      }
+    },
+    {
+      "id": 94145683,
+      "set_number": "WIRA-EN054",
+      "rarity": "rare",
+      "name": {
+        "en": "Swallow's Nest",
+        "fr": "Nid d'Hirondelle"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Tribute 1 face-up Winged Beast-Type monster; Special Summon 1 Winged Beast-Type monster from your Deck with the same Level the Tributed monster had on the field.",
+        "fr": "Sacrifiez 1 monstre Bête Ailée face recto ; Invoquez Spécialement 1 monstre Bête Ailée depuis votre Deck du même Niveau que le monstre Sacrifié avait sur le Terrain."
+      },
+      "image": {
+        "id": 94145683
+      }
+    },
+    {
+      "id": 45950291,
+      "set_number": "WIRA-EN055",
+      "rarity": "common",
+      "name": {
+        "en": "Rank-Up-Magic Astral Force",
+        "fr": "Force d'Astral Magie-Rang-Plus"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target the 1 Xyz Monster you control with the highest Rank (your choice, if tied); Special Summon from your Extra Deck, 1 monster with the same Type and Attribute as that monster you control but 2 Ranks higher, by using it as material. (This is treated as an Xyz Summon. Transfer its materials to the Summoned monster.) During your Draw Phase, if this card is in your GY, instead of conducting your normal draw: You can add this card from your GY to your hand. You cannot Special Summon during the turn you activate this effect, except by the effect of \"Rank-Up-Magic Astral Force\".",
+        "fr": "Ciblez le Monstre Xyz que vous contrôlez avec le plus haut Rang (en cas d'égalité, vous choisissez) ; Invoquez Spécialement 1 monstre du même Type et Attribut que le monstre que vous contrôlez mais avec 2 Rangs de plus depuis votre Extra Deck, en l'utilisant comme Matériel. (Ceci est traité comme une Invocation Xyz. Transférez ses Matériels au monstre Invoqué.) Durant votre Draw Phase, si cette carte est dans votre Cimetière, au lieu de mener votre pioche normale : vous pouvez ajouter cette carte depuis votre Cimetière à votre main. Vous ne pouvez pas Invoquer Spécialement durant le tour où vous activez cet effet, sauf par l'effet de \"Force d'Astral Magie-Rang-Plus\"."
+      },
+      "image": {
+        "id": 45950291
+      }
+    },
+    {
+      "id": 29401950,
+      "set_number": "WIRA-EN056",
+      "rarity": "common",
+      "name": {
+        "en": "Bottomless Trap Hole",
+        "fr": "Trappe sans Fond"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When your opponent Summons a monster(s) with 1500 or more ATK: Destroy that monster(s) with 1500 or more ATK, and if you do, banish it.",
+        "fr": "Lorsque votre adversaire Invoque un ou plusieurs monstres avec min. 1500 ATK : détruisez ces monstres avec min. 1500 ATK, et si vous le faites, bannissez-les."
+      },
+      "image": {
+        "id": 29401950
+      }
+    },
+    {
+      "id": 97077563,
+      "set_number": "WIRA-EN057",
+      "rarity": "common",
+      "name": {
+        "en": "Call of the Haunted",
+        "fr": "Appel de l'Être Hanté"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Activate this card by targeting 1 monster in your GY; Special Summon that target in Attack Position. When this card leaves the field, destroy that monster. When that monster is destroyed, destroy this card.",
+        "fr": "Activez cette carte en ciblant 1 monstre dans votre Cimetière ; Invoquez Spécialement la cible en Position d'Attaque. Lorsque cette carte quitte le Terrain, détruisez le monstre. Lorsque le monstre est détruit, détruisez cette carte."
+      },
+      "image": {
+        "id": 97077563
+      }
+    },
+    {
+      "id": 53567095,
+      "set_number": "WIRA-EN058",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Icarus Attack",
+        "fr": "Attaque d'Icare"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Tribute 1 Winged Beast-Type monster, then target 2 cards on the field; destroy them.",
+        "fr": "Sacrifiez 1 monstre Bête Ailée, puis ciblez 2 cartes sur le Terrain ; détruisez-les."
+      },
+      "image": {
+        "id": 53567095
+      }
+    },
+    {
+      "id": 84968490,
+      "set_number": "WIRA-EN059",
+      "rarity": "common",
+      "name": {
+        "en": "Needlebug Nest",
+        "fr": "Nid des Insectes Piquants"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Send the top 5 cards of your Deck to the GY.",
+        "fr": "Envoyez les 5 cartes du dessus de votre Deck au Cimetière."
+      },
+      "image": {
+        "id": 84968490
+      }
+    },
+    {
+      "id": 26708437,
+      "set_number": "WIRA-EN060",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Xyz Reborn",
+        "fr": "Renaissance Xyz"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 Xyz Monster in your Graveyard; Special Summon it, and if you do, attach this card to it as an Xyz Material.",
+        "fr": "Ciblez 1 Monstre Xyz dans votre Cimetière ; Invoquez-le Spécialement, et si vous le faites, attachez-lui cette carte comme Matériel Xyz."
+      },
+      "image": {
+        "id": 26708437
+      }
+    }
+  ]
+}

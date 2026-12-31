@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Master of Pendulum Structure Deck"
+  },
+  "category": "special",
+  "price": 1000,
+  "sets": [
+    "SDMP"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [],
+  "cover_card": 80696379,
+  "image_url": "https://images.ygoprodeck.com/images/sets/SDMP.jpg"
+}

@@ -523,7 +523,17 @@ public final class SealedBoosters {
             new Bundled("ygocraft:j1510_special", "Weekly Shonen Jump October 2015 membership promotional card"),
             new Bundled("ygocraft:ap08_special", "Astral Pack Eight"),
             new Bundled("ygocraft:docssp_special", "Dimension of Chaos Sneak Peek Participation Card"),
-            new Bundled("ygocraft:docs_classic", "Dimension of Chaos"));
+            new Bundled("ygocraft:docs_classic", "Dimension of Chaos"),
+            new Bundled("ygocraft:ygld_special", "Yugi's Legendary Decks"),
+            new Bundled("ygocraft:sdmp_special", "Master of Pendulum Structure Deck"),
+            new Bundled("ygocraft:docsse_special", "Dimension of Chaos: Special Edition"),
+            new Bundled("ygocraft:boshsp_special", "Breakers of Shadow Sneak Peek Participation Card"),
+            new Bundled("ygocraft:bosh_classic", "Breakers of Shadow"),
+            new Bundled("ygocraft:j1601_special", "Weekly Shonen Jump January 2016 membership promotional card"),
+            new Bundled("ygocraft:sr01_special", "Emperor of Darkness Structure Deck"),
+            new Bundled("ygocraft:wira_classic", "Wing Raiders"),
+            new Bundled("ygocraft:boshse_special", "Breakers of Shadow: Special Edition"),
+            new Bundled("ygocraft:yz08_special", "Yu-Gi-Oh! ZEXAL Volume 8 promotional card"));
 
     /**
      * Ce qui peut se trouver tout seul (coffres, Booster aléatoire) : les extensions principales seulement, ni produit

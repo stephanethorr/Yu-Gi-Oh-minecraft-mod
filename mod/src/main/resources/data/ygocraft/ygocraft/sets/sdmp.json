@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "SDMP",
+  "name": {
+    "en": "Master of Pendulum Structure Deck"
+  },
+  "release_date": "2015-12-03",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 43,
+  "cards": "ygocraft:cards/sdmp.json",
+  "boosters": [
+    "ygocraft:sdmp_special"
+  ],
+  "cover_card": 80696379
+}

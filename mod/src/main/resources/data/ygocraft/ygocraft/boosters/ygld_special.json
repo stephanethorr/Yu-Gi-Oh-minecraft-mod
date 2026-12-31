@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Yugi's Legendary Decks"
+  },
+  "category": "special",
+  "price": 1000,
+  "sets": [
+    "YGLD"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [],
+  "cover_card": 34710660,
+  "image_url": "https://images.ygoprodeck.com/images/sets/YGLD.jpg"
+}

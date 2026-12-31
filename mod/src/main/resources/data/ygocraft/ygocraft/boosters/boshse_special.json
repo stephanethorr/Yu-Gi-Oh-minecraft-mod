@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Breakers of Shadow: Special Edition"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "BOSHSE"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "super_rare": 6
+      }
+    }
+  ],
+  "cover_card": 72378329,
+  "image_url": "https://images.ygoprodeck.com/images/sets/BOSH.jpg"
+}

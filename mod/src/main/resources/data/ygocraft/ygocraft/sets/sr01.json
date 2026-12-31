@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "SR01",
+  "name": {
+    "en": "Emperor of Darkness Structure Deck"
+  },
+  "release_date": "2016-01-28",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 41,
+  "cards": "ygocraft:cards/sr01.json",
+  "boosters": [
+    "ygocraft:sr01_special"
+  ],
+  "cover_card": 96570609
+}

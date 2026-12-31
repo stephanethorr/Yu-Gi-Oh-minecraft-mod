@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "J1601",
+  "name": {
+    "en": "Weekly Shonen Jump January 2016 membership promotional card"
+  },
+  "release_date": "2016-01-18",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/j1601.json",
+  "boosters": [
+    "ygocraft:j1601_special"
+  ],
+  "cover_card": 52085072
+}

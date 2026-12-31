@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "YGLD",
+  "name": {
+    "en": "Yugi's Legendary Decks"
+  },
+  "release_date": "2015-11-12",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 105,
+  "cards": "ygocraft:cards/ygld.json",
+  "boosters": [
+    "ygocraft:ygld_special"
+  ],
+  "cover_card": 34710660
+}

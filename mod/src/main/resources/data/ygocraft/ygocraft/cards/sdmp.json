@@ -1,0 +1,965 @@
+{
+  "format": 1,
+  "set": "SDMP",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-31",
+  "cards": [
+    {
+      "id": 15146890,
+      "set_number": "SDMP-EN001",
+      "rarity": "common",
+      "name": {
+        "en": "Dragonpulse Magician",
+        "fr": "Magicien Dragonpulsant"
+      },
+      "kind": "monster",
+      "frame": "pendulum",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "spellcaster",
+      "level": 4,
+      "scale": 1,
+      "atk": 1800,
+      "def": 900,
+      "text": {
+        "en": "[ Pendulum Effect ] \nOnce per turn, if you have a \"Magician\" card in your other Pendulum Zone: You can discard 1 Pendulum Monster, then target 1 face-up monster on the field; destroy it.\n\n[ Monster Effect ] \n''This boy magician has the gift of seeing the natural lines of energy that run through the earth, which his people call the Pulse of the Dragon. His exuberance and skill put him in high regard with his mentor, the \"Dragonpit Magician\".''",
+        "fr": "[ Pendulum Effect ] \nOnce per turn, if you have a \"Magician\" card in your other Pendulum Zone: You can discard 1 Pendulum Monster, then target 1 face-up monster on the field; destroy it.\n\n[ Monster Effect ] \nCe garçon magicien a le don de voir les lignes d'énergie naturelles qui courent autour de la terre, que son peuple nomme Pulsations du Dragon. Son exubérance et son talent lui ont valu le respect de son mentor, le \"Magicien Dragonfosse\"."
+      },
+      "image": {
+        "id": 15146890
+      }
+    },
+    {
+      "id": 51531505,
+      "set_number": "SDMP-EN002",
+      "rarity": "common",
+      "name": {
+        "en": "Dragonpit Magician",
+        "fr": "Magicien Dragonfosse"
+      },
+      "kind": "monster",
+      "frame": "pendulum",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "spellcaster",
+      "level": 7,
+      "scale": 8,
+      "atk": 900,
+      "def": 2700,
+      "text": {
+        "en": "[ Pendulum Effect ] \nOnce per turn, if you have a \"Magician\" card in your other Pendulum Zone: You can discard 1 Pendulum Monster, then target 1 Spell/Trap Card on the field; destroy it.\n\n[ Monster Effect ] \n''This gifted magician can awaken the energy stored in the deep places of the earth, known as the Pits of the Dragon. His stoic approach wins him few friends, and he often bends to the desires of his pupil.''",
+        "fr": "[ Pendulum Effect ] \nOnce per turn, if you have a \"Magician\" card in your other Pendulum Zone: You can discard 1 Pendulum Monster, then target 1 Spell/Trap Card on the field; destroy it.\n\n[ Monster Effect ] \nCe talentueux magicien peut éveiller l'énergie conservée dans les profondeurs de la terre, connues comme les Fosses du Dragon. Son attitude stoïque lui a valu quelques amitiés, et il se plie souvent aux désirs de son élève."
+      },
+      "image": {
+        "id": 51531505
+      }
+    },
+    {
+      "id": 88935103,
+      "set_number": "SDMP-EN003",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Nobledragon Magician",
+        "fr": "Magicien Nobledragon"
+      },
+      "kind": "monster",
+      "frame": "pendulum",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "FIRE",
+      "race": "spellcaster",
+      "level": 3,
+      "scale": 5,
+      "atk": 700,
+      "def": 1400,
+      "text": {
+        "en": "[ Pendulum Effect ] \nUnless you have a \"Magician\" card in your other Pendulum Zone, destroy this card.\n\n[ Monster Effect ] \nCannot be used as Synchro Material, except for the Synchro Summon of a Dragon Synchro Monster. If this card is used as Synchro Material, unless all other Synchro Materials are \"Odd-Eyes\" monsters, place this card on the bottom of the Deck. If this card is in your hand or GY: You can target 1 Level 7 or higher \"Odd-Eyes\" monster you control; reduce its Level by 3, and if you do, Special Summon this card.",
+        "fr": "[ Pendulum Effect ] \nUnless you have a \"Magician\" card in your other Pendulum Zone, destroy this card.\n\n[ Monster Effect ] \nNon utilisable comme Matériel Synchro, sauf pour l'Invocation Synchro d'un Monstre Synchro Dragon. Si cette carte est utilisée comme Matériel Synchro, sauf si tous les autres Matériels Synchro sont des monstres \"Yeux Impairs\", placez cette carte au-dessous du Deck. Si cette carte est dans votre main ou Cimetière : vous pouvez cibler 1 monstre \"Yeux Impairs\" de min. Niveau 7 que vous contrôlez ; réduisez son Niveau de 3, et si vous le faites, Invoquez Spécialement cette carte."
+      },
+      "image": {
+        "id": 88935103
+      }
+    },
+    {
+      "id": 14920218,
+      "set_number": "SDMP-EN004",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Oafdragon Magician",
+        "fr": "Magicien Balourdragon"
+      },
+      "kind": "monster",
+      "frame": "pendulum",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "spellcaster",
+      "level": 6,
+      "scale": 2,
+      "atk": 2100,
+      "def": 1400,
+      "text": {
+        "en": "[ Pendulum Effect ] \nIf you have a \"Magician\" card in your other Pendulum Zone: You can add 1 face-up \"Magician\" or \"Odd-Eyes\" Pendulum Monster from your Extra Deck to your hand, except \"Oafdragon Magician\". You can only use this effect of \"Oafdragon Magician\" once per turn.\n\n[ Monster Effect ] \nIf this card is Normal or Special Summoned: You can target 1 \"Magician\" Pendulum Monster or \"Odd-Eyes\" monster in your Graveyard, except \"Oafdragon Magician\"; add it to your hand. You can only use this effect of \"Oafdragon Magician\" once per turn.",
+        "fr": "[ Pendulum Effect ] \nIf you have a \"Magician\" card in your other Pendulum Zone: You can add 1 face-up \"Magician\" or \"Odd-Eyes\" Pendulum Monster from your Extra Deck to your hand, except \"Oafdragon Magician\". You can only use this effect of \"Oafdragon Magician\" once per turn.\n\n[ Monster Effect ] \nSi cette carte est Invoquée Normalement ou Spécialement : vous pouvez cibler 1 Monstre Pendule \"Magicien\" (\"Magicien Balourdragon\" exclu) ou monstre \"Yeux Impairs\" dans votre Cimetière ; ajoutez-le à votre main. Vous ne pouvez utiliser cet effet de \"Magicien Balourdragon\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 14920218
+      }
+    },
+    {
+      "id": 72714461,
+      "set_number": "SDMP-EN005",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Wisdom-Eye Magician",
+        "fr": "Magicien Sage-Oeil"
+      },
+      "kind": "monster",
+      "frame": "pendulum",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "level": 4,
+      "scale": 5,
+      "atk": 1500,
+      "def": 1500,
+      "text": {
+        "en": "[ Pendulum Effect ] \nIf you have a \"Magician\" or \"Performapal\" card in your other Pendulum Zone: You can destroy this card, and if you do, place 1 \"Magician\" Pendulum Monster from your Deck in your Pendulum Zone, except \"Wisdom-Eye Magician\".\n\n[ Monster Effect ] \nYou can discard this card, then target 1 card in your Pendulum Zone, whose current Pendulum Scale is different from its original Pendulum Scale; its Pendulum Scale becomes its original Pendulum Scale until the end of this turn.",
+        "fr": "[ Pendulum Effect ] \nIf you have a \"Magician\" or \"Performapal\" card in your other Pendulum Zone: You can destroy this card, and if you do, place 1 \"Magician\" Pendulum Monster from your Deck in your Pendulum Zone, except \"Wisdom-Eye Magician\".\n\n[ Monster Effect ] \nVous pouvez défausser cette carte, puis ciblez 1 carte dans votre Zone Pendule, dont l'Échelle Pendule actuelle est différente de son Échelle Pendule d'origine ; jusqu'à la fin de ce tour, son Échelle Pendule devient son Échelle Pendule d'origine."
+      },
+      "image": {
+        "id": 72714461
+      }
+    },
+    {
+      "id": 40318957,
+      "set_number": "SDMP-EN006",
+      "rarity": "common",
+      "name": {
+        "en": "Performapal Skullcrobat Joker",
+        "fr": "Potartiste Crânecrobate Arlequin"
+      },
+      "kind": "monster",
+      "frame": "pendulum",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 4,
+      "scale": 8,
+      "atk": 1800,
+      "def": 100,
+      "text": {
+        "en": "[ Pendulum Effect ] \nYou cannot Pendulum Summon monsters, except \"Performapal\" monsters, \"Magician\" Pendulum Monsters, and \"Odd-Eyes\" monsters. This effect cannot be negated.\n\n[ Monster Effect ] \nWhen this card is Normal Summoned: You can add 1 \"Performapal\" monster, \"Magician\" Pendulum Monster, or \"Odd-Eyes\" monster from your Deck to your hand, except \"Performapal Skullcrobat Joker\".",
+        "fr": "[ Pendulum Effect ] \nYou cannot Pendulum Summon monsters, except \"Performapal\" monsters, \"Magician\" Pendulum Monsters, and \"Odd-Eyes\" monsters. This effect cannot be negated.\n\n[ Monster Effect ] \nLorsque cette carte est Invoquée Normalement : vous pouvez ajouter 1 monstre \"Potartiste\" (\"Potartiste Crânecrobate Arlequin\" exclu), Monstre Pendule \"Magicien\" ou monstre \"Yeux Impairs\" depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 40318957
+      }
+    },
+    {
+      "id": 94415058,
+      "set_number": "SDMP-EN007",
+      "rarity": "common",
+      "name": {
+        "en": "Stargazer Magician",
+        "fr": "Magicien Observateur des Étoiles"
+      },
+      "kind": "monster",
+      "frame": "pendulum",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 5,
+      "scale": 1,
+      "atk": 1200,
+      "def": 2400,
+      "text": {
+        "en": "[ Pendulum Effect ] \nIf a Pendulum Monster you control battles, your opponent cannot activate Spell Cards until the end of the Damage Step. Unless you have a \"Magician\" card or \"Odd-Eyes\" card in your other Pendulum Zone, this card's Pendulum Scale becomes 4.\n\n[ Monster Effect ] \nOnce per turn, when exactly 1 other Pendulum Monster you control (and no other cards) is returned to your hand by an opponent's card effect (except during the Damage Step): You can Special Summon 1 monster from your hand with the same name as that returned to the hand.",
+        "fr": "[ Pendulum Effect ] \nIf a Pendulum Monster you control battles, your opponent cannot activate Spell Cards until the end of the Damage Step. Unless you have a \"Magician\" card or \"Odd-Eyes\" card in your other Pendulum Zone, this card's Pendulum Scale becomes 4.\n\n[ Monster Effect ] \nUne fois par tour, lorsqu'exactement 1 autre Monstre Pendule que vous contrôlez (et aucune autre carte) est renvoyé à votre main par un effet de carte de votre adversaire (sauf durant la Damage Step) : vous pouvez Invoquer Spécialement 1 monstre depuis votre main du même nom que celui renvoyé à la main."
+      },
+      "image": {
+        "id": 94415058
+      }
+    },
+    {
+      "id": 20409757,
+      "set_number": "SDMP-EN008",
+      "rarity": "common",
+      "name": {
+        "en": "Timegazer Magician",
+        "fr": "Magicien Observateur du Temps"
+      },
+      "kind": "monster",
+      "frame": "pendulum",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 3,
+      "scale": 8,
+      "atk": 1200,
+      "def": 600,
+      "text": {
+        "en": "[ Pendulum Effect ] \nYou must control no monsters to activate this card. If a Pendulum Monster you control battles, your opponent cannot activate Trap Cards until the end of the Damage Step. Unless you have a \"Magician\" card or \"Odd-Eyes\" card in your other Pendulum Zone, this card's Pendulum Scale becomes 4.\n\n[ Monster Effect ] \nEach turn, the first card(s) in your Pendulum Zone that would be destroyed by an opponent's card effect, is not destroyed.",
+        "fr": "[ Pendulum Effect ] \nYou must control no monsters to activate this card. If a Pendulum Monster you control battles, your opponent cannot activate Trap Cards until the end of the Damage Step. Unless you have a \"Magician\" card or \"Odd-Eyes\" card in your other Pendulum Zone, this card's Pendulum Scale becomes 4.\n\n[ Monster Effect ] \nChaque tour, la ou les premières cartes dans votre Zone Pendule qui vont être détruites par un effet de carte de votre adversaire ne sont pas détruites."
+      },
+      "image": {
+        "id": 20409757
+      }
+    },
+    {
+      "id": 16178681,
+      "set_number": "SDMP-EN009",
+      "rarity": "common",
+      "name": {
+        "en": "Odd-Eyes Pendulum Dragon",
+        "fr": "Dragon Pendule aux Yeux Impairs"
+      },
+      "kind": "monster",
+      "frame": "pendulum",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "level": 7,
+      "scale": 4,
+      "atk": 2500,
+      "def": 2000,
+      "text": {
+        "en": "[ Pendulum Effect ] \nYou can reduce the battle damage you take from an attack involving a Pendulum Monster you control to 0. During your End Phase: You can destroy this card, and if you do, add 1 Pendulum Monster with 1500 or less ATK from your Deck to your hand. You can only use each Pendulum Effect of \"Odd-Eyes Pendulum Dragon\" once per turn.\n\n[ Monster Effect ] \nIf this card battles an opponent's monster, any battle damage this card inflicts to your opponent is doubled.",
+        "fr": "[ Pendulum Effect ] \nYou can reduce the battle damage you take from an attack involving a Pendulum Monster you control to 0. During your End Phase: You can destroy this card, and if you do, add 1 Pendulum Monster with 1500 or less ATK from your Deck to your hand. You can only use each Pendulum Effect of \"Odd-Eyes Pendulum Dragon\" once per turn.\n\n[ Monster Effect ] \nSi cette carte combat un monstre de l'adversaire, les dommages de combat que cette carte inflige à votre adversaire sont doublés."
+      },
+      "image": {
+        "id": 16178681
+      }
+    },
+    {
+      "id": 26270847,
+      "set_number": "SDMP-EN010",
+      "rarity": "common",
+      "name": {
+        "en": "Performapal Silver Claw",
+        "fr": "Griffe d'Argent Potartiste"
+      },
+      "kind": "monster",
+      "frame": "pendulum",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "beast",
+      "level": 4,
+      "scale": 5,
+      "atk": 1800,
+      "def": 800,
+      "text": {
+        "en": "[ Pendulum Effect ] \nAll \"Performapal\" monsters you control gain 300 ATK.\n\n[ Monster Effect ] \nWhen this card declares an attack: All \"Performapal\" monsters you currently control gain 300 ATK, until the end of the Battle Phase.",
+        "fr": "[ Pendulum Effect ] \nAll \"Performapal\" monsters you control gain 300 ATK.\n\n[ Monster Effect ] \nLorsque cette carte déclare une attaque : jusqu'à la fin de la Battle Phase, tous les monstres \"Potartiste\" que vous contrôlez actuellement gagnent 300 ATK."
+      },
+      "image": {
+        "id": 26270847
+      }
+    },
+    {
+      "id": 44364077,
+      "set_number": "SDMP-EN011",
+      "rarity": "common",
+      "name": {
+        "en": "Performapal Salutiger",
+        "fr": "Salutigre Potartiste"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast_warrior",
+      "level": 4,
+      "atk": 1700,
+      "def": 500,
+      "text": {
+        "en": "When this card destroys an opponent's monster by battle and sends it to the Graveyard: You can add 1 \"Performapal\" Pendulum Monster from your Deck to your hand. You can only use this effect of \"Performapal Salutiger\" once per turn.",
+        "fr": "Lorsque cette carte détruit un monstre de votre adversaire au combat et l'envoie au Cimetière : vous pouvez ajouter 1 Monstre Pendule \"Potartiste\" depuis votre Deck à votre main. Vous ne pouvez utiliser cet effet de \"Salutigre Potartiste\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 44364077
+      }
+    },
+    {
+      "id": 91584698,
+      "set_number": "SDMP-EN012",
+      "rarity": "common",
+      "name": {
+        "en": "Performapal Trump Witch",
+        "fr": "Sorciècarte Potartiste"
+      },
+      "kind": "monster",
+      "frame": "pendulum",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 1,
+      "scale": 4,
+      "atk": 100,
+      "def": 100,
+      "text": {
+        "en": "[ Pendulum Effect ] \nOnce per turn: You can Fusion Summon 1 Fusion Monster from your Extra Deck, using monsters you control as Fusion Materials.\n\n[ Monster Effect ] \nYou can Tribute this card; add 1 \"Polymerization\" from your Deck or Graveyard to your hand.",
+        "fr": "[ Pendulum Effect ] \nOnce per turn: You can Fusion Summon 1 Fusion Monster from your Extra Deck, using monsters you control as Fusion Materials.\n\n[ Monster Effect ] \nVous pouvez Sacrifier cette carte ; ajoutez 1 \"Polymérisation\" depuis votre Deck ou Cimetière à votre main."
+      },
+      "image": {
+        "id": 91584698
+      }
+    },
+    {
+      "id": 89189982,
+      "set_number": "SDMP-EN013",
+      "rarity": "common",
+      "name": {
+        "en": "Metaphys Armed Dragon",
+        "fr": "Dragon Armé Métaphysique"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "wyrm",
+      "level": 7,
+      "atk": 2800,
+      "def": 1000,
+      "text": {
+        "en": "Usually visible despite its phantom existence.",
+        "fr": "Généralement visible malgré son existence fantôme."
+      },
+      "image": {
+        "id": 89189982
+      }
+    },
+    {
+      "id": 97940434,
+      "set_number": "SDMP-EN014",
+      "rarity": "common",
+      "name": {
+        "en": "Chaos Hunter",
+        "fr": "Chasseresse du Chaos"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 7,
+      "atk": 2500,
+      "def": 1600,
+      "text": {
+        "en": "When your opponent Special Summons a monster (except during the Damage Step): You can discard 1 card; Special Summon this card from your hand. Your opponent cannot banish cards.",
+        "fr": "Lorsque votre adversaire Invoque Spécialement un monstre (sauf durant la Damage Step) : vous pouvez défausser 1 carte ; Invoquez Spécialement cette carte depuis votre main. Votre adversaire ne peut pas bannir de cartes."
+      },
+      "image": {
+        "id": 97940434
+      }
+    },
+    {
+      "id": 51632798,
+      "set_number": "SDMP-EN015",
+      "rarity": "common",
+      "name": {
+        "en": "Fusilier Dragon, the Dual-Mode Beast",
+        "fr": "Dragon Fusilier, la Bête Bi-Modale"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "machine",
+      "level": 7,
+      "atk": 2800,
+      "def": 2000,
+      "text": {
+        "en": "You can Normal Summon/Set this card without Tributing, but its original ATK and DEF become halved.",
+        "fr": "Vous pouvez Invoquer Normalement ou Poser cette carte sans Sacrifier, mais son ATK et sa DEF d'origine deviennent divisées par deux."
+      },
+      "image": {
+        "id": 51632798
+      }
+    },
+    {
+      "id": 22624373,
+      "set_number": "SDMP-EN016",
+      "rarity": "common",
+      "name": {
+        "en": "Lyla, Lightsworn Sorceress",
+        "fr": "Lyla la Magicienne, Seigneur Lumière"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1700,
+      "def": 200,
+      "text": {
+        "en": "You can target 1 Spell/Trap your opponent controls; this card's battle position cannot be changed until the end of your next turn, also change this card you control from face-up Attack Position to face-up Defense Position, and if you do, destroy that target. Once per turn, during your End Phase: Send the top 3 cards of your Deck to the GY.",
+        "fr": "Vous pouvez cibler 1 Magie/Piège contrôlé par votre adversaire ; la position de combat de cette carte ne peut pas être changée jusqu'à la fin de votre prochain tour, et aussi, changez cette carte en Position d'Attaque face recto que vous contrôlez en Position de Défense face recto, et si vous le faites, détruisez la cible. Une fois par tour, durant votre End Phase : envoyez les 3 cartes du dessus de votre Deck au Cimetière."
+      },
+      "image": {
+        "id": 22624373
+      }
+    },
+    {
+      "id": 97396380,
+      "set_number": "SDMP-EN017",
+      "rarity": "common",
+      "name": {
+        "en": "Fencing Fire Ferret",
+        "fr": "Furet Escrime de Feu"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "beast",
+      "level": 4,
+      "atk": 1700,
+      "def": 600,
+      "text": {
+        "en": "If this card is destroyed and sent to the GY: Target 1 face-up monster your opponent controls; destroy that target, and if you do, inflict 500 damage to your opponent.",
+        "fr": "Si cette carte est détruite et envoyée au Cimetière : ciblez 1 monstre face recto contrôlé par votre adversaire ; détruisez la cible, et si vous le faites, infligez 500 points de dommages à votre adversaire."
+      },
+      "image": {
+        "id": 97396380
+      }
+    },
+    {
+      "id": 62953041,
+      "set_number": "SDMP-EN018",
+      "rarity": "common",
+      "name": {
+        "en": "Inari Fire",
+        "fr": "Inari Feu"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "pyro",
+      "level": 4,
+      "atk": 1500,
+      "def": 200,
+      "text": {
+        "en": "You can only control 1 \"Inari Fire\". If you control a Spellcaster-Type monster, you can Special Summon this card (from your hand). Once per turn, during your next Standby Phase after this face-up card on the field was destroyed by a card effect and sent to the Graveyard: Special Summon it from your Graveyard.",
+        "fr": "Vous ne pouvez contrôler qu'1 \"Inari Feu\". Si vous contrôlez un monstre Magicien, vous pouvez Invoquer Spécialement cette carte (depuis votre main). Une fois par tour, durant votre prochaine Standby Phase après que cette carte face recto sur le Terrain a été détruite par un effet de carte et envoyée au Cimetière : Invoquez-la Spécialement depuis votre Cimetière."
+      },
+      "image": {
+        "id": 62953041
+      }
+    },
+    {
+      "id": 60666820,
+      "set_number": "SDMP-EN019",
+      "rarity": "common",
+      "name": {
+        "en": "Nefarious Archfiend Eater of Nefariousness",
+        "fr": "Infâme Mangeur Archdémon de l'Infâmie"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 4,
+      "atk": 1500,
+      "def": 200,
+      "text": {
+        "en": "You can only control 1 \"Nefarious Archfiend Eater of Nefariousness\". If you control a Spellcaster-Type monster, you can Special Summon this card (from your hand). Once per turn, during your opponent's End Phase, if this card is in your Graveyard: You can target 1 face-up monster you control; destroy it, and if you do, Special Summon this card.",
+        "fr": "Vous ne pouvez contrôler qu'1 \"Infâme Mangeur Archdémon de l'Infâmie\". Si vous contrôlez un monstre Magicien, vous pouvez Invoquer Spécialement cette carte (depuis votre main). Une fois par tour, durant la End Phase de votre adversaire, si cette carte est dans votre Cimetière : vous pouvez cibler 1 monstre face recto que vous contrôlez ; détruisez-le, et si vous le faites, Invoquez Spécialement cette carte."
+      },
+      "image": {
+        "id": 60666820
+      }
+    },
+    {
+      "id": 40894584,
+      "set_number": "SDMP-EN020",
+      "rarity": "common",
+      "name": {
+        "en": "Jigabyte",
+        "fr": "Jigabyte"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "reptile",
+      "level": 4,
+      "atk": 1500,
+      "def": 200,
+      "text": {
+        "en": "You can only control 1 \"Jigabyte\". If you control a Spellcaster-Type monster, you can Special Summon this card (from your hand). When this card is destroyed by battle or card effect and sent to the Graveyard: You can Special Summon 1 monster with 1500 ATK and 200 DEF from your Deck, except \"Jigabyte\".",
+        "fr": "Vous ne pouvez contrôler qu'1 \"Jigabyte\". Si vous contrôlez un monstre Magicien, vous pouvez Invoquer Spécialement cette carte (depuis votre main). Lorsque cette carte est détruite au combat ou par un effet de carte, et envoyée au Cimetière : vous pouvez Invoquer Spécialement 1 monstre avec 1500 ATK/200 DEF (\"Jigabyte\" exclu) depuis votre Deck."
+      },
+      "image": {
+        "id": 40894584
+      }
+    },
+    {
+      "id": 25259669,
+      "set_number": "SDMP-EN021",
+      "rarity": "common",
+      "name": {
+        "en": "Goblindbergh",
+        "fr": "Gobelindbergh"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1400,
+      "def": 0,
+      "text": {
+        "en": "When this card is Normal Summoned: You can Special Summon 1 Level 4 or lower monster from your hand, also, after that, change this card to Defense Position.",
+        "fr": "Lorsque cette carte est Invoquée Normalement : vous pouvez Invoquer Spécialement 1 monstre de max. Niveau 4 depuis votre main, et aussi, après ça, changez cette carte en Position de Défense."
+      },
+      "image": {
+        "id": 25259669
+      }
+    },
+    {
+      "id": 90508760,
+      "set_number": "SDMP-EN022",
+      "rarity": "common",
+      "name": {
+        "en": "X-Saber Airbellum",
+        "fr": "Airbel, Sabre X"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 3,
+      "atk": 1600,
+      "def": 200,
+      "text": {
+        "en": "If this card inflicts battle damage to your opponent by a direct attack: Discard 1 random card from your opponent's hand.",
+        "fr": "Si cette carte inflige des dommages de combat à votre adversaire par une attaque directe : défaussez 1 carte au hasard à votre adversaire."
+      },
+      "image": {
+        "id": 90508760
+      }
+    },
+    {
+      "id": 36750412,
+      "set_number": "SDMP-EN023",
+      "rarity": "common",
+      "name": {
+        "en": "Magna Drago",
+        "fr": "Dragon Magma"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "FIRE",
+      "race": "dragon",
+      "level": 2,
+      "atk": 1400,
+      "def": 600,
+      "text": {
+        "en": "If this card inflicts battle damage to your opponent: It gains 200 ATK.",
+        "fr": "Si cette carte inflige des dommages de combat à votre adversaire, elle gagne 200 d'ATK."
+      },
+      "image": {
+        "id": 36750412
+      }
+    },
+    {
+      "id": 58695102,
+      "set_number": "SDMP-EN024",
+      "rarity": "common",
+      "name": {
+        "en": "Re-Cover",
+        "fr": "Re-Couvrement"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "EARTH",
+      "race": "psychic",
+      "level": 1,
+      "atk": 700,
+      "def": 300,
+      "text": {
+        "en": "If this card is in the Graveyard and your opponent has 5 or more cards in their Extra Deck than you do: You can pay 2000 LP; Special Summon this card, but banish it when it leaves the field. You can only use this effect of \"Re-Cover\" once per turn.",
+        "fr": "Si cette carte est dans le Cimetière et que votre adversaire a min. 5 cartes de plus dans son Extra Deck que vous : vous pouvez payer 2000 LP ; Invoquez Spécialement cette carte, mais bannissez-la lorsqu'elle quitte le Terrain. Vous ne pouvez utiliser cet effet de \"Re-Couvrement\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 58695102
+      }
+    },
+    {
+      "id": 27813661,
+      "set_number": "SDMP-EN025",
+      "rarity": "common",
+      "name": {
+        "en": "Sky Iris",
+        "fr": "Iris Céleste"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "Your opponent cannot target \"Magician\", \"Performapal\", or \"Odd-Eyes\" cards in your Pendulum Zones with card effects. You can target 1 other face-up card you control; destroy it, and if you do, add 1 \"Odd-Eyes\" card from your Deck to your hand. You can only use this effect of \"Sky Iris\" once per turn.",
+        "fr": "Votre adversaire ne peut pas cibler de cartes \"Magicien\", \"Potartiste\" ou \"Yeux Impairs\" dans vos Zones Pendule avec des effets de carte. Vous pouvez cibler 1 autre carte face recto que vous contrôlez ; détruisez-la, et si vous le faites, ajoutez 1 carte \"Yeux Impairs\" depuis votre Deck à votre main. Vous ne pouvez utiliser cet effet de \"Iris Céleste\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 27813661
+      }
+    },
+    {
+      "id": 53208660,
+      "set_number": "SDMP-EN026",
+      "rarity": "common",
+      "name": {
+        "en": "Pendulum Call",
+        "fr": "Appel Pendule"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Discard 1 card; add 2 \"Magician\" Pendulum Monsters with different names from your Deck to your hand, also, until the end of your opponent's next turn after this card resolves, \"Magician\" cards in your Pendulum Zones cannot be destroyed by card effects. You can only activate 1 \"Pendulum Call\" per turn. You cannot activate this card if you activated a \"Magician\" monster's Pendulum Effect this turn.",
+        "fr": "Défaussez 1 carte ; ajoutez 2 Monstres Pendule \"Magicien\" de noms différents depuis votre Deck à votre main, et aussi, jusqu'à la fin du prochain tour de votre adversaire après la résolution de cette carte, les cartes \"Magicien\" dans vos Zones Pendule ne peuvent pas être détruites par des effets de carte. Vous ne pouvez activer qu'1 \"Appel Pendule\" par tour. Vous ne pouvez pas activer cette carte si vous avez activé un Effet Pendule de monstre \"Magicien\" ce tour."
+      },
+      "image": {
+        "id": 53208660
+      }
+    },
+    {
+      "id": 69982329,
+      "set_number": "SDMP-EN027",
+      "rarity": "common",
+      "name": {
+        "en": "Pendulum Shift",
+        "fr": "Transfert Pendule"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Target 1 card in either player's Pendulum Zone and declare a Pendulum Scale from 1 to 10; this turn, that card becomes that Pendulum Scale.",
+        "fr": "Ciblez 1 carte dans la Zone Pendule d'un joueur et déclarez une Échelle Pendule de 1 à 10 ; ce tour, la carte devient de cette Échelle Pendule."
+      },
+      "image": {
+        "id": 69982329
+      }
+    },
+    {
+      "id": 74926274,
+      "set_number": "SDMP-EN028",
+      "rarity": "common",
+      "name": {
+        "en": "Pendulum Rising",
+        "fr": "Ascension Pendule"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Send 1 monster you control to the Graveyard; Special Summon from your Deck, 1 Pendulum Monster with the same Level as the sent monster's original Level, but destroy it during the End Phase. You can only activate 1 \"Pendulum Rising\" per turn.",
+        "fr": "Envoyez 1 monstre que vous contrôlez au Cimetière ; Invoquez Spécialement 1 Monstre Pendule depuis votre Deck du même Niveau que le Niveau d'origine du monstre envoyé, mais détruisez-le durant la End Phase. Vous ne pouvez activer qu'1 \"Ascension Pendule\" par tour."
+      },
+      "image": {
+        "id": 74926274
+      }
+    },
+    {
+      "id": 45725480,
+      "set_number": "SDMP-EN029",
+      "rarity": "common",
+      "name": {
+        "en": "Sacred Sword of Seven Stars",
+        "fr": "Épée Sacrée des Sept Étoiles"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Banish 1 Level 7 monster from your hand or face-up from your side of the field; draw 2 cards. You can only activate 1 \"Sacred Sword of Seven Stars\" per turn.",
+        "fr": "Bannissez 1 monstre de Niveau 7 depuis votre main ou Terrain face recto ; piochez 2 cartes. Vous ne pouvez activer qu'1 \"Épée Sacrée des Sept Étoiles\" par tour."
+      },
+      "image": {
+        "id": 45725480
+      }
+    },
+    {
+      "id": 79816536,
+      "set_number": "SDMP-EN030",
+      "rarity": "common",
+      "name": {
+        "en": "Summoner's Art",
+        "fr": "Habileté de l'Invocateur"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Add 1 Level 5 or higher Normal Monster from your Deck to your hand.",
+        "fr": "Ajoutez 1 Monstre Normal de min. Niveau 5 depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 79816536
+      }
+    },
+    {
+      "id": 5318639,
+      "set_number": "SDMP-EN031",
+      "rarity": "common",
+      "name": {
+        "en": "Mystical Space Typhoon",
+        "fr": "Typhon d'Espace Mystique"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Target 1 Spell/Trap on the field; destroy that target.",
+        "fr": "Ciblez 1 Magie/Piège sur le Terrain ; détruisez la cible."
+      },
+      "image": {
+        "id": 5318639
+      }
+    },
+    {
+      "id": 73915051,
+      "set_number": "SDMP-EN032",
+      "rarity": "common",
+      "name": {
+        "en": "Scapegoat",
+        "fr": "Bouc Émissaire"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Special Summon 4 \"Sheep Tokens\" (Beast/EARTH/Level 1/ATK 0/DEF 0) in Defense Position. They cannot be Tributed for a Tribute Summon. You cannot Summon other monsters the turn you activate this card (but you can Normal Set).",
+        "fr": "Invoquez Spécialement 4 \"Jeton Mouton\" (Bête/TERRE/Niveau 1/ATK 0/DEF 0) en Position de Défense. Ils ne peuvent pas être Sacrifiés pour une Invocation Sacrifice. Vous ne pouvez pas Invoquer d'autres monstres le tour où vous activez cette carte (mais vous pouvez Poser Normalement)."
+      },
+      "image": {
+        "id": 73915051
+      }
+    },
+    {
+      "id": 96864811,
+      "set_number": "SDMP-EN033",
+      "rarity": "common",
+      "name": {
+        "en": "Forbidden Dress",
+        "fr": "Tenue Interdite"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Target 1 face-up monster on the field; until the end of this turn, that target loses 600 ATK, but cannot be targeted or destroyed by other card effects.",
+        "fr": "Ciblez 1 monstre face recto sur le Terrain ; jusqu'à la fin de ce tour, la cible perd 600 ATK, mais elle ne peut être ni ciblée ni détruite par d'autres effets de carte."
+      },
+      "image": {
+        "id": 96864811
+      }
+    },
+    {
+      "id": 24094653,
+      "set_number": "SDMP-EN034",
+      "rarity": "common",
+      "name": {
+        "en": "Polymerization",
+        "fr": "Polymérisation"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Fusion Summon 1 Fusion Monster from your Extra Deck, using monsters from your hand or field as Fusion Material.",
+        "fr": "Invoquez par Fusion 1 Monstre Fusion depuis votre Extra Deck, en utilisant des monstres depuis votre main ou Terrain comme Matériel Fusion."
+      },
+      "image": {
+        "id": 24094653
+      }
+    },
+    {
+      "id": 73628505,
+      "set_number": "SDMP-EN035",
+      "rarity": "common",
+      "name": {
+        "en": "Terraforming",
+        "fr": "Terra Formation"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Add 1 Field Spell from your Deck to your hand.",
+        "fr": "Ajoutez 1 Magie de Terrain depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 73628505
+      }
+    },
+    {
+      "id": 76660409,
+      "set_number": "SDMP-EN036",
+      "rarity": "common",
+      "name": {
+        "en": "Pendulum Back",
+        "fr": "Retour du Pendule"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "If you have 2 cards in your Pendulum Zones: Target 2 monsters in your Graveyard, each with a Level between (exclusive) the Pendulum Scales of the cards in your Pendulum Zones; add them to your hand.",
+        "fr": "Si vous avez 2 cartes dans vos Zones Pendule : ciblez 2 monstres dans votre Cimetière, chacun avec un Niveau entre les Échelles Pendule (exclues) des cartes dans vos Zones Pendule ; ajoutez-les à votre main."
+      },
+      "image": {
+        "id": 76660409
+      }
+    },
+    {
+      "id": 84298614,
+      "set_number": "SDMP-EN037",
+      "rarity": "common",
+      "name": {
+        "en": "Powerful Rebirth",
+        "fr": "Puissante Renaissance"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Activate this card by targeting 1 Level 4 or lower monster in your GY; Special Summon that target. Increase its Level by 1 and ATK and DEF by 100. When that monster is destroyed, destroy this card.",
+        "fr": "Activez cette carte en ciblant 1 monstre de max. Niveau 4 dans votre Cimetière ; Invoquez Spécialement la cible. Augmentez son Niveau de 1 et son ATK/DEF de 100. Lorsque le monstre est détruit, détruisez cette carte."
+      },
+      "image": {
+        "id": 84298614
+      }
+    },
+    {
+      "id": 29616929,
+      "set_number": "SDMP-EN038",
+      "rarity": "common",
+      "name": {
+        "en": "Traptrix Trap Hole Nightmare",
+        "fr": "Trappe Cauchemar Traptrix"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When a monster that was Special Summoned this turn activates its effect on your opponent's field: Negate that effect, and if you do, destroy that card.",
+        "fr": "Lorsqu'un monstre qui a été Invoqué Spécialement ce tour active son effet sur le Terrain de votre adversaire : annulez l'effet, et si vous le faites, détruisez la carte."
+      },
+      "image": {
+        "id": 29616929
+      }
+    },
+    {
+      "id": 53582587,
+      "set_number": "SDMP-EN039",
+      "rarity": "common",
+      "name": {
+        "en": "Torrential Tribute",
+        "fr": "Hommage Torrentiel"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When a monster(s) is Summoned: Destroy all monsters on the field.",
+        "fr": "Lorsqu'un ou plusieurs monstres sont Invoqués : détruisez tous les monstres sur le Terrain."
+      },
+      "image": {
+        "id": 53582587
+      }
+    },
+    {
+      "id": 54974237,
+      "set_number": "SDMP-EN040",
+      "rarity": "common",
+      "name": {
+        "en": "Eradicator Epidemic Virus",
+        "fr": "Virus Épidémique d'Éradication"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Tribute 1 DARK monster with 2500 or more ATK, and declare 1 type of card (Spell or Trap); look at your opponent's hand, all Spells/Traps they control, and all cards they draw until the end of their 3rd turn after this card's activation, and destroy all cards of that declared type.",
+        "fr": "Sacrifiez 1 monstre TÉNÈBRES avec min. 2500 ATK, et déclarez 1 type de carte (Magie ou Piège) ; regardez la main de votre adversaire, tous les Magies/Pièges qu'il contrôle et toutes les cartes qu'il pioche jusqu'à la fin de son 3e tour après activation de cette carte, et détruisez toutes les cartes du type déclaré."
+      },
+      "image": {
+        "id": 54974237
+      }
+    },
+    {
+      "id": 80696379,
+      "set_number": "SDMP-EN041",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Odd-Eyes Meteorburst Dragon",
+        "fr": "Dragon Météorimpact aux Yeux Impairs"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "dragon",
+      "level": 7,
+      "atk": 2500,
+      "def": 2000,
+      "text": {
+        "en": "1 Tuner + 1+ non-Tuner monsters\nWhen this card is Special Summoned: You can target 1 card in your Pendulum Zone; Special Summon it, also this card cannot attack for the rest of this turn. You can only use this effect of \"Odd-Eyes Meteorburst Dragon\" once per turn. Monsters in your opponent's possession cannot activate their effects during the Battle Phase.",
+        "fr": "1 Syntoniseur + 1+ monstre non-Syntoniseur\nLorsque cette carte est Invoquée Spécialement : vous pouvez cibler 1 carte dans votre Zone Pendule ; Invoquez-la Spécialement, et aussi, cette carte ne peut pas attaquer le reste de ce tour. Vous ne pouvez utiliser cet effet de \"Dragon Météorimpact aux Yeux Impairs\" qu'une fois par tour. Les monstres possédés par votre adversaire ne peuvent pas activer leurs effets durant la Battle Phase."
+      },
+      "image": {
+        "id": 80696379
+      }
+    },
+    {
+      "id": 16691074,
+      "set_number": "SDMP-EN042",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Odd-Eyes Absolute Dragon",
+        "fr": "Dragon Suprême aux Yeux Impairs"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "dragon",
+      "rank": 7,
+      "atk": 2800,
+      "def": 2500,
+      "text": {
+        "en": "2 Level 7 monsters\r\nWhen any player's monster declares an attack: You can detach 1 material from this card; negate the attack, then you can Special Summon 1 \"Odd-Eyes\" monster from your hand or GY. If this Xyz Summoned card is sent to the GY: You can Special Summon 1 \"Odd-Eyes\" monster from your Extra Deck, except \"Odd-Eyes Absolute Dragon\". You can only use each effect of \"Odd-Eyes Absolute Dragon\" once per turn.",
+        "fr": "2 monstres de Niveau 7\nLorsque le monstre d'un joueur déclare une attaque : vous pouvez détacher 1 Matériel de cette carte ; annulez l'attaque, puis vous pouvez Invoquer Spécialement 1 monstre \"Yeux Impairs\" depuis votre main ou Cimetière. Si cette carte Invoquée par Xyz est envoyée au Cimetière : vous pouvez Invoquer Spécialement 1 monstre \"Yeux Impairs\" (\"Dragon Suprême aux Yeux Impairs\" exclu) depuis votre Extra Deck. Vous ne pouvez utiliser chaque effet de \"Dragon Suprême aux Yeux Impairs\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 16691074
+      }
+    },
+    {
+      "id": 1516510,
+      "materials": [
+        16178681
+      ],
+      "set_number": "SDMP-EN043",
+      "rarity": "common",
+      "name": {
+        "en": "Rune-Eyes Pendulum Dragon",
+        "fr": "Dragon Pendule aux Yeux Runiques"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "level": 8,
+      "atk": 3000,
+      "def": 2000,
+      "text": {
+        "en": "\"Odd-Eyes Pendulum Dragon\" + 1 Spellcaster-Type monster\r\nIf this card was Fusion Summoned using a Pendulum Summoned monster(s) on the field as Fusion Material, it is unaffected by your opponent's card effects this turn. Apply the appropriate effect, depending on the original Level of the monster used as Fusion Material that was not \"Odd-Eyes Pendulum Dragon\".\r\n● Level 4 or lower: This card can make up to 2 attacks on monsters during each Battle Phase.\r\n● Level 5 or higher: This card can make up to 3 attacks on monsters during each Battle Phase.",
+        "fr": "\"Dragon Pendule aux Yeux Impairs\" + 1 monstre de Type Magicien\nSi cette carte a été Invoquée par Fusion en utilisant un ou plusieurs monstres Invoqués par Pendulation sur le Terrain comme Matériels de Fusion, elle n'est pas affectée par des effets de carte de votre adversaire ce tour. Appliquez l'effet approprié, selon le Niveau d'origine du monstre utilisé comme Matériel de Fusion qui n'était pas \"Dragon Pendule aux Yeux Impairs\".\n●Max. Niveau 4 : Durant chaque Battle Phase, cette carte peut faire max. 2 attaques sur des monstres.\n●Min. Niveau 5 : Durant chaque Battle Phase, cette carte peut faire max. 3 attaques sur des monstres."
+      },
+      "image": {
+        "id": 1516510
+      }
+    }
+  ]
+}

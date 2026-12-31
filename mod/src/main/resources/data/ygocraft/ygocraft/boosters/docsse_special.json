@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Dimension of Chaos: Special Edition"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "DOCSSE"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "super_rare": 6
+      }
+    }
+  ],
+  "cover_card": 1686814,
+  "image_url": "https://images.ygoprodeck.com/images/sets/DOCS.jpg"
+}
