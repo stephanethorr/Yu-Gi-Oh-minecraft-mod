@@ -35,7 +35,9 @@ class GraveActivationTest {
                     || effects.stream().anyMatch(e -> (e.type() == EffectType.IGNITION || e.type() == EffectType.QUICK)
                             && e.key().startsWith("grave_"))
                     // Void Seer : remplacement « à la place », demandé par le moteur au moment de la destruction
-                    || effects.stream().anyMatch(e -> e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.BANISH_SELF_INSTEAD_OF_EFFECT);
+                    || effects.stream().anyMatch(e -> e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.BANISH_SELF_INSTEAD_OF_EFFECT)
+                    // Phantom Knights' Spear : « you can banish this card from your GY instead » contre l'adversaire, idem
+                    || effects.stream().anyMatch(e -> e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.BANISH_FROM_GRAVE_TO_GUARD_VS_OPPONENT);
             if (!reachable) missing.add(c.name() + " : " + effects.stream().map(EffectDefinition::key).toList());
         }
         assertTrue(checked > 20, "le motif ne trouve plus les cartes : " + checked);
