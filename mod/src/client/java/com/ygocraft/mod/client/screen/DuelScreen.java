@@ -452,7 +452,14 @@ public final class DuelScreen extends Screen {
         return duel.view().markersOf(uid).stream().anyMatch(m -> m.key().equals(key));
     }
 
+    /** Nom actuel d'une carte renommée, dans la langue des cartes quand la carte de ce nom est connue. */
+    private Component renamed(DuelView.Marker m) {
+        CardInfo info = m.value() == 0 ? null : info(m.value());
+        return Component.literal(info != null ? info.name() : m.key().substring(DuelView.Marker.RENAMED.length()));
+    }
+
     private static String shortMarker(DuelView.Marker m) {
+        if (m.key().startsWith(DuelView.Marker.RENAMED)) return "\u270E";
         return switch (m.key()) {
             case DuelView.Marker.TURNS_LEFT -> m.value() + "T";
             case DuelView.Marker.NO_ATTACK_UNTIL -> "\u2694T" + m.value();
@@ -497,7 +504,9 @@ public final class DuelScreen extends Screen {
     private List<Component> markerLines(int uid) {
         DuelView v = duel.view();
         if (v == null) return List.of();
-        return shownMarkers(v, uid).stream().map(m -> (Component) Component.translatable("ygocraft.ui.marker." + m.key(), markerValue(m))).toList();
+        return shownMarkers(v, uid).stream().map(m -> (Component) (m.key().startsWith(DuelView.Marker.RENAMED)
+                ? Component.translatable("ygocraft.ui.marker.renamed", renamed(m))
+                : Component.translatable("ygocraft.ui.marker." + m.key(), markerValue(m)))).toList();
     }
 
     /** Valeur affichée : le nom du Type déclaré (The Regulation of Tribe…), sinon le nombre. */
@@ -848,7 +857,9 @@ public final class DuelScreen extends Screen {
             g.pose().popMatrix();
             y += 11;
         }
-        y = wrap(g, Component.literal(info.name()), x, y, textW, GOLD) + 2;
+        Component title = duel.view() == null ? null : duel.view().markersOf(uid).stream()
+                .filter(m -> m.key().startsWith(DuelView.Marker.RENAMED)).map(this::renamed).findFirst().orElse(null);
+        y = wrap(g, title != null ? title : Component.literal(info.name()), x, y, textW, GOLD) + 2;
         Component type = asMonster
                 ? Component.translatable("xyz".equals(info.subtype()) ? "ygocraft.ui.rank" : "ygocraft.ui.level", live != null ? currentLevel(live, info) : info.level()).append(" ").append(CardDetailPanel.trait("attribute", shownAttribute)).append(" ")
                         .append(CardDetailPanel.trait("race", shownRace)).append(" [").append(CardDetailPanel.subtype(info)).append("]").append(info.tuner()

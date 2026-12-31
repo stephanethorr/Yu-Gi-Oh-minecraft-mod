@@ -8605,6 +8605,13 @@ public final class DuelEngine {
         for (int p = 0; p < 2; p++)
             for (CardInstance c : state.player(p).pendulumScales())
                 out.add(new DuelView.Marker(c.uid, DuelView.Marker.PENDULUM_SCALE, scaleOf(c)));
+        for (CardInstance c : state.allCards()) {                      // Infernoid Decatron, « Umi »… : le nom ACTUEL (public : face recto)
+            if (!c.isFaceUp() || !(c.zone().isOnField() || c.zone() == ZoneType.GRAVEYARD)) continue;
+            String name = com.ygocraft.engine.effect.Filters.nameOf(c);
+            if (!name.equals(c.data.name()))
+                out.add(new DuelView.Marker(c.uid, DuelView.Marker.RENAMED + name, (int) state.allCards().stream()
+                        .filter(m -> m.data.name().equals(name)).mapToLong(m -> m.data.art()).findFirst().orElse(0)));
+        }
         if (viewer == state.turnPlayer() && state.phase().isMain())
             for (int uid : pendulumCandidates(viewer)) out.add(new DuelView.Marker(uid, DuelView.Marker.PENDULUM_SUMMONABLE, 1));
         if (viewer != DuelView.SPECTATOR) {                             // ce que l'écran ne doit pas deviner d'après le texte

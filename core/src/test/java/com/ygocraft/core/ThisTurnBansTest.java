@@ -39,4 +39,20 @@ class ThisTurnBansTest {
         k.act(0, pot);
         assertEquals(java.util.List.of(other.uid), k.highlighted(1, trap), "le monstre de Dark Fusion ne brille pas");
     }
+
+    @Test
+    void renamedCardShowsItsCurrentNameToBothPlayers() {
+        Bp01WireKit k = Bp01WireKit.turn(3);
+        CardInstance wall = k.mon("Mystical Elf", 0), down = k.mon("Beaver Warrior", 1, TdgsKit.DOWN);
+        wall.setNameOverride("Beaver Warrior");
+        down.setNameOverride("Mystical Elf");
+        k.sync();
+        for (int p = 0; p < 2; p++) {
+            var names = k.w.view[p].markers().stream().filter(m -> m.key().startsWith(com.ygocraft.engine.state.DuelView.Marker.RENAMED)).toList();
+            assertEquals(1, names.size(), "la carte face verso ne dit rien");
+            assertEquals(wall.uid, names.getFirst().uid());
+            assertEquals("renamed:Beaver Warrior", names.getFirst().key());
+            assertEquals(down.data.art(), names.getFirst().value());
+        }
+    }
 }

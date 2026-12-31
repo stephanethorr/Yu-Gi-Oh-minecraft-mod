@@ -1795,6 +1795,7 @@
   "ygocraft.ui.action.materials": "Voir les Matériels",
   "ygocraft.ui.pile.materials": "Matériels Xyz (%s)",
   "ygocraft.ui.marker.materials": "Matériels Xyz : %s",
+  "ygocraft.ui.marker.renamed": "Nom actuel : %s",
   "ygocraft.select.detach": "Coût : choisissez le Matériel à détacher",
   "ygocraft.ui.action.xyz": "Invocation Xyz",
   "ygocraft.select.peek_bottom": "Carte à placer au-dessous du Deck adverse",
