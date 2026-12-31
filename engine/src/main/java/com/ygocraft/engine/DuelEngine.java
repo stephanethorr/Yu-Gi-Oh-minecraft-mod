@@ -1519,6 +1519,13 @@ public final class DuelEngine {
         return mats.stream().noneMatch(c -> restricted(c, EffectParts.RestrictionKind.CANNOT_BE_XYZ_MATERIAL));   // Elfuria
     }
 
+    private final Map<Integer, int[]> rankAsLevel = new HashMap<>();      // Xiangke Magician : uid → {incarnation, tour}
+
+    private int xyzLevelOf(CardInstance c) {
+        int[] r = rankAsLevel.get(c.uid);
+        return r != null && r[0] == c.incarnation() && r[1] == state.turnNumber() ? c.rank() : effectiveLevel(c);
+    }
+
     private boolean xyzFits(CardInstance m, List<CardInstance> mats) {
         if (!xyzUsable(mats) || rankUpOnlyFrom(m.data) != null) return false;
         if (!xyzMaterialsAllowed(m, mats)) return false;
@@ -1528,7 +1535,7 @@ public final class DuelEngine {
         if (line != null && line.qualifier().equals(com.ygocraft.engine.summon.MaterialRules.SAME_RANK_QUALIFIER))
             return com.ygocraft.engine.summon.MaterialRules.xyz(m.data, mats.stream().map(c -> c.data).toList(),
                     mats.stream().map(CardInstance::rank).toList());
-        return xyzLevels(m, mats, new ArrayList<>(mats.stream().map(this::effectiveLevel).toList()), 0);
+        return xyzLevels(m, mats, new ArrayList<>(mats.stream().map(this::xyzLevelOf).toList()), 0);
     }
 
     /** Les Niveaux actuels ; Star Drawing peut aussi compter comme Niveau 5. */
@@ -1607,6 +1614,7 @@ public final class DuelEngine {
             if (c == null || c.zone() != ZoneType.MONSTER_ZONE && !ctx.isUnionEquipped(c)
                     || c.controller() != player && !(either && c.isFaceUp())) return E_MATERIALS;
             if (com.ygocraft.engine.summon.MaterialRules.neverFusionMaterial(c.data)) return E_MATERIALS;   // Tygerius
+            if (!com.ygocraft.engine.summon.MaterialRules.allowedAsMaterialFor(m.data, c.data)) return E_MATERIALS;   // Luster Pendulum
             if (restricted(c, EffectParts.RestrictionKind.CANNOT_BE_FUSION_MATERIAL)) return E_MATERIALS;   // Magicalized Duston Mop
             mats.add(c);
         }
@@ -5348,6 +5356,7 @@ public final class DuelEngine {
         if (src != null && player != src.controller() && pendingAttack != null && pendingAttack[0] == sourceUid      // Submarineroid
                 && pendingAttack[1] == Action.DeclareAttack.DIRECT && restricted(src, EffectParts.RestrictionKind.DIRECT_ATTACK_DAMAGE_IS_ORIGINAL_ATK)) amount = originalAtk(src);
         if (pendingAttack != null) amount *= battleDamageFactor(player, sourceUid);
+        if (shruggedOff(player, amount)) return;                                // Trapeze Magician
         int victim = -1;                                    // monstre du joueur blessé dans ce combat (-1 : attaque directe)
         if (pendingAttack != null) victim = pendingAttack[0] == sourceUid ? pendingAttack[1] : pendingAttack[0];
         if (victim == Action.DeclareAttack.DIRECT) victim = -1;
@@ -6718,6 +6727,13 @@ public final class DuelEngine {
         return c.zone() == ZoneType.GRAVEYARD && !c.data.isExtraDeck() && ruleActive(EffectParts.RestrictionKind.GRAVEYARD_TO_DECK_BANISHED) && !noBanishing();
     }
 
+    /** « You never take damage if the amount is less than or equal to this card's ATK » (Performage Trapeze Magician). */
+    private boolean shruggedOff(int player, int amount) {
+        var kind = EffectParts.RestrictionKind.CONTROLLER_TAKES_NO_DAMAGE_UP_TO_ATK;
+        return amount > 0 && state.player(player).monsters().stream().anyMatch(m -> m.isFaceUp() && mayDeclare(m, kind)
+                && !effectsNegated(m) && hasOwnRule(m, kind) && amount <= effectiveAtk(m));
+    }
+
     private boolean damageBlocked(int player, CardInstance src, boolean battle) {
         if (ruleOfOpponentOf(player, EffectParts.RestrictionKind.OPPONENT_TAKES_NO_DAMAGE)) return true;
         for (Object[] f : floatingRestrictions)                       // « your opponent takes no damage this turn » (A Wild Monster Appears!)
@@ -7478,6 +7494,7 @@ public final class DuelEngine {
         if (restricted(atk, EffectParts.RestrictionKind.NO_BATTLE_DAMAGE_FROM)) out[defender] = 0;   // Tornado Wall
         if (restricted(atk, EffectParts.RestrictionKind.OPPONENT_TAKES_NO_DAMAGE_FROM)) out[defender] = 0;          // Neos Knight
         if (def != null && restricted(def, EffectParts.RestrictionKind.OPPONENT_TAKES_NO_DAMAGE_FROM)) out[attacker] = 0;
+        for (int p = 0; p < 2; p++) if (shruggedOff(p, out[p])) out[p] = 0;
         return out;
     }
 
@@ -10848,6 +10865,7 @@ public final class DuelEngine {
             if (damageBecomesCounter(player)) return;
             if (halvedEffectDamage[player] == state.turnNumber()) amount = (amount + 1) / 2;
             for (int n = activeRules(EffectParts.RestrictionKind.HALVE_EFFECT_DAMAGE); n > 0; n--) amount /= 2;   // Ghostrick Mansion
+            if (shruggedOff(player, amount)) return;
             if (effectDamageTurn != state.turnNumber()) { effectDamageTurn = state.turnNumber(); effectDamageCount[0] = effectDamageCount[1] = 0; }
             effectDamageCount[player]++;
             events.add(new DuelEvent.EffectDamage(player, amount, source == null ? -1 : source.uid));
@@ -11169,6 +11187,18 @@ public final class DuelEngine {
             if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp() || shielded(c)) return;
             silentMutation = true;
             setFinal(c, value, true, lastTurn);
+        }
+
+        @Override public void setRankThisTurn(CardInstance c, int n) {
+            if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp() || shielded(c)) return;
+            silentMutation = true;
+            c.setRankThisTurn(n);
+        }
+
+        @Override public void useRankAsXyzLevelThisTurn(CardInstance c) {
+            if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp() || shielded(c)) return;
+            silentMutation = true;
+            rankAsLevel.put(c.uid, new int[]{c.incarnation(), state.turnNumber()});
         }
 
         @Override public void reduceRank(CardInstance c, int n) {

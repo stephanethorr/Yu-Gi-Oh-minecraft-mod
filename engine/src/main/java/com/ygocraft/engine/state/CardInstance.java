@@ -41,6 +41,7 @@ public final class CardInstance {
     private int atkModifier;
     private int defModifier;
     private int rankLoss;                  // Yellow-Bellied Oni
+    private int rankSet, rankLossBefore;   // Xiangsheng : « Rank becomes equal to … » jusqu'à la fin du tour
     /** ATK d'origine remplacées par des effets (Adhesion Trap Hole…) : la dernière l'emporte ; perdues avec l'incarnation. */
     private final List<int[]> originalAtk = new ArrayList<>();
     private final List<int[]> originalDef = new ArrayList<>();
@@ -203,10 +204,12 @@ public final class CardInstance {
     public void removeOriginal(int[] entry) { originalAtk.remove(entry); originalDef.remove(entry); }
     public int[] setOriginalDef(int value) { int[] e = {Math.max(0, value)}; originalDef.add(e); return e; }
     /** Retournée face verso par un effet : les modifications d'ATK/DEF qui s'appliquaient à elle sont perdues. */
-    public void clearStatModifiers() { atkModifier = 0; defModifier = 0; rankLoss = 0; }
+    public void clearStatModifiers() { atkModifier = 0; defModifier = 0; rankLoss = 0; rankSet = 0; rankLossBefore = 0; }
     /** Rang actuel d'un Monstre Xyz (0 sinon). */
-    public int rank() { return data.isMonster() && data.monster().isXyz() ? Math.max(1, data.monster().rank() - rankLoss) : 0; }
-    public boolean rankReduced() { return rankLoss > 0; }
+    public int rank() { return data.isMonster() && data.monster().isXyz() ? Math.max(1, (rankSet > 0 ? rankSet : data.monster().rank()) - rankLoss) : 0; }
+    public boolean rankReduced() { return rankLoss > 0 || rankSet > 0; }
+    /** Le Rang devient {@code n} jusqu'à la fin du tour (les réductions déjà là sont écrasées, puis reviennent). */
+    public void setRankThisTurn(int n) { if (rankSet == 0) rankLossBefore = rankLoss; rankSet = n; rankLoss = 0; }
     public void reduceRank(int n) { rankLoss += n; }
     public void setEquippedTo(Integer uid) { this.equippedToUid = uid; }
     public void markProperlySummoned() { this.properlySummoned = true; }
@@ -235,6 +238,7 @@ public final class CardInstance {
     }
 
     void resetTurnFlags() {
+        if (rankSet > 0) { rankSet = 0; rankLoss += rankLossBefore; rankLossBefore = 0; }
         summonedThisTurn = false;
         positionChangedThisTurn = false;
         turnedToDefense = false;
@@ -248,7 +252,7 @@ public final class CardInstance {
         faceUp = true;
         atkModifier = 0;
         defModifier = 0;
-        rankLoss = 0;
+        rankLoss = 0; rankSet = 0; rankLossBefore = 0;
         equippedToUid = null;
         controller = owner;
     }

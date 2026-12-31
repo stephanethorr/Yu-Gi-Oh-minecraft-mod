@@ -2604,5 +2604,22 @@
   "ygocraft.ui.action.activate.ogre#field": "Destroy it",
   "ygocraft.ui.action.activate.ogre#hand": "Destroy it",
   "ygocraft.ui.action.activate.wing_field": "Negate (field)",
-  "ygocraft.ui.action.activate.wing_target": "Negate (target)"
+  "ygocraft.ui.action.activate.wing_target": "Negate (target)",
+  "ygocraft.ui.action.activate.pend_xiang_rank": "Rank as Level",
+  "ygocraft.ui.action.activate.xiang_negate": "Negate LIGHT",
+  "ygocraft.ui.action.activate.pend_sheng_rank": "Change Rank",
+  "ygocraft.ui.action.activate.sheng_atk": "Copy ATK",
+  "ygocraft.ui.action.activate.pend_luster_fetch": "Destroy & add",
+  "ygocraft.ui.action.activate.ignister_burst": "Destroy",
+  "ygocraft.ui.action.activate.ignister_call": "Summon Draco",
+  "ygocraft.ui.action.activate.pend_igknight": "Break Scales",
+  "ygocraft.ui.action.activate.hand_igknight": "Summon (3)",
+  "ygocraft.ui.action.activate.bottom_igknight": "Bottom deck",
+  "ygocraft.ui.action.activate.phoenix_search": "Destroy & add",
+  "ygocraft.ui.action.activate.burst_strike": "Return",
+  "ygocraft.ui.action.activate.burst_recover": "Recover",
+  "ygocraft.ui.action.activate.trapeze_again": "2nd attack",
+  "ygocraft.ui.action.activate.trapeze_revive": "Performage",
+  "ygocraft.select.field_to_deck": "Choose the card on the field to shuffle into the Deck",
+  "ygocraft.select.opponent_to_deck_bottom": "Choose the opponent's card to place on the bottom of the Deck"
 }
