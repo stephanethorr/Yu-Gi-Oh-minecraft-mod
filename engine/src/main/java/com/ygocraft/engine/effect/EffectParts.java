@@ -972,6 +972,8 @@ public final class EffectParts {
         UNAFFECTED_BY_XYZ_MONSTERS,
         /** le contrôleur ne subit pas les dommages de combat infligés par une carte concernée (Spirit Barrier) ; filtre testé sur la carte qui inflige */
         CONTROLLER_TAKES_NO_BATTLE_DAMAGE,
+        /** « You never take damage if the amount is less than or equal to this card's ATK » (Trapeze Magician) ; filtre non utilisé */
+        CONTROLLER_TAKES_NO_DAMAGE_UP_TO_ATK,
         /** le contrôleur ne subit aucun dommage (combat ou effet) infligé par une carte concernée (Hallowed Life Barrier) ; filtre testé sur la carte qui inflige */
         CONTROLLER_TAKES_NO_DAMAGE_FROM,
         /** le contrôleur ne subit aucun dommage d'EFFET infligé par une carte concernée (Pikeru's Circle of Enchantment) ; filtre testé sur la carte qui inflige */

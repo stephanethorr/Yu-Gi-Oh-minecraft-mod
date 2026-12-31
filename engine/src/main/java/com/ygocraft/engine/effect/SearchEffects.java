@@ -14,6 +14,10 @@ public final class SearchEffects {
     private static Map.Entry<Long, Set<String>> e(long id, String... keys) { return Map.entry(id, Set.of(keys)); }
 
     public static final Map<Long, Set<String>> KEYS = Map.ofEntries(
+            e(92746535L, "pend_luster_fetch"),   // Luster Pendulum
+            e(24131534L, "pend_igknight"), e(61639289L, "pend_igknight"), e(97024987L, "pend_igknight"),   // Igknights
+            e(24019092L, "pend_igknight"), e(50407691L, "pend_igknight"), e(96802306L, "pend_igknight"),
+            e(79555535L, "phoenix_search"),   // Ignition Phoenix
             e(32354768L, "activate"),   // Oracle of Zefra
             e(58990362L, "zefraniu"),   // Zefraniu
             e(50155385L, "whisper"),   // Spiritual Whisper

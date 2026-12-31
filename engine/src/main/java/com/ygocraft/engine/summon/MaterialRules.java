@@ -21,6 +21,15 @@ public final class MaterialRules {
     /** « Must first be Fusion Summoned » : depuis l'Extra Deck, seule une Invocation Fusion l'amène (EDOPro : aux.fuslimit). */
     public static boolean fusionFirst(CardData m) { return m.text().contains("Must first be Fusion Summoned"); }
 
+    /** « Cannot Special Summon Fusion, Synchro, or Xyz Monsters using this card as material, except "X" monsters » (Luster Pendulum). */
+    public static boolean allowedAsMaterialFor(CardData summoned, CardData material) {
+        var only = ONLY_SUMMONS.matcher(material.text());
+        return !only.find() || summoned.name().contains(only.group(1));
+    }
+
+    private static final java.util.regex.Pattern ONLY_SUMMONS = java.util.regex.Pattern.compile(
+            "Cannot Special Summon Fusion, Synchro, or Xyz Monsters using this card as material, except \"([^\"]+)\" monsters");
+
     public static boolean neverFusionMaterial(CardData m) {
         return noExtraMaterial(m) || m.text().contains("Cannot be used as Fusion Material") || m.text().contains("cannot be used as a Fusion Material");
     }
@@ -41,6 +50,7 @@ public final class MaterialRules {
     public static boolean fusion(CardData fusion, List<CardData> materials) {
         if (!isFrame(fusion, MonsterFrame.FUSION) || materials.isEmpty() || !allMonsters(materials)) return false;
         if (materials.stream().anyMatch(MaterialRules::neverFusionMaterial)) return false;
+        if (materials.stream().anyMatch(m -> !allowedAsMaterialFor(fusion, m))) return false;
         if (divine(fusion)) return materials.size() == 5 && materials.stream().allMatch(MaterialRules::divineMaterial) && divineRoles(materials);
         if (fusion.text().startsWith(DRAGON_SYNCHRO_AND_WARRIOR))                            // Dragon Knight Draco-Equiste
             return materials.size() == 2 && java.util.stream.IntStream.range(0, 2).anyMatch(i -> dragonSynchro(materials.get(i))
@@ -305,7 +315,7 @@ public final class MaterialRules {
 
     /** {@code m} peut servir de matériel (nommé, substitut ou générique) pour cette Fusion. */
     public static boolean fusionMaterial(CardData fusion, CardData m) {
-        if (neverFusionMaterial(m)) return false;
+        if (neverFusionMaterial(m) || !allowedAsMaterialFor(fusion, m)) return false;
         if (divine(fusion)) return divineMaterial(m);
         var group = N_OR_MORE_ARCHETYPE.matcher(fusion.text());
         if (group.find()) return m.isMonster() && inGroup(group, m);
@@ -532,6 +542,7 @@ public final class MaterialRules {
                                   java.util.function.BiPredicate<Integer, String> also) {
         if (!isFrame(synchro, MonsterFrame.SYNCHRO) || materials.size() < 2 || !allMonsters(materials)
                 || synchro.text().contains("Cannot be Synchro Summoned")) return false;
+        if (materials.stream().anyMatch(m -> !allowedAsMaterialFor(synchro, m))) return false;
         for (CardData mono : materials) {                              // Mono Synchron : les AUTRES, Niveau 4 max, comptent Niveau 1
             if (!mono.text().contains("the other Synchro Material(s) must be Level 4 or lower Warrior or Machine-Type monsters")) continue;
             List<Integer> real = levels;
@@ -590,6 +601,7 @@ public final class MaterialRules {
             CardData m = materials.get(i);
             String need = typed.group(tuning.get(i) ? 1 : 2);
             if ("Gemini".equals(need)) { if (!m.isGemini()) return false; }
+            else if ("Pendulum".equals(need)) { if (!m.monster().isPendulum()) return false; }   // Ignister Prominence
             else if (need != null && !(need.equals("Normal") && m.isNormalMonster()) && !m.monster().attribute().name().equals(need) && !m.monster().race().name().equalsIgnoreCase(need.replace('-', '_').replace(' ', '_')) && !also.test(i, need))
                 return false;
         }
@@ -812,7 +824,7 @@ public final class MaterialRules {
     /** Même règle avec les Niveaux ACTUELS des matériels (0 = pas de Niveau : Xyz, Lien). */
     public static boolean xyz(CardData xyz, List<CardData> materials, List<Integer> levels) {
         XyzLine line = xyzLine(xyz);
-        if (materials.stream().anyMatch(m -> noExtraMaterial(m) || noXyzMaterial(m))) return false;
+        if (materials.stream().anyMatch(m -> noExtraMaterial(m) || noXyzMaterial(m) || !allowedAsMaterialFor(xyz, m))) return false;
         for (CardData mat : materials) {                                                            // Constellar Siat
             var only = XYZ_ONLY_FOR.matcher(mat.text());
             if (only.find() && !xyz.name().contains(only.group(1))) return false;

@@ -2644,5 +2644,22 @@
   "ygocraft.ui.action.activate.stone#tribute": "Invoquer",
   "ygocraft.ui.action.activate.grave_stone#grave": "Reprendre",
   "ygocraft.ui.action.activate.buck_draw": "Piocher 2",
-  "ygocraft.ui.action.activate.flare_call": "Ranimer"
+  "ygocraft.ui.action.activate.flare_call": "Ranimer",
+  "ygocraft.ui.action.activate.pend_xiang_rank": "Rang = Niveau",
+  "ygocraft.ui.action.activate.xiang_negate": "Annuler LUMIÈRE",
+  "ygocraft.ui.action.activate.pend_sheng_rank": "Changer le Rang",
+  "ygocraft.ui.action.activate.sheng_atk": "Copier l'ATK",
+  "ygocraft.ui.action.activate.pend_luster_fetch": "Détruire/Copie",
+  "ygocraft.ui.action.activate.ignister_burst": "Détruire",
+  "ygocraft.ui.action.activate.ignister_call": "Invoquer Draco",
+  "ygocraft.ui.action.activate.pend_igknight": "Briser Échelles",
+  "ygocraft.ui.action.activate.hand_igknight": "Invoquer (3)",
+  "ygocraft.ui.action.activate.bottom_igknight": "Sous le Deck",
+  "ygocraft.ui.action.activate.phoenix_search": "Détruire/Cher.",
+  "ygocraft.ui.action.activate.burst_strike": "Renvoyer",
+  "ygocraft.ui.action.activate.burst_recover": "Récupérer",
+  "ygocraft.ui.action.activate.trapeze_again": "2e attaque",
+  "ygocraft.ui.action.activate.trapeze_revive": "Mageartiste",
+  "ygocraft.select.field_to_deck": "Choisissez la carte du Terrain à mélanger dans le Deck",
+  "ygocraft.select.opponent_to_deck_bottom": "Choisissez la carte adverse à placer sous le Deck"
 }

@@ -819,6 +819,12 @@ public interface EffectContext {
     void setFinalAtkUntilTurn(CardInstance c, int value, int lastTurn);
     /** « Reduce its Rank by n » : tant qu'il reste face recto sur le Terrain. */
     void reduceRank(CardInstance c, int n);
+
+    /** Le Rang du monstre Xyz face recto devient {@code n} jusqu'à la fin du tour (Xiangsheng Magician). */
+    void setRankThisTurn(CardInstance c, int n);
+
+    /** Ce tour, ce Xyz peut servir de Matériel Xyz avec son Rang comme Niveau, même sans la carte source (Xiangke Magician). */
+    void useRankAsXyzLevelThisTurn(CardInstance c);
     /** {@code player} a-t-il Invoqué Spécialement ce tour un monstre d'un autre Type que {@code race} (Kidmodo Dragon) ? */
     /** A activé ce tour un effet de monstre qui n'est pas de cet Attribut (activation annulée exclue). */
     boolean activatedMonsterEffectOfOtherAttributeThisTurn(int player, com.ygocraft.engine.card.Attribute attribute);
