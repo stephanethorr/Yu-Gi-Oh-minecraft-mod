@@ -263,7 +263,7 @@ final class OrcsScriptsF {
 
         // Forbidden Arts of the Gishki — Rituel « Gishki » avec des monstres des deux Terrains ; ATK divisée par 2 ; pas de BP.
         add(r, 28429121L, on("activate", EffectType.CARD_ACTIVATION).specialSummons()
-                .condition(ctx -> ctx.state().phase() == Phase.MAIN1 && ctx.tributesAllowed()
+                .condition(ctx -> ctx.tributesAllowed()                    // Main Phase 1 : vérifiée par le coût (Urgent Ritual Art l'ignore)
                         && gishkiRituals(ctx).stream().anyMatch(m -> exactSet(ctx, m)))
                 .cost(Cost.of(ctx -> ctx.state().phase() == Phase.MAIN1, EffectContext::noBattlePhaseThisTurn))
                 .resolve(ctx -> {

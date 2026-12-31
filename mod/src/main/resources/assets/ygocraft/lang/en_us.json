@@ -2725,7 +2725,7 @@
   "ygocraft.ui.action.activate.accel_quick": "Synchro Summon",
   "ygocraft.ui.action.activate.goyo": "Take the monster",
   "ygocraft.ui.action.activate.cracker": "Activate card",
-  "ygocraft.ui.action.activate.thief_backrow": "Destroy a Spell/Trap",
+  "ygocraft.ui.action.activate.thief_backrow": "Destroy S/T",
   "ygocraft.ui.action.activate.thief_pendulum": "Destroy a Scale",
   "ygocraft.ui.action.activate.transport": "Send monsters",
   "ygocraft.ui.action.activate.ss_drum": "Revive a Samurai",
