@@ -1653,6 +1653,10 @@ public final class DuelEngine {
             Ctx paying = new Ctx(m, player, List.of()).paying();
             mats.forEach(paying::sendToDeckBottom);
             mats.stream().map(c -> c.owner).distinct().forEach(paying::shuffleDeck);
+        } else if (hasOwnRule(m, EffectParts.RestrictionKind.CONTACT_MATERIALS_TRIBUTED)) {                 // Beast-Eyes Pendulum Dragon
+            Ctx paying = new Ctx(m, player, List.of()).paying();
+            if (mats.stream().anyMatch(c -> !paying.canBeTributed(c))) return E_MATERIALS;
+            mats.forEach(paying::tribute);
         } else if (proc.sends() ? mats.stream().anyMatch(c -> !ctx.canReachGraveyard(c)) : !either && banishForbidden(player)) return E_MATERIALS;
         else for (CardInstance c : mats) moveCard(c, either || proc.sends() ? ZoneType.GRAVEYARD : ZoneType.BANISHED, -1);
         List<CardData> used = mats.stream().map(c -> c.data).toList();
@@ -2279,6 +2283,11 @@ public final class DuelEngine {
     private boolean cannotNormalSummon(CardData data) {
         EffectParts.SummonProcedure p = summonProcedureOf(data);
         return p != null && !p.alsoNormalSummonable() || data.text().startsWith("Cannot be Normal Summoned/Set");   // sans procédure aussi
+    }
+
+    /** Fusion à procédure de contact qui n'utilise pas « Polymerization » (sauf « Must be either Fusion Summoned, or … »). */
+    private boolean noPolymerization(CardInstance fusion) {
+        return summonProcedureOf(fusion.data) != null && !hasOwnRule(fusion, EffectParts.RestrictionKind.FUSION_OR_PROCEDURE_ONLY);
     }
 
     private EffectParts.SummonProcedure summonProcedureOf(CardData data) {
@@ -6620,6 +6629,7 @@ public final class DuelEngine {
     private void recordTribute(CardInstance c, int player) {
         if (c == null || !c.data.isMonster()) return;
         tributedAt.put(c.uid, state.turnNumber());
+        if (c.zone() != ZoneType.GRAVEYARD) events.add(new DuelEvent.Tributed(c.uid));   // banni du Cimetière pour un Rituel : pas un Sacrifice
         tributedLife.put(c.uid, c.incarnation() + 1);          // la carte change de zone juste après
         MonsterRace race = c.zone() == ZoneType.MONSTER_ZONE ? raceOf(c) : c.data.monster().race();
         turnTributesAndDiscards.add(new int[]{state.turnNumber(), player, race.ordinal(), c.isToken() ? 2 : 1});
@@ -10473,7 +10483,7 @@ public final class DuelEngine {
         @Override public boolean specialSummonBlocked(CardInstance c) { return summonBlocked(c, controller); }
 
         @Override public boolean fusionSummonFromDeck(CardInstance fusion, List<CardInstance> materials) {
-            if (fusion.zone() != ZoneType.EXTRA_DECK || fusion.owner != controller || prohibited(fusion) || summonProcedureOf(fusion.data) != null
+            if (fusion.zone() != ZoneType.EXTRA_DECK || fusion.owner != controller || prohibited(fusion) || noPolymerization(fusion)
                     || materials.isEmpty() || new HashSet<>(materials).size() != materials.size()
                     || materials.stream().anyMatch(m -> m.zone() != ZoneType.DECK || m.owner != controller)
                     || !com.ygocraft.engine.summon.MaterialRules.fusion(fusion.data, materials.stream().map(this::materialData).toList())) return false;
@@ -12375,7 +12385,7 @@ public final class DuelEngine {
 
         @Override public boolean fusionSummonFromEitherField(CardInstance fusion, List<CardInstance> materials) {
             if (fusion.zone() != ZoneType.EXTRA_DECK || fusion.owner != controller || prohibited(fusion)
-                    || summonProcedureOf(fusion.data) != null || materials.isEmpty() || new HashSet<>(materials).size() != materials.size()
+                    || noPolymerization(fusion) || materials.isEmpty() || new HashSet<>(materials).size() != materials.size()
                     || materials.stream().anyMatch(m -> !m.data.isMonster() || m.zone() != ZoneType.MONSTER_ZONE)
                     || !com.ygocraft.engine.summon.MaterialRules.fusion(fusion.data, materials.stream().map(this::materialData).toList())) return false;
             return procedureSummon(fusion, materials, SummonType.FUSION);
@@ -12401,7 +12411,7 @@ public final class DuelEngine {
 
         @Override public boolean fusionSummon(CardInstance fusion, List<CardInstance> materials) {
             if (fusion.zone() != ZoneType.EXTRA_DECK || fusion.owner != controller || prohibited(fusion)) return false;
-            if (summonProcedureOf(fusion.data) != null) return false;   // « (You do not use "Polymerization".) » : XYZ-Dragon Cannon…
+            if (noPolymerization(fusion)) return false;   // « (You do not use "Polymerization".) » : XYZ-Dragon Cannon…
             if (!materialsUsable(materials, true)) return false;
             if (!com.ygocraft.engine.summon.MaterialRules.fusion(fusion.data, materials.stream().map(this::materialData).toList()))
                 return false;
@@ -12443,7 +12453,7 @@ public final class DuelEngine {
         private boolean darkFusion;
 
         @Override public boolean fusionSummonWithSent(CardInstance fusion, List<CardInstance> sent) {
-            if (fusion.zone() != ZoneType.EXTRA_DECK || fusion.owner != controller || prohibited(fusion) || summonProcedureOf(fusion.data) != null
+            if (fusion.zone() != ZoneType.EXTRA_DECK || fusion.owner != controller || prohibited(fusion) || noPolymerization(fusion)
                     || !procedureSummon(fusion, List.of(), SummonType.FUSION)) return false;
             fusions.put(fusion.uid, new Object[]{fusion.incarnation(), sent.stream().map(m -> m.uid).toList()});
             return true;
@@ -12675,6 +12685,10 @@ public final class DuelEngine {
                     if (m.zone() == ZoneType.BANISHED && hasOwnRule(m, EffectParts.RestrictionKind.RITUAL_FROM_GRAVEYARD))
                         for (EffectDefinition e : effectsOf(m))
                             if (e.key().equals("ritual_used")) e.resolution().resolve(new Ctx(m, controller, List.of(monster)));
+            if (type == SummonType.RITUAL)                                   // « a … monster Ritual Summoned using this card gains … »
+                for (CardInstance m : materials)
+                    for (EffectDefinition e : effectsOf(m))
+                        if (e.key().equals("ritual_material")) e.resolution().resolve(new Ctx(m, controller, List.of(monster)));
             return true;
         }
 
@@ -12723,6 +12737,7 @@ public final class DuelEngine {
             if (c.zone() == ZoneType.HAND && c.data.isMonster() && hasOwnRule(c, EffectParts.RestrictionKind.CANNOT_BE_SPECIAL_SUMMONED_FROM_HAND)) return false;
             if (c.data.isMonster() && properSummonInProgress != c && !specialSummonConditionMet(c, controller)) return false;     // Guardians
             if (pos.isFaceUp() && warlordsForbid(c, controller)) return false;                     // Rivalry of Warlords
+            if (c.data.isMonster() && properSummonInProgress != c && hasOwnRule(c, EffectParts.RestrictionKind.FUSION_OR_PROCEDURE_ONLY)) return false;
             if (c.data.isMonster() && properSummonInProgress != c && hasOwnRule(c, EffectParts.RestrictionKind.SPECIAL_SUMMONED_ONLY_BY)
                     && !(source != c && ownRuleAllows(c, EffectParts.RestrictionKind.SPECIAL_SUMMONED_ONLY_BY, source))) return false;   // White Dragon Ninja
             if (c.data.isMonster() && hasOwnRule(c, EffectParts.RestrictionKind.SPECIAL_SUMMONED_ONLY_BY_PENDULUM)
@@ -13024,6 +13039,19 @@ public final class DuelEngine {
             silentMutation = true;
             c.setNameOverride(name);
             permanentNames.put(c.uid, new Object[]{c.incarnation(), name});
+        }
+
+        @Override public void renameUntilTurn(CardInstance c, String name, int lastTurn) {
+            if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp()) return;
+            silentMutation = true;
+            c.setNameOverride(name);
+            permanentNames.put(c.uid, new Object[]{c.incarnation(), name, lastTurn});
+        }
+
+        @Override public void forbidSpecialSummonsThisTurnExceptPendulum(int player) {
+            silentMutation = true;
+            floatingRestrictions.add(new Object[]{state.turnNumber(), EffectParts.RestrictionKind.CONTROLLER_CANNOT_SPECIAL_SUMMON_EXCEPT_PENDULUM,
+                    (EffectParts.CardFilter) (c2, c) -> true, source, player});
         }
 
         @Override public void replaceWithEffectsOf(CardInstance c, CardInstance model, int lastTurn) {

@@ -1805,6 +1805,10 @@ public interface EffectContext {
     /** Jusqu'à la fin du tour, {@code c} peut activer 1 (et un seul) des effets activés de la carte {@code cardId} (Majestic Star). */
     /** Comme {@link #gainEffectsThisTurn}, tant que le monstre reste sur le Terrain (The Tyrant Neptune, Djinn). */
     void gainEffectsWhileOnField(CardInstance c, long cardId);
+    /** Le monstre face recto porte ce nom jusqu'à la fin du tour {@code lastTurn} (Super Soldier Soul). */
+    void renameUntilTurn(CardInstance c, String name, int lastTurn);
+    /** Jusqu'à la fin du tour, {@code player} ne peut plus Invoquer Spécialement, sauf par Pendule (Pendulum Area). */
+    void forbidSpecialSummonsThisTurnExceptPendulum(int player);
     /** Le monstre face recto porte ce nom tant qu'il reste sur le Terrain (The Tyrant Neptune). */
     void rename(CardInstance c, String name);
     void borrowActivatedEffects(CardInstance c, long cardId);

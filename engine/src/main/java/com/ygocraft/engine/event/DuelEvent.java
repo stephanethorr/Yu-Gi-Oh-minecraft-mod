@@ -91,4 +91,6 @@ public sealed interface DuelEvent {
     record TributedForCost(int uid, int player, int sourceUid) implements DuelEvent {}
     /** « Tributed by a card effect » (Nekroz) : Sacrifice d'un effet, Rituel compris ; jamais un coût ni une Invocation Sacrifice. */
     record TributedByEffect(int uid) implements DuelEvent {}
+    /** Sacrifié, quelle qu'en soit la raison (Invocation, coût, effet, Rituel) : « If this card is Tributed ». */
+    record Tributed(int uid) implements DuelEvent {}
 }
