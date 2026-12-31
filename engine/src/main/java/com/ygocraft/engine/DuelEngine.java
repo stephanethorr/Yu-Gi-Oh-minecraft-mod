@@ -2992,6 +2992,7 @@ public final class DuelEngine {
     private int pendingPositionUid = -1;
     private boolean normalDrawPending;
     private final Map<CardInstance, Boolean> leftFieldFaceUp = new java.util.IdentityHashMap<>();   // Serpentine Princess
+    private final Set<CardInstance> leftFieldScale = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());   // Deskbot 005
     private final Map<CardInstance, ZoneType> leftFieldZone = new HashMap<>();   // Artifacts : « Posée en Zone M/P »
     private final Map<CardInstance, Integer> leftFieldMaterials = new java.util.IdentityHashMap<>();   // Heart-eartH Dragon
     /** Carte qui a quitté le Terrain en étant équipée → son contrôleur à ce moment (Morale Boost). */
@@ -6693,6 +6694,10 @@ public final class DuelEngine {
     /** Spirit Barrier / Hallowed Life Barrier : {@code player} ne subit pas ces dommages infligés par {@code src}. */
     private boolean damageToLp(int player, boolean effect) {
         if (effect && ruleActive(EffectParts.RestrictionKind.EFFECT_DAMAGE_TO_RECOVERY)) return true;
+        if (effect && anyDeclares(EffectParts.RestrictionKind.EFFECT_DAMAGE_TO_RECOVERY_FOR_CONTROLLER))
+            for (CardInstance s : state.allCards())
+                if (s.zone() == ZoneType.MONSTER_ZONE && s.isFaceUp() && s.controller() == player
+                        && hasOwnRule(s, EffectParts.RestrictionKind.EFFECT_DAMAGE_TO_RECOVERY_FOR_CONTROLLER) && !effectsNegated(s)) return true;
         for (Object[] f : floatingRestrictions)
             if (f[1] == EffectParts.RestrictionKind.DAMAGE_BECOMES_LP && (int) f[4] == player && (int) f[0] >= state.turnNumber()) return true;
         return false;
@@ -6821,6 +6826,7 @@ public final class DuelEngine {
     private void carryLeaveInfo(CardInstance c, CardInstance moved) {
         if (leftFieldFaceUp.containsKey(c)) leftFieldFaceUp.put(moved, leftFieldFaceUp.get(c));
         if (leftFieldZone.containsKey(c)) leftFieldZone.put(moved, leftFieldZone.get(c));
+        if (leftFieldScale.contains(c)) leftFieldScale.add(moved);
         if (leftFieldMaterials.containsKey(c)) leftFieldMaterials.put(moved, leftFieldMaterials.get(c));
         if (leftFieldEquipped.containsKey(c)) leftFieldEquipped.put(moved, leftFieldEquipped.get(c));
         if (leftFieldLostTarget.contains(c)) leftFieldLostTarget.add(moved);
@@ -6840,6 +6846,7 @@ public final class DuelEngine {
         softOptUsed.removeIf(k -> k.startsWith(c.uid + ":"));        // « once per turn » : une nouvelle carte en revenant
         leftFieldFaceUp.put(c, c.isFaceUp());
         leftFieldZone.put(c, c.zone());
+        if (inPendulumZone(c)) leftFieldScale.add(c); else leftFieldScale.remove(c);
         leftFieldMaterials.put(c, c.overlayUnits().size());
         if (c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp() && c.data.isMonster()           // Seigneurs Élémentaires : sans chaîne
                 && hasOwnRule(c, EffectParts.RestrictionKind.SKIPS_NEXT_BATTLE_PHASE_WHEN_IT_LEAVES))
@@ -10191,6 +10198,21 @@ public final class DuelEngine {
 
         @Override public boolean specialSummonedFromExtraDeckThisTurn(int player) {
             return specialSummonOrigins.stream().anyMatch(s -> s[0] == state.turnNumber() && s[1] == player && s[3] == 0);
+        }
+
+        @Override public boolean specialSummonedFromExtraThisTurn(int player, java.util.function.Predicate<CardInstance> except) {
+            return specialSummonOrigins.stream().anyMatch(s -> s[0] == state.turnNumber() && s[1] == player && s[3] == 0
+                    && (state.card(s[2]) == null || !except.test(state.card(s[2]))));
+        }
+
+        @Override public boolean leftFromPendulumZone(CardInstance c) { return leftFieldScale.contains(c); }
+
+        @Override public boolean fusionSummonFromDeck(CardInstance fusion, List<CardInstance> materials) {
+            if (fusion.zone() != ZoneType.EXTRA_DECK || fusion.owner != controller || prohibited(fusion) || summonProcedureOf(fusion.data) != null
+                    || materials.isEmpty() || new HashSet<>(materials).size() != materials.size()
+                    || materials.stream().anyMatch(m -> m.zone() != ZoneType.DECK || m.owner != controller)
+                    || !com.ygocraft.engine.summon.MaterialRules.fusion(fusion.data, materials.stream().map(this::materialData).toList())) return false;
+            return procedureSummon(fusion, materials, SummonType.FUSION);
         }
 
         @Override public com.ygocraft.engine.card.Attribute tributedAttribute(CardInstance tributed) {
