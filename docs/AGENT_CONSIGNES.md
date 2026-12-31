@@ -43,7 +43,9 @@ Chaque aller-retour relit tout ton contexte : groupe les commandes et les lectur
 - Ne touche PAS : ROADMAP, ordre_chronologique, banlist, pending-scripts.txt. Ne pousse JAMAIS sur main,
   jamais de push forcé.
 - Fin : envoie au chef, par `send_message`, un rapport de 20 lignes max : fait, pas fait, raccourcis, fichiers communs
-  touchés, une idée.
+  touchés, ton amélioration.
+- Chaque agent LIVRE une petite amélioration (consigne du propriétaire) : vitesse (CI, tests, fuzz), tokens ou aide
+  partagée. Petite, testée, mesurée (avant/après) ; elle ne passe jamais avant les cartes.
 
 - Scripts de référence EDOPro : `tools/edopro.sh <passcode> <passcode> …` (5 cartes par appel, pas de `curl` un par un), pour chaque carte.
 - Effet activé au Cimetière : clé préfixée `grave_` (sinon pas de bouton).
