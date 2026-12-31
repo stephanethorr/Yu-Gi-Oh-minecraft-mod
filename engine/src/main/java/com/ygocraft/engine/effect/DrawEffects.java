@@ -246,5 +246,6 @@ public final class DrawEffects {
             e(98891840L, Who.SELF, "activate"),   // Gladiator Beast's Respite
             e(98954106L, Who.SELF, "activate"),   // Jar of Avarice
             e(99284890L, Who.SELF, "avatar"),   // Avatar of The Pot
+            e(53724621L, Who.SELF, "pend_guitar"),   // Performapal Guitartle
             e(99668578L, Who.SELF, "procyon"));   // Satellarknight Procyon
 }

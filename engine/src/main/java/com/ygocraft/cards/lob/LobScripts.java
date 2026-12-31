@@ -337,6 +337,41 @@ public final class LobScripts {
         });
     }
 
+    /** « Fusion Summon …, using monsters you control as Fusion Materials, including this card » : {@code self} est un Matériel. */
+    public static List<CardInstance> fusionsIncluding(EffectContext ctx, CardInstance self) {
+        return fusionOptions(ctx, f -> true, true).stream().filter(f -> {
+            List<CardInstance> pool = poolFor(ctx, f);
+            return pool.contains(self) && completes(ctx, f, pool, List.of(self), 0, materialNumber(f), true);
+        }).toList();
+    }
+
+    public static void fuseIncluding(EffectContext ctx, CardInstance self) {
+        List<CardInstance> options = fusionsIncluding(ctx, self);
+        if (options.isEmpty()) return;
+        CardInstance fusion = ctx.select("ygocraft.select.fusion_monster", options, 1, 1).getFirst();
+        List<CardInstance> pool = poolFor(ctx, fusion);
+        List<CardInstance> mats = new java.util.ArrayList<>(List.of(self));
+        int n = materialNumber(fusion);
+        while (mats.size() < n) {
+            var next = pool.stream().filter(c -> !mats.contains(c)).filter(c -> {
+                var with = new java.util.ArrayList<>(mats);
+                with.add(c);
+                return completes(ctx, fusion, pool, with, 0, n, true);
+            }).toList();
+            if (next.isEmpty()) return;
+            mats.add(ctx.select("ygocraft.select.fusion_materials", next, 1, 1).getFirst());
+        }
+        BattlePosition pos = ctx.choosePosition(fusion);
+        if (ctx.fusionSummonFromField(fusion, mats)) ctx.summonedInPosition(fusion, pos);
+    }
+
+    private static int materialNumber(CardInstance fusion) { return com.ygocraft.engine.summon.MaterialRules.fusionCount(fusion.data); }
+
+    private static List<CardInstance> poolFor(EffectContext ctx, CardInstance fusion) {
+        return supportPool(ctx, fusion, materialPool(ctx, true)).stream()
+                .filter(c -> com.ygocraft.engine.summon.MaterialRules.fusionMaterial(fusion.data, ctx.materialData(c))).toList();
+    }
+
     /** {@code n} Matériels : en une fois si toute combinaison convient, sinon un par un (jamais 2 « Gaia » pour Gaia + Curse). */
     public static List<CardInstance> selectMaterials(EffectContext ctx, CardInstance fusion, List<CardInstance> pool, int n) {
         if (pool.size() <= n || com.ygocraft.engine.summon.MaterialRules.openEnded(fusion.data)   // « 1+ » : le moteur complète

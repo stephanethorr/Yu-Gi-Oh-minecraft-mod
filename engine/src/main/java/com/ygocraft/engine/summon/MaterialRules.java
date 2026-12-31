@@ -830,7 +830,7 @@ public final class MaterialRules {
 
     /** « … by using a Rank 4 "D/D/D" Xyz Monster you control as the Xyz Material » (D/D/D Marksman King Tell). */
     private static final java.util.regex.Pattern XYZ_OVER_NAMED_RANK = java.util.regex.Pattern.compile(
-            "You can also Xyz Summon this card by using a Rank (\\d+) \"([^\"]+)\" Xyz Monster you control as the Xyz Material");
+            "You can also Xyz Summon this card by using a Rank (\\d+) \"([^\"]+)\" (?:Xyz Monster|monster) you control as (?:the Xyz Material|material)");
 
     public static boolean xyzOverNamed(CardData xyz, CardData material) {
         var m = XYZ_OVER_NAMED.matcher(xyz.text());
@@ -850,7 +850,8 @@ public final class MaterialRules {
     public static boolean xyzOverDetaches(CardData xyz) { return XYZ_OVER_DETACH.matcher(xyz.text()).find(); }
 
     /** « Cannot be used as an Xyz Material for an Xyz Summon » (Number 95). */
-    private static boolean noXyzMaterial(CardData m) { return m.text().contains("Cannot be used as an Xyz Material for an Xyz Summon"); }
+    private static boolean noXyzMaterial(CardData m) { return m.text().contains("Cannot be used as an Xyz Material for an Xyz Summon")
+            || m.text().contains("Cannot be used as material for an Xyz Summon"); }
 
     /** Avec le Rang actuel du Matériel (réduit par Yellow-Bellied Oni). */
     public static boolean xyzOver(CardData xyz, CardData material, int rank) {
