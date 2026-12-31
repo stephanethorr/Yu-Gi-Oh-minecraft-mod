@@ -134,7 +134,7 @@ final class Drl2ScriptsB {
 
         // Roulette Spider — attaque adverse : un dé à 6 faces décide.
         r.register(SimpleScript.of(36708764L, EffectDefinition.builder("activate", EffectType.CARD_ACTIVATION)
-                .inflictsDamage(EffectParts.DamageThreat.OPPONENT)
+                .inflictsDamage(EffectParts.DamageThreat.OPPONENT).threatensMonsters(EffectParts.MonsterThreat.ANY_MONSTER)
                 .condition(LonScripts::opponentDeclaredAttack)
                 .cost(EffectParts.Cost.of(EffectParts.Condition.ALWAYS, ctx -> ctx.setCostValue(ctx.attacker().uid)))
                 .resolve(ctx -> {

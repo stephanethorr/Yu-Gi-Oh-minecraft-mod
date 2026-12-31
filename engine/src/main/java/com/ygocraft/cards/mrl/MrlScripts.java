@@ -586,7 +586,7 @@ public final class MrlScripts {
                                 (ctx, c) -> c == ctx.source() && c.turnPlaced() == ctx.state().turnNumber()).build(),
                 EffectDefinition.builder("attack_cost", EffectType.CONTINUOUS)
                         .attackCost(ctx -> ctx.state().player(ctx.controller()).lifePoints() >= 500, ctx -> ctx.payLifePoints(500)).build(),
-                EffectDefinition.builder("world_gone", EffectType.TRIGGER)
+                EffectDefinition.builder("world_gone", EffectType.TRIGGER).threatensMonsters(EffectParts.MonsterThreat.ANY_MONSTER)
                         .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && ctx.source().zone() == ZoneType.MONSTER_ZONE
                                 && ctx.state().card(d.uid()) != null && Filters.wasToonWorld(ctx, ctx.state().card(d.uid())))
                         .resolve(ctx -> { if (ctx.source().zone() == ZoneType.MONSTER_ZONE) ctx.destroy(ctx.source()); }).build()));

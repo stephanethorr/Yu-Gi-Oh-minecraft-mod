@@ -105,6 +105,7 @@ final class CoreScriptsB {
                         && ctx.state().card(b.sourceUid()).controller() == ctx.controller())
                 .target(Targeting.exactly(1, (ctx, c) -> c.zone().isOnField()))
                 .destroysTargets()
+                .threatensMonsters(EffectParts.MonsterThreat.TARGETED_MONSTER).destroysSpellTraps(ctx -> true)
                 .resolve(ctx -> { if (inPendulumZone(ctx.source()) && ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0)); }).build()));
 
         // Archfiend Eccentrick
@@ -117,6 +118,7 @@ final class CoreScriptsB {
                                 ctx.destroyAll(List.of(ctx.target(0), ctx.source()));
                         }).build(),
                 EffectDefinition.builder("ec_tribute", EffectType.IGNITION).hardOncePerTurn().destroysTargets()
+                        .threatensMonsters(EffectParts.MonsterThreat.TARGETED_MONSTER)
                         .condition(ctx -> faceUpMonster(ctx.source()))
                         .cost(EffectParts.Cost.tributing(EffectParts.Cost.of(ctx -> ctx.canBeTributed(ctx.source()), ctx -> ctx.tribute(ctx.source()))))
                         .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.MONSTER_ZONE && c != ctx.source()))
