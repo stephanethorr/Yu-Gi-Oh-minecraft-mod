@@ -200,13 +200,12 @@ final class CoreScriptsE {
     private static void igknightBoss(CardScriptRegistry r, long id, Predicate<CardInstance> victim) {
         Predicate<CardInstance> mine = c -> c.zone().isOnField() && c.isFaceUp() && igknight(c);
         card(r, id,
-                on("hand_igknight", IGNITION).specialSummons().destroysTargets()
-                        .condition(ctx -> ctx.source().zone() == ZoneType.HAND && ctx.canBeSpecialSummoned(ctx.source())
-                                && (room(ctx) || fieldCards(ctx).stream().anyMatch(c -> mine(ctx, c) && c.zone() == ZoneType.MONSTER_ZONE && mine.test(c))))
+                on("hand_igknight", IGNITION).fromHand().specialSummons().destroysTargets()
+                        .condition(ctx -> ctx.canBeSpecialSummoned(ctx.source()) && (room(ctx) || fieldCards(ctx).stream().anyMatch(c -> mine(ctx, c) && c.zone() == ZoneType.MONSTER_ZONE && mine.test(c))))
                         .target(new Targeting(3, 3, (ctx, c) -> mine(ctx, c) && mine.test(c),
                                 (ctx, set) -> room(ctx) || set.stream().anyMatch(c -> c.zone() == ZoneType.MONSTER_ZONE)))
                         .resolve(ctx -> {
-                            List<CardInstance> targets = java.util.stream.IntStream.range(0, 3).mapToObj(ctx::target)
+                            List<CardInstance> targets = ctx.targets().stream()
                                     .filter(t -> ctx.isStillValidTarget(t) && mine.test(t)).toList();
                             if (targets.isEmpty()) return;
                             List<int[]> lives = targets.stream().map(c -> new int[]{c.uid, c.incarnation()}).toList();

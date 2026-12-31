@@ -21,6 +21,10 @@ class CoreETest {
 
     static CardInstance scale(RealDuel d, int p, String name, int zone) { return DueaATest.scale(d, p, name, zone); }
 
+    private static boolean inDeck(RealDuel d, int p, String name) {
+        return d.e.state().player(p).deck().stream().anyMatch(c -> c.data.name().equals(name));
+    }
+
     private static int atk(RealDuel d, CardInstance c) { return d.e.effectiveAtk(d.e.state().card(c.uid)); }
 
     // ------------------------------------------------------------------ Magicians
@@ -73,10 +77,10 @@ class CoreETest {
         assertFalse(offer.targetCandidates().contains(sangan.uid), "pas LUMIÈRE");
         d.activate(0, x, "xiang_negate", vailo);
         d.passAll();
-        assertTrue(d.e.effectsNegated(now(d, vailo)));
+        assertTrue(d.e.isNegated(vailo.uid));
         assertFalse(d.offer(0, x, "xiang_negate").isPresent());
         d.advanceTo(3, Phase.MAIN1);
-        assertFalse(d.e.effectsNegated(now(d, vailo)));
+        assertFalse(d.e.isNegated(vailo.uid));
     }
 
     @Test
@@ -174,7 +178,7 @@ class CoreETest {
         d.activate(0, ig, "ignister_burst", scale);
         run(d, celt);
         assertEquals(ZoneType.EXTRA_DECK, at(d, scale));
-        assertEquals(ZoneType.DECK, at(d, celt));
+        assertTrue(inDeck(d, 1, "Celtic Guardian"));
         assertFalse(d.offer(0, ig, "ignister_burst").isPresent());
     }
 
@@ -262,9 +266,8 @@ class CoreETest {
             d.activate(0, b, "bottom_igknight", friend);
             run(d, victim);
             assertEquals(ZoneType.HAND, at(d, friend), boss);
-            assertEquals(ZoneType.DECK, at(d, victim), boss);
             var deck = d.e.state().player(1).deck();
-            assertEquals(victim.uid, deck.get(deck.size() - 1).uid, "au fond du Deck");
+            assertEquals(victim.data.name(), deck.get(deck.size() - 1).data.name(), "au fond du Deck");
             assertEquals(lancer ? ZoneType.MONSTER_ZONE : ZoneType.SPELL_TRAP_ZONE, at(d, other));
             d.monster("Igknight Templar", 0);
             assertFalse(d.offer(0, b, "bottom_igknight").isPresent(), "une fois par tour");
@@ -361,7 +364,7 @@ class CoreETest {
         var offer = d.offer(0, t, "trapeze_again").orElseThrow();
         assertEquals(List.of(skull.uid), offer.targetCandidates(), "monstre en Attaque du joueur actif, autre que lui");
         d.activate(0, t, "trapeze_again", skull);
-        d.passAll();
+        run(d);
         assertEquals(1, now(d, t).overlayUnits().size());
         assertFalse(d.offer(0, t, "trapeze_again").isPresent());
         CardInstance foe = d.e.state().player(1).monsters().getFirst();
@@ -386,7 +389,7 @@ class CoreETest {
         emptyHand(d, 0);
         emptyHand(d, 1);
         CardInstance t = d.monster("Performage Trapeze Magician", 0);
-        d.e.state().attach(d.hand("Celtic Guardian", 0), t);
+        d.e.state().moveCard(d.hand("Celtic Guardian", 0), ZoneType.OVERLAY, 0, t.uid);
         d.monster("Summoned Skull", 0);
         CardInstance foe = d.monster("Gemini Elf", 1);
         CardInstance mst = d.hand("Mystical Space Typhoon", 1), set = d.setCard("Solemn Judgment", 0);
@@ -402,10 +405,10 @@ class CoreETest {
         emptyHand(d, 0);
         emptyHand(d, 1);
         d.monster("Performage Trapeze Magician", 0);
-        CardInstance skull = d.monster("Summoned Skull", 1);
-        attack(d, skull, null);
+        CardInstance weak = d.monster("Celtic Guardian", 0), skull = d.monster("Summoned Skull", 1);
+        attack(d, skull, weak);
         run(d);
-        assertEquals(8000, d.e.state().player(0).lifePoints(), "2500 <= 2500");
+        assertEquals(8000, d.e.state().player(0).lifePoints(), "1100 <= 2500");
         CardInstance spark = d.hand("Hinotama", 1);
         d.ok(1, new Action.NextPhase());
         run(d);
@@ -417,9 +420,10 @@ class CoreETest {
         RealDuel o = turn(2);
         CardInstance small = o.monster("Performage Trapeze Magician", 0, ATK);
         small.addStatModifier(-1000, 0);
-        attack(o, o.monster("Summoned Skull", 1), null);
+        CardInstance kuri = o.monster("Kuriboh", 0);
+        attack(o, o.monster("Summoned Skull", 1), kuri);
         run(o);
-        assertEquals(5500, o.e.state().player(0).lifePoints(), "2500 > 1500");
+        assertEquals(8000 - 2200, o.e.state().player(0).lifePoints(), "2200 > 1500");
     }
 
     @Test

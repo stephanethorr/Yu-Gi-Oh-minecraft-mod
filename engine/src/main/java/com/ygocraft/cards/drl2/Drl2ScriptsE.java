@@ -12,7 +12,6 @@ import com.ygocraft.engine.state.BattlePosition;
 import com.ygocraft.engine.state.CardInstance;
 import com.ygocraft.engine.state.ZoneType;
 
-import java.util.ArrayList;
 import java.util.List;
 
 /** Dragons of Legend 2, lot E. */
@@ -28,11 +27,7 @@ final class Drl2ScriptsE {
                         && ctx.canBeSpecialSummonedBy(c, ctx.opponent(), BattlePosition.FACE_UP_DEFENSE))
                         .withSetRule((ctx, set) -> set.size() <= freeZones(ctx)))
                 .resolve(ctx -> {
-                    List<CardInstance> back = new ArrayList<>();
-                    for (int i = 0; i < 2; i++) {
-                        CardInstance t = ctx.target(i);
-                        if (t != null && ctx.isStillValidTarget(t)) back.add(t);
-                    }
+                    List<CardInstance> back = ctx.targets().stream().filter(ctx::isStillValidTarget).toList();
                     if (back.isEmpty() || back.size() > freeZones(ctx)) return;
                     List<BattlePosition> positions = back.stream().map(c -> ctx.chooseOption(ctx.controller(), "ygocraft.select.position",
                             List.of("ygocraft.option.defense", "ygocraft.option.defense_set")) == 1
