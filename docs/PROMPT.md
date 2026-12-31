@@ -23,11 +23,13 @@ CONSIGNES DU PROPRIÉTAIRE (2026-12-30) :
   propriétaire parle parfois directement aux agents : avant de fusionner, relis les nouveaux commits de leur branche.
 - Montre-lui des CAPTURES de tout ce qui se voit (lignes dans .github/ci-show-screenshots.txt, décodées du journal CI).
 
-CI : le job « mod » est découpé (serveur + 3 lots client) ; dernier run 26 min (tests (2) 25 min). Durée suivante à comparer à 26 min.
-Suite locale complète : ~63 min sur 4 cœurs (10301 tests) ; lance-la en arrière-plan sur l'arbre FINAL (fusion dans un worktree si une suite tourne déjà).
+CI : le job « mod » est découpé (serveur + 3 lots client) ; dernier run 28 min (durées rééquilibrées depuis). Durée suivante à comparer à 28 min.
+Suite locale complète : ~77 min sur 4 cœurs (10605 tests) ; lance-la en arrière-plan sur l'arbre FINAL (fusion dans un worktree si une suite tourne déjà).
 À FAIRE : corriger ce que le propriétaire signale après avoir essayé les nouveautés (ROADMAP case 29). Il a aussi montré de
 l'intérêt pour d'autres moyens d'aller au Royaume des Ombres (plus tard, seulement s'il le demande).
 MÉNAGE : à la fin, lance toujours le workflow « Ménage des branches » (case Supprimer), le propriétaire l'a redemandé.
+CLONE : le dépôt cloné peut avoir des centaines de commits de retard : `git fetch && git merge --ff-only origin/main` AVANT de lire
+les docs ou d'importer quoi que ce soit.
 PARALLÈLE : d'autres sessions du propriétaire peuvent pousser sur main pendant la tienne : `git fetch` avant de pousser.
 LIMITE DE SESSIONS : un agent peut être créé mais refusé au démarrage ; lui envoyer un message quand un autre finit.
 
@@ -44,6 +46,7 @@ sur la branche fusionnée. Garde 6 à 8 agents de cartes et des lots de la même
 Suite complète verte et tools/mod-compile.sh avant tout push sur main (« compile OK » après fusion ne suffit pas). Jamais de push forcé.
 Relis les rapports : tout écart annoncé est renvoyé à son agent avant la fusion ; exige le rôle « écran » par le protocole.
 TOKENS : agents arrêtés par la limite (« failed » sans rapport) = les relancer par send_message, ils repartent de leur branche.
+Un envoi « stored » (session non démarrée) se redemande plus tard par un message court (programme un rappel avec send_later).
 Un agent = 20 cartes au plus ; grep sur docs/AGENT_API.md ; ne lis jamais un gros fichier entier ; scripts EDOPro par tools/edopro.sh.
 
 FIN : attends tous les retours, tools/merge-lots.sh, relis le moteur et un échantillon de chaque agent, banlist,
