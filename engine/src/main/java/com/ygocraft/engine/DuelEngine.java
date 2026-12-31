@@ -3072,6 +3072,15 @@ public final class DuelEngine {
     private final Map<Integer, Object[]> permanentNames = new HashMap<>();     // uid → {incarnation, nom} (The Tyrant Neptune)
     private final Map<Integer, List<long[]>> gainedEffects = new HashMap<>();   // uid → {incarnation, tour, id de la carte imitée}
     private final int[] halvedEffectDamage = {-1, -1}, effectDamageCount = new int[2];
+    /** « The first battle or effect damage this turn becomes doubled » : tour et nombre de doublements en attente, par joueur. */
+    private final int[] doubledNextTurn = {-1, -1}, doubledNextCount = new int[2];
+
+    /** Dommages que {@code player} va recevoir, doublés s'ils sont les premiers depuis l'effet (une fois par effet). */
+    private int firstDamageDoubled(int player, int amount) {
+        if (amount <= 0 || doubledNextTurn[player] != state.turnNumber()) return amount;
+        doubledNextTurn[player] = -1;
+        return amount << doubledNextCount[player];
+    }
     private final int[] reflectedEffectDamage = {-1, -1};                  // Extra Veiler : tour concerné
     private int effectDamageTurn = -1;
     private final Map<Integer, int[]> ritualCounts = new HashMap<>();   // Monstre Rituel : uid → {incarnation, matériels}
@@ -5463,6 +5472,7 @@ public final class DuelEngine {
         if (pendingAttack != null) victim = pendingAttack[0] == sourceUid ? pendingAttack[1] : pendingAttack[0];
         if (victim == Action.DeclareAttack.DIRECT) victim = -1;
         CardInstance dealer = state.card(sourceUid);
+        amount = firstDamageDoubled(player, amount);
         if (dealer != null && restricted(dealer, EffectParts.RestrictionKind.BATTLE_DAMAGE_IS_EFFECT_DAMAGE))
             events.add(new DuelEvent.EffectDamage(player, amount, sourceUid));    // Gravekeeper's Vassal : dommages d'effet
         else events.add(new DuelEvent.BattleDamage(player, amount, sourceUid, victim));
@@ -11093,6 +11103,7 @@ public final class DuelEngine {
             if (shruggedOff(player, amount)) return;
             if (effectDamageTurn != state.turnNumber()) { effectDamageTurn = state.turnNumber(); effectDamageCount[0] = effectDamageCount[1] = 0; }
             effectDamageCount[player]++;
+            amount = firstDamageDoubled(player, amount);
             events.add(new DuelEvent.EffectDamage(player, amount, source == null ? -1 : source.uid));
             changeLp(player, -amount);
         }
@@ -12133,6 +12144,11 @@ public final class DuelEngine {
         @Override public void muteUntilOpenState(int player) { silentMutation = true; mutedPlayer = player; }
 
         @Override public void halveEffectDamageThisTurn(int player) { silentMutation = true; halvedEffectDamage[player] = state.turnNumber(); }
+        @Override public void doubleNextDamageThisTurn(int player) {
+            silentMutation = true;
+            doubledNextCount[player] = doubledNextTurn[player] == state.turnNumber() ? doubledNextCount[player] + 1 : 1;
+            doubledNextTurn[player] = state.turnNumber();
+        }
 
         @Override public int effectDamageCountThisTurn(int player) {
             return effectDamageTurn == state.turnNumber() ? effectDamageCount[player] : 0;
