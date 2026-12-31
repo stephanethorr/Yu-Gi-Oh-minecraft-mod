@@ -395,8 +395,11 @@ public final class MfcScripts {
      * chaîne ; la carte doit être face recto sur le Terrain quand la Magie est activée et quand elle se résout (pas si
      * l'activation est annulée). Le maximum vient de {@link #SPELL_COUNTER_CAP}.
      */
-    public static EffectDefinition spellCounterCharger() {
-        return EffectDefinition.builder("spell_charge", EffectType.CONTINUOUS).onEvent((ctx, e) -> {
+    public static EffectDefinition spellCounterCharger() { return spellCounterCharger("spell_charge"); }
+
+    /** La même sous une autre clé (« pend_… » : l'Effet Pendule, dans la Zone Pendule). */
+    public static EffectDefinition spellCounterCharger(String key) {
+        return EffectDefinition.builder(key, EffectType.CONTINUOUS).onEvent((ctx, e) -> {
             if (e instanceof DuelEvent.ChainLinkAdded a) {
                 ctx.setCardCounter(ctx.source(), "spell_link_" + a.number(), ctx.isSpellCardActivation(a) && a.uid() != ctx.source().uid ? 1 : 0);   // pas sa propre activation
             } else if (e instanceof DuelEvent.ChainLinkResolved res) {

@@ -25,7 +25,7 @@ final class CoreScriptsB {
     static void register(CardScriptRegistry r) {
         // Odd-Eyes Rebellion Dragon
         r.register(new SimpleScript(45627618L, List.of(
-                EffectDefinition.builder("oe_scale", EffectType.IGNITION).oncePerTurn()
+                EffectDefinition.builder("pend_oe_scale", EffectType.IGNITION).oncePerTurn()
                         .condition(ctx -> inPendulumZone(ctx.source()) && ctx.state().player(ctx.controller()).pendulumScales().size() == 1
                                 && !pendulumsInDeck(ctx).isEmpty())
                         .resolve(ctx -> {
@@ -65,10 +65,10 @@ final class CoreScriptsB {
                         }).build())));
 
         // Magical Abductor — Compteurs Magie dans la Zone Pendule comme dans la Zone Monstre.
-        r.register(new SimpleScript(10239627L, List.of(MfcScripts.spellCounterCharger(),
+        r.register(new SimpleScript(10239627L, List.of(MfcScripts.spellCounterCharger(), MfcScripts.spellCounterCharger("pend_spell_charge"),
                 EffectDefinition.builder("power", EffectType.CONTINUOUS)
                         .scalingAura(Filters.self(), ctx -> 100 * MfcScripts.spellCounters(ctx, ctx.source()), ctx -> 0).build(),
-                EffectDefinition.builder("ma_pendulum", EffectType.IGNITION).oncePerTurn()
+                EffectDefinition.builder("pend_ma_search", EffectType.IGNITION).oncePerTurn()
                         .condition(ctx -> inPendulumZone(ctx.source()) && !pendulumsInDeck(ctx).isEmpty())
                         .cost(MfcScripts.removeOwnCounters(3))
                         .resolve(ctx -> search(ctx, pendulumsInDeck(ctx))).build(),
@@ -98,7 +98,7 @@ final class CoreScriptsB {
                         }).build())));
 
         // Sky Dragoons of Draconia — Effet Pendule seulement (Monstre Normal).
-        r.register(SimpleScript.of(68182934L, EffectDefinition.builder("sky_strike", EffectType.TRIGGER).optional().oncePerTurn()
+        r.register(SimpleScript.of(68182934L, EffectDefinition.builder("pend_sky_strike", EffectType.TRIGGER).optional().oncePerTurn()
                 .allowedInDamageStep()
                 .when((ctx, e) -> inPendulumZone(ctx.source()) && e instanceof DuelEvent.BattleDamage b && b.player() == ctx.opponent()
                         && ctx.state().card(b.sourceUid()) != null && ctx.state().card(b.sourceUid()).data.isNormalMonster()
@@ -109,7 +109,7 @@ final class CoreScriptsB {
 
         // Archfiend Eccentrick
         r.register(new SimpleScript(57624336L, List.of(
-                EffectDefinition.builder("ec_scale", EffectType.IGNITION).hardOncePerTurn().destroysTargets()
+                EffectDefinition.builder("pend_ec_break", EffectType.IGNITION).hardOncePerTurn().destroysTargets()
                         .condition(ctx -> inPendulumZone(ctx.source()))
                         .target(Targeting.exactly(1, (ctx, c) -> c.zone().isOnField() && c.zone() != ZoneType.MONSTER_ZONE && c != ctx.source()))
                         .resolve(ctx -> {
