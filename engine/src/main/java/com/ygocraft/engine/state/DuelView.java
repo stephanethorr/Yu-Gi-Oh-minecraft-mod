@@ -81,6 +81,8 @@ public record DuelView(int viewer, int turnNumber, int turnPlayer, String phase,
         public static final int PICK_THEIRS_OR_NONE = 4;
         /** Final Countdown (carte face recto, au Cimetière en général) : son joueur gagne à la fin du tour {@code value}. */
         public static final String WIN_AT_END_OF = "win_at_end_of";
+        /** Carte face recto dont le nom actuel diffère du nom imprimé : clé = préfixe + nom, valeur = carte de ce nom (0 : inconnue). */
+        public static final String RENAMED = "renamed:";
         /** Soul Exchange : l'adversaire de son contrôleur doit Sacrifier ce monstre s'il Sacrifie ce tour. */
         public static final String BORROWED_TRIBUTE = "borrowed_tribute";
         /** The Monarchs Stormforth : monstre adverse que l'adversaire de son contrôleur peut Sacrifier (au plus un). */

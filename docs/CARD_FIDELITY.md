@@ -7,7 +7,6 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
 
 ## Écarts restants (connus)
 
-- Infernoid Decatron : après la copie, le nom compte bien pour les règles et les Matériels, mais l'écran montre toujours la carte « Infernoid Decatron » (comme toute carte renommée : l'écran dessine d'après l'identifiant).
 
 Aucun (étape 22f). Corrigés depuis l’audit :
 

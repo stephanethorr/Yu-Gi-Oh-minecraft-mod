@@ -570,6 +570,9 @@ class CoreBTest {
         e.settle();
         e.ok(0, new Action.ActivatePendulumScale(eight.uid, com.ygocraft.engine.state.PlayerState.PENDULUM_RIGHT));
         e.settle();
+        assertFalse(e.e.pendulumCandidates(0).contains(o.uid), "plus de cartes que l'adversaire : Xiangsheng passe à l'échelle 4");
+        e.monster("Mystical Elf", 1);
+        e.monster("Mystical Elf", 1);
         assertTrue(e.e.pendulumCandidates(0).contains(o.uid));
         e.ok(0, new Action.PendulumSummon(List.of(o.uid), List.of()));
         e.settle();

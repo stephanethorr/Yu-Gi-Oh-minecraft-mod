@@ -759,6 +759,14 @@ public final class DuelEngine {
         return false;
     }
 
+    /** CANNOT_BE_SPECIAL_SUMMONED posé « ce tour » : la règle propre à une carte (Esprit…) se lit sur elle, celle-ci non. */
+    private boolean bannedThisTurn(CardInstance c) {
+        for (Object[] f : floatingRestrictions)
+            if (f[1] == EffectParts.RestrictionKind.CANNOT_BE_SPECIAL_SUMMONED && (int) f[0] >= state.turnNumber()
+                    && ((EffectParts.CardFilter) f[2]).test(new Ctx((CardInstance) f[3], (int) f[4], List.of()), c)) return true;
+        return false;
+    }
+
     /** Invocation Normale / Pose déjà vérifiée par {@link #normalSummonError}. */
     private String placeNormalSummon(int player, CardInstance c, List<Integer> tributeUids, boolean set, int wantedZone, boolean byEffect) {
         if (!set && tributeUids.size() < SummonRules.tributesRequired(effectiveLevel(c))) oneFewerTributeTurn[player] = -1;   // Amarylease : consommé
@@ -2011,6 +2019,7 @@ public final class DuelEngine {
 
     private boolean summonBlocked(CardInstance monster, int player) {
         if (sameNameSummonedThisTurn(monster, player)) return true;
+        if (bannedThisTurn(monster)) return true;                                   // Photon Sanctuary
         if (onlySynchroBan(player) && !(monster.zone() == ZoneType.EXTRA_DECK && monster.data.monster().frame() == com.ygocraft.engine.card.MonsterFrame.SYNCHRO)) return true;
         if (levelLocked(monster, player) || summonBanned(monster, player, EffectParts.RestrictionKind.CONTROLLER_CANNOT_SPECIAL_SUMMON_MATCHING)) return true;
         if (restricted(monster, EffectParts.RestrictionKind.SPECIAL_SUMMON_BLOCKED)) return true;
@@ -7381,6 +7390,9 @@ public final class DuelEngine {
         boolean place = c.zone() == ZoneType.MONSTER_ZONE || c.zone() == ZoneType.GRAVEYARD
                 || (c.zone() == ZoneType.BANISHED && c.isFaceUp());
         if (!place) return false;
+        for (Object[] f : floatingRestrictions)          // « ce tour » (Dark Fusion)
+            if (f[1] == EffectParts.RestrictionKind.CANNOT_BE_TARGETED_BY_SOURCE_OPPONENT && (int) f[0] >= state.turnNumber() && (int) f[4] != effectPlayer
+                    && ((EffectParts.CardFilter) f[2]).test(new Ctx((CardInstance) f[3], (int) f[4], List.of()), c)) return true;
         for (CardInstance src : state.allCards()) {
             if (!src.zone().isOnField() || !src.isFaceUp() || src.controller() == effectPlayer || effectsNegated(src)) continue;
             for (EffectDefinition e : effectsOf(src))
@@ -8593,6 +8605,13 @@ public final class DuelEngine {
         for (int p = 0; p < 2; p++)
             for (CardInstance c : state.player(p).pendulumScales())
                 out.add(new DuelView.Marker(c.uid, DuelView.Marker.PENDULUM_SCALE, scaleOf(c)));
+        for (CardInstance c : state.allCards()) {                      // Infernoid Decatron, « Umi »… : le nom ACTUEL (public : face recto)
+            if (!c.isFaceUp() || !(c.zone().isOnField() || c.zone() == ZoneType.GRAVEYARD)) continue;
+            String name = com.ygocraft.engine.effect.Filters.nameOf(c);
+            if (!name.equals(c.data.name()))
+                out.add(new DuelView.Marker(c.uid, DuelView.Marker.RENAMED + name, (int) state.allCards().stream()
+                        .filter(m -> m.data.name().equals(name)).mapToLong(m -> m.data.art()).findFirst().orElse(0)));
+        }
         if (viewer == state.turnPlayer() && state.phase().isMain())
             for (int uid : pendulumCandidates(viewer)) out.add(new DuelView.Marker(uid, DuelView.Marker.PENDULUM_SUMMONABLE, 1));
         if (viewer != DuelView.SPECTATOR) {                             // ce que l'écran ne doit pas deviner d'après le texte
