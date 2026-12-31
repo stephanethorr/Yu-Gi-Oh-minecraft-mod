@@ -1167,6 +1167,8 @@ public interface EffectContext {
 
     /** After the Struggle : monstres encore sur le Terrain qui ont été l'attaquant ou la cible d'un calcul des dommages ce tour-ci. */
     List<CardInstance> involvedInDamageCalculationThisTurn();
+    /** Ce monstre a été l'attaquant ou la cible d'un calcul des dommages pendant la Battle Phase en cours. */
+    boolean battledThisBattlePhase(CardInstance c);
 
     /** Super Rejuvenation : monstres de ce Type défaussés ou Sacrifiés par ce joueur ce tour-ci (Type au moment du Sacrifice). */
     int tributedOrDiscardedThisTurn(int player, com.ygocraft.engine.card.MonsterRace race);

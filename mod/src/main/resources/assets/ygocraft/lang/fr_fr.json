@@ -2633,5 +2633,16 @@
   "ygocraft.ui.action.activate.pend_ec_break": "Détruire M/P",
   "ygocraft.ui.action.activate.ec_tribute": "Sacrifice: det.",
   "ygocraft.select.banish_deck_instead": "Bannir du Deck à la place de la destruction ?",
-  "ygocraft.select.pendulum_zone": "Choisissez le monstre Pendule à placer"
+  "ygocraft.select.pendulum_zone": "Choisissez le monstre Pendule à placer",
+  "ygocraft.select.draw_amount": "Combien de cartes piochez-vous ?",
+  "ygocraft.ui.action.activate.lord_monster": "Détr. monstre",
+  "ygocraft.ui.action.activate.lord_st": "Détr. Mag./Piège",
+  "ygocraft.ui.action.activate.armor_normal": "Ranimer Normal",
+  "ygocraft.ui.action.activate.paladin_ss": "Invoquer",
+  "ygocraft.ui.action.activate.metal_hand": "Équiper (main)",
+  "ygocraft.ui.action.activate.metal_field": "Équiper terrain",
+  "ygocraft.ui.action.activate.stone#tribute": "Invoquer",
+  "ygocraft.ui.action.activate.grave_stone#grave": "Reprendre",
+  "ygocraft.ui.action.activate.buck_draw": "Piocher 2",
+  "ygocraft.ui.action.activate.flare_call": "Ranimer"
 }

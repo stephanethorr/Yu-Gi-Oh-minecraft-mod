@@ -25,7 +25,8 @@ class FidGapsGTest {
                 .filter(c -> c.isMonster() && c.monster().frame() == MonsterFrame.FUSION && MaterialRules.fusionCount(c) < 2
                         && !c.text().startsWith("Must be Special Summoned with \"The Claw of Hermos\""))     // invoquées par la Magie seule
                 .map(CardData::name).filter(n -> !n.equals("Neo-Spacian Marine Dolphin") && !n.equals("Neo-Spacian Twinkle Moss")
-                        && !n.equals("Chimeratech Fortress Dragon") && !n.startsWith("Masked HERO")).toList();   // Invoquées par NEX, par procédure ou par Mask Change
+                        && !n.equals("Chimeratech Fortress Dragon") && !n.startsWith("Masked HERO")
+                        && !RealDuel.card(n).text().startsWith("Must be Special Summoned with")).toList();   // NEX, procédure, Mask Change, Griffes et Crocs
         assertEquals(List.of(), broken, "Fusions impossibles à Invoquer : « materials » absent de cards/<set>.json");
     }
 

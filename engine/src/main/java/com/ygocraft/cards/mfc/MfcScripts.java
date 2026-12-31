@@ -306,7 +306,8 @@ public final class MfcScripts {
             java.util.Map.entry(5640330L, 1),
             java.util.Map.entry(MfcScripts.CITADEL, Integer.MAX_VALUE),
             java.util.Map.entry(17896384L, 4),   // Arcane Barrier
-            java.util.Map.entry(2525268L, 1)     // Defender, the Magical Knight
+            java.util.Map.entry(2525268L, 1),    // Defender, the Magical Knight
+            java.util.Map.entry(94937430L, 3)    // Extra Buck (CORE)
             );                                      // Hannibal Necromancer (PTDN SE)
 
     public static int spellCounters(EffectContext ctx, CardInstance c) { return ctx.cardCounter(c, SPELL_COUNTER); }

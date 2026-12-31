@@ -83,6 +83,9 @@ public final class MaterialRules {
         if (typed != null) return materials.size() == 2 && materials.stream().allMatch(x -> x.monster().race() == typed)
                 && materials.stream().anyMatch(x -> x.monster().frame() == MonsterFrame.SYNCHRO);
         if (twoNormals(fusion)) return materials.size() == 2 && materials.stream().allMatch(CardData::isNormalMonster);   // First of the Dragons
+        var typed2 = leveledNormals(fusion);
+        if (typed2 != null) return materials.size() == 2 && java.util.stream.IntStream.range(0, 2).anyMatch(i ->
+                leveledNormal(typed2, materials.get(i)) && otherNormal(typed2, materials.get(1 - i)));
         if (named.isEmpty()) return materials.size() >= Math.max(2, fusion.monster().materialCount());
         int arch = archetypeCount(fusion);
         if (arch > 0) {
@@ -261,6 +264,21 @@ public final class MaterialRules {
         return openEnded(fusion) && m.isMonster() && (m.monster().race() == genericRace(fusion) || ofArchetype(fusion, m));
     }
 
+    /** « 1 Level N "X" Normal Monster + 1 "Y" Normal Monster » (Archfiend Black Skull Dragon). */
+    private static final java.util.regex.Pattern LEVELED_NORMALS =
+            java.util.regex.Pattern.compile("^1 Level (\\d+) \"([^\"]+)\" Normal Monster \\+ 1 \"([^\"]+)\" Normal Monster");
+
+    private static java.util.regex.MatchResult leveledNormals(CardData fusion) {
+        var m = LEVELED_NORMALS.matcher(fusion.text());
+        return m.find() ? m.toMatchResult() : null;
+    }
+
+    private static boolean leveledNormal(java.util.regex.MatchResult t, CardData m) {
+        return m.isNormalMonster() && m.monster().level() == Integer.parseInt(t.group(1)) && inArchetype(m, t.group(2));
+    }
+
+    private static boolean otherNormal(java.util.regex.MatchResult t, CardData m) { return m.isNormalMonster() && inArchetype(m, t.group(3)); }
+
     private static boolean twoNormals(CardData fusion) { return fusion.text().startsWith("2 Normal Monsters"); }
 
     /** « 1 X-Type Synchro Monster + 1 X-Type monster » (Ultimate Axon Kicker). */
@@ -281,7 +299,7 @@ public final class MaterialRules {
         if (onlyCount(fusion) > 0) return onlyCount(fusion);
         var trio = NAMED_GROUP.matcher(fusion.text());
         if (trio.find()) return Integer.parseInt(trio.group(1));
-        if (genericPair(fusion) || twoNormals(fusion)) return 2;
+        if (genericPair(fusion) || twoNormals(fusion) || leveledNormals(fusion) != null) return 2;
         return fusion.monster().namedMaterials().size() + archetypeCount(fusion) + (genericRace(fusion) != null || LEVELED.matcher(fusion.text()).find() ? 1 : 0);
     }
 
@@ -305,6 +323,8 @@ public final class MaterialRules {
         if (onlyCount(fusion) > 0) return m.isMonster() && m.monster().race() == onlyRace(fusion);
         if (synchroPairRace(fusion) != null) return m.isMonster() && m.monster().race() == synchroPairRace(fusion);
         if (twoNormals(fusion)) return m.isNormalMonster();
+        var typed2 = leveledNormals(fusion);
+        if (typed2 != null) return leveledNormal(typed2, m) || otherNormal(typed2, m);
         if (genericPair(fusion)) return m.isMonster() && (fusion.text().startsWith("1 Gemini") ? m.isGemini()
                 : typeOfPair(fusion, m));
         var leveled = LEVELED.matcher(fusion.text());
@@ -377,7 +397,7 @@ public final class MaterialRules {
         if (onlyCount(fusion) > 0) return available.stream().filter(c -> fusionMaterial(fusion, c)).count() >= onlyCount(fusion);
         if (twoNormals(fusion)) return available.stream().filter(CardData::isNormalMonster).count() >= 2;
         List<Long> need = new ArrayList<>(fusion.monster().namedMaterials());
-        if (genericPair(fusion) || synchroPairRace(fusion) != null) {
+        if (genericPair(fusion) || synchroPairRace(fusion) != null || leveledNormals(fusion) != null) {
             for (CardData a : available) for (CardData b : available) if (a != b && fusion(fusion, List.of(a, b))) return true;
             return false;
         }
