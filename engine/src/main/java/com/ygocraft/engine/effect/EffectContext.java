@@ -1857,6 +1857,9 @@ public interface EffectContext {
     /** « negate the effects of that monster (including in the Graveyard) » : la carte, sur le Terrain ou au Cimetière, tant qu'elle n'en bouge pas. */
     void negateEffectsAnywhere(CardInstance c);
 
+    /** « The first battle or effect damage {@code player} takes this turn becomes doubled » (The Legendary Fisherman III). */
+    void doubleNextDamageThisTurn(int player);
+
     /** « Halve all effect damage you take this turn ». */
     void halveEffectDamageThisTurn(int player);
 

@@ -31,7 +31,7 @@ import java.util.List;
 import java.util.function.Predicate;
 
 /** Clash of Rebellions, lot G : Raidraptor, Infernoid, Kozmo, Kaiju, Mistaken Arrest. */
-final class CoreScriptsG {
+public final class CoreScriptsG {
     private CoreScriptsG() {}
 
     private static final String RAPTOR = "Raidraptor", INFERNOID = "Infernoid", KOZMO = "Kozmo", KAIJU = "Kaiju";
@@ -412,7 +412,7 @@ final class CoreScriptsG {
     }
 
     /** « During either player's turn: You can banish this card; Special Summon 1 Level N or higher "Kozmo" from your hand. » */
-    private static EffectDefinition.Builder jump(String key, int level) {
+    public static EffectDefinition.Builder jump(String key, int level) {
         Predicate<CardInstance> big = c -> c.data.isMonster() && Filters.isArchetype(c, KOZMO) && c.data.monster().level() >= level;
         return on(key, QUICK).hardOncePerTurn().specialSummons()
                 .condition(ctx -> up(ctx.source()) && me(ctx).hand().stream()
@@ -427,7 +427,7 @@ final class CoreScriptsG {
     }
 
     /** « If this card is destroyed by battle or card effect and sent to the GY: banish it; Special Summon from the Deck. » */
-    private static EffectDefinition.Builder wreck(String key, int level) {
+    public static EffectDefinition.Builder wreck(String key, int level) {
         Predicate<CardInstance> small = c -> c.data.isMonster() && Filters.isArchetype(c, KOZMO) && c.data.monster().level() <= level;
         return on(key, TRIGGER).optional().allowedInDamageStep().specialSummons()
                 .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.uid() == ctx.source().uid
@@ -492,12 +492,12 @@ final class CoreScriptsG {
                 rule("dam", RestrictionKind.MAY_REMOVE_COUNTER_INSTEAD, Filters.self()));
     }
 
-    private static EffectDefinition.Builder kaijuProcedure() {
+    public static EffectDefinition.Builder kaijuProcedure() {
         return on("procedure", CONTINUOUS).kaijuProcedure(ctx -> ctx.state().player(ctx.opponent()).monsters().stream()
                 .anyMatch(c -> c.isFaceUp() && Filters.isArchetype(c, KAIJU)));
     }
 
-    private static EffectDefinition.Builder onlyOneKaiju() {
+    public static EffectDefinition.Builder onlyOneKaiju() {
         return rule("one_kaiju", RestrictionKind.UNIQUE_ARCHETYPE_ON_FIELD_PER_PLAYER,
                 (ctx, c) -> c.data.isMonster() && Filters.isArchetype(c, KAIJU));
     }
@@ -512,7 +512,7 @@ final class CoreScriptsG {
                 .sorted(java.util.Comparator.comparing(c -> c.controller() != ctx.controller())).toList();
     }
 
-    private static int kaijuCounters(EffectContext ctx) {
+    public static int kaijuCounters(EffectContext ctx) {
         return counterHolders(ctx).stream().mapToInt(c -> ctx.cardCounter(c, EffectContext.KAIJU_COUNTER)).sum();
     }
 
@@ -520,7 +520,7 @@ final class CoreScriptsG {
      * Coût « remove {@code n} Kaiju Counters from anywhere on the field » : avec deux porteurs, le joueur déclare combien
      * viennent du sien (le reste de l'autre) ; {@code also} est payé avec.
      */
-    private static Cost kaijuCost(int n, java.util.function.Consumer<EffectContext> also) {
+    public static Cost kaijuCost(int n, java.util.function.Consumer<EffectContext> also) {
         return Cost.declaring(Cost.of(ctx -> kaijuCounters(ctx) >= n, ctx -> {
             List<CardInstance> holders = counterHolders(ctx);
             int[] split = split(ctx, holders, n);
