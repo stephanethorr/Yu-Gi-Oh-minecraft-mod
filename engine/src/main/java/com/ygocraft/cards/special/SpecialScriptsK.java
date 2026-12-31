@@ -117,11 +117,11 @@ final class SpecialScriptsK {
         return List.of(
                 EffectDefinition.builder("sickness", CONTINUOUS).restriction(RestrictionKind.CANNOT_ATTACK, (ctx, c) -> c == ctx.source() && ctx.summonedThisTurn(c)).build(),
                 EffectDefinition.builder("direct", CONTINUOUS).restriction(RestrictionKind.CAN_ATTACK_DIRECTLY, (ctx, c) -> c == ctx.source()
-                        && ctx.state().player(ctx.controller()).spellTraps().stream().anyMatch(w -> w.isFaceUp() && Filters.hasName(w, "Toon World"))
-                        && ctx.state().player(ctx.opponent()).monsters().stream().noneMatch(m -> m.isFaceUp() && m.data.monster().has(com.ygocraft.engine.card.MonsterAbility.TOON))).build(),
+                        && Filters.controlsToonWorld(ctx, ctx.controller())
+                        && ctx.state().player(ctx.opponent()).monsters().stream().noneMatch(m -> m.isFaceUp() && ctx.isToon(m))).build(),
                 EffectDefinition.builder("world_gone", TRIGGER).allowedInDamageStep().threatensMonsters(MonsterThreat.ANY_MONSTER)
                         .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && faceUpMonster(ctx.source())
-                                && ctx.state().card(d.uid()) != null && Filters.hasName(ctx.state().card(d.uid()), "Toon World"))
+                                && ctx.state().card(d.uid()) != null && Filters.wasToonWorld(ctx, ctx.state().card(d.uid())))
                         .resolve(ctx -> { if (faceUpMonster(ctx.source())) ctx.destroy(ctx.source()); }).build(),
                 own);
     }

@@ -588,12 +588,12 @@ public final class MrlScripts {
                         .attackCost(ctx -> ctx.state().player(ctx.controller()).lifePoints() >= 500, ctx -> ctx.payLifePoints(500)).build(),
                 EffectDefinition.builder("world_gone", EffectType.TRIGGER)
                         .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && ctx.source().zone() == ZoneType.MONSTER_ZONE
-                                && ctx.state().card(d.uid()) != null && ctx.state().card(d.uid()).data.id() == TOON_WORLD)
+                                && ctx.state().card(d.uid()) != null && Filters.wasToonWorld(ctx, ctx.state().card(d.uid())))
                         .resolve(ctx -> { if (ctx.source().zone() == ZoneType.MONSTER_ZONE) ctx.destroy(ctx.source()); }).build()));
     }
 
     private static boolean controlsToonWorld(EffectContext ctx) {
-        return ctx.state().player(ctx.controller()).spellTraps().stream().anyMatch(c -> c.isFaceUp() && c.data.id() == TOON_WORLD);
+        return Filters.controlsToonWorld(ctx, ctx.controller());
     }
 
     /**

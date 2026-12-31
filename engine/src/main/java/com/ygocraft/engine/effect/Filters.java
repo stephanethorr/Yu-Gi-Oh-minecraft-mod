@@ -110,6 +110,10 @@ public final class Filters {
             java.util.regex.Matcher s = FIELD_NAME.matcher(c.data.text());
             return s.find() ? s.group(1) : c.data.name();
         }
+        if (c.zone() == ZoneType.FIELD_ZONE && c.isFaceUp() && c.data.text().contains("\" while in the Field Zone")) {   // Toon Kingdom
+            java.util.regex.Matcher s = FIELD_NAME.matcher(c.data.text());
+            return s.find() ? s.group(1) : c.data.name();
+        }
         if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp()) return c.data.name();
         if (c.nameOverride() != null) return c.nameOverride();
         if (c.data.text().startsWith("While this card is face-up on the field, its name")) {   // Pain Painter
@@ -125,6 +129,17 @@ public final class Filters {
     /** « "Hole" Normal Trap Card » (Trap Hole, Bottomless Trap Hole…). */
     public static boolean isHoleTrap(com.ygocraft.engine.card.CardData d) {
         return d.isTrap() && d.trapType() == com.ygocraft.engine.card.TrapType.NORMAL && d.name().contains("Hole");
+    }
+
+    /** « Toon World » face recto sur le Terrain de {@code player} (Toon Kingdom porte ce nom dans la Zone Terrain). */
+    public static boolean controlsToonWorld(EffectContext ctx, int player) {
+        return ctx.state().player(player).spellTraps().stream().anyMatch(c -> c.isFaceUp() && hasName(c, "Toon World"));
+    }
+
+    /** {@code c}, qui vient d'être détruite, était « Toon World » sur le Terrain. */
+    public static boolean wasToonWorld(EffectContext ctx, com.ygocraft.engine.state.CardInstance c) {
+        return c.data.name().equals("Toon World") || c.data.text().contains("name becomes \"Toon World\"")
+                && ctx.zoneWhenItLeftTheField(c) == ZoneType.FIELD_ZONE && ctx.wasFaceUpWhenItLeftTheField(c);
     }
 
     public static boolean hasName(com.ygocraft.engine.state.CardInstance c, String name) {
