@@ -20,6 +20,7 @@ public final class DeckSendEffects {
             e(58446973L, "decatron"),   // Infernoid Decatron
             e(97567736L, "tomahawk_copy"),   // Edge Imp Tomahawk
             e(691925L, "activate"),   // Solar Recharge
+            e(1033312L, "activate"),   // Painful Decision
             e(22227683L, "circuit"),   // Deskbot 004
             e(63060238L, "blaze#send"),   // Elemental HERO Blazeman
             e(1050186L, "mill"),   // Satellarknight Unukalhai
