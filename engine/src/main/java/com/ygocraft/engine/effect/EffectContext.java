@@ -963,6 +963,9 @@ public interface EffectContext {
     /** Bonus gagné par {@code c} tant que la source de l'effet reste face recto sur le Terrain (Iron Chain Coil). */
     void boostWhileSourceFaceUp(CardInstance c, int atk, int def);
 
+    /** Compteur de {@code c} mis à 1 jusqu'à la fin de la Damage Step : une aura le lit pour un bonus recalculé en continu. */
+    void markUntilDamageStepEnds(CardInstance c, String key);
+
     /** Donne définitivement le contrôle d'un monstre à {@code player}. false si aucune zone libre. */
     boolean giveControl(CardInstance c, int player);
 

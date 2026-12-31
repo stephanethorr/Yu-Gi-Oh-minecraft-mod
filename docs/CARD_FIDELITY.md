@@ -7,7 +7,6 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
 
 ## Écarts restants (connus)
 
-- Goyo Defender : le gain de 1000 ATK par Synchro est figé à la résolution (le script EDOPro le recalcule si le nombre change pendant la Damage Step) ; aucun ruling officiel trouvé.
 
 Aucun (étape 22f). Corrigés depuis l’audit :
 

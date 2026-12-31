@@ -519,9 +519,10 @@ final class BoshScriptsG {
                         .when((ctx, e) -> e instanceof DuelEvent.AttackDeclared a && a.targetUid() == ctx.source().uid)
                         .condition(ctx -> monsterUp(ctx) && otherGoyos(ctx, false) > 0)
                         .resolve(ctx -> {
-                            if (monsterUp(ctx)) ctx.modifyStatsUntil(ctx.source(), 1000 * otherGoyos(ctx, false), 0,
-                                    EffectContext.Until.END_OF_DAMAGE_STEP);
-                        }).build());
+                            if (monsterUp(ctx)) ctx.markUntilDamageStepEnds(ctx.source(), "brace");
+                        }).build(),
+                on("brace_aura", CONTINUOUS).scalingAura(Filters.self(),
+                        ctx -> ctx.cardCounter(ctx.source(), "brace") == 1 ? 1000 * otherGoyos(ctx, false) : 0, ctx -> 0).build());
 
         // Goyo King
         card(r, 84305651L,

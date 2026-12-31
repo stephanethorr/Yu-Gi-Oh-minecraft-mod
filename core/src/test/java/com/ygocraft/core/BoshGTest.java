@@ -666,4 +666,26 @@ class BoshGTest {
         d.settle();
         assertEquals(sm.uid, now(d, victim).equippedToUid());
     }
+
+    @Test
+    void goyoDefenderBonusFollowsTheNumberOfGoyosAndEndsWithTheDamageStep() {
+        RealDuel d = new RealDuel();
+        CardInstance first = d.summonedMonster("Goyo Defender", 0), second = d.summonedMonster("Goyo Defender", 0);
+        CardInstance attacker = d.monster("Sangan", 1);
+        d.advanceTo(2, Phase.MAIN1);
+        d.toBattle(2);
+        attack(d, attacker, first);
+        TdgsKit.fire(d, first);
+        d.resolveChain();
+        assertEquals(2000, d.atk(first));
+        CardInstance third = d.summonedMonster("Goyo Defender", 0);
+        assertEquals(3000, d.atk(first), "recalculé");
+        d.e.state().moveCard(now(d, second), ZoneType.GRAVEYARD, 0, -1);
+        d.e.state().moveCard(now(d, third), ZoneType.GRAVEYARD, 0, -1);
+        assertEquals(1000, d.atk(first));
+        d.monster("Goyo Guardian", 0);
+        assertEquals(2000, d.atk(first));
+        d.settle();
+        assertEquals(1000, d.atk(first), "fin de la Damage Step");
+    }
 }

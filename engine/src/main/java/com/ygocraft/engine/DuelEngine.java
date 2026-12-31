@@ -4510,6 +4510,8 @@ public final class DuelEngine {
 
     /** Retour à l'Étape de Combat (fin d'une attaque, avec ou sans calcul des dommages). */
     /** Sauf si un effet a déjà mis fin à la Battle Phase pendant la fin de la Damage Step. */
+    private final List<Object[]> damageStepMarks = new ArrayList<>();   // {carte, compteur} remis à 0 en fin de Damage Step
+
     private void leaveDamageStep() {
         if (state.battleStep() == BattleStep.DAMAGE) backToBattleStep();
     }
@@ -4534,6 +4536,9 @@ public final class DuelEngine {
         java.util.Arrays.fill(halvedBattleDamage, false);
         revertTempMods(EffectContext.Until.END_OF_DAMAGE_CALCULATION);      // combat annulé avant le calcul
         revertTempMods(EffectContext.Until.END_OF_DAMAGE_STEP);
+        damageStepMarks.forEach((mark) -> new Ctx((CardInstance) mark[0], ((CardInstance) mark[0]).controller(), List.of())
+                .setCardCounter((CardInstance) mark[0], (String) mark[1], 0));
+        damageStepMarks.clear();
         damageStepFinals.forEach((uid, f) -> finalAtk.remove(uid, f));
         damageStepFinals.clear();
         if (pendingAttack != null) for (Object[] m : List.copyOf(tempMods)) {          // Gauntlet Warrior : ce monstre a combattu
@@ -11781,6 +11786,11 @@ public final class DuelEngine {
         }
 
         @Override public boolean hasAttackedThisTurn(int player) { return lastAttackTurn[player] == state.turnNumber(); }
+
+        @Override public void markUntilDamageStepEnds(CardInstance c, String key) {
+            setCardCounter(c, key, 1);
+            damageStepMarks.add(new Object[]{c, key});
+        }
 
         @Override public void boostWhileSourceFaceUp(CardInstance c, int atk, int def) {
             if (c.zone() != ZoneType.MONSTER_ZONE || shielded(c)) return;
