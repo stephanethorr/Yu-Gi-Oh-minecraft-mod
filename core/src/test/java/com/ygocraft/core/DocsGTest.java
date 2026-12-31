@@ -296,4 +296,29 @@ class DocsGTest {
         run(d, twin);
         assertEquals(ZoneType.GRAVEYARD, at(d, twin));
     }
+
+    @Test
+    void soulEquipGoesToTheGraveyardIfItsTargetLeavesInResponse() {
+        RealDuel d = main();
+        CardInstance claw = d.hand("Superheavy Samurai Soulclaw", 0), kabuto = d.monster("Superheavy Samurai Kabuto", 0);
+        CardInstance compulse = d.setCard("Compulsory Evacuation Device", 1);
+        d.activate(0, claw, "equip_hand", kabuto);
+        d.windowFor(1);
+        d.activate(1, compulse, kabuto);
+        run(d);
+        assertEquals(ZoneType.HAND, at(d, kabuto));
+        assertEquals(ZoneType.GRAVEYARD, at(d, claw));
+    }
+
+    @Test
+    void drumStillRevivesUnderSkillDrainBecauseItActivatesInTheGraveyard() {
+        RealDuel d = main();
+        CardInstance drum = d.monster("Superheavy Samurai Drum", 0), kabuto = d.grave("Superheavy Samurai Kabuto", 0);
+        d.setCard("Skill Drain", 1).setPosition(com.ygocraft.engine.state.BattlePosition.FACE_UP_ATTACK);
+        CardInstance hole = d.hand("Dark Hole", 0);
+        d.activate(0, hole);
+        run(d, kabuto);
+        assertEquals(ZoneType.MONSTER_ZONE, at(d, kabuto));
+        assertEquals(ZoneType.GRAVEYARD, at(d, drum));
+    }
 }
