@@ -2604,5 +2604,16 @@
   "ygocraft.ui.action.activate.ogre#field": "Destroy it",
   "ygocraft.ui.action.activate.ogre#hand": "Destroy it",
   "ygocraft.ui.action.activate.wing_field": "Negate (field)",
-  "ygocraft.ui.action.activate.wing_target": "Negate (target)"
+  "ygocraft.ui.action.activate.wing_target": "Negate (target)",
+  "ygocraft.select.draw_amount": "How many cards do you draw?",
+  "ygocraft.ui.action.activate.lord_monster": "Destroy monster",
+  "ygocraft.ui.action.activate.lord_st": "Destroy S/T",
+  "ygocraft.ui.action.activate.armor_normal": "Revive Normal",
+  "ygocraft.ui.action.activate.paladin_ss": "Summon",
+  "ygocraft.ui.action.activate.metal_hand": "Equip (hand)",
+  "ygocraft.ui.action.activate.metal_field": "Equip (field)",
+  "ygocraft.ui.action.activate.stone#tribute": "Summon",
+  "ygocraft.ui.action.activate.grave_stone#grave": "Return to hand",
+  "ygocraft.ui.action.activate.buck_draw": "Draw 2",
+  "ygocraft.ui.action.activate.flare_call": "Revive"
 }

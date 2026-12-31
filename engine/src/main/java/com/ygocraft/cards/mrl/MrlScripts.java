@@ -628,20 +628,28 @@ public final class MrlScripts {
 
     /** {@code total} &gt; 0 : total de Niveaux fixé par le texte (« equal 12 or more »), quel que soit le Niveau actuel du Rituel. */
     public static SimpleScript ritualSpell(long spellId, java.util.function.Predicate<com.ygocraft.engine.card.CardData> which, boolean exact, int total) {
+        return ritualSpell(spellId, which, exact, total, ctx -> List.of());
+    }
+
+    /** {@code banishable} : monstres du Cimetière qu'on peut bannir comme Sacrifices (Red-Eyes Transmigration). */
+    public static SimpleScript ritualSpell(long spellId, java.util.function.Predicate<com.ygocraft.engine.card.CardData> which, boolean exact, int total,
+                                           java.util.function.Function<EffectContext, List<CardInstance>> banishable) {
         return SimpleScript.of(spellId, EffectDefinition.builder("activate", CARD_ACTIVATION).specialSummons()
-                .condition(ctx -> ctx.tributesAllowed() && ritualMonsters(ctx, which).stream().anyMatch(m -> canRitual(ctx, m, exact, total)))
+                .condition(ctx -> ctx.tributesAllowed() && ritualMonsters(ctx, which).stream().anyMatch(m -> canRitual(ctx, m, exact, total, banishable)))
                 .resolve(ctx -> {
-                    List<CardInstance> rituals = ritualMonsters(ctx, which).stream().filter(m -> canRitual(ctx, m, exact, total)).toList();
+                    List<CardInstance> rituals = ritualMonsters(ctx, which).stream().filter(m -> canRitual(ctx, m, exact, total, banishable)).toList();
                     if (rituals.isEmpty() || !ctx.tributesAllowed()) return;
                     CardInstance ritual = ctx.select("ygocraft.select.ritual_monster", rituals, 1, 1).getFirst();
-                    List<CardInstance> pool = tributePool(ctx, ritual);
+                    List<CardInstance> pool = tributePool(ctx, ritual, banishable);
                     List<CardInstance> tributes = List.of();
                     for (int attempt = 0; attempt < 8; attempt++) {
                         tributes = ctx.select("ygocraft.select.ritual_tributes", pool, 1, pool.size());
-                        if (validRitual(ctx, ritual, tributes, exact, total)) break;
+                        if (validRitual(ctx, ritual, tributes, exact, total, banishable)) break;
                     }
                     BattlePosition pos = ctx.choosePosition(ritual);
-                    if ((total <= 0 || validRitual(ctx, ritual, tributes, exact, total)) && ctx.ritualSummon(ritual, tributes, exact))
+                    boolean banishes = tributes.stream().anyMatch(t -> banishable.apply(ctx).contains(t));
+                    if ((!banishes && total <= 0 || validRitual(ctx, ritual, tributes, exact, total, banishable))
+                            && (banishes ? ctx.ritualSummonAll(List.of(ritual), tributes) : ctx.ritualSummon(ritual, tributes, exact)))
                         ctx.summonedInPosition(ritual, pos);
                 }).build());
     }
@@ -652,7 +660,8 @@ public final class MrlScripts {
     }
 
     /** Sacrifices possibles : monstres de la main (sauf le Rituel) et du Terrain du joueur, avec un Niveau. */
-    private static List<CardInstance> tributePool(EffectContext ctx, CardInstance ritual) {
+    private static List<CardInstance> tributePool(EffectContext ctx, CardInstance ritual,
+            java.util.function.Function<EffectContext, List<CardInstance>> banishable) {
         List<CardInstance> pool = new ArrayList<>();
         for (CardInstance c : ctx.state().player(ctx.controller()).hand())
             if (c != ritual && c.data.isMonster() && c.data.monster().hasLevel()) pool.add(c);
@@ -660,14 +669,16 @@ public final class MrlScripts {
             if (c.data.monster().hasLevel()) pool.add(c);
         pool.addAll(ctx.graveRitualTributes());                                       // Djinn Releaser of Rituals
         pool.addAll(ctx.ritualGraveyardMaterials());                                  // Djinn
+        if (ctx.canBanishFromGraveyard()) for (CardInstance c : banishable.apply(ctx)) if (!pool.contains(c)) pool.add(c);
         CardInstance lent = ctx.borrowedTribute();                                    // Soul Exchange
         if (lent != null && ctx.canBeTributed(lent) && lent.data.monster().hasLevel()) pool.addFirst(lent);
         return pool;
     }
 
-    private static boolean validRitual(EffectContext ctx, CardInstance ritual, List<CardInstance> tributes, boolean exact, int total) {
+    private static boolean validRitual(EffectContext ctx, CardInstance ritual, List<CardInstance> tributes, boolean exact, int total,
+            java.util.function.Function<EffectContext, List<CardInstance>> banishable) {
         CardInstance lent = ctx.borrowedTribute();
-        return (lent == null || tributes.contains(lent) || !tributePool(ctx, ritual).contains(lent))
+        return (lent == null || tributes.contains(lent) || !tributePool(ctx, ritual, banishable).contains(lent))
                 && (tributes.size() == 1 && ctx.ritualAlone(tributes.getFirst(), ritual) || com.ygocraft.engine.summon.MaterialRules.ritual(ritual.data, tributes.stream().map(t -> t.data).toList(), exact,
                         total > 0 ? total : ctx.level(ritual), tributes.stream().map(ctx::level).toList()));
     }
@@ -676,8 +687,9 @@ public final class MrlScripts {
      * Le total des Niveaux disponibles suffit (ou, {@code exact}, une partie des Sacrifices possibles fait exactement le
      * Niveau), et une zone Monstre sera libre (ou libérée par un Sacrifice du Terrain).
      */
-    private static boolean canRitual(EffectContext ctx, CardInstance ritual, boolean exact, int total) {
-        List<CardInstance> pool = tributePool(ctx, ritual);
+    private static boolean canRitual(EffectContext ctx, CardInstance ritual, boolean exact, int total,
+            java.util.function.Function<EffectContext, List<CardInstance>> banishable) {
+        List<CardInstance> pool = tributePool(ctx, ritual, banishable);
         pool.removeIf(t -> com.ygocraft.engine.summon.MaterialRules.ritualForbids(ritual.data, t.data, ctx.level(t)));   // « without using … »
         if (pool.stream().anyMatch(t -> ctx.ritualAlone(t, ritual))) return true;
         int need = total > 0 ? total : ctx.level(ritual);   // Niveaux actuels (A Legendary Ocean, Cost Down)
@@ -687,7 +699,7 @@ public final class MrlScripts {
                 List<CardInstance> set = new ArrayList<>();
                 for (int i = 0; i < Math.min(pool.size(), 16); i++) if ((mask >> i & 1) == 1) set.add(pool.get(i));
                 if ((free || set.stream().anyMatch(c -> c.zone() == ZoneType.MONSTER_ZONE && c.controller() == ctx.controller()))
-                        && validRitual(ctx, ritual, set, exact, total)) return true;
+                        && validRitual(ctx, ritual, set, exact, total, banishable)) return true;
             }
             return false;
         }

@@ -12262,7 +12262,7 @@ public final class DuelEngine {
         /** Un monstre interdit de Fusion garde ses données plus la mention que {@code MaterialRules} refuse. */
         @Override public CardData materialData(CardInstance c) {
             CardData d = EffectContext.super.materialData(c);
-            if (c.isDormantGemini() && d.monster() != null)          // Gemini traité comme Monstre Normal (First of the Dragons)
+            if (c.isDormantGemini() && d.monster() != null && (c.zone() == ZoneType.MONSTER_ZONE || c.zone() == ZoneType.GRAVEYARD))   // Gemini : Monstre Normal sur le Terrain / au Cimetière seulement
                 d = new CardData(d.id(), d.name(), d.kind(), d.monster().withFrame(com.ygocraft.engine.card.MonsterFrame.NORMAL),
                         d.spellType(), d.trapType(), d.text(), d.art());
             if (c.isTrapMonster() && c.zone() == ZoneType.MONSTER_ZONE && d.text().contains("substitute this monster for 1 Fusion Material that lists an Attribute"))

@@ -2604,5 +2604,16 @@
   "ygocraft.ui.action.activate.ogre#field": "Le détruire",
   "ygocraft.ui.action.activate.ogre#hand": "Le détruire",
   "ygocraft.ui.action.activate.wing_field": "Annuler effet",
-  "ygocraft.ui.action.activate.wing_target": "Annuler cible"
+  "ygocraft.ui.action.activate.wing_target": "Annuler cible",
+  "ygocraft.select.draw_amount": "Combien de cartes piochez-vous ?",
+  "ygocraft.ui.action.activate.lord_monster": "Détr. monstre",
+  "ygocraft.ui.action.activate.lord_st": "Détr. Mag./Piège",
+  "ygocraft.ui.action.activate.armor_normal": "Ranimer Normal",
+  "ygocraft.ui.action.activate.paladin_ss": "Invoquer",
+  "ygocraft.ui.action.activate.metal_hand": "Équiper (main)",
+  "ygocraft.ui.action.activate.metal_field": "Équiper (terrain)",
+  "ygocraft.ui.action.activate.stone#tribute": "Invoquer",
+  "ygocraft.ui.action.activate.grave_stone#grave": "Reprendre",
+  "ygocraft.ui.action.activate.buck_draw": "Piocher 2",
+  "ygocraft.ui.action.activate.flare_call": "Ranimer"
 }
