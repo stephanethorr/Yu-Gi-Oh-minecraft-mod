@@ -185,6 +185,7 @@ public final class EffectParts {
                     : ctx -> tributable(ctx, candidates, count);
             return new Cost() {
                 public boolean canPay(EffectContext ctx) {
+                    if (discarding && ctx.activationCostsWaived()) return true;   // Guiding Ariadne : rien à défausser
                     if (discarding && ctx.isRuleActive(RestrictionKind.NO_DISCARD_COSTS)) return false;   // Goblin of Greed
                     return cards.apply(ctx).size() >= count;
                 }
@@ -192,9 +193,13 @@ public final class EffectParts {
                     var lent = tributing ? ctx.borrowedTribute() : null;
                     return lent == null || chosen.contains(lent) || !cards.apply(ctx).contains(lent);
                 }
-                public void pay(EffectContext ctx) { throw new IllegalStateException("choice cost paid without a choice"); }
+                public void pay(EffectContext ctx) {
+                    if (!(discarding && ctx.activationCostsWaived())) throw new IllegalStateException("choice cost paid without a choice");
+                }
                 public boolean tributes() { return tributing; }
-                public CostChoice choice(EffectContext ctx) { return new CostChoice(promptKey, cards.apply(ctx), count, count); }
+                public CostChoice choice(EffectContext ctx) {
+                    return discarding && ctx.activationCostsWaived() ? null : new CostChoice(promptKey, cards.apply(ctx), count, count);
+                }
                 public void pay(EffectContext ctx, java.util.List<com.ygocraft.engine.state.CardInstance> chosen) { payWith.accept(ctx, chosen); }
             };
         }
@@ -379,7 +384,7 @@ public final class EffectParts {
 
         /** « Pay N Life Points » (on peut payer jusqu’à 0 : règle officielle, comme EDOPro), à réutiliser au lieu d'un payLp privé par extension. */
         static Cost payLp(int amount) {
-            return of(ctx -> ctx.state().player(ctx.controller()).lifePoints() >= amount, ctx -> ctx.payLifePoints(amount));
+            return of(ctx -> ctx.activationCostsWaived() || ctx.state().player(ctx.controller()).lifePoints() >= amount, ctx -> ctx.payLifePoints(amount));
         }
     }
 
@@ -649,6 +654,8 @@ public final class EffectParts {
         DICE_NEGATES_1_3_6,
         /** aucun joueur ne peut activer d'effet en défaussant de sa main (Goblin of Greed) ; filtre non utilisé */
         NO_DISCARD_COSTS,
+        /** Le contrôleur ne paie ni LP ni défausse pour ACTIVER les cartes désignées (Guiding Ariadne : ses Contre-Pièges). */
+        ACTIVATION_COSTS_WAIVED,
         /** l'ATK des monstres concernés est divisée par 2, une fois par carte source (Mirror Wall) */
         HALVE_ATK,
         /** les monstres ne peuvent être ni Posés ni retournés face verso (Light of Intervention) ; filtre non utilisé */

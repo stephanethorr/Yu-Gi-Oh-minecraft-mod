@@ -14,6 +14,7 @@ public final class DeckSendEffects {
     private static Map.Entry<Long, Set<String>> e(long id, String... keys) { return Map.entry(id, Set.of(keys)); }
 
     public static final Map<Long, Set<String>> KEYS = Map.ofEntries(
+            e(37679169L, "delta_shrink"), e(64280356L, "tin_reveal"),   // BOSH lot D
             e(37675907L, "accel#up", "accel#down"),   // Accel Synchron
             e(79531196L, "rose_bloom"),   // Crystal Rose
             e(30100551L, "minerva_mill", "minerva_fall"),   // Minerva, the Exalted Lightsworn
