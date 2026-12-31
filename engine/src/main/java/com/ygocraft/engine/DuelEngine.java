@@ -1533,10 +1533,16 @@ public final class DuelEngine {
     private void noteSummonKind(CardInstance m, SummonType type) {
         if (type == SummonType.RITUAL || type == SummonType.FUSION)
             cardCounters.put(m.uid + ":" + RITUAL_FUSION_KEY, new int[]{m.incarnation(), 1});
+        if (type == SummonType.XYZ)
+            cardCounters.put(m.uid + ":" + EffectContext.XYZ_SUMMONED, new int[]{m.incarnation(), 1});
     }
 
-    private boolean xyzBarred(int player) {
-        return state.turnNumber() <= noSynchroXyzUntil || state.player(player).monsters().stream().anyMatch(c -> c.isFaceUp() && !effectsNegated(c)
+    private boolean xyzBarred(int player) { return xyzBarred(player, resolving == null ? null : resolving.source()); }
+
+    private boolean xyzBarred(int player, CardInstance by) {
+        boolean rankUp = by != null && by.data.isSpell() && by.data.name().contains("Rank-Up-Magic") && by.controller() == player;
+        return !rankUp && floatingRestrictions.stream().anyMatch(f -> f[1] == EffectParts.RestrictionKind.CANNOT_XYZ_SUMMON_EXCEPT_RANK_UP
+                && (int) f[4] == player && (int) f[0] >= state.turnNumber()) || state.turnNumber() <= noSynchroXyzUntil || state.player(player).monsters().stream().anyMatch(c -> c.isFaceUp() && !effectsNegated(c)
                 && hasOwnRule(c, EffectParts.RestrictionKind.CONTROLLER_CANNOT_XYZ_SUMMON));
     }
 
@@ -1800,18 +1806,21 @@ public final class DuelEngine {
     /** Cartes du Cimetière qu'on peut bannir pour que {@code victim} (et les autres cartes concernées) ne soit pas détruite. */
     private List<CardInstance> graveGuards(CardInstance victim) {
         if (!victim.zone().isOnField() || !victim.isFaceUp() || noBanishing()
-                || !anyDeclares(EffectParts.RestrictionKind.BANISH_FROM_GRAVE_TO_GUARD)) return List.of();
+                || !anyDeclares(EffectParts.RestrictionKind.BANISH_FROM_GRAVE_TO_GUARD)
+                && !anyDeclares(EffectParts.RestrictionKind.BANISH_FROM_GRAVE_TO_GUARD_VS_OPPONENT)) return List.of();
         return state.player(victim.controller()).graveyard().stream().filter(g -> guardsFromGrave(g, victim)).toList();
     }
 
     private boolean guardsFromGrave(CardInstance guard, CardInstance victim) {
-        if (!mayDeclare(guard, EffectParts.RestrictionKind.BANISH_FROM_GRAVE_TO_GUARD)) return false;
         for (EffectDefinition e : effectsOf(guard))
-            if (e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.BANISH_FROM_GRAVE_TO_GUARD
+            if (e.restriction() != null && (e.restriction().kind() == EffectParts.RestrictionKind.BANISH_FROM_GRAVE_TO_GUARD
+                    || e.restriction().kind() == EffectParts.RestrictionKind.BANISH_FROM_GRAVE_TO_GUARD_VS_OPPONENT
+                            && guardAgainst != victim.controller())
                     && e.restriction().affected().test(new Ctx(guard, victim.controller(), List.of()), victim)) return true;
         return false;
     }
 
+    private int guardAgainst = -1;   // joueur dont l'effet détruit (−1 : combat)
     private final Map<Integer, Integer> guardChoice = new HashMap<>();   // joueur → gardien choisi pour le combat en cours
     private final int[] graveGuardAsked = {-1, -1};
     private int pendingGuard = -1;
@@ -5182,7 +5191,8 @@ public final class DuelEngine {
 
     /** Qui répond à « you can … instead » : le contrôleur de la victime, sauf si seules des cartes adverses la remplacent. */
     private int substituteChooser(CardInstance victim, List<CardInstance> subs) {
-        return !subs.isEmpty() && subs.stream().allMatch(s -> hasOwnRule(s, EffectParts.RestrictionKind.SENT_INSTEAD_OF_ONE_DESTRUCTION)
+        return !subs.isEmpty() && subs.stream().allMatch(s -> (hasOwnRule(s, EffectParts.RestrictionKind.SENT_INSTEAD_OF_ONE_DESTRUCTION)
+                || hasOwnRule(s, EffectParts.RestrictionKind.OPTIONAL_LINKED_DESTROYED_INSTEAD))
                 && s.controller() != victim.controller()) ? subs.getFirst().controller() : victim.controller();
     }
 
@@ -5193,6 +5203,7 @@ public final class DuelEngine {
         if (!guard.isFaceUp() || effectsNegated(guard)) return false;
         for (EffectDefinition e : effectsOf(guard))
             if (e.restriction() != null && (e.restriction().kind() == EffectParts.RestrictionKind.OPTIONAL_DESTROYED_INSTEAD
+                    || e.restriction().kind() == EffectParts.RestrictionKind.OPTIONAL_LINKED_DESTROYED_INSTEAD
                     || e.restriction().kind() == EffectParts.RestrictionKind.OPTIONAL_DESTROYED_INSTEAD_BY_EFFECT
                     || e.restriction().kind() == EffectParts.RestrictionKind.SENT_INSTEAD_OF_LONE_MONSTER && destroyGroup.size() <= 1
                     || e.restriction().kind() == EffectParts.RestrictionKind.SENT_INSTEAD_OF_ONE_DESTRUCTION && destroyGroup.size() <= 1
@@ -5330,6 +5341,10 @@ public final class DuelEngine {
         for (CardInstance guard : state.player(m.controller()).pendulumScales())    // Yosenju Shinchu L : « destroy this card instead »
             if (!destroyGroup.contains(guard) && !declinedScales.contains(guard.uid) && optionalGuard(guard, m) && !out.contains(guard))
                 out.add(guard);
+        for (int p = 0; p < 2; p++)                                                 // Phantom Knights' Sword
+            for (CardInstance guard : state.player(p).spellTraps())
+                if (guard.isFaceUp() && !destroyGroup.contains(guard) && hasOwnRule(guard, EffectParts.RestrictionKind.OPTIONAL_LINKED_DESTROYED_INSTEAD)
+                        && optionalGuard(guard, m) && !out.contains(guard)) out.add(guard);
         for (int p = 0; p < 2; p++)                                                 // Sinister Yorishiro : des deux côtés
             for (CardInstance guard : state.player(p).spellTraps())
                 if (guard.isFaceUp() && hasOwnRule(guard, EffectParts.RestrictionKind.SENT_INSTEAD_OF_ONE_DESTRUCTION) && optionalGuard(guard, m)
@@ -9128,6 +9143,7 @@ public final class DuelEngine {
 
         /** « banish this card from your GY instead » : retire de {@code doomed} les cartes sauvées (Performapal Thunderhino). */
         private void savedByGraveGuard(List<CardInstance> doomed) {
+            guardAgainst = controller;
             for (int p = 0; p < 2; p++) {
                 int player = p;
                 List<CardInstance> saved = doomed.stream().filter(c -> c.controller() == player && !graveGuards(c).isEmpty()).toList();
@@ -9140,6 +9156,7 @@ public final class DuelEngine {
                 DuelEngine.this.moveCard(guard, ZoneType.BANISHED, -1);
                 doomed.removeAll(covered);
             }
+            guardAgainst = -1;
         }
 
         /** Destruction simultanée : une seule carte bannie sauve tous les Monstres Rituels de son joueur. */
@@ -9852,7 +9869,7 @@ public final class DuelEngine {
 
         private boolean xyzAllowed(CardInstance c) {
             return c.zone() == ZoneType.EXTRA_DECK && c.owner == controller && !prohibited(c) && !summonForbidden(true, controller)
-                    && !summonBlocked(c, controller) && !warlordsForbid(c, controller) && !xyzBarred(controller)
+                    && !summonBlocked(c, controller) && !warlordsForbid(c, controller) && !xyzBarred(controller, source)
                     && summonConditionMet(c, controller);
         }
 
