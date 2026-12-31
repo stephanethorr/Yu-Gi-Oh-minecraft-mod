@@ -301,6 +301,24 @@ class BoshBTest {
         assertEquals(2800, d.atk(now(d, ehther)), "seulement pendant le calcul");
     }
 
+    @Test
+    void superPolymerizationMayTakeMyTributeSummonedMonsterDespiteTheDomain() {
+        RealDuel d = main();
+        d.activate(0, d.hand(DOMAIN, 0));
+        resolveAll(d);
+        CardInstance skull = tributeSkull(d), ehther = d.hand(EHTHER, 0);
+        normal(d, 0, ehther, skull);
+        resolveAll(d);
+        d.advanceTo(4, Phase.MAIN1);
+        CardInstance shining = extra(d, "Elemental HERO The Shining", 1), hero = d.monster("Elemental HERO Avian", 1);
+        assertTrue(blocked(d, shining, 1), "verrou actif");
+        CardInstance poly = d.hand("Super Polymerization", 1), cost = d.hand(BEAVER, 1);
+        d.activate(1, poly);
+        resolveAll(d, cost, shining, hero, ehther);
+        assertTrue(onMonster(d, shining), "Fusion avec mon monstre Invoqué par Sacrifice : " + zone(d, shining));
+        assertEquals(ZoneType.GRAVEYARD, zone(d, ehther));
+    }
+
     static boolean blocked(RealDuel d, CardInstance c, int player) {
         try {
             var m = com.ygocraft.engine.DuelEngine.class.getDeclaredMethod("summonBlocked", CardInstance.class, int.class);

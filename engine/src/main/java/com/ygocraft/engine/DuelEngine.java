@@ -6855,6 +6855,7 @@ public final class DuelEngine {
     // shortcut: niveau gardé si la carte revient en main le même tour (EDOPro le perd) ; rare.
     private final Map<Integer, int[]> levelThisTurn = new HashMap<>();   // uid → {tour, Niveau} (Level Conversion Lab)
     private final int[] substituteTurn = {-1, -1};                     // Spirit Elimination : tour où il s'applique, par joueur
+    private List<CardInstance> leavingMaterials = List.of();         // Matériels de la Fusion en cours de vérification
     private CardInstance consideredGone;                               // carte ignorée le temps d'une vérification (De-Fusion)
     private final int[] lastAttackTurn = {-1, -1};                     // dernier tour où chaque joueur a déclaré une attaque
     private final List<int[]> sourceBoosts = new ArrayList<>();        // {source, incarnation, monstre, incarnation, ATK, DEF}
@@ -12747,7 +12748,14 @@ public final class DuelEngine {
         }
 
         private boolean procedureSummon(CardInstance monster, List<CardInstance> materials, SummonType type, ZoneType materialsTo) {
-            if (summonForbidden(true, controller) || summonBlocked(monster, controller) || warlordsForbid(monster, controller)) return false;
+            if (type == SummonType.FUSION) leavingMaterials = materials;
+            boolean blocked;
+            try {
+                blocked = summonForbidden(true, controller) || summonBlocked(monster, controller) || warlordsForbid(monster, controller);
+            } finally {
+                leavingMaterials = List.of();
+            }
+            if (blocked) return false;
             if (uniqueCopyControlled(monster, controller)) return false;          // « You can only control 1 … »
             if (type == SummonType.FUSION && ruleActive(EffectParts.RestrictionKind.NO_FUSION_SUMMONS)) return false;   // Non-Fusion Area
             if (type == SummonType.SYNCHRO && ruleActive(EffectParts.RestrictionKind.NO_SYNCHRO_SUMMONS)) return false;   // Discord
@@ -13080,6 +13088,8 @@ public final class DuelEngine {
             return state.player(controller).hand().stream().filter(c -> !withTributes(legalTributes(controller, c, false)).isEmpty()
                     || !withTributes(legalTributes(controller, c, true)).isEmpty()).toList();
         }
+
+        @Override public java.util.Collection<CardInstance> leavingMaterials() { return leavingMaterials; }
 
         @Override public boolean tributeSummonNow() { return normalSummonNow(c -> true, true, true); }
 

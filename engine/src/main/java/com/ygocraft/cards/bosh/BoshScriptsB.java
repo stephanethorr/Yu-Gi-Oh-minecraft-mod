@@ -399,7 +399,9 @@ final class BoshScriptsB {
         add(r, 84171830L,
                 on("activate", EffectType.CARD_ACTIVATION).build(),
                 rule("domain_lock", RestrictionKind.OPPONENT_SPECIAL_SUMMON_BLOCKED,
-                        (ctx, c) -> c.zone() == ZoneType.EXTRA_DECK && domainLocks(ctx)),
+                        (ctx, c) -> c.zone() == ZoneType.EXTRA_DECK && domainLocks(ctx)
+                        // EDOPro : une Fusion qui prend un monstre Invoqué par Sacrifice comme Matériel n'est pas bloquée
+                        && ctx.leavingMaterials().stream().noneMatch(ctx::wasTributeSummoned)),
                 on("domain_boost", EffectType.CONTINUOUS)
                         .scalingAura((ctx, c) -> c == ctx.attacker(), BoshScriptsB::domainBoost, ctx -> 0).build(),
                 on("domain_level", EffectType.IGNITION).oncePerTurn()

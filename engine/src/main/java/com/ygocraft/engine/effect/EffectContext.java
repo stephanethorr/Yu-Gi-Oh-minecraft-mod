@@ -1689,6 +1689,12 @@ public interface EffectContext {
     /** « Immediately after this effect resolves, Tribute Summon 1 monster » (Invocation ou Pose). */
     boolean tributeSummonNow();
 
+    /**
+     * Pendant la vérification d'une Invocation Fusion : les Matériels qui vont quitter le Terrain (vide sinon). Un verrou qui
+     * dépend de monstres présents le consulte (Domain of the True Monarchs face à Super Polymerization).
+     */
+    java.util.Collection<CardInstance> leavingMaterials();
+
     /** Comme {@link #tributeSummonNow()}, parmi les monstres de la main acceptés par {@code which} (« Tribute Summon this card »). */
     boolean tributeSummonNow(java.util.function.Predicate<CardInstance> which);
 
