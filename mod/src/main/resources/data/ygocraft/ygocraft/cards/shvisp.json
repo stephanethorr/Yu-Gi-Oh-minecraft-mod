@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "set": "SHVISP",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2027-01-01",
+  "cards": [
+    {
+      "id": 23220863,
+      "set_number": "SHVI-ENSP1",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Magical Cavalry of Cxulub",
+        "fr": "Cavalerie Magique de Cxulub"
+      },
+      "kind": "monster",
+      "frame": "pendulum",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "dinosaur",
+      "level": 4,
+      "scale": 3,
+      "atk": 1500,
+      "def": 1800,
+      "text": {
+        "en": "This card is unaffected by monsters' activated effects, except Pendulum Monsters'.",
+        "fr": "Cette carte n'est pas affectée par des effets de monstre activés (effets de Monstre Pendule exclus)."
+      },
+      "image": {
+        "id": 23220863
+      }
+    }
+  ]
+}

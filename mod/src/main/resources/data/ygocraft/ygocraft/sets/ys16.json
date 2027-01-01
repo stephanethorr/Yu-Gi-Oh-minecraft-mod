@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "YS16",
+  "name": {
+    "en": "Starter Deck: Yuya"
+  },
+  "release_date": "2016-05-26",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 40,
+  "cards": "ygocraft:cards/ys16.json",
+  "boosters": [
+    "ygocraft:ys16_special"
+  ],
+  "cover_card": 20403123
+}

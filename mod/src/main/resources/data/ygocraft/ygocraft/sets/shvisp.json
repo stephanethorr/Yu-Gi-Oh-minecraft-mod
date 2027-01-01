@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "SHVISP",
+  "name": {
+    "en": "Shining Victories Sneak Peek Participation Card"
+  },
+  "release_date": "2016-04-30",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/shvisp.json",
+  "boosters": [
+    "ygocraft:shvisp_special"
+  ],
+  "cover_card": 23220863
+}

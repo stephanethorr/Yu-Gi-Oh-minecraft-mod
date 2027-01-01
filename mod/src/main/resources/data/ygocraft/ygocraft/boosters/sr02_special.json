@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Rise of the True Dragons Structure Deck"
+  },
+  "category": "special",
+  "price": 1000,
+  "sets": [
+    "SR02"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [],
+  "cover_card": 33282498,
+  "image_url": "https://images.ygoprodeck.com/images/sets/SR02.jpg"
+}

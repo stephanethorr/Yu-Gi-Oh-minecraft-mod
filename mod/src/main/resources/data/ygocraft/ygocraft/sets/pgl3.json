@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "PGL3",
+  "name": {
+    "en": "Premium Gold: Infinite Gold"
+  },
+  "release_date": "2016-03-17",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 100,
+  "cards": "ygocraft:cards/pgl3.json",
+  "boosters": [
+    "ygocraft:pgl3_special"
+  ],
+  "cover_card": 65612386
+}

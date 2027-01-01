@@ -1,0 +1,611 @@
+{
+  "format": 1,
+  "set": "OP01",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2027-01-01",
+  "cards": [
+    {
+      "id": 32296881,
+      "set_number": "OP01-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Bountiful Artemis",
+        "fr": "Artémis, le Généreux"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 4,
+      "atk": 1600,
+      "def": 1700,
+      "text": {
+        "en": "Each time a Counter Trap Card is activated, immediately after it resolves, draw 1 card.",
+        "fr": "Chaque fois qu'une Carte Contre-Piège est activée, immédiatement après sa résolution, piochez 1 carte."
+      },
+      "image": {
+        "id": 32296881
+      }
+    },
+    {
+      "id": 47084486,
+      "set_number": "OP01-EN002",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Vanity's Fiend",
+        "fr": "Démon de la Vanité"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 6,
+      "atk": 2400,
+      "def": 1200,
+      "text": {
+        "en": "Cannot be Special Summoned. Neither player can Special Summon monsters.",
+        "fr": "Non Invocable Spécialement. Aucun joueur ne peut Invoquer Spécialement de monstres."
+      },
+      "image": {
+        "id": 47084486
+      }
+    },
+    {
+      "id": 58481572,
+      "set_number": "OP01-EN003",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Masked HERO Dark Law",
+        "fr": "Loi des Ténèbres, HÉROS Masqué"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 6,
+      "atk": 2400,
+      "def": 1800,
+      "text": {
+        "en": "Must be Special Summoned by \"Mask Change\". Any card sent to your opponent's GY is banished instead. Once per turn, if your opponent adds a card(s) from their Deck to their hand (except during the Draw Phase or the Damage Step): You can banish 1 random card from your opponent's hand.",
+        "fr": "Uniquement Invocable Spécialement avec \"Changement de Masque\". Les cartes envoyées au Cimetière de votre adversaire sont bannies à la place. Une fois par tour, si votre adversaire ajoute une ou plusieurs cartes depuis son Deck à sa main (sauf durant la Draw Phase ou la Damage Step) : vous pouvez bannir 1 carte au hasard depuis la main de votre adversaire."
+      },
+      "image": {
+        "id": 58481572
+      }
+    },
+    {
+      "id": 94145021,
+      "set_number": "OP01-EN004",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Droll & Lock Bird",
+        "fr": "Hurluberlu et Oiseau de Verrouillage"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "spellcaster",
+      "level": 1,
+      "atk": 0,
+      "def": 0,
+      "text": {
+        "en": "If a card(s) is added from the Main Deck to your opponent's hand, except during the Draw Phase (Quick Effect): You can send this card from your hand to the GY; for the rest of this turn, cards cannot be added from either player's Main Deck to the hand.",
+        "fr": "Si une ou plusieurs cartes sont ajoutées depuis le Main Deck à la main de votre adversaire, sauf durant la Draw Phase (Effet Rapide) : vous pouvez envoyer cette carte depuis votre main au Cimetière ; le reste de ce tour, les cartes ne peuvent pas être ajoutées depuis le Main Deck de chaque joueur à la main."
+      },
+      "image": {
+        "id": 94145021
+      }
+    },
+    {
+      "id": 89423971,
+      "set_number": "OP01-EN005",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Infernoid Patrulea",
+        "fr": "Infernoid Patrulea"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1800,
+      "def": 0,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must be Special Summoned (from your hand) by banishing 1 \"Infernoid\" monster from your hand or Graveyard while the total Levels and Ranks of all Effect Monsters you control are 8 or lower, and cannot be Special Summoned by other ways. Once per turn: You can target 1 Spell/Trap Card on the field; destroy it. This card cannot attack the turn you activate this effect. Once per turn, during your opponent's turn: You can Tribute 1 monster, then target 1 card in your opponent's Graveyard; banish it (this is a Quick Effect).",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Uniquement Invocable Spécialement (depuis votre main) en bannissant 1 monstre \"Infernoid\" depuis votre main ou Cimetière tant que les Niveaux et Rangs totaux de tous les Monstres à Effet que vous contrôlez sont max. 8, et non Invocable Spécialement autrement. Une fois par tour : vous pouvez cibler 1 Carte Magie/Piège sur le Terrain ; détruisez-la. Cette carte ne peut pas attaquer le tour où vous activez cet effet. Une fois par tour, durant le tour de votre adversaire : vous pouvez Sacrifier 1 monstre, puis ciblez 1 carte dans le Cimetière de votre adversaire ; bannissez-la (ceci est un Effet Rapide)."
+      },
+      "image": {
+        "id": 89423971
+      }
+    },
+    {
+      "id": 73130445,
+      "set_number": "OP01-EN006",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Performapal Lizardraw",
+        "fr": "Lézarpioche Potartiste"
+      },
+      "kind": "monster",
+      "frame": "pendulum",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "reptile",
+      "level": 3,
+      "scale": 6,
+      "atk": 1200,
+      "def": 600,
+      "text": {
+        "en": "[ Pendulum Effect ] \nIf you have a \"Performapal\" card in your other Pendulum Zone, except \"Performapal Lizardraw\": You can destroy this card, and if you do, draw 1 card. You can only use this effect of \"Performapal Lizardraw\" once per turn.\n\n[ Monster Effect ] \nIf another face-up monster you control is destroyed by your opponent's attack or card effect: You can draw cards equal to the number of \"Performapal\" monsters you currently control. You can only use this effect of \"Performapal Lizardraw\" once per turn.",
+        "fr": "[ Pendulum Effect ] \nIf you have a \"Performapal\" card in your other Pendulum Zone, except \"Performapal Lizardraw\": You can destroy this card, and if you do, draw 1 card. You can only use this effect of \"Performapal Lizardraw\" once per turn.\n\n[ Monster Effect ] \nSi un autre monstre face recto que vous contrôlez est détruit par une attaque ou effet de carte de votre adversaire : vous pouvez piocher un nombre de cartes égal au nombre de monstres \"Potartiste\" que vous contrôlez actuellement. Vous ne pouvez utiliser cet effet de \"Lézarpioche Potartiste\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 73130445
+      }
+    },
+    {
+      "id": 40318957,
+      "set_number": "OP01-EN007",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Performapal Skullcrobat Joker",
+        "fr": "Potartiste Crânecrobate Arlequin"
+      },
+      "kind": "monster",
+      "frame": "pendulum",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 4,
+      "scale": 8,
+      "atk": 1800,
+      "def": 100,
+      "text": {
+        "en": "[ Pendulum Effect ] \nYou cannot Pendulum Summon monsters, except \"Performapal\" monsters, \"Magician\" Pendulum Monsters, and \"Odd-Eyes\" monsters. This effect cannot be negated.\n\n[ Monster Effect ] \nWhen this card is Normal Summoned: You can add 1 \"Performapal\" monster, \"Magician\" Pendulum Monster, or \"Odd-Eyes\" monster from your Deck to your hand, except \"Performapal Skullcrobat Joker\".",
+        "fr": "[ Pendulum Effect ] \nYou cannot Pendulum Summon monsters, except \"Performapal\" monsters, \"Magician\" Pendulum Monsters, and \"Odd-Eyes\" monsters. This effect cannot be negated.\n\n[ Monster Effect ] \nLorsque cette carte est Invoquée Normalement : vous pouvez ajouter 1 monstre \"Potartiste\" (\"Potartiste Crânecrobate Arlequin\" exclu), Monstre Pendule \"Magicien\" ou monstre \"Yeux Impairs\" depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 40318957
+      }
+    },
+    {
+      "id": 17330916,
+      "set_number": "OP01-EN008",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Performapal Monkeyboard",
+        "fr": "Singoclavier Potartiste"
+      },
+      "kind": "monster",
+      "frame": "pendulum",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 6,
+      "scale": 1,
+      "atk": 1000,
+      "def": 2400,
+      "text": {
+        "en": "[ Pendulum Effect ] \nUnless you have a \"Performapal\" card in your other Pendulum Zone, this card's Pendulum Scale becomes 4. During your Main Phase, if this card was activated this turn: You can add 1 Level 4 or lower \"Performapal\" monster from your Deck to your hand. You can only use this effect of \"Performapal Monkeyboard\" once per turn.\n\n[ Monster Effect ] \nYou can discard this card; reveal 1 \"Performapal\" or \"Odd-Eyes\" monster in your hand, and if you do, reduce the Levels of monsters in your hand with that name by 1 for the rest of this turn (even after they are Summoned/Set).",
+        "fr": "[ Pendulum Effect ] \nUnless you have a \"Performapal\" card in your other Pendulum Zone, this card's Pendulum Scale becomes 4. During your Main Phase, if this card was activated this turn: You can add 1 Level 4 or lower \"Performapal\" monster from your Deck to your hand. You can only use this effect of \"Performapal Monkeyboard\" once per turn.\n\n[ Monster Effect ] \nVous pouvez défausser cette carte ; révélez 1 monstre \"Potartiste\" ou \"Yeux Impairs\" dans votre main, et si vous le faites, le reste de ce tour, réduisez le Niveau des monstres de ce nom dans votre main de 1 (même après qu'ils ont été Invoqués/Posés)."
+      },
+      "image": {
+        "id": 17330916
+      }
+    },
+    {
+      "id": 53724621,
+      "set_number": "OP01-EN009",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Performapal Guitartle",
+        "fr": "Guitortue Potartiste"
+      },
+      "kind": "monster",
+      "frame": "pendulum",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 1,
+      "scale": 6,
+      "atk": 300,
+      "def": 400,
+      "text": {
+        "en": "[ Pendulum Effect ] \nIf a \"Performapal\" card is activated in your other Pendulum Zone: You can draw 1 card. You can only use this effect of \"Performapal Guitartle\" once per turn.\n\n[ Monster Effect ] \nOnce per turn: You can target 1 card in your Pendulum Zone; increase its Pendulum Scale by 2 until the end of this turn.",
+        "fr": "[ Pendulum Effect ] \nIf a \"Performapal\" card is activated in your other Pendulum Zone: You can draw 1 card. You can only use this effect of \"Performapal Guitartle\" once per turn.\n\n[ Monster Effect ] \nUne fois par tour : vous pouvez cibler 1 carte dans votre Zone Pendule ; jusqu'à la fin de ce tour, augmentez son Échelle Pendule de 2."
+      },
+      "image": {
+        "id": 53724621
+      }
+    },
+    {
+      "id": 22638495,
+      "set_number": "OP01-EN010",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Dinoster Power, the Mighty Dracoslayer",
+        "fr": "Dinoster Power, le Puissant Dracossassin"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "dragon",
+      "level": 8,
+      "atk": 2000,
+      "def": 2950,
+      "text": {
+        "en": "1 \"Dracoslayer\" Pendulum Monster + 1 Pendulum Monster\nMust first be Special Summoned (from your Extra Deck) by Tributing the above cards. (You do not use \"Polymerization\".) Pendulum Monster Cards in your Monster Zones and Pendulum Zones cannot be destroyed by battle or your opponent's card effects. Once per turn: You can Special Summon 1 \"Dracoslayer\" Pendulum Monster from your hand or Graveyard, but it cannot be used as a Fusion Material.",
+        "fr": "1 Monstre Pendule \"Dracossassin\" + 1 Monstre Pendule\nDoit d'abord être Invoquée Spécialement (depuis votre Extra Deck) en Sacrifiant les cartes ci-dessus que vous contrôlez. Les Cartes Monstre Pendule dans vos Zones Monstre et Zones Pendule ne peuvent être détruites ni au combat ni par des effets de carte de votre adversaire. Une fois par tour : vous pouvez Invoquer Spécialement 1 Monstre Pendule \"Dracossassin\" depuis votre main ou Cimetière, mais il ne peut pas être utilisé comme Matériel Fusion."
+      },
+      "image": {
+        "id": 22638495
+      }
+    },
+    {
+      "id": 58921041,
+      "set_number": "OP01-EN011",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Anti-Spell Fragrance",
+        "fr": "Parfum Anti-Magie"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Both players must Set Spell Cards before activating them, and cannot activate them until their next turn after Setting them.",
+        "fr": "Chaque joueur doit Poser les Cartes Magie avant de les activer, et il ne peut pas les activer jusqu'à son prochain tour après les avoir Posées."
+      },
+      "image": {
+        "id": 58921041
+      }
+    },
+    {
+      "id": 30459350,
+      "set_number": "OP01-EN012",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Imperial Iron Wall",
+        "fr": "Mur de Fer Impérial"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Neither player can banish cards.",
+        "fr": "Aucun joueur ne peut bannir de cartes."
+      },
+      "image": {
+        "id": 30459350
+      }
+    },
+    {
+      "id": 14883228,
+      "set_number": "OP01-EN013",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Typhoon",
+        "fr": "Typhon"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 face-up Spell/Trap on the field; destroy it. If your opponent controls 2 or more Spells/Traps and you control no Spells/Traps, you can activate this card from your hand.",
+        "fr": "Ciblez 1 Magie/Piège face recto sur le Terrain ; détruisez-le. Si votre adversaire contrôle min. 2 Magies/Pièges et que vous ne contrôlez aucune Magie/Piège, vous pouvez activer cette carte depuis votre main."
+      },
+      "image": {
+        "id": 14883228
+      }
+    },
+    {
+      "id": 32274490,
+      "set_number": "OP01-EN014",
+      "rarity": "short_print",
+      "name": {
+        "en": "Skull Servant",
+        "fr": "Crâne Serviteur"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "zombie",
+      "level": 1,
+      "atk": 300,
+      "def": 200,
+      "text": {
+        "en": "A skeletal ghost that isn't strong but can mean trouble in large numbers.",
+        "fr": "Fantôme squelette qui n'est pas très fort, mais qui, en nombre, peut devenir embarrassant."
+      },
+      "image": {
+        "id": 32274490
+      }
+    },
+    {
+      "id": 55550921,
+      "set_number": "OP01-EN015",
+      "rarity": "short_print",
+      "name": {
+        "en": "Battle Warrior",
+        "fr": "Guerrier de Bataille"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 3,
+      "atk": 700,
+      "def": 1000,
+      "text": {
+        "en": "A warrior that fights with his bare hands!!!",
+        "fr": "Un guerrier qui combat à mains nues !!!"
+      },
+      "image": {
+        "id": 55550921
+      }
+    },
+    {
+      "id": 92826944,
+      "set_number": "OP01-EN016",
+      "rarity": "common",
+      "name": {
+        "en": "Mezuki",
+        "fr": "Mezuki"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "zombie",
+      "level": 4,
+      "atk": 1700,
+      "def": 800,
+      "text": {
+        "en": "You can banish this card from your GY, then target 1 Zombie monster in your GY; Special Summon that target.",
+        "fr": "Vous pouvez bannir cette carte depuis votre Cimetière, puis ciblez 1 monstre Zombie dans votre Cimetière ; Invoquez Spécialement la cible."
+      },
+      "image": {
+        "id": 92826944
+      }
+    },
+    {
+      "id": 79814787,
+      "set_number": "OP01-EN017",
+      "rarity": "common",
+      "name": {
+        "en": "The White Stone of Legend",
+        "fr": "Pierre Blanche Légendaire"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 1,
+      "atk": 300,
+      "def": 250,
+      "text": {
+        "en": "If this card is sent to the GY: Add 1 \"Blue-Eyes White Dragon\" from your Deck to your hand.",
+        "fr": "Si cette carte est envoyée au Cimetière : ajoutez 1 \"Dragon Blanc aux Yeux Bleus\" depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 79814787
+      }
+    },
+    {
+      "id": 80978111,
+      "set_number": "OP01-EN018",
+      "rarity": "common",
+      "name": {
+        "en": "Flying \"C\"",
+        "fr": "Cancrelat Volant"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "insect",
+      "level": 3,
+      "atk": 700,
+      "def": 700,
+      "text": {
+        "en": "When your opponent Normal or Special Summons a monster(s) (except during the Damage Step): You can Special Summon this card from your hand to the opponent's field in Defense Position. The controller of this card cannot Xyz Summon.",
+        "fr": "Lorsque votre adversaire Invoque Normalement ou Spécialement un ou plusieurs monstres (sauf durant la Damage Step) : vous pouvez Invoquer Spécialement cette carte depuis votre main sur le Terrain de votre adversaire en Position de Défense. Le contrôleur de cette carte ne peut pas Invoquer par Xyz."
+      },
+      "image": {
+        "id": 80978111
+      }
+    },
+    {
+      "id": 31339260,
+      "set_number": "OP01-EN019",
+      "rarity": "short_print",
+      "name": {
+        "en": "Zombie Warrior",
+        "fr": "Guerrier Zombie"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        32274490,
+        55550921
+      ],
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "zombie",
+      "level": 3,
+      "atk": 1200,
+      "def": 900,
+      "text": {
+        "en": "\"Skull Servant\" + \"Battle Warrior\"",
+        "fr": "\"Crâne Serviteur\" + \"Guerrier de Bataille\""
+      },
+      "image": {
+        "id": 31339260
+      }
+    },
+    {
+      "id": 4779823,
+      "set_number": "OP01-EN020",
+      "rarity": "common",
+      "name": {
+        "en": "Michael, the Arch-Lightsworn",
+        "fr": "Michael le Grand, Seigneur Lumière"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 7,
+      "atk": 2600,
+      "def": 2000,
+      "text": {
+        "en": "1 Tuner + 1 or more non-Tuner LIGHT monsters\nOnce per turn: You can pay 1000 LP, then target 1 card on the field; banish that target. When this card is destroyed: You can target any number of other \"Lightsworn\" monsters in your Graveyard; shuffle them into the Deck, and if you do, you gain 300 LP for each returned card. Once per turn, during your End Phase: Send the top 3 cards of your Deck to the Graveyard.",
+        "fr": "1 Syntoniseur + min. 1 monstre non-Syntoniseur LUMIÈRE\nUne fois par tour : vous pouvez payer 1000 LP, puis ciblez 1 carte sur le Terrain ; bannissez la cible. Lorsque cette carte est détruite : vous pouvez cibler un nombre de votre choix de monstres \"Seigneur Lumière\" dans votre Cimetière (cette carte exclue) ; mélangez-les dans le Deck, et si vous le faites, vous gagnez 300 LP pour chaque carte renvoyée. Une fois par tour, durant votre End Phase : envoyez les 3 cartes du dessus de votre Deck au Cimetière."
+      },
+      "image": {
+        "id": 4779823
+      }
+    },
+    {
+      "id": 58069384,
+      "set_number": "OP01-EN021",
+      "rarity": "common",
+      "name": {
+        "en": "Cyber Dragon Nova",
+        "fr": "Cyber Dragon Nova"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "rank": 5,
+      "atk": 2100,
+      "def": 1600,
+      "text": {
+        "en": "2 Level 5 Machine monsters\r\nOnce per turn: You can detach 1 material from this card, then target 1 \"Cyber Dragon\" in your GY; Special Summon that target. Once per turn (Quick Effect): You can banish 1 \"Cyber Dragon\" from your hand or face-up from your Monster Zone; this card gains 2100 ATK until the end of this turn. If this card in your possession is sent to your GY by your opponent's card effect: You can Special Summon 1 Machine Fusion Monster from your Extra Deck.",
+        "fr": "2 monstres Machine de Niveau 5\nUne fois par tour : vous pouvez détacher 1 Matériel de cette carte, puis ciblez 1 \"Cyber Dragon\" dans votre Cimetière ; Invoquez Spécialement la cible. Une fois par tour (Effet Rapide) : vous pouvez bannir 1 \"Cyber Dragon\" depuis votre main ou face recto depuis votre Zone Monstre ; jusqu'à la fin de ce tour, cette carte gagne 2100 ATK. Si cette carte en votre possession est envoyée à votre Cimetière par un effet de carte de votre adversaire : vous pouvez Invoquer Spécialement 1 Monstre Fusion Machine depuis votre Extra Deck."
+      },
+      "image": {
+        "id": 58069384
+      }
+    },
+    {
+      "id": 83746708,
+      "set_number": "OP01-EN022",
+      "rarity": "common",
+      "name": {
+        "en": "Mage Power",
+        "fr": "Puissance du Mage"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "The equipped monster gains 500 ATK and DEF for each Spell/Trap Card you control.",
+        "fr": "Le monstre équipé gagne 500 ATK/DEF pour chaque Magie/Piège que vous contrôlez."
+      },
+      "image": {
+        "id": 83746708
+      }
+    },
+    {
+      "id": 19230407,
+      "set_number": "OP01-EN023",
+      "rarity": "common",
+      "name": {
+        "en": "Offerings to the Doomed",
+        "fr": "Offrande aux Damnés"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Target 1 face-up monster on the field; destroy that target, also skip your next Draw Phase.",
+        "fr": "Ciblez 1 monstre face recto sur le Terrain ; détruisez la cible, et aussi, sautez votre prochaine Draw Phase."
+      },
+      "image": {
+        "id": 19230407
+      }
+    },
+    {
+      "id": 43040603,
+      "set_number": "OP01-EN024",
+      "rarity": "common",
+      "name": {
+        "en": "Monster Gate",
+        "fr": "Portail de Monstre"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Tribute 1 monster; excavate cards from the top of your Deck until you excavate a monster that can be Normal Summoned/Set. Special Summon it, also send the other excavated cards to the GY.",
+        "fr": "Sacrifiez 1 monstre ; dévoilez des cartes du dessus de votre Deck jusqu'à dévoiler un monstre qui est Invocable/Posable Normalement. Invoquez-le Spécialement, et aussi, envoyez les autres cartes dévoilées au Cimetière."
+      },
+      "image": {
+        "id": 43040603
+      }
+    },
+    {
+      "id": 1475311,
+      "set_number": "OP01-EN025",
+      "rarity": "common",
+      "name": {
+        "en": "Allure of Darkness",
+        "fr": "Invitation des Ténèbres"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Draw 2 cards, then banish 1 DARK monster from your hand, or, if you do not have any in your hand, send your entire hand to the GY.",
+        "fr": "Piochez 2 cartes, puis bannissez 1 monstre TÉNÈBRES depuis votre main, ou, si vous n'en avez aucun dans votre main, envoyez toute votre main au Cimetière."
+      },
+      "image": {
+        "id": 1475311
+      }
+    },
+    {
+      "id": 61650133,
+      "set_number": "OP01-EN026",
+      "rarity": "common",
+      "name": {
+        "en": "Summoning Curse",
+        "fr": "Malédiction d'Invocation"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "If a monster(s) is Special Summoned: The current controller of that monster(s) banishes 1 card from their hand. Once per turn, during your End Phase, pay 500 LP or destroy this card.",
+        "fr": "Si ou plusieurs monstres sont Invoqués Spécialement : le contrôleur actuel de ces monstres choisit 1 carte dans sa main et bannissez-la. Une fois par tour, durant votre End Phase, payez 500 LP ou détruisez cette carte."
+      },
+      "image": {
+        "id": 61650133
+      }
+    },
+    {
+      "id": 76224717,
+      "set_number": "OP01-EN027",
+      "rarity": "common",
+      "name": {
+        "en": "Advance Zone",
+        "fr": "Zone de Progrès"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Once per turn, during the End Phase of any turn in which you Tribute Summoned a monster(s): You can apply these effects, in sequence, based on the number of monsters you Tributed for Tribute Summons this turn.\n● 1 or more: Destroy 1 Set card your opponent controls.\n● 2 or more: Draw 1 card.\n● 3 or more: Add 1 monster from your Graveyard to your hand.",
+        "fr": "Une fois par tour, durant la End Phase d'un tour où vous avez Invoqué par Sacrifice un ou plusieurs monstres : vous pouvez appliquer ces effets, dans l'ordre, selon le nombre de monstres que vous avez Sacrifiés pour des Invocations Sacrifice ce tour.\n●Min. 1 : Détruisez 1 carte Posée contrôlée par votre adversaire.\n●Min. 2 : Piochez 1 carte.\n●Min. 3 : Ajoutez 1 monstre depuis votre Cimetière à votre main."
+      },
+      "image": {
+        "id": 76224717
+      }
+    }
+  ]
+}

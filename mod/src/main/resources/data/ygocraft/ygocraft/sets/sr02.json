@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "SR02",
+  "name": {
+    "en": "Rise of the True Dragons Structure Deck"
+  },
+  "release_date": "2016-07-07",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 41,
+  "cards": "ygocraft:cards/sr02.json",
+  "boosters": [
+    "ygocraft:sr02_special"
+  ],
+  "cover_card": 33282498
+}

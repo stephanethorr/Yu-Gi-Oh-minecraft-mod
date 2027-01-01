@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "SHVI",
+  "name": {
+    "en": "Shining Victories"
+  },
+  "release_date": "2016-05-05",
+  "region": "TCG",
+  "category": "classic",
+  "card_count": 100,
+  "cards": "ygocraft:cards/shvi.json",
+  "boosters": [
+    "ygocraft:shvi_classic"
+  ],
+  "cover_card": 32687071
+}

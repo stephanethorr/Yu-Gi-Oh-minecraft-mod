@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Starter Deck: Yuya"
+  },
+  "category": "special",
+  "price": 1000,
+  "sets": [
+    "YS16"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [],
+  "cover_card": 20403123,
+  "image_url": "https://images.ygoprodeck.com/images/sets/YS16.jpg"
+}

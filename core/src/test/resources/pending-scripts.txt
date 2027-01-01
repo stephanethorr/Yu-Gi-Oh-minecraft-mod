@@ -1,1 +1,153 @@
 # Cartes importées pas encore scriptées (travail à plusieurs) : tolérées par les tests. Vider à la fin.
+65612386 Angmarl the Fiendish Monarch
+1006081 Junk Changer
+38491199 Junkuriboh
+35058857 Magical King Moonstar
+64880894 Stardust Charge Warrior
+90884403 Phantasmal Lord Ultimitl Bishbaalkin
+37279508 Number 37: Hope Woven Dragon Spider Shark
+63767246 Number 38: Hope Harbinger Dragon Titanic Galaxy
+90162951 Number 35: Ravenous Tarantula
+26556950 Number 84: Pain Gainer
+62541668 Number 77: The Seven Sins
+99940363 Frost Blast of the Monarchs
+25334372 Tsukumo Slash
+62829077 Shining Hope Road
+98827725 The Phantom Knights of Shade Brigandine
+24212820 The Phantom Knights of Dark Gauntlets
+51606429 The Phantom Knights of Tomb Shield
+97001138 Dark Advance
+24590232 King's Consonance
+50584941 Red Supremacy
+27552504 Beatrice, Lady of the Eternal
+31339260 Zombie Warrior
+89474727 Stardust Chronicle Spark Dragon
+10000090 The Winged Dragon of Ra - Immortal Phoenix
+7241272 Curse of Dragonfire
+43730887 Holding Arms
+70124586 Holding Legs
+2519690 Sky Galloping Gaia the Dragon Champion
+87567063 Rebellion
+59750328 Card of Demise
+86541496 Left Arm Offering
+39913299 The True Name
+2295831 Symbol of Friendship
+75902998 Trap Hole of Spikes
+50185950 Relinkuriboh
+23220863 Magical Cavalry of Cxulub
+23377694 Performapal Sellshell Crab
+59762399 Performapal Odd-Eyes Light Phoenix
+86157908 Performapal Odd-Eyes Unicorn
+12255007 Performapal Fireflux
+59640711 Speedroid Den-Den Daiko Duke
+85034450 Speedroid Pachingo-Kart
+11439455 Lunalight Blue Cat
+48427163 Lunalight Purple Butterfly
+84812868 Lunalight White Rabbit
+11317977 Lunalight Black Sheep
+47705572 Lunalight Wolf
+83190280 Lunalight Tiger
+10194329 Raidraptor - Avenge Vulture
+46589034 Raidraptor - Pain Lanius
+73977033 Raidraptor - Booster Strix
+19462747 Blackwing - Decay the Ill Wind
+45467446 Dragon Spirit of White
+72855441 Protector with Eyes of Blue
+8240199 Sage with Eyes of Blue
+45644898 Master with Eyes of Blue
+71039903 The White Stone of Ancients
+7127502 Lector Pendulum, the Dracoverlord
+34522216 Amorphage Gluttony
+70917315 Amorphage Lechery
+7305060 Amorphage Greed
+33300669 Amorphage Envy
+79794767 Amorphage Wrath
+6283472 Amorphage Pride
+32687071 Amorphage Sloth
+69072185 Amorphage Goliath
+5067884 Dinomist Spinos
+32465539 Digital Bug Cocoondenser
+68950538 Digital Bug Centibit
+94344242 Digital Bug Websolder
+31733941 Red-Eyes Toon Dragon
+63737050 Ryu Okami
+90122655 Tenmataitei
+26517393 Spirit of the Fall Wind
+62015408 Ghost Reaper & Winter Cherries
+99000107 Gendo the Ascetic Monk
+25494711 Deskbot 009
+62893810 Dicelops
+98287529 Amorphactor Pain, the Imagination Dracoverlord
+24672164 Bloom Prima the Melodious Choir
+51777272 Lunalight Cat Dancer
+97165977 Lunalight Panther Dancer
+24550676 Lunalight Leo Dancer
+50954680 Crystal Wing Synchro Dragon
+86943389 Hi-Speedroid Puzzle
+23338098 Assault Blackwing - Chidori the Rain Sprinkling
+59822133 Blue-Eyes Spirit Dragon
+86221741 Raidraptor - Ultimate Falcon
+12615446 Digital Bug Scaradiator
+58600555 Digital Bug Corebage
+85004150 Digital Bug Rhinosebus
+11493868 Fortissimo
+58988903 Rank-Up-Magic Skip Force
+24382602 Mausoleum of White
+23160024 Amorphous Persona
+50554729 Amorphage Infection
+86643777 Bug Matrix
+13048472 Pre-Preparation of Rites
+59432181 Fusion Tag
+85821180 Tuner's High
+12215894 Deskbot Base
+48310593 Finite Cards
+85704698 Re-dyce-cle
+11193246 Lunalight Reincarnation Dance
+47598941 Amorphage Lysis
+74582050 Dinomist Eruption
+10971759 Bug Emergency
+47475363 Drowning Mirror Force
+73860462 Wonder Xyz
+19254117 Rise to Full Height
+46253216 Bad Aim
+72648810 Unwavering Bond
+9032529 Graceful Tear
+50619462 Cattle Call
+86013171 Kozmo Scaredy Lion
+12408276 Kozmoll Dark Lady
+59496924 Kozmo Landwalker
+85991529 Kozmo Dark Planet
+12385638 Kozmourning
+48770333 Thunder King, the Lightningstrike Kaiju
+84769941 Super Anti-Kaiju War Machine Mecha-Dogoran
+11163040 The Kaiju Files
+17530001 Cuben
+44928016 World Carrotweight Champion
+57554544 Fire King Island
+67310848 Dwarf Star Dragon Planeter
+92693205 Geargianchor
+29087919 Geargia Change
+26268488 Stardust Sifr Divine Dragon
+62242678 Hot Red Dragon Archfiend King Calamity
+36734924 Priestess with Eyes of Blue
+2129638 Blue-Eyes Twin Burst Dragon
+20403123 Performapal Sleight Hand Magician
+67808837 Performapal King Bear
+93892436 Performapal Swincobra
+20281581 Performapal Momoncarpet
+56675280 Performapal Parrotrio
+92170894 Performapal Longphone Bull
+29169993 Performapal Teeter Totter Hopper
+55553602 Performapal Dramatic Theater
+2099841 Smile World
+92958307 Performapal Show Down
+71696014 Magician's Robe
+67284107 Scapeghost
+52653092 Number S0: Utopic ZEXAL
+33282498 Arkbrave Dragon
+60681103 Divine Dragon Lord Felgrand
+87835759 Dragon Knight of Creation
+6075801 Paladin of Felgrand
+33460840 Guardian of Felgrand
+69868555 Ruins of the Divine Dragon Lords
+6853254 Return of the Dragon Lords

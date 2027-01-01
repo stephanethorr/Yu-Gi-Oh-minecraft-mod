@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "OP01",
+  "name": {
+    "en": "OTS Tournament Pack 1"
+  },
+  "release_date": "2016-03-18",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 27,
+  "cards": "ygocraft:cards/op01.json",
+  "boosters": [
+    "ygocraft:op01_special"
+  ],
+  "cover_card": 32296881
+}

@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "MIL1",
+  "name": {
+    "en": "Millennium Pack"
+  },
+  "release_date": "2016-04-14",
+  "region": "TCG",
+  "category": "classic",
+  "card_count": 48,
+  "cards": "ygocraft:cards/mil1.json",
+  "boosters": [
+    "ygocraft:mil1_classic"
+  ],
+  "cover_card": 10000090
+}

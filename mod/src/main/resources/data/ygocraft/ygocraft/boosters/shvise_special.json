@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Shining Victories: Special Edition"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "SHVISE"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "super_rare": 6
+      }
+    }
+  ],
+  "cover_card": 96471335,
+  "image_url": "https://images.ygoprodeck.com/images/sets/SHVI.jpg"
+}

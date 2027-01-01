@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "J1604",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2027-01-01",
+  "cards": [
+    {
+      "id": 50185950,
+      "set_number": "JUMP-EN076",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Relinkuriboh",
+        "fr": "Renonkuriboh"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 1,
+      "atk": 300,
+      "def": 200,
+      "text": {
+        "en": "If this card is Tributed: Draw 1 card. If your monster would be destroyed by battle, you can banish this card from your GY instead.",
+        "fr": "Si cette carte est Sacrifiée : piochez 1 carte. Si votre monstre va être détruit au combat, vous pouvez bannir cette carte depuis votre Cimetière à la place."
+      },
+      "image": {
+        "id": 50185950
+      }
+    }
+  ]
+}

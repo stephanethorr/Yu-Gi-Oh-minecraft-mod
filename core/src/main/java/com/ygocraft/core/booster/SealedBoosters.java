@@ -533,7 +533,18 @@ public final class SealedBoosters {
             new Bundled("ygocraft:sr01_special", "Emperor of Darkness Structure Deck"),
             new Bundled("ygocraft:wira_classic", "Wing Raiders"),
             new Bundled("ygocraft:boshse_special", "Breakers of Shadow: Special Edition"),
-            new Bundled("ygocraft:yz08_special", "Yu-Gi-Oh! ZEXAL Volume 8 promotional card"));
+            new Bundled("ygocraft:yz08_special", "Yu-Gi-Oh! ZEXAL Volume 8 promotional card"),
+            new Bundled("ygocraft:pgl3_special", "Premium Gold: Infinite Gold"),
+            new Bundled("ygocraft:op01_special", "OTS Tournament Pack 1"),
+            new Bundled("ygocraft:yf09_special", "Yu-Gi-Oh! 5D's Volume 9 promotional card"),
+            new Bundled("ygocraft:mil1_classic", "Millennium Pack"),
+            new Bundled("ygocraft:j1604_special", "Weekly Shonen Jump April 2016 membership promotional card"),
+            new Bundled("ygocraft:shvisp_special", "Shining Victories Sneak Peek Participation Card"),
+            new Bundled("ygocraft:shvi_classic", "Shining Victories"),
+            new Bundled("ygocraft:ys16_special", "Starter Deck: Yuya"),
+            new Bundled("ygocraft:shvise_special", "Shining Victories: Special Edition"),
+            new Bundled("ygocraft:j1607_special", "Weekly Shonen Jump July 2016 membership promotional card"),
+            new Bundled("ygocraft:sr02_special", "Rise of the True Dragons Structure Deck"));
 
     /**
      * Ce qui peut se trouver tout seul (coffres, Booster aléatoire) : les extensions principales seulement, ni produit
