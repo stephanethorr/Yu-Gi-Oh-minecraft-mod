@@ -8,7 +8,6 @@ import com.ygocraft.engine.effect.CardScriptRegistry;
 import com.ygocraft.engine.effect.EffectContext;
 import com.ygocraft.engine.effect.EffectDefinition;
 import com.ygocraft.engine.effect.EffectParts;
-import com.ygocraft.engine.effect.EffectParts.CardFilter;
 import com.ygocraft.engine.effect.EffectParts.Cost;
 import com.ygocraft.engine.effect.EffectParts.RestrictionKind;
 import com.ygocraft.engine.effect.EffectParts.Targeting;
@@ -124,7 +123,7 @@ final class ShviScriptsD {
                                 && ctx.state().player(ctx.controller()).monsters().stream().anyMatch(c -> effectMonsterOfMine(ctx, c))
                                 && ctx.state().player(ctx.controller()).deck().stream().anyMatch(c -> blue(ctx, c)))
                         .resolve(ShviScriptsD::priestessAdd),
-                on("priestess#grave", EffectType.IGNITION).hardOncePerTurn().specialSummons()
+                on("grave_priestess#return", EffectType.IGNITION).hardOncePerTurn().specialSummons()
                         .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && ctx.canBeSpecialSummoned(ctx.source()))
                         .target(Targeting.exactly(1, (ctx, c) -> up(c) && c.zone() == ZoneType.MONSTER_ZONE && c.controller() == ctx.controller()
                                 && Filters.isArchetype(c, BLUE)))
@@ -179,7 +178,8 @@ final class ShviScriptsD {
 
         // Blue-Eyes Twin Burst Dragon
         add(r, 2129638L,
-                on("procedure", EffectType.CONTINUOUS).sendingEachProcedure(whiteDragonOnField(), whiteDragonOnField()),
+                on("procedure", EffectType.CONTINUOUS).sendingContactProcedure((ctx, mats) -> mats.size() == 2
+                        && mats.stream().allMatch(c -> Filters.hasName(c, "Blue-Eyes White Dragon"))),
                 on("fusion_only", EffectType.CONTINUOUS).restriction(RestrictionKind.FUSION_OR_PROCEDURE_ONLY, (ctx, c) -> false),
                 on("sturdy", EffectType.CONTINUOUS).restriction(RestrictionKind.CANNOT_BE_DESTROYED_BY_BATTLE, (ctx, c) -> c == ctx.source()),
                 on("twice", EffectType.CONTINUOUS).restriction(RestrictionKind.TWO_ATTACKS_ON_MONSTERS, (ctx, c) -> c == ctx.source()),
@@ -493,11 +493,7 @@ final class ShviScriptsD {
     private static List<CardInstance> lightSynchros(EffectContext ctx) {
         return ctx.state().player(ctx.controller()).extraDeck().stream().filter(c -> synchro(c)
                 && c.data.monster().attribute() == Attribute.LIGHT && c.data.monster().race() == MonsterRace.DRAGON
-                && !c.data.name().equals("Blue-Eyes Spirit Dragon") && ctx.canBeSpecialSummoned(c, BattlePosition.FACE_UP_DEFENSE)).toList();
-    }
-
-    private static CardFilter whiteDragonOnField() {
-        return (ctx, c) -> c.zone() == ZoneType.MONSTER_ZONE && c.controller() == ctx.controller() && Filters.hasName(c, "Blue-Eyes White Dragon");
+                && !c.data.name().equals("Blue-Eyes Spirit Dragon") && ctx.canBeSpecialSummonedFromExtra(c)).toList();
     }
 
     private static CardInstance survivor(EffectContext ctx) {

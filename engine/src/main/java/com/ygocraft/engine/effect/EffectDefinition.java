@@ -289,6 +289,10 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
         public Builder discardingProcedure(EffectParts.CardFilter... filters) {
             this.summonProcedure = EffectParts.SummonProcedure.discardingEach(filters); return this;
         }
+        public Builder sendingContactProcedure(java.util.function.BiPredicate<EffectContext, java.util.List<com.ygocraft.engine.state.CardInstance>> materials) {
+            this.summonProcedure = new EffectParts.SummonProcedure(materials, false, 0, null, false, false, java.util.List.of(), false, true, false);
+            return this;
+        }
         public Builder sendingEachProcedure(EffectParts.CardFilter... filters) {
             this.summonProcedure = EffectParts.SummonProcedure.sendingEach(filters); return this;
         }

@@ -394,7 +394,7 @@ public final class MaterialRules {
                 : typeOfPair(fusion, m));
         var leveled = LEVELED.matcher(fusion.text());
         if (leveled.find() && m.isMonster() && m.monster().race() == race(leveled.group(2)) && m.monster().level() >= Integer.parseInt(leveled.group(1))) return true;
-        return m.isMonster() && (fusion.monster().namedMaterials().contains(m.id()) || substitute(m, fusion) || m.monster().race() == genericRace(fusion)
+        return m.isMonster() && (fusion.monster().namedMaterials().contains(m.id()) || aliasMatches(m, (id, n) -> fusion.monster().namedMaterials().contains(id)) || substitute(m, fusion) || m.monster().race() == genericRace(fusion)
                 || ofArchetype(fusion, m));
     }
 
@@ -666,6 +666,7 @@ public final class MaterialRules {
         if (typed.find()) for (int i = 0; i < materials.size(); i++) {
             CardData m = materials.get(i);
             String need = typed.group(tuning.get(i) ? 1 : 2);
+            if ("Synchro".equals(need)) continue;                       // « non-Tuner Synchro Monsters » (Crystal Wing) : vérifié plus bas
             if ("Gemini".equals(need)) { if (!m.isGemini()) return false; }
             else if ("Pendulum".equals(need)) { if (!m.monster().isPendulum()) return false; }   // Ignister Prominence
             else if (need != null && !(need.equals("Normal") && m.isNormalMonster()) && !m.monster().attribute().name().equals(need) && !m.monster().race().name().equalsIgnoreCase(need.replace('-', '_').replace(' ', '_')) && !also.test(i, need))
