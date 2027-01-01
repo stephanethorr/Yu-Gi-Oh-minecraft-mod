@@ -827,6 +827,8 @@ public final class EffectParts {
         CHOOSES_OPPONENTS_ATTACK_TARGETS,
         /** un monstre concerné peut attaquer chaque monstre adverse une fois (Asura Priest) */
         ATTACKS_ALL_MONSTERS,
+        /** un monstre concerné peut attaquer chaque monstre adverse deux fois (Lunalight Cat/Panther Dancer ; EDOPro : ATTACK_ALL 2) */
+        ATTACKS_ALL_MONSTERS_TWICE,
         /** … chaque monstre LUMIÈRE face recto adverse une fois (Ally of Justice Thousand Arms) */
         ATTACKS_ALL_LIGHT_MONSTERS,
         /** peut attaquer tous les monstres Invoqués Spécialement adverses, une fois chacun (Performapal Kaleidoscorp) */
@@ -1446,6 +1448,10 @@ public final class EffectParts {
         OPPONENT_CANNOT_ACTIVATE_ON_OWN_SUMMON,
         /** « If a [filtre] monster you control would be destroyed, banish 1 [filtre] monster from your GY instead » (Ghoulungulate) */
         GRAVE_BANISH_SUBSTITUTE,
+        /** comme {@code BANISH_FROM_GRAVE_TO_GUARD}, mais seulement contre une destruction au combat (Relinkuriboh) */
+        BANISH_FROM_GRAVE_TO_GUARD_IN_BATTLE,
+        /** aucun joueur ne peut Invoquer Normalement ou Spécialement un monstre concerné, la Pose reste permise (Cuben) */
+        NOBODY_CAN_SUMMON_MATCHING,
         /** « If [filtre] card(s) you control would be destroyed by battle or card effect while this card is in your GY, you can banish this card instead » : un seul bannissement sauve tout le groupe (Performapal Thunderhino) */
         BANISH_FROM_GRAVE_TO_GUARD,
         /** même chose, mais seulement contre un combat ou un effet de carte de l'ADVERSAIRE (Phantom Knights' Spear) */

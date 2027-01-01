@@ -266,6 +266,8 @@ public final class MaterialRules {
         if (text.startsWith("1 \"Frightfur\" Fusion Monster + 1+ \"Fluffal\" and/or \"Edge Imp\" monsters"))   // Frightfur Sabre-Tooth
             return new Roles(m -> isFrame(m, MonsterFrame.FUSION) && inArchetype(m, "Frightfur"),
                     m -> inArchetype(m, "Fluffal") || inArchetype(m, "Edge Imp"), true);
+        if (text.startsWith("1 \"Melodious Maestra\" monster + 1 or more \"Melodious\" monsters"))   // Bloom Prima
+            return new Roles(m -> inArchetype(m, "Melodious Maestra"), m -> inArchetype(m, "Melodious"), true);
         return null;
     }
 

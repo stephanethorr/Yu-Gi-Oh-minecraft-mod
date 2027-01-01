@@ -319,7 +319,7 @@
       "def": 1800,
       "text": {
         "en": "[ Pendulum Effect ] \nYou cannot Pendulum Summon monsters, except \"Lunalight\" monsters. This effect cannot be negated. Once per turn: You can Fusion Summon 1 \"Lunalight\" Fusion Monster from your Extra Deck, by banishing Fusion Materials listed on it from your field or Graveyard.\n\n[ Monster Effect ] \nIf a \"Lunalight\" monster you control attacks a Defense Position monster, inflict piercing battle damage to your opponent.",
-        "fr": "[ Pendulum Effect ] \nYou cannot Pendulum Summon monsters, except \"Lunalight\" monsters. This effect cannot be negated. Once per turn: You can Fusion Summon 1 \"Lunalight\" Fusion Monster from your Extra Deck, by banishing Fusion Materials listed on it from your field or Graveyard.\n\n[ Monster Effect ] \nSi un monstre \"Clair de Lune\" que vous contrôlez (\"Dragon Clair de Lune Rose Noire\" exclu) attaque un monstre en Position de Défense, infligez des dommages de combat perçants à votre adversaire."
+        "fr": "[ Pendulum Effect ] \nVous ne pouvez pas Invoquer par Pendule de monstres, excepté des monstres \"Clair de Lune\". Cet effet ne peut pas être annulé. Une fois par tour : vous pouvez Invoquer par Fusion 1 monstre Fusion \"Clair de Lune\" depuis votre Extra Deck, en bannissant les Matériels Fusion mentionnés dessus depuis votre Terrain ou Cimetière.\n\n[ Monster Effect ] \nSi un monstre \"Clair de Lune\" que vous contrôlez attaque un monstre en Position de Défense, infligez des dommages de combat perçants à votre adversaire."
       },
       "image": {
         "id": 47705572
@@ -344,7 +344,7 @@
       "def": 800,
       "text": {
         "en": "[ Pendulum Effect ] \nOnce per turn: You can target 1 \"Lunalight\" monster in your Graveyard; Special Summon it, but it cannot attack, its effects are negated, also it is destroyed during the End Phase.\n\n[ Monster Effect ] \nIf this card on the field is destroyed by battle or card effect: You can target 1 \"Lunalight\" monster in your Graveyard; Special Summon it. You can only use this effect of \"Lunalight Tiger\" once per turn.",
-        "fr": "[ Pendulum Effect ] \nOnce per turn: You can target 1 \"Lunalight\" monster in your Graveyard; Special Summon it, but it cannot attack, its effects are negated, also it is destroyed during the End Phase.\n\n[ Monster Effect ] \nSi cette carte sur le Terrain est détruite au combat ou par un effet de carte : vous pouvez cibler 1 monstre \"Clair de Lune\" (\"Dragon Clair de Lune Rose Noire\" exclu) dans votre Cimetière ; Invoquez-le Spécialement. Vous ne pouvez utiliser cet effet de \"Tigre de Clair de Lune\" qu'une fois par tour."
+        "fr": "[ Pendulum Effect ] \nUne fois par tour : vous pouvez cibler 1 monstre \"Clair de Lune\" dans votre Cimetière ; Invoquez-le Spécialement, mais il ne peut pas attaquer, ses effets sont annulés, et aussi, il est détruit durant l'End Phase.\n\n[ Monster Effect ] \nSi cette carte sur le Terrain est détruite au combat ou par un effet de carte : vous pouvez cibler 1 monstre \"Clair de Lune\" dans votre Cimetière ; Invoquez-le Spécialement. Vous ne pouvez utiliser cet effet de \"Tigre de Clair de Lune\" qu'une fois par tour."
       },
       "image": {
         "id": 83190280
@@ -1176,6 +1176,9 @@
       },
       "kind": "monster",
       "frame": "fusion",
+      "materials": [
+        51777272
+      ],
       "abilities": [],
       "attribute": "DARK",
       "race": "beast_warrior",
@@ -1200,6 +1203,9 @@
       },
       "kind": "monster",
       "frame": "fusion",
+      "materials": [
+        97165977
+      ],
       "abilities": [],
       "attribute": "DARK",
       "race": "beast_warrior",

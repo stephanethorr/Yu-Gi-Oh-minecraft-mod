@@ -1826,6 +1826,7 @@ public final class DuelEngine {
     private List<CardInstance> graveGuards(CardInstance victim) {
         if (!victim.zone().isOnField() || !victim.isFaceUp() || noBanishing()
                 || !anyDeclares(EffectParts.RestrictionKind.BANISH_FROM_GRAVE_TO_GUARD)
+                && !anyDeclares(EffectParts.RestrictionKind.BANISH_FROM_GRAVE_TO_GUARD_IN_BATTLE)
                 && !anyDeclares(EffectParts.RestrictionKind.BANISH_FROM_GRAVE_TO_GUARD_VS_OPPONENT)) return List.of();
         return state.player(victim.controller()).graveyard().stream().filter(g -> guardsFromGrave(g, victim)).toList();
     }
@@ -1833,6 +1834,7 @@ public final class DuelEngine {
     private boolean guardsFromGrave(CardInstance guard, CardInstance victim) {
         for (EffectDefinition e : effectsOf(guard))
             if (e.restriction() != null && (e.restriction().kind() == EffectParts.RestrictionKind.BANISH_FROM_GRAVE_TO_GUARD
+                    || e.restriction().kind() == EffectParts.RestrictionKind.BANISH_FROM_GRAVE_TO_GUARD_IN_BATTLE && guardAgainst == -1
                     || e.restriction().kind() == EffectParts.RestrictionKind.BANISH_FROM_GRAVE_TO_GUARD_VS_OPPONENT
                             && guardAgainst != victim.controller())
                     && e.restriction().affected().test(new Ctx(guard, victim.controller(), List.of()), victim)) return true;
@@ -2022,6 +2024,7 @@ public final class DuelEngine {
     private final List<int[]> levelLocks = new ArrayList<>();           // {joueur, tour, Niveau minimum interdit}
 
     private boolean levelLocked(CardInstance m, int player) {
+        if (restricted(m, EffectParts.RestrictionKind.NOBODY_CAN_SUMMON_MATCHING)) return true;
         for (int[] l : levelLocks) if (l[0] == player && l[1] == state.turnNumber() && effectiveLevel(m) >= l[2]) return true;
         return false;
     }
@@ -3182,6 +3185,9 @@ public final class DuelEngine {
     private final List<Object[]> drawPhaseEffects = new ArrayList<>();      // {joueur qui pioche, tour, carte, clé ou Resolution, contrôleur}
     private final Map<Integer, int[]> procedureLinks = new HashMap<>();     // monstre (uid) → {matériel uid, incarnation}
     private final Map<Integer, Set<Integer>> attackedTargets = new HashMap<>();   // Asura Priest : attaquant → cibles ce tour
+    private final Map<String, Integer> attackTally = new HashMap<>();             // « attaquant:cible » → attaques ce tour (Lunalight Dancers)
+
+    private int tally(CardInstance atk, int target) { return attackTally.getOrDefault(atk.uid + ":" + target, 0); }
     private int[] pendingPatrician;                                          // {attaquant, joueur, étape} : cible choisie par l'adversaire                            // Draw Phase : pioche normale pas encore faite
     private final Map<Integer, int[]> turnFlips = new HashMap<>();   // uid → {incarnation, tour} : retourné face recto
     private final Map<Integer, int[]> tributedFor = new HashMap<>(); // Sacrifié (uid) → {incarnation au Cimetière, uid invoqué}
@@ -4385,6 +4391,7 @@ public final class DuelEngine {
             if (targetUid == Action.DeclareAttack.DIRECT) directDeclarations.add(new int[]{atk.uid, atk.incarnation()});
             lastAttackTurn[player] = state.turnNumber();
             if (targetUid != Action.DeclareAttack.DIRECT) attackedTargets.computeIfAbsent(atk.uid, k -> new HashSet<>()).add(targetUid);
+            if (targetUid != Action.DeclareAttack.DIRECT) attackTally.merge(atk.uid + ":" + targetUid, 1, Integer::sum);
             for (EffectDefinition ef : effectsOf(atk))
                 if (ef.attackCost() != null) ef.attackCost().pay().accept(new Ctx(atk, player, costChoices.size() < 2 ? costChoices
                         : List.of(state.card(attackCostChoice))).paying());
@@ -4522,6 +4529,9 @@ public final class DuelEngine {
         if (restricted(atk, EffectParts.RestrictionKind.ATTACKS_ALL_MONSTERS) && atk.attacksThisTurn() > 0
                 && (targetUid == Action.DeclareAttack.DIRECT || attackedTargets.getOrDefault(atk.uid, Set.of()).contains(targetUid)))
             return E_CANNOT_ATTACK;                                       // Asura Priest : pas deux fois le même monstre
+        if (restricted(atk, EffectParts.RestrictionKind.ATTACKS_ALL_MONSTERS_TWICE) && atk.attacksThisTurn() > 0 && atk.uid != replayAttacker
+                && (targetUid == Action.DeclareAttack.DIRECT || tally(atk, targetUid) >= 2))
+            return E_CANNOT_ATTACK;
         if (restricted(atk, EffectParts.RestrictionKind.ATTACKS_ALL_LIGHT_MONSTERS) && atk.attacksThisTurn() > 0 && atk.uid != replayAttacker
                 && (!attackedTargets.containsKey(atk.uid) || attackedTargets.get(atk.uid).contains(targetUid)
                 || oppMonsters.stream().noneMatch(m -> m.uid == targetUid && isLightTarget(m))))
@@ -5071,6 +5081,10 @@ public final class DuelEngine {
     private final Map<Integer, int[]> addedAttacks = new HashMap<>();   // uid → {incarnation, tour, attaques en plus}
 
     private int attacksAllowed(CardInstance atk) {
+        if (restricted(atk, EffectParts.RestrictionKind.ATTACKS_ALL_MONSTERS_TWICE)) {
+            int left = state.player(DuelState.opponentOf(atk.controller())).monsters().stream().mapToInt(m -> Math.max(0, 2 - tally(atk, m.uid))).sum();
+            return Math.max(1, atk.attacksThisTurn() + left);
+        }
         if (restricted(atk, EffectParts.RestrictionKind.ATTACKS_ALL_MONSTERS)) {    // Asura Priest : chaque monstre une fois
             Set<Integer> done = attackedTargets.getOrDefault(atk.uid, Set.of());
             long remaining = state.player(DuelState.opponentOf(atk.controller())).monsters().stream()
@@ -6202,6 +6216,7 @@ public final class DuelEngine {
         java.util.Arrays.fill(tributeSummonMaterials, 0);
         tributedForSummon.forEach(List::clear);
         attackedTargets.clear();
+        attackTally.clear();
         if (skippedTurns.remove(player)) {                    // « skip your next turn » : l'adversaire rejoue
             events.add(new DuelEvent.TurnSkipped(player));
             player = DuelState.opponentOf(player);
@@ -12420,6 +12435,7 @@ public final class DuelEngine {
 
         @Override public boolean hasExtraAttack(CardInstance c) {
             return !restricted(c, EffectParts.RestrictionKind.ATTACKS_ALL_MONSTERS)
+                    && !restricted(c, EffectParts.RestrictionKind.ATTACKS_ALL_MONSTERS_TWICE)
                     && !restricted(c, EffectParts.RestrictionKind.ATTACKS_ALL_LIGHT_MONSTERS)
                     && !restricted(c, EffectParts.RestrictionKind.ATTACKS_ALL_SPECIAL_SUMMONED) && attacksAllowed(c) > 1;
         }
