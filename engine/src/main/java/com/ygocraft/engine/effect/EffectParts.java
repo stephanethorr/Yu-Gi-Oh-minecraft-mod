@@ -717,6 +717,10 @@ public final class EffectParts {
         OPPONENT_CANNOT_RESPOND_TO_THIS_EFFECT,
         /** l'adversaire ne peut activer ni carte ni effet en réponse à l'activation d'un effet d'un monstre concerné (Zektarrow) */
         OPPONENT_CANNOT_RESPOND_TO_EFFECTS,
+        /** l'adversaire du contrôleur ne peut rien activer en réponse à un effet de monstre activé sur le Terrain par un monstre Invoqué Normalement / Posé (Tenmataitei) ; filtre non utilisé */
+        OPPONENT_CANNOT_RESPOND_TO_NORMAL_SUMMONED,
+        /** aucun joueur ne peut Invoquer Spécialement 2 monstres ou plus en même temps (Blue-Eyes Spirit Dragon) ; filtre non utilisé */
+        ONE_SPECIAL_SUMMON_AT_A_TIME,
         /** pas de limite de main (Infinite Cards) ; filtre non utilisé */
         NO_HAND_LIMIT,
         /** Necrovalley : les effets ne peuvent ni cibler, ni déplacer, ni bannir une carte du Cimetière (règle globale). */

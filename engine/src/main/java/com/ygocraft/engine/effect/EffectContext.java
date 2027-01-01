@@ -602,6 +602,12 @@ public interface EffectContext {
 
     /** « This card's name becomes "X" until the End Phase » (Elemental HERO Prisma) : perdu s'il quitte la zone Monstre ou est retourné face verso. */
     void renameThisTurn(CardInstance c, String name);
+    /** Ce tour, {@code c} (face recto) peut aussi porter le nom de {@code fusion} comme Matériel d'une Invocation Fusion (Fusion Tag). */
+    void addFusionNameThisTurn(CardInstance c, CardInstance fusion);
+    /** {@code c} est sur le Terrain après une Invocation Synchro. */
+    boolean wasSynchroSummoned(CardInstance c);
+    /** Les {@code materials} conviennent à ce Xyz, quelle que soit leur zone (ciblage au Cimetière : Geargia Change). */
+    boolean xyzFitsCards(CardInstance xyz, List<CardInstance> materials);
 
     /** Ce maillon est un effet déclenché par une Invocation Normale (ou Sacrifice) : By Order of the Emperor. */
     boolean activatedOnNormalSummon(com.ygocraft.engine.chain.ChainLink link);

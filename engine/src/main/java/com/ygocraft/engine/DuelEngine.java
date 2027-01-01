@@ -85,6 +85,7 @@ public final class DuelEngine {
     private final SplittableRandom rng;
 
     private final List<DuelEvent> events = new ArrayList<>();
+    private int resolutionStart;   // indice (dans events) du début de la résolution en cours
     private final java.util.TreeSet<Integer> stepBreaks = new java.util.TreeSet<>();   // « A, then B » : indices (dans events) où commence l'étape suivante
     private int triggerScan;                                          // événements déjà examinés par collectTriggers
     private List<DuelEvent> recentEvents = List.of();
@@ -136,6 +137,7 @@ public final class DuelEngine {
     private final List<Object[]> guardPenalties = new ArrayList<>();                 // {monstre, perte} à la fin du Damage Step
     private final int[] noSynchroTurn = {-1, -1}, synchroDoneTurn = {-1, -1};
     private final Map<Integer, List<int[]>> synchroMaterials = new HashMap<>();   // uid du Synchro → {uid, incarnation au Cimetière}
+    private final Map<Integer, List<long[]>> fusionAliases = new HashMap<>();     // uid → {incarnation, tour, uid de la Fusion révélée} (Fusion Tag)
     private final Map<Integer, Integer> synchroSummoned = new HashMap<>();        // uid du Synchro → incarnation sur le Terrain
     private final Set<String> synchroKills = new HashSet<>();                     // « tour:joueur » (Greed Grado)
     private final Map<Integer, int[]> effectDestroyed = new HashMap<>();          // uid → {incarnation, tour} (Emergency Assistance)
@@ -2417,6 +2419,18 @@ public final class DuelEngine {
     /** Échelle actuelle d'une carte (imprimée, ou modifiée par son Effet Pendule). */
     public int pendulumScale(int uid) { return scaleOf(state.card(uid)); }
 
+    private boolean oneSpecialSummonRule() {
+        return ruleActive(EffectParts.RestrictionKind.ONE_SPECIAL_SUMMON_AT_A_TIME);
+    }
+
+    /** Blue-Eyes Spirit Dragon : un monstre a déjà été Invoqué Spécialement à cette étape de la résolution. */
+    private boolean secondAtOnce() {
+        if (resolving == null || !oneSpecialSummonRule()) return false;
+        int from = Math.max(resolutionStart, stepBreaks.isEmpty() ? 0 : stepBreaks.last());
+        return events.subList(Math.min(from, events.size()), events.size()).stream()
+                .anyMatch(e -> e instanceof DuelEvent.Summoned s && s.type().isSpecial());
+    }
+
     private String pendulumSummon(int player, List<Integer> uids, List<Integer> zones) {
         pendulumExempt = true;
         try { return pendulumSummonNow(player, uids, zones); } finally { pendulumExempt = false; }
@@ -2426,7 +2440,7 @@ public final class DuelEngine {
         String err = requireOpenMainPhase(player);
         if (err != null) return err;
         PlayerState ps = state.player(player);
-        if (summonForbidden(true, player)) return E_SUMMON_FORBIDDEN;
+        if (summonForbidden(true, player) || uids.size() > 1 && oneSpecialSummonRule()) return E_SUMMON_FORBIDDEN;
         if (ps.pendulumSummonUsed()) return E_ALREADY_SUMMONED;
         List<int[]> sets = scaleSets(player);
         if (sets.isEmpty()) return E_PENDULUM_SCALES;
@@ -2570,6 +2584,10 @@ public final class DuelEngine {
         if (!state.chain().isEmpty() && state.chain().top().controller() != player
                 && state.chain().top().effect().type() != EffectType.CARD_ACTIVATION
                 && restricted(state.chain().top().source(), EffectParts.RestrictionKind.OPPONENT_CANNOT_RESPOND_TO_EFFECTS)) return false;   // Zektarrow
+        if (!state.chain().isEmpty() && normalActivations.contains(state.chain().top().number())                 // Tenmataitei
+                && ruleOfOpponentOf(player, EffectParts.RestrictionKind.OPPONENT_CANNOT_RESPOND_TO_NORMAL_SUMMONED)) return false;
+        if (e.type() == EffectType.CARD_ACTIVATION && (spellCard(c, e) || c.data.isTrap()) && SEVERAL_SUMMONS.matcher(c.data.text()).find()
+                && oneSpecialSummonRule()) return false;                                                       // Blue-Eyes Spirit Dragon
         if (!state.chain().isEmpty() && state.chain().top().effect().type() == EffectType.CARD_ACTIVATION
                 && opponentMayNotRespond(player, state.chain().top().source())) return false;   // Dance Princess of the Nekroz
         // effet d'une carte annulée (sous Skill Drain, un monstre peut quand même activer son effet : annulé à la résolution)
@@ -2891,6 +2909,8 @@ public final class DuelEngine {
         if (declared >= 0) payCtx.costValue = declared;       // lisible pendant le paiement (Wall of Revealing Light)
         lpToCounter = useCounter ? lab : null;
         activationZone = c.zone();                            // avant le coût, qui peut faire partir la carte
+        normalActivator = c.zone() == ZoneType.MONSTER_ZONE && c.data.isMonster() && !c.isToken()
+                && !Integer.valueOf(c.incarnation()).equals(specialIncarnations.get(c.uid));
         int restrictionsBefore = floatingRestrictions.size(), noBattleBefore = noBattlePhaseTurn;
         detachingCost = false;
         if (choice != null) e.cost().pay(payCtx, costChosen); else e.cost().pay(payCtx);
@@ -2967,6 +2987,9 @@ public final class DuelEngine {
         if (activationOath != null) oaths.put(link.number(), activationOath); else oaths.remove(link.number());
         activationOath = null;
         CardInstance now = state.card(c.uid);
+        normalActivations.remove(link.number());
+        if (normalActivator) normalActivations.add(link.number());
+        normalActivator = false;
         linkOrigins.put(link.number(), new Object[]{activationZone == null ? c.zone() : activationZone, now == null ? -1 : now.incarnation()});
         activationZone = null;
         if (activatingFromGraveyard) graveyardLinks.add(link.number());
@@ -3216,6 +3239,9 @@ public final class DuelEngine {
     private final Map<Integer, Object[]> linkOrigins = new HashMap<>();   // n° de maillon → {zone d'activation, incarnation après le coût}
     private boolean activationPaidLp;
     private ZoneType activationZone;
+    private boolean normalActivator;                                          // la carte activée est un monstre du Terrain Invoqué Normalement / Posé
+    private final Set<Integer> normalActivations = new HashSet<>();           // numéros de ces maillons (Tenmataitei)
+    private static final java.util.regex.Pattern SEVERAL_SUMMONS = java.util.regex.Pattern.compile("Special Summon ([2-9] |them\\b)");
     private boolean activatingFromHand;
     private final Set<Integer> graveyardLinks = new HashSet<>();   // n° de maillons activés depuis le Cimetière
     private final Set<Integer> negatedEffectLinks = new HashSet<>();   // n° de maillons dont l'EFFET est annulé (Jar Robber)
@@ -3498,7 +3524,7 @@ public final class DuelEngine {
                 else if (!proof && negatedByTargetedScale(link, rctx)) effectNegated = true;   // Échelles Dinomist
                 else if (!proof && coinNegates(link, rctx)) effectNegated = true;            // Ms. Judge
                 else {
-                    rctx.eventsAtStart = events.size();            // le dé de protection n'empêche pas une question de l'effet (Bark of Dark Ruler)
+                    rctx.eventsAtStart = resolutionStart = events.size();            // le dé de protection n'empêche pas une question de l'effet (Bark of Dark Ruler)
                     e.resolution().resolve(rctx);
                 }
                 if (rctx.then != null) {                  // « …, then … » : suite résolue juste après, avec ses propres choix
@@ -10497,7 +10523,7 @@ public final class DuelEngine {
 
         @Override public boolean specialSummonToken(CardData token, int player, BattlePosition position) {
             int zone = state.player(player).freeMonsterZone();
-            if (zone < 0 || summonsStopped(true) || controllerRule(player, EffectParts.RestrictionKind.CONTROLLER_CANNOT_SPECIAL_SUMMON)   // Acid Golem
+            if (zone < 0 || secondAtOnce() || summonsStopped(true) || controllerRule(player, EffectParts.RestrictionKind.CONTROLLER_CANNOT_SPECIAL_SUMMON)   // Acid Golem
                     || floatingSpecialSummonBan(player)
                     || summonBlocked(state.detached(token, player), player)) return false;
             CardInstance c = state.createToken(token, player, zone);
@@ -13044,7 +13070,7 @@ public final class DuelEngine {
         /** Un monstre interdit de Fusion garde ses données plus la mention que {@code MaterialRules} refuse. */
         @Override public CardData materialData(CardInstance c) {
             CardData d = EffectContext.super.materialData(c);
-            if (c.isDormantGemini() && d.monster() != null && (c.zone() == ZoneType.MONSTER_ZONE || c.zone() == ZoneType.GRAVEYARD))   // Gemini : Monstre Normal sur le Terrain / au Cimetière seulement
+            if (c.isNormalInHandOrGraveyard() || c.isDormantGemini() && d.monster() != null && (c.zone() == ZoneType.MONSTER_ZONE || c.zone() == ZoneType.GRAVEYARD))   // Gemini : Monstre Normal sur le Terrain / au Cimetière seulement
                 d = new CardData(d.id(), d.name(), d.kind(), d.monster().withFrame(com.ygocraft.engine.card.MonsterFrame.NORMAL),
                         d.spellType(), d.trapType(), d.text(), d.art());
             if (c.isTrapMonster() && c.zone() == ZoneType.MONSTER_ZONE && d.text().contains("substitute this monster for 1 Fusion Material that lists an Attribute"))
@@ -13053,6 +13079,10 @@ public final class DuelEngine {
             if (c.zone() == ZoneType.MONSTER_ZONE && d.monster() != null && cardCounter(c, TREATED_AS_FRIGHTFUR) > 0)   // Designer Frightfur
                 d = new CardData(d.id(), d.name(), d.kind(), d.monster(), d.spellType(), d.trapType(),
                         d.text() + "\nThis card is always treated as a \"Frightfur\" card.", d.art());
+            for (long[] a : fusionAliases.getOrDefault(c.uid, List.of()))                                           // Fusion Tag
+                if (c.zone() == ZoneType.MONSTER_ZONE && a[0] == c.incarnation() && a[1] == state.turnNumber())
+                    d = new CardData(d.id(), d.name(), d.kind(), d.monster(), d.spellType(), d.trapType(),
+                            d.text() + com.ygocraft.engine.summon.MaterialRules.alias(state.card((int) a[2]).data.name(), state.card((int) a[2]).data.id()), d.art());
             return !c.zone().isOnField() || !restricted(c, EffectParts.RestrictionKind.CANNOT_BE_FUSION_MATERIAL) ? d
                     : new CardData(d.id(), d.name(), d.kind(), d.monster(), d.spellType(), d.trapType(),
                     d.text() + "\nCannot be used as Fusion Material.", d.art());
@@ -13178,7 +13208,7 @@ public final class DuelEngine {
         }
 
         @Override public boolean isEffectMonster(CardInstance c) {
-            if (!c.data.isMonster() || c.isDormantGemini()) return false;
+            if (!c.data.isMonster() || c.isDormantGemini() || c.isNormalInHandOrGraveyard()) return false;
             if (c.data.text().contains("treated as a Normal Monster while in your hand") && c.zone() == ZoneType.HAND) return false;   // Simorgh
             return switch (c.data.monster().frame()) {
                 case NORMAL -> false;
@@ -13292,6 +13322,17 @@ public final class DuelEngine {
 
         @Override public int tributesForSummon(CardInstance c) { return cardCounter(c, TRIBUTES_KEY); }
         @Override public void renameThisTurn(CardInstance c, String name) { c.setNameOverride(name); }
+        @Override public void addFusionNameThisTurn(CardInstance c, CardInstance fusion) {
+            if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp()) return;
+            silentMutation = true;
+            fusionAliases.computeIfAbsent(c.uid, k -> new ArrayList<>()).add(new long[]{c.incarnation(), state.turnNumber(), fusion.uid});
+        }
+        @Override public boolean wasSynchroSummoned(CardInstance c) {
+            return c.zone() == ZoneType.MONSTER_ZONE && Integer.valueOf(c.incarnation()).equals(synchroSummoned.get(c.uid));
+        }
+        @Override public boolean xyzFitsCards(CardInstance xyz, List<CardInstance> materials) {
+            return xyzAllowed(xyz) && xyz.data.monster().isXyz() && xyzFits(xyz, materials);
+        }
 
         @Override public boolean activatedOnNormalSummon(com.ygocraft.engine.chain.ChainLink link) { return normalSummonLinks.contains(link.number()); }
 
@@ -13333,6 +13374,7 @@ public final class DuelEngine {
         }
 
         @Override public boolean specialSummonTogether(List<CardInstance> cards, int ctrl, List<BattlePosition> positions) {
+            if (cards.size() > 1 && oneSpecialSummonRule()) return false;
             long free = java.util.stream.IntStream.range(0, 5).filter(state.player(ctrl)::monsterZoneUsable).count();
             for (int i = 0; i < cards.size(); i++)          // tout est vérifié AVANT de poser le premier
                 if (!canBeSpecialSummoned(cards.get(i), positions.get(i)) || necroLocked(cards.get(i))) return false;
@@ -13343,7 +13385,7 @@ public final class DuelEngine {
 
         @Override public boolean specialSummon(CardInstance c, int ctrl, BattlePosition pos) {
             // chez l'adversaire : les interdictions se lisent sur LUI (« 1 Kaiju par joueur » : le mien ne bloque pas le sien)
-            if (!(ctrl == controller ? canBeSpecialSummoned(c, pos) : canBeSpecialSummonedBy(c, ctrl, pos)) || necroLocked(c)) return false;
+            if (!(ctrl == controller ? canBeSpecialSummoned(c, pos) : canBeSpecialSummonedBy(c, ctrl, pos)) || necroLocked(c) || secondAtOnce()) return false;
             if (c.zone() == ZoneType.GRAVEYARD && hasOwnRule(c, EffectParts.RestrictionKind.SPECIAL_SUMMON_FROM_GRAVEYARD_TRIBUTES_DRAGON)) {
                 List<CardInstance> dragons = dragonsToTribute(ctrl);              // Tyrant Dragon : 1 Dragon Sacrifié d'abord
                 if (dragons.isEmpty()) return false;

@@ -19,6 +19,26 @@ public final class MaterialRules {
     private MaterialRules() {}
 
     /** « Must first be Fusion Summoned » : depuis l'Extra Deck, seule une Invocation Fusion l'amène (EDOPro : aux.fuslimit). */
+    private static final java.util.regex.Pattern ALIAS = java.util.regex.Pattern.compile("\\n\\[alias:(\\d+):([^\\]\\n]*)]");
+    /** Ligne ajoutée au texte d'un Matériel qui peut aussi porter ce nom (Fusion Tag). */
+    public static String alias(String name, long id) { return "\n[alias:" + id + ":" + name + "]"; }
+    private static boolean aliasMatches(CardData m, java.util.function.BiPredicate<Long, String> test) {
+        if (m.text().indexOf("[alias:") < 0) return false;
+        var x = ALIAS.matcher(m.text());
+        while (x.find()) if (test.test(Long.valueOf(x.group(1)), x.group(2))) return true;
+        return false;
+    }
+
+    /** Les Matériels à double nom en dernier : les autres prennent d'abord leur nom exact. */
+    private static List<CardData> aliasedLast(List<CardData> l) {
+        return l.stream().sorted(java.util.Comparator.comparing(m -> m.text().contains("[alias:"))).toList();
+    }
+
+    /** Retire de {@code need} le nom que {@code m} apporte (double nom d'abord). */
+    private static boolean take(List<Long> need, CardData m) {
+        return aliasMatches(m, (id, n) -> need.remove(id)) || need.remove(Long.valueOf(m.id()));
+    }
+
     public static boolean fusionFirst(CardData m) { return m.text().contains("Must first be Fusion Summoned"); }
 
     /** « Cannot Special Summon Fusion, Synchro, or Xyz Monsters using this card as material, except "X" monsters » (Luster Pendulum). */
@@ -270,7 +290,7 @@ public final class MaterialRules {
     }
 
     private static boolean inArchetype(CardData m, String x) {
-        return m.name().contains(x) || m.text().contains("always treated as a \"" + x + "\" card")
+        return aliasMatches(m, (id, n) -> n.contains(x)) || m.name().contains(x) || m.text().contains("always treated as a \"" + x + "\" card")
                 || m.text().contains("always treated as an \"" + x + "\" card");
     }
 
@@ -360,7 +380,7 @@ public final class MaterialRules {
         var trio = NAMED_GROUP.matcher(fusion.text());
         if (trio.find()) return m.isMonster() && inArchetype(m, trio.group(3))
                 && (trio.group(2) == null || m.monster().race() == race(trio.group(2)));
-        if (vanillaSynchroPair(fusion)) return fusion.monster().namedMaterials().contains(m.id()) || vanillaSynchro(m);
+        if (vanillaSynchroPair(fusion)) return fusion.monster().namedMaterials().contains(m.id()) || aliasMatches(m, (id, n) -> fusion.monster().namedMaterials().contains(id)) || vanillaSynchro(m);
         var both = archetypePair(fusion);
         if (both != null) return m.isMonster() && (m.name().contains(both.group(1)) || m.name().contains(both.group(2)));
         var heroA = archetypeAndAttribute(fusion);
@@ -382,9 +402,9 @@ public final class MaterialRules {
         // « substitute for any 1 Fusion Material » (King of the Swamp) : remplace n'importe quel nom, les autres matériels restent exacts
         java.util.List<Long> need = new ArrayList<>(fusion.monster().namedMaterials());
         int substitutes = 0, real = 0;
-        for (CardData m : materials) {
+        for (CardData m : aliasedLast(materials)) {
             if (substitute(m, fusion)) substitutes++;
-            else if (need.remove(Long.valueOf(m.id()))) real++;
+            else if (take(need, m)) real++;
             else return false;
         }
         return need.size() == substitutes && (substitutes == 0 || real > 0 || generic);
@@ -467,7 +487,7 @@ public final class MaterialRules {
             return false;
         }
         int spare = 0;
-        for (CardData c : available) if (!need.remove(Long.valueOf(c.id())) && substitute(c, fusion)) spare++;
+        for (CardData c : aliasedLast(available)) if (!take(need, c) && substitute(c, fusion)) spare++;
         return need.size() <= spare && need.size() < fusion.monster().namedMaterials().size();
     }
 

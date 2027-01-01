@@ -18,6 +18,7 @@ public final class DrawEffects {
     private static Map.Entry<Long, Draw> e(long id, Who who, String... keys) { return Map.entry(id, new Draw(who, java.util.Set.of(keys))); }
 
     public static final Map<Long, Draw> KEYS = Map.ofEntries(
+            e(59750328L, Who.SELF, "demise"),
             e(22842126L, Who.SELF, "activate"),   // Pantheism of the Monarchs
             e(54241725L, Who.SELF, "prime_recycle"),   // The Prime Monarch
             e(1637760L, Who.OPP, "activate"),   // Grand Horn of Heaven

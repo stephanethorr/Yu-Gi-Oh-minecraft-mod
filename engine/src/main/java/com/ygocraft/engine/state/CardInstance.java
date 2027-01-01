@@ -140,8 +140,12 @@ public final class CardInstance {
     public boolean isNormalOnField() {
         return data.isMonster() && !isGemini() && data.text().startsWith("This card is treated as a Normal Monster while face-up on the field.");
     }
+    /** Dragon Spirit of White : Monstre Normal en main et au Cimetière. */
+    public boolean isNormalInHandOrGraveyard() {
+        return (zone == ZoneType.HAND || zone == ZoneType.GRAVEYARD) && data.isMonster() && data.text().contains("This card is treated as a Normal Monster while in the hand or GY.");
+    }
     /** Monstre Normal là où la carte se trouve (imprimé, ou Gemini endormi). */
-    public boolean isNormalMonster() { return data.isNormalMonster() || isDormantGemini(); }
+    public boolean isNormalMonster() { return data.isNormalMonster() || isDormantGemini() || isNormalInHandOrGraveyard(); }
     /** Unités de matériel Xyz attachées (vide pour les autres cartes). */
     public List<CardInstance> overlayUnits() { return List.copyOf(overlay); }
 
