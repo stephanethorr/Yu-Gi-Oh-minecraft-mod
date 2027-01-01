@@ -590,6 +590,8 @@ public final class EffectParts {
         CANNOT_CHANGE_POSITION,
         /** toute carte concernée qui irait au Cimetière est bannie à la place (ex. Banisher of the Light) */
         BANISH_INSTEAD,
+        /** … y compris un Monstre Pendule en Zone Pendule, qui irait sinon dans l'Extra Deck (Amorphage Goliath) */
+        BANISH_SCALES_INSTEAD,
         /** « si cette carte face recto devait quitter le Terrain, bannissez-la à la place » (cette carte, où qu'elle aille ; jamais annulé) */
         BANISHED_WHEN_IT_LEAVES,
         /** la procédure d'Invocation depuis la main mélange tous les monstres de votre Cimetière dans le Deck (Exodius) */

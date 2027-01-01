@@ -6654,6 +6654,10 @@ public final class DuelEngine {
         }
         boolean pendulumToExtra = to == ZoneType.GRAVEYARD && from.isOnField() && c.isPendulumCard()
                 && !Integer.valueOf(c.incarnation()).equals(annulled.get(c.uid));
+        // un remplacement « banni à la place du Cimetière » passe avant : en Zone Monstre (rulings Dimensional Fissure), et en
+        // Zone Pendule seulement pour « toute carte » (Amorphage Goliath ; une Échelle n'est pas un monstre)
+        if (pendulumToExtra && !wall && (from == ZoneType.MONSTER_ZONE && restricted(c, EffectParts.RestrictionKind.BANISH_INSTEAD)
+                || restricted(c, EffectParts.RestrictionKind.BANISH_SCALES_INSTEAD))) pendulumToExtra = false;
         if (pendulumToExtra) to = ZoneType.EXTRA_DECK;
         if (!wall && (to == ZoneType.GRAVEYARD && restricted(c, EffectParts.RestrictionKind.BANISH_INSTEAD) || to != ZoneType.OVERLAY && banishedIfItLeaves(c, to)))
             to = ZoneType.BANISHED;   // Banisher of the Light, Dark Magician of Chaos

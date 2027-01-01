@@ -99,11 +99,12 @@ final class ShviScriptsC {
         // Sloth / Goliath : le verrou ED est permanent
         card(r, 32687071L, upkeep(), extraLock(false), extraLockFoe(false),
                 on("pend_sloth", EffectType.CONTINUOUS).restriction(RestrictionKind.NO_DECK_ADDS, (ctx, c) -> amorphScale(ctx)));
+        // EDOPro : un Amorphage détruit en même temps ne compte déjà plus
+        CardFilter goliath = (ctx, c) -> !amorphage(c) && inScale(ctx) && me(ctx).monsters().stream()
+                .anyMatch(m -> m.isFaceUp() && amorphage(m) && !ctx.leavingTogether(m));
         card(r, 69072185L, upkeep(), extraLock(false), extraLockFoe(false),
-                on("pend_goliath", EffectType.CONTINUOUS).restriction(RestrictionKind.BANISH_INSTEAD,
-                        // EDOPro : un Amorphage détruit en même temps ne compte déjà plus
-                        (ctx, c) -> !amorphage(c) && inScale(ctx) && me(ctx).monsters().stream()
-                                .anyMatch(m -> m.isFaceUp() && amorphage(m) && !ctx.leavingTogether(m))));
+                on("pend_goliath", EffectType.CONTINUOUS).restriction(RestrictionKind.BANISH_INSTEAD, goliath),
+                on("pend_goliath_scales", EffectType.CONTINUOUS).restriction(RestrictionKind.BANISH_SCALES_INSTEAD, goliath));
     }
 
     /** Standby Phase : Sacrifiez 1 monstre ou détruisez cette carte (sans maillon). */

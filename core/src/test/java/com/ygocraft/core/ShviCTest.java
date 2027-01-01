@@ -728,4 +728,19 @@ class ShviCTest {
         assertNotEquals(ZoneType.MONSTER_ZONE, zone(d, theirs));
         assertEquals(ZoneType.GRAVEYARD, zone(d, beaver));
     }
+
+    @Test
+    void goliathBanishesPendulumMonstersInsteadOfTheExtraDeck() {
+        RealDuel d = clean(1);
+        active(d, GOLIATH);
+        CardInstance pend = d.monster(STEGO, 1), other = scale(d, 1, SPINOS, L), raigeki = d.hand("Raigeki", 0),
+                mst = d.hand("Mystical Space Typhoon", 0);
+        d.activate(0, raigeki);
+        d.settle();
+        assertEquals(ZoneType.BANISHED, zone(d, pend));
+        d.activate(0, mst, other);
+        answer(d);
+        d.settle();
+        assertEquals(ZoneType.BANISHED, zone(d, other));
+    }
 }
