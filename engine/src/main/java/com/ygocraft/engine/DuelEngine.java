@@ -2695,13 +2695,15 @@ public final class DuelEngine {
         boolean voluntary = !e.type().isTriggerLike() || e.optional();
         return keys != null && keys.contains(e.key()) && voluntary
                 && (ruleActive(EffectParts.RestrictionKind.NO_SEARCH) || ruleActive(EffectParts.RestrictionKind.DECK_LOCKED)
-                || deckAddsBlocked(c.controller()))
+                || deckAddsBlocked(c.controller()) || slothRule())
                 || voluntary && sendsDeckToGraveyard(c, e) && cardRestrictionActive(EffectParts.RestrictionKind.NO_DECK_TO_GRAVEYARD);
     }
 
+    /** Amorphage Sloth : rien du Deck à la main sauf en piochant (les pioches par effet restent permises). */
+    private boolean slothRule() { return conditionalRule(EffectParts.RestrictionKind.NO_DECK_ADDS); }
+
     /** Great Magnus : l'adversaire d'un porteur de la règle n'ajoute rien de son Deck à sa main par un effet. */
     private boolean deckAddsBlocked(int player) {
-        if (conditionalRule(EffectParts.RestrictionKind.NO_DECK_ADDS)) return true;   // Amorphage Sloth
         if (!anyDeclares(EffectParts.RestrictionKind.OPPONENT_CANNOT_ADD_FROM_DECK)) return false;
         for (CardInstance src : state.allCards()) {
             if (!src.zone().isOnField() || !src.isFaceUp() || src.controller() == player || effectsNegated(src)) continue;
@@ -11451,7 +11453,7 @@ public final class DuelEngine {
             if (shielded(c) || necroLocked(c)) return;
             if (c.zone() == ZoneType.DECK && (ruleActive(EffectParts.RestrictionKind.DECK_LOCKED)          // Deck Lockdown
                     || ruleActive(EffectParts.RestrictionKind.NO_SEARCH))) return;                     // Thunder King Rai-Oh
-            if (c.zone() == ZoneType.DECK && (deckToHandLockTurn == state.turnNumber() || deckAddsBlocked(c.owner))) return;
+            if (c.zone() == ZoneType.DECK && (deckToHandLockTurn == state.turnNumber() || deckAddsBlocked(c.owner) || slothRule())) return;
             if (!paying && shuffledInsteadOfHand(c)) { shuffleIntoDeckOf(c, c.owner); return; }
             ZoneType from = c.zone();
             int holder = c.controller();
@@ -13551,7 +13553,7 @@ public final class DuelEngine {
 
         @Override public boolean addable(CardInstance c) {
             return c.zone() != ZoneType.DECK || !ruleActive(EffectParts.RestrictionKind.NO_SEARCH) && !ruleActive(EffectParts.RestrictionKind.DECK_LOCKED)
-                    && !deckAddsBlocked(c.owner);
+                    && !deckAddsBlocked(c.owner) && !slothRule();
         }
 
         @Override public int[] battleStats(int uid) { return battleStats.get(uid); }

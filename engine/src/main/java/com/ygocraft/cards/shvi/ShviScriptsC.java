@@ -306,13 +306,13 @@ final class ShviScriptsC {
                         .condition(ctx -> up(ctx.source()) && ctx.state().turnNumber() > 1 && !spinosOptions(ctx).isEmpty()
                                 && ctx.state().phase() == Phase.MAIN1)
                         .cost(Cost.declaring(Cost.choose("ygocraft.select.tribute", ShviScriptsC::spinosTributes, 1, (ctx, chosen) -> {
-                            ctx.setCostValue(spinosOptions(ctx).get(ctx.costValue()).equals(DIRECT) ? 1 : 2);
+                            ctx.setCardCounter(ctx.source(), SPINOS, spinosOptions(ctx).get(ctx.costValue()).equals(DIRECT) ? 1 : 2);
                             chosen.forEach(ctx::tribute);
                         }), "ygocraft.select.rex_option", ShviScriptsC::spinosOptions))
                         .resolve(ctx -> {
                             CardInstance self = ctx.source();
                             if (!up(self)) return;
-                            boolean direct = ctx.costValue() == 1;
+                            boolean direct = ctx.cardCounter(self, SPINOS) == 1;
                             ctx.setCardCounter(self, SPINOS + (direct ? DIRECT : TWICE), ctx.state().turnNumber());
                             int life = self.incarnation();
                             ctx.restrictThisTurn(direct ? RestrictionKind.CAN_ATTACK_DIRECTLY : RestrictionKind.SECOND_ATTACK,
