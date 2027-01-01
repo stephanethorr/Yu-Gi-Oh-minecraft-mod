@@ -295,6 +295,13 @@ class FocusFuzzTest {
                 || d.restriction().kind() == com.ygocraft.engine.effect.EffectParts.RestrictionKind.DESTROYED_AFTER_TARGETED));
     }
 
+    /** Détruit « à la place » d'une autre carte (Deskbot 009, Kozmo Landwalker) : pas l'effet du maillon. */
+    private static boolean destroyedAsSubstitute(DuelEngine e, CardInstance c) {
+        if (c == null) return false;
+        return e.state().allCards().stream().anyMatch(g -> (g.data.name().equals("Kozmo Landwalker") && c.data.name().contains("Kozmo")
+                || g.data.name().equals("Deskbot 009") && c.data.name().startsWith("Deskbot")));
+    }
+
     static SubmitResult sub(DuelEngine e, int p, Action a) {
         if (e.state().chain().isEmpty()) {                       // (aussi : uid d'un duel précédent terminé en pleine chaîne)
             summonedDuringResolution = false;
@@ -315,7 +322,7 @@ class FocusFuzzTest {
             if (ev instanceof com.ygocraft.engine.event.DuelEvent.ActivationNegated n) negated.add(n.chainLink());
             if (ev instanceof com.ygocraft.engine.event.DuelEvent.CardDestroyed x && !x.byBattle()) destroyedNow.add(x.uid());
             if (ev instanceof com.ygocraft.engine.event.DuelEvent.CardMoved m && m.from() == ZoneType.MONSTER_ZONE
-                    && destroyedNow.remove(m.uid()) && !destroyedByOwnRule(e.state().card(m.uid()))
+                    && destroyedNow.remove(m.uid()) && !destroyedByOwnRule(e.state().card(m.uid())) && !destroyedAsSubstitute(e, e.state().card(m.uid()))
                     && !(e.state().card(m.uid()) instanceof CardInstance d && d.data.isTrap())) monsterDestroyed = true;   // Piège-Monstre : déduit de threatensTraps par le moteur
             if (ev instanceof com.ygocraft.engine.event.DuelEvent.CardMoved m && m.from() == ZoneType.SPELL_TRAP_ZONE && destroyedNow.contains(m.uid())) {
                 CardInstance st = e.state().card(m.uid());

@@ -382,7 +382,9 @@ final class ShviScriptsE {
                         ctx -> ctx.restrictThisTurn(RestrictionKind.CONTROLLER_CANNOT_SPECIAL_SUMMON, (c2, c) -> false)))
                 .target(new Targeting(3, 3, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller() && c.data.isMonster()
                         && ctx.canBeSpecialSummoned(c))
-                        .withSetRule((ctx, s) -> s.size() == 3 && me(ctx).extraDeck().stream()
+                        // même Niveau / Rang d'abord : la lecture des Matériels est trop chère pour tous les trios du Cimetière
+                        .withSetRule((ctx, s) -> s.size() == 3 && s.stream().map(c -> c.data.monster().level()).distinct().count() == 1
+                                && me(ctx).extraDeck().stream()
                                 .anyMatch(x -> utopia(x) && MaterialRules.xyz(x.data, s.stream().map(c -> c.data).toList()))))
                 .resolve(ctx -> {
                     List<CardInstance> three = ctx.targets();

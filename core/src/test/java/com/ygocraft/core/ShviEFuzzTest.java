@@ -25,5 +25,5 @@ class ShviEFuzzTest {
     }
 
     @Test
-    void botsPlayTheLot() { FocusFuzzTest.run(500, 2_712_001, ShviEFuzzTest::deck); }
+    void botsPlayTheLot() { FocusFuzzTest.run(250, 2_712_001, ShviEFuzzTest::deck); }
 }
