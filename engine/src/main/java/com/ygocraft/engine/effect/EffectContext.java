@@ -446,6 +446,10 @@ public interface EffectContext {
 
     /** Le joueur saute sa prochaine {@code phase} (DRAW : Time Seal ; STANDBY : Solomon's Lawbook). */
     void skipNextPhase(int player, com.ygocraft.engine.phase.Phase phase);
+    /** Un saut de cette phase est déjà en attente (deux « skips their next … » visent la même). */
+    boolean skipsNextPhase(int player, com.ygocraft.engine.phase.Phase phase);
+    /** {@code player} a Posé une Magie / un Piège pendant ce tour. */
+    boolean spellTrapSetThisTurn(int player);
     /** Il n'y a pas de Battle Phase pendant CE tour (Thunder of Ruler) ; une Battle Phase à sauter reste à sauter. */
     void noBattlePhaseThisTurn();
 

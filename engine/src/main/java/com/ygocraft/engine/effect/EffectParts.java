@@ -1165,6 +1165,16 @@ public final class EffectParts {
         DAMAGE_BECOMES_LP,
         /** toute carte qui irait du Cimetière au Deck est bannie à la place (Transmigration Break) ; filtre non utilisé */
         GRAVEYARD_TO_DECK_BANISHED,
+        /** « neither player can activate Spell Cards or their effects » (Amorphage Lechery) : filtre = cartes concernées (condition comprise) */
+        SPELL_ACTIVATIONS_FORBIDDEN,
+        /** … Pièges et leurs effets (Amorphage Greed) */
+        TRAP_ACTIVATIONS_FORBIDDEN,
+        /** aucun joueur n'active de carte ni d'effet en Maillon 2 ou plus (Amorphage Envy) ; filtre = condition « while… » */
+        NO_CHAIN_LINK_TWO,
+        /** aucun joueur ne subit de dommage d'effet (Amorphage Pride) ; filtre = condition */
+        NO_EFFECT_DAMAGE_AT_ALL,
+        /** aucun joueur n'ajoute de carte de son Deck à sa main sauf en piochant (Amorphage Sloth) ; filtre = condition */
+        NO_DECK_ADDS,
         /** ce tour (« restrictThisTurn »), ce joueur peut fusionner avec des monstres du Deck et du Cimetière (Chain Material) */
         CHAIN_MATERIAL,
         /** au Cimetière, les effets continus (auras de stats) de cette carte s'appliquent aussi (Phantom Beast Cross-Wing) */
@@ -1736,6 +1746,11 @@ public final class EffectParts {
      * répondre), questions comprises, et même si les effets de la carte sont annulés (EDOPro : REASON_RULE, CANNOT_DISABLE).
      */
     public record EndPhaseDuty(Resolution duty) implements EventListener {
+        @Override public void on(EffectContext ctx, com.ygocraft.engine.event.DuelEvent e) { }
+    }
+
+    /** Entretien « once per turn, during your Standby Phase » : comme {@link EndPhaseDuty}, sans maillon et même annulé. */
+    public record StandbyDuty(Resolution duty) implements EventListener {
         @Override public void on(EffectContext ctx, com.ygocraft.engine.event.DuelEvent e) { }
     }
 

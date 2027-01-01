@@ -231,6 +231,10 @@ public final class SearchEffects {
             e(64734090L, "flip"),   // Gem-Turtle
             e(92784374L, "flip"),   // Gishki Ariel
             e(51916032L, "search"),   // Jinzo - Jector
+            e(98287529L, "pain_search"),   // Amorphactor Pain
+            e(50554729L, "infection_search"),   // Amorphage Infection
+            e(13048472L, "activate"),   // Pre-Preparation of Rites
+            e(86541496L, "activate"),   // Left Arm Offering
             e(12451640L, "obs_search", "obs_tribute")   // Frontline Observer
     );
 }

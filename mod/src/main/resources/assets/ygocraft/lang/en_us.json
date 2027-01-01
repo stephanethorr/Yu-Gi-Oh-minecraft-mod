@@ -2913,6 +2913,7 @@
   "ygocraft.select.face_off": "Place or Special Summon the picked card?",
   "ygocraft.option.pendulum_zone": "Place in the Pendulum Zone",
   "ygocraft.select.forge_summon": "Special Summon 1 \"Dracoslayer\" or \"Dracoverlord\" from the Deck?",
+  "ygocraft.select.amorphage_upkeep": "Amorphage upkeep: Tribute 1 monster or destroy this card",
   "ygocraft.ui.action.activate.supercell_draw": "Recycle + draw",
   "ygocraft.ui.action.activate.synth_revive": "Summon (0 DEF)",
   "ygocraft.ui.action.activate.synth_return": "Return banished",
@@ -2986,8 +2987,12 @@
   "ygocraft.ui.action.activate.grave_hago": "Revive",
   "ygocraft.option.goyo_revive": "Special Summon the destroyed monster",
   "ygocraft.option.goyo_control": "Take control",
+  "ygocraft.option.attack_twice": "2 attacks",
   "ygocraft.ui.action.activate.power": "+1000 ATK",
   "ygocraft.ui.action.activate.whelp#field": "Summon Buster",
   "ygocraft.ui.action.activate.grave_flash": "Negate",
-  "ygocraft.ui.action.activate.grave_whelp#grave": "Revive"
+  "ygocraft.ui.action.activate.grave_whelp#grave": "Revive",
+  "ygocraft.ui.action.activate.grave_persona": "Ritual (GY)",
+  "ygocraft.ui.action.activate.grave_legs": "Lock (GY)",
+  "ygocraft.ui.action.activate.spinos_frenzy": "Tribute 1"
 }

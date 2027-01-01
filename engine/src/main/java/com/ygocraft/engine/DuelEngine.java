@@ -435,6 +435,10 @@ public final class DuelEngine {
             checkStateBased();
             if (!state.isOver()) collectTriggers();
         }
+        if (standbyHeld && pendingSelect == null && !state.isOver()) {
+            standbyHeld = false;
+            openStandbyWindow();
+        }
         if (endPhaseHeld && pendingSelect == null && !state.isOver()) {
             endPhaseHeld = false;
             openEndPhaseWindow();
@@ -2244,7 +2248,7 @@ public final class DuelEngine {
     private boolean monsterEffectsBlocked(CardInstance c) {
         Integer silenced = silencedMonsters.get(c.uid);                 // Cyber Network
         if (silenced != null && silenced == c.incarnation() && c.zone() == ZoneType.MONSTER_ZONE) return true;
-        return (c.data.isMonster() || c.isTrapMonster()) && restricted(c, EffectParts.RestrictionKind.MONSTER_EFFECTS_CANNOT_BE_ACTIVATED);
+        return (c.data.isMonster() && !inPendulumZone(c) || c.isTrapMonster()) && restricted(c, EffectParts.RestrictionKind.MONSTER_EFFECTS_CANNOT_BE_ACTIVATED);
     }
 
     /** Une carte face recto (non annulée) contrôlée par {@code player} porte cette règle. */
@@ -2538,9 +2542,33 @@ public final class DuelEngine {
 
     private void endDamageStepLocks() { damageStepMuted = -1; damageStepNegated.clear(); }
 
+    private final int[] spellTrapSetTurn = {-1, -1};                   // Left Arm Offering
+
+    /** Règle pour les deux joueurs « while… » : le filtre du porteur, testé sur lui-même, dit si elle s'applique. */
+    private boolean conditionalRule(EffectParts.RestrictionKind kind) {
+        if (!anyDeclares(kind)) return false;
+        for (CardInstance src : state.allCards()) {
+            if (!src.zone().isOnField() || !src.isFaceUp() || !mayDeclare(src, kind)) continue;
+            for (EffectDefinition e : effectsOf(src))
+                if (e.restriction() != null && e.restriction().kind() == kind && !effectsNegated(src)
+                        && e.restriction().affected().test(new Ctx(src, src.controller(), List.of()), src)) return true;
+        }
+        return false;
+    }
+
+    /** Amorphage Lechery / Greed : Magies (effets d'Échelle compris) ou Pièges qu'on ne peut pas activer. */
+    private boolean activationForbidden(CardInstance c, EffectDefinition e) {
+        return (spellCard(c, e) || inPendulumZone(c)) && restricted(c, EffectParts.RestrictionKind.SPELL_ACTIVATIONS_FORBIDDEN)
+                || c.data.isTrap() && !(c.isTrapMonster() && c.zone() == ZoneType.MONSTER_ZONE)
+                && restricted(c, EffectParts.RestrictionKind.TRAP_ACTIVATIONS_FORBIDDEN);
+    }
+
+    /** Amorphage Envy : la chaîne est commencée et personne ne peut y ajouter de maillon. */
+    private boolean chainSealed() { return !state.chain().isEmpty() && conditionalRule(EffectParts.RestrictionKind.NO_CHAIN_LINK_TWO); }
+
     private boolean canActivate(int player, CardInstance c, EffectDefinition e) {
         if (!e.type().isActivated() || e.type().isTriggerLike()) return false; // déclencheurs : via pendingTriggers
-        if (muted(player)) return false;   // Kogarashi, Star Eater
+        if (muted(player) || chainSealed() || activationForbidden(c, e)) return false;   // Kogarashi, Star Eater, Amorphage
         // déclencheurs retenus : seule une annulation d'Invocation passe avant eux
         if (!heldTriggers.isEmpty() && state.chain().isEmpty() && e.monsterThreat() != EffectParts.MonsterThreat.NEGATED_MONSTER) return false;
         if ((c.controller() != player && !(e.eitherPlayer() && c.zone().isOnField())) || prohibited(c)) return false;
@@ -2673,6 +2701,7 @@ public final class DuelEngine {
 
     /** Great Magnus : l'adversaire d'un porteur de la règle n'ajoute rien de son Deck à sa main par un effet. */
     private boolean deckAddsBlocked(int player) {
+        if (conditionalRule(EffectParts.RestrictionKind.NO_DECK_ADDS)) return true;   // Amorphage Sloth
         if (!anyDeclares(EffectParts.RestrictionKind.OPPONENT_CANNOT_ADD_FROM_DECK)) return false;
         for (CardInstance src : state.allCards()) {
             if (!src.zone().isOnField() || !src.isFaceUp() || src.controller() == player || effectsNegated(src)) continue;
@@ -3090,7 +3119,7 @@ public final class DuelEngine {
             EffectDefinition e = c == null ? null : effect(c, t.key());
             if (e != null) {
                 Ctx ctx = new Ctx(c, t.player(), List.of());
-                if (e.targeting().isSatisfiable(ctx) && payable(e, ctx)) break;
+                if (!chainSealed() && e.targeting().isSatisfiable(ctx) && payable(e, ctx)) break;
             }
             pendingTriggers.poll();
             dropped = true;
@@ -3102,7 +3131,7 @@ public final class DuelEngine {
     private boolean triggerPlaceable(PendingTrigger t) {
         CardInstance c = state.card(t.uid());
         EffectDefinition e = c == null ? null : effect(c, t.key());
-        if (e == null) return false;
+        if (e == null || chainSealed()) return false;
         if (t.player() == summonSealed && skippable(t, e)) return false;   // Stellarknight Delteros : les déclencheurs obligatoires passent
         Ctx ctx = new Ctx(c, t.player(), List.of());
         return e.targeting().isSatisfiable(ctx) && payable(e, ctx);
@@ -5815,7 +5844,7 @@ public final class DuelEngine {
                 turnMonsterGraves.put(mv.uid(), new int[]{state.card(mv.uid()).incarnation(), state.turnNumber(),
                         leftFieldController.getOrDefault(state.card(mv.uid()), state.card(mv.uid()).owner), state.card(mv.uid()).owner});
             else if (ev instanceof DuelEvent.MonsterSet ms) noteArrival(ms.uid());
-            else if (ev instanceof DuelEvent.SpellTrapSet ss) noteArrival(ss.uid());
+            else if (ev instanceof DuelEvent.SpellTrapSet ss) { noteArrival(ss.uid()); spellTrapSetTurn[ss.player()] = state.turnNumber(); }
             else if (ev instanceof DuelEvent.Summoned s && state.card(s.uid()) != null) {
                 if (s.type() != SummonType.FLIP) {
                     noteArrival(s.uid());
@@ -5897,7 +5926,7 @@ public final class DuelEngine {
                 if (e.type() != EffectType.TRIGGER || e.triggerWhen() == null) continue;
                 if (!queued.isEmpty() && queued.contains(c.uid + ":" + e.key())) continue;   // chaîne construite seulement si utile (fuzz)
                 if (effectsNegated(c) || flipEffectsNegated(c) || prohibited(c) || monsterEffectsBlocked(c)) continue;  // ex. Piège Continu sous Jinzo ; carte interdite (Prohibition)
-                if (nameLocked(c.controller(), c)) continue;                                               // Vulcan the Divine : déclencheurs aussi
+                if (nameLocked(c.controller(), c) || activationForbidden(c, e)) continue;                                               // Vulcan the Divine : déclencheurs aussi
                 if ((c.data.isSpell() || c.data.isTrap()) && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_ACTIVATED)) continue;   // Wattgiraffe / Wattfox : déclencheurs aussi
                 if (e.oncePerTurn() && softOptUsed.contains(softKey(c, e))) continue;
                 if (e.hardOncePerTurn() && hardOptUsed.contains(hardKey(c.controller(), c, e))) continue;
@@ -6324,6 +6353,31 @@ public final class DuelEngine {
         revertTempMods(EffectContext.Until.NEXT_OWN_STANDBY);
         returnCardsAtStandby();
         returnMonstersAtStandby();
+        boolean duty = queueStandbyDuties();
+        runLaterEffects();
+        if (pendingSelect != null || duty) { standbyHeld = true; return; }   // reprise à la fin de submit
+        openStandbyWindow();
+    }
+
+    private boolean standbyHeld;
+
+    /** Amorphage : chaque carte face recto du joueur du tour avec un {@link EffectParts.StandbyDuty} doit son entretien. */
+    private boolean queueStandbyDuties() {
+        boolean queued = false;
+        for (CardInstance c : List.copyOf(state.allCards())) {
+            if (!c.zone().isOnField() || !c.isFaceUp() || c.controller() != state.turnPlayer()) continue;
+            for (EffectDefinition e : effectsOf(c))
+                if (e.listener() instanceof EffectParts.StandbyDuty d) {
+                    int incarnation = c.incarnation();
+                    queued |= laterEffects.add(new Object[]{c, c.controller(), (EffectParts.Resolution) ctx -> {
+                        if (c.zone().isOnField() && c.incarnation() == incarnation) d.duty().resolve(ctx);
+                    }});
+                }
+        }
+        return queued;
+    }
+
+    private void openStandbyWindow() {
         if (openWindow("standby_phase", state.turnPlayer(), Flow.STANDBY)) return;
         enterMainPhase1();
     }
@@ -7097,6 +7151,7 @@ public final class DuelEngine {
         for (Object[] f : floatingRestrictions)                       // « your opponent takes no damage this turn » (A Wild Monster Appears!)
             if ((int) f[0] >= state.turnNumber() && f[1] == EffectParts.RestrictionKind.OPPONENT_TAKES_NO_DAMAGE
                     && (int) f[4] == DuelState.opponentOf(player)) return true;
+        if (!battle && conditionalRule(EffectParts.RestrictionKind.NO_EFFECT_DAMAGE_AT_ALL)) return true;   // Amorphage Pride
         if (src == null) return false;
         for (Object[] f : floatingRestrictions)
             if ((int) f[0] >= state.turnNumber() && (int) f[4] == player && blocksDamage((EffectParts.RestrictionKind) f[1], battle)
@@ -13386,6 +13441,8 @@ public final class DuelEngine {
         }
 
         @Override public void skipNextPhase(int player, Phase phase) { silentMutation = true; skippedPhases.add(player + ":" + phase); }
+        @Override public boolean skipsNextPhase(int player, Phase phase) { return skippedPhases.contains(player + ":" + phase); }
+        @Override public boolean spellTrapSetThisTurn(int player) { return spellTrapSetTurn[player] == state.turnNumber(); }
 
         @Override public void borrowForTribute(CardInstance c) {
             silentMutation = true;

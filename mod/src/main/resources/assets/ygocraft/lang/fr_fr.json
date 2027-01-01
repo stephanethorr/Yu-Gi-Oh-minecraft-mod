@@ -2913,6 +2913,7 @@
   "ygocraft.select.face_off": "Placer ou Invoquer la carte choisie ?",
   "ygocraft.option.pendulum_zone": "Placer dans la Zone Pendule",
   "ygocraft.select.forge_summon": "Invoquer Spécialement 1 \"Dracossassin\" ou \"Dracoroi\" du Deck ?",
+  "ygocraft.select.amorphage_upkeep": "Entretien Amorphage : Sacrifier 1 monstre ou détruire cette carte",
   "ygocraft.ui.action.activate.supercell_draw": "Recycler 5",
   "ygocraft.ui.action.activate.synth_revive": "Invoquer (0 DÉF)",
   "ygocraft.ui.action.activate.synth_return": "Renvoyer banni",
@@ -2986,8 +2987,12 @@
   "ygocraft.ui.action.activate.grave_hago": "Revenir",
   "ygocraft.option.goyo_revive": "Invoquer le monstre détruit",
   "ygocraft.option.goyo_control": "Prendre le contrôle",
+  "ygocraft.option.attack_twice": "2 attaques",
   "ygocraft.ui.action.activate.power": "+1000 ATK",
   "ygocraft.ui.action.activate.whelp#field": "Invoquer Buster",
   "ygocraft.ui.action.activate.grave_flash": "Annuler",
-  "ygocraft.ui.action.activate.grave_whelp#grave": "Revenir"
+  "ygocraft.ui.action.activate.grave_whelp#grave": "Revenir",
+  "ygocraft.ui.action.activate.grave_persona": "Rituel (Cim.)",
+  "ygocraft.ui.action.activate.grave_legs": "Bloquer (Cim.)",
+  "ygocraft.ui.action.activate.spinos_frenzy": "Sacrifier 1"
 }
