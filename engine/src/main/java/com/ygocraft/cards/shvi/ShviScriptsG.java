@@ -397,7 +397,7 @@ final class ShviScriptsG {
 
         // Stardust Charge Warrior
         card(r, 64880894L,
-                on("charge_draw", TRIGGER).optional().hardOncePerTurn().allowedInDamageStep()
+                on("charge_draw", TRIGGER).optional().hardOncePerTurn().allowedInDamageStep().drawsCards()
                         .when((ctx, e) -> summonedSelf(ctx, e, SummonType.SYNCHRO))
                         .resolve(ctx -> ctx.draw(ctx.controller(), 1)),
                 rule("charge_sweep", RestrictionKind.ATTACKS_ALL_SPECIAL_SUMMONED, Filters.self()));
@@ -455,7 +455,7 @@ final class ShviScriptsG {
                 && c.data.monster().attribute() == Attribute.FIRE && ctx.canBeSpecialSummoned(c);
         card(r, 57554544L,
                 on("activate", CARD_ACTIVATION),
-                on("island#seek", IGNITION).hardOncePerTurn().destroysTargets()
+                on("island#seek", IGNITION).hardOncePerTurn().threatensMonsters()
                         .condition(ctx -> ctx.source().isFaceUp() && ctx.source().zone() == ZoneType.FIELD_ZONE
                                 && (hand(ctx).stream().anyMatch(c -> prey.test(ctx, c)) || !monsters(ctx).isEmpty())
                                 && deck(ctx).stream().anyMatch(c -> king.test(ctx, c)))

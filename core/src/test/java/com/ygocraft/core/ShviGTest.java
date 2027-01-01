@@ -499,4 +499,86 @@ class ShviGTest {
         e.endTurn();
         assertEquals(9, e.handSize(0));
     }
+
+    // ---------------- cas limites
+
+    @Test
+    void cavalryIsStillAffectedByPendulumMonsterEffects() {
+        RealDuel d = clean(3);
+        CardInstance c = d.monster("Magical Cavalry of Cxulub", 0);
+        CardInstance misak = d.monster("Yosenju Misak", 1);
+        d.endTurn();
+        attack(d, misak, c);
+        d.toTrigger(misak);
+        fire(d, misak);
+        resolveAll(d);
+        assertEquals(ZoneType.EXTRA_DECK, zone(d, c));
+        assertTrue(onField(d, misak));
+    }
+
+    @Test
+    void chidoriWithoutBlackwingMaterialIsNoTuner() {
+        RealDuel d = clean(3);
+        CardInstance plain = extra(d, "Assault Blackwing - Chidori the Rain Sprinkling", 0);
+        d.synchro(0, plain, d.monster("Junk Synchron", 0), d.monster("Harpie Lady", 0));
+        resolveAll(d);
+        CardInstance next = extra(d, "Stardust Dragon", 0);
+        assertNotNull(d.whySynchro(next, plain), "un seul monstre");
+        CardInstance one = d.monster("Kuriboh", 0);
+        assertNotNull(d.whySynchro(next, plain, one), "pas de Syntoniseur");
+    }
+
+    @Test
+    void chidoriWithBlackwingMaterialTunes() {
+        RealDuel d = clean(3);
+        CardInstance chidori = extra(d, "Assault Blackwing - Chidori the Rain Sprinkling", 0);
+        d.synchro(0, chidori, d.monster("Blackwing - Gale the Whirlwind", 0), d.monster("Blackwing - Bora the Spear", 0));
+        resolveAll(d);
+        CardInstance next = extra(d, "Stardust Dragon", 0);
+        CardInstance one = d.monster("Kuriboh", 0);
+        d.synchro(0, next, chidori, one);
+        resolveAll(d);
+        assertTrue(onField(d, next));
+    }
+
+    @Test
+    void sifrAlsoSavesSpellsAndTrapsOnce() {
+        RealDuel d = clean(3);
+        d.monster("Stardust Sifr Divine Dragon", 0);
+        CardInstance mine = d.setCard("Trap Hole", 0);
+        d.activate(0, d.hand("Mystical Space Typhoon", 0), mine);
+        resolveAll(d);
+        assertEquals(ZoneType.SPELL_TRAP_ZONE, zone(d, mine));
+        d.activate(0, d.hand("Mystical Space Typhoon", 0), mine);
+        resolveAll(d);
+        assertEquals(ZoneType.GRAVEYARD, zone(d, mine));
+    }
+
+    @Test
+    void immortalPhoenixRevivalCannotBeAnswered() {
+        RealDuel d = clean(3);
+        CardInstance phoenix = d.grave("The Winged Dragon of Ra - Immortal Phoenix", 0);
+        d.monster("The Winged Dragon of Ra", 0);
+        CardInstance crow = d.hand("D.D. Crow", 1);
+        d.activate(0, d.hand("Dark Hole", 0));
+        d.passAll();
+        d.settleOneForTest();
+        if (d.decision() instanceof PendingDecision.RespondWindow w) assertTrue(w.activatable().isEmpty(), "aucune réponse");
+        resolveAll(d);
+        assertTrue(onField(d, phoenix));
+        assertEquals(ZoneType.HAND, zone(d, crow));
+    }
+
+    @Test
+    void planeterSpecialSummonedDoesNotSearch() {
+        RealDuel d = clean(3);
+        CardInstance p = d.grave("Dwarf Star Dragon Planeter", 0);
+        d.deck("Dark Magician", 0);
+        d.activate(0, d.hand("Monster Reborn", 0), p);
+        resolveAll(d);
+        d.ok(0, new Action.NextPhase());
+        d.ok(0, new Action.NextPhase());
+        d.passAll();
+        assertFalse(d.decision() instanceof PendingDecision.PlaceTrigger);
+    }
 }
