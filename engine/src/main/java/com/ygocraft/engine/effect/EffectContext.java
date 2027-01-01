@@ -160,6 +160,8 @@ public interface EffectContext {
     boolean canBanishFromGraveyard(int player);
     /** {@link #canBeSpecialSummoned}, comme si {@code gone} avait déjà quitté le Terrain (De-Fusion). */
     boolean canBeSpecialSummonedWithout(CardInstance c, CardInstance gone);
+    /** Idem, sur le Terrain de {@code player} (« to its controller's field » : The Kaiju Files). */
+    boolean canBeSpecialSummonedWithout(CardInstance c, CardInstance gone, int player);
     /** Ce monstre du Terrain y est-il arrivé par Invocation Spéciale ? */
     boolean wasSpecialSummoned(CardInstance c);
     /** Ce monstre (l'exemplaire présent) a-t-il été Invoqué par Pendule ? */
@@ -1343,6 +1345,8 @@ public interface EffectContext {
 
     /** Cette carte du Cimetière y a été envoyée ce tour-ci, d'où qu'elle vienne (Manticore of Darkness). */
     boolean sentToGraveyardThisTurn(CardInstance c);
+    /** Cette carte est au Cimetière parce qu'elle y a été envoyée au tour précédent (Arkbrave Dragon). */
+    boolean sentToGraveyardLastTurn(CardInstance c);
 
     /** Joueur dont la carte a détruit {@code c} (effet ou combat) ; détruite par une règle : son contrôleur (Balloon Lizard). */
     int destroyedBy(CardInstance c);

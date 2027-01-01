@@ -1173,6 +1173,14 @@ public final class EffectParts {
         DESTROYS_INSTEAD_OF_SELF,
         /** « If a [filtre] monster you control would be destroyed, you can destroy this card instead » (Desert Protector) : demandé. */
         OPTIONAL_DESTROYED_INSTEAD,
+        /** « If this card would be destroyed by battle or card effect, you can destroy 1 [filtre] card you control instead » (Deskbot 009) */
+        MAY_DESTROY_OWN_CARD_INSTEAD,
+        /** « If a [filtre] card(s) you control would be destroyed by battle or an opponent's card effect, you can destroy 1 other [filtre] card instead » (Kozmo Landwalker) */
+        GUARDS_BY_DESTROYING_OTHER,
+        /** ce tour (« restrictThisTurn »), l'adversaire du joueur de l'effet ne peut activer ni cartes ni effets (Thunder King Kaiju) ; filtre non utilisé */
+        OPPONENT_CANNOT_ACTIVATE_THIS_TURN,
+        /** ce tour, les premiers dommages de combat du joueur impliquant un monstre du filtre qu'il contrôle lui sont rendus en LP (Kozmourning) */
+        FIRST_BATTLE_DAMAGE_BECOMES_LP,
         /** « if that target would be destroyed …, you can destroy this card instead » : Magie/Piège liée à un monstre de l'un ou l'autre côté, son contrôleur choisit (Phantom Knights' Sword) */
         OPTIONAL_LINKED_DESTROYED_INSTEAD,
         /**
