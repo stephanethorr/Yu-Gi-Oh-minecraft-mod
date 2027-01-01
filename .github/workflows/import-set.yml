@@ -9,6 +9,10 @@ on:
       set:
         description: "Code de l'extension (ex. PSV)"
         required: true
+      lot:
+        description: "Fichier de lot pour tools/import-lot.py (set = nom du lot) ; vide = une seule extension"
+        required: false
+        default: ""
       langs:
         description: "Langues des noms/textes en plus de l'anglais"
         required: false
@@ -32,7 +36,17 @@ jobs:
         with:
           gradle-version: '9.9.2'
 
+      - name: Import d'un lot entier
+        if: inputs.lot != ''
+        env:
+          LOT: ${{ inputs.lot }}
+          SET: ${{ inputs.set }}
+        run: |
+          mkdir -p docs/worklists
+          tools/import-lot.py "$LOT" > "docs/worklists/$(echo "$SET" | tr 'A-Z' 'a-z').txt"
+
       - name: Import (API YGOPRODeck → datapack)
+        if: inputs.lot == ''
         env:
           SET: ${{ inputs.set }}
           LANGS: ${{ inputs.langs }}
@@ -42,6 +56,7 @@ jobs:
           gradle :tools:run --args="--set $SET --langs $LANGS" --console=plain
 
       - name: Liste de travail des scripts
+        if: inputs.lot == ''
         env:
           SET: ${{ inputs.set }}
         run: |
@@ -59,7 +74,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$branch"
-          git add mod/src/main/resources/data docs/worklists
+          git add mod/src/main engine/src core/src docs/worklists
           git commit -m "Import de l'extension $SET (SetImporter, API YGOPRODeck) + liste de travail des scripts"
           git push origin "$branch"
           echo "Branche poussée : $branch" >> "$GITHUB_STEP_SUMMARY"

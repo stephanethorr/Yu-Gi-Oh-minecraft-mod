@@ -15,7 +15,7 @@ os.chdir(os.path.dirname(os.path.abspath(__file__)) + '/..')
 R = 'mod/src/main/resources/data/ygocraft/ygocraft'
 J = '/usr/lib/jvm/java-25-openjdk-amd64/bin/'
 J = J if os.path.isdir(J) else ''
-gson = sorted(glob.glob('/opt/apache-maven-*/lib/gson-2*.jar') + glob.glob('/opt/gradle-*/lib/gson-2*.jar'))[0]
+gson = subprocess.check_output(['tools/gson.sh'], text=True).strip()
 os.makedirs('build/tools-local', exist_ok=True)
 sources = [f for d in ('tools', 'core', 'engine') for f in glob.glob(f'{d}/src/main/**/*.java', recursive=True)]
 subprocess.run([J + 'javac', '--release', '25', '-nowarn', '-encoding', 'UTF-8', '-cp', gson, '-d', 'build/tools-local', *sources],

@@ -1,0 +1,12 @@
+--set PGL3 --special 9 --price 100
+--set OP01 --special 3 --price 80
+--set YF09 --special 1
+--set MIL1
+--set JUMP --code J1604 --special 1 --name "Weekly Shonen Jump April 2016 membership promotional card"
+--set SHVI --code SHVISP --special 1 --name "Shining Victories Sneak Peek Participation Card"
+--set SHVI
+--set YS16 --special fixed
+--set SHVI --code SHVISE --special 1 --name "Shining Victories: Special Edition"
+--set JMPS --code JMPS7 --special 1 --name "WSJ Jump Pack Fall 2016 promotional card"
+--set JUMP --code J1607 --special 1 --name "Weekly Shonen Jump July 2016 membership promotional card"
+--set SR02 --special fixed
