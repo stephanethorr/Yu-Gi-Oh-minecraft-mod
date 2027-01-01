@@ -43,6 +43,14 @@ final class TdgsKit {
 
     static CardInstance extra(RealDuel d, String name, int p) { return d.e.state().createCard(RealDuel.card(name), p, ZoneType.EXTRA_DECK); }
 
+    /** Active un monstre Pendule de la main comme Échelle ({@code side} = PlayerState.PENDULUM_LEFT / RIGHT). */
+    static CardInstance asScale(RealDuel d, int p, String name, int side) {
+        CardInstance c = d.hand(name, p);
+        d.ok(p, new Action.ActivatePendulumScale(c.uid, side));
+        d.passAll();
+        return c;
+    }
+
     static CardInstance onDeck(RealDuel d, String name, int p) { return d.e.state().createCard(RealDuel.card(name), p, ZoneType.DECK); }
 
     static void normal(RealDuel d, int p, CardInstance c, CardInstance... tributes) {

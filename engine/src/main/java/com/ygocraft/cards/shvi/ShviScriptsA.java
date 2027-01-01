@@ -70,7 +70,7 @@ final class ShviScriptsA {
 
         // Performapal Odd-Eyes Light Phoenix
         card(r, 59762399L,
-                on("pend_phoenix", TRIGGER).optional().specialSummons().destroysSpellTraps(ctx -> false)
+                on("pend_phoenix", TRIGGER).optional().specialSummons()
                         .when((ctx, e) -> inScale(ctx, ctx.source()) && e instanceof DuelEvent.AttackDeclared a && a.targetUid() < 0
                                 && ctx.attacker() != null && ctx.attacker().controller() == ctx.opponent())
                         .condition(ctx -> me(ctx).pendulumScales().size() == 2 && room(ctx) && ctx.canBeSpecialSummoned(ctx.source()))
@@ -246,6 +246,9 @@ final class ShviScriptsA {
                 on("grave_hopper", TRIGGER).optional().hardOncePerTurn().specialSummons()
                         .when((ctx, e) -> {
                             if (ctx.source().zone() != ZoneType.GRAVEYARD || ctx.state().damageTiming() != null) return false;
+                            // arrivée en même temps que l'autre : elle n'était pas encore au Cimetière
+                            if (ctx.triggerEvents().stream().anyMatch(x -> x instanceof DuelEvent.CardMoved s && s.uid() == ctx.source().uid
+                                    && s.to() == ZoneType.GRAVEYARD)) return false;
                             if (!(e instanceof DuelEvent.CardMoved m) || m.from() != ZoneType.HAND || m.to() != ZoneType.GRAVEYARD
                                     || m.uid() == ctx.source().uid) return false;
                             CardInstance c = ctx.state().card(m.uid());
@@ -301,7 +304,7 @@ final class ShviScriptsA {
                 on("cherries", QUICK).fromHand().hardOncePerTurn()
                         .condition(ctx -> ctx.source().zone() == ZoneType.HAND
                                 && me(ctx).monsters().size() < ctx.state().player(ctx.opponent()).monsters().size()
-                                && !me(ctx).extraDeck().isEmpty() && !ctx.state().player(ctx.opponent()).extraDeck().isEmpty())
+                                && ctx.canBanish() && !me(ctx).extraDeck().isEmpty() && !ctx.state().player(ctx.opponent()).extraDeck().isEmpty())
                         .cost(Cost.sending(Cost.of(ctx -> ctx.source().zone() == ZoneType.HAND, ctx -> ctx.discard(ctx.source()))))
                         .resolve(ctx -> {
                             List<CardInstance> mine = List.copyOf(me(ctx).extraDeck());
@@ -333,7 +336,7 @@ final class ShviScriptsA {
                 // le lien est rompu pour de bon si le monstre est retourné face verso
                 on("arms_release", CONTINUOUS).onEvent((ctx, e) -> {
                     if (e instanceof DuelEvent.PositionChanged p && !p.position().isFaceUp()
-                            && ctx.cardCounter(ctx.source(), "arms_uid") == p.uid() + 1) ctx.setCardCounter(ctx.source(), "arms_uid", 0);
+                            && (ctx.cardCounter(ctx.source(), "arms_uid") == p.uid() + 1 || p.uid() == ctx.source().uid)) ctx.setCardCounter(ctx.source(), "arms_uid", 0);
                 }));
 
         // Tsukumo Slash
@@ -389,8 +392,8 @@ final class ShviScriptsA {
                             if (link == null) return;
                             CardInstance c = link.source();
                             int life = c.incarnation();
-                            ctx.negateActivationOnly(link);
-                            if (c.incarnation() == life && c.zone() != ZoneType.BANISHED && ctx.canBanish()) ctx.banish(c);
+                            if (ctx.negateActivationOnly(link) && c.incarnation() == life && c.zone() != ZoneType.BANISHED && ctx.canBanish())
+                                ctx.banish(c);
                         }));
     }
 
@@ -475,7 +478,8 @@ final class ShviScriptsA {
 
     private static int faceUpSpells(EffectContext ctx) {
         return (int) ctx.state().allCards().stream().filter(c -> c.zone().isOnField() && c.isFaceUp() && mine(ctx, c)
-                && c.zone() != ZoneType.MONSTER_ZONE && (c.data.isSpell() || inScale(ctx, c))).count();
+                && (c.zone() != ZoneType.MONSTER_ZONE && (c.data.isSpell() || inScale(ctx, c))
+                || c.data.isMonster() && ctx.equippedMonster(c) != null)).count();   // monstre Union équipé = Magie d'Équipement
     }
 
     private static List<CardInstance> allMonsters(EffectContext ctx) {

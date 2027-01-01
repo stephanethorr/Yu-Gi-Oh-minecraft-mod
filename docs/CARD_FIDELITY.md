@@ -7,6 +7,7 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
 
 ## Écarts restants (connus)
 
+- Tsukumo Slash : activable dans la fenêtre juste avant le calcul des dommages (le moteur n’a pas de fenêtre pendant le calcul, comme pour les autres cartes « during damage calculation »).
 
 Aucun (étape 22f). Corrigés depuis l’audit :
 

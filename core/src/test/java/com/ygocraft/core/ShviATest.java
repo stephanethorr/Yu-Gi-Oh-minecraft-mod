@@ -19,13 +19,6 @@ import static org.junit.jupiter.api.Assertions.*;
 class ShviATest {
     private static final int L = PlayerState.PENDULUM_LEFT, R = PlayerState.PENDULUM_RIGHT;
 
-    private static CardInstance scale(RealDuel d, int p, String name, int side) {
-        CardInstance c = d.hand(name, p);
-        d.ok(p, new Action.ActivatePendulumScale(c.uid, side));
-        d.passAll();
-        return c;
-    }
-
     private static void attack(RealDuel d, CardInstance a, CardInstance target) {
         d.ok(d.e.state().turnPlayer(), new Action.DeclareAttack(a.uid, target == null ? Action.DeclareAttack.DIRECT : target.uid));
     }
@@ -37,7 +30,7 @@ class ShviATest {
     @Test
     void sellshellRevivesAScaleWhenAPalDiesAndBoostsPendulums() {
         RealDuel d = clean(1);
-        CardInstance crab = scale(d, 0, "Performapal Sellshell Crab", L), other = scale(d, 0, "Performapal Parrotrio", R);
+        CardInstance crab = asScale(d, 0, "Performapal Sellshell Crab", L), other = asScale(d, 0, "Performapal Parrotrio", R);
         CardInstance pal = d.monster("Performapal Longphone Bull", 0), foe = d.monster("Summoned Skull", 1);
         d.toBattle(3);
         attack(d, pal, foe);
@@ -62,7 +55,7 @@ class ShviATest {
     @Test
     void lightPhoenixReplacesItsPartnerOnADirectAttackAndTributesToBoost() {
         RealDuel d = clean(1);
-        CardInstance ph = scale(d, 0, "Performapal Odd-Eyes Light Phoenix", L), other = scale(d, 0, "Performapal Parrotrio", R);
+        CardInstance ph = asScale(d, 0, "Performapal Odd-Eyes Light Phoenix", L), other = asScale(d, 0, "Performapal Parrotrio", R);
         CardInstance foe = d.monster("Beaver Warrior", 1);
         d.toBattle(2);
         attack(d, foe, null);
@@ -85,7 +78,7 @@ class ShviATest {
     @Test
     void unicornAddsOriginalAtkOnceAndHealsOnSummon() {
         RealDuel d = clean(1);
-        CardInstance uni = scale(d, 0, "Performapal Odd-Eyes Unicorn", L);
+        CardInstance uni = asScale(d, 0, "Performapal Odd-Eyes Unicorn", L);
         CardInstance odd = d.monster("Odd-Eyes Pendulum Dragon", 0), bull = d.monster("Performapal Longphone Bull", 0);
         d.toBattle(3);
         attack(d, odd, null);
@@ -108,7 +101,7 @@ class ShviATest {
     @Test
     void firefluxNegatesTheAttackAndMutesSpellTrapsWhileAPalAttacks() {
         RealDuel d = clean(1);
-        CardInstance fire = scale(d, 0, "Performapal Fireflux", L), food = d.monster("Performapal Longphone Bull", 0);
+        CardInstance fire = asScale(d, 0, "Performapal Fireflux", L), food = d.monster("Performapal Longphone Bull", 0);
         CardInstance foe = d.monster("Beaver Warrior", 1);
         d.toBattle(2);
         attack(d, foe, food);
@@ -152,7 +145,7 @@ class ShviATest {
     @Test
     void kingBearRecoversABigMonsterInTheEndPhaseOfTheTurnItWasActivated() {
         RealDuel d = clean(1);
-        CardInstance big = d.grave("Blue-Eyes White Dragon", 0), bear = scale(d, 0, "Performapal King Bear", L);
+        CardInstance big = d.grave("Blue-Eyes White Dragon", 0), bear = asScale(d, 0, "Performapal King Bear", L);
         d.ok(0, new Action.NextPhase());
         d.trigger(bear);
         d.choose(big);
@@ -177,7 +170,7 @@ class ShviATest {
     @Test
     void swincobraMillsAttacksDirectlyThenTurnsToDefense() {
         RealDuel d = clean(1);
-        CardInstance scaleCobra = scale(d, 0, "Performapal Swincobra", L), cobra = d.monster("Performapal Swincobra", 0);
+        CardInstance scaleCobra = asScale(d, 0, "Performapal Swincobra", L), cobra = d.monster("Performapal Swincobra", 0);
         d.monster("Summoned Skull", 1);
         d.toBattle(3);
         int deck = d.e.state().player(1).deck().size();
@@ -192,13 +185,13 @@ class ShviATest {
     @Test
     void momoncarpetHalvesDamageAndDiesAlone() {
         RealDuel d = clean(1);
-        CardInstance carpet = scale(d, 0, "Performapal Momoncarpet", L);
+        CardInstance carpet = asScale(d, 0, "Performapal Momoncarpet", L);
         d.settle();
         assertNotEquals(ZoneType.SPELL_TRAP_ZONE, z(d, carpet), "seul : détruit");
 
         RealDuel b = clean(1);
-        scale(b, 0, "Performapal Parrotrio", L);
-        CardInstance c2 = scale(b, 0, "Performapal Momoncarpet", R), foe = b.monster("Summoned Skull", 1);
+        asScale(b, 0, "Performapal Parrotrio", L);
+        CardInstance c2 = asScale(b, 0, "Performapal Momoncarpet", R), foe = b.monster("Summoned Skull", 1);
         assertEquals(ZoneType.SPELL_TRAP_ZONE, z(b, c2));
         b.toBattle(2);
         int before = b.lp(0);
@@ -229,9 +222,9 @@ class ShviATest {
     @Test
     void parrotrioChangesScaleWithAPartnerAndRecruitsWhenDestroyed() {
         RealDuel d = clean(1);
-        CardInstance parrot = scale(d, 0, "Performapal Parrotrio", L);
+        CardInstance parrot = asScale(d, 0, "Performapal Parrotrio", L);
         assertFalse(d.offer(0, parrot, "pend_parrot").isPresent());
-        scale(d, 0, "Performapal Fireflux", R);
+        asScale(d, 0, "Performapal Fireflux", R);
         d.activate(0, parrot, "pend_parrot");
         d.passAll();
         assertEquals(7, d.e.pendulumScale(parrot.uid));
@@ -308,7 +301,7 @@ class ShviATest {
         RealDuel e = clean(1);
         CardInstance t = e.setCard("Performapal Show Down", 0);
         CardInstance x = e.monster("Beaver Warrior", 1), y = e.monster("Summoned Skull", 1);
-        scale(e, 0, "Performapal Parrotrio", L);
+        asScale(e, 0, "Performapal Parrotrio", L);
         e.endTurn();
         e.endTurn();
         var o = e.offer(0, t).orElseThrow();
@@ -444,8 +437,8 @@ class ShviATest {
     void unwaveringBondNegatesAPendulumEffectAndBanishesIt() {
         RealDuel d = clean(1);
         CardInstance bond = d.setCard("Unwavering Bond", 1);
-        scale(d, 0, "Performapal Fireflux", R);
-        CardInstance parrot = scale(d, 0, "Performapal Parrotrio", L);
+        asScale(d, 0, "Performapal Fireflux", R);
+        CardInstance parrot = asScale(d, 0, "Performapal Parrotrio", L);
         d.activate(0, parrot, "pend_parrot");
         d.windowFor(1);
         d.activate(1, bond);
@@ -459,5 +452,16 @@ class ShviATest {
         m.activate(1, b2);
         m.passAll();
         assertEquals(ZoneType.BANISHED, z(m, crab));
+    }
+
+    @Test
+    void hopperStaysWhenItReachesTheGraveyardTogetherWithTheOtherPal() {
+        RealDuel d = clean(1);
+        CardInstance cd = d.hand("Card Destruction", 0), hop = d.hand("Performapal Teeter Totter Hopper", 0);
+        d.hand("Performapal Longphone Bull", 0);
+        d.activate(0, cd);
+        d.passAll();
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, z(d, hop));
     }
 }
