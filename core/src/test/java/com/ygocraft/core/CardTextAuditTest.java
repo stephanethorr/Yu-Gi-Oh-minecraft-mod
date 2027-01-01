@@ -46,6 +46,7 @@ class CardTextAuditTest {
 
     /** « id:motclé » ou « id:nombre » → raison (relue à la main). */
     static final Map<String, String> EXCEPTIONS = Map.ofEntries(
+            Map.entry("52653092:discard", "coût de l'Invocation sur « Utopia » : payé par MaterialRules (ShviHTest)"),
             Map.entry("90452877:and if you do, banish", "bannit une AUTRE carte (au choix), pas celle détruite"),
             Map.entry("10117149:005", "Deskbot 005 : le numéro fait partie du nom de la carte"),
             Map.entry("55106249:006", "Deskbot 006 : le numéro fait partie du nom de la carte"),
