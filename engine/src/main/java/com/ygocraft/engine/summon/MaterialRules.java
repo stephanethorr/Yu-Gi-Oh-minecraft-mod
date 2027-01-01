@@ -783,7 +783,7 @@ public final class MaterialRules {
     /** « 2 Pyro-Type Level 4 monsters » : le Type écrit avant le Niveau. */
     private static final java.util.regex.Pattern TYPE_BEFORE_LEVEL = java.util.regex.Pattern.compile("^(\\d+) ([A-Za-z-]+-Type) Level (\\d+) ");
     private static final java.util.regex.Pattern ONLY_FOR_XYZ_OF = java.util.regex.Pattern.compile(
-            "except (?:for )?the Xyz Summon of an? (?:([A-Z]+) )?([A-Za-z-]+?)(?:-Type)? monster");
+            "except (?:for )?the Xyz Summon of an? ([^\".]+?) monster");
 
     private static Object[] attributeAndRace(String q) {
         int space = q.indexOf(' ');
@@ -846,12 +846,21 @@ public final class MaterialRules {
 
     /** « … by detaching 1 Xyz Material from a Rank 5 Xyz Monster you control, then using that Xyz Monster » (Number 21). */
     private static final java.util.regex.Pattern XYZ_OVER_DETACH = java.util.regex.Pattern.compile(
-            "You can also Xyz Summon this card by detaching 1 Xyz Material from a Rank (\\d+) Xyz Monster you control, then using that Xyz Monster");
+            "You can also Xyz Summon this card by detaching (\\d+) Xyz Materials? from a Rank (\\d+)(?: or (\\d+))?(?: ([A-Za-z -]+?)-Type)? Xyz Monster you control, then using that Xyz Monster");
 
     public static boolean xyzOverDetaches(CardData xyz) { return XYZ_OVER_DETACH.matcher(xyz.text()).find(); }
 
+    /** Nombre de Matériels à détacher du monstre remplacé (1 : Number 21 ; 2 : Digital Bug Corebage). */
+    public static int xyzOverDetachCount(CardData xyz) {
+        var m = XYZ_OVER_DETACH.matcher(xyz.text());
+        return m.find() ? Integer.parseInt(m.group(1)) : 0;
+    }
+
+    private static final java.util.regex.Pattern NO_XYZ =
+            java.util.regex.Pattern.compile("Cannot be used as an Xyz Material for an Xyz Summon(?!, except)");
+
     /** « Cannot be used as an Xyz Material for an Xyz Summon » (Number 95). */
-    private static boolean noXyzMaterial(CardData m) { return m.text().contains("Cannot be used as an Xyz Material for an Xyz Summon")
+    private static boolean noXyzMaterial(CardData m) { return NO_XYZ.matcher(m.text()).find()
             || m.text().contains("Cannot be used as material for an Xyz Summon."); }   // « …, except … » : ONLY_FOR_XYZ_OF et le script
 
     /** Avec le Rang actuel du Matériel (réduit par Yellow-Bellied Oni). */
@@ -868,7 +877,9 @@ public final class MaterialRules {
         if (except.find()) return material.isMonster() && material.monster().isXyz()
                 && material.name().contains(except.group(1)) && !material.name().equals(except.group(2));
         var detach = XYZ_OVER_DETACH.matcher(xyz.text());
-        if (detach.find()) return material.isMonster() && material.monster().isXyz() && rank == Integer.parseInt(detach.group(1));
+        if (detach.find()) return material.isMonster() && material.monster().isXyz()
+                && (rank == Integer.parseInt(detach.group(2)) || detach.group(3) != null && rank == Integer.parseInt(detach.group(3)))
+                && (detach.group(4) == null || material.monster().race() == race(detach.group(4)));
         var typed = XYZ_OVER_TYPED.matcher(xyz.text());
         if (typed.find()) return material.isMonster() && material.monster().isXyz()
                 && rank == Integer.parseInt(typed.group(1)) && material.monster().race() == race(typed.group(2));
@@ -894,8 +905,7 @@ public final class MaterialRules {
         }
         for (CardData m : materials) {                               // « … except for the Xyz Summon of a Warrior / DARK monster »
             var only = ONLY_FOR_XYZ_OF.matcher(m.text());
-            if (only.find() && (only.group(1) != null && xyz.monster().attribute() != attribute(only.group(1))      // « a FIRE Warrior »
-                    || xyz.monster().attribute() != attribute(only.group(2)) && xyz.monster().race() != race(only.group(2)))) return false;
+            if (only.find() && java.util.Arrays.stream(only.group(1).split(",\\s*(?:or )?| or | / ")).noneMatch(k -> isKind(xyz, k))) return false;
         }
         if (line == null || !allMonsters(materials) || materials.size() < line.count()
                 || !line.orMore() && materials.size() != line.count() || materials.size() > line.max()) return false;
@@ -913,6 +923,14 @@ public final class MaterialRules {
         Object[] both = attributeAndRace(q);                               // « LIGHT Machine monsters » (Cyber Dragon Infinity)
         if (both != null) return materials.stream().allMatch(m -> m.monster().attribute() == both[0] && m.monster().race() == both[1]);
         return materials.stream().allMatch(m -> a != null ? m.monster().attribute() == a : m.monster().race() == race(q));
+    }
+
+    /** « Winged Beast-Type », « DARK », « FIRE Warrior-Type ». */
+    private static boolean isKind(CardData c, String kind) {
+        String k = kind.replace("-Type", "");
+        var both = attributeAndRace(k);
+        if (both != null) return c.monster().attribute() == both[0] && c.monster().race() == both[1];
+        return attribute(k) != null ? c.monster().attribute() == attribute(k) : c.monster().race() == race(k);
     }
 
     /**

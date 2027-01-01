@@ -831,6 +831,8 @@ public final class EffectParts {
         ATTACKS_ALL_LIGHT_MONSTERS,
         /** peut attaquer tous les monstres Invoqués Spécialement adverses, une fois chacun (Performapal Kaleidoscorp) */
         ATTACKS_ALL_SPECIAL_SUMMONED,
+        ATTACKS_ALL_DEFENSE_MONSTERS,
+        LOSES_1000_ATK,
         /** la 1re destruction, chaque tour, d'une carte de votre zone Pendule par un effet adverse est empêchée (Timegazer Magician) */
         PENDULUM_ZONE_SHIELD,
         /** « Negate all card effects in your opponent's Pendulum Zones » (Vector Pendulum) ; filtre non utilisé, lu en Zone Pendule */

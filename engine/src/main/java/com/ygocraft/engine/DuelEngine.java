@@ -1177,13 +1177,15 @@ public final class DuelEngine {
             if (com.ygocraft.engine.summon.MaterialRules.xyzOverDetaches(m.data) && mats.size() == 1
                     && xyzOverNow(m.data, mats.getFirst().data, mats.getFirst().rank())) {   // Number 21 : 1 Matériel détaché d'abord
                 List<CardInstance> units = mats.getFirst().overlayUnits();
-                if (units.size() > 1) {
+                int detach = com.ygocraft.engine.summon.MaterialRules.xyzOverDetachCount(m.data);
+                if (units.size() < detach) return E_INVALID_CARD;
+                if (units.size() > detach) {
                     pendingDetach = new Object[]{m.uid, mats.getFirst().uid, zone};
                     pendingSelect = new PendingDecision.SelectCards(player, "ygocraft.select.detach", units.stream().map(c -> c.uid).toList(),
-                            units.stream().map(c -> c.data.id()).toList(), 1, 1);
+                            units.stream().map(c -> c.data.id()).toList(), detach, detach);
                     return null;
                 }
-                new Ctx(m, player, List.of()).paying().detachMaterial(units.getFirst());
+                List.copyOf(units).forEach(new Ctx(m, player, List.of()).paying()::detachMaterial);
             }
             placeXyz(player, m, mats, zone);
         } else {
@@ -1585,7 +1587,7 @@ public final class DuelEngine {
         if (!xyzUsable(mats) || rankUpOnlyFrom(m.data) != null) return false;
         if (!xyzMaterialsAllowed(m, mats)) return false;
         if (mats.size() == 1 && xyzOverNow(m.data, mats.getFirst().data, mats.getFirst().rank())
-                && (!com.ygocraft.engine.summon.MaterialRules.xyzOverDetaches(m.data) || !mats.getFirst().overlayUnits().isEmpty())) return true;
+                && mats.getFirst().overlayUnits().size() >= com.ygocraft.engine.summon.MaterialRules.xyzOverDetachCount(m.data)) return true;
         var line = com.ygocraft.engine.summon.MaterialRules.xyzLine(m.data);
         if (line != null && line.qualifier().equals(com.ygocraft.engine.summon.MaterialRules.SAME_RANK_QUALIFIER))
             return com.ygocraft.engine.summon.MaterialRules.xyz(m.data, mats.stream().map(c -> c.data).toList(),
@@ -3182,6 +3184,7 @@ public final class DuelEngine {
     private final List<Object[]> drawPhaseEffects = new ArrayList<>();      // {joueur qui pioche, tour, carte, clé ou Resolution, contrôleur}
     private final Map<Integer, int[]> procedureLinks = new HashMap<>();     // monstre (uid) → {matériel uid, incarnation}
     private final Map<Integer, Set<Integer>> attackedTargets = new HashMap<>();   // Asura Priest : attaquant → cibles ce tour
+    private final Set<Integer> attackedNonDefense = new HashSet<>();              // Centibit : a attaqué autre chose qu'un monstre en Défense
     private int[] pendingPatrician;                                          // {attaquant, joueur, étape} : cible choisie par l'adversaire                            // Draw Phase : pioche normale pas encore faite
     private final Map<Integer, int[]> turnFlips = new HashMap<>();   // uid → {incarnation, tour} : retourné face recto
     private final Map<Integer, int[]> tributedFor = new HashMap<>(); // Sacrifié (uid) → {incarnation au Cimetière, uid invoqué}
@@ -3990,7 +3993,8 @@ public final class DuelEngine {
             Object[] o = pendingDetach;
             pendingDetach = null;
             CardInstance m = state.card((int) o[0]);
-            new Ctx(m, player, List.of()).paying().detachMaterial(state.card(uids.getFirst()));
+            var paying = new Ctx(m, player, List.of()).paying();
+            uids.forEach(u -> paying.detachMaterial(state.card(u)));
             placeXyz(player, m, List.of(state.card((int) o[1])), (int) o[2]);
             askProcedurePosition(player, m);
             return null;
@@ -4385,6 +4389,7 @@ public final class DuelEngine {
             if (targetUid == Action.DeclareAttack.DIRECT) directDeclarations.add(new int[]{atk.uid, atk.incarnation()});
             lastAttackTurn[player] = state.turnNumber();
             if (targetUid != Action.DeclareAttack.DIRECT) attackedTargets.computeIfAbsent(atk.uid, k -> new HashSet<>()).add(targetUid);
+            if (targetUid == Action.DeclareAttack.DIRECT || !state.card(targetUid).position().isDefense()) attackedNonDefense.add(atk.uid);
             for (EffectDefinition ef : effectsOf(atk))
                 if (ef.attackCost() != null) ef.attackCost().pay().accept(new Ctx(atk, player, costChoices.size() < 2 ? costChoices
                         : List.of(state.card(attackCostChoice))).paying());
@@ -4526,6 +4531,10 @@ public final class DuelEngine {
                 && (!attackedTargets.containsKey(atk.uid) || attackedTargets.get(atk.uid).contains(targetUid)
                 || oppMonsters.stream().noneMatch(m -> m.uid == targetUid && isLightTarget(m))))
             return E_CANNOT_ATTACK;                                       // Thousand Arms : ensuite, d'autres LUMIÈRE face recto seulement
+        if (restricted(atk, EffectParts.RestrictionKind.ATTACKS_ALL_DEFENSE_MONSTERS) && atk.attacksThisTurn() > 0 && atk.uid != replayAttacker
+                && (!attackedTargets.containsKey(atk.uid) || attackedTargets.get(atk.uid).contains(targetUid) || attackedNonDefense.contains(atk.uid)
+                || oppMonsters.stream().noneMatch(m -> m.uid == targetUid && m.position().isDefense())))
+            return E_CANNOT_ATTACK;                                       // Digital Bug Centibit : ensuite, d'autres monstres en Défense seulement
         if (restricted(atk, EffectParts.RestrictionKind.ATTACKS_ALL_SPECIAL_SUMMONED) && atk.attacksThisTurn() > 0 && atk.uid != replayAttacker
                 && (!attackedTargets.containsKey(atk.uid) || attackedTargets.get(atk.uid).contains(targetUid)
                 || attackedTargets.get(atk.uid).stream().anyMatch(u -> !wasSpecial(u))
@@ -5082,6 +5091,12 @@ public final class DuelEngine {
             long remaining = state.player(DuelState.opponentOf(atk.controller())).monsters().stream()
                     .filter(m -> !done.contains(m.uid) && isLightTarget(m)).count();
             return Math.max(1, done.size() + (int) remaining);
+        }
+        if (restricted(atk, EffectParts.RestrictionKind.ATTACKS_ALL_DEFENSE_MONSTERS) && !attackedNonDefense.contains(atk.uid)) {
+            Set<Integer> done = attackedTargets.getOrDefault(atk.uid, Set.of());
+            long remaining = state.player(DuelState.opponentOf(atk.controller())).monsters().stream()
+                    .filter(m -> !done.contains(m.uid) && m.position().isDefense()).count();
+            if (done.size() + remaining > 1) return (int) (done.size() + remaining);
         }
         if (restricted(atk, EffectParts.RestrictionKind.ATTACKS_ALL_SPECIAL_SUMMONED)) {
             Set<Integer> done = attackedTargets.getOrDefault(atk.uid, Set.of());
@@ -6202,6 +6217,7 @@ public final class DuelEngine {
         java.util.Arrays.fill(tributeSummonMaterials, 0);
         tributedForSummon.forEach(List::clear);
         attackedTargets.clear();
+        attackedNonDefense.clear();
         if (skippedTurns.remove(player)) {                    // « skip your next turn » : l'adversaire rejoue
             events.add(new DuelEvent.TurnSkipped(player));
             player = DuelState.opponentOf(player);
@@ -8222,7 +8238,7 @@ public final class DuelEngine {
                 && !effectsNegated(c)) return originalAtk(c);
         FinalStat fin = finalStat(c, true);                          // Triangle Ecstasy Spark, Cybernetic Magician
         if (fin != null) return withFinal(c, fin, true);
-        int added = auraBonus(c, true, Set.of()) - negatedEquipBonus(c, true, Set.of()) + plus500(c);
+        int added = auraBonus(c, true, Set.of()) - negatedEquipBonus(c, true, Set.of()) + plus500(c) - minus1000(c);
         int atk = Math.max(0, statsReversed() ? originalAtk(c) - c.atkModifier() - added : Math.max(0, originalAtk(c) + c.atkModifier()) + added);
         if (c.zone() == ZoneType.MONSTER_ZONE)                       // Cyber Blader puis Mirror Wall (arrondi au supérieur)
             for (int n = restrictions(c, EffectParts.RestrictionKind.DOUBLE_ATK); n > 0; n--) atk *= 2;
@@ -8232,6 +8248,11 @@ public final class DuelEngine {
     }
     private int plus500(CardInstance c) {
         return c.zone() == ZoneType.MONSTER_ZONE ? 500 * restrictions(c, EffectParts.RestrictionKind.STATS_PLUS_500) : 0;
+    }
+
+    /** Raidraptor - Ultimate Falcon : « all monsters your opponent controls will lose 1000 ATK » (cumulable). */
+    private int minus1000(CardInstance c) {
+        return c.zone() == ZoneType.MONSTER_ZONE ? 1000 * restrictions(c, EffectParts.RestrictionKind.LOSES_1000_ATK) : 0;
     }
 
     /** Super Crashbug : ATK et DEF actuelles échangées (deux échanges s'annulent). */
@@ -10526,7 +10547,8 @@ public final class DuelEngine {
             int zone = state.player(controller).freeMonsterZone();
             CardData d = source.printedCard();
             CardData monster = new CardData(d.id(), d.name(), com.ygocraft.engine.card.CardKind.MONSTER, as, null, null, d.text(), d.art());
-            if (source.zone() != ZoneType.GRAVEYARD || zone < 0 || summonForbidden(true, controller)
+            boolean activated = source.zone() == ZoneType.SPELL_TRAP_ZONE && source.isFaceUp();   // « NOT treated as a Trap » à l'activation
+            if (source.zone() != ZoneType.GRAVEYARD && !activated || zone < 0 || summonForbidden(true, controller)
                     || summonBlocked(state.detached(monster, controller), controller)) return false;
             moveCard(source, ZoneType.MONSTER_ZONE, zone, controller);
             source.disguise(monster);
@@ -12421,7 +12443,8 @@ public final class DuelEngine {
         @Override public boolean hasExtraAttack(CardInstance c) {
             return !restricted(c, EffectParts.RestrictionKind.ATTACKS_ALL_MONSTERS)
                     && !restricted(c, EffectParts.RestrictionKind.ATTACKS_ALL_LIGHT_MONSTERS)
-                    && !restricted(c, EffectParts.RestrictionKind.ATTACKS_ALL_SPECIAL_SUMMONED) && attacksAllowed(c) > 1;
+                    && !restricted(c, EffectParts.RestrictionKind.ATTACKS_ALL_SPECIAL_SUMMONED)
+                    && !restricted(c, EffectParts.RestrictionKind.ATTACKS_ALL_DEFENSE_MONSTERS) && attacksAllowed(c) > 1;
         }
 
         @Override public int battleDamageTimesThisTurn(int player) {
