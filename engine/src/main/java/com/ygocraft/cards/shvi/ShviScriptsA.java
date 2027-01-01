@@ -341,8 +341,8 @@ final class ShviScriptsA {
 
         // Tsukumo Slash
         card(r, 25334372L,
-                on("activate", CARD_ACTIVATION).hardOncePerTurn().allowedInDamageStep()
-                        .condition(ctx -> ctx.state().damageTiming() == DamageStepTiming.BEFORE_CALCULATION && outmatched(ctx)
+                on("calc_slash", CARD_ACTIVATION).hardOncePerTurn().allowedInDamageStep()
+                        .condition(ctx -> ctx.state().damageTiming() == DamageStepTiming.CALCULATION && outmatched(ctx)
                                 && me(ctx).lifePoints() != ctx.state().player(ctx.opponent()).lifePoints())
                         .resolve(ctx -> {
                             if (outmatched(ctx)) ctx.modifyStatsUntil(ctx.attacker(),
@@ -465,7 +465,7 @@ final class ShviScriptsA {
     }
 
     private static boolean fourPals(EffectContext ctx) {
-        return me(ctx).monsters().stream().filter(c -> c.isFaceUp() && is(c, PAL)).map(ctx::race).distinct().count() >= 4;
+        return me(ctx).monsters().stream().filter(c -> c.isFaceUp() && is(c, PAL)).map(ctx::race).distinct().count() == 4;   // « ４種類の場合 » (EDOPro : ct==4)
     }
 
     private static List<CardInstance> oddPool(EffectContext ctx) {

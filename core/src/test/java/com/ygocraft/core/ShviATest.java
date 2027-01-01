@@ -376,12 +376,20 @@ class ShviATest {
     void tsukumoSlashAddsTheLifeDifferenceDuringDamageCalculation() {
         RealDuel d = clean(1);
         CardInstance slash = d.hand("Tsukumo Slash", 0), a = d.monster("Beaver Warrior", 0), foe = d.monster("Summoned Skull", 1);
+        CardInstance typhoon = d.setCard("Mystical Space Typhoon", 0), judgment = d.setCard("Solemn Judgment", 1);
         d.e.state().setLifePoints(0, 2000);
         d.toBattle(3);
         int mine = d.lp(0), theirs = d.lp(1);
         attack(d, a, foe);
-        for (int i = 0; i < 10 && !d.canUse(0, slash); i++) d.ok(((com.ygocraft.engine.decision.PendingDecision.RespondWindow) d.decision()).player(), new Action.Pass());
+        for (int i = 0; i < 10 && !d.canUse(0, slash); i++) {
+            assertNotEquals(com.ygocraft.engine.phase.DamageStepTiming.CALCULATION, d.e.state().damageTiming());
+            d.ok(((com.ygocraft.engine.decision.PendingDecision.RespondWindow) d.decision()).player(), new Action.Pass());
+        }
+        assertEquals(com.ygocraft.engine.phase.DamageStepTiming.CALCULATION, d.e.state().damageTiming());
+        assertFalse(d.canUse(0, typhoon), "pendant le calcul : rien d'autre qu'un effet « during damage calculation »");
         d.activate(0, slash);
+        d.windowFor(1);
+        assertTrue(d.canUse(1, judgment), "un Contre-Piège peut répondre");
         d.passAll();
         assertEquals(ZoneType.GRAVEYARD, z(d, foe));
         assertEquals(theirs - (1200 + (theirs - mine) - 2500), d.lp(1));
@@ -463,5 +471,19 @@ class ShviATest {
         d.passAll();
         d.settle();
         assertEquals(ZoneType.GRAVEYARD, z(d, hop));
+    }
+
+    @Test
+    void dramaticTheaterNeedsExactlyFourPalTypes() {
+        RealDuel d = clean(1);
+        CardInstance th = d.hand("Performapal Dramatic Theater", 0);
+        d.activate(0, th);
+        d.passAll();
+        onDeck(d, "Odd-Eyes Pendulum Dragon", 0);
+        for (String n : new String[]{"Performapal Longphone Bull", "Performapal Fireflux", "Performapal Parrotrio",
+                "Performapal Swincobra"}) d.monster(n, 0);
+        assertTrue(d.offer(0, th, "theater_call").isPresent());
+        d.monster("Performapal Sleight Hand Magician", 0);                       // 5e Type (Magicien)
+        assertFalse(d.offer(0, th, "theater_call").isPresent());
     }
 }

@@ -2599,6 +2599,8 @@ public final class DuelEngine {
         if (doomed.contains(c.uid) && e.type() != EffectType.FLIP && !e.key().startsWith("flipped_")) return false;
         if (state.battleStep() == BattleStep.DAMAGE && !e.allowedInDamageStep()
                 && !(c.data.isTrap() && c.data.trapType() == TrapType.COUNTER)) return false;   // un Contre-Piège le peut toujours
+        if (e.key().startsWith(CALC) ? !inCalcWindow()
+                : inCalcWindow() && !e.type().isTriggerLike() && !(c.data.isTrap() && c.data.trapType() == TrapType.COUNTER)) return false;
         if (!state.chain().isEmpty() && (c.data.isSpell() || c.data.isTrap()) && player != state.chain().top().controller()
                 && state.chain().top().effect().restriction() instanceof EffectParts.Restriction nst
                 && nst.kind() == EffectParts.RestrictionKind.NO_SPELL_TRAP_RESPONSE_TO_THIS_EFFECT) return false;   // Milla
@@ -4706,6 +4708,24 @@ public final class DuelEngine {
         damageCalculation();
     }
 
+    /** Préfixe des effets activables seulement PENDANT le calcul des dommages (« during damage calculation », Tsukumo Slash). */
+    private static final String CALC = "calc_";
+    private int calcWindow = -1;                                         // attackSerial dont la fenêtre de calcul a été ouverte
+
+    private boolean inCalcWindow() { return calcWindow == attackSerial && state.damageTiming() == DamageStepTiming.CALCULATION; }
+
+    /** Une fenêtre pendant le calcul, seulement si une carte concernée est en main ou posée. */
+    private boolean openCalculationWindow() {
+        if (calcWindow == attackSerial || forcedBattle || sealedAttack == attackSerial || straightAttack == attackSerial) return false;
+        if (state.allCards().stream().noneMatch(c -> (c.zone() == ZoneType.HAND || c.zone() == ZoneType.SPELL_TRAP_ZONE)
+                && effectsOf(c).stream().anyMatch(e -> e.key().startsWith(CALC)))) return false;
+        calcWindow = attackSerial;
+        state.setDamageTiming(DamageStepTiming.CALCULATION);
+        if (openWindow("damage_calc", state.turnPlayer(), Flow.DAMAGE_CALC)) return true;
+        state.setDamageTiming(DamageStepTiming.BEFORE_CALCULATION);
+        return false;
+    }
+
     private List<Integer> lastBattle = List.of();                        // uid des monstres du dernier calcul des dommages
     private int lastAttacker;                                            // … et le joueur qui attaquait
 
@@ -4731,6 +4751,7 @@ public final class DuelEngine {
             backToBattleStep();
             return;
         }
+        if (openCalculationWindow()) return;
         // plusieurs Unions protègent un monstre qui va être détruit : son contrôleur choisit laquelle (avant toute modification)
         for (CardInstance v : battleLosers(atk, def)) {
             List<CardInstance> subs = equipSubstitutes(v, true);
