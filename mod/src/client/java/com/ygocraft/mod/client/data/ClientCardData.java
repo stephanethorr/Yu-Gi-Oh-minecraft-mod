@@ -231,6 +231,10 @@ public final class ClientCardData {
             {"id":21770261,"name":{"en":"Slime Token","fr":"Jeton Slime"},"kind":"monster","frame":"normal","attribute":"WATER",
              "race":"aqua","level":1,"atk":500,"def":500,"rarity":"common",
              "text":{"en":"Special Summoned by the effect of \\"Jam Breeding Machine\\".","fr":"Invoqué Spécialement par l'effet de la carte « Machine à Gelée »."}}""";
+    private static final String DRAGON_LORD_TOKEN = """
+            {"id":69868556,"name":{"en":"Dragon Lord Token","fr":"Jeton Seigneur des Dragons"},"kind":"monster","frame":"normal","attribute":"LIGHT",
+             "race":"dragon","level":1,"atk":0,"def":0,"rarity":"common",
+             "text":{"en":"Special Summoned by the effect of \\"Ruins of the Divine Dragon Lords\\".","fr":"Invoqué Spécialement par l'effet de la carte « Ruines des Seigneurs Dragons Divins »."}}""";
     private static final String WICKED_PLANT_TOKEN = """
             {"id":12965762,"name":{"en":"Wicked Plant Token","fr":"Jeton Plante Maléfique"},"kind":"monster","frame":"normal","attribute":"EARTH",
              "race":"plant","level":1,"atk":800,"def":800,"rarity":"common",

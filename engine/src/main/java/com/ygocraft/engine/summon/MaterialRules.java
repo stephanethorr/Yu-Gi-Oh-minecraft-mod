@@ -809,6 +809,15 @@ public final class MaterialRules {
     private static final java.util.regex.Pattern XYZ_OVER_TYPED = java.util.regex.Pattern.compile(
             "You can also Xyz Summon this card by using a Rank (\\d+) ([A-Za-z-]+)-Type Xyz Monster you control as the Xyz Material");
 
+    /** « … by using a Rank 10 or 11 DARK Xyz Monster you control as the Xyz Material » (Number 77). */
+    private static final java.util.regex.Pattern XYZ_OVER_ATTRIBUTE = java.util.regex.Pattern.compile(
+            "You can also Xyz Summon this card by using a Rank (\\d+) or (\\d+) ([A-Z]+) Xyz Monster you control as the Xyz Material");
+
+    /** Number 77 : Invoqué ainsi, l'effet est interdit ce tour-là. */
+    public static boolean xyzOverLocksTurn(CardData xyz, CardData material) {
+        return XYZ_OVER_ATTRIBUTE.matcher(xyz.text()).find() && xyzOver(xyz, material);
+    }
+
     public static boolean onlyInMainPhase2(CardData xyz) {
         return XYZ_OVER_LOW.matcher(xyz.text()).find() || XYZ_OVER_EXCEPT.matcher(xyz.text()).find();
     }
@@ -858,6 +867,10 @@ public final class MaterialRules {
     public static boolean xyzOver(CardData xyz, CardData material, int rank) {
         if (noXyzMaterial(material)) return false;
         if (xyzOverNamed(xyz, material)) return true;
+        var byAttribute = XYZ_OVER_ATTRIBUTE.matcher(xyz.text());
+        if (byAttribute.find()) return material.isMonster() && material.monster().isXyz()
+                && (rank == Integer.parseInt(byAttribute.group(1)) || rank == Integer.parseInt(byAttribute.group(2)))
+                && material.monster().attribute() == attribute(byAttribute.group(3));
         var namedRank = XYZ_OVER_NAMED_RANK.matcher(xyz.text());
         if (namedRank.find()) return material.isMonster() && material.monster().isXyz() && rank == Integer.parseInt(namedRank.group(1))
                 && material.name().contains(namedRank.group(2));

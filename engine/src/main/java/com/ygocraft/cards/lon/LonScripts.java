@@ -113,7 +113,9 @@ public final class LonScripts {
         // Mask of Restrict — Neither player can Tribute cards. (Invocations, Rituels, coûts et effets)
         add(r, continuous(29549364L, RestrictionKind.NO_TRIBUTES, (ctx, c) -> false));
         // Infinite Cards — There is no limit to the number of cards in players' hands.
-        add(r, continuous(94163677L, RestrictionKind.NO_HAND_LIMIT, (ctx, c) -> false));
+        add(r, SimpleScript.of(94163677L, EffectDefinition.builder("activate", CARD_ACTIVATION).resolve(EffectContext::stampHandRule).build(),
+                EffectDefinition.builder("infinite", com.ygocraft.engine.effect.EffectType.CONTINUOUS)
+                        .restriction(RestrictionKind.NO_HAND_LIMIT, (ctx, c) -> false).build()));
         // The Dark Door — Only 1 monster can attack during each Battle Phase.
         add(r, continuous(30606547L, RestrictionKind.CANNOT_ATTACK, EffectContext::anotherMonsterAttackedThisBattlePhase));
         // Vengeful Bog Spirit — Monsters cannot attack the turn they are Summoned.

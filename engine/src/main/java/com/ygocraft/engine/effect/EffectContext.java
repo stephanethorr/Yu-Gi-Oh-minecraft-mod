@@ -509,6 +509,9 @@ public interface EffectContext {
     /** « its effects are negated during that Battle Phase » (Double Tool C&D). */
     void negateEffectsThisBattlePhase(CardInstance c);
 
+    /** Date l'activation d'une carte qui fixe la limite de main (Infinite Cards / Finite Cards : la dernière l'emporte). */
+    default void stampHandRule() {}
+
     /** « its effects are negated » : tant que ce monstre reste sur le Terrain. */
     void negateEffects(CardInstance c);
 

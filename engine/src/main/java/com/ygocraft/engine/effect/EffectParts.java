@@ -994,6 +994,8 @@ public final class EffectParts {
         OPPONENT_HAND_LIMIT_FIVE,
         /** « The hand size limit of this card's controller becomes 3 » (Silent Wobby) ; filtre non utilisé */
         CONTROLLER_HAND_LIMIT_THREE,
+        /** « The hand size limit of each player becomes 3 » (Finite Cards) ; le dernier activé l'emporte sur NO_HAND_LIMIT */
+        EVERY_HAND_LIMIT_THREE,
         /** la carte concernée ignore les effets des monstres Xyz (Xyz Avenger) */
         UNAFFECTED_BY_XYZ_MONSTERS,
         /** le contrôleur ne subit pas les dommages de combat infligés par une carte concernée (Spirit Barrier) ; filtre testé sur la carte qui inflige */
@@ -1113,6 +1115,8 @@ public final class EffectParts {
         OPPONENT_CANNOT_SPECIAL_SUMMON,
         /** règle de la carte elle-même : insensible aux effets de toutes les autres cartes tant que le filtre (évalué avec elle) est vrai (Gravekeeper's Heretic) */
         UNAFFECTED_BY_ALL_OTHER_CARDS_IF,
+        /** « unaffected by monsters' activated effects, except Pendulum Monsters' » (Magical Cavalry of Cxulub) */
+        UNAFFECTED_BY_ACTIVATED_NON_PENDULUM_MONSTERS,
         /** « unaffected by card effects, except "X" cards » (Great Magnus) : la condition active l'immunité, le filtre désigne les cartes exemptées. */
         UNAFFECTED_BY_OTHER_CARDS_EXCEPT,
         /** « Your opponent cannot add cards from the Deck to the hand by card effects » (Great Magnus) : recherche et pioche. */

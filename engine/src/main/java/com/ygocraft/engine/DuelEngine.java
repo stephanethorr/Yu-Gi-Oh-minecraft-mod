@@ -1236,7 +1236,8 @@ public final class DuelEngine {
         placeProcedureMonster(m, zone, player, SummonType.XYZ);
         noteMaterials(m, used);
         if (guarded) guardedSummons.put(m.uid, m.incarnation());
-        if (mats.size() == 1 && com.ygocraft.engine.summon.MaterialRules.xyzOverNamed(m.data, mats.getFirst().data))
+        if (mats.size() == 1 && com.ygocraft.engine.summon.MaterialRules.xyzOverNamed(m.data, mats.getFirst().data)
+                || mats.size() == 1 && com.ygocraft.engine.summon.MaterialRules.xyzOverLocksTurn(m.data, mats.getFirst().data))
             cardCounters.put(m.uid + ":" + EffectContext.XYZ_ON_TOP, new int[]{m.incarnation(), state.turnNumber()});   // Ptolemy M7
         for (CardInstance c : held) {
             state.moveCard(c, ZoneType.OVERLAY, player, m.uid);
@@ -6427,7 +6428,7 @@ public final class DuelEngine {
                 graveByEffect(c);
             }
         }
-        if (state.player(tp).hand().size() > handLimit(tp) && !ruleActive(EffectParts.RestrictionKind.NO_HAND_LIMIT)) {
+        if (state.player(tp).hand().size() > handLimit(tp) && !noHandLimit()) {
             discardPending = tp;
             return;
         }
@@ -7121,9 +7122,28 @@ public final class DuelEngine {
                 || !battle && k == EffectParts.RestrictionKind.CONTROLLER_TAKES_NO_EFFECT_DAMAGE;
     }
 
+    private final Map<Integer, int[]> handRuleStamps = new HashMap<>();   // uid → {incarnation, ordre d'activation}
+
+    /** Infinite Cards, sauf si Finite Cards a été activée après. */
+    private boolean noHandLimit() {
+        return ruleActive(EffectParts.RestrictionKind.NO_HAND_LIMIT) && (!ruleActive(EffectParts.RestrictionKind.EVERY_HAND_LIMIT_THREE)
+                || handRuleStamp(EffectParts.RestrictionKind.NO_HAND_LIMIT) > handRuleStamp(EffectParts.RestrictionKind.EVERY_HAND_LIMIT_THREE));
+    }
+
+    private int handRuleStamp(EffectParts.RestrictionKind kind) {
+        int best = 0;
+        for (CardInstance src : state.allCards()) {
+            int[] s = handRuleStamps.get(src.uid);
+            if (s != null && s[0] == src.incarnation() && s[1] > best && src.isFaceUp()
+                    && effectsOf(src).stream().anyMatch(e -> e.restriction() != null && e.restriction().kind() == kind)) best = s[1];
+        }
+        return best;
+    }
+
     /** Limite de main effective (Enervating Mist : 5 pour l'adversaire de son contrôleur). */
     private int handLimit(int p) {
         int limit = ruleOfOpponentOf(p, EffectParts.RestrictionKind.OPPONENT_HAND_LIMIT_FIVE) ? Math.min(5, handLimit[p]) : handLimit[p];
+        if (ruleActive(EffectParts.RestrictionKind.EVERY_HAND_LIMIT_THREE) && !noHandLimit()) limit = Math.min(3, limit);
         return controllerRule(p, EffectParts.RestrictionKind.CONTROLLER_HAND_LIMIT_THREE) ? Math.min(3, limit) : limit;   // Silent Wobby
     }
 
@@ -7510,8 +7530,10 @@ public final class DuelEngine {
 
     /** Qliphort : insensible à l'effet activé de {@code by}, monstre d'un Niveau/Rang d'origine inférieur au Niveau actuel. */
     private boolean lowerLevelShield(CardInstance target, CardInstance by) {
-        if (by == target || !by.data.isMonster() || by.data.monster().isLink() || inPendulumZone(by) || target.zone() != ZoneType.MONSTER_ZONE
-                || !anyDeclares(EffectParts.RestrictionKind.UNAFFECTED_BY_LOWER_LEVEL_ACTIVATIONS)) return false;
+        if (by == target || !by.data.isMonster() || by.data.monster().isLink() || inPendulumZone(by) || target.zone() != ZoneType.MONSTER_ZONE) return false;
+        if (!by.data.monster().isPendulum() && anyDeclares(EffectParts.RestrictionKind.UNAFFECTED_BY_ACTIVATED_NON_PENDULUM_MONSTERS)
+                && restricted(target, EffectParts.RestrictionKind.UNAFFECTED_BY_ACTIVATED_NON_PENDULUM_MONSTERS)) return true;   // Cxulub
+        if (!anyDeclares(EffectParts.RestrictionKind.UNAFFECTED_BY_LOWER_LEVEL_ACTIVATIONS)) return false;
         int lower = by.data.monster().isXyz() ? by.data.monster().rank() : by.data.monster().level();
         // l'immunité ne peut pas être annulée par l'effet même auquel elle résiste (Effect Veiler) : on ne la revérifie pas en boucle
         if (checkingLowerLevel == target.uid) return lower < (target.originalAtk() == 1800 ? 4 : target.data.monster().level());
@@ -13578,6 +13600,11 @@ public final class DuelEngine {
             if (!c.zone().isOnField() || !c.isFaceUp() || shielded(c)) return;
             silentMutation = true;
             damageStepNegated.put(c.uid, c.incarnation());
+        }
+
+        @Override public void stampHandRule() {
+            silentMutation = true;
+            handRuleStamps.put(source.uid, new int[]{source.incarnation(), ++clock});
         }
 
         @Override public void negateEffects(CardInstance c) {
