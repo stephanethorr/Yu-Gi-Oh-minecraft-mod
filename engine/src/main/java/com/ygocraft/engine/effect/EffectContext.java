@@ -512,6 +512,14 @@ public interface EffectContext {
     /** Date l'activation d'une carte qui fixe la limite de main (Infinite Cards / Finite Cards : la dernière l'emporte). */
     default void stampHandRule() {}
 
+    /**
+     * « Special Summon 1 monster from your Extra Deck » hors de sa méthode (Cattle Call) : l'Invocation correcte préalable
+     * n'est pas exigée (elle ne vaut que pour le Cimetière et le bannissement), les « Must be … Summoned » restent.
+     */
+    default boolean canBeSpecialSummonedFromExtraDeck(CardInstance c) { return false; }
+
+    default boolean specialSummonFromExtraDeck(CardInstance c, int controller, com.ygocraft.engine.state.BattlePosition position) { return false; }
+
     /** « its effects are negated » : tant que ce monstre reste sur le Terrain. */
     void negateEffects(CardInstance c);
 

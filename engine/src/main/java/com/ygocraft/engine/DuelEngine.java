@@ -13312,6 +13312,21 @@ public final class DuelEngine {
             }
         }
 
+        @Override public boolean canBeSpecialSummonedFromExtraDeck(CardInstance c) {
+            boolean marked = c.properlySummoned();
+            if (!marked) c.markProperlySummoned();
+            try { return c.zone() == ZoneType.EXTRA_DECK && canBeSpecialSummoned(c); }
+            finally { if (!marked) c.clearProperlySummoned(); }
+        }
+
+        @Override public boolean specialSummonFromExtraDeck(CardInstance c, int ctrl, BattlePosition pos) {
+            if (c.zone() != ZoneType.EXTRA_DECK) return false;
+            boolean marked = c.properlySummoned();
+            if (!marked) c.markProperlySummoned();
+            try { return specialSummon(c, ctrl, pos); }
+            finally { if (!marked) c.clearProperlySummoned(); }
+        }
+
         @Override public int tributesForSummon(CardInstance c) { return cardCounter(c, TRIBUTES_KEY); }
         @Override public void renameThisTurn(CardInstance c, String name) { c.setNameOverride(name); }
 

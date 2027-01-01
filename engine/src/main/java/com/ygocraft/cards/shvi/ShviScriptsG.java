@@ -463,7 +463,7 @@ final class ShviScriptsG {
                             if (ctx.source().zone() != ZoneType.FIELD_ZONE) return;
                             List<CardInstance> all = new ArrayList<>(in(hand(ctx), ctx, prey));
                             all.addAll(monsters(ctx));
-                            if (all.isEmpty() || !ctx.destroy(ctx.select("ygocraft.select.destroy", all, 1, 1).getFirst())) return;
+                            if (all.isEmpty() || !ctx.destroyAnywhere(ctx.select("ygocraft.select.destroy", all, 1, 1).getFirst())) return;
                             searchAndShow(ctx, in(deck(ctx), ctx, king), true);
                         }),
                 on("island#nest", IGNITION).hardOncePerTurn().specialSummons()
@@ -490,7 +490,7 @@ final class ShviScriptsG {
                     List<CardInstance> found = herd(ctx, MonsterRace.values()[ctx.costValue()]);
                     if (found.isEmpty() || !room(ctx)) return;
                     CardInstance c = ctx.select("ygocraft.select.special_summon", found, 1, 1).getFirst();
-                    if (!ctx.specialSummon(c, ctx.controller(), ctx.choosePosition(c))) return;
+                    if (!ctx.specialSummonFromExtraDeck(c, ctx.controller(), ctx.choosePosition(c))) return;
                     ctx.forbidAttackUntilTurn(c, Integer.MAX_VALUE);
                     ctx.negateEffects(c);
                     ctx.destroyAtEndPhaseOfTurn(c, ctx.state().turnNumber());
@@ -521,6 +521,6 @@ final class ShviScriptsG {
 
     private static List<CardInstance> herd(EffectContext ctx, MonsterRace race) {
         return ctx.state().player(ctx.controller()).extraDeck().stream()
-                .filter(c -> c.data.monster().race() == race && ctx.canBeSpecialSummoned(c)).toList();
+                .filter(c -> c.data.monster().race() == race && ctx.canBeSpecialSummonedFromExtraDeck(c)).toList();
     }
 }

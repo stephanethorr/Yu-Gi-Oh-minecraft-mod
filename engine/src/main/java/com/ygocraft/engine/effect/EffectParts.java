@@ -97,6 +97,9 @@ public final class EffectParts {
             return new Cost() {
                 public boolean canPay(EffectContext ctx) { return inner.canPay(ctx) && ctx.canBeTributed(ctx.source()); }
                 public void pay(EffectContext ctx) { inner.pay(ctx); }
+                public CostChoice choice(EffectContext ctx) { return inner.choice(ctx); }
+                public boolean chosenAllowed(EffectContext ctx, java.util.List<com.ygocraft.engine.state.CardInstance> chosen) { return inner.chosenAllowed(ctx, chosen); }
+                public void pay(EffectContext ctx, java.util.List<com.ygocraft.engine.state.CardInstance> chosen) { inner.pay(ctx, chosen); }
                 public boolean tributes() { return true; }
             };
         }
