@@ -13444,6 +13444,7 @@ public final class DuelEngine {
 
         @Override public void skipNextPhase(int player, Phase phase) { silentMutation = true; skippedPhases.add(player + ":" + phase); }
         @Override public boolean skipsNextPhase(int player, Phase phase) { return skippedPhases.contains(player + ":" + phase); }
+        @Override public boolean leavingTogether(CardInstance c) { return destroyGroup.contains(c); }
         @Override public boolean spellTrapSetThisTurn(int player) { return spellTrapSetTurn[player] == state.turnNumber(); }
 
         @Override public void borrowForTribute(CardInstance c) {

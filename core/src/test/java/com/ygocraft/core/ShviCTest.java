@@ -717,4 +717,15 @@ class ShviCTest {
         assertEquals(ZoneType.HAND, zone(d, set));
         assertEquals(ZoneType.FIELD_ZONE, zone(d, up));
     }
+
+    @Test
+    void goliathCheckedBeforeSimultaneousLeaveInBothPlayerOrders() {
+        RealDuel d = clean(1);
+        scale(d, 1, GOLIATH, L);
+        CardInstance beaver = d.monster(BEAVER, 0), theirs = d.monster(SLOTH, 1), hole = d.hand("Dark Hole", 0);
+        d.activate(0, hole);
+        d.settle();
+        assertNotEquals(ZoneType.MONSTER_ZONE, zone(d, theirs));
+        assertEquals(ZoneType.GRAVEYARD, zone(d, beaver));
+    }
 }

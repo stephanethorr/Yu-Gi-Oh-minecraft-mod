@@ -100,7 +100,10 @@ final class ShviScriptsC {
         card(r, 32687071L, upkeep(), extraLock(false), extraLockFoe(false),
                 on("pend_sloth", EffectType.CONTINUOUS).restriction(RestrictionKind.NO_DECK_ADDS, (ctx, c) -> amorphScale(ctx)));
         card(r, 69072185L, upkeep(), extraLock(false), extraLockFoe(false),
-                on("pend_goliath", EffectType.CONTINUOUS).restriction(RestrictionKind.BANISH_INSTEAD, notAmorphMonster));
+                on("pend_goliath", EffectType.CONTINUOUS).restriction(RestrictionKind.BANISH_INSTEAD,
+                        // EDOPro : un Amorphage détruit en même temps ne compte déjà plus
+                        (ctx, c) -> !amorphage(c) && inScale(ctx) && me(ctx).monsters().stream()
+                                .anyMatch(m -> m.isFaceUp() && amorphage(m) && !ctx.leavingTogether(m))));
     }
 
     /** Standby Phase : Sacrifiez 1 monstre ou détruisez cette carte (sans maillon). */
@@ -192,8 +195,12 @@ final class ShviScriptsC {
                             CardInstance pain = pains.size() == 1 ? pains.getFirst()
                                     : ctx.select("ygocraft.select.special_summon", pains, 1, 1).getFirst();
                             List<CardInstance> usable = pool.stream().filter(c -> c != pain).toList();
-                            List<CardInstance> tributes = ctx.select("ygocraft.select.tribute", usable, 1, Math.min(8, usable.size()));
-                            if (!exact8(ctx, tributes, pain)) tributes = firstExact(ctx, usable, pain);
+                            List<CardInstance> tributes = null;        // mauvaise somme : redemandé (comme les autres Rituels)
+                            for (int attempt = 0; attempt < 8 && tributes == null; attempt++) {
+                                List<CardInstance> pick = ctx.select("ygocraft.select.ritual_tributes", usable, 1, usable.size());
+                                if (exact8(ctx, pick, pain)) tributes = pick;
+                            }
+                            if (tributes == null) tributes = firstExact(ctx, usable, pain);
                             if (tributes != null) ctx.ritualSummon(pain, tributes, true);
                         }));
         // Amorphage Infection

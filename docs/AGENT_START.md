@@ -172,6 +172,7 @@ Lis `CLAUDE.md` en entier (court).
 - Carte Xyz : rien à coder pour l'Invocation (`MaterialRules.xyzLine` lit « N[+] Level L [Attribut|Type] monsters » ; une autre condition = l'étendre là, avec un test). Détacher comme coût = `Cost.detach(n)` (tout Matériel de vos monstres : `ctx.detachMaterial`) ; nombre = `ctx.overlayCount` ; « détachez 1 à la place de la destruction » = `MAY_DETACH_INSTEAD`. Un Xyz n'a pas de Niveau : filtres « Niveau N ou moins » = `levelAtMost(N)` / `ctx.levelAtMost(c, N)`, jamais `level() <= N`. Modèle : `SpecialScriptsYs11`, tests `Ys11Test`.
 
 - Lots en parallèle : une même règle lue dans le texte (« cannot be used as a Synchro Material Monster ») est codée par presque chaque agent : après fusion, chercher les doublons (`RestrictionKind`, `MaterialRules`, `DuelEngine`). Le fuzz croisé (`HaseMergeFuzzTest`) trouve les drapeaux oubliés (`specialSummons()`).
+- Entretien « once per turn, during your Standby / End Phase » (sans maillon, même annulé) : `onEvent(new StandbyDuty(…))` / `EndPhaseDuty` ; règle « while… » pour les DEUX joueurs : filtre = la condition, lu par `conditionalRule` (`ShviScriptsC`).
 
 ## 4. Vérifier avant de pousser
 
