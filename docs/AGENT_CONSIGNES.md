@@ -38,7 +38,7 @@ Chaque aller-retour relit tout ton contexte : groupe les commandes et les lectur
 - Avant de pousser : PAS la suite complète (le chef et l'agent de vérification la lancent). Lance tes classes + les gardes
   qui ont déjà cassé : `CardTextAuditTest`, `EffectLabelsTest`, `TokenDisplayTest`, `LobDataAndBotTest`, `FidGapsGTest`, `CrossChecksTest`,
   `DeckSendCoverageTest`
-  (`tools/local-test.sh --select-class …`) ; `tools/mod-compile.sh` si `mod/` change.
+  (`tools/local-test.sh --select-class …`, ou `tools/retest.sh --select-class …` qui ne recompile que les fichiers modifiés) ; `tools/mod-compile.sh` si `mod/` change.
   PATH=/usr/lib/jvm/java-25-openjdk-amd64/bin (apt-get install openjdk-25-jdk-headless junit5 si absent).
 - Ne touche PAS : ROADMAP, ordre_chronologique, banlist, pending-scripts.txt. Ne pousse JAMAIS sur main,
   jamais de push forcé.

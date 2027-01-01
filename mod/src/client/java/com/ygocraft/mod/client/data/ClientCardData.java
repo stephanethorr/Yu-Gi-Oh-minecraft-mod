@@ -343,6 +343,7 @@ public final class ClientCardData {
     private static void load() {
         raw = new HashMap<>();
         raw.put(21770261L, com.google.gson.JsonParser.parseString(SLIME_TOKEN).getAsJsonObject());
+        raw.put(69868556L, com.google.gson.JsonParser.parseString(DRAGON_LORD_TOKEN).getAsJsonObject());
         raw.put(12965762L, com.google.gson.JsonParser.parseString(WICKED_PLANT_TOKEN).getAsJsonObject());
         raw.put(69890968L, com.google.gson.JsonParser.parseString(PHANTASM_TOKEN).getAsJsonObject());
         raw.put(93224849L, com.google.gson.JsonParser.parseString(MARTYR_TOKEN).getAsJsonObject());
