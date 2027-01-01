@@ -575,4 +575,54 @@ class ShviBTest {
         assertFalse(d.offer(0, kart).orElseThrow().targetCandidates().contains(leo.uid));
         assertTrue(d.offer(0, kart).orElseThrow().targetCandidates().contains(elf.uid));
     }
+
+    @Test
+    void cubenAndPrimaLoseTheirBonusWhenTurnedFaceDown() {
+        RealDuel d = clean(3);
+        CardInstance cuben = d.monster("Cuben", 0), book = d.hand("Book of Moon", 0);
+        d.activate(0, cuben);
+        d.settle();
+        int die = d.events(DuelEvent.DiceRolled.class).getFirst().value();
+        d.activate(0, book, cuben);
+        d.settle();
+        d.advanceTo(5, Phase.MAIN1);
+        d.ok(0, new Action.FlipSummon(cuben.uid));
+        d.settle();
+        String[] byLevel = {"", "Kuriboh", "Lunalight White Rabbit", "Lunalight Purple Butterfly", "Lunalight Blue Cat", "Cyber Dragon", "Lunalight Wolf"};
+        CardInstance dead = d.grave(byLevel[die], 0), reborn = d.hand("Monster Reborn", 0);
+        d.activate(0, reborn, dead);
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, z(d, dead), "le Niveau interdit est oublié");
+    }
+
+    @Test
+    void negatedCubenDiceStillLockAndNegatedOncePerTurnEffectsStayUsed() {
+        RealDuel d = clean(3);
+        CardInstance cuben = d.monster("Cuben", 0);
+        d.activate(0, cuben);
+        d.settle();
+        int die = d.events(DuelEvent.DiceRolled.class).getFirst().value();
+        field(d, "Skill Drain", 1);
+        String[] byLevel = {"", "Kuriboh", "Lunalight White Rabbit", "Lunalight Purple Butterfly", "Lunalight Blue Cat", "Cyber Dragon", "Lunalight Wolf"};
+        CardInstance dead = d.grave(byLevel[die], 0), reborn = d.hand("Monster Reborn", 0);
+        assertFalse(d.submit(0, new Action.Activate(reborn.uid, "activate", List.of(dead.uid))).accepted(), "cet effet n'est pas annulé");
+    }
+
+    @Test
+    void bloomPrimaBonusIsLostForGoodOnceNegated() {
+        RealDuel d = clean(3);
+        CardInstance prima = extra(d, "Bloom Prima the Melodious Choir", 0), a = d.monster("Mozarta the Melodious Maestra", 0),
+                b = d.monster("Soprano the Melodious Songstress", 0), poly = d.hand("Polymerization", 0);
+        d.activate(0, poly);
+        choose(d, prima, a, b);
+        d.settle();
+        assertEquals(2500, d.atk(prima));
+        CardInstance drain = d.setCard("Skill Drain", 0), mst = d.hand("Mystical Space Typhoon", 0);
+        d.activate(0, drain);
+        d.settle();
+        assertEquals(1900, d.atk(prima));
+        d.activate(0, mst, drain);
+        d.settle();
+        assertEquals(1900, d.atk(prima));
+    }
 }

@@ -359,11 +359,16 @@ final class ShviScriptsB {
         // Bloom Prima the Melodious Choir
         add(r, 24672164L,
                 on("prima_atk", CONTINUOUS).scalingAura(Filters.self(),
-                        ctx -> upMonster(ctx.source()) ? 300 * ctx.fusionMaterialCount(ctx.source()) : 0, ctx -> 0),
+                        ctx -> upMonster(ctx.source()) ? 300 * ctx.cardCounter(ctx.source(), EffectContext.UNTIL_FACE_DOWN) : 0, ctx -> 0),
                 rule("prima_twice", RestrictionKind.SECOND_ATTACK, Filters.self()),
                 on("prima_track", CONTINUOUS).onEvent(EventListener.evenIfNegated((ctx, e) -> {
+                    // annulée : le bonus est perdu pour de bon (EDOPro : RESET_DISABLE)
+                    if (ctx.effectsNegated(ctx.source())) ctx.setCardCounter(ctx.source(), EffectContext.UNTIL_FACE_DOWN, 0);
                     if (e instanceof DuelEvent.Summoned m && self(ctx, m.uid()) && m.type() == SummonType.FUSION)
+                    {
                         ctx.setCardCounter(ctx.source(), "fused", 1);
+                        ctx.setCardCounter(ctx.source(), EffectContext.UNTIL_FACE_DOWN, ctx.fusionMaterialCount(ctx.source()));
+                    }
                 })),
                 on("prima_recover", TRIGGER).optional().allowedInDamageStep()
                         .when((ctx, e) -> e instanceof DuelEvent.CardMoved m && self(ctx, m.uid()) && m.to() == ZoneType.GRAVEYARD
@@ -414,7 +419,8 @@ final class ShviScriptsB {
     /** « Once per turn, during your Main Phase 1 » : bouclier unique des monstres adverses et attaques sur tous, deux fois. */
     private static EffectDefinition.Builder frenzy(String key) {
         return on(key, IGNITION).oncePerTurn()
-                .condition(ctx -> upMonster(ctx.source()) && ctx.state().phase() == Phase.MAIN1 && ctx.state().turnNumber() > 1)
+                .condition(ctx -> upMonster(ctx.source()) && ctx.state().phase() == Phase.MAIN1 && ctx.state().turnNumber() > 1
+                        && !ctx.isRuleActive(RestrictionKind.NO_BATTLE_PHASE))
                 .resolve(ctx -> {
                     int foe = ctx.opponent();
                     ctx.restrictThisTurn(RestrictionKind.ONCE_PER_TURN_BATTLE_INDESTRUCTIBLE,
@@ -472,7 +478,7 @@ final class ShviScriptsB {
                 on("anchor_hide", IGNITION).oncePerTurn()
                         .condition(ctx -> upMonster(ctx.source()) && !ctx.source().isToken())
                         .resolve(ctx -> { if (upMonster(ctx.source())) ctx.changePosition(ctx.source(), BattlePosition.FACE_DOWN_DEFENSE); }),
-                on("anchor_burst", EffectType.FLIP).optional().destroysTargets()
+                on("anchor_burst", EffectType.FLIP).optional().destroysTargets().threatensMonsters()
                         .condition(ctx -> otherGeargias(ctx) > 0)
                         .resolve(ctx -> {
                             int n = otherGeargias(ctx);
@@ -490,10 +496,10 @@ final class ShviScriptsB {
                             CardInstance s = ctx.source();
                             if (!upMonster(s)) return;
                             int die = ctx.rollDie();
-                            ctx.setCardCounter(s, "cuben", ctx.cardCounter(s, "cuben") | 1 << die);
+                            ctx.setCardCounter(s, EffectContext.UNTIL_FACE_DOWN, ctx.cardCounter(s, EffectContext.UNTIL_FACE_DOWN) | 1 << die);
                         }),
-                rule("cuben_lock_unnegatable", RestrictionKind.NOBODY_CAN_SUMMON_MATCHING, (ctx, c) -> {
-                    int mask = upMonster(ctx.source()) ? ctx.cardCounter(ctx.source(), "cuben") : 0;
+                rule("cuben_lock", RestrictionKind.NOBODY_CAN_SUMMON_MATCHING, (ctx, c) -> {
+                    int mask = upMonster(ctx.source()) ? ctx.cardCounter(ctx.source(), EffectContext.UNTIL_FACE_DOWN) : 0;
                     int level = mask == 0 || !c.data.isMonster() ? 0 : ctx.level(c);
                     return level >= 1 && level <= 6 && (mask & 1 << level) != 0;
                 }));

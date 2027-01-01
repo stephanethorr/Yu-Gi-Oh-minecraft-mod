@@ -1192,6 +1192,9 @@ public interface EffectContext {
     /** Compteur de brouillard des « Cloudian » ({@link #setCardCounter}). */
     String FOG_COUNTER = "shown_fog";
     /** Compteur : ce monstre peut attaquer deux fois par Battle Phase tant qu'il reste face recto (Infernal Gainer). */
+    /** Compteur perdu si le monstre est retourné face verso (Cuben, Bloom Prima ; EDOPro : RESET_TURN_SET). */
+    String UNTIL_FACE_DOWN = "until_face_down";
+
     String SECOND_ATTACK_COUNTER = "shown_second_attack";
 
     /** Les dommages du maillon pour {@code player} sont annulés et il gagne autant de LP (Energy-Absorbing Monolith). */

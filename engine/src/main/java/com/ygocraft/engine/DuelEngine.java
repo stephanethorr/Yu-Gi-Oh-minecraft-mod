@@ -2023,8 +2023,20 @@ public final class DuelEngine {
 
     private final List<int[]> levelLocks = new ArrayList<>();           // {joueur, tour, Niveau minimum interdit}
 
+    /** Cuben : règle posée par le résultat d'un dé, que l'annulation de la source n'arrête pas (EDOPro : CANNOT_DISABLE). */
+    private boolean nobodyCanSummon(CardInstance m) {
+        if (!anyDeclares(EffectParts.RestrictionKind.NOBODY_CAN_SUMMON_MATCHING)) return false;
+        for (CardInstance src : state.monstersOnField()) {
+            if (!src.isFaceUp() || !mayDeclare(src, EffectParts.RestrictionKind.NOBODY_CAN_SUMMON_MATCHING)) continue;
+            for (EffectDefinition e : effectsOf(src))
+                if (e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.NOBODY_CAN_SUMMON_MATCHING
+                        && e.restriction().affected().test(new Ctx(src, src.controller(), List.of()), m)) return true;
+        }
+        return false;
+    }
+
     private boolean levelLocked(CardInstance m, int player) {
-        if (restricted(m, EffectParts.RestrictionKind.NOBODY_CAN_SUMMON_MATCHING)) return true;
+        if (nobodyCanSummon(m)) return true;
         for (int[] l : levelLocks) if (l[0] == player && l[1] == state.turnNumber() && effectiveLevel(m) >= l[2]) return true;
         return false;
     }
@@ -7689,6 +7701,7 @@ public final class DuelEngine {
         attributeChanges.remove(c.uid);                     // l'Attribut changé se perd face verso
         cardCounters.remove(c.uid + ":" + NEW_ATTRIBUTE);
         cardCounters.remove(c.uid + ":" + EffectContext.ICE_COUNTER);
+        cardCounters.remove(c.uid + ":" + EffectContext.UNTIL_FACE_DOWN);
         tempMods.removeIf(m -> m[0] == c);
         tempRaces.remove(c.uid);
         finalAtk.remove(c.uid);
