@@ -138,7 +138,7 @@ final class ShviScriptsA {
 
         // Performapal King Bear
         card(r, 67808837L,
-                on("bear_note", CONTINUOUS).onEvent((ctx, e) -> {
+                on("pend_bear_note", CONTINUOUS).onEvent((ctx, e) -> {
                     if (e instanceof DuelEvent.PendulumScaleActivated p && p.uid() == ctx.source().uid)
                         ctx.setCardCounter(ctx.source(), "bear_turn", ctx.state().turnNumber());
                 }),
@@ -165,7 +165,7 @@ final class ShviScriptsA {
 
         // Performapal Swincobra
         r.register(new SimpleScript(93892436L, List.of(
-                on("cobra_mill", TRIGGER).optional().oncePerTurn().allowedInDamageStep()
+                on("pend_cobra_mill", TRIGGER).optional().oncePerTurn().allowedInDamageStep()
                         .when((ctx, e) -> inScale(ctx, ctx.source()) && e instanceof DuelEvent.BattleDamage d && d.player() == ctx.opponent()
                                 && d.sourceUid() >= 0 && ctx.state().card(d.sourceUid()) != null
                                 && ctx.state().card(d.sourceUid()).controller() == ctx.controller())
@@ -177,8 +177,8 @@ final class ShviScriptsA {
 
         // Performapal Momoncarpet
         card(r, 20281581L,
-                rule("carpet_alone", RestrictionKind.DESTROYED_UNLESS, (ctx, c) -> !inScale(ctx, c) || ctx.state().player(c.controller()).pendulumScales().size() == 2),
-                rule("carpet_half", RestrictionKind.HALVE_BATTLE_DAMAGE_TAKEN, CardFilter.ANY.and((ctx, c) -> inScale(ctx, c))),
+                rule("pend_carpet_alone", RestrictionKind.DESTROYED_UNLESS, (ctx, c) -> !inScale(ctx, c) || ctx.state().player(c.controller()).pendulumScales().size() == 2),
+                rule("pend_carpet_half", RestrictionKind.HALVE_BATTLE_DAMAGE_TAKEN, CardFilter.ANY.and((ctx, c) -> inScale(ctx, c))),
                 on("carpet_flip", FLIP).optional().destroysTargets().destroysSpellTraps(ctx -> true)
                         .threatensMonsters(MonsterThreat.TARGETED_MONSTER)
                         .target(Targeting.exactly(1, (ctx, c) -> c.zone().isOnField() && !c.isFaceUp()))
@@ -382,7 +382,7 @@ final class ShviScriptsA {
                         .condition(ctx -> {
                             var link = ctx.respondingTo();
                             return link != null && link.controller() == ctx.opponent() && link.effect().type() != CARD_ACTIVATION
-                                    && link.source().data.isMonster() && link.source().data.monster().isPendulum();
+                                    && link.source().isPendulumCard();
                         })
                         .resolve(ctx -> {
                             var link = ctx.respondingTo();

@@ -14,7 +14,7 @@ public final class DeckSendEffects {
     private static Map.Entry<Long, Set<String>> e(long id, String... keys) { return Map.entry(id, Set.of(keys)); }
 
     public static final Map<Long, Set<String>> KEYS = Map.ofEntries(
-            e(93892436L, "cobra_mill"),   // Performapal Swincobra
+            e(93892436L, "pend_cobra_mill"),   // Performapal Swincobra
             e(96570609L, "ehther_descend"),   // Ehther the Heavenly Monarch
             e(23064604L, "erebus_descend"),   // Erebus the Underworld Monarch
             e(21565445L, "nepta_call"),   // Neptabyss, the Atlantean Prince
