@@ -8,6 +8,8 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
 ## Écarts restants (connus)
 
 
+- Blue-Eyes Spirit Dragon : seules les Magies/Pièges « Special Summon N (ou them) » sont inactivables (lu sur le texte) ; un effet de monstre qui en Invoque plusieurs, ou « up to / as many », reste activable et seul le premier monstre arrive (ou aucun s'ils arrivent ensemble).
+- Rise to Full Height : la DEF tombe à 0 à la End Phase (le moteur n'a pas d'échéance « fin du tour » plus tardive).
 Aucun (étape 22f). Corrigés depuis l’audit :
 
 - **Choix d'option** dans le duel (boutons) : position Attaque / Défense proposée pour toutes les Invocations

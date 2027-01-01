@@ -18,6 +18,7 @@ class DeckSendCoverageTest {
 
     /** Cartes dont le texte ressemble mais qui ne se bloquent pas en entier. */
     private static final Map<Long, String> EXEMPT = Map.ofEntries(
+            Map.entry(45644898L, "Master with Eyes of Blue : se mélange DANS le Deck puis envoie un monstre du Terrain ; rien ne part du Deck"),
             Map.entry(16494704L, "Odd-Eyes Advent : envoie depuis l'Extra Deck, pas depuis le Deck"),
             Map.entry(32566831L, "Cards of the Red Stone : envoi facultatif après la pioche (filtré dans le script)"),
             Map.entry(15978426L, "Performapal Secondonkey : « envoyer » ou (2 Échelles) « ajouter à la main » ; les envois interdits sont filtrés par canReachGraveyard"),

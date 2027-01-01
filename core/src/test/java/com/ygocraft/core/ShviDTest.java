@@ -128,7 +128,7 @@ class ShviDTest {
         d.e.state().moveCard(stone, ZoneType.HAND, 0, -1);
         CardInstance sage = d.hand(SAGE, 0), fodder = d.monster(PROTECTOR, 0);
         CardInstance grave = d.grave(STONE, 0), dead = d.grave(BEWD, 0);
-        d.activate(0, grave, "grave_stone", dead);
+        d.activate(0, grave, "grave_ancients", dead);
         finish(d);
         assertEquals(ZoneType.BANISHED, zone(d, grave));
         assertEquals(ZoneType.HAND, zone(d, dead));
@@ -173,7 +173,7 @@ class ShviDTest {
         d.synchro(0, dragon, tuner, bewd);
         finish(d);
         CardInstance stone = d.grave(STONE, 0), dead = d.grave(BEWD, 0);
-        d.activate(0, stone, "grave_stone", dead);
+        d.activate(0, stone, "grave_ancients", dead);
         d.ok(1, new Action.Pass());
         d.activate(0, dragon, "spirit_negate");
         finish(d);
@@ -206,7 +206,7 @@ class ShviDTest {
         CardInstance rise = d.hand(RISE, 0);
         d.e.state().moveCard(rise, ZoneType.SPELL_TRAP_ZONE, 0, 0);
         rise.setTurnPlaced(0);
-        d.activate(0, rise, "rise", priestess);
+        d.activate(0, rise, "full_height", priestess);
         d.ok(1, new Action.Pass());
         d.activate(0, priestess, "priestess#add");
         finish(d, priestess, a, b);
@@ -364,7 +364,7 @@ class ShviDTest {
         RealDuel e = opponentTurn();
         CardInstance dead = e.grave(ROBE, 0), trap = e.setCard(RISE, 0), elf = e.monster(ELF, 1);
         opponentWindow(e);
-        e.activate(0, trap, "rise", elf);
+        e.activate(0, trap, "full_height", elf);
         fire(e, dead);
         finish(e);
         assertEquals(ZoneType.MONSTER_ZONE, zone(e, dead));
@@ -375,7 +375,7 @@ class ShviDTest {
     void riseDoublesDefenseThenZeroesItAndRestrictsAttacksFromTheGraveyard() {
         RealDuel d = main();
         CardInstance rise = d.setCard(RISE, 0), elf = d.monster(ELF, 0);
-        d.activate(0, rise, "rise", elf);
+        d.activate(0, rise, "full_height", elf);
         finish(d);
         assertEquals(1800, d.e.effectiveDef(now(d, elf)));
         d.advanceTo(2, Phase.MAIN1);
@@ -383,7 +383,7 @@ class ShviDTest {
 
         CardInstance fish = d.monster(FISH, 0), dead = d.grave(RISE, 0), a = d.monster("Blue-Eyes Ultimate Dragon", 1);
         opponentWindow(d);
-        d.activate(0, dead, "grave_rise", elf);
+        d.activate(0, dead, "grave_full_height", elf);
         finish(d);
         if (d.e.state().phase() != Phase.BATTLE) d.toBattle(2);
         assertFalse(d.submit(1, new Action.DeclareAttack(a.uid, fish.uid)).accepted());
@@ -409,13 +409,13 @@ class ShviDTest {
         CardInstance demise = d.hand(DEMISE, 0), goat = d.hand("Scapegoat", 0);
         d.activate(0, goat);
         finish(d);
-        assertFalse(can(d, 0, demise, "demise"));
+        assertFalse(can(d, 0, demise, "card_demise"));
         RealDuel e = main();
         CardInstance card = e.hand(DEMISE, 0);
         e.hand(ELF, 0);
         e.hand(ELF, 0);
         e.hand(ELF, 0);
-        assertFalse(can(e, 0, card, "demise"));
+        assertFalse(can(e, 0, card, "card_demise"));
     }
 
     @Test
@@ -463,7 +463,7 @@ class ShviDTest {
                 ultimate = extra(d, "Blue-Eyes Ultimate Dragon", 0), master = extra(d, "Dragon Master Knight", 0),
                 poly = d.hand("Polymerization", 0);
         assertFalse(can(d, 0, poly, null), "l'Elfe n'est pas un Blue-Eyes Ultimate Dragon");
-        d.activate(0, tag, "tag", elf);
+        d.activate(0, tag, "fusion_tag", elf);
         finish(d, ultimate);
         assertTrue(can(d, 0, poly, null));
         d.activate(0, poly);
@@ -475,7 +475,7 @@ class ShviDTest {
         CardInstance tag2 = e.hand(TAG, 0), elf2 = e.monster(ELF, 0), ult = extra(e, "Blue-Eyes Ultimate Dragon", 0);
         e.monster("Black Luster Soldier", 0);
         extra(e, "Dragon Master Knight", 0);
-        e.activate(0, tag2, "tag", elf2);
+        e.activate(0, tag2, "fusion_tag", elf2);
         finish(e, ult);
         e.advanceTo(3, Phase.MAIN1);
         assertFalse(can(e, 0, e.hand("Polymerization", 0), null), "nom perdu au tour suivant");
@@ -486,7 +486,7 @@ class ShviDTest {
         RealDuel e = opponentTurn();
         CardInstance dead = e.grave(ROBE, 0), trap = e.setCard(RISE, 0), elf = e.monster(ELF, 1);
         opponentWindow(e);
-        e.activate(0, trap, "rise", elf);
+        e.activate(0, trap, "full_height", elf);
         fire(e, dead);
         finish(e);
         CardInstance hole = e.hand("Dark Hole", 1);

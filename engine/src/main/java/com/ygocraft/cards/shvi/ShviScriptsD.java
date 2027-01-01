@@ -108,7 +108,7 @@ final class ShviScriptsD {
                                 && ctx.source().zone() == ZoneType.GRAVEYARD && ctx.sentToGraveyardThisTurn(ctx.source()))
                         .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && room(ctx) && !deckBlue(ctx).isEmpty())
                         .resolve(ctx -> summonOne(ctx, deckBlue(ctx))),
-                on("grave_stone", EffectType.IGNITION).hardOncePerTurn()
+                on("grave_ancients", EffectType.IGNITION).hardOncePerTurn()
                         .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && ctx.canBanishFromGraveyard())
                         .cost(Cost.banishing(Cost.of(ctx -> ctx.canBanishFromGraveyard(), ctx -> ctx.banish(ctx.source()))))
                         .target(Targeting.exactly(1, (ctx, c) -> c != ctx.source() && c.zone() == ZoneType.GRAVEYARD
@@ -203,7 +203,8 @@ final class ShviScriptsD {
                         .condition(ctx -> {
                             ChainLink l = ctx.respondingTo();
                             return up(ctx.source()) && l != null && l.source() != ctx.source() && l.source().data.isMonster()
-                                    && l.effect().type() != EffectType.CARD_ACTIVATION;
+                                    && l.effect().type() != EffectType.CARD_ACTIVATION
+                                    && ctx.activationZone(l) != ZoneType.SPELL_TRAP_ZONE && ctx.activationZone(l) != ZoneType.FIELD_ZONE;   // effet de Magie (Pendule, Union)
                         })
                         .resolve(ctx -> {
                             ChainLink l = ctx.respondingTo();
@@ -294,7 +295,7 @@ final class ShviScriptsD {
 
         // Rise to Full Height
         add(r, 19254117L,
-                on("rise", EffectType.CARD_ACTIVATION).hardOncePerTurn().allowedInDamageStep()
+                on("full_height", EffectType.CARD_ACTIVATION).hardOncePerTurn().allowedInDamageStep()
                         .condition(ctx -> ctx.state().damageTiming() == null || ctx.state().damageTiming() == DamageStepTiming.START
                                 || ctx.state().damageTiming() == DamageStepTiming.BEFORE_CALCULATION)
                         .target(Targeting.exactly(1, Filters.faceUpMonster()))
@@ -307,7 +308,7 @@ final class ShviScriptsD {
                                 if (up(t) && t.incarnation() == inc) c2.modifyStats(t, 0, -c2.effectiveDef(t));
                             });
                         }),
-                on("grave_rise", EffectType.QUICK)
+                on("grave_full_height", EffectType.QUICK)
                         .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && ctx.state().turnPlayer() == ctx.opponent()
                                 && ctx.canBanishFromGraveyard()
                                 && (ctx.state().phase() == Phase.DRAW || ctx.state().phase() == Phase.STANDBY
@@ -324,7 +325,7 @@ final class ShviScriptsD {
                         }));
 
         // Card of Demise
-        add(r, 59750328L, on("demise", EffectType.CARD_ACTIVATION).hardOncePerTurn()
+        add(r, 59750328L, on("card_demise", EffectType.CARD_ACTIVATION).hardOncePerTurn().drawsCards()
                 .condition(ctx -> drawCount(ctx) > 0 && ctx.state().player(ctx.controller()).deck().size() >= drawCount(ctx))
                 .cost(Cost.of(ctx -> !ctx.specialSummonedThisTurn(ctx.controller()),
                         ctx -> ctx.restrictThisTurn(RestrictionKind.CONTROLLER_CANNOT_SPECIAL_SUMMON, (c2, c) -> true)))
@@ -346,14 +347,17 @@ final class ShviScriptsD {
                 .resolve(ctx -> {
                     List<CardInstance> back = ctx.targets().stream()
                             .filter(c -> ctx.isStillValidTarget(c) && ctx.canBeSpecialSummoned(c)).toList();
-                    if (back.isEmpty() || !ctx.specialSummonTogether(back, ctx.controller(),
-                            back.stream().map(c -> BattlePosition.FACE_UP_ATTACK).toList())) return;
+                    int free = freeZones(ctx);                       // moins de Zones qu'à l'activation : on choisit
+                    List<CardInstance> summoned = back.size() <= free || free == 0 ? back
+                            : ctx.select("ygocraft.select.special_summon", back, free, free);
+                    if (summoned.isEmpty() || !ctx.specialSummonTogether(summoned, ctx.controller(),
+                            summoned.stream().map(c -> BattlePosition.FACE_UP_ATTACK).toList())) return;
                     ctx.andThen(next -> {
                         List<CardInstance> xyz = next.state().player(next.controller()).extraDeck().stream()
-                                .filter(x -> x.data.isMonster() && next.xyzSummonable(x, back)).toList();
+                                .filter(x -> x.data.isMonster() && next.xyzSummonable(x, summoned)).toList();
                         if (xyz.isEmpty()) return;
                         CardInstance x = next.select("ygocraft.select.special_summon", xyz, 1, 1).getFirst();
-                        next.xyzSummon(x, back, next.choosePosition(x));
+                        next.xyzSummon(x, summoned, next.choosePosition(x));
                     });
                 }));
 
@@ -373,7 +377,7 @@ final class ShviScriptsD {
                 }));
 
         // Fusion Tag
-        add(r, 59432181L, on("tag", EffectType.CARD_ACTIVATION)
+        add(r, 59432181L, on("fusion_tag", EffectType.CARD_ACTIVATION)
                 .target(Targeting.exactly(1, (ctx, c) -> up(c) && c.zone() == ZoneType.MONSTER_ZONE && c.controller() == ctx.controller()
                         && !tagNames(ctx, c).isEmpty()))
                 .resolve(ctx -> {
