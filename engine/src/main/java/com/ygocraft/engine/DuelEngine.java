@@ -1139,8 +1139,8 @@ public final class DuelEngine {
                 && frame != com.ygocraft.engine.card.MonsterFrame.LINK) return E_INVALID_CARD;
         if (new HashSet<>(materialUids).size() != materialUids.size()) return E_MATERIALS;
         // « by discarding 1 "Rank-Up-Magic" » (Utopic Dragon) : la Magie à défausser est désignée avec le Matériel
-        CardInstance discarded = !com.ygocraft.engine.summon.MaterialRules.xyzOnTopDiscards(m.data) ? null
-                : rankUpSpells(player).stream().filter(c -> materialUids.contains(c.uid)).findFirst().orElse(null);
+        CardInstance discarded = !com.ygocraft.engine.summon.MaterialRules.xyzOnTopPays(m.data) ? null
+                : xyzFees(player, m).stream().filter(c -> materialUids.contains(c.uid)).findFirst().orElse(null);
         List<CardInstance> mats = new ArrayList<>();
         for (int uid : materialUids) {
             if (discarded != null && uid == discarded.uid) continue;
@@ -1160,7 +1160,7 @@ public final class DuelEngine {
             case XYZ -> !xyzBarred(player) && summonConditionMet(m, player) && (xyzFits(m, mats) || xyzOnTop(m, mats));
             default -> com.ygocraft.engine.summon.MaterialRules.link(m.data, data);
         };
-        if (frame == com.ygocraft.engine.card.MonsterFrame.XYZ && com.ygocraft.engine.summon.MaterialRules.xyzOnTopDiscards(m.data)
+        if (frame == com.ygocraft.engine.card.MonsterFrame.XYZ && com.ygocraft.engine.summon.MaterialRules.xyzOnTopPays(m.data)
                 && (discarded != null) != xyzOnTop(m, mats)) ok = false;
         if (!ok) return E_MATERIALS;
         List<Integer> zones = com.ygocraft.engine.summon.ExtraDeckZones.allowed(state, player, m.data, m.isFaceUp(), new HashSet<>(materialUids));
@@ -1173,7 +1173,10 @@ public final class DuelEngine {
             default -> SummonType.LINK;
         };
         if (type == SummonType.XYZ) {
-            if (discarded != null) new Ctx(m, player, List.of()).discard(discarded);
+            if (discarded != null) {
+                if (com.ygocraft.engine.summon.MaterialRules.xyzOnTopSends(m.data)) new Ctx(m, player, List.of()).paying().sendToGraveyard(discarded);
+                else new Ctx(m, player, List.of()).discard(discarded);
+            }
             if (com.ygocraft.engine.summon.MaterialRules.xyzOverDetaches(m.data) && mats.size() == 1
                     && xyzOverNow(m.data, mats.getFirst().data, mats.getFirst().rank())) {   // Number 21 : 1 Matériel détaché d'abord
                 List<CardInstance> units = mats.getFirst().overlayUnits();
@@ -1236,7 +1239,8 @@ public final class DuelEngine {
         placeProcedureMonster(m, zone, player, SummonType.XYZ);
         noteMaterials(m, used);
         if (guarded) guardedSummons.put(m.uid, m.incarnation());
-        if (mats.size() == 1 && com.ygocraft.engine.summon.MaterialRules.xyzOverNamed(m.data, mats.getFirst().data))
+        if (mats.size() == 1 && (com.ygocraft.engine.summon.MaterialRules.xyzOverNamed(m.data, mats.getFirst().data)
+                || onTop && com.ygocraft.engine.summon.MaterialRules.xyzOnTopSends(m.data)))                  // Beatrice
             cardCounters.put(m.uid + ":" + EffectContext.XYZ_ON_TOP, new int[]{m.incarnation(), state.turnNumber()});   // Ptolemy M7
         for (CardInstance c : held) {
             state.moveCard(c, ZoneType.OVERLAY, player, m.uid);
@@ -1500,8 +1504,8 @@ public final class DuelEngine {
                 Set<Integer> uids = mats.stream().map(c -> c.uid).collect(java.util.stream.Collectors.toSet());
                 if (com.ygocraft.engine.summon.ExtraDeckZones.allowed(state, player, m.data, m.isFaceUp(), uids).isEmpty()) continue;
                 List<Integer> chosen = mats.stream().map(c -> c.uid).toList();
-                if (com.ygocraft.engine.summon.MaterialRules.xyzOnTopDiscards(m.data) && xyzOnTop(m, mats))
-                    rankUpSpells(player).forEach(s -> out.add(new Action.ProcedureSummon(m.uid,
+                if (com.ygocraft.engine.summon.MaterialRules.xyzOnTopPays(m.data) && xyzOnTop(m, mats))
+                    xyzFees(player, m).forEach(s -> out.add(new Action.ProcedureSummon(m.uid,
                             java.util.stream.Stream.concat(chosen.stream(), java.util.stream.Stream.of(s.uid)).toList(), Action.ANY_ZONE)));
                 else out.add(new Action.ProcedureSummon(m.uid, chosen, Action.ANY_ZONE));
             }
@@ -1513,7 +1517,7 @@ public final class DuelEngine {
     private boolean xyzOnTop(CardInstance m, List<CardInstance> mats) {
         if (mats.size() != 1 || !com.ygocraft.engine.summon.MaterialRules.xyzOnTop(m.data, mats.getFirst().data)) return false;
         if (xyzOnTopSpent(m)) return false;
-        return (!com.ygocraft.engine.summon.MaterialRules.xyzOnTopDiscards(m.data) || !rankUpSpells(m.owner).isEmpty())
+        return (!com.ygocraft.engine.summon.MaterialRules.xyzOnTopPays(m.data) || !xyzFees(m.owner, m).isEmpty())
                 && xyzUsable(mats) && xyzMaterialsAllowed(m, mats);
     }
 
@@ -1526,8 +1530,9 @@ public final class DuelEngine {
     }
 
     /** « by discarding 1 "Rank-Up-Magic" Spell Card » (Number 99: Utopic Dragon). */
-    private List<CardInstance> rankUpSpells(int player) {
-        return state.player(player).hand().stream().filter(c -> c.data.isSpell() && c.data.name().contains("Rank-Up-Magic")).toList();
+    /** Cartes de la main qui paient l'Invocation de {@code xyz} par-dessus un monstre (Utopic Dragon, Beatrice). */
+    private List<CardInstance> xyzFees(int player, CardInstance xyz) {
+        return state.player(player).hand().stream().filter(c -> com.ygocraft.engine.summon.MaterialRules.xyzOnTopFee(xyz.data, c.data)).toList();
     }
 
     /** Xyz Remora : « cannot be used as Xyz Material, except for the Xyz Summon of a WATER monster ». */
@@ -1585,9 +1590,10 @@ public final class DuelEngine {
         if (!xyzUsable(mats) || rankUpOnlyFrom(m.data) != null) return false;
         if (!xyzMaterialsAllowed(m, mats)) return false;
         if (mats.size() == 1 && xyzOverNow(m.data, mats.getFirst().data, mats.getFirst().rank())
-                && (!com.ygocraft.engine.summon.MaterialRules.xyzOverDetaches(m.data) || !mats.getFirst().overlayUnits().isEmpty())) return true;
+                && (!com.ygocraft.engine.summon.MaterialRules.xyzOverDetaches(m.data) || !mats.getFirst().overlayUnits().isEmpty())
+                && mats.getFirst().overlayUnits().size() >= com.ygocraft.engine.summon.MaterialRules.xyzOverMinMaterials(m.data)) return true;
         var line = com.ygocraft.engine.summon.MaterialRules.xyzLine(m.data);
-        if (line != null && line.qualifier().equals(com.ygocraft.engine.summon.MaterialRules.SAME_RANK_QUALIFIER))
+        if (com.ygocraft.engine.summon.MaterialRules.comparesRanks(line))
             return com.ygocraft.engine.summon.MaterialRules.xyz(m.data, mats.stream().map(c -> c.data).toList(),
                     mats.stream().map(CardInstance::rank).toList());
         return xyzLevels(m, mats, new ArrayList<>(mats.stream().map(this::xyzLevelOf).toList()), 0);
@@ -13433,6 +13439,8 @@ public final class DuelEngine {
         @Override public java.util.Collection<CardInstance> leavingMaterials() { return leavingMaterials; }
 
         @Override public boolean tributeSummonNow() { return normalSummonNow(c -> true, true, true); }
+
+        @Override public boolean tributeSummonInAttackNow(java.util.function.Predicate<CardInstance> which) { return normalSummonNow(which, false, true); }
 
         @Override public boolean tributeSummonNow(java.util.function.Predicate<CardInstance> which) { return normalSummonNow(which, true, true); }
 

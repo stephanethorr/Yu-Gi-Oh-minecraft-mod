@@ -1744,6 +1744,8 @@ public interface EffectContext {
 
     /** Comme {@link #tributeSummonNow()}, parmi les monstres de la main acceptés par {@code which} (« Tribute Summon this card »). */
     boolean tributeSummonNow(java.util.function.Predicate<CardInstance> which);
+    /** Comme {@link #tributeSummonNow(java.util.function.Predicate)}, sans Pose : « in face-up Attack Position » (Dark Advance). */
+    boolean tributeSummonInAttackNow(java.util.function.Predicate<CardInstance> which);
 
     /** Nombre de cartes bannies pour l'Invocation par procédure de ce monstre (même incarnation), 0 sinon (Megarock Dragon). */
     int banishedForSummon(CardInstance c);

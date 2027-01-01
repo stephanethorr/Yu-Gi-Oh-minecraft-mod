@@ -505,6 +505,8 @@ public final class MaterialRules {
 
     private static final java.util.regex.Pattern ONE_TUNER_AND_NAMED = java.util.regex.Pattern.compile("1 Tuner \\+ \"([^\"]+)\"");
     private static final java.util.regex.Pattern TWO_TUNERS = java.util.regex.Pattern.compile("^2 Tuners \\+ \"([^\"]+)\"");
+    private static final java.util.regex.Pattern TWO_TUNERS_TYPED =
+            java.util.regex.Pattern.compile("^2 Tuners \\+ 1 non-Tuner ([A-Z]+) ([A-Za-z]+) Synchro Monster");
     private static final java.util.regex.Pattern TWO_TUNERS_FAMILY = java.util.regex.Pattern.compile("^2 Tuners \\+ 1 non-Tuner \"([^\"]+)\" monster");
     private static final java.util.regex.Pattern SYNCHRO_TUNER = java.util.regex.Pattern.compile("^1 Tuner Synchro Monster \\+ \"([^\"]+)\"");
     private static final String DRAGON_SYNCHRO_AND_WARRIOR = "1 Dragon-Type Synchro Monster + 1 Warrior-Type monster";
@@ -603,8 +605,13 @@ public final class MaterialRules {
         if (materials.stream().anyMatch(m -> !m.monster().hasLevel())) return false;
         if (materials.stream().anyMatch(m -> !m.monster().hasLevel())) return false;
         long tuners = tuning.stream().filter(t -> t).count();
+        var typed2 = TWO_TUNERS_TYPED.matcher(synchro.text());              // King Calamity
         var double2 = TWO_TUNERS.matcher(synchro.text());                   // « 2 Tuners + "Red Dragon Archfiend" » (Red Nova)
-        if (double2.find()) {
+        if (typed2.find()) {
+            if (tuners != 2 || materials.size() != 3 || java.util.stream.IntStream.range(0, 3).noneMatch(i -> !tuning.get(i)
+                    && isFrame(materials.get(i), MonsterFrame.SYNCHRO) && materials.get(i).monster().attribute() == attribute(typed2.group(1))
+                    && materials.get(i).monster().race() == race(typed2.group(2)))) return false;
+        } else if (double2.find()) {
             if (tuners != 2 || materials.size() != 3 || java.util.stream.IntStream.range(0, 3)
                     .noneMatch(i -> !tuning.get(i) && materials.get(i).name().equals(double2.group(1)))) return false;
         } else if (TWO_TUNERS_FAMILY.matcher(synchro.text()).find()) {                // Vylon Omega
@@ -723,9 +730,14 @@ public final class MaterialRules {
     /** « … with "Number C101" through "Number C107" in its name » (CXyz Barian Hope). */
     private static final java.util.regex.Pattern XYZ_ON_NUMBERS = java.util.regex.Pattern.compile(
             "using 1 monster you control with \"Number C(\\d+)\" through \"Number C(\\d+)\" in its name as the Xyz Material");
-    /** « … by discarding 1 "Rank-Up-Magic" Spell Card and using a "Utopia" monster you control » (Utopic Dragon). */
-    private static final java.util.regex.Pattern XYZ_ON_DISCARDING = java.util.regex.Pattern.compile(
-            "by discarding 1 \"Rank-Up-Magic\" Spell Card and using a \"([^\"]+)\" monster you control as the Xyz Material");
+    /**
+     * « … by discarding 1 "Rank-Up-Magic" Spell Card and using a "Utopia" monster » (Utopic Dragon), « … "Rank-Up-Magic"
+     * Normal Spell Card, then using … » (Utopic ZEXAL), « … by sending 1 "Burning Abyss" monster from your hand to the
+     * Graveyard, then using 1 "Dante" monster » (Beatrice) : verbe, nom de la carte payée, sa nature, nom du Matériel.
+     */
+    private static final java.util.regex.Pattern XYZ_ON_PAYING = java.util.regex.Pattern.compile(
+            "by (discarding|sending) 1 \"([^\"]+)\" (Spell Card|Normal Spell Card|monster)(?: from your hand to the Graveyard)?,? "
+                    + "(?:and|then) using (?:a|1) \"([^\"]+)\" monster you control as the Xyz Material");
     private static final java.util.regex.Pattern NUMBER_C = java.util.regex.Pattern.compile("^Number C(\\d+):");
 
     /** Ce Xyz peut-il aussi être Invoqué sur ce seul monstre ? */
@@ -739,11 +751,28 @@ public final class MaterialRules {
             int no = Integer.parseInt(n.group(1));
             return no >= Integer.parseInt(range.group(1)) && no <= Integer.parseInt(range.group(2));
         }
-        var discarding = XYZ_ON_DISCARDING.matcher(xyz.text());
-        return discarding.find() && material.name().contains(discarding.group(1));
+        var paying = XYZ_ON_PAYING.matcher(xyz.text());
+        return paying.find() && material.name().contains(paying.group(4));
     }
 
-    public static boolean xyzOnTopDiscards(CardData xyz) { return XYZ_ON_DISCARDING.matcher(xyz.text()).find(); }
+    /** Ce Xyz demande-t-il en plus une carte de la main pour être Invoqué sur un monstre ? */
+    public static boolean xyzOnTopPays(CardData xyz) { return XYZ_ON_PAYING.matcher(xyz.text()).find(); }
+
+    /** La carte de la main payée est envoyée au Cimetière (Beatrice) et non défaussée. */
+    public static boolean xyzOnTopSends(CardData xyz) {
+        var m = XYZ_ON_PAYING.matcher(xyz.text());
+        return m.find() && m.group(1).equals("sending");
+    }
+
+    public static boolean xyzOnTopFee(CardData xyz, CardData paid) {
+        var m = XYZ_ON_PAYING.matcher(xyz.text());
+        if (!m.find() || !paid.name().contains(m.group(2))) return false;
+        return switch (m.group(3)) {
+            case "monster" -> paid.isMonster();
+            case "Normal Spell Card" -> paid.isSpell() && paid.spellType() == com.ygocraft.engine.card.SpellType.NORMAL;
+            default -> paid.isSpell();
+        };
+    }
 
     /** « 2 Level 4 monsters », « 3+ Level 5 LIGHT monsters », « 2 or more Level 4 Dragon-Type monsters ». */
     private static final java.util.regex.Pattern XYZ_LINE = java.util.regex.Pattern.compile(
@@ -764,6 +793,8 @@ public final class MaterialRules {
         if (xyz.text().isBlank())
             return new XyzLine(xyz.monster().materialCount() > 0 ? xyz.monster().materialCount() : 2, false, Integer.MAX_VALUE, xyz.monster().rank(), "");
         if (SAME_RANK.matcher(xyz.text()).find()) return new XyzLine(2, false, 2, 0, SAME_RANK_QUALIFIER);
+        if (xyz.text().startsWith("3 \"Number\" Xyz Monsters with the same Rank"))   // Utopic ZEXAL
+            return new XyzLine(3, false, 3, 0, NUMBER_SAME_RANK_QUALIFIER);
         int effect = xyz.text().indexOf("[ Monster Effect ]");   // Xyz Pendule : les matériels sont en tête de la partie monstre
         String text = effect < 0 ? xyz.text() : xyz.text().substring(effect + "[ Monster Effect ]".length()).strip();
         var m = XYZ_LINE.matcher(TYPE_BEFORE_LEVEL.matcher(text).replaceFirst("$1 Level $3 $2 "));
@@ -779,6 +810,12 @@ public final class MaterialRules {
     private static final java.util.regex.Pattern SAME_RANK =
             java.util.regex.Pattern.compile("^2 Xyz Monsters with the same Rank, except \"Number\" monsters");
     public static final String SAME_RANK_QUALIFIER = "same-rank";
+    public static final String NUMBER_SAME_RANK_QUALIFIER = "number-same-rank";
+
+    /** Les « Niveaux » comparés sont les Rangs. */
+    public static boolean comparesRanks(XyzLine line) {
+        return line != null && (line.qualifier().equals(SAME_RANK_QUALIFIER) || line.qualifier().equals(NUMBER_SAME_RANK_QUALIFIER));
+    }
 
     /** « 2 Pyro-Type Level 4 monsters » : le Type écrit avant le Niveau. */
     private static final java.util.regex.Pattern TYPE_BEFORE_LEVEL = java.util.regex.Pattern.compile("^(\\d+) ([A-Za-z-]+-Type) Level (\\d+) ");
@@ -848,6 +885,16 @@ public final class MaterialRules {
     private static final java.util.regex.Pattern XYZ_OVER_DETACH = java.util.regex.Pattern.compile(
             "You can also Xyz Summon this card by detaching 1 Xyz Material from a Rank (\\d+) Xyz Monster you control, then using that Xyz Monster");
 
+    /** « … by using a Rank 8, 9, or 10 DARK Xyz Monster you control with 2 or more Xyz Materials » (Number 84). */
+    private static final java.util.regex.Pattern XYZ_OVER_LOADED = java.util.regex.Pattern.compile(
+            "You can also Xyz Summon this card by using a Rank (\\d+), (\\d+), or (\\d+) ([A-Z]+) Xyz Monster you control with (\\d+) or more Xyz Materials");
+
+    /** Nombre de Matériels que doit avoir le Xyz remplacé (0 : aucun minimum). */
+    public static int xyzOverMinMaterials(CardData xyz) {
+        var m = XYZ_OVER_LOADED.matcher(xyz.text());
+        return m.find() ? Integer.parseInt(m.group(5)) : 0;
+    }
+
     public static boolean xyzOverDetaches(CardData xyz) { return XYZ_OVER_DETACH.matcher(xyz.text()).find(); }
 
     /** « Cannot be used as an Xyz Material for an Xyz Summon » (Number 95). */
@@ -869,6 +916,9 @@ public final class MaterialRules {
                 && material.name().contains(except.group(1)) && !material.name().equals(except.group(2));
         var detach = XYZ_OVER_DETACH.matcher(xyz.text());
         if (detach.find()) return material.isMonster() && material.monster().isXyz() && rank == Integer.parseInt(detach.group(1));
+        var loaded = XYZ_OVER_LOADED.matcher(xyz.text());
+        if (loaded.find()) return material.isMonster() && material.monster().isXyz() && material.monster().attribute() == attribute(loaded.group(4))
+                && (rank == Integer.parseInt(loaded.group(1)) || rank == Integer.parseInt(loaded.group(2)) || rank == Integer.parseInt(loaded.group(3)));
         var typed = XYZ_OVER_TYPED.matcher(xyz.text());
         if (typed.find()) return material.isMonster() && material.monster().isXyz()
                 && rank == Integer.parseInt(typed.group(1)) && material.monster().race() == race(typed.group(2));
@@ -902,6 +952,9 @@ public final class MaterialRules {
         if (line.qualifier().equals(SAME_RANK_QUALIFIER))
             return levels.stream().distinct().count() == 1
                     && materials.stream().allMatch(m -> m.monster().isXyz() && !m.name().startsWith("Number"));
+        if (line.qualifier().equals(NUMBER_SAME_RANK_QUALIFIER))
+            return levels.stream().distinct().count() == 1
+                    && materials.stream().allMatch(m -> m.monster().isXyz() && m.name().startsWith("Number "));
         if (levels.stream().anyMatch(l -> l != line.level())) return false;
         String q = line.qualifier();
         if (q.isEmpty()) return true;
