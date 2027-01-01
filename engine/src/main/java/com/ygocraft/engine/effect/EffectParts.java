@@ -839,6 +839,8 @@ public final class EffectParts {
         MAY_ZERO_PENDULUM_BATTLE_DAMAGE,
         /** les dommages de combat infligés par un monstre concerné sont divisés par 2 (Susa Soldier) */
         HALVE_BATTLE_DAMAGE_DEALT,
+        /** tout dommage de combat que subit le contrôleur de la carte est divisé par 2 (Performapal Momoncarpet) ; filtre non utilisé */
+        HALVE_BATTLE_DAMAGE_TAKEN,
         /** règle de la carte elle-même : son activation et son effet ne sont pas affectés par Necrovalley (Rite of Spirit) */
         UNAFFECTED_BY_NECROVALLEY,
         /**
@@ -1591,6 +1593,8 @@ public final class EffectParts {
         TWO_SYNCHRO_PARTNERS_FROM_HAND,
         /** pendant que ce monstre attaque, son adversaire n'active aucune carte Magie / Piège (Frozen Fitzgerald) */
         LOCKS_SPELL_TRAPS_WHILE_ATTACKING,
+        /** tant qu'un monstre concerné (d'une autre carte ou non) attaque, son adversaire n'active aucune carte Magie / Piège (Performapal Fireflux) */
+        THEIR_ATTACKS_LOCK_SPELL_TRAPS,
         /** un monstre concerné, seul à devoir être détruit, peut l'être « à la place » en bannissant un du Cimetière (Archfiend Empress) */
         LONE_GRAVE_BANISH_SUBSTITUTE,
         /** un Piège-Monstre concerné, détruit par l'adversaire, est Posé à la place (Tiki Soul) */

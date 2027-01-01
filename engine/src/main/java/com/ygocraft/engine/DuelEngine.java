@@ -1249,8 +1249,9 @@ public final class DuelEngine {
     private boolean spellTrapsLockedByAttacker(int player) {
         if (pendingAttack == null) return false;
         CardInstance a = state.card(pendingAttack[0]);
-        return a != null && a.controller() != player && !effectsNegated(a)
-                && hasOwnRule(a, EffectParts.RestrictionKind.LOCKS_SPELL_TRAPS_WHILE_ATTACKING);
+        return a != null && a.controller() != player
+                && (!effectsNegated(a) && hasOwnRule(a, EffectParts.RestrictionKind.LOCKS_SPELL_TRAPS_WHILE_ATTACKING)
+                || restricted(a, EffectParts.RestrictionKind.THEIR_ATTACKS_LOCK_SPELL_TRAPS));
     }
 
     /** L'attaquant en cours a utilisé Torapart comme matériel : {@code player} (son adversaire) n'active pas de Piège. */
@@ -5619,6 +5620,7 @@ public final class DuelEngine {
         if (damageBlocked(player, state.card(sourceUid), true)) return;                                          // Spirit Barrier
         if (damageToLp(player, false)) { if (amount > 0 && !noBattleDamage[player] && !shruggedOff(player, amount)) changeLp(player, amount); return; }   // Rainbow Life
         if (halvedBattleDamage[player] || halvedBattleTurn[player] == state.turnNumber() || halvedAllDamage[player] == state.turnNumber()) amount /= 2;
+        if (controllerRule(player, EffectParts.RestrictionKind.HALVE_BATTLE_DAMAGE_TAKEN)) amount /= 2;   // Momoncarpet
         if (pendingAttack != null) amount = halvedForOwn(player, amount, state.card(pendingAttack[0]),
                 pendingAttack[1] == Action.DeclareAttack.DIRECT ? null : state.card(pendingAttack[1]));
         if (amount <= 0 || noBattleDamage[player]) return;                 // ex. Kuriboh
@@ -7873,6 +7875,7 @@ public final class DuelEngine {
         for (int p = 0; p < 2; p++) if (battlerRule(p, EffectParts.RestrictionKind.NO_BATTLE_DAMAGE_IN_ITS_BATTLES)) out[p] = 0;   // Fighter
         if (noBattleDamageForAnyone()) { out[0] = 0; out[1] = 0; }                                             // Dragon Shield
         for (int p = 0; p < 2; p++) if (halvedBattleDamage[p] || halvedBattleTurn[p] == state.turnNumber() || halvedAllDamage[p] == state.turnNumber()) out[p] /= 2;
+        for (int p = 0; p < 2; p++) if (controllerRule(p, EffectParts.RestrictionKind.HALVE_BATTLE_DAMAGE_TAKEN)) out[p] /= 2;
         for (int p = 0; p < 2; p++) if (noBattleDamage[p] || nextBattleDamageZero[p] == state.turnNumber()) out[p] = 0;   // Kuriboh…
         if (damageBlocked(defender, atk, true)) out[defender] = 0;                // Spirit Barrier, Hallowed Life Barrier
         if (def != null && damageBlocked(attacker, def, true)) out[attacker] = 0;
