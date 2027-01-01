@@ -103,8 +103,7 @@ final class ShviScriptsC {
         CardFilter goliath = (ctx, c) -> !amorphage(c) && inScale(ctx) && me(ctx).monsters().stream()
                 .anyMatch(m -> m.isFaceUp() && amorphage(m) && !ctx.leavingTogether(m));
         card(r, 69072185L, upkeep(), extraLock(false), extraLockFoe(false),
-                on("pend_goliath", EffectType.CONTINUOUS).restriction(RestrictionKind.BANISH_INSTEAD, goliath),
-                on("pend_goliath_scales", EffectType.CONTINUOUS).restriction(RestrictionKind.BANISH_SCALES_INSTEAD, goliath));
+                on("pend_goliath", EffectType.CONTINUOUS).restriction(RestrictionKind.BANISH_INSTEAD, goliath));
     }
 
     /** Standby Phase : Sacrifiez 1 monstre ou détruisez cette carte (sans maillon). */

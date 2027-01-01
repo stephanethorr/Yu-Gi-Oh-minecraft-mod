@@ -448,6 +448,8 @@ public interface EffectContext {
     void skipNextPhase(int player, com.ygocraft.engine.phase.Phase phase);
     /** Un saut de cette phase est déjà en attente (deux « skips their next … » visent la même). */
     boolean skipsNextPhase(int player, com.ygocraft.engine.phase.Phase phase);
+    /** {@code c} est en Zone Pendule parce qu'elle y a été ACTIVÉE (et non placée par un effet). */
+    boolean activatedAsScale(CardInstance c);
     /** {@code c} fait partie des cartes en train d'être détruites ensemble (Amorphage Goliath). */
     boolean leavingTogether(CardInstance c);
     /** {@code player} a Posé une Magie / un Piège pendant ce tour. */

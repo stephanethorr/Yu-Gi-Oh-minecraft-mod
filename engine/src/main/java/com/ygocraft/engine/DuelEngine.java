@@ -2248,7 +2248,7 @@ public final class DuelEngine {
     private boolean monsterEffectsBlocked(CardInstance c) {
         Integer silenced = silencedMonsters.get(c.uid);                 // Cyber Network
         if (silenced != null && silenced == c.incarnation() && c.zone() == ZoneType.MONSTER_ZONE) return true;
-        return (c.data.isMonster() && !inPendulumZone(c) || c.isTrapMonster()) && restricted(c, EffectParts.RestrictionKind.MONSTER_EFFECTS_CANNOT_BE_ACTIVATED);
+        return (c.data.isMonster() || c.isTrapMonster()) && restricted(c, EffectParts.RestrictionKind.MONSTER_EFFECTS_CANNOT_BE_ACTIVATED);
     }
 
     /** Une carte face recto (non annulée) contrôlée par {@code player} porte cette règle. */
@@ -2542,6 +2542,7 @@ public final class DuelEngine {
 
     private void endDamageStepLocks() { damageStepMuted = -1; damageStepNegated.clear(); }
 
+    private final Map<Integer, Integer> activatedScales = new HashMap<>();   // uid → incarnation (Winged Kuriboh LV9)
     private final int[] spellTrapSetTurn = {-1, -1};                   // Left Arm Offering
 
     /** Règle pour les deux joueurs « while… » : le filtre du porteur, testé sur lui-même, dit si elle s'applique. */
@@ -2558,7 +2559,7 @@ public final class DuelEngine {
 
     /** Amorphage Lechery / Greed : Magies (effets d'Échelle compris) ou Pièges qu'on ne peut pas activer. */
     private boolean activationForbidden(CardInstance c, EffectDefinition e) {
-        return (spellCard(c, e) || inPendulumZone(c)) && restricted(c, EffectParts.RestrictionKind.SPELL_ACTIVATIONS_FORBIDDEN)
+        return spellCard(c, e) && restricted(c, EffectParts.RestrictionKind.SPELL_ACTIVATIONS_FORBIDDEN)
                 || c.data.isTrap() && !(c.isTrapMonster() && c.zone() == ZoneType.MONSTER_ZONE)
                 && restricted(c, EffectParts.RestrictionKind.TRAP_ACTIVATIONS_FORBIDDEN);
     }
@@ -2902,6 +2903,7 @@ public final class DuelEngine {
                     moveCard(c, ZoneType.SPELL_TRAP_ZONE, zone, player);
                     c.setTurnPlaced(state.turnNumber());
                     events.add(new DuelEvent.PendulumScaleActivated(c.uid, player, zone));
+                    activatedScales.put(c.uid, c.incarnation());
                     scaleZone = -1;
                 } else {
                     moveCard(c, ZoneType.SPELL_TRAP_ZONE, ps.freeSpellTrapZone(), player);
@@ -6654,10 +6656,9 @@ public final class DuelEngine {
         }
         boolean pendulumToExtra = to == ZoneType.GRAVEYARD && from.isOnField() && c.isPendulumCard()
                 && !Integer.valueOf(c.incarnation()).equals(annulled.get(c.uid));
-        // un remplacement « banni à la place du Cimetière » passe avant : en Zone Monstre (rulings Dimensional Fissure), et en
-        // Zone Pendule seulement pour « toute carte » (Amorphage Goliath ; une Échelle n'est pas un monstre)
-        if (pendulumToExtra && !wall && (from == ZoneType.MONSTER_ZONE && restricted(c, EffectParts.RestrictionKind.BANISH_INSTEAD)
-                || restricted(c, EffectParts.RestrictionKind.BANISH_SCALES_INSTEAD))) pendulumToExtra = false;
+        // « banni à la place du Cimetière » passe avant (ocgcore field::add_card : l'Extra Deck seulement si la destination est
+        // encore le Cimetière). En Zone Pendule « data » est une Magie : les filtres « monstre » ne la prennent pas
+        if (pendulumToExtra && !wall && restricted(c, EffectParts.RestrictionKind.BANISH_INSTEAD)) pendulumToExtra = false;
         if (pendulumToExtra) to = ZoneType.EXTRA_DECK;
         if (!wall && (to == ZoneType.GRAVEYARD && restricted(c, EffectParts.RestrictionKind.BANISH_INSTEAD) || to != ZoneType.OVERLAY && banishedIfItLeaves(c, to)))
             to = ZoneType.BANISHED;   // Banisher of the Light, Dark Magician of Chaos
@@ -13448,6 +13449,7 @@ public final class DuelEngine {
 
         @Override public void skipNextPhase(int player, Phase phase) { silentMutation = true; skippedPhases.add(player + ":" + phase); }
         @Override public boolean skipsNextPhase(int player, Phase phase) { return skippedPhases.contains(player + ":" + phase); }
+        @Override public boolean activatedAsScale(CardInstance c) { return marked(activatedScales, c); }
         @Override public boolean leavingTogether(CardInstance c) { return destroyGroup.contains(c); }
         @Override public boolean spellTrapSetThisTurn(int player) { return spellTrapSetTurn[player] == state.turnNumber(); }
 

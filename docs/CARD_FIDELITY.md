@@ -7,7 +7,6 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
 
 ## Écarts restants (connus)
 
-- Macro Cosmos / Banisher of the Radiance et un Monstre Pendule en Zone Pendule : il va dans l'Extra Deck ; le script EDOPro (redirection sur toutes les zones) le bannirait. Seul Amorphage Goliath déclare `BANISH_SCALES_INSTEAD` (hors lot, ruling non vérifié).
 
 Aucun (étape 22f). Corrigés depuis l’audit :
 

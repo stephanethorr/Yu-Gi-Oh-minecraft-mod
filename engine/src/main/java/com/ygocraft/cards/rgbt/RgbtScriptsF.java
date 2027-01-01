@@ -377,7 +377,7 @@ public final class RgbtScriptsF {
                             if (self.zone() == ZoneType.HAND && me(ctx).freeMonsterZone() >= 0 && ctx.canBeSpecialSummoned(self))
                                 ctx.specialSummon(self, ctx.controller(), ctx.choosePosition(self));
                         }),
-                rule("banish", RestrictionKind.BANISH_INSTEAD, (ctx, c) -> c.data.isSpell() && c.zone().isOnField() && c.isFaceUp()),
+                rule("banish", RestrictionKind.BANISH_INSTEAD, (ctx, c) -> c.data.isSpell() && (c.data.spellType() != com.ygocraft.engine.card.SpellType.PENDULUM || ctx.activatedAsScale(c)) && c.zone().isOnField() && c.isFaceUp()),
                 on("stats", EffectType.CONTINUOUS).originalStats(spells, spells),
                 rule("unique", RestrictionKind.UNIQUE_FACE_UP, Filters.self()));
 

@@ -743,4 +743,30 @@ class ShviCTest {
         d.settle();
         assertEquals(ZoneType.BANISHED, zone(d, other));
     }
+
+    /** ocgcore : la redirection passe avant l'Extra Deck ; en Zone Pendule la carte est une Magie, pas un monstre. */
+    @Test
+    void pendulumCardsUnderGraveyardRedirections() {
+        for (String redirect : List.of("Macro Cosmos", "Banisher of the Radiance", "Dimensional Fissure", "Winged Kuriboh LV9")) {
+            RealDuel d = clean(1);
+            field(d, redirect, 0);
+            CardInstance pend = d.monster(STEGO, 1), placed = scale(d, 1, SPINOS, L), activated = d.hand(GOLIATH, 0),
+                    mst = d.hand("Mystical Space Typhoon", 0), mst2 = d.hand("Mystical Space Typhoon", 0), hole = d.hand("Raigeki", 0);
+            d.ok(0, new Action.ActivatePendulumScale(activated.uid, L));
+            d.settle();
+            d.activate(0, mst, placed);
+            answer(d);
+            d.settle();
+            d.activate(0, mst2, activated);
+            answer(d);
+            d.settle();
+            d.activate(0, hole);
+            d.settle();
+            boolean all = redirect.startsWith("Macro") || redirect.startsWith("Banisher");
+            boolean kuriboh = redirect.startsWith("Winged"), fissure = redirect.startsWith("Dimensional");
+            assertEquals(all ? ZoneType.BANISHED : ZoneType.EXTRA_DECK, zone(d, placed), redirect + " : Échelle placée");
+            assertEquals(all || kuriboh ? ZoneType.BANISHED : ZoneType.EXTRA_DECK, zone(d, activated), redirect + " : Échelle activée");
+            assertEquals(all || fissure ? ZoneType.BANISHED : ZoneType.EXTRA_DECK, zone(d, pend), redirect + " : Zone Monstre");
+        }
+    }
 }
