@@ -8126,7 +8126,8 @@ public final class DuelEngine {
     private List<EffectDefinition> allEffectsOf(CardInstance c) {
         if (graveSpellUsable(c)) return scripts.effectsOf(c.data.id()).stream().filter(e -> e.type() == EffectType.CARD_ACTIVATION)
                 .map(EffectDefinition::fromGraveyard).toList();
-        if (c.isDisguised() && !c.isTrapMonster()) return List.of();           // un Piège-Monstre garde ses effets
+        if (c.isDisguised() && !c.isTrapMonster())                             // un Piège-Monstre garde ses effets ; « disguised_… » : ceux du monstre
+            return c.scriptEffects(scripts).stream().filter(e -> e.key().startsWith("disguised_")).toList();
         List<EffectDefinition> all = List.copyOf(c.scriptEffects(scripts));
         if (c.isCopying()) {                                                   // « keep_… » : les effets que la copie ne remplace pas
             List<EffectDefinition> kept = scripts.effectsOf(c.printedCard().id()).stream().filter(e -> e.key().startsWith("keep_")).toList();

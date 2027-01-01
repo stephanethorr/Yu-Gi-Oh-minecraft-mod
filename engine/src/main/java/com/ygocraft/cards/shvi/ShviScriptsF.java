@@ -84,7 +84,7 @@ final class ShviScriptsF {
                             if (ctx.specialSummonAsNormalMonster(gauntlets, BattlePosition.FACE_UP_DEFENSE)) ctx.banishWhenItLeaves(ctx.source());
                         }),
                 // « If Summoned this way » : la carte n'est déguisée en monstre que par cet effet
-                on("gauntlet_def", CONTINUOUS).scalingAura((ctx, c) -> c == ctx.source(), ctx -> 0,
+                on("disguised_gauntlet_def", CONTINUOUS).scalingAura((ctx, c) -> c == ctx.source(), ctx -> 0,
                         ctx -> ctx.source().isDisguised() ? 300 * (int) me(ctx).graveyard().stream()
                                 .filter(c -> pkSpellTrap.test(ctx, c)).count() : 0));
 
@@ -259,7 +259,7 @@ final class ShviScriptsF {
                             ctx.specialSummon(t, ctx.controller(), BattlePosition.FACE_UP_DEFENSE);
                         }),
                 rule("xyz_gain_cocoon", RestrictionKind.MUTES_OPPONENT_WHILE_BATTLING, (ctx, c) -> c == ctx.source() && isXyz(c)
-                        && ctx.attacker() == c && ctx.attackTarget() != null && ctx.attackTarget().position().isDefense()));
+                        && ctx.attacker() == c && ctx.attackTarget() != null && ctx.attackTarget().zone() == ZoneType.MONSTER_ZONE && ctx.attackTarget().position().isDefense()));
 
         // Digital Bug Centibit
         add(r, 68950538L,
@@ -458,7 +458,8 @@ final class ShviScriptsF {
 
         // Bad Aim
         add(r, 46253216L,
-                on("activate", CARD_ACTIVATION).destroysTargets()
+                on("activate", CARD_ACTIVATION).destroysTargets().threatensMonsters(MonsterThreat.TARGETED_MONSTER)
+                        .destroysSpellTraps(ctx -> true)
                         .condition(ctx -> ctx.respondingTo() != null && ctx.respondingTo().controller() == ctx.opponent())
                         .target(Targeting.exactly(1, (ctx, c) -> c.zone().isOnField() && c != ctx.source()
                                 && (ctx.respondingTo() == null || c != ctx.respondingTo().source())))
