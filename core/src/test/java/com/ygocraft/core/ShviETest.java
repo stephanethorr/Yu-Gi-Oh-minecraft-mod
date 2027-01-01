@@ -250,7 +250,8 @@ class ShviETest {
     void mechaDogoranSummonEquipAndAtk() {
         RealDuel d = clean(3);
         CardInstance mecha = d.hand("Super Anti-Kaiju War Machine Mecha-Dogoran", 0);
-        assertFalse(tryNormal(d, 0, mecha));
+        CardInstance t1 = d.monster("Beaver Warrior", 0), t2 = d.monster("Beaver Warrior", 0);
+        assertFalse(d.submit(0, new Action.NormalSummon(mecha.uid, java.util.List.of(t1.uid, t2.uid))).accepted());
         assertFalse(tryProcedure(d, 0, mecha));
         d.monster("Dogoran, the Mad Flame Kaiju", 1);
         procedure(d, 0, mecha);

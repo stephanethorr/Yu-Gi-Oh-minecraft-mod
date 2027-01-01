@@ -22,11 +22,12 @@ import com.ygocraft.engine.effect.CardScriptRegistry;
 import com.ygocraft.engine.effect.EffectContext;
 import com.ygocraft.engine.effect.EffectDefinition;
 import com.ygocraft.engine.effect.EffectParts.CardFilter;
-import com.ygocraft.engine.effect.EffectParts.Condition;
 import com.ygocraft.engine.effect.EffectParts.Cost;
 import com.ygocraft.engine.effect.EffectParts.DamageThreat;
 import com.ygocraft.engine.effect.EffectParts.MonsterThreat;
+import com.ygocraft.engine.effect.EffectParts.NoMaterials;
 import com.ygocraft.engine.effect.EffectParts.RestrictionKind;
+import com.ygocraft.engine.effect.EffectParts.SummonProcedure;
 import com.ygocraft.engine.effect.EffectParts.Targeting;
 import com.ygocraft.engine.effect.EffectType;
 import com.ygocraft.engine.effect.Filters;
@@ -170,7 +171,7 @@ final class ShviScriptsE {
 
         // Kozmo Dark Planet
         add(r, 85991529L,
-                on("procedure", CONTINUOUS).procedure(new com.ygocraft.engine.effect.EffectParts.SummonProcedure(
+                on("procedure", CONTINUOUS).procedure(new SummonProcedure(
                         (ctx, mats) -> mats.stream().mapToInt(ctx::level).sum() >= 10, false, 1,
                         (ctx, c) -> kozmoMonster(c), false, false, List.of(), true)),
                 rule("from_hand", RestrictionKind.PROCEDURE_BANISHES_FROM_HAND, Filters.self()),
@@ -229,8 +230,8 @@ final class ShviScriptsE {
 
         // Super Anti-Kaiju War Machine Mecha-Dogoran
         add(r, 84769941L,
-                on("procedure", CONTINUOUS).handSpecialSummon((Condition) ctx -> ctx.state().player(ctx.opponent()).monsters().stream()
-                        .anyMatch(c -> c.isFaceUp() && Filters.isArchetype(c, KAIJU))),
+                on("procedure", CONTINUOUS).procedure(new SummonProcedure(new NoMaterials(ctx -> ctx.state().player(ctx.opponent()).monsters()
+                        .stream().anyMatch(c -> c.isFaceUp() && Filters.isArchetype(c, KAIJU))), false)),
                 rule("proper", RestrictionKind.SPECIAL_SUMMONED_ONLY_PROPERLY, Filters.self()),
                 onlyOneKaiju(),
                 on("mecha_equip", IGNITION).oncePerTurn()
@@ -240,7 +241,7 @@ final class ShviScriptsE {
                             if (!up(ctx.source()) || me(ctx).freeSpellTrapZone() < 0) return;
                             List<CardInstance> found = mechaParts(ctx);
                             if (found.isEmpty()) return;
-                            CardInstance c = ctx.select("ygocraft.select.equip", found, 1, 1).getFirst();
+                            CardInstance c = ctx.select("ygocraft.select.equip_monster", found, 1, 1).getFirst();
                             if (ctx.equipMonster(c, ctx.source())) ctx.setCardCounter(c, "mecha", ctx.source().uid + 1);
                         }),
                 on("mecha_atk", CONTINUOUS).scalingAura(Filters.self(), ctx -> ctx.state().allCards().stream()
